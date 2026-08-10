@@ -1,15 +1,15 @@
-From: "benedikt-weyer" <benedikt-weyer@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openwhispr: init at 1.10.3
-Date: Sat, 08 Aug 2026 22:46:06 +0000
-Message-ID: <520102.c5228559337@nixpkgs.nixlore.dev>
-In-Reply-To: <520102@nixpkgs.nixlore.dev>
-References: <520102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] annot: init at 0.19.0
+Date: Mon, 10 Aug 2026 06:49:04 +0000
+Message-ID: <520338.c5236831163@nixpkgs.nixlore.dev>
+In-Reply-To: <520338@nixpkgs.nixlore.dev>
+References: <520338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520102#issuecomment-5228559337
-X-GitHub-Login: benedikt-weyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520338#issuecomment-5236831163
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bumbed the package to the latest release version (1.8.1) and resolved merge conflicts
+Probably my machine is too small to compile jujutsu reliably? Strange but ok. I have 36gig ram, but I used it for work during the compile. Lets retry while it does nothing.
