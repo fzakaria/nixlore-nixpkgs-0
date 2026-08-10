@@ -1,31 +1,24 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prime-agent: init at 0.9.8
-Date: Mon, 10 Aug 2026 19:10:51 +0000
-Message-ID: <550774.rc3752577303@nixpkgs.nixlore.dev>
-In-Reply-To: <550774.patch.08b7947430ac@nixpkgs.nixlore.dev>
-References: <550774@nixpkgs.nixlore.dev> <550774.patch.08b7947430ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] vala: 0.56.18 -> 0.56.19
+Date: Mon, 10 Aug 2026 19:11:50 +0000
+Message-ID: <550857.r4900142279@nixpkgs.nixlore.dev>
+In-Reply-To: <550857@nixpkgs.nixlore.dev>
+References: <550857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550774#discussion_r3752577303
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550857#pullrequestreview-4900142279
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prime-agent/package.nix b/pkgs/by-name/pr/prime-agent/package.nix
-> @@ -0,0 +1,216 @@
-> [...]
-> +    # Build the zeromq native addon from source against nixpkgs' libzmq;
-> +    # Strip the vcpkg call (which would fetch and build its own libzmq)
-> +    # and let zeromq's own cmake-ts build do the rest, fully offline.
-> +    sed -i '/run_vcpkg/,/)/d' node_modules/zeromq/CMakeLists.txt
-> +    mkdir -p node_modules/zeromq/project_options
-> +    cp -r ${projectOptions}/. node_modules/zeromq/project_options/
-> +    ${lib.toShellVar "cmakeTsOptions" cmakeTsOptions}
-> +    jq --argjson opts "$cmakeTsOptions" '. + $opts' \
+Approved.
 
-Found that this does a shallow merge, better changing to a deep merge to be more robust to upstream changes
+- Change should be acceptable for the release
+- After rebasing on the merge base between `release-26.05` and `staging-26.05` (8ec2a51e6d247c5e9ced533d45cfd406920b6f1f at the time of writing) on `x86_64-linux`:
+  - Verified that `vala` builds
+  - Verified that `vala.override { withGraphviz = true; }` builds
+  - Verified that `gnome-clocks` builds
+  - Verified basic functionality of `gnome-clocks`
 
-```suggestion
-    jq --argjson opts "$cmakeTsOptions" '. * $opts' \
-```
+Reviewed-by: thunze <thunze@users.noreply.github.com>
