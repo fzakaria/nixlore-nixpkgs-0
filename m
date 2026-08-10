@@ -1,49 +1,63 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "MrSom3body" <MrSom3body@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llama-swap: 240 -> 249
-Date: Mon, 10 Aug 2026 16:27:18 +0000
-Message-ID: <551186.c5243025161@nixpkgs.nixlore.dev>
-In-Reply-To: <551186@nixpkgs.nixlore.dev>
-References: <551186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] microbin: 2.0.4 -> 2.1.4
+Date: Mon, 10 Aug 2026 16:37:06 +0000
+Message-ID: <551188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551186#issuecomment-5243025161
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551188
+X-GitHub-Login: MrSom3body
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+- **microbin: 2.0.4 -> 2.1.4** (https://github.com/szabodanika/microbin/releases/tag/v2.1.4)
+- **microbin: setup auto updates**
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+## `nixpkgs-review` result
 
-Command: `nixpkgs-review pr 551186`
-Commit: [`eab16c66fb6b09ec6b4766ad78ead29826a75cfe`](https://github.com/NixOS/nixpkgs/commit/eab16c66fb6b09ec6b4766ad78ead29826a75cfe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eab16c66fb6b09ec6b4766ad78ead29826a75cfe..pull/551186/head))
-Merge: [`957122096ee52f587349ee2e082ce0e95e8311cf`](https://github.com/NixOS/nixpkgs/commit/957122096ee52f587349ee2e082ce0e95e8311cf)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Triggered by @06kellyjac (9866621)
-Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/31408493318/attempts/1
+Command: `nixpkgs-review`
+Commit: `6a4c48a454e52fe47f73a862e37eb27843647873`
 
 ---
 ### `x86_64-linux`
-:x: 2 packages failed to build:
 
-- llama-swap
-- llama-swap-minimal
+  :white_check_mark: 1 package built:
+
+- microbin
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-:x: 2 packages failed to build:
-
-- llama-swap
-- llama-swap-minimal
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 2 packages failed to build:
-
-- llama-swap
-- llama-swap-minimal
+GitHub: https://github.com/NixOS/nixpkgs/pull/551188
+base-commit: 90a14fe35596deacf452adb9029ed16c08e2781c
