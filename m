@@ -1,22 +1,17 @@
-From: "c2fc2f" <c2fc2f@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/neo4j: add ssl.policies.<name>.enable
-Date: Fri, 31 Jul 2026 21:43:36 +0000
-Message-ID: <451958.rc3693533837@nixpkgs.nixlore.dev>
-In-Reply-To: <451958.rc3692722286@nixpkgs.nixlore.dev>
-References: <451958@nixpkgs.nixlore.dev> <451958.rc3692722286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests: set proper derivation names for various tests
+Date: Mon, 10 Aug 2026 04:41:56 +0000
+Message-ID: <452014.r4893739159@nixpkgs.nixlore.dev>
+In-Reply-To: <452014@nixpkgs.nixlore.dev>
+References: <452014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451958#discussion_r3693533837
-X-GitHub-Login: c2fc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452014#pullrequestreview-4893739159
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/neo4j.nix b/nixos/modules/services/databases/neo4j.nix
-> @@ -467,6 +468,8 @@ in
->              }:
->              {
->                options = {
-> +                enable = lib.mkEnableOption "this policy";
+Approved.
 
-I don't know what would work best here, so we'll have to see; I don't have anything against it personally. So if you think it's really better, I can change it
+Reviewed-by: illustris <illustris@users.noreply.github.com>
