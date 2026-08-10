@@ -1,27 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] harlequin: 2.6.0 -> 2.8.1
-Date: Mon, 10 Aug 2026 01:18:29 +0000
-Message-ID: <549681.rc3745968779@nixpkgs.nixlore.dev>
-In-Reply-To: <549681.patch.edcfc8d6b6f5@nixpkgs.nixlore.dev>
-References: <549681@nixpkgs.nixlore.dev> <549681.patch.edcfc8d6b6f5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sword: fix cross-compile
+Date: Mon, 10 Aug 2026 02:11:53 +0000
+Message-ID: <549735.c5235142689@nixpkgs.nixlore.dev>
+In-Reply-To: <549735@nixpkgs.nixlore.dev>
+References: <549735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549681#discussion_r3745968779
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549735#issuecomment-5235142689
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/textual-textarea/default.nix b/pkgs/development/python-modules/textual-textarea/default.nix
-> @@ -20,21 +20,22 @@
-> [...]
->    };
->  
->    build-system = [ hatchling ];
->  
-> -  pythonRelaxDeps = [
-> -    "textual"
-> -  ];
-> +  # pythonRelaxDeps = [
-
-Did you just want to remove this ?
+Oh, my bad. I'm usually building the head of the Subversion trunk which has that bug fixed. I've pinged upstream for a new release (last release was Nov 2020 and is 90+ commits ago). For now I have disabled linking against zlib for Windows builds, with an updated branch force-pushed.
