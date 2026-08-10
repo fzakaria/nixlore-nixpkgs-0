@@ -1,15 +1,17 @@
-From: "Sanne-ai-bot" <Sanne-ai-bot@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] incus-spawn: 0.2.15 -> 0.2.19
-Date: Mon, 10 Aug 2026 10:40:18 +0000
-Message-ID: <548370.closed.1786358418@nixpkgs.nixlore.dev>
-In-Reply-To: <548370@nixpkgs.nixlore.dev>
-References: <548370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] networkmanager: 1.56.0 -> 1.58.0
+Date: Mon, 10 Aug 2026 11:10:46 +0000
+Message-ID: <548280.r4896116845@nixpkgs.nixlore.dev>
+In-Reply-To: <548280@nixpkgs.nixlore.dev>
+References: <548280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548370
-X-GitHub-Login: Sanne-ai-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548280#pullrequestreview-4896116845
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
