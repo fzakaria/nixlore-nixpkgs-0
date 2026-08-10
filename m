@@ -1,15 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] confy-tui: 3.0.0 -> 3.1.0
-Date: Mon, 10 Aug 2026 13:39:06 +0000
-Message-ID: <551139.merged.1786369146@nixpkgs.nixlore.dev>
-In-Reply-To: <551139@nixpkgs.nixlore.dev>
-References: <551139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloudPackages: update apps 2026-08-30
+Date: Mon, 10 Aug 2026 13:40:26 +0000
+Message-ID: <551096.r4897325608@nixpkgs.nixlore.dev>
+In-Reply-To: <551096@nixpkgs.nixlore.dev>
+References: <551096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551139
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551096#pullrequestreview-4897325608
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9720ee2252f162775765ac9ffd88c24106a966f5.
+Approved.
+
+Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>
