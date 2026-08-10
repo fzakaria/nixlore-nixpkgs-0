@@ -1,31 +1,29 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feedparser-sgmllib: init at 2.1.0
-Date: Mon, 10 Aug 2026 18:57:01 +0000
-Message-ID: <551220.rc3752479427@nixpkgs.nixlore.dev>
-In-Reply-To: <551220.patch.98a5088236f6@nixpkgs.nixlore.dev>
-References: <551220@nixpkgs.nixlore.dev> <551220.patch.98a5088236f6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydo: 0.39.0 -> 0.40.0
+Date: Mon, 10 Aug 2026 19:03:58 +0000
+Message-ID: <551076.c5244693061@nixpkgs.nixlore.dev>
+In-Reply-To: <551076@nixpkgs.nixlore.dev>
+References: <551076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551220#discussion_r3752479427
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551076#issuecomment-5244693061
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/feedparser-sgmllib/default.nix b/pkgs/development/python-modules/feedparser-sgmllib/default.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  disabledTests = [ ];
-> +
-> +  doCheck = false;
-> +
-> +  pythonImportsCheck = [ ];
-> +
-> +  meta = {
-> +    homepage = "https://pypi.org/project/feedparser-sgmllib/";
+## `nixpkgs-review` result
 
-```suggestion
-    homepage = "https://pypi.org/project/feedparser-sgmllib/";
-    changelog = "https://github.com/python-syndication/feedparser-sgmllib/releases/tag/v${version}";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
+Command: `nixpkgs-review pr 551076`
+Commit: `a04306f612b6ec667967c9cbdc322e08de9c9f68`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.pydo
+- python314Packages.pydo
+- scoutsuite
