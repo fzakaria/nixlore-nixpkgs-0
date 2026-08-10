@@ -1,28 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] metabigor: 2.1.0 -> 2.2.0
-Date: Mon, 10 Aug 2026 07:47:46 +0000
-Message-ID: <550576.c5237324103@nixpkgs.nixlore.dev>
-In-Reply-To: <550576@nixpkgs.nixlore.dev>
-References: <550576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ocamlPackages.cohttp-async: fix build on darwin
+Date: Mon, 10 Aug 2026 07:57:47 +0000
+Message-ID: <550596.r4894714463@nixpkgs.nixlore.dev>
+In-Reply-To: <550596@nixpkgs.nixlore.dev>
+References: <550596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550576#issuecomment-5237324103
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550596#pullrequestreview-4894714463
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 550576`
-Commit: `517c9f1a0513a40726fc7bae867c5ef30aa08770`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- metabigor
-- tests.config-nix-unit
+Reviewed-by: vbgl <vbgl@users.noreply.github.com>
