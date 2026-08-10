@@ -1,19 +1,30 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] inkscape-extensions.inkstitch: 3.2.2 -> 3.3.0; python3Packages.pystitch: init at 1.0.1; python3Packages.pyembroidery: remove
-Date: Mon, 10 Aug 2026 06:58:44 +0000
-Message-ID: <547750.r4894346611@nixpkgs.nixlore.dev>
-In-Reply-To: <547750@nixpkgs.nixlore.dev>
-References: <547750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/bazarr: harden systemd service
+Date: Mon, 10 Aug 2026 07:36:56 +0000
+Message-ID: <547944.rc3747497068@nixpkgs.nixlore.dev>
+In-Reply-To: <547944.patch.8fa7cef2559e@nixpkgs.nixlore.dev>
+References: <547944@nixpkgs.nixlore.dev> <547944.patch.8fa7cef2559e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547750#pullrequestreview-4894346611
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547944#discussion_r3747497068
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/bazarr.nix b/nixos/modules/services/misc/bazarr.nix
+> @@ -71,6 +71,41 @@ in
+> [...]
+> +
+> +        # Hardening
+> +        CapabilityBoundingSet = "";
+> +        NoNewPrivileges = true;
+> +        ProtectHome = true;
+> +        ProtectClock = true;
+> +        ProtectKernelLogs = true;
+> +        PrivateTmp = true;
 
-Can't really test this right now but I trust you
-
-Reviewed-by: pluiedev <pluiedev@users.noreply.github.com>
+This is a strict improvement as far as I can tell. It fully disconnects the private `/tmp` from the host
+```suggestion
+        PrivateTmp = "disconnected";
+```
