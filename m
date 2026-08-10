@@ -1,32 +1,15 @@
-From: "aorith" <aorith@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silverbullet: 2.9.0 -> 2.10.0
-Date: Mon, 10 Aug 2026 07:51:55 +0000
-Message-ID: <550873.c5237363213@nixpkgs.nixlore.dev>
-In-Reply-To: <550873@nixpkgs.nixlore.dev>
-References: <550873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xev{e,d}: 0.5.{0,1} -> 0.7.0
+Date: Mon, 10 Aug 2026 07:54:27 +0000
+Message-ID: <550765.merged.1786348467@nixpkgs.nixlore.dev>
+In-Reply-To: <550765@nixpkgs.nixlore.dev>
+References: <550765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550873#issuecomment-5237363213
-X-GitHub-Login: aorith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550765
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 550873`
-Commit: `9934ce148a9138c8406e8709dd068ae3268dface`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- silverbullet
-- tests.config-nix-unit
-
----
-
-The app works fine but the tests & service will need a refactor since it has evolved a lot.
+Merged into master as d482ef84049d9b7276b83a06e4e4d76983830097.
