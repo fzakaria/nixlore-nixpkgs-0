@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] zulu: fix eval on unsupported systems
-Date: Mon, 10 Aug 2026 08:45:50 +0000
-Message-ID: <551053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zulu: fix eval on unsupported systems
+Date: Mon, 10 Aug 2026 08:45:51 +0000
+Message-ID: <551053.patch.1690636bbe99@nixpkgs.nixlore.dev>
+In-Reply-To: <551053@nixpkgs.nixlore.dev>
+References: <551053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551053/commits/1690636bbe990711e0ab57adae4e7f8fb0774d45
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #551050.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5e4b381048d9244632c6ec527d64138a66b436da)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551053
-base-commit: 7a4b7d5533fbdf515ebca200fe75451e794678b6
+ pkgs/development/compilers/zulu/common.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/compilers/zulu/common.nix b/pkgs/development/compilers/zulu/common.nix
+index 46724ffea83c..0038ab2e7bf4 100644
+--- a/pkgs/development/compilers/zulu/common.nix
++++ b/pkgs/development/compilers/zulu/common.nix
+@@ -32,16 +32,14 @@
+   ffmpeg,
+ }:
+ let
+-  dist =
+-    dists.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++  dist = dists.${stdenv.hostPlatform.system} or (builtins.head (builtins.attrValues dists));
+ 
+   arch =
+     {
+       "aarch64" = "aarch64";
+       "x86_64" = "x64";
+     }
+-    .${stdenv.hostPlatform.parsed.cpu.name}
+-      or (throw "Unsupported architecture: ${stdenv.hostPlatform.parsed.cpu.name}");
++    .${stdenv.hostPlatform.parsed.cpu.name} or "unsupported";
+ 
+   platform =
+     {
