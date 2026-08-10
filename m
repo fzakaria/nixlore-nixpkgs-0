@@ -1,15 +1,19 @@
-From: "dniku" <dniku@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deluge: fix generic launcher without setuptools
-Date: Mon, 10 Aug 2026 14:23:41 +0000
-Message-ID: <549078.c5241582158@nixpkgs.nixlore.dev>
-In-Reply-To: <549078@nixpkgs.nixlore.dev>
-References: <549078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tektoncd-cli: 0.45.1 -> 0.46.0
+Date: Mon, 10 Aug 2026 16:28:50 +0000
+Message-ID: <549524.r4898883142@nixpkgs.nixlore.dev>
+In-Reply-To: <549524@nixpkgs.nixlore.dev>
+References: <549524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549078#issuecomment-5241582158
-X-GitHub-Login: dniku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549524#pullrequestreview-4898883142
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@googleson78 could you clarify how exactly you can reproduce the error?
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
