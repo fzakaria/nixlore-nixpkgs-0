@@ -1,36 +1,27 @@
-From: "Oliver Schmidt" <os@flyingcircus.io>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] github-runner: add myself as maintainer
-Date: Mon, 10 Aug 2026 11:30:51 +0000
-Message-ID: <551102.patch.da289955fc9b@nixpkgs.nixlore.dev>
-In-Reply-To: <551102@nixpkgs.nixlore.dev>
-References: <551102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: 2.32.6 -> 2.33.7
+Date: Mon, 10 Aug 2026 11:32:05 +0000
+Message-ID: <551097.c5239551597@nixpkgs.nixlore.dev>
+In-Reply-To: <551097@nixpkgs.nixlore.dev>
+References: <551097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551102/commits/da289955fc9b6ef099abbb3adb8c70f343acc21d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551097#issuecomment-5239551597
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While I am not that much knowleadgeable about the dotnet ecosystem, It
-was sufficient enough for me to coordinate the last few release bumps.
-Being a maintainer will simplify backporting release bumps to older
-releases with the merge-bot.
+## `nixpkgs-review` result
 
-(cherry picked from commit 14e4152d002aec91bab648db78ed0686fd9ff572)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551097 --package nixosTests.n8n`
+Commit: `c698d45d41cb93106c6f9b1bb9d94286e2af866d`
+
 ---
- pkgs/by-name/gi/github-runner/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/gi/github-runner/package.nix b/pkgs/by-name/gi/github-runner/package.nix
-index 00d856a7e3ab..2c8771aae97a 100644
---- a/pkgs/by-name/gi/github-runner/package.nix
-+++ b/pkgs/by-name/gi/github-runner/package.nix
-@@ -374,6 +374,7 @@ buildDotnetModule (finalAttrs: {
-       kfollesdal
-       aanderse
-       zimbatm
-+      schmittlauch
-     ];
-     platforms = [
-       "x86_64-linux"
+  :white_check_mark: 1 test built:
+
+- nixosTests.n8n
