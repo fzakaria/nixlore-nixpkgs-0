@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deck: 1.65.0 -> 1.65.1
-Date: Mon, 10 Aug 2026 14:23:47 +0000
-Message-ID: <549987.merged.1786371827@nixpkgs.nixlore.dev>
-In-Reply-To: <549987@nixpkgs.nixlore.dev>
-References: <549987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] telegram-desktop: 7.0.2 -> 7.0.9
+Date: Mon, 10 Aug 2026 15:47:22 +0000
+Message-ID: <549936.c5242580856@nixpkgs.nixlore.dev>
+In-Reply-To: <549936@nixpkgs.nixlore.dev>
+References: <549936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549987
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549936#issuecomment-5242580856
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da045c21bdc74f3d190a5746c76e7218507bb0c5.
+fwiw tdesktop uses libfido2 since 7.0.7 and you can add it to use the one from nixpkgs instead of the bundled one
