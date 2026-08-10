@@ -1,27 +1,27 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] .github/actions/checkout: bump actions/github-script from 8 to 9
-Date: Mon, 10 Aug 2026 10:57:58 +0000
-Message-ID: <550501.r4896027718@nixpkgs.nixlore.dev>
-In-Reply-To: <550501@nixpkgs.nixlore.dev>
-References: <550501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ci/github-script: prep for typescript, convert check-target-branch
+Date: Mon, 10 Aug 2026 11:04:16 +0000
+Message-ID: <550500.rc3748888440@nixpkgs.nixlore.dev>
+In-Reply-To: <550500.patch.2496d47b76de@nixpkgs.nixlore.dev>
+References: <550500@nixpkgs.nixlore.dev> <550500.patch.2496d47b76de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550501#pullrequestreview-4896027718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550500#discussion_r3748888440
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/ci/github-script/check-target-branch.ts b/ci/github-script/check-target-branch.ts
+> @@ -0,0 +1,231 @@
+> [...]
+> +const { classify, split } = require('../supportedBranches.js')
+> +const { readFile } = require('node:fs/promises')
+> +const { postReview, dismissReviews } = require('./reviews.js')
+> +
+> +const reviewKey = 'check-target-branch'
+> +
+> +type ChangedPaths = {
+> +	attrdiff: {
 
-If we update 
-
-https://github.com/NixOS/nixpkgs/blob/2a19c0c477fd9ce18d72851bc4d7b08594b26671/.github/dependabot.yml#L4
-
-to `directories` `/` and `/.github/actions/*/*` then dependabot will also find this file.[^1]
-
-`.github/actions` is _technically_ not a standardized directory (even though it is common/best practice), so dependabot doesn't know about it by default.
-
-[^1]: I'm on vacation (home late tomorrow), so not much time online. Otherwise I'd open a PR instead of commenting!
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Q: why the indentation/formatting changes?
