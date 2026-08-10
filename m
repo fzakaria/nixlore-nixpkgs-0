@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rattler-build: 0.72.0 -> 0.72.2
-Date: Mon, 10 Aug 2026 14:46:28 +0000
-Message-ID: <550888.merged.1786373188@nixpkgs.nixlore.dev>
-In-Reply-To: <550888@nixpkgs.nixlore.dev>
-References: <550888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forge-mtg: 2.0.13 -> 2.0.14
+Date: Mon, 10 Aug 2026 14:55:50 +0000
+Message-ID: <551004.c5241981202@nixpkgs.nixlore.dev>
+In-Reply-To: <551004@nixpkgs.nixlore.dev>
+References: <551004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550888
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551004#issuecomment-5241981202
+X-GitHub-Login: dyegoaurelio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7d4d0f8040df675856aa6434b4383522ec10f0f.
+@NixOS/nixpkgs-merge-bot merge
