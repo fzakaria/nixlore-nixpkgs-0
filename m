@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] forge-mtg: 2.0.13 -> 2.0.14
-Date: Mon, 10 Aug 2026 15:16:33 +0000
-Message-ID: <551172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] forge-mtg: 2.0.13 -> 2.0.14
+Date: Mon, 10 Aug 2026 15:16:34 +0000
+Message-ID: <551172.patch.3b08159f45c6@nixpkgs.nixlore.dev>
+In-Reply-To: <551172@nixpkgs.nixlore.dev>
+References: <551172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551172/commits/3b08159f45c6bf38b10fcc4d2bed5e59030b1066
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #551004.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b663521bd71a7409c88f07ab737e074bcae042a8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551172
-base-commit: 4014d8bb312b04b49ec74adff5f9b32982bd0580
+ pkgs/by-name/fo/forge-mtg/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fo/forge-mtg/package.nix b/pkgs/by-name/fo/forge-mtg/package.nix
+index 79bf41309d44..9a91695f2336 100644
+--- a/pkgs/by-name/fo/forge-mtg/package.nix
++++ b/pkgs/by-name/fo/forge-mtg/package.nix
+@@ -16,13 +16,13 @@
+ }:
+ 
+ let
+-  version = "2.0.13";
++  version = "2.0.14";
+ 
+   src = fetchFromGitHub {
+     owner = "Card-Forge";
+     repo = "forge";
+     rev = "forge-${version}";
+-    hash = "sha256-BU2RkXE3oMVLlCqebQwidH/ZtHKrrD47PAQhMnF/8pU=";
++    hash = "sha256-q9gGTbt70xogF6C359xSnyuf0gz/OKjONEXkKghzJkc=";
+   };
+ 
+   # launch4j downloads and runs a native binary during the package phase.
