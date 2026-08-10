@@ -1,17 +1,35 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia: 5.0.0-beta.7 -> 5.0.0-beta.8
-Date: Mon, 10 Aug 2026 18:52:44 +0000
-Message-ID: <551192.r4899995287@nixpkgs.nixlore.dev>
-In-Reply-To: <551192@nixpkgs.nixlore.dev>
-References: <551192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feedparser-sgmllib: init at 2.1.0
+Date: Mon, 10 Aug 2026 18:56:29 +0000
+Message-ID: <551220.rc3752475243@nixpkgs.nixlore.dev>
+In-Reply-To: <551220.patch.98a5088236f6@nixpkgs.nixlore.dev>
+References: <551220@nixpkgs.nixlore.dev> <551220.patch.98a5088236f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551192#pullrequestreview-4899995287
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551220#discussion_r3752475243
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/feedparser-sgmllib/default.nix b/pkgs/development/python-modules/feedparser-sgmllib/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +
+> +  disabledTests = [ ];
+> +
+> +  doCheck = false;
+> +
+> +  pythonImportsCheck = [ ];
 
-Reviewed-by: VuiMuich <VuiMuich@users.noreply.github.com>
+Let's enable both unit tests and the module import check
+
+
+```suggestion
+  doCheck = true;
+  nativeCheckInputs = [ pytestCheckHook ];
+
+  pythonImportsCheck = [ "feedparser_sgmllib" ];
+```
