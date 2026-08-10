@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] texinfo: enable structuredAttrs
-Date: Mon, 10 Aug 2026 12:10:40 +0000
-Message-ID: <551108.patch.3882f94a28d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] bash: enable structuredAttrs
+Date: Mon, 10 Aug 2026 12:10:41 +0000
+Message-ID: <551108.patch.756a7310a844@nixpkgs.nixlore.dev>
 In-Reply-To: <551108@nixpkgs.nixlore.dev>
 References: <551108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/3882f94a28d9d3568ea7cecea953eb06fdaca007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/756a7310a844e8c43f949f6e369da38830d6ad37
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/texinfo/common.nix | 2 ++
+ pkgs/shells/bash/5.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
-index 00dd5a5811a5..590a98b73fdf 100644
---- a/pkgs/development/tools/misc/texinfo/common.nix
-+++ b/pkgs/development/tools/misc/texinfo/common.nix
-@@ -141,6 +141,8 @@ stdenv.mkDerivation {
-     done
-   '';
+diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
+index 5e89c04d4934..07726320556e 100644
+--- a/pkgs/shells/bash/5.nix
++++ b/pkgs/shells/bash/5.nix
+@@ -261,6 +261,8 @@ lib.warnIf (withDocs != null)
+       });
+     };
  
-+  __structuredAttrs = true;
++    __structuredAttrs = true;
 +
-   meta = meta // {
-     branch = version;
-   };
+     meta = {
+       homepage = "https://www.gnu.org/software/bash/";
+       description =
