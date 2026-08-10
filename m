@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/technitium-dns-server: set WorkingDirectory on systemd service
-Date: Mon, 10 Aug 2026 23:17:03 +0000
-Message-ID: <550847.merged.1786403823@nixpkgs.nixlore.dev>
-In-Reply-To: <550847@nixpkgs.nixlore.dev>
-References: <550847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/paperless: various group membership fixes
+Date: Mon, 10 Aug 2026 23:31:00 +0000
+Message-ID: <550923.c5247199197@nixpkgs.nixlore.dev>
+In-Reply-To: <550923@nixpkgs.nixlore.dev>
+References: <550923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550847
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550923#issuecomment-5247199197
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 5980a8c0b3016f8ae56ce90c13ce1a1056250f26.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 550923 --package nixosTests.paperless`
+Commit: `202eed349ecb76816a873c3d9901080972d325e0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.paperless
