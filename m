@@ -1,17 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.oracle.oracle-java: 26.0.0 -> 26.0.2
-Date: Mon, 10 Aug 2026 22:39:09 +0000
-Message-ID: <551005.c5246826844@nixpkgs.nixlore.dev>
-In-Reply-To: <551005@nixpkgs.nixlore.dev>
-References: <551005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wheelwizard: add desktop file icon
+Date: Mon, 10 Aug 2026 22:39:29 +0000
+Message-ID: <550919.r4901489807@nixpkgs.nixlore.dev>
+In-Reply-To: <550919@nixpkgs.nixlore.dev>
+References: <550919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551005#issuecomment-5246826844
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550919#pullrequestreview-4901489807
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I will review it this evening, but it looks good. The change log mostly consists of bug fixes.
+Approved.
 
-Take your time.
+Built and inspected outputs, looks good. `Icon` is correct, `Exec` is not expecting some `/usr/bin`-like path, and the output paths are correct.
+
+Waiting for input from package maintainer, ping me if there's been no activity in a week.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
