@@ -1,33 +1,27 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] tritonclient: fix eval on unsupported systems
-Date: Mon, 10 Aug 2026 14:31:06 +0000
-Message-ID: <551162.patch.8d06d746e2a2@nixpkgs.nixlore.dev>
-In-Reply-To: <551162@nixpkgs.nixlore.dev>
-References: <551162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k6: 2.0.0 -> 2.2.0
+Date: Mon, 10 Aug 2026 14:32:00 +0000
+Message-ID: <551161.c5241687972@nixpkgs.nixlore.dev>
+In-Reply-To: <551161@nixpkgs.nixlore.dev>
+References: <551161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551162/commits/8d06d746e2a226b11f296bdbed50d03d71c81910
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551161#issuecomment-5241687972
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tritonclient/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/tritonclient/default.nix b/pkgs/development/python-modules/tritonclient/default.nix
-index 419de8bda9b7..ec393bb95fef 100644
---- a/pkgs/development/python-modules/tritonclient/default.nix
-+++ b/pkgs/development/python-modules/tritonclient/default.nix
-@@ -69,6 +69,9 @@ buildPythonPackage rec {
-     homepage = "https://github.com/triton-inference-server/client";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ happysalada ];
--    platforms = lib.platforms.linux;
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551161`
+Commit: `2d557d8f02d4109b3d44c38a806884641af4da2d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- k6
