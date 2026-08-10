@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hayabusa-sec: fix eval of update script
-Date: Mon, 10 Aug 2026 08:21:24 +0000
-Message-ID: <551041.c5237690183@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2026 08:21:25 +0000
+Message-ID: <551041.r4894878796@nixpkgs.nixlore.dev>
 In-Reply-To: <551041@nixpkgs.nixlore.dev>
 References: <551041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551041#issuecomment-5237690183
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551041#pullrequestreview-4894878796
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should be able to merge this via Mergebot.
+Why is this necessary if the package is back to using `tag`?
