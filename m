@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Deizuu" <Deizuu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] neural-amp-modeler-lv2: refactor
-Date: Mon, 10 Aug 2026 21:49:28 +0000
-Message-ID: <545062.rc3753654101@nixpkgs.nixlore.dev>
-In-Reply-To: <545062.patch.d84a0aa79d8e@nixpkgs.nixlore.dev>
-References: <545062@nixpkgs.nixlore.dev> <545062.patch.d84a0aa79d8e@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2026 21:54:09 +0000
+Message-ID: <545062.rc3753683158@nixpkgs.nixlore.dev>
+In-Reply-To: <545062.rc3753654101@nixpkgs.nixlore.dev>
+References: <545062@nixpkgs.nixlore.dev> <545062.rc3753654101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545062#discussion_r3753654101
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545062#discussion_r3753683158
+X-GitHub-Login: Deizuu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      description = "Neural Amp Modeler LV2 plugin implementation";
 >      homepage = finalAttrs.src.meta.homepage;
 
-Please write the homepage as a literal string, so that reviewers can easily visit them.
+Alright, fixed.
