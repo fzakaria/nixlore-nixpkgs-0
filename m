@@ -1,32 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] musl: enable strictDeps and structuredAttrs
-Date: Mon, 10 Aug 2026 12:10:49 +0000
-Message-ID: <551108.patch.705ff278a053@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] attr: enable strictDeps
+Date: Mon, 10 Aug 2026 12:10:50 +0000
+Message-ID: <551108.patch.efc53187ecea@nixpkgs.nixlore.dev>
 In-Reply-To: <551108@nixpkgs.nixlore.dev>
 References: <551108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/705ff278a053e041a23e07bd1e392be7364db837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/efc53187eceaecb94daa6d223dba28f0c49d00ef
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mu/musl/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/libraries/attr/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/mu/musl/package.nix b/pkgs/by-name/mu/musl/package.nix
-index 3df1b2289934..48e960daf418 100644
---- a/pkgs/by-name/mu/musl/package.nix
-+++ b/pkgs/by-name/mu/musl/package.nix
-@@ -176,6 +176,9 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/libraries/attr/default.nix b/pkgs/development/libraries/attr/default.nix
+index 10891ece56a8..f47b57212062 100644
+--- a/pkgs/development/libraries/attr/default.nix
++++ b/pkgs/development/libraries/attr/default.nix
+@@ -29,6 +29,8 @@ stdenv.mkDerivation rec {
  
-   passthru.linuxHeaders = linuxHeaders;
+   nativeBuildInputs = [ gettext ];
  
 +  strictDeps = true;
-+  __structuredAttrs = true;
 +
-   meta = {
-     description = "Efficient, small, quality libc implementation";
-     homepage = "https://musl.libc.org/";
+   postPatch = ''
+     for script in install-sh include/install-sh; do
+       patchShebangs $script
