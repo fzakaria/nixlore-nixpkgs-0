@@ -1,13 +1,13 @@
-From: "KangaZero" <KangaZero@users.noreply.github.com>
+From: "RAVENz46" <RAVENz46@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightningstream: 0.4.3 -> 1.0.2
-Date: Mon, 10 Aug 2026 02:24:52 +0000
-Message-ID: <550983.c5235217108@nixpkgs.nixlore.dev>
-In-Reply-To: <550983@nixpkgs.nixlore.dev>
-References: <550983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] browsers: 0.7.3 -> 0.7.4
+Date: Mon, 10 Aug 2026 02:34:06 +0000
+Message-ID: <550956.c5235260681@nixpkgs.nixlore.dev>
+In-Reply-To: <550956@nixpkgs.nixlore.dev>
+References: <550956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550983#issuecomment-5235217108
-X-GitHub-Login: KangaZero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550956#issuecomment-5235260681
+X-GitHub-Login: RAVENz46
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 550983`
-Commit: `4aaa9020435757f3c9d675136cfdcc862dab7fb9`
+Command: `nixpkgs-review pr 550956`
+Commit: `553e60ba989f48abfbe58d2f7cdb8bab4f74ad72`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 
-- lightningstream
+- browsers
 - tests.config-nix-unit
