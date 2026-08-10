@@ -1,17 +1,23 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "Compile-Time" <Compile-Time@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/servarr: disable dotnet diagnostic port
-Date: Mon, 10 Aug 2026 17:11:23 +0000
-Message-ID: <547611.c5243505700@nixpkgs.nixlore.dev>
-In-Reply-To: <547611@nixpkgs.nixlore.dev>
-References: <547611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tuxbox: 3.1.6 -> 3.2.0
+Date: Mon, 10 Aug 2026 19:46:19 +0000
+Message-ID: <547727.c5245156292@nixpkgs.nixlore.dev>
+In-Reply-To: <547727@nixpkgs.nixlore.dev>
+References: <547727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547611#issuecomment-5243505700
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547727#issuecomment-5245156292
+X-GitHub-Login: Compile-Time
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be worth noting in the commit body that this also disables the debugger transport and profiler startup load, in addition to the diagnostic IPC port. But it does seem reasonable to me to disable all of these, as the PR currently does, instead of getting more granular.
+I can confirm that the udev rules are picked up when the package is added to my system.
 
-I'm curious if it would be worth adding this to the servarr `settings-options.nix` instead of writing the same option and comment in 6 files.
+`udevadm cat` lists the new file with it's matching content.
+
+```
+# /etc/udev/rules.d/99-tuxbox-modemmanager.rules -> /nix/store/9x1v9yap8ks0746d8mh55n8pb3nxachx-udev-rules/99-tuxbox-modemmanager.rules
+SUBSYSTEM=="tty", ATTRS{idVendor}=="c251", ATTRS{idProduct}=="2005", ENV{ID_MM_DEVICE_IGNORE}="1"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="2e3c", ATTRS{idProduct}=="5740", ENV{ID_MM_DEVICE_IGNORE}="1"
+```
