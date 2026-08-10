@@ -1,39 +1,41 @@
-From: "sophronesis" <sophronesis@users.noreply.github.com>
+From: "vnghia" <vnghia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastflix: init at 6.2.1
-Date: Thu, 30 Jul 2026 17:32:19 +0000
-Message-ID: <501444.c5134181567@nixpkgs.nixlore.dev>
-In-Reply-To: <501444@nixpkgs.nixlore.dev>
-References: <501444@nixpkgs.nixlore.dev>
+Subject: Re: nixos/libvirtd: Dependency failure for libvirt legacy monolithic daemon.
+Date: Mon, 10 Aug 2026 06:03:12 +0000
+Message-ID: <501336.c5236476181@nixpkgs.nixlore.dev>
+In-Reply-To: <501336@nixpkgs.nixlore.dev>
+References: <501336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501444#issuecomment-5134181567
-X-GitHub-Login: sophronesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501336#issuecomment-5236476181
+X-GitHub-Login: vnghia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Force-pushed, rebased onto current master. Three fixes:
+I think I finally found the root cause. The root cause is generating systemd secret happens very very early in the boot sequence. So for anyone who is using impermanence, that process happens before the mounting back of `/etc/machine-id` from the persistent storage <- so here you are overwriting a newly created `/etc/machine-id`.
 
-**1. Merge conflict resolved.** `sophronesis` is already in `maintainers/maintainer-list.nix` on master, so this PR's maintainer addition had become a duplicate and conflicted with a neighbouring entry. Dropped it - the PR is 6 files now instead of 7.
-
-**2. `__structuredAttrs = true;` added** to `fastflix` and the four new python modules, required by [NPV-166](https://github.com/NixOS/nixpkgs-vet/wiki/NPV-166) for new packages.
-
-**3. Wrapper arguments reworked**, because (2) broke the build:
+As I am using impermanence and btrfs, I have improvised my setup to something like this. This happens at initrd so it will ensure that the machine-id is copied backed ASAP for other services to use.
 ```
-<stdin>:62:6: error: #error makeCWrapper: Unknown argument ${qtWrapperArgs[@]}
+        boot.initrd.systemd.services.btrfs-impermanence = {
+		  ...
+          script = ''
+            mkdir -p /btrfs
+
+            # We first mount the btrfs root to /btrfs
+            # so we can manipulate btrfs subvolumes.
+            mount -o subvol=/ /dev/mapper/cryptroot /btrfs
+
+            timestamp=$(date --date="@$(stat -c %Y /btrfs/@root)" "+%Y-%m-%-d-%H-%M-%S")
+			...
+
+            delete_subvolume_recursively /btrfs/@root
+            btrfs subvolume create /btrfs/@root
+
+            # Copy back /etc/machine-id from the old snapshot to the new one
+            mkdir -p /btrfs/@root/etc
+            cp "/btrfs/@snapshots/@root/$timestamp/etc/machine-id" /btrfs/@root/etc/machine-id
+          '';
 ```
-`__structuredAttrs` turns `makeWrapperArgs` into a real bash array, so elements are passed verbatim - no word splitting and no `${...}` expansion. So `"--prefix PATH : ..."` arrived as one argument and `"\${qtWrapperArgs[@]}"` arrived literally. Now split into separate list elements, with `qtWrapperArgs` appended in `preFixup` where the shell array actually exists:
-```nix
-makeWrapperArgs = [
-  "--prefix" "PATH" ":" (lib.makeBinPath [ ffmpeg mkvtoolnix tesseract ])
-];
+Edit: no not working. it only works on the very first boot after removing the `/var/lib/libvirt/secrets/secrets-encryption-key` and then the error comes back :/
 
-preFixup = ''
-  makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-'';
-```
-This matches the pattern used by `plover`, `blink-qt` and `electron-cash`. All five attributes rebuilt on current master.
-
----
-
-disclosure per the [Automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy): this comment was drafted with Claude Code (claude-opus-5).
+Edit 2: After some experiment, I don't think the problem is related to `/etc/machine-id`
