@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: brave-origin: on-boarding at each start-up
-Date: Sun, 09 Aug 2026 19:59:18 +0000
-Message-ID: <546226.closed.1786305558@nixpkgs.nixlore.dev>
-In-Reply-To: <546226@nixpkgs.nixlore.dev>
-References: <546226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ptouch-print: Add missing argp-standalone for Darwin
+Date: Mon, 10 Aug 2026 09:25:39 +0000
+Message-ID: <546230.merged.1786353939@nixpkgs.nixlore.dev>
+In-Reply-To: <546230@nixpkgs.nixlore.dev>
+References: <546230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546226
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546230
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 652ee3d113ba2479ac0917a4e8ccabe006011111.
