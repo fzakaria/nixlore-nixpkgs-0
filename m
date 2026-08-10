@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.aminueza_minio: 3.38.5 -> 3.40.1
-Date: Mon, 10 Aug 2026 02:44:56 +0000
-Message-ID: <550963.merged.1786329896@nixpkgs.nixlore.dev>
-In-Reply-To: <550963@nixpkgs.nixlore.dev>
-References: <550963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] thunderbird-esr-bin-unwrapped: 153.0.1esr -> 153.0.2esr
+Date: Mon, 10 Aug 2026 02:45:04 +0000
+Message-ID: <550986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550963
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550986
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99c259d01b79ecff9d21f03515b3b90dd2f714ab.
+Bot-based backport to `release-26.05`, triggered by a label in #550648.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/550986
+base-commit: 8ec2a51e6d247c5e9ced533d45cfd406920b6f1f
