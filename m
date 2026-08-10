@@ -1,40 +1,51 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Mon, 10 Aug 2026 21:16:55 +0000
-Message-ID: <551274.patch.f9b33fb5156f@nixpkgs.nixlore.dev>
-In-Reply-To: <551274@nixpkgs.nixlore.dev>
-References: <551274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.thriftpy2: 0.5.3 -> 0.7.0
+Date: Mon, 10 Aug 2026 21:17:44 +0000
+Message-ID: <551275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551274/commits/f9b33fb5156f492f09580c1e48b17cc66d27673f
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551275
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Diff: https://github.com/Thriftpy/thriftpy2/compare/v0.5.3...v0.7.0
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 9d6544f23ebf..73be08978635 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2258,7 +2258,8 @@
-       ];
-     "gatus" =
-       ps: with ps; [
--      ]; # missing inputs: gatus-api
-+        gatus-api
-+      ];
-     "gaviota" =
-       ps: with ps; [
-       ];
-@@ -8301,6 +8302,7 @@
-     "garages_amsterdam"
-     "gardena_bluetooth"
-     "gate"
-+    "gatus"
-     "gdacs"
-     "generic"
-     "generic_hygrostat"
+Changelog: https://github.com/Thriftpy/thriftpy2/blob/v0.7.0/CHANGES.rst
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551275
+base-commit: cae71bcaacf9dc919f7924d96a6ed0c9dc9a215a
