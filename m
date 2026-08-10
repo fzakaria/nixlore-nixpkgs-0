@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] pkg-config-unwrapped: enable structuredAttrs
-Date: Mon, 10 Aug 2026 12:11:13 +0000
-Message-ID: <551108.patch.acc6887bec04@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] libiconv: enable strictDeps
+Date: Mon, 10 Aug 2026 12:11:14 +0000
+Message-ID: <551108.patch.3fcc018ce54b@nixpkgs.nixlore.dev>
 In-Reply-To: <551108@nixpkgs.nixlore.dev>
 References: <551108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/acc6887bec042361750630c95e2bf0474b4888f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/3fcc018ce54b1252873e4110e75c3eb5d4d8fd5e
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pk/pkg-config-unwrapped/package.nix | 2 ++
+ pkgs/development/libraries/libiconv/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/pk/pkg-config-unwrapped/package.nix b/pkgs/by-name/pk/pkg-config-unwrapped/package.nix
-index e4c27e74af75..f3aee6a2b369 100644
---- a/pkgs/by-name/pk/pkg-config-unwrapped/package.nix
-+++ b/pkgs/by-name/pk/pkg-config-unwrapped/package.nix
-@@ -77,6 +77,8 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/libraries/libiconv/default.nix b/pkgs/development/libraries/libiconv/default.nix
+index 294e7a81d5e4..a90ea21d6cfb 100644
+--- a/pkgs/development/libraries/libiconv/default.nix
++++ b/pkgs/development/libraries/libiconv/default.nix
+@@ -25,6 +25,8 @@ stdenv.mkDerivation rec {
+   # https://git.savannah.gnu.org/cgit/config.git/commit/?id=e4786449e1c26716e3f9ea182caf472e4dbc96e0
+   nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ];
  
-   postInstall = ''rm -f "$out"/bin/*-pkg-config''; # clean the duplicate file
- 
-+  __structuredAttrs = true;
++  strictDeps = true;
 +
-   meta = {
-     description = "Tool that allows packages to find out information about other packages";
-     homepage = "http://pkg-config.freedesktop.org/wiki/";
+   # https://github.com/NixOS/nixpkgs/pull/192630#discussion_r978985593
+   hardeningDisable = lib.optional (stdenv.hostPlatform.libc == "bionic") "fortify";
+ 
