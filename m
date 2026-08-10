@@ -1,53 +1,99 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rsyslog: 8.2512.0 -> 8.2606.0
-Date: Mon, 10 Aug 2026 12:36:55 +0000
-Message-ID: <551128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rsyslog: 8.2512.0 -> 8.2606.0
+Date: Mon, 10 Aug 2026 12:36:56 +0000
+Message-ID: <551128.patch.c1cd70b85af1@nixpkgs.nixlore.dev>
+In-Reply-To: <551128@nixpkgs.nixlore.dev>
+References: <551128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551128/commits/c1cd70b85af11eb89b54ba645e59497d99e35e3d
 X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates rsyslog to 8.2606.0, fixing CVE-2026-61548.
+Release notes: https://redirect.github.com/rsyslog/rsyslog/releases/tag/v8.2606.0
 
-[Release notes](https://redirect.github.com/rsyslog/rsyslog/releases/tag/v8.2606.0) · [Security advisory](https://redirect.github.com/rsyslog/rsyslog/security/advisories/GHSA-8qmr-c66f-g368)
+This release fixes CVE-2026-61548.
 
 Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551128
-base-commit: f305af130464310312918d2cc9bb58462fa3ff44
+ pkgs/by-name/rs/rsyslog-light/package.nix |  1 +
+ pkgs/by-name/rs/rsyslog/package.nix       | 11 +++++++++--
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/rs/rsyslog-light/package.nix b/pkgs/by-name/rs/rsyslog-light/package.nix
+index 1a0aab3a1036..5f259f18f168 100644
+--- a/pkgs/by-name/rs/rsyslog-light/package.nix
++++ b/pkgs/by-name/rs/rsyslog-light/package.nix
+@@ -3,6 +3,7 @@
+ }:
+ 
+ rsyslog.override {
++  withLibyaml = false;
+   withKrb5 = false;
+   withSystemd = false;
+   withJemalloc = false;
+diff --git a/pkgs/by-name/rs/rsyslog/package.nix b/pkgs/by-name/rs/rsyslog/package.nix
+index e9f4f2d36c15..2fd5128daad1 100644
+--- a/pkgs/by-name/rs/rsyslog/package.nix
++++ b/pkgs/by-name/rs/rsyslog/package.nix
+@@ -4,11 +4,14 @@
+   fetchurl,
+   pkg-config,
+   autoreconfHook,
++  autoconf-archive,
+   libestr,
+   json_c,
+   zlib,
+   docutils,
+   libfastjson,
++  withLibyaml ? true,
++  libyaml,
+   withKrb5 ? true,
+   libkrb5,
+   withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
+@@ -62,16 +65,17 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rsyslog";
+-  version = "8.2512.0";
++  version = "8.2606.0";
+ 
+   src = fetchurl {
+     url = "https://www.rsyslog.com/files/download/rsyslog/rsyslog-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-k8UAJdkLbHlfo1DVaj2DK/zkUEPqm9aCQNnCqTlLxik=";
++    hash = "sha256-JXSz8waOaVXrlO9WQ+K2pbhYXMjqp3IJ/1y8Hi5fceU=";
+   };
+ 
+   nativeBuildInputs = [
+     pkg-config
+     autoreconfHook
++    autoconf-archive
+     docutils
+   ];
+ 
+@@ -81,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
+     json_c
+     zlib
+   ]
++  ++ lib.optional withLibyaml libyaml
+   ++ lib.optional withKrb5 libkrb5
+   ++ lib.optional withJemalloc jemalloc
+   ++ lib.optional withPostgres libpq
+@@ -112,6 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "--with-systemdsystemunitdir=\${out}/etc/systemd/system"
+     (lib.enableFeature true "largefile")
+     (lib.enableFeature true "regexp")
++    (lib.enableFeature withLibyaml "libyaml")
+     (lib.enableFeature withKrb5 "gssapi-krb5")
+     (lib.enableFeature true "klog")
+     (lib.enableFeature true "kmsg")
+@@ -157,6 +163,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.enableFeature false "imsolaris")
+     (lib.enableFeature true "imptcp")
+     (lib.enableFeature true "impstats")
++    (lib.enableFeature false "impstats-push")
+     (lib.enableFeature true "omprog")
+     (lib.enableFeature withNet "omudpspoof")
+     (lib.enableFeature true "omstdout")
