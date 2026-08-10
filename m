@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] ipu7: init
-Date: Mon, 10 Aug 2026 22:13:34 +0000
-Message-ID: <542085.rc3753800641@nixpkgs.nixlore.dev>
-In-Reply-To: <542085.patch.5834faad7a54@nixpkgs.nixlore.dev>
-References: <542085@nixpkgs.nixlore.dev> <542085.patch.5834faad7a54@nixpkgs.nixlore.dev>
+Date: Mon, 10 Aug 2026 22:16:22 +0000
+Message-ID: <542085.rc3753817228@nixpkgs.nixlore.dev>
+In-Reply-To: <542085.patch.90f018f31dd6@nixpkgs.nixlore.dev>
+References: <542085@nixpkgs.nixlore.dev> <542085.patch.90f018f31dd6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542085#discussion_r3753800641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542085#discussion_r3753817228
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/ipu7-drivers/default.nix b/pkgs/os-specific/linux/ipu7-drivers/default.nix
-> @@ -0,0 +1,64 @@
+> diff --git a/nixos/modules/hardware/video/webcam/ipu7.nix b/nixos/modules/hardware/video/webcam/ipu7.nix
+> @@ -0,0 +1,84 @@
 > [...]
-> +    "KERNELRELEASE=${kernel.modDirVersion}"
-> +    "KERNEL_SRC=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-> +  ];
+> +      enable = mkDefault true;
 > +
-> +  enableParallelBuilding = true;
+> +      cardLabel = mkDefault "Intel MIPI Camera";
 > +
-> +  preInstall = ''
-> +    sed -i -e "s,INSTALL_MOD_DIR=,INSTALL_MOD_PATH=$out INSTALL_MOD_DIR=," Makefile
+> +      extraPackages =
+> +        with pkgs.gst_all_1;
+> +        [ ]
+> +        ++ optional (cfg.platform == "ipu7x") icamerasrc-ipu7x
 
-Please use substituteInPlace
+```suggestion
+        optional (cfg.platform == "ipu7x") icamerasrc-ipu7x
+```
