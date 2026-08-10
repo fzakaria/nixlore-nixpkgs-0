@@ -1,33 +1,49 @@
-From: "kylerisse" <kylerisse@users.noreply.github.com>
+From: "boustanihani" <boustanihani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openrct2: support darwin, add schrobingus as maintainer
+Subject: Bug: masterpdfeditor4 is missing its icon on Gnome using NixOS 26.06
 Date: Mon, 10 Aug 2026 23:43:17 +0000
-Message-ID: <551264.c5247306746@nixpkgs.nixlore.dev>
-In-Reply-To: <551264@nixpkgs.nixlore.dev>
-References: <551264@nixpkgs.nixlore.dev>
+Message-ID: <551308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551264#issuecomment-5247306746
-X-GitHub-Login: kylerisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551308
+X-GitHub-Login: boustanihani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`I'll add myself as a maintainer in the next commit`
+Bug: `masterpdfeditor4` is missing its icon on Gnome using NixOS 26.05.
 
-Thanks @schrobingus , @keenanweaver has been mainly carrying this package recently and it will be nice to have some additional eyeballs.
-
-Once you make the suggested changes I'll run through some application testing.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 551264`
-Commit: `39748eac906d795f3cd811a047ab3fc9913de413`
+https://github.com/user-attachments/assets/2e37ab0a-91ba-4708-857a-07cd0d7eb438
+```
+environment.systemPackages = [
+    pkgs.masterpdfeditor4
+  ];
+```
+Here is my system:
+```
+OS: NixOS 26.05 (Yarara) x86_64
+Host: UDPC-1
+Kernel: Linux 6.18.43
+Uptime: 18 mins
+Packages: 71 (flatpak), 2071 (nix-system)
+Shell: fish 4.7.1
+Display (Philips Consumer Electronics Company 24"): 1920x1080 in 24", 60 Hz [External] *
+Display (PHLC324): 1920x1080 in 24", 60 Hz [External]
+DE: GNOME 50.4
+WM: Mutter (Wayland)
+WM Theme: Adwaita
+Theme: Adwaita [GTK2/3/4]
+Icons: Papirus-Dark [GTK2/3/4]
+Font: Adwaita Sans (11pt) [GTK2/3/4]
+Cursor: Adwaita (24px)
+Terminal: .com.github.ame
+CPU: AMD Ryzen 7 5700G (16) @ 4.67 GHz
+GPU: AMD Radeon Vega Series / Radeon Vega Mobile Series [Integrated]
+Memory: 11.93 GiB / 30.73 GiB (39%)
+Swap: 0 B / 15.36 GiB (0%)
+Disk (/): 961.44 GiB / 1.79 TiB (52%) - ext4
+Local IP (wlp3s0): 192.168.2.117/24
+Locale: de_DE.UTF-8
+```
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- openrct2
+GitHub: https://github.com/NixOS/nixpkgs/issues/551308
