@@ -1,31 +1,52 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] libtool_1_5: enable strictDeps
-Date: Mon, 10 Aug 2026 12:11:09 +0000
-Message-ID: <551108.patch.dfb749e4d22c@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] libtool_1_5: enable structuredAttrs, use finalAttrs
+Date: Mon, 10 Aug 2026 12:11:10 +0000
+Message-ID: <551108.patch.bea6f4b4c533@nixpkgs.nixlore.dev>
 In-Reply-To: <551108@nixpkgs.nixlore.dev>
 References: <551108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/dfb749e4d22cccb22c6017d169b2476c452e3c42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108/commits/bea6f4b4c533c569b884fa2b0289cf41af313eb7
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/libtool/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/tools/misc/libtool/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/tools/misc/libtool/default.nix b/pkgs/development/tools/misc/libtool/default.nix
-index 2fcc7a03626d..648340ad081a 100644
+index 648340ad081a..7258279ff072 100644
 --- a/pkgs/development/tools/misc/libtool/default.nix
 +++ b/pkgs/development/tools/misc/libtool/default.nix
-@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ m4 ];
-   buildInputs = [ perl ];
+@@ -6,12 +6,12 @@
+   perl,
+ }:
  
-+  strictDeps = true;
-+
-   # Don't fixup "#! /bin/sh" in Libtool, otherwise it will use the
-   # "fixed" path in generated files!
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libtool";
+   version = "1.5.26";
+ 
+   src = fetchurl {
+-    url = "mirror://gnu/${pname}/${pname}-${version}.tar.gz";
++    url = "mirror://gnu/libtool/libtool-${finalAttrs.version}.tar.gz";
+     sha256 = "029ggq5kri1gjn6nfqmgw4w920gyfzscjjxbsxxidal5zqsawd8w";
+   };
+ 
+@@ -25,6 +25,8 @@ stdenv.mkDerivation rec {
    dontPatchShebangs = true;
+   dontFixLibtool = true;
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Generic library support script";
+ 
+@@ -45,4 +47,4 @@ stdenv.mkDerivation rec {
+ 
+     mainProgram = "libtool";
+   };
+-}
++})
