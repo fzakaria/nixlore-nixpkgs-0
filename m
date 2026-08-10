@@ -1,51 +1,37 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "thomasjm" <tom@codedown.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ark: set R_LIBS_SITE to fix detection of installed packages
-Date: Mon, 10 Aug 2026 23:27:52 +0000
-Message-ID: <551302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ark: set R_LIBS_SITE to fix detection of installed packges
+Date: Mon, 10 Aug 2026 23:27:53 +0000
+Message-ID: <551302.patch.dfccd873126a@nixpkgs.nixlore.dev>
+In-Reply-To: <551302@nixpkgs.nixlore.dev>
+References: <551302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551302/commits/dfccd873126a28e35e271da691232c64da290cff
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original version of `ark` didn't correctly pick up installed packages, i.e. if you did an override of R with something like `rWrapper.override { packages = [...]; }`.
-
-CC @Th1nkK1D, this should fix the problem we've been discussing in https://github.com/NixOS/nixpkgs/pull/471079.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551302
-base-commit: 3d195dda61cc6634fdf63b39b1ce623d079a07bd
+ pkgs/by-name/ar/ark/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ar/ark/package.nix b/pkgs/by-name/ar/ark/package.nix
+index fbdbed890c23..015bf5ffaf52 100644
+--- a/pkgs/by-name/ar/ark/package.nix
++++ b/pkgs/by-name/ar/ark/package.nix
+@@ -38,10 +38,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   doCheck = false;
+ 
+   # Ark loads R dynamically at runtime, locating it via `R_HOME` or by running
+-  # `R RHOME`. Put R on PATH so the kernel works out of the box.
++  # `R RHOME`. Put R on PATH so the kernel works out of the box. Also set
++  # R_LIBS_SITE so that ark can find installed packages.
+   postInstall = ''
+     wrapProgram $out/bin/ark \
+-      --suffix PATH : ${lib.makeBinPath [ R ]}
++      --suffix PATH : ${lib.makeBinPath [ R ]} \
++      --prefix R_LIBS_SITE : "$(${lib.getExe' R "Rscript"} -e 'cat(Sys.getenv("R_LIBS_SITE"))')"
+   '';
+ 
+   meta = {
