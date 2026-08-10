@@ -1,96 +1,172 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] pidginPackages.pidgin-indicator: drop
-Date: Mon, 10 Aug 2026 20:34:29 +0000
-Message-ID: <551259.patch.5449126213b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] libappindicator-gtk2: drop
+Date: Mon, 10 Aug 2026 20:34:30 +0000
+Message-ID: <551259.patch.f112b0f31233@nixpkgs.nixlore.dev>
 In-Reply-To: <551259@nixpkgs.nixlore.dev>
 References: <551259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551259/commits/5449126213b1132c013208452f96a5087ea698dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551259/commits/f112b0f31233ecce4a41925789a12774f5fbd90e
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this package appears to have a hard dependency on libappindicator-gtk2,
-which is being removed from Nixpkgs for its gtk 2 dependency. replacing
-it with libappindicator-gtk3 and libayatana-appindicator both fail to
-configure.
+libappindicator-gtk2 provides compatibility for GTK 2 applications, and
+is mostly unused in Nixpkgs. since GTK 2 is long deprecated and being
+removed from Nixpkgs, we remove this as well.
 
-pidgin 2 is on the chopping block for its hard requirement on gtk 2
-anyway, so this is likely not too big a deal.
+libappindicator and libappindicator-gtk3 continue to be fully identical,
+and it may be worth a cleanup later to fully unify them and make one an
+alias proper.
 ---
- .../pidgin/pidgin-plugins/default.nix         |  3 +-
- .../pidgin-indicator/default.nix              | 42 -------------------
- 2 files changed, 1 insertion(+), 44 deletions(-)
- delete mode 100644 pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-indicator/default.nix
+ pkgs/by-name/li/libappindicator/package.nix   | 49 ++++---------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  3 +-
+ .../top-level/pkg-config/pkg-config-data.json |  5 --
+ 4 files changed, 12 insertions(+), 46 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
-index e8ec34c01f10..47cac9288547 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
-@@ -20,8 +20,6 @@ lib.makeScope newScope (
+diff --git a/pkgs/by-name/li/libappindicator/package.nix b/pkgs/by-name/li/libappindicator/package.nix
+index e820f7321089..aee6340705ac 100644
+--- a/pkgs/by-name/li/libappindicator/package.nix
++++ b/pkgs/by-name/li/libappindicator/package.nix
+@@ -6,10 +6,6 @@
+   autoreconfHook,
+   glib,
+   dbus-glib,
+-  gtkVersion ? "3",
+-  gtk2,
+-  libindicator-gtk2,
+-  libdbusmenu-gtk2,
+   gtk3,
+   libindicator-gtk3,
+   libdbusmenu-gtk3,
+@@ -18,19 +14,14 @@
+   gobject-introspection,
+   monoSupport ? false,
+   mono,
+-  gtk-sharp-2_0,
+   gtk-sharp-3_0,
+   testers,
+ }:
  
-     pidginPackages = self;
+-let
+-  throwBadGtkVersion = throw "unknown GTK version ${gtkVersion}";
+-in
+-
+ stdenv.mkDerivation (finalAttrs: {
+   pname =
+     let
+-      postfix = if monoSupport then "sharp" else "gtk${gtkVersion}";
++      postfix = if monoSupport then "sharp" else "gtk3";
+     in
+     "libappindicator-${postfix}";
+   version = "12.10.1+20.10.20200706.1";
+@@ -54,35 +45,19 @@ stdenv.mkDerivation (finalAttrs: {
+     gtk-doc
+   ];
  
--    pidgin-indicator = callPackage ./pidgin-indicator { };
--
-     pidgin-latex = callPackage ./pidgin-latex {
-       texLive = texliveBasic;
-     };
-@@ -55,6 +53,7 @@ lib.makeScope newScope (
-   }
-   // lib.optionalAttrs config.allowAliases {
-     tdlib-purple = throw "'pidginPackages.tdlib-purple' has been removed due to being broken for more than a year; see RFC 180"; # Added 2026-02-05
-+    pidgin-indicator = throw "'pidginPackages.pidgin-indicator' has been removed as it depended on libappindicator-gtk2, which was removed for depending on the deprecated GTK 2 engine."; # Added 2026-08-10
-     purple-matrix = throw "'pidginPackages.purple-matrix' has been unmaintained since April 2022, so it was removed.";
-     pidgin-skypeweb = throw "'pidginPackages.pidgin-skypeweb' has been removed since Skype was shut down in May 2025.";
-     purple-hangouts = throw "'pidginPackages.purple-hangouts' has been removed as Hangouts Classic is obsolete and migrated to Google Chat.";
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-indicator/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-indicator/default.nix
-deleted file mode 100644
-index d2de73f864b8..000000000000
---- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/pidgin-indicator/default.nix
-+++ /dev/null
-@@ -1,42 +0,0 @@
--{
--  autoreconfHook,
--  fetchFromGitHub,
--  glib,
--  intltool,
--  lib,
--  libappindicator-gtk2,
--  libtool,
--  pidgin,
--  stdenv,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "pidgin-indicator";
--  version = "1.0.1";
--
--  src = fetchFromGitHub {
--    owner = "philipl";
--    repo = "pidgin-indicator";
--    rev = version;
--    sha256 = "sha256-CdA/aUu+CmCRbVBKpJGydicqFQa/rEsLWS3MBKlH2/M=";
--  };
--
--  nativeBuildInputs = [
--    autoreconfHook
--    intltool
--  ];
--  buildInputs = [
--    glib
--    libappindicator-gtk2
--    libtool
--    pidgin
--  ];
--
--  meta = {
--    description = "AppIndicator and KStatusNotifierItem Plugin for Pidgin";
--    homepage = "https://github.com/philipl/pidgin-indicator";
--    maintainers = with lib.maintainers; [ imalison ];
--    license = lib.licenses.gpl2;
--    platforms = with lib.platforms; linux;
--  };
--}
+-  propagatedBuildInputs =
+-    {
+-      "2" = [
+-        gtk2
+-        libdbusmenu-gtk2
+-      ];
+-      "3" = [
+-        gtk3
+-        libdbusmenu-gtk3
+-      ];
+-    }
+-    .${gtkVersion} or throwBadGtkVersion;
++  propagatedBuildInputs = [
++    gtk3
++    libdbusmenu-gtk3
++  ];
+ 
+   buildInputs = [
+     glib
+     dbus-glib
+-    {
+-      "2" = libindicator-gtk2;
+-      "3" = libindicator-gtk3;
+-    }
+-    .${gtkVersion} or throwBadGtkVersion
++    libindicator-gtk3
+   ]
+   ++ lib.optionals monoSupport [
+     mono
+-    {
+-      "2" = gtk-sharp-2_0;
+-      "3" = gtk-sharp-3_0;
+-    }
+-    .${gtkVersion} or throwBadGtkVersion
++    gtk-sharp-3_0
+   ];
+ 
+   preAutoreconf = ''
+@@ -93,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "CFLAGS=-Wno-error"
+     "--sysconfdir=/etc"
+     "--localstatedir=/var"
+-    "--with-gtk=${gtkVersion}"
++    "--with-gtk=3"
+   ];
+ 
+   doCheck = false; # generates shebangs in check phase, too lazy to fix
+@@ -112,12 +87,8 @@ stdenv.mkDerivation (finalAttrs: {
+       lgpl21
+       lgpl3
+     ];
+-    pkgConfigModules =
+-      {
+-        "2" = [ "appindicator-0.1" ];
+-        "3" = [ "appindicator3-0.1" ];
+-      }
+-      .${gtkVersion} or throwBadGtkVersion;
++    pkgConfigModules = [ "appindicator3-0.1" ];
++
+     platforms = lib.platforms.linux;
+     maintainers = [ lib.maintainers.msteen ];
+     # TODO: Resolve the issues with the Mono bindings.
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 2d22cd05348d..71fb82c6bb8a 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1256,6 +1256,7 @@ mapAliases {
+   lexical = throw "'lexical' has been removed because it was deprecated and archived upstream. Consider using 'beamPackages.expert' instead"; # Added 2026-02-24
+   lfe = warnAlias "'lfe' is deprecated in favor of using the beamPackages sets. Use 'beam27Packages.lfe' instead." beam27Packages.lfe; # added 2026-06-15
+   lfs = throw "'lfs' has been renamed to/replaced by 'dysk'"; # Converted to throw 2025-10-27
++  libappindicator-gtk2 = throw "'libappindicator-gtk2' has been removed as it depended on the deprecated GTK 2 engine."; # Added 2026-08-10
+   libAppleWM = libapplewm; # Added 2026-02-04
+   libast = throw "'libast' has been removed due to lack of maintenance upstream."; # Added 2025-06-09
+   libayatana-appindicator-gtk3 = throw "'libayatana-appindicator-gtk3' has been renamed to/replaced by 'libayatana-appindicator'"; # Converted to throw 2025-10-27
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3219c004343c..96e4e714e205 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5924,8 +5924,7 @@ with pkgs;
+ 
+   lcms = lcms2;
+ 
+-  libappindicator-gtk2 = libappindicator.override { gtkVersion = "2"; };
+-  libappindicator-gtk3 = libappindicator.override { gtkVersion = "3"; };
++  libappindicator-gtk3 = libappindicator;
+ 
+   libbass = (callPackage ../development/libraries/audio/libbass { }).bass;
+   libbass_fx = (callPackage ../development/libraries/audio/libbass { }).bass_fx;
+diff --git a/pkgs/top-level/pkg-config/pkg-config-data.json b/pkgs/top-level/pkg-config/pkg-config-data.json
+index fd362323c12b..6f2dd02437bc 100644
+--- a/pkgs/top-level/pkg-config/pkg-config-data.json
++++ b/pkgs/top-level/pkg-config/pkg-config-data.json
+@@ -131,11 +131,6 @@
+         "alsa-lib"
+       ]
+     },
+-    "appindicator-0.1": {
+-      "attrPath": [
+-        "libappindicator-gtk2"
+-      ]
+-    },
+     "appindicator3-0.1": {
+       "attrPath": [
+         "libappindicator-gtk3"
