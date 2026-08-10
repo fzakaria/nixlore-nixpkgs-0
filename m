@@ -1,26 +1,17 @@
-From: "twoneis" <twoneis@users.noreply.github.com>
+From: "Smona" <Smona@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluffychat: fix aarch64 build
-Date: Mon, 10 Aug 2026 21:07:24 +0000
-Message-ID: <551136.rc3753385559@nixpkgs.nixlore.dev>
-In-Reply-To: <551136.rc3751869327@nixpkgs.nixlore.dev>
-References: <551136@nixpkgs.nixlore.dev> <551136.rc3751869327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rot8: 1.0.0 -> 1.0.1
+Date: Mon, 10 Aug 2026 21:08:37 +0000
+Message-ID: <551258.c5246061164@nixpkgs.nixlore.dev>
+In-Reply-To: <551258@nixpkgs.nixlore.dev>
+References: <551258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551136#discussion_r3753385559
-X-GitHub-Login: twoneis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551258#issuecomment-5246061164
+X-GitHub-Login: Smona
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/fluffychat/package.nix b/pkgs/by-name/fl/fluffychat/package.nix
-> @@ -118,6 +116,32 @@ flutter344.buildFlutterApplication (
->                ln -s ${libwebrtc} third_party/libwebrtc
->            '';
->  
-> +          installPhase = ''
-> +            runHook preInstall
-> +
-> +            mkdir $out
-> +            cp -r ./* $out/
+For sure. I don't have the highest hopes that we'll get a timely response/fix, but I didn't see anyone making actual arguments for the restoration of the lockfile, so I thought I should at least make some. I was also the core contributor for the changes in `v1` so I'm hoping that will give my request a little more weight.
 
-i believe it is necessary as it fails to produce an output path without it
+If we don't get a response by Friday I say let's go ahead and merge this for now. Nice job on the workaround, the implementation of that LGTM!
