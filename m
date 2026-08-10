@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkit: 0.32.0 -> 0.32.2
-Date: Mon, 10 Aug 2026 20:14:15 +0000
-Message-ID: <550382.r4900588761@nixpkgs.nixlore.dev>
-In-Reply-To: <550382@nixpkgs.nixlore.dev>
-References: <550382@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_agate:_3.3.23_=E2=86=92_3.3.24?=
+Date: Mon, 10 Aug 2026 20:14:43 +0000
+Message-ID: <550430.merged.1786392883@nixpkgs.nixlore.dev>
+In-Reply-To: <550430@nixpkgs.nixlore.dev>
+References: <550430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550382#pullrequestreview-4900588761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550430
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 44084811b337940e66b32c413a798ee4daf033ea.
