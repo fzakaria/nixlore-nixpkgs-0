@@ -1,17 +1,22 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "sudoer777" <sudoer777@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jsoncons: 1.8.1 -> 1.9.0
-Date: Mon, 10 Aug 2026 15:19:43 +0000
-Message-ID: <550324.r4898300144@nixpkgs.nixlore.dev>
-In-Reply-To: <550324@nixpkgs.nixlore.dev>
-References: <550324@nixpkgs.nixlore.dev>
+Subject: Re: opencode: killed due to invalid signature (aarch64-darwin, macOS 27 Beta 4)
+Date: Mon, 10 Aug 2026 15:44:43 +0000
+Message-ID: <550300.c5242548455@nixpkgs.nixlore.dev>
+In-Reply-To: <550300@nixpkgs.nixlore.dev>
+References: <550300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550324#pullrequestreview-4898300144
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550300#issuecomment-5242548455
+X-GitHub-Login: sudoer777
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@delafthi Change the codesign line to:
 
-Reviewed-by: XYenon <XYenon@users.noreply.github.com>
+```diff
+- codesign --force --sign - $out/bin/opencode
++ codesign --force --sign - $out/bin/.opencode-wrapped
+```
+
+Then it works.
