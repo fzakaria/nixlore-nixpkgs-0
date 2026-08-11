@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mitsubishi-comfort: 0.5.1 -> 0.5.2
-Date: Tue, 11 Aug 2026 15:47:50 +0000
-Message-ID: <551538.patch.d127f0e4be18@nixpkgs.nixlore.dev>
-In-Reply-To: <551538@nixpkgs.nixlore.dev>
-References: <551538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-nettool: drop
+Date: Tue, 11 Aug 2026 15:47:57 +0000
+Message-ID: <551530.c5255462787@nixpkgs.nixlore.dev>
+In-Reply-To: <551530@nixpkgs.nixlore.dev>
+References: <551530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551538/commits/d127f0e4be18c03b281c8d4382867d0b4b420486
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551530#issuecomment-5255462787
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/mitsubishi-comfort/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > We just had some discussion about this on Matrix
+> 
+> Oh, I didn't see that. Must be a room I'm not in. Care to share which?
+> 
 
-diff --git a/pkgs/development/python-modules/mitsubishi-comfort/default.nix b/pkgs/development/python-modules/mitsubishi-comfort/default.nix
-index 197bf32ba444..b11c15a724d5 100644
---- a/pkgs/development/python-modules/mitsubishi-comfort/default.nix
-+++ b/pkgs/development/python-modules/mitsubishi-comfort/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mitsubishi-comfort";
--  version = "0.5.1";
-+  version = "0.5.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "nikolairahimi";
-     repo = "mitsubishi-comfort";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UzQxUeIqoBTTp2xaNHI1XWh29sLuZ5WESRIEUwV46x8=";
-+    hash = "sha256-pqqsAXD97I9VgftCOQIOA/Sx3wrbAe/ofSOVKql7sfE=";
-   };
- 
-   build-system = [ setuptools ];
+#dev:nixos.org
+
+> > it might be good to use `lib.warnOnInstantiate` first, at least until the end of cycle, in case there are potential users relying on the tool (though I don't know about the risk for this specific package).
+> 
+> My impression was that package removals are to be expected on unstable, but I'm happy to join the discussion.
+> 
+
+There are different expectations floating around right now and since that's the case I figured it might be good if we are aggressive about this removal process while still giving plenty of warning. Marking things with warnOnInstantiate allows us to "softly" get rid of things and then when people complain we can see what to do without breaking anyone's setup.
