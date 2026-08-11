@@ -1,27 +1,29 @@
 From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pumpkin: init at 0-unstable-2026-07-25; nixos/pumpkin: init module
-Date: Tue, 11 Aug 2026 11:21:03 +0000
-Message-ID: <545183.rc3757470442@nixpkgs.nixlore.dev>
-In-Reply-To: <545183.patch.d7674e2817bf@nixpkgs.nixlore.dev>
-References: <545183@nixpkgs.nixlore.dev> <545183.patch.d7674e2817bf@nixpkgs.nixlore.dev>
+Date: Tue, 11 Aug 2026 11:21:28 +0000
+Message-ID: <545183.rc3757474079@nixpkgs.nixlore.dev>
+In-Reply-To: <545183.r4905529319@nixpkgs.nixlore.dev>
+References: <545183@nixpkgs.nixlore.dev> <545183.r4905529319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545183#discussion_r3757470442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545183#discussion_r3757474079
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pu/pumpkin/package.nix b/pkgs/by-name/pu/pumpkin/package.nix
+> diff --git a/pkgs/by-name/pu/pumpkin-mc/package.nix b/pkgs/by-name/pu/pumpkin-mc/package.nix
 > @@ -0,0 +1,45 @@
 > [...]
-> +  __structuredAttrs = true;
+> +  cargoHash = "sha256-xLFfb6ufSw6M6GIMcfvGfVYwN8kccK4+ufwHjdrLJxI=";
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "Pumpkin-MC";
-> +    repo = "Pumpkin";
-> +    rev = "0dfaf5d213e9bc281defa8315945160eddbc7f47";
-> +    hash = "sha256-b2Ws2zUPouJWFDEeqr3zJ+l0G4BQNg+pYo21LBQDSzk=";
-> +    fetchSubmodules = true;
+> +  cargoBuildFlags = [
+> +    "--package"
+> +    "pumpkin"
+> +  ];
+> +
+> +  doCheck = false;
 
-Short explanation of why please
+Short explanation of why the tests are fully disabled please.
+
+Alternative would be skipping individual tests as needed
