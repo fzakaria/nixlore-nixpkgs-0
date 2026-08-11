@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] qemu: 11.0.3 -> 11.1.0
-Date: Tue, 11 Aug 2026 13:32:45 +0000
-Message-ID: <551496.closed.1786455165@nixpkgs.nixlore.dev>
+Date: Tue, 11 Aug 2026 13:32:47 +0000
+Message-ID: <551496.reopened.1786455167@nixpkgs.nixlore.dev>
 In-Reply-To: <551496@nixpkgs.nixlore.dev>
 References: <551496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
