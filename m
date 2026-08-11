@@ -1,27 +1,42 @@
-From: "matshch" <matshch@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] fava: 1.30.13 -> 1.30.16, simplify frontend compilation
-Date: Tue, 11 Aug 2026 22:01:05 +0000
-Message-ID: <550920.rc3762030038@nixpkgs.nixlore.dev>
-In-Reply-To: <550920.rc3761887096@nixpkgs.nixlore.dev>
-References: <550920@nixpkgs.nixlore.dev> <550920.rc3761887096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prime-agent: init at 0.9.8
+Date: Tue, 11 Aug 2026 22:06:48 +0000
+Message-ID: <550774.c5259395415@nixpkgs.nixlore.dev>
+In-Reply-To: <550774@nixpkgs.nixlore.dev>
+References: <550774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550920#discussion_r3762030038
-X-GitHub-Login: matshch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550774#issuecomment-5259395415
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fava/default.nix b/pkgs/development/python-modules/fava/default.nix
-> @@ -14,50 +14,34 @@
-> [...]
-> -    '';
-> -  });
-> -in
-> -buildPythonPackage {
-> +buildPythonPackage (finalAttrs: {
->    pname = "fava";
-> -  inherit (src) version;
-> +  version = "3.10.14";
+## :white_check_mark: `nixpkgs-review` result
 
-My bad, fixed. I also tried adding a `versionCheckHook`, but it seems like it is just checking this version against itself, as there is no other version source available.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 550774`
+Commit: [`91d810cb77af4b89d22678340bb8df3f1b5dbda8`](https://github.com/NixOS/nixpkgs/commit/91d810cb77af4b89d22678340bb8df3f1b5dbda8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/91d810cb77af4b89d22678340bb8df3f1b5dbda8..pull/550774/head))
+Merge: [`322a6466d20251f85f6570f0e127d31bdeb4c8f1`](https://github.com/NixOS/nixpkgs/commit/322a6466d20251f85f6570f0e127d31bdeb4c8f1)
+
+Triggered by @okwilkins (5969778)
+Logs: https://github.com/okwilkins/nixpkgs-review-gha/actions/runs/31538810588/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- prime-agent
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- prime-agent
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- prime-agent
