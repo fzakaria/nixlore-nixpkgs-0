@@ -1,57 +1,51 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk-doc: enable structuredAttrs, use finalAttrs
-Date: Tue, 11 Aug 2026 21:07:11 +0000
-Message-ID: <551629.patch.0c23120b99ee@nixpkgs.nixlore.dev>
-In-Reply-To: <551629@nixpkgs.nixlore.dev>
-References: <551629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gtest: enable strictDeps, enable structuredAttrs, modernize
+Date: Tue, 11 Aug 2026 21:07:41 +0000
+Message-ID: <551630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551629/commits/0c23120b99ee6476766835928a96c550dd66d780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551630
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gt/gtk-doc/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Split off from https://github.com/NixOS/nixpkgs/pull/551108
 
-diff --git a/pkgs/by-name/gt/gtk-doc/package.nix b/pkgs/by-name/gt/gtk-doc/package.nix
-index 9f58e9fb8f75..475149609a7b 100644
---- a/pkgs/by-name/gt/gtk-doc/package.nix
-+++ b/pkgs/by-name/gt/gtk-doc/package.nix
-@@ -14,7 +14,7 @@
-   dblatex,
- }:
- 
--python3.pkgs.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "gtk-doc";
-   version = "1.36.1";
- 
-@@ -26,7 +26,7 @@ python3.pkgs.buildPythonApplication rec {
-     domain = "gitlab.gnome.org";
-     owner = "GNOME";
-     repo = "gtk-doc";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-8hB43BCAtT1B7/ak2i0FAlYD3Kb4rNCWfsJ+wqGu3FA=";
-   };
- 
-@@ -85,12 +85,14 @@ python3.pkgs.buildPythonApplication rec {
-     };
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
--    changelog = "https://gitlab.gnome.org/GNOME/gtk-doc/-/blob/${src.tag}/NEWS";
-+    changelog = "https://gitlab.gnome.org/GNOME/gtk-doc/-/blob/${finalAttrs.src.tag}/NEWS";
-     description = "Tools to extract documentation embedded in GTK and GNOME source code";
-     homepage = "https://gitlab.gnome.org/GNOME/gtk-doc";
-     license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [ pSub ];
-     teams = [ lib.teams.gnome ];
-   };
--}
-+})
+No change in CA hash of the output.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551630
+base-commit: d1f8b8ab3528af0acd486255e9e093db21ae088f
