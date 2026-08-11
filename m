@@ -1,57 +1,40 @@
-From: "r-ryantm" <r-ryantm@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pytorch-tokenizers: 1.3.0 -> 1.4.1
-Date: Tue, 11 Aug 2026 13:06:38 +0000
-Message-ID: <551487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pytorch-tokenizers: 1.3.0 -> 1.4.1
+Date: Tue, 11 Aug 2026 13:06:39 +0000
+Message-ID: <551487.patch.d3d42d9f3b06@nixpkgs.nixlore.dev>
+In-Reply-To: <551487@nixpkgs.nixlore.dev>
+References: <551487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551487/commits/d3d42d9f3b068eb55b2b6e46abfed83e0fbb449d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python3Packages.pytorch-tokenizers: 1.3.0 -> 1.4.1**
-  - Diff: https://github.com/meta-pytorch/tokenizers/compare/v1.3.0...v1.4.1
-  - Changelog: https://github.com/meta-pytorch/tokenizers/releases/tag/v1.4.1
-- **python3Packages.executorch: 1.3.1 -> 1.4.0**
-  - Diff: https://github.com/pytorch/executorch/compare/v1.3.1...v1.4.0
-  - Changelog: https://github.com/pytorch/executorch/releases/tag/v1.4.0
-
 ---
+ .../development/python-modules/pytorch-tokenizers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/551487
-base-commit: e99d0bffd2a4cafb19335ea4ec95edc9ca23a0a4
+diff --git a/pkgs/development/python-modules/pytorch-tokenizers/default.nix b/pkgs/development/python-modules/pytorch-tokenizers/default.nix
+index 55e789733d5c..eb7a0a1b7695 100644
+--- a/pkgs/development/python-modules/pytorch-tokenizers/default.nix
++++ b/pkgs/development/python-modules/pytorch-tokenizers/default.nix
+@@ -30,7 +30,7 @@ let
+ in
+ buildPythonPackage (finalAttrs: {
+   pname = "pytorch-tokenizers";
+-  version = "1.3.0";
++  version = "1.4.1";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -39,7 +39,7 @@ buildPythonPackage (finalAttrs: {
+     repo = "tokenizers";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-1G6mDUSwy4KXKgdtEimj9rrQDonGHdo8R8DvPQppvwE=";
++    hash = "sha256-r/o8+hyFoL01zuymgYED17yQHWwYgSxN2+Q8hnWeDYo=";
+   };
+ 
+   patches = [
