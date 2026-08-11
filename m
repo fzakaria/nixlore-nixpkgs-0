@@ -1,22 +1,29 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/eternal-terminal: fix systemd service mis-tracks etserver --daemon; add opt-in telemetry setting; add tomasrivera as maintainer
-Date: Tue, 11 Aug 2026 13:00:04 +0000
-Message-ID: <551376.rc3758151017@nixpkgs.nixlore.dev>
-In-Reply-To: <551376.rc3757866593@nixpkgs.nixlore.dev>
-References: <551376@nixpkgs.nixlore.dev> <551376.rc3757866593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/config: add regression tests for config
+Date: Tue, 11 Aug 2026 13:00:08 +0000
+Message-ID: <551178.rc3758151677@nixpkgs.nixlore.dev>
+In-Reply-To: <551178.rc3754392313@nixpkgs.nixlore.dev>
+References: <551178@nixpkgs.nixlore.dev> <551178.rc3754392313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551376#discussion_r3758151017
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551178#discussion_r3758151677
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/eternal-terminal.nix b/nixos/modules/services/networking/eternal-terminal.nix
-> @@ -83,6 +91,7 @@ in
->              verbose = ${toString cfg.verbosity}
->              silent = ${if cfg.silent then "1" else "0"}
->              logsize = ${toString cfg.logSize}
-> +            telemetry = ${toString cfg.telemetry}
+> diff --git a/pkgs/test/config-nix-unit.nix b/pkgs/test/config-nix-unit.nix
+> @@ -0,0 +1,359 @@
+> [...]
+> +            device = "/dev/sda1";
+> +            fsType = "ext4";
+> +          };
+> +          boot.loader.grub.devices = [ "/dev/sda" ];
+> +        }
+> +      ]
+> +      ++ modules;
+> +    };
 
-You can probably use [`lib.boolToString`](https://noogle.dev/f/lib/boolToString/)
+I think having the tests in pkgs/test makes most sense. nixos/tests are vm tests. There are no eval-tests for nixos.
+
+Maybe in spirit this could be moved in some ci/test folder because it exercises both nixos and nixpkgs.
