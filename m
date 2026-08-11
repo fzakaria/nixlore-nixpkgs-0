@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegraf: 1.39.2 -> 1.39.3
-Date: Tue, 11 Aug 2026 01:22:16 +0000
-Message-ID: <551323.merged.1786411336@nixpkgs.nixlore.dev>
-In-Reply-To: <551323@nixpkgs.nixlore.dev>
-References: <551323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ical: 14.0.1 -> 14.1.0
+Date: Tue, 11 Aug 2026 01:24:35 +0000
+Message-ID: <551261.c5247974701@nixpkgs.nixlore.dev>
+In-Reply-To: <551261@nixpkgs.nixlore.dev>
+References: <551261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551323
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551261#issuecomment-5247974701
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4525682274b666ccaecf5be2ed67d4590ee7fb6.
+I think for darwin it requires the ocmmon `__darwinAllowLocalNetworking = true;`.
