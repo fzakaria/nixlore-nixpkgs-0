@@ -1,27 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flet-client-flutter: 0.80.0 -> 0.85.3
-Date: Mon, 10 Aug 2026 22:24:46 +0000
-Message-ID: <540737.rc3753864574@nixpkgs.nixlore.dev>
-In-Reply-To: <540737.rc3748039272@nixpkgs.nixlore.dev>
-References: <540737@nixpkgs.nixlore.dev> <540737.rc3748039272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fdroidserver: 2.4.3 -> 2.4.5-unstable-2026-06-11, python3Packages.androguard: 4.1.3 -> 4.1.4, gradlew-fdroid: init at 0.0.1-unstable-2026-06-06
+Date: Tue, 11 Aug 2026 12:29:31 +0000
+Message-ID: <541022.c5253162718@nixpkgs.nixlore.dev>
+In-Reply-To: <541022@nixpkgs.nixlore.dev>
+References: <541022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540737#discussion_r3753864574
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541022#issuecomment-5253162718
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dart/package-source-builders/rive_native/default.nix b/pkgs/development/compilers/dart/package-source-builders/rive_native/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    runHook preInstall
-> +
-> +    cp -r . $out
-> +    chmod -R u+w $out
-> +
-> +    # layout expected by linux/CMakeLists.txt: linux/bin/lib/release/*.a
-> +    mkdir -p $out/linux/bin
-> +    unzip -qo ${artifacts} -d $out/linux/bin
-
-I did some polishing in that part
+@SuperSandro2000 should be good now, can you re-review it please?
