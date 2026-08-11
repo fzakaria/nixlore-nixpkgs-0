@@ -1,93 +1,49 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whisrs: init at 0.1.27
-Date: Tue, 11 Aug 2026 16:04:00 +0000
-Message-ID: <551545.patch.09b5d3436b87@nixpkgs.nixlore.dev>
-In-Reply-To: <551545@nixpkgs.nixlore.dev>
-References: <551545@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Firefox: 153.0.3 -> 153.0.4
+Date: Tue, 11 Aug 2026 16:04:35 +0000
+Message-ID: <551546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551545/commits/09b5d3436b87ad7c4b0dd4a9cd36a6053b37642c
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551546
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5)
----
- pkgs/by-name/wh/whisrs/package.nix | 67 ++++++++++++++++++++++++++++++
- 1 file changed, 67 insertions(+)
- create mode 100644 pkgs/by-name/wh/whisrs/package.nix
+https://www.firefox.com/en-US/firefox/153.0.4/releasenotes/
 
-diff --git a/pkgs/by-name/wh/whisrs/package.nix b/pkgs/by-name/wh/whisrs/package.nix
-new file mode 100644
-index 000000000000..9157f48e4919
---- /dev/null
-+++ b/pkgs/by-name/wh/whisrs/package.nix
-@@ -0,0 +1,67 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+
-+  cmake,
-+  installShellFiles,
-+  llvmPackages,
-+  pkg-config,
-+
-+  alsa-lib,
-+  libxkbcommon,
-+
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "whisrs";
-+  version = "0.1.27";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "y0sif";
-+    repo = "whisrs";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-sBBxtq1YXKbYoXtaEfoUWLJjfVgGKrfnXbPXYE798tQ=";
-+  };
-+
-+  cargoHash = "sha256-Us7WkzNUPYCwv+UfdEwkZe9Xdk9ejwnEJ8t8ZPEWujA=";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    installShellFiles
-+    llvmPackages.clang
-+    pkg-config
-+    rustPlatform.bindgenHook
-+  ];
-+
-+  buildInputs = [
-+    alsa-lib
-+    libxkbcommon
-+  ];
-+
-+  # contrib/99-whisrs.rules is deliberately not installed: it grants /dev/uinput
-+  # to the `input` group and would override the `uinput` group set by NixOS's
-+  # hardware.uinput.enable. Users should enable that option instead.
-+  postInstall = ''
-+    installManPage contrib/whisrs.1 contrib/whisrsd.1
-+    install -Dm644 contrib/whisrs.service -t $out/lib/systemd/user
-+  '';
-+
-+  versionCheckProgram = "${placeholder "out"}/bin/whisrsd";
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Voice-to-text dictation daemon that types transcriptions into the focused window";
-+    homepage = "https://github.com/y0sif/whisrs";
-+    license = lib.licenses.mit;
-+    mainProgram = "whisrs";
-+    maintainers = with lib.maintainers; [ otavio ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551546
+base-commit: 5c406c24ab27a146b8321f419a5536e3cf6842a0
