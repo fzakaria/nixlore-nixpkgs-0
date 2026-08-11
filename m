@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-network-connectivity: 2.16.0 -> 2.17.0
-Date: Tue, 11 Aug 2026 19:37:12 +0000
-Message-ID: <551339.r4910053570@nixpkgs.nixlore.dev>
-In-Reply-To: <551339@nixpkgs.nixlore.dev>
-References: <551339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patch2pr: 0.46.0 -> 0.47.0
+Date: Tue, 11 Aug 2026 19:37:55 +0000
+Message-ID: <551340.r4910058605@nixpkgs.nixlore.dev>
+In-Reply-To: <551340@nixpkgs.nixlore.dev>
+References: <551340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551339#pullrequestreview-4910053570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551340#pullrequestreview-4910058605
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
