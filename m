@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-{beta,devedition}-unwrapped: 154.0b8 -> 154.0b9
-Date: Tue, 11 Aug 2026 19:50:01 +0000
-Message-ID: <551425.c5258077997@nixpkgs.nixlore.dev>
-In-Reply-To: <551425@nixpkgs.nixlore.dev>
-References: <551425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sessiond-uaccess: init at 0.1.0
+Date: Tue, 11 Aug 2026 19:57:27 +0000
+Message-ID: <551223.r4910214654@nixpkgs.nixlore.dev>
+In-Reply-To: <551223@nixpkgs.nixlore.dev>
+References: <551223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551425#issuecomment-5258077997
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551223#pullrequestreview-4910214654
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #551592
+Approved.
+
+have been testing this excellent software out for a while... can't say enough good things 😃
+
+thanks @r0chd
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
