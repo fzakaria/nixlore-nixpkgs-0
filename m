@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prl-tools: 26.4.0-57513 -> 26.4.1-57516
-Date: Tue, 11 Aug 2026 20:47:05 +0000
-Message-ID: <550032.c5258669129@nixpkgs.nixlore.dev>
+Date: Tue, 11 Aug 2026 20:47:07 +0000
+Message-ID: <550032.c5258669392@nixpkgs.nixlore.dev>
 In-Reply-To: <550032@nixpkgs.nixlore.dev>
 References: <550032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550032#issuecomment-5258669129
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550032#issuecomment-5258669392
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Of course! Here you are.
+Successfully created backport PR for `release-26.05`:
+- #551609
