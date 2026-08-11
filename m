@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/getty: remove dash from closure if autologinOnce is disabled
-Date: Tue, 11 Aug 2026 20:49:50 +0000
-Message-ID: <550137.c5258696015@nixpkgs.nixlore.dev>
-In-Reply-To: <550137@nixpkgs.nixlore.dev>
-References: <550137@nixpkgs.nixlore.dev>
+Subject: Re: pymdown-extensions: Exponential-backtracking ReDoS in caret, tilde, betterem, and magiclink inline processors
+Date: Tue, 11 Aug 2026 21:01:14 +0000
+Message-ID: <550210.closed.1786482074@nixpkgs.nixlore.dev>
+In-Reply-To: <550210@nixpkgs.nixlore.dev>
+References: <550210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550137#issuecomment-5258696015
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550210
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd be in favor of making bashless -> shellless, but that probably is out of scope for this PR. I am willing to replace dash -> bash for agetty here if that is something we agree we should do. The script is trivial enough for the shell interpreter to not really matter at all, other than the extra runtime deps for dash being fetched.
+Closed.
