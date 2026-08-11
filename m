@@ -1,41 +1,49 @@
-From: =?utf-8?q?Marco_K=C3=B6pcke?= <hello@capypara.de>
+From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] jetbrains: update README
-Date: Tue, 11 Aug 2026 06:53:56 +0000
-Message-ID: <551369.patch.430f8ddcc613@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] idea,idea-oss: move to intellij-idea,intellij-idea-oss
+Date: Tue, 11 Aug 2026 06:53:57 +0000
+Message-ID: <551369.patch.e76f845b53b2@nixpkgs.nixlore.dev>
 In-Reply-To: <551369@nixpkgs.nixlore.dev>
 References: <551369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551369/commits/430f8ddcc613948c7656e62e5a958e08f2ddde7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551369/commits/e76f845b53b2d8c880ebcc54bbd2be6a0f6efa2f
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/jetbrains/readme.md | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ doc/release-notes/rl-2611.section.md          |    5 +-
+ .../editors/jetbrains/default.nix             |    8 +-
+ .../editors/jetbrains/plugins/tests.nix       |    8 +-
+ pkgs/applications/editors/jetbrains/readme.md |   36 +-
+ .../editors/jetbrains/updater/updateInfo.json |    4 +-
+ pkgs/by-name/id/idea-oss/maven_artefacts.json | 7737 -----------------
+ pkgs/by-name/id/idea-oss/package.nix          |   83 -
+ pkgs/by-name/id/idea/package.nix              |   81 -
+ .../in/intellij-idea-oss/maven_artefacts.json | 7737 +++++++++++++++++
+ pkgs/by-name/in/intellij-idea-oss/package.nix |   83 +
+ pkgs/by-name/in/intellij-idea/package.nix     |   81 +
+ 11 files changed, 7933 insertions(+), 7930 deletions(-)
+ delete mode 100644 pkgs/by-name/id/idea-oss/maven_artefacts.json
+ delete mode 100644 pkgs/by-name/id/idea-oss/package.nix
+ delete mode 100644 pkgs/by-name/id/idea/package.nix
+ create mode 100644 pkgs/by-name/in/intellij-idea-oss/maven_artefacts.json
+ create mode 100644 pkgs/by-name/in/intellij-idea-oss/package.nix
+ create mode 100644 pkgs/by-name/in/intellij-idea/package.nix
 
+[nixlore: this patch is 894782 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+diff --git a/pkgs/applications/editors/jetbrains/plugins/tests.nix b/pkgs/applications/editors/jetbrains/plugins/tests.nix
 diff --git a/pkgs/applications/editors/jetbrains/readme.md b/pkgs/applications/editors/jetbrains/readme.md
-index 131aac7e56b3..f8ee6726ec07 100644
---- a/pkgs/applications/editors/jetbrains/readme.md
-+++ b/pkgs/applications/editors/jetbrains/readme.md
-@@ -78,13 +78,15 @@ Any comments or other manual changes between these markers will be removed when
-  - Add it to the table at the top ("IDE packages")
- 
- ### TODO:
-- - move PyCharm overrides to a common place outside of `default.nix`
-- - package `patchSharedLibs` from `default.nix` as a hook
-- - cleanup this TODO list, especially the following points, which have been here since 2023
-+ - switch builder to `extendMkDerivation` and get rid of `overrideAttrs` in IDE drvs:
-+   - see https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2655348886
-+   - see https://github.com/NixOS/nixpkgs/pull/475183#discussion_r2655305961
-+ - cleanup this TODO list, especially the following points, which (mostly) have been here since 2023
-  - replace `libxcrypt-legacy` with `libxcrypt` when supported
-  - make `jetbrains-remote-dev.patch` cleaner
-  - is extraLdPath needed for IDEA?
-  - from source builds:
-+   - switch to Bazel builds, see https://github.com/NixOS/nixpkgs/pull/531637
-    - remove timestamps in output `.jar` of `jps-bootstrap`
-    - automated update scripts
-    - fetch `.jar`s from stuff built in nixpkgs when available
+diff --git a/pkgs/applications/editors/jetbrains/updater/updateInfo.json b/pkgs/applications/editors/jetbrains/updater/updateInfo.json
+diff --git a/pkgs/by-name/id/idea-oss/maven_artefacts.json b/pkgs/by-name/id/idea-oss/maven_artefacts.json
+diff --git a/pkgs/by-name/id/idea-oss/package.nix b/pkgs/by-name/id/idea-oss/package.nix
+diff --git a/pkgs/by-name/id/idea/package.nix b/pkgs/by-name/id/idea/package.nix
+diff --git a/pkgs/by-name/in/intellij-idea-oss/maven_artefacts.json b/pkgs/by-name/in/intellij-idea-oss/maven_artefacts.json
+diff --git a/pkgs/by-name/in/intellij-idea-oss/package.nix b/pkgs/by-name/in/intellij-idea-oss/package.nix
+diff --git a/pkgs/by-name/in/intellij-idea/package.nix b/pkgs/by-name/in/intellij-idea/package.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/e76f845b53b2d8c880ebcc54bbd2be6a0f6efa2f.patch
