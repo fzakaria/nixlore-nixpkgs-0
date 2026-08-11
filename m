@@ -1,15 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erofs-utils: 1.9.2 -> 1.9.3
-Date: Tue, 11 Aug 2026 18:31:05 +0000
-Message-ID: <549362.merged.1786473065@nixpkgs.nixlore.dev>
-In-Reply-To: <549362@nixpkgs.nixlore.dev>
-References: <549362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfetch: 0-unstable-2024-02-02 -> 0-unstable-2024-12-15
+Date: Tue, 11 Aug 2026 19:44:28 +0000
+Message-ID: <549380.rc3761173144@nixpkgs.nixlore.dev>
+In-Reply-To: <549380.patch.e8fe92da9420@nixpkgs.nixlore.dev>
+References: <549380@nixpkgs.nixlore.dev> <549380.patch.e8fe92da9420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549362
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549380#discussion_r3761173144
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fae79b6db9f90176ddaf4a1405316f75ea823660.
+> diff --git a/pkgs/by-name/ip/ipfetch/package.nix b/pkgs/by-name/ip/ipfetch/package.nix
+> @@ -9,31 +9,30 @@
+> [...]
+> -    cp -r flags $out/usr/share/ipfetch/
+> -    cp ipfetch $out/bin/ipfetch
+> +    mkdir -p $out/share/ipfetch/
+> +    cp -r flags $out/share/ipfetch/
+> +    cp ipfetch-wget $out/bin/ipfetch
+>      wrapProgram $out/bin/ipfetch --prefix PATH : ${
+>        lib.makeBinPath [
+>          bash
+
+Actually we don't need bash in here because it's provided by stdenv already. Can you remove it?
