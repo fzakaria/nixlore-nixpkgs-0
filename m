@@ -1,29 +1,44 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ouroboros-ai: init at 0.51.1
+Subject: [PATCH 1/1] sm64baserom: fix meta.position
 Date: Tue, 11 Aug 2026 08:13:11 +0000
-Message-ID: <551171.rc3756276266@nixpkgs.nixlore.dev>
-In-Reply-To: <551171.patch.d487ed05f72c@nixpkgs.nixlore.dev>
-References: <551171@nixpkgs.nixlore.dev> <551171.patch.d487ed05f72c@nixpkgs.nixlore.dev>
+Message-ID: <551387.patch.1e1f79a177c6@nixpkgs.nixlore.dev>
+In-Reply-To: <551387@nixpkgs.nixlore.dev>
+References: <551387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551171#discussion_r3756276266
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551387/commits/1e1f79a177c6e0b59b4db0070567a002a7f0aa6b
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ou/ouroboros-ai/package.nix b/pkgs/by-name/ou/ouroboros-ai/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +  pname = "ouroboros-ai";
-> +  version = "0.51.1";
-> +  pyproject = true;
-> +  __structuredAttrs = true;
-> +
-> +  src = fetchPypi {
-> +    pname = "ouroboros_ai";
-> +    inherit version;
+---
+ pkgs/by-name/sm/sm64baserom/package.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-```suggestion
-    inherit (finalAttrs) version;
-```
+diff --git a/pkgs/by-name/sm/sm64baserom/package.nix b/pkgs/by-name/sm/sm64baserom/package.nix
+index ad886cfdb73a..b04f82bc800f 100644
+--- a/pkgs/by-name/sm/sm64baserom/package.nix
++++ b/pkgs/by-name/sm/sm64baserom/package.nix
+@@ -28,12 +28,14 @@ let
+       }
+       .${region};
+   };
+-  result = runCommand "baserom-${region}-safety-dir" { } ''
+-    mkdir $out
+-    ln -s ${file} $out/${file.name}
+-  '';
++  result =
++    runCommand "baserom-${region}-safety-dir"
++      {
++        passthru.romPath = "${result.outPath}/${file.name}";
++      }
++      ''
++        mkdir $out
++        ln -s ${file} $out/${file.name}
++      '';
+ in
+ result
+-// {
+-  romPath = "${result.outPath}/${file.name}";
+-}
