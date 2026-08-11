@@ -1,48 +1,40 @@
-From: "Lin Jian" <me@linj.tech>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs30, emacs30-macport: backport ACE mitigation for bug#80574
+Subject: [PATCH 1/1] lunar: 6.9.7 -> 6.11.0
 Date: Tue, 11 Aug 2026 14:46:58 +0000
-Message-ID: <551517.patch.70b2bcf4e00d@nixpkgs.nixlore.dev>
-In-Reply-To: <551517@nixpkgs.nixlore.dev>
-References: <551517@nixpkgs.nixlore.dev>
+Message-ID: <551518.patch.8e7f557105b9@nixpkgs.nixlore.dev>
+In-Reply-To: <551518@nixpkgs.nixlore.dev>
+References: <551518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551517/commits/70b2bcf4e00d24037bcf5482eec489b8616b01bb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551518/commits/8e7f557105b98c8a231538fedaf8b4179d7f7074
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://eshelyaron.com/posts/2026-08-06-emacs-arbitrary-code-execution-returns.html
-(cherry picked from commit 6b7b2ab4f53a17c5c953975f1f63012e438a2cd8)
+Also adds `__structuredAtttrs` and `strictDeps` attributes.
 ---
- pkgs/applications/editors/emacs/sources.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/lu/lunar/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-index fb9d9697cd85..58a60c59fe36 100644
---- a/pkgs/applications/editors/emacs/sources.nix
-+++ b/pkgs/applications/editors/emacs/sources.nix
-@@ -131,6 +131,11 @@ in
-         url = "https://gitweb.gentoo.org/proj/emacs-patches.git/plain/emacs/30.2/02_all_ts-query-pred.patch?id=86190bf195b3e17108372d8ad89eb57037180dd2";
-         hash = "sha256-0GPyfKLSaB09a8hamrSf6lx4Qk8Big4AKMOivkN1wEM=";
-       })
-+      (fetchpatch {
-+        name = "nullify-read-symbol-shorthands-around-risky-intern-calls-80574.patch";
-+        url = "https://cgit.git.savannah.gnu.org/cgit/emacs.git/patch/?id=8466eb44991707d128110bdc549fad14c8e1d61e";
-+        hash = "sha256-SyRCay2MahCJovtzBHA9M1H9hXhtD5IG3ZFSEUwaWlg=";
-+      })
-     ];
-   });
+diff --git a/pkgs/by-name/lu/lunar/package.nix b/pkgs/by-name/lu/lunar/package.nix
+index 8e1647755a0c..e043fc43204b 100644
+--- a/pkgs/by-name/lu/lunar/package.nix
++++ b/pkgs/by-name/lu/lunar/package.nix
+@@ -8,11 +8,14 @@
  
-@@ -156,6 +161,11 @@ in
-         url = "https://gitweb.gentoo.org/proj/emacs-patches.git/plain/emacs/30.2/02_all_ts-query-pred.patch?id=86190bf195b3e17108372d8ad89eb57037180dd2";
-         hash = "sha256-0GPyfKLSaB09a8hamrSf6lx4Qk8Big4AKMOivkN1wEM=";
-       })
-+      (fetchpatch {
-+        name = "nullify-read-symbol-shorthands-around-risky-intern-calls-80574.patch";
-+        url = "https://cgit.git.savannah.gnu.org/cgit/emacs.git/patch/?id=8466eb44991707d128110bdc549fad14c8e1d61e";
-+        hash = "sha256-SyRCay2MahCJovtzBHA9M1H9hXhtD5IG3ZFSEUwaWlg=";
-+      })
-     ];
-   });
- }
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "lunar";
+-  version = "6.9.7";
++  version = "6.11.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
+ 
+   src = fetchurl {
+     url = "https://github.com/alin23/Lunar/releases/download/v${finalAttrs.version}/Lunar-${finalAttrs.version}.dmg";
+-    hash = "sha256-CqxhLUL/Vnt665xcZFaXg/MWywca6j/pr03oLoyofYQ=";
++    hash = "sha256-pFrT5LBqRynqyMdXFP5DBn69THUNnXKbJ4l96DHxI30=";
+   };
+ 
+   sourceRoot = ".";
