@@ -1,21 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: fix riscv64-linux build
-Date: Tue, 11 Aug 2026 20:47:55 +0000
-Message-ID: <551604.c5258677379@nixpkgs.nixlore.dev>
-In-Reply-To: <551604@nixpkgs.nixlore.dev>
-References: <551604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] firefox-{beta,devedition}-unwrapped: 154.0b8 -> 154.0b9
+Date: Tue, 11 Aug 2026 20:48:51 +0000
+Message-ID: <551592.merged.1786481331@nixpkgs.nixlore.dev>
+In-Reply-To: <551592@nixpkgs.nixlore.dev>
+References: <551592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551604#issuecomment-5258677379
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551592
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems fine, I don't own any RISC hardware so I cannot test this of course.
-
-Hi,
-
-Im building actually this PR with riscv64 hardware.
-
-Best Regards
+Merged into release-26.05 as 9537cee462db754dd4babd8ccca72643dc544f0d.
