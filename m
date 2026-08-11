@@ -1,78 +1,173 @@
 From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] matrix-continuwuity: backport SEC28
-Date: Tue, 11 Aug 2026 23:17:15 +0000
-Message-ID: <551665.patch.80dab2a822c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] matrix-continuwuity: backport SEC26
+Date: Tue, 11 Aug 2026 23:17:16 +0000
+Message-ID: <551665.patch.08b1622efff0@nixpkgs.nixlore.dev>
 In-Reply-To: <551665@nixpkgs.nixlore.dev>
 References: <551665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551665/commits/80dab2a822c9bbc2a9b1030ff6778b068da87306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551665/commits/08b1622efff02d91f58ec85ccb936aaa7bb63423
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This is a partial backport of https://github.com/NixOS/nixpkgs/pull/551640, backporting a security fix in release v26.7.3 of Continuwuity to v0.5.10.
-Original patch: https://forgejo.ellis.link/continuwuation/continuwuity/commit/49a8f6f53b6f86ed6abb8952843cb3a38c530ada
+Original patch: https://forgejo.ellis.link/continuwuation/continuwuity/commit/700fbe472d4a8385b96f870256bfc00f9a15f809
 See also: https://forgejo.ellis.link/continuwuation/continuwuity/releases/tag/v26.7.3
 ---
- .../0002-fix-backport-SEC28.patch             | 37 +++++++++++++++++++
- .../ma/matrix-continuwuity/package.nix        |  1 +
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/ma/matrix-continuwuity/0002-fix-backport-SEC28.patch
+ .../0003-fix-backport-SEC26.patch             | 132 ++++++++++++++++++
+ .../ma/matrix-continuwuity/package.nix        |   1 +
+ 2 files changed, 133 insertions(+)
+ create mode 100644 pkgs/by-name/ma/matrix-continuwuity/0003-fix-backport-SEC26.patch
 
-diff --git a/pkgs/by-name/ma/matrix-continuwuity/0002-fix-backport-SEC28.patch b/pkgs/by-name/ma/matrix-continuwuity/0002-fix-backport-SEC28.patch
+diff --git a/pkgs/by-name/ma/matrix-continuwuity/0003-fix-backport-SEC26.patch b/pkgs/by-name/ma/matrix-continuwuity/0003-fix-backport-SEC26.patch
 new file mode 100644
-index 000000000000..d07419844698
+index 000000000000..8736fdbeea72
 --- /dev/null
-+++ b/pkgs/by-name/ma/matrix-continuwuity/0002-fix-backport-SEC28.patch
-@@ -0,0 +1,37 @@
-+From dcb079931a929880518015794d709f93651154ca Mon Sep 17 00:00:00 2001
++++ b/pkgs/by-name/ma/matrix-continuwuity/0003-fix-backport-SEC26.patch
+@@ -0,0 +1,132 @@
++From a00a615799bc55bc093a6298735732565aa2b566 Mon Sep 17 00:00:00 2001
 +From: Ginger <ginger@gingershaped.computer>
-+Date: Tue, 11 Aug 2026 15:59:26 -0400
-+Subject: [PATCH 1/2] fix(backport): SEC28
++Date: Tue, 11 Aug 2026 16:35:24 -0400
++Subject: [PATCH 2/2] fix(backport): SEC26
 +
-+(cherry picked from commit 49a8f6f53b6f86ed6abb8952843cb3a38c530ada)
++Reviewed-By: timedout <git@nexy7574.co.uk>
++Reviewed-By: Ginger <ginger@gingershaped.computer>
++(cherry picked from commit 700fbe472d4a8385b96f870256bfc00f9a15f809)
 +---
-+ src/service/threepid/mod.rs | 6 +++++-
-+ 1 file changed, 5 insertions(+), 1 deletion(-)
++ src/api/server/event_auth.rs | 27 ++++++++++-----------------
++ src/api/server/state.rs      | 13 ++++++++++++-
++ src/api/server/state_ids.rs  | 13 ++++++++++++-
++ 3 files changed, 34 insertions(+), 19 deletions(-)
 +
-+diff --git a/src/service/threepid/mod.rs b/src/service/threepid/mod.rs
-+index dcc0b58ab..bda80f82e 100644
-+--- a/src/service/threepid/mod.rs
-++++ b/src/service/threepid/mod.rs
-+@@ -112,6 +112,10 @@ pub async fn send_validation_email<Template: MessageTemplate>(
-+ 			// If a validation session already exists for this client secret, we can either
-+ 			// reuse it with a new token or return early because it's already valid.
-+ 			| Some(session) => {
-++				if session.email != recipient.email {
-++					return Err!(Request(InvalidParam("Wrong email for session.")));
-++				}
++diff --git a/src/api/server/event_auth.rs b/src/api/server/event_auth.rs
++index a9019e8e7..433e18f46 100644
++--- a/src/api/server/event_auth.rs
+++++ b/src/api/server/event_auth.rs
++@@ -1,12 +1,9 @@
++ use std::{borrow::Borrow, iter::once};
++ 
++ use axum::extract::State;
++-use conduwuit::{Err, Error, Result, info, utils::stream::ReadyExt};
+++use conduwuit::{Err, Result, Event, info, utils::stream::ReadyExt};
++ use futures::StreamExt;
++-use ruma::{
++-	RoomId,
++-	api::{client::error::ErrorKind, federation::authorization::get_event_authorization},
++-};
+++use ruma::api::federation::authorization::get_event_authorization;
++ 
++ use super::AccessCheck;
++ use crate::Ruma;
++@@ -42,25 +39,21 @@ pub(crate) async fn get_event_authorization_route(
++ 		return Err!(Request(NotFound("This server is not participating in that room.")));
++ 	}
++ 
++-	let event = services
+++	// The event must be in the room we just authorised access to
+++	if !services
++ 		.rooms
++ 		.timeline
++-		.get_pdu_json(&body.event_id)
+++		.get_pdu(&body.event_id)
++ 		.await
++-		.map_err(|_| Error::BadRequest(ErrorKind::NotFound, "Event not found."))?;
++-
++-	let room_id_str = event
++-		.get("room_id")
++-		.and_then(|val| val.as_str())
++-		.ok_or_else(|| Error::bad_database("Invalid event in database."))?;
++-
++-	let room_id = <&RoomId>::try_from(room_id_str)
++-		.map_err(|_| Error::bad_database("Invalid room_id in event in database."))?;
+++		.is_ok_and(|pdu| pdu.room_id_or_hash() == body.room_id)
+++	{
+++		return Err!(Request(NotFound("Event not found.")));
+++	}
++ 
++ 	let auth_chain = services
++ 		.rooms
++ 		.auth_chain
++-		.event_ids_iter(room_id, once(body.event_id.borrow()))
+++		.event_ids_iter(&body.room_id, once(body.event_id.borrow()))
++ 		.ready_filter_map(Result::ok)
++ 		.filter_map(|id| async move { services.rooms.timeline.get_pdu_json(&id).await.ok() })
++ 		.then(|pdu| services.sending.convert_to_outgoing_federation_event(pdu))
++diff --git a/src/api/server/state.rs b/src/api/server/state.rs
++index 5e1ad8ca2..05a008b74 100644
++--- a/src/api/server/state.rs
+++++ b/src/api/server/state.rs
++@@ -1,7 +1,7 @@
++ use std::{borrow::Borrow, iter::once};
++ 
++ use axum::extract::State;
++-use conduwuit::{Err, Result, at, err, info, utils::IterStream};
+++use conduwuit::{Err, Event, Result, at, err, info, utils::IterStream};
++ use futures::{FutureExt, StreamExt, TryStreamExt};
++ use ruma::{OwnedEventId, api::federation::event::get_room_state};
++ 
++@@ -24,6 +24,17 @@ pub(crate) async fn get_room_state_route(
++ 	.check()
++ 	.await?;
++ 
+++	// The event must be in the room we just authorised access to
+++	if !services
+++		.rooms
+++		.timeline
+++		.get_pdu(&body.event_id)
+++		.await
+++		.is_ok_and(|pdu| pdu.room_id_or_hash() == body.room_id)
+++	{
+++		return Err!(Request(NotFound("Event not found.")));
+++	}
 ++
-+ 				match session.validation_state {
-+ 					| ValidationState::Validated => {
-+ 						// If the existing session is already valid, don't send an email.
-+@@ -119,7 +123,7 @@ pub async fn send_validation_email<Template: MessageTemplate>(
-+ 					},
-+ 					| ValidationState::Pending(ref mut token) => {
-+ 						// Check ratelimiting for the target address.
-+-						if self.ratelimiter.check_key(&recipient.email).is_err() {
-++						if self.ratelimiter.check_key(&session.email).is_err() {
-+ 							return Err(Error::BadRequest(
-+ 								ErrorKind::LimitExceeded { retry_after: None },
-+ 								"You're sending emails too fast, try again in a few minutes.",
++ 	if !services
++ 		.rooms
++ 		.state_cache
++diff --git a/src/api/server/state_ids.rs b/src/api/server/state_ids.rs
++index c9dea3116..206f3efc5 100644
++--- a/src/api/server/state_ids.rs
+++++ b/src/api/server/state_ids.rs
++@@ -1,7 +1,7 @@
++ use std::{borrow::Borrow, iter::once};
++ 
++ use axum::extract::State;
++-use conduwuit::{Err, Result, at, err, info};
+++use conduwuit::{Err, Event, Result, at, err, info};
++ use futures::{StreamExt, TryStreamExt};
++ use ruma::{OwnedEventId, api::federation::event::get_room_state_ids};
++ 
++@@ -25,6 +25,17 @@ pub(crate) async fn get_room_state_ids_route(
++ 	.check()
++ 	.await?;
++ 
+++	// The event must be in the room we just authorised access to
+++	if !services
+++		.rooms
+++		.timeline
+++		.get_pdu(&body.event_id)
+++		.await
+++		.is_ok_and(|pdu| pdu.room_id_or_hash() == body.room_id)
+++	{
+++		return Err!(Request(NotFound("Event not found.")));
+++	}
+++
++ 	if !services
++ 		.rooms
++ 		.state_cache
 +-- 
 +2.55.0
 +
 diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-index 3ba5195b6a6d..4a26f55e818b 100644
+index 4a26f55e818b..bb1bd56c34b8 100644
 --- a/pkgs/by-name/ma/matrix-continuwuity/package.nix
 +++ b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-@@ -52,6 +52,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
+@@ -53,6 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
    patches = [
      ./0001-fix-backport-SEC10.patch
-+    ./0002-fix-backport-SEC28.patch
+     ./0002-fix-backport-SEC28.patch
++    ./0003-fix-backport-SEC26.patch
    ];
  
    nativeBuildInputs = [
