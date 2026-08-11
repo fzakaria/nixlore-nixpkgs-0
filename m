@@ -1,21 +1,41 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "frantathefranta" <frantathefranta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpp-utilities: 5.34.2 -> 5.35.0
-Date: Tue, 11 Aug 2026 12:58:36 +0000
-Message-ID: <551176.c5253484083@nixpkgs.nixlore.dev>
-In-Reply-To: <551176@nixpkgs.nixlore.dev>
-References: <551176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rura: 1.10.0 -> 1.11.0
+Date: Tue, 11 Aug 2026 12:58:39 +0000
+Message-ID: <551166.c5253484628@nixpkgs.nixlore.dev>
+In-Reply-To: <551166@nixpkgs.nixlore.dev>
+References: <551166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551176#issuecomment-5253484083
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551166#issuecomment-5253484628
+X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> unless you specify local eval.
+## `nixpkgs-review` result
 
-When r-ryantm runs nixpkgs-review, it has not choice but to use local eval, since it runs it before it opens the PR. But according to the above attempt that makes no difference.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> the full diff
+Command: `nixpkgs-review pr 551166`
+Commit: `0f8a2e85abf8634a19e18dadf45cccfb8fc0be53`
 
-It contains `qt6Packages.qtforkawesome` & `qt6Packages.qtutilities` in addition to `kdePackages.qtforkawesome` & `kdePackages.qtutilities`, which are respectively equivalent to the former 2 attributes. That addition of 2 brought us from 9 to 11 - just so the PR labels would look incorrect. I guess we need to decide whether we want to include in this count attributes that are equivalent, and/or maybe nixpkgs-review needs to report builds for equivalent attributes too, and ignore the fact they are essentially identical. I slightly tend towards the latter option, what do you think @MattSturgeon ?
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rura
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rura
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rura
