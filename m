@@ -1,52 +1,51 @@
-From: "quantenzitrone" <general@dev.quantenzitrone.eu>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scenefx: add default version alias that was forgot in https://github.com/NixOS/nixpkgs/pull/539969
-Date: Tue, 11 Aug 2026 23:36:34 +0000
-Message-ID: <551672.patch.cfaa3dd0a5ff@nixpkgs.nixlore.dev>
-In-Reply-To: <551672@nixpkgs.nixlore.dev>
-References: <551672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.coverage: 7.15.2 -> 7.15.4
+Date: Tue, 11 Aug 2026 23:37:44 +0000
+Message-ID: <551673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551672/commits/cfaa3dd0a5ff4cf14079f16e766d22c290635134
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551673
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the above pr just removed the scenefx attribute from nixpkgs and replaced it with scenefx_0_{4,5}, which breaks attribute set backwards compatibility. The fix would either be a slowly deprecating alias in pkgs/top-level/aliases.nix or a permanent alias for the default version. I chose the latter.
----
- pkgs/development/libraries/scenefx/default.nix | 4 +++-
- pkgs/top-level/all-packages.nix                | 1 +
- 2 files changed, 4 insertions(+), 1 deletion(-)
+Diff: https://github.com/coveragepy/coveragepy/compare/7.15.2...7.15.4
 
-diff --git a/pkgs/development/libraries/scenefx/default.nix b/pkgs/development/libraries/scenefx/default.nix
-index b6ecb7a9c080..de3618403a86 100644
---- a/pkgs/development/libraries/scenefx/default.nix
-+++ b/pkgs/development/libraries/scenefx/default.nix
-@@ -88,7 +88,7 @@ let
-     });
- 
- in
--{
-+rec {
-   scenefx_0_4 = generic {
-     version = "0.4.1";
-     hash = "sha256-XD5EcquaHBg5spsN06fPHAjVCb1vOMM7oxmjZZ/PxIE=";
-@@ -101,4 +101,6 @@ in
-     wlroots = wlroots_0_20;
-     extraBuildInputs = [ lcms2 ];
-   };
-+
-+  scenefx = scenefx_0_5;
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 506c38f1bc91..dcf27c89b3c0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8864,6 +8864,7 @@ with pkgs;
-   inherit (callPackages ../development/libraries/scenefx { })
-     scenefx_0_4
-     scenefx_0_5
-+    scenefx
-     ;
- 
-   sway-contrib = recurseIntoAttrs (callPackages ../applications/misc/sway-contrib { });
+Changelog: https://github.com/coveragepy/coveragepy/blob/7.15.4/CHANGES.rst
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551673
+base-commit: d623721ac6c78ba093ae8665f44ac0e656d403cb
