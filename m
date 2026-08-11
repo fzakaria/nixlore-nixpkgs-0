@@ -1,52 +1,54 @@
 From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] swicc: init at 0-unstable-2026-05-02
-Date: Tue, 11 Aug 2026 16:17:22 +0000
-Message-ID: <551549.patch.b344dab662fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] swsim: init at 0-unstable-2026-05-02
+Date: Tue, 11 Aug 2026 16:17:23 +0000
+Message-ID: <551549.patch.51dc4e9aa07a@nixpkgs.nixlore.dev>
 In-Reply-To: <551549@nixpkgs.nixlore.dev>
 References: <551549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551549/commits/b344dab662fab6d1c4d10ed5ab8d22434af16b9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551549/commits/51dc4e9aa07aa98b094990d1e81487f3cd8151a5
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sw/swicc/package.nix | 43 +++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/sw/swicc/package.nix
+ pkgs/by-name/sw/swsim/package.nix | 45 +++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/sw/swsim/package.nix
 
-diff --git a/pkgs/by-name/sw/swicc/package.nix b/pkgs/by-name/sw/swicc/package.nix
+diff --git a/pkgs/by-name/sw/swsim/package.nix b/pkgs/by-name/sw/swsim/package.nix
 new file mode 100644
-index 000000000000..1b1804e284aa
+index 000000000000..dff8d1bb5e16
 --- /dev/null
-+++ b/pkgs/by-name/sw/swicc/package.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/by-name/sw/swsim/package.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  gcc,
 +  cmake,
++  swicc,
 +}:
 +
 +stdenv.mkDerivation {
-+  pname = "swicc";
++  pname = "swsim";
 +  version = "0-unstable-2026-05-02";
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "tomasz-lisowski";
-+    repo = "swicc";
-+    rev = "2b9c3257816fdd97f7673f3f6eebed0541202047";
-+    hash = "sha256-7+kxrZY165aJsVSAZgmcNlazDA8JmK4qdU6DD+ptAUc=";
++    repo = "swsim";
++    rev = "281da8c63398ece9a5126cad969674f4f413ab63";
++    hash = "sha256-cfbd9YV3odbXZ1TsbgHaYEiCmFan86fdSGoKAe4HbGI=";
 +    fetchSubmodules = true;
 +  };
 +
 +  nativeBuildInputs = [
 +    gcc
 +    cmake
++    swicc
 +  ];
 +
 +  configurePhase = ''
@@ -54,15 +56,15 @@ index 000000000000..1b1804e284aa
 +  '';
 +
 +  installPhase = ''
-+    mkdir -p $out/lib
-+    cp -v ./build/libswicc.a $out/lib
-+    cp -rv ./include $out
++    mkdir -p $out/bin
++    cp -v ./build/swsim.elf $out/bin/swsim
 +  '';
 +
 +  meta = {
-+    description = "Framework for creating smart cards";
-+    homepage = "https://github.com/tomasz-lisowski/swicc";
++    description = "Software SIM card";
++    homepage = "https://github.com/tomasz-lisowski/swsim";
 +    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ felbinger ];
++    mainProgram = "swsim";
 +  };
 +}
