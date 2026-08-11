@@ -1,29 +1,17 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] photogimp: init at 3.1
-Date: Tue, 11 Aug 2026 17:50:57 +0000
-Message-ID: <551111.rc3760394911@nixpkgs.nixlore.dev>
-In-Reply-To: <551111.patch.5a9ff9f29922@nixpkgs.nixlore.dev>
-References: <551111@nixpkgs.nixlore.dev> <551111.patch.5a9ff9f29922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/phosh: set services.displayManager.enable = true
+Date: Tue, 11 Aug 2026 17:51:36 +0000
+Message-ID: <551436.r4909202201@nixpkgs.nixlore.dev>
+In-Reply-To: <551436@nixpkgs.nixlore.dev>
+References: <551436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551111#discussion_r3760394911
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551436#pullrequestreview-4909202201
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/photogimp/package.nix b/pkgs/by-name/ph/photogimp/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +}:
-> +stdenv.mkDerivation rec {
-> +  pname = "photogimp";
-> +  version = "3.1";
-> +  src = fetchFromGitHub {
-> +    owner = "Diolinux";
-> +    repo = "PhotoGIMP";
-> +    rev = version;
+Approved.
 
-```suggestion
-    rev = finalAttrs.version;
-```
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>
