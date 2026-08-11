@@ -1,45 +1,23 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jrl-cmakemodules-scripts: add new check dependency
-Date: Tue, 11 Aug 2026 11:24:17 +0000
-Message-ID: <551441.patch.9fd9b12cdd47@nixpkgs.nixlore.dev>
-In-Reply-To: <551441@nixpkgs.nixlore.dev>
-References: <551441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] tcl*: enable strictDeps and structuredAttrs, modernize
+Date: Tue, 11 Aug 2026 11:25:30 +0000
+Message-ID: <551143.rc3757500867@nixpkgs.nixlore.dev>
+In-Reply-To: <551143.rc3750153141@nixpkgs.nixlore.dev>
+References: <551143@nixpkgs.nixlore.dev> <551143.rc3750153141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551441/commits/9fd9b12cdd47d4706ba875500831203e9eea1de9
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551143#discussion_r3757500867
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-follows #551338 to fix:
-```python
-=========================== short test summary info ============================
-FAILED test_jrl_release.py::test_discover_package_roots_respects_gitignore - FileNotFoundError: [Errno 2] No such file or directory: 'git'
-FAILED test_jrl_release.py::test_discover_package_roots_skips_submodules - FileNotFoundError: [Errno 2] No such file or directory: 'git'
-FAILED test_jrl_release.py::test_git_submodule_dirs_empty_without_gitmodules - FileNotFoundError: [Errno 2] No such file or directory: 'git'
-======================== 3 failed, 112 passed in 1.02s =========================
-```
----
- pkgs/by-name/jr/jrl-cmakemodules-scripts/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -493,7 +493,7 @@ When using native compilation, `stdenv` is lenient towards incorrect placement o
+>  
+>  While convenient for getting to a package quickly, this behavior can break cross-compilation. Adding `strictDeps = true` as a parameter to `mkDerivation` or any of its language specific wrappers disables this behavior.
+>  
+> -The specialized `build*` functions for dlang, emacs, go, nim, ocaml, python, and rust enable this option by default.
+> +The specialized `build*` functions for dlang, emacs, go, nim, ocaml, python, and rust, and `tcl.mkTclDerivation` enable this option by default.
 
-diff --git a/pkgs/by-name/jr/jrl-cmakemodules-scripts/package.nix b/pkgs/by-name/jr/jrl-cmakemodules-scripts/package.nix
-index 2bce816b5831..70c72be8037b 100644
---- a/pkgs/by-name/jr/jrl-cmakemodules-scripts/package.nix
-+++ b/pkgs/by-name/jr/jrl-cmakemodules-scripts/package.nix
-@@ -1,5 +1,6 @@
- {
-   jrl-cmakemodules,
-+  gitMinimal,
-   python3Packages,
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-@@ -21,6 +22,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   ];
- 
-   nativeCheckInputs = [
-+    gitMinimal
-     python3Packages.pytest-mock
-     python3Packages.pytestCheckHook
-   ];
+Done.
