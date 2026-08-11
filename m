@@ -1,30 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dwproton-bin: dwproton-11.0-9 -> dwproton-11.0-11
-Date: Tue, 11 Aug 2026 06:09:45 +0000
-Message-ID: <551365.c5249622574@nixpkgs.nixlore.dev>
-In-Reply-To: <551365@nixpkgs.nixlore.dev>
-References: <551365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.fio: fixup static build
+Date: Tue, 11 Aug 2026 06:11:06 +0000
+Message-ID: <551361.rc3755631006@nixpkgs.nixlore.dev>
+In-Reply-To: <551361.patch.de580f082973@nixpkgs.nixlore.dev>
+References: <551361@nixpkgs.nixlore.dev> <551361.patch.de580f082973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551365#issuecomment-5249622574
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551361#discussion_r3755631006
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Renna42 wants to merge this PR.
+> diff --git a/pkgs/by-name/fi/fio/package.nix b/pkgs/by-name/fi/fio/package.nix
+> @@ -33,6 +34,14 @@ stdenv.mkDerivation (finalAttrs: {
+>    ++ lib.optional (!stdenv.hostPlatform.isDarwin) libaio
+>    ++ lib.optional withLibnbd libnbd;
+>  
+> +  patches = [
+> +    # https://github.com/axboe/fio/pull/2097
+> +    (fetchpatch2 {
+> +      url = "https://github.com/axboe/fio/pull/2097.patch";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Renna42 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Renna42 is a maintainer of all touched packages on the master branch.
+PR patches should either reference the merged commit directly if merged or be copied into nixpkgs if unmerged.
+In this case the PR is merged and the merged commit rev is `a84eece62edd46c1f4c8047f1052ac6181fc8b3e`.
+Also, `fetchpatch2` must use the full_index parameter for Github patches.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```suggestion
+      url = "https://github.com/axboe/fio/commit/a84eece62edd46c1f4c8047f1052ac6181fc8b3e.patch?full_index=1";
+```
