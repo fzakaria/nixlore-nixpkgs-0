@@ -1,154 +1,559 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] gcc/ng: let GCC probe the real tools, and bake neither answers nor paths
-Date: Tue, 11 Aug 2026 00:15:56 +0000
-Message-ID: <551313.patch.ab281c3fd468@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] gcc/ng: cope with a source tree that is a VCS checkout
+Date: Tue, 11 Aug 2026 00:15:57 +0000
+Message-ID: <551313.patch.be82056397df@nixpkgs.nixlore.dev>
 In-Reply-To: <551313@nixpkgs.nixlore.dev>
 References: <551313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551313/commits/ab281c3fd468477ae06a2ed9975f724635d6f4ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551313/commits/be82056397df8e2e4ba1ed2caa09237ca3fa94c5
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GCC decides at configure time what its assembler and linker can do and
-writes the answers into the compiler. A probe it cannot run is not an
-error -- it silently records "no". We passed `--with-as` but put nothing
-on `PATH`, so the probes had no tools to ask, and **31 capability macros**
-came out wrong in the installed `auto-host.h`: `HAVE_GAS_HIDDEN`,
-`HAVE_LD_PIE`, `HAVE_LD_RELRO_SUPPORT`, `HAVE_LD_NOW_SUPPORT`,
-`HAVE_LTO_PLUGIN`, `HAVE_COMDAT_GROUP`, `HAVE_GAS_CFI_DIRECTIVE`,
-`HAVE_AS_LEB128`, `HAVE_LD_EH_FRAME_HDR` and more. nixpkgs' hardening
-flags were quietly inert, LTO unavailable, C++ without COMDAT.
+A release tarball carries generated files that a git tree does not, and
+two of those bit us.
 
-`HAVE_GAS_HIDDEN` is how it surfaced: without it `-fvisibility=hidden`
-is not rejected but becomes a no-op that merely warns, so every symbol
-stays preemptible while GCC still emits direct `R_X86_64_PC32`
-references, which the linker then rejects:
+`MD5SUMS` is generated when a tarball is rolled. Each sub-source
+extractor asserted `[[ -f MD5SUMS ]]` before copying it, so every one of
+them failed outright the moment `monorepoSrc` was a git tree:
 
-    libc_pic.a(stats.pico): relocation R_X86_64_PC32 against symbol
-    `opt_stats_interval_opts' can not be used when making a shared object
+    unpacking source archive /nix/store/...-source
+    source root is source
+    <exit 1>
 
-Found on NetBSD, where it stops `libc.so` linking at all. Targets
-matching configure's hardcoded `*-*-solaris2*` case escape it, which is
-what made it look target-specific.
+Copy it only when it is there.
 
-Put the unwrapped bintools on `PATH` via `depsBuildTarget` -- they run on
-the build machine and act on target artifacts -- so the probes ask the
-real tools. Unwrapped keeps the earlier decoupling: `as` and `ld` proper
-carry no target-libc reference, unlike the bintools wrapper.
+The generated sources are the other half: a checkout lacks
+`gengtype-lex.cc` and friends, which a tarball ships pre-built, so they
+have to be regenerated. Take flex and bison as native inputs when
+`fromVCS` says the source is a checkout.
 
-Drop `--with-as` rather than adding `--with-ld`. Those bake
-`DEFAULT_ASSEMBLER`/`DEFAULT_LINKER` as absolute store paths, so the
-driver runs exactly those binaries instead of deferring to the wrapped
-ones. Finding them at use time is what the three `find_a_program`
-patches are for: `PATH` was left to `execvp`, which matches `NAME` alone,
-and `PATH` is exactly where we expose a cross toolchain under prefixed
-names. They come from the posting to `gcc-patches`; the second needs a
-`postFetch` tweak, being against trunk where one cast is spelled with the
-C++ operator rather than `CONST_CAST`.
-
-All three configurations were built and compared:
-
-  - `--with-as` only (before): 31 macros wrong, `libc.so` unlinkable
-  - `--with-as` + `--with-ld`: capabilities recovered, but ten probes
-    still fail, because probes need the rest of binutils on `PATH`, not
-    one absolute path
-  - `PATH` only (this): all 31 recovered, `DEFAULT_ASSEMBLER` and
-    `DEFAULT_LINKER` undefined, `-print-prog-name=as`/`ld` return bare
-    names, so the wrapper stays in charge
+Tarball builds are unaffected either way.
 
 Assisted-by: Claude Code (Claude Opus 5)
 ---
- .../compilers/gcc/ng/common/gcc/default.nix   | 63 ++++++++++++++++++-
- 1 file changed, 62 insertions(+), 1 deletion(-)
+ .../compilers/gcc/ng/common/gcc/default.nix   | 12 +++-
+ .../gcc/ng/common/libatomic/default.nix       | 51 ++++++++-------
+ .../gcc/ng/common/libbacktrace/default.nix    | 49 +++++++-------
+ .../gcc/ng/common/libgomp/default.nix         | 53 ++++++++-------
+ .../gcc/ng/common/libiberty/default.nix       | 37 ++++++-----
+ .../gcc/ng/common/libquadmath/default.nix     | 43 ++++++------
+ .../gcc/ng/common/libsanitizer/default.nix    | 43 ++++++------
+ .../gcc/ng/common/libssp/default.nix          | 49 +++++++-------
+ .../gcc/ng/common/libstdcxx/default.nix       | 65 ++++++++++---------
+ 9 files changed, 226 insertions(+), 176 deletions(-)
 
 diff --git a/pkgs/development/compilers/gcc/ng/common/gcc/default.nix b/pkgs/development/compilers/gcc/ng/common/gcc/default.nix
-index 1c7a57d9a6cc..d74be1b6a521 100644
+index d74be1b6a521..48b3401d21c8 100644
 --- a/pkgs/development/compilers/gcc/ng/common/gcc/default.nix
 +++ b/pkgs/development/compilers/gcc/ng/common/gcc/default.nix
-@@ -81,6 +81,36 @@ stdenv.mkDerivation (finalAttrs: {
-       hash = "sha256-54/HzM+aeWq8CTkQu8Pualqc/LgRLS0+8EY8uPUsD+s=";
-     })
- 
-+    # Not upstream yet; a follow-up to the series above (drop the `/raw` to
-+    # read them). They extend that series' `<target>-as` preference to `PATH`,
-+    # where we put the cross toolchain, so a cross compiler finds its tools
-+    # the way a native one does. See below for the problems `--with-as` and
-+    # `--with-ld` cause, and thus why we want to avoid them.
-+    (fetchpatch {
-+      name = "driver-factor-out-env-path-parsing.patch";
-+      url = "https://inbox.sourceware.org/gcc-patches/20260810065714.2215299-1-git@JohnEricson.me/raw";
-+      hash = "sha256-2qUUMWuyxX4mVaBPeNnHIiMl/aN7ejWM5stTSFWxD7g=";
-+    })
-+    (fetchpatch {
-+      name = "driver-search-PATH-ourselves.patch";
-+      url = "https://inbox.sourceware.org/gcc-patches/20260810065714.2215299-2-git@JohnEricson.me/raw";
-+      # The posted patch is against trunk, which spells this cast with the C++
-+      # operator.  GCC 15 still uses the CONST_CAST macro, and the line is
-+      # context rather than a change, so it cannot fuzz-match.  Rewrite it
-+      # here rather than keeping a forked copy of the whole patch.
-+      postFetch = ''
-+        substituteInPlace "$out" \
-+          --replace-fail 'string, const_cast<char **> (commands[i].argv),' \
-+                         'string, CONST_CAST (char **, commands[i].argv),'
-+      '';
-+      hash = "sha256-uD8xJxQus2qyNgNDN/63WnURNuUJFDkhaXPph7g/DIk=";
-+    })
-+    (fetchpatch {
-+      name = "driver-search-PATH-machine-prefix.patch";
-+      url = "https://inbox.sourceware.org/gcc-patches/20260810065714.2215299-3-git@JohnEricson.me/raw";
-+      hash = "sha256-Q5CJpJKD11kadIKselQdHgNe26GqojpyAAmlAyHnsB0=";
-+    })
-+
-     (getVersionFile "gcc/fix-collect2-paths.diff")
-   ];
- 
-@@ -93,6 +123,29 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
-+
-+  # The target assembler and linker have to be *runnable here*, during
-+  # configure. GCC probes them for capabilities, and a probe it cannot run is
-+  # not an error -- it silently records "no". Without the target `ld` on
-+  # `PATH`, every `gcc_cv_ld_*` probe fails that way, and the two that matter
-+  # most are `HAVE_GAS_HIDDEN` (which needs `gcc_cv_as_hidden` *and*
-+  # `gcc_cv_ld_hidden`) and `HAVE_LD_EH_FRAME_HDR`.
-+  #
-+  # Losing `HAVE_GAS_HIDDEN` is the nasty one: `-fvisibility=hidden` degrades
-+  # into a no-op that merely warns, so every symbol stays preemptible and GCC's
-+  # own same-translation-unit `R_X86_64_PC32` references become invalid when
-+  # linking a shared library.
-+  #
-+  # The *unwrapped* bintools: `as` and `ld` proper carry no target-libc
-+  # reference, so the decoupling this package set exists for still holds.
-+  #
-+  # Note this is `PATH` rather than `--with-as`/`--with-ld` on purpose. We want
-+  # configure to *ask* the real tools what they support, and we want it to bake
-+  # nothing else: those flags record `DEFAULT_ASSEMBLER`/`DEFAULT_LINKER` as
-+  # absolute store paths, and the driver then runs exactly those binaries
-+  # instead of the wrapped ones it is meant to defer to.
-+  depsBuildTarget = [ (bintools.bintools or bintools) ];
-+
-   nativeBuildInputs = [
-     texinfo
+@@ -27,6 +27,12 @@
+   texinfo,
+   which,
+   gettext,
++  flex,
++  bison,
++  # Whether `monorepoSrc` is a VCS checkout rather than a release tarball. A
++  # checkout lacks the generated sources (gengtype-lex.cc and friends) that a
++  # tarball ships pre-built, so they have to be regenerated with flex and bison.
++  fromVCS ? false,
+   getVersionFile,
+   buildGccPackages,
+   targetPackages,
+@@ -151,7 +157,11 @@ stdenv.mkDerivation (finalAttrs: {
      which
-@@ -218,7 +271,15 @@ stdenv.mkDerivation (finalAttrs: {
-     "--without-headers"
-     "--with-gnu-as"
-     "--with-gnu-ld"
--    "--with-as=${lib.getExe' bintools "${bintools.targetPrefix}as"}"
-+    # Deliberately no `--with-as` / `--with-ld`. Those bake
-+    # `DEFAULT_ASSEMBLER` and `DEFAULT_LINKER` -- absolute store paths -- into
-+    # the compiler, so the driver runs exactly those binaries and stops
-+    # deferring to the wrapped tools it is meant to use.
-+    #
-+    # Nothing has to be baked. At configure time the tools are on `PATH` via
-+    # `depsBuildTarget`, which is what the capability probes need; at use time
-+    # the driver finds them on `PATH` under their target-prefixed names, via
-+    # the `find_a_program` patches above.
-     "--with-system-zlib"
-     "--without-included-gettext"
-     "--enable-linker-build-id"
+     gettext
+   ]
+-  ++ lib.optional (perl != null) perl;
++  ++ lib.optional (perl != null) perl
++  ++ lib.optionals fromVCS [
++    flex
++    bison
++  ];
+ 
+   buildInputs = [
+     gmp
+diff --git a/pkgs/development/compilers/gcc/ng/common/libatomic/default.nix b/pkgs/development/compilers/gcc/ng/common/libatomic/default.nix
+index db4261a186cc..ce51cf4dd520 100644
+--- a/pkgs/development/compilers/gcc/ng/common/libatomic/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/libatomic/default.nix
+@@ -14,29 +14,34 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "libatomic";
+   inherit version;
+ 
+-  src = runCommand "libatomic-src-${version}" { src = monorepoSrc; } ''
+-    runPhase unpackPhase
+-
+-    mkdir -p "$out/gcc"
+-    cp gcc/BASE-VER "$out/gcc"
+-    cp gcc/DATESTAMP "$out/gcc"
+-
+-    cp -r libatomic "$out"
+-
+-    cp -r config "$out"
+-    cp -r multilib.am "$out"
+-    cp -r libtool.m4 "$out"
+-
+-    cp config.guess "$out"
+-    cp config.rpath "$out"
+-    cp config.sub "$out"
+-    cp config-ml.in "$out"
+-    cp ltmain.sh "$out"
+-    cp install-sh "$out"
+-    cp mkinstalldirs "$out"
+-
+-    [[ -f MD5SUMS ]]; cp MD5SUMS "$out"
+-  '';
++  src = runCommand "libatomic-src-${version}" { src = monorepoSrc; } (
++    ''
++      runPhase unpackPhase
++
++      mkdir -p "$out/gcc"
++      cp gcc/BASE-VER "$out/gcc"
++      cp gcc/DATESTAMP "$out/gcc"
++
++      cp -r libatomic "$out"
++
++      cp -r config "$out"
++      cp -r multilib.am "$out"
++      cp -r libtool.m4 "$out"
++
++      cp config.guess "$out"
++      cp config.rpath "$out"
++      cp config.sub "$out"
++      cp config-ml.in "$out"
++      cp ltmain.sh "$out"
++      cp install-sh "$out"
++      cp mkinstalldirs "$out"
++
++    ''
++    # `MD5SUMS` exists only in release tarballs, not in a VCS checkout.
++    + ''
++      if [[ -f MD5SUMS ]]; then cp MD5SUMS "$out"; fi
++    ''
++  );
+ 
+   patches = [
+     (fetchpatch {
+diff --git a/pkgs/development/compilers/gcc/ng/common/libbacktrace/default.nix b/pkgs/development/compilers/gcc/ng/common/libbacktrace/default.nix
+index 307a7061bc57..75cf777746a7 100644
+--- a/pkgs/development/compilers/gcc/ng/common/libbacktrace/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/libbacktrace/default.nix
+@@ -11,28 +11,33 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "libbacktrace";
+   inherit version;
+ 
+-  src = runCommand "libbacktrace-src-${version}" { src = monorepoSrc; } ''
+-    runPhase unpackPhase
+-
+-    mkdir -p "$out/gcc"
+-    cp gcc/BASE-VER "$out/gcc"
+-    cp gcc/DATESTAMP "$out/gcc"
+-
+-    cp -r include "$out"
+-    cp -r libbacktrace "$out"
+-
+-    cp config.guess "$out"
+-    cp config.rpath "$out"
+-    cp config.sub "$out"
+-    cp config-ml.in "$out"
+-    cp ltmain.sh "$out"
+-    cp install-sh "$out"
+-    cp move-if-change "$out"
+-    cp mkinstalldirs "$out"
+-    cp test-driver "$out"
+-
+-    [[ -f MD5SUMS ]]; cp MD5SUMS "$out"
+-  '';
++  src = runCommand "libbacktrace-src-${version}" { src = monorepoSrc; } (
++    ''
++      runPhase unpackPhase
++
++      mkdir -p "$out/gcc"
++      cp gcc/BASE-VER "$out/gcc"
++      cp gcc/DATESTAMP "$out/gcc"
++
++      cp -r include "$out"
++      cp -r libbacktrace "$out"
++
++      cp config.guess "$out"
++      cp config.rpath "$out"
++      cp config.sub "$out"
++      cp config-ml.in "$out"
++      cp ltmain.sh "$out"
++      cp install-sh "$out"
++      cp move-if-change "$out"
++      cp mkinstalldirs "$out"
++      cp test-driver "$out"
++
++    ''
++    # `MD5SUMS` exists only in release tarballs, not in a VCS checkout.
++    + ''
++      if [[ -f MD5SUMS ]]; then cp MD5SUMS "$out"; fi
++    ''
++  );
+ 
+   outputs = [
+     "out"
+diff --git a/pkgs/development/compilers/gcc/ng/common/libgomp/default.nix b/pkgs/development/compilers/gcc/ng/common/libgomp/default.nix
+index 9053e88a80f9..19b74a3da0d9 100644
+--- a/pkgs/development/compilers/gcc/ng/common/libgomp/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/libgomp/default.nix
+@@ -13,30 +13,35 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "libgomp";
+   inherit version;
+ 
+-  src = runCommand "libgomp-src-${version}" { src = monorepoSrc; } ''
+-    runPhase unpackPhase
+-
+-    mkdir -p "$out/gcc"
+-    cp gcc/BASE-VER "$out/gcc"
+-    cp gcc/DATESTAMP "$out/gcc"
+-
+-    cp -r libgomp "$out"
+-    cp -r include "$out"
+-
+-    cp -r config "$out"
+-    cp -r multilib.am "$out"
+-    cp -r libtool.m4 "$out"
+-
+-    cp config.guess "$out"
+-    cp config.rpath "$out"
+-    cp config.sub "$out"
+-    cp config-ml.in "$out"
+-    cp ltmain.sh "$out"
+-    cp install-sh "$out"
+-    cp mkinstalldirs "$out"
+-
+-    [[ -f MD5SUMS ]]; cp MD5SUMS "$out"
+-  '';
++  src = runCommand "libgomp-src-${version}" { src = monorepoSrc; } (
++    ''
++      runPhase unpackPhase
++
++      mkdir -p "$out/gcc"
++      cp gcc/BASE-VER "$out/gcc"
++      cp gcc/DATESTAMP "$out/gcc"
++
++      cp -r libgomp "$out"
++      cp -r include "$out"
++
++      cp -r config "$out"
++      cp -r multilib.am "$out"
++      cp -r libtool.m4 "$out"
++
++      cp config.guess "$out"
++      cp config.rpath "$out"
++      cp config.sub "$out"
++      cp config-ml.in "$out"
++      cp ltmain.sh "$out"
++      cp install-sh "$out"
++      cp mkinstalldirs "$out"
++
++    ''
++    # `MD5SUMS` exists only in release tarballs, not in a VCS checkout.
++    + ''
++      if [[ -f MD5SUMS ]]; then cp MD5SUMS "$out"; fi
++    ''
++  );
+ 
+   outputs = [
+     "out"
+diff --git a/pkgs/development/compilers/gcc/ng/common/libiberty/default.nix b/pkgs/development/compilers/gcc/ng/common/libiberty/default.nix
+index a83d9580dabc..28a099b9f9fb 100644
+--- a/pkgs/development/compilers/gcc/ng/common/libiberty/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/libiberty/default.nix
+@@ -11,26 +11,31 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "libiberty";
+   inherit version;
+ 
+-  src = runCommand "libiberty-src-${version}" { src = monorepoSrc; } ''
+-    runPhase unpackPhase
++  src = runCommand "libiberty-src-${version}" { src = monorepoSrc; } (
++    ''
++      runPhase unpackPhase
+ 
+-    mkdir -p "$out/gcc"
+-    cp gcc/BASE-VER "$out/gcc"
+-    cp gcc/DATESTAMP "$out/gcc"
++      mkdir -p "$out/gcc"
++      cp gcc/BASE-VER "$out/gcc"
++      cp gcc/DATESTAMP "$out/gcc"
+ 
+-    cp -r include "$out"
+-    cp -r libiberty "$out"
++      cp -r include "$out"
++      cp -r libiberty "$out"
+ 
+-    cp config.guess "$out"
+-    cp config.rpath "$out"
+-    cp config.sub "$out"
+-    cp config-ml.in "$out"
+-    cp ltmain.sh "$out"
+-    cp install-sh "$out"
+-    cp mkinstalldirs "$out"
++      cp config.guess "$out"
++      cp config.rpath "$out"
++      cp config.sub "$out"
++      cp config-ml.in "$out"
++      cp ltmain.sh "$out"
++      cp install-sh "$out"
++      cp mkinstalldirs "$out"
+ 
+-    [[ -f MD5SUMS ]]; cp MD5SUMS "$out"
+-  '';
++    ''
++    # `MD5SUMS` exists only in release tarballs, not in a VCS checkout.
++    + ''
++      if [[ -f MD5SUMS ]]; then cp MD5SUMS "$out"; fi
++    ''
++  );
+ 
+   outputs = [
+     "out"
+diff --git a/pkgs/development/compilers/gcc/ng/common/libquadmath/default.nix b/pkgs/development/compilers/gcc/ng/common/libquadmath/default.nix
+index 982b4177b749..41e309459027 100644
+--- a/pkgs/development/compilers/gcc/ng/common/libquadmath/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/libquadmath/default.nix
+@@ -11,25 +11,30 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "libquadmath";
+   inherit version;
+ 
+-  src = runCommand "libquadmath-src-${version}" { src = monorepoSrc; } ''
+-    runPhase unpackPhase
+-
+-    mkdir -p "$out/gcc"
+-    cp gcc/BASE-VER "$out/gcc"
+-    cp gcc/DATESTAMP "$out/gcc"
+-
+-    cp -r libquadmath "$out"
+-
+-    cp config.guess "$out"
+-    cp config.rpath "$out"
+-    cp config.sub "$out"
+-    cp config-ml.in "$out"
+-    cp ltmain.sh "$out"
+-    cp install-sh "$out"
+-    cp mkinstalldirs "$out"
+-
+-    [[ -f MD5SUMS ]]; cp MD5SUMS "$out"
+-  '';
++  src = runCommand "libquadmath-src-${version}" { src = monorepoSrc; } (
++    ''
++      runPhase unpackPhase
++
++      mkdir -p "$out/gcc"
++      cp gcc/BASE-VER "$out/gcc"
++      cp gcc/DATESTAMP "$out/gcc"
++
++      cp -r libquadmath "$out"
++
++      cp config.guess "$out"
++      cp config.rpath "$out"
++      cp config.sub "$out"
++      cp config-ml.in "$out"
++      cp ltmain.sh "$out"
++      cp install-sh "$out"
++      cp mkinstalldirs "$out"
++
++    ''
++    # `MD5SUMS` exists only in release tarballs, not in a VCS checkout.
++    + ''
++      if [[ -f MD5SUMS ]]; then cp MD5SUMS "$out"; fi
++    ''
++  );
+ 
+   sourceRoot = "${finalAttrs.src.name}/libquadmath";
+ 
+diff --git a/pkgs/development/compilers/gcc/ng/common/libsanitizer/default.nix b/pkgs/development/compilers/gcc/ng/common/libsanitizer/default.nix
+index b42736d122bd..c90ed42e5848 100644
+--- a/pkgs/development/compilers/gcc/ng/common/libsanitizer/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/libsanitizer/default.nix
+@@ -12,25 +12,30 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "libsanitizer";
+   inherit version;
+ 
+-  src = runCommand "libsanitizer-src-${version}" { src = monorepoSrc; } ''
+-    runPhase unpackPhase
+-
+-    mkdir -p "$out/gcc"
+-    cp gcc/BASE-VER "$out/gcc"
+-    cp gcc/DATESTAMP "$out/gcc"
+-
+-    cp -r libsanitizer "$out"
+-
+-    cp config.guess "$out"
+-    cp config.rpath "$out"
+-    cp config.sub "$out"
+-    cp config-ml.in "$out"
+-    cp ltmain.sh "$out"
+-    cp install-sh "$out"
+-    cp mkinstalldirs "$out"
+-
+-    [[ -f MD5SUMS ]]; cp MD5SUMS "$out"
+-  '';
++  src = runCommand "libsanitizer-src-${version}" { src = monorepoSrc; } (
++    ''
++      runPhase unpackPhase
++
++      mkdir -p "$out/gcc"
++      cp gcc/BASE-VER "$out/gcc"
++      cp gcc/DATESTAMP "$out/gcc"
++
++      cp -r libsanitizer "$out"
++
++      cp config.guess "$out"
++      cp config.rpath "$out"
++      cp config.sub "$out"
++      cp config-ml.in "$out"
++      cp ltmain.sh "$out"
++      cp install-sh "$out"
++      cp mkinstalldirs "$out"
++
++    ''
++    # `MD5SUMS` exists only in release tarballs, not in a VCS checkout.
++    + ''
++      if [[ -f MD5SUMS ]]; then cp MD5SUMS "$out"; fi
++    ''
++  );
+ 
+   sourceRoot = "${finalAttrs.src.name}/libsanitizer";
+ 
+diff --git a/pkgs/development/compilers/gcc/ng/common/libssp/default.nix b/pkgs/development/compilers/gcc/ng/common/libssp/default.nix
+index bcc5d4b9c2e3..45840d75f3bb 100644
+--- a/pkgs/development/compilers/gcc/ng/common/libssp/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/libssp/default.nix
+@@ -14,28 +14,33 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "libssp";
+   inherit version;
+ 
+-  src = runCommand "libssp-src-${version}" { src = monorepoSrc; } ''
+-    runPhase unpackPhase
+-
+-    mkdir -p "$out/gcc"
+-    cp gcc/BASE-VER "$out/gcc"
+-    cp gcc/DATESTAMP "$out/gcc"
+-
+-    cp -r libssp "$out"
+-
+-    cp -r config "$out"
+-    cp -r multilib.am "$out"
+-
+-    cp config.guess "$out"
+-    cp config.rpath "$out"
+-    cp config.sub "$out"
+-    cp config-ml.in "$out"
+-    cp ltmain.sh "$out"
+-    cp install-sh "$out"
+-    cp mkinstalldirs "$out"
+-
+-    [[ -f MD5SUMS ]]; cp MD5SUMS "$out"
+-  '';
++  src = runCommand "libssp-src-${version}" { src = monorepoSrc; } (
++    ''
++      runPhase unpackPhase
++
++      mkdir -p "$out/gcc"
++      cp gcc/BASE-VER "$out/gcc"
++      cp gcc/DATESTAMP "$out/gcc"
++
++      cp -r libssp "$out"
++
++      cp -r config "$out"
++      cp -r multilib.am "$out"
++
++      cp config.guess "$out"
++      cp config.rpath "$out"
++      cp config.sub "$out"
++      cp config-ml.in "$out"
++      cp ltmain.sh "$out"
++      cp install-sh "$out"
++      cp mkinstalldirs "$out"
++
++    ''
++    # `MD5SUMS` exists only in release tarballs, not in a VCS checkout.
++    + ''
++      if [[ -f MD5SUMS ]]; then cp MD5SUMS "$out"; fi
++    ''
++  );
+ 
+   outputs = [
+     "out"
+diff --git a/pkgs/development/compilers/gcc/ng/common/libstdcxx/default.nix b/pkgs/development/compilers/gcc/ng/common/libstdcxx/default.nix
+index 8e43df2ab635..48309b851e68 100644
+--- a/pkgs/development/compilers/gcc/ng/common/libstdcxx/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/libstdcxx/default.nix
+@@ -15,36 +15,41 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "libstdcxx";
+   inherit version;
+ 
+-  src = runCommand "libstdcxx-src-${version}" { src = monorepoSrc; } ''
+-    runPhase unpackPhase
+-
+-    mkdir -p "$out/gcc"
+-    cp gcc/BASE-VER "$out/gcc"
+-    cp gcc/DATESTAMP "$out/gcc"
+-
+-    mkdir -p "$out/libgcc"
+-    cp libgcc/gthr*.h "$out/libgcc"
+-    cp libgcc/unwind-pe.h "$out/libgcc"
+-
+-    cp -r libstdc++-v3 "$out"
+-
+-    cp -r libiberty "$out"
+-    cp -r include "$out"
+-    cp -r contrib "$out"
+-
+-    cp -r config "$out"
+-    cp -r multilib.am "$out"
+-
+-    cp config.guess "$out"
+-    cp config.rpath "$out"
+-    cp config.sub "$out"
+-    cp config-ml.in "$out"
+-    cp ltmain.sh "$out"
+-    cp install-sh "$out"
+-    cp mkinstalldirs "$out"
+-
+-    [[ -f MD5SUMS ]]; cp MD5SUMS "$out"
+-  '';
++  src = runCommand "libstdcxx-src-${version}" { src = monorepoSrc; } (
++    ''
++      runPhase unpackPhase
++
++      mkdir -p "$out/gcc"
++      cp gcc/BASE-VER "$out/gcc"
++      cp gcc/DATESTAMP "$out/gcc"
++
++      mkdir -p "$out/libgcc"
++      cp libgcc/gthr*.h "$out/libgcc"
++      cp libgcc/unwind-pe.h "$out/libgcc"
++
++      cp -r libstdc++-v3 "$out"
++
++      cp -r libiberty "$out"
++      cp -r include "$out"
++      cp -r contrib "$out"
++
++      cp -r config "$out"
++      cp -r multilib.am "$out"
++
++      cp config.guess "$out"
++      cp config.rpath "$out"
++      cp config.sub "$out"
++      cp config-ml.in "$out"
++      cp ltmain.sh "$out"
++      cp install-sh "$out"
++      cp mkinstalldirs "$out"
++
++    ''
++    # `MD5SUMS` exists only in release tarballs, not in a VCS checkout.
++    + ''
++      if [[ -f MD5SUMS ]]; then cp MD5SUMS "$out"; fi
++    ''
++  );
+ 
+   outputs = [
+     "out"
