@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas.gerbet@3ds.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ladybird: mark vulnerable to CVE-2026-58592
-Date: Tue, 11 Aug 2026 09:48:59 +0000
-Message-ID: <551423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ladybird: mark vulnerable to CVE-2026-58592
+Date: Tue, 11 Aug 2026 09:49:00 +0000
+Message-ID: <551423.patch.e0b5f49f510f@nixpkgs.nixlore.dev>
+In-Reply-To: <551423@nixpkgs.nixlore.dev>
+References: <551423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551423/commits/e0b5f49f510f845b3b1f12b3fe4ce7878f468c04
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #551422.
+Does not look like it was fixed upstream.
+We also appears to be missing proper maintenance within nixpkgs,
+the last update has not been backported to 26.05.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Closes #538210
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c3e99a04af018005ec22f8faf83b4e865a7185f0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551423
-base-commit: 7181f3b688bd36a271819119bb697823ec5b7398
+ pkgs/by-name/la/ladybird/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/la/ladybird/package.nix b/pkgs/by-name/la/ladybird/package.nix
+index 47d584108578..2e618f0d6c5d 100644
+--- a/pkgs/by-name/la/ladybird/package.nix
++++ b/pkgs/by-name/la/ladybird/package.nix
+@@ -195,5 +195,8 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+     mainProgram = "Ladybird";
+     broken = stdenv.hostPlatform.isDarwin;
++    knownVulnerabilities = [
++      "CVE-2026-58592"
++    ];
+   };
+ })
