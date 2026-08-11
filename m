@@ -1,193 +1,130 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] gcc/ng: put the target libc's headers where they belong
-Date: Tue, 11 Aug 2026 00:16:00 +0000
-Message-ID: <551313.patch.f39d68cbf9b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] gcc/ng: put libstdc++'s library and headers where each belongs
+Date: Tue, 11 Aug 2026 00:16:01 +0000
+Message-ID: <551313.patch.a1a1eb029ba0@nixpkgs.nixlore.dev>
 In-Reply-To: <551313@nixpkgs.nixlore.dev>
 References: <551313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551313/commits/f39d68cbf9b40e5355af59e14928250d3110bfef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551313/commits/a1a1eb029ba0963d006caea3e42541b5ee72b1ac
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One question in three places: which part of the split set carries the
-target libc, and what happens where there is none yet.
+Two halves of how the compiler finds libstdc++.
 
-The compiler was configured with
-`--with-sysroot=${lib.getDev targetPackages.libc}`, so every libc change
-moved `gcc-unwrapped` -- the most expensive thing here to rebuild, and
-exactly the coupling this split exists to remove. cc-wrapper already
-supplies the target libc, the same way the LLVM set leaves `clang`
-carrying none. Measured with a behaviour-free libc change: before,
-`gcc-unwrapped` moves, hours; after, `gcc-unwrapped` and `libgcc` are
-byte-identical and only `libstdcxx` and the wrapper move, minutes.
+The library was not on the link path. `wrapCCWith` was given
+`libcxx = libstdcxx`, which tells cc-wrapper where the C++ headers live
+but does not put the library where a GNU compiler looks, so every C++
+link failed with `cannot find -lstdc++`. Add `-B${libstdcxx}/lib`, as
+libgcc, libssp, libatomic and libgomp already are.
 
-libgcc is where the headers are wanted, and it wants them twice. First,
-`gcc/configure` sets `inhibit_libc=true` when host != target and
-`$target_header_dir/stdio.h` is absent, which makes `tsystem.h` skip
-`<unistd.h>` and friends. That is fine for the generic sources and fatal
-for the target-specific ones that need libc declarations, which fail as
-`implicit declaration of function 'profil'` and the like.
-`target_header_dir` comes from `--with-sysroot`, not `--with-headers`, so
-point the sysroot pair at whichever libc the compiler carries -- read
-off `stdenv.cc.libc`, which in the pre-libc build is `preLibcHeaders`,
-the header-only package nixpkgs already keeps for this stage (NetBSD,
-MinGW, Cygwin), and nothing at all elsewhere. Being headers-only, a libc
-change still leaves the pre-libc libgcc byte-identical.
+The headers had the opposite problem: found too eagerly, by the wrong
+language. libstdc++ deliberately ships headers named after C headers --
+`math.h`, `stdlib.h`, `complex.h`, `stdckdint.h`, `stdbit.h`,
+`stdatomic.h`, `tgmath.h`, `fenv.h` -- whose purpose is to shadow the C
+ones when compiling C++. Installed into `$dev/include` they shadowed
+unconditionally, since `libcxx` is a propagated target-target dep of
+cc-wrapper and the setup hook puts that directory on the **C** include
+path of everything built with the compiler. Under C, libstdc++'s
+`<stdckdint.h>` is an empty shell, so its functions vanish:
 
-Reading it off the compiler rather than naming `preLibcHeaders` also
-fixes glibc and musl, which matched no branch of `preLibcHeaders`, got no
-sysroot at all, and so built their real libgcc with `inhibit_libc` set.
-That is silent -- it compiles, links and installs cleanly, and
-`_eprintf.o` simply comes out empty:
+    bash:      braces.c: implicit declaration of function 'ckd_sub'
+    coreutils: randperm.c: implicit declaration of function 'stdc_bit_width'
 
-    aarch64-unknown-linux-gnu libgcc.a
-    before  413014 bytes, `__eprintf` absent
-    after   415276 bytes, `__eprintf` present
-
-The real libc is already an input to that build through `stdenv.cc`, so
-naming it here adds no coupling. Dropping the flag instead was the other
-option; NetBSD shows the cost, where all 334 libgcc compiles gain
-`-Dinhibit_libc` and the same symbol disappears there too.
-
-Second, `limits.h`. gcc's chains to the target libc's with
-`#include_next`, and that is the right header to ship: it names no libc,
-so it stays correct for whatever is on the include path later. Where the
-compiler has a libc -- headers-only or real -- the chain resolves, and
-must: those same sources want `PATH_MAX` from it. Where it does not, the
-chain has nowhere
-to land and even configure's `AC_PROG_CPP` probe fails, since it includes
-`<limits.h>` precisely because that "exists even on freestanding
-compilers", after which it falls back to `/lib/cpp` and reports that:
-
-    checking how to run the C preprocessor... /lib/cpp
-    configure: error: C preprocessor "/lib/cpp" fails sanity check
-
-Only then, put gcc's own `glimits.h` earlier on the include path for this
-build. That is the self-contained variant, the same file gcc installs
-when configured against no libc. It is build-local: the compiler keeps
-shipping the chained header.
-
-Fixing the compiler instead is wrong, and glibc catches it at once --
-`bits/stdlib.h:98: #error "Assumed value of MB_LEN_MAX wrong"` while
-building libgomp. `limits.h` is the only header libgcc wanted on glibc
-and musl, which is why this is one build-local include path rather than a
-header package per libc.
-
-Verified by building `stdenv.cc` for `aarch64-unknown-linux-gnu` and
-`aarch64-unknown-linux-musl`, neither of which worked before;
-`x86_64-unknown-netbsd`, whose bootstrap compiler carries
-`preLibcHeaders`, uses those headers and carries no freestanding include
-path.
+Both build fine with monolithic GCC, whose libstdc++ headers live in
+`include/c++/$ver` and are added by the g++ driver alone. Install them
+into a sibling `include-cxx`, which keeps them off C's include path while
+staying findable for C++; no version or target subdirectory is needed,
+since the store path already separates one libstdc++ from another.
 
 Assisted-by: Claude Code (Claude Opus 5)
 ---
- .../compilers/gcc/ng/common/gcc/default.nix   | 26 +++++++++++---
- .../gcc/ng/common/libgcc/default.nix          | 34 +++++++++++++++++++
- 2 files changed, 56 insertions(+), 4 deletions(-)
+ pkgs/build-support/cc-wrapper/default.nix        | 10 ++++++++--
+ .../gcc/ng/15/libstdcxx/force-regular-dirs.patch | 16 ++++++++++++++--
+ .../compilers/gcc/ng/common/default.nix          |  6 ++++++
+ 3 files changed, 28 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/ng/common/gcc/default.nix b/pkgs/development/compilers/gcc/ng/common/gcc/default.nix
-index d37a89aa83db..fd282acfda67 100644
---- a/pkgs/development/compilers/gcc/ng/common/gcc/default.nix
-+++ b/pkgs/development/compilers/gcc/ng/common/gcc/default.nix
-@@ -35,8 +35,6 @@
-   fromVCS ? false,
-   getVersionFile,
-   buildGccPackages,
--  targetPackages,
--  libc,
-   bintools,
-   # Build the shared runtime libraries, and so have the driver's specs emit
-   # `-lgcc_s`. Derived the way the monolithic build derives it.
-@@ -300,8 +298,14 @@ stdenv.mkDerivation (finalAttrs: {
-     "--with-system-zlib"
-     "--without-included-gettext"
-     "--enable-linker-build-id"
--    "--with-sysroot=${lib.getDev (targetPackages.libc or libc)}"
--    "--with-native-system-header-dir=/include"
-+    # Deliberately *no* `--with-sysroot` / `--with-native-system-header-dir`
-+    # pointing at the target libc. Baking a libc store path into the compiler
-+    # makes every libc change rebuild the compiler, which is precisely the
-+    # coupling this split package set exists to remove. cc-wrapper already
-+    # supplies the target libc (`-idirafter <libc.dev>/include` and the
-+    # corresponding `-B`/`-L` flags), so the compiler proper does not need to
-+    # know about it -- exactly as in the LLVM package set, where `clang`
-+    # likewise carries no libc reference (`--without-headers` above).
-   ]
-   ++ lib.optionals enablePlugin [
-     "--enable-plugin"
-@@ -314,6 +318,20 @@ stdenv.mkDerivation (finalAttrs: {
-       "--with-multilib-list="
-     ];
- 
-+  # `LIMITS_H_TEST` decides whether gcc's generated `syslimits.h` chains to the
-+  # target libc's `limits.h` (`#include_next`) or is emitted self-contained. It
-+  # defaults to a `[ -f $(BUILD_SYSTEM_HEADER_DIR)/limits.h ]` probe, which
-+  # necessarily fails here: we deliberately do not point the compiler at a
-+  # sysroot (see `configureFlags`), so there is no libc for it to find at build
-+  # time.
-+  #
-+  # Self-contained is the wrong answer regardless. Every target in this package
-+  # set is hosted, and cc-wrapper always supplies a libc, so the chained header
-+  # is what resolves correctly at *use* time. Without it, anything the libc's
-+  # `limits.h` defines and gcc's does not -- `PATH_MAX` being the common one --
-+  # goes missing from every libgcc source that needs it.
-+  makeFlags = [ "LIMITS_H_TEST=true" ];
-+
-   doCheck = false;
- 
-   postInstall = ''
-diff --git a/pkgs/development/compilers/gcc/ng/common/libgcc/default.nix b/pkgs/development/compilers/gcc/ng/common/libgcc/default.nix
-index 9c5979ef255c..29220191a26d 100644
---- a/pkgs/development/compilers/gcc/ng/common/libgcc/default.nix
-+++ b/pkgs/development/compilers/gcc/ng/common/libgcc/default.nix
-@@ -120,6 +120,25 @@ stdenv.mkDerivation (finalAttrs: {
-     lib.optionalString enableShared (
-       import ../../../common/libgcc-buildstuff.nix { inherit lib stdenv; }
-     )
-+    # gcc's installed `limits.h` chains to the target libc's with
-+    # `#include_next`. Where the compiler has a libc — headers-only or real —
-+    # that resolves, and it has to: some targets build libgcc sources that need
-+    # what only the libc header defines. Where it does not, the chain has
-+    # nowhere to land, and
-+    # even configure's `AC_PROG_CPP` probe fails -- it includes `<limits.h>`
-+    # precisely because that "exists even on freestanding compilers" -- after
-+    # which configure falls back to `/lib/cpp` and reports that as the error.
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index bf079f1b0e53..d926d85425a3 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -804,9 +804,15 @@ stdenvNoCC.mkDerivation {
+       include -cxx-isystem "${getDev libcxx}/include/c++/v1" >> $out/nix-support/libcxx-cxxflags
+       echo "-stdlib=libc++" >> $out/nix-support/libcxx-ldflags
+     ''
+-    # GCC NG friendly libc++
++    # This is the GCC NG case, libstdc++ is being built as a separate package.
 +    #
-+    # Only in that case, put gcc's own `glimits.h` earlier on the include path
-+    # for this build. That is the self-contained variant, the same file gcc
-+    # installs when configured against no libc, so nothing is invented here.
-+    # The compiler keeps shipping the chained header either way, which is what
-+    # has to stay correct for everything compiled against a real libc later.
-+    + lib.optionalString (libc == null) ''
-+      mkdir -p "$NIX_BUILD_TOP/freestanding-include"
-+      cp gcc/glimits.h "$NIX_BUILD_TOP/freestanding-include/limits.h"
-+      export NIX_CFLAGS_COMPILE="-isystem $NIX_BUILD_TOP/freestanding-include ''${NIX_CFLAGS_COMPILE-}"
-+    ''
-     + ''
-       sourceRoot=$(readlink -e "./libgcc")
-     '';
-@@ -250,6 +269,21 @@ stdenv.mkDerivation (finalAttrs: {
++    # Point at `include-cxx`, not `include`. `libcxx` is also a propagated
++    # target-target dep, so the generic setup hook puts its `include` on the *C*
++    # include path -- and libstdc++ ships headers named after C headers
++    # (`math.h`, `stdlib.h`, `stdckdint.h`, ...) that are only meant to shadow
++    # the C ones in C++. A sibling directory the setup hook ignores is enough.
+     + optionalString (libcxx != null && libcxx.isGNU or false) ''
+-      include -isystem "${getDev libcxx}/include" >> $out/nix-support/libcxx-cxxflags
++      include -isystem "${getDev libcxx}/include-cxx" >> $out/nix-support/libcxx-cxxflags
+     ''
  
-     "--with-system-zlib"
-   ]
-+  # `gcc/configure` sets `inhibit_libc=true` when host != target and
-+  # `$target_header_dir/stdio.h` does not exist. `inhibit_libc` makes
-+  # `tsystem.h` skip <unistd.h> and friends, which is fine for the generic
-+  # sources but breaks the target-specific ones that genuinely need libc
-+  # declarations -- the profiling support files are the usual casualty.
-+  #
-+  # `target_header_dir` is derived from `--with-sysroot`, *not* from
-+  # `--with-headers`, so the sysroot pair is what has to be set. Point it at
-+  # whichever libc the compiler carries, which in the bootstrap build is the
-+  # headers-only one. This affects only the `gcc/configure` run that generates
-+  # libgcc's makefile fragments, not the compiler that gets shipped.
-+  ++ lib.optionals (libc != null) [
-+    "--with-sysroot=${lib.getDev libc}"
-+    "--with-native-system-header-dir=/include"
-+  ]
-   ++
-     lib.optional (!stdenv.hostPlatform.isRiscV)
-       # RISC-V does not like it being empty
+     ##
+diff --git a/pkgs/development/compilers/gcc/ng/15/libstdcxx/force-regular-dirs.patch b/pkgs/development/compilers/gcc/ng/15/libstdcxx/force-regular-dirs.patch
+index e80cffdce1e7..2812ba748e80 100644
+--- a/pkgs/development/compilers/gcc/ng/15/libstdcxx/force-regular-dirs.patch
++++ b/pkgs/development/compilers/gcc/ng/15/libstdcxx/force-regular-dirs.patch
+@@ -1,9 +1,21 @@
+ From db427c55334dd2edc11397d3a92d55dc9c06d1c3 Mon Sep 17 00:00:00 2001
+ From: John Ericson <git@JohnEricson.me>
+ Date: Sun, 20 Jul 2025 14:20:00 -0400
+-Subject: [PATCH] libstdc++: Force regular include/lib dir
++Subject: [PATCH] libstdc++: Force regular lib dir, headers in include-cxx
+ 
+ Delete a bunch of unneeded logic to do this.
++
++The library goes straight in $(libdir), with no version-specific or
++target-specific subdirectory.
++
++The headers go in $(includedir)-cxx rather than $(includedir). libstdc++
++intentionally ships headers named after C headers -- `math.h`, `stdlib.h`,
++`complex.h`, `stdckdint.h` and friends -- whose whole purpose is to shadow
++the C ones when compiling C++. Installed into the ordinary include dir they
++shadow them when compiling *C* too, because the generic setup hook puts that
++directory on the C include path. A sibling directory keeps them out of C's
++way while staying findable for C++; no version or target subdirectory is
++needed, since the store path already separates one libstdc++ from another.
+ ---
+  libstdc++-v3/acinclude.m4        | 80 ++------------------------------
+  libstdc++-v3/include/Makefile.am |  2 +-
+@@ -21,7 +33,7 @@ index a0094c2dd95..a0718dff394 100644
+ -  glibcxx_toolexeclibdir=no
+ +  glibcxx_toolexecdir='$(libdir)'
+ +  glibcxx_toolexeclibdir='$(libdir)'
+-+  gxx_include_dir='$(includedir)'
+++  gxx_include_dir='$(includedir)-cxx'
+    glibcxx_prefixdir=$prefix
+  
+ -  AC_MSG_CHECKING([for gxx-include-dir])
+diff --git a/pkgs/development/compilers/gcc/ng/common/default.nix b/pkgs/development/compilers/gcc/ng/common/default.nix
+index 9ae438ff5e32..84c31c3bf9d6 100644
+--- a/pkgs/development/compilers/gcc/ng/common/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/default.nix
+@@ -131,6 +131,7 @@ makeScopeWithSplicing' {
+           "-B${targetGccPackages.libssp}/lib"
+           "-B${targetGccPackages.libatomic}/lib"
+           "-B${targetGccPackages.libgomp}/lib"
++          "-B${targetGccPackages.libstdcxx}/lib"
+           "-B${targetGccPackages.libgfortran}/lib/"
+         ];
+       };
+@@ -163,6 +164,11 @@ makeScopeWithSplicing' {
+           "-B${targetGccPackages.libssp}/lib"
+           "-B${targetGccPackages.libatomic}/lib"
+           "-B${targetGccPackages.libgomp}/lib"
++          # `libcxx` above tells cc-wrapper where the C++ *headers* are; it does
++          # not put the library itself on the link path for a GNU compiler. So
++          # every C++ link failed with `cannot find -lstdc++` until this was
++          # added, in the same style as the other runtime libraries.
++          "-B${targetGccPackages.libstdcxx}/lib"
+           "-I${targetGccPackages.libgomp}/lib/gcc/${metadata.release_version}/include"
+         ];
+       };
