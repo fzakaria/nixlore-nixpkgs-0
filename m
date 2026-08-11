@@ -1,22 +1,15 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hunk: move skills to `$out/share/skills/hunk`
-Date: Tue, 11 Aug 2026 09:11:38 +0000
-Message-ID: <551371.rc3756636909@nixpkgs.nixlore.dev>
-In-Reply-To: <551371.rc3756285805@nixpkgs.nixlore.dev>
-References: <551371@nixpkgs.nixlore.dev> <551371.rc3756285805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.corePlugins: set pname and version instead of name
+Date: Tue, 11 Aug 2026 09:12:17 +0000
+Message-ID: <551394.merged.1786439537@nixpkgs.nixlore.dev>
+In-Reply-To: <551394@nixpkgs.nixlore.dev>
+References: <551394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551371#discussion_r3756636909
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551394
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hu/hunk/package.nix b/pkgs/by-name/hu/hunk/package.nix
-> @@ -121,6 +130,7 @@ stdenv.mkDerivation {
->      runHook preInstallCheck
->  
->      $out/bin/hunk --version | grep -F ${version}
-> +    test -f $out/share/skills/$pname/hunk-review/SKILL.md
-
-Actually, I wouldn't even call in nit :D Good catch, thanks!
+Merged into master as a769e26b6c0948d1b5b4e9f52533f49110a1e795.
