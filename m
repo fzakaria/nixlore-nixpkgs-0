@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pkg-config: enable structuredAttrs
-Date: Tue, 11 Aug 2026 12:17:09 +0000
-Message-ID: <551474.patch.f17d8319297c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pkg-config-unwrapped: enable structuredAttrs
+Date: Tue, 11 Aug 2026 12:17:10 +0000
+Message-ID: <551474.patch.84a004e6e725@nixpkgs.nixlore.dev>
 In-Reply-To: <551474@nixpkgs.nixlore.dev>
 References: <551474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551474/commits/f17d8319297ccd3c51eb9f15c7ee6a6e0caa42ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551474/commits/84a004e6e72520dff24137487a0a04a6cc367caf
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/pkg-config-wrapper/default.nix | 2 ++
+ pkgs/by-name/pk/pkg-config-unwrapped/package.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/build-support/pkg-config-wrapper/default.nix b/pkgs/build-support/pkg-config-wrapper/default.nix
-index c18100df2acc..7ae6b0207c73 100644
---- a/pkgs/build-support/pkg-config-wrapper/default.nix
-+++ b/pkgs/build-support/pkg-config-wrapper/default.nix
-@@ -180,6 +180,8 @@ stdenv.mkDerivation {
-       ;
-   };
+diff --git a/pkgs/by-name/pk/pkg-config-unwrapped/package.nix b/pkgs/by-name/pk/pkg-config-unwrapped/package.nix
+index e4c27e74af75..f3aee6a2b369 100644
+--- a/pkgs/by-name/pk/pkg-config-unwrapped/package.nix
++++ b/pkgs/by-name/pk/pkg-config-unwrapped/package.nix
+@@ -77,6 +77,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postInstall = ''rm -f "$out"/bin/*-pkg-config''; # clean the duplicate file
  
 +  __structuredAttrs = true;
 +
-   meta =
-     let
-       pkg-config_ = optionalAttrs (pkg-config != null) pkg-config;
+   meta = {
+     description = "Tool that allows packages to find out information about other packages";
+     homepage = "http://pkg-config.freedesktop.org/wiki/";
