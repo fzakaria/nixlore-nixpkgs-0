@@ -1,40 +1,51 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asciidoc: enable structuredAttrs, use tag
-Date: Tue, 11 Aug 2026 21:08:25 +0000
-Message-ID: <551633.patch.53c7fb0c804e@nixpkgs.nixlore.dev>
-In-Reply-To: <551633@nixpkgs.nixlore.dev>
-References: <551633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] sqlite: enable strictDeps, enable structuredAttrs, modernize
+Date: Tue, 11 Aug 2026 21:09:02 +0000
+Message-ID: <551634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551633/commits/53c7fb0c804e8b8a5cad426dca1cebcb8b508409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551634
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/asciidoc/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Split off from https://github.com/NixOS/nixpkgs/pull/551108
 
-diff --git a/pkgs/by-name/as/asciidoc/package.nix b/pkgs/by-name/as/asciidoc/package.nix
-index 5aee5a2d9108..8ceb6a06a487 100644
---- a/pkgs/by-name/as/asciidoc/package.nix
-+++ b/pkgs/by-name/as/asciidoc/package.nix
-@@ -151,7 +151,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "asciidoc-py";
-     repo = "asciidoc-py";
--    rev = finalAttrs.version;
-+    tag = finalAttrs.version;
-     hash = "sha256-td3C7xTWfSzdo9Bbz0dHW2oPaCQYmUE9H2sUFfg5HH0=";
-   };
- 
-@@ -320,6 +320,8 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     runHook postCheck
-   '';
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Text-based document generation system";
-     longDescription = ''
+With `separateDebugInfo = false;` the CA hashes for the outputs don't change.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551634
+base-commit: d1f8b8ab3528af0acd486255e9e093db21ae088f
