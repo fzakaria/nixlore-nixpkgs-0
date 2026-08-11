@@ -1,29 +1,17 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] photogimp: init at 3.1
-Date: Tue, 11 Aug 2026 17:50:31 +0000
-Message-ID: <551111.rc3760391847@nixpkgs.nixlore.dev>
-In-Reply-To: <551111.patch.5a9ff9f29922@nixpkgs.nixlore.dev>
-References: <551111@nixpkgs.nixlore.dev> <551111.patch.5a9ff9f29922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/phosh: set i18n.inputMethod to ibus for functional OSK
+Date: Tue, 11 Aug 2026 17:50:39 +0000
+Message-ID: <551433.r4909194501@nixpkgs.nixlore.dev>
+In-Reply-To: <551433@nixpkgs.nixlore.dev>
+References: <551433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551111#discussion_r3760391847
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551433#pullrequestreview-4909194501
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/photogimp/package.nix b/pkgs/by-name/ph/photogimp/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +    description = "A patch for GIMP 3+ for Adobe Photoshop users";
-> +    homepage = "https://github.com/Diolinux/PhotoGIMP";
-> +    license = licenses.gpl3Plus;
-> +    mainProgram = "photogimp";
-> +    maintainers = with maintainers; [ Yonnix ];
-> +    platforms = platforms.linux;
-> +  };
-> +}
+Approved.
 
-```suggestion
-})
-```
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>
