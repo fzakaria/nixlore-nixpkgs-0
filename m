@@ -1,17 +1,27 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "nullcubee" <nullcubee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware.printers: add ensureClasses option
-Date: Sun, 09 Aug 2026 05:13:06 +0000
-Message-ID: <524127.r4890572094@nixpkgs.nixlore.dev>
-In-Reply-To: <524127@nixpkgs.nixlore.dev>
-References: <524127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pelican-panel: init, nixos/tests/pelican-panel: init, nixos/pelican-wings: init, pelican-panel: init at 1.0.0-rc.2, pelican-wings: init at 1.0.0-rc.1
+Date: Tue, 11 Aug 2026 04:58:03 +0000
+Message-ID: <524420.rc3755331087@nixpkgs.nixlore.dev>
+In-Reply-To: <524420.patch.4808a47370c9@nixpkgs.nixlore.dev>
+References: <524420@nixpkgs.nixlore.dev> <524420.patch.4808a47370c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524127#pullrequestreview-4890572094
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420#discussion_r3755331087
+X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/misc/pelican-panel.nix b/nixos/modules/services/misc/pelican-panel.nix
+> @@ -0,0 +1,318 @@
+> [...]
+> +  lib,
+> +  config,
+> +  pkgs,
+> +  ...
+> +}:
+> +let
+> +  cfg = config.services.pelican-panel;
+> +  panel = pkgs.pelican-panel;
 
-Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
+This should be turned into a module option if possible.
