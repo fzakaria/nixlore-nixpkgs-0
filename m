@@ -1,51 +1,72 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "Ayush Thoren" <ayushthoren@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] kitty: 0.47.4 -> 0.48.0
-Date: Tue, 11 Aug 2026 09:22:31 +0000
-Message-ID: <551420.patch.74bc45357dc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] kitty: fix libxkbcommon runtime lookup
+Date: Tue, 11 Aug 2026 09:22:32 +0000
+Message-ID: <551420.patch.2b281d308c56@nixpkgs.nixlore.dev>
 In-Reply-To: <551420@nixpkgs.nixlore.dev>
 References: <551420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551420/commits/74bc45357dc8f4b9e1b4716b3fd18797444ef353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551420/commits/2b281d308c568c3e4894b3c4854802e443097bd9
 X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://sw.kovidgoyal.net/kitty/changelog/#detailed-list-of-changes
-Diff: https://github.com/kovidgoyal/kitty/compare/v0.47.4...v0.48.0
-(cherry picked from commit f0d0d168406ee799e3b20c29b241c9361ea9fa09)
+(cherry picked from commit ec5218c4b6574091ed3e29e5858d57ae6d924542)
 ---
- pkgs/by-name/ki/kitty/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../ki/kitty/libxkbcommon-runtime-path.patch  | 23 +++++++++++++++++++
+ pkgs/by-name/ki/kitty/package.nix             |  4 ++++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/ki/kitty/libxkbcommon-runtime-path.patch
 
+diff --git a/pkgs/by-name/ki/kitty/libxkbcommon-runtime-path.patch b/pkgs/by-name/ki/kitty/libxkbcommon-runtime-path.patch
+new file mode 100644
+index 000000000000..aa7c5cedaeb1
+--- /dev/null
++++ b/pkgs/by-name/ki/kitty/libxkbcommon-runtime-path.patch
+@@ -0,0 +1,23 @@
++diff --git a/kitty/key_names.py b/kitty/key_names.py
++index 1c4ce3487..00d767d45 100644
++--- a/kitty/key_names.py
+++++ b/kitty/key_names.py
++@@ -59,17 +59,7 @@ if is_macos:
++ else:
++     def load_libxkb_lookup() -> LookupFunc:
++         import ctypes
++-        for suffix in ('.0', ''):
++-            with suppress(Exception):
++-                lib = ctypes.CDLL(f'libxkbcommon.so{suffix}')
++-                break
++-        else:
++-            from ctypes.util import find_library
++-            lname = find_library('xkbcommon')
++-            if lname is None:
++-                raise RuntimeError('Failed to find libxkbcommon')
++-            lib = ctypes.CDLL(lname)
++-
+++        lib = ctypes.CDLL('@libxkbcommon@')
++         f = lib.xkb_keysym_from_name
++         f.argtypes = [ctypes.c_char_p, ctypes.c_int]
++         f.restype = ctypes.c_int
 diff --git a/pkgs/by-name/ki/kitty/package.nix b/pkgs/by-name/ki/kitty/package.nix
-index b9483acf8a76..89f1c57fc6b9 100644
+index 89f1c57fc6b9..214377a2ef68 100644
 --- a/pkgs/by-name/ki/kitty/package.nix
 +++ b/pkgs/by-name/ki/kitty/package.nix
-@@ -50,21 +50,21 @@
- with python3Packages;
- buildPythonApplication rec {
-   pname = "kitty";
--  version = "0.47.4";
-+  version = "0.48.0";
-   pyproject = false;
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  replaceVars,
+   python3Packages,
+   libunistring,
+   harfbuzz,
+@@ -142,6 +143,9 @@ buildPythonApplication rec {
+     # OSError: master_fd is in error condition
+     ./disable-test_ssh_bootstrap_with_different_launchers.patch
  
-   src = fetchFromGitHub {
-     owner = "kovidgoyal";
-     repo = "kitty";
-     tag = "v${version}";
--    hash = "sha256-UDuWbWg7HiyJ4q/fVLLD+ZFmK74H2A2HRRwPoyGyGtU=";
-+    hash = "sha256-+x3saXQw+6BzBYfwwur0DiTaJZVNgOYKJ4UVzeScbtk=";
-   };
++    (replaceVars ./libxkbcommon-runtime-path.patch {
++      libxkbcommon = "${lib.getLib libxkbcommon}/lib/libxkbcommon.so.0";
++    })
+   ];
  
-   goModules =
-     (buildGo126Module {
-       pname = "kitty-go-modules";
-       inherit src version;
--      vendorHash = "sha256-o9S5KFT+9DRQ+OcZ5Wh8ZwtWE/19DYR810zCk+yUIr4=";
-+      vendorHash = "sha256-nxPca7xDgxQd8vXbGKGuKXmB5vu0d3me//m8AULJZ6o=";
-     }).goModules;
- 
-   buildInputs = [
+   hardeningDisable = [
