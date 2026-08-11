@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlink: fix build on darwin
-Date: Mon, 10 Aug 2026 23:28:29 +0000
-Message-ID: <433166.merged.1786404509@nixpkgs.nixlore.dev>
-In-Reply-To: <433166@nixpkgs.nixlore.dev>
-References: <433166@nixpkgs.nixlore.dev>
+Subject: Re: open-webui: duckduck search does not work
+Date: Tue, 11 Aug 2026 01:21:46 +0000
+Message-ID: <433156.c5247959563@nixpkgs.nixlore.dev>
+In-Reply-To: <433156@nixpkgs.nixlore.dev>
+References: <433156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/433166
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/433156#issuecomment-5247959563
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 670b65adf02436a8b3178945a56a00b9a378f690.
+Does not seem like a NixOS problem.
