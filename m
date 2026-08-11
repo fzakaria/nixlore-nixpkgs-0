@@ -1,32 +1,46 @@
-From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] pcloud: 2.1.0 -> 2.2.1
+Subject: [PATCH 1/1] palemoon-bin: 34.3.1 -> 34.3.2
 Date: Tue, 11 Aug 2026 20:13:02 +0000
-Message-ID: <551560.c5258313725@nixpkgs.nixlore.dev>
-In-Reply-To: <551560@nixpkgs.nixlore.dev>
-References: <551560@nixpkgs.nixlore.dev>
+Message-ID: <551601.patch.d4651aefb9ce@nixpkgs.nixlore.dev>
+In-Reply-To: <551601@nixpkgs.nixlore.dev>
+References: <551601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551560#issuecomment-5258313725
-X-GitHub-Login: nadir-ishiguro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551601/commits/d4651aefb9ce3086708c7ee221fb203232f04f5d
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Going by https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests:
+(cherry picked from commit 10f424263ed4b434ca04050cd58b3e8624e39df8)
+---
+ pkgs/by-name/pa/palemoon-bin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-> ### Automatically backporting changes
-> 
-> > [!Note]
-> > You have to be a [Nixpkgs maintainer](./maintainers) to automatically create a backport pull request.
-> 
-> Add the [`backport release-YY.MM` label](https://github.com/NixOS/nixpkgs/labels?q=backport) to the PR on the `master` branch.
-> This will cause [a GitHub Action](.github/workflows/backport.yml) to open a new PR to the `release-YY.MM` branch a few minutes later.
-> This can be done on both open or already merged pull requests.
-
-So a maintainer has to pick the appropriate label on the sidebar (cog/gear next to all the already existing labels), search for "backport release-26.05" and apply it. 
-
-Never tried it myself, because it hadn't come up with the packages I maintain. What *shouldn't* work is applying the label to only the newest update PR, because there would be one commit missing, so no clean cherry-pick.
-
-You could try and pick the first update PR and apply that label: https://github.com/NixOS/nixpkgs/pull/528765. Once that's picked up and applied to the 26.05 release, do the same for the new one. 
-
-I might be wrong but that's my current mental model.
+diff --git a/pkgs/by-name/pa/palemoon-bin/package.nix b/pkgs/by-name/pa/palemoon-bin/package.nix
+index 7de709e66c33..74a1c54ca8c3 100644
+--- a/pkgs/by-name/pa/palemoon-bin/package.nix
++++ b/pkgs/by-name/pa/palemoon-bin/package.nix
+@@ -22,7 +22,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "palemoon-bin";
+-  version = "34.3.1";
++  version = "34.3.2";
+ 
+   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
+ 
+@@ -171,11 +171,11 @@ stdenv.mkDerivation (finalAttrs: {
+       {
+         gtk3 = fetchzip {
+           urls = urlRegionVariants "gtk3";
+-          hash = "sha256-PFsdDuer6mbxFrcT0rSADcOxunoJIo3Y6O4NG4R8ygY=";
++          hash = "sha256-zTkIluGSnbpPJGkVGiXKYBGBrOVbbEnarmlW4zKC+cQ=";
+         };
+         gtk2 = fetchzip {
+           urls = urlRegionVariants "gtk2";
+-          hash = "sha256-C48vM0LI6rPSS0wFVnPRlppT4I5EFnWzBFg/Rxw++Bw=";
++          hash = "sha256-xZDD9cMsgy8NZQnbCzQyCxOnU5S7BPW2NBDfyUmh3EQ=";
+         };
+       };
+ 
