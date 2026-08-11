@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nezha: 2.3.0 -> 2.3.2
-Date: Tue, 11 Aug 2026 09:03:52 +0000
-Message-ID: <551416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nezha: 2.3.0 -> 2.3.2
+Date: Tue, 11 Aug 2026 09:03:53 +0000
+Message-ID: <551416.patch.5f92ca5e8ecb@nixpkgs.nixlore.dev>
+In-Reply-To: <551416@nixpkgs.nixlore.dev>
+References: <551416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551416/commits/5f92ca5e8ecbceca9fd7c71a437458f0d5d097d8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #550750.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a2403e3f3c966bfc6e417b315b6061d67cd424ba)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551416
-base-commit: 10c9d6d779637da51b91f534761ccf85a57935ba
+ pkgs/by-name/ne/nezha/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nezha/package.nix b/pkgs/by-name/ne/nezha/package.nix
+index 5daa8fd5d48c..3c59f7afd1de 100644
+--- a/pkgs/by-name/ne/nezha/package.nix
++++ b/pkgs/by-name/ne/nezha/package.nix
+@@ -49,13 +49,13 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "nezha";
+-  version = "2.3.0";
++  version = "2.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "nezhahq";
+     repo = "nezha";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-wlGDNsh67pAuPPgae56bXrtDsgwuviLxiaZ6CrOi3go=";
++    hash = "sha256-C8xrgvek/QmjaFry2jT4fM/RfEg7MV4tVBCDKqn5Oho=";
+   };
+ 
+   proxyVendor = true;
+@@ -95,7 +95,7 @@ buildGoModule (finalAttrs: {
+     GOROOT=''${GOROOT-$(go env GOROOT)} swag init --pd -d cmd/dashboard -g main.go -o cmd/dashboard/docs
+   '';
+ 
+-  vendorHash = "sha256-U2rZVluYM+XcI8e9TBXAlb9sKz4IL+FMEj1CTDcH6qM=";
++  vendorHash = "sha256-QDWLeQfQOEGxU87PQLZaYQqrY2XyldJtRo59CMAiao8=";
+ 
+   ldflags = [
+     "-s"
