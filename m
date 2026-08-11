@@ -1,37 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdeltachat: 2.57.0 -> 2.58.0
-Date: Tue, 11 Aug 2026 22:36:08 +0000
-Message-ID: <551587.c5259656014@nixpkgs.nixlore.dev>
-In-Reply-To: <551587@nixpkgs.nixlore.dev>
-References: <551587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dutctl: 1.0.0-alpha.1-unstable-2026-07-29 -> 1.0.0-alpha.1-unstable-2026-08-06
+Date: Tue, 11 Aug 2026 22:38:34 +0000
+Message-ID: <551588.r4911366339@nixpkgs.nixlore.dev>
+In-Reply-To: <551588@nixpkgs.nixlore.dev>
+References: <551588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551587#issuecomment-5259656014
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551588#pullrequestreview-4911366339
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 551587`
-Commit: `ea63148036ddac8edb80e18baad431c7db81475f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- arcanechat-tui
-- deltachat-repl
-- deltachat-rpc-server
-- libdeltachat
-- parla
-- python313Packages.deltachat
-- python313Packages.deltachat-rpc-client
-- python313Packages.deltachat2
-- python314Packages.deltachat
-- python314Packages.deltachat-rpc-client
-- python314Packages.deltachat2
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
