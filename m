@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ytmusicapi: 1.12.1 -> 1.12.2
-Date: Tue, 11 Aug 2026 09:33:39 +0000
-Message-ID: <551366.r4904795490@nixpkgs.nixlore.dev>
-In-Reply-To: <551366@nixpkgs.nixlore.dev>
-References: <551366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runme: 3.17.2 -> 3.17.3
+Date: Tue, 11 Aug 2026 09:34:09 +0000
+Message-ID: <551322.merged.1786440849@nixpkgs.nixlore.dev>
+In-Reply-To: <551322@nixpkgs.nixlore.dev>
+References: <551322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551366#pullrequestreview-4904795490
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551322
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as f9cded48dd7ff9b309019bf4ec67ffe58a3afd76.
