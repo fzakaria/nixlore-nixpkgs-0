@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] home-assistant-custom-components.homematicip_local: 2.9.0 -> 2.9.1
-Date: Tue, 11 Aug 2026 10:01:23 +0000
-Message-ID: <551262.merged.1786442483@nixpkgs.nixlore.dev>
-In-Reply-To: <551262@nixpkgs.nixlore.dev>
-References: <551262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gtk-sharp-2_0,gio-sharp,gtk-sharp-beans: drop
+Date: Tue, 11 Aug 2026 10:05:08 +0000
+Message-ID: <551309.merged.1786442708@nixpkgs.nixlore.dev>
+In-Reply-To: <551309@nixpkgs.nixlore.dev>
+References: <551309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551309
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f497b588ed3b3c38cc648c6cfd74624ad770942a.
+Merged into master as f99935cd3c3b75455cd0885631bc625f4217538c.
