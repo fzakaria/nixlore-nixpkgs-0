@@ -1,12 +1,12 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ninja: enable structuredAttrs
-Date: Tue, 11 Aug 2026 21:06:12 +0000
-Message-ID: <551627.patch.72b0888cd3b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ninja: enable strictDeps
+Date: Tue, 11 Aug 2026 21:06:13 +0000
+Message-ID: <551627.patch.a146e7586855@nixpkgs.nixlore.dev>
 In-Reply-To: <551627@nixpkgs.nixlore.dev>
 References: <551627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551627/commits/72b0888cd3b54840fc92394e02279f678c267cae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551627/commits/a146e75868551d71b6a8ee9ca3df650afdfdb0e6
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/ni/ninja/package.nix b/pkgs/by-name/ni/ninja/package.nix
-index 29196bd5db6a..d1d05942e316 100644
+index d1d05942e316..39a2ada4da2a 100644
 --- a/pkgs/by-name/ni/ninja/package.nix
 +++ b/pkgs/by-name/ni/ninja/package.nix
-@@ -114,6 +114,8 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -52,6 +52,8 @@ stdenv.mkDerivation (finalAttrs: {
+     libxslt.bin
+   ];
  
-   passthru.updateScript = nix-update-script { };
- 
-+  __structuredAttrs = true;
++  strictDeps = true;
 +
-   meta = {
-     description = "Small build system with a focus on speed";
-     mainProgram = "ninja";
+   patches = [
+     ./0001-spawn-sh-instead-of-bin-sh.patch
+   ]
