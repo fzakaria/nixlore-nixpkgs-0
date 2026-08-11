@@ -1,27 +1,23 @@
 From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.ww-manager: init at 2.1.12
-Date: Tue, 11 Aug 2026 16:26:26 +0000
-Message-ID: <551550.rc3759792636@nixpkgs.nixlore.dev>
-In-Reply-To: <551550.patch.7bf5024fd857@nixpkgs.nixlore.dev>
-References: <551550@nixpkgs.nixlore.dev> <551550.patch.7bf5024fd857@nixpkgs.nixlore.dev>
+Date: Tue, 11 Aug 2026 16:28:08 +0000
+Message-ID: <551550.r4908441925@nixpkgs.nixlore.dev>
+In-Reply-To: <551550@nixpkgs.nixlore.dev>
+References: <551550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551550#discussion_r3759792636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551550#pullrequestreview-4908441925
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ww-manager/default.nix b/pkgs/development/python-modules/ww-manager/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    certifi
-> +    rich
-> +    typer
-> +    typing-extensions
-> +  ];
+Changes requested.
 
-This is legacy
+Hi, welcome to nixpkgs.
+
+Please address the CI errors and I've left a few comments.
+
+Your addition to the `maintainer-list.nix` needs to be in a separate commit to the package init to correctly follow `CONTRIBUTING.md`
+Also please remember to make the correct AI declaration if you've been assisted by AI.
+Thanks
