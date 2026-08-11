@@ -1,17 +1,19 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.lablgtk-extras: remove at 1.6 (broken)
-Date: Tue, 11 Aug 2026 10:30:26 +0000
-Message-ID: <551281.r4905231688@nixpkgs.nixlore.dev>
-In-Reply-To: <551281@nixpkgs.nixlore.dev>
-References: <551281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-26.05] libvirt: fix CVE-2026-61478 and CVE-2026-61477
+Date: Tue, 11 Aug 2026 10:30:45 +0000
+Message-ID: <551428.r4905234631@nixpkgs.nixlore.dev>
+In-Reply-To: <551428@nixpkgs.nixlore.dev>
+References: <551428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551281#pullrequestreview-4905231688
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551428#pullrequestreview-4905234631
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+LGTM, thanks!
+
+Reviewed-by: phip1611 <phip1611@users.noreply.github.com>
