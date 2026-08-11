@@ -1,107 +1,80 @@
 From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.pycrate: init at 0.8.1
-Date: Tue, 11 Aug 2026 19:05:22 +0000
-Message-ID: <551581.patch.2a977b6470bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] qcsuper: init at 2.1.3
+Date: Tue, 11 Aug 2026 19:05:23 +0000
+Message-ID: <551581.patch.a5942c53ec15@nixpkgs.nixlore.dev>
 In-Reply-To: <551581@nixpkgs.nixlore.dev>
 References: <551581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551581/commits/2a977b6470bbbf5c9edfab287bd4529b649c5fd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551581/commits/a5942c53ec15a8c08919f84327dfff21c8f5042b
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pycrate/default.nix        | 68 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/development/python-modules/pycrate/default.nix
+ pkgs/by-name/qc/qcsuper/package.nix | 55 +++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/qc/qcsuper/package.nix
 
-diff --git a/pkgs/development/python-modules/pycrate/default.nix b/pkgs/development/python-modules/pycrate/default.nix
+diff --git a/pkgs/by-name/qc/qcsuper/package.nix b/pkgs/by-name/qc/qcsuper/package.nix
 new file mode 100644
-index 000000000000..d929ea9a7d66
+index 000000000000..ae973fd01d6f
 --- /dev/null
-+++ b/pkgs/development/python-modules/pycrate/default.nix
-@@ -0,0 +1,68 @@
++++ b/pkgs/by-name/qc/qcsuper/package.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  python3Packages,
 +  fetchFromGitHub,
-+  setuptools,
-+  cryptomobile,
-+  pysctp,
-+  lxml,
-+  python,
 +}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "pycrate";
-+  version = "0.8.1";
++let
++  inherit (python3Packages)
++    poetry-core
++    crcmod
++    pycrate
++    pyserial
++    pyusb
++    unittestCheckHook
++    ;
++in
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "qcsuper";
++  version = "2.1.3";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "pycrate-org";
-+    repo = "pycrate";
++    owner = "P1sec";
++    repo = "QCSuper";
 +    tag = finalAttrs.version;
-+    hash = "sha256-FUVEkzfDIbPw4e2ADMCnqycZjg9m1fvyLIU9xHwO6jA=";
++    hash = "sha256-fsIbtfbFRrUomgUWeFIZnMIJ7XTAa3JLvyuZabfEtb4=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ poetry-core ];
 +
 +  dependencies = [
-+    cryptomobile # for NASLTE / NAS5G / corenet
-+    pysctp # for corenet
-+    lxml # for diameter_dict
++    crcmod
++    pycrate
++    pyserial
++    pyusb
 +  ];
 +
-+  pythonImportsCheck = [
-+    "pycrate_core"
-+    "pycrate_ether"
-+    "pycrate_media"
-+    "pycrate_asn1c"
-+    "pycrate_asn1dir"
-+    "pycrate_asn1rt"
-+    "pycrate_csn1"
-+    "pycrate_csn1dir"
-+    "pycrate_mobile"
-+    "pycrate_diameter"
-+    "pycrate_corenet"
-+    "pycrate_sys"
-+    "pycrate_crypto"
-+    "pycrate_osmo"
-+    "pycrate_gmr1"
-+    "pycrate_gmr1_csn1"
++  nativeCheckInputs = [ unittestCheckHook ];
++
++  unittestFlags = [
++    "-s"
++    "src/qcsuper/tests"
++    "-v"
 +  ];
 +
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    cd test # working directory must be correct, so that resources can be accessed using relatives paths
-+    find . -name '*.py' -exec ${python.interpreter} {} \;
-+
-+    runHook postCheck
-+  '';
++  pythonImportsCheck = [ "qcsuper" ];
 +
 +  meta = {
-+    description = "Software suite to handle various data and protocol formats";
-+    homepage = "https://github.com/pycrate-org/pycrate";
-+    changelog = "https://github.com/pycrate-org/pycrate/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
++    description = "Tool to communicate with Qualcomm-based phones and modems, allowing to capture raw 2G/3G/4G radio frames";
++    homepage = "https://github.com/P1sec/QCSuper";
++    changelog = "https://github.com/P1sec/QCSuper/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ felbinger ];
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3856949d48ba..861f2effa802 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14381,6 +14381,8 @@ self: super: with self; {
- 
-   pycrashreport = callPackage ../development/python-modules/pycrashreport { };
- 
-+  pycrate = callPackage ../development/python-modules/pycrate { };
-+
-   pycrdt = callPackage ../development/python-modules/pycrdt { };
- 
-   pycrdt-store = callPackage ../development/python-modules/pycrdt-store { };
