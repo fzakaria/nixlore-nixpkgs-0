@@ -1,15 +1,29 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.lablgtk-extras: remove at 1.6 (broken)
+Subject: Re: [PATCH 0/1] [26.05] sing-box: 1.13.16 -> 1.13.18
 Date: Tue, 11 Aug 2026 10:35:30 +0000
-Message-ID: <551281.merged.1786444530@nixpkgs.nixlore.dev>
-In-Reply-To: <551281@nixpkgs.nixlore.dev>
-References: <551281@nixpkgs.nixlore.dev>
+Message-ID: <551413.c5252029308@nixpkgs.nixlore.dev>
+In-Reply-To: <551413@nixpkgs.nixlore.dev>
+References: <551413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551281
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551413#issuecomment-5252029308
+X-GitHub-Login: MoraxycBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a94a5869594733dc81e97d095ae709759b92842.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 551413 -p nixosTests.sing-box`
+Commit: [`43cbfa684c656f17e30e447b4a6cba083f76ed2c`](https://github.com/NixOS/nixpkgs/commit/43cbfa684c656f17e30e447b4a6cba083f76ed2c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43cbfa684c656f17e30e447b4a6cba083f76ed2c..pull/551413/head))
+Merge: [`da8b354d74cc796ba4b1cce729bd983ad665ede9`](https://github.com/NixOS/nixpkgs/commit/da8b354d74cc796ba4b1cce729bd983ad665ede9)
+
+Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/31482272017/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 test built:
+
+- nixosTests.sing-box
