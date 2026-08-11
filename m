@@ -1,31 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hyprlandPlugins.hypr-darkwindow: 0.56.1 -> 0.56.2
-Date: Tue, 11 Aug 2026 22:17:41 +0000
-Message-ID: <551646.patch.81a2faac1fa2@nixpkgs.nixlore.dev>
-In-Reply-To: <551646@nixpkgs.nixlore.dev>
-References: <551646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eliza: 0-unstable-2026-07-28 -> 0-unstable-2026-08-10
+Date: Tue, 11 Aug 2026 22:19:40 +0000
+Message-ID: <551557.r4911234057@nixpkgs.nixlore.dev>
+In-Reply-To: <551557@nixpkgs.nixlore.dev>
+References: <551557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551646/commits/81a2faac1fa2d2f70f2df64f05781ea1295c88f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551557#pullrequestreview-4911234057
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../window-managers/hyprwm/hyprland-plugins/hypr-darkwindow.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-darkwindow.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-darkwindow.nix
-index c165932cf0b4..85d0fb434740 100644
---- a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-darkwindow.nix
-+++ b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hypr-darkwindow.nix
-@@ -7,7 +7,7 @@
- 
- mkHyprlandPlugin (finalAttrs: {
-   pluginName = "hypr-darkwindow";
--  version = "0.56.1";
-+  version = "0.56.2";
- 
-   src = fetchFromGitHub {
-     owner = "micha4w";
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
