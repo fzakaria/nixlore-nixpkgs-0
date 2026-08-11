@@ -1,49 +1,50 @@
-From: "Arthur Gautier" <baloo@superbaloo.net>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgsStatic.fio: fixup static build
-Date: Tue, 11 Aug 2026 05:57:45 +0000
-Message-ID: <551361.patch.de580f082973@nixpkgs.nixlore.dev>
-In-Reply-To: <551361@nixpkgs.nixlore.dev>
-References: <551361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.226 -> 2.1.227
+Date: Tue, 11 Aug 2026 05:59:49 +0000
+Message-ID: <551360.c5249540010@nixpkgs.nixlore.dev>
+In-Reply-To: <551360@nixpkgs.nixlore.dev>
+References: <551360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551361/commits/de580f08297332a554821fce5b65c909b2e269f4
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551360#issuecomment-5249540010
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the static builds for fio which triggers a duplicate
-definition of `struct prctl_mm_map` when compiled with musl.
+## :white_check_mark: `nixpkgs-review` result
 
-This was fixed upstream in <https://github.com/axboe/fio/pull/2097>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 551360`
+Commit: [`e290198fb2a9815ede2ace47aefd6a4bf8f8965b`](https://github.com/NixOS/nixpkgs/commit/e290198fb2a9815ede2ace47aefd6a4bf8f8965b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e290198fb2a9815ede2ace47aefd6a4bf8f8965b..pull/551360/head))
+Merge: [`6aef3b76f64d62e5482e0ac69e50574063bb03ad`](https://github.com/NixOS/nixpkgs/commit/6aef3b76f64d62e5482e0ac69e50574063bb03ad)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/31463232697/attempts/1
+
 ---
- pkgs/by-name/fi/fio/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/fi/fio/package.nix b/pkgs/by-name/fi/fio/package.nix
-index 162176add36b..0756eee8929e 100644
---- a/pkgs/by-name/fi/fio/package.nix
-+++ b/pkgs/by-name/fi/fio/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
-   makeWrapper,
-   libaio,
-   pkg-config,
-@@ -33,6 +34,14 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional (!stdenv.hostPlatform.isDarwin) libaio
-   ++ lib.optional withLibnbd libnbd;
- 
-+  patches = [
-+    # https://github.com/axboe/fio/pull/2097
-+    (fetchpatch2 {
-+      url = "https://github.com/axboe/fio/commit/a84eece62edd46c1f4c8047f1052ac6181fc8b3e.patch?full_index=1";
-+      hash = "sha256-ik/PMlNEJa2mIOIWn4utSNfLG/iV7sjN+XmyOkEX83Q=";
-+    })
-+  ];
-+
-   # ./configure does not support autoconf-style --build=/--host=.
-   # We use $CC instead.
-   configurePlatforms = [ ];
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
