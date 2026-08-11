@@ -1,82 +1,21 @@
-From: "Nico Felbinger" <nico@felbinger.eu>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ltesniffer: init at 2.1.0
-Date: Tue, 11 Aug 2026 15:43:58 +0000
-Message-ID: <551536.patch.587a21df70e3@nixpkgs.nixlore.dev>
-In-Reply-To: <551536@nixpkgs.nixlore.dev>
-References: <551536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-nettool: drop
+Date: Tue, 11 Aug 2026 15:44:03 +0000
+Message-ID: <551530.c5255416810@nixpkgs.nixlore.dev>
+In-Reply-To: <551530@nixpkgs.nixlore.dev>
+References: <551530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551536/commits/587a21df70e36235872c04f0b785da0a60e8b49b
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551530#issuecomment-5255416810
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lt/ltesniffer/package.nix | 57 ++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/lt/ltesniffer/package.nix
+> We just had some discussion about this on Matrix
 
-diff --git a/pkgs/by-name/lt/ltesniffer/package.nix b/pkgs/by-name/lt/ltesniffer/package.nix
-new file mode 100644
-index 000000000000..a220361c9389
---- /dev/null
-+++ b/pkgs/by-name/lt/ltesniffer/package.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  mkl,
-+  uhd,
-+  glib,
-+  srsran,
-+  soapysdr,
-+  libbladeRF,
-+  boost,
-+  fftwFloat,
-+  libsysprof-capture,
-+  pcre2,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "ltesniffer";
-+  version = "2.1.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "SysSec-KAIST";
-+    repo = "LTESniffer";
-+    tag = "LTESniffer-v${finalAttrs.version}";
-+    hash = "sha256-s5w8v5nrAv2IK4rv7aukcDAXrol5P3wfWceSkCOGEAc=";
-+  };
-+
-+  cmakeFlags = [
-+    "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
-+
-+    "-DCMAKE_PROJECT_NAME=ltesniffer"
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    mkl
-+    uhd
-+    glib
-+    srsran
-+    soapysdr
-+    libbladeRF
-+    boost
-+    fftwFloat
-+    libsysprof-capture
-+    pcre2
-+  ];
-+
-+  meta = {
-+    description = "Open-source LTE Downlink/Uplink Eavesdropper";
-+    homepage = "https://github.com/SysSec-KAIST/LTESniffer";
-+    license = lib.licenses.agpl3Only;
-+  };
-+})
+Oh, I didn't see that. Must be a room I'm not in. Care to share which?
+
+> it might be good to use `lib.warnOnInstantiate` first, at least until the end of cycle, in case there are potential users relying on the tool (though I don't know about the risk for this specific package).
+
+My impression was that package removals are to be expected on unstable, but I'm happy to join the discussion.
