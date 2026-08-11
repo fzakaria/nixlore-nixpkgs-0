@@ -1,12 +1,12 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] qaul, qauld: init at 2.0.0-rc.6
-Date: Tue, 11 Aug 2026 14:29:07 +0000
-Message-ID: <549249.rc3758850123@nixpkgs.nixlore.dev>
+Date: Tue, 11 Aug 2026 14:29:24 +0000
+Message-ID: <549249.rc3758852395@nixpkgs.nixlore.dev>
 In-Reply-To: <549249.rc3756585492@nixpkgs.nixlore.dev>
 References: <549249@nixpkgs.nixlore.dev> <549249.rc3756585492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549249#discussion_r3758850123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549249#discussion_r3758852395
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  passthru = {
 > +    pubspecSource =
 
-The update script
+Same trick as flet-client-flutter
