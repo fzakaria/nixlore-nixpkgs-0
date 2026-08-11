@@ -1,30 +1,34 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] ci/github-script/.gitignore: add comparison artifact
-Date: Tue, 11 Aug 2026 00:45:11 +0000
-Message-ID: <551319.patch.ca4cf44ba58c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] ci/github-script/run: correct variable name
+Date: Tue, 11 Aug 2026 00:45:12 +0000
+Message-ID: <551319.patch.e34052828ca4@nixpkgs.nixlore.dev>
 In-Reply-To: <551319@nixpkgs.nixlore.dev>
 References: <551319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551319/commits/ca4cf44ba58ce73a8e606e757acd05a1cf58694c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551319/commits/e34052828ca4068799e49963af6151336a9421d2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed by check-target-branch.
-
-(cherry picked from commit 78df5b944fe7930dd6fee5d247b5811748050eda)
+(cherry picked from commit 578ac009585ba14c32c7f490d24ce462b5a7f615)
 ---
- ci/github-script/.gitignore | 2 ++
- 1 file changed, 2 insertions(+)
+ ci/github-script/run | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/ci/github-script/.gitignore b/ci/github-script/.gitignore
-index 6b8a37657bc7..33a8fb974c64 100644
---- a/ci/github-script/.gitignore
-+++ b/ci/github-script/.gitignore
-@@ -1,2 +1,4 @@
-+comparison
-+comparison.zip
- node_modules
- step-summary.md
+diff --git a/ci/github-script/run b/ci/github-script/run
+index 1ac5075dab1b..522a4dbebbdd 100755
+--- a/ci/github-script/run
++++ b/ci/github-script/run
+@@ -112,8 +112,8 @@ program
+   .argument('<repo>', 'Name of the GitHub repository to run on (Example: nixpkgs)')
+   .argument('<pr>', 'Number of the Pull Request to run on')
+   .action(async (owner, repo, pr, options) => {
+-    const checkCommitMessages = (await import('./check-target-branch.js')).default
+-    await run(checkCommitMessages, owner, repo, pr, options)
++    const checkTargetBranch = (await import('./check-target-branch.js')).default
++    await run(checkTargetBranch, owner, repo, pr, options)
+   })
+ 
+ program
