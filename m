@@ -1,17 +1,24 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fdroidserver: fix build, 2.4.3 -> 2.4.5
-Date: Tue, 11 Aug 2026 14:13:30 +0000
-Message-ID: <548263.c5254337167@nixpkgs.nixlore.dev>
-In-Reply-To: <548263@nixpkgs.nixlore.dev>
-References: <548263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.313.0 -> 0.313.1
+Date: Tue, 11 Aug 2026 14:36:15 +0000
+Message-ID: <548472.c5254608133@nixpkgs.nixlore.dev>
+In-Reply-To: <548472@nixpkgs.nixlore.dev>
+References: <548472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548263#issuecomment-5254337167
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548472#issuecomment-5254608133
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@isabelroses No worries, I wasn’t aware of this PR either, I only noticed it after I got a merge conflict on the other one.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-I was mainly referring to the people who created and approved the PR. Before creating/approving a package update, I would have expected a quick check for existing open PRs making almost the same changes.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-548472-to-release-26.05 origin/release-26.05
+cd .worktree/backport-548472-to-release-26.05
+git switch --create backport-548472-to-release-26.05
+git cherry-pick -x c504cb466e947f8549dc4c861b54b4aabaddbf94
+```
