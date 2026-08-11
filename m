@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytibber: 0.37.6 -> 0.38.0
-Date: Tue, 11 Aug 2026 23:16:45 +0000
-Message-ID: <551664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytibber: 0.37.6 -> 0.38.0
+Date: Tue, 11 Aug 2026 23:16:46 +0000
+Message-ID: <551664.patch.b32f04ec1f23@nixpkgs.nixlore.dev>
+In-Reply-To: <551664@nixpkgs.nixlore.dev>
+References: <551664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551664/commits/b32f04ec1f238e4dfdf1831e78930b0240df82d6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,42 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Danielhiversen/pyTibber/compare/0.37.6...0.38.0
 
 Changelog: https://github.com/Danielhiversen/pyTibber/releases/tag/0.38.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551664
-base-commit: ea8a3322fa48c4ccef9e4808259e1cc93bbe025d
+ pkgs/development/python-modules/pytibber/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytibber/default.nix b/pkgs/development/python-modules/pytibber/default.nix
+index 9b521e0fb816..e4ef2351695b 100644
+--- a/pkgs/development/python-modules/pytibber/default.nix
++++ b/pkgs/development/python-modules/pytibber/default.nix
+@@ -7,19 +7,20 @@
+   pytest-asyncio,
+   pytestCheckHook,
+   setuptools,
++  tenacity,
+   websockets,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pytibber";
+-  version = "0.37.6";
++  version = "0.38.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Danielhiversen";
+     repo = "pyTibber";
+     tag = finalAttrs.version;
+-    hash = "sha256-pyU8ju1T+AI4UvWq4/gtS8wV0a/cZfoRzlWpoK9eTtM=";
++    hash = "sha256-8b13QG0BHy53xj7N2yDju53ZKfjGpNbe0rUEopPAfVQ=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -27,6 +28,7 @@ buildPythonPackage (finalAttrs: {
+   dependencies = [
+     aiohttp
+     gql
++    tenacity
+     websockets
+   ];
+ 
