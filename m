@@ -1,17 +1,49 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.mirage-crypto:_2.1.0_=E2=86=92_2.?= =?utf-8?q?3.0?=
-Date: Tue, 11 Aug 2026 10:31:19 +0000
-Message-ID: <551266.r4905240162@nixpkgs.nixlore.dev>
-In-Reply-To: <551266@nixpkgs.nixlore.dev>
-References: <551266@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/phosh: set i18n.inputMethod to ibus for functional OSK
+Date: Tue, 11 Aug 2026 10:33:00 +0000
+Message-ID: <551433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551266#pullrequestreview-4905240162
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551433
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## Things done
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+When not set to ibus, no on screen keyboard pops up at all
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551433
+base-commit: 91067fe818edc66e685fd6cf517b9bd886409992
