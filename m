@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "KangaZero" <KangaZero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless: Use security.pki.caBundle to automatically accept self-signed certificates
-Date: Mon, 10 Aug 2026 23:57:09 +0000
-Message-ID: <541608.c5247398990@nixpkgs.nixlore.dev>
-In-Reply-To: <541608@nixpkgs.nixlore.dev>
-References: <541608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shdoc: init at 1.4
+Date: Tue, 11 Aug 2026 07:19:09 +0000
+Message-ID: <542050.rc3755971866@nixpkgs.nixlore.dev>
+In-Reply-To: <542050.rc3753017666@nixpkgs.nixlore.dev>
+References: <542050@nixpkgs.nixlore.dev> <542050.rc3753017666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541608#issuecomment-5247398990
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542050#discussion_r3755971866
+X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are not always being merged by the module system, so it probably would only work in half the cases.
+> diff --git a/pkgs/by-name/sh/shdoc/package.nix b/pkgs/by-name/sh/shdoc/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "reconquest";
+> +    repo = "shdoc";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-jJSSN9rVKsYkqCABFdtW3W3hDNfivhR+Y6axjbexwds=";
+> +  };
+> +
+
+All changes applied! Thanks
