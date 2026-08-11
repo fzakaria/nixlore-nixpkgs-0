@@ -1,27 +1,17 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grok-build: 0.2.118 -> 1.0.0
-Date: Tue, 11 Aug 2026 00:55:14 +0000
-Message-ID: <551101.c5247797753@nixpkgs.nixlore.dev>
-In-Reply-To: <551101@nixpkgs.nixlore.dev>
-References: <551101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: honor retry deadlines and propagate OCR timeouts
+Date: Tue, 11 Aug 2026 00:57:10 +0000
+Message-ID: <551321.r4902164506@nixpkgs.nixlore.dev>
+In-Reply-To: <551321@nixpkgs.nixlore.dev>
+References: <551321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551101#issuecomment-5247797753
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551321#pullrequestreview-4902164506
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 551101`
-Commit: `88ed508f41218c5fac0aca0e56f624726eb52b8b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- grok-build
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
