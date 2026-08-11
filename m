@@ -1,29 +1,50 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hunk: move skills to `$out/share/skills/hunk`
-Date: Tue, 11 Aug 2026 08:03:24 +0000
-Message-ID: <551371.rc3756220041@nixpkgs.nixlore.dev>
-In-Reply-To: <551371.rc3755902976@nixpkgs.nixlore.dev>
-References: <551371@nixpkgs.nixlore.dev> <551371.rc3755902976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.crewai-{core,cli}: 1.15.10 -> 1.15.14
+Date: Tue, 11 Aug 2026 08:04:41 +0000
+Message-ID: <551382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551371#discussion_r3756220041
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551382
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hu/hunk/package.nix b/pkgs/by-name/hu/hunk/package.nix
-> @@ -71,6 +71,16 @@ stdenv.mkDerivation {
-> [...]
-> +  postPatch = ''
-> +    substituteInPlace src/core/paths.ts \
-> +      --replace-fail \
-> +        'join("node_modules", "hunkdiff", HUNK_REVIEW_SKILL_RELATIVE_PATH),' \
-> +        'join("node_modules", "hunkdiff", HUNK_REVIEW_SKILL_RELATIVE_PATH),
-> +    join("share", "${pname}", HUNK_REVIEW_SKILL_RELATIVE_PATH),'
-> +  '';
-> +
+Diff : https://github.com/crewAIInc/crewAI/compare/1.15.10...1.15.14
+Changelog : https://github.com/crewAIInc/crewAI/releases/tag/1.15.14
 
-I've updated the commit to reflect the consensus for `$out/share/skills/$pname`.
+## Things done
 
-That being said, the ancestor walk from `share/hunk/bin/hunk` and never visits `share/skills/` - so how does the above proposal work, without a patch? @MarkusZoppelt ? 🤔
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551382
+base-commit: bc902f33ce3105f9a602748a1ce187a12ee381a4
