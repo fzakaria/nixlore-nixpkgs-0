@@ -1,40 +1,21 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] udisks: replace systemd dependency with systemdLibs
-Date: Tue, 11 Aug 2026 19:36:44 +0000
-Message-ID: <551586.patch.e74710c0a2d4@nixpkgs.nixlore.dev>
-In-Reply-To: <551586@nixpkgs.nixlore.dev>
-References: <551586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [26.05] pcloud: 2.1.0 -> 2.2.1
+Date: Tue, 11 Aug 2026 19:37:09 +0000
+Message-ID: <551560.r4910053120@nixpkgs.nixlore.dev>
+In-Reply-To: <551560@nixpkgs.nixlore.dev>
+References: <551560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551586/commits/e74710c0a2d413cafb017d807cb695b887c14351
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551560#pullrequestreview-4910053120
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ud/udisks/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ud/udisks/package.nix b/pkgs/by-name/ud/udisks/package.nix
-index bcbb9d450506..1ef578029cf0 100644
---- a/pkgs/by-name/ud/udisks/package.nix
-+++ b/pkgs/by-name/ud/udisks/package.nix
-@@ -8,7 +8,7 @@
-   autoreconfHook,
-   gtk-doc,
-   acl,
--  systemd,
-+  systemdLibs,
-   glib,
-   libatasmart,
-   polkit,
-@@ -111,7 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libgudev
-     libblockdev
-     acl
--    systemd
-+    systemdLibs
-     glib
-     libatasmart
-     polkit
+Neat!
+
+I'm not sure how auto-backporting works (you mentioned in the other thread something about assigning a label?), but I agree I wouldn't mind doing that if that's as easy as it sounds.
+
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
