@@ -1,47 +1,34 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "Vladyslav Pekker" <agilesteel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] scalafmt: add agilesteel as maintainer
-Date: Tue, 11 Aug 2026 22:40:05 +0000
-Message-ID: <551654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] scalafmt: add agilesteel as maintainer
+Date: Tue, 11 Aug 2026 22:40:06 +0000
+Message-ID: <551654.patch.1ad42c2b6275@nixpkgs.nixlore.dev>
+In-Reply-To: <551654@nixpkgs.nixlore.dev>
+References: <551654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551654/commits/1ad42c2b62752bf998c3102046749edebb6fb358
 X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551654
-base-commit: 5190ecc05227b99d596748030b36019f840b9076
+ pkgs/by-name/sc/scalafmt/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/sc/scalafmt/package.nix b/pkgs/by-name/sc/scalafmt/package.nix
+index 9ad05037acec..66cdf332ca46 100644
+--- a/pkgs/by-name/sc/scalafmt/package.nix
++++ b/pkgs/by-name/sc/scalafmt/package.nix
+@@ -53,7 +53,10 @@ stdenv.mkDerivation {
+     description = "Opinionated code formatter for Scala";
+     homepage = "http://scalameta.org/scalafmt";
+     license = lib.licenses.asl20;
+-    maintainers = [ lib.maintainers.markus1189 ];
++    maintainers = with lib.maintainers; [
++      agilesteel
++      markus1189
++    ];
+     mainProgram = "scalafmt";
+   };
+ }
