@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arti: 2.5.0 -> 2.5.1
+Subject: Re: [PATCH 0/1] noctalia-greeter: 1.1.0 -> 1.2.1
 Date: Tue, 11 Aug 2026 14:21:42 +0000
-Message-ID: <551348.merged.1786458102@nixpkgs.nixlore.dev>
-In-Reply-To: <551348@nixpkgs.nixlore.dev>
-References: <551348@nixpkgs.nixlore.dev>
+Message-ID: <551473.merged.1786458102@nixpkgs.nixlore.dev>
+In-Reply-To: <551473@nixpkgs.nixlore.dev>
+References: <551473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551473
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49e27f0f76ca5d4b3ada39b851593200fff7030a.
+Merged into master as 36d3421adce532c77a764b92674642dff93a4e01.
