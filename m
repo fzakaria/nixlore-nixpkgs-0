@@ -1,30 +1,24 @@
-From: "antoineco" <antoineco@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hunk: move skills to `$out/share/skills/hunk`
-Date: Tue, 11 Aug 2026 07:38:08 +0000
-Message-ID: <551371.rc3756077009@nixpkgs.nixlore.dev>
-In-Reply-To: <551371.patch.89a98a8f7a81@nixpkgs.nixlore.dev>
-References: <551371@nixpkgs.nixlore.dev> <551371.patch.89a98a8f7a81@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: 2.32.6 -> 2.33.7
+Date: Tue, 11 Aug 2026 07:39:03 +0000
+Message-ID: <551097.c5250370918@nixpkgs.nixlore.dev>
+In-Reply-To: <551097@nixpkgs.nixlore.dev>
+References: <551097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551371#discussion_r3756077009
-X-GitHub-Login: antoineco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551097#issuecomment-5250370918
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hu/hunk/package.nix b/pkgs/by-name/hu/hunk/package.nix
-> @@ -100,9 +110,8 @@ stdenv.mkDerivation {
->      runHook preInstall
->  
->      install -Dm755 hunk $out/bin/hunk
-> -    mkdir -p $out/share/hunk
-> -    cp -R skills $out/share/hunk/skills
-> -    ln -s share/hunk/skills $out/skills
-> +    mkdir -p $out/share/$pname
-> +    cp -R skills $out/share/$pname/skills
+@wrbbz
+The default is `if runnersCfg.enable then "external" else "internal";` and 
+https://github.com/NixOS/nixpkgs/blob/591ba54809343c664976927590c21a9cd7f0b5dc/nixos/tests/n8n.nix#L36 
 
-This is not the order that got the largest consensus in the issue you referenced, or did I miss something?
+so it should be "external". and 
+https://github.com/NixOS/nixpkgs/blob/591ba54809343c664976927590c21a9cd7f0b5dc/nixos/tests/n8n.nix#L85
 
-```suggestion
-    cp -R skills $out/share/skills/$pname
-```
+asserts it is indeed external. 
+
+Also I found n8n-io/n8n#25544 (Closed because of stale not solved). So maybe that cased the exception I actually uses external one but also tries to spawn internal one. If this is the root cause, I am okay with leaving it as is.
