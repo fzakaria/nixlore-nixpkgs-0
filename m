@@ -1,53 +1,62 @@
-From: "blitz" <blitz@users.noreply.github.com>
+From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [release-26.05] libvirt: fix CVE-2026-61478 and CVE-2026-61477
-Date: Tue, 11 Aug 2026 10:09:23 +0000
-Message-ID: <551428@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvirt: fix CVE-2026-61478 and CVE-2026-61477
+Date: Tue, 11 Aug 2026 10:09:24 +0000
+Message-ID: <551428.patch.fb45cd4fccdc@nixpkgs.nixlore.dev>
+In-Reply-To: <551428@nixpkgs.nixlore.dev>
+References: <551428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551428/commits/fb45cd4fccdc0404c032288c544a8a1e72908686
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These patches are from the upcoming 12.6 release of libvirt and apply cleanly.
+These patches are from the upcoming 12.6 release of libvirt and apply
+cleanly.
 
-The newer libvirt versions may have mildy breaking changes. I'm not sure what our policy is regarding backporting libvirt updates to releases. If backporting new versions is fine, we can discard this PR.
-
-Relates to #551116.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes: CVE-2026-61478
+Fixes: CVE-2026-61477
+Not-cherry-picked-because: Unstable is already on newer libvirt versions
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551428
-base-commit: 7181f3b688bd36a271819119bb697823ec5b7398
+ pkgs/by-name/li/libvirt/package.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
+diff --git a/pkgs/by-name/li/libvirt/package.nix b/pkgs/by-name/li/libvirt/package.nix
+index 31c7a85c1b1f..45bb395d06d0 100644
+--- a/pkgs/by-name/li/libvirt/package.nix
++++ b/pkgs/by-name/li/libvirt/package.nix
+@@ -10,6 +10,7 @@
+   dnsmasq,
+   docutils,
+   fetchFromGitLab,
++  fetchpatch,
+   gettext,
+   glib,
+   gnutls,
+@@ -133,6 +134,25 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./0001-meson-patch-in-an-install-prefix-for-building-on-nix.patch
++
++    # CVE-2026-61478
++    (fetchpatch {
++      url = "https://gitlab.com/libvirt/libvirt/-/commit/68da70aae766c6271b8d3b466374d3cc7d1a8afb.patch";
++      hash = "sha256-praL3I5WOwFwBo/hzm4mcs8POmfmIz+MQEv1XH1OKnw=";
++    })
++    # CVE-2026-61477
++    (fetchpatch {
++      url = "https://gitlab.com/libvirt/libvirt/-/commit/d44836a1dc6771ac22f69755fc69bf730f0eec87.patch";
++      hash = "sha256-8+DB0CANFixxW/Lf+UoqqWDTuBR+YHBQzoH7WKf8Znw=";
++    })
++    (fetchpatch {
++      url = "https://gitlab.com/libvirt/libvirt/-/commit/289ffa796d737a79a4c05d07232ebd75def9a12a.patch";
++      hash = "sha256-S1L4ahib7BMiU5z44mPtdT7Yt+Xx9zB6pVVFSCkLfEg=";
++    })
++    (fetchpatch {
++      url = "https://gitlab.com/libvirt/libvirt/-/commit/cb8974b923e3c40cde96f0c7bceaa638f7f9c72b.patch";
++      hash = "sha256-cAPhjkX2Zb+shuFhKIwNk6N9dzTqiuofBx4fTpA1Bzo=";
++    })
+   ]
+   ++ lib.optionals enableZfs [
+     (replaceVars ./0002-substitute-zfs-and-zpool-commands.patch {
