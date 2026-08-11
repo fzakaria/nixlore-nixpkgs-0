@@ -1,17 +1,17 @@
-From: "psibi" <psibi@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tombi: 1.2.7 -> 1.4.0
-Date: Tue, 11 Aug 2026 15:16:37 +0000
-Message-ID: <550822.r4907775406@nixpkgs.nixlore.dev>
-In-Reply-To: <550822@nixpkgs.nixlore.dev>
-References: <550822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sysd-manager: init at 2.20.10
+Date: Tue, 11 Aug 2026 15:20:21 +0000
+Message-ID: <550950.c5255138095@nixpkgs.nixlore.dev>
+In-Reply-To: <550950@nixpkgs.nixlore.dev>
+References: <550950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550822#pullrequestreview-4907775406
-X-GitHub-Login: psibi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550950#issuecomment-5255138095
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> this commit make the lint fail
 
-Reviewed-by: psibi <psibi@users.noreply.github.com>
+rebase and squash into the correct commit. The suggestions must always be integrated into the existing commits
