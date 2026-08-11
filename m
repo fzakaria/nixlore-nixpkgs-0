@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fittrackee: 0.11.2 -> 1.3.3
-Date: Fri, 17 Jul 2026 22:06:24 +0000
-Message-ID: <444673.merged.1784325984@nixpkgs.nixlore.dev>
-In-Reply-To: <444673@nixpkgs.nixlore.dev>
-References: <444673@nixpkgs.nixlore.dev>
+Subject: Re: nixos/open-webui: Swagger Docs doesn't work
+Date: Tue, 11 Aug 2026 01:28:45 +0000
+Message-ID: <445021.c5247996887@nixpkgs.nixlore.dev>
+In-Reply-To: <445021@nixpkgs.nixlore.dev>
+References: <445021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/444673
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/445021#issuecomment-5247996887
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 423e709b6f13fe849c88ec175dc3d4686bd5363a.
+According to https://github.com/open-webui/open-webui/discussions/6942#discussioncomment-11335966 and the current code https://github.com/open-webui/open-webui/blob/v0.11.0/backend/open_webui/main.py#L464-L470 it seems to be only available when setting open-webui into the dev mode.
