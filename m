@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: update variouse
-Date: Tue, 11 Aug 2026 11:11:05 +0000
-Message-ID: <551426.c5252373068@nixpkgs.nixlore.dev>
-In-Reply-To: <551426@nixpkgs.nixlore.dev>
-References: <551426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: drop valgrind build dep
+Date: Tue, 11 Aug 2026 11:13:28 +0000
+Message-ID: <551435.r4905596634@nixpkgs.nixlore.dev>
+In-Reply-To: <551435@nixpkgs.nixlore.dev>
+References: <551435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551426#issuecomment-5252373068
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551435#pullrequestreview-4905596634
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-551426-to-release-26.05 origin/release-26.05
-cd .worktree/backport-551426-to-release-26.05
-git switch --create backport-551426-to-release-26.05
-git cherry-pick -x acd42e97ecdf3dd848b1fab9aa2ac0e8887d0a31
-```
+Diffoscope on x86_64-linux LGTM
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>
