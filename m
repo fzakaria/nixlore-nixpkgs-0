@@ -1,46 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cook-cli: 0.32.1 -> 0.33.0
-Date: Tue, 11 Aug 2026 15:59:17 +0000
-Message-ID: <551483.c5255593401@nixpkgs.nixlore.dev>
-In-Reply-To: <551483@nixpkgs.nixlore.dev>
-References: <551483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] models-dev: sdk-v0.0.5-unstable-2026-08-04 -> sdk-v0.0.5-unstable-2026-08-11
+Date: Tue, 11 Aug 2026 15:59:24 +0000
+Message-ID: <551519.rc3759588042@nixpkgs.nixlore.dev>
+In-Reply-To: <551519.rc3759236948@nixpkgs.nixlore.dev>
+References: <551519@nixpkgs.nixlore.dev> <551519.rc3759236948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551483#issuecomment-5255593401
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551519#discussion_r3759588042
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
+> @@ -7,75 +7,74 @@
+> [...]
+> -    rev = "183bea88e4c0e9922c81eddb3987d9edb3a640ed";
+> -    hash = "sha256-h7GsDMuZFOzFVR0Yp3C0fEJAqQi0XLrC/hohMUKE6/8=";
+> -  };
+> +  node_modules =
+> +    finalAttrs:
+> +    stdenvNoCC.mkDerivation {
+> +      pname = "${finalAttrs.pname}-node_modules";
+> +      inherit (finalAttrs) version src;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
-
-Command: `nixpkgs-review pr 551483`
-Commit: [`dec6da05c5f983968698a090d88943745ec8b50a`](https://github.com/NixOS/nixpkgs/commit/dec6da05c5f983968698a090d88943745ec8b50a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dec6da05c5f983968698a090d88943745ec8b50a..pull/551483/head))
-Merge: [`4c4816a533c04ffc3b9528521ef8f1caf8040001`](https://github.com/NixOS/nixpkgs/commit/4c4816a533c04ffc3b9528521ef8f1caf8040001)
-
-Triggered by @06kellyjac (9866621)
-Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/31508880559/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- cook-cli
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- cook-cli
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- cook-cli
+Ah, yes of course.
