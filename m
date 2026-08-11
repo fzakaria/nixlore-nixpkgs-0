@@ -1,56 +1,17 @@
-From: "plrigaux" <491172+plrigaux@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] sysd-manager: init at 2.20.10
-Date: Tue, 11 Aug 2026 19:50:38 +0000
-Message-ID: <551594.patch.3cdd5c16d501@nixpkgs.nixlore.dev>
-In-Reply-To: <551594@nixpkgs.nixlore.dev>
-References: <551594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchCargoVendor: make crates URL configurable
+Date: Tue, 11 Aug 2026 19:54:32 +0000
+Message-ID: <551591.r4910192756@nixpkgs.nixlore.dev>
+In-Reply-To: <551591@nixpkgs.nixlore.dev>
+References: <551591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551594/commits/3cdd5c16d50157838d1f0f4fbeef7cb37deafc5a
-X-GitHub-Login: plrigaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551591#pullrequestreview-4910192756
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sysd-manager: init at 2.20.10
----
- pkgs/by-name/sy/sysd-manager/package.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/sy/sysd-manager/package.nix b/pkgs/by-name/sy/sysd-manager/package.nix
-index 91127d3a567c..66d377dafe04 100644
---- a/pkgs/by-name/sy/sysd-manager/package.nix
-+++ b/pkgs/by-name/sy/sysd-manager/package.nix
-@@ -65,6 +65,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     let
-       conf_file = "$out/share/dbus-1/system.d/io.github.plrigaux.SysDManager.conf";
-       service_file = "$out/lib/systemd/system/sysd-manager-proxy.service";
-+      bus_name = "io.github.plrigaux.SysDManager";
-     in
-     ''
- 
-@@ -80,14 +81,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       install -Dm644 sysd-manager-proxy/data/sysd-manager-proxy.service "${service_file}"
- 
- 
--      substituteInPlace "${conf_file}" "${service_file}" \
--        --replace-quiet '{BUS_NAME}' 'io.github.plrigaux.SysDManager' \
--        --replace-quiet '{DESTINATION}' 'io.github.plrigaux.SysDManager' \
--        --replace-quiet '{INTERFACE}' 'io.github.plrigaux.SysDManager' \
--        --replace-quiet '{ENVIRONMENT}' "" \
--        --replace-quiet '{EXECUTABLE}' "$out/bin/sysd-manager-proxy" \
--        --replace-quiet '{INTERFACE}' 'io.github.plrigaux.SysDManager' \
--        --replace-quiet '{SERVICE_ID}' 'sysd-manager-proxy'
-+      substituteInPlace "${conf_file}" \
-+        --replace-fail '{BUS_NAME}' "${bus_name}" \
-+        --replace-fail '{DESTINATION}' "${bus_name}" \
-+        --replace-fail '{INTERFACE}' "${bus_name}"
-+
-+      substituteInPlace "${service_file}" \
-+        --replace-fail '{ENVIRONMENT}' "" \
-+        --replace-fail '{EXECUTABLE}' "$out/bin/sysd-manager-proxy" \
-+        --replace-fail '{DESTINATION}' "${bus_name}" \
-+        --replace-fail '{SERVICE_ID}' 'sysd-manager-proxy'
- 
-       cp -r "./target/locale" "$out/share/"
-     '';
+The PR's base branch is set to `master`, but this PR causes 44967 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
