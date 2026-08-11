@@ -1,22 +1,104 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/test-driver: honor retry deadlines and propagate OCR timeouts
-Date: Tue, 11 Aug 2026 09:48:27 +0000
-Message-ID: <551321.r4904907368@nixpkgs.nixlore.dev>
-In-Reply-To: <551321@nixpkgs.nixlore.dev>
-References: <551321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] jetbrains.*: move pkgs to by-name
+Date: Tue, 11 Aug 2026 09:48:30 +0000
+Message-ID: <551369.c5251566741@nixpkgs.nixlore.dev>
+In-Reply-To: <551369@nixpkgs.nixlore.dev>
+References: <551369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551321#pullrequestreview-4904907368
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551369#issuecomment-5251566741
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but 7 commits from the `staging-nixos` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging-nixos` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging-nixos HEAD)
-  git rebase --onto 8877e8d36ac282fb4ac8da36d92e5b2e316100ff 0a26c91f115f477d3d9e423c88b787956180acc0
-  git push --force-with-lease
-  ```
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 551369`
+Commit: [`cbef53063e8217d11c88209496c4d63cdcc702f3`](https://github.com/NixOS/nixpkgs/commit/cbef53063e8217d11c88209496c4d63cdcc702f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cbef53063e8217d11c88209496c4d63cdcc702f3..pull/551369/head))
+Merge: [`ec828cbeb6f063209c30715b62db1427edcf770a`](https://github.com/NixOS/nixpkgs/commit/ec828cbeb6f063209c30715b62db1427edcf770a)
+
+Triggered by @theCapypara (3512122)
+Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/31478203457/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 2 packages marked as broken and skipped:
+
+- intellij-idea-oss
+- pycharm-oss
+:fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+:white_check_mark: 16 packages built:
+
+- clion
+- datagrip
+- dataspell
+- goland
+- intellij-idea
+- jetbrains-gateway
+- jetbrains-libdbm
+- jetbrains-mps
+- jetbrains.sharedLibsHook
+- nixpkgs-manual
+- phpstorm
+- pycharm
+- rider
+- ruby-mine
+- rust-rover
+- webstorm
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages marked as broken and skipped:
+
+- intellij-idea-oss
+- pycharm-oss
+:fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+:white_check_mark: 16 packages built:
+
+- clion
+- datagrip
+- dataspell
+- goland
+- intellij-idea
+- jetbrains-gateway
+- jetbrains-libdbm
+- jetbrains-mps
+- jetbrains.sharedLibsHook
+- nixpkgs-manual
+- phpstorm
+- pycharm
+- rider
+- ruby-mine
+- rust-rover
+- webstorm
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 15 packages built:
+
+- clion
+- datagrip
+- dataspell
+- goland
+- intellij-idea
+- jetbrains-gateway
+- jetbrains-mps
+- jetbrains.sharedLibsHook
+- nixpkgs-manual
+- phpstorm
+- pycharm
+- rider
+- ruby-mine
+- rust-rover
+- webstorm
