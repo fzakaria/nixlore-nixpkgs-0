@@ -1,57 +1,49 @@
-From: "Eric Rodrigues Pires" <eric@eric.dev.br>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgdog: 0.1.49 -> 0.1.52
-Date: Tue, 11 Aug 2026 17:54:01 +0000
-Message-ID: <551563.patch.7462ad77be18@nixpkgs.nixlore.dev>
-In-Reply-To: <551563@nixpkgs.nixlore.dev>
-References: <551563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] mmt-dpi: init at 1.7.10; 5greplay: init at 1.0.0
+Date: Tue, 11 Aug 2026 17:54:07 +0000
+Message-ID: <551564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551563/commits/7462ad77be180bd5033cd4d8bbf0b91047c7dda2
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551564
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pgdog/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+I'm having trouble packaging the dependency https://github.com/Montimage/mmt-dpi. I'm getting and compiler error with the smb protocol
 
-diff --git a/pkgs/by-name/pg/pgdog/package.nix b/pkgs/by-name/pg/pgdog/package.nix
-index f6c5f1fa21cf..860cd0ddf8b5 100644
---- a/pkgs/by-name/pg/pgdog/package.nix
-+++ b/pkgs/by-name/pg/pgdog/package.nix
-@@ -7,29 +7,30 @@
-   rustPlatform,
-   useMoldLinker,
-   versionCheckHook,
--  withMold ? with clangStdenv.hostPlatform; isUnix && !isDarwin,
-+  withMold ? with clangStdenv.hostPlatform; isLinux,
- }:
- let
-   stdenv = if withMold then useMoldLinker clangStdenv else clangStdenv;
- in
- rustPlatform.buildRustPackage.override { inherit stdenv; } (finalAttrs: {
-   pname = "pgdog";
--  version = "0.1.49";
-+  version = "0.1.52";
- 
-   src = fetchFromGitHub {
-     owner = "pgdogdev";
-     repo = "pgdog";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zfVNF/y1wzkvPjJ64HSzez0pOR/AEZHWc/S+cUYgat0=";
-+    hash = "sha256-k2M5D4/g/NqCC34lnzNmTO0v5rTNClBA94rUlHdYEno=";
-   };
- 
--  cargoHash = "sha256-B4jigKyK19IhCygF9ZMvO6rHDrEquLLpTVeptaFBuX0=";
-+  cargoHash = "sha256-lKDaBpbfNmOox96KVwh2MGj5u6V2Ak3g2vSrombUChI=";
- 
-   # Hardcoded paths for C compiler and linker
-   postPatch = ''
-     rm .cargo/config.toml
-   '';
- 
-+  env.RUSTFLAGS = "--cfg tokio_unstable";
-   cargoBuildFlags = [
-     "--package"
-     "pgdog"
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551564
+base-commit: 834316e8e1d9f3a29a1a19aac30a115c8680b1d2
