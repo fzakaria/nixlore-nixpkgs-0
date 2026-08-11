@@ -1,39 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.metio_migadu: 2026.7.23 -> 2026.8.6
-Date: Tue, 11 Aug 2026 13:42:39 +0000
-Message-ID: <551499.patch.c0b7ad64de05@nixpkgs.nixlore.dev>
-In-Reply-To: <551499@nixpkgs.nixlore.dev>
-References: <551499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plumbum: only use nixpkgs ps on Linux
+Date: Tue, 11 Aug 2026 13:43:31 +0000
+Message-ID: <551087.c5253986695@nixpkgs.nixlore.dev>
+In-Reply-To: <551087@nixpkgs.nixlore.dev>
+References: <551087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551499/commits/c0b7ad64de05ded1955b42a530414737349e891a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551087#issuecomment-5253986695
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index f594bd74a798..cf522b478bcb 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -905,13 +905,13 @@
-     "vendorHash": "sha256-8Zj4nrEJ38Tz0LOYtghlMnJZJnD2zJjsqawVMTEX0Wk="
-   },
-   "metio_migadu": {
--    "hash": "sha256-qeN2Zlx4qSrjb7qxjDf4v3uG1GR/faTiCNKD/HZkoyw=",
-+    "hash": "sha256-LS3G1jw6LRVrN8h96ogCzW13877U5OHZ7KQMZCVCYw0=",
-     "homepage": "https://registry.terraform.io/providers/metio/migadu",
-     "owner": "metio",
-     "repo": "terraform-provider-migadu",
--    "rev": "2026.7.23",
-+    "rev": "2026.8.6",
-     "spdx": "0BSD",
--    "vendorHash": "sha256-rwIHdtVVWygfxadoJigGBIUV0xoQ6vqDsHJgjYQ2RBM="
-+    "vendorHash": "sha256-mv0LZx3MjfmsQ5QaaVlklFaGcgoJ/bfaZwyVEig/HZY="
-   },
-   "mongey_kafka": {
-     "hash": "sha256-rTa6c7jAMH027V7h/yUGVGz6TS0PDdObilxU0Vpr6FI=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 551087`
+Commit: [`67807ad3b383217b38c39a7c1fc2ceb23884cc41`](https://github.com/NixOS/nixpkgs/commit/67807ad3b383217b38c39a7c1fc2ceb23884cc41) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67807ad3b383217b38c39a7c1fc2ceb23884cc41..pull/551087/head))
+Merge: [`57719cb3ebf8538af4121ae5ec2f9d3774b3a1a3`](https://github.com/NixOS/nixpkgs/commit/57719cb3ebf8538af4121ae5ec2f9d3774b3a1a3)
+
+Triggered by @mnixry (32300164)
+Logs: https://github.com/mnixry/nixpkgs-review-gha/actions/runs/31494777159/attempts/2
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 8 packages failed to build:
+
+- python313Packages.angr
+- python313Packages.angrcli
+- python313Packages.angrop
+- python313Packages.habitipy
+- python314Packages.angr
+- python314Packages.angrcli
+- python314Packages.angrop
+- python314Packages.habitipy
+:white_check_mark: 14 packages built:
+
+- adenum
+- copier
+- flexget
+- pwntools
+- python313Packages.copier
+- python313Packages.copier-template-tester
+- python313Packages.plumbum
+- python313Packages.pwntools
+- python313Packages.rpyc
+- python314Packages.copier
+- python314Packages.copier-template-tester
+- python314Packages.plumbum
+- python314Packages.pwntools
+- python314Packages.rpyc
