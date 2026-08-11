@@ -1,17 +1,55 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] gtk-sharp-2_0,gio-sharp,gtk-sharp-beans: drop
-Date: Tue, 11 Aug 2026 11:21:44 +0000
-Message-ID: <551309.c5252470762@nixpkgs.nixlore.dev>
-In-Reply-To: <551309@nixpkgs.nixlore.dev>
-References: <551309@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] jrl-cmakemodules: 2.2.4 -> 2.3.0
+Date: Tue, 11 Aug 2026 11:24:15 +0000
+Message-ID: <551441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551309#issuecomment-5252470762
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551441
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How much GTK2 do we want to find?!? LOL
+fix https://hydra.nixos.org/build/341531295/log/tail:
+```python
+=========================== short test summary info ============================
+FAILED test_jrl_release.py::test_discover_package_roots_respects_gitignore - FileNotFoundError: [Errno 2] No such file or directory: 'git'
+FAILED test_jrl_release.py::test_discover_package_roots_skips_submodules - FileNotFoundError: [Errno 2] No such file or directory: 'git'
+FAILED test_jrl_release.py::test_git_submodule_dirs_empty_without_gitmodules - FileNotFoundError: [Errno 2] No such file or directory: 'git'
+======================== 3 failed, 112 passed in 1.02s =========================
+```
+## Things done
 
-ideally, we find and yeet all of it :p at least where we can't migrate to gtk 3 or something newer
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551441
+base-commit: 2bc249505bb17b0faa98685c404b5570ef0b382c
