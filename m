@@ -1,28 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mdbook-rss-feed: allow to override build features
-Date: Tue, 11 Aug 2026 06:20:15 +0000
-Message-ID: <551187.r4903446900@nixpkgs.nixlore.dev>
-In-Reply-To: <551187@nixpkgs.nixlore.dev>
-References: <551187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotenberg: 8.34.0 -> 8.35.0
+Date: Tue, 11 Aug 2026 06:23:12 +0000
+Message-ID: <551190.r4903471014@nixpkgs.nixlore.dev>
+In-Reply-To: <551190@nixpkgs.nixlore.dev>
+References: <551190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551187#pullrequestreview-4903446900
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551190#pullrequestreview-4903471014
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-I am not sure whether we do it this way in nixpkgs.
-
-I think we rather use `with*`, so you would have boolean flags on the package:
-
-```
-withAtom ? false,
-withJsonFeed ? false,
-```
-
-That you can overwrite in the `all-packages` and they then add the appropriate build features.
-
-If some other reviewer thinks this is fine, I would suggest the code to use `inherit` though. 👍
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
