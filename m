@@ -1,19 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.plastexdepgraph: 0.0.4 -> 0.0.5
-Date: Tue, 11 Aug 2026 09:09:03 +0000
-Message-ID: <551419.r4904610231@nixpkgs.nixlore.dev>
-In-Reply-To: <551419@nixpkgs.nixlore.dev>
-References: <551419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fontconfig: build font caches with the alias configuration
+Date: Tue, 11 Aug 2026 09:11:07 +0000
+Message-ID: <551126.c5251204129@nixpkgs.nixlore.dev>
+In-Reply-To: <551126@nixpkgs.nixlore.dev>
+References: <551126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551419#pullrequestreview-4904610231
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551126#issuecomment-5251204129
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The `nixos-*` and `nixpkgs-*` branches are pushed to by the channel release script and should not be merged into directly.
-
-Please target `release-26.05` instead.
+I'm not sure if this is needed. I'll test more once fontconfig 2.18.3 hits unstable.
