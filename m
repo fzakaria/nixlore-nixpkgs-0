@@ -1,77 +1,49 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] stdenv.mkDerivation: validate `name`, `pname` and `version`
-Date: Tue, 11 Aug 2026 14:15:52 +0000
-Message-ID: <551506.patch.a870da5ade4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] stdenv.mkDerivation: drop the nameless inputDerivation guard
+Date: Tue, 11 Aug 2026 14:15:53 +0000
+Message-ID: <551506.patch.89294aef3062@nixpkgs.nixlore.dev>
 In-Reply-To: <551506@nixpkgs.nixlore.dev>
 References: <551506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551506/commits/a870da5ade4ad86dfbd3c3becc7d6c8a76e320de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551506/commits/89294aef3062df15efd5240cbff7fc897604788a
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two ways of getting the name wrong both failed late and unhelpfully.
+Now that `name` is defined unconditionally, `derivationArg ? name` is
+always true and the `optionalString` around it can never take its empty
+branch. Inline it.
 
-`name` was defined through a conditional attribute name, so a derivation
-with neither `name` nor a `pname`/`version` pair simply did not get one.
-Nix's `derivation` requires `name` unconditionally, so this never
-silently succeeded -- it failed one layer down, inside derivationStrict,
-with no indication of which package or which attribute was at fault:
+The guard only ever covered derivations that had no name at all, which
+`derivation` rejects outright, so nothing reachable relied on it.
 
-    error: attribute 'name' missing
+`inputDerivation` is untouched:
 
-A malformed `version` failed just as late. The old assertion rejected
-only null, so a number passed it and died on the next line, at the
-`"${attrs.pname}${staticMarker}${hostSuffix}-${attrs.version}"`
-interpolation:
+    hello.inputDerivation.name
+    => "inputDerivation-hello-2.12.3"        (both before and after)
 
-    error: cannot coerce an integer to a string: 0
-
-So define `name` unconditionally and state the whole requirement in one
-assertion, placed immediately before the interpolation it protects:
-
-    mkDerivation { }
-    => error: mkDerivation requires either a `name` attribute, or a
-       `pname` and a `version`, both strings.
-       Got `pname` = null and `version` = null.
-
-    mkDerivation { pname = "demo"; version = 0; }
-    => ... Got `pname` = "demo" and `version` = 0.
+    nix-instantiate -A hello.inputDerivation
+    => /nix/store/fp171zqikf6493z2j9l0iqkh3wdpmbvw-inputDerivation-hello-2.12.3.drv
+       (both before and after)
 
 Assisted-by: claude-code with claude-opus-5[1m]-high
 ---
- pkgs/stdenv/generic/make-derivation.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/stdenv/generic/make-derivation.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 8136bc76c16d..9003ba67a1aa 100644
+index 9003ba67a1aa..ea99806a697e 100644
 --- a/pkgs/stdenv/generic/make-derivation.nix
 +++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -648,7 +648,7 @@ let
-         ];
- 
-         derivationArg = removeAttrs attrs removedOrReplacedAttrNames // {
--          ${if (attrs ? name || (attrs ? pname && attrs ? version)) then "name" else null} =
-+          name =
-             let
-               # Indicate the host platform of the derivation if cross compiling.
-               # Fixed-output derivations like source tarballs shouldn't get a host
-@@ -687,9 +687,14 @@ let
-               if attrs ? name then
-                 attrs.name + hostSuffix
-               else
--                # we cannot coerce null to a string below
-                 assert
--                  (attrs ? version && attrs.version != null) || throw "The `version` attribute cannot be null.";
-+                  isString (attrs.pname or null) && isString (attrs.version or null)
-+                  || throw ''
-+                    mkDerivation requires either a `name` attribute, or a `pname` and a `version`, both strings.
-+                    Got `pname` = ${toPretty { multiline = false; } (attrs.pname or null)} and `version` = ${
-+                      toPretty { multiline = false; } (attrs.version or null)
-+                    }.
-+                  '';
-                 "${attrs.pname}${staticMarker}${hostSuffix}-${attrs.version}"
-             );
- 
+@@ -1031,8 +1031,7 @@ let
+         inputDerivation = derivation (
+           removeAttrs derivationArg attrsToRemoveLast
+           // {
+-            # Add a name in case the original drv didn't have one
+-            name = "inputDerivation" + optionalString (derivationArg ? name) "-${derivationArg.name}";
++            name = "inputDerivation-${derivationArg.name}";
+             # This always only has one output
+             outputs = [ "out" ];
+             # This doesn’t require any system features even if the original
