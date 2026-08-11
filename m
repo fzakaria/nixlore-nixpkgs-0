@@ -1,12 +1,12 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] minimal-bootstrap: Package updates
-Date: Tue, 11 Aug 2026 05:39:52 +0000
-Message-ID: <547879.r4903221226@nixpkgs.nixlore.dev>
+Date: Tue, 11 Aug 2026 05:42:19 +0000
+Message-ID: <547879.r4903233015@nixpkgs.nixlore.dev>
 In-Reply-To: <547879@nixpkgs.nixlore.dev>
 References: <547879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547879#pullrequestreview-4903221226
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547879#pullrequestreview-4903233015
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
