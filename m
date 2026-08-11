@@ -1,53 +1,83 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "Malix - Alix Brunet" <alixbrunetcontact@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] workflows: add update
-Date: Tue, 11 Aug 2026 10:21:15 +0000
-Message-ID: <551430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] workflows: add update
+Date: Tue, 11 Aug 2026 10:21:16 +0000
+Message-ID: <551430.patch.b3eacda2b181@nixpkgs.nixlore.dev>
+In-Reply-To: <551430@nixpkgs.nixlore.dev>
+References: <551430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551430/commits/b3eacda2b1810859eaac115614308d09100a22b4
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the update workflow
-
-This converts the updates to PR submitted by the infrastructure through @r-ryantm to a native GitHub Workflow
-
-This could also be beneficial for forks, which would benefit from updates on their pull requests
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy]. Assisted with the harness Oh-My-Pi using the model GPT 5.6 Luna Max
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551430
-base-commit: af9ffeb4c8d0ef879c39692a35d0bdd8ad48036d
+ .github/workflows/update.yml | 58 ++++++++++++++++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+ create mode 100644 .github/workflows/update.yml
+
+diff --git a/.github/workflows/update.yml b/.github/workflows/update.yml
+new file mode 100644
+index 000000000000..6dde926ff962
+--- /dev/null
++++ b/.github/workflows/update.yml
+@@ -0,0 +1,58 @@
++name: Update
++
++on:
++  schedule:
++    - cron: '10 0,12 * * *'
++  workflow_dispatch:
++
++permissions:
++  contents: write
++  pull-requests: write
++
++jobs:
++  update:
++    runs-on: ubuntu-24.04
++    env:
++      NIXPKGS_ALLOW_UNFREE: '1'
++    steps:
++      # Use a GitHub App when configured so generated PRs trigger CI.
++      - uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
++        if: vars.NIXPKGS_CI_CLIENT_ID
++        id: app-token
++        with:
++          client-id: ${{ vars.NIXPKGS_CI_CLIENT_ID }}
++          private-key: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
++          permission-contents: write
++          permission-pull-requests: write
++
++      - name: Check out repository
++        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
++        with:
++          persist-credentials: false
++          ref: ${{ github.event_name == 'schedule' && vars.NIXPKGS_UPDATE_REF || github.ref_name }}
++          token: &github_token ${{ steps.app-token.outputs.token || github.token }}
++
++      - name: Install Nix
++        uses: cachix/install-nix-action@630ae543ea3a38a9a4166f03376c02c50f408342 # v31.11.0
++        with:
++          extra_nix_config: |
++            experimental-features = nix-command flakes
++
++      - name: Update packages
++        run: |
++          nix-shell --option max-call-depth 100000 maintainers/scripts/update.nix \
++            --arg predicate '(path: pkg: pkg.updateScript or null != null)' \
++            --arg commit true \
++            --arg keep-going true \
++            --arg skip-prompt true
++
++      - name: Open update pull request
++        uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
++        with:
++          token: *github_token
++          branch: update/packages
++          delete-branch: true
++          commit-message: &commit-message 'nixpkgs: update packages'
++          title: *commit-message
++          body: |
++            Automated update generated by `maintainers/scripts/update.nix`.
