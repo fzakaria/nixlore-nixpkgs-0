@@ -1,41 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exegol: 5.1.10 -> 5.1.11
-Date: Tue, 11 Aug 2026 23:03:30 +0000
-Message-ID: <551648.c5259863448@nixpkgs.nixlore.dev>
-In-Reply-To: <551648@nixpkgs.nixlore.dev>
-References: <551648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zfp: remove `cudatoolkit`, modernize
+Date: Tue, 11 Aug 2026 23:09:56 +0000
+Message-ID: <551647.c5259909111@nixpkgs.nixlore.dev>
+In-Reply-To: <551647@nixpkgs.nixlore.dev>
+References: <551647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551648#issuecomment-5259863448
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551647#issuecomment-5259909111
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Oh hey thanks. It seems like you're more on top of these modernization PRs than I am, so I may just drop my modernization commit and keep the cuda one if you prefer. This PR is more for me wearing my "cuda hat".
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 551648`
-Commit: `2f59d25ece8f8e116fcf6cc60343998fe8b9c3ff`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- exegol
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- exegol
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- exegol
+or i may do this in another pr altogether
