@@ -1,27 +1,29 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] udp514-journal: new package and module - forwarding remote logs to journal.
-Date: Tue, 11 Aug 2026 21:06:23 +0000
-Message-ID: <461073.rc3761717669@nixpkgs.nixlore.dev>
+Date: Tue, 11 Aug 2026 21:08:15 +0000
+Message-ID: <461073.rc3761730087@nixpkgs.nixlore.dev>
 In-Reply-To: <461073.patch.f1935fe4c975@nixpkgs.nixlore.dev>
 References: <461073@nixpkgs.nixlore.dev> <461073.patch.f1935fe4c975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461073#discussion_r3761717669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461073#discussion_r3761730087
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/logging/udp514-journal.nix b/nixos/modules/services/logging/udp514-journal.nix
-> @@ -0,0 +1,70 @@
+> diff --git a/pkgs/by-name/ud/udp514-journal/package.nix b/pkgs/by-name/ud/udp514-journal/package.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +      enable = true;
-> +      name = "udp514-journal.service";
-> +      inherit description;
-> +      requires = [
-> +        "systemd-journald.socket"
-> +        "udp514-journal.socket"
-> +      ];
-> +      after = [ "network.target" ];
+> +    owner = "eworm-de";
+> +    repo = "udp514-journal";
+> +    rev = finalAttrs.version;
+> +    hash = "sha256-laaPrdvE9D3XeAIwYxPCS7OpIVcjSHS0RSEt0vFlfec=";
+> +  };
+> +
+> +  buildInputs = [
+> +    systemd
 
-This doesn't seem necessary if it's always going to talk using the sockets. If anything, it would probably be possible to enable `PrivateNetwork` to enforce that.
+```suggestion
+    systemdLibs
+```
