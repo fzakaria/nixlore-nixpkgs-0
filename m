@@ -1,53 +1,37 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs31: backport ACE mitigation for bug#80574
-Date: Tue, 11 Aug 2026 14:16:48 +0000
-Message-ID: <551508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs31: backport ACE mitigation for bug#80574
+Date: Tue, 11 Aug 2026 14:16:49 +0000
+Message-ID: <551508.patch.b88ffd602592@nixpkgs.nixlore.dev>
+In-Reply-To: <551508@nixpkgs.nixlore.dev>
+References: <551508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551508/commits/b88ffd602592d235b96835d2e1b0ffb3358e439e
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://eshelyaron.com/posts/2026-08-06-emacs-arbitrary-code-execution-returns.html
-
-no CVE id yet
-
-#551505 deals with emacs30 and emacs30-macport
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551508
-base-commit: 9e4ba994617839705f840a0f584732493b348a9c
+ pkgs/applications/editors/emacs/sources.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+index 995e28d298e9..884daa40a987 100644
+--- a/pkgs/applications/editors/emacs/sources.nix
++++ b/pkgs/applications/editors/emacs/sources.nix
+@@ -111,6 +111,13 @@ in
+     variant = "mainline";
+     rev = "emacs-31.0.91";
+     hash = "sha256-3nvCiLiEtII1C57CLfDIbVqhiwadYViF9Nv32yDtLIQ=";
++    patches = fetchpatch: [
++      (fetchpatch {
++        name = "nullify-read-symbol-shorthands-around-risky-intern-calls-80574.patch";
++        url = "https://cgit.git.savannah.gnu.org/cgit/emacs.git/patch/?id=8466eb44991707d128110bdc549fad14c8e1d61e";
++        hash = "sha256-SyRCay2MahCJovtzBHA9M1H9hXhtD5IG3ZFSEUwaWlg=";
++      })
++    ];
+   });
+ 
+   emacs30 = import ./make-emacs.nix (mkArgs {
