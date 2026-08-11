@@ -1,26 +1,29 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] curl, curlFull, curlWithGnuTls: move to pkgs/by-name; curlFull: include c-ares support
-Date: Tue, 11 Aug 2026 07:53:54 +0000
-Message-ID: <550289.rc3756164396@nixpkgs.nixlore.dev>
-In-Reply-To: <550289.patch.96f201d32b4b@nixpkgs.nixlore.dev>
-References: <550289@nixpkgs.nixlore.dev> <550289.patch.96f201d32b4b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencode{,-desktop}: 1.18.13 -> 1.18.16
+Date: Tue, 11 Aug 2026 08:36:11 +0000
+Message-ID: <550458.rc3756419062@nixpkgs.nixlore.dev>
+In-Reply-To: <550458.rc3753913047@nixpkgs.nixlore.dev>
+References: <550458@nixpkgs.nixlore.dev> <550458.rc3753913047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550289#discussion_r3756164396
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550458#discussion_r3756419062
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -1891,28 +1891,6 @@ with pkgs;
->    # TODO: move to alias
->    cudatoolkit = cudaPackages.cudatoolkit;
->  
-> -  curlFull = curl.override {
-> -    ldapSupport = true;
-> -    gsaslSupport = true;
-> -    rtmpSupport = true;
-> -    pslSupport = true;
+> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+> @@ -96,13 +97,20 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+>      substituteInPlace packages/script/src/index.ts \
+>        --replace-fail 'throw new Error(`This script requires bun@''${expectedBunVersionRange}' \
+>                       'console.warn(`Warning: This script requires bun@''${expectedBunVersionRange}'
+> +    # Skip the smoke test
+> +    substituteInPlace packages/opencode/script/build.ts \
+> +      --replace-fail 'if (item.os === process.platform && item.arch === process.arch && !item.abi)' \
+> +                     'if (false)'
+>    '';
 
-This flag was not transitioned to `pkgs/by-name`.
+I just moved `node_modules` into a let expression as well. Though, I'm not sure if the approach with the `finalAttrs` argument is ok or if I should move `pname`, `version`, and `src` into the let as well and remove the argument.
+
+Is there something like a reference on how to structure a derivation?
