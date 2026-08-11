@@ -1,17 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.xkbcommon: init at 0.1.0
-Date: Tue, 11 Aug 2026 10:38:37 +0000
-Message-ID: <551222.r4905290424@nixpkgs.nixlore.dev>
-In-Reply-To: <551222@nixpkgs.nixlore.dev>
-References: <551222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ladybird: mark vulnerable to CVE-2026-58592
+Date: Tue, 11 Aug 2026 10:39:34 +0000
+Message-ID: <551423.merged.1786444774@nixpkgs.nixlore.dev>
+In-Reply-To: <551423@nixpkgs.nixlore.dev>
+References: <551423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551222#pullrequestreview-4905290424
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551423
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Unless something has changed that I missed you also need to add it to the OCaml package set.
+Merged into release-26.05 as 547ae1807b9468cc19300eb58984eb9ce4b6478d.
