@@ -1,76 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "husjon" <husjon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sqlite: enable structuredAttrs, use finalAttrs
-Date: Tue, 11 Aug 2026 21:09:04 +0000
-Message-ID: <551634.patch.ccddc49b9486@nixpkgs.nixlore.dev>
-In-Reply-To: <551634@nixpkgs.nixlore.dev>
-References: <551634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pico-8: init at 0.2.7
+Date: Tue, 11 Aug 2026 21:10:42 +0000
+Message-ID: <551567.c5258899654@nixpkgs.nixlore.dev>
+In-Reply-To: <551567@nixpkgs.nixlore.dev>
+References: <551567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551634/commits/ccddc49b948614616f7652b93d73e5b80462b1cd
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551567#issuecomment-5258899654
+X-GitHub-Login: husjon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/sqlite/default.nix | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+There were a PR #84999 from back in 2020 but was closed due to inactivity.
 
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index b0095e1d146c..1d41abb42276 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -26,18 +26,18 @@ let
-   archiveVersion = import ./archive-version.nix lib;
- in
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "sqlite${lib.optionalString interactive "-interactive"}";
-   version = "3.53.3";
- 
-   # nixpkgs-update: no auto update
-   # NB! Make sure to update ./tools.nix src (in the same directory).
-   src = fetchurl {
--    url = "https://sqlite.org/2026/sqlite-src-${archiveVersion version}.zip";
-+    url = "https://sqlite.org/2026/sqlite-src-${archiveVersion finalAttrs.version}.zip";
-     hash = "sha256-u4C/ijv/wZJBzoq6WkvHTpw5gAE8sLXw8JdqmVFpQq8=";
-   };
-   docsrc = fetchurl {
--    url = "https://sqlite.org/2026/sqlite-doc-${archiveVersion version}.zip";
-+    url = "https://sqlite.org/2026/sqlite-doc-${archiveVersion finalAttrs.version}.zip";
-     hash = "sha256-Fo+Zhph2vPTbjZPvoqSDqcgVNlN9AZAMWM110KZ8yic=";
-   };
- 
-@@ -130,7 +130,7 @@ stdenv.mkDerivation rec {
-   postInstall = ''
-     mkdir -p $doc/share/doc
-     unzip $docsrc
--    mv sqlite-doc-${archiveVersion version} $doc/share/doc/sqlite
-+    mv sqlite-doc-${archiveVersion finalAttrs.version} $doc/share/doc/sqlite
-   '';
- 
-   # SQLite’s tests are unreliable on Darwin. Sometimes they run successfully, but often they do not.
-@@ -158,8 +158,12 @@ stdenv.mkDerivation rec {
-     };
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
--    changelog = "https://www.sqlite.org/releaselog/${lib.replaceStrings [ "." ] [ "_" ] version}.html";
-+    changelog = "https://www.sqlite.org/releaselog/${
-+      lib.replaceStrings [ "." ] [ "_" ] finalAttrs.version
-+    }.html";
-     description = "Self-contained, serverless, zero-configuration, transactional SQL database engine";
-     downloadPage = "https://sqlite.org/download.html";
-     homepage = "https://www.sqlite.org/";
-@@ -169,6 +173,6 @@ stdenv.mkDerivation rec {
-     teams = [ lib.teams.security-review ];
-     platforms = lib.platforms.unix ++ lib.platforms.windows;
-     pkgConfigModules = [ "sqlite3" ];
--    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "sqlite" version;
-+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "sqlite" finalAttrs.version;
-   };
--}
-+})
+Pinging @amaxine, @rileyinman and @endocrimes in case you're still interested :)
