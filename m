@@ -1,15 +1,24 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Proton VPN: update Linux and Darwin packages
-Date: Tue, 11 Aug 2026 15:57:59 +0000
-Message-ID: <551532.c5255579316@nixpkgs.nixlore.dev>
-In-Reply-To: <551532@nixpkgs.nixlore.dev>
-References: <551532@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] morgen: 4.0.4 -> 4.0.6
+Date: Tue, 11 Aug 2026 15:58:23 +0000
+Message-ID: <551543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551532#issuecomment-5255579316
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551543
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, could you also mention #550248?
+Bot-based backport to `release-26.05`, triggered by a label in #516251.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551543
+base-commit: f09cd53ad9cfc51c2ca7acc3ab8bc7b5b2d37156
