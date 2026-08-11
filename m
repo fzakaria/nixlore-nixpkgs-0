@@ -1,27 +1,17 @@
-From: "nankeen" <nankeen@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyinfra: 3.9.2 -> 3.10.0, add pyinfra-testing
-Date: Tue, 11 Aug 2026 17:25:18 +0000
-Message-ID: <549338.rc3760219577@nixpkgs.nixlore.dev>
-In-Reply-To: <549338.rc3722419243@nixpkgs.nixlore.dev>
-References: <549338@nixpkgs.nixlore.dev> <549338.rc3722419243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erofs-utils: 1.9.2 -> 1.9.3
+Date: Tue, 11 Aug 2026 18:15:48 +0000
+Message-ID: <549362.r4909402986@nixpkgs.nixlore.dev>
+In-Reply-To: <549362@nixpkgs.nixlore.dev>
+References: <549362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549338#discussion_r3760219577
-X-GitHub-Login: nankeen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549362#pullrequestreview-4909402986
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyinfra-testing/default.nix b/pkgs/development/python-modules/pyinfra-testing/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  # upstream ships no tests in the sdist; its test suite would also need pyinfra itself
-> +  doCheck = false;
-> +
-> +  meta = {
-> +    description = "Generate unittest tests for pyinfra facts and operations from data files";
-> +    homepage = "https://github.com/pyinfra-dev/pyinfra-testing";
-> +    license = lib.licenses.mit;
-> +    maintainers = [ lib.maintainers.dotlambda ];
+Approved.
 
-Ah I don't think I can commit to being a maintainer. Would appreciate the step in. Updated the maintainer.
+Reviewed-by: nikstur <nikstur@users.noreply.github.com>
