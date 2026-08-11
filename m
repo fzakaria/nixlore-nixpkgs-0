@@ -1,41 +1,260 @@
-From: "dfjay" <dfjay@users.noreply.github.com>
+From: "dfjay" <mail@dfjay.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jdk-mission-control: init at 9.1.2
-Date: Tue, 11 Aug 2026 13:28:18 +0000
-Message-ID: <551495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jdk-mission-control: init at 9.1.2
+Date: Tue, 11 Aug 2026 13:28:19 +0000
+Message-ID: <551495.patch.20def4b7e1c6@nixpkgs.nixlore.dev>
+In-Reply-To: <551495@nixpkgs.nixlore.dev>
+References: <551495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551495/commits/20def4b7e1c6a2b36422a0ca34e86bb937ebdccb
 X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package JDK Mission Control 9.1.2 using the official prebuilt binaries published by Eclipse Adoptium
+Packaged from the Eclipse Adoptium release: Oracle keeps only the current
+build on download.java.net, so older version URLs 404.
 
-JDK Mission Control is a profiling and diagnostics application for Java applications and Java Flight Recorder recordings: https://adoptium.net/jmc/
-
-This was prepared independently as an alternative to #515133. Compared with that PR, it also supports aarch64-darwin, aarch64-linux
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
+Assisted-by: Claude Code (claude-opus-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551495
-base-commit: 26f30131c15f3fbf1b42d7ef67cd89d169e8e270
+ .../jd/jdk-mission-control/package.nix        | 231 ++++++++++++++++++
+ 1 file changed, 231 insertions(+)
+ create mode 100644 pkgs/by-name/jd/jdk-mission-control/package.nix
+
+diff --git a/pkgs/by-name/jd/jdk-mission-control/package.nix b/pkgs/by-name/jd/jdk-mission-control/package.nix
+new file mode 100644
+index 000000000000..cf7381160af2
+--- /dev/null
++++ b/pkgs/by-name/jd/jdk-mission-control/package.nix
+@@ -0,0 +1,231 @@
++{
++  lib,
++  stdenvNoCC,
++  bintools,
++  fetchurl,
++  copyDesktopItems,
++  makeDesktopItem,
++  makeWrapper,
++  common-updater-scripts,
++  jq,
++  nix-update,
++  writeShellApplication,
++  unzip,
++  jdk,
++  atk,
++  cairo,
++  dconf,
++  fontconfig,
++  glib,
++  glib-networking,
++  gsettings-desktop-schemas,
++  gtk3,
++  libsecret,
++  pango,
++  webkitgtk_4_1,
++}:
++
++stdenvNoCC.mkDerivation (
++  finalAttrs:
++  let
++    sources = {
++      x86_64-linux = {
++        suffix = "linux.gtk.x86_64";
++        hash = "sha256-MIUkS48yu9BkbIEJqfZfcIlJfgfh1rvGL2TalC0n10g=";
++      };
++      aarch64-linux = {
++        suffix = "linux.gtk.aarch64";
++        hash = "sha256-MkfA5CA9He4OINXUODOf0j8q29oVLiZGfOo7B4VvxsQ=";
++      };
++      aarch64-darwin = {
++        suffix = "macosx.cocoa.aarch64";
++        hash = "sha256-aqv1Ckgc29IV5l+5mA1pq2Dd7J+JcHBhJjn4cUcSoQc=";
++      };
++    };
++
++    inherit (stdenvNoCC.hostPlatform) system;
++    source = sources.${system} or (throw "Unsupported system: ${system}");
++
++    ini =
++      if stdenvNoCC.hostPlatform.isDarwin then
++        "JDK Mission Control.app/Contents/Eclipse/jmc.ini"
++      else
++        "JDK Mission Control/jmc.ini";
++
++    launcherArgs = lib.concatStringsSep "\n" [
++      "-vm"
++      (lib.getExe jdk)
++      "-configuration"
++      "@user.home/.jmc/${finalAttrs.version}/configuration"
++      "-vmargs"
++    ];
++  in
++  {
++    pname = "jdk-mission-control";
++    version = "9.1.2";
++
++    strictDeps = true;
++    __structuredAttrs = true;
++
++    src = fetchurl {
++      url = "https://github.com/adoptium/jmc-build/releases/download/${finalAttrs.version}/org.openjdk.jmc-${finalAttrs.version}-${source.suffix}.tar.gz";
++      inherit (source) hash;
++    };
++
++    sourceRoot = ".";
++
++    nativeBuildInputs = [
++      makeWrapper
++    ]
++    ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [
++      copyDesktopItems
++      glib
++      unzip
++    ];
++
++    buildInputs = lib.optionals stdenvNoCC.hostPlatform.isLinux [
++      gsettings-desktop-schemas
++      gtk3
++    ];
++
++    # The bundle ships JNA natives for every OS, so auditTmpdir finds Linux ELF
++    # objects and calls patchelf, which does not exist on Darwin.
++    noAuditTmpdir = stdenvNoCC.hostPlatform.isDarwin;
++
++    postPatch = ''
++      substituteInPlace "${ini}" \
++        --replace-fail '-vmargs' ${lib.escapeShellArg launcherArgs}
++    '';
++
++    desktopItems = lib.optionals stdenvNoCC.hostPlatform.isLinux [
++      (makeDesktopItem {
++        name = "jdk-mission-control";
++        exec = "jmc open %f";
++        icon = "jdk-mission-control";
++        comment = "Monitor, profile and troubleshoot Java applications";
++        desktopName = "JDK Mission Control";
++        genericName = "Java Profiler";
++        categories = [
++          "Development"
++          "Profiling"
++        ];
++        startupWMClass = "JDK Mission Control";
++      })
++    ];
++
++    installPhase =
++      if stdenvNoCC.hostPlatform.isDarwin then
++        ''
++          runHook preInstall
++
++          mkdir -p $out/Applications
++          cp -R "JDK Mission Control.app" $out/Applications/
++
++          makeWrapper "$out/Applications/JDK Mission Control.app/Contents/MacOS/jmc" \
++            $out/bin/jmc
++
++          runHook postInstall
++        ''
++      else
++        ''
++          runHook preInstall
++
++          mkdir -p $out
++          cp -r "JDK Mission Control" $out/jmc
++
++          patchelf --set-interpreter ${bintools.dynamicLinker} $out/jmc/jmc
++
++          makeWrapper $out/jmc/jmc $out/bin/jmc \
++            --prefix LD_LIBRARY_PATH : ${
++              lib.makeLibraryPath [
++                atk
++                cairo
++                fontconfig
++                glib
++                gtk3
++                libsecret
++                pango
++                webkitgtk_4_1
++              ]
++            } \
++            --prefix GIO_EXTRA_MODULES : ${
++              lib.makeSearchPath "lib/gio/modules" [
++                glib-networking
++                (lib.getLib dconf)
++              ]
++            } \
++            --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH"
++
++          unzip -j -q "JDK Mission Control/plugins/org.openjdk.jmc.rcp.application_"*.jar \
++            "icons/mission_control_*.png" -d icons
++          for size in 16 32 48 64 128; do
++            install -Dm444 icons/mission_control_$size.png \
++              $out/share/icons/hicolor/''${size}x''${size}/apps/jdk-mission-control.png
++          done
++
++          runHook postInstall
++        '';
++
++    passthru = {
++      updateScript = lib.getExe (writeShellApplication {
++        name = "update-jdk-mission-control";
++        runtimeInputs = [
++          common-updater-scripts
++          jq
++          nix-update
++        ];
++        text = ''
++          nix-update jdk-mission-control \
++            --url https://github.com/adoptium/jmc-build \
++            --version-regex '^([0-9.]+)$'
++          version=$(nix eval --raw -f . jdk-mission-control.version)
++          if [[ "$version" == "''${UPDATE_NIX_OLD_VERSION-}" ]]; then
++            exit 0
++          fi
++          systems=$(nix eval --json -f . jdk-mission-control.meta.platforms \
++            | jq --raw-output '.[]')
++          for system in $systems; do
++            url=$(nix eval --raw -f . jdk-mission-control.src.url --system "$system")
++            hash=$(nix store prefetch-file --json "$url" | jq --raw-output .hash)
++            update-source-version \
++              jdk-mission-control "$version" "$hash" \
++              --system="$system" --ignore-same-version --ignore-same-hash
++          done
++        '';
++      });
++    };
++
++    meta = {
++      description = "Advanced tool for managing, monitoring, profiling and troubleshooting Java applications";
++      longDescription = ''
++        JDK Mission Control (JMC) is a set of tools for managing, monitoring,
++        profiling and troubleshooting Java applications. It reads and analyses
++        Java Flight Recorder (JFR) recordings, enabling detailed analysis of
++        code performance, memory and latency without the overhead normally
++        associated with profiling tools.
++
++        This package ships the Eclipse Adoptium build of the OpenJDK JMC
++        project.
++      '';
++      homepage = "https://github.com/openjdk/jmc";
++      downloadPage = "https://adoptium.net/jmc";
++      changelog = "https://github.com/adoptium/jmc-build/releases/tag/${finalAttrs.version}";
++      sourceProvenance = with lib.sourceTypes; [
++        binaryBytecode
++        binaryNativeCode
++      ];
++      # JMC itself is UPL-1.0; the bundled Eclipse platform is EPL-2.0.
++      license = with lib.licenses; [
++        upl
++        epl20
++      ];
++      mainProgram = "jmc";
++      maintainers = with lib.maintainers; [ dfjay ];
++      platforms = lib.attrNames sources;
++      identifiers.purlParts = {
++        type = "github";
++        spec = "adoptium/jmc-build@${finalAttrs.version}";
++      };
++    };
++  }
++)
