@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ironwail: 0.8.1 -> 0.8.2
-Date: Tue, 11 Aug 2026 19:25:00 +0000
-Message-ID: <551584.patch.a1e80a244d34@nixpkgs.nixlore.dev>
-In-Reply-To: <551584@nixpkgs.nixlore.dev>
-References: <551584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] python3Packages.udsoncan: init at 1.26.1
+Date: Tue, 11 Aug 2026 19:30:25 +0000
+Message-ID: <551580.c5257866719@nixpkgs.nixlore.dev>
+In-Reply-To: <551580@nixpkgs.nixlore.dev>
+References: <551580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551584/commits/a1e80a244d3414ff4be9f8bdad2f6ec72486b26c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551580#issuecomment-5257866719
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ir/ironwail/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@WOnder93 wants to merge this PR.
 
-diff --git a/pkgs/by-name/ir/ironwail/package.nix b/pkgs/by-name/ir/ironwail/package.nix
-index 51821de58b41..7e20aec5c355 100644
---- a/pkgs/by-name/ir/ironwail/package.nix
-+++ b/pkgs/by-name/ir/ironwail/package.nix
-@@ -23,11 +23,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ironwail";
--  version = "0.8.1";
-+  version = "0.8.2";
- 
-   src = fetchurl {
-     url = "https://github.com/andrei-drexler/ironwail/archive/refs/tags/v${finalAttrs.version}.tar.gz";
--    hash = "sha256-TlEMuwmpQIoIyjyQo9T/h3T7rPHX+K8TqHKSt+UtMBg=";
-+    hash = "sha256-rt+u0oY2W7UzsIUs5Tvd3IcBXsM2Z0UEfXNVLejc06U=";
-   };
- 
-   sourceRoot = "${finalAttrs.pname}-${finalAttrs.version}/Quake";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: WOnder93 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
