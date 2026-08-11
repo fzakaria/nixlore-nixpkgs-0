@@ -1,89 +1,77 @@
 From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.cryptomobile: init at 0-unstable-2025-08-30
-Date: Tue, 11 Aug 2026 19:05:20 +0000
-Message-ID: <551581.patch.f184fbb04e0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.pysctp: init at 0.7.3
+Date: Tue, 11 Aug 2026 19:05:21 +0000
+Message-ID: <551581.patch.d84c7ac23c4d@nixpkgs.nixlore.dev>
 In-Reply-To: <551581@nixpkgs.nixlore.dev>
 References: <551581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551581/commits/f184fbb04e0c434ee2d248517ab8f281ff0e2a29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551581/commits/d84c7ac23c4d0b77e31548af5ee2c98fc2681d5b
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cryptomobile/default.nix   | 50 +++++++++++++++++++
+ .../python-modules/pysctp/default.nix         | 38 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/cryptomobile/default.nix
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pysctp/default.nix
 
-diff --git a/pkgs/development/python-modules/cryptomobile/default.nix b/pkgs/development/python-modules/cryptomobile/default.nix
+diff --git a/pkgs/development/python-modules/pysctp/default.nix b/pkgs/development/python-modules/pysctp/default.nix
 new file mode 100644
-index 000000000000..576b88aa0aae
+index 000000000000..061dfca0202d
 --- /dev/null
-+++ b/pkgs/development/python-modules/cryptomobile/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/pysctp/default.nix
+@@ -0,0 +1,38 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
++  lksctp-tools,
 +  python,
-+  unittestCheckHook,
-+  cryptography,
 +}:
-+
 +buildPythonPackage (finalAttrs: {
-+  pname = "cryptomobile";
-+  version = "0-unstable-2025-08-30";
++  pname = "pysctp";
++  version = "0.7.3";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "mitshell";
-+    repo = "cryptomobile";
-+    rev = "0857cbbf140c05c54688bdb2076c25eb8f3ddb89";
-+    hash = "sha256-GxRf+0QBmWHBEYMuBeFX9S63Nbbq8jyXF+L2Uj8VCXk=";
++    owner = "P1sec";
++    repo = "pysctp";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-CtWS+tuh2+Q9Hr64W6bsPE2v020BpnUJ5FDHblGCcYs=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  pythonImportsCheck = [ "CryptoMobile" ];
++  dependencies = [ lksctp-tools ];
 +
-+  nativeCheckInputs = [
-+    unittestCheckHook # for test/test_CryptoMobile.py
-+    cryptography
-+  ];
++  pythonImportsCheck = [ "sctp" ];
 +
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    ${python.interpreter} ./test/test_CM.py
-+    ${python.interpreter} ./test/test_ECIES.py
-+    ${python.interpreter} ./test/test_Milenage.py
-+    ${python.interpreter} ./test/test_TUAK.py
-+
-+    runHook postCheck
-+  '';
++  # running the tests fails with OSError: [Errno 93] Protocol not supported
++  doCheck = false;
 +
 +  meta = {
-+    description = "Cryptography for mobile network";
-+    homepage = "https://github.com/mitshell/CryptoMobile";
-+    license = lib.licenses.unfree;
++    description = "SCTP stack for Python";
++    homepage = "https://github.com/P1sec/pysctp";
++    changelog = "https://github.com/pycrate-org/pycrate/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ felbinger ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index befd954b2254..9c410ac2e421 100644
+index 9c410ac2e421..3856949d48ba 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3779,6 +3779,8 @@ self: super: with self; {
+@@ -15837,6 +15837,8 @@ self: super: with self; {
  
-   cryptolyzer = callPackage ../development/python-modules/cryptolyzer { };
+   pyscss = callPackage ../development/python-modules/pyscss { };
  
-+  cryptomobile = callPackage ../development/python-modules/cryptomobile { };
++  pysctp = callPackage ../development/python-modules/pysctp { };
 +
-   cryptoparser = callPackage ../development/python-modules/cryptoparser { };
+   pysdcp = callPackage ../development/python-modules/pysdcp { };
  
-   crysp = callPackage ../development/python-modules/crysp { };
+   pysdl2 = callPackage ../development/python-modules/pysdl2 { };
