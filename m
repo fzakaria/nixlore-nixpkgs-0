@@ -1,56 +1,91 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crewai: 1.15.10 -> 1.15.14
-Date: Tue, 11 Aug 2026 07:55:14 +0000
-Message-ID: <551324.c5250507517@nixpkgs.nixlore.dev>
-In-Reply-To: <551324@nixpkgs.nixlore.dev>
-References: <551324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] jetbrains.*: move pkgs to by-name
+Date: Tue, 11 Aug 2026 07:55:24 +0000
+Message-ID: <551369.c5250508895@nixpkgs.nixlore.dev>
+In-Reply-To: <551369@nixpkgs.nixlore.dev>
+References: <551369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551324#issuecomment-5250507517
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551369#issuecomment-5250508895
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
-Command: `nixpkgs-review pr 551324`
-Commit: `962f04f15a9e111101649c6a7f0d32f319f200fc`
+Command: `nixpkgs-review pr 551369`
+Commit: [`b0c6ed4e02db26d58d8bbb706e8393c65ed2a08f`](https://github.com/NixOS/nixpkgs/commit/b0c6ed4e02db26d58d8bbb706e8393c65ed2a08f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b0c6ed4e02db26d58d8bbb706e8393c65ed2a08f..pull/551369/head))
+Merge: [`40a1b5367fe3d1130ac1771b0e91b161e2deb800`](https://github.com/NixOS/nixpkgs/commit/40a1b5367fe3d1130ac1771b0e91b161e2deb800)
+
+Triggered by @theCapypara (3512122)
+Logs: https://github.com/theCapypara/nixpkgs-review-gha/actions/runs/31469192854/attempts/1
 
 ---
 ### `x86_64-linux`
+:fast_forward: 2 packages marked as broken and skipped:
 
-  :x: 2 packages failed to build:
+- intellij-idea-oss
+- pycharm-oss
+:fast_forward: 1 package blacklisted:
 
-- python313Packages.crewai
-- python314Packages.crewai
+- tests.nixos-functions.nixos-test
+:white_check_mark: 16 packages built:
 
-  :white_check_mark: 1 package built:
-
-- crewai
+- clion
+- datagrip
+- dataspell
+- goland
+- intellij-idea
+- jetbrains-gateway
+- jetbrains-libdbm
+- jetbrains-mps
+- jetbrains.sharedLibsHook
+- nixpkgs-manual
+- phpstorm
+- pycharm
+- rider
+- ruby-mine
+- rust-rover
+- webstorm
 
 ---
+### `aarch64-linux`
+:fast_forward: 2 packages marked as broken and skipped:
 
-python313Packages.crewai
-<pre>Finished executing pythonRemoveTestsDir
-Running phase: installCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
-setting known thread variables to default: 1
- OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 NUMBA_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
-no Makefile or custom installCheckPhase, doing nothing
-Running phase: pythonCatchConflictsPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
-Running phase: pythonRemoveBinBytecodePhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
-Running phase: pythonImportsCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
-Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: crewai
-Running phase: pythonMetadataCheckPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonMetadataCheckPhase&quot; }
-Executing pythonMetadataCheckPhase
-The &#x27;crewai&#x27; derivation has version &#x27;1.15.14&#x27; but .dist-info/METADATA specifies version &#x27;1.15.10&#x27;.
-This usually means that the wrong version is hardcoded in pyproject.toml or setup.{py,cfg}.
-Use the pyprojectVersionPatchHook or patch the version manually so that the project metadata matches the derivation&#x27;s version.</pre>
+- intellij-idea-oss
+- pycharm-oss
+:fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+:white_check_mark: 16 packages built:
+
+- clion
+- datagrip
+- dataspell
+- goland
+- intellij-idea
+- jetbrains-gateway
+- jetbrains-libdbm
+- jetbrains-mps
+- jetbrains.sharedLibsHook
+- nixpkgs-manual
+- phpstorm
+- pycharm
+- rider
+- ruby-mine
+- rust-rover
+- webstorm
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- jetbrains.sharedLibsHook
+- nixpkgs-manual
