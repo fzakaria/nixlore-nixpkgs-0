@@ -1,28 +1,64 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "schembriaiden" <schembriaiden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sm64baserom: fix meta.position
-Date: Tue, 11 Aug 2026 15:27:01 +0000
-Message-ID: <551387.rc3759314850@nixpkgs.nixlore.dev>
-In-Reply-To: <551387.patch.1e1f79a177c6@nixpkgs.nixlore.dev>
-References: <551387@nixpkgs.nixlore.dev> <551387.patch.1e1f79a177c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Proton VPN: update Linux and Darwin packages
+Date: Tue, 11 Aug 2026 15:29:12 +0000
+Message-ID: <551532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551387#discussion_r3759314850
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551532
+X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/sm64baserom/package.nix b/pkgs/by-name/sm/sm64baserom/package.nix
-> @@ -28,12 +28,14 @@ let
-> [...]
-> -  result = runCommand "baserom-${region}-safety-dir" { } ''
-> -    mkdir $out
-> -    ln -s ${file} $out/${file.name}
-> -  '';
-> +  result =
-> +    runCommand "baserom-${region}-safety-dir"
-> +      {
-> +        passthru.romPath = "${result.outPath}/${file.name}";
+Also see: https://github.com/NixOS/nixpkgs/pull/589141
 
-Now overriding silently makes a broken attribute available.
-This would need `finalAttrs` pattern support in `runCommand` as a fix.
+Updates the packages to latest including the new Rust part in the python library.
+
+Closes: https://github.com/NixOS/nixpkgs/pull/551357
+Closes: https://github.com/NixOS/nixpkgs/issues/550248
+
+Changelogs:
+
+- https://github.com/ProtonVPN/proton-vpn-gtk-app/blob/v4.19.0/versions.yml
+- https://github.com/ProtonVPN/proton-vpn-cli/blob/v1.1.0/versions.yml
+- https://github.com/ProtonVPN/python-proton-vpn-api-core/blob/v6.1.1/versions.yml
+- https://github.com/ProtonVPN/proton-vpn-daemon/blob/v0.14.1/versions.yml
+- https://github.com/ProtonVPN/ios-mac-app/releases/tag/mac%2F6.5.2
+
+Assisted-by: Codex (GPT-6)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551532
+base-commit: 6997fe1478e91880b6daf346ffdb49d718cf875b
