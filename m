@@ -1,21 +1,15 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs31: backport ACE mitigation for bug#80574
-Date: Tue, 11 Aug 2026 14:38:56 +0000
-Message-ID: <551508.r4907405982@nixpkgs.nixlore.dev>
-In-Reply-To: <551508@nixpkgs.nixlore.dev>
-References: <551508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/config: add regression tests for config
+Date: Tue, 11 Aug 2026 14:39:00 +0000
+Message-ID: <551178.c5254641963@nixpkgs.nixlore.dev>
+In-Reply-To: <551178@nixpkgs.nixlore.dev>
+References: <551178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551508#pullrequestreview-4907405982
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551178#issuecomment-5254641963
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Let’s get this in ASAP. 👍
-
-Reviewed-by: panchoh <panchoh@users.noreply.github.com>
+I assume you aware of tests in #550916 and #550890, so closing them in favor of this pr
