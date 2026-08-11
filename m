@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eymeric" <hatchchien@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-26.05] nixos/mautrix-meta: add new instagram mode, fix tests
-Date: Tue, 11 Aug 2026 03:56:15 +0000
-Message-ID: <551341@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] mautrix-meta: add mautrix-instagram binary build
+Date: Tue, 11 Aug 2026 03:56:16 +0000
+Message-ID: <551341.patch.fe3267a102c0@nixpkgs.nixlore.dev>
+In-Reply-To: <551341@nixpkgs.nixlore.dev>
+References: <551341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551341/commits/fe3267a102c06c5aa295dc42cdcf0d2cf7507af8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #549465.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 855c95817188cf9cc4ba4d916399c192c8788df9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551341
-base-commit: 60109f6415d420aad389335df3b94df33fa0f45e
+ pkgs/by-name/ma/mautrix-meta/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ma/mautrix-meta/package.nix b/pkgs/by-name/ma/mautrix-meta/package.nix
+index 437f5622a114..5a7ce245476b 100644
+--- a/pkgs/by-name/ma/mautrix-meta/package.nix
++++ b/pkgs/by-name/ma/mautrix-meta/package.nix
+@@ -18,7 +18,10 @@ buildGoModule rec {
+   version = "26.05";
+   tag = "v0.2605.0";
+ 
+-  subPackages = [ "cmd/mautrix-meta" ];
++  subPackages = [
++    "cmd/mautrix-meta"
++    "cmd/mautrix-instagram"
++  ];
+ 
+   src = fetchFromGitHub {
+     owner = "mautrix";
