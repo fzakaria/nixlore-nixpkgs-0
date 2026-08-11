@@ -1,57 +1,24 @@
-From: "azuwis" <azuwis@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unifont: stop propagating the bin output to out
-Date: Tue, 11 Aug 2026 07:52:26 +0000
-Message-ID: <551378.patch.36c0508fc745@nixpkgs.nixlore.dev>
-In-Reply-To: <551378@nixpkgs.nixlore.dev>
-References: <551378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-nixos-26.05] bcachefs-tools: fix riscv build
+Date: Tue, 11 Aug 2026 07:52:33 +0000
+Message-ID: <551379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551378/commits/36c0508fc745a944ec8da7a510137ac4a1d5cd58
-X-GitHub-Login: azuwis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551379
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before:
-```
-$ nix-store --query --references /nix/store/6qy18gy0p48wmpbnck5wbi9xlybikm26-unifont-17.0.05
-/nix/store/vx1iq0xf9xndaqgxb8j1nvg0xhpf0506-unifont-17.0.05-bin
-```
+Bot-based backport to `staging-nixos-26.05`, triggered by a label in #550473.
 
-After:
-```
-$ nix-store --query --references /nix/store/vqampy54ia0zyndnl56ks46gnmjsyvxf-unifont-17.0.05
-(no output)
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/co/console-setup/package.nix | 2 +-
- pkgs/by-name/un/unifont/package.nix       | 3 +++
- 2 files changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/co/console-setup/package.nix b/pkgs/by-name/co/console-setup/package.nix
-index 86bb92949369..06bc9318641f 100644
---- a/pkgs/by-name/co/console-setup/package.nix
-+++ b/pkgs/by-name/co/console-setup/package.nix
-@@ -26,7 +26,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     bdfresize
-     otf2bdf
-     perl
--    unifont
-+    unifont.bin
-   ];
- 
-   makeFlags = [ "prefix=${placeholder "out"}" ];
-diff --git a/pkgs/by-name/un/unifont/package.nix b/pkgs/by-name/un/unifont/package.nix
-index 04323ca1cb29..2e21a697c697 100644
---- a/pkgs/by-name/un/unifont/package.nix
-+++ b/pkgs/by-name/un/unifont/package.nix
-@@ -55,6 +55,9 @@ stdenv.mkDerivation (finalAttrs: {
-     "info"
-   ];
- 
-+  # Don't bloat the font output with tools
-+  propagatedBuildOutputs = [ ];
-+
-   passthru.updateScript = ./update.sh;
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/551379
+base-commit: 1ec329a440554c32ba256253ffddba28577f88e8
