@@ -1,136 +1,612 @@
-From: "phlip9" <phlip9@users.noreply.github.com>
+From: "Philip Kannegaard Hayes" <philiphayes9@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sgx-psw: 2.29 -> 2.30.1; sgx-azure-dcap-client: 1.13.0-pre -> 1.13.1
-Date: Tue, 11 Aug 2026 02:19:20 +0000
-Message-ID: <551331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sgx-psw: 2.29 -> 2.30
+Date: Tue, 11 Aug 2026 02:19:21 +0000
+Message-ID: <551331.patch.60f2916dc613@nixpkgs.nixlore.dev>
+In-Reply-To: <551331@nixpkgs.nixlore.dev>
+References: <551331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551331/commits/60f2916dc61345667cb02d266244ebb8dbaec4f3
 X-GitHub-Login: phlip9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Overview
-
-- Update sgx-psw from 2.29 -> 2.30.1
-  - Contains the `aesmd` service, which is used to run Intel SGX enclaves and get remote attestations.
-  - Release notes:
-    - https://github.com/intel/confidential-computing.sgx/releases/tag/sgx_2.30
-    - https://github.com/intel/confidential-computing.sgx/releases/tag/sgx_2.30.1
-  - Security fixes:
-    - aesmd: `write_callback()`: fixed an integer overflow.
-    - sgx-enclave-runtime: Fixed an out-of-bounds write in the ELF parser (`parse_dyn`) when processing OS-specific address-range dynamic tags.
-    - sgx-emm: Updated the SGX Enclave Memory Manager to fix a coexistence bug between EDMM and AEX Notify.
-  - Remote attestation TCB:
-    - PCE ISVSVN bumped to `0x11`.
-  - Diff: https://github.com/intel/linux-sgx/compare/sgx_2.29..sgx_2.30 (Warning: huge +3,620 -619,996)
-
-- Update sgx-azure-dcap-client from 1.13.0-pre -> 1.13.1
-  - No substantive changes here, just version bumps and docs. We'd already picked up the main change in our earlier pre-release update.
-  - Diff: https://github.com/microsoft/Azure-DCAP-Client/compare/839ac4a2acc11b90cb91a483fcfc0cf7ae6a75c7...1.13.1
-
-## Commentary for reviewers
-
-This update was kind of a pain. Three main things to look out for:
-
-1. All of `sdk/` was extracted into its own separate subrepo: https://github.com/intel/confidential-computing.sgx.sdk
-2. Our old packaging method (`make psw_install_pkg` + BOM) was removed
-3. There was an accidental breaking change to the `aesmd` protobuf that broke old clients. I submitted a patch upstream and included that here. See: https://github.com/intel/confidential-computing.sgx/pull/1107
-  - **EDIT: the PR landed and upstream released a sgx_2.30.1 patch release, so we're targeting that now.**
-
-I basically had to repackage everything. On the plus side, the package builds a bit faster and doesn't pull several GiB of submodules.
-
-I've also removed inactive maintainers @veehaitch and @citadelcore. Thank you for your service!
-
-## Testing
-
-Deployed to Azure DCsv3 NixOS VM with config:
-```nix
-services.aesmd = {
-  enable = true;
-  quoteProviderLibrary = pkgs.sgx-azure-dcap-client;
-};
-```
-Tested with test enclave `nix run github:lexe-app/lexe-public#run-sgx-test`, which successfully passes remote attestation.
-```bash
-$ nix run github:lexe-app/lexe-public#run-sgx-test
-Ensure SGX platform primitives work (sealing, attestation, etc)
-machine_id: eaf6e1cf38c0b4e46fab11a5f278fb7a
-measurement: 6fddde032f6965d7a7f220f5218307fccaf20b92e871f02f0787a3b03f8f84ed
-
-SEALING
-seal('label', 'my data') := 4c00000004000100000000000e0e100fffff010000000000000000000700000000000000e700000000000000312d6e3add4c8356e67b9d230c467c9cbb64acbb56bd5965ce3b0e37c4f940ee0000000017000000a0f0b07243d8aea81690ccfb016955769ef548ae235397
-
-REMOTE ATTESTATION
-fake pubkey we're attesting to: 4545454545454545454545454545454545454545454545454545454545454545
-SGX DER-serialized evidence:
-quote: 03000200000000000c001100939a7233f79c4ca9940a0db3957f060798d3d9a36d61d32b4f40c3f978c2bb110000000010101110ffff0100000000000000000000000000000000000000000000000000000000000000000000000000000000000500000000000000e7000000000000006fddde032f6965d7a7f220f5218307fccaf20b92e871f02f0787a3b03f8f84ed00000000000000000000000000000000000000000000000000000000000000009affcfae47b848ec2caf1c49b4b283531e1cc425f93582b36806e52a43d78d1a0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000045454545454545454545454545454545454545454545454545454545454545450000000000000000000000000000000000000000000000000000000000000000ca1000002b18fefc571a16bd4d940cb6a9ff9a58db2eeadb0db236a0f7c10b4a1a4ea753cb0b852961e3c416e14104b05aa7386d55ec30323cccc5ed44f7c205c9ad21967b6c600ce0f6846a1f75f8d536ab58d911f79d7a41be21fb576b6a2feed6901ad73206887e81f59864256825d3db0d9ce657658e4779631ea9dbd9554adf669c10101110ffff0100000000000000000000000000000000000000000000000000000000000000000000000000000000001500000000000000e700000000000000d014989c1b12524d764914eb58d323939d4642e2c6a0cc49862061aacee249f300000000000000000000000000000000000000000000000000000000000000008c4f5775d796503e96137f77c68a829a0056ac8ded70140b081b094490c57bff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000c00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000cd6941fc361abec14e443b5c74bc8683bb3c6dcb83d2a96d30141557ed9780f200000000000000000000000000000000000000000000000000000000000000006ab1149037e0f1fec67d01738d23510d1a3114f6f189c5952b1120d200f9e3bf0100eec7da0a1030e1ea1e51668f65afd249ac5d9ab693e3220f8bc5e1e485432000000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f0500620e00002d2d2d2d2d424547494e2043455254494649434154452d2d2d2d2d0a4d494945386a4343424a69674177494241674955444d7a6a78523073627649707a7a324b704266364652646a746c3077436759494b6f5a497a6a3045417749770a634445694d434147413155454177775a535735305a577767553064594946424453794251624746305a6d397962534244515445614d42674741315545436777520a535735305a577767513239796347397959585270623234784644415342674e564241634d43314e68626e526849454e7359584a684d51737743515944565151490a44414a445154454c4d416b474131554542684d4356564d774868634e4d6a55774e7a49354d5455784d4445355768634e4d7a49774e7a49354d5455784d4445350a576a42774d534977494159445651514444426c4a626e526c624342545231676755454e4c49454e6c636e52705a6d6c6a5958526c4d526f77474159445651514b0a4442464a626e526c6243424462334a7762334a6864476c76626a45554d424947413155454277774c553246756447456751327868636d4578437a414a42674e560a4241674d416b4e424d517377435159445651514745774a56557a425a4d424d4742797147534d34394167454743437147534d34394177454841304941424b63780a7247646e7a3747686c3467666a586e597458415872627044313143626549784c6b386c5373657a69597952493961447056416a2b335775746d577469436a74300a4d4e38516a386e537369786351654b534656476a67674d4f4d494944436a416642674e5648534d4547444157674253566231334e765276683655424a796454300a4d383442567776655644427242674e56485238455a4442694d47436758714263686c706f64485277637a6f764c32467761533530636e567a6447566b633256790a646d6c6a5a584d75615735305a577775593239744c334e6e6543396a5a584a3061575a7059324630615739754c3359304c33426a61324e796244396a595431770a624746305a6d397962535a6c626d4e765a476c755a7a316b5a584977485159445652304f4242594546486d6c546e6332566b4e726d513175627174643953524f0a4a644d534d41344741315564447745422f775145417749477744414d42674e5648524d4241663845416a41414d4949434f77594a4b6f5a496876684e415130420a424949434c444343416967774867594b4b6f5a496876684e41513042415151513330704c45537042507433307144565371776f38596a434341575547436971470a534962345451454e41514977676746564d42414743797147534962345451454e41514942416745514d42414743797147534962345451454e41514943416745510a4d42414743797147534962345451454e41514944416745444d42414743797147534962345451454e41514945416745444d42454743797147534962345451454e0a41514946416749412f7a415242677371686b69472b4530424451454342674943415038774541594c4b6f5a496876684e4151304241676343415145774541594c0a4b6f5a496876684e4151304241676743415141774541594c4b6f5a496876684e4151304241676b43415141774541594c4b6f5a496876684e4151304241676f430a415141774541594c4b6f5a496876684e4151304241677343415141774541594c4b6f5a496876684e4151304241677743415141774541594c4b6f5a496876684e0a4151304241673043415141774541594c4b6f5a496876684e4151304241673443415141774541594c4b6f5a496876684e4151304241673843415141774541594c0a4b6f5a496876684e4151304241684143415141774541594c4b6f5a496876684e4151304241684543415130774877594c4b6f5a496876684e41513042416849450a454241514177502f2f7745414141414141414141414141774541594b4b6f5a496876684e4151304241775143414141774641594b4b6f5a496876684e415130420a4241514741474271414141414d41384743697147534962345451454e4151554b415145774867594b4b6f5a496876684e41513042426751514951686b647a665a0a76695871674e724341434c766144424542676f71686b69472b453042445145484d4459774541594c4b6f5a496876684e4151304242774542416638774541594c0a4b6f5a496876684e4151304242774942415141774541594c4b6f5a496876684e4151304242774d4241514177436759494b6f5a497a6a304541774944534141770a52514967632b477276727a614e70453068736c393872495a773435357a6d70484d42465350414a2b4d74545779744d43495143425231766a53747844346861450a66614c7852517359615168316242714146703539644d42545a4c446666513d3d0a2d2d2d2d2d454e442043455254494649434154452d2d2d2d2d0a2d2d2d2d2d424547494e2043455254494649434154452d2d2d2d2d0a4d4949436c6a4343416a32674177494241674956414a567658633239472b487051456e4a3150517a7a674658433935554d416f4743437147534d343942414d430a4d476778476a415942674e5642414d4d45556c756447567349464e48574342536232393049454e424d526f77474159445651514b4442464a626e526c624342440a62334a7762334a6864476c76626a45554d424947413155454277774c553246756447456751327868636d4578437a414a42674e564241674d416b4e424d5173770a435159445651514745774a56557a4165467730784f4441314d6a45784d4455774d5442614677307a4d7a41314d6a45784d4455774d5442614d484178496a41670a42674e5642414d4d47556c756447567349464e4857434251513073675547786864475a76636d306751304578476a415942674e5642416f4d45556c75644756730a49454e76636e4276636d4630615739754d5251774567594456515148444174545957353059534244624746795954454c4d416b474131554543417743513045780a437a414a42674e5642415954416c56544d466b77457759484b6f5a497a6a3043415159494b6f5a497a6a304441516344516741454e53422f377432316c58534f0a3243757a7078773734654a423732457944476757357258437478327456544c7136684b6b367a2b5569525a436e71523770734f766771466553786c6d546c4a6c0a65546d693257597a33714f42757a43427544416642674e5648534d4547444157674251695a517a575770303069664f44744a5653763141624f536347724442530a42674e5648523845537a424a4d45656752614244686b466f64485277637a6f764c324e6c636e52705a6d6c6a5958526c63793530636e567a6447566b633256790a646d6c6a5a584d75615735305a577775593239744c306c756447567355306459556d397664454e424c6d526c636a416442674e5648513445466751556c5739640a7a62306234656c4153636e553944504f4156634c336c517744675944565230504151482f42415144416745474d42494741315564457745422f7751494d4159420a4166384341514177436759494b6f5a497a6a30454177494452774177524149675873566b6930772b6936565947573355462f32327561586530594a446a3155650a6e412b546a44316169356343494359623153416d4435786b66545670766f34556f79695359787244574c6d5552344349394e4b7966504e2b0a2d2d2d2d2d454e442043455254494649434154452d2d2d2d2d0a2d2d2d2d2d424547494e2043455254494649434154452d2d2d2d2d0a4d4949436a7a4343416a53674177494241674955496d554d316c71644e496e7a6737535655723951477a6b6e42717777436759494b6f5a497a6a3045417749770a614445614d4267474131554541777752535735305a5777675530645949464a766233516751304578476a415942674e5642416f4d45556c756447567349454e760a636e4276636d4630615739754d5251774567594456515148444174545957353059534244624746795954454c4d416b47413155454341774351304578437a414a0a42674e5642415954416c56544d423458445445344d4455794d5445774e4455784d466f58445451354d54497a4d54497a4e546b314f566f77614445614d4267470a4131554541777752535735305a5777675530645949464a766233516751304578476a415942674e5642416f4d45556c756447567349454e76636e4276636d46300a615739754d5251774567594456515148444174545957353059534244624746795954454c4d416b47413155454341774351304578437a414a42674e56424159540a416c56544d466b77457759484b6f5a497a6a3043415159494b6f5a497a6a3044415163445167414543366e45774d4449595a4f6a2f69505773437a61454b69370a314f694f534c52466857476a626e42564a66566e6b59347533496a6b4459594c304d784f346d717379596a6c42616c54565978465032734a424b357a6c4b4f420a757a43427544416642674e5648534d4547444157674251695a517a575770303069664f44744a5653763141624f5363477244425342674e5648523845537a424a0a4d45656752614244686b466f64485277637a6f764c324e6c636e52705a6d6c6a5958526c63793530636e567a6447566b63325679646d6c6a5a584d75615735300a5a577775593239744c306c756447567355306459556d397664454e424c6d526c636a416442674e564851344546675155496d554d316c71644e496e7a673753560a55723951477a6b6e4271777744675944565230504151482f42415144416745474d42494741315564457745422f7751494d4159424166384341514577436759490a4b6f5a497a6a3045417749445351417752674968414f572f35516b522b533943695344634e6f6f774c7550524c735747662f59693747535839344267775477670a41694541344a306c72486f4d732b586f356f2f7358364f39515778485241765a55474f6452513763767152586171493d0a2d2d2d2d2d454e442043455254494649434154452d2d2d2d2d0a00
-
-SGX CPU platform info: SgxPckExtensions {
-    cpu_fmspc: CpuFmspc("00606a000000"),
-    pce_svn: 13,
-    sgx_tcb_comp_svns: [
-        16,
-        16,
-        3,
-        3,
-        255,
-        255,
-        1,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-        0,
-    ],
-}
-
-SGX enclave Report:
-measurement: 6fddde032f6965d7a7f220f5218307fccaf20b92e871f02f0787a3b03f8f84ed
-mrsigner: 9affcfae47b848ec2caf1c49b4b283531e1cc425f93582b36806e52a43d78d1a
-reportdata: 45454545454545454545454545454545454545454545454545454545454545450000000000000000000000000000000000000000000000000000000000000000
-attributes: Attributes { flags: INIT | MODE64BIT, xfrm: 231 }
-miscselect: (empty)
-cpusvn: 10101110ffff01000000000000000000
-isvsvn: 0
-isvprodid: 0
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551331
-base-commit: f036d8eaf79a567b6b06691b8ec114a1077a7ecd
+ .../sgx/psw/aesm-init-quote-ex-compat.patch   |  26 ++
+ pkgs/os-specific/linux/sgx/psw/default.nix    | 427 +++++++++++-------
+ .../linux/sgx/psw/disable-downloads.patch     |  44 --
+ 3 files changed, 280 insertions(+), 217 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/sgx/psw/aesm-init-quote-ex-compat.patch
+ delete mode 100644 pkgs/os-specific/linux/sgx/psw/disable-downloads.patch
+
+diff --git a/pkgs/os-specific/linux/sgx/psw/aesm-init-quote-ex-compat.patch b/pkgs/os-specific/linux/sgx/psw/aesm-init-quote-ex-compat.patch
+new file mode 100644
+index 000000000000..7c512206319b
+--- /dev/null
++++ b/pkgs/os-specific/linux/sgx/psw/aesm-init-quote-ex-compat.patch
+@@ -0,0 +1,26 @@
++diff --git a/psw/ae/aesm_service/source/core/ipc/AEInitQuoteExRequest.cpp b/psw/ae/aesm_service/source/core/ipc/AEInitQuoteExRequest.cpp
++index 270f831a..46187b10 100644
++--- a/psw/ae/aesm_service/source/core/ipc/AEInitQuoteExRequest.cpp
+++++ b/psw/ae/aesm_service/source/core/ipc/AEInitQuoteExRequest.cpp
++@@ -107,9 +107,6 @@ bool AEInitQuoteExRequest::check()
++         m_request->att_key_id().size() != sizeof(sgx_att_key_id_t))
++         return false;
++
++-    if (!m_request->has_buf_size())
++-        return false;
++-
++     if (m_request->b_pub_key_id())
++     {
++         if (m_request->buf_size() > MAX_PUB_KEY_ID_BUF_SIZE)
++diff --git a/psw/ae/aesm_service/source/core/ipc/messages.proto b/psw/ae/aesm_service/source/core/ipc/messages.proto
++index 20b79fa9..7632079f 100644
++--- a/psw/ae/aesm_service/source/core/ipc/messages.proto
+++++ b/psw/ae/aesm_service/source/core/ipc/messages.proto
++@@ -45,7 +45,7 @@ message Request{
++     message InitQuoteExRequest{
++         optional    bytes  att_key_id              = 1;
++         required    bool   b_pub_key_id            = 3;
++-        required    uint64 buf_size                = 4;
+++        optional    uint64 buf_size                = 4;
++         optional    uint32 timeout                 = 9;
++     }
+diff --git a/pkgs/os-specific/linux/sgx/psw/default.nix b/pkgs/os-specific/linux/sgx/psw/default.nix
+index 62707cb4d694..ce6a0ce9c9a7 100644
+--- a/pkgs/os-specific/linux/sgx/psw/default.nix
++++ b/pkgs/os-specific/linux/sgx/psw/default.nix
+@@ -7,81 +7,182 @@
+   coreutils,
+   curl,
+   file,
+-  git,
+-  makeWrapper,
++  makeBinaryWrapper,
+   nixosTests,
+   protobuf,
+   python3,
+   ocaml,
+   ocamlPackages,
+   which,
++
+   debug ? false,
+ }:
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "sgx-psw";
++
++let
+   # Version as given in se_version.h
+-  version = "2.29.100.1";
++  version = "2.30.100.1";
+   # Version as used in the Git tag
+-  versionTag = "2.29";
++  versionTag = "2.30";
++
++  # Pre-built Intel-signed Architectural Enclaves (AE). They help run user
++  # application enclaves, verify launch policies, produce remote attestation
++  # quotes, and do platform certification.
++  ae.prebuilt = fetchurl {
++    url = "https://download.01.org/intel-sgx/sgx-linux/${versionTag}/prebuilt_ae_${versionTag}.tar.gz";
++    hash = "sha256-Hcz1dtFJFj3LHfs35CQSObmyV4zC2PLzj42bvaLuylQ=";
++  };
++
++  # DCAP (Data Center Attestation Primitives) platform enclaves and pre-built
++  # sgxssl.
++  dcap = {
++    version = "1.27";
++    filename = "prebuilt_dcap_${dcap.version}.tar.gz";
++
++    # DCAP pre-built enclaves + sgxssl lib
++    prebuilt = fetchurl {
++      url = "https://download.01.org/intel-sgx/sgx-dcap/${dcap.version}/linux/${dcap.filename}";
++      hash = "sha256-5zdrb2E3YC20Vs85YHDJ5/KHyM2VXI6xJGbOzxcFoeY=";
++    };
++
++    # DCAP repo
++    src = fetchFromGitHub {
++      owner = "intel";
++      repo = "confidential-computing.tee.dcap";
++      tag = "DCAP_${dcap.version}";
++      hash = "sha256-ywONoNFkofnDFOnGwDjddi+nNfxJzQmE1f+s0XcWxjY=";
++    };
++
++    # DCAP QVL (Quote Verification Library) repo
++    qvl.src = fetchFromGitHub {
++      owner = "intel";
++      repo = "confidential-computing.tee.dcap.qvl";
++      tag = "v${dcap.version}";
++      hash = "sha256-RkY3XQ+Ih5m/QPDK/2DDSHL83vxlR4Eedqu1mSut4MI=";
++    };
++  };
++
++  # SGX "enclave memory management library" repo
++  sgx-emm.src = fetchFromGitHub {
++    owner = "intel";
++    repo = "sgx-emm";
++    rev = "bb3d852d9091458366fec397488aaeb8d52a2ad0";
++    hash = "sha256-Z4dcSv4Wa4LrvZnr+PX+EQbacVjWrRupJKDYqXhOKj4=";
++  };
++
++  # Only build the untrusted host enclave runtime and edger8r needed for
++  # sgx-psw/aesmd. Building the entire SDK takes like 30+ min, while this takes
++  # 1 min.
++  sgx-sdk-runtime = stdenv.mkDerivation {
++    pname = "sgx-sdk-runtime";
++    inherit version;
++
++    src = fetchFromGitHub {
++      owner = "intel";
++      repo = "confidential-computing.sgx.sdk";
++      tag = "sgx_${versionTag}";
++      hash = "sha256-wbozHPlHOQ8lgc2hDWPML+cKp+WlupE7Wtjnurc23tM=";
++    };
++
++    postUnpack = ''
++      mkdir -p $sourceRoot/external/sgx-emm/emm_src
++      cp -R --no-preserve=mode ${sgx-emm.src}/. $sourceRoot/external/sgx-emm/emm_src/
++
++      mkdir -p $sourceRoot/prebuilt/dcap
++      tar -xzf ${dcap.prebuilt} -C $sourceRoot/prebuilt/dcap \
++        --strip-components=1 prebuilt/openssl
++    '';
++
++    postPatch = ''
++      patchShebangs external/sgx-emm/create_symlink.sh
++      external/sgx-emm/create_symlink.sh
++    '';
++
++    nativeBuildInputs = [
++      ocaml
++      ocamlPackages.ocamlbuild
++    ];
++
++    dontConfigure = true;
++
++    # Build:
++    # - `sgx_edger8r` enclave .edl -> .h file codegen tool
++    # - uRTS untrusted enclave runtime libs
++    buildPhase = ''
++      runHook preBuild
++
++      make -C sdk/edger8r/linux
++      make -C enclave_runtime ${lib.optionalString debug "DEBUG=1"}
++
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      install -Dm755 build/linux/sgx_edger8r $out/bin/x64/sgx_edger8r
++      ln -s x64/sgx_edger8r $out/bin/sgx_edger8r
++
++      mkdir -p $out/include $out/lib
++      cp -LR common/inc/. $out/include/
++      install -Dm644 enclave_runtime/enclave_common/sgx_enclave_common.h $out/include/sgx_enclave_common.h
++      cp -a build/linux/libsgx_enclave_common.so* $out/lib/
++      cp -a build/linux/libsgx_urts.so* $out/lib/
++      install -Dm755 build/linux/liburts_internal.so $out/lib/liburts_internal.so
++      ln -s lib $out/lib64
++
++      substitute common/buildenv.mk $out/buildenv.mk \
++        --replace-fail '@SDK_PKG_VERSION@' '${version}'
++
++      runHook postInstall
++    '';
++  };
++in
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "sgx-psw";
++  inherit version versionTag;
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "confidential-computing.sgx";
+-    rev = "sgx_${finalAttrs.versionTag}";
+-    hash = "sha256-gi4aNXHMHuPmc36JalALAXjIdn4COuXOZzC6dQRB6nU=";
+-    fetchSubmodules = true;
++    tag = "sgx_${finalAttrs.versionTag}";
++    hash = "sha256-YYbE1QJTPumyXbpmWEKO+mn/MvGOlhdOvXkInYpr1WY=";
+   };
+ 
+-  # Extract Intel-provided, pre-built enclaves and libs.
+-  postUnpack =
+-    let
+-      # Fetch the pre-built, Intel-signed Architectural Enclaves (AE). They help
+-      # run user application enclaves, verify launch policies, produce remote
+-      # attestation quotes, and do platform certification.
+-      ae.prebuilt = fetchurl {
+-        url = "https://download.01.org/intel-sgx/sgx-linux/${finalAttrs.versionTag}/prebuilt_ae_${finalAttrs.versionTag}.tar.gz";
+-        hash = "sha256-Hlh96rYOyml2y50d8ASKz6U97Fl0hbGYECeZiG9nMSQ=";
+-      };
+-
+-      # Pre-built ipp-crypto with mitigations.
+-      optlib.prebuilt = fetchurl {
+-        url = "https://download.01.org/intel-sgx/sgx-linux/${finalAttrs.versionTag}/optimized_libs_${finalAttrs.versionTag}.tar.gz";
+-        hash = "sha256-7mDTaLtpOQLHQ6Fv+FWJ2k/veJZPXIcuj7kOdRtRqhg=";
+-      };
+-
+-      # Fetch the Data Center Attestation Primitives (DCAP) platform enclaves
+-      # and pre-built sgxssl.
+-      dcap = rec {
+-        version = "1.26";
+-        filename = "prebuilt_dcap_${version}.tar.gz";
+-        prebuilt = fetchurl {
+-          url = "https://download.01.org/intel-sgx/sgx-dcap/${version}/linux/${filename}";
+-          hash = "sha256-TXQ8xh0q9RKPyKqjMvxoQtIH2lxbhCiwpV+HvQxACaw=";
+-        };
+-      };
+-    in
+-    ''
+-      # Make sure this is the right version of linux-sgx
+-      grep -q '"${finalAttrs.version}"' "$src/common/inc/internal/se_version.h" \
+-        || (echo "Could not find expected version ${finalAttrs.version} in linux-sgx source" >&2 && exit 1)
+-
+-      tar -xzvf ${ae.prebuilt}     -C $sourceRoot/
+-      tar -xzvf ${optlib.prebuilt} -C $sourceRoot/
+-
+-      # Make sure we use the correct version of prebuilt DCAP
+-      grep -qE '(dcap_version=${dcap.version}|ae_file_name=${dcap.filename})' \
+-        "$src/external/dcap_source/QuoteGeneration/download_prebuilt.sh" \
+-        || (echo "Could not find expected prebuilt DCAP ${dcap.filename} in linux-sgx source" >&2 && exit 1)
+-
+-      tar -xzvf ${dcap.prebuilt} -C $sourceRoot/external/dcap_source prebuilt/
+-      tar -xzvf ${dcap.prebuilt} -C $sourceRoot/external/dcap_source/QuoteGeneration psw/
+-    '';
++  # Extract Intel-provided pre-built enclaves, libs, and subrepos
++  postUnpack = ''
++    mkdir -p \
++      $sourceRoot/sdk \
++      $sourceRoot/external/dcap_source \
++      $sourceRoot/external/dcap_source/QuoteVerification/QVL \
++      $sourceRoot/prebuilt/dcap
++
++    cp -R --no-preserve=mode ${sgx-sdk-runtime.src}/. $sourceRoot/sdk/
++    cp -R --no-preserve=mode ${dcap.src}/. $sourceRoot/external/dcap_source/
++    cp -R --no-preserve=mode ${dcap.qvl.src}/. $sourceRoot/external/dcap_source/QuoteVerification/QVL/
++
++    tar -xzf ${dcap.prebuilt} -C $sourceRoot/external/dcap_source prebuilt/
++    tar -xzf ${dcap.prebuilt} -C $sourceRoot/external/dcap_source/QuoteGeneration psw/
++    tar -xzf ${dcap.prebuilt} -C $sourceRoot/prebuilt/dcap --strip-components=1 prebuilt/openssl
++
++    tar -xzf ${ae.prebuilt} -C $sourceRoot/
++
++    # Make sure we have the repo version matches our package version.
++    grep -q '"${finalAttrs.version}"' "$sourceRoot/common/inc/internal/se_version.h" \
++      || (echo "Could not find expected version ${finalAttrs.version}" >&2 && exit 1)
++
++    # Make sure we have right DCAP version
++    grep -qE '(dcap_version=${dcap.version}|ae_file_name=${dcap.filename})' \
++      "$sourceRoot/external/dcap_source/QuoteGeneration/download_prebuilt.sh" \
++      || (echo "Could not find expected prebuilt DCAP ${dcap.filename}" >&2 && exit 1)
++  '';
+ 
+   patches = [
+-    # There's a `make preparation` step that downloads some prebuilt binaries
+-    # and applies some patches to the in-repo git submodules. This patch removes
+-    # the parts that download things, since we can't do that inside the sandbox.
+-    ./disable-downloads.patch
++    # Maintain backwards compat with pre-v2.30 clients, which omit `buf_size`
++    # when no public key ID buffer is requested.
++    #
++    # See PR upstream: https://github.com/intel/confidential-computing.sgx/pull/1107
++    ./aesm-init-quote-ex-compat.patch
+ 
+     # This patch disables mtime in bundled zip file for reproducible builds.
+     #
+@@ -96,51 +197,10 @@ stdenv.mkDerivation (finalAttrs: {
+     ./cppmicroservices-compat.patch
+   ];
+ 
+-  postPatch =
+-    let
+-      # The base directories we want to copy headers from. The exact headers are
+-      # parsed from <linux/installer/common/sdk/BOMs/sdk_base.txt>
+-      bomDirsToCopyFrom = builtins.concatStringsSep "|" [
+-        "common/"
+-        "external/dcap_source/"
+-        "external/ippcp_internal/"
+-        "external/sgx-emm/"
+-        "psw/"
+-        "sdk/tlibcxx/"
+-      ];
+-    in
+-    ''
+-      patchShebangs \
+-        external/sgx-emm/create_symlink.sh \
+-        linux/installer/bin/build-installpkg.sh \
+-        linux/installer/common/psw/createTarball.sh \
+-        linux/installer/common/psw/install.sh
+-
+-      # Run sgx-sdk preparation step
+-      make preparation
+-
+-      # Build a fake SGX_SDK directory. Normally sgx-psw depends on first building
+-      # all of sgx-sdk, however we can actually build them independently by just
+-      # copying a few header files and building `sgx_edger8r` separately.
+-      mkdir .sgxsdk
+-      export SGX_SDK="$(readlink -f .sgxsdk)"
+-
+-      # Parse the BOM for the headers we need, then copy them into SGX_SDK
+-      # Each line in the BOM.txt looks like:
+-      # <deliverydir>/...\t<installdir>/package/...\t....
+-      # TODO(phlip9): hardlink?
+-      sed -n -r 's:^<deliverydir>/(${bomDirsToCopyFrom})(\S+)\s<installdir>/package/(\S+)\s.*$:\1\2\n.sgxsdk/\3:p' \
+-        < linux/installer/common/sdk/BOMs/sdk_base.txt \
+-        | xargs --max-args=2 install -v -D
+-    '';
+-
+   nativeBuildInputs = [
+     cmake
+     file
+-    git
+-    makeWrapper
+-    ocaml
+-    ocamlPackages.ocamlbuild
++    makeBinaryWrapper
+     python3
+     which
+   ];
+@@ -152,61 +212,85 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   dontUseCmakeConfigure = true;
+ 
+-  preBuild = ''
+-    # Build `sgx_edger8r`, the enclave .edl -> .h file codegen tool.
+-    # Then place it in `$SGX_SDK/bin` and `$SGX_SDK/bin/x64`.
+-    make -C sdk/edger8r/linux
+-    mkdir -p $SGX_SDK/bin/x64
+-    sgx_edger8r_bin="$(readlink -f build/linux/sgx_edger8r)"
+-    ln -s $sgx_edger8r_bin $SGX_SDK/bin/
+-    ln -s $sgx_edger8r_bin $SGX_SDK/bin/x64/
+-
+-    # Add this so we can link against libsgx_urts.
+-    build_dir="$(readlink -f build/linux)"
+-    ln -s $build_dir $SGX_SDK/lib
+-    ln -s $build_dir $SGX_SDK/lib64
+-  '';
+-
+-  buildFlags = [ "psw_install_pkg" ] ++ lib.optionals debug [ "DEBUG=1" ];
+-
+-  installFlags = [
+-    "-C linux/installer/common/psw/output"
+-    "DESTDIR=$(TMPDIR)/install"
++  makeFlags = [
++    "-C"
++    "psw"
+   ];
++  buildFlags = lib.optionals debug [ "DEBUG=1" ];
+ 
+-  postInstall = ''
+-    installDir=$TMPDIR/install
+-    sgxPswDir=$installDir/opt/intel/sgxpsw
+-
+-    mv $installDir/usr/lib64/ $out/lib/
+-    ln -sr $out/lib $out/lib64
++  SGX_SDK = sgx-sdk-runtime;
+ 
+-    # Install udev rules to lib/udev/rules.d
+-    mv $sgxPswDir/udev/ $out/lib/
++  installPhase = ''
++    runHook preInstall
+ 
+-    # Install example AESM config
+-    mkdir $out/etc/
+-    mv $sgxPswDir/aesm/conf/aesmd.conf $out/etc/
+-    rmdir $sgxPswDir/aesm/conf/
++    mkdir -p $out/{aesm/bundles,etc,lib,share/licenses}
+ 
+-    # Delete init service
+-    rm $sgxPswDir/aesm/aesmd.conf
+-
+-    # Move systemd services
+-    mkdir -p $out/lib/systemd/system/
+-    mv $sgxPswDir/aesm/aesmd.service $out/lib/systemd/system/
+-    mv $sgxPswDir/remount-dev-exec.service $out/lib/systemd/system/
+-
+-    # Move misc files
+-    mkdir $out/share/
+-    mv $sgxPswDir/licenses $out/share/
+-
+-    # Remove unnecessary files
+-    rm $sgxPswDir/{cleanup.sh,startup.sh}
+-    rm -r $sgxPswDir/scripts
++    cp -a $SGX_SDK/lib/libsgx_enclave_common.so* $out/lib/
++    cp -a $SGX_SDK/lib/libsgx_urts.so* $out/lib/
++    cp -a build/linux/libsgx_quote_ex.so* $out/lib/
++    install -m755 build/linux/libsgx_uae_service.so $out/lib/
++    ln -sr $out/lib $out/lib64
+ 
+-    # Move aesmd binaries/libraries/enclaves
+-    mv $sgxPswDir/aesm/ $out/
++    # Avoid including the sgx-sdk-runtime in the final closure
++    urts=$(readlink -f $out/lib/libsgx_urts.so)
++    chmod u+w $urts
++    patchelf --set-rpath \
++      "$(patchelf --print-rpath $urts | sed "s#$SGX_SDK/lib#$out/lib#")" \
++      $urts
++
++    # Assemble the AESM service
++    install -m755 \
++      build/linux/aesm_service \
++      build/linux/libCppMicroServices.so.4.0.0 \
++      build/linux/libipc.so \
++      build/linux/liboal.so \
++      build/linux/libutils.so \
++      $out/aesm/
++    install -m755 \
++      build/linux/bundles/libecdsa_quote_service_bundle.so \
++      build/linux/bundles/liblinux_network_service_bundle.so \
++      build/linux/bundles/libpce_service_bundle.so \
++      build/linux/bundles/libquote_ex_service_bundle.so \
++      $out/aesm/bundles/
++
++    install -m755 $SGX_SDK/lib/liburts_internal.so $out/aesm/
++    ln -s liburts_internal.so $out/aesm/libsgx_urts.so.2
++
++    # Copy DCAP libs
++    dcapBuild=external/dcap_source/QuoteGeneration/build/linux
++    cp -a $dcapBuild/libsgx_default_qcnl_wrapper.so* $out/aesm/
++    install -m755 $dcapBuild/libsgx_pce_logic.so $out/aesm/libsgx_pce_logic.so.1
++    install -m755 $dcapBuild/libsgx_qe3_logic.so $out/aesm/libsgx_qe3_logic.so.1
++    ln -s libsgx_qe3_logic.so.1 $out/aesm/libsgx_qe3_logic.so
++    # Place the default Intel quote provider in the fallback location, so the
++    # configurable quote provider can take precedence if set.
++    install -m755 "$(readlink -f $dcapBuild/libdcap_quoteprov.so)" \
++      $out/aesm/libdcap_quoteprov.so
++
++    # Copy the pre-built enclaves into place
++    install -m755 psw/ae/data/prebuilt/libsgx_pce.signed.so \
++      $out/aesm/libsgx_pce.signed.so.1
++    install -m755 \
++      external/dcap_source/QuoteGeneration/psw/ae/data/prebuilt/libsgx_qe3.signed.so \
++      $out/aesm/libsgx_qe3.signed.so.1
++    install -m755 \
++      external/dcap_source/QuoteGeneration/psw/ae/data/prebuilt/libsgx_id_enclave.signed.so \
++      $out/aesm/libsgx_id_enclave.signed.so.1
++
++    # Install aesmd systemd service configs and udev rules. If you use
++    # `services.aesmd` in NixOS, then this isn't actually used.
++    install -m755 linux/installer/common/sgx-aesm-service/linksgx.sh $out/aesm/
++    install -Dm644 psw/ae/aesm_service/config/network/aesmd.conf $out/etc/aesmd.conf
++    install -Dm644 build/linux/aesmd.service $out/lib/systemd/system/aesmd.service
++    install -Dm644 \
++      sdk/build_infrastructure/linux/installer/common/libsgx-enclave-common/remount-dev-exec.service \
++      $out/lib/systemd/system/remount-dev-exec.service
++    install -Dm644 \
++      sdk/build_infrastructure/linux/installer/common/libsgx-enclave-common/91-sgx-enclave.rules \
++      $out/lib/udev/rules.d/91-sgx-enclave.rules
++    install -Dm644 linux/installer/common/sgx-aesm-service/92-sgx-provision.rules \
++      $out/lib/udev/rules.d/93-sgx-provision.rules
++    install -Dm644 License.txt $out/share/licenses/License.txt
+ 
+     # We absolutely MUST avoid stripping or patching these ".signed.so" SGX
+     # enclaves. Stripping would change each enclave measurement (hash of the
+@@ -219,11 +303,15 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     mkdir $out/bin
+     makeWrapper $out/aesm/aesm_service $out/bin/aesm_service \
+-      --suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ protobuf ]}:$out/aesm \
+-      --chdir "$out/aesm"
+-
+-    # Make sure we didn't forget to handle any files
+-    rmdir $sgxPswDir || (echo "Error: The directory $installDir still contains unhandled files: $(ls -A $installDir)" >&2 && exit 1)
++      --chdir "$out/aesm" \
++      --suffix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath [
++          curl
++          protobuf
++        ]
++      }:$out/aesm
++
++    runHook postInstall
+   '';
+ 
+   stripDebugList = [
+@@ -238,12 +326,12 @@ stdenv.mkDerivation (finalAttrs: {
+     mv $TMPDIR/enclaves/*.signed.so* $out/aesm/
+     rmdir $TMPDIR/enclaves
+ 
+-    # Fixup the aesmd systemd service
++    # Fixup the aesmd systemd service for non-NixOS users.
+     #
+-    # Most—if not all—of those fixups are not relevant for NixOS as we have our own
+-    # NixOS module which is based on those files without relying on them. Still, it
+-    # is helpful to have properly patched versions for non-NixOS distributions.
+-    echo "Fixing aesmd.service"
++    # Most (if not all) of these fixups are not relevant for NixOS as we have
++    # our own NixOS module which is based on those files without relying on
++    # them. Still, it's helpful to have properly patched versions for non-NixOS
++    # distros.
+     substituteInPlace $out/lib/systemd/system/aesmd.service \
+       --replace-fail '@aesm_folder@' \
+                      "$out/aesm" \
+@@ -251,28 +339,21 @@ stdenv.mkDerivation (finalAttrs: {
+                      'Type=simple' \
+       --replace-fail "ExecStart=$out/aesm/aesm_service" \
+                      "ExecStart=$out/bin/aesm_service --no-daemon"\
+-      --replace-fail "/bin/mkdir" \
+-                     "${coreutils}/bin/mkdir" \
+-      --replace-fail "/bin/chown" \
+-                     "${coreutils}/bin/chown" \
+-      --replace-fail "/bin/chmod" \
+-                     "${coreutils}/bin/chmod" \
+-      --replace-fail "/bin/kill" \
+-                     "${coreutils}/bin/kill"
++      --replace-fail "/bin/mkdir" "${lib.getExe' coreutils "mkdir"}" \
++      --replace-fail "/bin/chown" "${lib.getExe' coreutils "chown"}" \
++      --replace-fail "/bin/chmod" "${lib.getExe' coreutils "chmod"}" \
++      --replace-fail "/bin/kill"  "${lib.getExe' coreutils "kill"}"
+   '';
+ 
+-  passthru.tests = {
+-    service = nixosTests.aesmd;
++  passthru = {
++    inherit sgx-sdk-runtime;
++    tests.service = nixosTests.aesmd;
+   };
+ 
+   meta = {
+     description = "Intel SGX Architectural Enclave Service Manager";
+     homepage = "https://github.com/intel/confidential-computing.sgx";
+-    maintainers = with lib.maintainers; [
+-      phlip9
+-      veehaitch
+-      citadelcore
+-    ];
++    maintainers = with lib.maintainers; [ phlip9 ];
+     platforms = [ "x86_64-linux" ];
+     license = lib.licenses.bsd3;
+   };
+diff --git a/pkgs/os-specific/linux/sgx/psw/disable-downloads.patch b/pkgs/os-specific/linux/sgx/psw/disable-downloads.patch
+deleted file mode 100644
+index ae302fa01bd9..000000000000
+--- a/pkgs/os-specific/linux/sgx/psw/disable-downloads.patch
++++ /dev/null
+@@ -1,44 +0,0 @@
+-diff --git a/Makefile b/Makefile
+-index 597f167..f59bacc 100644
+---- a/Makefile
+-+++ b/Makefile
+-@@ -25,12 +25,10 @@ tips:
+- preparation:
+- # As SDK build needs to clone and patch openmp, we cannot support the mode that download the source from github as zip.
+- # Only enable the download from git
+--	git submodule update --init --recursive
+- 	cd external/dcap_source/external/jwt-cpp && git apply ../0001-Add-a-macro-to-disable-time-support-in-jwt-for-SGX.patch >/dev/null 2>&1 || \
+- 	git apply ../0001-Add-a-macro-to-disable-time-support-in-jwt-for-SGX.patch -R --check
+- 	cd external/dcap_source/external/wasm-micro-runtime && git apply ../0001-wasm-micro-runtime.patch >/dev/null 2>&1 || \
+- 	git apply ../0001-wasm-micro-runtime.patch -R --check
+--	./external/dcap_source/QuoteVerification/prepare_sgxssl.sh nobuild
+- 	cd external/openmp/openmp_code && git apply ../0001-Enable-OpenMP-in-SGX.patch >/dev/null 2>&1 ||  git apply ../0001-Enable-OpenMP-in-SGX.patch --check -R
+-
+- 	# TODO refactor to remove duplication with the ./external/protobuf/Makefile.
+-@@ -38,8 +36,7 @@ preparation:
+- 	# If you are adding a new patch over this one, write your patch's name to .sgx_patched
+- 	@if ! grep -q "sgx_protobuf" external/protobuf/protobuf_code/.sgx_patched 2>/dev/null; then \
+- 		cd external/protobuf/protobuf_code && \
+--		git apply ../sgx_protobuf.patch >/dev/null 2>&1 || git apply ../sgx_protobuf.patch --check -R && \
+--		git submodule update --init --recursive; \
+-+		git apply ../sgx_protobuf.patch >/dev/null 2>&1 || git apply ../sgx_protobuf.patch --check -R; \
+- 	fi
+- 	# If you are adding a new patch over this one, write your patch's name to .sgx_patched
+- 	@if ! grep -q "sgx_abseil" external/protobuf/abseil-cpp/.sgx_patched 2>/dev/null; then \
+-@@ -52,8 +49,6 @@ preparation:
+- 	cd external/cbor/sgx_libcbor && git apply ../sgx_cbor.patch >/dev/null 2>&1 || git apply ../sgx_cbor.patch --check -R
+- 	cd external/ippcp_internal/ipp-crypto && git apply ../0001-IPP-crypto-for-SGX.patch > /dev/null 2>&1 || git apply ../0001-IPP-crypto-for-SGX.patch --check -R
+- 	cd external/ippcp_internal/ipp-crypto && mkdir -p build
+--	./download_prebuilt.sh
+--	./external/dcap_source/QuoteGeneration/download_prebuilt.sh
+- 	cd external/libcxxrt/libcxxrt_code && git apply ../sgx_libcxxrt.patch >/dev/null 2>&1 || git apply ../sgx_libcxxrt.patch --check -R
+-
+- psw:
+-@@ -87,7 +82,6 @@ servtd_attest_preparation:
+- # Only enable the download from git
+- 	git submodule update --init --recursive external/dcap_source external/sgx-emm/emm_src external/libcxxrt/libcxxrt_code
+- 	./external/sgx-emm/create_symlink.sh
+--	./external/dcap_source/QuoteVerification/prepare_sgxssl.sh nobuild
+- 	cd external/libcxxrt/libcxxrt_code && (git apply ../sgx_libcxxrt.patch >/dev/null 2>&1 || git apply ../sgx_libcxxrt.patch --check -R)
+-
+- ipp:
