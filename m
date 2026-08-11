@@ -1,15 +1,21 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gmp: enable structuredAttrs, use finalAttrs
-Date: Tue, 11 Aug 2026 11:28:38 +0000
-Message-ID: <548596.merged.1786447718@nixpkgs.nixlore.dev>
-In-Reply-To: <548596@nixpkgs.nixlore.dev>
-References: <548596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sstorytime: init at 0-unstable-2026-08-12
+Date: Tue, 11 Aug 2026 15:00:26 +0000
+Message-ID: <548837.rc3759104150@nixpkgs.nixlore.dev>
+In-Reply-To: <548837@nixpkgs.nixlore.dev>
+References: <548837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548596
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548837#discussion_r3759104150
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ed645b8fc01057c951bc25e052f286c37c1bcbeb.
+> diff --git a/pkgs/by-name/ss/sstorytime/listen-flags.patch b/pkgs/by-name/ss/sstorytime/listen-flags.patch
+> @@ -0,0 +1,94 @@
+> +diff --git a/cmd/server/http_server.go b/cmd/server/http_server.go
+
+This is essentially https://github.com/markburgess/SSTorytime/pull/66
+
+I am going to drop it when merged
