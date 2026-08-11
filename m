@@ -1,17 +1,15 @@
-From: "whitequark" <whitequark@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glasgow: 0-unstable-2025-12-22 -> 0-unstable-2025-07-25
-Date: Mon, 10 Aug 2026 13:35:19 +0000
-Message-ID: <542722.c5241022773@nixpkgs.nixlore.dev>
-In-Reply-To: <542722@nixpkgs.nixlore.dev>
-References: <542722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _1password-cli: 2.34.1 -> 2.38.2-beta.01
+Date: Tue, 11 Aug 2026 01:07:33 +0000
+Message-ID: <542758.c5247868481@nixpkgs.nixlore.dev>
+In-Reply-To: <542758@nixpkgs.nixlore.dev>
+References: <542758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542722#issuecomment-5241022773
-X-GitHub-Login: whitequark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542758#issuecomment-5247868481
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you ok with this?
-
-Sure.
+Superseded by #551326, which fixes the updater to select stable releases and updates the package to 2.38.1.
