@@ -1,22 +1,19 @@
-From: "slashformotion" <slashformotion@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gokrazy: add update script
-Date: Tue, 11 Aug 2026 21:18:35 +0000
-Message-ID: <551631.c5258974241@nixpkgs.nixlore.dev>
-In-Reply-To: <551631@nixpkgs.nixlore.dev>
-References: <551631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] palemoon-bin: 34.3.1 -> 34.3.2
+Date: Tue, 11 Aug 2026 21:21:00 +0000
+Message-ID: <551601.r4910860172@nixpkgs.nixlore.dev>
+In-Reply-To: <551601@nixpkgs.nixlore.dev>
+References: <551601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551631#issuecomment-5258974241
-X-GitHub-Login: slashformotion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551601#pullrequestreview-4910860172
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Yep, works.
 
-Command: `nixpkgs-review pr 551631`
-Commit: `abd3c31da6c3da2a287271d6c026df15ea957715`
-
-(got this output, not sure if this is correct so I didn't tick the nixpkgs-review box up top)
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
