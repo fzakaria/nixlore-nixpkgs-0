@@ -1,51 +1,31 @@
-From: "slashformotion" <slashformotion@protonmail.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gokrazy: add update script
+Subject: [PATCH 1/1] auto-patchelf: enable structuredAttrs
 Date: Tue, 11 Aug 2026 21:08:01 +0000
-Message-ID: <551631.patch.abd3c31da6c3@nixpkgs.nixlore.dev>
-In-Reply-To: <551631@nixpkgs.nixlore.dev>
-References: <551631@nixpkgs.nixlore.dev>
+Message-ID: <551632.patch.bb25905f349f@nixpkgs.nixlore.dev>
+In-Reply-To: <551632@nixpkgs.nixlore.dev>
+References: <551632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551631/commits/abd3c31da6c3da2a287271d6c026df15ea957715
-X-GitHub-Login: slashformotion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551632/commits/bb25905f349f181c434fb8e097dd82dbea1ae2a6
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/gokrazy/package.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/by-name/au/auto-patchelf/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/go/gokrazy/package.nix b/pkgs/by-name/go/gokrazy/package.nix
-index b1bc9c02e9bb..7fe80b261ab2 100644
---- a/pkgs/by-name/go/gokrazy/package.nix
-+++ b/pkgs/by-name/go/gokrazy/package.nix
-@@ -3,6 +3,7 @@
-   buildGoModule,
-   fetchFromGitHub,
-   installShellFiles,
-+  nix-update-script,
- }:
- buildGoModule (finalAttrs: {
-   pname = "gokrazy";
-@@ -27,6 +28,8 @@ buildGoModule (finalAttrs: {
+diff --git a/pkgs/by-name/au/auto-patchelf/package.nix b/pkgs/by-name/au/auto-patchelf/package.nix
+index 7823a55c72e5..031e780f89c9 100644
+--- a/pkgs/by-name/au/auto-patchelf/package.nix
++++ b/pkgs/by-name/au/auto-patchelf/package.nix
+@@ -33,6 +33,8 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
  
-   nativeBuildInputs = [ installShellFiles ];
- 
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++  __structuredAttrs = true;
 +
-   postInstall = ''
-     installShellCompletion --cmd gok \
-       --bash <($out/bin/gok completion bash) \
-@@ -38,7 +41,10 @@ buildGoModule (finalAttrs: {
-     description = "Turn your Go program(s) into an appliance running on the Raspberry Pi 3, Pi 4, Pi 5, Pi Zero 2 W, or amd64 PCs";
-     homepage = "https://github.com/gokrazy/gokrazy";
-     license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ shayne ];
-+    maintainers = with lib.maintainers; [
-+      shayne
-+      slashformotion
-+    ];
-     mainProgram = "gok";
-   };
- })
+   meta = {
+     description = "Automatically patch ELF binaries using patchelf";
+     mainProgram = "auto-patchelf";
