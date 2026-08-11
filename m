@@ -1,32 +1,24 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/verity-store: fix
-Date: Tue, 11 Aug 2026 18:54:03 +0000
-Message-ID: <551579.patch.06cedd78e574@nixpkgs.nixlore.dev>
-In-Reply-To: <551579@nixpkgs.nixlore.dev>
-References: <551579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] python3Packages.udsoncan: init at 1.26.1
+Date: Tue, 11 Aug 2026 18:57:21 +0000
+Message-ID: <551580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551579/commits/06cedd78e574e672acfaa812fe9a9b86fbe1fcf9
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551580
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 868dff10b16e934dab7a2a388868a32d7a09851e the IMAGE_VERSION field
-is not set in /etc/os-release anymore if its null.
----
- nixos/tests/appliance-repart-image-verity-store.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #547130.
 
-diff --git a/nixos/tests/appliance-repart-image-verity-store.nix b/nixos/tests/appliance-repart-image-verity-store.nix
-index f5938bdc8424..c892b9eeda04 100644
---- a/nixos/tests/appliance-repart-image-verity-store.nix
-+++ b/nixos/tests/appliance-repart-image-verity-store.nix
-@@ -123,6 +123,6 @@
-       without_version.wait_for_unit("default.target")
-       run_verity_tests(without_version)
-       with subtest("Image version is not set"):
--        without_version.succeed('grep IMAGE_VERSION="" /etc/os-release')
-+        without_version.fail('grep IMAGE_VERSION /etc/os-release')
-     '';
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551580
+base-commit: 896490c2f561e2071a4e4ea016bed5fd233b7b44
