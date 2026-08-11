@@ -1,74 +1,45 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jrl-cmakemodules: 2.2.4 -> 2.3.0
-Date: Tue, 11 Aug 2026 11:24:16 +0000
-Message-ID: <551441.patch.3be4cb818059@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jrl-cmakemodules-scripts: add new check dependency
+Date: Tue, 11 Aug 2026 11:24:17 +0000
+Message-ID: <551441.patch.9fd9b12cdd47@nixpkgs.nixlore.dev>
 In-Reply-To: <551441@nixpkgs.nixlore.dev>
 References: <551441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551441/commits/3be4cb8180598e0e410b348a913c88ac97d62941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551441/commits/9fd9b12cdd47d4706ba875500831203e9eea1de9
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jrl-umi3218/jrl-cmakemodules/compare/v2.2.4...v2.3.0
-
-Changelog: https://github.com/jrl-umi3218/jrl-cmakemodules/releases/tag/v2.3.0
+follows #551338 to fix:
+```python
+=========================== short test summary info ============================
+FAILED test_jrl_release.py::test_discover_package_roots_respects_gitignore - FileNotFoundError: [Errno 2] No such file or directory: 'git'
+FAILED test_jrl_release.py::test_discover_package_roots_skips_submodules - FileNotFoundError: [Errno 2] No such file or directory: 'git'
+FAILED test_jrl_release.py::test_git_submodule_dirs_empty_without_gitmodules - FileNotFoundError: [Errno 2] No such file or directory: 'git'
+======================== 3 failed, 112 passed in 1.02s =========================
+```
 ---
- pkgs/by-name/jr/jrl-cmakemodules/package.nix | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+ pkgs/by-name/jr/jrl-cmakemodules-scripts/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/jr/jrl-cmakemodules/package.nix b/pkgs/by-name/jr/jrl-cmakemodules/package.nix
-index 4c4c8969b506..a7a106e1ff74 100644
---- a/pkgs/by-name/jr/jrl-cmakemodules/package.nix
-+++ b/pkgs/by-name/jr/jrl-cmakemodules/package.nix
-@@ -16,7 +16,10 @@
- 
-   # tests
-   catch2_3,
-+  cppad,
-+  gmp,
-   matio,
-+  mpfr,
+diff --git a/pkgs/by-name/jr/jrl-cmakemodules-scripts/package.nix b/pkgs/by-name/jr/jrl-cmakemodules-scripts/package.nix
+index 2bce816b5831..70c72be8037b 100644
+--- a/pkgs/by-name/jr/jrl-cmakemodules-scripts/package.nix
++++ b/pkgs/by-name/jr/jrl-cmakemodules-scripts/package.nix
+@@ -1,5 +1,6 @@
+ {
+   jrl-cmakemodules,
++  gitMinimal,
    python3Packages,
-   simde,
-   suitesparse,
-@@ -32,13 +35,13 @@ in
+ }:
+ python3Packages.buildPythonApplication (finalAttrs: {
+@@ -21,6 +22,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   ];
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jrl-cmakemodules";
--  version = "2.2.4";
-+  version = "2.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "jrl-umi3218";
-     repo = "jrl-cmakemodules";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ty6PSQfIQK9jE9gaop2Rc+4uT0dG42A90+yU3pViLI0=";
-+    hash = "sha256-PjEE/JIb6gegW5fqKiFgN0th8Fi58Pe0u5qrdIz2Rm8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -52,7 +55,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   checkInputs = [
-     catch2_3
-+    cppad
-+    gmp
-     matio
-+    mpfr
-     python3Packages.boost
-     python3Packages.nanobind
-     python3Packages.numpy
-@@ -78,6 +84,10 @@ stdenv.mkDerivation (finalAttrs: {
-       (lib.cmakeFeature "DOXYGEN_HTML_FORMULA_FORMAT" "svg")
-       (lib.cmakeFeature "DOXYGEN_HTML_OUTPUT" "doxygen-html")
-       (lib.cmakeBool "DOXYGEN_USE_MATHJAX" false)
-+      (lib.cmakeBool "JRL_CMAKEMODULES_ENABLE_TEST_CPPAD" true)
-+      (lib.cmakeBool "JRL_CMAKEMODULES_ENABLE_TEST_CPPADCG" false) # wait for #390728
-+      (lib.cmakeBool "JRL_CMAKEMODULES_ENABLE_TEST_GMP" true)
-+      (lib.cmakeBool "JRL_CMAKEMODULES_ENABLE_TEST_MPFR" true)
-     ];
-   };
- 
+   nativeCheckInputs = [
++    gitMinimal
+     python3Packages.pytest-mock
+     python3Packages.pytestCheckHook
+   ];
