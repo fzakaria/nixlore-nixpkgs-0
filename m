@@ -1,27 +1,17 @@
-From: "Deizuu" <Deizuu@users.noreply.github.com>
+From: "Zer0-02-dev" <Zer0-02-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neural-amp-modeler-lv2: refactor
-Date: Mon, 10 Aug 2026 21:54:09 +0000
-Message-ID: <545062.rc3753683158@nixpkgs.nixlore.dev>
-In-Reply-To: <545062.rc3753654101@nixpkgs.nixlore.dev>
-References: <545062@nixpkgs.nixlore.dev> <545062.rc3753654101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/services.ente Configure virtual host for albums instead of alias
+Date: Tue, 11 Aug 2026 02:07:55 +0000
+Message-ID: <545460.c5248208594@nixpkgs.nixlore.dev>
+In-Reply-To: <545460@nixpkgs.nixlore.dev>
+References: <545460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545062#discussion_r3753683158
-X-GitHub-Login: Deizuu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545460#issuecomment-5248208594
+X-GitHub-Login: Zer0-02-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/neural-amp-modeler-lv2/package.nix b/pkgs/by-name/ne/neural-amp-modeler-lv2/package.nix
-> @@ -7,24 +7,27 @@
-> [...]
->    meta = {
-> -    maintainers = [ lib.maintainers.viraptor ];
-> +    maintainers = with lib.maintainers; [
-> +      viraptor
-> +      Deizuu
-> +    ];
->      description = "Neural Amp Modeler LV2 plugin implementation";
->      homepage = finalAttrs.src.meta.homepage;
+~~AFAIK with this change the generated public URL to a shared photo or album (at least for me) is going to photos.mydomain.com, when it should be going to albums.mydomain.com. But manually changing the url does mean that I can now send a public link to view images without logging in!~~
 
-Alright, fixed.
+Oh wait, I am mistaken. In the browser, I had the custom domain setting set to photos.mydomain.com (if you go to the menu -> preferences -> custom domains) so make sure you don't have that set to anything!
