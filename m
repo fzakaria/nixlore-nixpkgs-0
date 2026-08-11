@@ -1,47 +1,48 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "TornaxO7" <tornax@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yaziPlugins.yamb: init at 0-unstable-2026-08-11
-Date: Tue, 11 Aug 2026 14:28:47 +0000
-Message-ID: <551513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaziPlugins.yamb: init at 0-unstable-2026-08-11
+Date: Tue, 11 Aug 2026 14:28:48 +0000
+Message-ID: <551513.patch.236d2839b56d@nixpkgs.nixlore.dev>
+In-Reply-To: <551513@nixpkgs.nixlore.dev>
+References: <551513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551513/commits/236d2839b56de51674a416cce75f742708105f4e
 X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551513
-base-commit: d07ae312016e2476ced6a1a5f29844ad8aecb04c
+ pkgs/by-name/ya/yazi/plugins/yamb/default.nix | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+ create mode 100644 pkgs/by-name/ya/yazi/plugins/yamb/default.nix
+
+diff --git a/pkgs/by-name/ya/yazi/plugins/yamb/default.nix b/pkgs/by-name/ya/yazi/plugins/yamb/default.nix
+new file mode 100644
+index 000000000000..6ee855836286
+--- /dev/null
++++ b/pkgs/by-name/ya/yazi/plugins/yamb/default.nix
+@@ -0,0 +1,23 @@
++{
++  lib,
++  fetchFromGitHub,
++  mkYaziPlugin,
++}:
++mkYaziPlugin {
++  pname = "yamb.yazi";
++  version = "0-unstable-2026-08-11";
++
++  src = fetchFromGitHub {
++    owner = "h-hg";
++    repo = "yamb.yazi";
++    rev = "971b85862a1a2c5b8133da88b0dd4569adff296e";
++    hash = "sha256-pbwKj4NuIiBMyuRVtbOYWBREZbyg1mKLoCWIAkxrygc=";
++  };
++
++  meta = {
++    description = "Yet another bookmarks plugins. It supports persistence, jumping by a key, jumping by fzf.";
++    homepage = "https://github.com/h-hg/yamb.yazi";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ tornax ];
++  };
++}
