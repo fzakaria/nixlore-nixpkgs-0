@@ -1,18 +1,24 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zfp: remove `cudatoolkit`, modernize
-Date: Tue, 11 Aug 2026 22:41:06 +0000
-Message-ID: <551647.c5259693657@nixpkgs.nixlore.dev>
-In-Reply-To: <551647@nixpkgs.nixlore.dev>
-References: <551647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] turn-rs: 4.1.4 -> 4.1.5
+Date: Tue, 11 Aug 2026 22:41:15 +0000
+Message-ID: <551656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551647#issuecomment-5259693657
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551656
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a similar commit for this used for testing something else that I hadn't presented as a PR yet, so a couple of notes
+Bot-based backport to `release-26.05`, triggered by a label in #551384.
 
-* If you're enabling `__structuredAttrs` you should be able to change `cmakeFlagsArray` -> `cmakeFlags` and `checkFlagsArray` -> `checkFlags`?
-* Also, if you're modernizing you could also convert the CMake flags to use the `lib.cmake*` functions.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551656
+base-commit: 423a63aea06fcb610114488f45f5fe11c79268e1
