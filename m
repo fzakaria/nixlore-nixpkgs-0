@@ -1,52 +1,49 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] strace: enable strictDeps
-Date: Tue, 11 Aug 2026 11:45:11 +0000
-Message-ID: <551454.patch.dc1618565dcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] strace: enable structuredAttrs, move enableParallelBuilding
+Date: Tue, 11 Aug 2026 11:45:12 +0000
+Message-ID: <551454.patch.8c5882a4d84e@nixpkgs.nixlore.dev>
 In-Reply-To: <551454@nixpkgs.nixlore.dev>
 References: <551454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551454/commits/dc1618565dccb3246eebc9f9b0fa1be9770225eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551454/commits/8c5882a4d84e1fa359b95a345d664301cb277327
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+So this option doesn't interrupt the lists of various inputs.
 ---
- pkgs/by-name/st/strace/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/by-name/st/strace/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/st/strace/package.nix b/pkgs/by-name/st/strace/package.nix
-index 77345bd6a3ae..a93b32106f78 100644
+index a93b32106f78..1919c9e29903 100644
 --- a/pkgs/by-name/st/strace/package.nix
 +++ b/pkgs/by-name/st/strace/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchurl,
-   perl,
-+  bashNonInteractive,
-   libunwind,
-   buildPackages,
-   gitUpdater,
-@@ -30,15 +31,18 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -29,8 +29,6 @@ stdenv.mkDerivation (finalAttrs: {
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+   nativeBuildInputs = [ perl ];
  
-   enableParallelBuilding = true;
- 
--  # libunwind for -k.
--  # On RISC-V platforms, LLVM's libunwind implementation is unsupported by strace.
--  # The build will silently fall back and -k will not work on RISC-V.
+-  enableParallelBuilding = true;
+-
    buildInputs = [
-+    bashNonInteractive # for strace-log-merge shebang
-+    # libunwind for -k.
-+    # On RISC-V platforms, LLVM's libunwind implementation is unsupported by strace.
-+    # The build will silently fall back and -k will not work on RISC-V.
-     libunwind
-   ]
+     bashNonInteractive # for strace-log-merge shebang
+     # libunwind for -k.
+@@ -41,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
    # -kk
    ++ lib.optional (lib.meta.availableOn stdenv.hostPlatform elfutils) elfutils;
  
-+  strictDeps = true;
-+
++  enableParallelBuilding = true;
+   strictDeps = true;
+ 
    configureFlags = [
-     "--enable-mpers=check"
-   ]
+@@ -54,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
+     rev-prefix = "v";
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     homepage = "https://strace.io/";
+     description = "System call tracer for Linux";
