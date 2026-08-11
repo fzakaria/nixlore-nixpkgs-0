@@ -1,17 +1,17 @@
-From: "kyehn" <kyehn@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lifeograph: 3.0.4 -> 3.1.4
-Date: Mon, 10 Aug 2026 22:48:38 +0000
-Message-ID: <546684.c5246895824@nixpkgs.nixlore.dev>
-In-Reply-To: <546684@nixpkgs.nixlore.dev>
-References: <546684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jetbrains.*: Make libraries for jcef plugin available
+Date: Tue, 11 Aug 2026 00:27:45 +0000
+Message-ID: <546636.r4902024234@nixpkgs.nixlore.dev>
+In-Reply-To: <546636@nixpkgs.nixlore.dev>
+References: <546636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546684#issuecomment-5246895824
-X-GitHub-Login: kyehn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546636#pullrequestreview-4902024234
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> did the updateScript work without my code suggestion?
+Approved.
 
-updateScript works without additional modifications.
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
