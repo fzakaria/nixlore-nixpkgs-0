@@ -1,17 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "sepointon" <sepointon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libertinus: modernize
-Date: Tue, 11 Aug 2026 17:46:51 +0000
-Message-ID: <551243.r4909165181@nixpkgs.nixlore.dev>
-In-Reply-To: <551243@nixpkgs.nixlore.dev>
-References: <551243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-component-ld: 0.5.28 -> 0.5.29
+Date: Tue, 11 Aug 2026 17:47:27 +0000
+Message-ID: <551226.c5256796663@nixpkgs.nixlore.dev>
+In-Reply-To: <551226@nixpkgs.nixlore.dev>
+References: <551226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551243#pullrequestreview-4909165181
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551226#issuecomment-5256796663
+X-GitHub-Login: sepointon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
