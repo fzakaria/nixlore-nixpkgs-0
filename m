@@ -1,42 +1,47 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hunk: move skills to `$out/share/skills/hunk`
-Date: Tue, 11 Aug 2026 08:08:37 +0000
-Message-ID: <551371.c5250624737@nixpkgs.nixlore.dev>
-In-Reply-To: <551371@nixpkgs.nixlore.dev>
-References: <551371@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] turn-rs: 4.1.4 -> 4.1.5
+Date: Tue, 11 Aug 2026 08:09:22 +0000
+Message-ID: <551384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551371#issuecomment-5250624737
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551384
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 551371`
-Commit: [`0a612d515c443a03f7deb4921d26f3c82bfb31cb`](https://github.com/NixOS/nixpkgs/commit/0a612d515c443a03f7deb4921d26f3c82bfb31cb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0a612d515c443a03f7deb4921d26f3c82bfb31cb..pull/551371/head))
-Merge: [`347ef5d3f8acb63fd5ed6a3bf89e3ade4ae5e7ad`](https://github.com/NixOS/nixpkgs/commit/347ef5d3f8acb63fd5ed6a3bf89e3ade4ae5e7ad)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @kaynetik (48174247)
-Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/31471583553/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- hunk
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- hunk
-
----
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 1 package built:
-
-- hunk
+GitHub: https://github.com/NixOS/nixpkgs/pull/551384
+base-commit: bc902f33ce3105f9a602748a1ce187a12ee381a4
