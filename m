@@ -1,15 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androguard: 4.1.3 -> 4.1.4
-Date: Tue, 11 Aug 2026 14:24:37 +0000
-Message-ID: <529780.closed.1786458277@nixpkgs.nixlore.dev>
-In-Reply-To: <529780@nixpkgs.nixlore.dev>
-References: <529780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cudaPackages.tensorrt: Init 11.0.0
+Date: Tue, 11 Aug 2026 15:51:47 +0000
+Message-ID: <529978.r4908140586@nixpkgs.nixlore.dev>
+In-Reply-To: <529978@nixpkgs.nixlore.dev>
+References: <529978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529780
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529978#pullrequestreview-4908140586
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
