@@ -1,56 +1,49 @@
-From: "William Fish" <william.michael.fish@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] walls: use writable home setup hook
-Date: Tue, 11 Aug 2026 15:09:18 +0000
-Message-ID: <551527.patch.818d43464e5d@nixpkgs.nixlore.dev>
-In-Reply-To: <551527@nixpkgs.nixlore.dev>
-References: <551527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] alcove,gavin-bc,monodraw,subler: add `__structuredAtttrs` and `strictDeps` attributes
+Date: Tue, 11 Aug 2026 15:09:57 +0000
+Message-ID: <551522.c5255015404@nixpkgs.nixlore.dev>
+In-Reply-To: <551522@nixpkgs.nixlore.dev>
+References: <551522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551527/commits/818d43464e5df635234f11b04edd58f5a525234a
-X-GitHub-Login: willfish
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551522#issuecomment-5255015404
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replace the custom preCheck HOME setup with writableTmpDirAsHomeHook scoped to package checks.
+## :white_check_mark: `nixpkgs-review` result
 
-Issue: No ticket/issue
-Assisted-by: OpenAI Codex (gpt-5.6-sol)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 551522`
+Commit: [`ddbd417cda290a4bd7c4206d480fa430976b4bff`](https://github.com/NixOS/nixpkgs/commit/ddbd417cda290a4bd7c4206d480fa430976b4bff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ddbd417cda290a4bd7c4206d480fa430976b4bff..pull/551522/head))
+Merge: [`7a6caccfa5843e097548058cd52ceece9def64ee`](https://github.com/NixOS/nixpkgs/commit/7a6caccfa5843e097548058cd52ceece9def64ee)
+
+Triggered by @delafthi (50531499)
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/31505040961/attempts/1
+
 ---
- pkgs/by-name/wa/walls/package.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/wa/walls/package.nix b/pkgs/by-name/wa/walls/package.nix
-index e97641b060c6..7f04c515a09b 100644
---- a/pkgs/by-name/wa/walls/package.nix
-+++ b/pkgs/by-name/wa/walls/package.nix
-@@ -14,6 +14,7 @@
-   libappindicator,
-   libdbusmenu-gtk3,
-   nix-update-script,
-+  writableTmpDirAsHomeHook,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -40,6 +41,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [ pkg-config ];
- 
-+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
-+
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-     gtk3
-     gdk-pixbuf
-@@ -59,12 +62,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "tui_with_pty_exits_cleanly_on_quit"
-   ];
- 
--  # Config/state paths expand under HOME; point at TMPDIR in the sandbox.
--  preCheck = ''
--    export HOME="$TMPDIR/walls-test-home"
--    mkdir -p "$HOME"
--  '';
--
-   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-     mkdir -p $out/share/icons/hicolor/scalable/apps $out/share/applications
-     cp assets/icons/walls-tray.svg $out/share/icons/hicolor/scalable/apps/walls.svg
+- gavin-bc
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- gavin-bc
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 4 packages built:
+
+- alcove
+- gavin-bc
+- monodraw
+- subler
