@@ -1,33 +1,27 @@
-From: "saadndm" <saadndm@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins: add transitive dependencies to check environment
-Date: Tue, 11 Aug 2026 11:24:25 +0000
-Message-ID: <545516.rc3757494070@nixpkgs.nixlore.dev>
-In-Reply-To: <545516.rc3744257625@nixpkgs.nixlore.dev>
-References: <545516@nixpkgs.nixlore.dev> <545516.rc3744257625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pumpkin: init at 0-unstable-2026-07-25; nixos/pumpkin: init module
+Date: Tue, 11 Aug 2026 11:25:45 +0000
+Message-ID: <545183.rc3757502579@nixpkgs.nixlore.dev>
+In-Reply-To: <545183.patch.d7674e2817bf@nixpkgs.nixlore.dev>
+References: <545183@nixpkgs.nixlore.dev> <545183.patch.d7674e2817bf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545516#discussion_r3757494070
-X-GitHub-Login: saadndm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545183#discussion_r3757502579
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix b/pkgs/applications/editors/vim/plugins/utils/vim-utils.nix
-> @@ -523,7 +524,13 @@ rec {
+> diff --git a/pkgs/by-name/pu/pumpkin/package.nix b/pkgs/by-name/pu/pumpkin/package.nix
+> @@ -0,0 +1,45 @@
 > [...]
->          getRequiredLuaModules = attrs: attrs.requiredLuaModules or attrs.passthru.requiredLuaModules or [ ];
-> -        modules = getRequiredLuaModules finalAttrs;
-> +        checkDependencies = lib.unique (
-> +          findDependenciesRecursively ((finalAttrs.dependencies or [ ]) ++ (finalAttrs.checkInputs or [ ]))
-> +        );
-> +        vimPackageInfo = neovimUtils.makeVimPackageInfo (
-> +          lib.filter (p: p.passthru.vimPlugin or false) checkDependencies
-> +        );
+> +    tests = { inherit (nixosTests) pumpkin-mc; };
+> +  };
+> +
+> +  meta = {
+> +    description = "Minecraft server built entirely in Rust, focused on performance, compatibility and configurability";
+> +    homepage = "https://pumpkinmc.org/";
+> +    changelog = "https://github.com/Pumpkin-MC/Pumpkin/commits/master/";
+> +    license = lib.licenses.gpl3Only;
 
-Thanks for catching this, I will add that filter to `checkInputs`.
-
-Also: Should the `vimPlugin` `dependencies` attribute contain only Vim plugins?
-
-I found only three exceptions that declare non Vim plugins in `dependencies`: `cmp-tmux`, `cmp-zsh` and `kenjutu-nvim`. I suppose they should go into `runtimeDeps` instead?
-
-If `dependencies` contains only Vim plugins, doing the second filter before `makeVimPackageInfo` shouldn't be needed?
+It's not confirmed that it's gpl3Only, the Cargo.toml only uses the generic SPDX ID of GPL-3.0 rather than GPL-3.0-only or GPL-3.0-or-later
