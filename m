@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_9: init at 9.0
-Date: Tue, 11 Aug 2026 05:24:27 +0000
-Message-ID: <549282.c5249311533@nixpkgs.nixlore.dev>
-In-Reply-To: <549282@nixpkgs.nixlore.dev>
-References: <549282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lame: 3.100 -> 4.0
+Date: Tue, 11 Aug 2026 05:57:41 +0000
+Message-ID: <549371.c5249524599@nixpkgs.nixlore.dev>
+In-Reply-To: <549371@nixpkgs.nixlore.dev>
+References: <549371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549282#issuecomment-5249311533
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549371#issuecomment-5249524599
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-549282-to-release-26.05 origin/release-26.05
-cd .worktree/backport-549282-to-release-26.05
-git switch --create backport-549282-to-release-26.05
-git cherry-pick -x 6c619e9e6488af7096dd41d16094019eb4d820d9
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7374
