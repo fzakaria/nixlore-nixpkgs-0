@@ -1,27 +1,24 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-nettool: drop
-Date: Tue, 11 Aug 2026 15:47:57 +0000
-Message-ID: <551530.c5255462787@nixpkgs.nixlore.dev>
-In-Reply-To: <551530@nixpkgs.nixlore.dev>
-References: <551530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] docker: 29.6.2 -> 29.7.2
+Date: Tue, 11 Aug 2026 15:48:05 +0000
+Message-ID: <551539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551530#issuecomment-5255462787
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551539
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > We just had some discussion about this on Matrix
-> 
-> Oh, I didn't see that. Must be a room I'm not in. Care to share which?
-> 
+Bot-based backport to `release-26.05`, triggered by a label in #550488.
 
-#dev:nixos.org
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-> > it might be good to use `lib.warnOnInstantiate` first, at least until the end of cycle, in case there are potential users relying on the tool (though I don't know about the risk for this specific package).
-> 
-> My impression was that package removals are to be expected on unstable, but I'm happy to join the discussion.
-> 
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-There are different expectations floating around right now and since that's the case I figured it might be good if we are aggressive about this removal process while still giving plenty of warning. Marking things with warnOnInstantiate allows us to "softly" get rid of things and then when people complain we can see what to do without breaking anyone's setup.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551539
+base-commit: f09cd53ad9cfc51c2ca7acc3ab8bc7b5b2d37156
