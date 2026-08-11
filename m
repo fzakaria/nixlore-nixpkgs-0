@@ -1,60 +1,49 @@
-From: "Yifei Sun" <ysun@hey.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.CertiRocq: fix build on darwin
-Date: Tue, 11 Aug 2026 12:02:10 +0000
-Message-ID: <551462.patch.72ea187e6453@nixpkgs.nixlore.dev>
-In-Reply-To: <551462@nixpkgs.nixlore.dev>
-References: <551462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.luv-0-5-12: drop
+Date: Tue, 11 Aug 2026 12:02:18 +0000
+Message-ID: <551463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551462/commits/72ea187e64535316e04a9c9919d327d8e3efbc74
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551463
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/coq-modules/CertiRocq/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+The last use of this attribute has been removed in #508350.
 
-diff --git a/pkgs/development/coq-modules/CertiRocq/default.nix b/pkgs/development/coq-modules/CertiRocq/default.nix
-index cf012f592dfb..358b7ff3f29a 100644
---- a/pkgs/development/coq-modules/CertiRocq/default.nix
-+++ b/pkgs/development/coq-modules/CertiRocq/default.nix
-@@ -1,7 +1,5 @@
- {
-   lib,
--  pkgs,
--  pkg-config,
-   mkCoqDerivation,
-   coq,
-   wasmcert,
-@@ -45,10 +43,6 @@ mkCoqDerivation {
-   };
-   releaseRev = v: "v${v}";
- 
--  buildInputs = [
--    pkgs.clang
--  ];
--
-   propagatedBuildInputs = [
-     wasmcert
-     compcert
-@@ -57,10 +51,17 @@ mkCoqDerivation {
-     metarocq-safechecker-plugin
-   ];
- 
--  patchPhase = ''
-+  postPatch = ''
-     patchShebangs ./configure.sh
-     patchShebangs ./clean_extraction.sh
-     patchShebangs ./make_plugin.sh
-+
-+    # drop after  https://github.com/CertiRocq/certirocq/pull/162
-+    substituteInPlace runtime/Makefile \
-+      --replace-fail "gcc -I /opt/homebrew/include" '$(CC)'
-+    substituteInPlace clean_extraction.sh \
-+      --replace-fail "mv aST.ml AST.ml" "mv aST.ml AST.ml.tmp && mv AST.ml.tmp AST.ml" \
-+      --replace-fail "mv aST.mli AST.mli" "mv aST.mli AST.mli.tmp && mv AST.mli.tmp AST.mli"
-   '';
- 
-   configurePhase = ''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551463
+base-commit: 253965e214c2b2428d55a15c310b1fc597f1a1f3
