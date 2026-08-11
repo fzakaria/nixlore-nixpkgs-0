@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Myaats" <Myaats@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openinference-instrumentation: 0.1.56 -> 0.1.57
-Date: Tue, 11 Aug 2026 20:06:22 +0000
-Message-ID: <551355.r4910281961@nixpkgs.nixlore.dev>
-In-Reply-To: <551355@nixpkgs.nixlore.dev>
-References: <551355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamos-devkit: 0.20240216.0 -> 0.20260803.0
+Date: Tue, 11 Aug 2026 20:07:06 +0000
+Message-ID: <551182.closed.1786478826@nixpkgs.nixlore.dev>
+In-Reply-To: <551182@nixpkgs.nixlore.dev>
+References: <551182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551355#pullrequestreview-4910281961
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551182
+X-GitHub-Login: Myaats
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Closed without merging.
