@@ -1,15 +1,15 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stinkpot: init at 0.1.0
-Date: Tue, 11 Aug 2026 16:24:31 +0000
-Message-ID: <551548.c5255869809@nixpkgs.nixlore.dev>
-In-Reply-To: <551548@nixpkgs.nixlore.dev>
-References: <551548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] morgen: 4.0.4 -> 4.0.6
+Date: Tue, 11 Aug 2026 16:24:43 +0000
+Message-ID: <551543.merged.1786465483@nixpkgs.nixlore.dev>
+In-Reply-To: <551543@nixpkgs.nixlore.dev>
+References: <551543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551548#issuecomment-5255869809
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551543
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@06kellyjac oh, missed the 0.1.0 in flake.nix. there was no tags on tangled.sh. fixed and matched their build settings.
+Merged into release-26.05 as b194e9c342a8dd3072cc28f9c79280fe416b91f0.
