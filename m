@@ -1,69 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpauth: 2.6.4 -> 2.6.5
-Date: Tue, 11 Aug 2026 15:21:13 +0000
-Message-ID: <551498.c5255148806@nixpkgs.nixlore.dev>
-In-Reply-To: <551498@nixpkgs.nixlore.dev>
-References: <551498@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnome-nettool: drop
+Date: Tue, 11 Aug 2026 15:21:26 +0000
+Message-ID: <551530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551498#issuecomment-5255148806
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551530
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+The package was archived upstream, see https://gitlab.gnome.org/Archive/gnome-nettool.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+Tracking: https://github.com/NixOS/nixpkgs/issues/551373
 
-Command: `nixpkgs-review pr 551498`
-Commit: [`c924a09ab314c062f31a0929b50574028e24be4d`](https://github.com/NixOS/nixpkgs/commit/c924a09ab314c062f31a0929b50574028e24be4d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c924a09ab314c062f31a0929b50574028e24be4d..pull/551498/head))
-Merge: [`d9648d2658fcd51ad28d292fb29d9e6e95db3ba0`](https://github.com/NixOS/nixpkgs/commit/d9648d2658fcd51ad28d292fb29d9e6e95db3ba0)
+## Things done
 
-Triggered by @applePrincess (17154507)
-Logs: https://github.com/applePrincess/nixpkgs-review-gha/actions/runs/31505124434/attempts/1
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/027k0my006kw7yiypsza020gxkg2jh9a-gpclient-2.6.5 \
-  /nix/store/vl9g31bqsakhxw1g9fdpvrrgz7zprlly-gpauth-2.6.5
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-review-gha-appleprincess.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    nixpkgs-review-gha-appleprincess.cachix.org-1:Lcqj6NTTNQxhQdLKNyOfqhEzwCk+oQI2uxssvV8zPDo=
-  ' \
-  /nix/store/gdsiavhglzfvbhwsxd9iiicv21akwphj-gpauth-2.6.5 \
-  /nix/store/yymir7m6wnyamwxvw13hxfwdazxnnnad-gpclient-2.6.5
-```
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- gpauth
-- gpclient
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- gpauth
-- gpclient
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 2 packages failed to build:
-
-- gpauth
-- gpclient
+GitHub: https://github.com/NixOS/nixpkgs/pull/551530
+base-commit: d20c0d049ae21623a5a27e14776de7ef5200f952
