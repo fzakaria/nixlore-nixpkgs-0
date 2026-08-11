@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "steveswe" <steveswe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-loki: 3.7.4 -> 3.7.6
-Date: Tue, 11 Aug 2026 18:25:33 +0000
-Message-ID: <551570.patch.2fefb3ecfd12@nixpkgs.nixlore.dev>
-In-Reply-To: <551570@nixpkgs.nixlore.dev>
-References: <551570@nixpkgs.nixlore.dev>
+Subject: Please update the Omnissa Horizon Client to version 2026-08-24
+Date: Tue, 11 Aug 2026 18:31:54 +0000
+Message-ID: <551571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551570/commits/2fefb3ecfd12920307169c0dc9896b6914f023ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551571
+X-GitHub-Login: steveswe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/grafana-loki/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Please update Omnissa Horizon Client to version 2026-04-14
+https://github.com/NixOS/nixpkgs/blob/nixos-26.05/pkgs/by-name/om/omnissa-horizon-client/package.nix
 
-diff --git a/pkgs/by-name/gr/grafana-loki/package.nix b/pkgs/by-name/gr/grafana-loki/package.nix
-index e4f85a26f108..9ac2dc1922c1 100644
---- a/pkgs/by-name/gr/grafana-loki/package.nix
-+++ b/pkgs/by-name/gr/grafana-loki/package.nix
-@@ -9,14 +9,14 @@
- }:
- 
- buildGoModule (finalAttrs: {
--  version = "3.7.4";
-+  version = "3.7.6";
-   pname = "grafana-loki";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "loki";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-sTmez6HBu8rQigToUqVFthYIkQ7E+rFVCSH0e8GBQVw=";
-+    hash = "sha256-Wf3VN8qdr//YfF0B0IfPlYkfDllGQO8iKIEwjU6uYQo=";
-   };
- 
-   vendorHash = null;
+The current version (`Omnissa-Horizon-Client-Linux-2603-8.18.0-24120621798.tar.gz`) is very buggy, freezez very often, and the keyboard starts behaving very weird, on the guest and also on the host system.
+
+Maybe the newer version (2026-04-14) solves some of the issues:
+https://customerconnect.omnissa.com/downloads/info/slug/virtual_desktop_and_apps/omnissa_horizon_clients/8
+
+Thanks in advance @mhutter :)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/551571
