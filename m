@@ -1,29 +1,30 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] sing-box: 1.13.16 -> 1.13.18
-Date: Tue, 11 Aug 2026 10:35:30 +0000
-Message-ID: <551413.c5252029308@nixpkgs.nixlore.dev>
-In-Reply-To: <551413@nixpkgs.nixlore.dev>
-References: <551413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-26.05] libvirt: fix CVE-2026-61478 and CVE-2026-61477
+Date: Tue, 11 Aug 2026 10:35:45 +0000
+Message-ID: <551428.c5252031553@nixpkgs.nixlore.dev>
+In-Reply-To: <551428@nixpkgs.nixlore.dev>
+References: <551428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551413#issuecomment-5252029308
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551428#issuecomment-5252031553
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@phip1611 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phip1611 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phip1611 is a maintainer of all touched packages on the release-26.05 branch.
 
-Command: `nixpkgs-review pr 551413 -p nixosTests.sing-box`
-Commit: [`43cbfa684c656f17e30e447b4a6cba083f76ed2c`](https://github.com/NixOS/nixpkgs/commit/43cbfa684c656f17e30e447b4a6cba083f76ed2c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43cbfa684c656f17e30e447b4a6cba083f76ed2c..pull/551413/head))
-Merge: [`da8b354d74cc796ba4b1cce729bd983ad665ede9`](https://github.com/NixOS/nixpkgs/commit/da8b354d74cc796ba4b1cce729bd983ad665ede9)
-
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/31482272017/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 test built:
-
-- nixosTests.sing-box
+:x: Pull Request could not be merged (#305350)
