@@ -1,130 +1,67 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] stdenv.mkDerivation: group requiredSystemFeatures and outputChecks
-Date: Tue, 11 Aug 2026 14:15:57 +0000
-Message-ID: <551506.patch.bc1a51167f1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] treewide: cleanup guards for doCheckByDefault and structuredAttrsByDefault
+Date: Tue, 11 Aug 2026 14:15:58 +0000
+Message-ID: <551506.patch.9f49ab4ceaa6@nixpkgs.nixlore.dev>
 In-Reply-To: <551506@nixpkgs.nixlore.dev>
 References: <551506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551506/commits/bc1a51167f1d14c20ab956c831f021995ed2bff8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551506/commits/9f49ab4ceaa6b343543fc928f359b52034fd92e0
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-    sets.elements  11797011 -> 11787781   -9230
-    sets.bytes    223681344 -> 223628464  -52880
-
-Assisted-by: claude-code with claude-opus-5[1m]-high
+They are already false
 ---
- pkgs/stdenv/generic/make-derivation.nix | 87 ++++++++++++++-----------
- 1 file changed, 49 insertions(+), 38 deletions(-)
+ pkgs/by-name/gl/glib/package.nix        | 2 +-
+ pkgs/by-name/lr/lrdf/package.nix        | 2 +-
+ pkgs/stdenv/generic/make-derivation.nix | 9 ++++++---
+ 3 files changed, 8 insertions(+), 5 deletions(-)
 
+diff --git a/pkgs/by-name/gl/glib/package.nix b/pkgs/by-name/gl/glib/package.nix
+index dc943d5d04a2..2539575e172c 100644
+--- a/pkgs/by-name/gl/glib/package.nix
++++ b/pkgs/by-name/gl/glib/package.nix
+@@ -313,7 +313,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   # Conditional necessary to break infinite recursion with passthru.tests
+-  preCheck = lib.optionalString finalAttrs.finalPackage.doCheck or config.doCheckByDefault or false ''
++  preCheck = lib.optionalString finalAttrs.finalPackage.doCheck or config.doCheckByDefault ''
+     export LD_LIBRARY_PATH="$NIX_BUILD_TOP/glib-${finalAttrs.version}/glib/.libs''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH"
+     export TZDIR="${tzdata}/share/zoneinfo"
+     export XDG_CACHE_HOME="$TMP"
+diff --git a/pkgs/by-name/lr/lrdf/package.nix b/pkgs/by-name/lr/lrdf/package.nix
+index e166f11c84a9..40d64d0c1637 100644
+--- a/pkgs/by-name/lr/lrdf/package.nix
++++ b/pkgs/by-name/lr/lrdf/package.nix
+@@ -6,7 +6,7 @@
+   pkg-config,
+   autoreconfHook,
+   librdf_raptor2,
+-  doCheck ? config.doCheckByDefault or false,
++  doCheck ? config.doCheckByDefault,
+   ladspaPlugins,
+ }:
+ 
 diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 8836eedcd51d..94b64173c583 100644
+index 94b64173c583..a6db5a128520 100644
 --- a/pkgs/stdenv/generic/make-derivation.nix
 +++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -785,8 +785,6 @@ let
-           # TODO: remove platform condition
-           # Enabling this check could be a breaking change as it requires to edit nix.conf
-           # NixOS module already sets gccarch, unsure of nix installers and other distributions
--          ${if requiredSystemFeaturesShouldBeSet then "requiredSystemFeatures" else null} =
--            attrs.requiredSystemFeatures or [ ] ++ gccArchFeature;
- 
-           # -- Darwin-specific attrs --
-           ${if buildIsDarwin then "__darwinAllowLocalNetworking" else null} = __darwinAllowLocalNetworking;
-@@ -847,45 +845,58 @@ let
-             in
-             computedPropagatedImpureHostDeps ++ __propagatedImpureHostDeps;
- 
--          ${if __structuredAttrs then "outputChecks" else null} =
--            let
--              attrsOutputChecks = makeOutputChecks attrs;
--              attrsOutputChecksFiltered = filterAttrs (_: v: v != null) attrsOutputChecks;
--            in
--            # to avoid the listToAttrs in most common situations, we replicate
--            # what it would produce for most derivations. this can be improved
--            # in the future at the cost of a mass rebuild - empty attrsets for
--            # each output is a noop
--            if
--              !attrs ? outputs
--              && !attrs ? outputChecks
--              && (attrsOutputChecks == { } || attrsOutputChecksFiltered == { })
--            then
--              if separateDebugInfo' then debugCachedOutputChecks else cachedOutputChecks
--            else
--              listToAttrs (
--                map (name: {
--                  inherit name;
--                  value =
--                    let
--                      raw = zipAttrsWith (_: concatLists) [
--                        attrsOutputChecksFiltered
--                        (makeOutputChecks (attrs.outputChecks.${name} or { }))
--                      ];
--                    in
--                    # separateDebugInfo = true will put all sorts of files in
--                    # the debug output which could carry references, but
--                    # that's "normal". Notably it symlinks to the source.
--                    # So disable reference checking for the debug output
--                    if separateDebugInfo' && name == "debug" then
--                      removeAttrs raw referenceCheckingAttrsToRemove
--                    else
--                      raw;
--                }) outputs
--              );
-         };
-       in
-       derivationArg
-+      // (
-+        if requiredSystemFeaturesShouldBeSet then
-+          { requiredSystemFeatures = attrs.requiredSystemFeatures or [ ] ++ gccArchFeature; }
-+        else
-+          { }
-+      )
-+      // (
-+        if __structuredAttrs then
-+          {
-+            outputChecks =
-+              let
-+                attrsOutputChecks = makeOutputChecks attrs;
-+                attrsOutputChecksFiltered = filterAttrs (_: v: v != null) attrsOutputChecks;
-+              in
-+              # to avoid the listToAttrs in most common situations, we replicate
-+              # what it would produce for most derivations. this can be improved
-+              # in the future at the cost of a mass rebuild - empty attrsets for
-+              # each output is a noop
-+              if
-+                !attrs ? outputs
-+                && !attrs ? outputChecks
-+                && (attrsOutputChecks == { } || attrsOutputChecksFiltered == { })
-+              then
-+                if separateDebugInfo' then debugCachedOutputChecks else cachedOutputChecks
-+              else
-+                listToAttrs (
-+                  map (name: {
-+                    inherit name;
-+                    value =
-+                      let
-+                        raw = zipAttrsWith (_: concatLists) [
-+                          attrsOutputChecksFiltered
-+                          (makeOutputChecks (attrs.outputChecks.${name} or { }))
-+                        ];
-+                      in
-+                      # separateDebugInfo = true will put all sorts of files in
-+                      # the debug output which could carry references, but
-+                      # that's "normal". Notably it symlinks to the source.
-+                      # So disable reference checking for the debug output
-+                      if separateDebugInfo' && name == "debug" then
-+                        removeAttrs raw referenceCheckingAttrsToRemove
-+                      else
-+                        raw;
-+                  }) outputs
-+                );
-+          }
-+        else
-+          { }
-+      )
-       // (
-         # -- Output reference checks --
-         if
+@@ -185,9 +185,12 @@ let
+ in
+ config:
+ let
+-  doCheckByDefault = config.doCheckByDefault or false;
+-  structuredAttrsByDefault = config.structuredAttrsByDefault or false;
+-  inherit (config) enableParallelBuildingByDefault contentAddressedByDefault;
++  inherit (config)
++    enableParallelBuildingByDefault
++    contentAddressedByDefault
++    doCheckByDefault
++    structuredAttrsByDefault
++    ;
+   userHook = config.stdenv.userHook or null;
+   checkMeta = import ./check-meta.nix {
+     inherit lib config;
