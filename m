@@ -1,42 +1,68 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "matshch" <matshch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prime-agent: init at 0.9.8
-Date: Tue, 11 Aug 2026 22:06:48 +0000
-Message-ID: <550774.c5259395415@nixpkgs.nixlore.dev>
-In-Reply-To: <550774@nixpkgs.nixlore.dev>
-References: <550774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] fava: 1.30.13 -> 1.30.16, simplify frontend compilation
+Date: Tue, 11 Aug 2026 22:07:31 +0000
+Message-ID: <550920.c5259401336@nixpkgs.nixlore.dev>
+In-Reply-To: <550920@nixpkgs.nixlore.dev>
+References: <550920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550774#issuecomment-5259395415
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550920#issuecomment-5259401336
+X-GitHub-Login: matshch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 550774`
-Commit: [`91d810cb77af4b89d22678340bb8df3f1b5dbda8`](https://github.com/NixOS/nixpkgs/commit/91d810cb77af4b89d22678340bb8df3f1b5dbda8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/91d810cb77af4b89d22678340bb8df3f1b5dbda8..pull/550774/head))
-Merge: [`322a6466d20251f85f6570f0e127d31bdeb4c8f1`](https://github.com/NixOS/nixpkgs/commit/322a6466d20251f85f6570f0e127d31bdeb4c8f1)
-
-Triggered by @okwilkins (5969778)
-Logs: https://github.com/okwilkins/nixpkgs-review-gha/actions/runs/31538810588/attempts/1
+Command: `nixpkgs-review pr 550920`
+Commit: `c51160df39c306c9f33b03ce6fda34c4987c5dab`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- prime-agent
+  :white_check_mark: 10 packages built:
+
+- fava
+- fava-investor
+- python313Packages.fava
+- python313Packages.fava-dashboards
+- python313Packages.fava-investor
+- python313Packages.fava-portfolio-returns
+- python314Packages.fava
+- python314Packages.fava-dashboards
+- python314Packages.fava-investor
+- python314Packages.fava-portfolio-returns
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- prime-agent
+  :white_check_mark: 10 packages built:
+
+- fava
+- fava-investor
+- python313Packages.fava
+- python313Packages.fava-dashboards
+- python313Packages.fava-investor
+- python313Packages.fava-portfolio-returns
+- python314Packages.fava
+- python314Packages.fava-dashboards
+- python314Packages.fava-investor
+- python314Packages.fava-portfolio-returns
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+### `aarch64-darwin`
 
-- prime-agent
+  :white_check_mark: 10 packages built:
+
+- fava
+- fava-investor
+- python313Packages.fava
+- python313Packages.fava-dashboards
+- python313Packages.fava-investor
+- python313Packages.fava-portfolio-returns
+- python314Packages.fava
+- python314Packages.fava-dashboards
+- python314Packages.fava-investor
+- python314Packages.fava-portfolio-returns
