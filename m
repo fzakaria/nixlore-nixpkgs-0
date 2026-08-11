@@ -1,19 +1,41 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylookyloo: 1.40.0 -> 1.40.1
-Date: Tue, 11 Aug 2026 06:44:51 +0000
-Message-ID: <551167.r4903601359@nixpkgs.nixlore.dev>
-In-Reply-To: <551167@nixpkgs.nixlore.dev>
-References: <551167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mark: 16.8.9 -> 16.8.11
+Date: Tue, 11 Aug 2026 06:45:03 +0000
+Message-ID: <551210.c5249916233@nixpkgs.nixlore.dev>
+In-Reply-To: <551210@nixpkgs.nixlore.dev>
+References: <551210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551167#pullrequestreview-4903601359
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551210#issuecomment-5249916233
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Change looks good to me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Command: `nixpkgs-review pr 551210`
+Commit: `02213df01e4697379d79612ff6fccb943907921d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mark
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mark
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mark
