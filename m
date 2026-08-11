@@ -1,15 +1,17 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] annot: init at 0.19.0
-Date: Tue, 11 Aug 2026 06:01:56 +0000
-Message-ID: <520338.c5249555088@nixpkgs.nixlore.dev>
-In-Reply-To: <520338@nixpkgs.nixlore.dev>
-References: <520338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] couchdb3: 3.5.1 -> 3.5.2
+Date: Tue, 11 Aug 2026 12:43:47 +0000
+Message-ID: <520429.r4906325003@nixpkgs.nixlore.dev>
+In-Reply-To: <520429@nixpkgs.nixlore.dev>
+References: <520429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520338#issuecomment-5249555088
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520429#pullrequestreview-4906325003
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks @SuperSandro2000
+Approved.
+
+Reviewed-by: jvanbruegge <jvanbruegge@users.noreply.github.com>
