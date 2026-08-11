@@ -1,15 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-26.05] ci/github-script: prep for typescript, convert check-target-branch
-Date: Tue, 11 Aug 2026 00:54:37 +0000
-Message-ID: <551319.merged.1786409677@nixpkgs.nixlore.dev>
-In-Reply-To: <551319@nixpkgs.nixlore.dev>
-References: <551319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grok-build: 0.2.118 -> 1.0.0
+Date: Tue, 11 Aug 2026 00:55:14 +0000
+Message-ID: <551101.c5247797753@nixpkgs.nixlore.dev>
+In-Reply-To: <551101@nixpkgs.nixlore.dev>
+References: <551101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551319
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551101#issuecomment-5247797753
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 60109f6415d420aad389335df3b94df33fa0f45e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551101`
+Commit: `88ed508f41218c5fac0aca0e56f624726eb52b8b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- grok-build
