@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] hunk: move skills to `$out/share/skills/hunk`
-Date: Tue, 11 Aug 2026 17:34:42 +0000
-Message-ID: <551371.rc3760283532@nixpkgs.nixlore.dev>
+Date: Tue, 11 Aug 2026 17:34:58 +0000
+Message-ID: <551371.rc3760285386@nixpkgs.nixlore.dev>
 In-Reply-To: <551371.patch.89a98a8f7a81@nixpkgs.nixlore.dev>
 References: <551371@nixpkgs.nixlore.dev> <551371.patch.89a98a8f7a81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551371#discussion_r3760283532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551371#discussion_r3760285386
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,8 @@ Content-Transfer-Encoding: 8bit
 > -    cp -R skills $out/share/hunk/skills
 > -    ln -s share/hunk/skills $out/skills
 > +    mkdir -p $out/share/skills/$pname/hunk-review
+> +    cp skills/hunk-review/SKILL.md $out/share/skills/$pname/hunk-review/SKILL.md
 
 ```suggestion
-    mkdir -p $out/share/skills/hunk/hunk-review
+    cp skills/hunk-review/SKILL.md $out/share/skills/hunk/hunk-review/SKILL.md
 ```
