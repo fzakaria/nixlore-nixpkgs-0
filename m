@@ -1,48 +1,62 @@
-From: "dibenzepin" <dibenzepin@users.noreply.github.com>
+From: "fumnanya" <fmowete@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] squawk: add self to maintainers
-Date: Tue, 11 Aug 2026 22:45:37 +0000
-Message-ID: <551657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: move poopsicles to dibenzepin
+Date: Tue, 11 Aug 2026 22:45:38 +0000
+Message-ID: <551657.patch.5cb27c2c3844@nixpkgs.nixlore.dev>
+In-Reply-To: <551657@nixpkgs.nixlore.dev>
+References: <551657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551657/commits/5cb27c2c384488e5bece4c4924a2c942fbf24eb7
 X-GitHub-Login: dibenzepin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-basically a follow-up to https://github.com/NixOS/nixpkgs/pull/495622#issuecomment-5092541350. it appears the package is orphaned and has had a bunch of updates queued for a while.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551657
-base-commit: 57f767915ee6452d2bafc82dbff2c4d75f575b97
+ maintainers/maintainer-list.nix   | 12 ++++++------
+ pkgs/by-name/mo/mochi/package.nix |  2 +-
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0f55bd52c964..2e48b7580e49 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7123,6 +7123,12 @@
+     githubId = 15774340;
+     name = "Thomas Depierre";
+   };
++  dibenzepin = {
++    name = "Fumnanya";
++    email = "fmowete@outlook.com";
++    github = "dibenzepin";
++    githubId = 87488715;
++  };
+   DictXiong = {
+     email = "me@beardic.cn";
+     github = "DictXiong";
+@@ -22802,12 +22808,6 @@
+     githubId = 4201956;
+     name = "pongo1231";
+   };
+-  poopsicles = {
+-    name = "Fumnanya";
+-    email = "fmowete@outlook.com";
+-    github = "dibenzepin";
+-    githubId = 87488715;
+-  };
+   PopeRigby = {
+     name = "PopeRigby";
+     github = "poperigby";
+diff --git a/pkgs/by-name/mo/mochi/package.nix b/pkgs/by-name/mo/mochi/package.nix
+index ad637755bee2..afdc636fbac8 100644
+--- a/pkgs/by-name/mo/mochi/package.nix
++++ b/pkgs/by-name/mo/mochi/package.nix
+@@ -72,7 +72,7 @@ let
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     maintainers = with lib.maintainers; [
+       piotrkwiecinski
+-      poopsicles
++      dibenzepin
+     ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
