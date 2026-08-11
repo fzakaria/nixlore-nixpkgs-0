@@ -1,49 +1,48 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pantheon: use structuredAttrs instead of passAsFile
-Date: Tue, 11 Aug 2026 12:54:36 +0000
-Message-ID: <551482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pantheon.switchboard-with-plugs: use structuredAttrs instead of passAsFile
+Date: Tue, 11 Aug 2026 12:54:37 +0000
+Message-ID: <551482.patch.8e8631042e92@nixpkgs.nixlore.dev>
+In-Reply-To: <551482@nixpkgs.nixlore.dev>
+References: <551482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551482/commits/8e8631042e92e5f890823a24a42fe4e3a147d94e
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`passAsFile` doesn't work if `__structuredAttrs` is enabled (which setting nixpkgs is moving towards), but if it is we can access the array directly.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551482
-base-commit: 7ae54337b71a654e40fe66b21d96b438897525c6
+ pkgs/desktops/pantheon/apps/switchboard/wrapper.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix b/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
+index 1bcb7cd0d9cb..f95d1cdb63cd 100644
+--- a/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
++++ b/pkgs/desktops/pantheon/apps/switchboard/wrapper.nix
+@@ -32,8 +32,6 @@ stdenv.mkDerivation {
+   ]
+   ++ selectedPlugs;
+ 
+-  passAsFile = [ "paths" ];
+-
+   nativeBuildInputs = [
+     glib
+     lndir
+@@ -52,7 +50,7 @@ stdenv.mkDerivation {
+ 
+   installPhase = ''
+     mkdir -p $out
+-    for i in $(cat $pathsPath); do
++    for i in "''${paths[@]}"; do
+       lndir -silent $i $out
+     done
+ 
+@@ -68,5 +66,7 @@ stdenv.mkDerivation {
+     )
+   '';
+ 
++  __structuredAttrs = true;
++
+   inherit (switchboard) meta;
+ }
