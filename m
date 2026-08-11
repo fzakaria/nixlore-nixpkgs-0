@@ -1,27 +1,15 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openexr: init at 3.4.13
-Date: Tue, 11 Aug 2026 15:12:37 +0000
-Message-ID: <546021.rc3759202464@nixpkgs.nixlore.dev>
-In-Reply-To: <546021.rc3751827836@nixpkgs.nixlore.dev>
-References: <546021@nixpkgs.nixlore.dev> <546021.rc3751827836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisrs: init at 0.1.23
+Date: Tue, 11 Aug 2026 16:04:13 +0000
+Message-ID: <545837.c5255648742@nixpkgs.nixlore.dev>
+In-Reply-To: <545837@nixpkgs.nixlore.dev>
+References: <545837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546021#discussion_r3759202464
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545837#issuecomment-5255648742
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/openexr/default.nix b/pkgs/development/python-modules/openexr/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +    repo = "OpenEXR";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-uzeppRB8vpTjAuqlpvoTehdGL/ng1rTm7kbYdaQHKUw=";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace-fail "==" ">=" \
-
-No, the dependencies being relaxed are in `build-system` and `pythonRelaxDeps` doesn't work for that.
+Closing in favour of #551545, which reopens this at 0.1.24 rebased on current master. Thanks @znaniye and @lucasew for the reviews here — all of your feedback is carried over into the new PR (grouping comments dropped, `installManPage` used, and the `doInstallCheck` question answered in #545837 (comment)).
