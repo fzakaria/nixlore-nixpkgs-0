@@ -1,30 +1,30 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] dnsi: add meta.changelog
-Date: Tue, 11 Aug 2026 22:24:45 +0000
-Message-ID: <551649.patch.99da38e65e3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] bencher-cli: add meta.changelog
+Date: Tue, 11 Aug 2026 22:24:46 +0000
+Message-ID: <551649.patch.d6626308e41b@nixpkgs.nixlore.dev>
 In-Reply-To: <551649@nixpkgs.nixlore.dev>
 References: <551649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551649/commits/99da38e65e3cada1e0dcac79538bba8b9bbe850b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551649/commits/d6626308e41b390e59a6ee371c7db5b40598c92a
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dn/dnsi/package.nix | 1 +
+ pkgs/by-name/be/bencher-cli/package.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/dn/dnsi/package.nix b/pkgs/by-name/dn/dnsi/package.nix
-index 1779c0c4f051..7b96aedec543 100644
---- a/pkgs/by-name/dn/dnsi/package.nix
-+++ b/pkgs/by-name/dn/dnsi/package.nix
-@@ -31,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     description = "Command line tool to investigate the Domain Name System";
-     mainProgram = "dnsi";
-     homepage = "https://nlnetlabs.nl/projects/domain/dnsi/";
-+    changelog = "https://github.com/NLnetLabs/dnsi/blob/v${finalAttrs.version}/Changelog.md";
-     license = lib.licenses.bsd3;
-     maintainers = [ lib.maintainers.skyesoss ];
-   };
+diff --git a/pkgs/by-name/be/bencher-cli/package.nix b/pkgs/by-name/be/bencher-cli/package.nix
+index 8ca9025518ea..fa7d8bdc979f 100644
+--- a/pkgs/by-name/be/bencher-cli/package.nix
++++ b/pkgs/by-name/be/bencher-cli/package.nix
+@@ -66,6 +66,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       The Nix derivation does not compile the proprietary features.
+     '';
+     homepage = "https://bencher.dev";
++    changelog = "https://github.com/bencherdev/bencher/releases/tag/v${finalAttrs.version}";
+     license =
+       if finalAttrs.buildNoDefaultFeatures then
+         lib.licenses.OR [
