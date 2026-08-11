@@ -1,29 +1,69 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/config: add regression tests for config
-Date: Tue, 11 Aug 2026 13:00:08 +0000
-Message-ID: <551178.rc3758151677@nixpkgs.nixlore.dev>
-In-Reply-To: <551178.rc3754392313@nixpkgs.nixlore.dev>
-References: <551178@nixpkgs.nixlore.dev> <551178.rc3754392313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cook-cli: 0.32.1 -> 0.33.0
+Date: Tue, 11 Aug 2026 13:00:23 +0000
+Message-ID: <551483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551178#discussion_r3758151677
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551483
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/test/config-nix-unit.nix b/pkgs/test/config-nix-unit.nix
-> @@ -0,0 +1,359 @@
-> [...]
-> +            device = "/dev/sda1";
-> +            fsType = "ext4";
-> +          };
-> +          boot.loader.grub.devices = [ "/dev/sda" ];
-> +        }
-> +      ]
-> +      ++ modules;
-> +    };
 
-I think having the tests in pkgs/test makes most sense. nixos/tests are vm tests. There are no eval-tests for nixos.
+Diff: https://github.com/cooklang/cookcli/compare/v0.32.1...v0.33.0
 
-Maybe in spirit this could be moved in some ci/test folder because it exercises both nixos and nixpkgs.
+Changelog: https://github.com/cooklang/cookcli/releases/tag/v0.33.0
+
+Automatic update was failing with the `npmDepsHash` https://nixpkgs-update-logs.nix-community.org/cook-cli/2026-08-10.log
+
+Also add me as a co-maintainer
+
+I upgraded manually, then i tested the new options `--repo-url` and `--compress` :
+```sh
+    /nix/store/q771b4jcfcy20fjq4zvlfxwa8flk1dwr-cook-cli-0.33.0/bin/cook build web \
+        --base-path="$RECIPES_PATH" \
+        --base-url="$OUTPUT_BASE_URL" \
+        --lang="$LANG" \
+        --sitemap="$OUTPUT_BASE_URL" \
+        --repo-url="https://gitlab.com/pinage404/moku" \
+        --compress \
+        "$OUTPUT_BASE_PATH"
+```
+It works great
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551483
+base-commit: a9e7b5456522e9ee5857bb9812f27864d8e80f8a
