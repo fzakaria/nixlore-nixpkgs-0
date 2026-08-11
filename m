@@ -1,27 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.pgactive: init at 2.1.8
-Date: Tue, 11 Aug 2026 07:17:09 +0000
-Message-ID: <551368.rc3755961436@nixpkgs.nixlore.dev>
-In-Reply-To: <551368.patch.e67448e7d43d@nixpkgs.nixlore.dev>
-References: <551368@nixpkgs.nixlore.dev> <551368.patch.e67448e7d43d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] jetbrains.*: move pkgs to by-name
+Date: Tue, 11 Aug 2026 07:22:56 +0000
+Message-ID: <551369.c5250226434@nixpkgs.nixlore.dev>
+In-Reply-To: <551369@nixpkgs.nixlore.dev>
+References: <551369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551368#discussion_r3755961436
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551369#issuecomment-5250226434
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/pgactive.nix b/pkgs/servers/sql/postgresql/ext/pgactive.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +  buildInputs = [
-> +    libkrb5
-> +    lz4
-> +    openssl
-> +    postgresql
-> +    zlib
-> +    zstd
-> +  ];
-
-Most (all?) of these are dependencies of `postgresql`. The pattern we use in other extensions for this is `buildInputs = postgresql.buildInputs ++ [ ... ]`, which will, for example, do the right thing when building without `gssSupport` etc.
+Lint failures are due to the renames and should be OK to ignore IMO. 
+Switching to structured args would be a whole other beast right now.
