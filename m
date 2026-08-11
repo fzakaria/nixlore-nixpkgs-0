@@ -1,763 +1,668 @@
 From: =?utf-8?q?Marco_K=C3=B6pcke?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] jetbrains.*: move libdbm to new top-level pkg jetbrains-libdbm
-Date: Tue, 11 Aug 2026 06:53:48 +0000
-Message-ID: <551369.patch.98784d9a6d20@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] jetbrains: make builders reachable via top-level, remove forceWayland flag
+Date: Tue, 11 Aug 2026 06:53:49 +0000
+Message-ID: <551369.patch.c3e733df4b2a@nixpkgs.nixlore.dev>
 In-Reply-To: <551369@nixpkgs.nixlore.dev>
 References: <551369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551369/commits/98784d9a6d209336039fd1044a3ac6d4d7bfc868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551369/commits/c3e733df4b2ac6a9443ab19a53f880933ff9d0ef
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally removes the passthrough of fsnotifier and libdbm from the binary IDEs.
-This means the binary IDEs now no longer depend on the source IDE build files.
+- Makes the builders top-level and use them in the derivations (in preperations for moving all IDEs to by-name/)
+- Removes the obsolete forceWayland flag (is default now)
 ---
- .../editors/jetbrains/builder/default.nix     |  6 +-
- .../editors/jetbrains/builder/linux.nix       |  4 +-
- .../editors/jetbrains/default.nix             |  3 -
- .../editors/jetbrains/ides/clion.nix          |  4 +-
- .../editors/jetbrains/ides/datagrip.nix       |  4 +-
- .../editors/jetbrains/ides/dataspell.nix      |  4 +-
- .../editors/jetbrains/ides/gateway.nix        |  4 +-
- .../editors/jetbrains/ides/goland.nix         |  4 +-
- .../editors/jetbrains/ides/idea-oss.nix       |  7 +-
- .../editors/jetbrains/ides/idea.nix           |  4 +-
- .../editors/jetbrains/ides/mps.nix            |  4 +-
- .../editors/jetbrains/ides/phpstorm.nix       |  4 +-
- .../editors/jetbrains/ides/pycharm-oss.nix    |  7 +-
- .../editors/jetbrains/ides/pycharm.nix        |  4 +-
- .../editors/jetbrains/ides/rider.nix          |  4 +-
- .../editors/jetbrains/ides/ruby-mine.nix      |  4 +-
- .../editors/jetbrains/ides/rust-rover.nix     |  4 +-
- .../editors/jetbrains/ides/webstorm.nix       |  4 +-
- .../jetbrains/patches/libdbm-headers.patch    | 52 ------------
- .../editors/jetbrains/source/build.nix        | 63 ++------------
- .../by-name/je/jetbrains-libdbm/headers.patch | 52 ++++++++++++
- pkgs/by-name/je/jetbrains-libdbm/package.nix  | 83 +++++++++++++++++++
- 22 files changed, 179 insertions(+), 150 deletions(-)
- delete mode 100644 pkgs/applications/editors/jetbrains/patches/libdbm-headers.patch
- create mode 100644 pkgs/by-name/je/jetbrains-libdbm/headers.patch
- create mode 100644 pkgs/by-name/je/jetbrains-libdbm/package.nix
+ .../editors/jetbrains/builder/default.nix     |  5 +-
+ .../editors/jetbrains/builder/linux.nix       | 10 +--
+ .../editors/jetbrains/default.nix             | 64 ++++++-------------
+ .../editors/jetbrains/ides/clion.nix          |  6 +-
+ .../editors/jetbrains/ides/datagrip.nix       |  6 +-
+ .../editors/jetbrains/ides/dataspell.nix      |  6 +-
+ .../editors/jetbrains/ides/gateway.nix        |  6 +-
+ .../editors/jetbrains/ides/goland.nix         |  6 +-
+ .../editors/jetbrains/ides/idea-oss.nix       |  9 +--
+ .../editors/jetbrains/ides/idea.nix           |  6 +-
+ .../editors/jetbrains/ides/mps.nix            |  6 +-
+ .../editors/jetbrains/ides/phpstorm.nix       |  6 +-
+ .../editors/jetbrains/ides/pycharm-oss.nix    |  9 +--
+ .../editors/jetbrains/ides/pycharm.nix        |  6 +-
+ .../editors/jetbrains/ides/rider.nix          |  6 +-
+ .../editors/jetbrains/ides/ruby-mine.nix      |  6 +-
+ .../editors/jetbrains/ides/rust-rover.nix     |  6 +-
+ .../editors/jetbrains/ides/webstorm.nix       |  6 +-
+ 18 files changed, 86 insertions(+), 89 deletions(-)
 
 diff --git a/pkgs/applications/editors/jetbrains/builder/default.nix b/pkgs/applications/editors/jetbrains/builder/default.nix
-index b710bb9cc0d9..b177af488630 100644
+index b177af488630..b6af82a518f5 100644
 --- a/pkgs/applications/editors/jetbrains/builder/default.nix
 +++ b/pkgs/applications/editors/jetbrains/builder/default.nix
-@@ -25,7 +25,7 @@ lib.extendMkDerivation {
-       "productShort"
-       "buildNumber"
-       "wmClass"
--      "libdbm"
-+      "jetbrains-libdbm"
-       "fsnotifier"
-       "extraLdPath"
-       "extraWrapperArgs"
-@@ -39,7 +39,7 @@ lib.extendMkDerivation {
-       buildNumber,
-       product,
+@@ -5,10 +5,7 @@
+   stdenv,
+   callPackage,
  
--      libdbm,
-+      jetbrains-libdbm,
-       fsnotifier,
- 
-       meta ? { },
-@@ -51,7 +51,7 @@ lib.extendMkDerivation {
-         inherit
-           buildNumber
-           product
--          libdbm
-+          jetbrains-libdbm
-           fsnotifier
-           ;
- 
+-  jdk,
+-
+   vmopts ? null,
+-  forceWayland ? false,
+ }:
+ let
+   baseBuilder = if stdenv.hostPlatform.isDarwin then ./darwin.nix else ./linux.nix;
+@@ -16,7 +13,7 @@ in
+ # Makes a JetBrains IDE
+ lib.extendMkDerivation {
+   constructDrv = callPackage baseBuilder {
+-    inherit vmopts jdk forceWayland;
++    inherit vmopts;
+     # Args to not pass to mkDerivation in the base builders. Since both get the same args
+     # passed in, both have the same list of args to ignore, even if they don't both use
+     # all of them.
 diff --git a/pkgs/applications/editors/jetbrains/builder/linux.nix b/pkgs/applications/editors/jetbrains/builder/linux.nix
-index cf744d729c4c..51e9eacf0ec0 100644
+index 51e9eacf0ec0..8e2b738514ee 100644
 --- a/pkgs/applications/editors/jetbrains/builder/linux.nix
 +++ b/pkgs/applications/editors/jetbrains/builder/linux.nix
-@@ -62,7 +62,7 @@ lib.extendMkDerivation {
+@@ -43,9 +43,7 @@
+   nss,
+   pango,
+ 
+-  jdk,
+   vmopts ? null,
+-  forceWayland ? null,
+   excludeDrvArgNames,
+ }:
+ 
+@@ -62,6 +60,7 @@ lib.extendMkDerivation {
        productShort ? product,
        wmClass,
  
--      libdbm,
-+      jetbrains-libdbm,
++      jdk,
+       jetbrains-libdbm,
        fsnotifier,
  
-       extraLdPath ? [ ],
-@@ -185,7 +185,7 @@ lib.extendMkDerivation {
-         cp -a . $out/$pname
-         [[ -f $out/$pname/bin/${loName}.png ]] && ln -s $out/$pname/bin/${loName}.png $out/share/icons/hicolor/128x128/apps/${pname}.png
-         [[ -f $out/$pname/bin/${loName}.svg ]] && ln -s $out/$pname/bin/${loName}.svg $out/share/icons/hicolor/scalable/apps/${pname}.svg
--        cp ${libdbm}/lib/libdbm.so $out/$pname/bin/libdbm.so
-+        cp ${jetbrains-libdbm}/lib/libdbm.so $out/$pname/bin/libdbm.so
-         cp ${fsnotifier}/bin/fsnotifier $out/$pname/bin/fsnotifier
+@@ -78,11 +77,6 @@ lib.extendMkDerivation {
+       loName = lib.toLower productShort;
+       hiName = lib.toUpper productShort;
+       vmoptsName = loName + lib.optionalString stdenv.hostPlatform.is64bit "64" + ".vmoptions";
+-      finalExtraWrapperArgs =
+-        extraWrapperArgs
+-        ++ lib.optionals forceWayland [
+-          ''--add-flags "\''${WAYLAND_DISPLAY:+-Dawt.toolkit.name=WLToolkit}"''
+-        ];
  
-         jdk=${jdk.home}
+       desktopItem = makeDesktopItem {
+         name = finalAttrs.pname;
+@@ -214,7 +208,7 @@ lib.extendMkDerivation {
+             }" \
+             --suffix PATH : "${lib.makeBinPath [ python3 ]}" \
+             --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath extraLdPath}" \
+-            ${lib.concatStringsSep " " finalExtraWrapperArgs} \
++            ${lib.concatStringsSep " " extraWrapperArgs} \
+             --set-default JDK_HOME "$jdk" \
+             --set-default ANDROID_JAVA_HOME "$jdk" \
+             --set-default JAVA_HOME "$jdk" \
 diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-index 0d004327ea5b..ef72555b3072 100644
+index ef72555b3072..3b76ea713b9b 100644
 --- a/pkgs/applications/editors/jetbrains/default.nix
 +++ b/pkgs/applications/editors/jetbrains/default.nix
-@@ -30,14 +30,11 @@ let
+@@ -8,37 +8,9 @@
+   jetbrains,
  
-   _idea-oss = mkSrcIde ./ides/idea-oss.nix { };
+   vmopts ? null,
+-  forceWayland ? false,
+ }:
  
--  # The binary builds use the same libdbm and fsnotifier as the current idea-oss source build.
-   mkBinIde =
-     path: extras:
-     callPackage path (
-       {
-         mkJetBrainsProduct = jetbrainsBuilder jetbrains.jdk-no-jcef;
--        libdbm = _idea-oss.libdbm;
--        fsnotifier = _idea-oss.fsnotifier;
-       }
-       // extras
-     );
+ let
+-  jetbrainsBuilder =
+-    jdk:
+-    callPackage ./builder/default.nix {
+-      inherit jdk forceWayland vmopts;
+-    };
+-
+-  mkSrcIde =
+-    path: extras:
+-    callPackage path (
+-      {
+-        mkJetBrainsProduct = jetbrainsBuilder jetbrains.jdk;
+-        mkJetBrainsSource = callPackage ./source/build.nix { };
+-      }
+-      // extras
+-    );
+-
+-  _idea-oss = mkSrcIde ./ides/idea-oss.nix { };
+-
+-  mkBinIde =
+-    path: extras:
+-    callPackage path (
+-      {
+-        mkJetBrainsProduct = jetbrainsBuilder jetbrains.jdk-no-jcef;
+-      }
+-      // extras
+-    );
+-
+   # Common build overrides, fixes, etc.
+   # TODO: These should eventually be moved outside of this file
+   pyCharmCommonOverrides = (
+@@ -78,22 +50,28 @@ let
+   '';
+ in
+ {
++  # Builders
++  mkJetBrainsProduct = callPackage ./builder/default.nix {
++    inherit vmopts;
++  };
++  mkJetBrainsSource = callPackage ./source/build.nix { };
++
+   # Sorted alphabetically. Deprecated products and aliases are at the very end.
+-  clion = mkBinIde ./ides/clion.nix { inherit patchSharedLibs; };
+-  datagrip = mkBinIde ./ides/datagrip.nix { };
+-  dataspell = mkBinIde ./ides/dataspell.nix { };
+-  gateway = mkBinIde ./ides/gateway.nix { };
+-  goland = mkBinIde ./ides/goland.nix { };
+-  idea = mkBinIde ./ides/idea.nix { };
+-  idea-oss = _idea-oss;
+-  mps = mkBinIde ./ides/mps.nix { };
+-  phpstorm = mkBinIde ./ides/phpstorm.nix { };
+-  pycharm = mkBinIde ./ides/pycharm.nix { inherit pyCharmCommonOverrides; };
+-  pycharm-oss = mkSrcIde ./ides/pycharm-oss.nix { inherit pyCharmCommonOverrides; };
+-  rider = mkBinIde ./ides/rider.nix { inherit patchSharedLibs; };
+-  ruby-mine = mkBinIde ./ides/ruby-mine.nix { };
+-  rust-rover = mkBinIde ./ides/rust-rover.nix { inherit patchSharedLibs; };
+-  webstorm = mkBinIde ./ides/webstorm.nix { };
++  clion = callPackage ./ides/clion.nix { inherit patchSharedLibs; };
++  datagrip = callPackage ./ides/datagrip.nix { };
++  dataspell = callPackage ./ides/dataspell.nix { };
++  gateway = callPackage ./ides/gateway.nix { };
++  goland = callPackage ./ides/goland.nix { };
++  idea = callPackage ./ides/idea.nix { };
++  idea-oss = callPackage ./ides/idea-oss.nix { };
++  mps = callPackage ./ides/mps.nix { };
++  phpstorm = callPackage ./ides/phpstorm.nix { };
++  pycharm = callPackage ./ides/pycharm.nix { inherit pyCharmCommonOverrides; };
++  pycharm-oss = callPackage ./ides/pycharm-oss.nix { inherit pyCharmCommonOverrides; };
++  rider = callPackage ./ides/rider.nix { inherit patchSharedLibs; };
++  ruby-mine = callPackage ./ides/ruby-mine.nix { };
++  rust-rover = callPackage ./ides/rust-rover.nix { inherit patchSharedLibs; };
++  webstorm = callPackage ./ides/webstorm.nix { };
+ 
+   # Plugins
+   plugins = callPackage ./plugins { };
 diff --git a/pkgs/applications/editors/jetbrains/ides/clion.nix b/pkgs/applications/editors/jetbrains/ides/clion.nix
-index f9cd822bd322..728d6c883bb9 100644
+index 728d6c883bb9..a40cdf05ea6c 100644
 --- a/pkgs/applications/editors/jetbrains/ides/clion.nix
 +++ b/pkgs/applications/editors/jetbrains/ides/clion.nix
-@@ -3,7 +3,7 @@
+@@ -2,7 +2,7 @@
+   stdenv,
    lib,
    fetchurl,
-   mkJetBrainsProduct,
--  libdbm,
-+  jetbrains-libdbm,
+-  mkJetBrainsProduct,
++  jetbrains,
+   jetbrains-libdbm,
    fsnotifier,
    patchSharedLibs,
-   dotnetCorePackages,
-@@ -36,7 +36,7 @@ let
+@@ -35,7 +35,7 @@ let
+   };
    # update-script-end: urls
  in
- (mkJetBrainsProduct {
--  inherit libdbm fsnotifier;
-+  inherit jetbrains-libdbm fsnotifier;
+-(mkJetBrainsProduct {
++(jetbrains.mkJetBrainsProduct {
+   inherit jetbrains-libdbm fsnotifier;
  
    pname = "clion";
+@@ -50,6 +50,8 @@ in
  
+   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+ 
++  jdk = jetbrains.jdk-no-jcef;
++
+   buildInputs =
+     lib.optionals stdenv.hostPlatform.isLinux [
+       python3
 diff --git a/pkgs/applications/editors/jetbrains/ides/datagrip.nix b/pkgs/applications/editors/jetbrains/ides/datagrip.nix
-index a7be622c29ee..d71bacde35ef 100644
+index d71bacde35ef..881265b14464 100644
 --- a/pkgs/applications/editors/jetbrains/ides/datagrip.nix
 +++ b/pkgs/applications/editors/jetbrains/ides/datagrip.nix
-@@ -3,7 +3,7 @@
+@@ -2,7 +2,7 @@
+   stdenv,
    lib,
    fetchurl,
-   mkJetBrainsProduct,
--  libdbm,
-+  jetbrains-libdbm,
+-  mkJetBrainsProduct,
++  jetbrains,
+   jetbrains-libdbm,
    fsnotifier,
  
- }:
-@@ -27,7 +27,7 @@ let
+@@ -26,7 +26,7 @@ let
+   };
    # update-script-end: urls
  in
- mkJetBrainsProduct {
--  inherit libdbm fsnotifier;
-+  inherit jetbrains-libdbm fsnotifier;
+-mkJetBrainsProduct {
++jetbrains.mkJetBrainsProduct {
+   inherit jetbrains-libdbm fsnotifier;
  
    pname = "datagrip";
+@@ -41,6 +41,8 @@ mkJetBrainsProduct {
  
+   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+ 
++  jdk = jetbrains.jdk-no-jcef;
++
+   # NOTE: meta attrs are used for the Linux desktop entries and may cause rebuilds when changed
+   meta = {
+     homepage = "https://www.jetbrains.com/datagrip/";
 diff --git a/pkgs/applications/editors/jetbrains/ides/dataspell.nix b/pkgs/applications/editors/jetbrains/ides/dataspell.nix
-index b37ebb6e76d2..7d8801e3aa61 100644
+index 7d8801e3aa61..2bb368857c2a 100644
 --- a/pkgs/applications/editors/jetbrains/ides/dataspell.nix
 +++ b/pkgs/applications/editors/jetbrains/ides/dataspell.nix
-@@ -3,7 +3,7 @@
+@@ -2,7 +2,7 @@
+   stdenv,
    lib,
    fetchurl,
-   mkJetBrainsProduct,
--  libdbm,
-+  jetbrains-libdbm,
+-  mkJetBrainsProduct,
++  jetbrains,
+   jetbrains-libdbm,
    fsnotifier,
    libgcc,
-   runCommand,
-@@ -29,7 +29,7 @@ let
+@@ -28,7 +28,7 @@ let
+   };
    # update-script-end: urls
  in
- mkJetBrainsProduct {
--  inherit libdbm fsnotifier;
-+  inherit jetbrains-libdbm fsnotifier;
+-mkJetBrainsProduct {
++jetbrains.mkJetBrainsProduct {
+   inherit jetbrains-libdbm fsnotifier;
  
    pname = "dataspell";
+@@ -43,6 +43,8 @@ mkJetBrainsProduct {
  
+   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+ 
++  jdk = jetbrains.jdk-no-jcef;
++
+   # NOTE: This `lib.optionals` is only here because the old Darwin builder ignored `buildInputs`.
+   #       DataSpell may need these, even on Darwin!
+   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
 diff --git a/pkgs/applications/editors/jetbrains/ides/gateway.nix b/pkgs/applications/editors/jetbrains/ides/gateway.nix
-index 975da1d53b71..d69ba08f88f6 100644
+index d69ba08f88f6..e7619d983da5 100644
 --- a/pkgs/applications/editors/jetbrains/ides/gateway.nix
 +++ b/pkgs/applications/editors/jetbrains/ides/gateway.nix
-@@ -3,7 +3,7 @@
+@@ -2,7 +2,7 @@
+   stdenv,
    lib,
    fetchurl,
-   mkJetBrainsProduct,
--  libdbm,
-+  jetbrains-libdbm,
+-  mkJetBrainsProduct,
++  jetbrains,
+   jetbrains-libdbm,
    fsnotifier,
    libgcc,
- }:
-@@ -27,7 +27,7 @@ let
+@@ -26,7 +26,7 @@ let
+   };
    # update-script-end: urls
  in
- mkJetBrainsProduct {
--  inherit libdbm fsnotifier;
-+  inherit jetbrains-libdbm fsnotifier;
+-mkJetBrainsProduct {
++jetbrains.mkJetBrainsProduct {
+   inherit jetbrains-libdbm fsnotifier;
  
    pname = "gateway";
+@@ -42,6 +42,8 @@ mkJetBrainsProduct {
  
+   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+ 
++  jdk = jetbrains.jdk-no-jcef;
++
+   buildInputs = [
+     libgcc
+   ];
 diff --git a/pkgs/applications/editors/jetbrains/ides/goland.nix b/pkgs/applications/editors/jetbrains/ides/goland.nix
-index 685acc45b6ad..3c3bfd2ad668 100644
+index 3c3bfd2ad668..f1e7a1ffb1c7 100644
 --- a/pkgs/applications/editors/jetbrains/ides/goland.nix
 +++ b/pkgs/applications/editors/jetbrains/ides/goland.nix
-@@ -3,7 +3,7 @@
+@@ -2,7 +2,7 @@
+   stdenv,
    lib,
    fetchurl,
-   mkJetBrainsProduct,
--  libdbm,
-+  jetbrains-libdbm,
+-  mkJetBrainsProduct,
++  jetbrains,
+   jetbrains-libdbm,
    fsnotifier,
    libgcc,
- }:
-@@ -27,7 +27,7 @@ let
+@@ -26,7 +26,7 @@ let
+   };
    # update-script-end: urls
  in
- (mkJetBrainsProduct {
--  inherit libdbm fsnotifier;
-+  inherit jetbrains-libdbm fsnotifier;
+-(mkJetBrainsProduct {
++(jetbrains.mkJetBrainsProduct {
+   inherit jetbrains-libdbm fsnotifier;
  
    pname = "goland";
+@@ -41,6 +41,8 @@ in
  
+   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+ 
++  jdk = jetbrains.jdk-no-jcef;
++
+   extraWrapperArgs = [
+     # fortify source breaks build since delve compiles with -O0
+     ''--prefix CGO_CPPFLAGS " " "-U_FORTIFY_SOURCE -D_FORTIFY_SOURCE=0"''
 diff --git a/pkgs/applications/editors/jetbrains/ides/idea-oss.nix b/pkgs/applications/editors/jetbrains/ides/idea-oss.nix
-index 4eb704ac3204..27ba027c971b 100644
+index 27ba027c971b..734bd3af9997 100644
 --- a/pkgs/applications/editors/jetbrains/ides/idea-oss.nix
 +++ b/pkgs/applications/editors/jetbrains/ides/idea-oss.nix
-@@ -1,4 +1,5 @@
+@@ -1,13 +1,12 @@
  {
-+  fsnotifier,
-   lib,
-   mkJetBrainsProduct,
-   mkJetBrainsSource,
-@@ -36,13 +37,13 @@ let
-   };
- in
- mkJetBrainsProduct {
--  inherit src;
-+  inherit src fsnotifier;
-   inherit (src)
-     version
-     buildNumber
--    libdbm
--    fsnotifier
-     ;
-+  # this is jetbrains-libdbm but using the sources from the IDE build.
-+  jetbrains-libdbm = src.libdbm;
- 
-   pname = "idea-oss";
- 
-diff --git a/pkgs/applications/editors/jetbrains/ides/idea.nix b/pkgs/applications/editors/jetbrains/ides/idea.nix
-index 26c636b48eae..d47883247f52 100644
---- a/pkgs/applications/editors/jetbrains/ides/idea.nix
-+++ b/pkgs/applications/editors/jetbrains/ides/idea.nix
-@@ -3,7 +3,7 @@
-   lib,
-   fetchurl,
-   mkJetBrainsProduct,
--  libdbm,
-+  jetbrains-libdbm,
    fsnotifier,
+   lib,
+-  mkJetBrainsProduct,
+-  mkJetBrainsSource,
++  jetbrains,
    maven,
    zlib,
-@@ -30,7 +30,7 @@ let
-   # update-script-end: urls
- in
- mkJetBrainsProduct {
--  inherit libdbm fsnotifier;
-+  inherit jetbrains-libdbm fsnotifier;
- 
-   pname = "idea";
- 
-diff --git a/pkgs/applications/editors/jetbrains/ides/mps.nix b/pkgs/applications/editors/jetbrains/ides/mps.nix
-index f8f1ee9bbae4..f440d9e3aa75 100644
---- a/pkgs/applications/editors/jetbrains/ides/mps.nix
-+++ b/pkgs/applications/editors/jetbrains/ides/mps.nix
-@@ -3,7 +3,7 @@
-   lib,
-   fetchurl,
-   mkJetBrainsProduct,
--  libdbm,
-+  jetbrains-libdbm,
-   fsnotifier,
- 
  }:
-@@ -27,7 +27,7 @@ let
-   # update-script-end: urls
- in
- mkJetBrainsProduct {
--  inherit libdbm fsnotifier;
-+  inherit jetbrains-libdbm fsnotifier;
- 
-   pname = "mps";
- 
-diff --git a/pkgs/applications/editors/jetbrains/ides/phpstorm.nix b/pkgs/applications/editors/jetbrains/ides/phpstorm.nix
-index dbf0e2c9d2fd..a445f90ca698 100644
---- a/pkgs/applications/editors/jetbrains/ides/phpstorm.nix
-+++ b/pkgs/applications/editors/jetbrains/ides/phpstorm.nix
-@@ -3,7 +3,7 @@
-   lib,
-   fetchurl,
-   mkJetBrainsProduct,
--  libdbm,
-+  jetbrains-libdbm,
-   fsnotifier,
-   musl,
- }:
-@@ -27,7 +27,7 @@ let
-   # update-script-end: urls
- in
- mkJetBrainsProduct {
--  inherit libdbm fsnotifier;
-+  inherit jetbrains-libdbm fsnotifier;
- 
-   pname = "phpstorm";
- 
-diff --git a/pkgs/applications/editors/jetbrains/ides/pycharm-oss.nix b/pkgs/applications/editors/jetbrains/ides/pycharm-oss.nix
-index 68c8bd2b3357..0b46b66d07b6 100644
---- a/pkgs/applications/editors/jetbrains/ides/pycharm-oss.nix
-+++ b/pkgs/applications/editors/jetbrains/ides/pycharm-oss.nix
-@@ -1,4 +1,5 @@
- {
-+  fsnotifier,
-   lib,
-   mkJetBrainsProduct,
-   mkJetBrainsSource,
-@@ -35,13 +36,13 @@ let
+ let
+-  src = mkJetBrainsSource {
++  src = jetbrains.mkJetBrainsSource {
+     # update-script-start: source-args
+     version = "2025.3.4";
+     buildNumber = "253.32098.37";
+@@ -36,7 +35,7 @@ let
+     # update-script-end: source-args
    };
  in
- (mkJetBrainsProduct {
--  inherit src;
-+  inherit src fsnotifier;
+-mkJetBrainsProduct {
++jetbrains.mkJetBrainsProduct {
+   inherit src fsnotifier;
    inherit (src)
      version
-     buildNumber
--    libdbm
--    fsnotifier
-     ;
-+  # this is jetbrains-libdbm but using the sources from the IDE build.
-+  jetbrains-libdbm = src.libdbm;
+@@ -45,6 +44,8 @@ mkJetBrainsProduct {
+   # this is jetbrains-libdbm but using the sources from the IDE build.
+   jetbrains-libdbm = src.libdbm;
  
++  jdk = jetbrains.jdk;
++
+   pname = "idea-oss";
+ 
+   wmClass = "jetbrains-idea-ce";
+diff --git a/pkgs/applications/editors/jetbrains/ides/idea.nix b/pkgs/applications/editors/jetbrains/ides/idea.nix
+index d47883247f52..d8442a6d067b 100644
+--- a/pkgs/applications/editors/jetbrains/ides/idea.nix
++++ b/pkgs/applications/editors/jetbrains/ides/idea.nix
+@@ -2,7 +2,7 @@
+   stdenv,
+   lib,
+   fetchurl,
+-  mkJetBrainsProduct,
++  jetbrains,
+   jetbrains-libdbm,
+   fsnotifier,
+   maven,
+@@ -29,7 +29,7 @@ let
+   };
+   # update-script-end: urls
+ in
+-mkJetBrainsProduct {
++jetbrains.mkJetBrainsProduct {
+   inherit jetbrains-libdbm fsnotifier;
+ 
+   pname = "idea";
+@@ -45,6 +45,8 @@ mkJetBrainsProduct {
+ 
+   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+ 
++  jdk = jetbrains.jdk-no-jcef;
++
+   extraLdPath = [ zlib ];
+   extraWrapperArgs = [
+     ''--set M2_HOME "${maven}/maven"''
+diff --git a/pkgs/applications/editors/jetbrains/ides/mps.nix b/pkgs/applications/editors/jetbrains/ides/mps.nix
+index f440d9e3aa75..3e6c40a5c2c3 100644
+--- a/pkgs/applications/editors/jetbrains/ides/mps.nix
++++ b/pkgs/applications/editors/jetbrains/ides/mps.nix
+@@ -2,7 +2,7 @@
+   stdenv,
+   lib,
+   fetchurl,
+-  mkJetBrainsProduct,
++  jetbrains,
+   jetbrains-libdbm,
+   fsnotifier,
+ 
+@@ -26,7 +26,7 @@ let
+   };
+   # update-script-end: urls
+ in
+-mkJetBrainsProduct {
++jetbrains.mkJetBrainsProduct {
+   inherit jetbrains-libdbm fsnotifier;
+ 
+   pname = "mps";
+@@ -41,6 +41,8 @@ mkJetBrainsProduct {
+ 
+   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+ 
++  jdk = jetbrains.jdk-no-jcef;
++
+   # NOTE: meta attrs are used for the Linux desktop entries and may cause rebuilds when changed
+   meta = {
+     homepage = "https://www.jetbrains.com/mps/";
+diff --git a/pkgs/applications/editors/jetbrains/ides/phpstorm.nix b/pkgs/applications/editors/jetbrains/ides/phpstorm.nix
+index a445f90ca698..5f75632475a2 100644
+--- a/pkgs/applications/editors/jetbrains/ides/phpstorm.nix
++++ b/pkgs/applications/editors/jetbrains/ides/phpstorm.nix
+@@ -2,7 +2,7 @@
+   stdenv,
+   lib,
+   fetchurl,
+-  mkJetBrainsProduct,
++  jetbrains,
+   jetbrains-libdbm,
+   fsnotifier,
+   musl,
+@@ -26,7 +26,7 @@ let
+   };
+   # update-script-end: urls
+ in
+-mkJetBrainsProduct {
++jetbrains.mkJetBrainsProduct {
+   inherit jetbrains-libdbm fsnotifier;
+ 
+   pname = "phpstorm";
+@@ -41,6 +41,8 @@ mkJetBrainsProduct {
+ 
+   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+ 
++  jdk = jetbrains.jdk-no-jcef;
++
+   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+     musl
+   ];
+diff --git a/pkgs/applications/editors/jetbrains/ides/pycharm-oss.nix b/pkgs/applications/editors/jetbrains/ides/pycharm-oss.nix
+index 0b46b66d07b6..8ac6630b270f 100644
+--- a/pkgs/applications/editors/jetbrains/ides/pycharm-oss.nix
++++ b/pkgs/applications/editors/jetbrains/ides/pycharm-oss.nix
+@@ -1,12 +1,11 @@
+ {
+   fsnotifier,
+   lib,
+-  mkJetBrainsProduct,
+-  mkJetBrainsSource,
++  jetbrains,
+   pyCharmCommonOverrides,
+ }:
+ let
+-  src = mkJetBrainsSource {
++  src = jetbrains.mkJetBrainsSource {
+     # update-script-start: source-args
+     version = "2025.3.3";
+     buildNumber = "253.31033.139";
+@@ -35,7 +34,7 @@ let
+     # update-script-end: source-args
+   };
+ in
+-(mkJetBrainsProduct {
++(jetbrains.mkJetBrainsProduct {
+   inherit src fsnotifier;
+   inherit (src)
+     version
+@@ -44,6 +43,8 @@ in
+   # this is jetbrains-libdbm but using the sources from the IDE build.
+   jetbrains-libdbm = src.libdbm;
+ 
++  jdk = jetbrains.jdk;
++
    pname = "pycharm-oss";
  
+   wmClass = "jetbrains-pycharm-ce";
 diff --git a/pkgs/applications/editors/jetbrains/ides/pycharm.nix b/pkgs/applications/editors/jetbrains/ides/pycharm.nix
-index be498c739177..0e3419109f89 100644
+index 0e3419109f89..7319c139f0da 100644
 --- a/pkgs/applications/editors/jetbrains/ides/pycharm.nix
 +++ b/pkgs/applications/editors/jetbrains/ides/pycharm.nix
-@@ -3,7 +3,7 @@
+@@ -2,7 +2,7 @@
+   stdenv,
    lib,
    fetchurl,
-   mkJetBrainsProduct,
--  libdbm,
-+  jetbrains-libdbm,
+-  mkJetBrainsProduct,
++  jetbrains,
+   jetbrains-libdbm,
    fsnotifier,
    pyCharmCommonOverrides,
-   musl,
-@@ -28,7 +28,7 @@ let
+@@ -27,7 +27,7 @@ let
+   };
    # update-script-end: urls
  in
- (mkJetBrainsProduct {
--  inherit libdbm fsnotifier;
-+  inherit jetbrains-libdbm fsnotifier;
+-(mkJetBrainsProduct {
++(jetbrains.mkJetBrainsProduct {
+   inherit jetbrains-libdbm fsnotifier;
  
    pname = "pycharm";
+@@ -42,6 +42,8 @@ in
  
+   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+ 
++  jdk = jetbrains.jdk-no-jcef;
++
+   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+     musl
+   ];
 diff --git a/pkgs/applications/editors/jetbrains/ides/rider.nix b/pkgs/applications/editors/jetbrains/ides/rider.nix
-index 7f27bbce2fcf..ee893e6520ac 100644
+index ee893e6520ac..df95da9271e1 100644
 --- a/pkgs/applications/editors/jetbrains/ides/rider.nix
 +++ b/pkgs/applications/editors/jetbrains/ides/rider.nix
-@@ -3,7 +3,7 @@
+@@ -2,7 +2,7 @@
+   stdenv,
    lib,
    fetchurl,
-   mkJetBrainsProduct,
--  libdbm,
-+  jetbrains-libdbm,
+-  mkJetBrainsProduct,
++  jetbrains,
+   jetbrains-libdbm,
    fsnotifier,
    patchSharedLibs,
-   openssl,
-@@ -39,7 +39,7 @@ let
+@@ -38,7 +38,7 @@ let
+   };
    # update-script-end: urls
  in
- (mkJetBrainsProduct {
--  inherit libdbm fsnotifier;
-+  inherit jetbrains-libdbm fsnotifier;
+-(mkJetBrainsProduct {
++(jetbrains.mkJetBrainsProduct {
+   inherit jetbrains-libdbm fsnotifier;
  
    pname = "rider";
+@@ -53,6 +53,8 @@ in
  
+   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+ 
++  jdk = jetbrains.jdk-no-jcef;
++
+   # TODO: Some of these dependencies should probably also be added on Darwin - however it seems that JetBrains bundles them all? Unclear.
+   #       Somebody with a Darwin machine should investigate this.
+   buildInputs =
 diff --git a/pkgs/applications/editors/jetbrains/ides/ruby-mine.nix b/pkgs/applications/editors/jetbrains/ides/ruby-mine.nix
-index b6f47e68be3b..3c39095a70b4 100644
+index 3c39095a70b4..21c737cd3316 100644
 --- a/pkgs/applications/editors/jetbrains/ides/ruby-mine.nix
 +++ b/pkgs/applications/editors/jetbrains/ides/ruby-mine.nix
-@@ -3,7 +3,7 @@
+@@ -2,7 +2,7 @@
+   stdenv,
    lib,
    fetchurl,
-   mkJetBrainsProduct,
--  libdbm,
-+  jetbrains-libdbm,
+-  mkJetBrainsProduct,
++  jetbrains,
+   jetbrains-libdbm,
    fsnotifier,
    musl,
- }:
-@@ -27,7 +27,7 @@ let
+@@ -26,7 +26,7 @@ let
+   };
    # update-script-end: urls
  in
- mkJetBrainsProduct {
--  inherit libdbm fsnotifier;
-+  inherit jetbrains-libdbm fsnotifier;
+-mkJetBrainsProduct {
++jetbrains.mkJetBrainsProduct {
+   inherit jetbrains-libdbm fsnotifier;
  
    pname = "ruby-mine";
+@@ -41,6 +41,8 @@ mkJetBrainsProduct {
  
+   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+ 
++  jdk = jetbrains.jdk-no-jcef;
++
+   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+     musl
+   ];
 diff --git a/pkgs/applications/editors/jetbrains/ides/rust-rover.nix b/pkgs/applications/editors/jetbrains/ides/rust-rover.nix
-index 2b70b8385522..58ac4cd4b307 100644
+index 58ac4cd4b307..081d90fb479a 100644
 --- a/pkgs/applications/editors/jetbrains/ides/rust-rover.nix
 +++ b/pkgs/applications/editors/jetbrains/ides/rust-rover.nix
-@@ -3,7 +3,7 @@
+@@ -2,7 +2,7 @@
+   stdenv,
    lib,
    fetchurl,
-   mkJetBrainsProduct,
--  libdbm,
-+  jetbrains-libdbm,
+-  mkJetBrainsProduct,
++  jetbrains,
+   jetbrains-libdbm,
    fsnotifier,
    patchSharedLibs,
-   python3,
-@@ -33,7 +33,7 @@ let
+@@ -32,7 +32,7 @@ let
+   };
    # update-script-end: urls
  in
- (mkJetBrainsProduct {
--  inherit libdbm fsnotifier;
-+  inherit jetbrains-libdbm fsnotifier;
+-(mkJetBrainsProduct {
++(jetbrains.mkJetBrainsProduct {
+   inherit jetbrains-libdbm fsnotifier;
  
    pname = "rust-rover";
+@@ -47,6 +47,8 @@ in
  
+   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+ 
++  jdk = jetbrains.jdk-no-jcef;
++
+   buildInputs =
+     lib.optionals stdenv.hostPlatform.isLinux [
+       python3
 diff --git a/pkgs/applications/editors/jetbrains/ides/webstorm.nix b/pkgs/applications/editors/jetbrains/ides/webstorm.nix
-index 76cf60de76fe..4ac14ac9289d 100644
+index 4ac14ac9289d..727ed7e456ff 100644
 --- a/pkgs/applications/editors/jetbrains/ides/webstorm.nix
 +++ b/pkgs/applications/editors/jetbrains/ides/webstorm.nix
-@@ -3,7 +3,7 @@
+@@ -2,7 +2,7 @@
+   stdenv,
    lib,
    fetchurl,
-   mkJetBrainsProduct,
--  libdbm,
-+  jetbrains-libdbm,
+-  mkJetBrainsProduct,
++  jetbrains,
+   jetbrains-libdbm,
    fsnotifier,
    musl,
- }:
-@@ -27,7 +27,7 @@ let
+@@ -26,7 +26,7 @@ let
+   };
    # update-script-end: urls
  in
- mkJetBrainsProduct {
--  inherit libdbm fsnotifier;
-+  inherit jetbrains-libdbm fsnotifier;
+-mkJetBrainsProduct {
++jetbrains.mkJetBrainsProduct {
+   inherit jetbrains-libdbm fsnotifier;
  
    pname = "webstorm";
+@@ -41,6 +41,8 @@ mkJetBrainsProduct {
  
-diff --git a/pkgs/applications/editors/jetbrains/patches/libdbm-headers.patch b/pkgs/applications/editors/jetbrains/patches/libdbm-headers.patch
-deleted file mode 100644
-index 8c7805ff6bfd..000000000000
---- a/pkgs/applications/editors/jetbrains/patches/libdbm-headers.patch
-+++ /dev/null
-@@ -1,52 +0,0 @@
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -2,7 +2,7 @@
-- project(dbm)
-- 
-- include(CheckCXXSourceCompiles)
---include (CheckCXXCompilerFlag)
--+include(CheckCXXCompilerFlag)
-- 
-- check_cxx_compiler_flag(-fvisibility=hidden __DBUSMENU_HAVE_GCC_VISIBILITY)
-- if (__DBUSMENU_HAVE_GCC_VISIBILITY AND NOT WIN32)
--@@ -19,27 +19,13 @@
--     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall")
-- endif (__DBUSMENU_HAVE_W_ALL)
-- 
---
---find_library(LIB_GLIB NAMES glib libglib libglib-2.0.so.0)
---MESSAGE("LIB_GLIB: " ${LIB_GLIB})
---
---find_library(LIB_GIO NAMES libgio-2.0.so.0)
---MESSAGE("LIB_GIO: " ${LIB_GIO})
---
---find_library(LIB_GOBJ NAMES libgobject-2.0.so.0)
---MESSAGE("LIB_GOBJ: " ${LIB_GOBJ})
--+find_package(PkgConfig REQUIRED)
--+pkg_search_module(GLIB REQUIRED glib-2.0)
--+pkg_search_module(LIBDBUSMENU REQUIRED dbusmenu-glib-0.4)
-- 
-- # use patched library, you may build it from https://github.com/JetBrains/libdbusmenu
-- set(LIB_DBUSMENU "${PROJECT_SOURCE_DIR}/libdbusmenu-glib.a")
-- 
---set(GLIB_INCLUDE_DIRS /usr/include/glib-2.0 /usr/lib64/glib-2.0/include)
---set(DBUSMENU_GLIB_INCLUDE_DIRS /usr/include/libdbusmenu-glib-0.4)
---
---include_directories(
---        ${GLIB_INCLUDE_DIRS}
---        ${DBUSMENU_GLIB_INCLUDE_DIRS}
---)
---
-- set(CMAKE_C_STANDARD 11)
-- set(CMAKE_C_FLAGS "-std=gnu99 ${CMAKE_C_FLAGS}")
-- set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11")
--@@ -47,7 +33,8 @@
-- set(SOURCE_FILES DbusMenuWrapper.c)
-- 
-- add_library(dbm SHARED ${SOURCE_FILES})
---target_link_libraries(dbm ${LIB_GLIB} ${LIB_GIO} ${LIB_DBUSMENU} ${LIB_GOBJ})
--+target_link_libraries(dbm ${LIB_DBUSMENU} ${GLIB_LDFLAGS})
--+include_directories(dbm ${GLIB_INCLUDE_DIRS} ${LIBDBUSMENU_INCLUDE_DIRS})
-- 
-- if (TESTS_ENABLED)
--   find_library(LIB_GTK NAMES libgtk-3.so)
-diff --git a/pkgs/applications/editors/jetbrains/source/build.nix b/pkgs/applications/editors/jetbrains/source/build.nix
-index aac0fa6f5140..f8bfd8eaa010 100644
---- a/pkgs/applications/editors/jetbrains/source/build.nix
-+++ b/pkgs/applications/editors/jetbrains/source/build.nix
-@@ -6,23 +6,18 @@
-   linkFarm,
-   makeWrapper,
-   runCommand,
--  stdenv,
-   stdenvNoCC,
-   rustPlatform,
-   callPackage,
+   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
  
-   ant,
--  cmake,
-   fsnotifier,
--  glib,
-   glibc,
-   jetbrains,
-+  jetbrains-libdbm,
-   kotlin,
--  libdbusmenu,
-   maven,
-   p7zip,
--  pkg-config,
--  libx11,
- }:
- {
-   version,
-@@ -67,59 +62,11 @@ let
-     cp -r ${androidSrc} $out/android
-   '';
- 
--  libdbusmenu-jb = libdbusmenu.overrideAttrs (old: {
--    version = "jetbrains-fork";
--    src = fetchFromGitHub {
--      owner = "jetbrains";
--      repo = "libdbusmenu";
--      rev = "d8a49303f908a272e6670b7cee65a2ba7c447875";
--      hash = "sha256-u87ZgbfeCPJ0qG8gsom3gFaZxbS5NcHEodb0EVakk60=";
--    };
--    configureFlags = old.configureFlags ++ [
--      "--enable-static"
--    ];
--    installPhase = ''
--      runHook preInstall
--
--      mkdir -p $out/lib
--      cp libdbusmenu-glib/.libs/libdbusmenu-glib.a $out/lib
--
--      runHook postInstall
--    '';
-+  # Use the libdbm version in our src.
-+  libdbm = jetbrains-libdbm.overrideAttrs (finalAttrs: {
-+    inherit src version;
-   });
- 
--  libdbm = stdenv.mkDerivation {
--    pname = "libdbm";
--    version = buildNumber;
--    nativeBuildInputs = [
--      cmake
--      pkg-config
--    ];
--    buildInputs = [
--      glib
--      libx11
--      libdbusmenu
--    ];
--    inherit src;
--    sourceRoot = "${src.name}/native/LinuxGlobalMenu";
--    patches = [ ../patches/libdbm-headers.patch ];
--    postPatch = ''
--      # Fix the build with CMake 4.
--      substituteInPlace CMakeLists.txt \
--        --replace-fail 'cmake_minimum_required(VERSION 2.6.0)' 'cmake_minimum_required(VERSION 3.10)'
--      cp ${libdbusmenu-jb}/lib/libdbusmenu-glib.a libdbusmenu-glib.a
--    '';
--    passthru.patched-libdbusmenu = libdbusmenu-jb;
--    installPhase = ''
--      runHook preInstall
--
--      mkdir -p $out/lib
--      mv libdbm.so $out/lib/libdbm.so
--
--      runHook postInstall
--    '';
--  };
--
-   restarter = rustPlatform.buildRustPackage {
-     pname = "restarter";
-     version = buildNumber;
-@@ -316,8 +263,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit
-       version
-       buildNumber
-+      # this is jetbrains-libdbm but using the sources from the IDE build.
-       libdbm
--      fsnotifier
-       jps-bootstrap
-       ;
-   };
-diff --git a/pkgs/by-name/je/jetbrains-libdbm/headers.patch b/pkgs/by-name/je/jetbrains-libdbm/headers.patch
-new file mode 100644
-index 000000000000..8c7805ff6bfd
---- /dev/null
-+++ b/pkgs/by-name/je/jetbrains-libdbm/headers.patch
-@@ -0,0 +1,52 @@
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -2,7 +2,7 @@
-+ project(dbm)
-+ 
-+ include(CheckCXXSourceCompiles)
-+-include (CheckCXXCompilerFlag)
-++include(CheckCXXCompilerFlag)
-+ 
-+ check_cxx_compiler_flag(-fvisibility=hidden __DBUSMENU_HAVE_GCC_VISIBILITY)
-+ if (__DBUSMENU_HAVE_GCC_VISIBILITY AND NOT WIN32)
-+@@ -19,27 +19,13 @@
-+     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall")
-+ endif (__DBUSMENU_HAVE_W_ALL)
-+ 
-+-
-+-find_library(LIB_GLIB NAMES glib libglib libglib-2.0.so.0)
-+-MESSAGE("LIB_GLIB: " ${LIB_GLIB})
-+-
-+-find_library(LIB_GIO NAMES libgio-2.0.so.0)
-+-MESSAGE("LIB_GIO: " ${LIB_GIO})
-+-
-+-find_library(LIB_GOBJ NAMES libgobject-2.0.so.0)
-+-MESSAGE("LIB_GOBJ: " ${LIB_GOBJ})
-++find_package(PkgConfig REQUIRED)
-++pkg_search_module(GLIB REQUIRED glib-2.0)
-++pkg_search_module(LIBDBUSMENU REQUIRED dbusmenu-glib-0.4)
-+ 
-+ # use patched library, you may build it from https://github.com/JetBrains/libdbusmenu
-+ set(LIB_DBUSMENU "${PROJECT_SOURCE_DIR}/libdbusmenu-glib.a")
-+ 
-+-set(GLIB_INCLUDE_DIRS /usr/include/glib-2.0 /usr/lib64/glib-2.0/include)
-+-set(DBUSMENU_GLIB_INCLUDE_DIRS /usr/include/libdbusmenu-glib-0.4)
-+-
-+-include_directories(
-+-        ${GLIB_INCLUDE_DIRS}
-+-        ${DBUSMENU_GLIB_INCLUDE_DIRS}
-+-)
-+-
-+ set(CMAKE_C_STANDARD 11)
-+ set(CMAKE_C_FLAGS "-std=gnu99 ${CMAKE_C_FLAGS}")
-+ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11")
-+@@ -47,7 +33,8 @@
-+ set(SOURCE_FILES DbusMenuWrapper.c)
-+ 
-+ add_library(dbm SHARED ${SOURCE_FILES})
-+-target_link_libraries(dbm ${LIB_GLIB} ${LIB_GIO} ${LIB_DBUSMENU} ${LIB_GOBJ})
-++target_link_libraries(dbm ${LIB_DBUSMENU} ${GLIB_LDFLAGS})
-++include_directories(dbm ${GLIB_INCLUDE_DIRS} ${LIBDBUSMENU_INCLUDE_DIRS})
-+ 
-+ if (TESTS_ENABLED)
-+   find_library(LIB_GTK NAMES libgtk-3.so)
-diff --git a/pkgs/by-name/je/jetbrains-libdbm/package.nix b/pkgs/by-name/je/jetbrains-libdbm/package.nix
-new file mode 100644
-index 000000000000..39f144180828
---- /dev/null
-+++ b/pkgs/by-name/je/jetbrains-libdbm/package.nix
-@@ -0,0 +1,83 @@
-+{
-+  cmake,
-+  fetchFromGitHub,
-+  glib,
-+  jetbrains,
-+  lib,
-+  libdbusmenu,
-+  libx11,
-+  pkg-config,
-+  stdenv,
-+}:
-+let
-+  libdbusmenu-jb = libdbusmenu.overrideAttrs (old: {
-+    version = "jetbrains-fork";
-+    src = fetchFromGitHub {
-+      owner = "jetbrains";
-+      repo = "libdbusmenu";
-+      rev = "d8a49303f908a272e6670b7cee65a2ba7c447875";
-+      hash = "sha256-u87ZgbfeCPJ0qG8gsom3gFaZxbS5NcHEodb0EVakk60=";
-+    };
-+    configureFlags = old.configureFlags ++ [
-+      "--enable-static"
-+    ];
-+    installPhase = ''
-+      runHook preInstall
++  jdk = jetbrains.jdk-no-jcef;
 +
-+      mkdir -p $out/lib
-+      cp libdbusmenu-glib/.libs/libdbusmenu-glib.a $out/lib
-+
-+      runHook postInstall
-+    '';
-+  });
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "jetbrains-libdbm";
-+  # Note: In practice this package does not need to be regularly updated,
-+  # at the time of writing the last change was 4 years ago. Check before updating.
-+  version = "2025.3.4";
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    libx11
-+    libdbusmenu # TODO: Why is this a buildInput and not libdbusmenu-jb instead...?
-+  ];
-+
-+  src = fetchFromGitHub {
-+    owner = "jetbrains";
-+    repo = "intellij-community";
-+    rev = "idea/${finalAttrs.version}";
-+    hash = "sha256-5rPaXIGOeWY9tcHRs5p376kgo4EbUtEltwcmNpPSsM8=";
-+  };
-+  sourceRoot = "source/native/LinuxGlobalMenu";
-+
-+  patches = [ ./headers.patch ];
-+  postPatch = ''
-+    # Fix the build with CMake 4.
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'cmake_minimum_required(VERSION 2.6.0)' 'cmake_minimum_required(VERSION 3.10)'
-+    cp ${libdbusmenu-jb}/lib/libdbusmenu-glib.a libdbusmenu-glib.a
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/lib
-+    mv libdbm.so $out/lib/libdbm.so
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "libdbusmenu wrapper by JetBrains for their IDEs";
-+    homepage = "https://github.com/JetBrains/intellij-community/tree/master/native/LinuxGlobalMenu";
-+    license = lib.licenses.asl20;
-+    teams = [ lib.teams.jetbrains ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+     musl
+   ];
