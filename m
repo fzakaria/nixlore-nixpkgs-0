@@ -1,12 +1,12 @@
 From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.proton-vpn-daemon: 0.13.6 -> 0.14.1
-Date: Tue, 11 Aug 2026 15:29:14 +0000
-Message-ID: <551532.patch.0af4e38cc5fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] proton-vpn-cli: 1.0.2 -> 1.1.0
+Date: Tue, 11 Aug 2026 15:29:15 +0000
+Message-ID: <551532.patch.9cce74ff56c8@nixpkgs.nixlore.dev>
 In-Reply-To: <551532@nixpkgs.nixlore.dev>
 References: <551532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551532/commits/0af4e38cc5fd4ca2f0c7e32694a9718e30816439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551532/commits/9cce74ff56c8d60f8df8f48b7fccb54c33b84879
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,78 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (GPT-6)
 ---
- .../proton-vpn-daemon/default.nix             | 37 ++++++++++++++++---
- 1 file changed, 32 insertions(+), 5 deletions(-)
+ pkgs/by-name/pr/proton-vpn-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/proton-vpn-daemon/default.nix b/pkgs/development/python-modules/proton-vpn-daemon/default.nix
-index eeee850659eb..8dde0a282766 100644
---- a/pkgs/development/python-modules/proton-vpn-daemon/default.nix
-+++ b/pkgs/development/python-modules/proton-vpn-daemon/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  coreutils,
-   bcc,
-   dbus-fast,
-   packaging,
-@@ -15,16 +16,16 @@
-   systemd-python,
- }:
+diff --git a/pkgs/by-name/pr/proton-vpn-cli/package.nix b/pkgs/by-name/pr/proton-vpn-cli/package.nix
+index f43ce5ce9fca..7977b33191fd 100644
+--- a/pkgs/by-name/pr/proton-vpn-cli/package.nix
++++ b/pkgs/by-name/pr/proton-vpn-cli/package.nix
+@@ -9,14 +9,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "proton-vpn-daemon";
--  version = "0.13.6";
-+  version = "0.14.1";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "proton-vpn-cli";
+-  version = "1.0.2";
++  version = "1.1.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "ProtonVPN";
-     repo = "proton-vpn-daemon";
--    tag = "v${version}";
--    hash = "sha256-HlRxTBLiuboKvMTL3NgX7i/fMBvJqIB4O12tJX1Lv9U=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-bgZgBilVRMiPPnh2EZSt8j6Jtjz2M5VdtFQVM4+5yf0=";
+     repo = "proton-vpn-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-iURCubeY/a4VcMK0sNnfAvuz0O7QBi/cYtlni1UqKfE=";
++    hash = "sha256-IUik3aLv1zuN72/Uc78NbChNHfIkbPky0Rr3i+Acz3w=";
    };
  
-   build-system = [
-@@ -41,6 +42,32 @@ buildPythonPackage rec {
-     systemd-python
+   nativeBuildInputs = [
+@@ -37,9 +37,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     click
+     dbus-fast
+     packaging
+-    proton-core
+     proton-keyring-linux
+     proton-vpn-api-core
++    proton-vpn-daemon
+     proton-vpn-local-agent
+     tabulate
    ];
- 
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail \
-+        'entry_points={' \
-+        'entry_points={"console_scripts": ["proton-vpn-daemon = proton.vpn.daemon.__main__:run_forever"],'
-+  '';
-+
-+  postInstall = ''
-+    install -Dm644 rpmbuild/SOURCES/dbus.conf \
-+      $out/share/dbus-1/system.d/me.proton.vpn.split_tunneling.conf
-+    mkdir -p $out/share/dbus-1/system-services $out/lib/systemd/system
-+    substitute rpmbuild/SOURCES/dbus.service \
-+      $out/share/dbus-1/system-services/me.proton.vpn.split_tunneling.service \
-+      --replace-fail \
-+        /bin/false \
-+        ${coreutils}/bin/false \
-+      --replace-fail \
-+        SystemdService=proton.VPN.service \
-+        SystemdService=me.proton.vpn.split_tunneling.service
-+    substitute rpmbuild/SOURCES/systemd.service \
-+      $out/lib/systemd/system/me.proton.vpn.split_tunneling.service \
-+      --replace-fail \
-+        '/usr/bin/python3 -m proton.vpn.daemon' \
-+        "$out/bin/proton-vpn-daemon"
-+  '';
-+
-   # Needed for `pythonImportsCheck`, `postBuild` happens between `pythonImportsCheckPhase` and `pytestCheckPhase`.
-   postBuild = ''
-     # Needed for Permission denied: '/homeless-shelter'
-@@ -66,4 +93,4 @@ buildPythonPackage rec {
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ anthonyroussel ];
-   };
--}
-+})
