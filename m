@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcachefs-tools: 1.38.8 -> 1.39.1
-Date: Tue, 11 Aug 2026 11:09:11 +0000
-Message-ID: <550962.merged.1786446551@nixpkgs.nixlore.dev>
-In-Reply-To: <550962@nixpkgs.nixlore.dev>
-References: <550962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] top-level: fix package set variants inside NixOS configurations
+Date: Tue, 11 Aug 2026 11:21:56 +0000
+Message-ID: <550890.c5252472707@nixpkgs.nixlore.dev>
+In-Reply-To: <550890@nixpkgs.nixlore.dev>
+References: <550890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550962
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550890#issuecomment-5252472707
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 874568dc83ba20ac11502f3100877b12dfde96c7.
+Your example does not have infinite recursion error on master
