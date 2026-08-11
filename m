@@ -1,49 +1,51 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: =?utf-8?q?Martin_Ha=CC=88cker?= <spamfaenger@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.condense-json: 0.1.3 -> 1.1
-Date: Tue, 11 Aug 2026 19:50:11 +0000
-Message-ID: <551593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.condense-json: 0.1.3 -> 1.1
+Date: Tue, 11 Aug 2026 19:50:12 +0000
+Message-ID: <551593.patch.0f0805a2451c@nixpkgs.nixlore.dev>
+In-Reply-To: <551593@nixpkgs.nixlore.dev>
+References: <551593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551593/commits/0f0805a2451cae73806818d29a67f709e59f98af
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Precursor to updating llm and llm-lmstudio
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551593
-base-commit: 9adf91479146ac4a4e674478d4e4720499724385
+ pkgs/development/python-modules/condense-json/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/condense-json/default.nix b/pkgs/development/python-modules/condense-json/default.nix
+index 3c81a79b3cf5..186f60d7aadc 100644
+--- a/pkgs/development/python-modules/condense-json/default.nix
++++ b/pkgs/development/python-modules/condense-json/default.nix
+@@ -4,17 +4,18 @@
+   fetchFromGitHub,
+   setuptools,
+   pytestCheckHook,
++  hypothesis,
+ }:
+ buildPythonPackage rec {
+   pname = "condense-json";
+-  version = "0.1.3";
++  version = "1.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "simonw";
+     repo = "condense-json";
+     tag = version;
+-    hash = "sha256-vMh6GLWqae0Ave3FmrGQuVCgFzYMGCIe76mGNDMrBdU=";
++    hash = "sha256-IBYjDFhbQlZ/17nTo5FvJM7aeadKS5dW7J8IGy4956M=";
+   };
+ 
+   build-system = [
+@@ -23,6 +24,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
++    hypothesis
+   ];
+ 
+   pythonImportsCheck = [ "condense_json" ];
