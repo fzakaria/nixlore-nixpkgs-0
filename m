@@ -1,26 +1,42 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 9.11.0 -> 9.13.0
-Date: Tue, 11 Aug 2026 12:51:48 +0000
-Message-ID: <549154.r4906397389@nixpkgs.nixlore.dev>
-In-Reply-To: <549154@nixpkgs.nixlore.dev>
-References: <549154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfetch: 0-unstable-2024-02-02 -> 0-unstable-2024-12-15
+Date: Tue, 11 Aug 2026 14:09:52 +0000
+Message-ID: <549380.c5254294530@nixpkgs.nixlore.dev>
+In-Reply-To: <549380@nixpkgs.nixlore.dev>
+References: <549380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549154#pullrequestreview-4906397389
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549380#issuecomment-5254294530
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Built package and did some interactive testing.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
-Also built a bunch of nixos tests: `nix build .#nixosTests.calibre-server.{customLibrary,default,hostAndPort,multipleLibraries} .#nixosTests.calibre-web -L
-`
+Command: `nixpkgs-review pr 549380`
+Commit: [`33c361c0c1f0cfcf45fe537c5a0dc7dda526e18f`](https://github.com/NixOS/nixpkgs/commit/33c361c0c1f0cfcf45fe537c5a0dc7dda526e18f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/33c361c0c1f0cfcf45fe537c5a0dc7dda526e18f..pull/549380/head))
+Merge: [`70d2cd7c5b432a6355dce51b920c46dcbbf1dbf2`](https://github.com/NixOS/nixpkgs/commit/70d2cd7c5b432a6355dce51b920c46dcbbf1dbf2)
 
-[`nixosTests.calibre.basicAuth` is broken on master](https://hydra.nixos.org/job/nixos/unstable/nixos.tests.calibre-server.basicAuth.x86_64-linux), ignoring that one.
+Triggered by @VZstless (233668878)
+Logs: https://github.com/VZstless/nixpkgs-review-gha/actions/runs/31499704330/attempts/1
 
-Diff looks good 👍
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+- ipfetch
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ipfetch
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- ipfetch
