@@ -1,27 +1,17 @@
-From: "plrigaux" <plrigaux@users.noreply.github.com>
+From: "angelodlfrtr" <angelodlfrtr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sysd-manager: init at 2.20.10
-Date: Tue, 11 Aug 2026 14:22:19 +0000
-Message-ID: <550950.rc3758793757@nixpkgs.nixlore.dev>
-In-Reply-To: <550950.rc3758634168@nixpkgs.nixlore.dev>
-References: <550950@nixpkgs.nixlore.dev> <550950.rc3758634168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rauthy: 0.36.0 -> 0.36.2
+Date: Tue, 11 Aug 2026 14:31:27 +0000
+Message-ID: <551018.r4907334324@nixpkgs.nixlore.dev>
+In-Reply-To: <551018@nixpkgs.nixlore.dev>
+References: <551018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550950#discussion_r3758793757
-X-GitHub-Login: plrigaux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551018#pullrequestreview-4907334324
+X-GitHub-Login: angelodlfrtr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/sysd-manager/package.nix b/pkgs/by-name/sy/sysd-manager/package.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +    gtksourceview5
-> +    systemd
-> +    gettext
-> +    glib
-> +    gsettings-desktop-schemas
-> +  ];
-> +
-> +  doCheck = true;
+Approved.
 
-So should I remove it?
+Reviewed-by: angelodlfrtr <angelodlfrtr@users.noreply.github.com>
