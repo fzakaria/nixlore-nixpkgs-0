@@ -1,31 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "mhutter" <mhutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nettle: enable structuredAttrs
-Date: Tue, 11 Aug 2026 20:58:02 +0000
-Message-ID: <551617.patch.911921f0a325@nixpkgs.nixlore.dev>
-In-Reply-To: <551617@nixpkgs.nixlore.dev>
-References: <551617@nixpkgs.nixlore.dev>
+Subject: Re: Please update the Omnissa Horizon Client to version 2026-08-24
+Date: Tue, 11 Aug 2026 20:58:15 +0000
+Message-ID: <551571.c5258778701@nixpkgs.nixlore.dev>
+In-Reply-To: <551571@nixpkgs.nixlore.dev>
+References: <551571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551617/commits/911921f0a3251222124e5bc09963451148e8cce3
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551571#issuecomment-5258778701
+X-GitHub-Login: mhutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/nettle/generic.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Thanks for the heads up!
 
-diff --git a/pkgs/development/libraries/nettle/generic.nix b/pkgs/development/libraries/nettle/generic.nix
-index 9f45e01cd93b..9494a282a1df 100644
---- a/pkgs/development/libraries/nettle/generic.nix
-+++ b/pkgs/development/libraries/nettle/generic.nix
-@@ -42,6 +42,8 @@ stdenv.mkDerivation {
- 
-   patches = lib.optional (stdenv.hostPlatform.system == "i686-cygwin") ./cygwin.patch;
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Cryptographic library";
- 
+PSA: Due to personal reasons it may take until end of August until I can do this myself. I should however be able to review PRs (from mobile)
