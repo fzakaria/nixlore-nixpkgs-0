@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "XenGi" <XenGi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace misuses of lib.optional{,s} with lib.optionalString
-Date: Tue, 11 Aug 2026 21:37:15 +0000
-Message-ID: <550348.merged.1786484235@nixpkgs.nixlore.dev>
-In-Reply-To: <550348@nixpkgs.nixlore.dev>
-References: <550348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] baikal: 0.11.1 -> 0.12.1
+Date: Tue, 11 Aug 2026 22:10:44 +0000
+Message-ID: <550297.c5259430193@nixpkgs.nixlore.dev>
+In-Reply-To: <550297@nixpkgs.nixlore.dev>
+References: <550297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550348
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550297#issuecomment-5259430193
+X-GitHub-Login: XenGi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36c0fba6e8ebf024741479489fbd01208c619bb8.
+Can this be backported to nixos26.05?
