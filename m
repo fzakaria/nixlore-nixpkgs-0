@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.luv-0-5-12: drop
-Date: Tue, 11 Aug 2026 19:11:17 +0000
-Message-ID: <551463.c5257673865@nixpkgs.nixlore.dev>
-In-Reply-To: <551463@nixpkgs.nixlore.dev>
-References: <551463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.11.5 -> 3.11.6
+Date: Tue, 11 Aug 2026 19:12:32 +0000
+Message-ID: <551254.merged.1786475552@nixpkgs.nixlore.dev>
+In-Reply-To: <551254@nixpkgs.nixlore.dev>
+References: <551254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551463#issuecomment-5257673865
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551254
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Soo you think we should add a comment about why we have this version as a special case? If not, feel free to merge @vbgl
+Merged into master as da1ef641ded2bec1112092a40342843e4b39ae56.
