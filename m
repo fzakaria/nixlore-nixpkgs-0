@@ -1,30 +1,33 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ouroboros-ai: init at 0.51.1
+Subject: [PATCH 1/1] wrapVdr: use pname and version instead of name
 Date: Tue, 11 Aug 2026 08:15:06 +0000
-Message-ID: <551171.rc3756286874@nixpkgs.nixlore.dev>
-In-Reply-To: <551171.patch.d487ed05f72c@nixpkgs.nixlore.dev>
-References: <551171@nixpkgs.nixlore.dev> <551171.patch.d487ed05f72c@nixpkgs.nixlore.dev>
+Message-ID: <551390.patch.5747f8e44e7c@nixpkgs.nixlore.dev>
+In-Reply-To: <551390@nixpkgs.nixlore.dev>
+References: <551390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551171#discussion_r3756286874
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551390/commits/5747f8e44e7cca7e7652cf52e20817fa1353c6a1
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ou/ouroboros-ai/package.nix b/pkgs/by-name/ou/ouroboros-ai/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +
-> +  # The test suite drives agent runtimes and writes to a real state directory,
-> +  # so it is not usable in the sandbox. Check the entry points instead.
-> +  doCheck = false;
-> +
-> +  pythonImportsCheck = [ "ouroboros" ];
-> +
-> +  passthru.updateScript = nix-update-script { };
+---
+ pkgs/applications/video/vdr/wrapper.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-```suggestion
-```
-
-Already the default in `python3Packages.buildPythonApplication`.
+diff --git a/pkgs/applications/video/vdr/wrapper.nix b/pkgs/applications/video/vdr/wrapper.nix
+index 7c57fc5098f3..a52fc0eedce1 100644
+--- a/pkgs/applications/video/vdr/wrapper.nix
++++ b/pkgs/applications/video/vdr/wrapper.nix
+@@ -13,8 +13,8 @@ let
+ 
+ in
+ symlinkJoin {
+-
+-  name = "vdr-with-plugins-${lib.getVersion vdr}";
++  pname = "vdr-with-plugins";
++  inherit (vdr) version;
+ 
+   paths = [ vdr ] ++ plugins;
+ 
