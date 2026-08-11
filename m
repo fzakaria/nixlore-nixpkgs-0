@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.cupy: 14.0.1 -> 14.1.1
-Date: Tue, 11 Aug 2026 16:38:47 +0000
-Message-ID: <551032.merged.1786466327@nixpkgs.nixlore.dev>
-In-Reply-To: <551032@nixpkgs.nixlore.dev>
-References: <551032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cuda-cccl: init at 1.2.0
+Date: Tue, 11 Aug 2026 17:04:48 +0000
+Message-ID: <550937.r4908785669@nixpkgs.nixlore.dev>
+In-Reply-To: <550937@nixpkgs.nixlore.dev>
+References: <550937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551032
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550937#pullrequestreview-4908785669
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e061588212fda74c00a91c076ab0984f7c19d79d.
+btw, this commit still references the invalid version `3.4.2`
