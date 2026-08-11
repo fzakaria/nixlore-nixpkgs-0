@@ -1,48 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] akkoma: 3.19.0 -> 3.20.1
-Date: Tue, 11 Aug 2026 02:47:38 +0000
-Message-ID: <551332.patch.79d70dd60990@nixpkgs.nixlore.dev>
-In-Reply-To: <551332@nixpkgs.nixlore.dev>
-References: <551332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] {libappindicator,libdbusmenu,libindicator}-gtk2: drop
+Date: Tue, 11 Aug 2026 02:52:16 +0000
+Message-ID: <551259.rc3754918614@nixpkgs.nixlore.dev>
+In-Reply-To: <551259.rc3754847088@nixpkgs.nixlore.dev>
+References: <551259@nixpkgs.nixlore.dev> <551259.rc3754847088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551332/commits/79d70dd609909757d1330bef1d00820ef7e1be99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551259#discussion_r3754918614
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ak/akkoma/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -5924,8 +5929,7 @@ with pkgs;
+>  
+>    lcms = lcms2;
+>  
+> -  libappindicator-gtk2 = libappindicator.override { gtkVersion = "2"; };
+> -  libappindicator-gtk3 = libappindicator.override { gtkVersion = "3"; };
+> +  libappindicator-gtk3 = libappindicator;
 
-diff --git a/pkgs/by-name/ak/akkoma/package.nix b/pkgs/by-name/ak/akkoma/package.nix
-index a08be6dcbe05..d446b0d8ea09 100644
---- a/pkgs/by-name/ak/akkoma/package.nix
-+++ b/pkgs/by-name/ak/akkoma/package.nix
-@@ -20,14 +20,14 @@ let
- in
- beamPackages.mixRelease (finalAttrs: {
-   pname = "akkoma";
--  version = "3.19.0";
-+  version = "3.20.1";
- 
-   src = fetchFromGitea {
-     domain = "akkoma.dev";
-     owner = "AkkomaGang";
-     repo = "akkoma";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ASLnsmuWpfQKwpNNLUgI32Gdn/j+jUW5IBLlT8RUmcE=";
-+    hash = "sha256-wdmEIhP4CzJQYH4UwUiQTEK4B8gPpkxYNMgCsKRGeZo=";
- 
-     # upstream repository archive fetching is broken
-     forceFetchGit = true;
-@@ -39,7 +39,7 @@ beamPackages.mixRelease (finalAttrs: {
-   mixFodDeps = beamPackages.fetchMixDeps {
-     pname = "mix-deps-akkoma";
-     inherit (finalAttrs) src version;
--    hash = "sha256-O9A7XuQSSczGMcLMc6Fk0eh7PkjQ6sYJKSwdqoEPJJI=";
-+    hash = "sha256-WokBShyLH09/2Xn4sgIrRrqLMasyUe113WFvCSkEOp0=";
- 
-     postInstall = ''
-       substituteInPlace "$out/http_signatures/mix.exs" \
+something like these last two commits?
