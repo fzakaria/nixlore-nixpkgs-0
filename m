@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nicegamer7" <nicegamer7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-26.05] treewide: fix eval on unsupported systems Part 2
-Date: Tue, 11 Aug 2026 21:51:07 +0000
-Message-ID: <551622.merged.1786485067@nixpkgs.nixlore.dev>
-In-Reply-To: <551622@nixpkgs.nixlore.dev>
-References: <551622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] museum: 1.3.59 -> 1.3.61
+Date: Tue, 11 Aug 2026 21:51:49 +0000
+Message-ID: <551559.c5259269530@nixpkgs.nixlore.dev>
+In-Reply-To: <551559@nixpkgs.nixlore.dev>
+References: <551559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551622
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551559#issuecomment-5259269530
+X-GitHub-Login: nicegamer7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 423a63aea06fcb610114488f45f5fe11c79268e1.
+@NixOS/nixpkgs-merge-bot merge
