@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiohomematic: fix tests on Darwin
-Date: Tue, 11 Aug 2026 22:43:04 +0000
-Message-ID: <551575.merged.1786488184@nixpkgs.nixlore.dev>
-In-Reply-To: <551575@nixpkgs.nixlore.dev>
-References: <551575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dutctl: 1.0.0-alpha.1-unstable-2026-07-29 -> 1.0.0-alpha.1-unstable-2026-08-06
+Date: Tue, 11 Aug 2026 22:44:06 +0000
+Message-ID: <551588.merged.1786488246@nixpkgs.nixlore.dev>
+In-Reply-To: <551588@nixpkgs.nixlore.dev>
+References: <551588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551575
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551588
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 508966a020c399d625070a0e31e1f3e48ba78fcb.
+Merged into master as 57f767915ee6452d2bafc82dbff2c4d75f575b97.
