@@ -1,80 +1,59 @@
-From: "Nico Felbinger" <nico@felbinger.eu>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] qcsuper: init at 2.1.3
-Date: Tue, 11 Aug 2026 19:05:23 +0000
-Message-ID: <551581.patch.a5942c53ec15@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pysctp: init at 0.7.3; python3Packages.cryptomobile: init at 0-unstable-2025-08-30; python3Packages.pycrate: init at 0.8.1; qcsuper: init at 2.1.3
+Date: Tue, 11 Aug 2026 19:11:56 +0000
+Message-ID: <551581.c5257680034@nixpkgs.nixlore.dev>
 In-Reply-To: <551581@nixpkgs.nixlore.dev>
 References: <551581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551581/commits/a5942c53ec15a8c08919f84327dfff21c8f5042b
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551581#issuecomment-5257680034
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qc/qcsuper/package.nix | 55 +++++++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/qc/qcsuper/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qc/qcsuper/package.nix b/pkgs/by-name/qc/qcsuper/package.nix
-new file mode 100644
-index 000000000000..ae973fd01d6f
---- /dev/null
-+++ b/pkgs/by-name/qc/qcsuper/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+}:
-+let
-+  inherit (python3Packages)
-+    poetry-core
-+    crcmod
-+    pycrate
-+    pyserial
-+    pyusb
-+    unittestCheckHook
-+    ;
-+in
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "qcsuper";
-+  version = "2.1.3";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "P1sec";
-+    repo = "QCSuper";
-+    tag = finalAttrs.version;
-+    hash = "sha256-fsIbtfbFRrUomgUWeFIZnMIJ7XTAa3JLvyuZabfEtb4=";
-+  };
-+
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [
-+    crcmod
-+    pycrate
-+    pyserial
-+    pyusb
-+  ];
-+
-+  nativeCheckInputs = [ unittestCheckHook ];
-+
-+  unittestFlags = [
-+    "-s"
-+    "src/qcsuper/tests"
-+    "-v"
-+  ];
-+
-+  pythonImportsCheck = [ "qcsuper" ];
-+
-+  meta = {
-+    description = "Tool to communicate with Qualcomm-based phones and modems, allowing to capture raw 2G/3G/4G radio frames";
-+    homepage = "https://github.com/P1sec/QCSuper";
-+    changelog = "https://github.com/P1sec/QCSuper/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ felbinger ];
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 551581`
+Commit: [`3da2ef2ea9421fb7a9b2e36ccebf470da42c3089`](https://github.com/NixOS/nixpkgs/commit/3da2ef2ea9421fb7a9b2e36ccebf470da42c3089) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3da2ef2ea9421fb7a9b2e36ccebf470da42c3089..pull/551581/head))
+Merge: [`2e5b5707027055be35d4d483c4056d431ab18121`](https://github.com/NixOS/nixpkgs/commit/2e5b5707027055be35d4d483c4056d431ab18121)
+
+Triggered by @felbinger (26925347)
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/31526097090/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 7 packages built:
+
+- python313Packages.cryptomobile
+- python313Packages.pycrate
+- python313Packages.pysctp
+- python314Packages.cryptomobile
+- python314Packages.pycrate
+- python314Packages.pysctp
+- qcsuper
+
+---
+### `aarch64-linux`
+:white_check_mark: 7 packages built:
+
+- python313Packages.cryptomobile
+- python313Packages.pycrate
+- python313Packages.pysctp
+- python314Packages.cryptomobile
+- python314Packages.pycrate
+- python314Packages.pysctp
+- qcsuper
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- python313Packages.cryptomobile
+- python314Packages.cryptomobile
