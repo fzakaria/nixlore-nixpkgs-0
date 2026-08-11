@@ -1,17 +1,24 @@
-From: "crertel" <crertel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grok-build: 0.2.118 -> 1.0.0
-Date: Tue, 11 Aug 2026 00:28:35 +0000
-Message-ID: <551101.r4902031732@nixpkgs.nixlore.dev>
-In-Reply-To: <551101@nixpkgs.nixlore.dev>
-References: <551101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] jetbrains.*: Make libraries for jcef plugin available
+Date: Tue, 11 Aug 2026 00:33:20 +0000
+Message-ID: <551316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551101#pullrequestreview-4902031732
-X-GitHub-Login: crertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551316
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #546636.
 
-Reviewed-by: crertel <crertel@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551316
+base-commit: b7b64e4e5a21c558b6c9fa149e94a5b99ca87a7f
