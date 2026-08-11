@@ -1,17 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/wpa_supplicant: harden and run as unprivileged user
-Date: Sun, 26 Jul 2026 12:12:15 +0000
-Message-ID: <427528.c5083411019@nixpkgs.nixlore.dev>
-In-Reply-To: <427528@nixpkgs.nixlore.dev>
-References: <427528@nixpkgs.nixlore.dev>
+Date: Tue, 11 Aug 2026 09:11:59 +0000
+Message-ID: <427528.rc3756639102@nixpkgs.nixlore.dev>
+In-Reply-To: <427528.patch.d7535dd04305@nixpkgs.nixlore.dev>
+References: <427528@nixpkgs.nixlore.dev> <427528.patch.d7535dd04305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427528#issuecomment-5083411019
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427528#discussion_r3756639102
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, `networking.supplicant` is AFAIK unmaintained and it's also not ideal to have two modules for the exact same software. As noted [here](https://github.com/NixOS/nixpkgs/pull/484773/changes#r2737745048) it's actually possible to use `networking.wireless` for wired 802.1X, it's just undocumented and untested.
+> diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
+> @@ -128,32 +111,100 @@ let
+> [...]
+> +        NoNewPrivileges = true;
+> +        PrivateDevices = true;
+> +        PrivateMounts = true;
+> +        PrivateTmp = true;
+> +        PrivateUsers = false;
+> +        ProtectClock = true;
+> +        ProtectControlGroups = true;
+> +        ProtectHome = true;
 
-I can't help much because I have never had to use 802.1X. If you want to tackle this, though, I can help reviewing your PR.
+Today I tried to connect to a WiFi network that required a certificate from `pkgs.cacert.unbundled`. When I tried to download that certificate manually to my `~/desktop`, just to check if it works, it didn't work due to this setting. I wonder, maybe we should set this to `"read-only"`, like [`NetworkManager.service`](https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/blob/1.58.0/data%2FNetworkManager.service.in?ref_type=tags#L28)?
