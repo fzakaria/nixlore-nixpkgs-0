@@ -1,90 +1,54 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] gcc/ng: build libstdc++ with the C driver, and ship `libtool-ldflags`
-Date: Tue, 11 Aug 2026 00:16:02 +0000
-Message-ID: <551313.patch.fcde6eb30df0@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] gcc/ng: let libstdc++ pick its own locale model
+Date: Tue, 11 Aug 2026 00:16:03 +0000
+Message-ID: <551313.patch.85edf2c64fc7@nixpkgs.nixlore.dev>
 In-Reply-To: <551313@nixpkgs.nixlore.dev>
 References: <551313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551313/commits/fcde6eb30df0a8233060b89ba4c683e31169dd75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551313/commits/85edf2c64fc7280d594cc92981d5f23a9e8c2990
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two things a monolithic build does implicitly that the split set had
-nobody to do.
+`--enable-clocale=gnu` was passed for every target. That selects
+`config/locale/gnu`, the glibc locale model, whose
+`ctype_members.cc` reads `__ctype_b` -- a glibc symbol. On any other
+libc the build fails on the type the table is not:
 
-Linking `libstdc++.so` with `g++` fails, because that driver implies
-`-lstdc++` and the library being linked is the one that would provide it:
+    ctype_members.cc:50:51: error: cannot convert 'const short unsigned int*'
+      to 'const std::ctype_base::mask*' {aka 'const unsigned int*'} in assignment
 
-    ld: cannot find -lstdc++: No such file or directory
+libstdc++ works this out for itself from the host triple, as it does for
+the OS layer next door -- `configure.host:262` maps `linux-musl*` to
+`os/generic` -- and the monolithic build passes no `--enable-clocale` at
+all, leaving that to configure. Do the same here.
 
-`libstdc++-v3/src/Makefile.am` names the remedy where it defines
-`CXXLINK`: use `gcc` as the C++ compilation driver, which the top level
-arranges via `RAW_CXX_FOR_TARGET` -- `xgcc`, not `xg++`, plus
-`-shared-libgcc` and `-nostdinc++`. Configured standalone there is no top
-level to arrange it, so arrange it here. The C driver still compiles
-`.cc` as C++ by extension; what it drops is the implicit `-lstdc++`.
-`-shared-libgcc` restores the linkage `g++` would have chosen, and
-`-nostdinc++` keeps already-installed C++ headers out of the build whose
-purpose is to produce them.
-
-`src/Makefile` also computes `LTLDFLAGS` by shelling out to
-`$(top_srcdir)/../libtool-ldflags`, reaching out of `libstdc++-v3` into
-the GCC top level. Our trimmed source tree never copied it, so the shell
-reported `No such file or directory`, `LTLDFLAGS` came out empty, and
-`LDFLAGS` was quietly dropped from every library link. Same failure mode
-as the `gthr-default.h` bug: a file that exists only because a monolithic
-tree has it, missing without anything treating its absence as an error.
+Verified by building the full cross toolchain, `stdenv.cc`, for
+`aarch64-unknown-linux-musl`, which builds libstdc++ and previously
+failed on exactly this.
 
 Assisted-by: Claude Code (Claude Opus 5)
 ---
- .../gcc/ng/common/libstdcxx/default.nix       | 27 +++++++++++++++++++
- 1 file changed, 27 insertions(+)
+ .../compilers/gcc/ng/common/libstdcxx/default.nix          | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/compilers/gcc/ng/common/libstdcxx/default.nix b/pkgs/development/compilers/gcc/ng/common/libstdcxx/default.nix
-index e40af4021aa4..654c4992e47b 100644
+index 654c4992e47b..08865b5ff519 100644
 --- a/pkgs/development/compilers/gcc/ng/common/libstdcxx/default.nix
 +++ b/pkgs/development/compilers/gcc/ng/common/libstdcxx/default.nix
-@@ -100,6 +100,30 @@ stdenv.mkDerivation (finalAttrs: {
-     configureScript=$sourceRoot/configure
-     chmod +x "$configureScript"
+@@ -168,7 +168,12 @@ stdenv.mkDerivation (finalAttrs: {
+     "cross_compiling=true"
+     "--disable-multilib"
  
-+  ''
-+  # Build libstdc++ with the *C* driver, not `g++`. `g++` implies `-lstdc++`,
-+  # which cannot be satisfied while building the very library that provides
-+  # it, and the link fails with `cannot find -lstdc++`.
-+  #
-+  # This is not our invention; it is what a monolithic build does, and
-+  # `libstdc++-v3/src/Makefile.am` says so where it defines `CXXLINK`:
-+  #
-+  #     We cannot allow g++ to be used since this would add -lstdc++ to the
-+  #     link line which of course is problematic at this point.  So, we get
-+  #     the top-level directory to configure libstdc++-v3 to use gcc as the
-+  #     C++ compilation driver.
-+  #
-+  # The top level does that through `RAW_CXX_FOR_TARGET`, which is `xgcc`
-+  # -- not `xg++` -- plus `-shared-libgcc` and `-nostdinc++`. Building
-+  # standalone there is no top level to arrange it, so arrange it here. The
-+  # C driver still compiles `.cc` as C++ by extension; what it drops is the
-+  # implicit `-lstdc++`. `-shared-libgcc` puts back the linkage `g++` would
-+  # have chosen, which the C driver does not default to, and `-nostdinc++`
-+  # keeps any already-installed C++ headers out of a build whose whole
-+  # purpose is to produce them.
-+  + ''
-+    cxxForLibstdcxx="$CC -shared-libgcc -nostdinc++"
-+
-   ''
-   # Put libgcc's `gthr-default.h` where libstdc++ expects to find it.
-   #
-@@ -125,6 +149,9 @@ stdenv.mkDerivation (finalAttrs: {
-   # to actually be there.
-   + ''
-     cp ${lib.getDev libgcc}/include/gthr-default.h "$sourceRoot/../libgcc/gthr-default.h"
-+
-+    export CXX="$cxxForLibstdcxx"
-+    echo "libstdcxx: building with CXX=$CXX"
-   '';
- 
-   configurePlatforms = [
+-    "--enable-clocale=gnu"
++    # `gnu` is the glibc locale model: `config/locale/gnu/ctype_members.cc`
++    # reads `__ctype_b`, which only glibc has. Forcing it everywhere breaks any
++    # other libc -- on musl the build fails converting `const unsigned short *`
++    # to `const ctype_base::mask *`. Configure picks the right model from the
++    # host triple on its own, as it does for the monolithic build, which passes
++    # no `--enable-clocale` at all.
+     "--disable-libstdcxx-pch"
+     "--disable-vtable-verify"
+     "--enable-libstdcxx-visibility"
