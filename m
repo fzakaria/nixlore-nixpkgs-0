@@ -1,52 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rerun: 0.35.0 -> 0.36.0
-Date: Tue, 11 Aug 2026 21:38:45 +0000
-Message-ID: <551637.patch.f45d572eec27@nixpkgs.nixlore.dev>
-In-Reply-To: <551637@nixpkgs.nixlore.dev>
-References: <551637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smlnjBootstrap: remove
+Date: Tue, 11 Aug 2026 21:41:52 +0000
+Message-ID: <551638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551637/commits/f45d572eec279b6c5e243e02b6df26d9b08c04a3
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551638
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/rerun-io/rerun/compare/0.35.0...0.36.0
+This package builds a version of SML/NJ from 7 years ago, and was considered to be not needed in nixpkgs in 2021 (4a4fc6c9c91b895f39c0b402426751f2174b43d9).
 
-Changelog: https://github.com/rerun-io/rerun/blob/0.36.0/CHANGELOG.md
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/re/rerun/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
-index 76f68ffc0857..1a07bae47aa6 100644
---- a/pkgs/by-name/re/rerun/package.nix
-+++ b/pkgs/by-name/re/rerun/package.nix
-@@ -40,7 +40,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rerun";
--  version = "0.35.0";
-+  version = "0.36.0";
- 
-   __structuredAttrs = true;
- 
-@@ -53,7 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "rerun-io";
-     repo = "rerun";
-     tag = finalAttrs.version;
--    hash = "sha256-PPur5of8zoStXl+3Eq/sgDZ0E9ADUnks6nJ55mzJTuI=";
-+    hash = "sha256-t/OvWxMFfkTKrTYvaw7xcmL6oDyNaKoyW0sa/n5yVMs=";
-   };
- 
-   # The path in `build.rs` is wrong for some reason, so we patch it to make the passthru tests work
-@@ -62,7 +62,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail '"rerun_sdk/rerun_cli/rerun"' '"rerun_sdk/rerun"'
-   '';
- 
--  cargoHash = "sha256-yapmDUOCCqvxmFFe/nQjeBWytTEnMw2opd/U7aXI4jQ=";
-+  cargoHash = "sha256-VXKMEilmgHLHAq6Y7gDvKNJywRIV4fv/XHmNFCMjJws=";
- 
-   cargoBuildFlags = [
-     "--package"
+GitHub: https://github.com/NixOS/nixpkgs/pull/551638
+base-commit: 3ad50fad8e615a06a206c7742866e417fd8be489
