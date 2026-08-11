@@ -1,15 +1,19 @@
-From: "XenGi" <XenGi@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baikal: 0.11.1 -> 0.12.1
-Date: Tue, 11 Aug 2026 22:10:44 +0000
-Message-ID: <550297.c5259430193@nixpkgs.nixlore.dev>
-In-Reply-To: <550297@nixpkgs.nixlore.dev>
-References: <550297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdma-core: 63.0 -> 64.0
+Date: Tue, 11 Aug 2026 23:03:16 +0000
+Message-ID: <550438.r4911494252@nixpkgs.nixlore.dev>
+In-Reply-To: <550438@nixpkgs.nixlore.dev>
+References: <550438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550297#issuecomment-5259430193
-X-GitHub-Login: XenGi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550438#pullrequestreview-4911494252
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can this be backported to nixos26.05?
+Approved.
+
+the nixpkgs-review failures are existing issues.
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>
