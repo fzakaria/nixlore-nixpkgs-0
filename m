@@ -1,15 +1,17 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxbox: 3.1.6 -> 3.2.0
-Date: Tue, 11 Aug 2026 04:36:22 +0000
-Message-ID: <547727.merged.1786422982@nixpkgs.nixlore.dev>
-In-Reply-To: <547727@nixpkgs.nixlore.dev>
-References: <547727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] minimal-bootstrap: Package updates
+Date: Tue, 11 Aug 2026 05:39:52 +0000
+Message-ID: <547879.r4903221226@nixpkgs.nixlore.dev>
+In-Reply-To: <547879@nixpkgs.nixlore.dev>
+References: <547879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547727
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547879#pullrequestreview-4903221226
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18fdd85a2910b7434cd692c91dd43a3e48c5e37a.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
