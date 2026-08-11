@@ -1,16 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcachefs-tools: fix riscv build
-Date: Tue, 11 Aug 2026 07:52:34 +0000
-Message-ID: <550473.c5250484593@nixpkgs.nixlore.dev>
-In-Reply-To: <550473@nixpkgs.nixlore.dev>
-References: <550473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] curl, curlFull, curlWithGnuTls: move to pkgs/by-name; curlFull: include c-ares support
+Date: Tue, 11 Aug 2026 07:53:54 +0000
+Message-ID: <550289.rc3756164396@nixpkgs.nixlore.dev>
+In-Reply-To: <550289.patch.96f201d32b4b@nixpkgs.nixlore.dev>
+References: <550289@nixpkgs.nixlore.dev> <550289.patch.96f201d32b4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550473#issuecomment-5250484593
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550289#discussion_r3756164396
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-nixos-26.05`:
-- #551379
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1891,28 +1891,6 @@ with pkgs;
+>    # TODO: move to alias
+>    cudatoolkit = cudaPackages.cudatoolkit;
+>  
+> -  curlFull = curl.override {
+> -    ldapSupport = true;
+> -    gsaslSupport = true;
+> -    rtmpSupport = true;
+> -    pslSupport = true;
+
+This flag was not transitioned to `pkgs/by-name`.
