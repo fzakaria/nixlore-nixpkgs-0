@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsidplayfp: 3.0.2 -> 3.1.0
-Date: Tue, 11 Aug 2026 14:03:38 +0000
-Message-ID: <551504.patch.237569823e2d@nixpkgs.nixlore.dev>
-In-Reply-To: <551504@nixpkgs.nixlore.dev>
-References: <551504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytorch-tokenizers: 1.3.0 -> 1.4.1
+Date: Tue, 11 Aug 2026 14:06:26 +0000
+Message-ID: <551487.c5254254858@nixpkgs.nixlore.dev>
+In-Reply-To: <551487@nixpkgs.nixlore.dev>
+References: <551487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551504/commits/237569823e2d32840cc6d040b466309e939889ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551487#issuecomment-5254254858
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libsidplayfp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libsidplayfp/package.nix b/pkgs/by-name/li/libsidplayfp/package.nix
-index e32438d996c3..b88279091acf 100644
---- a/pkgs/by-name/li/libsidplayfp/package.nix
-+++ b/pkgs/by-name/li/libsidplayfp/package.nix
-@@ -19,14 +19,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libsidplayfp";
--  version = "3.0.2";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "libsidplayfp";
-     repo = "libsidplayfp";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-T0No3gxlG/IHHReJ23ET9MYvKgMgCP+e9YivBbLQm0I=";
-+    hash = "sha256-DCRzkMQ9QiGj6eDEqIzl5HeXaHwRxGISjVdqMiCdYXg=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551487`
+Commit: `944d11db7ca87fbfc8f4925a4b5b0be7af4b69d4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.executorch
+- python313Packages.pytorch-tokenizers
+- python314Packages.pytorch-tokenizers
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pytorch-tokenizers
+- python314Packages.pytorch-tokenizers
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pytorch-tokenizers
+- python314Packages.pytorch-tokenizers
