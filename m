@@ -1,50 +1,49 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "agarmu" <agarmu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.226 -> 2.1.227
-Date: Tue, 11 Aug 2026 05:59:49 +0000
-Message-ID: <551360.c5249540010@nixpkgs.nixlore.dev>
-In-Reply-To: <551360@nixpkgs.nixlore.dev>
-References: <551360@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mullvad-vpn: fix build on macOS
+Date: Tue, 11 Aug 2026 06:00:13 +0000
+Message-ID: <551362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551360#issuecomment-5249540010
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551362
+X-GitHub-Login: agarmu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+fix the build on macos. this requires some changes to the applied patch, and having different installPhases on macos and linux.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+## Things done
 
-Command: `nixpkgs-review pr 551360`
-Commit: [`e290198fb2a9815ede2ace47aefd6a4bf8f8965b`](https://github.com/NixOS/nixpkgs/commit/e290198fb2a9815ede2ace47aefd6a4bf8f8965b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e290198fb2a9815ede2ace47aefd6a4bf8f8965b..pull/551360/head))
-Merge: [`6aef3b76f64d62e5482e0ac69e50574063bb03ad`](https://github.com/NixOS/nixpkgs/commit/6aef3b76f64d62e5482e0ac69e50574063bb03ad)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/31463232697/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+GitHub: https://github.com/NixOS/nixpkgs/pull/551362
+base-commit: 47fdabb7d8394802b5ea937cc2e5dddcc636229c
