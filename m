@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] morgen: 4.0.4 -> 4.0.6
-Date: Tue, 11 Aug 2026 15:58:23 +0000
-Message-ID: <551543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] morgen: 4.0.4 -> 4.0.6
+Date: Tue, 11 Aug 2026 15:58:24 +0000
+Message-ID: <551543.patch.bf586a9a673f@nixpkgs.nixlore.dev>
+In-Reply-To: <551543@nixpkgs.nixlore.dev>
+References: <551543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551543/commits/bf586a9a673fdf3bbc489d5554f56f44d00c8f10
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #516251.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7dbab785d34c5247c09e1aaca899f21bd6dde541)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551543
-base-commit: f09cd53ad9cfc51c2ca7acc3ab8bc7b5b2d37156
+ pkgs/by-name/mo/morgen/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mo/morgen/package.nix b/pkgs/by-name/mo/morgen/package.nix
+index b94da42c9486..34ea6eeba99d 100644
+--- a/pkgs/by-name/mo/morgen/package.nix
++++ b/pkgs/by-name/mo/morgen/package.nix
+@@ -16,12 +16,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "morgen";
+-  version = "4.0.4";
++  version = "4.0.6";
+ 
+   src = fetchurl {
+     name = "morgen-${version}.deb";
+     url = "https://dl.todesktop.com/210203cqcj00tw1/versions/${version}/linux/deb";
+-    hash = "sha256-BAUZAylPJKKUcR3VXQ2pm5VDuJjxM9AnDzujZvuE3BA=";
++    hash = "sha256-ZT8HC8uXDgIjDaAhivCQ9SfYYtPjYgcfCCRYkOWpLhE=";
+   };
+ 
+   nativeBuildInputs = [
