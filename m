@@ -1,49 +1,32 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/verity-store: fix
-Date: Tue, 11 Aug 2026 18:54:02 +0000
-Message-ID: <551579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/verity-store: fix
+Date: Tue, 11 Aug 2026 18:54:03 +0000
+Message-ID: <551579.patch.06cedd78e574@nixpkgs.nixlore.dev>
+In-Reply-To: <551579@nixpkgs.nixlore.dev>
+References: <551579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551579/commits/06cedd78e574e672acfaa812fe9a9b86fbe1fcf9
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 868dff10b16e934dab7a2a388868a32d7a09851e the IMAGE_VERSION field is not set in /etc/os-release anymore if its null.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Since 868dff10b16e934dab7a2a388868a32d7a09851e the IMAGE_VERSION field
+is not set in /etc/os-release anymore if its null.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551579
-base-commit: c1eba3468cedc39c87aab3692829d17cc5c9c758
+ nixos/tests/appliance-repart-image-verity-store.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/tests/appliance-repart-image-verity-store.nix b/nixos/tests/appliance-repart-image-verity-store.nix
+index f5938bdc8424..c892b9eeda04 100644
+--- a/nixos/tests/appliance-repart-image-verity-store.nix
++++ b/nixos/tests/appliance-repart-image-verity-store.nix
+@@ -123,6 +123,6 @@
+       without_version.wait_for_unit("default.target")
+       run_verity_tests(without_version)
+       with subtest("Image version is not set"):
+-        without_version.succeed('grep IMAGE_VERSION="" /etc/os-release')
++        without_version.fail('grep IMAGE_VERSION /etc/os-release')
+     '';
+ }
