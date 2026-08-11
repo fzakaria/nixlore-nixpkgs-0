@@ -1,27 +1,17 @@
 From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] photogimp: init at 3.1
-Date: Tue, 11 Aug 2026 17:54:46 +0000
-Message-ID: <551111.rc3760421636@nixpkgs.nixlore.dev>
-In-Reply-To: <551111.patch.5a9ff9f29922@nixpkgs.nixlore.dev>
-References: <551111@nixpkgs.nixlore.dev> <551111.patch.5a9ff9f29922@nixpkgs.nixlore.dev>
+Date: Tue, 11 Aug 2026 17:55:36 +0000
+Message-ID: <551111.r4909192217@nixpkgs.nixlore.dev>
+In-Reply-To: <551111@nixpkgs.nixlore.dev>
+References: <551111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551111#discussion_r3760421636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551111#pullrequestreview-4909192217
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/photogimp/package.nix b/pkgs/by-name/ph/photogimp/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +        "RasterGraphics"
-> +      ];
-> +    })
-> +  ];
-> +  meta = with lib; {
-> +    description = "A patch for GIMP 3+ for Adobe Photoshop users";
-> +    homepage = "https://github.com/Diolinux/PhotoGIMP";
-> +    license = licenses.gpl3Plus;
+Changes requested.
 
-Why GPL3+?  In the source repo, everything seems to be GPL3.
+Thanks for making your first contribution!  I left a few notes, please let me know if you have any questions.
