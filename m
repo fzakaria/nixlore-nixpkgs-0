@@ -1,50 +1,30 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "Holiu618" <165534185+Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notepad-next: remove broken mark on aarch64-linux
-Date: Tue, 11 Aug 2026 17:35:56 +0000
-Message-ID: <551561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notepad-next: remove broken mark on aarch64-linux
+Date: Tue, 11 Aug 2026 17:35:57 +0000
+Message-ID: <551561.patch.2965692c8e39@nixpkgs.nixlore.dev>
+In-Reply-To: <551561@nixpkgs.nixlore.dev>
+References: <551561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551561/commits/2965692c8e39534bdcddc62ec166c3834a3f4753
 X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-notepad-next: remove broken mark on aarch64-linux
-build successful, and testing the basic functions with no issues.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551561
-base-commit: 370968bf671b4360ed33460dc91191aa8c8ed99d
+ pkgs/by-name/no/notepad-next/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/no/notepad-next/package.nix b/pkgs/by-name/no/notepad-next/package.nix
+index a2892e3bec4e..7dff6f6b78ac 100644
+--- a/pkgs/by-name/no/notepad-next/package.nix
++++ b/pkgs/by-name/no/notepad-next/package.nix
+@@ -115,7 +115,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = licenses.gpl3Plus;
+     platforms = platforms.unix;
+     maintainers = with lib.maintainers; [ Holiu618 ];
+-    broken = stdenv.hostPlatform.isAarch64;
+     mainProgram = "NotepadNext";
+   };
+ })
