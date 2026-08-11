@@ -1,21 +1,21 @@
-From: "yari-dog" <yari-dog@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: davinci-resolve: No Microphone Audio Input
-Date: Tue, 11 Aug 2026 12:30:47 +0000
-Message-ID: <531001.c5253178477@nixpkgs.nixlore.dev>
-In-Reply-To: <531001@nixpkgs.nixlore.dev>
-References: <531001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextpnr: adding prjpeppercorn
+Date: Tue, 11 Aug 2026 18:41:45 +0000
+Message-ID: <530766.c5257363018@nixpkgs.nixlore.dev>
+In-Reply-To: <530766@nixpkgs.nixlore.dev>
+References: <530766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/531001#issuecomment-5253178477
-X-GitHub-Login: yari-dog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530766#issuecomment-5257363018
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the only fix i've found for this is by using davinci box and uninstalling pipewire alsa and installing alsa-pulseaudio in distrobox:
-sudo dnf remove pipewire-alsa
-sudo dnf install alsa-plugins-pulseaudio
+> I saw your PR but didn't like the fact it had no ability to select architectures and that tests were disabled, so i also made my own package for this.
+> 
+> https://github.com/gitRaiku/nextpnr-nix-package
+> 
+> I plan on submitting it to nixpkgs as well, but currently i am waiting for [YosysHQ/nextpnr#1743](https://github.com/YosysHQ/nextpnr/pull/1743) and [YosysHQ/nextpnr#1676](https://github.com/YosysHQ/nextpnr/issues/1676) to get fixed upstream, as i don't want to manually patch them in for this package.
 
-distrobox then uses pulseaudio into pipewire-pulse on the nix host
-
-i did dick around with trying to get resolve to use alsa pulseaudio natively in nix, but i was unsuccessful sadly
+The two linked PRs got merged. Can you take a look at this?
