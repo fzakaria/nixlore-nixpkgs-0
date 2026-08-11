@@ -1,15 +1,32 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalafmt: 3.11.4 -> 3.11.5
-Date: Tue, 11 Aug 2026 21:12:54 +0000
-Message-ID: <546315.merged.1786482774@nixpkgs.nixlore.dev>
-In-Reply-To: <546315@nixpkgs.nixlore.dev>
-References: <546315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xmonad-log-applet: fix version, rename
+Date: Tue, 11 Aug 2026 21:47:52 +0000
+Message-ID: <546494.c5259237042@nixpkgs.nixlore.dev>
+In-Reply-To: <546494@nixpkgs.nixlore.dev>
+References: <546494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546315
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546494#issuecomment-5259237042
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 099df3b9e1201a55cc2cb201898c5d81229f997f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546494`
+Commit: `72289841da045a0430cdb11f070784c02fbe9cac`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- xmonad-log-applet
+- xmonad-log-applet-xfce
+
+  :white_check_mark: 1 package built:
+
+- xmonad-log-applet-mate
