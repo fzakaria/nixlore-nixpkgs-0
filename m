@@ -1,15 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [26.05] docker-compose: 5.1.4 -> 5.4.0
-Date: Tue, 11 Aug 2026 15:16:12 +0000
-Message-ID: <549277.merged.1786461372@nixpkgs.nixlore.dev>
-In-Reply-To: <549277@nixpkgs.nixlore.dev>
-References: <549277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qaul, qauld: init at 2.0.0-rc.6
+Date: Tue, 11 Aug 2026 16:08:49 +0000
+Message-ID: <549249.rc3759666306@nixpkgs.nixlore.dev>
+In-Reply-To: <549249.rc3759109917@nixpkgs.nixlore.dev>
+References: <549249@nixpkgs.nixlore.dev> <549249.rc3759109917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549277
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549249#discussion_r3759666306
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as f09cd53ad9cfc51c2ca7acc3ab8bc7b5b2d37156.
+> diff --git a/nixos/tests/qauld.nix b/nixos/tests/qauld.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +      openFirewall = true;
+> +      port = peerPort;
+> +    };
+> +  };
+> +in
+> +{
+> +  name = "qauld";
+> +  meta.maintainers = with lib.maintainers; [ lucasew ] ++ lib.teams.ngi.members;
+
+Done
