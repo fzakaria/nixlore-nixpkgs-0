@@ -1,17 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] _7zz: make array-bounds non-fatal for gcc 16
-Date: Wed, 12 Aug 2026 19:08:31 +0000
-Message-ID: <551961.r4920200869@nixpkgs.nixlore.dev>
-In-Reply-To: <551961@nixpkgs.nixlore.dev>
-References: <551961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerva: 1.64.2 -> 1.64.3
+Date: Wed, 12 Aug 2026 19:10:11 +0000
+Message-ID: <551910.r4920231729@nixpkgs.nixlore.dev>
+In-Reply-To: <551910@nixpkgs.nixlore.dev>
+References: <551910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551961#pullrequestreview-4920200869
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551910#pullrequestreview-4920231729
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Raised blocking comment for discussion
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
