@@ -1,19 +1,27 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] various: replace `mkdir` in systemd units with `*Directory` equivalents
-Date: Thu, 06 Aug 2026 09:56:39 +0000
-Message-ID: <450232.r4873317764@nixpkgs.nixlore.dev>
-In-Reply-To: <450232@nixpkgs.nixlore.dev>
-References: <450232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/isolate: fix type for uid/gid options
+Date: Wed, 12 Aug 2026 19:27:15 +0000
+Message-ID: <450233.c5271795695@nixpkgs.nixlore.dev>
+In-Reply-To: <450233@nixpkgs.nixlore.dev>
+References: <450233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450232#pullrequestreview-4873317764
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450233#issuecomment-5271795695
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-ente changes look good to me 👍
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: oddlama <oddlama@users.noreply.github.com>
+Command: `nixpkgs-review pr 450233 --package nixosTests.isolate`
+Commit: `9c63d6c2a2655a63db9c88fdbedcce9b96a7d79d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.isolate
