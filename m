@@ -1,27 +1,17 @@
-From: "antoineco" <antoineco@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tuigreet: 0.9.1 -> 0.11.0, switch to GitHub org
-Date: Wed, 12 Aug 2026 15:19:18 +0000
-Message-ID: <548163.rc3767753072@nixpkgs.nixlore.dev>
-In-Reply-To: <548163.rc3767578521@nixpkgs.nixlore.dev>
-References: <548163@nixpkgs.nixlore.dev> <548163.rc3767578521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsx: 4.23.1 -> 4.23.12
+Date: Wed, 12 Aug 2026 15:28:21 +0000
+Message-ID: <548496.r4918243900@nixpkgs.nixlore.dev>
+In-Reply-To: <548496@nixpkgs.nixlore.dev>
+References: <548496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548163#discussion_r3767753072
-X-GitHub-Login: antoineco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548496#pullrequestreview-4918243900
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/tuigreet/package.nix b/pkgs/by-name/tu/tuigreet/package.nix
-> @@ -33,10 +33,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
->  
->    meta = {
->      description = "Graphical console greeter for greetd";
-> -    homepage = "https://github.com/apognu/tuigreet";
-> -    changelog = "https://github.com/apognu/tuigreet/releases/tag/${finalAttrs.version}";
-> +    homepage = "https://github.com/tuigreet/tuigreet";
-> +    changelog = "https://github.com/tuigreet/tuigreet/releases/tag/${finalAttrs.version}";
+Approved.
 
-I personally don't have a strong preference. A grep for `changelog =` reveals that the pattern is currently inconsistent across Nixpkgs.
-
-@GaetanLepage what's your rationale here?
+Reviewed-by: HigherOrderLogic <HigherOrderLogic@users.noreply.github.com>
