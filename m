@@ -1,15 +1,20 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "derjohn" <derjohn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flet-client-flutter: 0.80.0 -> 0.85.3
-Date: Wed, 12 Aug 2026 13:36:40 +0000
-Message-ID: <540737.c5267556414@nixpkgs.nixlore.dev>
-In-Reply-To: <540737@nixpkgs.nixlore.dev>
-References: <540737@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_ferdium_7.1.1_=E2=86=92_7.1.2?=
+Date: Wed, 12 Aug 2026 15:42:18 +0000
+Message-ID: <540664.c5269049718@nixpkgs.nixlore.dev>
+In-Reply-To: <540664@nixpkgs.nixlore.dev>
+References: <540664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540737#issuecomment-5267556414
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540664#issuecomment-5269049718
+X-GitHub-Login: derjohn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another Grok issue reported :+1:
+So,
+in 26.05 there is still the outdated 7.1.1:
+
+https://search.nixos.org/packages?channel=26.05&query=ferdium#show=ferdium
+
+Where is it stuck @GraysonTinker  ?
