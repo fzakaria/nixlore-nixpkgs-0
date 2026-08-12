@@ -1,53 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] flex_2_5_35: enable structuredAttrs, use finalAttrs
-Date: Wed, 12 Aug 2026 18:42:57 +0000
-Message-ID: <552007.patch.b1046a5cb5ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] flex: enable strictDeps
+Date: Wed, 12 Aug 2026 18:42:58 +0000
+Message-ID: <552007.patch.74b5e502aba0@nixpkgs.nixlore.dev>
 In-Reply-To: <552007@nixpkgs.nixlore.dev>
 References: <552007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552007/commits/b1046a5cb5ba66ec8d8d06c79102d49dae694d9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552007/commits/74b5e502aba006a29bffc2122e9b9f3bdd6b4bdf
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/parsing/flex/2.5.35.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/tools/parsing/flex/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/tools/parsing/flex/2.5.35.nix b/pkgs/development/tools/parsing/flex/2.5.35.nix
-index e47dd49b244b..4ee49484f2ab 100644
---- a/pkgs/development/tools/parsing/flex/2.5.35.nix
-+++ b/pkgs/development/tools/parsing/flex/2.5.35.nix
-@@ -10,13 +10,13 @@
-   m4,
- }:
+diff --git a/pkgs/development/tools/parsing/flex/default.nix b/pkgs/development/tools/parsing/flex/default.nix
+index fb1b9a601ac3..b757a378fc8e 100644
+--- a/pkgs/development/tools/parsing/flex/default.nix
++++ b/pkgs/development/tools/parsing/flex/default.nix
+@@ -54,6 +54,8 @@ stdenv.mkDerivation rec {
+   buildInputs = [ bison ];
+   propagatedBuildInputs = [ m4 ];
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "flex";
-   version = "2.5.35";
- 
-   src = fetchurl {
-     url = "https://github.com/westes/flex/archive/flex-${
--      lib.replaceStrings [ "." ] [ "-" ] version
-+      lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version
-     }.tar.gz";
-     sha256 = "0wh06nix8bd4w1aq4k2fbbkdq5i30a9lxz3xczf3ff28yy0kfwzm";
-   };
-@@ -48,6 +48,8 @@ stdenv.mkDerivation rec {
- 
-   doCheck = false; # fails 2 out of 46 tests
- 
-+  __structuredAttrs = true;
++  strictDeps = true;
 +
-   meta = {
-     branch = "2.5.35";
-     homepage = "https://flex.sourceforge.net/";
-@@ -56,4 +58,4 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.bsd2;
-     platforms = lib.platforms.unix;
-   };
--}
-+})
+   preConfigure = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+     export ac_cv_func_malloc_0_nonnull=yes
+     export ac_cv_func_realloc_0_nonnull=yes
