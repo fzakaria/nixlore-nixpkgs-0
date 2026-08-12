@@ -1,51 +1,38 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] minimal-bootstrap: enable structuredAttrs for libc, move env variable into env for patchelf
-Date: Wed, 12 Aug 2026 11:22:52 +0000
-Message-ID: <551835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] minimal-bootstrap: stage0: enable structuredAttrs for libc in dummyStdenv
+Date: Wed, 12 Aug 2026 11:22:53 +0000
+Message-ID: <551835.patch.6ac83a376257@nixpkgs.nixlore.dev>
+In-Reply-To: <551835@nixpkgs.nixlore.dev>
+References: <551835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551835/commits/6ac83a376257ad84178d59e76d1fd72ee49c6937
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split off from https://github.com/NixOS/nixpkgs/pull/551108
-
-Tested via https://github.com/NixOS/nixpkgs/pull/551108#issuecomment-5244248102
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551835
-base-commit: ab08da28a1632c736477a914a6fa40fe12af73ee
+ pkgs/stdenv/linux/stage0.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/stdenv/linux/stage0.nix b/pkgs/stdenv/linux/stage0.nix
+index 9fa4bb162efd..e423f7208f05 100644
+--- a/pkgs/stdenv/linux/stage0.nix
++++ b/pkgs/stdenv/linux/stage0.nix
+@@ -70,6 +70,7 @@ if minbootSupported then
+             ln -s ${libcPackage}/lib $out/lib
+             ln -s ${libcPackage}/include $out/include
+           '';
++          __structuredAttrs = true;
+           passthru.isFromBootstrapFiles = true;
+         };
+         gcc-unwrapped = compilerPackage;
+@@ -157,6 +158,7 @@ else
+           + lib.optionalString (localSystem.libc == "musl") ''
+             ln -s ${bootstrapTools}/include-libc $out/include
+           '';
++          __structuredAttrs = true;
+           passthru.isFromBootstrapFiles = true;
+         };
+         gcc-unwrapped = bootstrapTools;
