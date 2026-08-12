@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jbgi" <jbgi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty-bin: 0.47.4 -> 0.48.2
-Date: Wed, 12 Aug 2026 16:54:35 +0000
-Message-ID: <551414.c5269819659@nixpkgs.nixlore.dev>
-In-Reply-To: <551414@nixpkgs.nixlore.dev>
-References: <551414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/config: add regression tests for config
+Date: Wed, 12 Aug 2026 16:55:37 +0000
+Message-ID: <551178.c5269830142@nixpkgs.nixlore.dev>
+In-Reply-To: <551178@nixpkgs.nixlore.dev>
+References: <551178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551414#issuecomment-5269819659
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551178#issuecomment-5269830142
+X-GitHub-Login: jbgi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+> I don't see how this test case guards against regressions in the prescribed use-case.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-551414-to-release-26.05 origin/release-26.05
-cd .worktree/backport-551414-to-release-26.05
-git switch --create backport-551414-to-release-26.05
-git cherry-pick -x 7e86606d591107b019c0e4bce150a850167e1a3c
-```
+The regression happened when the injection of the external `pkgs` is conditional on `config.nixpkgs.config` (which cause infinite recursion, most likely due to https://github.com/NixOS/nixpkgs/pull/523622/changes#diff-d8c48bdf5db8c63b4221f4f9664402a20b5abf38a0ff57b10faea3a7a80ef1ffR146). My use case is that if `nixpkgs.config` is not empty I don't want to inject the external `pkgs` (which would silently ignore `config.nixpkgs.config`). 
+
+which is why in my test `pkgs` is set conditionally on `config.nixpkgs.config` (which would trigger the infinite recursion I had with #523622)
