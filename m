@@ -1,17 +1,15 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangobar: init at 0.2.0
-Date: Wed, 12 Aug 2026 18:34:02 +0000
-Message-ID: <551921.r4919918217@nixpkgs.nixlore.dev>
-In-Reply-To: <551921@nixpkgs.nixlore.dev>
-References: <551921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.uhashring: 2.4 -> 2.5
+Date: Wed, 12 Aug 2026 18:34:15 +0000
+Message-ID: <551730.merged.1786559655@nixpkgs.nixlore.dev>
+In-Reply-To: <551730@nixpkgs.nixlore.dev>
+References: <551730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551921#pullrequestreview-4919918217
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551730
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
+Merged into master as 056817886c37906ee0bafb9a4e2f6233f4bb9fd4.
