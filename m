@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-extras: modernize
-Date: Mon, 10 Aug 2026 17:53:20 +0000
-Message-ID: <531394.merged.1786384400@nixpkgs.nixlore.dev>
-In-Reply-To: <531394@nixpkgs.nixlore.dev>
-References: <531394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] gcc: update to 14.4 and 15.3, cleanup patches on darwin
+Date: Wed, 12 Aug 2026 08:55:42 +0000
+Message-ID: <531338.c5264556567@nixpkgs.nixlore.dev>
+In-Reply-To: <531338@nixpkgs.nixlore.dev>
+References: <531338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531394
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531338#issuecomment-5264556567
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc806dda10e3cdf16856609a0d08d27f36f6bec1.
+Too risky/complex to backport to 26.05?
