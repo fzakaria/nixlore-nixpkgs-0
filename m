@@ -1,31 +1,55 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcc: enable strictDeps
-Date: Wed, 12 Aug 2026 11:19:22 +0000
-Message-ID: <551829.patch.ef9c2659632a@nixpkgs.nixlore.dev>
-In-Reply-To: <551829@nixpkgs.nixlore.dev>
-References: <551829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 151.0.7922.108 -> 151.0.7922.137
+Date: Wed, 12 Aug 2026 11:19:36 +0000
+Message-ID: <551817.c5265991142@nixpkgs.nixlore.dev>
+In-Reply-To: <551817@nixpkgs.nixlore.dev>
+References: <551817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551829/commits/ef9c2659632abe5d8ea1f84d852d85bcbb9b8711
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551817#issuecomment-5265991142
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/gcc/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
-index 3012bccba8d7..355b5a55d852 100644
---- a/pkgs/development/compilers/gcc/default.nix
-+++ b/pkgs/development/compilers/gcc/default.nix
-@@ -320,6 +320,8 @@ pipe
-         depsTargetTarget
-         ;
- 
-+      strictDeps = true;
-+
-       preConfigure = (callFile ./common/pre-configure.nix { }) + ''
-         ln -sf ${libxcrypt}/include/crypt.h libsanitizer/sanitizer_common/crypt.h
-       '';
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`1426eb0`](https://github.com/Defelo/nixpkgs-review-gha/commit/1426eb0f2432c16ca2c139c349835d0584dfdcf8))
+
+Command: `nixpkgs-review pr 551817`
+Commit: [`42134ad62fd8b66ea939f107d08491abe07f12b9`](https://github.com/NixOS/nixpkgs/commit/42134ad62fd8b66ea939f107d08491abe07f12b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/42134ad62fd8b66ea939f107d08491abe07f12b9..pull/551817/head))
+Merge: [`e834df44689223189c6d0cda7047b657004c25a0`](https://github.com/NixOS/nixpkgs/commit/e834df44689223189c6d0cda7047b657004c25a0)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/31588749742/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
