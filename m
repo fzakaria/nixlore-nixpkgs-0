@@ -1,17 +1,16 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnugrep: enable strictDeps, enable structuredAttrs, modernize
-Date: Wed, 12 Aug 2026 16:26:20 +0000
-Message-ID: <548767.r4918784391@nixpkgs.nixlore.dev>
-In-Reply-To: <548767@nixpkgs.nixlore.dev>
-References: <548767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golds: 0.8.4 -> 0.8.5
+Date: Wed, 12 Aug 2026 16:41:00 +0000
+Message-ID: <548679.c5269679244@nixpkgs.nixlore.dev>
+In-Reply-To: <548679@nixpkgs.nixlore.dev>
+References: <548679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548767#pullrequestreview-4918784391
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548679#issuecomment-5269679244
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+Successfully created backport PR for `release-26.05`:
+- #551936
