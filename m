@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] sushi: patch to use host gjs, set strictDeps
-Date: Wed, 12 Aug 2026 18:05:24 +0000
-Message-ID: <547893.merged.1786557924@nixpkgs.nixlore.dev>
-In-Reply-To: <547893@nixpkgs.nixlore.dev>
-References: <547893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] folly,fizz,mvfst,wangle,fbthrift,fb303,edencommon,watchman: 2026.01.19.00 -> 2026.07.27.00
+Date: Wed, 12 Aug 2026 18:06:31 +0000
+Message-ID: <547897.c5270725995@nixpkgs.nixlore.dev>
+In-Reply-To: <547897@nixpkgs.nixlore.dev>
+References: <547897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547893
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547897#issuecomment-5270725995
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as d4ef4314c41b9f29e972e630318d87f6c5cc5a16.
+Unfortunately, x86_64-linux goes even worse and breaks on `edencommon` already (not getting to `watchman`).  The darwin error is from fmt and this linux error also looks like consequence of something in PR #550199
