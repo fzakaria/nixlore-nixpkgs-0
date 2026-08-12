@@ -1,17 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3, python3-bootstrap: enable strictDeps, enable structuredAttrs
-Date: Wed, 12 Aug 2026 20:26:31 +0000
-Message-ID: <552009.c5272415091@nixpkgs.nixlore.dev>
-In-Reply-To: <552009@nixpkgs.nixlore.dev>
-References: <552009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] carps-cups: fix version, homepage, license
+Date: Wed, 12 Aug 2026 20:27:58 +0000
+Message-ID: <552031.r4920845954@nixpkgs.nixlore.dev>
+In-Reply-To: <552031@nixpkgs.nixlore.dev>
+References: <552031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552009#issuecomment-5272415091
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552031#pullrequestreview-4920845954
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought that was only the case for `mkPythonDerivation` and its descendants? This is the cpython interpreter (wasn't sure how to call it in the commit message) and the bootstrap, which use plain `mkDerivation`.
+Approved.
 
-Regardless, I'd love to see `__structuredAttrs` tested on the full Python package set at some point.
+Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
