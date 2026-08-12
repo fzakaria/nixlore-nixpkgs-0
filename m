@@ -1,24 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgdboop: 1.4.2 -> 1.4.3
-Date: Wed, 12 Aug 2026 13:57:50 +0000
-Message-ID: <551503.c5267806406@nixpkgs.nixlore.dev>
-In-Reply-To: <551503@nixpkgs.nixlore.dev>
-References: <551503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.-openinference-instrumentation-openai: 0.1.52 -> 0.1.54
+Date: Wed, 12 Aug 2026 14:01:31 +0000
+Message-ID: <551214.c5267849933@nixpkgs.nixlore.dev>
+In-Reply-To: <551214@nixpkgs.nixlore.dev>
+References: <551214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551503#issuecomment-5267806406
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551214#issuecomment-5267849933
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-551503-to-release-26.05 origin/release-26.05
-cd .worktree/backport-551503-to-release-26.05
-git switch --create backport-551503-to-release-26.05
-git cherry-pick -x 9cb21fa778ab0431a64bd55c133b01b8b339196f
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551214`
+Commit: `13c501fb9c9cc0c8c1a8207dba2cef9a3a52f178`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- cai
+- python313Packages.openinference-instrumentation-openai
+- python314Packages.openinference-instrumentation-openai
