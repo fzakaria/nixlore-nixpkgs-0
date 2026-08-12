@@ -1,17 +1,17 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libidn2: enable structuredAttrs, modernize
-Date: Wed, 12 Aug 2026 16:23:36 +0000
-Message-ID: <551834.r4918758674@nixpkgs.nixlore.dev>
-In-Reply-To: <551834@nixpkgs.nixlore.dev>
-References: <551834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librelane: 3.0.4 -> 3.0.8
+Date: Wed, 12 Aug 2026 16:23:50 +0000
+Message-ID: <551846.c5269496594@nixpkgs.nixlore.dev>
+In-Reply-To: <551846@nixpkgs.nixlore.dev>
+References: <551846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551834#pullrequestreview-4918758674
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551846#issuecomment-5269496594
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@GaetanLepage re: \`pythonRelaxDeps = [ "click" ]\` — yes, still needed: librelane 3.0.8's own \`pyproject.toml\` pins \`click>=8,<8.3\`, but nixpkgs currently pins \`click\` at 8.3.3, which is outside that range. Without the relax it'd fail dependency resolution.
 
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+Also pushed \`__structuredAttrs = true\` per your other suggestion.
