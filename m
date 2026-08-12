@@ -1,47 +1,36 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] u-root: version-regex for updates
-Date: Wed, 12 Aug 2026 05:32:49 +0000
-Message-ID: <551743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] u-root: version-regex for updates
+Date: Wed, 12 Aug 2026 05:32:50 +0000
+Message-ID: <551743.patch.e666657ae2ac@nixpkgs.nixlore.dev>
+In-Reply-To: <551743@nixpkgs.nixlore.dev>
+References: <551743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551743/commits/e666657ae2ac93fb83728c4544f2771a6b3726ea
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551743
-base-commit: a57a2093cd639aca269920172b157d9367dcbda8
+ pkgs/by-name/u-/u-root/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/u-/u-root/package.nix b/pkgs/by-name/u-/u-root/package.nix
+index 2033398e6245..a4ec289de4b2 100644
+--- a/pkgs/by-name/u-/u-root/package.nix
++++ b/pkgs/by-name/u-/u-root/package.nix
+@@ -54,7 +54,11 @@ buildGoModule (finalAttrs: {
+       };
+       allowImportFromDerivation = true;
+     };
+-    updateScript = nix-update-script { };
++    # Upstream carries legacy tags v1.0.0 up to v7.0.0 pointing at ancient commits.
++    # Restrict to the v0.x.y.
++    updateScript = nix-update-script {
++      extraArgs = [ "--version-regex=^v(0\\.\\d+\\.\\d+)$" ];
++    };
+     tests.u-root-cmds = u-root-cmds;
+   };
+ 
