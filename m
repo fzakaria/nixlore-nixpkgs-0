@@ -1,70 +1,73 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "mksafavi" <mksafavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] coccinelle: migrate to by-name, modernize derivation
-Date: Wed, 12 Aug 2026 20:42:24 +0000
-Message-ID: <552032.c5272567602@nixpkgs.nixlore.dev>
-In-Reply-To: <552032@nixpkgs.nixlore.dev>
-References: <552032@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pi-coding-agent: Prune development dependencies
+Date: Wed, 12 Aug 2026 20:47:53 +0000
+Message-ID: <552036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552032#issuecomment-5272567602
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552036
+X-GitHub-Login: mksafavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eb39ed`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eb39ede13ae3cbb7e537088d8225e11ff156695))
+Reduces the package size.
+```
+❯ nix store diff-closures result-orig/ result/
+pi-coding-agent: -111.0 MiB
 
-Command: `nixpkgs-review pr 552032`
-Commit: [`42319ee64f8767c5ba1c9e0224531c93a280cfd2`](https://github.com/NixOS/nixpkgs/commit/42319ee64f8767c5ba1c9e0224531c93a280cfd2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/42319ee64f8767c5ba1c9e0224531c93a280cfd2..pull/552032/head))
-Merge: [`4144e7b5462aa5dbafb77a54f473169c504c0fcf`](https://github.com/NixOS/nixpkgs/commit/4144e7b5462aa5dbafb77a54f473169c504c0fcf)
+❯ diff --exclude='.package-lock.json' -r result-orig/ result/
+diff '--color=auto' '--exclude=.package-lock.json' -r result-orig/bin/pi result/bin/pi
+16c16
+< exec -a "$0" "/nix/store/1j423i8bf5j315r77l3xl7b924n1qlpw-pi-coding-agent-0.84.0/bin/.pi-wrapped"  "$@" 
+---
+> exec -a "$0" "/nix/store/7993pdy2spiq443j1dlmz1frnpiz7baj-pi-coding-agent-0.84.0/bin/.pi-wrapped"  "$@" 
+diff '--color=auto' '--exclude=.package-lock.json' -r result-orig/bin/.pi-wrapped result/bin/.pi-wrapped
+2c2
+< exec "/nix/store/hwjfj8m2kcsl7kz2xa5yf84jbfh9jssf-nodejs-24.18.1/bin/node"  /nix/store/1j423i8bf5j315r77l3xl7b924n1qlpw-pi-coding-agent-0.84.0/lib/node_modules/pi-monorepo/dist/cli.js "$@" 
+---
+> exec "/nix/store/hwjfj8m2kcsl7kz2xa5yf84jbfh9jssf-nodejs-24.18.1/bin/node"  /nix/store/7993pdy2spiq443j1dlmz1frnpiz7baj-pi-coding-agent-0.84.0/lib/node_modules/pi-monorepo/dist/cli.js "$@" 
+Only in result-orig/lib/node_modules/pi-monorepo/node_modules/.bin: biome
+Only in result-orig/lib/node_modules/pi-monorepo/node_modules/.bin: husky
+Only in result-orig/lib/node_modules/pi-monorepo/node_modules/.bin: tsgo
+Only in result-orig/lib/node_modules/pi-monorepo/node_modules/.bin: vitest-evals
+Only in result-orig/lib/node_modules/pi-monorepo/node_modules: @biomejs
+Only in result-orig/lib/node_modules/pi-monorepo/node_modules: husky
+Only in result-orig/lib/node_modules/pi-monorepo/node_modules: @typescript
+Only in result-orig/lib/node_modules/pi-monorepo/node_modules: @vitest-evals
+Only in result-orig/lib/node_modules/pi-monorepo/node_modules: vitest-evals
+```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/31637427996/attempts/2
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- coccinelle
-- cvehound
-- linuxKernel.packages.linux_5_10.drbd
-- linuxKernel.packages.linux_5_15.drbd
-- linuxKernel.packages.linux_6_1.drbd
-- linuxKernel.packages.linux_6_12.drbd
-- linuxKernel.packages.linux_6_6.drbd
-- linuxPackages_latest.drbd (linuxKernel.packages.linux_7_1.drbd)
-- linuxPackages_xanmod_latest.drbd (linuxKernel.packages.linux_xanmod_latest.drbd, linuxPackages_xanmod_stable.drbd)
-- linuxPackages_zen.drbd (linuxKernel.packages.linux_zen.drbd)
-- tests.makeHardcodeGsettingsPatch.basic
-- tests.makeHardcodeGsettingsPatch.existsFn
-- tests.makeHardcodeGsettingsPatch.patches
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- coccinelle
-- cvehound
-- linuxKernel.packages.linux_5_10.drbd
-- linuxKernel.packages.linux_5_15.drbd
-- linuxKernel.packages.linux_6_1.drbd
-- linuxKernel.packages.linux_6_12.drbd
-- linuxKernel.packages.linux_6_6.drbd
-- linuxPackages_latest.drbd (linuxKernel.packages.linux_7_1.drbd)
-- tests.makeHardcodeGsettingsPatch.basic
-- tests.makeHardcodeGsettingsPatch.existsFn
-- tests.makeHardcodeGsettingsPatch.patches
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 5 packages built:
-
-- coccinelle
-- cvehound
-- tests.makeHardcodeGsettingsPatch.basic
-- tests.makeHardcodeGsettingsPatch.existsFn
-- tests.makeHardcodeGsettingsPatch.patches
+GitHub: https://github.com/NixOS/nixpkgs/pull/552036
+base-commit: 0d725e9bd774588c94c93381d649638421551525
