@@ -1,35 +1,30 @@
-From: "Defelo" <mail@defelo.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] radicle-node-unstable: 1.10.0 -> 1.10.1
-Date: Wed, 12 Aug 2026 21:55:32 +0000
-Message-ID: <552046.patch.b5c455162761@nixpkgs.nixlore.dev>
-In-Reply-To: <552046@nixpkgs.nixlore.dev>
-References: <552046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro-shaders-slang: 0-unstable-2026-08-03 -> 0-unstable-2026-08-08
+Date: Wed, 12 Aug 2026 21:55:57 +0000
+Message-ID: <551865.c5273239830@nixpkgs.nixlore.dev>
+In-Reply-To: <551865@nixpkgs.nixlore.dev>
+References: <551865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552046/commits/b5c455162761ac7b06bf7aace39b7b888f58402f
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551865#issuecomment-5273239830
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://radicle.network/nodes/seed.radicle.dev/rad:z3gqcJUoA1n9HaHKufZs5FCSGazv5/tree/CHANGELOG.md
----
- pkgs/by-name/ra/radicle-node/unstable.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@nadiaholmquist wants to merge this PR.
 
-diff --git a/pkgs/by-name/ra/radicle-node/unstable.nix b/pkgs/by-name/ra/radicle-node/unstable.nix
-index 6461906e6651..e4b98a70f3be 100644
---- a/pkgs/by-name/ra/radicle-node/unstable.nix
-+++ b/pkgs/by-name/ra/radicle-node/unstable.nix
-@@ -1,8 +1,8 @@
- { radicle-node }:
- 
- radicle-node.override {
--  version = "1.10.0";
--  srcHash = "sha256-msKnRL6T9Z+bSxknRvhKSE6rDlGA0e8aWwM1/PhUzZw=";
--  cargoHash = "sha256-g23LqCXZt+/JX+1Nb9JCORxI0P/LJL2MZHg3lATKLd8=";
-+  version = "1.10.1";
-+  srcHash = "sha256-F+64o9z/al0iaLFyQHAYk/3jjf5T0FdgqaU3nEWIheg=";
-+  cargoHash = "sha256-TLffetbkVwIbUDoI+96T99+lfYu2SIpGtwC0DbuJXnU=";
-   updateScript = ./update-unstable.sh;
- }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nadiaholmquist is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nadiaholmquist is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
