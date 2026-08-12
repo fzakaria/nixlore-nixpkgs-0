@@ -1,69 +1,24 @@
-From: "aszlig" <aszlig@nix.build>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/test-driver: Use types.lines for testScript
-Date: Wed, 12 Aug 2026 23:14:45 +0000
-Message-ID: <552059.patch.7c7e795df1d9@nixpkgs.nixlore.dev>
-In-Reply-To: <552059@nixpkgs.nixlore.dev>
-References: <552059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] cyan-skillfish-governor-smu: init at 0.4.12
+Date: Wed, 12 Aug 2026 23:16:42 +0000
+Message-ID: <552060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552059/commits/7c7e795df1d9804a9d3a66246352e110ce3b0047
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552060
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I usually write extensive test modules and more often than not, I want
-to use something like this:
+Bot-based backport to `release-26.05`, triggered by a label in #551858.
 
-  testScript = lib.mkBefore ''
-    ... some common initialisation ...
-  '';
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Unfortunately, the type of testScript is types.str, so right now I'm
-working around this using ugly things like this:
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-  options.testScript = lib.mkOption {
-    type = let
-      newType = types.either types.lines (types.functionTo types.lines);
-    in newType // {
-      typeMerge = lib.const newType;
-    };
-  };
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-While this results in roughly the same (using types.lines instead of
-types.str), I should not have to do this downstream, so hereby let's
-make it types.lines.
-
-Signed-off-by: aszlig <aszlig@nix.build>
 ---
- nixos/lib/testing/testScript.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/lib/testing/testScript.nix b/nixos/lib/testing/testScript.nix
-index e9da13d20c75..2ba9b682d3cb 100644
---- a/nixos/lib/testing/testScript.nix
-+++ b/nixos/lib/testing/testScript.nix
-@@ -8,12 +8,12 @@ testModuleArgs@{
- }:
- let
-   inherit (lib) mkOption types;
--  inherit (types) either str functionTo;
-+  inherit (types) either lines functionTo;
- in
- {
-   options = {
-     testScript = mkOption {
--      type = either str (functionTo str);
-+      type = either lines (functionTo lines);
-       apply =
-         v:
-         if lib.isFunction v then
-@@ -27,7 +27,7 @@ in
-       '';
-     };
-     testScriptString = mkOption {
--      type = str;
-+      type = lines;
-       readOnly = true;
-       internal = true;
-     };
+GitHub: https://github.com/NixOS/nixpkgs/pull/552060
+base-commit: e68b0fa3a4338a9344fb6a44beb8f82fe30bd652
