@@ -1,50 +1,24 @@
-From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fvs2: 0.9.0 -> 0.11.0
-Date: Wed, 12 Aug 2026 16:04:47 +0000
-Message-ID: <551930.patch.ef1c59d18ead@nixpkgs.nixlore.dev>
-In-Reply-To: <551930@nixpkgs.nixlore.dev>
-References: <551930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dokieli: update to 0-unstable-2026-08-10, fix license
+Date: Wed, 12 Aug 2026 16:05:52 +0000
+Message-ID: <551891.c5269314897@nixpkgs.nixlore.dev>
+In-Reply-To: <551891@nixpkgs.nixlore.dev>
+References: <551891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551930/commits/ef1c59d18ead33aafbe6fc3d315234ebbb322518
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551891#issuecomment-5269314897
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fv/fvs2/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/fv/fvs2/package.nix b/pkgs/by-name/fv/fvs2/package.nix
-index 5af2caeaea38..9956fc36c9ba 100644
---- a/pkgs/by-name/fv/fvs2/package.nix
-+++ b/pkgs/by-name/fv/fvs2/package.nix
-@@ -8,22 +8,22 @@ let
-   core = fetchFromGitHub {
-     owner = "fvs-lab";
-     repo = "core";
--    tag = "v0.1.1";
--    hash = "sha256-vEQhV9wInqxgJlSyhgp0BV5VaYBJVtqcPrdN2NP33i4=";
-+    tag = "v0.1.3";
-+    hash = "sha256-9AjUaTRBrcNr1yYakzXfLBuRCKqDIrVwrEKlQgb4m0o=";
-   };
- in
- buildGoModule (finalAttrs: {
-   pname = "fvs2";
--  version = "0.9.0";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "fvs-lab";
-     repo = "fvs2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lJZd9QbvjArYMSXG6qHcaxaAe5UOPpko/TXD2L8yxDA=";
-+    hash = "sha256-j/jUz/WGOy7qtGDfARtVf1Tv1thk434eRVbq3ePC7RQ=";
-   };
- 
--  vendorHash = "sha256-FUst0ccxpZS3NjvthQQE7CVlULWPhXj8KA2cOoksLGI=";
-+  vendorHash = "sha256-gzI8mKGJWRJqUkscOU3wXTscZO+9i6MLKCoyMLkymUY=";
- 
-   # Needed for build time tests
-   nativeBuildInputs = [ git ];
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-551891-to-release-26.05 origin/release-26.05
+cd .worktree/backport-551891-to-release-26.05
+git switch --create backport-551891-to-release-26.05
+git cherry-pick -x 194d2cb355ce90d5be35a384ec52d9917e6f6bfc 6e76e11deec272792042bcebddb63ce72724502f
+```
