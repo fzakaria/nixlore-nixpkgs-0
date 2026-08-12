@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.bitarray: 3.8.0 -> 3.10.1
-Date: Mon, 03 Aug 2026 10:13:14 +0000
-Message-ID: <437941.c5165054524@nixpkgs.nixlore.dev>
+Date: Wed, 12 Aug 2026 05:02:59 +0000
+Message-ID: <437941.c5262498139@nixpkgs.nixlore.dev>
 In-Reply-To: <437941@nixpkgs.nixlore.dev>
 References: <437941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437941#issuecomment-5165054524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437941#issuecomment-5262498139
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for python3Packages.bitarray is: Efficient arrays of booleans
 
 meta.homepage for python3Packages.bitarray is: https://github.com/ilanschnell/bitarray
 
-meta.changelog for python3Packages.bitarray is: https://github.com/ilanschnell/bitarray/raw/3.10.0/CHANGE_LOG
+meta.changelog for python3Packages.bitarray is: https://github.com/ilanschnell/bitarray/raw/3.10.1/CHANGE_LOG
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,16 +33,16 @@ meta.changelog for python3Packages.bitarray is: https://github.com/ilanschnell/b
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 3.10.0 with grep in /nix/store/b9d9c2bfjd7iklxrzfcmafiw2qzaazar-python3.14-bitarray-3.10.0
-- found 3.10.0 in filename of file in /nix/store/b9d9c2bfjd7iklxrzfcmafiw2qzaazar-python3.14-bitarray-3.10.0
+- found 3.10.1 with grep in /nix/store/lrjrl1fvl347fi3prh2ca02qc13sn0qj-python3.14-bitarray-3.10.1
+- found 3.10.1 in filename of file in /nix/store/lrjrl1fvl347fi3prh2ca02qc13sn0qj-python3.14-bitarray-3.10.1
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-95 total rebuild path(s)
+100 total rebuild path(s)
 
-93 package rebuild(s)
+94 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
@@ -56,6 +56,7 @@ electrum
 electrum-grs
 electrum-ltc
 esphome
+esphome-device-builder
 esptool
 greaseweazle
 ki
@@ -94,14 +95,13 @@ python313Packages.scancode-toolkit
 python313Packages.slither-analyzer
 python313Packages.sourmash
 python313Packages.spsdk
-python313Packages.web3
 ```
 **Instructions to test this update** (click to expand)
 ---
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/b9d9c2bfjd7iklxrzfcmafiw2qzaazar-python3.14-bitarray-3.10.0 \
+nix-store -r /nix/store/lrjrl1fvl347fi3prh2ca02qc13sn0qj-python3.14-bitarray-3.10.1 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -113,16 +113,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python3Packages.bitarray https://github.com/r-ryantm/nixpkgs/archive/58f8e5e879bc5edfa92b03de557100c2b5945c90.tar.gz
+nix-build -A python3Packages.bitarray https://github.com/r-ryantm/nixpkgs/archive/d008d828a30eed783d4f27378073e31f56187c96.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/58f8e5e879bc5edfa92b03de557100c2b5945c90#python3Packages.bitarray
+nix build github:r-ryantm/nixpkgs/d008d828a30eed783d4f27378073e31f56187c96#python3Packages.bitarray
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/b9d9c2bfjd7iklxrzfcmafiw2qzaazar-python3.14-bitarray-3.10.0
-ls -la /nix/store/b9d9c2bfjd7iklxrzfcmafiw2qzaazar-python3.14-bitarray-3.10.0/bin
+ls -la /nix/store/lrjrl1fvl347fi3prh2ca02qc13sn0qj-python3.14-bitarray-3.10.1
+ls -la /nix/store/lrjrl1fvl347fi3prh2ca02qc13sn0qj-python3.14-bitarray-3.10.1/bin
 ```
 ---
 
@@ -140,54 +140,53 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `58f8e5e879bc5edfa92b03de557100c2b5945c90`
+Commit: `d008d828a30eed783d4f27378073e31f56187c96`
 
 ---
 ### `x86_64-linux`
 
-  :x: 18 packages failed to build:
+  :x: 14 packages failed to build:
 
-- angr-management
 - echidna
-- babeldoc
-- ki
+- angr-management
 - python313Packages.angr
 - python313Packages.angrcli
 - python313Packages.angrop
+- python313Packages.slither-analyzer
 - python313Packages.sourmash
+- python313Packages.spsdk
+- python313Packages.web3
 - python314Packages.angr
 - python314Packages.angrcli
 - python314Packages.angrop
-- python313Packages.spsdk
-- python314Packages.slither-analyzer
 - python314Packages.sourmash
-- python314Packages.web3
 - python314Packages.spsdk
-- slither-analyzer
-- trezorctl
 
-  :white_check_mark: 68 packages built:
+  :white_check_mark: 73 packages built:
 
+- babeldoc
 - blockstream-electrs
 - btcli
 - cantoolz
 - electrum
+- esphome
 - esptool
 - greaseweazle
+- ki
 - lookup-license
 - lxmf
 - nomadnet
-- esphome
 - python313Packages.ailment
+- python313Packages.aiolifx
 - python313Packages.aiolifx-connection
 - python313Packages.aiolifx-effects
 - python313Packages.aiolifx-themes
 - python313Packages.airtouch5py
 - python313Packages.bitarray
 - python313Packages.bitstring
-- python313Packages.aiolifx
-- python313Packages.cle
 - python313Packages.bittensor
+- python313Packages.cle
+- python313Packages.colbert-ai
 - python313Packages.eth-account
 - python313Packages.eth-tester
 - python313Packages.lookup-license
@@ -200,9 +199,6 @@ Commit: `58f8e5e879bc5edfa92b03de557100c2b5945c90`
 - python313Packages.pyvex
 - python313Packages.rns
 - python313Packages.scancode-toolkit
-- python313Packages.slither-analyzer
-- python313Packages.colbert-ai
-- python313Packages.web3
 - python314Packages.ailment
 - python314Packages.aiolifx
 - python314Packages.aiolifx-connection
@@ -213,6 +209,7 @@ Commit: `58f8e5e879bc5edfa92b03de557100c2b5945c90`
 - python314Packages.bitstring
 - python314Packages.bittensor
 - python314Packages.cle
+- python314Packages.colbert-ai
 - python314Packages.eth-account
 - python314Packages.eth-tester
 - python314Packages.lookup-license
@@ -225,16 +222,20 @@ Commit: `58f8e5e879bc5edfa92b03de557100c2b5945c90`
 - python314Packages.pyvex
 - python314Packages.rns
 - python314Packages.scancode-toolkit
-- python314Packages.colbert-ai
+- python314Packages.slither-analyzer
+- esphome-device-builder
 - reticulated
 - rnmon
+- python314Packages.web3
 - rnsapi
 - sacad
 - sbom-compliance-tool
-- sideband
 - rns
+- slither-analyzer
+- sideband
 - tests.home-assistant-components.airtouch5
 - tests.home-assistant-components.lifx
+- trezorctl
 - tests.home-assistant-components.edl21
 
 ---
