@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mirrord: 3.243.0 -> 3.246.0
-Date: Wed, 12 Aug 2026 02:17:01 +0000
-Message-ID: <551356.merged.1786501021@nixpkgs.nixlore.dev>
-In-Reply-To: <551356@nixpkgs.nixlore.dev>
-References: <551356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnfc-nci: 2.4.1-unstable-2024-08-05 -> 2.4.1-unstable-2026-08-11
+Date: Wed, 12 Aug 2026 05:44:54 +0000
+Message-ID: <551490.r4913372631@nixpkgs.nixlore.dev>
+In-Reply-To: <551490@nixpkgs.nixlore.dev>
+References: <551490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551356
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551490#pullrequestreview-4913372631
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9f1ecd2aae350a20f9347816540ea9cfee73902.
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
