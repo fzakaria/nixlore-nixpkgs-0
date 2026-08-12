@@ -1,31 +1,27 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libarchive: enable structuredAttrs
-Date: Wed, 12 Aug 2026 18:22:20 +0000
-Message-ID: <551984.patch.27ff9592b5b7@nixpkgs.nixlore.dev>
-In-Reply-To: <551984@nixpkgs.nixlore.dev>
-References: <551984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] go-hass-agent: 14.12.0 -> 14.14.1
+Date: Wed, 12 Aug 2026 18:22:51 +0000
+Message-ID: <551980.c5270992605@nixpkgs.nixlore.dev>
+In-Reply-To: <551980@nixpkgs.nixlore.dev>
+References: <551980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551984/commits/27ff9592b5b79aabcc68f38b38546b339a25af71
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551980#issuecomment-5270992605
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libarchive/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libarchive/package.nix b/pkgs/by-name/li/libarchive/package.nix
-index 0f587a6260ac..7c0d0c9459e5 100644
---- a/pkgs/by-name/li/libarchive/package.nix
-+++ b/pkgs/by-name/li/libarchive/package.nix
-@@ -142,6 +142,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "http://libarchive.org";
-     description = "Multi-format archive and compression library";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551980`
+Commit: `6633dd90ce0bf1f540998b0433be6ba4e787464c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- go-hass-agent
