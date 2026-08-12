@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lasuite-meet: 1.25.2 -> 1.26.0
-Date: Wed, 12 Aug 2026 18:32:08 +0000
-Message-ID: <551983.merged.1786559528@nixpkgs.nixlore.dev>
-In-Reply-To: <551983@nixpkgs.nixlore.dev>
-References: <551983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.tekumara.typos-vscode: 0.1.51 -> 0.1.55
+Date: Wed, 12 Aug 2026 18:32:40 +0000
+Message-ID: <551741.r4919907752@nixpkgs.nixlore.dev>
+In-Reply-To: <551741@nixpkgs.nixlore.dev>
+References: <551741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551983
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551741#pullrequestreview-4919907752
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41bf50f61cea830c01e68922ba9fb6d8b79392eb.
+Approved.
+
+Binary updated in https://github.com/NixOS/nixpkgs/pull/551297
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
