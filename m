@@ -1,17 +1,15 @@
-From: "bobberb" <bobberb@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ortie: init at 2.1.0
-Date: Wed, 12 Aug 2026 18:50:20 +0000
-Message-ID: <551635.r4920054703@nixpkgs.nixlore.dev>
-In-Reply-To: <551635@nixpkgs.nixlore.dev>
-References: <551635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycdlib: 1.16.0 -> 1.20.0
+Date: Wed, 12 Aug 2026 18:50:24 +0000
+Message-ID: <551772.merged.1786560624@nixpkgs.nixlore.dev>
+In-Reply-To: <551772@nixpkgs.nixlore.dev>
+References: <551772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551635#pullrequestreview-4920054703
-X-GitHub-Login: bobberb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551772
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bobberb <bobberb@users.noreply.github.com>
+Merged into master as f21acf992feeafe22e13374ce9dfbe7a4c9e8014.
