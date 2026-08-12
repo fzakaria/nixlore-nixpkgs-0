@@ -1,93 +1,154 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "cootshk" <cootshk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openwith: remove
-Date: Wed, 12 Aug 2026 03:17:32 +0000
-Message-ID: <551727.patch.378a3cebc767@nixpkgs.nixlore.dev>
-In-Reply-To: <551727@nixpkgs.nixlore.dev>
-References: <551727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binaryen: 130 -> 131
+Date: Wed, 12 Aug 2026 03:42:23 +0000
+Message-ID: <551685.c5262009209@nixpkgs.nixlore.dev>
+In-Reply-To: <551685@nixpkgs.nixlore.dev>
+References: <551685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551727/commits/378a3cebc7675c31efddb657e46ee444593d6bf8
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551685#issuecomment-5262009209
+X-GitHub-Login: cootshk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openwith/package.nix | 41 ----------------------------
- pkgs/top-level/aliases.nix           |  1 +
- pkgs/top-level/darwin-aliases.nix    |  2 +-
- 3 files changed, 2 insertions(+), 42 deletions(-)
- delete mode 100644 pkgs/by-name/op/openwith/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openwith/package.nix b/pkgs/by-name/op/openwith/package.nix
-deleted file mode 100644
-index 7ff5bc4c8d82..000000000000
---- a/pkgs/by-name/op/openwith/package.nix
-+++ /dev/null
-@@ -1,41 +0,0 @@
--{
--  lib,
--  swiftPackages,
--  fetchFromGitHub,
--}:
--
--let
--  inherit (swiftPackages) stdenv swift;
--  inherit (stdenv.hostPlatform) darwinArch;
--in
--stdenv.mkDerivation {
--  pname = "openwith";
--  version = "unstable-2022-10-28";
--
--  src = fetchFromGitHub {
--    owner = "jdek";
--    repo = "openwith";
--    rev = "a8a99ba0d1cabee7cb470994a1e2507385c30b6e";
--    hash = "sha256-lysleg3qM2MndXeKjNk+Y9Tkk40urXA2ZdxY5KZNANo=";
--  };
--
--  nativeBuildInputs = [ swift ];
--
--  makeFlags = [ "openwith_${darwinArch}" ];
--
--  installPhase = ''
--    runHook preInstall
--    install openwith_${darwinArch} -D $out/bin/openwith
--    runHook postInstall
--  '';
--
--  meta = {
--    description = "Utility to specify which application bundle should open specific file extensions";
--    homepage = "https://github.com/jdek/openwith";
--    license = lib.licenses.unlicense;
--    maintainers = with lib.maintainers; [ zowoq ];
--    platforms = [
--      "aarch64-darwin"
--    ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index ad76492d72d1..0744b7f225d7 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1856,6 +1856,7 @@ mapAliases {
-   opensyclWithRocm = throw "'opensyclWithRocm' has been renamed to/replaced by 'adaptivecppWithRocm'"; # Converted to throw 2025-10-27
-   opentofu-ls = warnAlias "'opentofu-ls' has been renamed to 'tofu-ls'" tofu-ls; # Added 2025-06-10
-   opentracing-cpp = throw "'opentracingc-cpp' has been removed as it was archived upstream in 2024"; # Added 2025-10-19
-+  openwith = throw "'openwith' has been removed, doesn't seem to work correctly on macOS 26 or newer"; # Added 2026-08-12
-   openzwave = throw "openzwave was removed because upstream is no longer maintained. Consider using zwave-js-server"; # Added 2026-05-14
-   opera = throw "'opera' has been removed due to lack of maintenance in nixpkgs"; # Added 2025-05-19
-   opusTools = warnAlias "'opusTools' has been renamed to 'opus-tools'" opus-tools; # Added 2026-02-12
-diff --git a/pkgs/top-level/darwin-aliases.nix b/pkgs/top-level/darwin-aliases.nix
-index 72a7dbc9434a..ae22c028f23b 100644
---- a/pkgs/top-level/darwin-aliases.nix
-+++ b/pkgs/top-level/darwin-aliases.nix
-@@ -141,7 +141,7 @@ stubs
-   ### O ###
- 
-   opencflite = pkgs.opencflite; # added 2024-05-02
--  openwith = pkgs.openwith; # added 2025-11-28
-+  openwith = throw "'openwith' has been removed, doesn't seem to work correctly on macOS 26 or newer"; # Added 2026-08-12
- 
-   ### P ###
-   postLinkSignHook = throw "'darwin.postLinkSignHook' has been removed because it is obsolete"; # added 2025-02-23
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551685`
+Commit: `abbb49e258b2383d3d2d42d4149654fa7268f052`
+
+---
+### `x86_64-linux`
+
+  :x: 3 packages failed to build:
+
+- ente-desktop
+- ente-web
+- tuliprox
+
+  :white_check_mark: 52 packages built:
+
+- binaryen
+- emscripten
+- extism-js
+- faust (faust2)
+- faust-benchmark-tools
+- faust-physicalmodeling
+- faust2alqt
+- faust2csound
+- faust2firefox
+- faust2jack
+- faust2jackrust
+- faust2jaqt
+- faust2ladspa
+- faust2lv2
+- faust2sc
+- faust2sndfile
+- faustlive
+- fluffychat-web
+- go-away
+- graphite
+- idmail
+- immich
+- ironcalc
+- kapitonov-plugins-pack
+- lldap
+- lldap-cli
+- magnetophonDSP.CharacterCompressor
+- magnetophonDSP.CompBus
+- magnetophonDSP.ConstantDetuneChorus
+- magnetophonDSP.LazyLimiter
+- magnetophonDSP.MBdistortion
+- magnetophonDSP.RhythmDelay
+- magnetophonDSP.VoiceOfFaust
+- magnetophonDSP.faustCompressors
+- magnetophonDSP.pluginUtils
+- magnetophonDSP.shelfMultiBand
+- moospace
+- ocamlPackages.wasm_of_ocaml-compiler
+- ocamlPackages_latest.wasm_of_ocaml-compiler
+- open-music-kontrollers.mephisto
+- pagefind
+- python313Packages.rerun-sdk
+- python314Packages.rerun-sdk
+- rauthy
+- rerun
+- stalwart-webadmin
+- tambura
+- teleport (teleport_18)
+- teleport_17
+- tinygo
+- tpsecore
+- vlang
+
+---
+
+Error logs: `x86_64-linux`
+
+ente-desktop
+<pre>[Error: EMFILE: too many open files, open &#x27;/build/source/web/node_modules/@hugeicons/core-free-icons/dist/esm/SwipeUp06Icon.js&#x27;] {
+  errno: -24,
+  code: &#x27;EMFILE&#x27;,
+  syscall: &#x27;open&#x27;,
+  path: &#x27;/build/source/web/node_modules/@hugeicons/core-free-icons/dist/esm/SwipeUp06Icon.js&#x27;
+}
+error Command failed with exit code 1.
+info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
+error Command failed.
+Exit code: 1
+Command: /nix/store/jy3vlmdzmyjpb37r6r2n24lc3zarhjz3-nodejs-slim-24.18.1/bin/node
+Arguments: /nix/store/kcv7x69palz6x8ls6i1m6x15nvmk0pwq-yarn-1.22.22/libexec/yarn/lib/cli.js next build
+Directory: /build/source/web/apps/photos
+Output:
+
+info Visit https://yarnpkg.com/en/docs/cli/workspace for documentation about this command.
+error Command failed with exit code 1.
+info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
+error Command failed with exit code 1.
+info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.</pre>
+
+ente-web
+<pre>  code: &#x27;EMFILE&#x27;,
+  syscall: &#x27;open&#x27;,
+  path: &#x27;/build/source/web/node_modules/@hugeicons/core-free-icons/dist/esm/SquareArrowLeft03Icon.js&#x27;
+}
+unhandledRejection Error: EMFILE: too many open files, open &#x27;/build/source/web/node_modules/@hugeicons/core-free-icons/dist/esm/SquareArrowLeft03Icon.js&#x27;
+    at ignore-listed frames {
+  errno: -24,
+  code: &#x27;EMFILE&#x27;,
+  syscall: &#x27;open&#x27;,
+  path: &#x27;/build/source/web/node_modules/@hugeicons/core-free-icons/dist/esm/SquareArrowLeft03Icon.js&#x27;
+}
+
+ERROR: `npm run build:photos [...]` failed
+
+Here are a few things you can try, depending on the error:
+1. Make sure your build script (build:photos) exists
+  If there is none, set `dontNpmBuild = true`.
+2. If the error being thrown is something similar to &quot;error:0308010C:digital envelope routines::unsupported&quot;, add `NODE_OPTIONS = &quot;--openssl-legacy-provider&quot;` to your derivation
+  See https://github.com/webpack/webpack/issues/14532 for more information.
+</pre>
+
+tuliprox
+<pre>
+warning: struct `PlaylistAssistantContext` is never constructed
+ --&gt; frontend/src/app/components/playlist/assistant/playlist_assistant_context.rs:4:12
+  |
+4 | pub struct PlaylistAssistantContext {
+  |            ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: `frontend` (lib) generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 1m 33s
+[parse exception: duplicate export name (at 0:23517)]
+Fatal: error parsing wasm (try --debug for more info)
+2026-08-12T02:56:24.861872Z ERROR error
+error from build pipeline
+
+Caused by:
+    0: HTML build pipeline failed (1 errors), showing first
+    1: error from asset pipeline
+    2: running wasm-opt
+    3: wasm-opt call to executable &#x27;/nix/store/kr6s7hyg04jfpm6m7ksr2armjkys059n-binaryen-131/bin/wasm-opt&#x27; with args: &#x27;[&quot;--output=/build/source/target/wasm-opt/release/frontend_bg.wasm&quot;, &quot;-O&quot;, &quot;/build/source/frontend/dist/.stage/frontend-94ccecb5f30e7fad_bg.wasm&quot;, &quot;--all-features&quot;]&#x27; returned a bad status: exit status: 1
+2026-08-12T02:56:24.862003Z ERROR error from build pipeline</pre>
