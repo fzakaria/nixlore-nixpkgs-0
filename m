@@ -1,50 +1,42 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lmdb: 0.9.35 -> 0.9.36
-Date: Wed, 12 Aug 2026 08:47:56 +0000
-Message-ID: <551788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lmdb: 0.9.35 -> 0.9.36
+Date: Wed, 12 Aug 2026 08:47:57 +0000
+Message-ID: <551788.patch.7d3b01a9ffa5@nixpkgs.nixlore.dev>
+In-Reply-To: <551788@nixpkgs.nixlore.dev>
+References: <551788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551788/commits/7d3b01a9ffa51e7b71a0ff0021f55d0ce711a69f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/LMDB/lmdb/blob/LMDB_0.9.36/libraries/liblmdb/CHANGES
-Let's avoid 1.0 for now.  For example, some projects/users have issues because 1.0 can't use 0.9 DBs and vice versa.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Let's avoid 1.0 for now.  For example, some projects/users have issues
+because 1.0 can't use 0.9 DBs and vice versa.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551788
-base-commit: 9e31b6f39a7431c8f446d911f5524765870afe6c
+ pkgs/by-name/lm/lmdb/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/lm/lmdb/package.nix b/pkgs/by-name/lm/lmdb/package.nix
+index 41c92ea0c8b6..f228bf12fd4f 100644
+--- a/pkgs/by-name/lm/lmdb/package.nix
++++ b/pkgs/by-name/lm/lmdb/package.nix
+@@ -7,14 +7,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lmdb";
+-  version = "0.9.35";
++  version = "0.9.36";
+ 
+   src = fetchFromGitLab {
+     domain = "git.openldap.org";
+     owner = "openldap";
+     repo = "openldap";
+     rev = "LMDB_${version}";
+-    sha256 = "sha256-XkOeVqzKojRLojBLkXB0V9lypJnL5ZmGAwutn6aRQIU=";
++    sha256 = "sha256-iOwjUqR2ChCEUDsIFEetVktCD7Mx3R5JgHE+qIhBd5I=";
+   };
+ 
+   postUnpack = "sourceRoot=\${sourceRoot}/libraries/liblmdb";
