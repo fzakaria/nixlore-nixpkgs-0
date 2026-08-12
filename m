@@ -1,51 +1,45 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] unzip: enable strictDeps, enable structuredAttrs, modernize
-Date: Wed, 12 Aug 2026 18:05:40 +0000
-Message-ID: <551972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] unzip: enable strictDeps
+Date: Wed, 12 Aug 2026 18:05:41 +0000
+Message-ID: <551972.patch.9cab4b961995@nixpkgs.nixlore.dev>
+In-Reply-To: <551972@nixpkgs.nixlore.dev>
+References: <551972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551972/commits/9cab4b961995c67b0caaca2e4e3c0974ccd12db2
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Split off from https://github.com/NixOS/nixpkgs/pull/551108
-
-Tested via https://github.com/NixOS/nixpkgs/pull/551108#issuecomment-5244248102
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551972
-base-commit: 3ee75b4acfa778dbae8a86838d0b9a1e2e404f5f
+ pkgs/by-name/un/unzip/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/un/unzip/package.nix b/pkgs/by-name/un/unzip/package.nix
+index 5cc8f41bb05e..44fcf71d7127 100644
+--- a/pkgs/by-name/un/unzip/package.nix
++++ b/pkgs/by-name/un/unzip/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchurl,
+   bzip2,
++  bashNonInteractive,
+   enableNLS ? false,
+   libnatspec,
+ }:
+@@ -71,7 +72,13 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   nativeBuildInputs = [ bzip2 ];
+-  buildInputs = [ bzip2 ] ++ lib.optional enableNLS libnatspec;
++  buildInputs = [
++    bashNonInteractive # for zipgrep shebang
++    bzip2
++  ]
++  ++ lib.optional enableNLS libnatspec;
++
++  strictDeps = true;
+ 
+   makefile = "unix/Makefile";
+ 
