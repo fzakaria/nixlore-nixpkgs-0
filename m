@@ -1,48 +1,77 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] gst_all_1.gst-plugins-bad: update va plugin logic
-Date: Wed, 12 Aug 2026 11:53:53 +0000
-Message-ID: <551844.patch.3e0c01a9dd0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] gst_all_1.gst-plugins-bad: add vulkan support
+Date: Wed, 12 Aug 2026 11:53:54 +0000
+Message-ID: <551844.patch.f9f713b1e31a@nixpkgs.nixlore.dev>
 In-Reply-To: <551844@nixpkgs.nixlore.dev>
 References: <551844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551844/commits/3e0c01a9dd0d2db6ec00bd86a336d75e1abe0135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551844/commits/f9f713b1e31a8d472411440edc0e34d420e44937
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Robin Voetter <robin@streamhpc.com>
 ---
- pkgs/development/libraries/gstreamer/bad/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../libraries/gstreamer/bad/default.nix       | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-index 0320343c7979..814f71ad3cff 100644
+index 814f71ad3cff..d1a23219c23b 100644
 --- a/pkgs/development/libraries/gstreamer/bad/default.nix
 +++ b/pkgs/development/libraries/gstreamer/bad/default.nix
-@@ -115,6 +115,9 @@
+@@ -113,6 +113,11 @@
+   gst-plugins-bad,
+   apple-sdk_gstreamer,
    libexif,
++  vulkanSupport ? stdenv.hostPlatform.isLinux,
++  vulkan-headers,
++  vulkan-loader,
++  glslang,
++  libxkbcommon,
  }:
  
-+let
-+  vaSupport = gst-plugins-base.waylandEnabled && lib.meta.availableOn stdenv.hostPlatform libva;
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gst-plugins-bad";
-   version = "1.28.7";
-@@ -233,11 +236,13 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optionals ajaSupport [
-     libajantv2
+ let
+@@ -155,6 +160,10 @@ stdenv.mkDerivation (finalAttrs: {
+     gstreamer # for gst-tester-1.0
+     gobject-introspection
    ]
--  ++ lib.optionals (gst-plugins-base.waylandEnabled && stdenv.hostPlatform.isLinux) [
--    libva # vaapi requires libva -> libdrm -> libpciaccess, which is Linux-only in nixpkgs
-+  ++ lib.optionals gst-plugins-base.waylandEnabled [
-     wayland
-     wayland-protocols
-   ]
-+  ++ lib.optionals vaSupport [
-+    libva
++  ++ lib.optionals vulkanSupport [
++    # alternative: shaderc
++    glslang
 +  ]
-   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
-     # TODO: mjpegtools uint64_t is not compatible with guint64 on Darwin
-     mjpegtools
+   ++ lib.optionals enableDocumentation [
+     hotdoc
+   ]
+@@ -209,6 +218,11 @@ stdenv.mkDerivation (finalAttrs: {
+     wildmidi
+     svt-av1
+   ]
++  ++ lib.optionals vulkanSupport [
++    vulkan-headers
++    vulkan-loader
++    libxkbcommon
++  ]
+   ++ lib.optionals opencvSupport [
+     opencv4
+   ]
+@@ -323,7 +337,7 @@ stdenv.mkDerivation (finalAttrs: {
+     teletext = false;
+     tinyalsa = false;
+     voamrwbenc = false;
+-    vulkan = false; # Linux-only, and we haven't figured out yet which of the vulkan nixpkgs it needs
++    vulkan = vulkanSupport;
+     wasapi = false; # not packaged in nixpkgs as of writing / no Windows support
+     wasapi2 = false; # not packaged in nixpkgs as of writing / no Windows support
+     wpe = false; # required `wpe-webkit` library not packaged in nixpkgs as of writing
+@@ -415,7 +429,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch = ''
+     patchShebangs \
+-      scripts/extract-release-date-from-doap-file.py
++      scripts/extract-release-date-from-doap-file.py \
++      ext/vulkan/shaders/bin2array.py
+   '';
+ 
+   # This package has some `_("string literal")` string formats
