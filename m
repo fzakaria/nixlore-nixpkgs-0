@@ -1,29 +1,29 @@
 From: =?utf-8?q?Cl=C3=A9ment_Songis?= <5clemans585@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] jellyfin-plugin-tvdb: init at 22
-Date: Wed, 12 Aug 2026 16:41:42 +0000
-Message-ID: <551938.patch.f07dca1f8b40@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] jellyfin-plugin-webhook: init at 21
+Date: Wed, 12 Aug 2026 16:41:43 +0000
+Message-ID: <551938.patch.caca5482d387@nixpkgs.nixlore.dev>
 In-Reply-To: <551938@nixpkgs.nixlore.dev>
 References: <551938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551938/commits/f07dca1f8b4021a38526ddaa0a492e0a1d2f5ab6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551938/commits/caca5482d387f6ec5081b8c89deaa63857c262ce
 X-GitHub-Login: clement-songis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../je/jellyfin-plugin-tvdb/nuget-deps.json   | 297 ++++++++++++++++++
- .../je/jellyfin-plugin-tvdb/package.nix       |  27 ++
+ .../jellyfin-plugin-webhook/nuget-deps.json   | 297 ++++++++++++++++++
+ .../je/jellyfin-plugin-webhook/package.nix    |  27 ++
  2 files changed, 324 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin-plugin-tvdb/nuget-deps.json
- create mode 100644 pkgs/by-name/je/jellyfin-plugin-tvdb/package.nix
+ create mode 100644 pkgs/by-name/je/jellyfin-plugin-webhook/nuget-deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin-plugin-webhook/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin-plugin-tvdb/nuget-deps.json b/pkgs/by-name/je/jellyfin-plugin-tvdb/nuget-deps.json
+diff --git a/pkgs/by-name/je/jellyfin-plugin-webhook/nuget-deps.json b/pkgs/by-name/je/jellyfin-plugin-webhook/nuget-deps.json
 new file mode 100644
-index 000000000000..70f7b76735a3
+index 000000000000..8ad1e705cf49
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin-plugin-tvdb/nuget-deps.json
++++ b/pkgs/by-name/je/jellyfin-plugin-webhook/nuget-deps.json
 @@ -0,0 +1,297 @@
 +[
 +  {
@@ -32,9 +32,19 @@ index 000000000000..70f7b76735a3
 +    "hash": "sha256-PWuVT1kKjL8ulMtv9hWmg0nMChFh8skr34xUl3mQ0Y8="
 +  },
 +  {
++    "pname": "BouncyCastle.Cryptography",
++    "version": "2.6.2",
++    "hash": "sha256-Yjk2+x/RcVeccGOQOQcRKCiYzyx1mlFnhS5auCII+Ms="
++  },
++  {
 +    "pname": "Diacritics",
 +    "version": "4.0.17",
 +    "hash": "sha256-O1pOeOV7c+dfD/EjwiOmqYhP5RDZyosVOk0OjVuK5Eg="
++  },
++  {
++    "pname": "Handlebars.Net",
++    "version": "2.1.6",
++    "hash": "sha256-NHYBsscfLmPXH9uU2dKM+NWGmVuWXtXx94D8FuvLgkA="
 +  },
 +  {
 +    "pname": "ICU4N",
@@ -92,6 +102,11 @@ index 000000000000..70f7b76735a3
 +    "hash": "sha256-IvlwrWuTeyTM9P77oel1Y821L5g1FYXBH7mmGlHuT8A="
 +  },
 +  {
++    "pname": "MailKit",
++    "version": "4.16.0",
++    "hash": "sha256-4yyFxq8pJVTIgAJkyAYcuV2+/ZirENgUSk1OSD/gKIo="
++  },
++  {
 +    "pname": "Microsoft.EntityFrameworkCore",
 +    "version": "9.0.11",
 +    "hash": "sha256-c5RiSd/QPerOYUueN8G4wcmJG8/TmOiJniYI9gf2j8Q="
@@ -128,8 +143,8 @@ index 000000000000..70f7b76735a3
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration",
-+    "version": "9.0.4",
-+    "hash": "sha256-01yWDq/dHgU1Trx2OqVsXK/yobwVTClJXB07LrPc8lU="
++    "version": "9.0.11",
++    "hash": "sha256-Luot2bOpYOV0uM+ISdOCvtN1/IjZarj6aBWT+OdjT/o="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration.Abstractions",
@@ -137,19 +152,9 @@ index 000000000000..70f7b76735a3
 +    "hash": "sha256-bBvR5XeJpoim/4JUsDtp+z7GU2vx37NwjAjeXLc+Ycg="
 +  },
 +  {
-+    "pname": "Microsoft.Extensions.Configuration.Abstractions",
-+    "version": "9.0.4",
-+    "hash": "sha256-5hwq73FCWAJJ8Yb1VHaaryJJhUUiVsetPTrPLlo8N9o="
-+  },
-+  {
 +    "pname": "Microsoft.Extensions.Configuration.Binder",
 +    "version": "9.0.11",
 +    "hash": "sha256-worKwJgOouaOBOiwYIttp4jJQig7W9M3ZjPbv0f76Lk="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration.Binder",
-+    "version": "9.0.4",
-+    "hash": "sha256-l+qlHrdrqgvnveSMCO4qQx1QObAe5lMl80a4Kc3idzw="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection",
@@ -162,24 +167,19 @@ index 000000000000..70f7b76735a3
 +    "hash": "sha256-7ybl+oJ7NkkOX3Ns7KAgaHy3CP2LvI1VBTJ9WbMIYC0="
 +  },
 +  {
-+    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
-+    "version": "9.0.4",
-+    "hash": "sha256-6WcGpsAYRhrpHloEom0oVP7Ff4Gh/O1XWJETJJ3LvEQ="
-+  },
-+  {
 +    "pname": "Microsoft.Extensions.Diagnostics",
-+    "version": "9.0.4",
-+    "hash": "sha256-fmRuxerdHGVDFFJMpBv9DIzofBSxjLLsi1GvaGq1dUc="
++    "version": "9.0.11",
++    "hash": "sha256-uMx1pKHV76XTGrIpXQqoiEd4hEnUr77jmMiQ336Rvx0="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Diagnostics.Abstractions",
-+    "version": "9.0.4",
-+    "hash": "sha256-VgBfZLr/tqAOCW3i8g8lTgdpLU/g5vHfcOUpyoQESig="
++    "version": "9.0.11",
++    "hash": "sha256-kbhGSCfsrhh+aCU2l2bUpC6/r2UL42khFVp8mMJdZtQ="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Http",
-+    "version": "9.0.4",
-+    "hash": "sha256-gciOa0FAKivI5f/dzbsbS5HniIx9TJ4BTeBZ9In+fAo="
++    "version": "9.0.11",
++    "hash": "sha256-NEO01kc0eH4ZnPyMYO+hwEcllUesxf/xLXEGhj65pLM="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging",
@@ -187,19 +187,9 @@ index 000000000000..70f7b76735a3
 +    "hash": "sha256-AGNOGjQ1xEM3ct5iM21TeaJ/zdLtt+UduTUUs5WQi1E="
 +  },
 +  {
-+    "pname": "Microsoft.Extensions.Logging",
-+    "version": "9.0.4",
-+    "hash": "sha256-Vj+NGOamKeuMrLNUWlVKFFkz7IKGIv6h1A5X4CK9D5E="
-+  },
-+  {
 +    "pname": "Microsoft.Extensions.Logging.Abstractions",
 +    "version": "9.0.11",
 +    "hash": "sha256-hk1zL4wTkoix+681q7MC/B9VLThibu4L01Pj6ZtNy14="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging.Abstractions",
-+    "version": "9.0.4",
-+    "hash": "sha256-n0ZRhQ7U/5Kv1hVqUXGoa5gfrhzcy77yFhfonjq6VFc="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Options",
@@ -207,24 +197,14 @@ index 000000000000..70f7b76735a3
 +    "hash": "sha256-e7yi+sje07SUUxbZ6+ZjvcFMgUtpLZ8vz1KdPinF310="
 +  },
 +  {
-+    "pname": "Microsoft.Extensions.Options",
-+    "version": "9.0.4",
-+    "hash": "sha256-QyjtRCG+L9eyH/UWHf/S+7/ZiSOmuGNoKGO9nlXmjxI="
-+  },
-+  {
 +    "pname": "Microsoft.Extensions.Options.ConfigurationExtensions",
-+    "version": "9.0.4",
-+    "hash": "sha256-fhI6GGzVC5edaS/QEdl+2WL8/P6u/+wyq9nkLW17X64="
++    "version": "9.0.11",
++    "hash": "sha256-fF1WP/ul30X8lCXZ9Es6zDpzGzQZ+0uPH1wQnp9Dj84="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Primitives",
 +    "version": "9.0.11",
 +    "hash": "sha256-T1t0dsPVxP0TrmXfPXsA+wZKgS7TecZXvRS261G+KY8="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Primitives",
-+    "version": "9.0.4",
-+    "hash": "sha256-v/Ygyo1TMTUbnhdQSV2wzD4FOgAEWd1mpESo3kZ557g="
 +  },
 +  {
 +    "pname": "Microsoft.NETCore.Platforms",
@@ -235,6 +215,21 @@ index 000000000000..70f7b76735a3
 +    "pname": "Microsoft.NETCore.Targets",
 +    "version": "1.1.0",
 +    "hash": "sha256-0AqQ2gMS8iNlYkrD+BxtIg7cXMnr9xZHtKAuN4bjfaQ="
++  },
++  {
++    "pname": "MimeKit",
++    "version": "4.16.0",
++    "hash": "sha256-yWGXVm+EHvBSsZlVHdWdD+rVwdf/5hHxsUfJMSd2Afo="
++  },
++  {
++    "pname": "MQTTnet",
++    "version": "4.3.7.1207",
++    "hash": "sha256-1XRXD9KztTiJGWjOjNBWeP26OV3/jbCZWFSt7Gt5Y3w="
++  },
++  {
++    "pname": "MQTTnet.Extensions.ManagedClient",
++    "version": "4.3.7.1207",
++    "hash": "sha256-Kbv6D2D/0HFzuMkIOj7WzKwBFqTn0UtXyHYL0VTd3hc="
 +  },
 +  {
 +    "pname": "NEbml",
@@ -283,8 +278,18 @@ index 000000000000..70f7b76735a3
 +  },
 +  {
 +    "pname": "StyleCop.Analyzers",
-+    "version": "1.1.118",
-+    "hash": "sha256-CjC1f5z0sP15F6FeXqIDOtZLHqgjmQTzpsIrRkxXREI="
++    "version": "1.2.0-beta.556",
++    "hash": "sha256-97YYQcr5vZxTvi36608eUkA1wb6xllZQ7UcXbjrYIfU="
++  },
++  {
++    "pname": "StyleCop.Analyzers.Unstable",
++    "version": "1.2.0.556",
++    "hash": "sha256-aVop7a9r+X2RsZETgngBm3qQPEIiPBWgHzicGSTEymc="
++  },
++  {
++    "pname": "System.Formats.Asn1",
++    "version": "8.0.1",
++    "hash": "sha256-may/Wg+esmm1N14kQTG4ESMBi+GQKPp0ZrrBo/o6OXM="
 +  },
 +  {
 +    "pname": "System.Globalization",
@@ -302,9 +307,9 @@ index 000000000000..70f7b76735a3
 +    "hash": "sha256-51813WXpBIsuA6fUtE5XaRQjcWdQ2/lmEokJt97u0Rg="
 +  },
 +  {
-+    "pname": "System.Text.Json",
-+    "version": "6.0.1",
-+    "hash": "sha256-LuMllKUXb62Hiifu7uIU2mnJNj/HnDkQ5CCDt5uauzM="
++    "pname": "System.Security.Cryptography.Pkcs",
++    "version": "8.0.1",
++    "hash": "sha256-KMNIkJ3yQ/5O6WIhPjyAIarsvIMhkp26A6aby5KkneU="
 +  },
 +  {
 +    "pname": "System.Text.Json",
@@ -315,18 +320,13 @@ index 000000000000..70f7b76735a3
 +    "pname": "System.Threading.Tasks.Dataflow",
 +    "version": "9.0.11",
 +    "hash": "sha256-9CynbdnW9sOSoP667Nj34AuWD0kzsTGRzY4PS/EK3hc="
-+  },
-+  {
-+    "pname": "Tvdb.Sdk",
-+    "version": "4.7.10",
-+    "hash": "sha256-gztGHgGp7wujW8RWWjAgmlKvxszWXdnI9lCwtodHuHI="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin-plugin-tvdb/package.nix b/pkgs/by-name/je/jellyfin-plugin-tvdb/package.nix
+diff --git a/pkgs/by-name/je/jellyfin-plugin-webhook/package.nix b/pkgs/by-name/je/jellyfin-plugin-webhook/package.nix
 new file mode 100644
-index 000000000000..6272ad90a5ce
+index 000000000000..18b843e5a291
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin-plugin-tvdb/package.nix
++++ b/pkgs/by-name/je/jellyfin-plugin-webhook/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  lib,
@@ -335,23 +335,23 @@ index 000000000000..6272ad90a5ce
 +}:
 +
 +buildJellyfinPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-tvdb";
-+  version = "22";
++  pname = "jellyfin-plugin-webhook";
++  version = "21";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-tvdb";
++    repo = "jellyfin-plugin-webhook";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-3cTzCKKgvnwwdaCJv70qAl5j73hixM4cCKVr1KOLh5A=";
++    hash = "sha256-a51Ff9G5LP+obf0ELzV6VEXParwU3Jv9zbCF61cC3UY=";
 +  };
 +
-+  projectFile = "Jellyfin.Plugin.Tvdb.sln";
++  projectFile = "Jellyfin.Plugin.Webhook.sln";
 +  nugetDeps = ./nuget-deps.json;
 +
 +  meta = {
-+    description = "TheTVDB metadata provider for Jellyfin";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-tvdb";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-tvdb/releases/tag/v${finalAttrs.version}";
++    description = "Server event notifications over webhooks for Jellyfin";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-webhook";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-webhook/releases/tag/v${finalAttrs.version}";
 +    maintainers = with lib.maintainers; [ clement-songis ];
 +  };
 +})
