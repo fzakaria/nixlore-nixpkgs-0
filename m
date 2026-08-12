@@ -1,15 +1,21 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "davidedellagiustina" <davidedellagiustina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plzip: disable tests on darwin
-Date: Mon, 10 Aug 2026 23:22:55 +0000
-Message-ID: <504319.merged.1786404175@nixpkgs.nixlore.dev>
-In-Reply-To: <504319@nixpkgs.nixlore.dev>
-References: <504319@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gnome-keyring: keyring sometimes fails to unlock after login
+Date: Wed, 12 Aug 2026 07:18:33 +0000
+Message-ID: <504370.c5263579931@nixpkgs.nixlore.dev>
+In-Reply-To: <504370@nixpkgs.nixlore.dev>
+References: <504370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504319
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504370#issuecomment-5263579931
+X-GitHub-Login: davidedellagiustina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bce887fc3ebfcbfa2bf1c8b684ed718f7be5d07.
+@fxzzi Were you able to solve this? I believe I'm experiencing the same issue.
+My setup:
+- latest NixOS stable 26.05;
+- Linux 7.1.7;
+- full Gnome DE with GDM.
+
+Additionally, no password (not even empty) can unlock my keyring once I get into this state -- the only "solution" is rebooting and hoping the next time it works.
