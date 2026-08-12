@@ -1,39 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "XDuskAshes" <XDuskAshes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zvbi: 0.2.44 -> 0.2.45
-Date: Wed, 12 Aug 2026 21:21:48 +0000
-Message-ID: <552042.patch.709a758bfcd6@nixpkgs.nixlore.dev>
-In-Reply-To: <552042@nixpkgs.nixlore.dev>
-References: <552042@nixpkgs.nixlore.dev>
+Subject: Re: we should instantly close PRs that don't contain the automation/ai and contribution checkboxs
+Date: Wed, 12 Aug 2026 21:25:11 +0000
+Message-ID: <551976.c5272968808@nixpkgs.nixlore.dev>
+In-Reply-To: <551976@nixpkgs.nixlore.dev>
+References: <551976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552042/commits/709a758bfcd66bdecf728767aa69714b7c35e8ad
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551976#issuecomment-5272968808
+X-GitHub-Login: XDuskAshes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/zapping-vbi/zvbi/compare/v0.2.44...v0.2.45
----
- pkgs/by-name/zv/zvbi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/zv/zvbi/package.nix b/pkgs/by-name/zv/zvbi/package.nix
-index 50c58744efab..ea33b1e12e8e 100644
---- a/pkgs/by-name/zv/zvbi/package.nix
-+++ b/pkgs/by-name/zv/zvbi/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zvbi";
--  version = "0.2.44";
-+  version = "0.2.45";
- 
-   src = fetchFromGitHub {
-     owner = "zapping-vbi";
-     repo = "zvbi";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-knc9PejugU6K4EQflfz91keZr3ZJqZu2TKFQFFJrxiI=";
-+    hash = "sha256-Nkg/Y7tHYAEi3ndbiJwwutVrGCOIE5RUCNQW3j12BkM=";
-   };
- 
-   configureFlags = lib.optionals (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) [
+I third this. 👍
