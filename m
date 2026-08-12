@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] kanshi: 1.8.0 -> 1.9.0, nixos/kanshi: init module
-Date: Fri, 07 Aug 2026 20:30:31 +0000
-Message-ID: <497540.merged.1786134631@nixpkgs.nixlore.dev>
-In-Reply-To: <497540@nixpkgs.nixlore.dev>
-References: <497540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/solaar: init
+Date: Wed, 12 Aug 2026 17:27:00 +0000
+Message-ID: <497516.merged.1786555620@nixpkgs.nixlore.dev>
+In-Reply-To: <497516@nixpkgs.nixlore.dev>
+References: <497516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497540
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497516
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26fadffb9845d1be98ac6f5d50fc5a398f9fb227.
+Merged into master as 3e115947440d81a8c297d743aace06c19d1cc591.
