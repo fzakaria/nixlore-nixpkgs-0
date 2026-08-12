@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] libssh: 0.12.1 -> 0.12.2
-Date: Wed, 12 Aug 2026 06:50:38 +0000
-Message-ID: <550165.merged.1786517438@nixpkgs.nixlore.dev>
-In-Reply-To: <550165@nixpkgs.nixlore.dev>
-References: <550165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] libssh2: apply debian patches for CVE-2026-6603[2345]
+Date: Wed, 12 Aug 2026 06:53:49 +0000
+Message-ID: <550166.merged.1786517629@nixpkgs.nixlore.dev>
+In-Reply-To: <550166@nixpkgs.nixlore.dev>
+References: <550166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550166
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as 11c69f23f2093edcb273372750ed194dba95297e.
+Merged into staging-26.05 as 02fda3ae36d48d19b44538936d0f68808e910509.
