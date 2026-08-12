@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "grische" <grische@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spec-kit: 0.0.90 -> 0.8.12
-Date: Tue, 11 Aug 2026 08:51:57 +0000
-Message-ID: <522387.closed.1786438317@nixpkgs.nixlore.dev>
-In-Reply-To: <522387@nixpkgs.nixlore.dev>
-References: <522387@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python313Packages.pipx
+Date: Wed, 12 Aug 2026 06:55:22 +0000
+Message-ID: <522307.c5263378474@nixpkgs.nixlore.dev>
+In-Reply-To: <522307@nixpkgs.nixlore.dev>
+References: <522307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522387
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522307#issuecomment-5263378474
+X-GitHub-Login: grische
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This is not limited to python313Packages.pipx, but affects python311Packages.pipx up to python315Packages.pipx
