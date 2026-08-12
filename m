@@ -1,12 +1,12 @@
 From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chromium,chromedriver: 151.0.7922.108 -> 151.0.7922.137
-Date: Wed, 12 Aug 2026 18:23:27 +0000
-Message-ID: <551986.patch.4d763be49a7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ungoogled-chromium: 151.0.7922.108-1 -> 151.0.7922.137-1
+Date: Wed, 12 Aug 2026 18:23:28 +0000
+Message-ID: <551986.patch.d160af909b41@nixpkgs.nixlore.dev>
 In-Reply-To: <551986@nixpkgs.nixlore.dev>
 References: <551986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551986/commits/4d763be49a7d532ef3d69d5b3f80fff4a0c6772a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551986/commits/d160af909b418f7fdb3fa46d32f9db73c7a1b8bf
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,31 +20,35 @@ CVEs:
 CVE-2026-19556 CVE-2026-19557 CVE-2026-19558 CVE-2026-19559
 CVE-2026-19560
 
-(cherry picked from commit 4097dbc277a02c964172ab4647d50223c5bc9131)
+(cherry picked from commit 9259541b1652dae633707ff840858fd397df66bc)
 ---
- .../networking/browsers/chromium/info.json    | 20 +++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ .../networking/browsers/chromium/info.json     | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index 2fe7c7ab6701..a04b78e945f6 100644
+index a04b78e945f6..26ca26ba96be 100644
 --- a/pkgs/applications/networking/browsers/chromium/info.json
 +++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -1,10 +1,10 @@
- {
-   "chromium": {
+@@ -838,7 +838,7 @@
+     }
+   },
+   "ungoogled-chromium": {
 -    "version": "151.0.7922.108",
 +    "version": "151.0.7922.137",
-     "chromedriver": {
--      "version": "151.0.7922.109",
--      "hash_darwin": "sha256-VzMu90gOs02icI3PgvpNYXeE5c0QjCVB9CpM287roZo=",
--      "hash_darwin_aarch64": "sha256-5djEbPAayOVr8hr2VfXvlU4W6F+Kd/wiCt5NvQtgoOY="
-+      "version": "151.0.7922.138",
-+      "hash_darwin": "sha256-SW+gKW+GuPwVrJwFdFw6WmECOVXzfRT6tWCIRHoYrok=",
-+      "hash_darwin_aarch64": "sha256-qUVhQo3JTPU5MP0RkVSAyk3iQTy/MWvE7Kab1BoI+Vg="
-     },
      "deps": {
        "depot_tools": {
-@@ -21,8 +21,8 @@
+         "rev": "94e89b10b92cc9d6e58fc8d1b6474b7d29e8a114",
+@@ -850,16 +850,16 @@
+         "hash": "sha256-T2LdISIkp8fcUli5ZetTqrESBAc7coJhWdJv7I+o9kk="
+       },
+       "ungoogled-patches": {
+-        "rev": "151.0.7922.108-1",
+-        "hash": "sha256-EhnX4fkuKTTIF6wztKWitrjNzKUf36fAnr7lUkJqJtQ="
++        "rev": "151.0.7922.137-1",
++        "hash": "sha256-QIkhRquVqD22P1UBJ+Qv0LEI118v7PDt3hQCIl1ScQ4="
+       },
+       "npmHash": "sha256-pF0JtwFpPC4/fodbhSJnQKkczA9WlDg4VqEAy9aDVLg="
+     },
      "DEPS": {
        "src": {
          "url": "https://chromium.googlesource.com/chromium/src.git",
@@ -55,7 +59,7 @@ index 2fe7c7ab6701..a04b78e945f6 100644
          "recompress": true
        },
        "src/third_party/clang-format/script": {
-@@ -657,8 +657,8 @@
+@@ -1494,8 +1494,8 @@
        },
        "src/third_party/skia": {
          "url": "https://skia.googlesource.com/skia.git",
@@ -66,7 +70,7 @@ index 2fe7c7ab6701..a04b78e945f6 100644
        },
        "src/third_party/smhasher/src": {
          "url": "https://chromium.googlesource.com/external/smhasher.git",
-@@ -827,8 +827,8 @@
+@@ -1664,8 +1664,8 @@
        },
        "src/v8": {
          "url": "https://chromium.googlesource.com/v8/v8.git",
