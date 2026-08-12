@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] go-hass-agent: 14.14.1 -> 14.15.0
-Date: Wed, 12 Aug 2026 19:03:54 +0000
-Message-ID: <551997.merged.1786561434@nixpkgs.nixlore.dev>
-In-Reply-To: <551997@nixpkgs.nixlore.dev>
-References: <551997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aegisbpf: init at 0.10.0-unstable-2026-08-12
+Date: Wed, 12 Aug 2026 19:04:12 +0000
+Message-ID: <551808.c5271449174@nixpkgs.nixlore.dev>
+In-Reply-To: <551808@nixpkgs.nixlore.dev>
+References: <551808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551997
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551808#issuecomment-5271449174
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 355c24798ce74f9a1d6ae93c81b604061e0bbb40.
+Note also that providing comments from AI tools(which your reply to me appears to be) is also in violation of the policy, as it must be disclosed separately. Please ensure you(the human, not the AI model) have read and understand the policy in its entirety.
