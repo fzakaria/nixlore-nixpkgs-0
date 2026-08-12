@@ -1,17 +1,27 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "cybardev" <cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cutefetch: init at 3.3.0
-Date: Wed, 12 Aug 2026 21:05:14 +0000
-Message-ID: <543971.r4921123675@nixpkgs.nixlore.dev>
-In-Reply-To: <543971@nixpkgs.nixlore.dev>
-References: <543971@nixpkgs.nixlore.dev>
+Date: Wed, 12 Aug 2026 23:51:35 +0000
+Message-ID: <543971.rc3771228585@nixpkgs.nixlore.dev>
+In-Reply-To: <543971.rc3770288880@nixpkgs.nixlore.dev>
+References: <543971@nixpkgs.nixlore.dev> <543971.rc3770288880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543971#pullrequestreview-4921123675
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543971#discussion_r3771228585
+X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cu/cutefetch/package.nix b/pkgs/by-name/cu/cutefetch/package.nix
+> @@ -0,0 +1,86 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p "$out/bin"
+> +    cp cutefetch "$out/bin/cutefetch"
+> +    chmod +x "$out/bin/cutefetch"
 
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+That's a lot better, thanks. Implemented.
