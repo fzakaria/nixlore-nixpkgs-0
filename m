@@ -1,27 +1,22 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] auto-patchelf & patchelf: add options to generate relative RPATHs ($ORIGIN)
-Date: Wed, 12 Aug 2026 14:52:19 +0000
-Message-ID: <534339.c5268464436@nixpkgs.nixlore.dev>
+Date: Wed, 12 Aug 2026 15:11:24 +0000
+Message-ID: <534339.c5268690007@nixpkgs.nixlore.dev>
 In-Reply-To: <534339@nixpkgs.nixlore.dev>
 References: <534339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534339#issuecomment-5268464436
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534339#issuecomment-5268690007
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just merged a different PR in the same area. Less invasive though. Give me some time to review this one and see where they overlap.
+Yes, I've been aware of this PR, and exchanged some messages with @fzakaria about it (but then didn't end up trying to solve this in the one PR to keep the scope small).
 
-Le 12 août 2026 15:49:43 GMT+02:00, John Ericson ***@***.***> a écrit :
->Ericson2314 left a comment (NixOS/nixpkgs#534339)
->
->Especially with all the good kernel work @fzakaria has brought into existence that complements this, should we get this merged?
->
->-- 
->Reply to this email directly or view it on GitHub:
->https://github.com/NixOS/nixpkgs/pull/534339#issuecomment-5267703584
->You are receiving this because your review was requested.
->
->Message ID: ***@***.***>
+If I'm not totally wrong, the only thing preventing the logic landed in https://github.com/NixOS/nixpkgs/pull/551485 from also being usable for the "relativizing towards store dir" would be to add a flag to extend the `for containing_path in paths_to_patch` loop.
+
+This would then cause `auto_patchelf_file` to be called with )an)other path(s) as `containing_path` (`--extra-relativize-rpath-path[s]` maybe?). Then the setup hook could pass this with it set to `${builtins.storeDir}`.
+
+I'd personally prefer this approach over adding somewhat redundant logic, and making auto-patchelf read env vars on its own.
+`auto-patchelf` doesn't only run inside the build sandbox, so it shouldn't assume to be run inside of it, and the env var to be present.
