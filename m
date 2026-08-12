@@ -1,53 +1,100 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pytensor: 3.2.4 -> 3.3.0
-Date: Wed, 12 Aug 2026 10:37:42 +0000
-Message-ID: <551815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pytensor: 3.2.4 -> 3.3.0
+Date: Wed, 12 Aug 2026 10:37:43 +0000
+Message-ID: <551815.patch.edb1b81a426b@nixpkgs.nixlore.dev>
+In-Reply-To: <551815@nixpkgs.nixlore.dev>
+References: <551815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551815/commits/edb1b81a426ba678fa0033b65ad2d869597fc976
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/pymc-devs/pytensor/compare/rel-3.2.4...rel-3.3.0
 
-## Things done
-
-- **python3Packages.pytensor: 3.2.4 -> 3.3.0** ([Diff](https://github.com/pymc-devs/pytensor/compare/rel-3.2.4...rel-3.3.0), [Changelog](https://github.com/pymc-devs/pytensor/releases/tag/rel-3.3.0))
-- **python3Packages.pymc: 6.2.0 -> 6.3.1** ([Diff](https://github.com/pymc-devs/pymc/compare/v6.2.0...v6.3.1), [Changelog](https://github.com/pymc-devs/pymc/releases/tag/v6.3.1))
-
-cc @bcdarwin @nidabdella
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/pymc-devs/pytensor/releases/tag/rel-3.3.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551815
-base-commit: c8a9aac03d28eba6674285bf78c5c9470ac0e750
+ .../python-modules/pytensor/default.nix       | 26 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytensor/default.nix b/pkgs/development/python-modules/pytensor/default.nix
+index 4a63d60eb4f7..1f9de3b56fce 100644
+--- a/pkgs/development/python-modules/pytensor/default.nix
++++ b/pkgs/development/python-modules/pytensor/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
++  pythonAtLeast,
+ 
+   # build-system
+   setuptools,
+@@ -25,7 +26,6 @@
+   pytest-benchmark,
+   pytest-mock,
+   pytestCheckHook,
+-  tensorflow-probability,
+   writableTmpDirAsHomeHook,
+ 
+   nix-update-script,
+@@ -33,7 +33,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pytensor";
+-  version = "3.2.4";
++  version = "3.3.0";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -44,7 +44,7 @@ buildPythonPackage (finalAttrs: {
+     postFetch = ''
+       sed -i 's/git_refnames = "[^"]*"/git_refnames = " (tag: ${finalAttrs.src.tag})"/' $out/pytensor/_version.py
+     '';
+-    hash = "sha256-m+uAf5K7biExv8rmOsyCMAVoKSSRAgm0ugw54s2JvMs=";
++    hash = "sha256-Kq/kLjdDS/NHveeFmoy0PiHLLXviPpU2zf3lcXhx7Sk=";
+   };
+ 
+   # DeprecationWarning: scipy.linalg: the `lwork` keyword is deprecated and no longer in use as of
+@@ -75,6 +75,9 @@ buildPythonPackage (finalAttrs: {
+     setuptools
+   ];
+ 
++  # `tensorflow-probability` is deliberately omitted: it only unlocks a handful of jax tests but
++  # drags in `tensorflow-bin`/`tf2onnx`, which fail to evaluate on Python 3.14 and on Darwin.
++  # Most of them are guarded upstream by `TFP_INSTALLED`, the rest are listed in `disabledTests`.
+   nativeCheckInputs = [
+     jax
+     jaxlib
+@@ -82,7 +85,6 @@ buildPythonPackage (finalAttrs: {
+     pytest-benchmark
+     pytest-mock
+     pytestCheckHook
+-    tensorflow-probability
+     writableTmpDirAsHomeHook
+   ];
+ 
+@@ -98,6 +100,22 @@ buildPythonPackage (finalAttrs: {
+   disabledTests = [
+     # AssertionError: Not equal to tolerance rtol=0.0001, atol=0
+     "test_Searchsorted"
++
++    # `det` of a singular matrix: jax returns -1.3e-116 where numpy returns 0.0
++    "test_jax_basic"
++
++    # NotImplementedError: No JAX implementation for Op {betaincinv,gammainccinv,gammaincinv}.
++    # These need `tensorflow-probability` but, unlike the other tfp tests, are not guarded
++    # upstream by `TFP_INSTALLED`.
++    "test_betaincinv"
++    "test_gammainccinv"
++    "test_gammaincinv"
++  ]
++  ++ lib.optionals (pythonAtLeast "3.14") [
++    # These hardcode `getrefcount(x) == 3`, but CPython 3.14 passes locals to calls as borrowed
++    # references, so the count is one lower.
++    "test_sparse_creation_refcount"
++    "test_sparse_passthrough_refcount"
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # Numerical assertion error
