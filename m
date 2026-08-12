@@ -1,27 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscadPackages.bosl2: init at 2.0.749
-Date: Wed, 12 Aug 2026 09:16:54 +0000
-Message-ID: <551689.rc3765103855@nixpkgs.nixlore.dev>
-In-Reply-To: <551689.rc3764951777@nixpkgs.nixlore.dev>
-References: <551689@nixpkgs.nixlore.dev> <551689.rc3764951777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openwith: remove
+Date: Wed, 12 Aug 2026 09:17:38 +0000
+Message-ID: <551727.r4914907018@nixpkgs.nixlore.dev>
+In-Reply-To: <551727@nixpkgs.nixlore.dev>
+References: <551727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551689#discussion_r3765103855
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551727#pullrequestreview-4914907018
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/openscad-packages/bosl2/default.nix b/pkgs/development/openscad-packages/bosl2/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    owner = "BelfrySCAD";
-> +    repo = "BOSL2";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-YUJGllNgkw+w1fzsa8rzxyjKq2ZawrcuoRpqY7rTAxc=";
-> +  };
-> +
-> +  meta = {
-> +    description = "The Belfry OpenScad Library, v2.0. An OpenSCAD library of shapes, masks, and manipulators to make working with OpenSCAD easier. BETA";
+Approved.
 
-Maybe keeping `(beta)` after `v2.0` would still be a good idea
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
