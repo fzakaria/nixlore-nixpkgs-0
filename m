@@ -1,23 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-doc: enable structuredAttrs, use finalAttrs
-Date: Wed, 12 Aug 2026 18:36:09 +0000
-Message-ID: <551629.r4919935651@nixpkgs.nixlore.dev>
-In-Reply-To: <551629@nixpkgs.nixlore.dev>
-References: <551629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piped: 0-unstable-2026-07-06 -> 0-unstable-2026-08-09
+Date: Wed, 12 Aug 2026 18:36:29 +0000
+Message-ID: <551736.merged.1786559789@nixpkgs.nixlore.dev>
+In-Reply-To: <551736@nixpkgs.nixlore.dev>
+References: <551736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551629#pullrequestreview-4919935651
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551736
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- Diff LGTM
-- Verified that `gtk-doc` builds on `x86_64-linux`
-- Verified that the only build output differences before vs. after this change are store path differences wrt gtk-doc
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Merged into master as f45221aa3df9b9c05caa08d372f702a5ffeff24f.
