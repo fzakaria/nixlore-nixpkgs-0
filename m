@@ -1,181 +1,179 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] nixos/tests: pkgs.lib -> lib
-Date: Wed, 12 Aug 2026 09:14:57 +0000
-Message-ID: <551799.patch.6198185d7e6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] nixos/tests: remove/disallow unused arguments
+Date: Wed, 12 Aug 2026 09:14:58 +0000
+Message-ID: <551799.patch.fd48c0091614@nixpkgs.nixlore.dev>
 In-Reply-To: <551799@nixpkgs.nixlore.dev>
 References: <551799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551799/commits/6198185d7e6f4036509db2057da8eb47f4c85258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551799/commits/fd48c009161437b5cd4d8f631598fd768567ecf2
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+These are normal imports, so the calls are normal calls, where we
+don't want unused arguments to go unnoticed.
 ---
- nixos/tests/all-tests.nix | 47 +++++++++++++--------------------------
- 1 file changed, 16 insertions(+), 31 deletions(-)
+ nixos/tests/all-tests.nix                                | 2 +-
+ nixos/tests/calibre-server.nix                           | 1 -
+ nixos/tests/certmgr.nix                                  | 2 +-
+ nixos/tests/etcd/default.nix                             | 1 -
+ nixos/tests/hadoop/default.nix                           | 2 +-
+ nixos/tests/limine/default.nix                           | 1 -
+ nixos/tests/nginx-http3.nix                              | 2 +-
+ nixos/tests/nginx-variants.nix                           | 2 +-
+ nixos/tests/nixos-test-driver/options-doc-regression.nix | 1 -
+ nixos/tests/rancher/default.nix                          | 1 -
+ nixos/tests/systemd-boot.nix                             | 1 -
+ nixos/tests/web-apps/writefreely.nix                     | 5 +----
+ nixos/tests/windmill/default.nix                         | 2 +-
+ 13 files changed, 7 insertions(+), 16 deletions(-)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index ff4fc4be3d12..75c0cb2e2971 100644
+index 75c0cb2e2971..407e411f4479 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -249,8 +249,7 @@ in
-   accountsservice = runTest ./accountsservice.nix;
-   acl = pkgs.callPackage ./acl.nix { };
-   acme = import ./acme/default.nix {
--    inherit runTest;
--    inherit (pkgs) lib;
-+    inherit runTest lib;
-   };
-   acme-dns = runTest ./acme-dns.nix;
-   activation = pkgs.callPackage ../modules/system/activation/test.nix { };
-@@ -456,7 +455,7 @@ in
-   cloudcompare = import ./cloudcompare.nix { inherit pkgs runTest; };
-   cloudlog = runTest ./cloudlog.nix;
-   cntr = import ./cntr.nix {
--    inherit (pkgs) lib;
-+    inherit lib;
-     runTest = runTestOn [
-       "aarch64-linux"
-       "x86_64-linux"
-@@ -635,8 +634,7 @@ in
-   ergochat = runTest ./ergochat.nix;
-   ersatztv = runTest ./ersatztv.nix;
-   espanso = import ./espanso.nix {
--    inherit (pkgs) lib;
--    inherit runTest;
-+    inherit lib runTest;
-   };
-   esphome = runTest ./esphome.nix;
-   etc = guestPkgs.callPackage ../modules/system/etc/test.nix { inherit evalMinimalConfig; };
-@@ -825,8 +823,7 @@ in
-   guix = handleTest ./guix { };
-   gvisor = runTest ./gvisor.nix;
-   h2o = import ./web-servers/h2o {
--    inherit runTest;
--    inherit (pkgs) lib;
-+    inherit lib runTest;
-   };
-   hadoop = import ./hadoop {
-     inherit handleTestOn;
-@@ -960,8 +957,7 @@ in
-   };
-   jotta-cli = runTest ./jotta-cli.nix;
-   k3s = import ./rancher {
--    inherit pkgs;
--    inherit (pkgs) lib;
-+    inherit lib pkgs;
-     runTest = runTestOn [
-       "aarch64-linux"
-       "x86_64-linux"
-@@ -1013,8 +1009,7 @@ in
-   kthxbye = runTest ./kthxbye.nix;
-   kubernetes = handleTestOn [ "x86_64-linux" ] ./kubernetes { };
-   kubo = import ./kubo {
--    inherit runTest;
--    inherit (pkgs) lib;
-+    inherit lib runTest;
-   };
-   kvrocks = runTest ./kvrocks.nix;
-   labgrid = runTest ./labgrid.nix;
-@@ -1131,8 +1126,7 @@ in
-   mediamtx = runTest ./mediamtx.nix;
-   mediatomb = runTest ./mediatomb.nix;
-   mediawiki = import ./mediawiki.nix {
--    inherit (pkgs) lib;
--    inherit runTest;
-+    inherit lib runTest;
-   };
-   meilisearch = runTest ./meilisearch.nix;
-   memcached = runTest ./memcached.nix;
-@@ -1186,8 +1180,7 @@ in
-   morph-browser = discoverTests (import ./morph-browser.nix);
-   mosquitto = runTest ./mosquitto.nix;
-   movim = import ./web-apps/movim {
--    inherit runTest;
--    inherit (pkgs) lib;
-+    inherit lib runTest;
-   };
-   mpd = runTest ./mpd.nix;
-   mpv = runTest ./mpv.nix;
-@@ -1458,8 +1451,7 @@ in
-   patroni = handleTestOn [ "x86_64-linux" ] ./patroni.nix { };
-   pcsclite = runTest ./pcsclite.nix;
-   pdfding = import ./web-apps/pdfding {
--    inherit (pkgs) lib;
--    inherit runTest;
-+    inherit lib runTest;
-   };
-   pdns-recursor = runTest ./pdns-recursor.nix;
-   pdudaemon = runTest ./pdudaemon.nix;
-@@ -1568,8 +1560,7 @@ in
-   privoxy = runTest ./privoxy.nix;
-   prometheus = import ./prometheus { inherit runTest; };
-   prometheus-exporters = import ./prometheus-exporters.nix {
--    inherit runTest;
--    inherit (pkgs) lib;
-+    inherit lib runTest;
-   };
-   prosody = runTest ./xmpp/prosody.nix;
-   prosody-mysql = handleTest ./xmpp/prosody-mysql.nix { };
-@@ -1609,8 +1600,7 @@ in
-   rathole = runTest ./rathole.nix;
-   rauc = runTest ./rauc.nix;
-   reaction = import ./reaction {
--    inherit (pkgs) lib;
--    inherit runTest;
-+    inherit lib runTest;
-   };
-   readarr = runTest ./readarr.nix;
-   readeck = runTest ./readeck.nix;
-@@ -1631,8 +1621,7 @@ in
-   retroarch = runTest ./retroarch.nix;
-   ringboard = runTest ./ringboard.nix;
-   rke2 = import ./rancher {
--    inherit pkgs;
--    inherit (pkgs) lib;
-+    inherit lib pkgs;
-     runTest = runTestOn [
-       "aarch64-linux"
-       "x86_64-linux"
-@@ -1760,8 +1749,7 @@ in
-   sunshine = runTest ./sunshine.nix;
-   suricata = runTest ./suricata.nix;
-   suwayomi-server = import ./suwayomi-server.nix {
--    inherit runTest;
--    inherit (pkgs) lib;
-+    inherit lib runTest;
-   };
-   svnserve = runTest ./svnserve.nix;
-   swap-file-btrfs = runTest ./swap-file-btrfs.nix;
-@@ -1813,8 +1801,7 @@ in
-   systemd-analyze = runTest ./systemd-analyze.nix;
-   systemd-binfmt = handleTestOn [ "x86_64-linux" ] ./systemd-binfmt.nix { };
-   systemd-boot = import ./systemd-boot.nix {
--    inherit runTest runTestOn;
--    inherit (pkgs) lib;
-+    inherit lib runTest runTestOn;
-   };
-   systemd-bpf = runTest ./systemd-bpf.nix;
-   systemd-capsules = runTest ./systemd-capsules.nix;
-@@ -2051,8 +2038,7 @@ in
-   };
-   wireguard = import ./wireguard {
-     pkgs = guestPkgs;
--    inherit runTest;
--    inherit (pkgs) lib;
-+    inherit runTest lib;
-   };
-   without-nix = runTest ./without-nix.nix;
-   wmderland = runTest ./wmderland.nix;
-@@ -2078,8 +2064,7 @@ in
-   yarr = runTest ./yarr.nix;
-   yb = pkgs.callPackage ./yb.nix { inherit (pkgs.yb.passthru) ybPivHarnessTests testFixtures; };
-   ydotool = import ./ydotool.nix {
--    inherit (pkgs) lib;
--    inherit runTest;
-+    inherit lib runTest;
-   };
-   yggdrasil = runTest ./yggdrasil.nix;
-   your_spotify = runTest ./your_spotify.nix;
+@@ -1281,7 +1281,7 @@ in
+   nginx-status-page = runTest ./nginx-status-page.nix;
+   nginx-tmpdir = runTest ./nginx-tmpdir.nix;
+   nginx-unix-socket = runTest ./nginx-unix-socket.nix;
+-  nginx-variants = import ./nginx-variants.nix { inherit pkgs runTest; };
++  nginx-variants = import ./nginx-variants.nix { inherit runTest; };
+   nifi = runTestOn [ "x86_64-linux" ] ./web-apps/nifi.nix;
+   nimdow = runTest ./nimdow.nix;
+   nipap = runTest ./web-apps/nipap.nix;
+diff --git a/nixos/tests/calibre-server.nix b/nixos/tests/calibre-server.nix
+index ce4c92cc96bf..77b92709042d 100644
+--- a/nixos/tests/calibre-server.nix
++++ b/nixos/tests/calibre-server.nix
+@@ -1,7 +1,6 @@
+ {
+   pkgs,
+   runTest,
+-  ...
+ }:
+ 
+ let
+diff --git a/nixos/tests/certmgr.nix b/nixos/tests/certmgr.nix
+index 44d4af92017a..9f5cc2a1cb7c 100644
+--- a/nixos/tests/certmgr.nix
++++ b/nixos/tests/certmgr.nix
+@@ -1,4 +1,4 @@
+-{ runTest, pkgs, ... }:
++{ runTest, pkgs }:
+ 
+ let
+   authKey = pkgs.writeText "auth-key" "1234ABCD";
+diff --git a/nixos/tests/etcd/default.nix b/nixos/tests/etcd/default.nix
+index 16e605550136..348047b3ed6c 100644
+--- a/nixos/tests/etcd/default.nix
++++ b/nixos/tests/etcd/default.nix
+@@ -1,7 +1,6 @@
+ {
+   pkgs,
+   runTest,
+-  ...
+ }:
+ 
+ let
+diff --git a/nixos/tests/hadoop/default.nix b/nixos/tests/hadoop/default.nix
+index aef5bd79e359..2d19c94bd6ca 100644
+--- a/nixos/tests/hadoop/default.nix
++++ b/nixos/tests/hadoop/default.nix
+@@ -1,4 +1,4 @@
+-{ handleTestOn, package, ... }:
++{ handleTestOn, package }:
+ 
+ {
+   all = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./hadoop.nix {
+diff --git a/nixos/tests/limine/default.nix b/nixos/tests/limine/default.nix
+index debce99b0fd8..dc3bfdcae30c 100644
+--- a/nixos/tests/limine/default.nix
++++ b/nixos/tests/limine/default.nix
+@@ -1,6 +1,5 @@
+ {
+   runTest,
+-  ...
+ }:
+ {
+   additionalFiles = runTest ./additional-files.nix;
+diff --git a/nixos/tests/nginx-http3.nix b/nixos/tests/nginx-http3.nix
+index 5a301f3a06b5..02283a3c5601 100644
+--- a/nixos/tests/nginx-http3.nix
++++ b/nixos/tests/nginx-http3.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, runTest, ... }:
++{ pkgs, runTest }:
+ let
+   hosts = ''
+     192.168.2.101 acme.test
+diff --git a/nixos/tests/nginx-variants.nix b/nixos/tests/nginx-variants.nix
+index 482c95e89f0c..9511f6612b10 100644
+--- a/nixos/tests/nginx-variants.nix
++++ b/nixos/tests/nginx-variants.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, runTest, ... }:
++{ runTest }:
+ builtins.listToAttrs (
+   map
+     (packageName: {
+diff --git a/nixos/tests/nixos-test-driver/options-doc-regression.nix b/nixos/tests/nixos-test-driver/options-doc-regression.nix
+index 72ef8abe863d..10d985fbf138 100644
+--- a/nixos/tests/nixos-test-driver/options-doc-regression.nix
++++ b/nixos/tests/nixos-test-driver/options-doc-regression.nix
+@@ -21,7 +21,6 @@
+ 
+ {
+   pkgs,
+-  ...
+ }:
+ let
+   evalConfig = import ../../lib/eval-config.nix;
+diff --git a/nixos/tests/rancher/default.nix b/nixos/tests/rancher/default.nix
+index 82ddc2a292e8..5bd7a9dd9b2e 100644
+--- a/nixos/tests/rancher/default.nix
++++ b/nixos/tests/rancher/default.nix
+@@ -4,7 +4,6 @@
+   lib,
+   # service/package name to test
+   rancherDistro,
+-  ...
+ }:
+ let
+   allPackages = lib.filterAttrs (
+diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
+index 32cd0fe74bd0..93e58b8eabf2 100644
+--- a/nixos/tests/systemd-boot.nix
++++ b/nixos/tests/systemd-boot.nix
+@@ -2,7 +2,6 @@
+   runTest,
+   runTestOn,
+   lib,
+-  ...
+ }:
+ 
+ let
+diff --git a/nixos/tests/web-apps/writefreely.nix b/nixos/tests/web-apps/writefreely.nix
+index fe9889e75332..86fb284f1dde 100644
+--- a/nixos/tests/web-apps/writefreely.nix
++++ b/nixos/tests/web-apps/writefreely.nix
+@@ -1,7 +1,4 @@
+-{
+-  runTest,
+-  ...
+-}:
++{ runTest }:
+ 
+ let
+   writefreelyTest =
+diff --git a/nixos/tests/windmill/default.nix b/nixos/tests/windmill/default.nix
+index 3d432f19dd4b..c4e1eafffc27 100644
+--- a/nixos/tests/windmill/default.nix
++++ b/nixos/tests/windmill/default.nix
+@@ -1,4 +1,4 @@
+-{ runTest, ... }:
++{ runTest }:
+ {
+   apiIntegration = runTest ./api-integration.nix;
+ }
