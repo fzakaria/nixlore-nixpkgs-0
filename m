@@ -1,30 +1,30 @@
 From: =?utf-8?q?Cl=C3=A9ment_Songis?= <5clemans585@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] jellyfin-plugin-dlna: init at 11
-Date: Wed, 12 Aug 2026 16:41:37 +0000
-Message-ID: <551938.patch.beafbbc042e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] jellyfin-plugin-ldapauth: init at 23
+Date: Wed, 12 Aug 2026 16:41:38 +0000
+Message-ID: <551938.patch.d3ac1d5da9ee@nixpkgs.nixlore.dev>
 In-Reply-To: <551938@nixpkgs.nixlore.dev>
 References: <551938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551938/commits/beafbbc042e1a6f6096b6e6248c0139b7d4b38de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551938/commits/d3ac1d5da9ee4f5504d90384b63e1dbbbcd72893
 X-GitHub-Login: clement-songis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../je/jellyfin-plugin-dlna/nuget-deps.json   | 262 ++++++++++++++++++
- .../je/jellyfin-plugin-dlna/package.nix       |  32 +++
- 2 files changed, 294 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin-plugin-dlna/nuget-deps.json
- create mode 100644 pkgs/by-name/je/jellyfin-plugin-dlna/package.nix
+ .../jellyfin-plugin-ldapauth/nuget-deps.json  | 242 ++++++++++++++++++
+ .../je/jellyfin-plugin-ldapauth/package.nix   |  27 ++
+ 2 files changed, 269 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin-plugin-ldapauth/nuget-deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin-plugin-ldapauth/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin-plugin-dlna/nuget-deps.json b/pkgs/by-name/je/jellyfin-plugin-dlna/nuget-deps.json
+diff --git a/pkgs/by-name/je/jellyfin-plugin-ldapauth/nuget-deps.json b/pkgs/by-name/je/jellyfin-plugin-ldapauth/nuget-deps.json
 new file mode 100644
-index 000000000000..0200a75e8e55
+index 000000000000..bcf16895056d
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin-plugin-dlna/nuget-deps.json
-@@ -0,0 +1,262 @@
++++ b/pkgs/by-name/je/jellyfin-plugin-ldapauth/nuget-deps.json
+@@ -0,0 +1,242 @@
 +[
 +  {
 +    "pname": "BitFaster.Caching",
@@ -92,16 +92,6 @@ index 000000000000..0200a75e8e55
 +    "hash": "sha256-IvlwrWuTeyTM9P77oel1Y821L5g1FYXBH7mmGlHuT8A="
 +  },
 +  {
-+    "pname": "Microsoft.AspNetCore.Authorization",
-+    "version": "8.0.10",
-+    "hash": "sha256-VeUAe/OoV2zNDaiSKSv7tXR5barJzLbxS96DUb9bAz8="
-+  },
-+  {
-+    "pname": "Microsoft.AspNetCore.Metadata",
-+    "version": "8.0.10",
-+    "hash": "sha256-SxnMOWJGgUUQyKaRezJQwMUt4eMfWjnhmfk8pldYGNA="
-+  },
-+  {
 +    "pname": "Microsoft.EntityFrameworkCore",
 +    "version": "9.0.11",
 +    "hash": "sha256-c5RiSd/QPerOYUueN8G4wcmJG8/TmOiJniYI9gf2j8Q="
@@ -120,11 +110,6 @@ index 000000000000..0200a75e8e55
 +    "pname": "Microsoft.EntityFrameworkCore.Relational",
 +    "version": "9.0.11",
 +    "hash": "sha256-mqsnHzVpFTlVyd/vLqAuM8Js0Q7CBJN2K8iYKmq/VXY="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Caching.Abstractions",
-+    "version": "2.0.0",
-+    "hash": "sha256-Eg1MES40kzkGW9tZmjaKtbWI00Kbv7fLJQmjrigjxqk="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Caching.Abstractions",
@@ -158,16 +143,6 @@ index 000000000000..0200a75e8e55
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
-+    "version": "2.0.0",
-+    "hash": "sha256-H1rEnq/veRWvmp8qmUsrQkQIcVlKilUNzmmKsxJ0md8="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
-+    "version": "8.0.0",
-+    "hash": "sha256-75KzEGWjbRELczJpCiJub+ltNUMMbz5A/1KQU+5dgP8="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
 +    "version": "9.0.11",
 +    "hash": "sha256-7ybl+oJ7NkkOX3Ns7KAgaHy3CP2LvI1VBTJ9WbMIYC0="
 +  },
@@ -178,8 +153,8 @@ index 000000000000..0200a75e8e55
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging.Abstractions",
-+    "version": "8.0.2",
-+    "hash": "sha256-cHpe8X2BgYa5DzulZfq24rg8O2K5Lmq2OiLhoyAVgJc="
++    "version": "5.0.0",
++    "hash": "sha256-jJtcchUS8Spt/GddcDtWa4lN1RAVQ2sxDnu1cgwa6vs="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging.Abstractions",
@@ -188,28 +163,8 @@ index 000000000000..0200a75e8e55
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Options",
-+    "version": "2.0.0",
-+    "hash": "sha256-EMvaXxGzueI8lT97bYJQr0kAj1IK0pjnAcWN82hTnzw="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Options",
-+    "version": "8.0.2",
-+    "hash": "sha256-AjcldddddtN/9aH9pg7ClEZycWtFHLi9IPe1GGhNQys="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Options",
 +    "version": "9.0.11",
 +    "hash": "sha256-e7yi+sje07SUUxbZ6+ZjvcFMgUtpLZ8vz1KdPinF310="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Primitives",
-+    "version": "2.0.0",
-+    "hash": "sha256-q44LtMvyNEKSvgERvA+BrasKapP92Sc91QR4u2TJ9/Y="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Primitives",
-+    "version": "8.0.0",
-+    "hash": "sha256-FU8qj3DR8bDdc1c+WeGZx/PCZeqqndweZM9epcpXjSo="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Primitives",
@@ -230,6 +185,11 @@ index 000000000000..0200a75e8e55
 +    "pname": "NEbml",
 +    "version": "1.1.0.5",
 +    "hash": "sha256-MrQLekP6z5y6rfqnCbLefkYv4Fm8di4HqZ/AiYTzBQ4="
++  },
++  {
++    "pname": "Novell.Directory.Ldap.NETStandard",
++    "version": "3.6.0",
++    "hash": "sha256-gXJimDjCeWzBOdrVBm/OTyHPcA5i+Q+/HqK6ZatiYrA="
 +  },
 +  {
 +    "pname": "Polly",
@@ -262,6 +222,26 @@ index 000000000000..0200a75e8e55
 +    "hash": "sha256-c5tXWhE/fYbJVl9rXs0uHh3pTsg44YD1dJvyOA0WoMs="
 +  },
 +  {
++    "pname": "SerilogAnalyzer",
++    "version": "0.15.0",
++    "hash": "sha256-NG0osFNhuVIHDUOd3ZUpygSd0foH3C2QwECURL9nA00="
++  },
++  {
++    "pname": "SmartAnalyzers.MultithreadingAnalyzer",
++    "version": "1.1.31",
++    "hash": "sha256-UOhn4T8f5cql/ix8IHecvP6sHUkw2PmnmEfV0jPRZeI="
++  },
++  {
++    "pname": "StyleCop.Analyzers",
++    "version": "1.2.0-beta.556",
++    "hash": "sha256-97YYQcr5vZxTvi36608eUkA1wb6xllZQ7UcXbjrYIfU="
++  },
++  {
++    "pname": "StyleCop.Analyzers.Unstable",
++    "version": "1.2.0.556",
++    "hash": "sha256-aVop7a9r+X2RsZETgngBm3qQPEIiPBWgHzicGSTEymc="
++  },
++  {
 +    "pname": "System.Globalization",
 +    "version": "4.3.0",
 +    "hash": "sha256-caL0pRmFSEsaoeZeWN5BTQtGrAtaQPwFi8YOZPZG5rI="
@@ -287,12 +267,12 @@ index 000000000000..0200a75e8e55
 +    "hash": "sha256-9CynbdnW9sOSoP667Nj34AuWD0kzsTGRzY4PS/EK3hc="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin-plugin-dlna/package.nix b/pkgs/by-name/je/jellyfin-plugin-dlna/package.nix
+diff --git a/pkgs/by-name/je/jellyfin-plugin-ldapauth/package.nix b/pkgs/by-name/je/jellyfin-plugin-ldapauth/package.nix
 new file mode 100644
-index 000000000000..64bf53c63396
+index 000000000000..47eb154bba2e
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin-plugin-dlna/package.nix
-@@ -0,0 +1,32 @@
++++ b/pkgs/by-name/je/jellyfin-plugin-ldapauth/package.nix
+@@ -0,0 +1,27 @@
 +{
 +  lib,
 +  buildJellyfinPlugin,
@@ -300,28 +280,23 @@ index 000000000000..64bf53c63396
 +}:
 +
 +buildJellyfinPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-dlna";
-+  version = "11";
++  pname = "jellyfin-plugin-ldapauth";
++  version = "23";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-dlna";
++    repo = "jellyfin-plugin-ldapauth";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-2elz1x3+MDqPskqAcsH5iflB16+YClXK1b+D2oti0XA=";
++    hash = "sha256-riRanyEFzEvDv09VY5r3Bs2rU2o/Ijsp687KRtnzkSU=";
 +  };
 +
-+  projectFile = "Jellyfin.Plugin.Dlna.sln";
++  projectFile = "LDAP-Auth.sln";
 +  nugetDeps = ./nuget-deps.json;
 +
 +  meta = {
-+    description = "DLNA server plugin for Jellyfin";
-+    longDescription = ''
-+      Jellyfin served DLNA from its core until 10.9, which moved it out into
-+      this plugin. It advertises the library over SSDP and streams to DLNA
-+      renderers, transcoding when the device cannot play the source directly.
-+    '';
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-dlna";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-dlna/releases/tag/v${finalAttrs.version}";
++    description = "LDAP authentication provider for Jellyfin";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-ldapauth";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-ldapauth/releases/tag/v${finalAttrs.version}";
 +    maintainers = with lib.maintainers; [ clement-songis ];
 +  };
 +})
