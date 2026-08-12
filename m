@@ -1,42 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.tencentcloud-sdk-python: 3.1.154 -> 3.1.155
-Date: Wed, 12 Aug 2026 10:34:13 +0000
-Message-ID: <551814.patch.f84cfa3808a6@nixpkgs.nixlore.dev>
-In-Reply-To: <551814@nixpkgs.nixlore.dev>
-References: <551814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 151.0.7922.108 -> 151.0.7922.137
+Date: Wed, 12 Aug 2026 10:35:16 +0000
+Message-ID: <551738.c5265569534@nixpkgs.nixlore.dev>
+In-Reply-To: <551738@nixpkgs.nixlore.dev>
+References: <551738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551814/commits/f84cfa3808a6c557841c61b6d97d04ac712dee2b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551738#issuecomment-5265569534
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.1.154...3.1.155
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.1.155/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`1426eb0`](https://github.com/Defelo/nixpkgs-review-gha/commit/1426eb0f2432c16ca2c139c349835d0584dfdcf8))
+
+Command: `nixpkgs-review pr 551738`
+Commit: [`5291ed8f12e674a70404af7b9faba87d7178003b`](https://github.com/NixOS/nixpkgs/commit/5291ed8f12e674a70404af7b9faba87d7178003b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5291ed8f12e674a70404af7b9faba87d7178003b..pull/551738/head))
+Merge: [`4ee359415a75505e1c55cb6435120b7b1e7575db`](https://github.com/NixOS/nixpkgs/commit/4ee359415a75505e1c55cb6435120b7b1e7575db)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/31587612973/attempts/1
+
 ---
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index 7e94b9d9d44c..406d2507bb49 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tencentcloud-sdk-python";
--  version = "3.1.154";
-+  version = "3.1.155";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = finalAttrs.version;
--    hash = "sha256-e6VJ05xoYQleTALevAoirYSHOqKEU56rsdpgd7Kq8/4=";
-+    hash = "sha256-4pt3iEsLYOUil6qB0FVgstbW21jpKZUXiNdqxUPdtco=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
