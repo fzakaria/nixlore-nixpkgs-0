@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ioquake3: 0-unstable-2025-05-15 -> 0-unstable-2026-07-19
-Date: Wed, 12 Aug 2026 08:09:23 +0000
-Message-ID: <542537.merged.1786522163@nixpkgs.nixlore.dev>
-In-Reply-To: <542537@nixpkgs.nixlore.dev>
-References: <542537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tclPackages.expect: 5.45.4 -> 6.0a2 (top-level expect stays at version 5)
+Date: Wed, 12 Aug 2026 12:51:57 +0000
+Message-ID: <542204.c5267051780@nixpkgs.nixlore.dev>
+In-Reply-To: <542204@nixpkgs.nixlore.dev>
+References: <542204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542537
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542204#issuecomment-5267051780
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b02cb07ae8d32466be3e125a517b8341a2fe2b9.
+`tests.config-nix-unit` is also failing on master.
+
+This pr and its previous iteration has already been looked at by multiple people and has been derisked as per my previous comment. I'll merge today.
