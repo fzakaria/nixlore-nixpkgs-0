@@ -1,40 +1,32 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazygit: 0.64.0 -> 0.64.1
-Date: Wed, 12 Aug 2026 19:06:33 +0000
-Message-ID: <552019.patch.9c2bb5ac1738@nixpkgs.nixlore.dev>
-In-Reply-To: <552019@nixpkgs.nixlore.dev>
-References: <552019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] _7zz: make array-bounds non-fatal for gcc 16
+Date: Wed, 12 Aug 2026 19:06:59 +0000
+Message-ID: <551961.rc3769512630@nixpkgs.nixlore.dev>
+In-Reply-To: <551961.patch.81a876d81856@nixpkgs.nixlore.dev>
+References: <551961@nixpkgs.nixlore.dev> <551961.patch.81a876d81856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552019/commits/9c2bb5ac1738c8c53bf9989f32e332d3eac2d3e7
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551961#discussion_r3769512630
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jesseduffield/lazygit/releases/tag/v0.64.1
-Diff: https://github.com/jesseduffield/lazygit/compare/v0.64.0...v0.64.1
----
- pkgs/by-name/la/lazygit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/_7/_7zz/package.nix b/pkgs/by-name/_7/_7zz/package.nix
+> @@ -71,7 +71,14 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    env.NIX_CFLAGS_COMPILE = toString (
+> -    lib.optionals stdenv.hostPlatform.isDarwin [
+> +    [
+> +      # GCC 16 fails due to what is ostensibly an out-of-bounds read, but it is
+> +      # introduced by GCC's own optimizations; building with -O0 or -fno-inline
+> +      # does not trigger a failure. Possibly related GCC bug:
+> +      # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=122197
+> +      "-Wno-error=array-bounds"
 
-diff --git a/pkgs/by-name/la/lazygit/package.nix b/pkgs/by-name/la/lazygit/package.nix
-index 992226a265ab..37e92d69d113 100644
---- a/pkgs/by-name/la/lazygit/package.nix
-+++ b/pkgs/by-name/la/lazygit/package.nix
-@@ -8,13 +8,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "lazygit";
--  version = "0.64.0";
-+  version = "0.64.1";
- 
-   src = fetchFromGitHub {
-     owner = "jesseduffield";
-     repo = "lazygit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iN1QEZBS4TxfBMe3+NoYx33wIrgLUSG7I8rNBSTinfc=";
-+    hash = "sha256-UYyIrSHk+efKvHvxQs7FsOGA7e0uM9mg+1O1WRJIeEU=";
-   };
- 
-   vendorHash = null;
+is it an actual out-of-bounds error produced by GCC's optimizations?
+
+Usually an out-of-bounds read would be considered a CVE
+https://nvd.nist.gov/vuln/detail/CVE-2023-52169
+
+I'd rather turn off an optimization or wait for gcc 16 to fix the bug than introduce an actual out-of-bounds read.
