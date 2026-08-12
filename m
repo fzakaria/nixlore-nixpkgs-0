@@ -1,44 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.scene_presets: 2.3.3 -> 2.4.0
-Date: Wed, 12 Aug 2026 02:09:33 +0000
-Message-ID: <551714.patch.c77b924eeb68@nixpkgs.nixlore.dev>
-In-Reply-To: <551714@nixpkgs.nixlore.dev>
-References: <551714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] libunique: drop
+Date: Wed, 12 Aug 2026 02:13:29 +0000
+Message-ID: <551715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551714/commits/c77b924eeb680cf997b776b3b9c2f5c40c4c1d73
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551715
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/scene_presets/package.nix             | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Requires removing libunique support from `gwyddion`, which is a feature loss since it doesn't have libunique3 support. Also moved libunique3 to by-name since there was no reason not to.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/scene_presets/package.nix b/pkgs/servers/home-assistant/custom-components/scene_presets/package.nix
-index 82db92d3743e..86066f9c1856 100644
---- a/pkgs/servers/home-assistant/custom-components/scene_presets/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/scene_presets/package.nix
-@@ -11,18 +11,18 @@
- buildHomeAssistantComponent rec {
-   owner = "Hypfer";
-   domain = "scene_presets";
--  version = "2.3.3";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "Hypfer";
-     repo = "hass-scene_presets";
-     tag = version;
--    hash = "sha256-ZK51JPvKSWAman3nVV6W4JcmZG4DWb6VRNeFjAQ4kgs=";
-+    hash = "sha256-pHY68H0nr7eO3tGtVLtzj6cOZO3+VxC00VZmhZy+2Pk=";
-   };
- 
-   npmDeps = fetchNpmDeps {
-     inherit src;
--    hash = "sha256-whBM/Z6ib8YNP3BgpJgU2O9ruxovUI84E5/ZbpHK26Y=";
-+    hash = "sha256-HgUf0BHUOOS2LIodPeJK0tZ9HwwLwMtYlaE1dvBtkFo=";
-   };
- 
-   nativeBuildInputs = [
+Part of #410814
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551715
+base-commit: e4bcfb7d42716497405896f2a2885dcfba45753f
