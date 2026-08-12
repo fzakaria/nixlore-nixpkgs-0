@@ -1,15 +1,17 @@
-From: "evenbrenden" <evenbrenden@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jotta-cli: 0.17.159692 -> 0.17.176206
-Date: Wed, 12 Aug 2026 03:50:53 +0000
-Message-ID: <551693.c5262058345@nixpkgs.nixlore.dev>
-In-Reply-To: <551693@nixpkgs.nixlore.dev>
-References: <551693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.material-you-utilities: 2.1.23 -> 2.1.24
+Date: Wed, 12 Aug 2026 03:51:55 +0000
+Message-ID: <551708.r4912879153@nixpkgs.nixlore.dev>
+In-Reply-To: <551708@nixpkgs.nixlore.dev>
+References: <551708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551693#issuecomment-5262058345
-X-GitHub-Login: evenbrenden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551708#pullrequestreview-4912879153
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
