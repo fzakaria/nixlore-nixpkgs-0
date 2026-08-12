@@ -1,30 +1,30 @@
 From: =?utf-8?q?Cl=C3=A9ment_Songis?= <5clemans585@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] jellyfin-plugin-trakt: init at 30
-Date: Wed, 12 Aug 2026 16:41:41 +0000
-Message-ID: <551938.patch.664fab2a2982@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] jellyfin-plugin-tvdb: init at 22
+Date: Wed, 12 Aug 2026 16:41:42 +0000
+Message-ID: <551938.patch.f07dca1f8b40@nixpkgs.nixlore.dev>
 In-Reply-To: <551938@nixpkgs.nixlore.dev>
 References: <551938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551938/commits/664fab2a298281882b1ec7257711934080e8633c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551938/commits/f07dca1f8b4021a38526ddaa0a492e0a1d2f5ab6
 X-GitHub-Login: clement-songis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../je/jellyfin-plugin-trakt/nuget-deps.json  | 292 ++++++++++++++++++
- .../je/jellyfin-plugin-trakt/package.nix      |  27 ++
- 2 files changed, 319 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin-plugin-trakt/nuget-deps.json
- create mode 100644 pkgs/by-name/je/jellyfin-plugin-trakt/package.nix
+ .../je/jellyfin-plugin-tvdb/nuget-deps.json   | 297 ++++++++++++++++++
+ .../je/jellyfin-plugin-tvdb/package.nix       |  27 ++
+ 2 files changed, 324 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin-plugin-tvdb/nuget-deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin-plugin-tvdb/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin-plugin-trakt/nuget-deps.json b/pkgs/by-name/je/jellyfin-plugin-trakt/nuget-deps.json
+diff --git a/pkgs/by-name/je/jellyfin-plugin-tvdb/nuget-deps.json b/pkgs/by-name/je/jellyfin-plugin-tvdb/nuget-deps.json
 new file mode 100644
-index 000000000000..e660beaa8e4d
+index 000000000000..70f7b76735a3
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin-plugin-trakt/nuget-deps.json
-@@ -0,0 +1,292 @@
++++ b/pkgs/by-name/je/jellyfin-plugin-tvdb/nuget-deps.json
+@@ -0,0 +1,297 @@
 +[
 +  {
 +    "pname": "BitFaster.Caching",
@@ -283,13 +283,8 @@ index 000000000000..e660beaa8e4d
 +  },
 +  {
 +    "pname": "StyleCop.Analyzers",
-+    "version": "1.2.0-beta.556",
-+    "hash": "sha256-97YYQcr5vZxTvi36608eUkA1wb6xllZQ7UcXbjrYIfU="
-+  },
-+  {
-+    "pname": "StyleCop.Analyzers.Unstable",
-+    "version": "1.2.0.556",
-+    "hash": "sha256-aVop7a9r+X2RsZETgngBm3qQPEIiPBWgHzicGSTEymc="
++    "version": "1.1.118",
++    "hash": "sha256-CjC1f5z0sP15F6FeXqIDOtZLHqgjmQTzpsIrRkxXREI="
 +  },
 +  {
 +    "pname": "System.Globalization",
@@ -308,6 +303,11 @@ index 000000000000..e660beaa8e4d
 +  },
 +  {
 +    "pname": "System.Text.Json",
++    "version": "6.0.1",
++    "hash": "sha256-LuMllKUXb62Hiifu7uIU2mnJNj/HnDkQ5CCDt5uauzM="
++  },
++  {
++    "pname": "System.Text.Json",
 +    "version": "9.0.11",
 +    "hash": "sha256-eufG191lCpSBB471mXeOU/Osp1WAUZvCq+DoB+q9dyU="
 +  },
@@ -315,13 +315,18 @@ index 000000000000..e660beaa8e4d
 +    "pname": "System.Threading.Tasks.Dataflow",
 +    "version": "9.0.11",
 +    "hash": "sha256-9CynbdnW9sOSoP667Nj34AuWD0kzsTGRzY4PS/EK3hc="
++  },
++  {
++    "pname": "Tvdb.Sdk",
++    "version": "4.7.10",
++    "hash": "sha256-gztGHgGp7wujW8RWWjAgmlKvxszWXdnI9lCwtodHuHI="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin-plugin-trakt/package.nix b/pkgs/by-name/je/jellyfin-plugin-trakt/package.nix
+diff --git a/pkgs/by-name/je/jellyfin-plugin-tvdb/package.nix b/pkgs/by-name/je/jellyfin-plugin-tvdb/package.nix
 new file mode 100644
-index 000000000000..ef36310249f3
+index 000000000000..6272ad90a5ce
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin-plugin-trakt/package.nix
++++ b/pkgs/by-name/je/jellyfin-plugin-tvdb/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  lib,
@@ -330,23 +335,23 @@ index 000000000000..ef36310249f3
 +}:
 +
 +buildJellyfinPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-trakt";
-+  version = "30";
++  pname = "jellyfin-plugin-tvdb";
++  version = "22";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-trakt";
++    repo = "jellyfin-plugin-tvdb";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-jqHZnkkrJ11SQHllnwCqg8an7HPpEfyC4gVhiY9nPag=";
++    hash = "sha256-3cTzCKKgvnwwdaCJv70qAl5j73hixM4cCKVr1KOLh5A=";
 +  };
 +
-+  projectFile = "Trakt.sln";
++  projectFile = "Jellyfin.Plugin.Tvdb.sln";
 +  nugetDeps = ./nuget-deps.json;
 +
 +  meta = {
-+    description = "Trakt.tv scrobbling and library sync for Jellyfin";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-trakt";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-trakt/releases/tag/v${finalAttrs.version}";
++    description = "TheTVDB metadata provider for Jellyfin";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-tvdb";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-tvdb/releases/tag/v${finalAttrs.version}";
 +    maintainers = with lib.maintainers; [ clement-songis ];
 +  };
 +})
