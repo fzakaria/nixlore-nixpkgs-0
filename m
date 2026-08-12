@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minizign: 0.1.7 -> 0.1.13
-Date: Wed, 12 Aug 2026 02:57:44 +0000
-Message-ID: <549808.c5261667111@nixpkgs.nixlore.dev>
-In-Reply-To: <549808@nixpkgs.nixlore.dev>
-References: <549808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/llama-swap: add declarative backends.llama-cpp option
+Date: Wed, 12 Aug 2026 08:07:38 +0000
+Message-ID: <549947.rc3764648450@nixpkgs.nixlore.dev>
+In-Reply-To: <549947.rc3752011541@nixpkgs.nixlore.dev>
+References: <549947@nixpkgs.nixlore.dev> <549947.rc3752011541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549808#issuecomment-5261667111
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549947#discussion_r3764648450
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/networking/llama-swap.nix b/nixos/modules/services/networking/llama-swap.nix
+> @@ -7,7 +7,110 @@
+> [...]
+> +        (toString modelCfg.model)
+> +        "-c"
+> +        (toString modelCfg.ctxSize)
+> +        "-ngl"
+> +        (toString modelCfg.gpuLayers)
+> +        "--threads"
+> +        (toString modelCfg.threads)
+> +        "--no-webui"
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7380
+yeah, you can run the whole of comfyui behind llama-swap now
+
+https://github.com/mostlygeek/llama-swap/releases/tag/v249
+
+Pretty handy because even if I unload my comfy models it still eats like 2-8GB until I `systemctl restart` the service. With it behing llama-swap it'll kill it and spin it back up as needed
