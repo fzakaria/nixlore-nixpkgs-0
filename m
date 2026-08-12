@@ -1,17 +1,20 @@
 From: "rudenkornk" <rudenkornk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tpm2: register pkcs11 module with p11-kit
-Date: Wed, 12 Aug 2026 20:36:02 +0000
-Message-ID: <550647.c5272505521@nixpkgs.nixlore.dev>
-In-Reply-To: <550647@nixpkgs.nixlore.dev>
-References: <550647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libp11: set p11-kit proxy as default PKCS#11 module
+Date: Wed, 12 Aug 2026 21:10:24 +0000
+Message-ID: <550646.c5272835033@nixpkgs.nixlore.dev>
+In-Reply-To: <550646@nixpkgs.nixlore.dev>
+References: <550646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550647#issuecomment-5272505521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550646#issuecomment-5272835033
 X-GitHub-Login: rudenkornk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@philiptaron would you mind merging? :)
+@LeSuisse this one has been sitting on `9.needs: reviewer` — `libp11` has no maintainers, and you merged the last non-bot change to it (#365084), so apologies for the direct ping.
 
- It's the middle of a series (though still independent patch): #550646 → this → #550650, and has two approvals from the tpm2 maintainers
+It sets the p11-kit proxy as libp11's default PKCS#11 module, which is upstream's own default; we currently get no default at all because p11-kit isn't present at configure time. There's a `passthru.tests` entry covering it.
+
+It's the base of a small series making smartcard/TPM EAP-TLS work out of the box:
+this → #550647 (register the tpm2 module with p11-kit) → #550650 (a `pkcs11` option in `networking.wireless`).
