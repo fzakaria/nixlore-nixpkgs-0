@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] go-hass-agent: 14.11.0 -> 14.12.0
-Date: Wed, 12 Aug 2026 17:53:01 +0000
-Message-ID: <551963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-hass-agent: 14.11.0 -> 14.12.0
+Date: Wed, 12 Aug 2026 17:53:02 +0000
+Message-ID: <551963.patch.1c8fc7b49b2c@nixpkgs.nixlore.dev>
+In-Reply-To: <551963@nixpkgs.nixlore.dev>
+References: <551963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551963/commits/1c8fc7b49b2c83d839155bb6e65a64ab2a4c9c52
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #529217.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 87f9dba3355bced651537feb37a7c650d7781a42)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551963
-base-commit: fa53b5de6df94daa5da7999b018b4f88f5df6e5c
+ pkgs/by-name/go/go-hass-agent/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/go/go-hass-agent/package.nix b/pkgs/by-name/go/go-hass-agent/package.nix
+index e5e31ddf3951..bb708356dbcd 100644
+--- a/pkgs/by-name/go/go-hass-agent/package.nix
++++ b/pkgs/by-name/go/go-hass-agent/package.nix
+@@ -9,20 +9,20 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "go-hass-agent";
+-  version = "14.11.0";
++  version = "14.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "joshuar";
+     repo = "go-hass-agent";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mC/Y1z2kudBZOEQU5S17ROx3iHPpDGGSkUJe7MMb/iE=";
++    hash = "sha256-KQRM6b6BtCkY+raJoshOYOoKwOzRwzFTLFnHTY6hCSY=";
+   };
+ 
+-  vendorHash = "sha256-Xz7u8SSlxlDB5HbKMbm1xVYrtp1/zy2yBgoWS3NcTew=";
++  vendorHash = "sha256-WsxxT1hCpGt7YAcbp2NDVLPl4lFLHlZraiKUePoQwNU=";
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+-    hash = "sha256-LwOVVVGWufQ+Q3jiv0H9lf7zg3R9fXvvAlLiUWqtmZs=";
++    hash = "sha256-K/VrxDlE3MVDBItsx4ADkAgn3W06onfVwpBYoU3kejs=";
+   };
+ 
+   overrideModAttrs = oldAttrs: {
