@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioimmich: 0.16.3 -> 0.17.0
-Date: Wed, 12 Aug 2026 09:52:12 +0000
-Message-ID: <551666.merged.1786528332@nixpkgs.nixlore.dev>
-In-Reply-To: <551666@nixpkgs.nixlore.dev>
-References: <551666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] klayout: 0.30.8 -> 0.30.10
+Date: Wed, 12 Aug 2026 09:54:35 +0000
+Message-ID: <551803.c5265150254@nixpkgs.nixlore.dev>
+In-Reply-To: <551803@nixpkgs.nixlore.dev>
+References: <551803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551666
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551803#issuecomment-5265150254
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 216797e18df1442528070bca2ad23a8d665221b3.
+@GaetanLepage Thanks for the review, should be fixed now.
