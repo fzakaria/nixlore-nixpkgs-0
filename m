@@ -1,20 +1,33 @@
-From: "jamesward" <jamesward@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kiro-cli: run all commands through a single FHS environment
-Date: Wed, 12 Aug 2026 15:53:35 +0000
-Message-ID: <551010.c5269178933@nixpkgs.nixlore.dev>
-In-Reply-To: <551010@nixpkgs.nixlore.dev>
-References: <551010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plemoljp, plemoljp-{nf,hs}: fix updateScript, 3.0.0 -> 3.1.0
+Date: Wed, 12 Aug 2026 15:57:54 +0000
+Message-ID: <551014.c5269227449@nixpkgs.nixlore.dev>
+In-Reply-To: <551014@nixpkgs.nixlore.dev>
+References: <551014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551010#issuecomment-5269178933
-X-GitHub-Login: jamesward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551014#issuecomment-5269227449
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are some things I don't totally understand about this so maybe a dumb question... I have this setting:
-```
-programs.nix-ld.enable = true;
-```
-Which I think enables using the non-FHS version. This change seems to only have the FHS version. I suppose I could just use the FHS version, but I'm not sure if I should since I don't need to.
-I think at one point we offered both the FHS & non-FHS packages.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551014`
+Commit: `a9de58fc2971f80f1a8508fb9f5c276639fb51f1`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- tests.config-nix-unit
+
+  :white_check_mark: 3 packages built:
+
+- plemoljp
+- plemoljp-hs
+- plemoljp-nf
