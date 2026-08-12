@@ -1,12 +1,12 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ceph: fix
-Date: Wed, 12 Aug 2026 09:57:44 +0000
-Message-ID: <548582.rc3765383447@nixpkgs.nixlore.dev>
-In-Reply-To: <548582.patch.d837703765d5@nixpkgs.nixlore.dev>
-References: <548582@nixpkgs.nixlore.dev> <548582.patch.d837703765d5@nixpkgs.nixlore.dev>
+Date: Wed, 12 Aug 2026 10:03:29 +0000
+Message-ID: <548582.rc3765423385@nixpkgs.nixlore.dev>
+In-Reply-To: <548582.rc3765383447@nixpkgs.nixlore.dev>
+References: <548582@nixpkgs.nixlore.dev> <548582.rc3765383447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548582#discussion_r3765383447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548582#discussion_r3765423385
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,11 @@ Content-Transfer-Encoding: 8bit
 > -  version = "0.29.37.1";
 > +  version = "0.29.37";
 
-What is the benefit of downgrading the version from `.1` to the commit just before?
+Ah, I get it now. That change fixes the
 
-The only difference seems to be in `.github/workflows/`: https://github.com/cython/cython/compare/0.29.37...0.29.37.1
+```
+Executing pythonMetadataCheckPhase
+The 'cython' derivation has version '0.29.37.1' but .dist-info/METADATA specifies version '0.29.37'.
+```
+
+error. The `.1` cython upstream release is "broken" because it bumpted the version but didn't udpate that file. That should really be in the commit message.
