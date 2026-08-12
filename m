@@ -1,47 +1,51 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gotenberg: 8.35.0 -> 8.36.0
-Date: Wed, 12 Aug 2026 18:43:32 +0000
-Message-ID: <552008.patch.4aae1f63343e@nixpkgs.nixlore.dev>
-In-Reply-To: <552008@nixpkgs.nixlore.dev>
-References: <552008@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3, python3-bootstrap: enable strictDeps, enable structuredAttrs
+Date: Wed, 12 Aug 2026 18:43:55 +0000
+Message-ID: <552009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552008/commits/4aae1f63343e60dc5a44e52c0c702be69d846c16
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552009
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/gotenberg/gotenberg/compare/v8.35.0...v8.36.0
+Split off from https://github.com/NixOS/nixpkgs/pull/551108
 
-Changelog: https://github.com/gotenberg/gotenberg/releases/tag/v8.36.0
+Tested via https://github.com/NixOS/nixpkgs/pull/551108#issuecomment-5244248102
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/go/gotenberg/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/go/gotenberg/package.nix b/pkgs/by-name/go/gotenberg/package.nix
-index 65a2e7db9fca..fac4e22a632a 100644
---- a/pkgs/by-name/go/gotenberg/package.nix
-+++ b/pkgs/by-name/go/gotenberg/package.nix
-@@ -24,7 +24,7 @@ let
- in
- buildGo126Module (finalAttrs: {
-   pname = "gotenberg";
--  version = "8.35.0";
-+  version = "8.36.0";
- 
-   outputs = [
-     "out"
-@@ -35,10 +35,10 @@ buildGo126Module (finalAttrs: {
-     owner = "gotenberg";
-     repo = "gotenberg";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Fdk+bweaaw60RSEwKNjEa73bgcwwUPj0WP8SS01WMaw=";
-+    hash = "sha256-mIaTANaES3FilK5345FlaVBfwaPRmryV44AJkSgak4w=";
-   };
- 
--  vendorHash = "sha256-QkdwzKsmD8XkXgJvAA+H4L6QQSh9BatIgbk0loVsEGA=";
-+  vendorHash = "sha256-sU1yquAP63+/q102b7PkBY5hr/xlCOjS/AYDF4lp8OY=";
- 
-   postPatch = ''
-     find ./pkg -name '*_test.go' -exec sed -i -e 's#/tests#${finalAttrs.src}#g' {} \;
+GitHub: https://github.com/NixOS/nixpkgs/pull/552009
+base-commit: ec2ef25152d9a463a6eeb05195d06ee3dbda3123
