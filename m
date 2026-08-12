@@ -1,82 +1,54 @@
-From: "Rua" <Rua@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ironwail: Can't find ironwail.pak
-Date: Wed, 12 Aug 2026 16:58:53 +0000
-Message-ID: <551949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-policy-agent: fix darwin build
+Date: Wed, 12 Aug 2026 16:59:36 +0000
+Message-ID: <551950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551949
-X-GitHub-Login: Rua
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551950
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Skip specific tests rather than deleting the files as it causes compile
+errors in the tests.
 
-- Stable (26.05)
+Replaces #525667
 
-### Describe the bug
+Draft until nixpkgs-review on GHA finishes
 
-Ironwail can't find the `ironwail.pak` file that is supposed to be included with the installation.
+## Things done
 
-### Steps to reproduce
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-- Run `ironwail` in any directory that is not the Nix store installation location of `ironwail.pak`.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-### Expected behaviour
-
-- It should find `ironwail.pak` and display the "mods" item in the main menu.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-The `ironwail.pak` file contains, among other things, the graphics for the "mods" item on the main page. The engine gracefully falls back to hiding "mods" inside the "options" menu if it can't find the graphics. That means you can tell if it found the file or not, by the presence of "mods" in the main menu.
-
-If I run the game in a terminal, within the directory containing where `ironwail.pak` is installed in the Nix store (e.g. /nix/store/12rmcjp9x5h163a5725qc0jcd4wziz17-ironwail-0.8.1/share/quake) then the file is found and the "mods" item is visible. Running the game from any other directory makes the menu item disappear.
-
-I believe the root cause is that Ironwail, like the original Quake engine and its descendants, uses the location of the executable as a search directory for its files. But Nixpkgs installs them in different locations:
-https://github.com/NixOS/nixpkgs/blob/dce0780b0c3cc2c3a8040d68fb6db4d4dbc94f89/pkgs/by-name/ir/ironwail/package.nix#L71-L76
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.43, NixOS, 26.05 (Yarara), 26.05.20260809.fcb8fcd`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - nixpkgs: `/nix/store/3q3nxq654mkwc8gdis90hm8y3ns17rdh-source`
-
-
-### Notify maintainers
-
-@necrophcodr 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/551949
+GitHub: https://github.com/NixOS/nixpkgs/pull/551950
+base-commit: eb942fa6b20865e193b30c5fe2de0caec022bdbe
