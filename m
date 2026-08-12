@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirpstack-mqtt-forwarder: 4.6.0 -> 4.6.1
-Date: Wed, 12 Aug 2026 14:40:08 +0000
-Message-ID: <551906.patch.f75e26b9722e@nixpkgs.nixlore.dev>
-In-Reply-To: <551906@nixpkgs.nixlore.dev>
-References: <551906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghr-cli: 0.8.2 -> 0.9.0
+Date: Wed, 12 Aug 2026 14:41:45 +0000
+Message-ID: <551813.c5268341484@nixpkgs.nixlore.dev>
+In-Reply-To: <551813@nixpkgs.nixlore.dev>
+References: <551813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551906/commits/f75e26b9722e6363877deebd711e8a0e05c8135d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551813#issuecomment-5268341484
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chirpstack-mqtt-forwarder/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@pborzenkov wants to merge this PR.
 
-diff --git a/pkgs/by-name/ch/chirpstack-mqtt-forwarder/package.nix b/pkgs/by-name/ch/chirpstack-mqtt-forwarder/package.nix
-index 93dfb45c5c24..020d80780142 100644
---- a/pkgs/by-name/ch/chirpstack-mqtt-forwarder/package.nix
-+++ b/pkgs/by-name/ch/chirpstack-mqtt-forwarder/package.nix
-@@ -9,16 +9,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "chirpstack-mqtt-forwarder";
--  version = "4.6.0";
-+  version = "4.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "chirpstack";
-     repo = "chirpstack-mqtt-forwarder";
-     rev = "v${version}";
--    hash = "sha256-frEwQrGfB1J7ZY5jSkmgAyyCJwWUyu29QuZqMWlOPSk=";
-+    hash = "sha256-xt94DxiDkyS0o9sSV6ye1vRi08ey4rmh1acpNI38fUE=";
-   };
- 
--  cargoHash = "sha256-5/8f5eSLfCu8fOfT+jTEfJj+fSB6rJt34C6eJwyFIfo=";
-+  cargoHash = "sha256-qGN6AhPV6EOEo5xdwlHCENUmKzWhquOXCvXP7X0Y2WE=";
- 
-   nativeBuildInputs = [ protobuf ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: pborzenkov is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pborzenkov is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
