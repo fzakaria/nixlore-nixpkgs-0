@@ -1,49 +1,89 @@
-From: "dwoffinden" <dwoffinden@users.noreply.github.com>
+From: "Daniel Woffinden" <daw@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.iso4217parse: init at 0.6.2
-Date: Wed, 12 Aug 2026 15:27:46 +0000
-Message-ID: <551922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.iso4217parse: init at 0.6.2
+Date: Wed, 12 Aug 2026 15:27:47 +0000
+Message-ID: <551922.patch.62daba143da8@nixpkgs.nixlore.dev>
+In-Reply-To: <551922@nixpkgs.nixlore.dev>
+References: <551922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551922/commits/62daba143da8a038485e09ffae1772e81d4140ef
 X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required https://github.com/tammoippen/iso4217parse/pull/20 for poetry-core
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Needs https://github.com/tammoippen/iso4217parse/pull/20
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551922
-base-commit: f51ce445f3b108253b4f536f72f9047ea648d535
+ .../python-modules/iso4217parse/default.nix   | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/iso4217parse/default.nix
+
+diff --git a/pkgs/development/python-modules/iso4217parse/default.nix b/pkgs/development/python-modules/iso4217parse/default.nix
+new file mode 100644
+index 000000000000..e4c762df04c0
+--- /dev/null
++++ b/pkgs/development/python-modules/iso4217parse/default.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  nix-update-script,
++  poetry-core,
++  fetchpatch,
++  pytest-cov-stub,
++  pytestCheckHook,
++  iso3166,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "iso4217parse";
++  version = "0.6.2";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "tammoippen";
++    repo = "iso4217parse";
++    # need unreleased https://github.com/tammoippen/iso4217parse/pull/20
++    rev = "4b1e1ae9c4e800b232f5f2a9a866db80be82cd6d";
++    hash = "sha256-pFCvJEBnCeUIrYe8ebl+dxSZpYtClSIR7V74vdddmg4=";
++  };
++
++  build-system = [
++    poetry-core
++  ];
++
++  pythonImportsCheck = [
++    "iso4217parse"
++  ];
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytestCheckHook
++    iso3166
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Parse currencies (symbols and codes) from and to ISO4217";
++    homepage = "https://github.com/tammoippen/iso4217parse";
++    changelog = "https://github.com/tammoippen/iso4217parse/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.dwoffinden ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9ec42e7b262a..c3876cfc32c9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8674,6 +8674,8 @@ self: super: with self; {
+ 
+   iso4217 = callPackage ../development/python-modules/iso4217 { };
+ 
++  iso4217parse = callPackage ../development/python-modules/iso4217parse { };
++
+   iso639-lang = callPackage ../development/python-modules/iso639-lang { };
+ 
+   iso8601 = callPackage ../development/python-modules/iso8601 { };
