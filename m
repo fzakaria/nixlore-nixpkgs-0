@@ -1,17 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hist: 2.10.1 -> 2.11.0
-Date: Wed, 12 Aug 2026 18:56:25 +0000
-Message-ID: <551650.r4920107048@nixpkgs.nixlore.dev>
-In-Reply-To: <551650@nixpkgs.nixlore.dev>
-References: <551650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megabasterd: 8.57 -> 8.58
+Date: Wed, 12 Aug 2026 18:56:59 +0000
+Message-ID: <552012.r4920112171@nixpkgs.nixlore.dev>
+In-Reply-To: <552012@nixpkgs.nixlore.dev>
+References: <552012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551650#pullrequestreview-4920107048
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552012#pullrequestreview-4920112171
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+LGTM.
+
+Reviewed-by: theobori <theobori@users.noreply.github.com>
