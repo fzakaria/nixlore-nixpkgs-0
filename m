@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clj-kondo: 2026.08.03 -> 2026.08.04
-Date: Wed, 12 Aug 2026 15:09:50 +0000
-Message-ID: <551809.c5268671406@nixpkgs.nixlore.dev>
-In-Reply-To: <551809@nixpkgs.nixlore.dev>
-References: <551809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfga: 1.18.2 -> 1.18.3
+Date: Wed, 12 Aug 2026 15:09:51 +0000
+Message-ID: <551894.c5268671620@nixpkgs.nixlore.dev>
+In-Reply-To: <551894@nixpkgs.nixlore.dev>
+References: <551894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551809#issuecomment-5268671406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551894#issuecomment-5268671620
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
