@@ -1,15 +1,25 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tsx: 4.23.1 -> 4.23.12
-Date: Wed, 12 Aug 2026 15:28:28 +0000
-Message-ID: <548496.c5268890030@nixpkgs.nixlore.dev>
-In-Reply-To: <548496@nixpkgs.nixlore.dev>
-References: <548496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tuigreet: 0.9.1 -> 0.11.0, switch to GitHub org
+Date: Wed, 12 Aug 2026 15:33:01 +0000
+Message-ID: <548163.rc3767870532@nixpkgs.nixlore.dev>
+In-Reply-To: <548163.rc3767578521@nixpkgs.nixlore.dev>
+References: <548163@nixpkgs.nixlore.dev> <548163.rc3767578521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548496#issuecomment-5268890030
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548163#discussion_r3767870532
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/tu/tuigreet/package.nix b/pkgs/by-name/tu/tuigreet/package.nix
+> @@ -33,10 +33,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>  
+>    meta = {
+>      description = "Graphical console greeter for greetd";
+> -    homepage = "https://github.com/apognu/tuigreet";
+> -    changelog = "https://github.com/apognu/tuigreet/releases/tag/${finalAttrs.version}";
+> +    homepage = "https://github.com/tuigreet/tuigreet";
+> +    changelog = "https://github.com/tuigreet/tuigreet/releases/tag/${finalAttrs.version}";
+
+Yes, there's no strong consensus on this. I'm fine with keeping it like this.
