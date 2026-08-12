@@ -1,137 +1,53 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] klayout: 0.30.8 -> 0.30.10
-Date: Wed, 12 Aug 2026 10:36:35 +0000
-Message-ID: <551803.c5265582343@nixpkgs.nixlore.dev>
-In-Reply-To: <551803@nixpkgs.nixlore.dev>
-References: <551803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pytensor: 3.2.4 -> 3.3.0
+Date: Wed, 12 Aug 2026 10:37:42 +0000
+Message-ID: <551815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551803#issuecomment-5265582343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551815
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 551803`
-Commit: `38bcb89862aad6acd5969bdac2fa1443a8bdc471`
+- **python3Packages.pytensor: 3.2.4 -> 3.3.0** ([Diff](https://github.com/pymc-devs/pytensor/compare/rel-3.2.4...rel-3.3.0), [Changelog](https://github.com/pymc-devs/pytensor/releases/tag/rel-3.3.0))
+- **python3Packages.pymc: 6.2.0 -> 6.3.1** ([Diff](https://github.com/pymc-devs/pymc/compare/v6.2.0...v6.3.1), [Changelog](https://github.com/pymc-devs/pymc/releases/tag/v6.3.1))
 
----
-### `x86_64-linux`
+cc @bcdarwin @nidabdella
 
-  :x: 2 packages failed to build:
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-- python313Packages.gdsfactory
-- python313Packages.kfactory
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 4 packages built:
-
-- klayout
-- lctime
-- python313Packages.klayout
-- python314Packages.klayout
-
----
-### `aarch64-linux`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.gdsfactory
-- python313Packages.kfactory
-
-  :white_check_mark: 4 packages built:
-
-- klayout
-- lctime
-- python313Packages.klayout
-- python314Packages.klayout
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.gdsfactory
-- python313Packages.kfactory
-
-  :white_check_mark: 4 packages built:
-
-- klayout
-- lctime
-- python313Packages.klayout
-- python314Packages.klayout
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-python313Packages.kfactory
-<pre>adding &#x27;kfactory/widgets/interactive.py&#x27;
-adding &#x27;kfactory-2.5.3.dist-info/licenses/LICENSE&#x27;
-adding &#x27;kfactory-2.5.3.dist-info/METADATA&#x27;
-adding &#x27;kfactory-2.5.3.dist-info/WHEEL&#x27;
-adding &#x27;kfactory-2.5.3.dist-info/entry_points.txt&#x27;
-adding &#x27;kfactory-2.5.3.dist-info/top_level.txt&#x27;
-adding &#x27;kfactory-2.5.3.dist-info/RECORD&#x27;
-removing build/bdist.linux-x86_64/wheel
-Successfully built kfactory-2.5.3-py3-none-any.whl
-Finished creating a wheel...
-/build/source/dist /build/source
-Unpacking to: unpacked/kfactory-2.5.3...OK
-Repacking wheel as ./kfactory-2.5.3-py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for kfactory-2.5.3-py3-none-any.whl
-  - typer&lt;0.25,&gt;=0.21.1 not satisfied by version 0.25.1</pre>
-
----
-
-python313Packages.kfactory
-<pre>adding &#x27;kfactory/widgets/__init__.py&#x27;
-adding &#x27;kfactory/widgets/interactive.py&#x27;
-adding &#x27;kfactory-2.5.3.dist-info/licenses/LICENSE&#x27;
-adding &#x27;kfactory-2.5.3.dist-info/METADATA&#x27;
-adding &#x27;kfactory-2.5.3.dist-info/WHEEL&#x27;
-adding &#x27;kfactory-2.5.3.dist-info/entry_points.txt&#x27;
-adding &#x27;kfactory-2.5.3.dist-info/top_level.txt&#x27;
-adding &#x27;kfactory-2.5.3.dist-info/RECORD&#x27;
-removing build/bdist.linux-aarch64/wheel
-Successfully built kfactory-2.5.3-py3-none-any.whl
-Finished creating a wheel...
-/build/source/dist /build/source
-Unpacking to: unpacked/kfactory-2.5.3...OK
-Repacking wheel as ./kfactory-2.5.3-py3-none-any.whl...OK
-/build/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for kfactory-2.5.3-py3-none-any.whl
-  - typer&lt;0.25,&gt;=0.21.1 not satisfied by version 0.25.1</pre>
-
----
-
-python313Packages.kfactory
-<pre>adding &#x27;kfactory/widgets/__init__.py&#x27;
-adding &#x27;kfactory/widgets/interactive.py&#x27;
-adding &#x27;kfactory-2.5.3.dist-info/licenses/LICENSE&#x27;
-adding &#x27;kfactory-2.5.3.dist-info/METADATA&#x27;
-adding &#x27;kfactory-2.5.3.dist-info/WHEEL&#x27;
-adding &#x27;kfactory-2.5.3.dist-info/entry_points.txt&#x27;
-adding &#x27;kfactory-2.5.3.dist-info/top_level.txt&#x27;
-adding &#x27;kfactory-2.5.3.dist-info/RECORD&#x27;
-removing build/bdist.macosx-14.0-arm64/wheel
-Successfully built kfactory-2.5.3-py3-none-any.whl
-Finished creating a wheel...
-/nix/var/nix/builds/nix-33948-732050749/source/dist /nix/var/nix/builds/nix-33948-732050749/source
-Unpacking to: unpacked/kfactory-2.5.3...OK
-Repacking wheel as ./kfactory-2.5.3-py3-none-any.whl...OK
-/nix/var/nix/builds/nix-33948-732050749/source
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for kfactory-2.5.3-py3-none-any.whl
-  - typer&lt;0.25,&gt;=0.21.1 not satisfied by version 0.25.1</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/551815
+base-commit: c8a9aac03d28eba6674285bf78c5c9470ac0e750
