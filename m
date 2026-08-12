@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tuigreet: 0.9.1 -> 0.11.0, switch to GitHub org
-Date: Wed, 12 Aug 2026 15:53:45 +0000
-Message-ID: <548163.merged.1786550025@nixpkgs.nixlore.dev>
-In-Reply-To: <548163@nixpkgs.nixlore.dev>
-References: <548163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dracula-theme: reinstate at 4.0.0-unstable
+Date: Wed, 12 Aug 2026 16:27:04 +0000
+Message-ID: <548380.r4918791262@nixpkgs.nixlore.dev>
+In-Reply-To: <548380@nixpkgs.nixlore.dev>
+References: <548380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548163
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548380#pullrequestreview-4918791262
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db6975bdfd8fb4728c80a377967a79cba79fae2f.
+Approved.
+
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
