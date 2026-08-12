@@ -1,17 +1,55 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use pname and version in fetchCargoVendor cargoDeps
-Date: Wed, 12 Aug 2026 12:54:55 +0000
-Message-ID: <551872.r4916693619@nixpkgs.nixlore.dev>
-In-Reply-To: <551872@nixpkgs.nixlore.dev>
-References: <551872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.credsweeper: 1.16.0 -> 1.17.4
+Date: Wed, 12 Aug 2026 12:55:27 +0000
+Message-ID: <551863.c5267089752@nixpkgs.nixlore.dev>
+In-Reply-To: <551863@nixpkgs.nixlore.dev>
+References: <551863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551872#pullrequestreview-4916693619
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551863#issuecomment-5267089752
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 6347 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551863`
+Commit: `7c28ade9ce88bce642bc511e35878c875601817f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- adscan
+- credsweeper
+- python313Packages.credsweeper
+- python313Packages.pysquashfsimage
+- python314Packages.credsweeper
+- python314Packages.pysquashfsimage
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- adscan
+- credsweeper
+- python313Packages.credsweeper
+- python313Packages.pysquashfsimage
+- python314Packages.credsweeper
+- python314Packages.pysquashfsimage
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- credsweeper
+- python313Packages.credsweeper
+- python313Packages.pysquashfsimage
+- python314Packages.credsweeper
+- python314Packages.pysquashfsimage
