@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.elevenlabs: 2.60.0 -> 2.63.0
-Date: Wed, 12 Aug 2026 17:36:43 +0000
-Message-ID: <551959.patch.f9426d6d330d@nixpkgs.nixlore.dev>
-In-Reply-To: <551959@nixpkgs.nixlore.dev>
-References: <551959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinentry-gtk2: drop
+Date: Wed, 12 Aug 2026 17:39:29 +0000
+Message-ID: <551957.r4919394200@nixpkgs.nixlore.dev>
+In-Reply-To: <551957@nixpkgs.nixlore.dev>
+References: <551957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551959/commits/f9426d6d330d7a4a99a4ddf7de3ef63a15866e83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551957#pullrequestreview-4919394200
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/elevenlabs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/elevenlabs/default.nix b/pkgs/development/python-modules/elevenlabs/default.nix
-index 2734615eab7b..4b87bd6759b7 100644
---- a/pkgs/development/python-modules/elevenlabs/default.nix
-+++ b/pkgs/development/python-modules/elevenlabs/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "elevenlabs";
--  version = "2.60.0";
-+  version = "2.63.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "elevenlabs";
-     repo = "elevenlabs-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Foe5icwDNVD/g/tss1UG9wzrzXmECzXr/3Ql6yA4YHY=";
-+    hash = "sha256-Fm7gB892mm0K8HgYAC2pGEMQaB90cX7jwiMZqF27lgk=";
-   };
- 
-   build-system = [ poetry-core ];
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
