@@ -1,49 +1,61 @@
-From: "K900" <me@0upti.me>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] opencloud.web: 7.2.0 -> 7.3.0
-Date: Wed, 12 Aug 2026 18:16:45 +0000
-Message-ID: <551981.patch.8c3b4eba3ae9@nixpkgs.nixlore.dev>
-In-Reply-To: <551981@nixpkgs.nixlore.dev>
-References: <551981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {,ungoogled-}chromium,chromedriver: 151.0.7922.108 -> 151.0.7922.137
+Date: Wed, 12 Aug 2026 18:17:43 +0000
+Message-ID: <551928.r4919779187@nixpkgs.nixlore.dev>
+In-Reply-To: <551928@nixpkgs.nixlore.dev>
+References: <551928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551981/commits/8c3b4eba3ae9cef389ab48745f0e1aa5281d43c8
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551928#pullrequestreview-4919779187
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/opencloud-eu/web/compare/v7.2.0...v7.3.0
+Approved.
 
-Changelog: https://github.com/opencloud-eu/web/blob/v7.3.0/CHANGELOG.md
+~~~shellSession
+$ nix-build -A stable -A ungoogled nixos/tests/chromium.nix
+/nix/store/2vfdcwm285847idgjm672xs0933w0m23-vm-test-run-chromium-stable
+/nix/store/klgclqbwrc4knqialyw55j3vwn8n0azf-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551928 --skip-package sitespeed-io`
+Commit: `9259541b1652dae633707ff840858fd397df66bc`
+
 ---
- pkgs/by-name/op/opencloud/web.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/op/opencloud/web.nix b/pkgs/by-name/op/opencloud/web.nix
-index 13e0d4a25879..5ad4db8f03a5 100644
---- a/pkgs/by-name/op/opencloud/web.nix
-+++ b/pkgs/by-name/op/opencloud/web.nix
-@@ -10,20 +10,20 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencloud-web";
--  version = "7.2.0";
-+  version = "7.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "opencloud-eu";
-     repo = "web";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BiOue8+zQ3+6RLiDbLMnxKEen2aav3bljji4d+0Hr5c=";
-+    hash = "sha256-v1VmX3q2YQUd3PvRVVEvDvpsgVcNklflXRXRvtHOuCU=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_11;
-     fetcherVersion = 4;
--    hash = "sha256-gCsgnOEi9rvtwTZy8J/i63D92Gl2V9ZihxCJ+Y5hLUE=";
-+    hash = "sha256-Y/Xz62ZS7pU6WB3dxewfhNI4POW/r/DGodpEy+xw/ww=";
-   };
- 
-   nativeBuildInputs = [
+  :white_check_mark: 25 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- decktape
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- percollate
+- puppeteer-cli
+- repath-studio
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- undetected-chromedriver
+- ungoogled-chromium
+- vhs
+- vivliostyle
+- vscode-extensions.yzane.markdown-pdf
+- wayback
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
