@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.librosa: 0.11.0 -> 1.0.0
-Date: Wed, 12 Aug 2026 14:35:17 +0000
-Message-ID: <551547.r4917693133@nixpkgs.nixlore.dev>
-In-Reply-To: <551547@nixpkgs.nixlore.dev>
-References: <551547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.-openinference-instrumentation-openai: 0.1.52 -> 0.1.54
+Date: Wed, 12 Aug 2026 14:36:57 +0000
+Message-ID: <551214.merged.1786545417@nixpkgs.nixlore.dev>
+In-Reply-To: <551214@nixpkgs.nixlore.dev>
+References: <551214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551547#pullrequestreview-4917693133
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551214
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-deployed with my stack with music-assistant and whisperx and everything build fine with tests
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 6032d09b28f9323da015c460b035c9f938d5f641.
