@@ -1,18 +1,27 @@
-From: "ErenAri" <ErenAri@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aegisbpf: init at 0.10.0-unstable-2026-08-12
-Date: Wed, 12 Aug 2026 18:59:14 +0000
-Message-ID: <551808.c5271392438@nixpkgs.nixlore.dev>
-In-Reply-To: <551808@nixpkgs.nixlore.dev>
-References: <551808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luwen: 0.8.5 -> 0.9.0
+Date: Wed, 12 Aug 2026 19:00:01 +0000
+Message-ID: <552017.c5271400303@nixpkgs.nixlore.dev>
+In-Reply-To: <552017@nixpkgs.nixlore.dev>
+References: <552017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551808#issuecomment-5271392438
-X-GitHub-Login: ErenAri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552017#issuecomment-5271400303
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the pointer @pyrox0 — addressed both:
+## `nixpkgs-review` result
 
-- **Restored the PR template** (apologies for overwriting it on the first submission).
-- **Automation/AI policy compliance:** disclosed the AI assistance in the PR summary and added an `Assisted-by: Claude Code (claude-opus-4-8)` trailer to the commits (not `Co-authored-by:`). I'm the responsible person accountable for this contribution and will answer review questions directly, rather than relaying to tooling. Confidence in correctness was established via automated verification per the policy: it builds hermetically in a `nixos/nix` sandbox (no network, no `/sys/kernel/btf`) → working `aegisbpf` binary, and `nixpkgs-vet` + eval/build CI pass.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552017`
+Commit: `822a632fed49695c4ae6c73edb1e9af3f0716a3c`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luwen
