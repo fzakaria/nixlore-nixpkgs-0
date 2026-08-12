@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "VZstless" <VZstless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyinfra: 3.9.2 -> 3.10.0, add pyinfra-testing
-Date: Tue, 11 Aug 2026 22:36:25 +0000
-Message-ID: <549338.c5259658425@nixpkgs.nixlore.dev>
-In-Reply-To: <549338@nixpkgs.nixlore.dev>
-References: <549338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipfetch: 0-unstable-2024-02-02 -> 0-unstable-2024-12-15
+Date: Wed, 12 Aug 2026 03:42:00 +0000
+Message-ID: <549380.c5262007053@nixpkgs.nixlore.dev>
+In-Reply-To: <549380@nixpkgs.nixlore.dev>
+References: <549380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549338#issuecomment-5259658425
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549380#issuecomment-5262007053
+X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One commit per package please. And the second commit message should start with `python3Packages.pyinfra`.
+:eyes:
