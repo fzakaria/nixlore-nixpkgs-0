@@ -1,42 +1,35 @@
-From: "ErenAri" <ErenAri@users.noreply.github.com>
+From: =?utf-8?q?Eren_Ar=C4=B1?= <erenari27@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aegisbpf: init at 0.10.0-unstable-2026-08-12
-Date: Wed, 12 Aug 2026 09:51:22 +0000
-Message-ID: <551808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add erenari
+Date: Wed, 12 Aug 2026 09:51:23 +0000
+Message-ID: <551808.patch.b2e388e1304a@nixpkgs.nixlore.dev>
+In-Reply-To: <551808@nixpkgs.nixlore.dev>
+References: <551808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551808/commits/b2e388e1304acddf1e68288a589fa8c373331b9f
 X-GitHub-Login: ErenAri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `aegisbpf`, a BPF-LSM runtime-security agent (file/network policy enforcement with race-free in-kernel `-EPERM`, OCSF output) — upstream: https://github.com/ErenAri/Aegis-BPF. New leaf package under `pkgs/by-name/ae/aegisbpf/` (x86_64-linux), plus a maintainer entry.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] NixOS tests
-  - [ ] Package tests at `passthru.tests`
-  - [ ] Tests in lib/tests or pkgs/test
-- [ ] Ran `nixpkgs-review` on this PR.
-- [x] Tested basic functionality of the binary in `./result/bin/` (`aegisbpf version` runs).
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
-- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
-
-## Automation/AI disclosure
-
-Per the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy): this package was produced with **AI assistance (Claude Code, model `claude-opus-4-8`)** under my direction; the commits carry an `Assisted-by: Claude Code (claude-opus-4-8)` trailer. I (@ErenAri) am the responsible person accountable for this contribution and will answer review questions directly.
-
-Confidence in correctness was established through automated verification (as the policy permits in lieu of full manual review): the package builds hermetically in a `nixos/nix` sandbox with **no network and no `/sys/kernel/btf`** access, producing a working binary (`aegisbpf version`), and `nixpkgs-vet` + the eval/build CI pass. The packaged upstream project (AegisBPF) is my own.
-
-Apologies for overwriting the template on the first submission — restored here.
-
+Assisted-by: Claude Code (claude-opus-4-8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551808
-base-commit: 5851ce0e762e82650b8f0c739cc990dc3f135ee3
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 067dadb64638..842c8fd5f503 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8481,6 +8481,11 @@
+     name = "Alexandre Iooss";
+     keys = [ { fingerprint = "2D37 1AD2 7E2B BC77 97E1  B759 6C79 278F 3FCD CC02"; } ];
+   };
++  erenari = {
++    github = "ErenAri";
++    githubId = 67584761;
++    name = "Eren Arı";
++  };
+   ereslibre = {
+     email = "ereslibre@ereslibre.es";
+     matrix = "@ereslibre:matrix.org";
