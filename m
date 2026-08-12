@@ -1,15 +1,15 @@
-From: "h0nIg" <h0nIg@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] [staging] perlPackages: bulk security updates
-Date: Wed, 12 Aug 2026 08:51:26 +0000
-Message-ID: <551221.c5264513249@nixpkgs.nixlore.dev>
-In-Reply-To: <551221@nixpkgs.nixlore.dev>
-References: <551221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.weaviate-client: 4.22.0 -> 4.23.0
+Date: Wed, 12 Aug 2026 09:02:51 +0000
+Message-ID: <551528.merged.1786525371@nixpkgs.nixlore.dev>
+In-Reply-To: <551528@nixpkgs.nixlore.dev>
+References: <551528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551221#issuecomment-5264513249
-X-GitHub-Login: h0nIg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551528
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@stigtsp can you please backport at least CVE-2026-15534 to staging-26.05 as well? thank you!
+Merged into master as 438be83b5b0aaa45ed869ab3fa741915e61d293c.
