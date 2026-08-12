@@ -1,37 +1,123 @@
 From: "Gliczy" <129636582+Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] proton-ge-bin: GE-Proton11-3 -> GE-Proton11-5
-Date: Wed, 12 Aug 2026 15:03:23 +0000
-Message-ID: <551916.patch.2fec82210956@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] proton-ge-bin: add support for aarch64-linux
+Date: Wed, 12 Aug 2026 15:03:24 +0000
+Message-ID: <551916.patch.ed8b6226df40@nixpkgs.nixlore.dev>
 In-Reply-To: <551916@nixpkgs.nixlore.dev>
 References: <551916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551916/commits/2fec82210956c0ddb8158c646cdb687c0b859000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551916/commits/ed8b6226df40e4fb0243a31f9a60807956619e3c
 X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/by-name/pr/proton-ge-bin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/pr/proton-ge-bin/package.nix | 72 +++++++++++++++--------
+ 1 file changed, 48 insertions(+), 24 deletions(-)
 
 diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-index c2c63ef04b18..add8f4f6efb6 100644
+index add8f4f6efb6..e196a28e24af 100644
 --- a/pkgs/by-name/pr/proton-ge-bin/package.nix
 +++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
-@@ -9,11 +9,11 @@
+@@ -3,18 +3,21 @@
+   stdenvNoCC,
+   fetchzip,
+   writeScript,
+-  # Can be overridden to alter the display name in steam
+-  # This could be useful if multiple versions should be installed together
+-  steamDisplayName ? "GE-Proton",
++  steamDisplayName ? null,
  }:
++assert
++  steamDisplayName == null
++  || throw "proton-ge-bin: The `steamDisplayName` interface has been changed to an attribute, which is overridable using `overrideAttrs`.";
++
  stdenvNoCC.mkDerivation (finalAttrs: {
++  # Can be overridden to alter the display name in steam
++  # This could be useful if multiple versions should be installed together
++  steamDisplayName = "GE-Proton";
++
    pname = "proton-ge-bin";
--  version = "GE-Proton11-3";
-+  version = "GE-Proton11-5";
+   version = "GE-Proton11-5";
  
-   src = fetchzip {
--    url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}.tar.gz";
--    hash = "sha256-RiCmnUKeZRhPUCgm7fsROKFkAl37+/tYkA47tQtkIF4=";
-+    url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}-x86_64.tar.gz";
-+    hash = "sha256-Sbyi5zXMhPIKSotvL5LEZ2dbDoLpXRcCyuY9TsnBnus=";
-   };
+-  src = fetchzip {
+-    url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}-x86_64.tar.gz";
+-    hash = "sha256-Sbyi5zXMhPIKSotvL5LEZ2dbDoLpXRcCyuY9TsnBnus=";
+-  };
++  inherit (finalAttrs.passthru.variants.${stdenvNoCC.hostPlatform.system}) src toolName;
  
    dontUnpack = true;
+   dontConfigure = true;
+@@ -42,24 +45,45 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   preFixup = ''
+     substituteInPlace "$steamcompattool/compatibilitytool.vdf" \
+-      --replace-fail "${finalAttrs.version}" "${steamDisplayName}"
++      --replace-fail "$toolName" "$steamDisplayName"
+   '';
+ 
+-  /*
+-    We use the created releases, and not the tags, for the update script as nix-update loads releases.atom
+-    that contains both. Sometimes upstream pushes the tags but the GitHub releases don't get created due to
+-    CI errors. Last time this happened was on 8-33, where a tag was created but no releases were created.
+-    As of 2024-03-13, there have been no announcements indicating that the CI has been fixed, and thus
+-    we avoid nix-update-script and use our own update script instead.
+-    See: <https://github.com/NixOS/nixpkgs/pull/294532#issuecomment-1987359650>
+-  */
+-  passthru.updateScript = writeScript "update-proton-ge" ''
+-    #!/usr/bin/env nix-shell
+-    #!nix-shell -i bash -p curl jq common-updater-scripts
+-    repo="https://api.github.com/repos/GloriousEggroll/proton-ge-custom/releases"
+-    version="$(curl -sL "$repo" | jq 'map(select(.prerelease == false)) | .[0].tag_name' --raw-output)"
+-    update-source-version proton-ge-bin "$version"
+-  '';
++  passthru = {
++    variants = {
++      "x86_64-linux" = {
++        toolName = "${finalAttrs.version}-x86_64";
++        src = fetchzip {
++          url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}-x86_64.tar.gz";
++          hash = "sha256-Sbyi5zXMhPIKSotvL5LEZ2dbDoLpXRcCyuY9TsnBnus=";
++        };
++      };
++      "aarch64-linux" = {
++        toolName = "${finalAttrs.version}-aarch64";
++        src = fetchzip {
++          url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}-aarch64.tar.gz";
++          hash = "sha256-fS4N2ip8IvhMfrJsfHnrq+zA/41qJd6kbLQ0+5lZ5uE=";
++        };
++      };
++    };
++
++    /*
++      We use the created releases, and not the tags, for the update script as nix-update loads releases.atom
++      that contains both. Sometimes upstream pushes the tags but the GitHub releases don't get created due to
++      CI errors. Last time this happened was on 8-33, where a tag was created but no releases were created.
++      As of 2024-03-13, there have been no announcements indicating that the CI has been fixed, and thus
++      we avoid nix-update-script and use our own update script instead.
++      See: <https://github.com/NixOS/nixpkgs/pull/294532#issuecomment-1987359650>
++    */
++    updateScript = writeScript "update-proton-ge" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p curl jq common-updater-scripts
++      repo="https://api.github.com/repos/GloriousEggroll/proton-ge-custom/releases"
++      version="$(curl -sL "$repo" | jq 'map(select(.prerelease == false)) | .[0].tag_name' --raw-output)"
++      for platform in ${lib.escapeShellArgs finalAttrs.meta.platforms}; do
++        update-source-version proton-ge-bin "$version" --ignore-same-version --source-key="variants.$platform.src"
++      done
++    '';
++  };
+ 
+   meta = {
+     description = ''
+@@ -75,7 +99,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       Scrumplex
+       shawn8901
+     ];
+-    platforms = [ "x86_64-linux" ];
++    platforms = builtins.attrNames finalAttrs.passthru.variants;
+     sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+   };
+ })
