@@ -1,68 +1,27 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freetube: 0.25.1 -> 0.25.2; pin electron version
-Date: Wed, 12 Aug 2026 04:28:07 +0000
-Message-ID: <551732.patch.1932e3cb3b79@nixpkgs.nixlore.dev>
-In-Reply-To: <551732@nixpkgs.nixlore.dev>
-References: <551732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-cpp-python: unpin gcc13 for cuda
+Date: Wed, 12 Aug 2026 04:30:11 +0000
+Message-ID: <551729.c5262291652@nixpkgs.nixlore.dev>
+In-Reply-To: <551729@nixpkgs.nixlore.dev>
+References: <551729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551732/commits/1932e3cb3b79adef685033ef2321109536b8586c
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551729#issuecomment-5262291652
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.25.2-beta
-Diff:
-https://github.com/FreeTubeApp/FreeTube/compare/v0.25.1-beta...v0.25.2-beta
+## `nixpkgs-review` result
 
-Pinned electron to the same major version as specified in upstreams
-pnpm-lock.yaml
-(https://github.com/FreeTubeApp/FreeTube/blob/v0.25.2-beta/pnpm-lock.yaml)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551729 --package pkgsCuda.python3Packages.llama-cpp-python`
+Commit: `d0b6ee2a9e242c4c032990cbac2e4d296b44e0ba`
+
 ---
- pkgs/by-name/fr/freetube/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
-index 10f8c8f1e7ea..af3894ffcf7c 100644
---- a/pkgs/by-name/fr/freetube/package.nix
-+++ b/pkgs/by-name/fr/freetube/package.nix
-@@ -12,24 +12,24 @@
-   pnpm_10,
-   makeShellWrapper,
-   copyDesktopItems,
--  electron,
-   darwin,
--
-+  electron_42,
-   nixosTests,
- }:
- let
-   description = "Open Source YouTube app for privacy";
-   pnpm = pnpm_10;
-+  electron = electron_42;
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "freetube";
--  version = "0.25.1";
-+  version = "0.25.2";
- 
-   src = fetchFromGitHub {
-     owner = "FreeTubeApp";
-     repo = "FreeTube";
-     tag = "v${finalAttrs.version}-beta";
--    hash = "sha256-CQiwAoOJoAZpcDIwqcOfUAvJHLWTdj8fIInlR3qyjg8=";
-+    hash = "sha256-A25I64GP4FRyP21W5QuVvrWpThyU7hDosO25vkIx0UY=";
-   };
- 
-   __structuredAttrs = true;
-@@ -58,7 +58,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-NWCgUjBuSeEl65mmAeJzOyIxCi2ha0Nr5qjOQq+CtMQ=";
-+    hash = "sha256-1OnmJi4xCxMALAac4jnLOKg5N/t3pcHgM0AgvF1+DpM=";
-   };
- 
-   nativeBuildInputs = [
+  :white_check_mark: 1 package built:
+
+- pkgsCuda.python3Packages.llama-cpp-python
