@@ -1,24 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dokieli: update to 0-unstable-2026-08-10, fix license
-Date: Wed, 12 Aug 2026 16:05:52 +0000
-Message-ID: <551891.c5269314897@nixpkgs.nixlore.dev>
-In-Reply-To: <551891@nixpkgs.nixlore.dev>
-References: <551891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [26.05] dokieli: update to 0-unstable-2026-08-10, fix license
+Date: Wed, 12 Aug 2026 16:09:10 +0000
+Message-ID: <551931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551891#issuecomment-5269314897
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551931
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+Backport of #551891 to `release-26.05`.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-551891-to-release-26.05 origin/release-26.05
-cd .worktree/backport-551891-to-release-26.05
-git switch --create backport-551891-to-release-26.05
-git cherry-pick -x 194d2cb355ce90d5be35a384ec52d9917e6f6bfc 6e76e11deec272792042bcebddb63ce72724502f
-```
+Also includes the prerequisite homepage fix from master:
+https://github.com/NixOS/nixpkgs/commit/3fad2800913e33fd51513ef7f50be8c189bbaf01
+
+Cherry-pick order (clean, no conflict resolution):
+1. `3fad280` dokieli: fix homepage URL redirect
+2. `194d2cb` dokieli: 0-unstable-2026-05-08 -> 0-unstable-2026-08-10
+3. `6e76e11` dokieli: fix license
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551931
+base-commit: e289aca0ddbe0f0ed5babeb2ae476191f3e93b42
