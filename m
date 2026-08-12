@@ -1,15 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "ZariTen" <ZariTen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] folly,fizz,mvfst,wangle,fbthrift,fb303,edencommon,watchman: 2026.01.19.00 -> 2026.07.27.00
-Date: Wed, 12 Aug 2026 13:59:10 +0000
-Message-ID: <547897.c5267821968@nixpkgs.nixlore.dev>
-In-Reply-To: <547897@nixpkgs.nixlore.dev>
-References: <547897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: 1.254.0 -> 1.255.0
+Date: Wed, 12 Aug 2026 14:43:11 +0000
+Message-ID: <547651.r4917809925@nixpkgs.nixlore.dev>
+In-Reply-To: <547651@nixpkgs.nixlore.dev>
+References: <547651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547897#issuecomment-5267821968
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547651#pullrequestreview-4917809925
+X-GitHub-Login: ZariTen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for checking! i think for this we mainly need to verify that darwin does not completely fall apart if we take this update, since it's caused problems in the past (well, and maintainer review). though i suppose if it's already broken it can't get *more* broken.
+Approved.
+
+Reviewed-by: ZariTen <ZariTen@users.noreply.github.com>
