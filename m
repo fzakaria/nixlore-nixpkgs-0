@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-boot: add options for entry naming and date format
-Date: Tue, 11 Aug 2026 07:42:26 +0000
-Message-ID: <516959.c5250399717@nixpkgs.nixlore.dev>
-In-Reply-To: <516959@nixpkgs.nixlore.dev>
-References: <516959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fakecloud: init at 0.13.3, buildGithubBinary: init
+Date: Wed, 12 Aug 2026 16:45:04 +0000
+Message-ID: <517036.closed.1786553104@nixpkgs.nixlore.dev>
+In-Reply-To: <517036@nixpkgs.nixlore.dev>
+References: <517036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516959#issuecomment-5250399717
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517036
+X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7376
+Closed without merging.
