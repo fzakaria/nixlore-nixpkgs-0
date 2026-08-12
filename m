@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csmith: modernize package derivations
-Date: Mon, 10 Aug 2026 23:23:59 +0000
-Message-ID: <490816.merged.1786404239@nixpkgs.nixlore.dev>
-In-Reply-To: <490816@nixpkgs.nixlore.dev>
-References: <490816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] {nixos, nixos/tests}/traefik: re-refactor traefik, update tests
+Date: Wed, 12 Aug 2026 14:55:08 +0000
+Message-ID: <490985.c5268497212@nixpkgs.nixlore.dev>
+In-Reply-To: <490985@nixpkgs.nixlore.dev>
+References: <490985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490816
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490985#issuecomment-5268497212
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b934e8241d1b94724384f4f45077da1783073d7.
+Rebased and fixed conflicts. I would appreciate another round of feedback if people are willing :) Looking to get this merged soon!
