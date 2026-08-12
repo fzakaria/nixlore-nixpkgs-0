@@ -1,16 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gocatcli: 1.2.1 -> 1.3.1
-Date: Wed, 12 Aug 2026 17:42:00 +0000
-Message-ID: <546107.c5270323822@nixpkgs.nixlore.dev>
-In-Reply-To: <546107@nixpkgs.nixlore.dev>
-References: <546107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] superfile: 1.3.3 -> 1.6.0
+Date: Wed, 12 Aug 2026 20:39:07 +0000
+Message-ID: <546443.c5272534647@nixpkgs.nixlore.dev>
+In-Reply-To: <546443@nixpkgs.nixlore.dev>
+References: <546443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546107#issuecomment-5270323822
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546443#issuecomment-5272534647
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #551960
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 546443`
+Commit: [`9d324e37fb739aa7df2ca15af17ece2d828e5e94`](https://github.com/NixOS/nixpkgs/commit/9d324e37fb739aa7df2ca15af17ece2d828e5e94) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9d324e37fb739aa7df2ca15af17ece2d828e5e94..pull/546443/head))
+Merge: [`2078c592de50c702b837b3419f29974a632db206`](https://github.com/NixOS/nixpkgs/commit/2078c592de50c702b837b3419f29974a632db206)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/31638240705/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- superfile
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- superfile
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- superfile
