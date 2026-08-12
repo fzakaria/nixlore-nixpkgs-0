@@ -1,21 +1,28 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scenefx: add default version alias that was forgot in #539969
-Date: Wed, 12 Aug 2026 10:47:48 +0000
-Message-ID: <551672.c5265687038@nixpkgs.nixlore.dev>
-In-Reply-To: <551672@nixpkgs.nixlore.dev>
-References: <551672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tencentcloud-sdk-python: 3.1.154 -> 3.1.155
+Date: Wed, 12 Aug 2026 10:50:59 +0000
+Message-ID: <551814.c5265718198@nixpkgs.nixlore.dev>
+In-Reply-To: <551814@nixpkgs.nixlore.dev>
+References: <551814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551672#issuecomment-5265687038
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551814#issuecomment-5265718198
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-people are using packages from nixpkgs outside of nixpkgs
+## `nixpkgs-review` result
 
-While i don't have an example of scenefx being used outside of nixpkgs, and it might be niche enough to not have been, we generally don't change the package set in backwards incompatible ways without informing the user with warnings or throws.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> change scenefx_0_5 back to scenefx
+Command: `nixpkgs-review pr 551814`
+Commit: `f84cfa3808a6c557841c61b6d97d04ac712dee2b`
 
-so it needs to be split again on the next update?
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.tencentcloud-sdk-python
+- python314Packages.tencentcloud-sdk-python
