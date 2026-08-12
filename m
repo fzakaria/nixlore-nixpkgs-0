@@ -1,53 +1,68 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freetube: 0.25.1 -> 0.25.2; pin electron version
-Date: Wed, 12 Aug 2026 04:28:06 +0000
-Message-ID: <551732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freetube: 0.25.1 -> 0.25.2; pin electron version
+Date: Wed, 12 Aug 2026 04:28:07 +0000
+Message-ID: <551732.patch.1932e3cb3b79@nixpkgs.nixlore.dev>
+In-Reply-To: <551732@nixpkgs.nixlore.dev>
+References: <551732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551732/commits/1932e3cb3b79adef685033ef2321109536b8586c
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog:
-https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.25.2-beta Diff:
+https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.25.2-beta
+Diff:
 https://github.com/FreeTubeApp/FreeTube/compare/v0.25.1-beta...v0.25.2-beta
 
-Pinned electron to the same major version as specified in upstreams pnpm-lock.yaml
+Pinned electron to the same major version as specified in upstreams
+pnpm-lock.yaml
 (https://github.com/FreeTubeApp/FreeTube/blob/v0.25.2-beta/pnpm-lock.yaml)
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551732
-base-commit: 89398540ce75cbf329217a5d8c1abb1ff5e5130f
+ pkgs/by-name/fr/freetube/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
+index 10f8c8f1e7ea..af3894ffcf7c 100644
+--- a/pkgs/by-name/fr/freetube/package.nix
++++ b/pkgs/by-name/fr/freetube/package.nix
+@@ -12,24 +12,24 @@
+   pnpm_10,
+   makeShellWrapper,
+   copyDesktopItems,
+-  electron,
+   darwin,
+-
++  electron_42,
+   nixosTests,
+ }:
+ let
+   description = "Open Source YouTube app for privacy";
+   pnpm = pnpm_10;
++  electron = electron_42;
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "freetube";
+-  version = "0.25.1";
++  version = "0.25.2";
+ 
+   src = fetchFromGitHub {
+     owner = "FreeTubeApp";
+     repo = "FreeTube";
+     tag = "v${finalAttrs.version}-beta";
+-    hash = "sha256-CQiwAoOJoAZpcDIwqcOfUAvJHLWTdj8fIInlR3qyjg8=";
++    hash = "sha256-A25I64GP4FRyP21W5QuVvrWpThyU7hDosO25vkIx0UY=";
+   };
+ 
+   __structuredAttrs = true;
+@@ -58,7 +58,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-NWCgUjBuSeEl65mmAeJzOyIxCi2ha0Nr5qjOQq+CtMQ=";
++    hash = "sha256-1OnmJi4xCxMALAac4jnLOKg5N/t3pcHgM0AgvF1+DpM=";
+   };
+ 
+   nativeBuildInputs = [
