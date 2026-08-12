@@ -1,59 +1,51 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nghttp2: enable structuredAttrs, use finalAttrs
-Date: Wed, 12 Aug 2026 18:25:01 +0000
-Message-ID: <551990.patch.a2b20fc06559@nixpkgs.nixlore.dev>
-In-Reply-To: <551990@nixpkgs.nixlore.dev>
-References: <551990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxslt: enable structuredAttrs
+Date: Wed, 12 Aug 2026 18:25:20 +0000
+Message-ID: <551991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551990/commits/a2b20fc065590f34f82a9e81d71568466c883bba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551991
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ng/nghttp2/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+Split off from https://github.com/NixOS/nixpkgs/pull/551108
 
-diff --git a/pkgs/by-name/ng/nghttp2/package.nix b/pkgs/by-name/ng/nghttp2/package.nix
-index 9c0c5dedfbef..68a42a1826af 100644
---- a/pkgs/by-name/ng/nghttp2/package.nix
-+++ b/pkgs/by-name/ng/nghttp2/package.nix
-@@ -42,12 +42,12 @@ assert enableHpack -> enableApp;
- assert enableHttp3 -> enableApp;
- assert enableJemalloc -> enableApp;
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "nghttp2";
-   version = "1.70.0";
- 
-   src = fetchurl {
--    url = "https://github.com/nghttp2/nghttp2/releases/download/v${version}/nghttp2-${version}.tar.bz2";
-+    url = "https://github.com/nghttp2/nghttp2/releases/download/v${finalAttrs.version}/nghttp2-${finalAttrs.version}.tar.bz2";
-     hash = "sha256-j6yh94qpmsO8F2ina34PazbY5qYsE4GHUbHSBfAvlAU=";
-   };
- 
-@@ -118,6 +118,8 @@ stdenv.mkDerivation rec {
-     inherit curl libsoup_3;
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "HTTP/2 C library and tools";
-     longDescription = ''
-@@ -131,10 +133,10 @@ stdenv.mkDerivation rec {
-     '';
- 
-     homepage = "https://nghttp2.org/";
--    changelog = "https://github.com/nghttp2/nghttp2/releases/tag/v${version}";
-+    changelog = "https://github.com/nghttp2/nghttp2/releases/tag/v${finalAttrs.version}";
-     # News articles with changes summary can be found here: https://nghttp2.org/blog/archives/
-     license = lib.licenses.mit;
-     maintainers = [ ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
+Tested via https://github.com/NixOS/nixpkgs/pull/551108#issuecomment-5244248102
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551991
+base-commit: a7c9597ad3fcf78661d4225d8a229e370e8bb983
