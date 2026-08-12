@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] troubadix: 26.7.2 -> 26.8.1
-Date: Wed, 12 Aug 2026 08:56:33 +0000
-Message-ID: <551792.patch.3b18d1333ce5@nixpkgs.nixlore.dev>
-In-Reply-To: <551792@nixpkgs.nixlore.dev>
-References: <551792@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gcc16: 16.1.0 -> 16.2.0
+Date: Wed, 12 Aug 2026 08:58:19 +0000
+Message-ID: <551793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551792/commits/3b18d1333ce5a9912515b121e1c529cb7c812513
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551793
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/troubadix/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+(cherry picked from commit 7583ee2e137de54199851946821250ba0b9d76c1)
 
-diff --git a/pkgs/by-name/tr/troubadix/package.nix b/pkgs/by-name/tr/troubadix/package.nix
-index 88e05abf7caa..9f693e15fbec 100644
---- a/pkgs/by-name/tr/troubadix/package.nix
-+++ b/pkgs/by-name/tr/troubadix/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "troubadix";
--  version = "26.7.2";
-+  version = "26.8.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "greenbone";
-     repo = "troubadix";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-A3I6b518GOdRHLcfV+7wVKGIDOT14T1ZEZ0JZOH6QzY=";
-+    hash = "sha256-OnNQ12rGCshPp/G0ftKu7n+a8aQZWC9UJWkbh8uOpR0=";
-   };
- 
-   pythonRelaxDeps = [
+This backports PR https://github.com/NixOS/nixpkgs/pull/550182
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551793
+base-commit: 79372e996fa4476c1fbf853dc8570194d4990938
