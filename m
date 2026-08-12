@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.condense-json: 0.1.3 -> 1.1
-Date: Wed, 12 Aug 2026 05:57:27 +0000
-Message-ID: <551593.c5262943623@nixpkgs.nixlore.dev>
-In-Reply-To: <551593@nixpkgs.nixlore.dev>
-References: <551593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scalafmt: add agilesteel as maintainer
+Date: Wed, 12 Aug 2026 05:59:37 +0000
+Message-ID: <551654.merged.1786514377@nixpkgs.nixlore.dev>
+In-Reply-To: <551654@nixpkgs.nixlore.dev>
+References: <551654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551593#issuecomment-5262943623
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551654
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7381
+Merged into master as ebe91c2c365662e9e5e296188780de8407f3faaf.
