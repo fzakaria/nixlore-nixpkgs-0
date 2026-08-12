@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-rdme: 2.1.0 -> 2.2.0
-Date: Wed, 12 Aug 2026 18:44:49 +0000
-Message-ID: <551766.merged.1786560289@nixpkgs.nixlore.dev>
-In-Reply-To: <551766@nixpkgs.nixlore.dev>
-References: <551766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycdlib: 1.16.0 -> 1.20.0
+Date: Wed, 12 Aug 2026 18:45:07 +0000
+Message-ID: <551772.r4920010153@nixpkgs.nixlore.dev>
+In-Reply-To: <551772@nixpkgs.nixlore.dev>
+References: <551772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551772#pullrequestreview-4920010153
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59946721917de2f4ac18ba0eefa042d6bdf1b37a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
