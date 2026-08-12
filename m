@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pytr: 0.4.9 -> 0.4.10
-Date: Wed, 12 Aug 2026 10:47:03 +0000
-Message-ID: <551818.patch.c8283512b316@nixpkgs.nixlore.dev>
-In-Reply-To: <551818@nixpkgs.nixlore.dev>
-References: <551818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scenefx: add default version alias that was forgot in #539969
+Date: Wed, 12 Aug 2026 10:47:48 +0000
+Message-ID: <551672.c5265687038@nixpkgs.nixlore.dev>
+In-Reply-To: <551672@nixpkgs.nixlore.dev>
+References: <551672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551818/commits/c8283512b31646cba784792ffd46a3a0acd776ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551672#issuecomment-5265687038
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pytr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+people are using packages from nixpkgs outside of nixpkgs
 
-diff --git a/pkgs/by-name/py/pytr/package.nix b/pkgs/by-name/py/pytr/package.nix
-index 49c905775d6a..2635dad2bf50 100644
---- a/pkgs/by-name/py/pytr/package.nix
-+++ b/pkgs/by-name/py/pytr/package.nix
-@@ -9,14 +9,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "pytr";
--  version = "0.4.9";
-+  version = "0.4.10";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pytr-org";
-     repo = "pytr";
-     tag = "v${version}";
--    hash = "sha256-W6OtXK9c8NV8wIhvaym2tAg6UNJtCEPk1mt5VB0+Rkg=";
-+    hash = "sha256-xo/J0POH21mLm//+gpfhuxIGdKGHJpFbpL82TIDufrM=";
-   };
- 
-   build-system = with python3Packages; [
+While i don't have an example of scenefx being used outside of nixpkgs, and it might be niche enough to not have been, we generally don't change the package set in backwards incompatible ways without informing the user with warnings or throws.
+
+> change scenefx_0_5 back to scenefx
+
+so it needs to be split again on the next update?
