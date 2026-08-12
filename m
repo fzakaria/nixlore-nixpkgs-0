@@ -1,31 +1,42 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cutefetch: init at 3.3.0
-Date: Wed, 12 Aug 2026 20:58:40 +0000
-Message-ID: <543971.rc3770288880@nixpkgs.nixlore.dev>
-In-Reply-To: <543971.patch.f16c5d14d6e8@nixpkgs.nixlore.dev>
-References: <543971@nixpkgs.nixlore.dev> <543971.patch.f16c5d14d6e8@nixpkgs.nixlore.dev>
+Date: Wed, 12 Aug 2026 21:02:45 +0000
+Message-ID: <543971.c5272763132@nixpkgs.nixlore.dev>
+In-Reply-To: <543971@nixpkgs.nixlore.dev>
+References: <543971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543971#discussion_r3770288880
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543971#issuecomment-5272763132
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cutefetch/package.nix b/pkgs/by-name/cu/cutefetch/package.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p "$out/bin"
-> +    cp cutefetch "$out/bin/cutefetch"
-> +    chmod +x "$out/bin/cutefetch"
+## :x: `nixpkgs-review` result
 
-You could hit all three of these at once with
-```suggestion
-    install -Dm555 cutefetch "$out/bin/cutefetch"
-```
-but that's just personal preference shining through.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 543971`
+Commit: [`7cc83362e0eaf7caaffde27fcfd3044ccf227bbd`](https://github.com/NixOS/nixpkgs/commit/7cc83362e0eaf7caaffde27fcfd3044ccf227bbd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7cc83362e0eaf7caaffde27fcfd3044ccf227bbd..pull/543971/head))
+Merge: [`a5efe0303f242ee722fd4547314bc4c87472a919`](https://github.com/NixOS/nixpkgs/commit/a5efe0303f242ee722fd4547314bc4c87472a919)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/31640335905/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- cutefetch
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- cutefetch
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- cutefetch
