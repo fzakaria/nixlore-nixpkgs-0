@@ -1,54 +1,51 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] essentia-extractor: 2.1_beta2 -> 2.1_beta5
-Date: Wed, 12 Aug 2026 11:59:23 +0000
-Message-ID: <551842.c5266509814@nixpkgs.nixlore.dev>
-In-Reply-To: <551842@nixpkgs.nixlore.dev>
-References: <551842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cmake: enable strictDeps, enable structuredAttrs
+Date: Wed, 12 Aug 2026 11:59:52 +0000
+Message-ID: <551850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551842#issuecomment-5266509814
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551850
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#551842](https://github.com/NixOS/nixpkgs/pull/551842)
+Split off from https://github.com/NixOS/nixpkgs/pull/551108
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0c3b2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/0c3b2c34e40b9c6d98791e1667b4b7d90a63cd79))
+Tested via https://github.com/NixOS/nixpkgs/pull/551108#issuecomment-5244248102
 
-Command: `nixpkgs-review pr 551842`
-Commit: [`41502fb2f85cad2e1d30f4f4ef05265d62002be5`](https://github.com/NixOS/nixpkgs/commit/41502fb2f85cad2e1d30f4f4ef05265d62002be5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41502fb2f85cad2e1d30f4f4ef05265d62002be5..pull/551842/head))
-Merge: [`cb0aa779744a0e1a6801a3fd8a2fe33b6b3ef26c`](https://github.com/NixOS/nixpkgs/commit/cb0aa779744a0e1a6801a3fd8a2fe33b6b3ef26c)
+## Things done
 
-Logs: https://github.com/ShowhyT/nixpkgs-review-gha/actions/runs/31593810262/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://builds.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    builds.cachix.org-1:628RFN/JZH6b09pwud65gIAvYg9oGIEGIqNPy8cDRU4=
-  ' \
-  /nix/store/rhj7gcl70a8xzlaxz5k3fcj7wrnbapn3-essentia-extractor-2.1_beta5
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- essentia-extractor
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/551850
+base-commit: 8beb0d13f0e22439c1608b4008f35472fc58b954
