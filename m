@@ -1,38 +1,15 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dokieli: fix license
-Date: Wed, 12 Aug 2026 13:53:09 +0000
-Message-ID: <551891.patch.6e76e11deec2@nixpkgs.nixlore.dev>
-In-Reply-To: <551891@nixpkgs.nixlore.dev>
-References: <551891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] updatecli: 0.119.0 -> 0.120.0
+Date: Wed, 12 Aug 2026 13:54:01 +0000
+Message-ID: <551765.merged.1786542841@nixpkgs.nixlore.dev>
+In-Reply-To: <551765@nixpkgs.nixlore.dev>
+References: <551765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551891/commits/6e76e11deec272792042bcebddb63ce72724502f
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551765
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Source is Apache-2.0; media is CC BY 4.0. MIT was never used.
-
-Assisted-by: Grok (xAI, grok-4.5)
----
- pkgs/by-name/do/dokieli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/do/dokieli/package.nix b/pkgs/by-name/do/dokieli/package.nix
-index a5cafe45c0f9..6cb45e4d6366 100644
---- a/pkgs/by-name/do/dokieli/package.nix
-+++ b/pkgs/by-name/do/dokieli/package.nix
-@@ -79,9 +79,9 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Clientside editor for decentralised article publishing, annotations and social interactions";
-     homepage = "https://github.com/dokieli/dokieli";
--    license = with lib.licenses; [
--      cc-by-40
--      mit
-+    license = lib.licenses.AND [
-+      lib.licenses.asl20
-+      lib.licenses.cc-by-40
-     ];
-     platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [ shogo ];
+Merged into master as bc6fc9853895adfbeea7cdc751807d910a20208a.
