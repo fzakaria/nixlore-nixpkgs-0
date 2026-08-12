@@ -1,15 +1,15 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mango: 0.15.6 -> 0.16.0
-Date: Wed, 12 Aug 2026 10:24:04 +0000
-Message-ID: <551776.c5265453129@nixpkgs.nixlore.dev>
-In-Reply-To: <551776@nixpkgs.nixlore.dev>
-References: <551776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miriway: 26.06.3 -> 26.08
+Date: Wed, 12 Aug 2026 10:28:41 +0000
+Message-ID: <551801.merged.1786530521@nixpkgs.nixlore.dev>
+In-Reply-To: <551801@nixpkgs.nixlore.dev>
+References: <551801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551776#issuecomment-5265453129
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551801
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as ef8cac79b4259ea7b02d55afc2ce18621b106965.
