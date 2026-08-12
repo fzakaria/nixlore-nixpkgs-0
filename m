@@ -1,30 +1,21 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "TurnrDev" <TurnrDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-crossdomainmedia: format to pyproject
-Date: Wed, 12 Aug 2026 08:30:28 +0000
-Message-ID: <551198.c5264302097@nixpkgs.nixlore.dev>
-In-Reply-To: <551198@nixpkgs.nixlore.dev>
-References: <551198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitkraken: 12.3.1 -> 12.4.0
+Date: Wed, 12 Aug 2026 08:33:27 +0000
+Message-ID: <551541.r4914543928@nixpkgs.nixlore.dev>
+In-Reply-To: <551541@nixpkgs.nixlore.dev>
+References: <551541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551198#issuecomment-5264302097
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551541#pullrequestreview-4914543928
+X-GitHub-Login: TurnrDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Appears to work as intended, approved.
 
-Command: `nixpkgs-review pr 551198`
-Commit: `539142f61ae100bdc26727de2aaa897cbe3cd51e`
+@NixOS/nixpkgs-merge-bot merge
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- froide
-- froide-govplan
-- python313Packages.django-crossdomainmedia
-- python314Packages.django-crossdomainmedia
+Reviewed-by: TurnrDev <TurnrDev@users.noreply.github.com>
