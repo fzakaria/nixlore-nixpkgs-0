@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.material-you-utilities: 2.1.23 -> 2.1.24
-Date: Wed, 12 Aug 2026 01:30:50 +0000
-Message-ID: <551708.patch.ceb506709d9c@nixpkgs.nixlore.dev>
-In-Reply-To: <551708@nixpkgs.nixlore.dev>
-References: <551708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poptracker: 0.35.3 -> 0.35.4
+Date: Wed, 12 Aug 2026 01:32:02 +0000
+Message-ID: <551699.c5261030840@nixpkgs.nixlore.dev>
+In-Reply-To: <551699@nixpkgs.nixlore.dev>
+References: <551699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551708/commits/ceb506709d9c89948f288ec9f83056616a3045af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551699#issuecomment-5261030840
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../material-you-utilities/package.nix                      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
-index 388b8301a780..152af93da965 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/material-you-utilities/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "material-you-utilities";
--  version = "2.1.23";
-+  version = "2.1.24";
- 
-   src = fetchFromGitHub {
-     owner = "Nerwyn";
-     repo = "material-you-utilities";
-     tag = version;
--    hash = "sha256-LXnFPWPJ8DF//QZ9/55gwmKQlrAydChK4ABzdPQ+1rk=";
-+    hash = "sha256-SNt+R5407uDpbyoLZ8I50Fm0jC/Y797b3fi6cAZSF10=";
-   };
- 
--  npmDepsHash = "sha256-Any4XiECizCr8oyfw9EwXesBQP0DWOGhqjnBS8zl53c=";
-+  npmDepsHash = "sha256-GzI1jQ6dWLw4h3l2+KYzt74nAK6Is+ZL3BqbLcTQk50=";
- 
-   installPhase = ''
-     runHook preInstall
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551699`
+Commit: `5950d11808f47497203abf12e2b7adcd9f244cc5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- poptracker
