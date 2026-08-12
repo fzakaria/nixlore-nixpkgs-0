@@ -1,29 +1,54 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.redisvl: 0.25.0 -> 0.25.1
-Date: Wed, 12 Aug 2026 10:01:19 +0000
-Message-ID: <551164.c5265218848@nixpkgs.nixlore.dev>
-In-Reply-To: <551164@nixpkgs.nixlore.dev>
-References: <551164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evcc: 0.313.1 -> 0.313.2
+Date: Wed, 12 Aug 2026 10:08:00 +0000
+Message-ID: <551461.c5265288972@nixpkgs.nixlore.dev>
+In-Reply-To: <551461@nixpkgs.nixlore.dev>
+References: <551461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551164#issuecomment-5265218848
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551461#issuecomment-5265288972
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MiniHarinn wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: MiniHarinn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 551461`
+Commit: [`6b9058aaec5cbaecaf511e8b191e8a808384948f`](https://github.com/NixOS/nixpkgs/commit/6b9058aaec5cbaecaf511e8b191e8a808384948f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b9058aaec5cbaecaf511e8b191e8a808384948f..pull/551461/head))
+Merge: [`91ba5e176ce0afa0389a61eedff1376cfce23d9d`](https://github.com/NixOS/nixpkgs/commit/91ba5e176ce0afa0389a61eedff1376cfce23d9d)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/31585151174/attempts/1
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- evcc
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- evcc
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- evcc
