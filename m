@@ -1,26 +1,21 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] clickup: 3.5.185 -> 3.5.262
-Date: Wed, 12 Aug 2026 01:23:15 +0000
-Message-ID: <547565.rc3762933983@nixpkgs.nixlore.dev>
-In-Reply-To: <547565.patch.86ddb6e2f2ef@nixpkgs.nixlore.dev>
-References: <547565@nixpkgs.nixlore.dev> <547565.patch.86ddb6e2f2ef@nixpkgs.nixlore.dev>
+Date: Wed, 12 Aug 2026 01:44:16 +0000
+Message-ID: <547565.r4912175022@nixpkgs.nixlore.dev>
+In-Reply-To: <547565@nixpkgs.nixlore.dev>
+References: <547565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547565#discussion_r3762933983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547565#pullrequestreview-4912175022
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clickup/package.nix b/pkgs/by-name/cl/clickup/package.nix
-> @@ -46,9 +50,10 @@ stdenvNoCC.mkDerivation {
->  
->      install -m 444 -D ${appimageContents}/desktop.desktop $out/share/applications/clickup.desktop
->  
-> -    substituteInPlace $out/share/applications/clickup.desktop \
-> -      --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=clickup' \
-> -      --replace-fail 'Icon=desktop' 'Icon=clickup'
-> +    desktop-file-edit \
-> +      --set-key=Exec --set-value=clickup \
+Approved.
 
-It's not a new problem, but looks like we unnecessarily drop %U here, so URI handler won't work?
+I can confirm the app starts on Wayland and X11, but since I don't use it, I will rely on the contributor to assess if it works beyond that.
+
+I've checked the version from Wayback Machine URL indeed matches.
+
+Reviewed-by: booxter <booxter@users.noreply.github.com>
