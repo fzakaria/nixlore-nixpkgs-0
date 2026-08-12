@@ -1,54 +1,44 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-cpp-python: unpin gcc13 for cuda
-Date: Wed, 12 Aug 2026 04:06:47 +0000
-Message-ID: <551729.patch.d0b6ee2a9e24@nixpkgs.nixlore.dev>
-In-Reply-To: <551729@nixpkgs.nixlore.dev>
-References: <551729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resterm: 0.49.4 -> 1.2.1
+Date: Wed, 12 Aug 2026 04:07:00 +0000
+Message-ID: <551709.c5262152264@nixpkgs.nixlore.dev>
+In-Reply-To: <551709@nixpkgs.nixlore.dev>
+References: <551709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551729/commits/d0b6ee2a9e242c4c032990cbac2e4d296b44e0ba
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551709#issuecomment-5262152264
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this appears to no longer be necessary, as
-`pkgsCuda.python3Packages.llama-cpp-python` builds fine. this helps
-reduce proliferation of old compiler versions.
----
- .../python-modules/llama-cpp-python/default.nix           | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/llama-cpp-python/default.nix b/pkgs/development/python-modules/llama-cpp-python/default.nix
-index 90a35ec2a94a..0f997b0c55c7 100644
---- a/pkgs/development/python-modules/llama-cpp-python/default.nix
-+++ b/pkgs/development/python-modules/llama-cpp-python/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   stdenv,
--  gcc13Stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
- 
-@@ -35,10 +34,7 @@
-   cudaPackages ? { },
- 
- }:
--let
--  stdenvTarget = if cudaSupport then gcc13Stdenv else stdenv;
--in
--buildPythonPackage.override { stdenv = stdenvTarget; } rec {
-+buildPythonPackage rec {
-   pname = "llama-cpp-python";
-   version = "0.3.23";
-   pyproject = true;
-@@ -126,7 +122,7 @@ buildPythonPackage.override { stdenv = stdenvTarget; } rec {
-       rev-prefix = "v";
-       allowedVersions = "^[.0-9]+$";
-     };
--    tests = lib.optionalAttrs stdenvTarget.hostPlatform.isLinux {
-+    tests = lib.optionalAttrs stdenv.hostPlatform.isLinux {
-       withCuda = llama-cpp-python.override {
-         cudaSupport = true;
-       };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bac4d25`](https://github.com/Defelo/nixpkgs-review-gha/commit/bac4d2540fad4bcec79d4636a51fc880552d21ac))
+
+Command: `nixpkgs-review pr 551709`
+Commit: [`1a5348224d4109e091204466d0585828ec416752`](https://github.com/NixOS/nixpkgs/commit/1a5348224d4109e091204466d0585828ec416752) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1a5348224d4109e091204466d0585828ec416752..pull/551709/head))
+Merge: [`f412a32e913b9549e1163e17c6b6cd07610f4f80`](https://github.com/NixOS/nixpkgs/commit/f412a32e913b9549e1163e17c6b6cd07610f4f80)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/31561761655/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- resterm
