@@ -1,51 +1,44 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "ultrastardx: use ffmpeg 8"
-Date: Wed, 12 Aug 2026 14:58:31 +0000
-Message-ID: <551914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "ultrastardx: use ffmpeg 8"
+Date: Wed, 12 Aug 2026 14:58:32 +0000
+Message-ID: <551914.patch.802010da2627@nixpkgs.nixlore.dev>
+In-Reply-To: <551914@nixpkgs.nixlore.dev>
+References: <551914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551914/commits/802010da2627c089deba8a570aba7e8cbd73c227
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ultrastardx has been upgraded to 2026.8.0 (#551877), which includes support for ffmpeg 9.
+ultrastardx has been upgraded to 2026.8.0, which includes support for
+ffmpeg 9.
 
-This reverts #551787
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This reverts commit 343afc889fa4900f4525ac3a458add93a8d12e92.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551914
-base-commit: 002dae17f01c27774f1b95c321da4d3adcec7bfe
+ pkgs/by-name/ul/ultrastardx/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ul/ultrastardx/package.nix b/pkgs/by-name/ul/ultrastardx/package.nix
+index b151a7262a8a..62faa1801652 100644
+--- a/pkgs/by-name/ul/ultrastardx/package.nix
++++ b/pkgs/by-name/ul/ultrastardx/package.nix
+@@ -15,7 +15,7 @@
+   SDL2_mixer,
+   SDL2_net,
+   SDL2_ttf,
+-  ffmpeg_8,
++  ffmpeg,
+   sqlite,
+   zlib,
+   libx11,
+@@ -39,7 +39,7 @@ let
+     libx11
+     libGLU
+     libGL
+-    ffmpeg_8
++    ffmpeg
+   ];
+ 
+ in
