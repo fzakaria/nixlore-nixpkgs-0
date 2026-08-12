@@ -1,30 +1,30 @@
 From: =?utf-8?q?Cl=C3=A9ment_Songis?= <5clemans585@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] jellyfin-plugin-opensubtitles: init at 24
-Date: Wed, 12 Aug 2026 16:41:39 +0000
-Message-ID: <551938.patch.dbb7436e1ed3@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] jellyfin-plugin-reports: init at 18
+Date: Wed, 12 Aug 2026 16:41:40 +0000
+Message-ID: <551938.patch.510bc84bf26c@nixpkgs.nixlore.dev>
 In-Reply-To: <551938@nixpkgs.nixlore.dev>
 References: <551938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551938/commits/dbb7436e1ed3dfe8e2ee0dd2f1b7cf79c4e841ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551938/commits/510bc84bf26ceb52d6e216257cdd617b6234ef72
 X-GitHub-Login: clement-songis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nuget-deps.json                           | 372 ++++++++++++++++++
- .../jellyfin-plugin-opensubtitles/package.nix |  27 ++
- 2 files changed, 399 insertions(+)
- create mode 100644 pkgs/by-name/je/jellyfin-plugin-opensubtitles/nuget-deps.json
- create mode 100644 pkgs/by-name/je/jellyfin-plugin-opensubtitles/package.nix
+ .../jellyfin-plugin-reports/nuget-deps.json   | 252 ++++++++++++++++++
+ .../je/jellyfin-plugin-reports/package.nix    |  27 ++
+ 2 files changed, 279 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellyfin-plugin-reports/nuget-deps.json
+ create mode 100644 pkgs/by-name/je/jellyfin-plugin-reports/package.nix
 
-diff --git a/pkgs/by-name/je/jellyfin-plugin-opensubtitles/nuget-deps.json b/pkgs/by-name/je/jellyfin-plugin-opensubtitles/nuget-deps.json
+diff --git a/pkgs/by-name/je/jellyfin-plugin-reports/nuget-deps.json b/pkgs/by-name/je/jellyfin-plugin-reports/nuget-deps.json
 new file mode 100644
-index 000000000000..ccf59c8ea028
+index 000000000000..21202352b8c9
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin-plugin-opensubtitles/nuget-deps.json
-@@ -0,0 +1,372 @@
++++ b/pkgs/by-name/je/jellyfin-plugin-reports/nuget-deps.json
+@@ -0,0 +1,252 @@
 +[
 +  {
 +    "pname": "BitFaster.Caching",
@@ -32,14 +32,34 @@ index 000000000000..ccf59c8ea028
 +    "hash": "sha256-PWuVT1kKjL8ulMtv9hWmg0nMChFh8skr34xUl3mQ0Y8="
 +  },
 +  {
-+    "pname": "coverlet.collector",
-+    "version": "6.0.4",
-+    "hash": "sha256-ieiUl7G5pVKQ4V6rxhEe0ehep0/u1RBD3EAI63AQTI0="
++    "pname": "ClosedXML",
++    "version": "0.104.2",
++    "hash": "sha256-eCp4vBv2ZlWhg+UA9rtU+0VQk1eQuRmVAM7w4HeVHdg="
++  },
++  {
++    "pname": "ClosedXML.Parser",
++    "version": "1.2.0",
++    "hash": "sha256-V0G2f6CJpKYnN/amC0P6/UJJNcgekwzr6NNpSb81Zmw="
 +  },
 +  {
 +    "pname": "Diacritics",
 +    "version": "4.0.17",
 +    "hash": "sha256-O1pOeOV7c+dfD/EjwiOmqYhP5RDZyosVOk0OjVuK5Eg="
++  },
++  {
++    "pname": "DocumentFormat.OpenXml",
++    "version": "3.1.1",
++    "hash": "sha256-Ae/OjAGkFU6QlS78eh6qrRJZ9lPRqayOdV/Ao1O178w="
++  },
++  {
++    "pname": "DocumentFormat.OpenXml.Framework",
++    "version": "3.1.1",
++    "hash": "sha256-nmmxTIrtTmROSWkufbfqljGVyl0junW9d1bcAKDr8Mo="
++  },
++  {
++    "pname": "ExcelNumberFormat",
++    "version": "1.1.0",
++    "hash": "sha256-xIrzBWCY2PEjIltpwW2BT1j/KJKOH2qPtvumX+NTZvE="
 +  },
 +  {
 +    "pname": "ICU4N",
@@ -97,11 +117,6 @@ index 000000000000..ccf59c8ea028
 +    "hash": "sha256-IvlwrWuTeyTM9P77oel1Y821L5g1FYXBH7mmGlHuT8A="
 +  },
 +  {
-+    "pname": "Microsoft.CodeCoverage",
-+    "version": "18.0.1",
-+    "hash": "sha256-G6y5iyHZ3R2shlLCW/uTusio/UqcnWT79X+UAbxvDQY="
-+  },
-+  {
 +    "pname": "Microsoft.EntityFrameworkCore",
 +    "version": "9.0.11",
 +    "hash": "sha256-c5RiSd/QPerOYUueN8G4wcmJG8/TmOiJniYI9gf2j8Q="
@@ -137,19 +152,9 @@ index 000000000000..ccf59c8ea028
 +    "hash": "sha256-/ZHjoBvGkq5a6kNvqBTkz5JfBOu1zLFbuTMBsPXUYwY="
 +  },
 +  {
-+    "pname": "Microsoft.Extensions.Configuration",
-+    "version": "9.0.4",
-+    "hash": "sha256-01yWDq/dHgU1Trx2OqVsXK/yobwVTClJXB07LrPc8lU="
-+  },
-+  {
 +    "pname": "Microsoft.Extensions.Configuration.Abstractions",
 +    "version": "9.0.11",
 +    "hash": "sha256-bBvR5XeJpoim/4JUsDtp+z7GU2vx37NwjAjeXLc+Ycg="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Configuration.Abstractions",
-+    "version": "9.0.4",
-+    "hash": "sha256-5hwq73FCWAJJ8Yb1VHaaryJJhUUiVsetPTrPLlo8N9o="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Configuration.Binder",
@@ -157,19 +162,9 @@ index 000000000000..ccf59c8ea028
 +    "hash": "sha256-worKwJgOouaOBOiwYIttp4jJQig7W9M3ZjPbv0f76Lk="
 +  },
 +  {
-+    "pname": "Microsoft.Extensions.Configuration.Binder",
-+    "version": "9.0.4",
-+    "hash": "sha256-l+qlHrdrqgvnveSMCO4qQx1QObAe5lMl80a4Kc3idzw="
-+  },
-+  {
 +    "pname": "Microsoft.Extensions.DependencyInjection",
 +    "version": "9.0.11",
 +    "hash": "sha256-A77to45DYqDT5vCHAa2RBqTVOKND1KdYTX3PCTd2shA="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection",
-+    "version": "9.0.4",
-+    "hash": "sha256-ck7PqIL/3vodYky+d7YX218n+detOoEjZeMr1EqTFPg="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
@@ -177,34 +172,9 @@ index 000000000000..ccf59c8ea028
 +    "hash": "sha256-7ybl+oJ7NkkOX3Ns7KAgaHy3CP2LvI1VBTJ9WbMIYC0="
 +  },
 +  {
-+    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
-+    "version": "9.0.4",
-+    "hash": "sha256-6WcGpsAYRhrpHloEom0oVP7Ff4Gh/O1XWJETJJ3LvEQ="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Diagnostics",
-+    "version": "9.0.4",
-+    "hash": "sha256-fmRuxerdHGVDFFJMpBv9DIzofBSxjLLsi1GvaGq1dUc="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Diagnostics.Abstractions",
-+    "version": "9.0.4",
-+    "hash": "sha256-VgBfZLr/tqAOCW3i8g8lTgdpLU/g5vHfcOUpyoQESig="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Http",
-+    "version": "9.0.4",
-+    "hash": "sha256-gciOa0FAKivI5f/dzbsbS5HniIx9TJ4BTeBZ9In+fAo="
-+  },
-+  {
 +    "pname": "Microsoft.Extensions.Logging",
 +    "version": "9.0.11",
 +    "hash": "sha256-AGNOGjQ1xEM3ct5iM21TeaJ/zdLtt+UduTUUs5WQi1E="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging",
-+    "version": "9.0.4",
-+    "hash": "sha256-Vj+NGOamKeuMrLNUWlVKFFkz7IKGIv6h1A5X4CK9D5E="
 +  },
 +  {
 +    "pname": "Microsoft.Extensions.Logging.Abstractions",
@@ -212,39 +182,14 @@ index 000000000000..ccf59c8ea028
 +    "hash": "sha256-hk1zL4wTkoix+681q7MC/B9VLThibu4L01Pj6ZtNy14="
 +  },
 +  {
-+    "pname": "Microsoft.Extensions.Logging.Abstractions",
-+    "version": "9.0.4",
-+    "hash": "sha256-n0ZRhQ7U/5Kv1hVqUXGoa5gfrhzcy77yFhfonjq6VFc="
-+  },
-+  {
 +    "pname": "Microsoft.Extensions.Options",
 +    "version": "9.0.11",
 +    "hash": "sha256-e7yi+sje07SUUxbZ6+ZjvcFMgUtpLZ8vz1KdPinF310="
 +  },
 +  {
-+    "pname": "Microsoft.Extensions.Options",
-+    "version": "9.0.4",
-+    "hash": "sha256-QyjtRCG+L9eyH/UWHf/S+7/ZiSOmuGNoKGO9nlXmjxI="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Options.ConfigurationExtensions",
-+    "version": "9.0.4",
-+    "hash": "sha256-fhI6GGzVC5edaS/QEdl+2WL8/P6u/+wyq9nkLW17X64="
-+  },
-+  {
 +    "pname": "Microsoft.Extensions.Primitives",
 +    "version": "9.0.11",
 +    "hash": "sha256-T1t0dsPVxP0TrmXfPXsA+wZKgS7TecZXvRS261G+KY8="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Primitives",
-+    "version": "9.0.4",
-+    "hash": "sha256-v/Ygyo1TMTUbnhdQSV2wzD4FOgAEWd1mpESo3kZ557g="
-+  },
-+  {
-+    "pname": "Microsoft.NET.Test.Sdk",
-+    "version": "18.0.1",
-+    "hash": "sha256-0c3/rp9di0w7E5UmfRh6Prrm3Aeyi8NOj5bm2i6jAh0="
 +  },
 +  {
 +    "pname": "Microsoft.NETCore.Platforms",
@@ -257,24 +202,9 @@ index 000000000000..ccf59c8ea028
 +    "hash": "sha256-0AqQ2gMS8iNlYkrD+BxtIg7cXMnr9xZHtKAuN4bjfaQ="
 +  },
 +  {
-+    "pname": "Microsoft.TestPlatform.ObjectModel",
-+    "version": "18.0.1",
-+    "hash": "sha256-oJbS7SZ46RzyOQ+gCysW7qJRy7V8RlQVa5d8uajb91M="
-+  },
-+  {
-+    "pname": "Microsoft.TestPlatform.TestHost",
-+    "version": "18.0.1",
-+    "hash": "sha256-OXYf5vg4piDr10ve0bZ2ZSb+nb3yOiHayJV3cu5sMV4="
-+  },
-+  {
 +    "pname": "NEbml",
 +    "version": "1.1.0.5",
 +    "hash": "sha256-MrQLekP6z5y6rfqnCbLefkYv4Fm8di4HqZ/AiYTzBQ4="
-+  },
-+  {
-+    "pname": "Newtonsoft.Json",
-+    "version": "13.0.3",
-+    "hash": "sha256-hy/BieY4qxBWVVsDqqOPaLy1QobiIapkbrESm6v2PHc="
 +  },
 +  {
 +    "pname": "Polly",
@@ -285,6 +215,11 @@ index 000000000000..ccf59c8ea028
 +    "pname": "Polly.Core",
 +    "version": "8.6.5",
 +    "hash": "sha256-m12obNfMZdWQWJoCaF03H5qEbFDdp9FSdHTHcIIsACQ="
++  },
++  {
++    "pname": "RBush",
++    "version": "4.0.0",
++    "hash": "sha256-oq2zbVd/Sf6QPwsZ5vnTrvGK7jqDiyf6oJzwhY/2TCQ="
 +  },
 +  {
 +    "pname": "runtime.any.System.Globalization",
@@ -307,24 +242,9 @@ index 000000000000..ccf59c8ea028
 +    "hash": "sha256-c5tXWhE/fYbJVl9rXs0uHh3pTsg44YD1dJvyOA0WoMs="
 +  },
 +  {
-+    "pname": "SerilogAnalyzer",
-+    "version": "0.15.0",
-+    "hash": "sha256-NG0osFNhuVIHDUOd3ZUpygSd0foH3C2QwECURL9nA00="
-+  },
-+  {
-+    "pname": "SmartAnalyzers.MultithreadingAnalyzer",
-+    "version": "1.1.31",
-+    "hash": "sha256-UOhn4T8f5cql/ix8IHecvP6sHUkw2PmnmEfV0jPRZeI="
-+  },
-+  {
-+    "pname": "StyleCop.Analyzers",
-+    "version": "1.1.118",
-+    "hash": "sha256-CjC1f5z0sP15F6FeXqIDOtZLHqgjmQTzpsIrRkxXREI="
-+  },
-+  {
-+    "pname": "System.Collections.Immutable",
-+    "version": "8.0.0",
-+    "hash": "sha256-F7OVjKNwpqbUh8lTidbqJWYi476nsq9n+6k0+QVRo3w="
++    "pname": "SixLabors.Fonts",
++    "version": "1.0.0",
++    "hash": "sha256-kyAQcZZOdD50Lo7l7z8qnFMerJjlAV66HNBq7BI6TNM="
 +  },
 +  {
 +    "pname": "System.Globalization",
@@ -332,14 +252,14 @@ index 000000000000..ccf59c8ea028
 +    "hash": "sha256-caL0pRmFSEsaoeZeWN5BTQtGrAtaQPwFi8YOZPZG5rI="
 +  },
 +  {
++    "pname": "System.IO.Packaging",
++    "version": "8.0.1",
++    "hash": "sha256-xf0BAfqQvITompBsvfpxiLts/6sRQEzdjNA3f/q/vY4="
++  },
++  {
 +    "pname": "System.Private.Uri",
 +    "version": "4.3.0",
 +    "hash": "sha256-fVfgcoP4AVN1E5wHZbKBIOPYZ/xBeSIdsNF+bdukIRM="
-+  },
-+  {
-+    "pname": "System.Reflection.Metadata",
-+    "version": "8.0.0",
-+    "hash": "sha256-dQGC30JauIDWNWXMrSNOJncVa1umR1sijazYwUDdSIE="
 +  },
 +  {
 +    "pname": "System.Runtime",
@@ -355,53 +275,13 @@ index 000000000000..ccf59c8ea028
 +    "pname": "System.Threading.Tasks.Dataflow",
 +    "version": "9.0.11",
 +    "hash": "sha256-9CynbdnW9sOSoP667Nj34AuWD0kzsTGRzY4PS/EK3hc="
-+  },
-+  {
-+    "pname": "xunit",
-+    "version": "2.9.3",
-+    "hash": "sha256-BPrpSbjlIB7PoH+ocCusqMDrMZgRQZSzeTeJzHK/I9c="
-+  },
-+  {
-+    "pname": "xunit.abstractions",
-+    "version": "2.0.3",
-+    "hash": "sha256-0D1y/C34iARI96gb3bAOG8tcGPMjx+fMabTPpydGlAM="
-+  },
-+  {
-+    "pname": "xunit.analyzers",
-+    "version": "1.18.0",
-+    "hash": "sha256-DOgamLnfi9Ua5IDm3JVm9MaOFbSSbmq5l8j2NPO3qd0="
-+  },
-+  {
-+    "pname": "xunit.assert",
-+    "version": "2.9.3",
-+    "hash": "sha256-vHYOde8bd10pOmr7iTAYNtPlqHzsJl4x3t1DDuYdDCA="
-+  },
-+  {
-+    "pname": "xunit.core",
-+    "version": "2.9.3",
-+    "hash": "sha256-qkVQ8Jw/LZWmxirkPOwiry7bvZn3IuaRzu/sp2H8anw="
-+  },
-+  {
-+    "pname": "xunit.extensibility.core",
-+    "version": "2.9.3",
-+    "hash": "sha256-mcpVX+m0R7F0ev9CaBnbai9gtu4GVcqijEuRqe89D0g="
-+  },
-+  {
-+    "pname": "xunit.extensibility.execution",
-+    "version": "2.9.3",
-+    "hash": "sha256-2rxMs2Dt4cAcmOFMwP5Yd3RpP0BnmiL8cXlKysXY0jw="
-+  },
-+  {
-+    "pname": "xunit.runner.visualstudio",
-+    "version": "3.1.5",
-+    "hash": "sha256-O5657884QGldszsEWQFCDRTXViFBmZ4GGC+4iU+usSQ="
 +  }
 +]
-diff --git a/pkgs/by-name/je/jellyfin-plugin-opensubtitles/package.nix b/pkgs/by-name/je/jellyfin-plugin-opensubtitles/package.nix
+diff --git a/pkgs/by-name/je/jellyfin-plugin-reports/package.nix b/pkgs/by-name/je/jellyfin-plugin-reports/package.nix
 new file mode 100644
-index 000000000000..b62e919ee5e1
+index 000000000000..2150149607c0
 --- /dev/null
-+++ b/pkgs/by-name/je/jellyfin-plugin-opensubtitles/package.nix
++++ b/pkgs/by-name/je/jellyfin-plugin-reports/package.nix
 @@ -0,0 +1,27 @@
 +{
 +  lib,
@@ -410,23 +290,23 @@ index 000000000000..b62e919ee5e1
 +}:
 +
 +buildJellyfinPlugin (finalAttrs: {
-+  pname = "jellyfin-plugin-opensubtitles";
-+  version = "24";
++  pname = "jellyfin-plugin-reports";
++  version = "18";
 +
 +  src = fetchFromGitHub {
 +    owner = "jellyfin";
-+    repo = "jellyfin-plugin-opensubtitles";
++    repo = "jellyfin-plugin-reports";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-QkvZ/JAztkr1KwaQuVatPyN/eaWlXuUF18r8HvofAww=";
++    hash = "sha256-FK2bbAId228ZEFKcQzVagH7g31XFfwDUAFKJhCsujfQ=";
 +  };
 +
-+  projectFile = "Jellyfin.Plugin.OpenSubtitles.sln";
++  projectFile = "Jellyfin.Plugin.Reports.sln";
 +  nugetDeps = ./nuget-deps.json;
 +
 +  meta = {
-+    description = "Subtitle downloads from OpenSubtitles for Jellyfin";
-+    homepage = "https://github.com/jellyfin/jellyfin-plugin-opensubtitles";
-+    changelog = "https://github.com/jellyfin/jellyfin-plugin-opensubtitles/releases/tag/v${finalAttrs.version}";
++    description = "Library and activity reports for Jellyfin";
++    homepage = "https://github.com/jellyfin/jellyfin-plugin-reports";
++    changelog = "https://github.com/jellyfin/jellyfin-plugin-reports/releases/tag/v${finalAttrs.version}";
 +    maintainers = with lib.maintainers; [ clement-songis ];
 +  };
 +})
