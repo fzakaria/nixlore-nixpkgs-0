@@ -1,47 +1,55 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opencloud: 7.3.0 -> 7.4.0
-Date: Wed, 12 Aug 2026 18:16:43 +0000
-Message-ID: <551981@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opencloud: 7.3.0 -> 7.4.0
+Date: Wed, 12 Aug 2026 18:16:44 +0000
+Message-ID: <551981.patch.2570777ee3ce@nixpkgs.nixlore.dev>
+In-Reply-To: <551981@nixpkgs.nixlore.dev>
+References: <551981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551981/commits/2570777ee3ce69d2eff04d0a6a1750845d35b703
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/opencloud-eu/opencloud/compare/v7.3.0...v7.4.0
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/opencloud-eu/opencloud/blob/v7.4.0/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551981
-base-commit: fd285fb00511ad28b570e9c42bb48c5bbb6e8d20
+ pkgs/by-name/op/opencloud/idp-web.nix | 2 +-
+ pkgs/by-name/op/opencloud/package.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/opencloud/idp-web.nix b/pkgs/by-name/op/opencloud/idp-web.nix
+index 46e322e7424f..d2dd3553de39 100644
+--- a/pkgs/by-name/op/opencloud/idp-web.nix
++++ b/pkgs/by-name/op/opencloud/idp-web.nix
+@@ -20,7 +20,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     pnpm = pnpm_11;
+     sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pnpmRoot}";
+     fetcherVersion = 4;
+-    hash = "sha256-buDYvRw4NTLxFSdDRZHiuXMVe9fJbe2iu5hr+zh6KLs=";
++    hash = "sha256-rj6KFrzuINVpxrrel2p2iWtJVH8Zg1jrZEIAs8S+8Qs=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/op/opencloud/package.nix b/pkgs/by-name/op/opencloud/package.nix
+index 6f9b665171fd..6d60fad24ad3 100644
+--- a/pkgs/by-name/op/opencloud/package.nix
++++ b/pkgs/by-name/op/opencloud/package.nix
+@@ -28,13 +28,13 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "opencloud";
+-  version = "7.3.0";
++  version = "7.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "opencloud-eu";
+     repo = "opencloud";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2YwDH4qD4PCbfi/nNGPqwtJIpf8MPMGrVRslNWOoDPM=";
++    hash = "sha256-/j3aXAzsIWPHNIRcHLlbi6Y53be5d5GBqrVIZCk0bEw=";
+   };
+ 
+   postPatch = ''
