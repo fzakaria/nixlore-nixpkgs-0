@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3, python3-bootstrap: enable strictDeps, enable structuredAttrs
-Date: Wed, 12 Aug 2026 20:28:16 +0000
-Message-ID: <552009.c5272431583@nixpkgs.nixlore.dev>
-In-Reply-To: <552009@nixpkgs.nixlore.dev>
-References: <552009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ray: 2.56.1 -> 2.57.0
+Date: Wed, 12 Aug 2026 20:30:01 +0000
+Message-ID: <551927.r4920861713@nixpkgs.nixlore.dev>
+In-Reply-To: <551927@nixpkgs.nixlore.dev>
+References: <551927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552009#issuecomment-5272431583
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551927#pullrequestreview-4920861713
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fair enough, my mistake.
+Approved.
+
+LGTM, dep changes checked against upstream changes.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
