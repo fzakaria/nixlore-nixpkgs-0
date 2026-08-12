@@ -1,12 +1,12 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ninja: enable strictDeps, enable structuredAttrs
-Date: Wed, 12 Aug 2026 13:23:59 +0000
-Message-ID: <551627.r4916965305@nixpkgs.nixlore.dev>
-In-Reply-To: <551627@nixpkgs.nixlore.dev>
-References: <551627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciidoc: enable structuredAttrs, use tag
+Date: Wed, 12 Aug 2026 13:25:33 +0000
+Message-ID: <551633.r4916979147@nixpkgs.nixlore.dev>
+In-Reply-To: <551633@nixpkgs.nixlore.dev>
+References: <551633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551627#pullrequestreview-4916965305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551633#pullrequestreview-4916979147
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
