@@ -1,15 +1,17 @@
-From: "phlip9" <phlip9@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sgx-psw: 2.29 -> 2.30.1; sgx-azure-dcap-client: 1.13.0-pre -> 1.13.1
-Date: Wed, 12 Aug 2026 18:45:13 +0000
-Message-ID: <551331.c5271247753@nixpkgs.nixlore.dev>
-In-Reply-To: <551331@nixpkgs.nixlore.dev>
-References: <551331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] treewide: enable strictDeps and structuredAttrs for various low-level packages
+Date: Wed, 12 Aug 2026 18:47:17 +0000
+Message-ID: <551108.c5271268255@nixpkgs.nixlore.dev>
+In-Reply-To: <551108@nixpkgs.nixlore.dev>
+References: <551108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551331#issuecomment-5271247753
-X-GitHub-Login: phlip9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551108#issuecomment-5271268255
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream PR was merged. Will remove patch after upstream 2.30.101.1 patch release lands in the next day or so.
+I think all of the commits have been split off into their own separate commits now; once most of them have been merged I'll rebase and retest to see what remains (if anything).
+
+After that some low-level builders and fetchers still need an update.
