@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tpansino" <tpansino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlgg: init at 20260721
-Date: Wed, 12 Aug 2026 15:22:22 +0000
-Message-ID: <546715.c5268819295@nixpkgs.nixlore.dev>
-In-Reply-To: <546715@nixpkgs.nixlore.dev>
-References: <546715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatgpt: split ChatGPT and ChatGPT Classic desktop apps
+Date: Wed, 12 Aug 2026 16:55:07 +0000
+Message-ID: <546961.c5269825014@nixpkgs.nixlore.dev>
+In-Reply-To: <546961@nixpkgs.nixlore.dev>
+References: <546961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546715#issuecomment-5268819295
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546961#issuecomment-5269825014
+X-GitHub-Login: tpansino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is that enough or do we need more?
-
-It would be better if it would be written into the repo, otherwise the next person questions the same thing.
+@wattmto could I please get another review?
