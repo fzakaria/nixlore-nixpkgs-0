@@ -1,25 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/eternal-terminal: fix systemd service mis-tracks etserver --daemon; add opt-in telemetry setting; add tomasrivera as maintainer
-Date: Wed, 12 Aug 2026 00:23:09 +0000
-Message-ID: <551376.rc3762706556@nixpkgs.nixlore.dev>
-In-Reply-To: <551376.patch.6eb0587f0747@nixpkgs.nixlore.dev>
-References: <551376@nixpkgs.nixlore.dev> <551376.patch.6eb0587f0747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbclPackages.cephes: fix patch file
+Date: Wed, 12 Aug 2026 00:41:03 +0000
+Message-ID: <551412.merged.1786495263@nixpkgs.nixlore.dev>
+In-Reply-To: <551412@nixpkgs.nixlore.dev>
+References: <551412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551376#discussion_r3762706556
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551412
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/eternal-terminal.nix b/nixos/modules/services/networking/eternal-terminal.nix
-> @@ -83,6 +91,7 @@ in
->              verbose = ${toString cfg.verbosity}
->              silent = ${if cfg.silent then "1" else "0"}
->              logsize = ${toString cfg.logSize}
-> +            telemetry = ${lib.boolToString cfg.telemetry}
->            ''}";
->            Restart = "on-failure";
->            KillMode = "process";
-
-Consider also removing this, as mentioned in the issue
+Merged into master as 95e6d9328c559369b4abad0bea5636e7d1c05636.
