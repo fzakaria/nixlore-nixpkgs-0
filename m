@@ -1,47 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ansi2image: patch version
-Date: Wed, 12 Aug 2026 12:19:12 +0000
-Message-ID: <551866@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ansi2image: patch version
+Date: Wed, 12 Aug 2026 12:19:13 +0000
+Message-ID: <551866.patch.c7f78ae4b2f7@nixpkgs.nixlore.dev>
+In-Reply-To: <551866@nixpkgs.nixlore.dev>
+References: <551866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551866/commits/c7f78ae4b2f709eaa64cbc8c2e157bf9cdc8d44e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551866
-base-commit: 4e2e39de80520661119812903ca52b7bfbee3a8b
+ pkgs/development/python-modules/ansi2image/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/ansi2image/default.nix b/pkgs/development/python-modules/ansi2image/default.nix
+index 017f2434d91f..b30e172cbbb3 100644
+--- a/pkgs/development/python-modules/ansi2image/default.nix
++++ b/pkgs/development/python-modules/ansi2image/default.nix
+@@ -20,6 +20,12 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-3nTCWyWfFs1NqUGIvYO3ao9MnOMtrq1fmTihLwSky60=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace ansi2image/__meta__.py \
++      --replace-fail "__version__ = '0.1.4'" "__version__ = '${finalAttrs.version}'" \
++      --replace-fail "__version_tuple__ = version_tuple = (0, 1, 4)" "__version_tuple__ = version_tuple = (${lib.concatStringsSep ", " (lib.splitString "." finalAttrs.version)})"
++  '';
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+@@ -35,10 +41,10 @@ buildPythonPackage (finalAttrs: {
+ 
+   meta = {
+     description = "Module to convert ANSI text to an image";
+-    mainProgram = "ansi2image";
+     homepage = "https://github.com/helviojunior/ansi2image";
+     changelog = "https://github.com/helviojunior/ansi2image/blob/${finalAttrs.version}/CHANGELOG";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "ansi2image";
+   };
+ })
