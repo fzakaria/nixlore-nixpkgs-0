@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] google-chrome: 151.0.7922.108 -> 151.0.7922.137
-Date: Wed, 12 Aug 2026 10:30:41 +0000
-Message-ID: <551738.closed.1786530641@nixpkgs.nixlore.dev>
+Date: Wed, 12 Aug 2026 10:30:46 +0000
+Message-ID: <551738.reopened.1786530646@nixpkgs.nixlore.dev>
 In-Reply-To: <551738@nixpkgs.nixlore.dev>
 References: <551738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
