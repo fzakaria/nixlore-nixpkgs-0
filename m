@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "rudenkornk" <rudenkornk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quodlibet: broken on darwin
-Date: Mon, 10 Aug 2026 23:04:31 +0000
-Message-ID: <524855.merged.1786403071@nixpkgs.nixlore.dev>
-In-Reply-To: <524855@nixpkgs.nixlore.dev>
-References: <524855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fwupd: move EFI app location in /run
+Date: Wed, 12 Aug 2026 20:10:15 +0000
+Message-ID: <524756.c5272250952@nixpkgs.nixlore.dev>
+In-Reply-To: <524756@nixpkgs.nixlore.dev>
+References: <524756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524855
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524756#issuecomment-5272250952
+X-GitHub-Login: rudenkornk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d324519de14e996e7aadc4e277285d9924990eb.
+@RaitoBezarius a gentle ping :)
