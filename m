@@ -1,17 +1,15 @@
-From: "Swarsel" <Swarsel@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scenefx: add default version alias that was forgot in #539969
-Date: Wed, 12 Aug 2026 07:41:14 +0000
-Message-ID: <551672.c5263795050@nixpkgs.nixlore.dev>
-In-Reply-To: <551672@nixpkgs.nixlore.dev>
-References: <551672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pglite_fusion: init at 0.0.7
+Date: Wed, 12 Aug 2026 07:43:12 +0000
+Message-ID: <551639.merged.1786520592@nixpkgs.nixlore.dev>
+In-Reply-To: <551639@nixpkgs.nixlore.dev>
+References: <551639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551672#issuecomment-5263795050
-X-GitHub-Login: Swarsel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551639
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No backwards compatibility was lost because all packages making use of `scenefx` were updated in that PR. 
-
-In my eyes, the better approach is to change `scenefx_0_5` back to `scenefx` in #549685, now that all packages only need 0.5 anyways
+Merged into master as dabc5f4b55b01c4179705e6b5542b4a356c0ce12.
