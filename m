@@ -1,17 +1,17 @@
-From: "ZariTen" <ZariTen@users.noreply.github.com>
+From: "giggio" <giggio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-tools: 1.254.0 -> 1.255.0
-Date: Wed, 12 Aug 2026 14:43:11 +0000
-Message-ID: <547651.r4917809925@nixpkgs.nixlore.dev>
-In-Reply-To: <547651@nixpkgs.nixlore.dev>
-References: <547651@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud: Missing `ps` in nextcloud-cron
+Date: Wed, 12 Aug 2026 15:09:02 +0000
+Message-ID: <547618.c5268662122@nixpkgs.nixlore.dev>
+In-Reply-To: <547618@nixpkgs.nixlore.dev>
+References: <547618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547651#pullrequestreview-4917809925
-X-GitHub-Login: ZariTen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547618#issuecomment-5268662122
+X-GitHub-Login: giggio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I kinda remember that this might be from some extension, maybe recognize?
 
-Reviewed-by: ZariTen <ZariTen@users.noreply.github.com>
+It is possible, I can't tell for sure. How do I check?
