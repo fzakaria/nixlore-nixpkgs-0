@@ -1,29 +1,27 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libreqos: init at 2.2
-Date: Wed, 12 Aug 2026 12:12:11 +0000
-Message-ID: <549846.rc3766267013@nixpkgs.nixlore.dev>
-In-Reply-To: <549846.patch.74ea310f4fe6@nixpkgs.nixlore.dev>
-References: <549846@nixpkgs.nixlore.dev> <549846.patch.74ea310f4fe6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lib.fileset: Optimise source filters
+Date: Wed, 12 Aug 2026 14:24:11 +0000
+Message-ID: <549885.rc3767281532@nixpkgs.nixlore.dev>
+In-Reply-To: <549885.rc3732014089@nixpkgs.nixlore.dev>
+References: <549885@nixpkgs.nixlore.dev> <549885.rc3732014089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549846#discussion_r3766267013
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549885#discussion_r3767281532
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libreqos/package.nix b/pkgs/by-name/li/libreqos/package.nix
-> @@ -0,0 +1,181 @@
+> diff --git a/lib/fileset/internal.nix b/lib/fileset/internal.nix
+> @@ -802,21 +802,34 @@ rec {
 > [...]
-> +
-> +  meta = {
-> +    description = "Traffic shaping and quality-of-experience management platform for ISPs";
-> +    homepage = "https://github.com/LibreQoE/LibreQoS";
-> +    changelog = "https://github.com/LibreQoE/LibreQoS/releases/tag/${finalAttrs.src.tag}";
-> +    license = lib.licenses.gpl2Only;
-> +    maintainers = with lib.maintainers; [ stepbrobd ];
-> +    teams = with lib.teams; [ ngi ];
+> +        fstStr = foldl' (
+> +          found: tree:
+> +          if found != null then
+> +            found
+> +          else if isString tree then
+> +            tree
+> +          else
+> +            null
 
-```suggestion
-    teams = [ lib.teams.ngi ];
-```
+Probably not much, but I've changed it to keep the existing null value.
