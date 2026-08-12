@@ -1,27 +1,27 @@
-From: "soywod" <soywod@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ortie: init at 2.1.0
-Date: Wed, 12 Aug 2026 22:42:15 +0000
-Message-ID: <551635.rc3770887199@nixpkgs.nixlore.dev>
-In-Reply-To: <551635.rc3770843466@nixpkgs.nixlore.dev>
-References: <551635@nixpkgs.nixlore.dev> <551635.rc3770843466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] carps-cups: fix version, homepage, license
+Date: Wed, 12 Aug 2026 22:44:44 +0000
+Message-ID: <552031.c5273645462@nixpkgs.nixlore.dev>
+In-Reply-To: <552031@nixpkgs.nixlore.dev>
+References: <552031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551635#discussion_r3770887199
-X-GitHub-Login: soywod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552031#issuecomment-5273645462
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/or/ortie/package.nix b/pkgs/by-name/or/ortie/package.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +      installManPage "$out"/share/man/*
-> +    ''
-> +    + lib.optionalString installShellCompletions ''
-> +      installShellCompletion --cmd ortie \
-> +        --bash "$out"/share/completions/ortie.bash \
-> +        --fish "$out"/share/completions/ortie.fish \
-> +        --zsh "$out"/share/completions/_ortie
-> +    '';
+## `nixpkgs-review` result
 
-I believe the only unusual part is the beginning, with WINEPREFIX. Ortie cross-compiles to windows, and to generate manuals and completions script it needs wine to run the binary. Wine does not start when its home is not existing, hence the ugly export. Got inspiration from [this](https://github.com/NixOS/nixpkgs/blob/4bd43617e7a3ce549e33dcb8097b5411eb591dc0/pkgs/by-name/lt/ltspice/ltspice.sh#L15) and [this](https://github.com/NixOS/nixpkgs/blob/4bd43617e7a3ce549e33dcb8097b5411eb591dc0/pkgs/by-name/ex/exactaudiocopy/package.nix#L55). I tested it across multiple tools and it works well. I can indeed add a comment.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552031`
+Commit: `e8135515ee1b3b2c24935b3ba35e7fe218074fa4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- carps-cups
