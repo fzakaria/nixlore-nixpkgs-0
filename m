@@ -1,17 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/getty: remove dash from closure if autologinOnce is disabled
-Date: Wed, 12 Aug 2026 10:17:56 +0000
-Message-ID: <550137.c5265392221@nixpkgs.nixlore.dev>
-In-Reply-To: <550137@nixpkgs.nixlore.dev>
-References: <550137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] music-assistant: 2.9.10 -> 2.9.13
+Date: Wed, 12 Aug 2026 14:17:36 +0000
+Message-ID: <550156.c5268038292@nixpkgs.nixlore.dev>
+In-Reply-To: <550156@nixpkgs.nixlore.dev>
+References: <550156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550137#issuecomment-5265392221
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550156#issuecomment-5268038292
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> interpreterless might be overselling things a bit, because most closures will probably still ship with a python interpreter, and currently also still a perl interpreter.
-
-I already build interpreterless appliances. Although of course these are very specific systems, so you claim of "most closures" is correct.
+https://github.com/music-assistant/server/releases/tag/2.9.13 :melting_face:
