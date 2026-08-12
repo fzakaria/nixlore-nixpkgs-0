@@ -1,15 +1,16 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "malikwirin" <malikwirin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pglite_fusion: init at 0.0.7
-Date: Wed, 12 Aug 2026 07:38:13 +0000
-Message-ID: <551639.c5263764988@nixpkgs.nixlore.dev>
-In-Reply-To: <551639@nixpkgs.nixlore.dev>
-References: <551639@nixpkgs.nixlore.dev>
+Subject: Re: forgejo-mcp: upstream source has moved from Codeberg to git.b4mad.industries
+Date: Wed, 12 Aug 2026 07:40:57 +0000
+Message-ID: <551750.c5263792231@nixpkgs.nixlore.dev>
+In-Reply-To: <551750@nixpkgs.nixlore.dev>
+References: <551750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551639#issuecomment-5263764988
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551750#issuecomment-5263792231
+X-GitHub-Login: malikwirin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+I am currently very busy so the fastest way to resolve this issue would be if someone else created the PR and I review it.
+I can sure open the PR myself but not this week
