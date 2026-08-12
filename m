@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tclPackages.expect: 5.45.4 -> 6.0a2 (top-level expect stays at version 5)
-Date: Wed, 12 Aug 2026 18:22:44 +0000
-Message-ID: <542204.merged.1786558964@nixpkgs.nixlore.dev>
-In-Reply-To: <542204@nixpkgs.nixlore.dev>
-References: <542204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] skillspector,python3Packages.skillspector: init at 2.10.0
+Date: Wed, 12 Aug 2026 18:42:50 +0000
+Message-ID: <542554.c5271223555@nixpkgs.nixlore.dev>
+In-Reply-To: <542554@nixpkgs.nixlore.dev>
+References: <542554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542204
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542554#issuecomment-5271223555
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d547b841711df9165ccc87e026216191270f6a70.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7384
