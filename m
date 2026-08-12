@@ -1,31 +1,53 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] flex_2_5_35: enable strictDeps
-Date: Wed, 12 Aug 2026 18:42:56 +0000
-Message-ID: <552007.patch.e010a0e19d9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] flex_2_5_35: enable structuredAttrs, use finalAttrs
+Date: Wed, 12 Aug 2026 18:42:57 +0000
+Message-ID: <552007.patch.b1046a5cb5ba@nixpkgs.nixlore.dev>
 In-Reply-To: <552007@nixpkgs.nixlore.dev>
 References: <552007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552007/commits/e010a0e19d9ae8b3ea21de28306271482cf89111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552007/commits/b1046a5cb5ba66ec8d8d06c79102d49dae694d9d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/parsing/flex/2.5.35.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/tools/parsing/flex/2.5.35.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/tools/parsing/flex/2.5.35.nix b/pkgs/development/tools/parsing/flex/2.5.35.nix
-index 0a07916020bd..e47dd49b244b 100644
+index e47dd49b244b..4ee49484f2ab 100644
 --- a/pkgs/development/tools/parsing/flex/2.5.35.nix
 +++ b/pkgs/development/tools/parsing/flex/2.5.35.nix
-@@ -39,6 +39,8 @@ stdenv.mkDerivation rec {
+@@ -10,13 +10,13 @@
+   m4,
+ }:
  
-   propagatedBuildInputs = [ m4 ];
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "flex";
+   version = "2.5.35";
  
-+  strictDeps = true;
+   src = fetchurl {
+     url = "https://github.com/westes/flex/archive/flex-${
+-      lib.replaceStrings [ "." ] [ "-" ] version
++      lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version
+     }.tar.gz";
+     sha256 = "0wh06nix8bd4w1aq4k2fbbkdq5i30a9lxz3xczf3ff28yy0kfwzm";
+   };
+@@ -48,6 +48,8 @@ stdenv.mkDerivation rec {
+ 
+   doCheck = false; # fails 2 out of 46 tests
+ 
++  __structuredAttrs = true;
 +
-   preConfigure = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
-     ac_cv_func_malloc_0_nonnull=yes
-     ac_cv_func_realloc_0_nonnull=yes
+   meta = {
+     branch = "2.5.35";
+     homepage = "https://flex.sourceforge.net/";
+@@ -56,4 +58,4 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.bsd2;
+     platforms = lib.platforms.unix;
+   };
+-}
++})
