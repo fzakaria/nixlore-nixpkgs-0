@@ -1,47 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kimai: 2.62.0 -> 2.65.0
-Date: Wed, 12 Aug 2026 01:58:57 +0000
-Message-ID: <551712.patch.94d6f987b004@nixpkgs.nixlore.dev>
-In-Reply-To: <551712@nixpkgs.nixlore.dev>
-References: <551712@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] chatgpt: support linux
+Date: Wed, 12 Aug 2026 02:08:59 +0000
+Message-ID: <551713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551712/commits/94d6f987b00447b86068e6530ee9651bfbad9733
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551713
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kimai/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://x.com/OpenAI/status/2087231350134980830?s=20
 
-diff --git a/pkgs/by-name/ki/kimai/package.nix b/pkgs/by-name/ki/kimai/package.nix
-index 0bb42234493a..c319d03ad7da 100644
---- a/pkgs/by-name/ki/kimai/package.nix
-+++ b/pkgs/by-name/ki/kimai/package.nix
-@@ -7,13 +7,13 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "kimai";
--  version = "2.62.0";
-+  version = "2.65.0";
- 
-   src = fetchFromGitHub {
-     owner = "kimai";
-     repo = "kimai";
-     tag = finalAttrs.version;
--    hash = "sha256-IN9AnyN04inRK43YbMas6rUtDhSXCtbEkP6vv+yZREc=";
-+    hash = "sha256-lqKHXf5pksyZpKEf3ZIey2ub/3Q9b/Gik7NH+B2ZgAE=";
-   };
- 
-   php = php.buildEnv {
-@@ -38,7 +38,7 @@ php.buildComposerProject2 (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-MkQlK3DUbLBkkwZkxzGdR98NTHx/o5KD9D194Dg2F38=";
-+  vendorHash = "sha256-0nOmdnpGzUszBiAYH0sdkT4UCJc8Sd8eihBQE5Vo4Lo=";
- 
-   composerNoPlugins = false;
-   postInstall = ''
+I don't have a graphical device running aarch64-linux to test it on yet, so it has only been tested on x86_64-linux.
+
+Closes: #551852
+Closes: #571829
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551713
+base-commit: 834b6c00dd3ed5b38cd2a25086def45371c1262e
