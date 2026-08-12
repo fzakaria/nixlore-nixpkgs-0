@@ -1,55 +1,99 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] rtmpdump, tinyalsa, libnice: adopt and fix packaging issues
-Date: Wed, 12 Aug 2026 10:55:25 +0000
-Message-ID: <551819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] rtmpdump: fix pkg-config include directory
+Date: Wed, 12 Aug 2026 10:55:26 +0000
+Message-ID: <551819.patch.4b38845072b8@nixpkgs.nixlore.dev>
+In-Reply-To: <551819@nixpkgs.nixlore.dev>
+References: <551819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551819/commits/4b38845072b859992c4d437256d0707ee957e17f
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Originally part of #549902, but split out because these changes are technically independent and the original PR got a little too big.
-
-* Adopt rtmpdump, tinyalsa and libnice
-* fix some pkg-config related packaging issues and add pkg-config meta tests where applicable
-* refactor mesonFlags in libnice
-* tinyalsa has a meson build system that works better and produces proper pkg-config files
-* libnice documentation didn't actually build because of a gtk-doc version constraint, but it also works with our packaged version, so just patch the version constraint out
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551819
-base-commit: 953a280e8f725fbaee72ff2392d8a785b1f5b233
+ pkgs/by-name/rt/rtmpdump/package.nix | 38 ++++++++++++++++++++++++++--
+ 1 file changed, 36 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/rt/rtmpdump/package.nix b/pkgs/by-name/rt/rtmpdump/package.nix
+index b84a0f644b31..b70006410d9c 100644
+--- a/pkgs/by-name/rt/rtmpdump/package.nix
++++ b/pkgs/by-name/rt/rtmpdump/package.nix
+@@ -2,6 +2,8 @@
+   lib,
+   stdenv,
+   fetchgit,
++  testers,
++  versionCheckHook,
+   zlib,
+   gnutlsSupport ? false,
+   gnutls,
+@@ -12,7 +14,7 @@
+ 
+ assert (gnutlsSupport || opensslSupport);
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "rtmpdump";
+   version = "2.6";
+ 
+@@ -23,6 +25,18 @@ stdenv.mkDerivation {
+     hash = "sha256-rwMA9eougKnkpG+fe6vZIwOBt2CC1d9qI9a079EbE5o=";
+   };
+ 
++  postPatch = ''
++    for file in rtmp{dump.1,gw.8}{,.html} librtmp/librtmp.3{,.html}; do
++      substituteInPlace "$file" \
++        --replace-fail "RTMPDump v2.4" "RTMPDump v${finalAttrs.version}"
++    done
++
++    for file in Makefile librtmp/Makefile; do
++      substituteInPlace "$file" \
++        --replace-fail "VERSION=v2.4" "VERSION=v${finalAttrs.version}"
++    done
++  '';
++
+   preBuild = ''
+     makeFlagsArray+=(CC="$CC")
+   '';
+@@ -44,18 +58,38 @@ stdenv.mkDerivation {
+   ]
+   ++ lib.optional opensslSupport openssl;
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--help";
++  doInstallCheck = true;
++
+   outputs = [
+     "out"
+     "dev"
+   ];
+ 
++  # incdir hardcoded to ${prefix}/include, but we move includes to -dev
++  # pkg-config version field is specified without "v" prefix
++  postFixup = ''
++    substituteInPlace $dev/lib/pkgconfig/librtmp.pc \
++      --replace-fail 'incdir=''${prefix}/include' "incdir=$dev/include" \
++      --replace-fail 'Version: v${finalAttrs.version}' 'Version: ${finalAttrs.version}'
++  '';
++
+   separateDebugInfo = true;
+ 
++  passthru.tests.pkg-config = testers.hasPkgConfigModules {
++    package = finalAttrs.finalPackage;
++    versionCheck = true;
++  };
++
+   meta = {
+     description = "Toolkit for RTMP streams";
+     homepage = "https://rtmpdump.mplayerhq.hu/";
++    changelog = "https://rtmpdump.mplayerhq.hu/ChangeLog";
+     license = lib.licenses.gpl2Plus;
++    mainProgram = "rtmpdump";
++    pkgConfigModules = [ "librtmp" ];
+     platforms = lib.platforms.unix;
+     maintainers = [ ];
+   };
+-}
++})
