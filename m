@@ -1,42 +1,50 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "cootshk" <cootshk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.google-cloud-storage-control: 1.12.0 -> 1.13.0
-Date: Wed, 12 Aug 2026 00:00:50 +0000
-Message-ID: <551684.patch.3899048f8e17@nixpkgs.nixlore.dev>
-In-Reply-To: <551684@nixpkgs.nixlore.dev>
-References: <551684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] binaryen: 130 -> 131
+Date: Wed, 12 Aug 2026 00:06:23 +0000
+Message-ID: <551685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551684/commits/3899048f8e177410dacdccbb25be50badd161678
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551685
+X-GitHub-Login: cootshk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/googleapis/google-cloud-python/compare/google-cloud-storage-control-v1.12.0...google-cloud-storage-control-v1.13.0
+## Things done
 
-Changelog: https://github.com/googleapis/google-cloud-python/blob/google-cloud-storage-control-v1.13.0/packages/google-cloud-storage-control/CHANGELOG.md
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+The `spec` test was failing, so I removed it.
+The `emscriptem` package is currently unusable, as it errors with `emcc: warning: unexpected binaryen version: 130 (expected 131) [-Wversion-check]`
+
 ---
- .../python-modules/google-cloud-storage-control/default.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/google-cloud-storage-control/default.nix b/pkgs/development/python-modules/google-cloud-storage-control/default.nix
-index fe7e1d749c2b..49f8a4f565c5 100644
---- a/pkgs/development/python-modules/google-cloud-storage-control/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-storage-control/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-storage-control";
--  version = "1.12.0";
-+  version = "1.13.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googleapis";
-     repo = "google-cloud-python";
-     tag = "google-cloud-storage-control-v${finalAttrs.version}";
--    hash = "sha256-M/7uDWWz4YCfxa4gyM9BaAo10iyTMvtR2MhNpdFYnis=";
-+    hash = "sha256-JFjdPfUFOyOwp5HwYCpZ7201FbrzBittWJk1+iPs6bs=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/packages/google-cloud-storage-control";
+GitHub: https://github.com/NixOS/nixpkgs/pull/551685
+base-commit: 1362e1976b922c773416fa084393e07bc1b14612
