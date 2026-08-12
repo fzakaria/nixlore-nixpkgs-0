@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengist: 1.15.0 -> 1.15.1
-Date: Wed, 12 Aug 2026 17:03:33 +0000
-Message-ID: <551704.c5269911691@nixpkgs.nixlore.dev>
-In-Reply-To: <551704@nixpkgs.nixlore.dev>
-References: <551704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golds: 0.8.5 -> 0.8.7
+Date: Wed, 12 Aug 2026 17:03:34 +0000
+Message-ID: <551677.c5269911853@nixpkgs.nixlore.dev>
+In-Reply-To: <551677@nixpkgs.nixlore.dev>
+References: <551677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551704#issuecomment-5269911691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551677#issuecomment-5269911853
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
