@@ -1,28 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tencentcloud-sdk-python: 3.1.154 -> 3.1.155
-Date: Wed, 12 Aug 2026 10:50:59 +0000
-Message-ID: <551814.c5265718198@nixpkgs.nixlore.dev>
-In-Reply-To: <551814@nixpkgs.nixlore.dev>
-References: <551814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zfp: remove `cudatoolkit`, modernize
+Date: Wed, 12 Aug 2026 10:52:15 +0000
+Message-ID: <551647.c5265729944@nixpkgs.nixlore.dev>
+In-Reply-To: <551647@nixpkgs.nixlore.dev>
+References: <551647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551814#issuecomment-5265718198
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551647#issuecomment-5265729944
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'd appreciate it if you kept the commit - I have a huge stack of my own PRs for low-level packages I'm working through at the moment, so my commit for this one would probably be lost. 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 551814`
-Commit: `f84cfa3808a6c557841c61b6d97d04ac712dee2b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.tencentcloud-sdk-python
-- python314Packages.tencentcloud-sdk-python
+My CMake comment is definitely optional, but updating the way the arrays get appended to would be really nice; not having to use `...Array` workarounds in bash code is one of the perks of structuredAttrs.
