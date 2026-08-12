@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-bsblan: 6.1.7 -> 6.1.8
-Date: Wed, 12 Aug 2026 06:20:48 +0000
-Message-ID: <551755.patch.865b874ef8da@nixpkgs.nixlore.dev>
-In-Reply-To: <551755@nixpkgs.nixlore.dev>
-References: <551755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.227 -> 2.1.228
+Date: Wed, 12 Aug 2026 06:27:58 +0000
+Message-ID: <551754.c5263159321@nixpkgs.nixlore.dev>
+In-Reply-To: <551754@nixpkgs.nixlore.dev>
+References: <551754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551755/commits/865b874ef8da2e662658aad8349b58aef9e1bd4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551754#issuecomment-5263159321
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-bsblan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/python-bsblan/default.nix b/pkgs/development/python-modules/python-bsblan/default.nix
-index edaff773587f..21eaefc59fa6 100644
---- a/pkgs/development/python-modules/python-bsblan/default.nix
-+++ b/pkgs/development/python-modules/python-bsblan/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "python-bsblan";
--  version = "6.1.7";
-+  version = "6.1.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "liudger";
-     repo = "python-bsblan";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZjhGFEJOUyRz2RKCok/CT0ytInY1juHDqKurGsO5KFo=";
-+    hash = "sha256-W9SmN9QDbjbOPoyyWXWKJDn+s4089NSIVqRzxZTQ6pc=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 551754`
+Commit: [`89322a3a768c641f39668c8eb8b651fdf95125aa`](https://github.com/NixOS/nixpkgs/commit/89322a3a768c641f39668c8eb8b651fdf95125aa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/89322a3a768c641f39668c8eb8b651fdf95125aa..pull/551754/head))
+Merge: [`431a54753e85f4eddb8602aeb89552264baa1d30`](https://github.com/NixOS/nixpkgs/commit/431a54753e85f4eddb8602aeb89552264baa1d30)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/31569791802/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
