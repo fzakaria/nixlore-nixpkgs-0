@@ -1,27 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/tests: support a few more running on darwin + hygiene
-Date: Wed, 12 Aug 2026 14:59:42 +0000
-Message-ID: <551799.rc3767594604@nixpkgs.nixlore.dev>
-In-Reply-To: <551799.rc3765440716@nixpkgs.nixlore.dev>
-References: <551799@nixpkgs.nixlore.dev> <551799.rc3765440716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] fosrl-pangolin: 1.18.4 -> 1.19.4
+Date: Wed, 12 Aug 2026 15:03:02 +0000
+Message-ID: <551915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551799#discussion_r3767594604
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551915
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -94,13 +95,38 @@ let
-> [...]
-> +    [public]: https://nixos.org/manual/nixos/stable/#sec-call-nixos-test-outside-nixos
-> +  */
-> +  guestPkgs =
-> +    if pkgs.stdenv.hostPlatform.isLinux then
-> +      pkgs
-> +    else
-> +      let
-> +        hostToGuest.aarch64-darwin = "aarch64-linux";
+Bot-based backport to `release-26.05`, triggered by a label in #533877.
 
-Ok, maybe someone could create `nixosTestsFor.x86_64-linux` then, but it's really not in scope for this PR, as I explained.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551915
+base-commit: dfe1362628bc69fc6f55cf81b32d62102121d978
