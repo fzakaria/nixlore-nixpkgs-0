@@ -1,75 +1,51 @@
-From: "Yifei Sun" <ysun@hey.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krill: 0.15.1 -> 0.16.0
-Date: Wed, 12 Aug 2026 11:21:21 +0000
-Message-ID: <551833.patch.f0a4a43f9298@nixpkgs.nixlore.dev>
-In-Reply-To: <551833@nixpkgs.nixlore.dev>
-References: <551833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libidn2: enable structuredAttrs, modernize
+Date: Wed, 12 Aug 2026 11:21:33 +0000
+Message-ID: <551834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551833/commits/f0a4a43f9298ab8b3a0366a8942b6d3d7045b33d
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551834
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kr/krill/package.nix | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+Split off from https://github.com/NixOS/nixpkgs/pull/551108
 
-diff --git a/pkgs/by-name/kr/krill/package.nix b/pkgs/by-name/kr/krill/package.nix
-index 4c028094d61f..b031ea4158f2 100644
---- a/pkgs/by-name/kr/krill/package.nix
-+++ b/pkgs/by-name/kr/krill/package.nix
-@@ -5,20 +5,23 @@
-   openssl,
-   pkg-config,
-   stdenv,
-+  versionCheckHook,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "krill";
--  version = "0.15.1";
-+  version = "0.16.0";
-+
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "NLnetLabs";
-     repo = "krill";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-Egy/knMiu+Pglx4v62lPZ87daRKida8W05qu+5yGt1g=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-j3O+8uEE0kYdNvnhTUWt0idN/hLzuDmp62DUjcdyACo=";
-   };
- 
--  cargoHash = "sha256-2wbMcI+zS8e9DfVvVAOHxyuHKWFCls57yt8QRw8JJq0=";
-+  cargoHash = "sha256-Cgj2Ooo4W0GeNrLuFcFiDn7dxKpYRyFgGK0Bvs7PDnM=";
- 
-   buildInputs = [ openssl ];
-   nativeBuildInputs = [ pkg-config ];
-@@ -29,7 +32,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # disable failing tests on darwin
-   doCheck = !stdenv.hostPlatform.isDarwin;
- 
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+
-   meta = {
-+    mainProgram = "krillc";
-     description = "RPKI Certificate Authority and Publication Server written in Rust";
-     longDescription = ''
-       Krill is a free, open source RPKI Certificate Authority that lets you run
-@@ -40,6 +48,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/NLnetLabs/krill";
-     changelog = "https://github.com/NLnetLabs/krill/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mpl20;
--    maintainers = with lib.maintainers; [ steamwalker ];
-+    maintainers = with lib.maintainers; [
-+      steamwalker
-+      stepbrobd
-+    ];
-+    teams = [ lib.teams.ngi ];
-   };
- })
+Tested via https://github.com/NixOS/nixpkgs/pull/551108#issuecomment-5244248102
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551834
+base-commit: ab08da28a1632c736477a914a6fa40fe12af73ee
