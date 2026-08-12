@@ -1,30 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nss-cacert: enable structuredAttrs
-Date: Wed, 12 Aug 2026 18:39:12 +0000
-Message-ID: <552000.patch.0e72b80587d4@nixpkgs.nixlore.dev>
-In-Reply-To: <552000@nixpkgs.nixlore.dev>
-References: <552000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-rdme: 2.1.0 -> 2.2.0
+Date: Wed, 12 Aug 2026 18:39:24 +0000
+Message-ID: <551766.r4919963069@nixpkgs.nixlore.dev>
+In-Reply-To: <551766@nixpkgs.nixlore.dev>
+References: <551766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552000/commits/0e72b80587d46282c9b1a7f5ea8f5a9a98a1c9ab
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551766#pullrequestreview-4919963069
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cacert/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/ca/cacert/package.nix b/pkgs/by-name/ca/cacert/package.nix
-index 46b8321e3dba..9ee779721bf0 100644
---- a/pkgs/by-name/ca/cacert/package.nix
-+++ b/pkgs/by-name/ca/cacert/package.nix
-@@ -249,5 +249,7 @@ stdenv.mkDerivation {
-       };
-   };
- 
-+  __structuredAttrs = true;
-+
-   inherit meta;
- }
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
