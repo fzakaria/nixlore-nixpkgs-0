@@ -1,40 +1,51 @@
-From: "ShouviT" <showhy@proton.me>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zennotes-desktop: 2.25.0 -> 2.27.0
-Date: Wed, 12 Aug 2026 18:06:30 +0000
-Message-ID: <551974.patch.75bb5e65ba8b@nixpkgs.nixlore.dev>
-In-Reply-To: <551974@nixpkgs.nixlore.dev>
-References: <551974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] net-tools: enable strictDeps, enable structuredAttrs, modernize
+Date: Wed, 12 Aug 2026 18:06:59 +0000
+Message-ID: <551975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551974/commits/75bb5e65ba8bcb1b1180da86bc437cefc160db5f
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551975
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zennotes-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Split off from https://github.com/NixOS/nixpkgs/pull/551108
 
-diff --git a/pkgs/by-name/ze/zennotes-desktop/package.nix b/pkgs/by-name/ze/zennotes-desktop/package.nix
-index 87663ddd2ec5..74211729c544 100644
---- a/pkgs/by-name/ze/zennotes-desktop/package.nix
-+++ b/pkgs/by-name/ze/zennotes-desktop/package.nix
-@@ -13,14 +13,14 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "zennotes-desktop";
--  version = "2.25.0";
--  npmDepsHash = "sha256-qW7G+zZCmFMR9pKdLelI+jfHyuU1/cTx1hTmzM9HRc4=";
-+  version = "2.27.0";
-+  npmDepsHash = "sha256-cSotsEeJp2/5t7me8ETs+1URHfUoM1boY5lsjUEi8WI=";
- 
-   src = fetchFromGitHub {
-     owner = "ZenNotes";
-     repo = "zennotes";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Sdyl5b8IeshmstXQqUX1YbWehCaUrKELU2FiTW4xm7g=";
-+    hash = "sha256-ViZHSH9m02NzexYNbeOuZJ623Nz8dvd2jGqAIj+lKRI=";
-   };
- 
-   npmWorkspace = "apps/desktop";
+Tested via https://github.com/NixOS/nixpkgs/pull/551108#issuecomment-5244248102
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551975
+base-commit: f91a2ad3c895aabe1a70ded9c10597357c68bfd3
