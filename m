@@ -1,15 +1,17 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] microcode-intel: 20260512 -> 20260811
-Date: Wed, 12 Aug 2026 05:57:15 +0000
-Message-ID: <551740.c5262942594@nixpkgs.nixlore.dev>
-In-Reply-To: <551740@nixpkgs.nixlore.dev>
-References: <551740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.condense-json: 0.1.3 -> 1.1
+Date: Wed, 12 Aug 2026 05:57:27 +0000
+Message-ID: <551593.c5262943623@nixpkgs.nixlore.dev>
+In-Reply-To: <551593@nixpkgs.nixlore.dev>
+References: <551593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551740#issuecomment-5262942594
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551593#issuecomment-5262943623
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7381
