@@ -1,15 +1,16 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdma-core: 63.0 -> 64.0
-Date: Tue, 11 Aug 2026 23:32:56 +0000
-Message-ID: <550438.merged.1786491176@nixpkgs.nixlore.dev>
-In-Reply-To: <550438@nixpkgs.nixlore.dev>
-References: <550438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] baikal: 0.11.1 -> 0.12.1
+Date: Wed, 12 Aug 2026 01:09:00 +0000
+Message-ID: <550297.c5260892086@nixpkgs.nixlore.dev>
+In-Reply-To: <550297@nixpkgs.nixlore.dev>
+References: <550297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550438
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550297#issuecomment-5260892086
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 645658a461110048143993b89b99703fa53fe14f.
+Successfully created backport PR for `release-26.05`:
+- #551702
