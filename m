@@ -1,17 +1,36 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: cleanup
-Date: Wed, 12 Aug 2026 13:36:25 +0000
-Message-ID: <551800.c5267553199@nixpkgs.nixlore.dev>
-In-Reply-To: <551800@nixpkgs.nixlore.dev>
-References: <551800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.bambi: 0.19.0 -> 0.20.0
+Date: Wed, 12 Aug 2026 13:36:34 +0000
+Message-ID: <551862.c5267555139@nixpkgs.nixlore.dev>
+In-Reply-To: <551862@nixpkgs.nixlore.dev>
+References: <551862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551800#issuecomment-5267553199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551862#issuecomment-5267555139
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Uh right. So the commit message and title needs to get updated? (this PR no longer does a `calibre` update)
+## `nixpkgs-review` result
 
-Indeed. Renamed the commit and the PR.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551862`
+Commit: `cd2ef41dff655d4360ee113bb11536a1adc709d6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python313Packages.bambi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.bambi
+- python313Packages.blackjax
+- python314Packages.blackjax
