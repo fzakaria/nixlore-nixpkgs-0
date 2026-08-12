@@ -1,17 +1,57 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scroll-reverser: fix "app is damaged" error on launch
-Date: Wed, 12 Aug 2026 15:40:53 +0000
-Message-ID: <551917.rc3767938646@nixpkgs.nixlore.dev>
-In-Reply-To: <551917.patch.447cf8899a07@nixpkgs.nixlore.dev>
-References: <551917@nixpkgs.nixlore.dev> <551917.patch.447cf8899a07@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] wordpress_6_8: 6.8.7 -> 6.8.8, wordpress_6_9: 6.9.6 -> 6.9.7, wordpress_7_0: 7.0.3 -> 7.0.4
+Date: Wed, 12 Aug 2026 15:41:08 +0000
+Message-ID: <551923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551917#discussion_r3767938646
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551923
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scroll-reverser/package.nix b/pkgs/by-name/sc/scroll-reverser/package.nix
+- **wordpress_6_8: 6.8.7 -> 6.8.8**
+- **wordpress_6_9: 6.9.6 -> 6.9.7**
+- **wordpress_7_0: 7.0.3 -> 7.0.4**
 
-Why tho?
+Fixes a security vulnerability (privilege escalation).
+
+Fixes: GHSA-8vr3-7mxf-gx8w
+Fixes: CVE-2026-65640
+Announcement: https://wordpress.org/news/2026/08/wordpress-7-0-4-release/
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551923
+base-commit: a1029249fc406fb4dbc5bd0bc0f3ddfad5d3d643
