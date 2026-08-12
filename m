@@ -1,125 +1,54 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.libversion: rename from `postgresqlPackages.pg_libversion`
-Date: Wed, 12 Aug 2026 06:11:16 +0000
-Message-ID: <551753.patch.106726af02d6@nixpkgs.nixlore.dev>
-In-Reply-To: <551753@nixpkgs.nixlore.dev>
-References: <551753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] claude-code: 2.1.227 -> 2.1.228
+Date: Wed, 12 Aug 2026 06:15:49 +0000
+Message-ID: <551754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551753/commits/106726af02d6d06003752b29b93090e4854d5068
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551754
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-src: https://repology.org/project/pgsql%3Apg-libversion/report
----
- pkgs/servers/sql/postgresql/ext.nix           |  1 +
- .../servers/sql/postgresql/ext/libversion.nix | 39 +++++++++++++++++++
- .../sql/postgresql/ext/pg_libversion.nix      | 39 -------------------
- 3 files changed, 40 insertions(+), 39 deletions(-)
- create mode 100644 pkgs/servers/sql/postgresql/ext/libversion.nix
- delete mode 100644 pkgs/servers/sql/postgresql/ext/pg_libversion.nix
+Update claude-code and vscode-extensions.anthropic.claude-code to 2.1.228.
 
-diff --git a/pkgs/servers/sql/postgresql/ext.nix b/pkgs/servers/sql/postgresql/ext.nix
-index bbfd54fb60b6..a2591f0dae5d 100644
---- a/pkgs/servers/sql/postgresql/ext.nix
-+++ b/pkgs/servers/sql/postgresql/ext.nix
-@@ -23,6 +23,7 @@ in
- // lib.optionalAttrs config.allowAliases {
-   cstore_fdw = throw "PostgreSQL extension `cstore_fdw` has been removed due to being broken for more than a year; see RFC 180"; # Added 2026-02-05
-   pg_embedding = throw "PostgreSQL extension `pg_embedding` has been removed since the project has been abandoned. Upstream's recommendation is to use pgvector instead (https://neon.tech/docs/extensions/pg_embedding#migrate-from-pg_embedding-to-pgvector)";
-+  pg_libversion = throw "PostgreSQL extension `pg_embedding` has been renamed to `libversion` due to Upstream's recommendation (https://repology.org/project/pgsql%3Apg-libversion/report)"; # Added 2026-06-12
-   pgvecto-rs = throw "PostgreSQL extension `pgvecto-rs` has been removed since the project has been abandoned. Upstream's recommendation is to use vectorchord instead (https://docs.vectorchord.ai/vectorchord/admin/migration.html#from-pgvecto-rs) "; # Added 2026-03-13
-   plv8 = throw "PostgreSQL extension `plv8` has been removed due to depending on the insecure NodeJS 20"; # Added 2026-06-13
- }
-diff --git a/pkgs/servers/sql/postgresql/ext/libversion.nix b/pkgs/servers/sql/postgresql/ext/libversion.nix
-new file mode 100644
-index 000000000000..e522add069e2
---- /dev/null
-+++ b/pkgs/servers/sql/postgresql/ext/libversion.nix
-@@ -0,0 +1,39 @@
-+{
-+  fetchFromGitHub,
-+  gitUpdater,
-+  lib,
-+  libversion,
-+  pkg-config,
-+  postgresql,
-+  postgresqlBuildExtension,
-+}:
-+
-+postgresqlBuildExtension (finalAttrs: {
-+  pname = "libversion";
-+  version = "2.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "repology";
-+    repo = "postgresql-libversion";
-+    tag = finalAttrs.version;
-+    hash = "sha256-3nqXaBwPRUSo6wUY5YMjJ/nFFKmhgP1zFKapD+RqSDw=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    libversion
-+  ];
-+
-+  passthru.updateScript = gitUpdater { };
-+
-+  meta = {
-+    description = "PostgreSQL extension with support for version string comparison";
-+    homepage = "https://github.com/repology/postgresql-libversion";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ jopejoe1 ];
-+    platforms = postgresql.meta.platforms;
-+  };
-+})
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_libversion.nix b/pkgs/servers/sql/postgresql/ext/pg_libversion.nix
-deleted file mode 100644
-index dcdf0284b122..000000000000
---- a/pkgs/servers/sql/postgresql/ext/pg_libversion.nix
-+++ /dev/null
-@@ -1,39 +0,0 @@
--{
--  fetchFromGitHub,
--  gitUpdater,
--  lib,
--  libversion,
--  pkg-config,
--  postgresql,
--  postgresqlBuildExtension,
--}:
--
--postgresqlBuildExtension (finalAttrs: {
--  pname = "pg_libversion";
--  version = "2.0.1";
--
--  src = fetchFromGitHub {
--    owner = "repology";
--    repo = "postgresql-libversion";
--    tag = finalAttrs.version;
--    hash = "sha256-3nqXaBwPRUSo6wUY5YMjJ/nFFKmhgP1zFKapD+RqSDw=";
--  };
--
--  nativeBuildInputs = [
--    pkg-config
--  ];
--
--  buildInputs = [
--    libversion
--  ];
--
--  passthru.updateScript = gitUpdater { };
--
--  meta = {
--    description = "PostgreSQL extension with support for version string comparison";
--    homepage = "https://github.com/repology/postgresql-libversion";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ jopejoe1 ];
--    platforms = postgresql.meta.platforms;
--  };
--})
+https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+
+> [!NOTE]
+> Prepared with the assistance of Claude Code (Claude Opus 5). Version and hash bumps were produced by the standard `maintainers/scripts/update.nix` script; the change was built locally and validated across arches via `nixpkgs-review`, and reviewed by a human (@markus1189) before being marked ready.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551754
+base-commit: 867dcbc30bafe3c862ef88620f2e7a109d7d3be5
