@@ -1,28 +1,29 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libreqos: init at 2.2
-Date: Wed, 12 Aug 2026 12:11:20 +0000
-Message-ID: <549846.rc3766260227@nixpkgs.nixlore.dev>
+Date: Wed, 12 Aug 2026 12:12:11 +0000
+Message-ID: <549846.rc3766267013@nixpkgs.nixlore.dev>
 In-Reply-To: <549846.patch.74ea310f4fe6@nixpkgs.nixlore.dev>
 References: <549846@nixpkgs.nixlore.dev> <549846.patch.74ea310f4fe6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549846#discussion_r3766260227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549846#discussion_r3766267013
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/libreqos.nix b/nixos/tests/libreqos.nix
-> @@ -0,0 +1,103 @@
-> +{ lib, ... }:
-> +
-> +{
-> +  name = "libreqos";
+> diff --git a/pkgs/by-name/li/libreqos/package.nix b/pkgs/by-name/li/libreqos/package.nix
+> @@ -0,0 +1,181 @@
+> [...]
 > +
 > +  meta = {
+> +    description = "Traffic shaping and quality-of-experience management platform for ISPs";
+> +    homepage = "https://github.com/LibreQoE/LibreQoS";
+> +    changelog = "https://github.com/LibreQoE/LibreQoS/releases/tag/${finalAttrs.src.tag}";
+> +    license = lib.licenses.gpl2Only;
 > +    maintainers = with lib.maintainers; [ stepbrobd ];
+> +    teams = with lib.teams; [ ngi ];
 
-nit:
 ```suggestion
-    maintainers = [ lib.maintainers.stepbrobd ];
+    teams = [ lib.teams.ngi ];
 ```
