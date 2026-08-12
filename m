@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fireworks-ai: 1.2.0 -> 1.2.8
-Date: Wed, 12 Aug 2026 15:17:10 +0000
-Message-ID: <551887.r4918138923@nixpkgs.nixlore.dev>
-In-Reply-To: <551887@nixpkgs.nixlore.dev>
-References: <551887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: 2026.08.03 -> 2026.08.04
+Date: Wed, 12 Aug 2026 15:17:14 +0000
+Message-ID: <551809.merged.1786547834@nixpkgs.nixlore.dev>
+In-Reply-To: <551809@nixpkgs.nixlore.dev>
+References: <551809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551887#pullrequestreview-4918138923
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551809
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as d4c858e3f3c8a879dc875a6699ce0abf1a6449f6.
