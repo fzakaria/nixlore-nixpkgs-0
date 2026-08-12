@@ -1,48 +1,47 @@
 From: "cktiel" <tiel@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] maintainers: add cktiel
-Date: Wed, 12 Aug 2026 07:01:11 +0000
-Message-ID: <551768.patch.a2603677df73@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] maintainers: fix formatting mistake
+Date: Wed, 12 Aug 2026 07:01:12 +0000
+Message-ID: <551768.patch.624cb3d66271@nixpkgs.nixlore.dev>
 In-Reply-To: <551768@nixpkgs.nixlore.dev>
 References: <551768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551768/commits/a2603677df73e1df10caa20d39fb81c200105f03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551768/commits/624cb3d6627165cdc48c8ab3c4554458ccd59f1c
 X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix       | 6 ++++++
- pkgs/by-name/th/throttled/package.nix | 2 +-
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ maintainers/maintainer-list.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f2ed390c0edb..a50fc3d4ebdc 100644
+index a50fc3d4ebdc..e8fcb5e155dd 100644
 --- a/maintainers/maintainer-list.nix
 +++ b/maintainers/maintainer-list.nix
-@@ -5289,6 +5289,12 @@
-     githubId = 199180;
-     name = "Claes Wallin";
+@@ -5283,18 +5283,18 @@
+     name = "Christian Kruse";
+     keys = [ { fingerprint = "BC5D 9F4E F7FB 4382 6056  E834 B8E0 F342 A99A 9D73"; } ];
    };
-+  cktiel = {
-+    email = "tiel@tuta.io";
-+    github = "cktiel";
-+    githubId = 310042450;
-+    name = "Artur Cierocki";
+-  clacke = {
+-    email = "claes.wallin@greatsinodevelopment.com";
+-    github = "clacke";
+-    githubId = 199180;
+-    name = "Claes Wallin";
+-  };
+   cktiel = {
+     email = "tiel@tuta.io";
+     github = "cktiel";
+     githubId = 310042450;
+     name = "Artur Cierocki";
+   };
++  clacke = {
++    email = "claes.wallin@greatsinodevelopment.com";
++    github = "clacke";
++    githubId = 199180;
++    name = "Claes Wallin";
 +  };
    claes = {
      email = "claes.holmerson@gmail.com";
      github = "claes";
-diff --git a/pkgs/by-name/th/throttled/package.nix b/pkgs/by-name/th/throttled/package.nix
-index 2c97cc873266..c6cc59d5929a 100644
---- a/pkgs/by-name/th/throttled/package.nix
-+++ b/pkgs/by-name/th/throttled/package.nix
-@@ -60,6 +60,6 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/erpalma/throttled";
-     license = lib.licenses.mit;
-     platforms = [ "x86_64-linux" ];
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ cktiel ];
-   };
- })
