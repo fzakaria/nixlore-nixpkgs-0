@@ -1,42 +1,68 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_glab:_1.111.0_=E2=86=92_1.114.0?=
-Date: Wed, 12 Aug 2026 21:21:17 +0000
-Message-ID: <552039.c5272934425@nixpkgs.nixlore.dev>
-In-Reply-To: <552039@nixpkgs.nixlore.dev>
-References: <552039@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] npm-lockfile-fix: add cacert for Darwin sandbox
+Date: Wed, 12 Aug 2026 21:21:35 +0000
+Message-ID: <552041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552039#issuecomment-5272934425
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552041
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Using `npm-lockfile-fix` for fix sources is a common pattern in nixpkgs, but it fails on Darwin because the TLS CA certificates are not available in the sandbox:
+```nix
+  src = fetchFromGitHub {
+    owner = "owner";
+    repo = "repo";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-00000000000000000000000000000000000000000000";
+    postFetch = "${lib.getExe npm-lockfile-fix} $out/package-lock.json";
+  };
+```
+This PR sets `REQUESTS_CA_BUNDLE="${cacert}/etc/ssl/certs/ca-bundle.crt"` in the wrapper on Darwin.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+The alternative is for every user to export the variable in the `postFetch`:
+```nix
+    postFetch = ''
+      ${lib.optionalString stdenv.hostPlatform.isDarwin "export REQUESTS_CA_BUNDLE=${cacert}/etc/ssl/certs/ca-bundle.crt"}
+      ${lib.getExe npm-lockfile-fix} $out/package-lock.json
+    '';
+```
+## Things done
 
-Command: `nixpkgs-review pr 552039`
-Commit: [`99513fee4145a9171aff45b4259de8f26c58190d`](https://github.com/NixOS/nixpkgs/commit/99513fee4145a9171aff45b4259de8f26c58190d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/99513fee4145a9171aff45b4259de8f26c58190d..pull/552039/head))
-Merge: [`4032e0a6d50741d63302e625116640e32c9e1643`](https://github.com/NixOS/nixpkgs/commit/4032e0a6d50741d63302e625116640e32c9e1643)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @afh (16507)
-Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/31641414181/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+Assited by OpenCode (DeepSeek V4 Flash 0731)
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- glab
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- glab
-
----
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 1 package built:
-
-- glab
+GitHub: https://github.com/NixOS/nixpkgs/pull/552041
+base-commit: 1809cc3f77347bcd12f88ac173a9d2ed5b08fded
