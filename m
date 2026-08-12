@@ -1,47 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ansi2image: patch version
-Date: Wed, 12 Aug 2026 12:19:13 +0000
-Message-ID: <551866.patch.c7f78ae4b2f7@nixpkgs.nixlore.dev>
-In-Reply-To: <551866@nixpkgs.nixlore.dev>
-References: <551866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pysctp: init at 0.7.3; python3Packages.cryptomobile: init at 0-unstable-2025-08-30; python3Packages.pycrate: init at 0.8.1; qcsuper: init at 2.1.3
+Date: Wed, 12 Aug 2026 12:19:44 +0000
+Message-ID: <551581.rc3766324425@nixpkgs.nixlore.dev>
+In-Reply-To: <551581.patch.d84c7ac23c4d@nixpkgs.nixlore.dev>
+References: <551581@nixpkgs.nixlore.dev> <551581.patch.d84c7ac23c4d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551866/commits/c7f78ae4b2f709eaa64cbc8c2e157bf9cdc8d44e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551581#discussion_r3766324425
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansi2image/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/pysctp/default.nix b/pkgs/development/python-modules/pysctp/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  dependencies = [ lksctp-tools ];
+> +
+> +  pythonImportsCheck = [ "sctp" ];
+> +
+> +  # running the tests fails with OSError: [Errno 93] Protocol not supported
 
-diff --git a/pkgs/development/python-modules/ansi2image/default.nix b/pkgs/development/python-modules/ansi2image/default.nix
-index 017f2434d91f..b30e172cbbb3 100644
---- a/pkgs/development/python-modules/ansi2image/default.nix
-+++ b/pkgs/development/python-modules/ansi2image/default.nix
-@@ -20,6 +20,12 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-3nTCWyWfFs1NqUGIvYO3ao9MnOMtrq1fmTihLwSky60=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace ansi2image/__meta__.py \
-+      --replace-fail "__version__ = '0.1.4'" "__version__ = '${finalAttrs.version}'" \
-+      --replace-fail "__version_tuple__ = version_tuple = (0, 1, 4)" "__version_tuple__ = version_tuple = (${lib.concatStringsSep ", " (lib.splitString "." finalAttrs.version)})"
-+  '';
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
-@@ -35,10 +41,10 @@ buildPythonPackage (finalAttrs: {
- 
-   meta = {
-     description = "Module to convert ANSI text to an image";
--    mainProgram = "ansi2image";
-     homepage = "https://github.com/helviojunior/ansi2image";
-     changelog = "https://github.com/helviojunior/ansi2image/blob/${finalAttrs.version}/CHANGELOG";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "ansi2image";
-   };
- })
+```suggestion
+  # running the tests fails with OSError: [Errno 93] Protocol not supported
+  doCheck = false;
+```
