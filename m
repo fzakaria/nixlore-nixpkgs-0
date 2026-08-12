@@ -1,31 +1,27 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "alch-emi" <alch-emi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] getopt: enable structuredAttrs
-Date: Wed, 12 Aug 2026 18:40:15 +0000
-Message-ID: <552002.patch.d9df72fe2019@nixpkgs.nixlore.dev>
-In-Reply-To: <552002@nixpkgs.nixlore.dev>
-References: <552002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] probe-rs-tools: Update only udev rules; 054a0b1 -> 9cc4b7d
+Date: Wed, 12 Aug 2026 18:40:22 +0000
+Message-ID: <551996.c5271198487@nixpkgs.nixlore.dev>
+In-Reply-To: <551996@nixpkgs.nixlore.dev>
+References: <551996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552002/commits/d9df72fe201997739b39878191e9f3795b12a6bc
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551996#issuecomment-5271198487
+X-GitHub-Login: alch-emi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ge/getopt/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ge/getopt/package.nix b/pkgs/by-name/ge/getopt/package.nix
-index a92d820f0323..866ce3db12ee 100644
---- a/pkgs/by-name/ge/getopt/package.nix
-+++ b/pkgs/by-name/ge/getopt/package.nix
-@@ -25,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
-     "CC:=$(CC)"
-   ];
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     platforms = lib.platforms.unix;
-     homepage = "http://frodo.looijaard.name/project/getopt";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551996`
+Commit: `1082c1dc7b57634bc1d113ce3b7eabfd850eac49`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- probe-rs-tools
