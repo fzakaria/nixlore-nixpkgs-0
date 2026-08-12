@@ -1,43 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libidn2: remove unused argument
-Date: Wed, 12 Aug 2026 11:21:35 +0000
-Message-ID: <551834.patch.67f2ae770a79@nixpkgs.nixlore.dev>
-In-Reply-To: <551834@nixpkgs.nixlore.dev>
-References: <551834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-cpp-python: unpin gcc13 for cuda
+Date: Wed, 12 Aug 2026 11:22:25 +0000
+Message-ID: <551729.c5266038458@nixpkgs.nixlore.dev>
+In-Reply-To: <551729@nixpkgs.nixlore.dev>
+References: <551729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551834/commits/67f2ae770a79ca7e3adee6f62300ebf1d538b33a
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551729#issuecomment-5266038458
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libidn2/no-bootstrap-reference.nix | 1 -
- pkgs/stdenv/linux/default.nix                                 | 1 -
- 2 files changed, 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libidn2/no-bootstrap-reference.nix b/pkgs/development/libraries/libidn2/no-bootstrap-reference.nix
-index ff8c47915067..773dfb6efe0f 100644
---- a/pkgs/development/libraries/libidn2/no-bootstrap-reference.nix
-+++ b/pkgs/development/libraries/libidn2/no-bootstrap-reference.nix
-@@ -4,7 +4,6 @@
-   libidn2,
-   libunistring,
-   runCommandLocal,
--  patchelf,
- }:
- # Construct a copy of libidn2.* where all (transitive) libc references (in .bin)
- # get replaced by a new one, so that there's no reference to bootstrap tools.
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index c9b64c3086e8..64070e7747f6 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -853,7 +853,6 @@ in
-               inherit (self)
-                 stdenv
-                 runCommandLocal
--                patchelf
-                 libunistring
-                 ;
-             };
+oh, should we pin gcc 15 then instead, given we might upgrade to gcc 16 in the next couple months? or should we handle it when the time comes? i suppose we don't pin an llvm version even though we'll likely upgrade to llvm 22 soon as well.
