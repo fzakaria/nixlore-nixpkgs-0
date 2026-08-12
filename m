@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] npq: init at 3.19.6
-Date: Wed, 12 Aug 2026 13:28:49 +0000
-Message-ID: <527855.reopened.1786541329@nixpkgs.nixlore.dev>
-In-Reply-To: <527855@nixpkgs.nixlore.dev>
-References: <527855@nixpkgs.nixlore.dev>
+Date: Wed, 12 Aug 2026 13:29:16 +0000
+Message-ID: <527855.rc3766831453@nixpkgs.nixlore.dev>
+In-Reply-To: <527855.patch.9855777f8683@nixpkgs.nixlore.dev>
+References: <527855@nixpkgs.nixlore.dev> <527855.patch.9855777f8683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527855#discussion_r3766831453
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/by-name/np/npq/package.nix b/pkgs/by-name/np/npq/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +
+> +  # Skip the original npm build script
+> +  dontNpmBuild = true;
+> +
+> +  # npq uses semantic-release in CI so we need to patch the version in package.json and package-lock.json
+> +  postPatch = ''
+> +    echo "Patching package.json version to ${finalAttrs.version}..."
+> +    sed -i 's/"version": "0.0.0-development"/"version": "${finalAttrs.version}"/' package*.json
+
+Please use substituteInPlace
