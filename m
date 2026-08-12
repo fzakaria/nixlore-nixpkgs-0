@@ -1,64 +1,15 @@
-From: "Rui Jiang" <me@ruijiang.me>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pihole-ftl: make list setup idempotent
-Date: Wed, 12 Aug 2026 18:14:16 +0000
-Message-ID: <551979.patch.b7d1324109a2@nixpkgs.nixlore.dev>
-In-Reply-To: <551979@nixpkgs.nixlore.dev>
-References: <551979@nixpkgs.nixlore.dev>
+Subject: Re: we should instantly close PRs that don't contain the automation/ai and contribution checkboxs
+Date: Wed, 12 Aug 2026 18:15:04 +0000
+Message-ID: <551976.c5270871043@nixpkgs.nixlore.dev>
+In-Reply-To: <551976@nixpkgs.nixlore.dev>
+References: <551976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551979/commits/b7d1324109a26bb1a6534e39efb689f3ac06d8c6
-X-GitHub-Login: ruiiiijiiiiang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551976#issuecomment-5270871043
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-5)
----
- .../networking/pihole-ftl-setup-script.nix    | 22 +++++++++++++------
- 1 file changed, 15 insertions(+), 7 deletions(-)
-
-diff --git a/nixos/modules/services/networking/pihole-ftl-setup-script.nix b/nixos/modules/services/networking/pihole-ftl-setup-script.nix
-index 8aa7761c3b26..966fc82a8b1f 100644
---- a/nixos/modules/services/networking/pihole-ftl-setup-script.nix
-+++ b/nixos/modules/services/networking/pihole-ftl-setup-script.nix
-@@ -41,7 +41,7 @@ in
-   any_failed=0
- 
-   addList() {
--    local payload="$1" result type error
-+    local payload="$1" result type id error
- 
-     echo "Adding list: $payload"
-     type=$($jq -r '.type' <<< "$payload")
-@@ -49,17 +49,25 @@ in
- 
-     error="$($jq '.error' <<< "$result")"
-     if [[ "$error" != "null" ]]; then
--        echo "Error: $error"
--        any_failed=1
-+      if $jq -e '
-+        .error.key == "database_error"
-+        and .error.hint == "The item is already present"
-+      ' <<< "$result" > /dev/null; then
-+        echo "List already present"
-         return
-+      fi
-+
-+      echo "Error: $error"
-+      any_failed=1
-+      return
-     fi
- 
-     id="$($jq '.lists.[].id?' <<< "$result")"
-     if [[ "$id" == "null" ]]; then
--        any_failed=1
--        error="$($jq '.processed.errors.[].error' <<< "$result")"
--        echo "Error: $error"
--        return
-+      any_failed=1
-+      error="$($jq '.processed.errors.[].error' <<< "$result")"
-+      echo "Error: $error"
-+      return
-     fi
- 
-     echo "Added list ID $id: $result"
+To confirm what was said above, I've seen this happen many times, and whether it is a result of the checkbox being intentionally removed or LLMs regurgitating our old PR templates somehow, I believe this is a bad-faith policy violation that concerns me as to the quality of code being submitted. Users who remove this should be subject to some sort of punishment, especially if it happens multiple times. That would be, in my eyes, intentional disregard for the policy that is intended to keep nixpkgs working smoothly. If we cannot trust contributors to use AI responsibly, than I would rather disallow them from being used alltogether, despite the challenges that may bring.
