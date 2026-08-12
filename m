@@ -1,23 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] music-assistant: 2.9.10 -> 2.9.13
-Date: Wed, 12 Aug 2026 08:48:46 +0000
-Message-ID: <550156.rc3764914070@nixpkgs.nixlore.dev>
-In-Reply-To: <550156.rc3762236923@nixpkgs.nixlore.dev>
-References: <550156@nixpkgs.nixlore.dev> <550156.rc3762236923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/getty: remove dash from closure if autologinOnce is disabled
+Date: Wed, 12 Aug 2026 09:13:41 +0000
+Message-ID: <550137.c5264737389@nixpkgs.nixlore.dev>
+In-Reply-To: <550137@nixpkgs.nixlore.dev>
+References: <550137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550156#discussion_r3764914070
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550137#issuecomment-5264737389
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/music-assistant/update-providers.py b/pkgs/by-name/mu/music-assistant/update-providers.py
-> @@ -278,7 +281,7 @@ async def main():
->  
->  if __name__ == "__main__":
->      run_sync(["pyright", __file__])
-> -    run_sync(["ruff", "check", "--ignore=E501", __file__])
-> +    run_sync(["ruff", "check", "--ignore=ASYNC210,E501,EXE005", __file__])
+So I have two opinions here:
 
-https://github.com/astral-sh/ruff/issues/27691
+1. We should consistently use a single shell for these kind of internal (i.e. non-interactive, non-user-facing) use cases. Since we use bash everywhere else, this should also use bash. Pulling in another shell doesn't make any sense IMO.
+2. The bashless profile has some independent right to exist. I see two use cases for removing interpreters:
+    - Interactive workstation: you want a system with a user facing shell (e.g. fish or zsh) but don't want all the internal bash glue -> `bashless` profile
+    -  Non-interactive appliance: you want no interpreter at all because no user is ever supposed to interactively log in -> `interpreterless` profile
+
+In summary:
+
+- Replace dash here with bash
+- Add a separate `interpreterless` profile for the second use case (don't do it in this PR).
