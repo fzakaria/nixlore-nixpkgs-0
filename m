@@ -1,40 +1,54 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libevent: enable structuredAttrs, use hash
-Date: Wed, 12 Aug 2026 11:59:15 +0000
-Message-ID: <551849.patch.6c859e663663@nixpkgs.nixlore.dev>
-In-Reply-To: <551849@nixpkgs.nixlore.dev>
-References: <551849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] essentia-extractor: 2.1_beta2 -> 2.1_beta5
+Date: Wed, 12 Aug 2026 11:59:23 +0000
+Message-ID: <551842.c5266509814@nixpkgs.nixlore.dev>
+In-Reply-To: <551842@nixpkgs.nixlore.dev>
+References: <551842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551849/commits/6c859e663663292c93358380d240ffc248372edd
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551842#issuecomment-5266509814
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libevent/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result for [#551842](https://github.com/NixOS/nixpkgs/pull/551842)
 
-diff --git a/pkgs/by-name/li/libevent/package.nix b/pkgs/by-name/li/libevent/package.nix
-index 35f8e2ceb62c..05d16036ed14 100644
---- a/pkgs/by-name/li/libevent/package.nix
-+++ b/pkgs/by-name/li/libevent/package.nix
-@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # Don't define BIO_get_init() for LibreSSL 3.5+
-     (fetchpatch {
-       url = "https://github.com/libevent/libevent/commit/883630f76cbf512003b81de25cd96cb75c6cf0f9.patch";
--      sha256 = "sha256-VPJqJUAovw6V92jpqIXkIR1xYGbxIWxaHr8cePWI2SU=";
-+      hash = "sha256-VPJqJUAovw6V92jpqIXkIR1xYGbxIWxaHr8cePWI2SU=";
-     })
-   ];
- 
-@@ -72,6 +72,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Event notification library";
-     mainProgram = "event_rpcgen.py";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0c3b2c3`](https://github.com/Defelo/nixpkgs-review-gha/commit/0c3b2c34e40b9c6d98791e1667b4b7d90a63cd79))
+
+Command: `nixpkgs-review pr 551842`
+Commit: [`41502fb2f85cad2e1d30f4f4ef05265d62002be5`](https://github.com/NixOS/nixpkgs/commit/41502fb2f85cad2e1d30f4f4ef05265d62002be5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41502fb2f85cad2e1d30f4f4ef05265d62002be5..pull/551842/head))
+Merge: [`cb0aa779744a0e1a6801a3fd8a2fe33b6b3ef26c`](https://github.com/NixOS/nixpkgs/commit/cb0aa779744a0e1a6801a3fd8a2fe33b6b3ef26c)
+
+Logs: https://github.com/ShowhyT/nixpkgs-review-gha/actions/runs/31593810262/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://builds.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    builds.cachix.org-1:628RFN/JZH6b09pwud65gIAvYg9oGIEGIqNPy8cDRU4=
+  ' \
+  /nix/store/rhj7gcl70a8xzlaxz5k3fcj7wrnbapn3-essentia-extractor-2.1_beta5
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- essentia-extractor
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
