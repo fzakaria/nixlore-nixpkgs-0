@@ -1,62 +1,41 @@
-From: "Jack Rosenberg" <mail@jackr.eu>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fosrl-pangolin: 1.21.0 -> 1.21.1
-Date: Wed, 12 Aug 2026 14:53:23 +0000
-Message-ID: <551911.patch.8956875863aa@nixpkgs.nixlore.dev>
-In-Reply-To: <551911@nixpkgs.nixlore.dev>
-References: <551911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sv-lang_10: fix build against fmt 12
+Date: Wed, 12 Aug 2026 14:55:27 +0000
+Message-ID: <551902.rc3767559001@nixpkgs.nixlore.dev>
+In-Reply-To: <551902.patch.722cbd34a756@nixpkgs.nixlore.dev>
+References: <551902@nixpkgs.nixlore.dev> <551902.patch.722cbd34a756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551911/commits/8956875863aa283c08f2f9f43dcfb9316ebcfab7
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551902#discussion_r3767559001
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fosrl-pangolin/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/by-name/sv/sv-lang_10/package.nix b/pkgs/by-name/sv/sv-lang_10/package.nix
+> @@ -35,6 +35,14 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    # fmt 12 moved fmt::format's declaration out of the lightweight
+> +    # fmt/core.h into fmt/format.h (format.h is a strict superset, so this
+> +    # is safe everywhere it's used). Same fix as upstream slang applied for
+> +    # 11.0 (commit 5a898b4b9225d281902fcd59fe4732b1561677d2), backported
+> +    # here since nixpkgs pins slang 10.0 specifically for circt.
+> +    grep -rl '#include <fmt/core.h>' --include='*.h' --include='*.cpp' . | \
+> +      xargs sed -i 's|#include <fmt/core.h>|#include <fmt/format.h>|'
+>    '';
 
-diff --git a/pkgs/by-name/fo/fosrl-pangolin/package.nix b/pkgs/by-name/fo/fosrl-pangolin/package.nix
-index cd7d05205f09..1c4d75946057 100644
---- a/pkgs/by-name/fo/fosrl-pangolin/package.nix
-+++ b/pkgs/by-name/fo/fosrl-pangolin/package.nix
-@@ -35,7 +35,7 @@ in
- 
- buildNpmPackage (finalAttrs: {
-   pname = "pangolin";
--  version = "1.21.0";
-+  version = "1.21.1";
- 
-   __structuredAttrs = true;
-   enableParallelBuilding = true;
-@@ -44,11 +44,11 @@ buildNpmPackage (finalAttrs: {
-     owner = "fosrl";
-     repo = "pangolin";
-     tag = finalAttrs.version;
--    hash = "sha256-LR4UO2xrTLKmemDVsJWtEQoV2bDy6U2ahxTtA+SDymI=";
-+    hash = "sha256-zfXHev0bN3KVkoiSQ+2WQCgmcCtWi3dib6EiaYmthTo=";
-   };
- 
-   npmDepsFetcherVersion = 2;
--  npmDepsHash = "sha256-EBectG1zNdUb30SlhAzy9rCwF/mYHAV4HZTRbk2CbDY=";
-+  npmDepsHash = "sha256-9wPn2nSD9VxMyHywrG52WrChsrJ/ctnKGlMZZEymP6A=";
- 
-   nativeBuildInputs = [
-     esbuild
-@@ -62,11 +62,11 @@ buildNpmPackage (finalAttrs: {
- 
-   # upstream inconsistently updates this
-   # so leaving this here in case it's needed
--  postPatch = ''
--    substituteInPlace server/lib/consts.ts --replace-fail \
--      'export const APP_VERSION = "${lib.versions.majorMinor finalAttrs.version + ".0"}";' \
--      'export const APP_VERSION = "${finalAttrs.version}";'
--  '';
-+  # postPatch = ''
-+  #   substituteInPlace server/lib/consts.ts --replace-fail \
-+  #     'export const APP_VERSION = "${lib.versions.majorMinor finalAttrs.version + ".0"}";' \
-+  #     'export const APP_VERSION = "${finalAttrs.version}";'
-+  # '';
- 
-   preBuild = ''
-     npm run set:${db false}
+```suggestion
+    ''
+    # fmt 12 moved fmt::format's declaration out of the lightweight
+    # fmt/core.h into fmt/format.h (format.h is a strict superset, so this
+    # is safe everywhere it's used). Same fix as upstream slang applied for
+    # 11.0 (commit 5a898b4b9225d281902fcd59fe4732b1561677d2), backported
+    # here since nixpkgs pins slang 10.0 specifically for circt.
+    + ''
+    grep -rl '#include <fmt/core.h>' --include='*.h' --include='*.cpp' . | \
+      xargs sed -i 's|#include <fmt/core.h>|#include <fmt/format.h>|'
+ '';
+```
+Nit.
+
+Also, can this be submitted upstream?
