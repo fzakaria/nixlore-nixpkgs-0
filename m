@@ -1,51 +1,43 @@
-From: "iridiae" <iridiae@users.noreply.github.com>
+From: "iridiae" <264424593+iridiae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mathematica: 15.0.0 -> 15.0.1
-Date: Wed, 12 Aug 2026 18:49:00 +0000
-Message-ID: <552015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mathematica: 15.0.0 -> 15.0.1
+Date: Wed, 12 Aug 2026 18:49:01 +0000
+Message-ID: <552015.patch.0389af1b9fe9@nixpkgs.nixlore.dev>
+In-Reply-To: <552015@nixpkgs.nixlore.dev>
+References: <552015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552015/commits/0389af1b9fe92ffdf73df91cc2fcb98fef1cc06b
 X-GitHub-Login: iridiae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.wolfram.com/mathematica/quick-revision-history/index.php
-Minor upgrade: Stability, Security upgrades
-Version 15.0.0 is no longer available to download (unlike older stable releases) and has been superseeded by 15.0.1
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552015
-base-commit: 45fee726e4b796feb65055af81436dda2bfa3a04
+ pkgs/by-name/ma/mathematica/versions.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/by-name/ma/mathematica/versions.nix b/pkgs/by-name/ma/mathematica/versions.nix
+index 5fbd2ecd61b0..f583158a94e9 100644
+--- a/pkgs/by-name/ma/mathematica/versions.nix
++++ b/pkgs/by-name/ma/mathematica/versions.nix
+@@ -4,6 +4,20 @@
+     nix --extra-experimental-features nix-command hash file <installer-file>
+ */
+ [
++  {
++    version = "15.0.1";
++    lang = "en";
++    language = "English";
++    hash = "sha256-7N5FJoj0gTGNwY3Q+8hJGZi+ze6IRRMnwu6nLEv3cF4=";
++    installer = "Wolfram_15.0.1_LIN.sh";
++  }
++  {
++    version = "15.0.1";
++    lang = "en";
++    language = "English";
++    hash = "sha256-VzK8CuOhk4sOO5CL4z3rfpY5631F2RN6c0Dh8cExeeg=";
++    installer = "Wolfram_15.0.1.sh";
++  }
+   {
+     version = "15.0.0";
+     lang = "en";
