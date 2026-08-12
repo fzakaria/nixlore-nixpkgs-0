@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] skillspector,python3Packages.skillspector: init at 2.10.0
-Date: Wed, 12 Aug 2026 18:42:50 +0000
-Message-ID: <542554.c5271223555@nixpkgs.nixlore.dev>
-In-Reply-To: <542554@nixpkgs.nixlore.dev>
-References: <542554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pint: init at 0.87.0
+Date: Wed, 12 Aug 2026 18:42:51 +0000
+Message-ID: <542305.c5271223692@nixpkgs.nixlore.dev>
+In-Reply-To: <542305@nixpkgs.nixlore.dev>
+References: <542305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542554#issuecomment-5271223555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542305#issuecomment-5271223692
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
