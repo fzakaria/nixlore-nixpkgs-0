@@ -1,15 +1,17 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/README: add section about fake user data
-Date: Wed, 12 Aug 2026 06:37:34 +0000
-Message-ID: <551757.c5263236399@nixpkgs.nixlore.dev>
-In-Reply-To: <551757@nixpkgs.nixlore.dev>
-References: <551757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] angie: 1.11.8 -> 1.12.1
+Date: Wed, 12 Aug 2026 06:38:04 +0000
+Message-ID: <551756.r4913662956@nixpkgs.nixlore.dev>
+In-Reply-To: <551756@nixpkgs.nixlore.dev>
+References: <551756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551757#issuecomment-5263236399
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551756#pullrequestreview-4913662956
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure `coding-conventions` is the right place to put the changes in, but documenting the values seems good.
+Approved.
+
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
