@@ -1,56 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] modrinth-app-unwrapped: 0.17.3 -> 0.17.5
-Date: Wed, 12 Aug 2026 10:02:54 +0000
-Message-ID: <551810.patch.f87c72c5ac55@nixpkgs.nixlore.dev>
-In-Reply-To: <551810@nixpkgs.nixlore.dev>
-References: <551810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/tests: support a few more running on darwin + hygiene
+Date: Wed, 12 Aug 2026 10:05:56 +0000
+Message-ID: <551799.rc3765440716@nixpkgs.nixlore.dev>
+In-Reply-To: <551799.patch.c331b4f354c4@nixpkgs.nixlore.dev>
+References: <551799@nixpkgs.nixlore.dev> <551799.patch.c331b4f354c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551810/commits/f87c72c5ac550d1ac1621fd106c61922e531b29e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551799#discussion_r3765440716
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/modrinth-app-unwrapped/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -94,13 +95,38 @@ let
+> [...]
+> +    [public]: https://nixos.org/manual/nixos/stable/#sec-call-nixos-test-outside-nixos
+> +  */
+> +  guestPkgs =
+> +    if pkgs.stdenv.hostPlatform.isLinux then
+> +      pkgs
+> +    else
+> +      let
+> +        hostToGuest.aarch64-darwin = "aarch64-linux";
 
-diff --git a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-index fd37b195cda4..84b7167aed58 100644
---- a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-+++ b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
-@@ -31,13 +31,13 @@ in
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "modrinth-app-unwrapped";
--  version = "0.17.3";
-+  version = "0.17.5";
- 
-   src = fetchFromGitHub {
-     owner = "modrinth";
-     repo = "code";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9PpUh02d0av3mPvDbNSIJeVqN5pG/8K6WHa/pT0Jems=";
-+    hash = "sha256-HNy+3Pmq3TzyC+APMjbRnkHNGkLmAo9gwlhA98rEoTI=";
-   };
- 
-   patches = [
-@@ -67,7 +67,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail '1.0.0-local' '${finalAttrs.version}'
-   '';
- 
--  cargoHash = "sha256-grrFXOZtno6Z7deTYn8DcOkQ9y2LEOvKi8+cezh0RXQ=";
-+  cargoHash = "sha256-xxENtlRwBvizNAlyKk+DdyqZN5YMJmm4CTGv8G6SXA8=";
- 
-   mitmCache = gradle.fetchDeps {
-     inherit (finalAttrs) pname;
-@@ -78,7 +78,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-mMoNSvA0GZ7lUfXY3Yqpi3CWifTfwGDQJKG6dJbAhOc=";
-+    hash = "sha256-N4bNjls36V9H5gq4vEBFrjhanMXTGGiTl2Z04YTEUx4=";
-   };
- 
-   nativeBuildInputs = [
+Does this support x86_64 linux builders? (darwin.linux-builder-x86_64)
