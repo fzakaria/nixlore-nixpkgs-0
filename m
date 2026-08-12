@@ -1,37 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] angie: 1.11.8 -> 1.12.1
-Date: Wed, 12 Aug 2026 06:31:23 +0000
-Message-ID: <551756.patch.24a8499da573@nixpkgs.nixlore.dev>
-In-Reply-To: <551756@nixpkgs.nixlore.dev>
-References: <551756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgs/README: add section about fake user data
+Date: Wed, 12 Aug 2026 06:32:55 +0000
+Message-ID: <551757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551756/commits/24a8499da573285b8ea7e13fa5ad29882e476515
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551757
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 490ce91b62ce5adb73dc9f00841d2df071857c1b)
----
- pkgs/servers/http/angie/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This topic came up in https://github.com/NixOS/nixpkgs/pull/152113.
 
-diff --git a/pkgs/servers/http/angie/default.nix b/pkgs/servers/http/angie/default.nix
-index 14cc765c62a0..e6445dc79297 100644
---- a/pkgs/servers/http/angie/default.nix
-+++ b/pkgs/servers/http/angie/default.nix
-@@ -9,11 +9,11 @@
- 
- callPackage ../nginx/generic.nix args rec {
-   pname = "angie";
--  version = "1.11.8";
-+  version = "1.12.1";
- 
-   src = fetchurl {
-     url = "https://download.angie.software/files/angie-${version}.tar.gz";
--    hash = "sha256-hJiXx495w7BNA1d440mTqSGI5r0sDDuozjrV6xUF69M=";
-+    hash = "sha256-X08gO+Kspv4gdwtInHIORuUdM35SEGXn5HK2HiTj0vU=";
-   };
- 
-   configureFlags = lib.optionals withAcme [
+It was also discussed in the forum: https://discourse.nixos.org/t/fake-user-data-for-download/16875
+
+Remaking #154065 applying the grammar fix by @Pandapip1.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551757
+base-commit: 48dcae5aec2ea740c9f20c50310fd5be320b3e21
