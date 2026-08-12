@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ioquake3: 0-unstable-2025-05-15 -> 0-unstable-2026-07-19
-Date: Tue, 11 Aug 2026 20:25:53 +0000
-Message-ID: <542537.c5258454584@nixpkgs.nixlore.dev>
-In-Reply-To: <542537@nixpkgs.nixlore.dev>
-References: <542537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickup: 3.5.185 -> 3.5.230
+Date: Wed, 12 Aug 2026 01:45:39 +0000
+Message-ID: <542323.c5261114710@nixpkgs.nixlore.dev>
+In-Reply-To: <542323@nixpkgs.nixlore.dev>
+References: <542323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542537#issuecomment-5258454584
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542323#issuecomment-5261114710
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you, please try again :)
+Merging https://github.com/NixOS/nixpkgs/pull/547565 that addressed the update script issue.
