@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] piped: 0-unstable-2026-07-06 -> 0-unstable-2026-08-09
-Date: Wed, 12 Aug 2026 18:36:29 +0000
-Message-ID: <551736.merged.1786559789@nixpkgs.nixlore.dev>
-In-Reply-To: <551736@nixpkgs.nixlore.dev>
-References: <551736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] go-hass-agent: 14.12.0 -> 14.14.1
+Date: Wed, 12 Aug 2026 18:36:48 +0000
+Message-ID: <551980.merged.1786559808@nixpkgs.nixlore.dev>
+In-Reply-To: <551980@nixpkgs.nixlore.dev>
+References: <551980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551736
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551980
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f45221aa3df9b9c05caa08d372f702a5ffeff24f.
+Merged into release-26.05 as 04a3babd6de68dc18053c3085ffe15d5bd686002.
