@@ -1,32 +1,27 @@
-From: "Michael Eden" <meden@squareup.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scroll-reverser: fix "app is damaged" error on launch
-Date: Wed, 12 Aug 2026 15:06:17 +0000
-Message-ID: <551917.patch.447cf8899a07@nixpkgs.nixlore.dev>
-In-Reply-To: <551917@nixpkgs.nixlore.dev>
-References: <551917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerva: 1.64.2 -> 1.64.3
+Date: Wed, 12 Aug 2026 15:09:05 +0000
+Message-ID: <551910.c5268662573@nixpkgs.nixlore.dev>
+In-Reply-To: <551910@nixpkgs.nixlore.dev>
+References: <551910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551917/commits/447cf8899a073025a10914affc3ed29e8b0e8719
-X-GitHub-Login: illegalprime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551910#issuecomment-5268662573
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scroll-reverser/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sc/scroll-reverser/package.nix b/pkgs/by-name/sc/scroll-reverser/package.nix
-index df6875e0f672..2120f95906b8 100644
---- a/pkgs/by-name/sc/scroll-reverser/package.nix
-+++ b/pkgs/by-name/sc/scroll-reverser/package.nix
-@@ -21,7 +21,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     runHook preInstall
- 
-     mkdir -p "$out/Applications"
--    unzip -d "$out/Applications" $src
-+    # Extra `._*` files break apple signature
-+    unzip $src -x '*/._*' -d "$out/Applications"
- 
-     runHook postInstall
-   '';
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551910`
+Commit: `f4c9045c9bdf53dd896f73526a2bb1a7048b82d9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nerva
