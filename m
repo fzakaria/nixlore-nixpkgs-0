@@ -1,51 +1,32 @@
-From: "illegalprime" <illegalprime@users.noreply.github.com>
+From: "Michael Eden" <meden@squareup.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scroll-reverser: fix "app is damaged" error on launch
-Date: Wed, 12 Aug 2026 15:06:16 +0000
-Message-ID: <551917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scroll-reverser: fix "app is damaged" error on launch
+Date: Wed, 12 Aug 2026 15:06:17 +0000
+Message-ID: <551917.patch.447cf8899a07@nixpkgs.nixlore.dev>
+In-Reply-To: <551917@nixpkgs.nixlore.dev>
+References: <551917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551917/commits/447cf8899a073025a10914affc3ed29e8b0e8719
 X-GitHub-Login: illegalprime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removed extra files (`._*`) that broke apple's signature on scroll-reverser.
-Fixes #549576
-Fixes #549575
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable (none applicable):
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551917
-base-commit: e329f32434b0cfa8b992eff7de1a1c3db33517ba
+ pkgs/by-name/sc/scroll-reverser/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/sc/scroll-reverser/package.nix b/pkgs/by-name/sc/scroll-reverser/package.nix
+index df6875e0f672..2120f95906b8 100644
+--- a/pkgs/by-name/sc/scroll-reverser/package.nix
++++ b/pkgs/by-name/sc/scroll-reverser/package.nix
+@@ -21,7 +21,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     runHook preInstall
+ 
+     mkdir -p "$out/Applications"
+-    unzip -d "$out/Applications" $src
++    # Extra `._*` files break apple signature
++    unzip $src -x '*/._*' -d "$out/Applications"
+ 
+     runHook postInstall
+   '';
