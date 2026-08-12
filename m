@@ -1,17 +1,19 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dokieli: update to 0-unstable-2026-08-10, fix license
-Date: Wed, 12 Aug 2026 15:49:59 +0000
-Message-ID: <551891.r4918468412@nixpkgs.nixlore.dev>
-In-Reply-To: <551891@nixpkgs.nixlore.dev>
-References: <551891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.condense-json: 0.1.3 -> 1.1
+Date: Wed, 12 Aug 2026 15:50:05 +0000
+Message-ID: <551593.r4918469218@nixpkgs.nixlore.dev>
+In-Reply-To: <551593@nixpkgs.nixlore.dev>
+References: <551593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551891#pullrequestreview-4918468412
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551593#pullrequestreview-4918469218
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
+@dwt do you want to add yourself to the maintainers list for this package?
+
+Reviewed-by: josh <josh@users.noreply.github.com>
