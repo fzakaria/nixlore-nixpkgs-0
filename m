@@ -1,27 +1,27 @@
-From: "yasunori0418" <yasunori0418@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sara: init at 0.12.1
-Date: Wed, 12 Aug 2026 13:47:37 +0000
-Message-ID: <546763.c5267683633@nixpkgs.nixlore.dev>
-In-Reply-To: <546763@nixpkgs.nixlore.dev>
-References: <546763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlgg: init at 20260721
+Date: Wed, 12 Aug 2026 15:21:46 +0000
+Message-ID: <546715.rc3767772556@nixpkgs.nixlore.dev>
+In-Reply-To: <546715.rc3752601749@nixpkgs.nixlore.dev>
+References: <546715@nixpkgs.nixlore.dev> <546715.rc3752601749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546763#issuecomment-5267683633
-X-GitHub-Login: yasunori0418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546715#discussion_r3767772556
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sq/sqlgg/package.nix b/pkgs/by-name/sq/sqlgg/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +ocamlPackages.buildDunePackage rec {
+> +  pname = "sqlgg";
+> +  version = "20260721";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ygrek";
+> +    repo = pname;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 546763`
-Commit: `079ae557392a1a597b7c4965b26a84583e90ee7c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sara
+yep and we are generally moving away from that pattern because when combined with finalAttrs it can easily break the download and it only continues to work because it is a FOD
