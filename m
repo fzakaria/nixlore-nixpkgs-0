@@ -1,15 +1,23 @@
-From: "CathalMullan" <CathalMullan@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-shear: 1.13.3 -> 1.13.4
-Date: Wed, 12 Aug 2026 13:41:15 +0000
-Message-ID: <551882.c5267608616@nixpkgs.nixlore.dev>
-In-Reply-To: <551882@nixpkgs.nixlore.dev>
-References: <551882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wandb: 0.28.1 -> 0.28.2
+Date: Wed, 12 Aug 2026 13:43:44 +0000
+Message-ID: <551779.c5267638607@nixpkgs.nixlore.dev>
+In-Reply-To: <551779@nixpkgs.nixlore.dev>
+References: <551779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551882#issuecomment-5267608616
-X-GitHub-Login: CathalMullan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551779#issuecomment-5267638607
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+one test crashed for me
+
+```
+[gw5] [3362/3379] FAILED tests/unit_tests/test_wandb_agent/test_cli_agent.py::test_agent_config_whitespace_cli_agent
+
+replacing crashed worker gw5
+^Mcollecting: 6/7 workers^Mcollecting: 6/7 workers^M7 workers [3379 items]
+tests/unit_tests/test_wandb_agent/test_cli_agent.py::test_agent_subprocess_with_import_readline
+```
