@@ -1,30 +1,21 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pitchfork: remove unused 3 dots
-Date: Wed, 12 Aug 2026 15:44:27 +0000
-Message-ID: <551924.patch.906422d7dc6c@nixpkgs.nixlore.dev>
-In-Reply-To: <551924@nixpkgs.nixlore.dev>
-References: <551924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dokieli: update to 0-unstable-2026-08-10, fix license
+Date: Wed, 12 Aug 2026 15:44:29 +0000
+Message-ID: <551891.rc3767973921@nixpkgs.nixlore.dev>
+In-Reply-To: <551891.rc3767425406@nixpkgs.nixlore.dev>
+References: <551891@nixpkgs.nixlore.dev> <551891.rc3767425406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551924/commits/906422d7dc6cc7f859750cdbadfaa388dd09b813
-X-GitHub-Login: esteve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551891#discussion_r3767973921
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pitchfork/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/by-name/do/dokieli/package.nix b/pkgs/by-name/do/dokieli/package.nix
+> @@ -80,8 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
+>      description = "Clientside editor for decentralised article publishing, annotations and social interactions";
+>      homepage = "https://github.com/dokieli/dokieli";
+>      license = with lib.licenses; [
 
-diff --git a/pkgs/by-name/pi/pitchfork/package.nix b/pkgs/by-name/pi/pitchfork/package.nix
-index f5bb6aa350c0..a85640f5ebbd 100644
---- a/pkgs/by-name/pi/pitchfork/package.nix
-+++ b/pkgs/by-name/pi/pitchfork/package.nix
-@@ -7,7 +7,6 @@
-   pnpmConfigHook,
-   rustPlatform,
-   stdenv,
--  ...
- }:
- 
- let
+done
