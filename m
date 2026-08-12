@@ -1,68 +1,51 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnupg: enable structuredAttrs, use finalAttrs
-Date: Wed, 12 Aug 2026 11:58:37 +0000
-Message-ID: <551848.patch.403a0a1b3b3c@nixpkgs.nixlore.dev>
-In-Reply-To: <551848@nixpkgs.nixlore.dev>
-References: <551848@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libevent: enable strictDeps, enable structuredAttrs, modernize
+Date: Wed, 12 Aug 2026 11:59:13 +0000
+Message-ID: <551849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551848/commits/403a0a1b3b3c088d61a646f77ccb26ee78adea18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551849
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gnupg/24.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+Split off from https://github.com/NixOS/nixpkgs/pull/551108
 
-diff --git a/pkgs/tools/security/gnupg/24.nix b/pkgs/tools/security/gnupg/24.nix
-index 7a919a2f688b..cdfbae4d9966 100644
---- a/pkgs/tools/security/gnupg/24.nix
-+++ b/pkgs/tools/security/gnupg/24.nix
-@@ -35,12 +35,12 @@
- 
- assert guiSupport -> !enableMinimal;
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "gnupg";
-   version = "2.4.9";
- 
-   src = fetchurl {
--    url = "mirror://gnupg/gnupg/${pname}-${version}.tar.bz2";
-+    url = "mirror://gnupg/gnupg/gnupg-${finalAttrs.version}.tar.bz2";
-     hash = "sha256-3RerLpoE/XnTnYU/WZy8hSBi3bmrUqTd60F2/YswKWQ=";
-   };
- 
-@@ -107,7 +107,7 @@ stdenv.mkDerivation rec {
-     # in the patch file.
-     ./static.patch
-   ]
--  ++ lib.map (v: "${freepgPatches}/STABLE-BRANCH-2-4-freepg/" + v) [
-+  ++ lib.map (v: "${finalAttrs.freepgPatches}/STABLE-BRANCH-2-4-freepg/" + v) [
-     "0002-gpg-accept-subkeys-with-a-good-revocation-but-no-sel.patch"
-     "0003-gpg-allow-import-of-previously-known-keys-even-witho.patch"
-     "0004-tests-add-test-cases-for-import-without-uid.patch"
-@@ -208,9 +208,11 @@ stdenv.mkDerivation rec {
- 
-   passthru.tests = nixosTests.gnupg;
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://gnupg.org";
--    changelog = "https://git.gnupg.org/cgi-bin/gitweb.cgi?p=${pname}.git;a=blob;f=NEWS;hb=refs/tags/${pname}-${version}";
-+    changelog = "https://git.gnupg.org/cgi-bin/gitweb.cgi?p=gnupg.git;a=blob;f=NEWS;hb=refs/tags/gnupg-${finalAttrs.version}";
-     description = "Modern release of the GNU Privacy Guard, a GPL OpenPGP implementation";
-     license = lib.licenses.gpl3Plus;
-     longDescription = ''
-@@ -231,6 +233,6 @@ stdenv.mkDerivation rec {
-     teams = [ lib.teams.security-review ];
-     platforms = lib.platforms.all;
-     mainProgram = "gpg";
--    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gnupg" version;
-+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gnupg" finalAttrs.version;
-   };
--}
-+})
+Tested via https://github.com/NixOS/nixpkgs/pull/551108#issuecomment-5244248102
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551849
+base-commit: 2f6368fbc5da225f544d17179c18dad1902cf3e3
