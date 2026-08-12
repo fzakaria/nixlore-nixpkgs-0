@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethanolmethanol" <ethanolmethanol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-hass-agent: 14.12.0 -> 14.14.1
-Date: Wed, 12 Aug 2026 18:16:16 +0000
-Message-ID: <535300.c5270892718@nixpkgs.nixlore.dev>
-In-Reply-To: <535300@nixpkgs.nixlore.dev>
-References: <535300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.midea-local: 6.8.0 -> 6.9.0
+Date: Wed, 12 Aug 2026 19:35:19 +0000
+Message-ID: <535245.c5271902556@nixpkgs.nixlore.dev>
+In-Reply-To: <535245@nixpkgs.nixlore.dev>
+References: <535245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535300#issuecomment-5270892718
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535245#issuecomment-5271902556
+X-GitHub-Login: ethanolmethanol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #551980
+> This might break the HA component that uses it.
+
+It did. And it's not re-pairing with the new integration. Yay.
