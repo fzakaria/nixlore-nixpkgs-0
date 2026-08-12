@@ -1,66 +1,51 @@
-From: "Jake Leahy" <jake@leahy.dev>
+From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nim-atlas: unstable-2023-09-22 -> 0.14.12
-Date: Wed, 12 Aug 2026 11:08:46 +0000
-Message-ID: <551824.patch.b16c8c213f76@nixpkgs.nixlore.dev>
-In-Reply-To: <551824@nixpkgs.nixlore.dev>
-References: <551824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stakk: 1.17.2 -> 1.19.0
+Date: Wed, 12 Aug 2026 11:11:11 +0000
+Message-ID: <551825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551824/commits/b16c8c213f769b8e927beba126bae633ff256a73
-X-GitHub-Login: ire4ever1190
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551825
+X-GitHub-Login: Br1ght0ne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps to latest sources and adds in the single dependency it needs. The JSON lock file was working and atlas was expecting the dep in a certain folder so was easier to just clone
+Diff: https://github.com/glennib/stakk/compare/v1.17.2...v1.19.0
 
-Don't need to delete the config.nims anymore + it contains needed defines like SSL and atomicArc
+Changelog: https://github.com/glennib/stakk/blob/v1.19.0/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ni/nim-atlas/package.nix | 27 ++++++++++++++++++++-------
- 1 file changed, 20 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/ni/nim-atlas/package.nix b/pkgs/by-name/ni/nim-atlas/package.nix
-index bc35b46ba46d..45fc0714523a 100644
---- a/pkgs/by-name/ni/nim-atlas/package.nix
-+++ b/pkgs/by-name/ni/nim-atlas/package.nix
-@@ -5,20 +5,33 @@
-   openssl,
- }:
- 
-+let
-+  # Atlas needs the dep in a certain place, easier to download and and place in deps/ folder
-+  sat = fetchFromGitHub {
-+    owner = "nim-lang";
-+    repo = "sat";
-+    # The atlas nimble file (https://github.com/nim-lang/atlas/blob/master/atlas.nimble) doesn't
-+    # provide a version and upstream sat package has no version tags. This is the latest commit
-+    # as of 2026-08-14
-+    rev = "9d52513b3c68bfb929dbd687d4fb2836cfee6936";
-+    hash = "sha256-y9kFjYFrmVejIE8fSh4AehaNnCO/UISssrnGwwcnJLk=";
-+  };
-+in
- buildNimPackage (
--  final: prev: {
-+  final: prev: rec {
-     pname = "atlas";
--    version = "unstable-2023-09-22";
-+    version = "0.14.12";
-     src = fetchFromGitHub {
-       owner = "nim-lang";
-       repo = "atlas";
--      rev = "ab22f997c22a644924c1a9b920f8ce207da9b77f";
--      hash = "sha256-TsZ8TriVuKEY9/mV6KR89eFOgYrgTqXmyv/vKu362GU=";
-+      rev = "${version}";
-+      hash = "sha256-7LPjxqsWlZ0tjsXfMF0q93O9VLDgT+7J20QrJ+1ihDg=";
-     };
-     buildInputs = [ openssl ];
--    prePatch = ''
--      rm config.nims
--    ''; # never trust a .nims file
-+    preConfigure = ''
-+      mkdir deps
-+      cp -r ${sat} deps/sat
-+    '';
-     doCheck = false; # tests will clone repos
-     meta = final.src.meta // {
-       description = "Nim package cloner";
+GitHub: https://github.com/NixOS/nixpkgs/pull/551825
+base-commit: a0462214f6d3b9ac739af935aa208f2a2655195c
