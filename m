@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nghttp3: enable strictDeps, enable structuredAttrs
-Date: Wed, 12 Aug 2026 20:05:42 +0000
-Message-ID: <551985.r4920678985@nixpkgs.nixlore.dev>
-In-Reply-To: <551985@nixpkgs.nixlore.dev>
-References: <551985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] freifunk-meshviewer: 13.1.0 -> 13.2.0
+Date: Wed, 12 Aug 2026 20:06:12 +0000
+Message-ID: <552025.merged.1786565172@nixpkgs.nixlore.dev>
+In-Reply-To: <552025@nixpkgs.nixlore.dev>
+References: <552025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551985#pullrequestreview-4920678985
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552025
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Merged into release-26.05 as abbffaf878d77842cf72336df1b342466319c214.
