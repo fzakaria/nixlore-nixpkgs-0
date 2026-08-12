@@ -1,15 +1,15 @@
-From: "PearGod" <PearGod@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/eternal-terminal: fix systemd service mis-tracks etserver --daemon; add opt-in telemetry setting; add tomasrivera as maintainer
-Date: Wed, 12 Aug 2026 15:47:03 +0000
-Message-ID: <551376.c5269106909@nixpkgs.nixlore.dev>
-In-Reply-To: <551376@nixpkgs.nixlore.dev>
-References: <551376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] velocity: 3.5.0-unstable-2026-07-10 -> 4.1.0-unstable-2026-08-03
+Date: Wed, 12 Aug 2026 15:48:51 +0000
+Message-ID: <551301.merged.1786549731@nixpkgs.nixlore.dev>
+In-Reply-To: <551301@nixpkgs.nixlore.dev>
+References: <551301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551376#issuecomment-5269106909
-X-GitHub-Login: PearGod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551301
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm just glad to get it fixed.  No need to add me to the commit contributors.  Thanks!
+Merged into master as 97c83199955cfa67031222866df6bf0ff20bd697.
