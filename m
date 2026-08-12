@@ -1,57 +1,80 @@
-From: "sterni" <sternenseemann@systemli.org>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] haskell.packages.ghc914: 9.14.1 -> 9.14.1.20260728
-Date: Wed, 12 Aug 2026 09:32:04 +0000
-Message-ID: <551805.patch.36a316ea88c0@nixpkgs.nixlore.dev>
-In-Reply-To: <551805@nixpkgs.nixlore.dev>
-References: <551805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pykerberos: migrate to pyproject
+Date: Wed, 12 Aug 2026 09:32:44 +0000
+Message-ID: <551642.c5264933205@nixpkgs.nixlore.dev>
+In-Reply-To: <551642@nixpkgs.nixlore.dev>
+References: <551642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551805/commits/36a316ea88c0a2248bd79fd8c0a5c0503bf9a79e
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551642#issuecomment-5264933205
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows us to more easily verifiy that everything is in order
-with the RC. Should probably be reverted before this change reaches
-master.
----
- pkgs/top-level/haskell-packages.nix | 2 +-
- pkgs/top-level/release-haskell.nix  | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index 13f57858064a..c860c0d7267b 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -67,7 +67,7 @@ let
-     ghc98 = sets.ghc984;
-     ghc910 = sets.ghc9103;
-     ghc912 = sets.ghc9125;
--    ghc914 = sets.ghc9141;
-+    ghc914 = sets.ghc9142;
- 
-     microhs_0_15 = sets.microhs_0_15_4_0;
-     microhs = sets.microhs_0_15;
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index cccba38acc8f..3613f3045027 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -547,7 +547,7 @@ let
-         compilerNames.ghc910
-       ];
-       haskell-debugger = [
--        compilerNames.ghc9141
-+        compilerNames.ghc9142
-       ];
-       haskell-language-server = released;
-       hoogle = released;
-@@ -567,7 +567,7 @@ let
-       hashable = released;
-       primitive = released;
-       scrod = [
--        compilerNames.ghc9141
-+        compilerNames.ghc9142
-       ];
-       semaphore-compat = [
-         # Compiler < 9.8 don't have the semaphore-compat core package, but
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 551642`
+Commit: [`9118c9c50e8d36160e38d04b63941b681db79c25`](https://github.com/NixOS/nixpkgs/commit/9118c9c50e8d36160e38d04b63941b681db79c25) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9118c9c50e8d36160e38d04b63941b681db79c25..pull/551642/head))
+Merge: [`4287bd539d8ae36e8325c85af2f6808fb603b0d0`](https://github.com/NixOS/nixpkgs/commit/4287bd539d8ae36e8325c85af2f6808fb603b0d0)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/31582895985/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- pyinfra
+- python313Packages.pure-sasl
+- python313Packages.pydle
+- python313Packages.pyinfra
+- python313Packages.pykerberos
+- python313Packages.pytest-testinfra
+- python313Packages.pywinrm
+- python314Packages.pure-sasl
+- python314Packages.pydle
+- python314Packages.pyinfra
+- python314Packages.pykerberos
+- python314Packages.pytest-testinfra
+- python314Packages.pywinrm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- pyinfra
+- python313Packages.pure-sasl
+- python313Packages.pydle
+- python313Packages.pyinfra
+- python313Packages.pykerberos
+- python313Packages.pytest-testinfra
+- python313Packages.pywinrm
+- python314Packages.pure-sasl
+- python314Packages.pydle
+- python314Packages.pyinfra
+- python314Packages.pykerberos
+- python314Packages.pytest-testinfra
+- python314Packages.pywinrm
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 13 packages built:
+
+- pyinfra
+- python313Packages.pure-sasl
+- python313Packages.pydle
+- python313Packages.pyinfra
+- python313Packages.pykerberos
+- python313Packages.pytest-testinfra
+- python313Packages.pywinrm
+- python314Packages.pure-sasl
+- python314Packages.pydle
+- python314Packages.pyinfra
+- python314Packages.pykerberos
+- python314Packages.pytest-testinfra
+- python314Packages.pywinrm
