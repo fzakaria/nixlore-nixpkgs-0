@@ -1,19 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fosrl-pangolin: No write permissions in the `.next` dir
-Date: Wed, 12 Aug 2026 14:01:39 +0000
-Message-ID: <538346.c5267851401@nixpkgs.nixlore.dev>
-In-Reply-To: <538346@nixpkgs.nixlore.dev>
-References: <538346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caldav: fix building on darwin
+Date: Wed, 12 Aug 2026 18:04:24 +0000
+Message-ID: <538501.c5270689201@nixpkgs.nixlore.dev>
+In-Reply-To: <538501@nixpkgs.nixlore.dev>
+References: <538501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538346#issuecomment-5267851401
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538501#issuecomment-5270689201
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be closed by #548313. 
-
-> stupid question, have you tried to add that folder to stateDirectory?
-
-FWIW, this probably would have worked too!
+Hmm, why is this necessary when we have `writableTmpDirAsHomeHook` in `nativeCheckInputs`?
