@@ -1,29 +1,46 @@
-From: "mr-kitten25565" <mr-kitten25565@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/llama-swap: add declarative backends.llama-cpp option
-Date: Wed, 12 Aug 2026 00:44:23 +0000
-Message-ID: <549947.rc3762793704@nixpkgs.nixlore.dev>
-In-Reply-To: <549947.rc3752011541@nixpkgs.nixlore.dev>
-References: <549947@nixpkgs.nixlore.dev> <549947.rc3752011541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxyromon: init at 0.24.0
+Date: Wed, 12 Aug 2026 02:42:29 +0000
+Message-ID: <549918.c5261531333@nixpkgs.nixlore.dev>
+In-Reply-To: <549918@nixpkgs.nixlore.dev>
+References: <549918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549947#discussion_r3762793704
-X-GitHub-Login: mr-kitten25565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549918#issuecomment-5261531333
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/llama-swap.nix b/nixos/modules/services/networking/llama-swap.nix
-> @@ -7,7 +7,110 @@
-> [...]
-> +        (toString modelCfg.model)
-> +        "-c"
-> +        (toString modelCfg.ctxSize)
-> +        "-ngl"
-> +        (toString modelCfg.gpuLayers)
-> +        "--threads"
-> +        (toString modelCfg.threads)
-> +        "--no-webui"
+## :white_check_mark: `nixpkgs-review` result
 
-True.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
-Didn't know llama-swap doesn't complain if you pass a llama-cpp with webui. This would coincidentally let you run the ik-llama-cpp fork as it uses old arguments and doesn't accept --no-webui.
+Command: `nixpkgs-review pr 549918`
+Commit: [`e1cedc84b83e74cf66043ea2678767ee2657dea8`](https://github.com/NixOS/nixpkgs/commit/e1cedc84b83e74cf66043ea2678767ee2657dea8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e1cedc84b83e74cf66043ea2678767ee2657dea8..pull/549918/head))
+Merge: [`f8493f52806c5cb575be79e1feeeb42d72f562f2`](https://github.com/NixOS/nixpkgs/commit/f8493f52806c5cb575be79e1feeeb42d72f562f2)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/31546932190/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- oxyromon
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- oxyromon
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- oxyromon
