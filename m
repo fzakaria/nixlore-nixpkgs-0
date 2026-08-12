@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite_modern_cpp: init at 3.2-unstable-2023-12-03
-Date: Tue, 11 Aug 2026 17:31:15 +0000
-Message-ID: <537032.c5256630395@nixpkgs.nixlore.dev>
-In-Reply-To: <537032@nixpkgs.nixlore.dev>
-References: <537032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Drop a lot of my maintainership
+Date: Wed, 12 Aug 2026 14:34:57 +0000
+Message-ID: <537033.c5268253800@nixpkgs.nixlore.dev>
+In-Reply-To: <537033@nixpkgs.nixlore.dev>
+References: <537033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537032#issuecomment-5256630395
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537033#issuecomment-5268253800
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+With consideration for your lack of time I rebased this to fix the merge conflict, but was unable to force-push here.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3232
+* https://github.com/NixOS/nixpkgs/pull/551903
