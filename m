@@ -1,17 +1,24 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscadPackages.bosl2: init at 2.0.749
-Date: Wed, 12 Aug 2026 01:07:23 +0000
-Message-ID: <551689.c5260881894@nixpkgs.nixlore.dev>
-In-Reply-To: <551689@nixpkgs.nixlore.dev>
-References: <551689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] baikal: 0.11.1 -> 0.12.1
+Date: Wed, 12 Aug 2026 01:08:58 +0000
+Message-ID: <551702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551689#issuecomment-5260881894
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551702
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait, it's an OpenSCAD library, OpenSCAD just goes and builds my untouched decade-old code, _why_ would it be a problem that a shape library for a language done by people with a clue about stability would need any maintenance?
+Bot-based backport to `release-26.05`, triggered by a label in #550297.
 
-I can understand a global refactoring for a nicer API layout (which is the v2 beta), but it comes with a period of flux (which is still ongoing)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551702
+base-commit: 04b552c94e4e8f8ae90410372cc5b0b52b170180
