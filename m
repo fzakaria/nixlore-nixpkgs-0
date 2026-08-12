@@ -1,17 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.docling-slim: use pytest-xdist to half test time
-Date: Wed, 12 Aug 2026 23:16:09 +0000
-Message-ID: <552055.r4921937397@nixpkgs.nixlore.dev>
-In-Reply-To: <552055@nixpkgs.nixlore.dev>
-References: <552055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyan-skillfish-governor-smu: init at 0.4.12
+Date: Wed, 12 Aug 2026 23:16:44 +0000
+Message-ID: <551858.c5273912143@nixpkgs.nixlore.dev>
+In-Reply-To: <551858@nixpkgs.nixlore.dev>
+References: <551858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552055#pullrequestreview-4921937397
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551858#issuecomment-5273912143
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Successfully created backport PR for `release-26.05`:
+- #552060
