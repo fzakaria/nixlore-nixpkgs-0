@@ -1,15 +1,15 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "phlip9" <phlip9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _1password-cli: 2.34.1 -> 2.38.1
-Date: Wed, 12 Aug 2026 18:43:39 +0000
-Message-ID: <551326.merged.1786560219@nixpkgs.nixlore.dev>
-In-Reply-To: <551326@nixpkgs.nixlore.dev>
-References: <551326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sgx-psw: 2.29 -> 2.30.1; sgx-azure-dcap-client: 1.13.0-pre -> 1.13.1
+Date: Wed, 12 Aug 2026 18:45:13 +0000
+Message-ID: <551331.c5271247753@nixpkgs.nixlore.dev>
+In-Reply-To: <551331@nixpkgs.nixlore.dev>
+References: <551331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551326
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551331#issuecomment-5271247753
+X-GitHub-Login: phlip9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a74a0444a60c13772fe6c4019494da5e6b676c84.
+Upstream PR was merged. Will remove patch after upstream 2.30.101.1 patch release lands in the next day or so.
