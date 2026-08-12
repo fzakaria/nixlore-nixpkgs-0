@@ -1,17 +1,21 @@
-From: "giggio" <giggio@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nextcloud: Missing `ps` in nextcloud-cron
-Date: Wed, 12 Aug 2026 15:09:02 +0000
-Message-ID: <547618.c5268662122@nixpkgs.nixlore.dev>
-In-Reply-To: <547618@nixpkgs.nixlore.dev>
-References: <547618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usbtree: init at 0.1.0
+Date: Wed, 12 Aug 2026 15:10:58 +0000
+Message-ID: <547836.r4918079547@nixpkgs.nixlore.dev>
+In-Reply-To: <547836@nixpkgs.nixlore.dev>
+References: <547836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547618#issuecomment-5268662122
-X-GitHub-Login: giggio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547836#pullrequestreview-4918079547
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I kinda remember that this might be from some extension, maybe recognize?
+Approved.
 
-It is possible, I can't tell for sure. How do I check?
+v0.1.1 is available.
+
+By the way, what's the usbmon story in NixOS like?
+
+Reviewed-by: mightyiam <mightyiam@users.noreply.github.com>
