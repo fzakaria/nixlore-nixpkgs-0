@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cyclonedx-python-lib: 11.11.1 -> 11.11.2
-Date: Wed, 12 Aug 2026 19:17:42 +0000
-Message-ID: <551909.merged.1786562262@nixpkgs.nixlore.dev>
-In-Reply-To: <551909@nixpkgs.nixlore.dev>
-References: <551909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rhash: add GraysonTinker as maintainer
+Date: Wed, 12 Aug 2026 19:17:58 +0000
+Message-ID: <552021.r4920302231@nixpkgs.nixlore.dev>
+In-Reply-To: <552021@nixpkgs.nixlore.dev>
+References: <552021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551909
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552021#pullrequestreview-4920302231
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b52e35609b7040bdf9f5bf55e0c350d881c14cd8.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
