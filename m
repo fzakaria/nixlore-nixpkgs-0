@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.zhong-hong-hvac: 1.0.15 -> 1.0.18
+Subject: Re: [PATCH 0/1] rhash: add GraysonTinker as maintainer
 Date: Wed, 12 Aug 2026 19:36:13 +0000
-Message-ID: <551789.merged.1786563373@nixpkgs.nixlore.dev>
-In-Reply-To: <551789@nixpkgs.nixlore.dev>
-References: <551789@nixpkgs.nixlore.dev>
+Message-ID: <552021.merged.1786563373@nixpkgs.nixlore.dev>
+In-Reply-To: <552021@nixpkgs.nixlore.dev>
+References: <552021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551789
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552021
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21fb2bec396e82da57b8b2c9d31de0f06e649250.
+Merged into master as 353e780878e2c9673721d1779b6202c5cfb726e8.
