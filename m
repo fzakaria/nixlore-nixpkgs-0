@@ -1,30 +1,28 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sstorytime: init at 0-unstable-2026-08-12
-Date: Wed, 12 Aug 2026 11:22:45 +0000
-Message-ID: <548837.c5266043550@nixpkgs.nixlore.dev>
-In-Reply-To: <548837@nixpkgs.nixlore.dev>
-References: <548837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] loops-server: init at 1.0.0-beta.14; nixos/loops-server: init
+Date: Wed, 12 Aug 2026 11:45:41 +0000
+Message-ID: <548899.rc3766066019@nixpkgs.nixlore.dev>
+In-Reply-To: <548899@nixpkgs.nixlore.dev>
+References: <548899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548837#issuecomment-5266043550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548899#discussion_r3766066019
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/web-apps/loops.nix b/nixos/modules/services/web-apps/loops.nix
+> @@ -0,0 +1,547 @@
+> +{
+> +  config,
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+> +
+> +with lib;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review) via [lucasew/nixcfg run 31591057648](https://github.com/lucasew/nixcfg/actions/runs/31591057648).
+inline this with lib
 
-Command: `nixpkgs-review pr 548837 --package nixosTests.sstorytime`
-Commit: `9515551da06013ac12cf090727cf2c7f2547a8af`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.sstorytime
-
-### `aarch64-linux`
-Runner failed before review (disk full during “Free up space”), not a test failure. No report artifact.
+AFAIK the nixpkgs lint should caught that
