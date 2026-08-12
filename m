@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/paperless: various group membership fixes
-Date: Wed, 12 Aug 2026 13:46:32 +0000
-Message-ID: <550923.rc3766969501@nixpkgs.nixlore.dev>
+Date: Wed, 12 Aug 2026 13:46:46 +0000
+Message-ID: <550923.rc3766971448@nixpkgs.nixlore.dev>
 In-Reply-To: <550923.patch.c4d23b053a99@nixpkgs.nixlore.dev>
 References: <550923@nixpkgs.nixlore.dev> <550923.patch.c4d23b053a99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550923#discussion_r3766969501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550923#discussion_r3766971448
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
 > @@ -270,7 +270,27 @@ in
 > [...]
-> -      description = "User under which Paperless runs.";
+> +      default = defaultUser;
 > +      description = ''
-> +        User under which Paperless runs
+> +        Primary group under which Paperless runs
 > +
 > +        ::: {.note}
-> +        If left as the default value this user will automatically be
+> +        If left as the default value this group will automatically be
 > +        created on system activation, otherwise you are responsible for
-> +        ensuring the group exists before the paperless service starts.
+> +        ensuring the group exists before the redis service starts.
 
 ```suggestion
-        ensuring the group exists before the paperless service starts.
+        ensuring the group exists before the redis service starts.
         :::
 ```
