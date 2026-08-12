@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schemesh: fix build on darwin
-Date: Mon, 10 Aug 2026 23:19:38 +0000
-Message-ID: <509208.merged.1786403978@nixpkgs.nixlore.dev>
-In-Reply-To: <509208@nixpkgs.nixlore.dev>
-References: <509208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ltfs: init at 2.4.8.4-10522
+Date: Wed, 12 Aug 2026 21:41:43 +0000
+Message-ID: <509379.c5273120021@nixpkgs.nixlore.dev>
+In-Reply-To: <509379@nixpkgs.nixlore.dev>
+References: <509379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509208
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509379#issuecomment-5273120021
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c63ae19679d91394f2875237f66662faae288385.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3236
