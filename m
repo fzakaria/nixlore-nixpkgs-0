@@ -1,17 +1,42 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gxmatcheq-lv2: unpin gcc13, fix build with modern gcc
-Date: Wed, 12 Aug 2026 22:41:04 +0000
-Message-ID: <551722.r4921729022@nixpkgs.nixlore.dev>
-In-Reply-To: <551722@nixpkgs.nixlore.dev>
-References: <551722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ortie: init at 2.1.0
+Date: Wed, 12 Aug 2026 22:41:18 +0000
+Message-ID: <551635.c5273618707@nixpkgs.nixlore.dev>
+In-Reply-To: <551635@nixpkgs.nixlore.dev>
+References: <551635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551722#pullrequestreview-4921729022
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551635#issuecomment-5273618707
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+
+Command: `nixpkgs-review pr 551635`
+Commit: [`fa260ad64b57555734be9063633c125aa7d48767`](https://github.com/NixOS/nixpkgs/commit/fa260ad64b57555734be9063633c125aa7d48767) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fa260ad64b57555734be9063633c125aa7d48767..pull/551635/head))
+Merge: [`1d437a6583166cd0ff01d1fee6c816037e930818`](https://github.com/NixOS/nixpkgs/commit/1d437a6583166cd0ff01d1fee6c816037e930818)
+
+Triggered by @soywod (10437171)
+Logs: https://github.com/soywod/nixpkgs-review-gha/actions/runs/31647308323/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- ortie
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ortie
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- ortie
