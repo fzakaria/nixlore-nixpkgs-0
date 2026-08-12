@@ -1,81 +1,152 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pysquashfsimage: init at 0.9.0
-Date: Wed, 12 Aug 2026 12:12:09 +0000
-Message-ID: <551863.patch.5141a3814dd0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.credsweeper: 1.16.0 -> 1.17.4
+Date: Wed, 12 Aug 2026 12:12:10 +0000
+Message-ID: <551863.patch.7c28ade9ce88@nixpkgs.nixlore.dev>
 In-Reply-To: <551863@nixpkgs.nixlore.dev>
 References: <551863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551863/commits/5141a3814dd0962fb96c4a4bb3612f0028995bc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551863/commits/7c28ade9ce88bce642bc511e35878c875601817f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pysquashfsimage/default.nix               | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/pysquashfsimage/default.nix
+Diff: https://github.com/Samsung/CredSweeper/compare/v1.16.0...v1.17.4
 
-diff --git a/pkgs/development/python-modules/pysquashfsimage/default.nix b/pkgs/development/python-modules/pysquashfsimage/default.nix
-new file mode 100644
-index 000000000000..4d21ba06a6fb
---- /dev/null
-+++ b/pkgs/development/python-modules/pysquashfsimage/default.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
+Changelog: https://github.com/Samsung/CredSweeper/releases/tag/v1.17.4
+---
+ .../python-modules/credsweeper/default.nix    | 53 +++++++++++++++----
+ 1 file changed, 42 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/credsweeper/default.nix b/pkgs/development/python-modules/credsweeper/default.nix
+index df3793d3da01..801ab22a0187 100644
+--- a/pkgs/development/python-modules/credsweeper/default.nix
++++ b/pkgs/development/python-modules/credsweeper/default.nix
+@@ -1,18 +1,23 @@
+ {
+   lib,
++  stdenv,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  pythonOlder,
 +
 +  # build-system
-+  setuptools,
-+}:
++  hatchling,
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "pysquashfsimage";
-+  version = "0.9.0";
-+  pyproject = true;
-+  __structuredAttrs = true;
++  # dependencies
+   base58,
+   beautifulsoup4,
+-  buildPythonPackage,
++  bech32,
++  brotli,
+   colorama,
+   cryptography,
+-  deepdiff,
+-  fetchFromGitHub,
+   gitpython,
+-  hatchling,
+   humanfriendly,
+-  hypothesis,
+   lxml,
+-  nix-update-script,
+   numpy,
+   odfpy,
+   onnxruntime,
+@@ -21,7 +26,7 @@
+   pdfminer-six,
+   pybase62,
+   pyjks,
+-  pytestCheckHook,
++  pysquashfsimage,
+   python-dateutil,
+   python-docx,
+   python-pptx,
+@@ -31,11 +36,20 @@
+   striprtf,
+   whatthepatch,
+   xlrd,
++  # < python 3.14 only:
++  zstandard,
 +
-+  src = fetchFromGitHub {
-+    owner = "matteomattei";
-+    repo = "PySquashfsImage";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-yQnXqCe/nMx+HGgNThdlnyvdNI++6n3iC3c0YvFl0Jk=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  pythonImportsCheck = [ "PySquashfsImage" ];
-+
-+  # No tests
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Python library to read Squashfs image files";
-+    homepage = "https://github.com/matteomattei/PySquashfsImage";
-+    changelog = "https://github.com/matteomattei/PySquashfsImage/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      gpl3Only
-+      lgpl21Only
-+    ];
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 393e892b0e73..1ad4b8621573 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16039,6 +16039,8 @@ self: super: with self; {
++  # tests
++  deepdiff,
++  hypothesis,
++  psutil,
++  pytestCheckHook,
++  versionCheckHook,
+ }:
  
-   pysqlitecipher = callPackage ../development/python-modules/pysqlitecipher { };
+ buildPythonPackage (finalAttrs: {
+   pname = "credsweeper";
+-  version = "1.16.0";
++  version = "1.17.4";
+   pyproject = true;
  
-+  pysquashfsimage = callPackage ../development/python-modules/pysquashfsimage { };
-+
-   pysqueezebox = callPackage ../development/python-modules/pysqueezebox { };
+   __structuredAttrs = true;
+@@ -44,7 +58,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "Samsung";
+     repo = "CredSweeper";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DiIT7DzH6ut/Ax2qgga5vKjeXocROGbHdARLWJijejY=";
++    hash = "sha256-JsKwmzC9kMF3dkYVFrLDxYsxOc5X13pFN9aealZEgqY=";
+   };
  
-   pysrdaligateway = callPackage ../development/python-modules/pysrdaligateway { };
+   build-system = [ hatchling ];
+@@ -52,6 +66,8 @@ buildPythonPackage (finalAttrs: {
+   dependencies = [
+     base58
+     beautifulsoup4
++    bech32
++    brotli
+     colorama
+     cryptography
+     gitpython
+@@ -65,6 +81,7 @@ buildPythonPackage (finalAttrs: {
+     pdfminer-six
+     pybase62
+     pyjks
++    pysquashfsimage
+     python-dateutil
+     python-docx
+     python-pptx
+@@ -74,12 +91,17 @@ buildPythonPackage (finalAttrs: {
+     striprtf
+     whatthepatch
+     xlrd
++  ]
++  ++ lib.optionals (pythonOlder "3.14") [
++    zstandard
+   ];
+ 
+   nativeCheckInputs = [
+     deepdiff
+     hypothesis
++    psutil
+     pytestCheckHook
++    versionCheckHook
+   ];
+ 
+   pythonImportsCheck = [ "credsweeper" ];
+@@ -92,10 +114,19 @@ buildPythonPackage (finalAttrs: {
+     "test_match_n"
+     "test_multi_jobs_p"
+     "test_rules_ml_p"
++  ]
++  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
++    # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
++    # RuntimeError: Failed to initialize cpuinfo!
++    "test_external_ml_n"
++    "test_external_ml_p"
++    "test_import_config_n"
++    "test_import_config_p"
++    "test_it_works_n"
++    "test_log_n"
++    "test_log_p"
+   ];
+ 
+-  passthru.updateScript = nix-update-script { };
+-
+   meta = {
+     description = "Tool to detect credentials in any directories or files";
+     homepage = "https://github.com/Samsung/CredSweeper";
