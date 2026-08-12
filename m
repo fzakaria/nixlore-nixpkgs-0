@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ulic-youthlic" <ulic-youthlic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.uhashring: 2.4 -> 2.5
-Date: Wed, 12 Aug 2026 04:07:11 +0000
-Message-ID: <551730.patch.707b18a12a50@nixpkgs.nixlore.dev>
-In-Reply-To: <551730@nixpkgs.nixlore.dev>
-References: <551730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-rime: init at 0-unstable-2026-09-29
+Date: Wed, 12 Aug 2026 04:09:12 +0000
+Message-ID: <551728.c5262165060@nixpkgs.nixlore.dev>
+In-Reply-To: <551728@nixpkgs.nixlore.dev>
+References: <551728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551730/commits/707b18a12a509808ad0a22b5a76c63fae81ebe09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551728#issuecomment-5262165060
+X-GitHub-Login: ulic-youthlic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uhashring/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/uhashring/default.nix b/pkgs/development/python-modules/uhashring/default.nix
-index 513dd2ddab72..06c7534bebf6 100644
---- a/pkgs/development/python-modules/uhashring/default.nix
-+++ b/pkgs/development/python-modules/uhashring/default.nix
-@@ -8,14 +8,14 @@
- }:
- buildPythonPackage rec {
-   pname = "uhashring";
--  version = "2.4";
-+  version = "2.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ultrabug";
-     repo = "uhashring";
-     tag = version;
--    hash = "sha256-6zNPExbcwTUne0lT8V6xp2Gf6J1VgG7Q93qizVOAc+k=";
-+    hash = "sha256-rxYAqzyGqS+Pp70jD36bvXJHvMshUWbTvmqB+H+3BAM=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551728`
+Commit: `52c464907ff2033ac144f8ea0120eb1c0a9bb712`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oh-my-rime
