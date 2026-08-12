@@ -1,49 +1,151 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gwyddion: remove libunique support
-Date: Wed, 12 Aug 2026 02:13:30 +0000
-Message-ID: <551715.patch.a36bbee9d277@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] libunique3: migrate to by-name
+Date: Wed, 12 Aug 2026 02:13:31 +0000
+Message-ID: <551715.patch.5ff30b8211df@nixpkgs.nixlore.dev>
 In-Reply-To: <551715@nixpkgs.nixlore.dev>
 References: <551715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551715/commits/a36bbee9d2773a988117bbb1d37b5559c67e385b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551715/commits/5ff30b8211df16b31d552c8618e21ed32f6f5722
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prerequisite for dropping libunique, listed as optional and even though
-we had it by default, I don't think we lose much by removing this.
+Part of removing libunique
 ---
- pkgs/by-name/gw/gwyddion/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/by-name/li/libunique3/package.nix       | 52 ++++++++++++++++++++
+ pkgs/development/libraries/libunique/3.x.nix | 52 --------------------
+ pkgs/top-level/all-packages.nix              |  1 -
+ 3 files changed, 52 insertions(+), 53 deletions(-)
+ create mode 100644 pkgs/by-name/li/libunique3/package.nix
+ delete mode 100644 pkgs/development/libraries/libunique/3.x.nix
 
-diff --git a/pkgs/by-name/gw/gwyddion/package.nix b/pkgs/by-name/gw/gwyddion/package.nix
-index 429a93c0ce87..0d94a37c47d2 100644
---- a/pkgs/by-name/gw/gwyddion/package.nix
-+++ b/pkgs/by-name/gw/gwyddion/package.nix
-@@ -14,7 +14,6 @@
-   libxml2,
-   libwebpSupport ? true,
-   libwebp,
--  # libxmu is not used if libunique is.
-   libXmuSupport ? false,
-   libxmu,
-   libxsltSupport ? true,
-@@ -23,8 +22,6 @@
-   cfitsio,
-   zlibSupport ? true,
-   zlib,
--  libuniqueSupport ? true,
--  libunique,
-   libpngSupport ? true,
-   libpng,
-   openglSupport ? !stdenv.hostPlatform.isDarwin,
-@@ -61,7 +58,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional libxml2Support libxml2
-   ++ lib.optional libwebpSupport libwebp
-   ++ lib.optional zlibSupport zlib
--  ++ lib.optional libuniqueSupport libunique
-   ++ lib.optional libzipSupport libzip;
+diff --git a/pkgs/by-name/li/libunique3/package.nix b/pkgs/by-name/li/libunique3/package.nix
+new file mode 100644
+index 000000000000..e4aef35d3f17
+--- /dev/null
++++ b/pkgs/by-name/li/libunique3/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  pkg-config,
++  dbus,
++  dbus-glib,
++  gtk3,
++  gobject-introspection,
++  gtk-doc,
++  docbook_xml_dtd_45,
++  docbook_xsl,
++  libxslt,
++  libxml2,
++}:
++
++stdenv.mkDerivation rec {
++
++  majorVer = "3.0";
++  minorVer = "2";
++  version = "${majorVer}.${minorVer}";
++  pname = "libunique3";
++  srcName = "libunique-${version}";
++
++  src = fetchurl {
++    url = "https://ftp.gnome.org/pub/GNOME/sources/libunique/${majorVer}/${srcName}.tar.xz";
++    sha256 = "0f70lkw66v9cj72q0iw1s2546r6bwwcd8idcm3621fg2fgh2rw58";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++    gobject-introspection
++  ];
++  buildInputs = [
++    dbus
++    dbus-glib
++    gtk3
++    gtk-doc
++    docbook_xml_dtd_45
++    docbook_xsl
++    libxslt
++    libxml2
++  ];
++
++  meta = {
++    homepage = "https://gitlab.gnome.org/Archive/unique";
++    description = "Library for writing single instance applications";
++    license = lib.licenses.lgpl21;
++    maintainers = [ ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/development/libraries/libunique/3.x.nix b/pkgs/development/libraries/libunique/3.x.nix
+deleted file mode 100644
+index e4aef35d3f17..000000000000
+--- a/pkgs/development/libraries/libunique/3.x.nix
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  pkg-config,
+-  dbus,
+-  dbus-glib,
+-  gtk3,
+-  gobject-introspection,
+-  gtk-doc,
+-  docbook_xml_dtd_45,
+-  docbook_xsl,
+-  libxslt,
+-  libxml2,
+-}:
+-
+-stdenv.mkDerivation rec {
+-
+-  majorVer = "3.0";
+-  minorVer = "2";
+-  version = "${majorVer}.${minorVer}";
+-  pname = "libunique3";
+-  srcName = "libunique-${version}";
+-
+-  src = fetchurl {
+-    url = "https://ftp.gnome.org/pub/GNOME/sources/libunique/${majorVer}/${srcName}.tar.xz";
+-    sha256 = "0f70lkw66v9cj72q0iw1s2546r6bwwcd8idcm3621fg2fgh2rw58";
+-  };
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    gobject-introspection
+-  ];
+-  buildInputs = [
+-    dbus
+-    dbus-glib
+-    gtk3
+-    gtk-doc
+-    docbook_xml_dtd_45
+-    docbook_xsl
+-    libxslt
+-    libxml2
+-  ];
+-
+-  meta = {
+-    homepage = "https://gitlab.gnome.org/Archive/unique";
+-    description = "Library for writing single instance applications";
+-    license = lib.licenses.lgpl21;
+-    maintainers = [ ];
+-    platforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 08435f876070..6703ccb36504 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6080,7 +6080,6 @@ with pkgs;
+   libunistring = callPackage ../development/libraries/libunistring { };
  
-   # This patch corrects problems with python support, but should apply cleanly
+   libunique = callPackage ../development/libraries/libunique { };
+-  libunique3 = callPackage ../development/libraries/libunique/3.x.nix { };
+ 
+   libusb-compat-0_1 = callPackage ../development/libraries/libusb-compat/0.1.nix { };
+ 
