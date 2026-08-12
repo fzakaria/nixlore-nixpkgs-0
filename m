@@ -1,29 +1,19 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Lyndeno" <Lyndeno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] gtkmm2: drop
-Date: Wed, 12 Aug 2026 19:27:42 +0000
-Message-ID: <550819.c5271800140@nixpkgs.nixlore.dev>
-In-Reply-To: <550819@nixpkgs.nixlore.dev>
-References: <550819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glci: init at 0.7.0
+Date: Wed, 12 Aug 2026 19:45:14 +0000
+Message-ID: <550828.r4920521570@nixpkgs.nixlore.dev>
+In-Reply-To: <550828@nixpkgs.nixlore.dev>
+References: <550828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550819#issuecomment-5271800140
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550828#pullrequestreview-4920521570
+X-GitHub-Login: Lyndeno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I cannot speak for the Darwin build, but this looks good to me.
 
-Command: `nixpkgs-review pr 550819`
-Commit: `fce11ceb4c9aad6ab06ae3c5f03c3bb965eaf715`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- gigedit
-- ingen
-- lvtk
+Reviewed-by: Lyndeno <Lyndeno@users.noreply.github.com>
