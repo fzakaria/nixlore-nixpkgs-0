@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] golds: 0.8.4 -> 0.8.5
-Date: Wed, 12 Aug 2026 16:40:59 +0000
-Message-ID: <551936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] golds: 0.8.4 -> 0.8.5
+Date: Wed, 12 Aug 2026 16:41:00 +0000
+Message-ID: <551936.patch.c3b422514ba8@nixpkgs.nixlore.dev>
+In-Reply-To: <551936@nixpkgs.nixlore.dev>
+References: <551936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551936/commits/c3b422514ba89a3e12659526cc1c8ddb9232db53
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #548679.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 3ea917ad6b394d50ac8c23c2626ee00afc16dc35)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/551936
-base-commit: ea4e1a01915e2dd9afc73dc29b5c341c43f76779
+ pkgs/by-name/go/golds/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/go/golds/package.nix b/pkgs/by-name/go/golds/package.nix
+index b492fb0775e1..7893b9202809 100644
+--- a/pkgs/by-name/go/golds/package.nix
++++ b/pkgs/by-name/go/golds/package.nix
+@@ -8,13 +8,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "golds";
+-  version = "0.8.4";
++  version = "0.8.5";
+ 
+   src = fetchFromGitHub {
+     owner = "go101";
+     repo = "golds";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Jt0Q6Ie1HSqRs4+zlmNOXlSMXfWu0nSIOjglduq4FUE=";
++    hash = "sha256-WYjNvpNT5vuiHqo6TWE+uhptG4fke3eaKkJbeNIwwoU=";
+   };
+ 
+   # nixpkgs is not using the go distpack archive and missing a VERSION file in the source
