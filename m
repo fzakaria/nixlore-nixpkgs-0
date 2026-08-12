@@ -1,30 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins.yamb: init at 0-unstable-2026-08-11
-Date: Wed, 12 Aug 2026 07:22:07 +0000
-Message-ID: <551513.c5263612600@nixpkgs.nixlore.dev>
-In-Reply-To: <551513@nixpkgs.nixlore.dev>
-References: <551513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdk-mission-control: init at 9.1.2
+Date: Wed, 12 Aug 2026 07:26:04 +0000
+Message-ID: <551495.c5263648034@nixpkgs.nixlore.dev>
+In-Reply-To: <551495@nixpkgs.nixlore.dev>
+References: <551495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551513#issuecomment-5263612600
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551495#issuecomment-5263648034
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 551495`
+Commit: [`2db61a671107d898f54948eede18789aae5b9613`](https://github.com/NixOS/nixpkgs/commit/2db61a671107d898f54948eede18789aae5b9613) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2db61a671107d898f54948eede18789aae5b9613..pull/551495/head))
+Merge: [`085302e6d0f06cce521a80e25781b11df682d1ad`](https://github.com/NixOS/nixpkgs/commit/085302e6d0f06cce521a80e25781b11df682d1ad)
+
+Triggered by @dfjay (41841630)
+Logs: https://github.com/dfjay/nixpkgs-review-gha/actions/runs/31573501702/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- jdk-mission-control
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- jdk-mission-control
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- jdk-mission-control
