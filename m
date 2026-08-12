@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tasks-org: init at 15.14.2
-Date: Wed, 12 Aug 2026 18:31:28 +0000
-Message-ID: <518221.c5271080414@nixpkgs.nixlore.dev>
-In-Reply-To: <518221@nixpkgs.nixlore.dev>
-References: <518221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stdenv: deprecate is* aliases in favor of hostPlatform.is*
+Date: Wed, 12 Aug 2026 18:43:30 +0000
+Message-ID: <518407.c5271230285@nixpkgs.nixlore.dev>
+In-Reply-To: <518407@nixpkgs.nixlore.dev>
+References: <518407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518221#issuecomment-5271080414
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518407#issuecomment-5271230285
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please do not overwrite the PR template, and ensure you are following the [Automation/AI Policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+Let's try this, so that the work done in #341407, #356363, #386584, #413977, #511765, and many others isn't in vain.
+
+If this PR doesn't backfire on us within a week, we can write the release notes then, since we're still a long way from the release cycle. Otherwise, let's revert the second commit.
