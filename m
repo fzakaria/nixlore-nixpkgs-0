@@ -1,40 +1,51 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tzdata: enable strictDeps, enable structuredAttrs
-Date: Wed, 12 Aug 2026 18:02:46 +0000
-Message-ID: <551967.patch.978442edde45@nixpkgs.nixlore.dev>
-In-Reply-To: <551967@nixpkgs.nixlore.dev>
-References: <551967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libgcrypt: enable structuredAttrs, modernize
+Date: Wed, 12 Aug 2026 18:03:28 +0000
+Message-ID: <551968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551967/commits/978442edde457484a4c04618927532399d08c3cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551968
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tz/tzdata/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Split off from https://github.com/NixOS/nixpkgs/pull/551108
 
-diff --git a/pkgs/by-name/tz/tzdata/package.nix b/pkgs/by-name/tz/tzdata/package.nix
-index 75cb3cc49134..7e3f8f38535d 100644
---- a/pkgs/by-name/tz/tzdata/package.nix
-+++ b/pkgs/by-name/tz/tzdata/package.nix
-@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-   propagatedBuildOutputs = [ ];
- 
-+  strictDeps = true;
-+
-   makeFlags = [
-     "TOPDIR=${placeholder "out"}"
-     "TZDIR=${placeholder "out"}/share/zoneinfo"
-@@ -113,6 +115,8 @@ stdenv.mkDerivation (finalAttrs: {
-   # minor releases.
-   passthru.tests = postgresql;
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "http://www.iana.org/time-zones";
-     description = "Database of current and historical time zones";
+Tested via https://github.com/NixOS/nixpkgs/pull/551108#issuecomment-5244248102
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/551968
+base-commit: f91a2ad3c895aabe1a70ded9c10597357c68bfd3
