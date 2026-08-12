@@ -1,21 +1,19 @@
-From: "B4dM4n" <B4dM4n@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] breitbandmessung: 3.12.0 -> 3.12.1
-Date: Wed, 12 Aug 2026 12:24:37 +0000
-Message-ID: <550752.r4916430418@nixpkgs.nixlore.dev>
-In-Reply-To: <550752@nixpkgs.nixlore.dev>
-References: <550752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastmcp: 3.3.1 -> 3.4.7
+Date: Wed, 12 Aug 2026 12:28:39 +0000
+Message-ID: <550844.r4916468068@nixpkgs.nixlore.dev>
+In-Reply-To: <550844@nixpkgs.nixlore.dev>
+References: <550844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550752#pullrequestreview-4916430418
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550844#pullrequestreview-4916468068
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Build succeeds and "single measurement" run finishes correctly (on `x86_64-linux`).
+LGTM
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: B4dM4n <B4dM4n@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
