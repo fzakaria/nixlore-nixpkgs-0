@@ -1,27 +1,15 @@
-From: "deadbaed" <deadbaed@users.noreply.github.com>
+From: "UrsusMortiferum" <UrsusMortiferum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.opencloud: fix LDAPS and aarch64 WebDriver setup
-Date: Tue, 11 Aug 2026 19:06:48 +0000
-Message-ID: <548734.c5257625496@nixpkgs.nixlore.dev>
-In-Reply-To: <548734@nixpkgs.nixlore.dev>
-References: <548734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bootdev-cli: 1.29.6 -> 1.31.1
+Date: Wed, 12 Aug 2026 00:41:35 +0000
+Message-ID: <548721.c5260719312@nixpkgs.nixlore.dev>
+In-Reply-To: <548721@nixpkgs.nixlore.dev>
+References: <548721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548734#issuecomment-5257625496
-X-GitHub-Login: deadbaed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548721#issuecomment-5260719312
+X-GitHub-Login: UrsusMortiferum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 548734 --package nixosTests.opencloud`
-Commit: `f54c56f1492ebb1d96c695aff61cb66a23c97bd5`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.opencloud
+@willfish, can you bump the version to 1.31.1 (latest)? It was introduced around the time you opened a PR and it brings some bigger changes. Thanks
