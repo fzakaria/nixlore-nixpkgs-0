@@ -1,133 +1,106 @@
 From: "Christopher Harrison" <christopher.harrison@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] doc/chicken: document the versioned package sets
-Date: Wed, 12 Aug 2026 22:13:33 +0000
-Message-ID: <552047.patch.d9e565befd0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] chickenPackages_6.chickenEggs: add overrides
+Date: Wed, 12 Aug 2026 22:13:34 +0000
+Message-ID: <552047.patch.8f5a8a4ec484@nixpkgs.nixlore.dev>
 In-Reply-To: <552047@nixpkgs.nixlore.dev>
 References: <552047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552047/commits/d9e565befd0ecb0c68abac46e39e9e3dd05807a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552047/commits/8f5a8a4ec484303010a34786f9e20f7064bab755
 X-GitHub-Login: Xophmeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fix the egg update instructions, which still described the egg2nix
-workflow for CHICKEN 5 after it moved to deps.toml/update.sh; egg2nix is
-only used for CHICKEN 4 now.
+Derived from building the whole set: 213 of the 216 eggs now build, and the
+three that do not are marked broken with a reason.
+
+Only 10 of the 96 entries in the CHICKEN 5 overrides file are needed, as most
+of the eggs they refer to have not been ported to CHICKEN 6 yet, and one of
+them needs a different fix: svn-client's build script no longer hardcodes
+/usr/include/subversion-1, so it just needs pkg-config and the libraries,
+rather than the substitution the CHICKEN 5 override performs.
+
+The helpers are carried over unchanged, minus the ones nothing uses yet, so
+the two files stay recognisably the same.
 
 Assisted-by: Claude Code (claude-opus-5[1m])
 ---
- doc/languages-frameworks/chicken.section.md | 71 +++++++++++++++------
- doc/redirects.json                          |  3 +
- 2 files changed, 55 insertions(+), 19 deletions(-)
+ .../compilers/chicken/6/overrides.nix         | 68 ++++++++++++++++++-
+ 1 file changed, 66 insertions(+), 2 deletions(-)
 
-diff --git a/doc/languages-frameworks/chicken.section.md b/doc/languages-frameworks/chicken.section.md
-index 450760979a38..2c72fda8c1d9 100644
---- a/doc/languages-frameworks/chicken.section.md
-+++ b/doc/languages-frameworks/chicken.section.md
-@@ -1,8 +1,27 @@
- # CHICKEN {#sec-chicken}
- 
--[CHICKEN](https://call-cc.org/) is a
--[R⁵RS](https://schemers.org/Documents/Standards/R5RS/HTML/)-compliant Scheme
--compiler. It includes an interactive mode and a custom package format, "eggs".
-+[CHICKEN](https://call-cc.org/) is a Scheme compiler. It includes an
-+interactive mode and a custom package format, "eggs". CHICKEN 5 is
-+[R⁵RS](https://schemers.org/Documents/Standards/R5RS/HTML/)-compliant, whereas
-+CHICKEN 6 targets
-+[R⁷RS](https://standards.scheme.org/official/r7rs.pdf).
+diff --git a/pkgs/development/compilers/chicken/6/overrides.nix b/pkgs/development/compilers/chicken/6/overrides.nix
+index 6fd595d49c39..17a53566c825 100644
+--- a/pkgs/development/compilers/chicken/6/overrides.nix
++++ b/pkgs/development/compilers/chicken/6/overrides.nix
+@@ -1,4 +1,68 @@
+-{ }:
+-# Per-egg fixups, keyed by egg name; see ../5/overrides.nix for the shape.
+ {
++  pkgs,
++  lib,
++}:
++let
++  inherit (lib) addMetaAttrs;
++  addToNativeBuildInputs = pkg: old: {
++    nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ lib.toList pkg;
++  };
++  addToBuildInputs = pkg: old: {
++    buildInputs = (old.buildInputs or [ ]) ++ lib.toList pkg;
++  };
++  addPkgConfig = old: {
++    nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ pkgs.pkg-config ];
++  };
++  addToBuildInputsWithPkgConfig = pkg: old: (addPkgConfig old) // (addToBuildInputs pkg old);
++  addToCscOptions = opt: old: {
++    env.CSC_OPTIONS = lib.concatStringsSep " " ([ old.env.CSC_OPTIONS or "" ] ++ lib.toList opt);
++  };
++  broken = addMetaAttrs { broken = true; };
++in
++{
++  # Eggs binding to a native library.
++  blas = addToBuildInputsWithPkgConfig pkgs.blas;
++  breadline = addToBuildInputs pkgs.readline;
++  espeak = addToBuildInputsWithPkgConfig pkgs.espeak-ng;
++  icu = addToBuildInputsWithPkgConfig pkgs.icu;
++  # The egg bundles the leptonica headers it needs, but not the library.
++  leptonic = addToBuildInputs pkgs.leptonica;
++  openssl = addToBuildInputs pkgs.openssl;
++  postgresql = addToBuildInputsWithPkgConfig pkgs.libpq;
 +
-+## Package Sets {#sec-chicken-package-sets}
++  # fltk-config has to be on PATH: the egg runs it to get its compiler flags.
++  # Those flags include -lGL and -lGLU, which fltk does not pull in itself.
++  bb =
++    old:
++    (addToBuildInputs [
++      pkgs.fltk
++      pkgs.libGL
++      pkgs.libGLU
++    ] old)
++    // (addToNativeBuildInputs pkgs.fltk old);
 +
-+Each major release of CHICKEN has its own package set, because eggs are
-+compiled against a specific binary version of the compiler and cannot be shared
-+between releases:
++  # The egg looks for the OpenCASCADE headers in /usr/{local/,}include/opencascade,
++  # which the C compiler wrapper cannot make up for, as they are in a subdirectory
++  # of the include path it is given.
++  constructive-solid-geometry =
++    old:
++    (addToBuildInputs pkgs.opencascade-occt old)
++    // (addToCscOptions "-C -I${lib.getDev pkgs.opencascade-occt}/include/opencascade" old);
 +
-+* `chickenPackages_5` — CHICKEN 5, and the set the unversioned attributes
-+  (`chicken`, `chickenPackages`, `eggDerivation`, `fetchegg`) point at.
-+* `chickenPackages_6` — CHICKEN 6.
-+* `chickenPackages_4` — CHICKEN 4; kept for the few packages that still need
-+  it and maintained on a best-effort basis.
++  # Unlike the CHICKEN 5 egg, which hardcoded /usr/include/subversion-1, this one
++  # asks pkg-config for everything.
++  svn-client = addToBuildInputsWithPkgConfig [
++    pkgs.subversion
++    pkgs.apr
++    pkgs.aprutil
++  ];
 +
-+Each set provides `chicken`, `eggDerivation`, `fetchegg` and an `chickenEggs`
-+attrset of eggs published for that release. Note that upstream has not ported
-+every egg to CHICKEN 6 yet, so `chickenPackages_6.chickenEggs` is considerably
-+smaller than its CHICKEN 5 counterpart.
- 
- ## Using Eggs {#sec-chicken-using}
- 
-@@ -26,29 +45,43 @@ variables `CHICKEN_INCLUDE_PATH` and `CHICKEN_REPOSITORY_PATH`.
- 
- ## Updating Eggs {#sec-chicken-updating-eggs}
- 
--Nixpkgs only knows about a subset of all published eggs. It uses
--[egg2nix](https://github.com/the-kenny/egg2nix) to generate a
--package set from a list of eggs to include.
--
--The package set is regenerated by running the following shell commands:
-+For CHICKEN 5 and 6, the egg set is generated from upstream's list of latest
-+egg releases, so there is no list of eggs to curate in Nixpkgs: every egg
-+published for that release is included. The generated metadata lives in
-+`deps.toml` alongside the compiler, and is regenerated by running the
-+`update.sh` script in the same directory:
- 
- ```
--$ nix-shell -p chickenPackages.egg2nix
--$ cd pkgs/development/compilers/chicken/5/
--$ egg2nix eggs.scm > eggs.nix
-+$ cd pkgs/development/compilers/chicken/6/
-+$ ./update.sh
- ```
- 
-+This clones upstream's `eggs-<major>-latest` repository, prefetches each egg
-+tarball and converts the egg metadata into `deps.toml`. Do not edit
-+`deps.toml` by hand.
-+
-+Eggs that need extra native dependencies or other fixups are patched up in
-+`overrides.nix` in the same directory; the entries there are keyed by egg name
-+and applied automatically by `eggDerivation`.
-+
- ## Adding Eggs {#sec-chicken-adding-eggs}
- 
--When we run `egg2nix`, we obtain one collection of eggs with
--mutually-compatible versions. This means that when we add new eggs, we may
--need to update existing eggs. To keep those separate, follow the procedure for
--updating eggs before including more eggs.
-+CHICKEN 4 predates the workflow above: its much smaller set is generated with
-+[egg2nix](https://github.com/the-kenny/egg2nix) from a hand-written list of
-+eggs, so eggs have to be added explicitly. The list is
-+`pkgs/development/compilers/chicken/4/eggs.scm`; the first section lists eggs
-+which are required by `egg2nix` itself, all other eggs go into the second
-+section. After editing, regenerate the set:
-+
-+```
-+$ nix-shell -p chickenPackages_4.egg2nix
-+$ cd pkgs/development/compilers/chicken/4/
-+$ egg2nix eggs.scm > eggs.nix
-+```
- 
--To include more eggs, edit `pkgs/development/compilers/chicken/5/eggs.scm`.
--The first section of this file lists eggs which are required by `egg2nix`
--itself; all other eggs go into the second section. After editing, follow the
--procedure for updating eggs.
-+`egg2nix` resolves one collection of eggs with mutually-compatible versions, so
-+adding an egg may update existing ones. To keep those changes separate,
-+regenerate the set before adding more eggs.
- 
- ## Override Scope {#sec-chicken-override-scope}
- 
-diff --git a/doc/redirects.json b/doc/redirects.json
-index 78626a6a375e..913500b62996 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -464,6 +464,9 @@
-   "sec-building-packages-with-llvm-using-clang-stdenv": [
-     "index.html#sec-building-packages-with-llvm-using-clang-stdenv"
-   ],
-+  "sec-chicken-package-sets": [
-+    "index.html#sec-chicken-package-sets"
-+  ],
-   "sec-darwin-availability-checks": [
-     "index.html#sec-darwin-availability-checks"
-   ],
++  # Mark broken.
++  # feathers is implemented in Tcl and its .egg declares no source for the
++  # program it builds, so chicken-install falls back to a feathers.scm that the
++  # tarball does not contain. It only fails here because the egg is built and
++  # installed by two separate chicken-install runs. Upstream is deprecating it.
++  feathers = broken;
++  transducers = broken; # unresolved identifiers in the transducers.numbers module
++  generalized-arrays = broken; # depends on transducers
+ }
