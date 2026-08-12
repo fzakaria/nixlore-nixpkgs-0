@@ -1,42 +1,62 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ortie: init at 2.1.0
-Date: Wed, 12 Aug 2026 20:20:00 +0000
-Message-ID: <551635.c5272349263@nixpkgs.nixlore.dev>
-In-Reply-To: <551635@nixpkgs.nixlore.dev>
-References: <551635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-26.05] k3s: update all packages
+Date: Wed, 12 Aug 2026 20:20:49 +0000
+Message-ID: <552022.r4920791490@nixpkgs.nixlore.dev>
+In-Reply-To: <552022@nixpkgs.nixlore.dev>
+References: <552022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551635#issuecomment-5272349263
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552022#pullrequestreview-4920791490
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+## `nixpkgs-review` result
 
-Command: `nixpkgs-review pr 551635`
-Commit: [`c0beaf2f6b0dfb93edccba0bb3869b06cc483618`](https://github.com/NixOS/nixpkgs/commit/c0beaf2f6b0dfb93edccba0bb3869b06cc483618) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c0beaf2f6b0dfb93edccba0bb3869b06cc483618..pull/551635/head))
-Merge: [`a008e170e004d151f4234d261123a8148d21ae4f`](https://github.com/NixOS/nixpkgs/commit/a008e170e004d151f4234d261123a8148d21ae4f)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Triggered by @soywod (10437171)
-Logs: https://github.com/soywod/nixpkgs-review-gha/actions/runs/31636282112/attempts/1
+Command: `nixpkgs-review pr 552022 --additional-package nixosTests.k3s.all`
+Commit: `e13f45be5fbf6b11111aa64573f4aa116048c470`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- ortie
+  :fast_forward: 2 packages blacklisted:
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
-- ortie
+  :white_check_mark: 20 tests built:
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+- nixosTests.k3s.all.auto-deploy-k3s_1_33
+- nixosTests.k3s.all.auto-deploy-k3s_1_34
+- nixosTests.k3s.all.auto-deploy-k3s_1_35
+- nixosTests.k3s.all.auto-deploy-k3s_1_36
+- nixosTests.k3s.all.configuration-k3s_1_33
+- nixosTests.k3s.all.configuration-k3s_1_34
+- nixosTests.k3s.all.configuration-k3s_1_35
+- nixosTests.k3s.all.configuration-k3s_1_36
+- nixosTests.k3s.all.etcd-k3s_1_33
+- nixosTests.k3s.all.etcd-k3s_1_34
+- nixosTests.k3s.all.etcd-k3s_1_35
+- nixosTests.k3s.all.etcd-k3s_1_36
+- nixosTests.k3s.all.multi-node-k3s_1_33
+- nixosTests.k3s.all.multi-node-k3s_1_34
+- nixosTests.k3s.all.multi-node-k3s_1_35
+- nixosTests.k3s.all.multi-node-k3s_1_36
+- nixosTests.k3s.all.single-node-k3s_1_33
+- nixosTests.k3s.all.single-node-k3s_1_34
+- nixosTests.k3s.all.single-node-k3s_1_35
+- nixosTests.k3s.all.single-node-k3s_1_36
 
-- ortie
+  :white_check_mark: 4 packages built:
+
+- k3s (k3s_1_35)
+- k3s_1_33
+- k3s_1_34
+- k3s_1_36
+
+Reviewed-by: rorosen <rorosen@users.noreply.github.com>
