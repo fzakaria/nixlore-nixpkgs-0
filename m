@@ -1,17 +1,17 @@
-From: "lunar-seal" <lunar-seal@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sable-desktop: init at 1.21
-Date: Wed, 12 Aug 2026 22:24:03 +0000
-Message-ID: <548099.c5273481590@nixpkgs.nixlore.dev>
-In-Reply-To: <548099@nixpkgs.nixlore.dev>
-References: <548099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.datafusion: 53.0.0 -> 54.0.0; rerun: 0.35.0 -> 0.36.0
+Date: Wed, 12 Aug 2026 22:30:43 +0000
+Message-ID: <548393.r4921670246@nixpkgs.nixlore.dev>
+In-Reply-To: <548393@nixpkgs.nixlore.dev>
+References: <548393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548099#issuecomment-5273481590
-X-GitHub-Login: lunar-seal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548393#pullrequestreview-4921670246
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Feel free. It would make sense to have some maintainer overlap at least, you can add yourself to `cinny` too if you want.
+Approved.
 
-You mean `sable`, right?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
