@@ -1,17 +1,17 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] purefetch: init at 0.2.7
-Date: Wed, 12 Aug 2026 20:35:31 +0000
-Message-ID: <545037.r4920901464@nixpkgs.nixlore.dev>
-In-Reply-To: <545037@nixpkgs.nixlore.dev>
-References: <545037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk4: backport Wayland session cleanup null check
+Date: Wed, 12 Aug 2026 21:36:41 +0000
+Message-ID: <544742.c5273076725@nixpkgs.nixlore.dev>
+In-Reply-To: <544742@nixpkgs.nixlore.dev>
+References: <544742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545037#pullrequestreview-4920901464
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544742#issuecomment-5273076725
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3235
