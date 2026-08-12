@@ -1,15 +1,21 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [WIP][HELP] python3Packages.shazamio: 0.8.1 -> 0.8.1-unstable-2026-08-12; unbreak; python3Packages.dataclass-factory: renamed to adaptix; python3Packages.adaptix: 2.16 -> 3.0.0b12
-Date: Wed, 12 Aug 2026 10:15:34 +0000
-Message-ID: <551811.c5265369483@nixpkgs.nixlore.dev>
-In-Reply-To: <551811@nixpkgs.nixlore.dev>
-References: <551811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miriway: 26.06.3 -> 26.08
+Date: Wed, 12 Aug 2026 10:23:04 +0000
+Message-ID: <551801.r4915452501@nixpkgs.nixlore.dev>
+In-Reply-To: <551801@nixpkgs.nixlore.dev>
+References: <551801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551811#issuecomment-5265369483
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551801#pullrequestreview-4915452501
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't understand why the CI errors are different ones than nix build ones
+Approved.
+
+Built locally and ran the VM test. Looks fine.
+
+> This is a maintenance release, no new features
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
