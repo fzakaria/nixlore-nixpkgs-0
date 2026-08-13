@@ -1,21 +1,27 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "okwilkins" <okwilkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tractor: 5.1.0 -> 5.2.0
-Date: Thu, 13 Aug 2026 18:03:52 +0000
-Message-ID: <550784.rc3777886868@nixpkgs.nixlore.dev>
-In-Reply-To: <550784.rc3776784694@nixpkgs.nixlore.dev>
-References: <550784@nixpkgs.nixlore.dev> <550784.rc3776784694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prime-agent: init at 0.9.8
+Date: Thu, 13 Aug 2026 18:18:39 +0000
+Message-ID: <550774.rc3777994965@nixpkgs.nixlore.dev>
+In-Reply-To: <550774.rc3770432991@nixpkgs.nixlore.dev>
+References: <550774@nixpkgs.nixlore.dev> <550774.rc3770432991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550784#discussion_r3777886868
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550774#discussion_r3777994965
+X-GitHub-Login: okwilkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/tractor/package.nix b/pkgs/by-name/tr/tractor/package.nix
-> @@ -17,7 +17,7 @@
->  
->  let
->    # This package should be updated together with pkgs/by-name/ca/carburetor/package.nix
+> diff --git a/pkgs/by-name/pr/prime-agent/package.nix b/pkgs/by-name/pr/prime-agent/package.nix
+> @@ -0,0 +1,230 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "PrimeIntellect-ai";
+> +    repo = "prime-agent";
+> +    rev = "95afd319a78ae017a41241d50b013d656a0685ce";
+> +    hash = "sha256-0QheD6herrWiLxEugmQytSJ0yd48SY+k7uDHiS88AoA=";
+> +    # The upstream lockfile omits registry metadata for workspace dependencies.
+> +    postFetch = ''
+> +      ${lib.optionalString stdenv.hostPlatform.isDarwin "export REQUESTS_CA_BUNDLE=${cacert}/etc/ssl/certs/ca-bundle.crt"}
 
-I'm not sure if I should remove or change that comment. These two packages used to ship with the same version number. carburetor is practically a gui wrapper around tractor.  I think since last year the versions diverged, they are both on the latest release but the version numbers are not the same anymore.
+Are we wanting to wait for this PR to go in before this one? Or is this more of an FYI?
