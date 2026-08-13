@@ -1,49 +1,71 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "marin" <git+jj@mar.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bashd: init at v0.2.3
-Date: Thu, 13 Aug 2026 04:01:03 +0000
-Message-ID: <552110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bashd: init at v0.2.3
+Date: Thu, 13 Aug 2026 04:01:04 +0000
+Message-ID: <552110.patch.7ed772560b13@nixpkgs.nixlore.dev>
+In-Reply-To: <552110@nixpkgs.nixlore.dev>
+References: <552110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552110/commits/7ed772560b134f155ca5c8dc52aa0977131f16b7
 X-GitHub-Login: supermarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add bashd, a bash language server written in Go.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552110
-base-commit: 17eb5ccab961bfa61f9200c4e290625809fc31d3
+ pkgs/by-name/ba/bashd/package.nix | 46 +++++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/ba/bashd/package.nix
+
+diff --git a/pkgs/by-name/ba/bashd/package.nix b/pkgs/by-name/ba/bashd/package.nix
+new file mode 100644
+index 000000000000..26c25680b589
+--- /dev/null
++++ b/pkgs/by-name/ba/bashd/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  makeBinaryWrapper,
++  nix-update-script,
++  shellcheck,
++  versionCheckHook,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "bashd";
++  version = "0.2.3";
++
++  src = fetchFromGitHub {
++    owner = "matkrin";
++    repo = "bashd";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-KTfoOEdgPWVe/1HQnBsTOzhZDK1DP5NRiJewTh+DGmg=";
++  };
++
++  vendorHash = "sha256-B4szacVckxUeF0xndHX3T6FnGTF0BkGo9k8uZUWURVM=";
++
++  nativeBuildInputs = [ makeBinaryWrapper ];
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  ldflags = [
++    "-X main.VERSION=${finalAttrs.version}"
++  ];
++
++  preFixup = ''
++    wrapProgram "$out/bin/bashd" --prefix PATH : ${lib.makeBinPath [ shellcheck ]}
++  '';
++
++  passthru.updateScript = nix-update-script { };
++  __structuredAttrs = true;
++
++  meta = {
++    homepage = "https://github.com/matkrin/bashd";
++    description = "Bash language server";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ supermarin ];
++    mainProgram = "bashd";
++  };
++})
