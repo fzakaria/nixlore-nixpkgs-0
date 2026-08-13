@@ -1,137 +1,90 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nierob" <nierob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.crewai-core: 1.15.14 -> 1.15.15
-Date: Thu, 13 Aug 2026 08:27:46 +0000
-Message-ID: <552154.c5277915187@nixpkgs.nixlore.dev>
-In-Reply-To: <552154@nixpkgs.nixlore.dev>
-References: <552154@nixpkgs.nixlore.dev>
+Subject: intune-portal: login WebView fails TLS (OneAuth error 2604)
+Date: Thu, 13 Aug 2026 08:28:24 +0000
+Message-ID: <552207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552154#issuecomment-5277915187
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552207
+X-GitHub-Login: nierob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 552154`
-Commit: `de9ba7ee38c38958dc0a6fb94d05770af85b11fd`
+### Describe the bug
 
----
-### `x86_64-linux`
+On a minimal WM setup (sway session), signing in through `intune-portal` fails immediately after HRD UI web navigation started with:
+```
+oneauth: , error:[0], httpStatus:[0], errorMessage:[(pii)]
+oneauth: Generating description for errorCode 2604 subStatus 0
+```
+Running with `G_MESSAGES_DEBUG=all` shows the root cause in the WebView's network subprocess which fails to load TLS backend and use a dummy one:
+```
+(process:8802): GLib-GIO-DEBUG: 16:32:42.352: _g_io_module_get_default: Found default implementation dummy (GDummyTlsBackend) for ?gio-tls-backend?
+```
+the dummy implementation does not work at all, as the name suggests, and everything fails with 2604 connection error. Running `intune-portal` with exported:
+```sh
+GIO_EXTRA_MODULES=(nix-build '<nixpkgs>' -A glib-networking --no-out-link)/lib/gio/modules 
+```
+works. My current workaround is:
+```nix
+environment.sessionVariables.GIO_EXTRA_MODULES = ["${pkgs.glib-networking}/lib/gio/modules"];
+```
+### Steps to reproduce
 
-  :x: 5 packages failed to build:
+Run `intune-portal` without gnome, just pure sway.
 
-- crewai
-- python313Packages.crewai
-- python313Packages.crewai-cli
-- python314Packages.crewai
-- python314Packages.crewai-cli
+### Expected behaviour
 
-  :white_check_mark: 2 packages built:
+GIO_EXTRA_MODULES should not be needed. `intune-portal` should have access to working TLS backend out of box.
 
-- python313Packages.crewai-core
-- python314Packages.crewai-core
+AI (claude opus 4.8) suggests that it is missing usage of `wrapGAppsHook3` and `glib-networking`
 
----
-### `aarch64-linux`
+### Screenshots
 
-  :x: 5 packages failed to build:
+_No response_
 
-- crewai
-- python313Packages.crewai
-- python313Packages.crewai-cli
-- python314Packages.crewai
-- python314Packages.crewai-cli
+### Relevant log output
+```console
 
-  :white_check_mark: 2 packages built:
+```
+### Additional context
 
-- python313Packages.crewai-core
-- python314Packages.crewai-core
+_No response_
 
----
-### `aarch64-darwin`
+### System metadata
 
-  :x: 2 packages failed to build:
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.44, NixOS, 26.11 (Zokor), 26.11.20260810.2fcb964`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `/nix/store/v3q54nkmkyvlrqihq7gjqpmsgan83049-source`
 
-- python313Packages.crewai-cli
-- python314Packages.crewai-cli
+### Notify maintainers
 
-  :white_check_mark: 2 packages built:
-
-- python313Packages.crewai-core
-- python314Packages.crewai-core
-
----
-
-python313Packages.crewai-cli
-<pre>  flow               Flow related commands.
-  install            Install the Crew.
-  log-tasks-outputs  Retrieve your latest crew.kickoff() task outputs.
-  login              Sign Up/Login to CrewAI AMP.
-  logout             Logout from CrewAI AMP.
-  memory             Open the Memory TUI to browse scopes and recall...
-  org                Organization management commands.
-  replay             Replay the crew execution from a specific task.
-  reset-memories     Reset the crew memories (memory, knowledge,...
-  run                Run the Crew or Flow.
-  skill              Create, publish, and install agent skills.
-  template           Browse and install project templates.
-  test               Test the crew and evaluate the results.
-  tool               Tool Repository related commands.
-  traces             Trace collection management commands.
-  train              Train the crew.
-  triggers           Trigger related commands.
-  update             Update the pyproject.toml of the Crew project to use...
-  uv                 A wrapper around uv commands that adds custom tool...
-  version            Show the installed version of crewai.</pre>
+@rhysmdnz could you look at that?
 
 ---
 
-python313Packages.crewai-cli
-<pre>  flow               Flow related commands.
-  install            Install the Crew.
-  log-tasks-outputs  Retrieve your latest crew.kickoff() task outputs.
-  login              Sign Up/Login to CrewAI AMP.
-  logout             Logout from CrewAI AMP.
-  memory             Open the Memory TUI to browse scopes and recall...
-  org                Organization management commands.
-  replay             Replay the crew execution from a specific task.
-  reset-memories     Reset the crew memories (memory, knowledge,...
-  run                Run the Crew or Flow.
-  skill              Create, publish, and install agent skills.
-  template           Browse and install project templates.
-  test               Test the crew and evaluate the results.
-  tool               Tool Repository related commands.
-  traces             Trace collection management commands.
-  train              Train the crew.
-  triggers           Trigger related commands.
-  update             Update the pyproject.toml of the Crew project to use...
-  uv                 A wrapper around uv commands that adds custom tool...
-  version            Show the installed version of crewai.</pre>
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-
-python313Packages.crewai-cli
-<pre>  flow               Flow related commands.
-  install            Install the Crew.
-  log-tasks-outputs  Retrieve your latest crew.kickoff() task outputs.
-  login              Sign Up/Login to CrewAI AMP.
-  logout             Logout from CrewAI AMP.
-  memory             Open the Memory TUI to browse scopes and recall...
-  org                Organization management commands.
-  replay             Replay the crew execution from a specific task.
-  reset-memories     Reset the crew memories (memory, knowledge,...
-  run                Run the Crew or Flow.
-  skill              Create, publish, and install agent skills.
-  template           Browse and install project templates.
-  test               Test the crew and evaluate the results.
-  tool               Tool Repository related commands.
-  traces             Trace collection management commands.
-  train              Train the crew.
-  triggers           Trigger related commands.
-  update             Update the pyproject.toml of the Crew project to use...
-  uv                 A wrapper around uv commands that adds custom tool...
-  version            Show the installed version of crewai.</pre>
+GitHub: https://github.com/NixOS/nixpkgs/issues/552207
