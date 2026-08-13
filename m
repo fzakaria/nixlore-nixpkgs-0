@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.braintree: 4.45.0 -> 4.46.0
-Date: Thu, 13 Aug 2026 19:55:30 +0000
-Message-ID: <552399.patch.a4e07522984e@nixpkgs.nixlore.dev>
-In-Reply-To: <552399@nixpkgs.nixlore.dev>
-References: <552399@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.oxygen: oxygen-demo5 crashes
+Date: Thu, 13 Aug 2026 19:55:35 +0000
+Message-ID: <552327.c5285694754@nixpkgs.nixlore.dev>
+In-Reply-To: <552327@nixpkgs.nixlore.dev>
+References: <552327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552399/commits/a4e07522984ea9ef445e2e65fb4662682db87371
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552327#issuecomment-5285694754
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/braintree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/braintree/default.nix b/pkgs/development/python-modules/braintree/default.nix
-index 95e8c99681db..193ee8d14868 100644
---- a/pkgs/development/python-modules/braintree/default.nix
-+++ b/pkgs/development/python-modules/braintree/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "braintree";
--  version = "4.45.0";
-+  version = "4.46.0";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -18,7 +18,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "braintree";
-     repo = "braintree_python";
-     tag = finalAttrs.version;
--    hash = "sha256-cD0TKqf2c/wdFwDc78rEPm4ucZkYS1nk2Uo0oTfcJvE=";
-+    hash = "sha256-n2l0c62BhHKgxNko66aPZVKrzi2w5qXIrqBbJknkhkE=";
-   };
- 
-   build-system = [ setuptools ];
+Regarding the crash itself, it's qt5ct indeed, I sent a MR with a fix (https://www.opencode.net/trialuser/qt6ct/-/merge_requests/11) but upstream seems to be not really active (it already has a bunch of my MRs open with no review...) so not sure whether it will be fixed any time soon upstream.
