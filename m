@@ -1,46 +1,51 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/34] amrwb: use finalAttrs
-Date: Thu, 13 Aug 2026 20:20:12 +0000
-Message-ID: <552408.patch.cb1b0cd4352b@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/34] anakron: use finalAttrs
+Date: Thu, 13 Aug 2026 20:20:13 +0000
+Message-ID: <552408.patch.b0080a043a68@nixpkgs.nixlore.dev>
 In-Reply-To: <552408@nixpkgs.nixlore.dev>
 References: <552408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552408/commits/cb1b0cd4352b6cc9d4e89e93340f40576c444d41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552408/commits/b0080a043a68c9fb0fa6b0942cc4859e2d5c6338
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/am/amrwb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/an/anakron/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/am/amrwb/package.nix b/pkgs/by-name/am/amrwb/package.nix
-index 9361a10d0431..f7f25bb2877b 100644
---- a/pkgs/by-name/am/amrwb/package.nix
-+++ b/pkgs/by-name/am/amrwb/package.nix
-@@ -5,7 +5,7 @@
-   unzip,
+diff --git a/pkgs/by-name/an/anakron/package.nix b/pkgs/by-name/an/anakron/package.nix
+index 6dc0b8e4c45f..a4510ac07549 100644
+--- a/pkgs/by-name/an/anakron/package.nix
++++ b/pkgs/by-name/an/anakron/package.nix
+@@ -5,12 +5,12 @@
+   mkfontscale,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "amrwb";
-   version = "11.0.0.0";
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "anakron";
+   version = "0.3.3";
  
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   src = fetchzip {
+-    url = "https://github.com/molarmanful/ANAKRON/releases/download/v${version}/ANAKRON-release_v${version}.zip";
++    url = "https://github.com/molarmanful/ANAKRON/releases/download/v${finalAttrs.version}/ANAKRON-release_v${finalAttrs.version}.zip";
+     hash = "sha256-l4MA3OsMnqPIBWKx3ZO5XnxjE0gnIGyAtsZe2z/9zrw=";
    };
  
-   src = fetchurl {
--    url = "http://www.penguin.cz/~utx/ftp/amr/amrwb-${version}.tar.bz2";
-+    url = "http://www.penguin.cz/~utx/ftp/amr/amrwb-${finalAttrs.version}.tar.bz2";
-     sha256 = "1p6m9nd08mv525w14py9qzs9zwsa5i3vxf5bgcmcvc408jqmkbsw";
-   };
- 
-@@ -38,4 +38,4 @@ stdenv.mkDerivation rec {
-     # some countries, not redistributable.
-     license = lib.licenses.unfree;
+@@ -33,11 +33,11 @@ stdenvNoCC.mkDerivation rec {
+   meta = {
+     description = "Thicc retrofuturistic bitmap font made for the modern screen";
+     homepage = "https://github.com/molarmanful/ANAKRON";
+-    changelog = "https://github.com/molarmanful/ANAKRON/releases/tag/v${version}";
++    changelog = "https://github.com/molarmanful/ANAKRON/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.ofl;
+     platforms = lib.platforms.all;
+     maintainers = with lib.maintainers; [
+       ejiektpobehuk
+     ];
    };
 -}
 +})
