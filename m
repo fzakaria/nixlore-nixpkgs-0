@@ -1,16 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlit-tui: add missing pytz dependency, fix UI test exclusion
-Date: Thu, 13 Aug 2026 20:17:57 +0000
-Message-ID: <552261.c5285912412@nixpkgs.nixlore.dev>
-In-Reply-To: <552261@nixpkgs.nixlore.dev>
-References: <552261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aio-geojson-usgs-earthquakes: 2026.6.0 -> 2026.8.1
+Date: Thu, 13 Aug 2026 20:18:04 +0000
+Message-ID: <552340.merged.1786652284@nixpkgs.nixlore.dev>
+In-Reply-To: <552340@nixpkgs.nixlore.dev>
+References: <552340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552261#issuecomment-5285912412
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552340
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/341688571
-https://hydra.nixos.org/build/341895444
+Merged into master as 6d9fe74f1ffab3d36f25d0f6a15620f1052db695.
