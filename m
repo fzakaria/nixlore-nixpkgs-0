@@ -1,67 +1,57 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "aaqaishtyaq" <aaqaishtyaq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dracut: fix CVE-2026-15816
-Date: Thu, 13 Aug 2026 18:10:02 +0000
-Message-ID: <552368.patch.70fadfc15d07@nixpkgs.nixlore.dev>
-In-Reply-To: <552368@nixpkgs.nixlore.dev>
-References: <552368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iay: 0.5.0 -> 0.5.1
+Date: Thu, 13 Aug 2026 18:10:07 +0000
+Message-ID: <552369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552368/commits/70fadfc15d0710c4427d5ddd2d76234767d41b1e
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552369
+X-GitHub-Login: aaqaishtyaq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport the upstream fix to dracut 059 together with its required escape helper. Adapt both patches to the older modules.d/99base path.
+## Description of changes
 
-Not-cherry-picked-because: release-26.05 uses dracut 059 and requires separate patches
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+Update `iay` from 0.5.0 to 0.5.1.
+
+- Release: https://github.com/aaqaishtyaq/iay/releases/tag/v0.5.1
+- Diff: https://github.com/aaqaishtyaq/iay/compare/v0.5.0...v0.5.1
+
+Patch release; notable fix: cwd shortening (`IAY_SHORTEN_CWD`) no longer mangles the home directory into single letters (e.g. `/h/user`) when `IAY_EXPAND_TILDE=1` is set, and home-directory detection no longer panics if `$HOME` is unset.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality. (crate's own `cargo test` suite runs during the Nix build's check phase, all passing)
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking. (not applicable, minor patch release)
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+Disclosure per the automation/AI policy: this update (version bump, hash refresh, local build/test verification, and this PR description) was prepared with the assistance of Claude Code (an LLM-based coding tool), by me, the package maintainer (@aaqaishtyaq), who reviewed the diff and build/test output before submitting.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/dr/dracut/package.nix | 27 +++++++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
-
-diff --git a/pkgs/by-name/dr/dracut/package.nix b/pkgs/by-name/dr/dracut/package.nix
-index 2dcac697dc05..3a05313aa796 100644
---- a/pkgs/by-name/dr/dracut/package.nix
-+++ b/pkgs/by-name/dr/dracut/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
-+  fetchpatch2,
-   gitUpdater,
-   makeBinaryWrapper,
-   pkg-config,
-@@ -38,6 +39,32 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-zSyC2SnSQkmS/mDpBXG2DtVVanRRI9COKQJqYZZCPJM=";
-   };
- 
-+  patches = [
-+    # dracut-lib.sh moved from 99base to 80base after 059.
-+    # Required by the CVE-2026-15816 fix below; remove when updating to 112 or newer.
-+    (fetchpatch2 {
-+      name = "add-escape-function.patch";
-+      url = "https://github.com/dracut-ng/dracut/commit/207c339728eff81127469c2f6fe106447c781009.patch?full_index=1";
-+      relative = "modules.d/80base";
-+      extraPrefix = "modules.d/99base/";
-+      hash = "sha256-r8dsJvmb09QH6ZRTceBg3Bo+WbCKA8U7Pj0rAjXDcm4=";
-+    })
-+    # Remove when updating to the first release after 112 containing this fix.
-+    (fetchpatch2 {
-+      name = "CVE-2026-15816.patch";
-+      url = "https://github.com/dracut-ng/dracut/commit/c4d555716d569038ca38365741e94ee07908f261.patch?full_index=1";
-+      relative = "modules.d/80base";
-+      extraPrefix = "modules.d/99base/";
-+      hash = "sha256-ja15T++ojzjExRgPjyyuUx/vkLhR9AWBBWgz9hTzHCU=";
-+    })
-+  ];
-+
-+  # Don't create .orig files when the backported patches apply with offsets.
-+  patchFlags = [
-+    "--no-backup-if-mismatch"
-+    "-p1"
-+  ];
-+
-   strictDeps = true;
- 
-   buildInputs = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/552369
+base-commit: cd6c449f9e36a9f131e5db74679f7e6621d18081
