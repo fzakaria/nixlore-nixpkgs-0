@@ -1,27 +1,17 @@
-From: "NonsensicalNickname" <NonsensicalNickname@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xroar: init at 1.13.0.dev-unstable-2026-08-07
-Date: Thu, 13 Aug 2026 15:06:24 +0000
-Message-ID: <552319.c5282196995@nixpkgs.nixlore.dev>
-In-Reply-To: <552319@nixpkgs.nixlore.dev>
-References: <552319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omp: init at 18.1.17
+Date: Thu, 13 Aug 2026 15:09:44 +0000
+Message-ID: <552262.c5282236552@nixpkgs.nixlore.dev>
+In-Reply-To: <552262@nixpkgs.nixlore.dev>
+References: <552262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552319#issuecomment-5282196995
-X-GitHub-Login: NonsensicalNickname
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552262#issuecomment-5282236552
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@HigherOrderLogic thanks for the link, I haven't noticed this one
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 552319`
-Commit: `6377eee4081740b1ad22191851497bb7227f1e1d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- xroar
+Will check what I could bring potentially
