@@ -1,26 +1,21 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDartApplication: fix passAsFile
-Date: Tue, 11 Aug 2026 12:31:42 +0000
-Message-ID: <532760.rc3757940471@nixpkgs.nixlore.dev>
-In-Reply-To: <532760.patch.aa4e493e6f97@nixpkgs.nixlore.dev>
-References: <532760@nixpkgs.nixlore.dev> <532760.patch.aa4e493e6f97@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pfixtools: pcre -> pcre2
+Date: Thu, 13 Aug 2026 03:01:31 +0000
+Message-ID: <532824.c5275422562@nixpkgs.nixlore.dev>
+In-Reply-To: <532824@nixpkgs.nixlore.dev>
+References: <532824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532760#discussion_r3757940471
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532824#issuecomment-5275422562
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dart/build-dart-application/default.nix b/pkgs/build-support/dart/build-dart-application/default.nix
-> @@ -194,7 +194,11 @@ lib.extendMkDerivation {
->            builtins.attrValues pubspecLockData.dependencySources;
->  
->        preConfigure = args.preConfigure or "" + ''
-> -        ln -sf "$pubspecLockFilePath" pubspec.lock
-> +        if [ -z "$pubspecLockFilePath" ]; then
-> +          echo "$pubspecLockFile" | yq -o yaml . > pubspec.lock
+> Looking at upstream having last made a change a decade ago, why not migrate to postsrsd, if what you want is Sender Rewriting Scheme support?
+> 
+> Then we could drop this dead package.
 
-Using `printf "%s" "$pubspecLockFile"` instead of `echo` should prevent possible future issues with argument length.
+Sorry for the delayed response, I was mostly offline for the last 3 weeks.
 
-Ideally the use of `passAsFile` should be removed completely to move towards `__structuredAttrs` being enabled by default.
+SRS is indeed what I'm interested in, so I will look into switching my mail server to use `postsrsd` and, if that works, am happy to drop `pfixtools` from nixpkgs.
