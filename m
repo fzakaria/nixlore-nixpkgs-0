@@ -1,47 +1,40 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.timy: migrate to pyproject
-Date: Thu, 13 Aug 2026 14:34:55 +0000
-Message-ID: <552318.patch.37d410acf154@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.timy: modernize
+Date: Thu, 13 Aug 2026 14:34:56 +0000
+Message-ID: <552318.patch.b2eb14ad42cb@nixpkgs.nixlore.dev>
 In-Reply-To: <552318@nixpkgs.nixlore.dev>
 References: <552318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552318/commits/37d410acf154f18d2efaeee6309af635da8e317a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552318/commits/b2eb14ad42cbb0060fa9c1043e9b113330854693
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/timy/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/timy/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/python-modules/timy/default.nix b/pkgs/development/python-modules/timy/default.nix
-index 04737441bd48..87c3ab51e72f 100644
+index 87c3ab51e72f..28eefb04070a 100644
 --- a/pkgs/development/python-modules/timy/default.nix
 +++ b/pkgs/development/python-modules/timy/default.nix
-@@ -2,13 +2,14 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  setuptools,
-   pytestCheckHook,
- }:
- 
- buildPythonPackage {
-   pname = "timy";
+@@ -11,6 +11,8 @@ buildPythonPackage {
    version = "0.4.2";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchFromGitHub {
      owner = "ramonsaraiva";
-@@ -17,6 +18,8 @@ buildPythonPackage {
-     hash = "sha256-4Opaph8Q1tQH+C/Epur8AA26RN4vO944DjCg0zDJqxM=";
-   };
- 
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [
+     repo = "timy";
+@@ -24,6 +26,8 @@ buildPythonPackage {
      pytestCheckHook
    ];
+ 
++  pythonImportsCheck = [ "timy" ];
++
+   meta = {
+     description = "Minimalist measurement of python code time";
+     homepage = "https://github.com/ramonsaraiva/timy";
