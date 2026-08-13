@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuicr: 0.21.0 -> 0.22.0
-Date: Thu, 13 Aug 2026 21:05:03 +0000
-Message-ID: <552380.merged.1786655103@nixpkgs.nixlore.dev>
-In-Reply-To: <552380@nixpkgs.nixlore.dev>
-References: <552380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] haskell.packages.ghc914: test more packages
+Date: Thu, 13 Aug 2026 21:05:20 +0000
+Message-ID: <552232.rc3779091775@nixpkgs.nixlore.dev>
+In-Reply-To: <552232.rc3778847800@nixpkgs.nixlore.dev>
+References: <552232@nixpkgs.nixlore.dev> <552232.rc3778847800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552380
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552232#discussion_r3779091775
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05a3f733d7a2f7125290718a359577e2ffe1cf7c.
+> diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+> @@ -1,5 +1,5 @@
+>  import ./common-hadrian.nix {
+> -  version = "10.1.20260513";
+> -  rev = "38b76b2f1d918f10d2f9d3e57bd0459dfe671d4f";
+> -  sha256 = "sha256-b0AZsWVmGi6EaWEtPWPOQAxvTlxG2aBwegw5l5HBPDo=";
+> +  version = "10.1.20270810";
+
+Commit message needs same adjustment!
