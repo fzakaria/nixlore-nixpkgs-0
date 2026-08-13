@@ -1,15 +1,17 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: (linux) 1.2.90.451.gb094aab0 -> 1.2.92.147.g5b8f9367
-Date: Thu, 13 Aug 2026 07:48:10 +0000
-Message-ID: <534310.closed.1786607290@nixpkgs.nixlore.dev>
-In-Reply-To: <534310@nixpkgs.nixlore.dev>
-References: <534310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrocket: 23.09 -> 24.12
+Date: Thu, 13 Aug 2026 19:09:37 +0000
+Message-ID: <534150.c5285223160@nixpkgs.nixlore.dev>
+In-Reply-To: <534150@nixpkgs.nixlore.dev>
+References: <534150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534310
-X-GitHub-Login: zendo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534150#issuecomment-5285223160
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7392
