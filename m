@@ -1,15 +1,15 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2: pin ffmpeg_8
-Date: Thu, 13 Aug 2026 12:44:49 +0000
-Message-ID: <552272.merged.1786625089@nixpkgs.nixlore.dev>
-In-Reply-To: <552272@nixpkgs.nixlore.dev>
-References: <552272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waypipe: pin to ffmpeg_8
+Date: Thu, 13 Aug 2026 12:46:18 +0000
+Message-ID: <552268.merged.1786625178@nixpkgs.nixlore.dev>
+In-Reply-To: <552268@nixpkgs.nixlore.dev>
+References: <552268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552268
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1ae8549d7ad3e8f711f673e393adef718b85ae4.
+Merged into master as fc4f26c2c3ff9e517af57c234fd1fa83a9440516.
