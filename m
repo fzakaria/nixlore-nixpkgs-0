@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-26.05] orca: Add missing dependency and enable tests
-Date: Thu, 13 Aug 2026 22:26:20 +0000
-Message-ID: <552456@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] orca: Remove unused `dbus-python` dependency
+Date: Thu, 13 Aug 2026 22:26:21 +0000
+Message-ID: <552456.patch.a154a69b9672@nixpkgs.nixlore.dev>
+In-Reply-To: <552456@nixpkgs.nixlore.dev>
+References: <552456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552456/commits/a154a69b9672b14607a0ce0e565e0f49028ecd0b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #540921.
+It has not been needed since 49.0:
+https://gitlab.gnome.org/GNOME/orca/-/commit/5ca09c389fca8c3062c7729354d8cafc8c2861c6
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 439cf4fd668a9f734bf7fc76234ec9ce6161811a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552456
-base-commit: bf817068f9eb336bfd314cab423f826af5b56a6a
+ pkgs/by-name/or/orca/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/or/orca/package.nix b/pkgs/by-name/or/orca/package.nix
+index d666bd22a269..e70af2f878d9 100644
+--- a/pkgs/by-name/or/orca/package.nix
++++ b/pkgs/by-name/or/orca/package.nix
+@@ -71,7 +71,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pythonPath = with python3.pkgs; [
+     dasbus
+     pygobject3
+-    dbus-python
+     pyxdg
+     brltty
+     liblouis
