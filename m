@@ -1,19 +1,27 @@
 From: "DaGenix" <DaGenix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] direvent: Fix on Darwin
-Date: Thu, 13 Aug 2026 01:10:05 +0000
-Message-ID: <523471.c5274701709@nixpkgs.nixlore.dev>
-In-Reply-To: <523471@nixpkgs.nixlore.dev>
-References: <523471@nixpkgs.nixlore.dev>
+Date: Thu, 13 Aug 2026 01:10:17 +0000
+Message-ID: <523471.rc3771588012@nixpkgs.nixlore.dev>
+In-Reply-To: <523471.rc3761655739@nixpkgs.nixlore.dev>
+References: <523471@nixpkgs.nixlore.dev> <523471.rc3761655739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523471#issuecomment-5274701709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523471#discussion_r3771588012
 X-GitHub-Login: DaGenix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### `aarch64-darwin`
+> diff --git a/pkgs/by-name/di/direvent/package.nix b/pkgs/by-name/di/direvent/package.nix
+> @@ -13,6 +16,18 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>    };
+>  
+> +  patches = lib.optionals stdenv.hostPlatform.isDarwin [
+> +    ./fix-darwin.patch
+> +    ./use-nonosleep-if-clock-nanosleep-not-available.patch
+> +  ];
+> +
+> +  # These are needed because the nanosleep patch about modifies configure.ac
 
-  :white_check_mark: 1 package built:
-
-- direvent
+updated! Thanks!
