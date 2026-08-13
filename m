@@ -1,16 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] tcl*: enable strictDeps and structuredAttrs, modernize
-Date: Thu, 13 Aug 2026 23:10:50 +0000
-Message-ID: <551143.c5287421383@nixpkgs.nixlore.dev>
-In-Reply-To: <551143@nixpkgs.nixlore.dev>
-References: <551143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vapoursynth-editor: inherit pname and version
+Date: Thu, 13 Aug 2026 23:19:37 +0000
+Message-ID: <551389.merged.1786663177@nixpkgs.nixlore.dev>
+In-Reply-To: <551389@nixpkgs.nixlore.dev>
+References: <551389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551143#issuecomment-5287421383
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551389
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased to resolve merge conflict for `expect`.
-Note that `expect` now already has `strictDeps` and `__structuredAttrs` enabled before this PR is applied, so that is one vital package that won't actually change; it's now mostly the `tcl` interpreter change that causes rebuilds I think.
+Merged into master as f17e5c08216ede1c172a7b070c82c717d375b449.
