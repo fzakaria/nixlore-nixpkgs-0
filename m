@@ -1,15 +1,32 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microcode-intel: 20260811 -> 20260812
-Date: Thu, 13 Aug 2026 10:35:40 +0000
-Message-ID: <552229.c5279224213@nixpkgs.nixlore.dev>
-In-Reply-To: <552229@nixpkgs.nixlore.dev>
-References: <552229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages: fix primer3 metadata and genome-collector build
+Date: Thu, 13 Aug 2026 10:38:12 +0000
+Message-ID: <552235.c5279258531@nixpkgs.nixlore.dev>
+In-Reply-To: <552235@nixpkgs.nixlore.dev>
+References: <552235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552229#issuecomment-5279224213
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552235#issuecomment-5279258531
+X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts one microcode update file due to boot issues. It should be merged ASAP.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552235`
+Commit: `7d1ca7e0bac6172d6a818bfc427c0d93ed83ab41`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.dnachisel
+- python313Packages.genome-collector
+- python313Packages.primer3
+- python314Packages.dnachisel
+- python314Packages.genome-collector
+- python314Packages.primer3
