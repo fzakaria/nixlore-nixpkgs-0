@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flycast: fix darwin build
-Date: Thu, 13 Aug 2026 11:06:43 +0000
-Message-ID: <547070.merged.1786619203@nixpkgs.nixlore.dev>
-In-Reply-To: <547070@nixpkgs.nixlore.dev>
-References: <547070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emu2: fix version, license; modernize
+Date: Thu, 13 Aug 2026 20:41:48 +0000
+Message-ID: <547256.c5286153267@nixpkgs.nixlore.dev>
+In-Reply-To: <547256@nixpkgs.nixlore.dev>
+References: <547256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547070
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547256#issuecomment-5286153267
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea4008fa61f54ab1c838def97e2011469b3bed84.
+https://github.com/dmsc/emu2/compare/v2021.01...8d01b53f154d6bfc9561a44b9c281b46e00a4e87
