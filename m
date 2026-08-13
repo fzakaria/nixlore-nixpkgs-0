@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] nixos/miniflux: fix AppArmor profile
-Date: Thu, 13 Aug 2026 21:07:25 +0000
-Message-ID: <552423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/miniflux: fix AppArmor profile
+Date: Thu, 13 Aug 2026 21:07:26 +0000
+Message-ID: <552423.patch.8920474c9e3a@nixpkgs.nixlore.dev>
+In-Reply-To: <552423@nixpkgs.nixlore.dev>
+References: <552423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552423/commits/8920474c9e3a765b7ffebc842881f7d392f45c71
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #552324.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 72f451bd01d7804715ee124152ac7e9bfb174b7e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552423
-base-commit: 0b14ae507df5c5b249210bbe6d426c45a6fbfb72
+ nixos/modules/services/web-apps/miniflux.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
+index 2130427813f5..412426a217f0 100644
+--- a/nixos/modules/services/web-apps/miniflux.nix
++++ b/nixos/modules/services/web-apps/miniflux.nix
+@@ -214,7 +214,13 @@ in
+       abi <abi/4.0>,
+       include <tunables/global>
+ 
+-      profile ${cfg.package}/bin/miniflux {
++      # Flag `attach_disconnected` is necessary
++      # because the PostgreSQL socket path appears
++      # as a "disconnected" path: `run/postgresql/.s.PGSQL.XXXX`,
++      # without the trailing slash, which AppArmor can't resolve.
++      # The flag prepends a `/`, which isn't recommended,
++      # but there aren't any alternative currently.
++      profile ${cfg.package}/bin/miniflux flags=(attach_disconnected) {
+         include <abstractions/base>
+         include <abstractions/nameservice>
+         include <abstractions/ssl_certs>
+@@ -222,6 +228,8 @@ in
+         include "${pkgs.apparmorRulesFromClosure { name = "miniflux"; } cfg.package}"
+         ${cfg.package}/bin/miniflux r,
+         /run/miniflux/** rw,
++        /run/postgresql/.s.PGSQL.* rw,
++        /run/credentials/** r,
+         include if exists <local/bin.miniflux>
+       }
+     '';
