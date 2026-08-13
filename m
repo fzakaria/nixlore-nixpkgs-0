@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh-gei: 1.31.0 -> 1.32.0
-Date: Thu, 13 Aug 2026 21:54:40 +0000
-Message-ID: <552447.patch.491a34ec2079@nixpkgs.nixlore.dev>
-In-Reply-To: <552447@nixpkgs.nixlore.dev>
-References: <552447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xq-xml: 1.4.0 -> 1.5.0
+Date: Thu, 13 Aug 2026 21:55:44 +0000
+Message-ID: <552404.c5286854443@nixpkgs.nixlore.dev>
+In-Reply-To: <552404@nixpkgs.nixlore.dev>
+References: <552404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552447/commits/491a34ec2079e6c94926a30b5173a31354d95528
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552404#issuecomment-5286854443
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/gh-gei/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@JarvisCraft wants to merge this PR.
 
-diff --git a/pkgs/by-name/gh/gh-gei/package.nix b/pkgs/by-name/gh/gh-gei/package.nix
-index cbf2dcd3e6ad..03d441137218 100644
---- a/pkgs/by-name/gh/gh-gei/package.nix
-+++ b/pkgs/by-name/gh/gh-gei/package.nix
-@@ -7,13 +7,13 @@
- 
- buildDotnetModule rec {
-   pname = "gh-gei";
--  version = "1.31.0";
-+  version = "1.32.0";
- 
-   src = fetchFromGitHub {
-     owner = "github";
-     repo = "gh-gei";
-     rev = "v${version}";
--    hash = "sha256-i79W9XYIwa0R0gsH9FwcBsY7UzMjACfjk9S4D9GWpsY=";
-+    hash = "sha256-i7XWGYDB5izL6QH8BRCppz01xNuBDGNy0rMCxSuQFXU=";
-   };
- 
-   dotnet-sdk = dotnetCorePackages.sdk_8_0_4xx;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: JarvisCraft is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: JarvisCraft is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
