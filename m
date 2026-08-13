@@ -1,15 +1,27 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 1.14.2 -> 1.15.0
-Date: Thu, 13 Aug 2026 09:55:04 +0000
-Message-ID: <551932.c5278782181@nixpkgs.nixlore.dev>
-In-Reply-To: <551932@nixpkgs.nixlore.dev>
-References: <551932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] fosrl-pangolin: 1.18.4 -> 1.19.4
+Date: Thu, 13 Aug 2026 09:59:31 +0000
+Message-ID: <551915.c5278827459@nixpkgs.nixlore.dev>
+In-Reply-To: <551915@nixpkgs.nixlore.dev>
+References: <551915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551932#issuecomment-5278782181
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551915#issuecomment-5278827459
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The logs of @schembriaiden's GHA run only mention the build being killed because of signal, so it probably just OOM'd or something.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551915`
+Commit: `307fae0cc88055d844d850a999caedae18117990`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fosrl-pangolin
