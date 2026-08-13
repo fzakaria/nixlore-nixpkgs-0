@@ -1,15 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: use buildFHSEnv to fix krisp
-Date: Thu, 13 Aug 2026 11:07:53 +0000
-Message-ID: <544831.c5279610104@nixpkgs.nixlore.dev>
-In-Reply-To: <544831@nixpkgs.nixlore.dev>
-References: <544831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpu-screen-recorder: 5.13.9 -> 6.0.0
+Date: Thu, 13 Aug 2026 15:17:08 +0000
+Message-ID: <544686.c5282323382@nixpkgs.nixlore.dev>
+In-Reply-To: <544686@nixpkgs.nixlore.dev>
+References: <544686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544831#issuecomment-5279610104
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544686#issuecomment-5282323382
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having a hard time understanding why this is now enabled FOR EVERYONE, when only Krisp users need it. Could have gone the `vscode`-way of having a `-fhs` suffixed.
+Probably a (future) duplicate of #543541
