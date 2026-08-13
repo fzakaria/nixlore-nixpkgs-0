@@ -1,24 +1,61 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Summer Tea" <zestypurple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-26.05] freecad: 1.1.1 -> 1.1.3
-Date: Thu, 13 Aug 2026 08:04:20 +0000
-Message-ID: <552174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] freecad: add `versionCheckHook`
+Date: Thu, 13 Aug 2026 08:04:21 +0000
+Message-ID: <552174.patch.4df232e98631@nixpkgs.nixlore.dev>
+In-Reply-To: <552174@nixpkgs.nixlore.dev>
+References: <552174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552174/commits/4df232e986319dd8ea13d89da135a4c8da5fa932
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #545893.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8e41b2756684e628bc2192cb48e8003602b3b5de)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552174
-base-commit: 206d05b405da14817f52da652854e74165e2a00d
+ pkgs/by-name/fr/freecad/package.nix | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
+index a6c61d1c4bd2..db050e4daf3a 100644
+--- a/pkgs/by-name/fr/freecad/package.nix
++++ b/pkgs/by-name/fr/freecad/package.nix
+@@ -32,6 +32,8 @@
+   which,
+   gtk3,
+   gsettings-desktop-schemas,
++  versionCheckHook,
++  writeShellScript,
+ }:
+ let
+   pythonDeps = with python3Packages; [
+@@ -150,6 +152,28 @@ freecad-utils.makeCustomizable (
+       };
+     };
+ 
++    nativeInstallCheckInputs = [ versionCheckHook ];
++    doInstallCheck = true;
++
++    versionCheckProgram = writeShellScript "version-check.sh" ''
++      # As of 2026-07-26, the way FreeCAD handles `--version` is awful.
++      # - The main program, `freecad`, opens a GUI prompt for `--version`,
++      # unless `--console` is also given.
++      # - Even with `--version --console`, `freecad` crashes if there is no
++      # display server, so we need to use `freecadcmd` instead, which is a
++      # separate binary, for unknown reasons.
++      # - `freecadcmd --version` crashes if it cannot create a directory under
++      # `$HOME/.local/share/FreeCAD/`
++      #   Adding `--safe-mode` appears to fix this, but `versionCheckProgramArg`
++      #  only allows for a single argument (as a list gets concaternated),
++      #  so we need this script.
++
++      # The path to `freecadcmd` gets passed in via $1, to allow the `out`
++      # placeholder to function properly
++      exec "$1" --version --safe-mode
++    '';
++    versionCheckProgramArg = "${placeholder "out"}/bin/freecadcmd";
++
+     # 6.9k object files, cuts down build time from 2-3 hours to 15 minutes
+     requiredSystemFeatures = [ "big-parallel" ];
+ 
