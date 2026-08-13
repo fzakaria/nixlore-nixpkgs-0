@@ -1,17 +1,17 @@
-From: "necrophcodr" <necrophcodr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ironwail: 0.8.1 -> 0.8.2
-Date: Thu, 13 Aug 2026 12:02:18 +0000
-Message-ID: <551584.r4926763988@nixpkgs.nixlore.dev>
-In-Reply-To: <551584@nixpkgs.nixlore.dev>
-References: <551584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scroll-reverser: fix "app is damaged" error on launch
+Date: Thu, 13 Aug 2026 12:03:40 +0000
+Message-ID: <551917.rc3775145649@nixpkgs.nixlore.dev>
+In-Reply-To: <551917.rc3767938646@nixpkgs.nixlore.dev>
+References: <551917@nixpkgs.nixlore.dev> <551917.rc3767938646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551584#pullrequestreview-4926763988
-X-GitHub-Login: necrophcodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551917#discussion_r3775145649
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sc/scroll-reverser/package.nix b/pkgs/by-name/sc/scroll-reverser/package.nix
 
-Reviewed-by: necrophcodr <necrophcodr@users.noreply.github.com>
+Not sure if we can use unpackCmd here
