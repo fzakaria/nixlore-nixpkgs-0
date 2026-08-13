@@ -1,52 +1,52 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "tree-sapii" <144389458+tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codeql: 2.25.6 -> 2.26.3
-Date: Thu, 13 Aug 2026 01:33:19 +0000
-Message-ID: <552083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] codeql: 2.25.6 -> 2.26.3
+Date: Thu, 13 Aug 2026 01:33:20 +0000
+Message-ID: <552083.patch.5827b21db082@nixpkgs.nixlore.dev>
+In-Reply-To: <552083@nixpkgs.nixlore.dev>
+References: <552083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552083/commits/5827b21db082b8056c518ba849844635f91ff1f1
 X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Release:
-https://github.com/github/codeql-cli-binaries/releases/tag/v2.26.3
-
-Added myself as maintainer because https://github.com/NixOS/nixpkgs/pull/539505 seems stuck to never merge and I depend on this tool for research.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552083
-base-commit: ec155e4b28476a6feac1c2bc3bceffb5b4d21f7e
+ pkgs/by-name/co/codeql/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/co/codeql/package.nix b/pkgs/by-name/co/codeql/package.nix
+index 89504db1a450..af5c32f4ef71 100644
+--- a/pkgs/by-name/co/codeql/package.nix
++++ b/pkgs/by-name/co/codeql/package.nix
+@@ -15,7 +15,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "codeql";
+-  version = "2.25.6";
++  version = "2.26.3";
+ 
+   dontConfigure = true;
+   dontBuild = true;
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchzip {
+     url = "https://github.com/github/codeql-cli-binaries/releases/download/v${version}/codeql.zip";
+-    hash = "sha256-1VLmiheNtN6EkPZfgP35hnAiIKhpnuFhigQd6W5DbxU=";
++    hash = "sha256-WXiiTl1nsKP8EVI84H8Pb4JeB0MUSdkhOJF/K0Vy1QE=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -61,7 +61,10 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "Semantic code analysis engine";
+     homepage = "https://codeql.github.com";
+-    maintainers = [ lib.maintainers.dump_stack ];
++    maintainers = with lib.maintainers; [
++      dump_stack
++      tree-sapii
++    ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     license = lib.licenses.unfree;
+   };
