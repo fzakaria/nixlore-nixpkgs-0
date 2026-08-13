@@ -1,27 +1,22 @@
-From: "DaGenix" <DaGenix@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] direvent: Fix on Darwin
-Date: Thu, 13 Aug 2026 01:10:17 +0000
-Message-ID: <523471.rc3771588012@nixpkgs.nixlore.dev>
-In-Reply-To: <523471.rc3761655739@nixpkgs.nixlore.dev>
-References: <523471@nixpkgs.nixlore.dev> <523471.rc3761655739@nixpkgs.nixlore.dev>
+Date: Thu, 13 Aug 2026 11:24:16 +0000
+Message-ID: <523471.rc3774890044@nixpkgs.nixlore.dev>
+In-Reply-To: <523471.patch.2993c6d9a381@nixpkgs.nixlore.dev>
+References: <523471@nixpkgs.nixlore.dev> <523471.patch.2993c6d9a381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523471#discussion_r3771588012
-X-GitHub-Login: DaGenix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523471#discussion_r3774890044
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/di/direvent/package.nix b/pkgs/by-name/di/direvent/package.nix
-> @@ -13,6 +16,18 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
+> @@ -13,6 +15,17 @@ stdenv.mkDerivation (finalAttrs: {
+>      sha256 = "sha256-DhbAtLPm92c+m08x2BqwEjatIvg1OFEvOy9Y+flv3Lc=";
 >    };
 >  
 > +  patches = lib.optionals stdenv.hostPlatform.isDarwin [
-> +    ./fix-darwin.patch
-> +    ./use-nonosleep-if-clock-nanosleep-not-available.patch
-> +  ];
-> +
-> +  # These are needed because the nanosleep patch about modifies configure.ac
 
-updated! Thanks!
+Looks like we can apply the patches unconditionally?
