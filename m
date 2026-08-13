@@ -1,15 +1,62 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_xournalpp:_1.3.6_=E2=86=92_1.3.7?=
-Date: Thu, 13 Aug 2026 20:51:16 +0000
-Message-ID: <552020.merged.1786654276@nixpkgs.nixlore.dev>
-In-Reply-To: <552020@nixpkgs.nixlore.dev>
-References: <552020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scion: 0.12.0 -> 0.15.1
+Date: Thu, 13 Aug 2026 21:17:15 +0000
+Message-ID: <551948.rc3779164620@nixpkgs.nixlore.dev>
+In-Reply-To: <551948.rc3772504803@nixpkgs.nixlore.dev>
+References: <551948@nixpkgs.nixlore.dev> <551948.rc3772504803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552020
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551948#discussion_r3779164620
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 082fc383a3e9d1ecb92304971e2d47ac37cc1a0a.
+> diff --git a/pkgs/by-name/sc/scion/package.nix b/pkgs/by-name/sc/scion/package.nix
+
+Works like a charm \o/
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551948`
+Commit: `b07e558c7f5bd691ee74b3b124fb0822b9f4b50f`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- scion
+- scion-bootstrapper
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551948`
+Commit: `b07e558c7f5bd691ee74b3b124fb0822b9f4b50f`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- scion
+- scion-bootstrapper
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551948`
+Commit: `b07e558c7f5bd691ee74b3b124fb0822b9f4b50f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- scion
+- scion-bootstrapper
