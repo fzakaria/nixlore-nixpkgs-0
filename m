@@ -1,38 +1,48 @@
 From: "sterni" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] Revert "haskell.packages.ghc914: 9.14.1 -> 9.14.1.20260728"
-Date: Thu, 13 Aug 2026 10:04:11 +0000
-Message-ID: <552232.patch.c3d77c8517a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] haskell.compiler.ghcHEAD: 10.1.20260514 -> 10.1.20260810
+Date: Thu, 13 Aug 2026 10:04:12 +0000
+Message-ID: <552232.patch.b519de25a301@nixpkgs.nixlore.dev>
 In-Reply-To: <552232@nixpkgs.nixlore.dev>
 References: <552232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552232/commits/c3d77c8517a82774fed4b1200222d0b1813138cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552232/commits/b519de25a301255aa5bc27bff7a24ed59847ddc0
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This partially reverts commit 36a316ea88c0a2248bd79fd8c0a5c0503bf9a79e.
-
-Reason for revert: GHC 9.14.2-rc1 breaks a lot of stuff due to
-breaking changes in core libs with few fixes for actual packages
-available at the moment. Thanks to release-haskell.nix (which
-isn't changed by this revert), we should have good visibility
-on the state of regressions either way.
 ---
- pkgs/top-level/haskell-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/compilers/ghc/head.nix                   | 6 +++---
+ pkgs/development/haskell-modules/configuration-common.nix | 5 +----
+ 2 files changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/top-level/haskell-packages.nix b/pkgs/top-level/haskell-packages.nix
-index c860c0d7267b..13f57858064a 100644
---- a/pkgs/top-level/haskell-packages.nix
-+++ b/pkgs/top-level/haskell-packages.nix
-@@ -67,7 +67,7 @@ let
-     ghc98 = sets.ghc984;
-     ghc910 = sets.ghc9103;
-     ghc912 = sets.ghc9125;
--    ghc914 = sets.ghc9142;
-+    ghc914 = sets.ghc9141;
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index 5cbf0f1f2d55..628dc4f4c117 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -1,5 +1,5 @@
+ import ./common-hadrian.nix {
+-  version = "10.1.20260513";
+-  rev = "38b76b2f1d918f10d2f9d3e57bd0459dfe671d4f";
+-  sha256 = "sha256-b0AZsWVmGi6EaWEtPWPOQAxvTlxG2aBwegw5l5HBPDo=";
++  version = "10.1.20260810";
++  rev = "556db2f32f59ec2d3b1c225d24d677c60a695e3f";
++  sha256 = "sha256-lB4udTc9hQZEnldmvpllDkCtUVte65/ZMhZd7rf5xOY=";
+ }
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index cfcc8837f858..4d5a6c69a317 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -95,10 +95,7 @@ with haskellLib;
+             lib.versionAtLeast self.ghc.version "9.12.4.20260606" # 9.12.5-rc1
+             && lib.versionOlder self.ghc.version "9.14"
+           )
+-          || (
+-            lib.versionAtLeast self.ghc.version "9.14.1.20260728" # 9.14.1-rc1
+-            && lib.versionOlder self.ghc.version "9.15"
+-          );
++          || lib.versionAtLeast self.ghc.version "9.14.1.20260728"; # 9.14.1-rc1
  
-     microhs_0_15 = sets.microhs_0_15_4_0;
-     microhs = sets.microhs_0_15;
+         # !!! Use cself/csuper inside for the actual overrides
+         cabalInstallOverlay =
