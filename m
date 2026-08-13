@@ -1,52 +1,89 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/34] audiowaveform: use finalAttrs
-Date: Thu, 13 Aug 2026 20:20:32 +0000
-Message-ID: <552408.patch.f0e8744a3126@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/34] autenticacao-gov-pt-bin: use finalAttrs
+Date: Thu, 13 Aug 2026 20:20:33 +0000
+Message-ID: <552408.patch.e283195e9ce8@nixpkgs.nixlore.dev>
 In-Reply-To: <552408@nixpkgs.nixlore.dev>
 References: <552408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552408/commits/f0e8744a312638ef7b06d418d9de364d9efd97a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552408/commits/e283195e9ce8276549675811d747d75a502ed5aa
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/au/audiowaveform/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../au/autenticacao-gov-pt-bin/package.nix    | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/au/audiowaveform/package.nix b/pkgs/by-name/au/audiowaveform/package.nix
-index b03ab73e9b9f..0d7021a5e2a9 100644
---- a/pkgs/by-name/au/audiowaveform/package.nix
-+++ b/pkgs/by-name/au/audiowaveform/package.nix
-@@ -11,14 +11,14 @@
-   libid3tag,
+diff --git a/pkgs/by-name/au/autenticacao-gov-pt-bin/package.nix b/pkgs/by-name/au/autenticacao-gov-pt-bin/package.nix
+index 844ffc8788b9..1e96c2a1d343 100644
+--- a/pkgs/by-name/au/autenticacao-gov-pt-bin/package.nix
++++ b/pkgs/by-name/au/autenticacao-gov-pt-bin/package.nix
+@@ -28,12 +28,12 @@
  }:
  
+ let
+-  xercesc_3_2 = stdenv.mkDerivation rec {
++  xercesc_3_2 = stdenv.mkDerivation (finalAttrs: {
+     pname = "xerces-c";
+     version = "3.2.3";
+ 
+     src = fetchurl {
+-      url = "mirror://apache/xerces/c/3/sources/xerces-c-${version}.tar.gz";
++      url = "mirror://apache/xerces/c/3/sources/xerces-c-${finalAttrs.version}.tar.gz";
+       hash = "sha256-+5b8SbH7iS0eZOU6atqKzPbw5tMM4JN5Vuxo05vXLH4=";
+     };
+ 
+@@ -46,15 +46,15 @@ let
+       license = lib.licenses.asl20;
+       platforms = lib.platforms.unix;
+     };
+-  };
++  });
+ 
+ in
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "audiowaveform";
-   version = "1.10.3";
+   pname = "autenticacao-gov-pt-bin";
+   version = "3.14.0";
  
-   src = fetchFromGitHub {
-     owner = "bbc";
-     repo = "audiowaveform";
--    tag = version;
-+    tag = finalAttrs.version;
-     sha256 = "sha256-7pcYxl6m7mkoXGawA3gr8NTfkJlkgl+DtK79CA8dRec=";
+   src = fetchurl {
+-    url = "https://github.com/amagovpt/autenticacao.gov/releases/download/v${version}/pteid-mw-${version}.flatpak";
++    url = "https://github.com/amagovpt/autenticacao.gov/releases/download/v${finalAttrs.version}/pteid-mw-${finalAttrs.version}.flatpak";
+     hash = "sha256-eOUW3sWG8ujihqNuTvYbwzQh9sP5nS4YxL2kHngQ/V0=";
    };
  
-@@ -54,10 +54,10 @@ stdenv.mkDerivation rec {
-       Waveform data can be used to produce a visual rendering of the audio, similar in appearance to audio editing applications.
-     '';
-     homepage = "https://github.com/bbc/audiowaveform";
--    changelog = "https://github.com/bbc/audiowaveform/blob/${version}/ChangeLog";
-+    changelog = "https://github.com/bbc/audiowaveform/blob/${finalAttrs.version}/ChangeLog";
-     license = lib.licenses.gpl3Plus;
-     platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [ edbentley ];
-     mainProgram = "audiowaveform";
+@@ -96,14 +96,14 @@ stdenv.mkDerivation rec {
+ 
+   unpackPhase = ''
+     ostree init --repo=pteid --mode=archive-z2
+-    ostree static-delta apply-offline --repo=pteid ${src}
++    ostree static-delta apply-offline --repo=pteid ${finalAttrs.src}
+     ostree checkout --repo=pteid -U $(cd pteid/objects && echo */*.commit | sed -E "s/\/|\.commit$//g") pteid_out
+   '';
+ 
+   desktopItems = [
+     (makeDesktopItem {
+-      name = pname;
+-      exec = pname;
++      name = "autenticacao-gov-pt-bin";
++      exec = "autenticacao-gov-pt-bin";
+       desktopName = "Autenticação.gov";
+       genericName = "Portuguese eID Data";
+       comment = "Middleware for Electronic Identification in Portugal";
+@@ -123,7 +123,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   postInstall = ''
+-    makeWrapper "${proot}/bin/proot" "$out/bin/${pname}" \
++    makeWrapper "${proot}/bin/proot" "$out/bin/autenticacao-gov-pt-bin" \
+       --add-flags "-b" \
+       --add-flags "$out/app:/app" \
+       --add-flags "$out/app/bin/eidguiV2" \
+@@ -166,4 +166,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ vaavaav ];
+     platforms = lib.platforms.linux;
    };
 -}
 +})
