@@ -1,46 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "b1tflyyyy" <b1tflyyyy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hwinfo: 25.4 -> 25.5
-Date: Thu, 13 Aug 2026 18:52:15 +0000
-Message-ID: <552376.patch.651d5f040d10@nixpkgs.nixlore.dev>
-In-Reply-To: <552376@nixpkgs.nixlore.dev>
-References: <552376@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_antigravity-ide_2.1.1_=E2=86=92_2.5.5?=
+Date: Thu, 13 Aug 2026 19:05:17 +0000
+Message-ID: <552377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552376/commits/651d5f040d10146750219fe2b6c4959a899dd547
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552377
+X-GitHub-Login: b1tflyyyy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hw/hwinfo/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/hw/hwinfo/package.nix b/pkgs/by-name/hw/hwinfo/package.nix
-index 9402505a2df6..09c4d8126b3c 100644
---- a/pkgs/by-name/hw/hwinfo/package.nix
-+++ b/pkgs/by-name/hw/hwinfo/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hwinfo";
--  version = "25.4";
-+  version = "25.5";
- 
-   src = fetchFromGitHub {
-     owner = "opensuse";
-     repo = "hwinfo";
-     rev = finalAttrs.version;
--    hash = "sha256-XFb87IuFXYmFnlrjinz7Q+FhoRtpdToW9tos3pFzQYE=";
-+    hash = "sha256-8IzggH+ANAJWP+fxKuE2pI4jc6H23t18W67aeqfzu7M=";
-   };
- 
-   nativeBuildInputs = [
-@@ -108,6 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
-   postInstall = ''
-     moveToOutput bin "$bin"
-     moveToOutput lib "$lib"
-+    moveToOutput share/bash-completion "$bin"
-   '';
- 
-   passthru = {
+- Unstable (26.11)
+
+### Package name
+
+antigravity-ide
+
+### Upstream version
+
+2.5.5
+
+### Nixpkgs version
+
+2.1.1
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@xiaoxiangmoe @Zaczero @schembriaiden
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/552377
