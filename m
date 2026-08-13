@@ -1,17 +1,17 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcp-proxy-for-aws: init at v1.8.0
-Date: Thu, 13 Aug 2026 17:24:46 +0000
-Message-ID: <542430.r4929716008@nixpkgs.nixlore.dev>
-In-Reply-To: <542430@nixpkgs.nixlore.dev>
-References: <542430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] materia-everforest-kvantum: init at 0-unstable-2024-01-22
+Date: Thu, 13 Aug 2026 23:36:47 +0000
+Message-ID: <542221.r4932484567@nixpkgs.nixlore.dev>
+In-Reply-To: <542221@nixpkgs.nixlore.dev>
+References: <542221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542430#pullrequestreview-4929716008
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542221#pullrequestreview-4932484567
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Also there is a 1.6.4 release
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
