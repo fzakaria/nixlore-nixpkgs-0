@@ -1,26 +1,49 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "cktiel" <cktiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.fallo: init at 2.3.0-1
-Date: Thu, 13 Aug 2026 21:01:30 +0000
-Message-ID: <552413.c5286344599@nixpkgs.nixlore.dev>
-In-Reply-To: <552413@nixpkgs.nixlore.dev>
-References: <552413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opensurge: 0.6.1.2 -> 0.6.1.3
+Date: Thu, 13 Aug 2026 21:01:43 +0000
+Message-ID: <552422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552413#issuecomment-5286344599
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552422
+X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin build:
+Updated to 0.6.1.3
+Changelog: https://github.com/alemart/opensurge/releases/tag/v0.6.1.3
 
-```
-[2](https://github.com/mrcjkb/nixpkgs-review-gha/actions/runs/31741655907/job/94586305949#step:6:804)
-  error: hash mismatch in fixed-output derivation '/nix/store/v4vjjrjxqw9x1bmjcrww3i1f5g5i5m1z-fallo-2.3.0-1.rockspec.drv':
-           specified: sha256-mAWQvVMeDGglygaUQ81UL8KRnAWsxHEhW6UvZ03rvZI=
-              got:    sha256-LoLjr/PUOY20ccmnULgT71qDIFHlHEWZy8ALg2B5TUc=
-```
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-This is because the fallo rockspec was recently force-uploaded without incrementing the specrev.
-It appears that luarocks will occasionally serves the old rockspec (I guess this is a temporary caching issue).
-`sha256-mAWQvVMeDGglygaUQ81UL8KRnAWsxHEhW6UvZ03rvZI=` is the correct hash for the current rockspec.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552422
+base-commit: 0e184e63dd8ff25f56fadac52bed6c19dbab98bd
