@@ -1,29 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-privacy: patch Python 3.14 incompatibility
-Date: Thu, 13 Aug 2026 11:21:03 +0000
-Message-ID: <552228.rc3774869785@nixpkgs.nixlore.dev>
-In-Reply-To: <552228.patch.0057ba7cf74d@nixpkgs.nixlore.dev>
-References: <552228@nixpkgs.nixlore.dev> <552228.patch.0057ba7cf74d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.retinaface: rename to retina-face, cleanup
+Date: Thu, 13 Aug 2026 11:21:53 +0000
+Message-ID: <552227.rc3774875341@nixpkgs.nixlore.dev>
+In-Reply-To: <552227.rc3774214167@nixpkgs.nixlore.dev>
+References: <552227@nixpkgs.nixlore.dev> <552227.rc3774214167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552228#discussion_r3774869785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552227#discussion_r3774875341
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-privacy/package.nix b/pkgs/by-name/gi/git-privacy/package.nix
-> @@ -13,39 +13,47 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-> [...]
-> -    "gitprivacy"
-> -  ];
-> +  pythonImportsCheck = [ "gitprivacy" ];
->  
->    meta = {
->      description = "Tool to redact Git author and committer dates";
->      homepage = "https://github.com/EMPRI-DEVOPS/git-privacy";
-> +    changelog = "https://github.com/EMPRI-DEVOPS/git-privacy/releases/tag/${finalAttrs.src.rev}";
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -628,6 +628,7 @@ mapAliases {
+>    requests_oauthlib = throw "'requests_oauthlib' has been renamed to/replaced by 'requests-oauthlib'"; # Converted to throw 2025-10-29
+>    requests_toolbelt = throw "'requests_toolbelt' has been renamed to/replaced by 'requests-toolbelt'"; # Converted to throw 2025-10-29
+>    restructuredtext_lint = throw "'restructuredtext_lint' has been renamed to/replaced by 'restructuredtext-lint'"; # Converted to throw 2025-10-29
+> +  retinaface = warnAlias "'retinaface' was incorrectly named and refers to the 'retina-face' package." retina-face; # Added 2026-08-13
 
-```suggestion
-    changelog = "https://github.com/EMPRI-DEVOPS/git-privacy/releases/tag/${finalAttrs.src.tag}";
-```
+I have no strong feelings about this.
