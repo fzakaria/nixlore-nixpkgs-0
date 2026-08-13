@@ -1,17 +1,15 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ark: init wrapper
-Date: Wed, 12 Aug 2026 12:06:33 +0000
-Message-ID: <471079.c5266580875@nixpkgs.nixlore.dev>
-In-Reply-To: <471079@nixpkgs.nixlore.dev>
-References: <471079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xen: 4.20.4 -> 4.22.0
+Date: Thu, 13 Aug 2026 15:28:20 +0000
+Message-ID: <471250.c5282452747@nixpkgs.nixlore.dev>
+In-Reply-To: <471250@nixpkgs.nixlore.dev>
+References: <471250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471079#issuecomment-5266580875
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471250#issuecomment-5282452747
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Like I said, the existing R/rWrapper distinction is sort of confusing and I wouldn't want to double down on it without understanding why.
-
-Not sure why this is confusing, some wrapper is needed to set the environment to provide a standalone R executable that can locate the packages installed in the nix store. Admittedly this does need a bit of a refresh, it could be bundled into a `R.withPackages ...` function similar to other language frameworks.
+I've been running the 4.22 RCs for a bit, but I have a horrible impure hack I use to test the xenstored which overrides what the module does here, so I do need someone to double-check if Xen uses the correct oxenstored on a clean-ish test environment.
