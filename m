@@ -1,58 +1,55 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scion: 0.12.0 -> 0.15.1
-Date: Thu, 13 Aug 2026 15:56:39 +0000
-Message-ID: <551948.rc3776926974@nixpkgs.nixlore.dev>
-In-Reply-To: <551948.rc3772504803@nixpkgs.nixlore.dev>
-References: <551948@nixpkgs.nixlore.dev> <551948.rc3772504803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] python3Packages.udsoncan: init at 1.26.1
+Date: Thu, 13 Aug 2026 15:56:56 +0000
+Message-ID: <551580.c5282927338@nixpkgs.nixlore.dev>
+In-Reply-To: <551580@nixpkgs.nixlore.dev>
+References: <551580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551948#discussion_r3776926974
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551580#issuecomment-5282927338
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scion/package.nix b/pkgs/by-name/sc/scion/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-And another failure at `x86_64-linux`: https://github.com/panchoh/niriga/actions/runs/31716977373/job/94507265094
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
-I’m going to rebase on top of `nixpkgs-unstable` and rerun the tests.
+Command: `nixpkgs-review pr 551580`
+Commit: [`64ec292e38d22c7855abc3fcffefaa201f850c96`](https://github.com/NixOS/nixpkgs/commit/64ec292e38d22c7855abc3fcffefaa201f850c96) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/64ec292e38d22c7855abc3fcffefaa201f850c96..pull/551580/head))
+Merge: [`05472b4b7b5f096903978a7a7d97022a5a54a640`](https://github.com/NixOS/nixpkgs/commit/05472b4b7b5f096903978a7a7d97022a5a54a640)
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 551948`
-Commit: `c57cda269b295c0bf5ca885d7075ae001bb0604c`
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/31717302595/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :x: 2 packages failed to build:
+  :white_check_mark: 2 packages built:
 
-- scion
-- scion-bootstrapper
+- python313Packages.udsoncan
+- python314Packages.udsoncan
 
 ---
+### `aarch64-linux`
 
-scion
-<pre>    net_test.go:95: rpc error: code = Unavailable desc = connection error: desc = &quot;error reading server preface: CONNECTION_REFUSED (remote)&quot;
-    net_test.go:95: rpc error: code = Unavailable desc = connection error: desc = &quot;error reading server preface: CONNECTION_REFUSED (remote)&quot;
-    net_test.go:95: rpc error: code = Unavailable desc = connection error: desc = &quot;error reading server preface: CONNECTION_REFUSED (remote)&quot;
-    net_test.go:95: rpc error: code = Unavailable desc = connection error: desc = &quot;error reading server preface: CONNECTION_REFUSED (remote)&quot;
-    net_test.go:95: rpc error: code = Unavailable desc = connection error: desc = &quot;error reading server preface: CONNECTION_REFUSED (remote)&quot;
-    net_test.go:95: rpc error: code = Unavailable desc = connection error: desc = &quot;error reading server preface: CONNECTION_REFUSED (remote)&quot;
-    net_test.go:95: rpc error: code = Unavailable desc = connection error: desc = &quot;error reading server preface: CONNECTION_REFUSED (remote)&quot;
-    net_test.go:95: rpc error: code = Unavailable desc = connection error: desc = &quot;error reading server preface: CONNECTION_REFUSED (remote)&quot;
-    net_test.go:95: rpc error: code = Unavailable desc = connection error: desc = &quot;error reading server preface: CONNECTION_REFUSED (remote)&quot;
-    net_test.go:95: rpc error: code = Unavailable desc = connection error: desc = &quot;error reading server preface: CONNECTION_REFUSED (remote)&quot;
-    net_test.go:95: rpc error: code = Unavailable desc = connection error: desc = &quot;error reading server preface: CONNECTION_REFUSED (remote)&quot;
-    net_test.go:95: rpc error: code = Unavailable desc = connection error: desc = &quot;error reading server preface: CONNECTION_REFUSED (remote)&quot;
-    net_test.go:95: rpc error: code = Unavailable desc = connection error: desc = &quot;error reading server preface: CONNECTION_REFUSED (remote)&quot;
-    net_test.go:110:
-        	Error Trace:	/build/source/pkg/snet/squic/net_test.go:110
-        	Error:      	&quot;78&quot; is not less than &quot;50&quot;
-        	Test:       	TestAcceptLoopParallelism
-FAIL
-FAIL	github.com/scionproto/scion/pkg/snet/squic	1.777s
-FAIL</pre>
+  :white_check_mark: 2 packages built:
+
+- python313Packages.udsoncan
+- python314Packages.udsoncan
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.udsoncan
+- python314Packages.udsoncan
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.udsoncan
+- python314Packages.udsoncan
