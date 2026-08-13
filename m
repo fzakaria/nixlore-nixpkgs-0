@@ -1,17 +1,69 @@
-From: "jacobmichels" <jacobmichels@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tailscale: order tailscaled after network-online.target
-Date: Wed, 12 Aug 2026 18:47:24 +0000
-Message-ID: <529035.c5271269457@nixpkgs.nixlore.dev>
-In-Reply-To: <529035@nixpkgs.nixlore.dev>
-References: <529035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-memory-allocator: 3.3.0 -> 3.4.0
+Date: Thu, 13 Aug 2026 09:52:30 +0000
+Message-ID: <529006.c5278757395@nixpkgs.nixlore.dev>
+In-Reply-To: <529006@nixpkgs.nixlore.dev>
+References: <529006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529035#issuecomment-5271269457
-X-GitHub-Login: jacobmichels
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529006#issuecomment-5278757395
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addressed in e4a979a8c4b1. I replaced the `Co-Authored-By:` trailer with `Assisted-by: Claude Code (Claude Opus 4.8)` as required by the automation/AI policy.
+## :x: `nixpkgs-review` result
 
-Assisted-by: OpenAI Codex (GPT-5.6)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 529006`
+Commit: [`a13425c0ab0014288b812de5fa0095b5a6547276`](https://github.com/NixOS/nixpkgs/commit/a13425c0ab0014288b812de5fa0095b5a6547276) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a13425c0ab0014288b812de5fa0095b5a6547276..pull/529006/head))
+Merge: [`e24a0899ef7411475baf8b6d8d1c7da56dfa57db`](https://github.com/NixOS/nixpkgs/commit/e24a0899ef7411475baf8b6d8d1c7da56dfa57db)
+
+Triggered by @fgaz (8182846)
+Logs: https://github.com/fgaz/nixpkgs-review-gha/actions/runs/31682105074/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 1 package marked as broken and skipped:
+
+- ladybird
+:x: 2 packages failed to build:
+
+- azahar
+- rpcs3
+:white_check_mark: 6 packages built:
+
+- eden
+- gpupad
+- shadps4
+- shadps4-qtlauncher
+- skia
+- vulkan-memory-allocator
+
+---
+### `aarch64-linux`
+:fast_forward: 1 package marked as broken and skipped:
+
+- ladybird
+:x: 2 packages failed to build:
+
+- azahar
+- rpcs3
+:white_check_mark: 4 packages built:
+
+- eden
+- gpupad
+- skia
+- vulkan-memory-allocator
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- azahar
+- vulkan-memory-allocator
