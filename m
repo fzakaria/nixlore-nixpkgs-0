@@ -1,45 +1,15 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 64/98] expat: 2.8.2 -> 2.8.3
-Date: Thu, 13 Aug 2026 05:41:49 +0000
-Message-ID: <552126.patch.2a913d42b61f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_65/98]_[26.05]_python3Packages.datamodel-code-generator:?= =?utf-8?q?_0.55.0_->_0.71.0_(#=E2=80=A6?=
+Date: Thu, 13 Aug 2026 05:41:50 +0000
+Message-ID: <552126.patch.fa0cba2e0119@nixpkgs.nixlore.dev>
 In-Reply-To: <552126@nixpkgs.nixlore.dev>
 References: <552126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552126/commits/2a913d42b61f12bba1ca7e9b42ea121ee97e8e2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552126/commits/fa0cba2e011990ff72eafbc017e401790a28350d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/libexpat/libexpat/blob/R_2_8_3/expat/Changes
-diff: https://github.com/libexpat/libexpat/compare/R_2_8_2...R_2_8_3
-
-Fixes: CVE-2026-72522
-(cherry picked from commit 49076b4ec84292406e66262a7ed7d028dcfe6a6c)
----
- pkgs/by-name/ex/expat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ex/expat/package.nix b/pkgs/by-name/ex/expat/package.nix
-index 72459e1c2ac6..246f1e1af668 100644
---- a/pkgs/by-name/ex/expat/package.nix
-+++ b/pkgs/by-name/ex/expat/package.nix
-@@ -18,7 +18,7 @@
- # files.
- 
- let
--  version = "2.8.2";
-+  version = "2.8.3";
-   tag = "R_${lib.replaceStrings [ "." ] [ "_" ] version}";
- in
- stdenv.mkDerivation (finalAttrs: {
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     url =
-       with finalAttrs;
-       "https://github.com/libexpat/libexpat/releases/download/${tag}/${pname}-${version}.tar.xz";
--    hash = "sha256-OtibhYjmZEvU5JmBSA1IshKJ7rvNTwoaSvscKfmbarQ=";
-+    hash = "sha256-9iVt+QyQZ3PTRNoIRAK30+TyLtQbGlnJiQmKg9PqDIU=";
-   };
- 
-   strictDeps = true;
+[nixlore: commit fa0cba2e011990ff72eafbc017e401790a28350d is a merge and has no patch of its own.]
