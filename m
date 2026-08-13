@@ -1,34 +1,34 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "bryanhonof" <bryanhonof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scion: 0.12.0 -> 0.15.1
-Date: Thu, 13 Aug 2026 17:20:06 +0000
-Message-ID: <551948.rc3777561429@nixpkgs.nixlore.dev>
-In-Reply-To: <551948.rc3772504803@nixpkgs.nixlore.dev>
-References: <551948@nixpkgs.nixlore.dev> <551948.rc3772504803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-coding-agent: Prune development dependencies
+Date: Thu, 13 Aug 2026 17:36:07 +0000
+Message-ID: <552036.c5284215134@nixpkgs.nixlore.dev>
+In-Reply-To: <552036@nixpkgs.nixlore.dev>
+References: <552036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551948#discussion_r3777561429
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552036#issuecomment-5284215134
+X-GitHub-Login: bryanhonof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scion/package.nix b/pkgs/by-name/sc/scion/package.nix
+## `nixpkgs-review` result
 
-Should be able to disable via something like:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-{
-  checkFlags =
-    let
-      # Skip tests that require network access
-      skippedTests = [
-        "TestNetwork"
-        "TestDatabase/with_mysql" # exclude only the subtest
-        "TestIntegration"
-      ];
-    in
-    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
-}
-```
+Command: `nixpkgs-review pr 552036`
+Commit: `8d3203d7484a226b7fcea190e5b2aa810b74232e`
 
-https://ryantm.github.io/nixpkgs/languages-frameworks/go/#ssec-skip-go-tests
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pi-coding-agent
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pi-coding-agent
