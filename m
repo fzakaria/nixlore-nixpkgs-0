@@ -1,8 +1,8 @@
 From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cnijfilter_4_00: unpin gcc13, pass -std=c90
-Date: Thu, 13 Aug 2026 14:55:06 +0000
-Message-ID: <551716.closed.1786632906@nixpkgs.nixlore.dev>
+Date: Thu, 13 Aug 2026 14:56:23 +0000
+Message-ID: <551716.reopened.1786632983@nixpkgs.nixlore.dev>
 In-Reply-To: <551716@nixpkgs.nixlore.dev>
 References: <551716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
