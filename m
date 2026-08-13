@@ -1,27 +1,35 @@
-From: "luytan" <luytan@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cardwire: init and nixos/cardwired: init
-Date: Wed, 12 Aug 2026 11:02:36 +0000
-Message-ID: <520557.rc3765789609@nixpkgs.nixlore.dev>
-In-Reply-To: <520557.rc3762454453@nixpkgs.nixlore.dev>
-References: <520557@nixpkgs.nixlore.dev> <520557.rc3762454453@nixpkgs.nixlore.dev>
+Date: Thu, 13 Aug 2026 04:21:09 +0000
+Message-ID: <520557.rc3772386437@nixpkgs.nixlore.dev>
+In-Reply-To: <520557.patch.86c0b672fd11@nixpkgs.nixlore.dev>
+References: <520557@nixpkgs.nixlore.dev> <520557.patch.86c0b672fd11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520557#discussion_r3765789609
-X-GitHub-Login: luytan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520557#discussion_r3772386437
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cardwire/package.nix b/pkgs/by-name/ca/cardwire/package.nix
-> @@ -0,0 +1,116 @@
+> diff --git a/nixos/modules/services/hardware/cardwired.nix b/nixos/modules/services/hardware/cardwired.nix
+> @@ -0,0 +1,133 @@
 > [...]
-> +      }
-> +  '';
+> +    systemd.services.cardwired = {
+> +      description = "Cardwire Daemon";
 > +
-> +  passthru.tests.cardwire = nixosTests.cardwire;
+> +      restartTriggers = [ config.environment.etc."cardwire/cardwire.toml".source ];
 > +
-> +  meta = {
-> +    description = "GPU manager for laptop and workstation";
-> +    platforms = [ "x86_64-linux" ];
+> +      after = [
+> +        "dbus.service"
+> +      ];
 
-i wasn't sure if i wanted to include it since cardwire should work on aarch64 but wasn't tested. Including it shouldn't hurt
+Ref `systemd.service(5)` manpage:
+
+```
+- Services with Type=dbus set automatically acquire dependencies of type Requires= and After= on dbus.socket
+```
+
+
+```suggestion
+```
