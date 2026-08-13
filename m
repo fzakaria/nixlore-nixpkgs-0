@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beekeeper-studio: 5.9.3 -> 6.0.0
-Date: Thu, 13 Aug 2026 01:13:44 +0000
-Message-ID: <551761.c5274723567@nixpkgs.nixlore.dev>
-In-Reply-To: <551761@nixpkgs.nixlore.dev>
-References: <551761@nixpkgs.nixlore.dev>
+Subject: Re: we should instantly close PRs that don't contain the automation/ai and contribution checkboxs
+Date: Thu, 13 Aug 2026 01:14:31 +0000
+Message-ID: <551976.c5274728319@nixpkgs.nixlore.dev>
+In-Reply-To: <551976@nixpkgs.nixlore.dev>
+References: <551976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551761#issuecomment-5274723567
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551976#issuecomment-5274728319
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iamanaws wants to merge this PR.
+It is possible for someone to remove the checklist without thinking - so I'd say to include a message saying "if you removed these by accident, please create a new PR with them included!".
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
+Also, some checkboxes are deleted for cleanliness sometimes (like the NixOS release note entry on a simple version bump). i don't think we should guarantee ALL checkboxes are defined.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+In favor of the idea, to be clear - just adding some things I think should be noted for the implementation.
