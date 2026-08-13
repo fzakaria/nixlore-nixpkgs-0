@@ -1,15 +1,17 @@
-From: "gmacon" <gmacon@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cwtch: 0.2.1 -> 1-hybrid
-Date: Thu, 13 Aug 2026 12:28:29 +0000
-Message-ID: <548339.c5280403060@nixpkgs.nixlore.dev>
-In-Reply-To: <548339@nixpkgs.nixlore.dev>
-References: <548339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qmplay2: 26.06.27 -> 26.08.02
+Date: Thu, 13 Aug 2026 12:34:36 +0000
+Message-ID: <548515.c5280469545@nixpkgs.nixlore.dev>
+In-Reply-To: <548515@nixpkgs.nixlore.dev>
+References: <548515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548339#issuecomment-5280403060
-X-GitHub-Login: gmacon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515#issuecomment-5280469545
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `1-hybrid` version is still a not-for-production release.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7387
