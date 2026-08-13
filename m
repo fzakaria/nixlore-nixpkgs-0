@@ -1,53 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.huggingface-hub: 1.26.0 -> 1.27.0
-Date: Thu, 13 Aug 2026 21:35:43 +0000
-Message-ID: <552435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.huggingface-hub: 1.26.0 -> 1.27.0
+Date: Thu, 13 Aug 2026 21:35:44 +0000
+Message-ID: <552435.patch.9e364fcdeaba@nixpkgs.nixlore.dev>
+In-Reply-To: <552435@nixpkgs.nixlore.dev>
+References: <552435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552435/commits/9e364fcdeabadfe15eb25e0d8b768870a63be6f4
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/huggingface/huggingface_hub/compare/v1.26.0...v1.27.0
+
 Changelog: https://github.com/huggingface/huggingface_hub/releases/tag/v1.27.0
-
-cc @osbm
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552435
-base-commit: 0402abab2d90748cb9007df835b499eb697d043d
+ pkgs/development/python-modules/huggingface-hub/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
+index 1d82491df5e4..5ffdcbe9c83c 100644
+--- a/pkgs/development/python-modules/huggingface-hub/default.nix
++++ b/pkgs/development/python-modules/huggingface-hub/default.nix
+@@ -41,7 +41,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "huggingface-hub";
+-  version = "1.26.0";
++  version = "1.27.0";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -49,7 +49,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "huggingface";
+     repo = "huggingface_hub";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JF0hWsDO0ERiTwFJ9pu1ImuD+ggWySg/zeU/c++GEXE=";
++    hash = "sha256-AJglCIJZPeabIjgx+qeEpKM2HhX2hr4xx4SWpghDrhE=";
+   };
+ 
+   build-system = [ setuptools ];
