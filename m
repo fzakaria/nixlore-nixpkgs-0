@@ -1,17 +1,23 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tclPackages.expect*: Remove SuperSandro2000 from maintainers, add fgaz
-Date: Thu, 13 Aug 2026 21:07:48 +0000
-Message-ID: <552166.r4931607418@nixpkgs.nixlore.dev>
-In-Reply-To: <552166@nixpkgs.nixlore.dev>
-References: <552166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] haskell.packages.ghc914: test more packages
+Date: Thu, 13 Aug 2026 21:08:55 +0000
+Message-ID: <552232.rc3779114928@nixpkgs.nixlore.dev>
+In-Reply-To: <552232.rc3778847800@nixpkgs.nixlore.dev>
+References: <552232@nixpkgs.nixlore.dev> <552232.rc3778847800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552166#pullrequestreview-4931607418
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552232#discussion_r3779114928
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+> @@ -1,5 +1,5 @@
+>  import ./common-hadrian.nix {
+> -  version = "10.1.20260513";
+> -  rev = "38b76b2f1d918f10d2f9d3e57bd0459dfe671d4f";
+> -  sha256 = "sha256-b0AZsWVmGi6EaWEtPWPOQAxvTlxG2aBwegw5l5HBPDo=";
+> +  version = "10.1.20270810";
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Should be fixed now.
