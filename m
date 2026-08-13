@@ -1,15 +1,15 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clamav: 1.5.2 -> 1.5.3
-Date: Thu, 13 Aug 2026 09:00:21 +0000
-Message-ID: <537628.closed.1786611621@nixpkgs.nixlore.dev>
-In-Reply-To: <537628@nixpkgs.nixlore.dev>
-References: <537628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium: enable AV1 hw decoder on aarch64
+Date: Thu, 13 Aug 2026 14:36:08 +0000
+Message-ID: <537726.c5281859710@nixpkgs.nixlore.dev>
+In-Reply-To: <537726@nixpkgs.nixlore.dev>
+References: <537726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537628
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537726#issuecomment-5281859710
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Please restore and fill out the PR template. You can ping me again after you've done that.
