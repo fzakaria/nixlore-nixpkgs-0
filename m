@@ -1,53 +1,35 @@
-From: "81reap" <81reap@users.noreply.github.com>
+From: "81reap" <prayag.bhakar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] duckdb-odbc: init at 1.5.5.0
-Date: Thu, 13 Aug 2026 07:01:30 +0000
-Message-ID: <552148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add 81reap
+Date: Thu, 13 Aug 2026 07:01:31 +0000
+Message-ID: <552148.patch.3ef7659cce5d@nixpkgs.nixlore.dev>
+In-Reply-To: <552148@nixpkgs.nixlore.dev>
+References: <552148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552148/commits/3ef7659cce5d14008de2997eca9cc7ae5cd81ecd
 X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[DuckDB already exists in nixpkgs.](https://search.nixos.org/packages?channel=unstable&query=duckdb#show=duckdb) This PR adds the official ODBC driver for DuckDB along with the other `unixodbcDrivers`. This should address the issue #355265
-
-## AI Disclosure
-
-I used Claude Code to draft the changes. I do not let agents operate on my behalf online. This is a human who has created the PR and this description 👋🏽
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552148
-base-commit: c5688f72f465acd2dc53167e410f19fd599a9533
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0b9f471f26ad..b01cb2f833ab 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -349,6 +349,12 @@
+     githubId = 43320117;
+     name = "Sebastian Marquardt";
+   };
++  _81reap = {
++    email = "prayag.bhakar@gmail.com";
++    github = "81reap";
++    githubId = 20740005;
++    name = "Prayag Bhakar";
++  };
+   _9999years = {
+     email = "rbt@fastmail.com";
+     github = "9999years";
