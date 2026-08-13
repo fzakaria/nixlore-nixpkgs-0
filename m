@@ -1,30 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] chiri: 0.9.2 -> 1.0.0
-Date: Thu, 13 Aug 2026 19:56:57 +0000
-Message-ID: <552395.c5285707940@nixpkgs.nixlore.dev>
-In-Reply-To: <552395@nixpkgs.nixlore.dev>
-References: <552395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bambuddy: 1.2.5.1 -> 1.3.1
+Date: Thu, 13 Aug 2026 19:58:06 +0000
+Message-ID: <552387.c5285719051@nixpkgs.nixlore.dev>
+In-Reply-To: <552387@nixpkgs.nixlore.dev>
+References: <552387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552395#issuecomment-5285707940
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552387#issuecomment-5285719051
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SapphoSys wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: SapphoSys is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: SapphoSys is a maintainer of all touched packages on the release-26.05 branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Command: `nixpkgs-review pr 552387`
+Commit: [`10145a7e421618965958bdca6afbf331b5c67246`](https://github.com/NixOS/nixpkgs/commit/10145a7e421618965958bdca6afbf331b5c67246) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/10145a7e421618965958bdca6afbf331b5c67246..pull/552387/head))
+Merge: [`f10cb49e53bf570970af1cdfbb99e59159c0cbb9`](https://github.com/NixOS/nixpkgs/commit/f10cb49e53bf570970af1cdfbb99e59159c0cbb9)
+
+Triggered by @onatustun (41642110)
+Logs: https://github.com/onatustun/nixpkgs-review-gha/actions/runs/31737870814/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- bambuddy
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- bambuddy
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- bambuddy
