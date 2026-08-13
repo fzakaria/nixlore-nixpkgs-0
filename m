@@ -1,32 +1,27 @@
-From: "Mathijs" <79464596+CouldBeMathijs@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-boxes: update package description
-Date: Thu, 13 Aug 2026 09:57:10 +0000
-Message-ID: <552230.patch.1c64b9a6c64a@nixpkgs.nixlore.dev>
-In-Reply-To: <552230@nixpkgs.nixlore.dev>
-References: <552230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ananicy-cpp: fix missing <cstring> include with glibc 2.42
+Date: Thu, 13 Aug 2026 09:59:54 +0000
+Message-ID: <552211.c5278830990@nixpkgs.nixlore.dev>
+In-Reply-To: <552211@nixpkgs.nixlore.dev>
+References: <552211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552230/commits/1c64b9a6c64a8372d6cfa2747c2516ada089e7fb
-X-GitHub-Login: CouldBeMathijs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552211#issuecomment-5278830990
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous description made mention of GNOME 3, which is outdated, and remote accessing, which was superseded by gnome-connections
----
- pkgs/by-name/gn/gnome-boxes/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gn/gnome-boxes/package.nix b/pkgs/by-name/gn/gnome-boxes/package.nix
-index 48df56993ca5..0cc0a8d4bf67 100644
---- a/pkgs/by-name/gn/gnome-boxes/package.nix
-+++ b/pkgs/by-name/gn/gnome-boxes/package.nix
-@@ -132,7 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   meta = {
--    description = "Simple GNOME 3 application to access remote or virtual systems";
-+    description = "Simple GNOME application to access virtual systems";
-     mainProgram = "gnome-boxes";
-     homepage = "https://apps.gnome.org/Boxes/";
-     license = lib.licenses.lgpl2Plus;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552211`
+Commit: `d37b212f6bc0361d2feef3acdb7a2aad1c2dbe8d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ananicy-cpp
