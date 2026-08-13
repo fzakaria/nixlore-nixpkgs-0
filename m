@@ -1,42 +1,43 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/98] gjs: 1.88.0 -> 1.88.1
-Date: Thu, 13 Aug 2026 05:41:13 +0000
-Message-ID: <552126.patch.6f11c31656be@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_29/98]_glib:_2.88.1_=E2=86=92_2.88.3?=
+Date: Thu, 13 Aug 2026 05:41:14 +0000
+Message-ID: <552126.patch.18518413c3e1@nixpkgs.nixlore.dev>
 In-Reply-To: <552126@nixpkgs.nixlore.dev>
 References: <552126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552126/commits/6f11c31656be0eb32aa40cadc74a53175ab4eaca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552126/commits/18518413c3e1a2ac70a4126a34f2322f7d4e2929
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gjs/-/compare/1.88.0...1.88.1
-(cherry picked from commit 757b81a53b41e062290007938cf71af6c578da4f)
+https://gitlab.gnome.org/GNOME/glib/-/compare/2.88.1...2.88.2
+https://gitlab.gnome.org/GNOME/glib/-/compare/2.88.2...2.88.3
+(cherry picked from commit 8f4fcbf26bdaed9c7673cb8646c0ea7c2fd356be)
 ---
- pkgs/by-name/gj/gjs/package.nix | 4 ++--
+ pkgs/by-name/gl/glib/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gj/gjs/package.nix b/pkgs/by-name/gj/gjs/package.nix
-index 30b62ac129a9..08cfe8bd2db4 100644
---- a/pkgs/by-name/gj/gjs/package.nix
-+++ b/pkgs/by-name/gj/gjs/package.nix
-@@ -41,7 +41,7 @@ let
- in
+diff --git a/pkgs/by-name/gl/glib/package.nix b/pkgs/by-name/gl/glib/package.nix
+index cf554d53e403..4e15ef3f790c 100644
+--- a/pkgs/by-name/gl/glib/package.nix
++++ b/pkgs/by-name/gl/glib/package.nix
+@@ -82,7 +82,7 @@ in
+ 
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gjs";
--  version = "1.88.0";
-+  version = "1.88.1";
+   pname = "glib";
+-  version = "2.88.1";
++  version = "2.88.3";
  
    outputs = [
-     "out"
-@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "bin"
+@@ -95,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gjs/${lib.versions.majorMinor finalAttrs.version}/gjs-${finalAttrs.version}.tar.xz";
--    hash = "sha256-MKC58zF+jmCxiW2ykDxw6LDNM9+VPDKHVYA6dRkdxFM=";
-+    hash = "sha256-dnurgOZl1nLLAFY8JfCzkqnsjCmW7R1EVMaYtMLwo9k=";
+     url = "mirror://gnome/sources/glib/${lib.versions.majorMinor finalAttrs.version}/glib-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-UauATFb26rPlBFx3TRKQrF5Mkj1Pmj2OMxI77kXBhA4=";
++    hash = "sha256-qyTSTmmN+h5Ai3vNtQj0qvyQYYWouM5y/febu9ybODs=";
    };
  
-   patches = [
+   patches =
