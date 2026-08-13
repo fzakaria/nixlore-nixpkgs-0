@@ -1,17 +1,16 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/pelican-panel: init, nixos/tests/pelican-panel: init, nixos/pelican-wings: init, pelican-panel: init at 1.0.0-rc.2, pelican-wings: init at 1.0.0-rc.1
-Date: Wed, 12 Aug 2026 11:25:51 +0000
-Message-ID: <524420.r4915921534@nixpkgs.nixlore.dev>
-In-Reply-To: <524420@nixpkgs.nixlore.dev>
-References: <524420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-engineio: 4.13.1 -> 4.13.2
+Date: Thu, 13 Aug 2026 08:03:56 +0000
+Message-ID: <524429.c5277689561@nixpkgs.nixlore.dev>
+In-Reply-To: <524429@nixpkgs.nixlore.dev>
+References: <524429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420#pullrequestreview-4915921534
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524429#issuecomment-5277689561
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Successfully created backport PR for `release-26.05`:
+- #552173
