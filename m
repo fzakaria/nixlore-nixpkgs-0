@@ -1,42 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minify: 2.24.14 -> 2.24.17
-Date: Thu, 13 Aug 2026 10:45:16 +0000
-Message-ID: <552241.patch.f0f3c64192aa@nixpkgs.nixlore.dev>
-In-Reply-To: <552241@nixpkgs.nixlore.dev>
-References: <552241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsyslog: fix CVE-2026-19654
+Date: Thu, 13 Aug 2026 10:45:43 +0000
+Message-ID: <552215.r4926140855@nixpkgs.nixlore.dev>
+In-Reply-To: <552215@nixpkgs.nixlore.dev>
+References: <552215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552241/commits/f0f3c64192aa8ecf51531a9ab38ed475a12f4f19
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552215#pullrequestreview-4926140855
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minify/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/mi/minify/package.nix b/pkgs/by-name/mi/minify/package.nix
-index 9d4cbefc12c2..9d4495fb1eb7 100644
---- a/pkgs/by-name/mi/minify/package.nix
-+++ b/pkgs/by-name/mi/minify/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "minify";
--  version = "2.24.14";
-+  version = "2.24.17";
- 
-   src = fetchFromGitHub {
-     owner = "tdewolff";
-     repo = "minify";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-Gur0IFYTJWqazAADuFdOXuFiA04k1vCIdRT+6208cso=";
-+    hash = "sha256-syEMMEQYUQEEdch7yFrVUUPXe1cIebXkvm52e9LmP+c=";
-   };
- 
--  vendorHash = "sha256-Ja3Ew3VtFXgWjasnjZd+gJ7duJvsJqo5sVsp8FbxdBc=";
-+  vendorHash = "sha256-s4QSt1kxPxgbQLZStsMN/st3g4GjQtK7+wAI5IKaHo4=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Looks good
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552215 --additional-package rsyslog.tests`
+Commit: `d5f0e6289907d5e632998c84963452ff6f04f5c0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- rsyslog
+- rsyslog-light
+- rsyslog.tests.test1
+- rsyslog.tests.test2
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
