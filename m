@@ -1,19 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimoji: 1.3.0 -> 1.4.0
-Date: Thu, 13 Aug 2026 20:20:56 +0000
-Message-ID: <552354.r4931257498@nixpkgs.nixlore.dev>
-In-Reply-To: <552354@nixpkgs.nixlore.dev>
-References: <552354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.modal: 1.5.3 -> 1.5.4
+Date: Thu, 13 Aug 2026 20:21:54 +0000
+Message-ID: <552285.merged.1786652514@nixpkgs.nixlore.dev>
+In-Reply-To: <552285@nixpkgs.nixlore.dev>
+References: <552285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552354#pullrequestreview-4931257498
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552285
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>
+Merged into master as 53049e693c2a26f15172b1649ba22d96bea18775.
