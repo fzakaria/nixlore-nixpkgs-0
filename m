@@ -1,15 +1,15 @@
 From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/getty: remove dash from closure if autologinOnce is disabled
-Date: Thu, 13 Aug 2026 09:23:25 +0000
-Message-ID: <550137.c5278462992@nixpkgs.nixlore.dev>
+Date: Thu, 13 Aug 2026 09:28:50 +0000
+Message-ID: <550137.merged.1786613330@nixpkgs.nixlore.dev>
 In-Reply-To: <550137@nixpkgs.nixlore.dev>
 References: <550137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550137#issuecomment-5278462992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550137
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we this is good to go then, seems that we are all agreeing on the approach, thanks!
+Merged into staging-nixos as 07b310b303edc4f484820352aeded9946c983fe7.
