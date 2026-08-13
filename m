@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _3proxy: 0.9.6 -> 1.0.0
-Date: Thu, 13 Aug 2026 20:41:58 +0000
-Message-ID: <552416.patch.d47fba5bbfb4@nixpkgs.nixlore.dev>
-In-Reply-To: <552416@nixpkgs.nixlore.dev>
-References: <552416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimoji: 1.3.0 -> 1.4.0
+Date: Thu, 13 Aug 2026 20:42:45 +0000
+Message-ID: <552354.c5286162350@nixpkgs.nixlore.dev>
+In-Reply-To: <552354@nixpkgs.nixlore.dev>
+References: <552354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552416/commits/d47fba5bbfb4ad2ee010354acc4e93bc288f8e09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552354#issuecomment-5286162350
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/_3/_3proxy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@a-kenji wants to merge this PR.
 
-diff --git a/pkgs/by-name/_3/_3proxy/package.nix b/pkgs/by-name/_3/_3proxy/package.nix
-index 72c98b5bf3e7..58031c66fc51 100644
---- a/pkgs/by-name/_3/_3proxy/package.nix
-+++ b/pkgs/by-name/_3/_3proxy/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "3proxy";
--  version = "0.9.6";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "3proxy";
-     repo = "3proxy";
-     tag = finalAttrs.version;
--    sha256 = "sha256-0rCXz/vKFF5rvBXyvtt9DH0Jz+1i7rIylh07FqKBrZM=";
-+    sha256 = "sha256-JRoSCmoTIXHsUWZt9OyDVp1Veuy2w1ZPFe0rUGdJv0k=";
-   };
- 
-   # They use 'install -s', that calls the native strip instead of the cross.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: a-kenji is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: a-kenji is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> [Auto Merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request) will queue this PR once required CI checks succeed.
+> If CI fails instead, fixing it needs a new push, which disables Auto Merge and invalidates this command — comment `@NixOS/nixpkgs-merge-bot merge` again once CI is green.
+> If GitHub gets stuck even though CI passed (it sometimes does), leaving another approval should kick off the merge.
