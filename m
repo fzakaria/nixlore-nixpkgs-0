@@ -1,27 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/zigbee2mqtt: add RestartSec
-Date: Thu, 13 Aug 2026 11:59:19 +0000
-Message-ID: <534020.c5280093048@nixpkgs.nixlore.dev>
+Date: Thu, 13 Aug 2026 12:16:40 +0000
+Message-ID: <534020.c5280278457@nixpkgs.nixlore.dev>
 In-Reply-To: <534020@nixpkgs.nixlore.dev>
 References: <534020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534020#issuecomment-5280093048
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534020#issuecomment-5280278457
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In an ideal world we could bind to the serial device unit, but how to arrive from
-
-```
-/dev/serial/by-id/usb-Silicon_Labs_slae.sh_cc2652rb_stick_-_slaesh_s_iot_stuff_00_12_4B_00_21_CB_FD_AC-if00-port0
-```
-
-at
-
-```
-  sys-devices-pci0000:00-0000:00:01.2-0000:20:00.0-0000:21:08.0-0000:2a:00.3-usb3-3\x2d1-3\x2d1:1.0-ttyUSB0-tty-ttyUSB0.device            loaded active     plugged   CP210x UART Bridge
-```
-
-seems like a hard problem at eval time.
+Make sense. My main point though is that `StartLimitIntervalSec = 0;` makes a lot of sense as NixOS service default because for an ioT devices server like `zigbee2mqtt` one doesn't really want it to terminate at all unless explicitly stopped, no matter if it's due to a cable pull or something else.
