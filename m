@@ -1,27 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: various updates
-Date: Thu, 13 Aug 2026 16:06:46 +0000
-Message-ID: <552331.c5283109071@nixpkgs.nixlore.dev>
-In-Reply-To: <552331@nixpkgs.nixlore.dev>
-References: <552331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pianotrans, python3Packages.piano-transcription-inference: drop
+Date: Thu, 13 Aug 2026 16:06:56 +0000
+Message-ID: <552202.r4929113646@nixpkgs.nixlore.dev>
+In-Reply-To: <552202@nixpkgs.nixlore.dev>
+References: <552202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552331#issuecomment-5283109071
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552202#pullrequestreview-4929113646
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 552331`
-Commit: `edea913b8a59d9f3b329ffc555f1aea25b902486`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- discord-canary
+Reviewed-by: azuwis <azuwis@users.noreply.github.com>
