@@ -1,49 +1,36 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lib.licenses: add valveSDK
-Date: Thu, 13 Aug 2026 15:09:53 +0000
-Message-ID: <552323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lib.licenses: add valveSDK
+Date: Thu, 13 Aug 2026 15:09:54 +0000
+Message-ID: <552323.patch.8b944a5d050a@nixpkgs.nixlore.dev>
+In-Reply-To: <552323@nixpkgs.nixlore.dev>
+References: <552323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552323/commits/8b944a5d050a06ca4078bd10f3c5824e320c5fee
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has multiple usages in tree, lets just define it in `lib.licenses` instead of doing these custom overrides of other licenses.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552323
-base-commit: 0e97ca5a534b7fa992e7bed28d2c66c3daeafb22
+ lib/licenses/licenses.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
+index 018cdbe3998e..42eda4e3138b 100644
+--- a/lib/licenses/licenses.nix
++++ b/lib/licenses/licenses.nix
+@@ -1617,6 +1617,13 @@ lib.mapAttrs mkLicense (
+       fullName = "Universal Permissive License";
+     };
+ 
++    valveSDK = {
++      fullName = "Valve Corporation Steamworks SDK Access Agreement";
++      url = "https://partner.steamgames.com/documentation/sdk_access_agreement";
++      free = false;
++      redistributable = true;
++    };
++
+     vim = {
+       spdxId = "Vim";
+       fullName = "Vim License";
