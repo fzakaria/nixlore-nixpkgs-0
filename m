@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openocd-adi: 0.12.0-1.3.1-2 -> 0.12.0-1.4.0
-Date: Thu, 13 Aug 2026 21:23:26 +0000
-Message-ID: <552426.patch.4093de37d692@nixpkgs.nixlore.dev>
-In-Reply-To: <552426@nixpkgs.nixlore.dev>
-References: <552426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manim: 0.20.1 -> 0.21.0
+Date: Thu, 13 Aug 2026 21:24:27 +0000
+Message-ID: <552256.c5286559656@nixpkgs.nixlore.dev>
+In-Reply-To: <552256@nixpkgs.nixlore.dev>
+References: <552256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552426/commits/4093de37d692c0bdf1ddf1c3b5e92d69e533c167
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552256#issuecomment-5286559656
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ecb3f923f1ac731319c378e18bdb3cc40fcda9ba)
----
- pkgs/by-name/op/openocd-adi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openocd-adi/package.nix b/pkgs/by-name/op/openocd-adi/package.nix
-index c57cae0e0995..0399be366d7d 100644
---- a/pkgs/by-name/op/openocd-adi/package.nix
-+++ b/pkgs/by-name/op/openocd-adi/package.nix
-@@ -8,12 +8,12 @@
- openocd.overrideAttrs (
-   finalAttrs: old: {
-     pname = "openocd-adi";
--    version = "0.12.0-1.3.1-2";
-+    version = "0.12.0-1.4.0";
-     src = fetchFromGitHub {
-       owner = "analogdevicesinc";
-       repo = "openocd";
-       tag = finalAttrs.version;
--      hash = "sha256-MqpVZN6+kcu1bspwcCDOnydQ5tC+MtO4D35KmQFRm1o=";
-+      hash = "sha256-R8z5c7FpjqBpugQuY0TV1MQTv7Y8DQWe52NZP0qdfzM=";
-       # openocd disables the vendored libraries that use submodules and replaces them with nix versions.
-       # this works out as one of the submodule sources seems to be flakey.
-       fetchSubmodules = false;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552256`
+Commit: `cbed8f0332212efeeb83abe2d179e198a9674365`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- git-sim
+- manim
+- manim-slides
+- python313Packages.manim
+- python314Packages.manim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- git-sim
+- manim
+- manim-slides
+- python313Packages.manim
+- python314Packages.manim
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- manim-slides
+
+  :white_check_mark: 4 packages built:
+
+- git-sim
+- manim
+- python313Packages.manim
+- python314Packages.manim
