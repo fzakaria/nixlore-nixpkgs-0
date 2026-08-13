@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] domination: 1.3.4 -> 1.3.5
-Date: Thu, 13 Aug 2026 08:28:50 +0000
-Message-ID: <551945.c5277924956@nixpkgs.nixlore.dev>
-In-Reply-To: <551945@nixpkgs.nixlore.dev>
-References: <551945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] secretspec: 0.18.0 -> 0.19.0
+Date: Thu, 13 Aug 2026 08:29:46 +0000
+Message-ID: <551659.merged.1786609786@nixpkgs.nixlore.dev>
+In-Reply-To: <551659@nixpkgs.nixlore.dev>
+References: <551659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551945#issuecomment-5277924956
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551659
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #552208
+Merged into master as 63c04e95dcceefa61c4b17c6c3fdf43bf8b9b5e6.
