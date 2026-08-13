@@ -1,92 +1,44 @@
-From: "frectonz" <fraol0912@gmail.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg_when: init at 0.1.10
-Date: Thu, 13 Aug 2026 01:58:22 +0000
-Message-ID: <552091.patch.664f0bbc6ca7@nixpkgs.nixlore.dev>
-In-Reply-To: <552091@nixpkgs.nixlore.dev>
-References: <552091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: 0.0.32 -> 0.0.33
+Date: Thu, 13 Aug 2026 02:01:55 +0000
+Message-ID: <552082.c5275048446@nixpkgs.nixlore.dev>
+In-Reply-To: <552082@nixpkgs.nixlore.dev>
+References: <552082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552091/commits/664f0bbc6ca79839bf3d88d3d00fd69aff6aaab4
-X-GitHub-Login: frectonz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552082#issuecomment-5275048446
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pg_when.nix | 67 +++++++++++++++++++++
- 1 file changed, 67 insertions(+)
- create mode 100644 pkgs/servers/sql/postgresql/ext/pg_when.nix
+## :white_check_mark: `nixpkgs-review` result for [#552082](https://github.com/NixOS/nixpkgs/pull/552082)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_when.nix b/pkgs/servers/sql/postgresql/ext/pg_when.nix
-new file mode 100644
-index 000000000000..2ddb805b6b66
---- /dev/null
-+++ b/pkgs/servers/sql/postgresql/ext/pg_when.nix
-@@ -0,0 +1,67 @@
-+{
-+  buildPgrxExtension,
-+  cargo-pgrx_0_18_0,
-+  fetchFromGitHub,
-+  lib,
-+  nix-update-script,
-+  postgresql,
-+  postgresqlTestExtension,
-+  tzdata,
-+}:
-+buildPgrxExtension (finalAttrs: {
-+  inherit postgresql;
-+  cargo-pgrx = cargo-pgrx_0_18_0;
-+
-+  pname = "pg_when";
-+  version = "0.1.10";
-+
-+  src = fetchFromGitHub {
-+    owner = "frectonz";
-+    repo = "pg-when";
-+    tag = finalAttrs.version;
-+    hash = "sha256-2+YCxOB3Svl1DY4mNQg4giks8/fagHAXQ0K16PR96hM=";
-+  };
-+
-+  cargoHash = "sha256-pHY71+egTX9AU8nNeDHCymmaFsz+2JYmRGqKq4uT7w4=";
-+
-+  # pgrx tests try to install the extension into the postgresql nix store
-+  doCheck = false;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  passthru.tests.extension = postgresqlTestExtension {
-+    inherit (finalAttrs) finalPackage;
-+
-+    # timezone lookups need an IANA time zone database
-+    env.TZDIR = "${tzdata}/share/zoneinfo";
-+
-+    sql = ''
-+      CREATE EXTENSION pg_when;
-+    '';
-+    asserts = [
-+      {
-+        query = "when_is('December 31, 2026 at evening in Asia/Tokyo')";
-+        expected = "TIMESTAMPTZ '2026-12-31 18:00:00+09'";
-+        description = "exact date with a time keyword and a named timezone resolves correctly";
-+      }
-+      {
-+        query = "seconds_at('January 1, 2000 at midnight in UTC+3')";
-+        expected = "946674000";
-+        description = "UNIX timestamp accounts for the UTC offset";
-+      }
-+      {
-+        query = "millis_at('1970-01-01 at midnight')";
-+        expected = "0";
-+        description = "UNIX epoch is zero milliseconds";
-+      }
-+    ];
-+  };
-+
-+  meta = {
-+    description = "PostgreSQL extension for creating time values with natural language";
-+    homepage = "https://github.com/frectonz/pg-when";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ frectonz ];
-+    platforms = postgresql.meta.platforms;
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+
+Command: `nixpkgs-review pr 552082`
+Commit: [`e59ac735302d2e80c8942fe15c9e231db949f150`](https://github.com/NixOS/nixpkgs/commit/e59ac735302d2e80c8942fe15c9e231db949f150) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e59ac735302d2e80c8942fe15c9e231db949f150..pull/552082/head))
+Merge: [`882d13d6aecbe4e6d98d062b0acce5f8e4d34cde`](https://github.com/NixOS/nixpkgs/commit/882d13d6aecbe4e6d98d062b0acce5f8e4d34cde)
+
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/31657987300/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- t3code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- t3code
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- t3code
