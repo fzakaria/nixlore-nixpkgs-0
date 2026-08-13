@@ -1,30 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Airzh1124" <Airzh1124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliamp: 1.62.0 -> 1.63.1
-Date: Thu, 13 Aug 2026 13:47:57 +0000
-Message-ID: <552107.c5281289956@nixpkgs.nixlore.dev>
-In-Reply-To: <552107@nixpkgs.nixlore.dev>
-References: <552107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.flashinfer-python: rename from flashinfer
+Date: Thu, 13 Aug 2026 13:48:02 +0000
+Message-ID: <552305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552107#issuecomment-5281289956
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552305
+X-GitHub-Login: Airzh1124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@supermarin wants to merge this PR.
+`flashinfer` installs its Python distribution metadata under the name `flashinfer-python`, while the derivation used `pname = "flashinfer"`. As a result, `pythonMetadataCheckPhase` queried `importlib.metadata.version("flashinfer")` and failed with `PackageNotFoundError`.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: supermarin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: supermarin is a maintainer of all touched packages on the master branch.
+Rename the package attribute and directory to `flashinfer-python` to match the upstream distribution name. Keep `flashinfer` as a warning alias for compatibility, and update the `vllm` and CUDA release-set references.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+The Python module remains importable as `flashinfer`.
+
+## Verification
+
+Ran:
+
+```console
+nixpkgs-review --extra-nixpkgs-config "{ allowUnfree = true; cudaSupport = true; }" --package python313Packages.flashinfer-python --package python314Packages.flashinfer-python
+```
+
+Both packages built successfully on `x86_64-linux` and passed `pythonMetadataCheckPhase`.
+
+Also verified that the deprecated `flashinfer` alias resolves to the same derivation, the CUDA-enabled `vllm` derivation uses `flashinfer-python`, and the `release-cuda.nix` attribute evaluates successfully.
+
+## Automation disclosure
+
+Codex (GPT-5) assisted with diagnosis, patch preparation, validation, and this PR description.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552305
+base-commit: 75f1c19a5729c358c826f6c2874525f057489505
