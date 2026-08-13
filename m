@@ -1,41 +1,15 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.unearth: fix CVE-2026-73030
-Date: Thu, 13 Aug 2026 21:48:54 +0000
-Message-ID: <552441.patch.360007500cf3@nixpkgs.nixlore.dev>
-In-Reply-To: <552441@nixpkgs.nixlore.dev>
-References: <552441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] fosrl-pangolin: pin nodejs to fix coredump
+Date: Thu, 13 Aug 2026 21:49:21 +0000
+Message-ID: <552419.merged.1786657761@nixpkgs.nixlore.dev>
+In-Reply-To: <552419@nixpkgs.nixlore.dev>
+References: <552419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552441/commits/360007500cf322ea43cf4fbf50247058d8dfcb10
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552419
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apply upstream path normalization and symlink target validation to prevent tar archives from writing outside the extraction directory.
-
-https://redirect.github.com/frostming/unearth/commit/6c78164e7bfa28b8b3d6f247b87e560692e3c8ba
-
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
-(cherry picked from commit a34877a5d64ecf457971af72c6dd5f5858320eee)
----
- pkgs/development/python-modules/unearth/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/python-modules/unearth/default.nix b/pkgs/development/python-modules/unearth/default.nix
-index a2f6ab05c389..bfced8e1259f 100644
---- a/pkgs/development/python-modules/unearth/default.nix
-+++ b/pkgs/development/python-modules/unearth/default.nix
-@@ -32,6 +32,12 @@ buildPythonPackage rec {
-       hash = "sha256-t/Ubv9qC1Fvh4JsnfVgOZO/O7ZpCGHugBUt9qAjnH8c=";
-       excludes = [ "pdm.lock" ];
-     })
-+    # Remove when updating to the first release containing this fix.
-+    (fetchpatch {
-+      name = "CVE-2026-73030.patch";
-+      url = "https://github.com/frostming/unearth/commit/6c78164e7bfa28b8b3d6f247b87e560692e3c8ba.patch";
-+      hash = "sha256-OEf4YnpNhZcIWaFMSXQP0SA7kRV9FqKIpnkLbUrQj+4=";
-+    })
-   ];
- 
-   build-system = [ pdm-backend ];
+Merged into release-26.05 as ad6649968e9820e9701b8028287e8f49a3230b57.
