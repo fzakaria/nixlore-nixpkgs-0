@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llguidance: 1.7.6 -> 1.8.0
-Date: Thu, 13 Aug 2026 08:18:35 +0000
-Message-ID: <552086.merged.1786609115@nixpkgs.nixlore.dev>
-In-Reply-To: <552086@nixpkgs.nixlore.dev>
-References: <552086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.yesod-static: patch to use ram over memory
+Date: Thu, 13 Aug 2026 08:20:56 +0000
+Message-ID: <552197.c5277851805@nixpkgs.nixlore.dev>
+In-Reply-To: <552197@nixpkgs.nixlore.dev>
+References: <552197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552086
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552197#issuecomment-5277851805
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 340256894bf706b1cee73507ecb6ee2b36f19c34.
+hoauth2 for example already has a crypton 1.1 compatible version in Hackage, so we should aim to bump the package set again once https://github.com/commercialhaskell/all-cabal-hashes/issues/23 is resolved.
