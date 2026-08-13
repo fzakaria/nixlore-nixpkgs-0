@@ -1,29 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.psptool: init at 3.7
-Date: Mon, 10 Aug 2026 18:11:14 +0000
-Message-ID: <505730.rc3752144746@nixpkgs.nixlore.dev>
-In-Reply-To: <505730.patch.6b41dc3b1da9@nixpkgs.nixlore.dev>
-References: <505730@nixpkgs.nixlore.dev> <505730.patch.6b41dc3b1da9@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.packages.linux_6_19.virtualboxGuestAdditions
+Date: Thu, 13 Aug 2026 15:37:24 +0000
+Message-ID: <506002.c5282578562@nixpkgs.nixlore.dev>
+In-Reply-To: <506002@nixpkgs.nixlore.dev>
+References: <506002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505730#discussion_r3752144746
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506002#issuecomment-5282578562
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/psptool/default.nix b/pkgs/development/python-modules/psptool/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +    # the integration test require ROM files from a private submodule
-> +    "tests/integration"
-> +  ];
-> +
-> +  meta = {
-> +    description = "PSPTool is a tool for dealing with AMD binary blobs";
-> +    homepage = "https://github.com/PSPReverse/PSPTool";
-> +    license = lib.licenses.gpl3;
+This can now also be observed when building against kernel `v6.18.44`. The exported symbol was removed (the allocation is now implicit, and the driver does not need to do it anymore). See https://github.com/torvalds/linux/commit/3f58077457985c622c014f438d8e00dbd03db338
 
-```suggestion
-    license = lib.licenses.gpl3Plus;
-```
+Arguably, that stable kernel update broke semantic versioning rules.
+
+That is for the `drm_fb_helper_alloc_info` error. Looks like with `6.19` there are additional incompatibilities.
