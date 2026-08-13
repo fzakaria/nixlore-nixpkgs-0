@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libcamera: 0.7.0 -> 0.7.2
-Date: Thu, 13 Aug 2026 16:06:31 +0000
-Message-ID: <530557.c5283105030@nixpkgs.nixlore.dev>
-In-Reply-To: <530557@nixpkgs.nixlore.dev>
-References: <530557@nixpkgs.nixlore.dev>
+Date: Thu, 13 Aug 2026 18:33:28 +0000
+Message-ID: <530557.rc3778096712@nixpkgs.nixlore.dev>
+In-Reply-To: <530557.rc3777009865@nixpkgs.nixlore.dev>
+References: <530557@nixpkgs.nixlore.dev> <530557.rc3777009865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530557#issuecomment-5283105030
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530557#discussion_r3778096712
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Either one or two commits is fine for me.
+> diff --git a/pkgs/by-name/li/libcamera/package.nix b/pkgs/by-name/li/libcamera/package.nix
+> @@ -18,21 +18,26 @@
+> [...]
+> +  libglvnd,
+>    withTracing ? lib.meta.availableOn stdenv.hostPlatform lttng-ust,
+>    lttng-ust, # withTracing
+> -  withQcam ? false,
+> -  qt6, # withQcam
+> -  libtiff, # withQcam
+> +  withSoftispGPU ? true, # software ISP GPU acceleration
+> +  withQcam ? false, # cannot be enabled per default as it causes infinite recursion
+
+There is one, it's `libcamera-qcam`, should be working
