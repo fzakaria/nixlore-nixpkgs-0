@@ -1,13 +1,13 @@
-From: "Dietr1ch" <Dietr1ch@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] woxi: init at 0.3.0
-Date: Thu, 13 Aug 2026 17:34:36 +0000
-Message-ID: <542702.rc3777657732@nixpkgs.nixlore.dev>
-In-Reply-To: <542702.patch.0aaabe42e950@nixpkgs.nixlore.dev>
-References: <542702@nixpkgs.nixlore.dev> <542702.patch.0aaabe42e950@nixpkgs.nixlore.dev>
+Date: Thu, 13 Aug 2026 17:39:24 +0000
+Message-ID: <542702.rc3777691420@nixpkgs.nixlore.dev>
+In-Reply-To: <542702.rc3777657732@nixpkgs.nixlore.dev>
+References: <542702@nixpkgs.nixlore.dev> <542702.rc3777657732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542702#discussion_r3777657732
-X-GitHub-Login: Dietr1ch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542702#discussion_r3777691420
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "woxi";
 > +  version = "0.2.0";
 
-Is this stale? [0.3](https://github.com/ad-si/Woxi/releases/tag/v0.3.0) is out.
-
-I was thinking about bumping my PR to `0.3.0` the day I got notified of the release, but got bitter about the lack of review progress and didn't
+It's not a bad idea to upgrade it.  Since you're so interested, I'm sure @ad-si wouldn't mind adding you as a co-maintainer of this package as well :).  Once you guys do the version bump, I'll try to look into getting more reviewers (maybe even a committer) to look at this PR.
