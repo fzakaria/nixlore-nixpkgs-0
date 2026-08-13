@@ -1,62 +1,42 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/98] gdk-pixbuf: 2.44.6 -> 2.44.7
-Date: Thu, 13 Aug 2026 05:41:12 +0000
-Message-ID: <552126.patch.c44624eeb667@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/98] gjs: 1.88.0 -> 1.88.1
+Date: Thu, 13 Aug 2026 05:41:13 +0000
+Message-ID: <552126.patch.6f11c31656be@nixpkgs.nixlore.dev>
 In-Reply-To: <552126@nixpkgs.nixlore.dev>
 References: <552126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552126/commits/c44624eeb667ffe99ed906a0707106c4fdf598ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552126/commits/6f11c31656be0eb32aa40cadc74a53175ab4eaca
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/compare/2.44.6...2.44.7
-(cherry picked from commit 2559a0f30478b0906f3bc361a637c2c82bf2c0d7)
+https://gitlab.gnome.org/GNOME/gjs/-/compare/1.88.0...1.88.1
+(cherry picked from commit 757b81a53b41e062290007938cf71af6c578da4f)
 ---
- pkgs/by-name/gd/gdk-pixbuf/package.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
+ pkgs/by-name/gj/gjs/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gd/gdk-pixbuf/package.nix b/pkgs/by-name/gd/gdk-pixbuf/package.nix
-index 0a1e32428806..a55bfa0909c6 100644
---- a/pkgs/by-name/gd/gdk-pixbuf/package.nix
-+++ b/pkgs/by-name/gd/gdk-pixbuf/package.nix
-@@ -1,7 +1,6 @@
- {
-   stdenv,
-   fetchurl,
--  fetchpatch,
-   nixosTests,
-   fixDarwinDylibNames,
-   meson,
-@@ -29,7 +28,7 @@
- 
+diff --git a/pkgs/by-name/gj/gjs/package.nix b/pkgs/by-name/gj/gjs/package.nix
+index 30b62ac129a9..08cfe8bd2db4 100644
+--- a/pkgs/by-name/gj/gjs/package.nix
++++ b/pkgs/by-name/gj/gjs/package.nix
+@@ -41,7 +41,7 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gdk-pixbuf";
--  version = "2.44.6";
-+  version = "2.44.7";
+   pname = "gjs";
+-  version = "1.88.0";
++  version = "1.88.1";
  
    outputs = [
      "out"
-@@ -41,19 +40,12 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gdk-pixbuf/${lib.versions.majorMinor finalAttrs.version}/gdk-pixbuf-${finalAttrs.version}.tar.xz";
--    hash = "sha256-FAwtC4mfz4U+6SsmNzydwijbzeCCCkJGaT9DKKJ0Zvo=";
-+    hash = "sha256-Fy+A42JuwxUgqXBADxo2lOBHGPbCzSiF91JQ+1pplaQ=";
+     url = "mirror://gnome/sources/gjs/${lib.versions.majorMinor finalAttrs.version}/gjs-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-MKC58zF+jmCxiW2ykDxw6LDNM9+VPDKHVYA6dRkdxFM=";
++    hash = "sha256-dnurgOZl1nLLAFY8JfCzkqnsjCmW7R1EVMaYtMLwo9k=";
    };
  
    patches = [
-     # Move installed tests to a separate output
-     ./installed-tests-path.patch
--
--    # Fix loading of xpm module if built-in
--    # https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/merge_requests/267
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/commit/62b8f9fd0bb3b862823cd34afce4b389fbd27569.patch";
--      hash = "sha256-ECEIt8lq/jBtDdBetErKpap2PWGav10vqCXKCpIQSyA=";
--    })
-   ];
- 
-   # gdk-pixbuf-thumbnailer is not wrapped therefore strictDeps will work
