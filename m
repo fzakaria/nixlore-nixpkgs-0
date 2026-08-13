@@ -1,15 +1,15 @@
-From: "ClusterM" <ClusterM@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bambu-studio-open and open-bamboo-networking: init
-Date: Thu, 13 Aug 2026 08:51:43 +0000
-Message-ID: <539750.c5278147448@nixpkgs.nixlore.dev>
-In-Reply-To: <539750@nixpkgs.nixlore.dev>
-References: <539750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rsync: add ssh to $PATH
+Date: Thu, 13 Aug 2026 16:18:56 +0000
+Message-ID: <540051.merged.1786637936@nixpkgs.nixlore.dev>
+In-Reply-To: <540051@nixpkgs.nixlore.dev>
+References: <540051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539750#issuecomment-5278147448
-X-GitHub-Login: ClusterM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540051
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please note that I just released version 2.0.0: https://github.com/ClusterM/open-bamboo-networking/releases/tag/v2.0.0
+Merged into master as 7895ff3aaf17d74adebc2e664fedac47aa26cad1.
