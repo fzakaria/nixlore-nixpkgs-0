@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-ios: 1.2.0 -> 1.3.2
-Date: Thu, 13 Aug 2026 11:51:59 +0000
-Message-ID: <551600.merged.1786621919@nixpkgs.nixlore.dev>
-In-Reply-To: <551600@nixpkgs.nixlore.dev>
-References: <551600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: fix darwin build
+Date: Thu, 13 Aug 2026 12:01:09 +0000
+Message-ID: <551950.r4926752466@nixpkgs.nixlore.dev>
+In-Reply-To: <551950@nixpkgs.nixlore.dev>
+References: <551950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551600
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551950#pullrequestreview-4926752466
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab626062ab02c09437a92e4ce79712153ccff6de.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
