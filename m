@@ -1,51 +1,61 @@
-From: "recutita" <recutita@users.noreply.github.com>
+From: "Katsumi Takeuchi" <contact@recutita.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: rename hibiday to recutita
-Date: Thu, 13 Aug 2026 06:01:15 +0000
-Message-ID: <552134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: rename hibiday to recutita
+Date: Thu, 13 Aug 2026 06:01:16 +0000
+Message-ID: <552134.patch.ca468b5dc5b6@nixpkgs.nixlore.dev>
+In-Reply-To: <552134@nixpkgs.nixlore.dev>
+References: <552134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552134/commits/ca468b5dc5b612c9c089aa063fda3057b4fbaef2
 X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I renamed my GitHub account (id 137286929) from `hibiday` to `recutita`. Now I have a `hibiday` as an organization that `github.com/hibiday` now resolves to that organization account (id 316449731)
-
-## Things done
-
-
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552134
-base-commit: 412736fc0319e6b05b9b94bf69dedb9a881eaad0
+ maintainers/maintainer-list.nix   | 11 ++++++-----
+ pkgs/by-name/bl/blesh/package.nix |  2 +-
+ 2 files changed, 7 insertions(+), 6 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0f5da199bbd3..4eaa6de7ceff 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11285,11 +11285,6 @@
+     githubId = 58676303;
+     name = "hhydraa";
+   };
+-  hibiday = {
+-    name = "Katsumi Takeuchi";
+-    github = "hibiday";
+-    githubId = 137286929;
+-  };
+   higebu = {
+     name = "Yuya Kusakabe";
+     email = "yuya.kusakabe@gmail.com";
+@@ -23878,6 +23873,12 @@
+       { fingerprint = "01D7 5486 3A6D 64EA AC77 0D26 FBF1 9A98 2CCE 0048"; }
+     ];
+   };
++  recutita = {
++    name = "Katsumi Takeuchi";
++    email = "contact@recutita.com";
++    github = "recutita";
++    githubId = 137286929;
++  };
+   redfish64 = {
+     email = "engler@gmail.com";
+     github = "redfish64";
+diff --git a/pkgs/by-name/bl/blesh/package.nix b/pkgs/by-name/bl/blesh/package.nix
+index 78d9aca9f693..55a7251a0c87 100644
+--- a/pkgs/by-name/bl/blesh/package.nix
++++ b/pkgs/by-name/bl/blesh/package.nix
+@@ -88,7 +88,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [
+       aiotter
+-      hibiday
++      recutita
+       matthiasbeyer
+     ];
+     platforms = lib.platforms.unix;
