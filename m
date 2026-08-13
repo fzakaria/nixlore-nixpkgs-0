@@ -1,27 +1,23 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gomuks-{web,desktop}: synchronize updating gomuks-desktop with gomuks-web
-Date: Wed, 12 Aug 2026 23:03:30 +0000
-Message-ID: <547270.rc3770996826@nixpkgs.nixlore.dev>
-In-Reply-To: <547270.patch.964489f4bdb7@nixpkgs.nixlore.dev>
-References: <547270@nixpkgs.nixlore.dev> <547270.patch.964489f4bdb7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onnxruntime: fix cuda build
+Date: Thu, 13 Aug 2026 06:19:35 +0000
+Message-ID: <547077.rc3772886067@nixpkgs.nixlore.dev>
+In-Reply-To: <547077.rc3766432515@nixpkgs.nixlore.dev>
+References: <547077@nixpkgs.nixlore.dev> <547077.rc3766432515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547270#discussion_r3770996826
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547077#discussion_r3772886067
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gomuks-web/package.nix b/pkgs/by-name/go/gomuks-web/package.nix
-> @@ -76,14 +82,51 @@ buildGoModule (finalAttrs: {
-> [...]
-> +      ];
-> +    })
-> +  ];
->  
->    meta = {
->      mainProgram = "gomuks-web";
->      description = "Matrix client written in Go";
->      homepage = "https://github.com/tulir/gomuks";
+> diff --git a/pkgs/by-name/on/onnxruntime/package.nix b/pkgs/by-name/on/onnxruntime/package.nix
+> @@ -131,6 +131,11 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+>      # https://github.com/microsoft/onnxruntime/issues/9155
+>      # Patch adapted from https://gitlab.alpinelinux.org/alpine/aports/-/raw/462dfe0eb4b66948fe48de44545cc22bb64fdf9f/community/onnxruntime/0001-Remove-MATH_NO_EXCEPT-macro.patch
+>      ./remove-MATH_NO_EXCEPT-macro.patch
+> +  ]
+> +  ++ lib.optionals cudaSupport [
 
-(Observation) This and the update script use old repo name.
+It’s also equally fair to argue that it shouldn’t because it causes rebuilds for unaffected platforms.
