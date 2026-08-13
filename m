@@ -1,61 +1,52 @@
-From: "John Ericson" <subscribe@johnericson.me>
+From: "John Ericson" <git@JohnEricson.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] lib.systems: build Cygwin with the split GCC package set
-Date: Thu, 13 Aug 2026 01:39:25 +0000
-Message-ID: <552087.patch.9f160d09877b@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] gccNGPackages.gcc: Set --enable-host-* explicitly
+Date: Thu, 13 Aug 2026 01:39:26 +0000
+Message-ID: <552087.patch.830f73c651fc@nixpkgs.nixlore.dev>
 In-Reply-To: <552087@nixpkgs.nixlore.dev>
 References: <552087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552087/commits/9f160d09877b6203da7a04528b014469441e1bd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552087/commits/830f73c651fca8973603bcaed2f87e6765c213e4
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cygwin is the first platform to select `useGccNG`, and it is the natural
-one: its libc is partly C++, so building `newlib-cygwin` needs C++ headers
-before any libc exists. The monolithic compiler handles that with a
-Cygwin-specific `langCC = stdenv.targetPlatform.isCygwin`; the split set
-has a stage that provides them, `libstdcxx-no-libc`, which the preceding
-commits add and wire in.
-
-Derived from the platform rather than set on the example spec, so it holds
-for any Cygwin triple, alongside the `useLLVM` rule it sits under. The
-comment saying no platform selects it is retired here, since that is what
-this changes.
-
-This changes what `pkgsCross.x86_64-cygwin` builds with for everyone, not
-only for callers passing the flag. Verified by building
-`gccNGPackages.{libgcc,libstdcxx,libstdcxx-no-libc}` and `stdenv.cc` with
-no `useGccNG` in the invocation; the derivations come out identical to
-those built with the flag passed explicitly.
-
-Assisted-by: Claude Code (Claude Opus 5)
+GCC got confused about target and host, but we don't want our host
+platform preference to be lost, so we better do this.
 ---
- lib/systems/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ .../compilers/gcc/ng/common/gcc/default.nix        | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-index 77e7a8f99ef4..2bd3f8927277 100644
---- a/lib/systems/default.nix
-+++ b/lib/systems/default.nix
-@@ -161,14 +161,12 @@ let
-             (with final; isWindows && isAarch64);
- 
-         # Use the split GCC package set (`gccNGPackages`) instead of the
--        # monolithic `gcc`. No platform selects it yet; it is opt-in, set
--        # explicitly on a platform spec, so that the split set can be exercised
--        # before anything depends on it.
-+        # monolithic `gcc`.
-         #
--        # I (@Ericson2314) plan on making obscure low-tier platforms (e.g.
--        # NetBSD) use it soon, so we can dogfood GCC NG and thereby iron out its
--        # bugs.
--        useGccNG = false;
-+        # I (@Ericson2314) plan on making more obscure low-tier
-+        # platforms (e.g. NetBSD) use it soon, so we can dogfood GCC NG
-+        # and thereby iron out its bugs.
-+        useGccNG = final.isCygwin;
- 
-         libc =
-           if final.isDarwin then
+diff --git a/pkgs/development/compilers/gcc/ng/common/gcc/default.nix b/pkgs/development/compilers/gcc/ng/common/gcc/default.nix
+index 00695e241a2b..1e6a711b9acc 100644
+--- a/pkgs/development/compilers/gcc/ng/common/gcc/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/gcc/default.nix
+@@ -37,11 +37,10 @@
+   libbacktrace,
+   autoreconfHook269,
+   bintools,
+-  # Build the shared runtime libraries, and so have the driver's specs emit
+-  # `-lgcc_s`. Derived the way the monolithic build derives it, including its
+-  # exclusion of Cygwin: there the specs would also emit `-lgcc_eh`, and no
+-  # stage of this package set produces one, so every C++ link performed while
+-  # building the libc fails on a library that does not exist.
++  enableShared ? stdenv.hostPlatform.hasSharedLibraries,
++  # Whether the driver's specs emit `-lgcc_s`. Derived as the monolithic build
++  # derives it, Cygwin excluded: there they would also emit `-lgcc_eh`, which no
++  # stage of this package set produces.
+   enableTargetShared ? stdenv.targetPlatform.hasSharedLibraries && !stdenv.targetPlatform.isCygwin,
+ }:
+ let
+@@ -296,10 +295,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "--disable-install-libiberty"
+     "--disable-multilib"
+     "--disable-nls"
+-    # Derived rather than forced off: the driver's specs only emit `-lgcc_s`
+-    # for a target that has shared libraries, so hardcoding this leaves every
+-    # throwing C++ program unlinkable even though `libgcc_s.so` is built and
+-    # findable. Same predicate the monolithic build uses.
++    (lib.enableFeature enableShared "host-shared")
+     (lib.enableFeature enableTargetShared "shared")
+     "--enable-default-pie"
+     "--enable-languages=${
