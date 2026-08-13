@@ -1,54 +1,125 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/34] awesome: use finalAttrs
-Date: Thu, 13 Aug 2026 20:20:38 +0000
-Message-ID: <552408.patch.3b5f5510c550@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/34] azuredatastudio: use finalAttrs
+Date: Thu, 13 Aug 2026 20:20:39 +0000
+Message-ID: <552408.patch.38fe9457b714@nixpkgs.nixlore.dev>
 In-Reply-To: <552408@nixpkgs.nixlore.dev>
 References: <552408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552408/commits/3b5f5510c55095a99f4b7e5f766e4c537cf25088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552408/commits/38fe9457b714c2b5e41a37beb248d0a935cebc97
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/aw/awesome/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/az/azuredatastudio/package.nix | 36 ++++++++++-----------
+ 1 file changed, 18 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/by-name/aw/awesome/package.nix b/pkgs/by-name/aw/awesome/package.nix
-index ee838e6c236e..6af2274559b3 100644
---- a/pkgs/by-name/aw/awesome/package.nix
-+++ b/pkgs/by-name/aw/awesome/package.nix
-@@ -55,14 +55,14 @@ let
-   inherit (texFunctions) fontsConf;
+diff --git a/pkgs/by-name/az/azuredatastudio/package.nix b/pkgs/by-name/az/azuredatastudio/package.nix
+index 6739d0cac653..54c456f46b8c 100644
+--- a/pkgs/by-name/az/azuredatastudio/package.nix
++++ b/pkgs/by-name/az/azuredatastudio/package.nix
+@@ -93,7 +93,7 @@ let
+     noDisplay = true;
+   };
  in
- 
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "awesome";
-   version = "4.3";
  
-   src = fetchFromGitHub {
-     owner = "awesomewm";
-     repo = "awesome";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     sha256 = "1i7ajmgbsax4lzpgnmkyv35x8vxqi0j84a14k6zys4blx94m9yjf";
-   };
+   pname = "azuredatastudio";
+   version = "1.49.1";
+@@ -104,7 +104,7 @@ stdenv.mkDerivation rec {
+   ];
  
-@@ -146,7 +146,7 @@ stdenv.mkDerivation rec {
+   src = fetchurl {
+-    name = "${pname}-${version}.tar.gz";
++    name = "azuredatastudio-${finalAttrs.version}.tar.gz";
  
-   cmakeFlags = [
-     #"-DGENERATE_MANPAGES=ON"
--    "-DOVERRIDE_VERSION=${version}"
-+    "-DOVERRIDE_VERSION=${finalAttrs.version}"
-   ]
-   ++ lib.optional lua.pkgs.isLuaJIT "-DLUA_LIBRARY=${lua}/lib/libluajit-5.1.so";
+     # Url can be found at: https://github.com/microsoft/azuredatastudio/releases
+     # In the downloads table for Linux .tar.gz
+@@ -129,18 +129,18 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     runHook preInstall
  
-@@ -185,4 +185,4 @@ stdenv.mkDerivation rec {
-     ];
-     platforms = lib.platforms.linux;
+-    install -D ${targetPath}/resources/app/resources/linux/code.png $out/share/icons/azuredatastudio.png
++    install -D ${finalAttrs.targetPath}/resources/app/resources/linux/code.png $out/share/icons/azuredatastudio.png
+ 
+     runHook postInstall
+   '';
+ 
+   # change this to azuredatastudio-insiders for insiders releases
+   edition = "azuredatastudio";
+-  targetPath = "$out/${edition}";
++  targetPath = "$out/${finalAttrs.edition}";
+ 
+   unpackPhase = ''
+-    mkdir -p ${targetPath}
+-    ${gnutar}/bin/tar xf $src --strip 1 -C ${targetPath}
++    mkdir -p ${finalAttrs.targetPath}
++    ${gnutar}/bin/tar xf $src --strip 1 -C ${finalAttrs.targetPath}
+   '';
+ 
+   sqltoolsserviceRpath = lib.makeLibraryPath [
+@@ -154,7 +154,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   # this will most likely need to be updated when azuredatastudio's version changes
+-  sqltoolsservicePath = "${targetPath}/resources/app/extensions/mssql/sqltoolsservice/Linux/5.0.20240724.1";
++  sqltoolsservicePath = "${finalAttrs.targetPath}/resources/app/extensions/mssql/sqltoolsservice/Linux/5.0.20240724.1";
+ 
+   rpath = lib.concatStringsSep ":" [
+     (lib.makeLibraryPath [
+@@ -185,22 +185,22 @@ stdenv.mkDerivation rec {
+       stdenv.cc.cc
+       systemd
+     ])
+-    targetPath
+-    sqltoolsserviceRpath
++    finalAttrs.targetPath
++    finalAttrs.sqltoolsserviceRpath
+   ];
+ 
+   preFixup = ''
+     fix_sqltoolsservice()
+     {
+-      mv ${sqltoolsservicePath}/$1 ${sqltoolsservicePath}/$1_old
++      mv ${finalAttrs.sqltoolsservicePath}/$1 ${finalAttrs.sqltoolsservicePath}/$1_old
+       patchelf \
+         --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" \
+-        ${sqltoolsservicePath}/$1_old
++        ${finalAttrs.sqltoolsservicePath}/$1_old
+ 
+       makeWrapper \
+-        ${sqltoolsservicePath}/$1_old \
+-        ${sqltoolsservicePath}/$1 \
+-        --set LD_LIBRARY_PATH ${sqltoolsserviceRpath}
++        ${finalAttrs.sqltoolsservicePath}/$1_old \
++        ${finalAttrs.sqltoolsservicePath}/$1 \
++        --set LD_LIBRARY_PATH ${finalAttrs.sqltoolsserviceRpath}
+     }
+ 
+     fix_sqltoolsservice MicrosoftSqlToolsServiceLayer
+@@ -209,13 +209,13 @@ stdenv.mkDerivation rec {
+ 
+     patchelf \
+       --set-interpreter "${stdenv.cc.bintools.dynamicLinker}" \
+-      ${targetPath}/${edition}
++      ${finalAttrs.targetPath}/${finalAttrs.edition}
+ 
+     mkdir -p $out/bin
+     makeWrapper \
+-      ${targetPath}/bin/${edition} \
++      ${finalAttrs.targetPath}/bin/${finalAttrs.edition} \
+       $out/bin/azuredatastudio \
+-      --set LD_LIBRARY_PATH ${rpath}
++      --set LD_LIBRARY_PATH ${finalAttrs.rpath}
+   '';
+ 
+   meta = {
+@@ -227,4 +227,4 @@ stdenv.mkDerivation rec {
+     platforms = [ "x86_64-linux" ];
+     mainProgram = "azuredatastudio";
    };
 -}
 +})
