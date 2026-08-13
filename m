@@ -1,64 +1,48 @@
-From: "mettke" <mettke@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Backport_to_Stable:_codex_0.133.0_=E2=86=92_0.146.0?=
-Date: Thu, 13 Aug 2026 08:49:02 +0000
-Message-ID: <552214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight-qt: pin ffmpeg to 8
+Date: Thu, 13 Aug 2026 08:55:53 +0000
+Message-ID: <552212.c5278187861@nixpkgs.nixlore.dev>
+In-Reply-To: <552212@nixpkgs.nixlore.dev>
+References: <552212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552214
-X-GitHub-Login: mettke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552212#issuecomment-5278187861
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Package name
+## :white_check_mark: `nixpkgs-review` result
 
-codex
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
 
-### Version in unstable
+Command: `nixpkgs-review pr 552212`
+Commit: [`b42f6f7412e374f0c38b9c93a982a0aa76f9e207`](https://github.com/NixOS/nixpkgs/commit/b42f6f7412e374f0c38b9c93a982a0aa76f9e207) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b42f6f7412e374f0c38b9c93a982a0aa76f9e207..pull/552212/head))
+Merge: [`2f7fdc374814c7958272137fd314f44e671dff00`](https://github.com/NixOS/nixpkgs/commit/2f7fdc374814c7958272137fd314f44e671dff00)
 
-0.146.0
-
-### Version in stable
-
-0.133.0
-
-### Reasoning for backport
-
-The current stable NixOS 26.05 package ships Codex `0.133.0`, which appears to be incompatible with the current OpenAI Codex backend during remote context compaction.
-
-The failure is reproducible with:
-
-```text
-Error running remote compact task: unexpected status 404 Not Found:
-{"detail":"Not Found"},
-url: https://chatgpt.com/backend-api/codex/responses/compact
-```
-
-Since this breaks normal Codex operation on the stable branch rather than merely missing newer features, backporting the newer Codex release would restore compatibility with the currently deployed backend.
-
-
-### Notify maintainers
-
-
+Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/31683680460/attempts/1
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+port+to+stable%22+).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- moonlight-qt
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/552214
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- moonlight-qt
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- moonlight-qt
