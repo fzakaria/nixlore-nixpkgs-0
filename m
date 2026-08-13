@@ -1,21 +1,15 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dnscrypt-proxy: fix `.settings` type
-Date: Thu, 13 Aug 2026 00:16:21 +0000
-Message-ID: <548856.r4922238175@nixpkgs.nixlore.dev>
-In-Reply-To: <548856@nixpkgs.nixlore.dev>
-References: <548856@nixpkgs.nixlore.dev>
+Subject: Re: nixos/openthread-border-router: otbr-web cannot access local otbr-agent
+Date: Thu, 13 Aug 2026 05:00:55 +0000
+Message-ID: <548896.c5276165943@nixpkgs.nixlore.dev>
+In-Reply-To: <548896@nixpkgs.nixlore.dev>
+References: <548896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548856#pullrequestreview-4922238175
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548896#issuecomment-5276165943
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-These changes look good to me and I have tested them locally.
-
-Please update you commit message to align with the commit conventions (your changes touch the NixOS module, rather than the Nixpkgs package, so the commit message should be prefixed with `nixos/`).
-
-https://github.com/NixOS/nixpkgs/blob/fe168a17ee8a8a4eb68c22c6cf18d730a8361aed/nixos/README.md?plain=1#L15-L21
+This should be fixed by https://github.com/NixOS/nixpkgs/pull/552119
