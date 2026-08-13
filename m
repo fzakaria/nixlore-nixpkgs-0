@@ -1,19 +1,17 @@
-From: "demyanrogozhin" <demyanrogozhin@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] particl-core: 23.2.9.0 -> 23.2.10.0
-Date: Wed, 12 Aug 2026 21:54:23 +0000
-Message-ID: <531538.r4921446516@nixpkgs.nixlore.dev>
-In-Reply-To: <531538@nixpkgs.nixlore.dev>
-References: <531538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netbox-*: remove (moved to netboxPlugins package set)
+Date: Thu, 13 Aug 2026 18:03:35 +0000
+Message-ID: <531181.c5284517062@nixpkgs.nixlore.dev>
+In-Reply-To: <531181@nixpkgs.nixlore.dev>
+References: <531181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531538#pullrequestreview-4921446516
-X-GitHub-Login: demyanrogozhin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531181#issuecomment-5284517062
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> need aliases
 
-👍
-
-Reviewed-by: demyanrogozhin <demyanrogozhin@users.noreply.github.com>
+like this?
