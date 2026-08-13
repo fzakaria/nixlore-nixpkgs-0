@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.16.2 -> 0.16.3
-Date: Thu, 13 Aug 2026 20:20:43 +0000
-Message-ID: <552360.merged.1786652443@nixpkgs.nixlore.dev>
-In-Reply-To: <552360@nixpkgs.nixlore.dev>
-References: <552360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimoji: 1.3.0 -> 1.4.0
+Date: Thu, 13 Aug 2026 20:20:56 +0000
+Message-ID: <552354.r4931257498@nixpkgs.nixlore.dev>
+In-Reply-To: <552354@nixpkgs.nixlore.dev>
+References: <552354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552360
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552354#pullrequestreview-4931257498
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 7059861d0262a1904d1e0768b76f2fccdcb92bb5.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>
