@@ -1,41 +1,44 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knockoutcitylauncher: init at 2.4.6
-Date: Thu, 13 Aug 2026 16:13:42 +0000
-Message-ID: <550811.rc3777065942@nixpkgs.nixlore.dev>
-In-Reply-To: <550811.patch.7817c77a65fd@nixpkgs.nixlore.dev>
-References: <550811@nixpkgs.nixlore.dev> <550811.patch.7817c77a65fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tombi: 1.2.7 -> 1.4.0
+Date: Thu, 13 Aug 2026 16:28:54 +0000
+Message-ID: <550822.c5283465619@nixpkgs.nixlore.dev>
+In-Reply-To: <550822@nixpkgs.nixlore.dev>
+References: <550822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550811#discussion_r3777065942
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550822#issuecomment-5283465619
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kn/knockoutcitylauncher/package.nix b/pkgs/by-name/kn/knockoutcitylauncher/package.nix
-> @@ -0,0 +1,111 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "kocxyz";
-> +    repo = "Launcher";
-> +    tag = "v${version}";
-> +    hash = "sha256-INwJ6j1KNm9ABETN0bwUijFS4stM2LQdjDMSMprwQTQ=";
-> +  };
-> +in
-> +buildNpmPackage rec {
+## :white_check_mark: `nixpkgs-review` result
 
-please don't use `rec` and don't reuse attributes from the package in other attributes.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
 
-the right way to do it is like this:
+Command: `nixpkgs-review pr 550822`
+Commit: [`091e271918ba9df7d4302de80c2309da8ca5ea9c`](https://github.com/NixOS/nixpkgs/commit/091e271918ba9df7d4302de80c2309da8ca5ea9c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/091e271918ba9df7d4302de80c2309da8ca5ea9c..pull/550822/head))
+Merge: [`400c9ee125ae56f30d26fcbdcddf25eaa3771338`](https://github.com/NixOS/nixpkgs/commit/400c9ee125ae56f30d26fcbdcddf25eaa3771338)
 
-```nix
-buildNpmPackage (finalAttrs: {
-  version = "1.2.3";
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/31719985019/attempts/1
 
-  installPhase = ''
-    mkdir $out/foo/${finalAttrs.version}
-  '';
-})
-```
+---
+### `x86_64-linux`
 
-the reason is that whenever someone later does `pkgs.yourpackage.overrideAttrs (_: { version = "1.2.5"; })`, this is the only way this would actually be picked up.
+  :white_check_mark: 1 package built:
+
+- tombi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tombi
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tombi
