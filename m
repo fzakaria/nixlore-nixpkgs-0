@@ -1,29 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/krill: init
-Date: Thu, 13 Aug 2026 13:54:06 +0000
-Message-ID: <552258.rc3775960411@nixpkgs.nixlore.dev>
-In-Reply-To: <552258.patch.b6e03e62a22f@nixpkgs.nixlore.dev>
-References: <552258@nixpkgs.nixlore.dev> <552258.patch.b6e03e62a22f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] microcode-intel: 20260811 -> 20260812
+Date: Thu, 13 Aug 2026 13:54:07 +0000
+Message-ID: <552265.merged.1786629247@nixpkgs.nixlore.dev>
+In-Reply-To: <552265@nixpkgs.nixlore.dev>
+References: <552265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552258#discussion_r3775960411
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552265
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kr/krill/package.nix b/pkgs/by-name/kr/krill/package.nix
-> @@ -29,7 +33,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +  doInstallCheck = true;
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  versionCheckProgramArg = "--version";
-> +
-> +  passthru.tests = { inherit (nixosTests) krill; };
-> +
->    meta = {
-> +    mainProgram = "krillc";
-
-Isn't krill the right entrypoint?
-
-Would at least allow us to ship it without lib.getExe' on the module.
+Merged into release-26.05 as ff8722d5e4baa3cefb951be3d0b30d712c094a67.
