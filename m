@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gimoji: 1.3.0 -> 1.4.0
-Date: Thu, 13 Aug 2026 17:10:11 +0000
-Message-ID: <552354.patch.0c2665029791@nixpkgs.nixlore.dev>
-In-Reply-To: <552354@nixpkgs.nixlore.dev>
-References: <552354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hk: 1.54.0 -> 1.55.0
+Date: Thu, 13 Aug 2026 17:12:02 +0000
+Message-ID: <552315.c5283969029@nixpkgs.nixlore.dev>
+In-Reply-To: <552315@nixpkgs.nixlore.dev>
+References: <552315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552354/commits/0c2665029791ec0cba94ce4463e9afd9e10bff34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552315#issuecomment-5283969029
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gimoji/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@typedrat wants to merge this PR.
 
-diff --git a/pkgs/by-name/gi/gimoji/package.nix b/pkgs/by-name/gi/gimoji/package.nix
-index c4ec092efaa5..6352b07d1cf9 100644
---- a/pkgs/by-name/gi/gimoji/package.nix
-+++ b/pkgs/by-name/gi/gimoji/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gimoji";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "zeenix";
-     repo = "gimoji";
-     rev = finalAttrs.version;
--    hash = "sha256-2YalpSPG5qzIW/CHlTVnKcvBi0eqD3B5K/KXE7mJwM0=";
-+    hash = "sha256-YfKMawhoLyWXy37/qegpR4EuyrKPIEBxUmnIPtuJnxU=";
-   };
- 
--  cargoHash = "sha256-t2SE3xvLNVra2hU+Fa81dHbopIbl7GgOcef6tUGdbTE=";
-+  cargoHash = "sha256-6RJj1DwZzRVQgExg5E4izrUeHtUdRAXcNQJPAAv3ya0=";
- 
-   meta = {
-     description = "Easily add emojis to your git commit messages";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :x: typedrat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: typedrat is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
