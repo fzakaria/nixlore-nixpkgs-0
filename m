@@ -1,18 +1,15 @@
-From: "lnk3" <lnk3@users.noreply.github.com>
+From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] m4b-tool: init at 0.5.2
-Date: Thu, 13 Aug 2026 18:45:08 +0000
-Message-ID: <550892.c5284972566@nixpkgs.nixlore.dev>
-In-Reply-To: <550892@nixpkgs.nixlore.dev>
-References: <550892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwinfo: 25.4 -> 25.5
+Date: Thu, 13 Aug 2026 18:52:36 +0000
+Message-ID: <550878.c5285048586@nixpkgs.nixlore.dev>
+In-Reply-To: <550878@nixpkgs.nixlore.dev>
+References: <550878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550892#issuecomment-5284972566
-X-GitHub-Login: lnk3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550878#issuecomment-5285048586
+X-GitHub-Login: bobvanderlinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I made some minor changes.
-- A linter told me description shouldn't contain the package name.
-- I added ffmpeg and mp4v2 as runtime deps
-- Following #257324 the license changes if fdk-aac-encoder is used.
+Oof you're right. share/bash-completion wasn't part of the bin output. I created https://github.com/NixOS/nixpkgs/pull/552376 to replace this PR, so that bash completion is added correctly.
