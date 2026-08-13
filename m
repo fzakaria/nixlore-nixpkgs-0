@@ -1,21 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tractor: 5.1.0 -> 5.2.0
-Date: Thu, 13 Aug 2026 15:38:41 +0000
-Message-ID: <550784.rc3776784694@nixpkgs.nixlore.dev>
-In-Reply-To: <550784.patch.5695c7a0f4ac@nixpkgs.nixlore.dev>
-References: <550784@nixpkgs.nixlore.dev> <550784.patch.5695c7a0f4ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turnon: 2.9.3 -> 3.2.2
+Date: Thu, 13 Aug 2026 15:40:37 +0000
+Message-ID: <550843.merged.1786635637@nixpkgs.nixlore.dev>
+In-Reply-To: <550843@nixpkgs.nixlore.dev>
+References: <550843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550784#discussion_r3776784694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550843
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/tractor/package.nix b/pkgs/by-name/tr/tractor/package.nix
-> @@ -17,7 +17,7 @@
->  
->  let
->    # This package should be updated together with pkgs/by-name/ca/carburetor/package.nix
-
-What about this comment?
+Merged into master as fc12c7b9b97130dca23076ec271cb817c92e5173.
