@@ -1,40 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.kagglesdk: 0.1.36 -> 0.1.37
-Date: Thu, 13 Aug 2026 10:43:45 +0000
-Message-ID: <552239.patch.41357c1b1372@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.kaggle: cleanup
+Date: Thu, 13 Aug 2026 10:43:46 +0000
+Message-ID: <552239.patch.c5572d0112d0@nixpkgs.nixlore.dev>
 In-Reply-To: <552239@nixpkgs.nixlore.dev>
 References: <552239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552239/commits/41357c1b13722570d4e4864f2b2c299e275bb204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552239/commits/c5572d0112d03ad971d87db8ec03231761fc539d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/kagglesdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/kaggle/default.nix           | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/kagglesdk/default.nix b/pkgs/development/python-modules/kagglesdk/default.nix
-index ed903ed7283f..af940a9241f3 100644
---- a/pkgs/development/python-modules/kagglesdk/default.nix
-+++ b/pkgs/development/python-modules/kagglesdk/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/kaggle/default.nix b/pkgs/development/python-modules/kaggle/default.nix
+index 4b2f24d2a3e9..d336af199da2 100644
+--- a/pkgs/development/python-modules/kaggle/default.nix
++++ b/pkgs/development/python-modules/kaggle/default.nix
+@@ -1,30 +1,35 @@
+ {
+-  bleach,
++  lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
+   hatchling,
++
++  # dependencies
++  bleach,
+   jupytext,
+   kagglesdk,
+-  lib,
+   packaging,
+   protobuf,
+   python-dateutil,
+   python-dotenv,
+   python-slugify,
+-  pytestCheckHook,
+   requests,
+   six,
+   tqdm,
+   urllib3,
++
++  # tests
++  pytestCheckHook,
+   writableTmpDirAsHomeHook,
+ }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "kagglesdk";
--  version = "0.1.36";
-+  version = "0.1.37";
+-  __structuredAttrs = true;
+-
+   pname = "kaggle";
+   version = "2.2.4";
    pyproject = true;
-   __structuredAttrs = true;
++  __structuredAttrs = true;
  
-@@ -21,7 +21,7 @@ buildPythonPackage (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "Kaggle";
-     repo = "kagglesdk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-a7+/bAqRJyETzBFqD5AlrJsMtF227GLdM7EnYTlcfso=";
-+    hash = "sha256-R88x9jlvY2UIksiDjgQJHvb+dpkda1GPYwEh9KWkZi4=";
+@@ -68,7 +73,7 @@ buildPythonPackage (finalAttrs: {
+     description = "Official Kaggle CLI";
+     mainProgram = "kaggle";
+     homepage = "https://github.com/Kaggle/kaggle-cli";
+-    changelog = "https://github.com/Kaggle/kaggle-cli/blob/v${finalAttrs.version}/CHANGELOG.md";
++    changelog = "https://github.com/Kaggle/kaggle-cli/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ daniel-fahey ];
    };
- 
-   build-system = [
