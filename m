@@ -1,19 +1,44 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scion: 0.12.0 -> 0.15.1
-Date: Thu, 13 Aug 2026 15:26:38 +0000
-Message-ID: <551948.rc3776686754@nixpkgs.nixlore.dev>
-In-Reply-To: <551948.rc3772504803@nixpkgs.nixlore.dev>
-References: <551948@nixpkgs.nixlore.dev> <551948.rc3772504803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire-control-center: init at 0.5.0
+Date: Thu, 13 Aug 2026 15:27:53 +0000
+Message-ID: <552010.c5282447468@nixpkgs.nixlore.dev>
+In-Reply-To: <552010@nixpkgs.nixlore.dev>
+References: <552010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551948#discussion_r3776686754
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552010#issuecomment-5282447468
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scion/package.nix b/pkgs/by-name/sc/scion/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-Wow, I wasn’t aware of this syntax: https://github.com/NixOS/nixpkgs/blob/694ec77d310922a2e6231d5c1806154bea5859ea/pkgs/stdenv/generic/make-derivation.nix#L791
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
-(Nor did I know the attr. Thanks for the enlightenment!)
+Command: `nixpkgs-review pr 552010`
+Commit: [`1c22317831143e33864cb30d789b27a13f5503c6`](https://github.com/NixOS/nixpkgs/commit/1c22317831143e33864cb30d789b27a13f5503c6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1c22317831143e33864cb30d789b27a13f5503c6..pull/552010/head))
+Merge: [`6d5635f7f397885f5afcb63a57a8680f923fb879`](https://github.com/NixOS/nixpkgs/commit/6d5635f7f397885f5afcb63a57a8680f923fb879)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/31715117371/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pipewire-control-center
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pipewire-control-center
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pipewire-control-center
