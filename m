@@ -1,21 +1,37 @@
-From: "necrophcodr" <necrophcodr@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ironwail: Can't find ironwail.pak
-Date: Thu, 13 Aug 2026 12:03:50 +0000
-Message-ID: <551949.c5280137627@nixpkgs.nixlore.dev>
-In-Reply-To: <551949@nixpkgs.nixlore.dev>
-References: <551949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] florist: unpin gnat13
+Date: Thu, 13 Aug 2026 12:06:00 +0000
+Message-ID: <551934.c5280161877@nixpkgs.nixlore.dev>
+In-Reply-To: <551934@nixpkgs.nixlore.dev>
+References: <551934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551949#issuecomment-5280137627
-X-GitHub-Login: necrophcodr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551934#issuecomment-5280161877
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since Ironwail is based on Quakespasm, which is also in Nixpkgs, I had a look at the package for that. It appears that it avoids the problem by just putting both files in `$out/bin`:
-> 
-> https://github.com/NixOS/nixpkgs/blob/97f3a05a872b93da220d5ac96e39f122a5eb1b10/pkgs/by-name/qu/quakespasm/package.nix#L84-L88
-> 
-> Is there a particular reason for putting the files in separate directories? Otherwise the Ironwail package could just do the same.
+## :white_check_mark: `nixpkgs-review` result
 
-This is actually based on the existing Quakespasm package at the time, if I recall correctly, so if that works there it should probably work here too.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 551934`
+Commit: [`75420b8d77fa71df05e19138326132d92943caf5`](https://github.com/NixOS/nixpkgs/commit/75420b8d77fa71df05e19138326132d92943caf5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/75420b8d77fa71df05e19138326132d92943caf5..pull/551934/head))
+Merge: [`88ae146b0eafd809c8ba88a5ea4684dc45a00afe`](https://github.com/NixOS/nixpkgs/commit/88ae146b0eafd809c8ba88a5ea4684dc45a00afe)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/31698137961/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- florist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- florist
