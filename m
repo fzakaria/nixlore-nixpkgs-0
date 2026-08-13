@@ -1,94 +1,150 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pianotrans: drop
-Date: Thu, 13 Aug 2026 08:09:20 +0000
-Message-ID: <552202.patch.83e6090d1801@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.piano-transcription-inference: drop
+Date: Thu, 13 Aug 2026 08:09:21 +0000
+Message-ID: <552202.patch.bf55b4a6ed15@nixpkgs.nixlore.dev>
 In-Reply-To: <552202@nixpkgs.nixlore.dev>
 References: <552202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552202/commits/83e6090d1801915f1845f6faa994e5f00a3f9f00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552202/commits/bf55b4a6ed1577b567c8b6fb5c8a2eda8c31b869
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pi/pianotrans/package.nix        | 43 -------------------
+ .../piano-transcription-inference/default.nix | 83 -------------------
  .../rocm-modules/release-attrPaths.json       |  1 -
- pkgs/top-level/aliases.nix                    |  1 +
- 3 files changed, 1 insertion(+), 44 deletions(-)
- delete mode 100644 pkgs/by-name/pi/pianotrans/package.nix
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  4 -
+ 4 files changed, 1 insertion(+), 88 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/piano-transcription-inference/default.nix
 
-diff --git a/pkgs/by-name/pi/pianotrans/package.nix b/pkgs/by-name/pi/pianotrans/package.nix
+diff --git a/pkgs/development/python-modules/piano-transcription-inference/default.nix b/pkgs/development/python-modules/piano-transcription-inference/default.nix
 deleted file mode 100644
-index a52b8ca5cebb..000000000000
---- a/pkgs/by-name/pi/pianotrans/package.nix
+index ee27efa042b5..000000000000
+--- a/pkgs/development/python-modules/piano-transcription-inference/default.nix
 +++ /dev/null
-@@ -1,43 +0,0 @@
+@@ -1,83 +0,0 @@
 -{
 -  lib,
--  fetchFromGitHub,
--  python3,
--  ffmpeg,
+-  buildPythonPackage,
+-  fetchPypi,
+-  fetchpatch,
+-  fetchurl,
+-  librosa,
+-  matplotlib,
+-  mido,
+-  setuptools,
+-  torch,
+-  torchlibrosa,
 -}:
 -
--python3.pkgs.buildPythonApplication (finalAttrs: {
--  pname = "pianotrans";
--  version = "1.0.1";
+-buildPythonPackage rec {
+-  pname = "piano-transcription-inference";
+-  version = "0.0.6";
 -  pyproject = true;
 -
--  src = fetchFromGitHub {
--    owner = "azuwis";
--    repo = "pianotrans";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-gRbyUQmPtGvx5QKAyrmeJl0stp7hwLBWwjSbJajihdE=";
+-  src = fetchPypi {
+-    pname = "piano_transcription_inference";
+-    inherit version;
+-    hash = "sha256-tt0A+bS8rLYUByXwO0E5peD0rNNaaeSSpdH3NOz70jE=";
 -  };
 -
--  build-system = with python3.pkgs; [ setuptools ];
+-  checkpoint = fetchurl {
+-    name = "piano-transcription-inference.pth";
+-    # The download url can be found in
+-    # https://github.com/qiuqiangkong/piano_transcription_inference/blob/master/piano_transcription_inference/inference.py
+-    url = "https://zenodo.org/record/4034264/files/CRNN_note_F1%3D0.9677_pedal_F1%3D0.9186.pth?download=1";
+-    hash = "sha256-w/qXMHJb9Kdi8cFLyAzVmG6s2gGwJvWkolJc1geHYUE=";
+-  };
 -
--  dependencies = with python3.pkgs; [
--    piano-transcription-inference
--    resampy
--    tkinter
+-  build-system = [ setuptools ];
+-
+-  dependencies = [
+-    librosa
+-    matplotlib
+-    mido
 -    torch
+-    torchlibrosa
 -  ];
 -
--  # Project has no tests
--  doCheck = false;
--
--  makeWrapperArgs = [
--    ''--prefix PATH : "${lib.makeBinPath [ ffmpeg ]}"''
+-  patches = [
+-    # Fix run against librosa 0.10.0
+-    # https://github.com/qiuqiangkong/piano_transcription_inference/pull/14
+-    (fetchpatch {
+-      url = "https://github.com/qiuqiangkong/piano_transcription_inference/commit/b2d448916be771cd228f709c23c474942008e3e8.patch";
+-      hash = "sha256-8O4VtFij//k3fhcbMRz4J8Iz4AdOPLkuk3UTxuCSy8U=";
+-    })
+-    (fetchpatch {
+-      url = "https://github.com/qiuqiangkong/piano_transcription_inference/commit/61443632dc5ea69a072612b6fa3f7da62c96b72c.patch";
+-      hash = "sha256-I9+Civ95BnPUX0WQhTU/pGQruF5ctIgkIdxCK+xO3PE=";
+-    })
 -  ];
+-
+-  postPatch = ''
+-    substituteInPlace piano_transcription_inference/inference.py --replace \
+-      "checkpoint_path='{}/piano_transcription_inference_data/note_F1=0.9677_pedal_F1=0.9186.pth'.format(str(Path.home()))" \
+-      "checkpoint_path='$out/share/checkpoint.pth'"
+-  '';
+-
+-  postInstall = ''
+-    mkdir "$out/share"
+-    ln -s "${checkpoint}" "$out/share/checkpoint.pth"
+-  '';
+-
+-  # Project has no tests.
+-  # In order to make pythonImportsCheck work, NUMBA_CACHE_DIR env var need to
+-  # be set to a writable dir (https://github.com/numba/numba/issues/4032#issuecomment-488102702).
+-  # pythonImportsCheck has no pre* hook, use checkPhase to workaround that.
+-  checkPhase = ''
+-    export NUMBA_CACHE_DIR="$(mktemp -d)"
+-  '';
+-  pythonImportsCheck = [ "piano_transcription_inference" ];
 -
 -  meta = {
--    description = "Simple GUI for ByteDance's Piano Transcription with Pedals";
--    mainProgram = "pianotrans";
--    homepage = "https://github.com/azuwis/pianotrans";
+-    description = "Piano transcription inference package";
+-    homepage = "https://github.com/qiuqiangkong/piano_transcription_inference";
 -    license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ azuwis ];
 -  };
--})
+-}
 diff --git a/pkgs/development/rocm-modules/release-attrPaths.json b/pkgs/development/rocm-modules/release-attrPaths.json
-index 5e1c5eb793d2..acd727bde632 100644
+index acd727bde632..d0e8ae8d9a44 100644
 --- a/pkgs/development/rocm-modules/release-attrPaths.json
 +++ b/pkgs/development/rocm-modules/release-attrPaths.json
-@@ -181,7 +181,6 @@
-     "peek",
-     "petsc",
-     "pfft",
--    "pianotrans",
-     "piper-phonemize",
-     "piper-tts",
-     "pnetcdf",
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 79054c6798f2..aa1cf1b21744 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1941,6 +1941,7 @@ mapAliases {
-   php81 = throw "php81 is EOL"; # Added 2025-10-04
-   php81Extensions = throw "php81 is EOL"; # Added 2025-10-04
-   php81Packages = throw "php81 is EOL"; # Added 2025-10-04
-+  pianotrans = throw "'pianotrans' has been removed because its dependency 'piano-transcription-inference' was unmaintained"; # Added 2026-08-13
-   picom-next = throw "'picom-next' has been renamed to/replaced by 'picom'"; # Converted to throw 2025-10-27
-   pidgin-carbons = throw "'pidgin-carbons' has been renamed to/replaced by 'pidginPackages.pidgin-carbons'"; # Converted to throw 2025-10-27
-   pidgin-indicator = throw "'pidgin-indicator' has been renamed to/replaced by 'pidginPackages.pidgin-indicator'"; # Converted to throw 2025-10-27
+@@ -447,7 +447,6 @@
+     "python3Packages.petsctools",
+     "python3Packages.pettingzoo",
+     "python3Packages.pgmpy",
+-    "python3Packages.piano-transcription-inference",
+     "python3Packages.piper-phonemize",
+     "python3Packages.pocket-tts",
+     "python3Packages.pomegranate",
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 46a3613e376e..803b9c30e156 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -457,6 +457,7 @@ mapAliases {
+   peakrdl = throw "'peakrdl' has been renamed to/replaced by 'peakrdl-cli'"; # added 2026-07-14
+   pep257 = throw "'pep257' has been renamed to/replaced by 'pydocstyle'"; # Converted to throw 2025-10-29
+   percol = throw "percol has been removed because it hasn't been updated since 2019"; # added 2025-05-25
++  piano-transcription-inference = throw "'piano-transcription-inference' has been removed, because its upstream repo was archived in 2025."; # added 2026-08-13
+   pilight = throw "'pilight' has been removed, because it is unmaintained since 2019 and the integration was removed from Home Assistant."; # added 2026-05-06
+   pillow-avif-plugin = throw "'pillow-avif-plugin' has been removed because 'pillow' has native avif support since 11.3"; # added 2025-11-26
+   pinecone-client = warnAlias "'pinecone-client' has been renamed to 'pinecone'" pinecone; # added 2026-07-22
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index e0f1a6e4fe78..6e0311e550ed 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13226,10 +13226,6 @@ self: super: with self; {
+ 
+   pi1wire = callPackage ../development/python-modules/pi1wire { };
+ 
+-  piano-transcription-inference =
+-    callPackage ../development/python-modules/piano-transcription-inference
+-      { };
+-
+   piccata = callPackage ../development/python-modules/piccata { };
+ 
+   piccolo = callPackage ../development/python-modules/piccolo { };
