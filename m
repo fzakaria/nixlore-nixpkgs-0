@@ -1,30 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-privacy: patch Python 3.14 incompatibility
-Date: Thu, 13 Aug 2026 11:20:51 +0000
-Message-ID: <552228.rc3774868514@nixpkgs.nixlore.dev>
-In-Reply-To: <552228.patch.0057ba7cf74d@nixpkgs.nixlore.dev>
-References: <552228@nixpkgs.nixlore.dev> <552228.patch.0057ba7cf74d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] zvbi: 0.2.44 -> 0.2.45
+Date: Thu, 13 Aug 2026 11:20:54 +0000
+Message-ID: <552248.r4926412313@nixpkgs.nixlore.dev>
+In-Reply-To: <552248@nixpkgs.nixlore.dev>
+References: <552248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552228#discussion_r3774868514
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552248#pullrequestreview-4926412313
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-privacy/package.nix b/pkgs/by-name/gi/git-privacy/package.nix
-> @@ -13,39 +13,47 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-> [...]
->    ];
->  
->    nativeCheckInputs = with python3.pkgs; [
-> -    git
-> +    gitMinimal
-> +    packaging
->      pytestCheckHook
-> +    setuptools
+Approved.
 
-```suggestion
-    pytestCheckHook
-```
-we already have those in the env
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
