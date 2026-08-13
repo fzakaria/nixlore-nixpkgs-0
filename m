@@ -1,19 +1,17 @@
-From: "thbemme" <thbemme@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 153.0.3-1 -> 153.0.4-1
-Date: Thu, 13 Aug 2026 05:28:48 +0000
-Message-ID: <551782.c5276346061@nixpkgs.nixlore.dev>
-In-Reply-To: <551782@nixpkgs.nixlore.dev>
-References: <551782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crystfel: 0.12.0 -> 0.13.0
+Date: Thu, 13 Aug 2026 05:31:44 +0000
+Message-ID: <551759.c5276364426@nixpkgs.nixlore.dev>
+In-Reply-To: <551759@nixpkgs.nixlore.dev>
+References: <551759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551782#issuecomment-5276346061
-X-GitHub-Login: thbemme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551759#issuecomment-5276364426
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Build seems fine but the search engine list is empty.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Running Librewolf with empty profile `librewolf --profile /tmp` does show configured search engines for me:
-
-https://github.com/user-attachments/assets/18420d36-dc9b-426b-920e-e006613ce4c3
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7385
