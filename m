@@ -1,30 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hk: 1.54.0 -> 1.55.0
-Date: Thu, 13 Aug 2026 17:12:02 +0000
-Message-ID: <552315.c5283969029@nixpkgs.nixlore.dev>
-In-Reply-To: <552315@nixpkgs.nixlore.dev>
-References: <552315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xroar: init at 1.13.0.dev-unstable-2026-08-07
+Date: Thu, 13 Aug 2026 17:13:03 +0000
+Message-ID: <552319.rc3777515550@nixpkgs.nixlore.dev>
+In-Reply-To: <552319.patch.f59f0a140820@nixpkgs.nixlore.dev>
+References: <552319@nixpkgs.nixlore.dev> <552319.patch.f59f0a140820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552315#issuecomment-5283969029
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552319#discussion_r3777515550
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@typedrat wants to merge this PR.
+> diff --git a/pkgs/by-name/xr/xroar/package.nix b/pkgs/by-name/xr/xroar/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    ./autogen.sh
+> +    ./configure --prefix=$out
+> +  '';
+> +
+> +  buildPhase = ''
+> +    make
+> +  '';
+> +
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :x: typedrat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: typedrat is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+```suggestion
+```
+This is actually the default behavior for `buildPhase`.
