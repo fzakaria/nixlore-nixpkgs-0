@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stellar-core: fix build with rustc 1.97
-Date: Thu, 13 Aug 2026 14:04:37 +0000
-Message-ID: <550520.c5281487418@nixpkgs.nixlore.dev>
-In-Reply-To: <550520@nixpkgs.nixlore.dev>
-References: <550520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dashscope: 1.25.9 -> 1.26.6
+Date: Thu, 13 Aug 2026 16:20:33 +0000
+Message-ID: <550380.merged.1786638033@nixpkgs.nixlore.dev>
+In-Reply-To: <550380@nixpkgs.nixlore.dev>
+References: <550380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550520#issuecomment-5281487418
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550380
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7388
+Merged into master as 1e01c6179e1d76dc6283ac46b5e23249560caf83.
