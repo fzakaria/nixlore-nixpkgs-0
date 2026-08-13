@@ -1,30 +1,44 @@
 From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/ssh-tpm-agent: init
-Date: Thu, 13 Aug 2026 17:19:42 +0000
-Message-ID: <479909.rc3777558733@nixpkgs.nixlore.dev>
-In-Reply-To: <479909.rc3752158144@nixpkgs.nixlore.dev>
-References: <479909@nixpkgs.nixlore.dev> <479909.rc3752158144@nixpkgs.nixlore.dev>
+Date: Thu, 13 Aug 2026 20:31:27 +0000
+Message-ID: <479909.rc3778879701@nixpkgs.nixlore.dev>
+In-Reply-To: <479909.rc3752035192@nixpkgs.nixlore.dev>
+References: <479909@nixpkgs.nixlore.dev> <479909.rc3752035192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479909#discussion_r3777558733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479909#discussion_r3778879701
 X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/ssh-tpm-agent.nix b/nixos/modules/services/security/ssh-tpm-agent.nix
-> @@ -0,0 +1,164 @@
+> diff --git a/nixos/tests/ssh-tpm-agent.nix b/nixos/tests/ssh-tpm-agent.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +              ExecStart = "${cfg.package}/bin/ssh-tpm-keygen -A";
-> +              RemainAfterExit = "yes";
-> +            };
-> +          };
+> +      machine.succeed("ls /var/tmp/ssh-tpm-agent.sock")
 > +
-> +          ssh-tpm-agent = {
-> +            unitConfig = {
-> +              ConditionEnvironment = "!SSH_AGENT_PID";
+> +      # Test if the keys are created by the ssh-tpm-genkeys service
+> +      machine.succeed("ls /etc/ssh/ssh_tpm_host_ecdsa_key.tpm")
+> +      machine.succeed("ls /etc/ssh/ssh_tpm_host_ecdsa_key.pub")
+> +
+> +      machine.succeed("ls /etc/ssh/ssh_tpm_host_rsa_key.tpm")
+> +      machine.succeed("ls /etc/ssh/ssh_tpm_host_rsa_key.pub")
 
-The variable may end up being visible because it is set by the ssh-agent process, I believe when it is run : 
-https://search.nixos.org/options?channel=26.05&query=startAgent&type=options
-
-So I think we can keep this actually but I'm not sure how to use an assertion to make it better, because it needs to be a kinda of runtime assertion and not build time assert, maybe checking SSH_AUTH_SOCK => https://github.com/NixOS/nixpkgs/blob/nixos-26.05/nixos/modules/programs/ssh.nix#L401C1-L403C9
+I seem to run into an issue here pretty weird :
+```python
+machine # RuntimeError: Could not execute tpm2_unseal:
+machine # ** (process:886): WARNING **: 20:30:17.029: Failed to create connection with service: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+machine # ERROR:tcti:src/tss2-tcti/tctildr-dl.c:159:tcti_from_file() Could not initialize TCTI file: libtss2-tcti-tabrmd.so.0
+machine # WARNING:esys:src/tss2-esys/api/Esys_Unseal.c:295:Esys_Unseal_Finish() Received TPM Error
+machine # ERROR:esys:src/tss2-esys/api/Esys_Unseal.c:98:Esys_Unseal() Esys Finish ErrorCode (0x0000098e)
+machine # ERROR: Esys_Unseal(0x98E) - tpm:session(1):the authorization HMAC check failed and DA counter incremented
+machine # ERROR: Unable to run /nix/store/w1xs6i0k6mdl70x7yjf359a77yc0ry93-tpm2-tools-5.8/bin/tpm2_unseal
+machine # 
+machine: output: 
+!!! Traceback (most recent call last):
+!!!   File "<string>", line 22, in <module>
+!!!     machine.succeed("tpm2_ptool addkey --algorithm ecc256 --label sshtok \
+!!! 
+!!! RequestedAssertionFailed: command `tpm2_ptool addkey --algorithm ecc256 --label sshtok --key-label testkey --userpin=000` failed (exit code 1)
+cleanup
+```
