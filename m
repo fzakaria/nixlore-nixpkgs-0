@@ -1,27 +1,29 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/ssh-tpm-agent: init
-Date: Thu, 13 Aug 2026 03:57:28 +0000
-Message-ID: <479909.rc3772280106@nixpkgs.nixlore.dev>
-In-Reply-To: <479909.rc3752035192@nixpkgs.nixlore.dev>
-References: <479909@nixpkgs.nixlore.dev> <479909.rc3752035192@nixpkgs.nixlore.dev>
+Date: Thu, 13 Aug 2026 04:43:53 +0000
+Message-ID: <479909.rc3772489600@nixpkgs.nixlore.dev>
+In-Reply-To: <479909.rc3752103244@nixpkgs.nixlore.dev>
+References: <479909@nixpkgs.nixlore.dev> <479909.rc3752103244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479909#discussion_r3772280106
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479909#discussion_r3772489600
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/ssh-tpm-agent.nix b/nixos/tests/ssh-tpm-agent.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/nixos/modules/services/security/ssh-tpm-agent.nix b/nixos/modules/services/security/ssh-tpm-agent.nix
+> @@ -0,0 +1,164 @@
 > [...]
-> +      machine.succeed("ls /var/tmp/ssh-tpm-agent.sock")
+> +  };
 > +
-> +      # Test if the keys are created by the ssh-tpm-genkeys service
-> +      machine.succeed("ls /etc/ssh/ssh_tpm_host_ecdsa_key.tpm")
-> +      machine.succeed("ls /etc/ssh/ssh_tpm_host_ecdsa_key.pub")
-> +
-> +      machine.succeed("ls /etc/ssh/ssh_tpm_host_rsa_key.tpm")
-> +      machine.succeed("ls /etc/ssh/ssh_tpm_host_rsa_key.pub")
+> +  config =
+> +    let
+> +      cfg = config.services.ssh-tpm-agent;
+> +      proxy-set = lib.stringLength cfg.userProxyPath > 0;
+> +    in
+> +    lib.mkIf cfg.enable {
 
-Yes, importing a keypair into the tpm was what I was thinking. Such a test would reveal any permission/config issues that only affects the agent itself, and ensures we have a working base case to bisect against if anyone reports issues with a more complex setup.
+I want to push back on this as a client with a TPM doesn't need to run openssh's server service, someone could use their TPM backed keys without having openssh enabled on their client, but their server would have openssh enabled.
+
+Logic is that a client using `ssh` doesn't need the `openssh` server running to authenticate with the `ssh-tpm-agent`.
