@@ -1,36 +1,19 @@
-From: "roli-lpci" <roli-lpci@users.noreply.github.com>
+From: "Rolando Bosch" <rbosch@lpci.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hermeneutic: init at 0.1.8
-Date: Thu, 13 Aug 2026 05:49:29 +0000
-Message-ID: <552130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hermeneutic: init at 0.1.8
+Date: Thu, 13 Aug 2026 05:49:30 +0000
+Message-ID: <552130.patch.7b8db30a23ff@nixpkgs.nixlore.dev>
+In-Reply-To: <552130@nixpkgs.nixlore.dev>
+References: <552130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552130/commits/7b8db30a23ff8ec2af77fe1137cb5a74a4c0b8f1
 X-GitHub-Login: roli-lpci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds Hermeneutic 0.1.8, a Python CLI for mining correction evidence and running a deterministic English drift check.
-
-Source: https://pypi.org/project/hermeneutic/0.1.8/
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] NixOS tests.
-  - [ ] Package tests at `passthru.tests`.
-- [ ] Ran `nixpkgs-review` on this PR (Nix is not installed locally).
-- [ ] Tested a Nix-built binary (Nix is not installed locally).
-- [x] Built the released 0.1.8 source distribution in an isolated Python environment and ran `hermeneutic --help`.
-- [x] Fits the applicable contribution and package conventions.
-- [x] Follows the automation/AI policy.
-
-AI assistance disclosure: Codex (GPT-5) drafted the initial package definition. The submitted one-file diff and the released source distribution metadata were reviewed, and the released source distribution build plus CLI smoke test were run.
-
+Assisted-by: Codex (GPT-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552130
-base-commit: da997b4d6ae85df4b073600604a182d1aae43060
+[nixlore: this commit changes 53804 files, too many to show as a patch.]
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/7b8db30a23ff8ec2af77fe1137cb5a74a4c0b8f1.patch
