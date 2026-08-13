@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] routedns: 0.1.226 -> 0.1.233
-Date: Thu, 13 Aug 2026 20:46:30 +0000
-Message-ID: <552418.patch.936abbf56507@nixpkgs.nixlore.dev>
-In-Reply-To: <552418@nixpkgs.nixlore.dev>
-References: <552418@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] fosrl-pangolin: pin nodejs to fix coredump
+Date: Thu, 13 Aug 2026 20:46:34 +0000
+Message-ID: <552419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552418/commits/936abbf56507fb92b93f195ca9ca8c23194fc216
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552419
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/routedns/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #552336.
 
-diff --git a/pkgs/by-name/ro/routedns/package.nix b/pkgs/by-name/ro/routedns/package.nix
-index 80b0f9156c97..accbfe1844a9 100644
---- a/pkgs/by-name/ro/routedns/package.nix
-+++ b/pkgs/by-name/ro/routedns/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "routedns";
--  version = "0.1.226";
-+  version = "0.1.233";
- 
-   src = fetchFromGitHub {
-     owner = "folbricht";
-     repo = "routedns";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-pGAzdZDZeWgw+BIL5JmrqrllxN7w+Se9yWRVozzgt6s=";
-+    hash = "sha256-2Cc7TDv6VxNwr9y+xOcBt1PzQMmq0lguLwQoRRkaasQ=";
-   };
- 
-   vendorHash = "sha256-w8rZue6/cc8wg40Ey+P216cQGhbCznjSsLi1G4YfRsI=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552419
+base-commit: 0b14ae507df5c5b249210bbe6d426c45a6fbfb72
