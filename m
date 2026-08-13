@@ -1,47 +1,40 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moonlight-qt: pin ffmpeg to 8
-Date: Thu, 13 Aug 2026 08:47:46 +0000
-Message-ID: <552212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moonlight-qt: pin ffmpeg to 8
+Date: Thu, 13 Aug 2026 08:47:47 +0000
+Message-ID: <552212.patch.b42f6f7412e3@nixpkgs.nixlore.dev>
+In-Reply-To: <552212@nixpkgs.nixlore.dev>
+References: <552212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552212/commits/b42f6f7412e374f0c38b9c93a982a0aa76f9e207
 X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552212
-base-commit: 63c04e95dcceefa61c4b17c6c3fdf43bf8b9b5e6
+ pkgs/by-name/mo/moonlight-qt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mo/moonlight-qt/package.nix b/pkgs/by-name/mo/moonlight-qt/package.nix
+index 0ff24a291319..1eef83cedaf7 100644
+--- a/pkgs/by-name/mo/moonlight-qt/package.nix
++++ b/pkgs/by-name/mo/moonlight-qt/package.nix
+@@ -8,7 +8,7 @@
+   vulkan-headers,
+   SDL2,
+   SDL2_ttf,
+-  ffmpeg,
++  ffmpeg_8,
+   libopus,
+   libplacebo,
+   openssl,
+@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     SDL2
+     SDL2_ttf
+-    ffmpeg
++    ffmpeg_8
+     libopus
+     libplacebo
+     qt6.qtdeclarative
