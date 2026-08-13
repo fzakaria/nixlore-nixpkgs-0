@@ -1,27 +1,17 @@
-From: "cybardev" <cybardev@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cutefetch: init at 3.3.0
-Date: Wed, 12 Aug 2026 23:51:35 +0000
-Message-ID: <543971.rc3771228585@nixpkgs.nixlore.dev>
-In-Reply-To: <543971.rc3770288880@nixpkgs.nixlore.dev>
-References: <543971@nixpkgs.nixlore.dev> <543971.rc3770288880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.buildPythonPackage: default to `__structuredAttrs = true`
+Date: Thu, 13 Aug 2026 03:34:46 +0000
+Message-ID: <543976.c5275632605@nixpkgs.nixlore.dev>
+In-Reply-To: <543976@nixpkgs.nixlore.dev>
+References: <543976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543971#discussion_r3771228585
-X-GitHub-Login: cybardev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543976#issuecomment-5275632605
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cutefetch/package.nix b/pkgs/by-name/cu/cutefetch/package.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p "$out/bin"
-> +    cp cutefetch "$out/bin/cutefetch"
-> +    chmod +x "$out/bin/cutefetch"
+> Does this warrant a release note?
 
-That's a lot better, thanks. Implemented.
+Probably, given it affects a builder which may be used outside of nixpkgs and could otherwise unexpectedly (sometimes) break builds?
