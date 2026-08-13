@@ -1,27 +1,27 @@
-From: "luytan" <luytan@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cardwire: init and nixos/cardwired: init
-Date: Thu, 13 Aug 2026 15:55:40 +0000
-Message-ID: <520557.rc3776919693@nixpkgs.nixlore.dev>
-In-Reply-To: <520557.rc3762433541@nixpkgs.nixlore.dev>
-References: <520557@nixpkgs.nixlore.dev> <520557.rc3762433541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.osmc-skin: fix build
+Date: Thu, 13 Aug 2026 21:14:56 +0000
+Message-ID: <520989.c5286469843@nixpkgs.nixlore.dev>
+In-Reply-To: <520989@nixpkgs.nixlore.dev>
+References: <520989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520557#discussion_r3776919693
-X-GitHub-Login: luytan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520989#issuecomment-5286469843
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/cardwired.nix b/nixos/modules/services/hardware/cardwired.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +        RestrictSUIDSGID = true;
-> +        LockPersonality = true;
-> +        UMask = "0077";
-> +        IPAddressDeny = "any";
-> +        CapabilityBoundingSet = [
-> +          "CAP_SYS_ADMIN"
-> +          "CAP_BPF"
-> +          "CAP_SYS_PTRACE"
+## `nixpkgs-review` result
 
-No clue for the /proc/PID/fd, my goal was to use the Task Storage map to replace the per PID policy with per Tasks policy, to prevent PID reuse, but i could look into this when it's implemented into aya-ebpf. And i think applying a seccomp profile while the project is still in its early stages might cause more troubles than needed. For now stability and compatibility is the priority
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 520989 --checkout base`
+Commit: `7b90c9612bfdc2fdc1d1ae1cb76cc7f3d784e1f8`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- kodiPackages.osmc-skin
