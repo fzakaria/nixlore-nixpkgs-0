@@ -1,17 +1,30 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.oxygen: oxygen-demo5 crashes
-Date: Thu, 13 Aug 2026 18:14:22 +0000
-Message-ID: <552327.c5284643017@nixpkgs.nixlore.dev>
-In-Reply-To: <552327@nixpkgs.nixlore.dev>
-References: <552327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iay: 0.5.0 -> 0.5.1
+Date: Thu, 13 Aug 2026 18:16:08 +0000
+Message-ID: <552369.c5284664327@nixpkgs.nixlore.dev>
+In-Reply-To: <552369@nixpkgs.nixlore.dev>
+References: <552369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552327#issuecomment-5284643017
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552369#issuecomment-5284664327
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If I set `QT_STYLE_OVERRIDE` to `Oxygen` and run `qt5ct`, it crashes too.
+@aaqaishtyaq wants to merge this PR.
 
-Why are you doing that? Just set Oxygen style in the qt5ct GUI
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: aaqaishtyaq is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aaqaishtyaq is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
