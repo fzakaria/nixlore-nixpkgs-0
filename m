@@ -1,39 +1,41 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Samuel Dionne-Riel" <samuel.dionne-riel@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/98] libxfont_2: keep the fontserver support
-Date: Thu, 13 Aug 2026 05:41:26 +0000
-Message-ID: <552126.patch.fb2be328b4a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/98] libssh: 0.12.1 -> 0.12.2
+Date: Thu, 13 Aug 2026 05:41:27 +0000
+Message-ID: <552126.patch.fc8f57945ced@nixpkgs.nixlore.dev>
 In-Reply-To: <552126@nixpkgs.nixlore.dev>
 References: <552126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552126/commits/fb2be328b4a8e1af95a5667de83888e230af6dfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552126/commits/fc8f57945ced59c35f92d2ec1cd5e6e7a25bce0d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update in the previous commit disabled fontserver support:
-https://lists.x.org/archives/xorg-announce/2026-August/003735.html
-> Fontservers have been deprecated for many years and the vast
-> majority of users will not notice this changed default
-> (Debian has built with --disable-fc for years).
+https://www.libssh.org/2026/07/28/libssh-0-12-2-security-release/
 
-On 26.05 we might better keep it by explicitly passing `--enable-fc`.
-Not-cherry-picked-because: we don't need that much compat on nixpkgs master.
+Fixes:
+CVE-2026-59843: Denial of service via zero advertised channel packet size
+(cherry picked from commit d3bdeb580bfe78a74f875d923fef55d27cb3d11e)
 ---
- pkgs/by-name/li/libxfont_2/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/li/libssh/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libxfont_2/package.nix b/pkgs/by-name/li/libxfont_2/package.nix
-index beb3abd0d329..bc610cd139ce 100644
---- a/pkgs/by-name/li/libxfont_2/package.nix
-+++ b/pkgs/by-name/li/libxfont_2/package.nix
-@@ -41,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/li/libssh/package.nix b/pkgs/by-name/li/libssh/package.nix
+index 41d42b83b65d..af242479a9bc 100644
+--- a/pkgs/by-name/li/libssh/package.nix
++++ b/pkgs/by-name/li/libssh/package.nix
+@@ -16,11 +16,11 @@
  
-   propagatedBuildInputs = [ xorgproto ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libssh";
+-  version = "0.12.1";
++  version = "0.12.2";
  
-+  configureFlags = [ "--enable-fc" ];
-+
-   passthru = {
-     updateScript = writeScript "update-${finalAttrs.pname}" ''
-       #!/usr/bin/env nix-shell
+   src = fetchurl {
+     url = "https://www.libssh.org/files/${lib.versions.majorMinor finalAttrs.version}/libssh-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-05Qa8KLXjV2C7Xo2mI6RM5lDEvA1uWWabkP42zloeEw=";
++    hash = "sha256-SVYPZ32W43BqkErC3hEW4l82gJN9UeXJIZj8ukocHp8=";
+   };
+ 
+   outputs = [
