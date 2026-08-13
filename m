@@ -1,33 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.james-yu.latex-workshop: 10.16.1 -> 10.18.0
-Date: Thu, 13 Aug 2026 10:25:37 +0000
-Message-ID: <552238.patch.82f00d1f9f98@nixpkgs.nixlore.dev>
-In-Reply-To: <552238@nixpkgs.nixlore.dev>
-References: <552238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] fosrl-pangolin: 1.19.4 -> 1.21.0
+Date: Thu, 13 Aug 2026 10:28:14 +0000
+Message-ID: <552237.c5279135744@nixpkgs.nixlore.dev>
+In-Reply-To: <552237@nixpkgs.nixlore.dev>
+References: <552237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552238/commits/82f00d1f9f98b229d56312fd64f392741ed00f4d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552237#issuecomment-5279135744
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/james-yu.latex-workshop/default.nix     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix b/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix
-index f6987618f128..2d52dc2e40ef 100644
---- a/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/james-yu.latex-workshop/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "latex-workshop";
-     publisher = "James-Yu";
--    version = "10.16.1";
--    hash = "sha256-QhqBCQjWADmuPK9ryMCoQPWE1pyIeO9XfYvN40ipL0Y=";
-+    version = "10.18.0";
-+    hash = "sha256-nuBx5ujJPbKvXRvIbUaPaIgoUeeYp4XwHwOdAjCVqUY=";
-   };
-   meta = {
-     changelog = "https://marketplace.visualstudio.com/items/James-Yu.latex-workshop/changelog";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552237`
+Commit: `9c461e1fb9919acba2115b531a058f29ebd22187`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fosrl-pangolin
