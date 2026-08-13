@@ -1,87 +1,73 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electrum: 4.8.0 -> 4.8.1
-Date: Thu, 13 Aug 2026 06:09:28 +0000
-Message-ID: <552136.patch.3ffc4733f903@nixpkgs.nixlore.dev>
-In-Reply-To: <552136@nixpkgs.nixlore.dev>
-References: <552136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] tshark: 4.6.7 -> 4.6.8
+Date: Thu, 13 Aug 2026 06:11:37 +0000
+Message-ID: <552131.c5276629777@nixpkgs.nixlore.dev>
+In-Reply-To: <552131@nixpkgs.nixlore.dev>
+References: <552131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552136/commits/3ffc4733f9034112c97ec62b5d758dc413e8bbfd
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552131#issuecomment-5276629777
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/spesmilo/electrum/blob/4.8.1/RELEASE-NOTES
-Diff: https://github.com/spesmilo/electrum/compare/4.8.0...4.8.1
----
- pkgs/applications/misc/electrum/default.nix | 23 ++++++++++-----------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index ae0950b70b13..c09b6dc1ee6f 100644
---- a/pkgs/applications/misc/electrum/default.nix
-+++ b/pkgs/applications/misc/electrum/default.nix
-@@ -9,6 +9,8 @@
-   enablePythonEcdsa ? false,
-   callPackage,
-   qtwayland,
-+
-+  writableTmpDirAsHomeHook,
- }:
- 
- let
-@@ -22,17 +24,15 @@ let
- in
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "electrum";
--  version = "4.8.0";
-+  version = "4.8.1";
-   pyproject = true;
- 
-   src = fetchurl {
-     url = "https://download.electrum.org/${finalAttrs.version}/Electrum-${finalAttrs.version}.tar.gz";
--    hash = "sha256-z14bzs81eJNTMSWSBLTyCmsljDNztG54SVkoTcSqvsM=";
-+    hash = "sha256-71t/YdLItZg6D5yFFVbjpveKncIv5hG7pJxu67a9/b4=";
-   };
- 
--  build-system = with python3.pkgs; [
--    setuptools
--  ];
-+  build-system = [ python3.pkgs.setuptools ];
- 
-   nativeBuildInputs = [
-     python3.pkgs.pythonRelaxDepsHook
-@@ -90,11 +90,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     "protobuf"
-   ];
- 
--  checkInputs =
--    with python3.pkgs;
--    lib.optionals enableQt [
--      pyqt6
--    ];
-+  checkInputs = lib.optionals enableQt [
-+    python3.pkgs.pyqt6
-+  ];
-   disabledTestPaths = lib.optionals (!enableQt) [
-     "tests/test_qml_types.py"
-   ];
-@@ -132,14 +130,15 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     pytestCheckHook
-     pyaes
-     pycryptodomex
-+
-+    # avoid homeless-shelter error in tests
-+    writableTmpDirAsHomeHook
-   ];
- 
-   enabledTestPaths = [ "tests" ];
- 
--  # avoid homeless-shelter error in tests
-   preCheck = ''
-     export PYTHONPATH=${python3.pkgs.protobuf}/${python3.sitePackages}:$PYTHONPATH
--    export HOME="$(mktemp -d)"
-   '';
- 
-   postCheck = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552131`
+Commit: `60e9dc59f5b5738e09647cd9b8f54cc63b8fff19`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- credslayer
+- qtwirediff
+
+  :x: 1 package failed to build:
+
+- compactor
+
+  :white_check_mark: 14 packages built:
+
+- dbmonster
+- ghost
+- hfinger
+- ostinato
+- python313Packages.dissect-cobaltstrike
+- python313Packages.manuf
+- python313Packages.pex-entysec
+- python313Packages.pyshark
+- python314Packages.manuf
+- python314Packages.pex-entysec
+- termshark
+- tshark
+- wifite2
+- wireshark
+
+---
+
+compactor
+<pre># TOTAL: 30
+# PASS:  29
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  1
+# XPASS: 0
+# ERROR: 0
+============================================================================
+See ./test-suite.log for debugging.
+Some test(s) failed.  Please report this to sara@sinodun.com,
+together with the test-suite.log file (gzipped) and your system
+information.  Thanks.
+============================================================================
+make[3]: *** [Makefile:2479: test-suite.log] Error 1
+make[3]: Leaving directory &#x27;/build/source&#x27;
+make[2]: *** [Makefile:2614: check-TESTS] Error 2
+make[2]: Leaving directory &#x27;/build/source&#x27;
+make[1]: *** [Makefile:3035: check-am] Error 2
+make[1]: Leaving directory &#x27;/build/source&#x27;
+make: *** [Makefile:3038: check] Error 2</pre>
