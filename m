@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: RustFS: Object Lock (WORM) protections are treated as absent when bucket metadata cannot be read, allowing retained objects to be deleted
-Date: Thu, 13 Aug 2026 08:08:49 +0000
-Message-ID: <552195@nixpkgs.nixlore.dev>
+Subject: tablib versions prior to 3.10.0 Stored XSS via HTML Export Dataset Title
+Date: Thu, 13 Aug 2026 08:08:51 +0000
+Message-ID: <552196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552196
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2428)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2429)
 
-## [CVE-2026-73288](https://nvd.nist.gov/vuln/detail/CVE-2026-73288)
+## [CVE-2026-9318](https://nvd.nist.gov/vuln/detail/CVE-2026-9318)
 
-**6.1 MEDIUM** | CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N
+**4.8 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:A/VC:L/VI:L/VA:N/SC:L/SI:L/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
+- User Interaction (UI): Active (A)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): Low (L)
+- Subsequent System Impact Integrity (SI): Low (L)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified User Interaction (MUI): Active (A)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Low (L)
+- Modified Subsequent System Impact Integrity (MSI): Low (L)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
@@ -49,20 +49,24 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**RustFS: Object Lock (WORM) protections are treated as absent when bucket metadata cannot be read, allowing retained objects to be deleted**
-RustFS is a distributed object storage system built in Rust. Prior to 1.0.0-rc.1, RustFS Object Lock enforcement in crates/ecstore/src/bucket/object_lock/objectlock_sys.rs lets check_object_lock_for_deletion, delete_prefix, and lifecycle and scanner sweeps treat ConfigNotFound, unreadable .metadata.bin data, or unparseable metadata as no lock configuration, allowing objects under COMPLIANCE retention to be deleted or expired. This issue is fixed in version 1.0.0-rc.1.
+**tablib versions prior to 3.10.0 Stored XSS via HTML Export Dataset Title**
+tablib prior to 3.10.0 contains a stored cross-site scripting vulnerability in the HTML export functionality that allows attackers to execute arbitrary JavaScript by embedding malicious payloads in dataset titles, which are interpolated unsanitized into HTML output via the export_book method in the _html.py format handler. Attackers can rename worksheet sheets in imported files such as XLSX, ODS, XLS, or YAML with script payloads that are assigned to the Dataset title attribute and rendered unescaped inside an HTML h3 tag, leading to session hijacking, unauthorized administrative actions, and sensitive data exposure when the output is rendered in a browser.
 
 ### References
 
-- [https://github.com/rustfs/rustfs/security/advisories/GHSA-j548-9grx-fh4f](https://github.com/rustfs/rustfs/security/advisories/GHSA-j548-9grx-fh4f) (`x_refsource_CONFIRM`)
-- [https://github.com/rustfs/rustfs/pull/5648](https://github.com/rustfs/rustfs/pull/5648) (`x_refsource_MISC`)
-- [https://github.com/rustfs/rustfs/commit/98d3619613722308498494d412797a52ea8ae64d](https://github.com/rustfs/rustfs/commit/98d3619613722308498494d412797a52ea8ae64d) (`x_refsource_MISC`)
-- [https://github.com/rustfs/rustfs/releases/tag/1.0.0-rc.1](https://github.com/rustfs/rustfs/releases/tag/1.0.0-rc.1) (`x_refsource_MISC`)
+- [Product Repository](https://github.com/jazzband/tablib) (`product`)
+- [Pull Request](https://github.com/jazzband/tablib/pull/668) (`issue-tracking`)
+- [Patch Release](https://github.com/jazzband/tablib/releases/tag/v3.10.0) (`patch`)
+- https://www.vulncheck.com/advisories/tablib-versions-prior-to-stored-xss-via-html-export-dataset-title (`third-party-advisory`)
 
 ### Affected packages
 
-- `rustfs` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rustfs+in%3Atitle+-%3E+in%3Atitle))
-Affected package maintainers: cc @MarcelCoding
+- `python313Packages.tablib` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.tablib+in%3Atitle+-%3E+in%3Atitle))
+  - 3.9.0@nixos-26.05
+  - 3.9.0@nixos-unstable
+- `python314Packages.tablib` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.tablib+in%3Atitle+-%3E+in%3Atitle))
+  - 3.9.0@nixos-26.05
+  - 3.9.0@nixos-unstable
 
 # Next steps
 
@@ -70,4 +74,4 @@ Affected package maintainers: cc @MarcelCoding
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/552195
+GitHub: https://github.com/NixOS/nixpkgs/issues/552196
