@@ -1,48 +1,43 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/34] andyetitmoves: use finalAttrs
-Date: Thu, 13 Aug 2026 20:20:14 +0000
-Message-ID: <552408.patch.31b6d5f00913@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/34] ankacoder: use finalAttrs
+Date: Thu, 13 Aug 2026 20:20:15 +0000
+Message-ID: <552408.patch.18fbc59ea1af@nixpkgs.nixlore.dev>
 In-Reply-To: <552408@nixpkgs.nixlore.dev>
 References: <552408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552408/commits/31b6d5f009136d85189ea9a2597bb3eb64f5313d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552408/commits/18fbc59ea1afad7868bed9e61b2ebd193e81ad42
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/andyetitmoves/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/an/ankacoder/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/an/andyetitmoves/package.nix b/pkgs/by-name/an/andyetitmoves/package.nix
-index a6da25d3f3d8..a6ac405a4862 100644
---- a/pkgs/by-name/an/andyetitmoves/package.nix
-+++ b/pkgs/by-name/an/andyetitmoves/package.nix
-@@ -17,7 +17,7 @@
-   commercialVersion ? false,
+diff --git a/pkgs/by-name/an/ankacoder/package.nix b/pkgs/by-name/an/ankacoder/package.nix
+index 29ee108f14cb..89c08a9c1238 100644
+--- a/pkgs/by-name/an/ankacoder/package.nix
++++ b/pkgs/by-name/an/ankacoder/package.nix
+@@ -4,12 +4,12 @@
+   fetchzip,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "andyetitmoves";
-   version = "1.2.2";
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "ankacoder";
+   version = "1.100";
  
-@@ -25,8 +25,8 @@ stdenv.mkDerivation rec {
-     if stdenv.hostPlatform.system == "i686-linux" || stdenv.hostPlatform.system == "x86_64-linux" then
-       let
-         postfix = if stdenv.hostPlatform.system == "i686-linux" then "i386" else "x86_64";
--        commercialName = "${pname}-${version}_${postfix}.tar.gz";
--        demoUrl = "http://www.andyetitmoves.net/demo/${pname}Demo-${version}_${postfix}.tar.gz";
-+        commercialName = "andyetitmoves-${finalAttrs.version}_${postfix}.tar.gz";
-+        demoUrl = "http://www.andyetitmoves.net/demo/andyetitmovesDemo-${finalAttrs.version}_${postfix}.tar.gz";
-       in
-       if commercialVersion then
-         requireFile {
-@@ -96,4 +96,4 @@ stdenv.mkDerivation rec {
-     homepage = "http://www.andyetitmoves.net/";
-     license = lib.licenses.unfree;
+   src = fetchzip {
+-    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/anka-coder-fonts/AnkaCoder.${version}.zip";
++    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/anka-coder-fonts/AnkaCoder.${finalAttrs.version}.zip";
+     stripRoot = false;
+     hash = "sha256-14ItaSQ/fO/WDq0O4SXGWnZgiM0kayJrWQgsKb7bsyY=";
+   };
+@@ -30,4 +30,4 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = [ ];
+     platforms = lib.platforms.all;
    };
 -}
 +})
