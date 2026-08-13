@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/98] staging-next-26.05 iteration 5 - 2026-08-13
-Date: Thu, 13 Aug 2026 05:42:44 +0000
-Message-ID: <552126.closed.1786599764@nixpkgs.nixlore.dev>
+Date: Thu, 13 Aug 2026 05:42:46 +0000
+Message-ID: <552126.reopened.1786599766@nixpkgs.nixlore.dev>
 In-Reply-To: <552126@nixpkgs.nixlore.dev>
 References: <552126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
