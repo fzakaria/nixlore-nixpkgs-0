@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Oostveen" <tomoostveen.06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nixos/readeck: copy config file to mutable place
-Date: Thu, 13 Aug 2026 20:37:08 +0000
-Message-ID: <552414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/readeck: copy config file to mutable place
+Date: Thu, 13 Aug 2026 20:37:09 +0000
+Message-ID: <552414.patch.b2d978f51eed@nixpkgs.nixlore.dev>
+In-Reply-To: <552414@nixpkgs.nixlore.dev>
+References: <552414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552414/commits/b2d978f51eed07785b804593e3b28184dc56bef4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #538715.
+To prevent this failure:
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+```
+ERROR: open /nix/store/...-readeck.toml: read-only file system
+```
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit af11c3d0c8cf6feca5003a595792163c60fd4446)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552414
-base-commit: 6ba206edd54e05e0995071c5d5c4f618232adf28
+ nixos/modules/services/web-apps/readeck.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/readeck.nix b/nixos/modules/services/web-apps/readeck.nix
+index 4c2c921b5a7c..45e1be487a08 100644
+--- a/nixos/modules/services/web-apps/readeck.nix
++++ b/nixos/modules/services/web-apps/readeck.nix
+@@ -66,7 +66,9 @@ in
+         WorkingDirectory = "/var/lib/readeck";
+         EnvironmentFile = lib.optional (cfg.environmentFile != null) cfg.environmentFile;
+         DynamicUser = true;
+-        ExecStart = "${lib.getExe cfg.package} serve -config ${configFile}";
++        # readeck opens config.toml as writable in case it needs to add a secret key...
++        ExecStartPre = "${lib.getExe' pkgs.coreutils "cp"} --no-preserve=all ${configFile} config.toml";
++        ExecStart = "${lib.getExe cfg.package} serve -config config.toml";
+         ProtectSystem = "full";
+         SystemCallArchitectures = "native";
+         MemoryDenyWriteExecute = true;
