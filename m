@@ -1,95 +1,24 @@
-From: "RoGreat" <roguegreat@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tetragon: 1.6.0 -> 1.7.0
-Date: Thu, 13 Aug 2026 03:35:50 +0000
-Message-ID: <552104.patch.c3bc24d590c5@nixpkgs.nixlore.dev>
-In-Reply-To: <552104@nixpkgs.nixlore.dev>
-References: <552104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] freetube: 0.25.1 -> 0.25.2; pin electron version
+Date: Thu, 13 Aug 2026 03:36:36 +0000
+Message-ID: <552105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552104/commits/c3bc24d590c541c67b333df22c4049c72910293e
-X-GitHub-Login: RoGreat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552105
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/tetragon/package.nix | 34 +++++++++++++++++++++++-----
- 1 file changed, 28 insertions(+), 6 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #551732.
 
-diff --git a/pkgs/by-name/te/tetragon/package.nix b/pkgs/by-name/te/tetragon/package.nix
-index 448ad44a3e93..c6919d45bea9 100644
---- a/pkgs/by-name/te/tetragon/package.nix
-+++ b/pkgs/by-name/te/tetragon/package.nix
-@@ -5,27 +5,33 @@
-   pkg-config,
-   go,
-   llvm,
--  clang,
-+  clang_20,
-   bash,
-   writableTmpDirAsHomeHook,
-   gitMinimal,
-+  installShellFiles,
-+  nix-update-script,
- }:
--
-+let
-+  # https://github.com/cilium/tetragon/issues/5389
-+  clang = clang_20;
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tetragon";
--  version = "1.6.0";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "cilium";
-     repo = "tetragon";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-A6a7yjxenB/7sfdfoIaJAxdkw0ouNinZtahNMRAytwA=";
-+    hash = "sha256-MOBT2hdzssrWW34v0K4CE4qlAmB+Y7F/R5kAxjl6yT8=";
-   };
- 
-   nativeBuildInputs = [
-     pkg-config
-     writableTmpDirAsHomeHook
-     gitMinimal
-+    installShellFiles
-   ];
- 
-   buildInputs = [
-@@ -68,16 +74,32 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -n -r ./bpf/objs $out/lib/tetragon/bpf
-     install -m755 -D ./tetra $out/bin/tetra
-     install -m755 -D ./tetragon $out/bin/tetragon
--
-+  ''
-+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd tetra \
-+      --bash <($out/bin/tetra completion bash) \
-+      --fish <($out/bin/tetra completion fish) \
-+      --zsh <($out/bin/tetra completion zsh)
-+    installShellCompletion --cmd tetragon \
-+      --bash <($out/bin/tetragon completion bash) \
-+      --fish <($out/bin/tetragon completion fish) \
-+      --zsh <($out/bin/tetragon completion zsh)
-+  ''
-+  + ''
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
-+
-   meta = {
-     description = "Real-time, eBPF-based Security Observability and Runtime Enforcement tool";
-     homepage = "https://github.com/cilium/tetragon";
-     license = lib.licenses.asl20;
-     mainProgram = "tetragon";
--    maintainers = with lib.maintainers; [ gangaram ];
-+    maintainers = with lib.maintainers; [
-+      gangaram
-+      RoGreat
-+    ];
-     platforms = lib.platforms.linux;
-     sourceProvenance = with lib.sourceTypes; [ fromSource ];
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552105
+base-commit: ffe43378ae699b19d4380e8990ca33e94f7345b5
