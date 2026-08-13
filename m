@@ -1,15 +1,17 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chiri: 0.9.2 -> 1.0.0
-Date: Thu, 13 Aug 2026 19:46:59 +0000
-Message-ID: <552382.merged.1786650419@nixpkgs.nixlore.dev>
-In-Reply-To: <552382@nixpkgs.nixlore.dev>
-References: <552382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] jetring: init at 0.32; debian-archive-keyring: init at 2025.1
+Date: Thu, 13 Aug 2026 19:47:10 +0000
+Message-ID: <552392.c5285612263@nixpkgs.nixlore.dev>
+In-Reply-To: <552392@nixpkgs.nixlore.dev>
+References: <552392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552382
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552392#issuecomment-5285612263
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 539a8b46da25226c3f06ec536c7e33e909c7f792.
+Both new packages, no reason not to backport
+
+@NixOS/nixpkgs-merge-bot merge
