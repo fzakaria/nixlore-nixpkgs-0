@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minijinja: 2.22.0 -> 2.24.0
-Date: Thu, 13 Aug 2026 07:05:45 +0000
-Message-ID: <552151.patch.1a758c753bae@nixpkgs.nixlore.dev>
-In-Reply-To: <552151@nixpkgs.nixlore.dev>
-References: <552151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pvz-portable-unwrapped: 0.2.0 -> 0.2.1
+Date: Thu, 13 Aug 2026 07:06:48 +0000
+Message-ID: <552147.c5277166429@nixpkgs.nixlore.dev>
+In-Reply-To: <552147@nixpkgs.nixlore.dev>
+References: <552147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552151/commits/1a758c753bae33ed8828eb258492b07b190f13bb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552147#issuecomment-5277166429
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/minijinja/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@UlyssesZh wants to merge this PR.
 
-diff --git a/pkgs/by-name/mi/minijinja/package.nix b/pkgs/by-name/mi/minijinja/package.nix
-index 1d3a6446f714..82025ae9d2d9 100644
---- a/pkgs/by-name/mi/minijinja/package.nix
-+++ b/pkgs/by-name/mi/minijinja/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "minijinja";
--  version = "2.22.0";
-+  version = "2.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "mitsuhiko";
-     repo = "minijinja";
-     rev = finalAttrs.version;
--    hash = "sha256-IFlfhQwyJtjgZJixdm4hxuDW1V6TJTFSiqX1s0NuvE8=";
-+    hash = "sha256-Ebn/YiJK9pfYE+DwWR8nMpAckYCbN2C359wN/icJoAM=";
-   };
- 
--  cargoHash = "sha256-hnWD89auEdZUtBLaScUrj/3k46As6mNhNfo3rXVwY0E=";
-+  cargoHash = "sha256-PX3sk4veHYz9m0yQmIKmm6AtZpjzQ/a9HeL3i8oCaSo=";
- 
-   # The tests relies on the presence of network connection
-   doCheck = false;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
