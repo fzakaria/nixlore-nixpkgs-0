@@ -1,16 +1,15 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bashd: init at v0.2.3
-Date: Thu, 13 Aug 2026 22:28:22 +0000
-Message-ID: <552110.c5287115940@nixpkgs.nixlore.dev>
-In-Reply-To: <552110@nixpkgs.nixlore.dev>
-References: <552110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slurm: 26-05-2-1 -> 26-05-3-1
+Date: Thu, 13 Aug 2026 22:29:06 +0000
+Message-ID: <552405.c5287121383@nixpkgs.nixlore.dev>
+In-Reply-To: <552405@nixpkgs.nixlore.dev>
+References: <552405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552110#issuecomment-5287115940
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552405#issuecomment-5287121383
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@coolcuber thanks for reviewing!
-Last one - I added nix-update-script as well since it looks like that's not the default for buildGoModule
+@ofborg test slurm
