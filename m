@@ -1,53 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ngrok: 3.39.9 -> 3.39.11
-Date: Thu, 13 Aug 2026 12:07:07 +0000
-Message-ID: <552269.patch.b9a50e74b10a@nixpkgs.nixlore.dev>
-In-Reply-To: <552269@nixpkgs.nixlore.dev>
-References: <552269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.rtoml: 0.10 -> 0.13
+Date: Thu, 13 Aug 2026 12:08:32 +0000
+Message-ID: <552270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552269/commits/b9a50e74b10a46a6f28b855c175758a1c8b760e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552270
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ng/ngrok/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ng/ngrok/package.nix b/pkgs/by-name/ng/ngrok/package.nix
-index 6bf1f1646a36..dfaebf623f73 100644
---- a/pkgs/by-name/ng/ngrok/package.nix
-+++ b/pkgs/by-name/ng/ngrok/package.nix
-@@ -6,23 +6,23 @@
- }:
- 
- let
--  version = "3.39.9";
-+  version = "3.39.11";
-   sources = {
-     i686-linux = fetchurl {
--      url = "https://bin.ngrok.com/a/hFGVDX3b1g9/ngrok-v3-3.39.9-linux-386";
--      hash = "sha256-D4OW6ByClQBO1YtBgydamen19DM5KXsqsgDU954Xtg8=";
-+      url = "https://bin.ngrok.com/a/giK691VJU4P/ngrok-v3-3.39.11-linux-386";
-+      hash = "sha256-s/oFlg/S6cAfokexVKWHUXtcmycnT1uMVzIRvYrdr0g=";
-     };
-     x86_64-linux = fetchurl {
-       url = "https://bin.ngrok.com/a/58nxNCjvFS5/ngrok-v3-3.39.9-linux-amd64";
-       hash = "sha256-0mw/peLKVlzudwAekqGUDr7Lzwz54vitQxmkKaqhvz8=";
-     };
-     aarch64-linux = fetchurl {
--      url = "https://bin.ngrok.com/a/7VJKVAoYV2h/ngrok-v3-3.39.9-linux-arm64";
--      hash = "sha256-FEpZp6Fq02eH57VKa/5qdpuCcAECqavtOzdO5Q3eYXk=";
-+      url = "https://bin.ngrok.com/a/hqSwTx7kQJX/ngrok-v3-3.39.11-linux-arm64";
-+      hash = "sha256-NcMf7jdsZ0Txcw2klPCsFmyH5JdBhns9wreddlwT9X0=";
-     };
-     aarch64-darwin = fetchurl {
--      url = "https://bin.ngrok.com/a/j4HD3vGPY91/ngrok-v3-3.39.9-darwin-arm64";
--      hash = "sha256-DsgC5RJWa67rcOdkgwtB737uSnywdAfSCYvjtY1tojY=";
-+      url = "https://bin.ngrok.com/a/2XxCp7ATrBc/ngrok-v3-3.39.11-darwin-arm64";
-+      hash = "sha256-6jpXBgS9Fh0AunNYr0rS1rCsTIQhwX/AEGtSfe/7yI8=";
-     };
-   };
- in
+## Things done
+
+Diff: https://github.com/samuelcolvin/rtoml/compare/v0.10...v0.13
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552270
+base-commit: 6f65dc677a12f57d1f85ec3f31f3794d8f9761ec
