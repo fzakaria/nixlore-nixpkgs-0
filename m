@@ -1,41 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.12.30 -> 8.12.32
-Date: Thu, 13 Aug 2026 15:11:00 +0000
-Message-ID: <552064.c5282251657@nixpkgs.nixlore.dev>
-In-Reply-To: <552064@nixpkgs.nixlore.dev>
-References: <552064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_35: 2.35.1 -> 2.35.2
+Date: Thu, 13 Aug 2026 15:11:21 +0000
+Message-ID: <552079.c5282255507@nixpkgs.nixlore.dev>
+In-Reply-To: <552079@nixpkgs.nixlore.dev>
+References: <552079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552064#issuecomment-5282251657
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552079#issuecomment-5282255507
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> That should be in master now though, and it didnt fail for me when building this branch? Are you testing against some other nixpkgs or am I confused and it is not in fact in master?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 552064`
-Commit: `82622efae734b39d5be9596bf958d889d403201b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- _1password-gui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- _1password-gui
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- _1password-gui
+I tested it against nixos-unstable from 3 days ago, so this should be resolved when the next unstable move is.
