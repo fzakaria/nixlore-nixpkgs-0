@@ -1,24 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jack Rosenberg" <mail@jackr.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] fosrl-pangolin: 1.19.4 -> 1.21.0
-Date: Thu, 13 Aug 2026 10:20:43 +0000
-Message-ID: <552237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fosrl-pangolin: 1.19.4 -> 1.21.0
+Date: Thu, 13 Aug 2026 10:20:44 +0000
+Message-ID: <552237.patch.9c461e1fb991@nixpkgs.nixlore.dev>
+In-Reply-To: <552237@nixpkgs.nixlore.dev>
+References: <552237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552237/commits/9c461e1fb9919acba2115b531a058f29ebd22187
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #544263.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2c0fe95227686c5501758f549a5599904d510204)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552237
-base-commit: b8c8804a7bf009213bd70b935644aba4a0c2b286
+ pkgs/by-name/fo/fosrl-pangolin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fo/fosrl-pangolin/package.nix b/pkgs/by-name/fo/fosrl-pangolin/package.nix
+index b4f305c9b779..cd7d05205f09 100644
+--- a/pkgs/by-name/fo/fosrl-pangolin/package.nix
++++ b/pkgs/by-name/fo/fosrl-pangolin/package.nix
+@@ -35,7 +35,7 @@ in
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "pangolin";
+-  version = "1.19.4";
++  version = "1.21.0";
+ 
+   __structuredAttrs = true;
+   enableParallelBuilding = true;
+@@ -44,11 +44,11 @@ buildNpmPackage (finalAttrs: {
+     owner = "fosrl";
+     repo = "pangolin";
+     tag = finalAttrs.version;
+-    hash = "sha256-Joo7N92ZbKybD15ojIIoEtjLjzcho5PqAzuGlj17zag=";
++    hash = "sha256-LR4UO2xrTLKmemDVsJWtEQoV2bDy6U2ahxTtA+SDymI=";
+   };
+ 
+   npmDepsFetcherVersion = 2;
+-  npmDepsHash = "sha256-XOuP3WgV9Xt2uRhHVmnjjf46RV+Pv1pl8a71yTizn10=";
++  npmDepsHash = "sha256-EBectG1zNdUb30SlhAzy9rCwF/mYHAV4HZTRbk2CbDY=";
+ 
+   nativeBuildInputs = [
+     esbuild
