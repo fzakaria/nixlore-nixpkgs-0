@@ -1,27 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openloco: support darwin
-Date: Thu, 13 Aug 2026 09:06:00 +0000
-Message-ID: <552125.rc3773940711@nixpkgs.nixlore.dev>
-In-Reply-To: <552125.patch.a1727451f92b@nixpkgs.nixlore.dev>
-References: <552125@nixpkgs.nixlore.dev> <552125.patch.a1727451f92b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] fosrl-pangolin: allow edition to be overridden
+Date: Thu, 13 Aug 2026 09:07:32 +0000
+Message-ID: <552216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552125#discussion_r3773940711
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552216
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openloco/package.nix b/pkgs/by-name/op/openloco/package.nix
-> @@ -74,14 +83,24 @@ stdenv.mkDerivation rec {
-> [...]
->      yaml-cpp
->      fmt_11
-> +  ]
-> +  ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
->      libx11
->    ];
->  
-> +  installPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
+Bot-based backport to `release-26.05`, triggered by a label in #526560.
 
-Hmm, defining `installPhase` as an empty string on Linux is probably not a good idea?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552216
+base-commit: e1b12ce52d471df32261e6aa7d1ddb7e3cc75046
