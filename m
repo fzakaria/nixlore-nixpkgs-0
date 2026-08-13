@@ -1,27 +1,23 @@
-From: "Infinidoge" <Infinidoge@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jupyterlab: 4.5.8 -> 4.5.10
-Date: Thu, 13 Aug 2026 20:04:06 +0000
-Message-ID: <549820.rc3778705051@nixpkgs.nixlore.dev>
-In-Reply-To: <549820.rc3778616033@nixpkgs.nixlore.dev>
-References: <549820@nixpkgs.nixlore.dev> <549820.rc3778616033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tago: drop
+Date: Thu, 13 Aug 2026 21:51:15 +0000
+Message-ID: <550007.r4931922520@nixpkgs.nixlore.dev>
+In-Reply-To: <550007@nixpkgs.nixlore.dev>
+References: <550007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549820#discussion_r3778705051
-X-GitHub-Login: Infinidoge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550007#pullrequestreview-4931922520
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jupyterlab/default.nix b/pkgs/development/python-modules/jupyterlab/default.nix
-> @@ -74,12 +74,9 @@ buildPythonPackage (finalAttrs: {
-> [...]
-> -    "--set"
-> -    "JUPYTERLAB_DIR"
-> -    "$out/share/jupyter/lab"
-> -  ];
-> -
-> +  preFixup = ''
-> +    makeWrapperArgs+=(--set JUPYTERLAB_DIR "$out/share/jupyter/lab")
-> +  '';
+Approved.
 
-+1 for using `placeholder` and moving to another commit
+- Diff LGTM
+- Verified that `nix-build -A python3Packages.tago` throws as expected
+- Verified that `nix-env -qaP -f . --show-trace` still passes
+
+Thanks!
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
