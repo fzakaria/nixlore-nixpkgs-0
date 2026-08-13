@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildbox: 1.4.15 -> 1.4.17
-Date: Thu, 13 Aug 2026 11:51:48 +0000
-Message-ID: <552264.patch.1af0ba5307ab@nixpkgs.nixlore.dev>
-In-Reply-To: <552264@nixpkgs.nixlore.dev>
-References: <552264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microcode-intel: 20260811 -> 20260812
+Date: Thu, 13 Aug 2026 11:51:59 +0000
+Message-ID: <552229.merged.1786621919@nixpkgs.nixlore.dev>
+In-Reply-To: <552229@nixpkgs.nixlore.dev>
+References: <552229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552264/commits/1af0ba5307aba0697f3ed33d5ac35b6e9ba94b63
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552229
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buildbox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/bu/buildbox/package.nix b/pkgs/by-name/bu/buildbox/package.nix
-index 7ffd120dbced..0e0e8be70684 100644
---- a/pkgs/by-name/bu/buildbox/package.nix
-+++ b/pkgs/by-name/bu/buildbox/package.nix
-@@ -23,13 +23,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "buildbox";
--  version = "1.4.15";
-+  version = "1.4.17";
- 
-   src = fetchFromGitLab {
-     owner = "BuildGrid";
-     repo = "buildbox/buildbox";
-     tag = finalAttrs.version;
--    hash = "sha256-V/dKo/ynKL37NNCY36D5NvepeIbE470qg3qPKH1jLoY=";
-+    hash = "sha256-AnvwnBcc6LlJ9TlepLFNhvyinK0NYwjBPFQLqUZSdCk=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 02740b9ba4a2d69b31a2f3df55199a0497a34443.
