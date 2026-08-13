@@ -1,59 +1,78 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "tree-sapii" <144389458+tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chunkfs: drop
-Date: Thu, 13 Aug 2026 22:44:08 +0000
-Message-ID: <552463@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chunkfs: drop
+Date: Thu, 13 Aug 2026 22:44:09 +0000
+Message-ID: <552463.patch.f67aaf035d81@nixpkgs.nixlore.dev>
+In-Reply-To: <552463@nixpkgs.nixlore.dev>
+References: <552463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552463/commits/f67aaf035d810991b6f491856f07e28aa92a01f6
 X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Upstream doesn't seem to have any new releases in 7 years https://chunkfs.florz.de/.
-Helps with https://github.com/NixOS/nixpkgs/issues/526161.
-Building from unstable just fails with fuse specific error `nix build --expr "with (import <nixpkgs> {}); chunkfs.override { fuse = fuse3; }" --impure`
-```
-chunkfs> build flags: SHELL=/nix/store/7ik8057hajl6vq9j40h3jracxjn0bb5x-bash-5.3p15/bin/bash DESTDIR=\$\(out\) PREFIX=
-chunkfs> gcc -std=c99 -DVERSION='"0.8"' -O2 -Wall   -c -o chunkfs.o chunkfs.c
-chunkfs> chunkfs.c:40:10: fatal error: fuse.h: No such file or directory
-chunkfs>    40 | #include <fuse.h>
-chunkfs>       |          ^~~~~~~~
-chunkfs> compilation terminated.
-chunkfs> make: *** [<builtin>: chunkfs.o] Error 1
-```
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552463
-base-commit: 2db4ad647b2cd2388f213d1c8e21cf8dd54ddc42
+ pkgs/by-name/ch/chunkfs/package.nix | 40 -----------------------------
+ pkgs/top-level/aliases.nix          |  1 +
+ 2 files changed, 1 insertion(+), 40 deletions(-)
+ delete mode 100644 pkgs/by-name/ch/chunkfs/package.nix
+
+diff --git a/pkgs/by-name/ch/chunkfs/package.nix b/pkgs/by-name/ch/chunkfs/package.nix
+deleted file mode 100644
+index 1709df4f5fb9..000000000000
+--- a/pkgs/by-name/ch/chunkfs/package.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  perl,
+-  fuse,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "chunkfs";
+-  version = "0.8";
+-
+-  src = fetchurl {
+-    url = "https://chunkfs.florz.de/chunkfs_${finalAttrs.version}.tar.xz";
+-    hash = "sha256-HFv51ta2eNW9Qt9CUp2oTTlC8Lpwc1XKR/uYzMDfd88=";
+-  };
+-
+-  buildInputs = [
+-    perl
+-    fuse
+-  ];
+-
+-  makeFlags = [
+-    "DESTDIR=$(out)"
+-    "PREFIX="
+-  ];
+-
+-  preInstall = ''
+-    mkdir -p $out/bin
+-    mkdir -p $out/share/man/man1
+-  '';
+-
+-  meta = {
+-    description = "FUSE filesystems for viewing chunksync-style directory trees as a block device and vice versa";
+-    homepage = "http://chunkfs.florz.de";
+-    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ yayayayaka ];
+-  };
+-})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index d2ebe0f946ff..4626da3c990c 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -512,6 +512,7 @@ mapAliases {
+   CHOWTapeModel = throw "'CHOWTapeModel' has been renamed to/replaced by 'chow-tape-model'"; # Converted to throw 2025-10-27
+   chrome-gnome-shell = throw "'chrome-gnome-shell' has been renamed to/replaced by 'gnome-browser-connector'"; # Converted to throw 2025-10-27
+   chromium-xorg-conf = throw "'chromium-xorg-conf' has been removed as it was only used by the 'cmt' NixOS module, which was removed"; # Added 2026-05-25
++  chunkfs = throw "'chunkfs' has been removed due to being unmaintained upstream, also depends on unmaintained fuse2."; # Added 2026-08-13
+   ci-edit = throw "'ci-edit' has been removed due to lack of maintenance upstream"; # Added 2025-08-26
+   cider = throw "'cider' has been removed as it is unmaintained and archived upstream."; # Added 2026-07-22
+   cinnamon-common = cinnamon; # Added 2025-08-06
