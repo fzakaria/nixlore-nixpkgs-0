@@ -1,54 +1,24 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openmolcas: 26.02 -> 26.06
-Date: Thu, 13 Aug 2026 12:26:58 +0000
-Message-ID: <552274.patch.c5f3dec9f41c@nixpkgs.nixlore.dev>
-In-Reply-To: <552274@nixpkgs.nixlore.dev>
-References: <552274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] n8n: 2.32.6 -> 2.33.7
+Date: Thu, 13 Aug 2026 12:27:53 +0000
+Message-ID: <552275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552274/commits/c5f3dec9f41cda882109a983c82219e23f327d9c
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552275
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openmolcas/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #551097.
 
-diff --git a/pkgs/by-name/op/openmolcas/package.nix b/pkgs/by-name/op/openmolcas/package.nix
-index 8c40ec27fe9d..b1a12bd32d0c 100644
---- a/pkgs/by-name/op/openmolcas/package.nix
-+++ b/pkgs/by-name/op/openmolcas/package.nix
-@@ -16,6 +16,7 @@
-   makeWrapper,
-   gsl,
-   boost188,
-+  libwignernj,
-   autoPatchelfHook,
-   enableQcmaquis ? true,
-   # Note that the CASPT2 module is broken with MPI
-@@ -65,13 +66,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openmolcas";
--  version = "26.02";
-+  version = "26.06";
- 
-   src = fetchFromGitLab {
-     owner = "Molcas";
-     repo = "OpenMolcas";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-FzO1fvMw+/r6SKiaODlhkmKlbzQ9TXLYXk+xpz/fs2I=";
-+    hash = "sha256-y4eUfp8PIeWSuF4j9wT6C8z8rYFySUrNMa4ezI3/kXg=";
-   };
- 
-   patches = [
-@@ -110,6 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
-     boost
-     blas-ilp64
-     lapack-ilp64
-+    libwignernj
-   ]
-   ++ lib.optionals enableMpi [
-     mpi
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552275
+base-commit: ed8301925e1e6bf169dfbe0a49d1be58fc61afda
