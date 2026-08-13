@@ -1,27 +1,32 @@
-From: "schrobingus" <schrobingus@users.noreply.github.com>
+From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openloco: support darwin
-Date: Thu, 13 Aug 2026 07:14:26 +0000
-Message-ID: <552125.c5277233532@nixpkgs.nixlore.dev>
-In-Reply-To: <552125@nixpkgs.nixlore.dev>
-References: <552125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duckdb-odbc: init at 1.5.5.0
+Date: Thu, 13 Aug 2026 07:14:30 +0000
+Message-ID: <552148.rc3773209256@nixpkgs.nixlore.dev>
+In-Reply-To: <552148.patch.4efc182c096d@nixpkgs.nixlore.dev>
+References: <552148@nixpkgs.nixlore.dev> <552148.patch.4efc182c096d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552125#issuecomment-5277233532
-X-GitHub-Login: schrobingus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552148#discussion_r3773209256
+X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/du/duckdb-odbc/package.nix b/pkgs/by-name/du/duckdb-odbc/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  pname = "duckdb-odbc";
+> +  version = "1.5.5.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "duckdb";
+> +    repo = "duckdb-odbc";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-uh4Jle/gbHyd4rUfoyW0u35fx9dcvEEzTg8QnuHdiwY=";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 552125`
-Commit: `e02300f62e7cb4f94b0c0dd8fd33a00c397a176b`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- openloco
+```sh
+$ nix-prefetch-url --unpack https://github.com/duckdb/duckdb-odbc/archive/refs/tags/v1.5.5.0.tar.gz
+01lbvphrw40g9qrl3g2wsz3myzmvnhjs67xmwafpqv70xyahj7ms
+$ nix hash convert --hash-algo sha256 --to sri 01lbvphrw40g9qrl3g2wsz3myzmvnhjs67xmwafpqv70xyahj7ms
+sha256-uh4Jle/gbHyd4rUfoyW0u35fx9dcvEEzTg8QnuHdiwY=
+```
