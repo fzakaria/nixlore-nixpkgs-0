@@ -1,62 +1,16 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scion: 0.12.0 -> 0.15.1
-Date: Thu, 13 Aug 2026 21:17:15 +0000
-Message-ID: <551948.rc3779164620@nixpkgs.nixlore.dev>
-In-Reply-To: <551948.rc3772504803@nixpkgs.nixlore.dev>
-References: <551948@nixpkgs.nixlore.dev> <551948.rc3772504803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wordpress_6_8: 6.8.7 -> 6.8.8, wordpress_6_9: 6.9.6 -> 6.9.7, wordpress_7_0: 7.0.3 -> 7.0.4
+Date: Thu, 13 Aug 2026 21:23:24 +0000
+Message-ID: <551923.c5286550268@nixpkgs.nixlore.dev>
+In-Reply-To: <551923@nixpkgs.nixlore.dev>
+References: <551923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551948#discussion_r3779164620
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551923#issuecomment-5286550268
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scion/package.nix b/pkgs/by-name/sc/scion/package.nix
-
-Works like a charm \o/
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 551948`
-Commit: `b07e558c7f5bd691ee74b3b124fb0822b9f4b50f`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- scion
-- scion-bootstrapper
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 551948`
-Commit: `b07e558c7f5bd691ee74b3b124fb0822b9f4b50f`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- scion
-- scion-bootstrapper
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 551948`
-Commit: `b07e558c7f5bd691ee74b3b124fb0822b9f4b50f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- scion
-- scion-bootstrapper
+Successfully created backport PR for `release-26.05`:
+- #552425
