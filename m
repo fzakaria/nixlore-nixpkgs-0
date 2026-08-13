@@ -1,37 +1,27 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "ArisoN-ext" <ArisoN-ext@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-notify_push: 1.3.5 -> 1.4.0
-Date: Thu, 13 Aug 2026 14:45:59 +0000
-Message-ID: <552014.c5281955451@nixpkgs.nixlore.dev>
-In-Reply-To: <552014@nixpkgs.nixlore.dev>
-References: <552014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire-control-center: init at 0.5.0
+Date: Thu, 13 Aug 2026 14:54:37 +0000
+Message-ID: <552010.rc3776430685@nixpkgs.nixlore.dev>
+In-Reply-To: <552010.rc3775508357@nixpkgs.nixlore.dev>
+References: <552010@nixpkgs.nixlore.dev> <552010.rc3775508357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552014#issuecomment-5281955451
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552010#discussion_r3776430685
+X-GitHub-Login: ArisoN-ext
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pi/pipewire-control-center/package.nix b/pkgs/by-name/pi/pipewire-control-center/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +    mkdir -p $out/share/applications
+> +    substituteAll ${./pipewire-control-center.desktop} $out/share/applications/io.github.knightinfected.PipeWireControlCenter.desktop
+> +  '';
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "GTK4/libadwaita audio control center for PipeWire — audio management, signal paths, virtual devices, live patchbay, parametric equalizer, performance monitoring, filter chains, microphone cleanup (echo/noise), HRIR virtual surround, routing snapshots, per-app policies, LADSPA/LV2 effect inserts and more. On the AUR: pipewire-control-center";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
-
-Command: `nixpkgs-review pr 552014`
-Commit: [`d84b7fe5a93c52ea46338ec00c37c57d6d7b5df5`](https://github.com/NixOS/nixpkgs/commit/d84b7fe5a93c52ea46338ec00c37c57d6d7b5df5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d84b7fe5a93c52ea46338ec00c37c57d6d7b5df5..pull/552014/head))
-Merge: [`8846f1490ef4f53bebc77b5c82ab60f839159b62`](https://github.com/NixOS/nixpkgs/commit/8846f1490ef4f53bebc77b5c82ab60f839159b62)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/31710501753/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nextcloud-notify_push
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nextcloud-notify_push
+Done
