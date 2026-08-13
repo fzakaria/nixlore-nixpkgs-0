@@ -1,52 +1,36 @@
-From: "Markus Hauck" <markus1189@gmail.com>
+From: "roli-lpci" <roli-lpci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.anthropic.claude-code: 2.1.228 -> 2.1.229
-Date: Thu, 13 Aug 2026 05:46:40 +0000
-Message-ID: <552129.patch.b7706f6117e0@nixpkgs.nixlore.dev>
-In-Reply-To: <552129@nixpkgs.nixlore.dev>
-References: <552129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hermeneutic: init at 0.1.8
+Date: Thu, 13 Aug 2026 05:49:29 +0000
+Message-ID: <552130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552129/commits/b7706f6117e021bdfbf537146ccb4ea518bcd168
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552130
+X-GitHub-Login: roli-lpci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+Adds Hermeneutic 0.1.8, a Python CLI for mining correction evidence and running a deterministic English drift check.
 
-Assisted-by: Claude Code (Claude Opus 5)
+Source: https://pypi.org/project/hermeneutic/0.1.8/
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] NixOS tests.
+  - [ ] Package tests at `passthru.tests`.
+- [ ] Ran `nixpkgs-review` on this PR (Nix is not installed locally).
+- [ ] Tested a Nix-built binary (Nix is not installed locally).
+- [x] Built the released 0.1.8 source distribution in an isolated Python environment and ran `hermeneutic --help`.
+- [x] Fits the applicable contribution and package conventions.
+- [x] Follows the automation/AI policy.
+
+AI assistance disclosure: Codex (GPT-5) drafted the initial package definition. The submitted one-file diff and the released source distribution metadata were reviewed, and the released source distribution build plus CLI smoke test were run.
+
 ---
- .../vscode/extensions/anthropic.claude-code/default.nix   | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-index 057b25f91b35..fb70164728f3 100644
---- a/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/anthropic.claude-code/default.nix
-@@ -21,22 +21,22 @@ vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
-       sources = {
-         "x86_64-linux" = {
-           arch = "linux-x64";
--          hash = "sha256-sz5etvOsW+IL+ma5lVwgXAfdZXOaBDPyshIyjOCid/U=";
-+          hash = "sha256-BM2kEgQ5Zt5zuBnKNr2gd7KtafV3R8rS1yDnasbK/O0=";
-         };
-         "aarch64-linux" = {
-           arch = "linux-arm64";
--          hash = "sha256-IN1IIVuthrJ65opzxAINTwXgkDKztnNabRTwVqSmTCU=";
-+          hash = "sha256-zrdOH3udWCmm5L1cwa3ynkG7VmWtWuo2ptOv0U4crcY=";
-         };
-         "aarch64-darwin" = {
-           arch = "darwin-arm64";
--          hash = "sha256-89Hle3ekVbjWxTLnW38YKcOk3ieDpXMq08g6XaDzZhs=";
-+          hash = "sha256-e77aT940DZByoG23vTJ5Q20t6f7t6OSY/TLECWYhHD8=";
-         };
-       };
-     in
-     {
-       name = "claude-code";
-       publisher = "anthropic";
--      version = "2.1.228";
-+      version = "2.1.229";
-     }
-     // sources.${stdenvNoCC.hostPlatform.system}
-       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
+GitHub: https://github.com/NixOS/nixpkgs/pull/552130
+base-commit: da997b4d6ae85df4b073600604a182d1aae43060
