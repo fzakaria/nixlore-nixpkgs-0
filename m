@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zfs_2_4: more backports
-Date: Thu, 13 Aug 2026 13:34:19 +0000
-Message-ID: <552221.c5281132528@nixpkgs.nixlore.dev>
-In-Reply-To: <552221@nixpkgs.nixlore.dev>
-References: <552221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/documentation: use configured nix package
+Date: Thu, 13 Aug 2026 13:34:32 +0000
+Message-ID: <552257.c5281134917@nixpkgs.nixlore.dev>
+In-Reply-To: <552257@nixpkgs.nixlore.dev>
+References: <552257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552221#issuecomment-5281132528
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552257#issuecomment-5281134917
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not super familiar with our ZFS setup, but wouldn't unstable be a newer commit already? Or does it just need an update? As for the 7.1 commit, I can just drop it, I guess.
+> One less nix to compile when you change nix.package. Randomly noticed that when compiling that I compiled 2 nix for no good reason.
+
+Most users shouldn't recompile Nix for building the manual. If you are so eager to avoid using Nix entirely, maybe write an overlay? That should apply to `buildPackages` as well I think. Also, breaking cross compilation of images that include the documentation is out of the question if you ask me.
