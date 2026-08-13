@@ -1,55 +1,49 @@
-From: "Mio" <mio@mio19.uk>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rpcs3: fix build with FFmpeg 9
-Date: Thu, 13 Aug 2026 13:26:09 +0000
-Message-ID: <552299.patch.2270143faeb4@nixpkgs.nixlore.dev>
-In-Reply-To: <552299@nixpkgs.nixlore.dev>
-References: <552299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode{,-desktop}: 1.18.16 -> 1.18.18
+Date: Thu, 13 Aug 2026 13:26:49 +0000
+Message-ID: <552292.c5281046023@nixpkgs.nixlore.dev>
+In-Reply-To: <552292@nixpkgs.nixlore.dev>
+References: <552292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552299/commits/2270143faeb4144e6d6340f1abe4735847701777
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552292#issuecomment-5281046023
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rp/rpcs3/ffmpeg-9-pix-fmts.patch | 13 +++++++++++++
- pkgs/by-name/rp/rpcs3/package.nix             |  5 +++++
- 2 files changed, 18 insertions(+)
- create mode 100644 pkgs/by-name/rp/rpcs3/ffmpeg-9-pix-fmts.patch
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/rp/rpcs3/ffmpeg-9-pix-fmts.patch b/pkgs/by-name/rp/rpcs3/ffmpeg-9-pix-fmts.patch
-new file mode 100644
-index 000000000000..31fe8b265a45
---- /dev/null
-+++ b/pkgs/by-name/rp/rpcs3/ffmpeg-9-pix-fmts.patch
-@@ -0,0 +1,13 @@
-+diff --git a/rpcs3/rpcs3qt/recording_settings_dialog.cpp b/rpcs3/rpcs3qt/recording_settings_dialog.cpp
-+--- a/rpcs3/rpcs3qt/recording_settings_dialog.cpp
-++++ b/rpcs3/rpcs3qt/recording_settings_dialog.cpp
-+@@ -31,9 +31,6 @@ static std::vector<const AVCodec*> get_video_codecs(const AVOutputFormat* fmt)
-+ 	void* opaque = nullptr;
-+ 	while (const AVCodec* codec = av_codec_iterate(&opaque))
-+ 	{
-+-		if (!codec->pix_fmts)
-+-			continue;
-+-
-+ 		if (codec->capabilities & AV_CODEC_CAP_EXPERIMENTAL)
-+ 			continue;
-+ 
-diff --git a/pkgs/by-name/rp/rpcs3/package.nix b/pkgs/by-name/rp/rpcs3/package.nix
-index b4518e0a27b6..7512f439e6c4 100644
---- a/pkgs/by-name/rp/rpcs3/package.nix
-+++ b/pkgs/by-name/rp/rpcs3/package.nix
-@@ -66,6 +66,11 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
- 
-+  patches = [
-+    # FFmpeg 9 removed AVCodec.pix_fmts; drop the check (RPCS3/rpcs3@a8dd0535935a).
-+    ./ffmpeg-9-pix-fmts.patch
-+  ];
-+
-   preConfigure = ''
-     cat > ./rpcs3/git-version.h <<EOF
-     #define RPCS3_GIT_VERSION "nixpkgs-${lib.sources.shortRev finalAttrs.src.rev}"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+
+Command: `nixpkgs-review pr 552292`
+Commit: [`9547d173c726af8131d7f31f4610a25d0cac9f1b`](https://github.com/NixOS/nixpkgs/commit/9547d173c726af8131d7f31f4610a25d0cac9f1b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9547d173c726af8131d7f31f4610a25d0cac9f1b..pull/552292/head))
+Merge: [`cb98ab4adf5131d02521a578c418ffb0bf789a53`](https://github.com/NixOS/nixpkgs/commit/cb98ab4adf5131d02521a578c418ffb0bf789a53)
+
+Triggered by @delafthi (50531499)
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/31703887022/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
