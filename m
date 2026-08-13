@@ -1,22 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] or-tools: fix Python 3.14 support, drop broken marker
-Date: Thu, 13 Aug 2026 12:20:58 +0000
-Message-ID: <551898.rc3775258792@nixpkgs.nixlore.dev>
-In-Reply-To: <551898.patch.83cb3b3209cb@nixpkgs.nixlore.dev>
-References: <551898@nixpkgs.nixlore.dev> <551898.patch.83cb3b3209cb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postsrsd: 2.3.0 -> 2.4.0
+Date: Thu, 13 Aug 2026 12:23:06 +0000
+Message-ID: <551880.rc3775272275@nixpkgs.nixlore.dev>
+In-Reply-To: <551880@nixpkgs.nixlore.dev>
+References: <551880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551898#discussion_r3775258792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551880#discussion_r3775272275
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/or/or-tools/pybind11-2.13.6.nix b/pkgs/by-name/or/or-tools/pybind11-2.13.6.nix
-> @@ -44,6 +44,32 @@ buildPythonPackage (finalAttrs: {
->    # https://github.com/google/or-tools/commit/7f29b27840436e19b6530d5c7f23eeadd819bd3e
->    patches = [ ./pybind11.patch ];
->  
-> +  # Backport of the Python 3.14 fixes from pybind/pybind11#5646 that are
+> diff --git a/nixos/tests/go2rtc.nix b/nixos/tests/go2rtc.nix
 
-I think a patch would be easier to handle here.
+That seems unrelated
