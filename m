@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.numdifftools: 0.9.42 -> 0.11.0
-Date: Thu, 13 Aug 2026 17:27:54 +0000
-Message-ID: <552358.patch.ebc126f17c90@nixpkgs.nixlore.dev>
-In-Reply-To: <552358@nixpkgs.nixlore.dev>
-References: <552358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xroar: init at 1.13.0.dev-unstable-2026-08-07
+Date: Thu, 13 Aug 2026 17:28:19 +0000
+Message-ID: <552319.rc3777614396@nixpkgs.nixlore.dev>
+In-Reply-To: <552319.patch.f59f0a140820@nixpkgs.nixlore.dev>
+References: <552319@nixpkgs.nixlore.dev> <552319.patch.f59f0a140820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552358/commits/ebc126f17c9048dae155a092b065332eb8bc7616
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552319#discussion_r3777614396
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/numdifftools/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/xr/xroar/package.nix b/pkgs/by-name/xr/xroar/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  gtk3,
+> +  gdk-pixbuf,
+> +  gsettings-desktop-schemas,
+> +  adwaita-icon-theme,
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "xroar";
+> +  version = "1.13.0.dev";
 
-diff --git a/pkgs/development/python-modules/numdifftools/default.nix b/pkgs/development/python-modules/numdifftools/default.nix
-index 4bdc3bde6feb..c5122c59983e 100644
---- a/pkgs/development/python-modules/numdifftools/default.nix
-+++ b/pkgs/development/python-modules/numdifftools/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "numdifftools";
--  version = "0.9.42";
-+  version = "0.11.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pbrod";
-     repo = "numdifftools";
-     tag = "v${version}";
--    hash = "sha256-tNPv+KJuSmMHItHfRUjMIFtAFB+vC530sp+Am0VRG44=";
-+    hash = "sha256-3Bmh6quHc2Kr+1vNqZrmYgnCOGqvPplabPcZQkilLnI=";
-   };
- 
-   build-system = [ pdm-backend ];
+```suggestion
+  version = "1.13.0.dev-unstable-2026-08-07";
+```
+This is the naming scheme we use when you use a specific commit instead of a tagged release.  The date is the date of the commit itself.  Another option would be to change `finalAttrs.version` to `1.12.1` (the latest tagged release) and then use `tag = finalAttrs.version` (instead of `rev = ...`) below.
