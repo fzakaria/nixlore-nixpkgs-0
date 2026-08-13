@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crystfel: 0.12.0 -> 0.13.0
-Date: Thu, 13 Aug 2026 05:31:44 +0000
-Message-ID: <551759.c5276364426@nixpkgs.nixlore.dev>
-In-Reply-To: <551759@nixpkgs.nixlore.dev>
-References: <551759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] opengist: 1.15.0 -> 1.15.1
+Date: Thu, 13 Aug 2026 06:07:05 +0000
+Message-ID: <551952.c5276598050@nixpkgs.nixlore.dev>
+In-Reply-To: <551952@nixpkgs.nixlore.dev>
+References: <551952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551759#issuecomment-5276364426
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551952#issuecomment-5276598050
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7385
+@NixOS/nixpkgs-merge-bot merge
