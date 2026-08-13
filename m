@@ -1,30 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uclibc-ng: 1.0.58 -> 1.0.59
-Date: Thu, 13 Aug 2026 14:24:12 +0000
-Message-ID: <552302.c5281712058@nixpkgs.nixlore.dev>
-In-Reply-To: <552302@nixpkgs.nixlore.dev>
-References: <552302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.uasiren: migrate to pyproject
+Date: Thu, 13 Aug 2026 14:25:14 +0000
+Message-ID: <552311.c5281723881@nixpkgs.nixlore.dev>
+In-Reply-To: <552311@nixpkgs.nixlore.dev>
+References: <552311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552302#issuecomment-5281712058
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552311#issuecomment-5281723881
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aleclearmind wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: aleclearmind is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: aleclearmind is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 552311`
+Commit: [`cc1fb2f7d0113fa3d97c6609685ea2b653ce3a59`](https://github.com/NixOS/nixpkgs/commit/cc1fb2f7d0113fa3d97c6609685ea2b653ce3a59) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cc1fb2f7d0113fa3d97c6609685ea2b653ce3a59..pull/552311/head))
+Merge: [`8e57e656e145f04eb15b650da4376a66af57e4e3`](https://github.com/NixOS/nixpkgs/commit/8e57e656e145f04eb15b650da4376a66af57e4e3)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/31709560417/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.uasiren
+- python314Packages.uasiren
+- tests.home-assistant-components.ukraine_alarm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.uasiren
+- python314Packages.uasiren
+- tests.home-assistant-components.ukraine_alarm
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.uasiren
+- python314Packages.uasiren
