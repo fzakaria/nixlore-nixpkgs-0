@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] qemu: 11.0.3 -> 11.1.0
-Date: Thu, 13 Aug 2026 23:24:46 +0000
-Message-ID: <551496.c5287523124@nixpkgs.nixlore.dev>
-In-Reply-To: <551496@nixpkgs.nixlore.dev>
-References: <551496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tesla_auth: init at 0.15.0
+Date: Thu, 13 Aug 2026 23:53:34 +0000
+Message-ID: <551333.c5287717978@nixpkgs.nixlore.dev>
+In-Reply-To: <551333@nixpkgs.nixlore.dev>
+References: <551333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551496#issuecomment-5287523124
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551333#issuecomment-5287717978
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built `qemu.passthru.tests` on aarch64-darwin.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7395
