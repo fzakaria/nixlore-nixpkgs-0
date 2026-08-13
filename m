@@ -1,44 +1,32 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apache-airflow: 3.3.0 -> 3.3.1
-Date: Thu, 13 Aug 2026 07:54:39 +0000
-Message-ID: <545537.c5277606008@nixpkgs.nixlore.dev>
-In-Reply-To: <545537@nixpkgs.nixlore.dev>
-References: <545537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pumpkin: init at 0-unstable-2026-07-25; nixos/pumpkin: init module
+Date: Thu, 13 Aug 2026 08:57:45 +0000
+Message-ID: <545183.c5278205953@nixpkgs.nixlore.dev>
+In-Reply-To: <545183@nixpkgs.nixlore.dev>
+References: <545183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545537#issuecomment-5277606008
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545183#issuecomment-5278205953
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> @06kellyjac Good done all your changes, we now treat [Pumpkin-MC/Pumpkin#2554](https://github.com/Pumpkin-MC/Pumpkin/pull/2554) as being merged currently so the test will fail, if it gets merged ill pin a new package version than test, than we could merge
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+Sorry I think there's some confusion here, you can't just treat the PR as merged and/or make the change ahead of it landing :sweat_smile: 
 
-Command: `nixpkgs-review pr 545537`
-Commit: [`55ee0522f3d8e5e0d0b31f8a9b9b9942d8293622`](https://github.com/NixOS/nixpkgs/commit/55ee0522f3d8e5e0d0b31f8a9b9b9942d8293622) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55ee0522f3d8e5e0d0b31f8a9b9b9942d8293622..pull/545537/head))
-Merge: [`5b2a6bd618c337a6355cd3656f0ffa3cc01f996e`](https://github.com/NixOS/nixpkgs/commit/5b2a6bd618c337a6355cd3656f0ffa3cc01f996e)
+You need to apply it to the package with something along the lines of
 
-Logs: https://github.com/taranarmo/nixpkgs-review-gha/actions/runs/31679118946/attempts/1
+```
+  patches = [
+    (fetchpatch {
+      # Allow for reading secrets from files
+      # https://github.com/Pumpkin-MC/Pumpkin/pull/2554
+      url = "https://github.com/Pumpkin-MC/Pumpkin/commit/f7d776051494f3e23a75fd22d717b6cc9cd1118b.patch";
+      hash = "sha256-xxxxxdAZNWqBC7ss5nv5mDnJyC3DqxG/Q/FweTrkLnk="; # update me
+    })
+  ];
+```
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- apache-airflow
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- apache-airflow
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- apache-airflow
+The nixos test should pass when the functionality is added
