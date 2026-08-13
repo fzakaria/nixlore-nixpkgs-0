@@ -1,72 +1,51 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemds: re-enable tests that now work on master
-Date: Thu, 13 Aug 2026 23:18:12 +0000
-Message-ID: <552470.patch.98bc0ce41ffa@nixpkgs.nixlore.dev>
-In-Reply-To: <552470@nixpkgs.nixlore.dev>
-References: <552470@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] parla: 0.7.6 -> 0.7.8
+Date: Thu, 13 Aug 2026 23:19:02 +0000
+Message-ID: <552471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552470/commits/98bc0ce41ffa820646c395086301d1aa42a4fdc7
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552471
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These were previously commented out because they were broken on master
-but now they work again.
----
- pkgs/os-specific/linux/systemd/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Diff: https://github.com/trufae/parla/compare/0.7.6...0.7.8
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 63ab1afbe697..6a7b4b0b7475 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -789,7 +789,7 @@ stdenv.mkDerivation (finalAttrs: {
-           systemd-repart-basic
-           systemd-repart-create-root
-           systemd-repart-encrypt-tpm2
--          # systemd-repart-factory-reset # broken upstream
-+          systemd-repart-factory-reset
-           ;
-       }
-       // {
-@@ -798,11 +798,11 @@ stdenv.mkDerivation (finalAttrs: {
-           fsck-systemd-stage-1
-           hibernate-systemd-stage-1
-           switchTest
--          # systemd # broken on master
-+          systemd
-           systemd-analyze
-           systemd-bpf
-           systemd-confinement
--          # systemd-coredump # broken on master
-+          systemd-coredump
-           systemd-cryptenroll
-           systemd-credentials-tpm2
-           systemd-escaping
-@@ -821,7 +821,7 @@ stdenv.mkDerivation (finalAttrs: {
-           systemd-initrd-networkd-openvpn
-           systemd-initrd-vlan
-           systemd-journal
--          # systemd-journal-gateway # broken on master
-+          systemd-journal-gateway
-           systemd-journal-upload
-           # systemd-machinectl # broken on master
-           systemd-networkd
-@@ -842,12 +842,13 @@ stdenv.mkDerivation (finalAttrs: {
-           systemd-sysusers-mutable
-           systemd-sysusers-immutable
-           systemd-sysusers-password-option-override-ordering
--          # systemd-timesyncd-nscd-dnssec # broken on master
-+          systemd-timesyncd
-+          systemd-timesyncd-nscd-dnssec
-           systemd-user-linger
-           systemd-user-tmpfiles-rules
-           systemd-misc
-           systemd-userdbd
--          # systemd-homed # broken on master
-+          systemd-homed
-           ;
-       };
- 
+Changelog: https://github.com/trufae/parla/releases/tag/0.7.8
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552471
+base-commit: c63b1c68e4bf60df9369ab444f3bdd08e050af00
