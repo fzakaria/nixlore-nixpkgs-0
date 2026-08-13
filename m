@@ -1,52 +1,125 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opencode{,-desktop}: 1.18.16 -> 1.18.18
-Date: Thu, 13 Aug 2026 13:11:46 +0000
-Message-ID: <552292@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opencode{,-desktop}: 1.18.16 -> 1.18.18
+Date: Thu, 13 Aug 2026 13:11:47 +0000
+Message-ID: <552292.patch.9547d173c726@nixpkgs.nixlore.dev>
+In-Reply-To: <552292@nixpkgs.nixlore.dev>
+References: <552292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552292/commits/9547d173c726af8131d7f31f4610a25d0cac9f1b
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/anomalyco/opencode/releases/tag/v1.18.18
-https://github.com/anomalyco/opencode/releases/tag/v1.18.17
-
-Also added `__structuredAttrs` and `strictDeps` to `opencode.node_modules` and slight restructure to `opencode-desktop`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552292
-base-commit: 239e9a5f76be49af53b6b626917f1b6ae2444bd8
+ pkgs/by-name/op/opencode-desktop/package.nix | 41 +++++++++++---------
+ pkgs/by-name/op/opencode/package.nix         |  9 +++--
+ 2 files changed, 28 insertions(+), 22 deletions(-)
+
+diff --git a/pkgs/by-name/op/opencode-desktop/package.nix b/pkgs/by-name/op/opencode-desktop/package.nix
+index 163b423fd8f8..3957ef7939fa 100644
+--- a/pkgs/by-name/op/opencode-desktop/package.nix
++++ b/pkgs/by-name/op/opencode-desktop/package.nix
+@@ -28,6 +28,28 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     patches
+     ;
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  # The musl prebuilts ship libc.musl-*.so.1 SONAMEs that autoPatchelfHook can't
++  # resolve on glibc systems. They aren't loaded at runtime on the host libc anyway.
++  autoPatchelfIgnoreMissingDeps = [ "libc.musl-*.so.*" ];
++
++  postPatch =
++    # The auto-updater would try to download and run an upstream binary that
++    # isn't patched for Nix. Disable it at source.
++    ''
++      substituteInPlace packages/desktop/src/main/constants.ts \
++        --replace-fail 'app.isPackaged && CHANNEL !== "dev"' 'false'
++    ''
++    +
++    # Relax Bun version check to be a warning instead of an error
++    ''
++      substituteInPlace packages/script/src/index.ts \
++        --replace-fail 'throw new Error(`This script requires bun@''${expectedBunVersionRange}' \
++                       'console.warn(`Warning: This script requires bun@''${expectedBunVersionRange}'
++    '';
++
+   nativeBuildInputs = [
+     bun
+     nodejs # for patchShebangs node_modules
+@@ -43,13 +65,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     (lib.getLib stdenv.cc.cc)
+   ];
+ 
+-  # The musl prebuilts ship libc.musl-*.so.1 SONAMEs that autoPatchelfHook can't
+-  # resolve on glibc systems. They aren't loaded at runtime on the host libc anyway.
+-  autoPatchelfIgnoreMissingDeps = [ "libc.musl-*.so.*" ];
+-
+-  __structuredAttrs = true;
+-  strictDeps = true;
+-
+   env = {
+     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+     NODE_OPTIONS = "--max-old-space-size=4096";
+@@ -58,18 +73,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     OPENCODE_DISABLE_MODELS_FETCH = true;
+   };
+ 
+-  postPatch = ''
+-    # The auto-updater would try to download and run an upstream binary that
+-    # isn't patched for Nix. Disable it at source.
+-    substituteInPlace packages/desktop/src/main/constants.ts \
+-      --replace-fail 'app.isPackaged && CHANNEL !== "dev"' 'false'
+-
+-    # Relax Bun version check to be a warning instead of an error
+-    substituteInPlace packages/script/src/index.ts \
+-      --replace-fail 'throw new Error(`This script requires bun@''${expectedBunVersionRange}' \
+-                     'console.warn(`Warning: This script requires bun@''${expectedBunVersionRange}'
+-  '';
+-
+   configurePhase = ''
+     runHook preConfigure
+ 
+diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
+index 55967add1ab0..cf2499df56b4 100644
+--- a/pkgs/by-name/op/opencode/package.nix
++++ b/pkgs/by-name/op/opencode/package.nix
+@@ -21,6 +21,9 @@ let
+       pname = "${finalAttrs.pname}-node_modules";
+       inherit (finalAttrs) version src;
+ 
++      __structuredAttrs = true;
++      strictDeps = true;
++
+       impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
+         "GIT_PROXY_COMMAND"
+         "SOCKS_SERVER"
+@@ -74,14 +77,14 @@ let
+       # NOTE: Required else we get errors that our fixed-output derivation references store paths
+       dontFixup = true;
+ 
+-      outputHash = "sha256-GBLs3nXtfSeXb4jXxSNM8ElMa/e/EB4sZn3c2inHnco=";
++      outputHash = "sha256-oU7qWOsY2TtVE+Gp2DhSXffm9OghTHcNhzDwwAovwZI=";
+       outputHashAlgo = "sha256";
+       outputHashMode = "recursive";
+     };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "opencode";
+-  version = "1.18.16";
++  version = "1.18.18";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -90,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "anomalyco";
+     repo = "opencode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-AP2W443Zk/X8j6BWfMgAEbR4BQiJgnPpr1OG6JWIprE=";
++    hash = "sha256-rDVcv8j9KghTDwooPYriTloOMgTyVutud7xKLG2mTmk=";
+   };
+ 
+   postPatch =
