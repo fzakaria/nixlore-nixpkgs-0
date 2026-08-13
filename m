@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.unearth: fix CVE-2026-73030
-Date: Thu, 13 Aug 2026 20:21:02 +0000
-Message-ID: <551542.c5285943041@nixpkgs.nixlore.dev>
-In-Reply-To: <551542@nixpkgs.nixlore.dev>
-References: <551542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phraze: 0.3.25 -> 0.3.28
+Date: Thu, 13 Aug 2026 20:23:19 +0000
+Message-ID: <551314.merged.1786652599@nixpkgs.nixlore.dev>
+In-Reply-To: <551314@nixpkgs.nixlore.dev>
+References: <551314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551542#issuecomment-5285943041
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551314
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-551542-to-release-26.05 origin/release-26.05
-cd .worktree/backport-551542-to-release-26.05
-git switch --create backport-551542-to-release-26.05
-git cherry-pick -x a34877a5d64ecf457971af72c6dd5f5858320eee
-```
+Merged into master as d79b12d1dde13a99cad6c6aa4c1209b53861c74a.
