@@ -1,27 +1,15 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giada: fix build with fmt 12
-Date: Thu, 13 Aug 2026 13:55:34 +0000
-Message-ID: <552307.c5281379560@nixpkgs.nixlore.dev>
-In-Reply-To: <552307@nixpkgs.nixlore.dev>
-References: <552307@nixpkgs.nixlore.dev>
+Subject: Re: aseprite: Fails to compile due to "error: no member named 'format' in namespace 'fmt'"
+Date: Thu, 13 Aug 2026 14:00:15 +0000
+Message-ID: <552132.c5281434579@nixpkgs.nixlore.dev>
+In-Reply-To: <552132@nixpkgs.nixlore.dev>
+References: <552132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552307#issuecomment-5281379560
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552132#issuecomment-5281434579
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 552307`
-Commit: `b6c301431f5750f18f6c2241991383526d6412ff`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- giada
+https://github.com/NixOS/nixpkgs/pull/552085
