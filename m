@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 51/98] libffi: 3.7.1 -> 3.8.0
-Date: Thu, 13 Aug 2026 05:41:36 +0000
-Message-ID: <552126.patch.41ef262cd9f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 52/98] [Backport staging-26.05] libffi: 3.7.1 -> 3.8.0 (#550849)
+Date: Thu, 13 Aug 2026 05:41:37 +0000
+Message-ID: <552126.patch.7df5c7dad324@nixpkgs.nixlore.dev>
 In-Reply-To: <552126@nixpkgs.nixlore.dev>
 References: <552126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552126/commits/41ef262cd9f4f9038dd501e53256b8f910c547fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552126/commits/7df5c7dad32403ff1f84f666077f76e530af529b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a1f52543006d25261136adff8917b5743ac9887a)
----
- pkgs/by-name/li/libffiReal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libffiReal/package.nix b/pkgs/by-name/li/libffiReal/package.nix
-index 069f6508d0ce..3d34ab9f068a 100644
---- a/pkgs/by-name/li/libffiReal/package.nix
-+++ b/pkgs/by-name/li/libffiReal/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libffi";
--  version = "3.7.1";
-+  version = "3.8.0";
- 
-   src = fetchurl {
-     url =
-       with finalAttrs;
-       "https://github.com/libffi/libffi/releases/download/v${version}/${pname}-${version}.tar.gz";
--    hash = "sha256-1emmY43b0lE921RRjrZ+S75vpwe8wBwQ9iEvCgiNgZ0=";
-+    hash = "sha256-faPi2aFx6woDj1kuytP/K7JVDzSW2Hs7Ka0M9EMMDbQ=";
-   };
- 
-   # Note: this package is used for bootstrapping fetchurl, and thus
+[nixlore: commit 7df5c7dad32403ff1f84f666077f76e530af529b is a merge and has no patch of its own.]
