@@ -1,50 +1,41 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] microcode-intel: 20260811 -> 20260812
-Date: Thu, 13 Aug 2026 09:51:38 +0000
-Message-ID: <552229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microcode-intel: 20260811 -> 20260812
+Date: Thu, 13 Aug 2026 09:51:39 +0000
+Message-ID: <552229.patch.f215f8a8d217@nixpkgs.nixlore.dev>
+In-Reply-To: <552229@nixpkgs.nixlore.dev>
+References: <552229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552229/commits/f215f8a8d2171595fb0893e82f6668cd3f3f6c3b
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/releases/tag/microcode-20260812
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552229
-base-commit: 592c38b175d0c7bb9ccf1eb3b80872a7bba5f125
+ pkgs/by-name/mi/microcode-intel/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mi/microcode-intel/package.nix b/pkgs/by-name/mi/microcode-intel/package.nix
+index f5d102f666b5..1adb9b442f38 100644
+--- a/pkgs/by-name/mi/microcode-intel/package.nix
++++ b/pkgs/by-name/mi/microcode-intel/package.nix
+@@ -9,7 +9,7 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "microcode-intel";
+-  version = "20260811";
++  version = "20260812";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -18,7 +18,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     owner = "intel";
+     repo = "Intel-Linux-Processor-Microcode-Data-Files";
+     tag = "microcode-${finalAttrs.version}";
+-    hash = "sha256-8BvyFsBeL9tRutY6J2DotvVbKrKb3LUBro5MLO+egrg=";
++    hash = "sha256-Rw40SNaVSnGenRIkuspVzsFXt17GxPUTsRP86aMI4RM=";
+   };
+ 
+   nativeBuildInputs = [ libarchive ];
