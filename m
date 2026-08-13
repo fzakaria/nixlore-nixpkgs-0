@@ -1,37 +1,27 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_23.libllvm: disable dsymutil codesign test
-Date: Thu, 13 Aug 2026 10:58:09 +0000
-Message-ID: <552246.patch.cda744e6097d@nixpkgs.nixlore.dev>
-In-Reply-To: <552246@nixpkgs.nixlore.dev>
-References: <552246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mango: 0.16.0 -> 0.16.1, swayfx-unwrapped: 0.5.3 -> 0.6, merge scenefx
+Date: Thu, 13 Aug 2026 10:58:32 +0000
+Message-ID: <552219.rc3774726957@nixpkgs.nixlore.dev>
+In-Reply-To: <552219.rc3774279928@nixpkgs.nixlore.dev>
+References: <552219@nixpkgs.nixlore.dev> <552219.rc3774279928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552246/commits/cda744e6097d2c75c6ebc5659d141cb995eaa327
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552219#discussion_r3774726957
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This test depends on being able to sign a bundle, which sigtool is not
-able to do. Once we have a compatible wrapper for rcodesign, which can
-sign bundles, it should be possible to enable it again.
----
- pkgs/development/compilers/llvm/common/llvm/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+> diff --git a/pkgs/by-name/sc/scenefx/package.nix b/pkgs/by-name/sc/scenefx/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +  ];
+> +
+> +  buildInputs = [
+> +    libdrm
+> +    libGL
+> +    libxkbcommon
+> +    libgbm
+> +    lcms2
 
-diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
-index 74badbfbd169..c41d8c405b7d 100644
---- a/pkgs/development/compilers/llvm/common/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/common/llvm/default.nix
-@@ -341,6 +341,11 @@ stdenv.mkDerivation (
-           lib.optionalString (stdenv.hostPlatform.isx86 && lib.versionOlder release_version "19") ''
-             rm test/tools/dsymutil/ARM/obfuscated.test
-           ''
-+        +
-+          # Requires a version of `codesign` that supports signing bundles, which sigtool does not support.
-+          lib.optionalString (lib.versionAtLeast release_version "23") ''
-+            rm test/tools/dsymutil/codesign.test
-+          ''
-       )
- 
-       +
+wdym by "a whole rebuild just to make dependencies alphabetically sorted - alright"? what are you trying to imply? did you even read the PR description?
