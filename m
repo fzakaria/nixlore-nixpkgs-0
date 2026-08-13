@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.prefab-ui: init at 0.19.1
-Date: Sun, 09 Aug 2026 21:19:02 +0000
-Message-ID: <510123.c5233895873@nixpkgs.nixlore.dev>
-In-Reply-To: <510123@nixpkgs.nixlore.dev>
-References: <510123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/userborn: import legacy /var/lib/nixos state on first run
+Date: Thu, 13 Aug 2026 10:12:50 +0000
+Message-ID: <510342.rc3774401883@nixpkgs.nixlore.dev>
+In-Reply-To: <510342.rc3696812949@nixpkgs.nixlore.dev>
+References: <510342@nixpkgs.nixlore.dev> <510342.rc3696812949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510123#issuecomment-5233895873
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510342#discussion_r3774401883
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs to be rebased as well.
+> diff --git a/nixos/tests/userborn-migration.nix b/nixos/tests/userborn-migration.nix
+
+Done
