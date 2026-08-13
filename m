@@ -1,40 +1,46 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.git-dummy: cleanup
-Date: Thu, 13 Aug 2026 19:59:23 +0000
-Message-ID: <552401.patch.7beacf352a5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.git-dummy: fix build on darwin
+Date: Thu, 13 Aug 2026 19:59:24 +0000
+Message-ID: <552401.patch.43f3c836b7ab@nixpkgs.nixlore.dev>
 In-Reply-To: <552401@nixpkgs.nixlore.dev>
 References: <552401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552401/commits/7beacf352a5be3efca6e08db6c440720ef8d9523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552401/commits/43f3c836b7ab6ff5985c0cbe31d45018772ec7fb
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/git-dummy/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../python-modules/git-dummy/default.nix        | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/git-dummy/default.nix b/pkgs/development/python-modules/git-dummy/default.nix
-index 156ab57fe99b..3090f73161fc 100644
+index 3090f73161fc..4a5c6e4c3325 100644
 --- a/pkgs/development/python-modules/git-dummy/default.nix
 +++ b/pkgs/development/python-modules/git-dummy/default.nix
-@@ -20,6 +20,7 @@ buildPythonPackage (finalAttrs: {
-   pname = "git-dummy";
-   version = "0.1.2";
-   pyproject = true;
-+  __structuredAttrs = true;
+@@ -41,12 +41,17 @@ buildPythonPackage (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "initialcommit-com";
-@@ -47,6 +48,9 @@ buildPythonPackage (finalAttrs: {
-         --zsh <($out/bin/git-dummy --show-completion zsh)
-     '';
+   postInstall =
+     # https://github.com/NixOS/nixpkgs/issues/308283
+-    lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+-      installShellCompletion --cmd git-dummy \
+-        --bash <($out/bin/git-dummy --show-completion bash) \
+-        --fish <($out/bin/git-dummy --show-completion fish) \
+-        --zsh <($out/bin/git-dummy --show-completion zsh)
+-    '';
++    lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform)
++      # Otherwise, typer ignores the requested shell and instead detects it by walking the
++      # process tree, which yields bash on linux and fails outright on darwin:
++      # https://github.com/fastapi/typer/blob/0.25.1/typer/completion.py#L42-L59
++      ''
++        export _TYPER_COMPLETE_TEST_DISABLE_SHELL_DETECTION=1
++        installShellCompletion --cmd git-dummy \
++          --bash <($out/bin/git-dummy --show-completion bash) \
++          --fish <($out/bin/git-dummy --show-completion fish) \
++          --zsh <($out/bin/git-dummy --show-completion zsh)
++      '';
  
-+  # No python tests nor --version flag
-+  doCheck = false;
-+
-   meta = {
-     description = "Generate dummy Git repositories populated with the desired number of commits, branches, and structure";
-     homepage = "https://github.com/initialcommit-com/git-dummy";
+   # No python tests nor --version flag
+   doCheck = false;
