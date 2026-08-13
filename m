@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups: add `doc` output
-Date: Wed, 12 Aug 2026 23:19:16 +0000
-Message-ID: <530544.merged.1786576756@nixpkgs.nixlore.dev>
-In-Reply-To: <530544@nixpkgs.nixlore.dev>
-References: <530544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dconf: modernize
+Date: Thu, 13 Aug 2026 21:32:44 +0000
+Message-ID: <530541.r4931780166@nixpkgs.nixlore.dev>
+In-Reply-To: <530541@nixpkgs.nixlore.dev>
+References: <530541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530544
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530541#pullrequestreview-4931780166
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 57acc6734f895056f26758f0155788863e4e9ee9.
+Approved.
+
+- Diff LGTM
+- Verified that `dconf` builds on `x86_64-linux`
+- Verified output equality minus store path differences and the move of `$out/share/man` → `$man/share/man` on `x86_64-linux`
+
+Thanks!
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
