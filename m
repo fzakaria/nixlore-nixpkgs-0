@@ -1,160 +1,55 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: aws-sdk-cpp: security issues < 1.11.861
-Date: Thu, 13 Aug 2026 07:26:45 +0000
-Message-ID: <552159@nixpkgs.nixlore.dev>
+Subject: Rsyslog: a configuration-dependent issue in rsyslog's optional imptcp input module can allow an unauthenticated remote peer to crash rsyslogd
+Date: Thu, 13 Aug 2026 07:27:05 +0000
+Message-ID: <552160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552160
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2402)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2403)
 
-## [CVE-2026-19642](https://nvd.nist.gov/vuln/detail/CVE-2026-19642)
+## [CVE-2026-19654](https://nvd.nist.gov/vuln/detail/CVE-2026-19654)
 
-**6.0 MEDIUM** | CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): Low (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
 
-**Out-of-bounds write in the Base64 decoder in Amazon aws-sdk-cpp**
-An out-of-bounds write issue in the Base64 decoder in Amazon aws-sdk-cpp before 1.11.862 might allow a remote authenticated user to cause a crash or heap memory corruption in an application that processes crafted Base64-encoded input.
-
-To remediate this issue, users should upgrade to version 1.11.862.
+**Rsyslog: a configuration-dependent issue in rsyslog's optional imptcp input module can allow an unauthenticated remote peer to crash rsyslogd**
+A unauthenticated remote peer may lead rsyslogd to crash due to a flaw in the optional imptcp module. A crafted input sequence during oversize-frame recovery can cause an invalid internal message length and terminate rsyslogd. No confidentiality or integrity impact, privilege escalation, or code execution has been identified. imtcp and the default imptcp framing modes are not affected.
 
 ### References
 
-- https://github.com/aws/aws-sdk-cpp/releases/tag/1.11.862 (`patch`, `release-notes`)
-- https://aws.amazon.com/security/security-bulletins/2026-080-aws/ (`vendor-advisory`)
-- https://github.com/aws/aws-sdk-cpp/security/advisories/GHSA-wxx3-prfc-69xx (`release-notes`)
+- https://access.redhat.com/security/cve/CVE-2026-19654 (`x_refsource_REDHAT`, `vdb-entry`)
+- [RHBZ#2502868](https://bugzilla.redhat.com/show_bug.cgi?id=2502868) (`x_refsource_REDHAT`, `issue-tracking`)
+- https://github.com/rsyslog/rsyslog/security/advisories/GHSA-cj5r-wh2m-7w29
 
 ### Affected packages
 
-- `aws-sdk-cpp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+aws-sdk-cpp+in%3Atitle+-%3E+in%3Atitle))
-  - 1.11.647@nixos-26.05
-  - 1.11.647@nixos-unstable
-- `nixDependencies.aws-sdk-cpp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+nixDependencies.aws-sdk-cpp+in%3Atitle+-%3E+in%3Atitle))
-  - 1.11.647@nixos-26.05
-  - 1.11.647@nixos-unstable
-- `lixPackageSets.git.aws-sdk-cpp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+lixPackageSets.git.aws-sdk-cpp+in%3Atitle+-%3E+in%3Atitle))
-  - 1.11.647@nixos-26.05
-  - 1.11.647@nixos-unstable
-- `lixPackageSets.latest.aws-sdk-cpp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+lixPackageSets.latest.aws-sdk-cpp+in%3Atitle+-%3E+in%3Atitle))
-  - 1.11.647@nixos-26.05
-  - 1.11.647@nixos-unstable
-- `lixPackageSets.stable.aws-sdk-cpp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+lixPackageSets.stable.aws-sdk-cpp+in%3Atitle+-%3E+in%3Atitle))
-  - 1.11.647@nixos-26.05
-  - 1.11.647@nixos-unstable
-- `lixPackageSets.lix_2_94.aws-sdk-cpp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+lixPackageSets.lix_2_94.aws-sdk-cpp+in%3Atitle+-%3E+in%3Atitle))
-  - 1.11.647@nixos-26.05
-  - 1.11.647@nixos-unstable
-- `lixPackageSets.lix_2_95.aws-sdk-cpp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+lixPackageSets.lix_2_95.aws-sdk-cpp+in%3Atitle+-%3E+in%3Atitle))
-  - 1.11.647@nixos-26.05
-  - 1.11.647@nixos-unstable
-
-## [CVE-2026-19643](https://nvd.nist.gov/vuln/detail/CVE-2026-19643)
-
-**6.0 MEDIUM** | CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Attack Requirement (AT): Present (P)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Attack Requirement (MAT): Present (P)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
-
-**Out-of-bounds read in the Base64 decoder in Amazon aws-sdk-cpp on signed-char platforms**
-An out-of-bounds read issue in the Base64 decoder in Amazon aws-sdk-cpp before 1.11.862, on some platforms, might allow a remote authenticated user to crash an application that processes crafted Base64-encoded input.
-
-To remediate this issue, users should upgrade to version 1.11.862.
-
-### References
-
-- https://github.com/aws/aws-sdk-cpp/releases/tag/1.11.862 (`patch`, `release-notes`)
-- https://aws.amazon.com/security/security-bulletins/2026-080-aws/ (`vendor-advisory`)
-- https://github.com/aws/aws-sdk-cpp/security/advisories/GHSA-mxm9-xpf9-x66x (`release-notes`)
-
-### Affected packages
-
-- `aws-sdk-cpp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+aws-sdk-cpp+in%3Atitle+-%3E+in%3Atitle))
-  - 1.11.647@nixos-26.05
-  - 1.11.647@nixos-unstable
-- `nixDependencies.aws-sdk-cpp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+nixDependencies.aws-sdk-cpp+in%3Atitle+-%3E+in%3Atitle))
-  - 1.11.647@nixos-26.05
-  - 1.11.647@nixos-unstable
-- `lixPackageSets.git.aws-sdk-cpp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+lixPackageSets.git.aws-sdk-cpp+in%3Atitle+-%3E+in%3Atitle))
-  - 1.11.647@nixos-26.05
-  - 1.11.647@nixos-unstable
-- `lixPackageSets.latest.aws-sdk-cpp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+lixPackageSets.latest.aws-sdk-cpp+in%3Atitle+-%3E+in%3Atitle))
-  - 1.11.647@nixos-26.05
-  - 1.11.647@nixos-unstable
-- `lixPackageSets.stable.aws-sdk-cpp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+lixPackageSets.stable.aws-sdk-cpp+in%3Atitle+-%3E+in%3Atitle))
-  - 1.11.647@nixos-26.05
-  - 1.11.647@nixos-unstable
-- `lixPackageSets.lix_2_94.aws-sdk-cpp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+lixPackageSets.lix_2_94.aws-sdk-cpp+in%3Atitle+-%3E+in%3Atitle))
-  - 1.11.647@nixos-26.05
-  - 1.11.647@nixos-unstable
-- `lixPackageSets.lix_2_95.aws-sdk-cpp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+lixPackageSets.lix_2_95.aws-sdk-cpp+in%3Atitle+-%3E+in%3Atitle))
-  - 1.11.647@nixos-26.05
-  - 1.11.647@nixos-unstable
+- `rsyslog` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rsyslog+in%3Atitle+-%3E+in%3Atitle))
+  - 8.2512.0@nixos-26.05
+  - 8.2512.0@nixos-unstable
+- `rsyslog-light` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rsyslog-light+in%3Atitle+-%3E+in%3Atitle))
+  - 8.2512.0@nixos-26.05
+  - 8.2512.0@nixos-unstable
 
 # Next steps
 
@@ -162,4 +57,4 @@ To remediate this issue, users should upgrade to version 1.11.862.
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/552159
+GitHub: https://github.com/NixOS/nixpkgs/issues/552160
