@@ -1,51 +1,56 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Integer_Overflow_to_Buffer_Overflow_vulnerability_in_Samsung_Op?= =?utf-8?q?en_Source_=E2=80=A6?=
-Date: Thu, 13 Aug 2026 08:08:58 +0000
-Message-ID: <552199@nixpkgs.nixlore.dev>
+Subject: Incorrect Privilege Assignment in GitLab
+Date: Thu, 13 Aug 2026 08:09:02 +0000
+Message-ID: <552200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552200
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2431)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2432)
 
-## [CVE-2026-19588](https://nvd.nist.gov/vuln/detail/CVE-2026-19588)
+## [CVE-2025-9486](https://nvd.nist.gov/vuln/detail/CVE-2025-9486)
 
-**6.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
+**3.3 LOW** | CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:L/I:L/A:N
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Required (R)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): High (H)
+- User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
+- Confidentiality (C): Low (L)
+- Integrity (I): Low (L)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Required (R)
-- Modified Confidentiality (MC): None (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Privileges Required (MPR): High (H)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): Low (L)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
+- Modified Integrity (MI): Low (L)
+- Modified Availability (MA): None (N)
 
-**Integer Overflow to Buffer Overflow vulnerability in Samsung Open Source …**
-Integer Overflow to Buffer Overflow vulnerability in Samsung Open Source rlottie allows Overflow Buffers.
+**Incorrect Privilege Assignment in GitLab**
+GitLab has remediated an issue in GitLab EE affecting all versions from 15.6 before 19.0.6, 19.1 before 19.1.4, and 19.2 before 19.2.2 that under certain conditions could have allowed a user with a pending membership to receive permissions granted by a custom role, due to incorrect privilege assignment that did not account for membership state.
 
 ### References
 
-- https://github.com/Samsung/rlottie/pull/600
+- [GitLab Issue #565412](https://gitlab.com/gitlab-org/gitlab/-/issues/565412) (`issue-tracking`, `permissions-required`)
+- [HackerOne Bug Bounty Report #3262844](https://hackerone.com/reports/3262844) (`exploit`, `technical-description`, `permissions-required`)
+- https://docs.gitlab.com/releases/patches/patch-release-gitlab-19-2-2-released/
 
 ### Affected packages
 
-- `rlottie` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rlottie+in%3Atitle+-%3E+in%3Atitle))
-  - 0.2-unstable-2025-10-01@nixos-26.05
-  - 0.2-unstable-2025-10-01@nixos-unstable
-Affected package maintainers: cc @CRTified
+- `gitlab` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gitlab+in%3Atitle+-%3E+in%3Atitle))
+  - 18.11.6@nixos-26.05
+  - 18.11.6@nixos-unstable
+- `gitlab-ee` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gitlab-ee+in%3Atitle+-%3E+in%3Atitle))
+  - 18.11.6@nixos-26.05
+  - 18.11.6@nixos-unstable
+Affected package maintainers: cc @gabyx, @krav, @yayayayaka, @talyz, @leona-ya
 
 # Next steps
 
@@ -53,4 +58,4 @@ Affected package maintainers: cc @CRTified
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/552199
+GitHub: https://github.com/NixOS/nixpkgs/issues/552200
