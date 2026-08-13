@@ -1,121 +1,63 @@
-From: "Youser Nayme" <7685106-NeuralModder@users.noreply.gitlab.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] airshipper: update dependencies
-Date: Thu, 13 Aug 2026 13:24:32 +0000
-Message-ID: <552298.patch.bdb96af53835@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] airshipper: migrate to finalAttrs
+Date: Thu, 13 Aug 2026 13:24:33 +0000
+Message-ID: <552298.patch.855542ab36a0@nixpkgs.nixlore.dev>
 In-Reply-To: <552298@nixpkgs.nixlore.dev>
 References: <552298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552298/commits/bdb96af53835bb43083cafe880b68c20de81863a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552298/commits/855542ab36a02b3e66afe15aebc54419cc0c41ea
 X-GitHub-Login: NeuralModder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some old dependencies no longer needed, some added. Setting the
-LD_LIBRARY_PATH was redundant with the binary patching solution, though
-without it we must patchelf the airshipper binary as well.
 ---
- pkgs/by-name/ai/airshipper/package.nix | 51 ++++++++++----------------
- 1 file changed, 20 insertions(+), 31 deletions(-)
+ pkgs/by-name/ai/airshipper/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/ai/airshipper/package.nix b/pkgs/by-name/ai/airshipper/package.nix
-index ca457f4b2809..fa4de92417b8 100644
+index fa4de92417b8..7068cc56482f 100644
 --- a/pkgs/by-name/ai/airshipper/package.nix
 +++ b/pkgs/by-name/ai/airshipper/package.nix
-@@ -16,10 +16,7 @@
-   alsa-lib,
-   stdenv,
-   libxcb,
--  bzip2,
-   cmake,
--  fontconfig,
--  freetype,
-   pkg-config,
-   makeWrapper,
-   writeShellScript,
-@@ -42,6 +39,8 @@ let
-         libxi
-         vulkan-loader
-         libGL
-+        wayland
-+        wayland-protocols
-       ];
-     in
-     writeShellScript "voxygen-patch" ''
-@@ -63,7 +62,7 @@ let
+@@ -23,7 +23,6 @@
+   patchelf,
+ }:
+ let
+-  version = "0.17.0";
+   # Patch for airshipper to install veloren client
+   patchVoxygen =
+     let
+@@ -62,14 +61,14 @@ let
        veloren-server-cli
    '';
  in
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage rec {
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
    pname = "airshipper";
-   inherit version;
+-  inherit version;
++  version = "0.17.0";
  
-@@ -77,7 +76,6 @@ rustPlatform.buildRustPackage {
-   cargoHash = "sha256-ry0hFvMDnotDQu6mqgyt+6hKOvGRJLmZKs3SxEVtDRg=";
+   src = fetchFromGitLab {
+     owner = "Veloren";
+     repo = "airshipper";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-M89RswC08MZnNfk2T1+rtDajTpDGTnJoZ2U8bU5U2+0=";
+   };
  
-   buildInputs = [
--    fontconfig
-     openssl
-     wayland
-     wayland-protocols
-@@ -86,9 +84,10 @@ rustPlatform.buildRustPackage {
-     libxrandr
-     libxi
-     libxcursor
-+    vulkan-loader
-+    libGL
-   ];
-   nativeBuildInputs = [
--    cmake
-     pkg-config
-     makeWrapper
-   ];
-@@ -100,31 +99,21 @@ rustPlatform.buildRustPackage {
-     install -Dm444    "client/assets/net.veloren.airshipper.png"  "$out/share/icons/net.veloren.airshipper.png"
-   '';
- 
--  postFixup =
--    let
--      libPath = lib.makeLibraryPath [
--        libGL
--        vulkan-loader
--        wayland
--        wayland-protocols
--        bzip2
--        fontconfig
--        freetype
--        libxkbcommon
--        libx11
--        libxrandr
--        libxi
--        libxcursor
--      ];
--    in
--    ''
--      # We set LD_LIBRARY_PATH instead of using patchelf in order to propagate the libs
--      # to both Airshipper itself as well as the binaries downloaded by Airshipper.
--      wrapProgram "$out/bin/airshipper" \
--        --set VELOREN_VOXYGEN_PATCHER "${patchVoxygen}" \
--        --set VELOREN_SERVER_CLI_PATCHER "${patchServer}" \
--        --prefix LD_LIBRARY_PATH : "${libPath}"
--    '';
-+  postFixup = ''
-+    ${patchelf}/bin/patchelf \
-+      --set-rpath ${
-+        lib.makeLibraryPath (
-+          buildInputs
-+          ++ [
-+            (lib.getLib stdenv.cc.cc)
-+            stdenv.cc.libc
-+          ]
-+        )
-+      } "$out/bin/airshipper"
-+    wrapProgram "$out/bin/airshipper" \
-+      --set VELOREN_VOXYGEN_PATCHER "${patchVoxygen}" \
-+      --set VELOREN_SERVER_CLI_PATCHER "${patchServer}"
-+  '';
- 
-   doCheck = false;
-   cargoBuildFlags = [
+@@ -103,7 +102,7 @@ rustPlatform.buildRustPackage rec {
+     ${patchelf}/bin/patchelf \
+       --set-rpath ${
+         lib.makeLibraryPath (
+-          buildInputs
++          finalAttrs.buildInputs
+           ++ [
+             (lib.getLib stdenv.cc.cc)
+             stdenv.cc.libc
+@@ -132,4 +131,4 @@ rustPlatform.buildRustPackage rec {
+     license = lib.licenses.gpl3;
+     maintainers = with lib.maintainers; [ yusdacra ];
+   };
+-}
++})
