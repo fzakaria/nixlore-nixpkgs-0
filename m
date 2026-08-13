@@ -1,26 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.nix_2_35: 2.35.1 -> 2.35.2
-Date: Thu, 13 Aug 2026 12:58:11 +0000
-Message-ID: <552079.c5280723814@nixpkgs.nixlore.dev>
-In-Reply-To: <552079@nixpkgs.nixlore.dev>
-References: <552079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] punes: pin ffmpeg_8
+Date: Thu, 13 Aug 2026 13:01:09 +0000
+Message-ID: <552278.c5280759500@nixpkgs.nixlore.dev>
+In-Reply-To: <552278@nixpkgs.nixlore.dev>
+References: <552278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552079#issuecomment-5280723814
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552278#issuecomment-5280759500
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-nix-util-tests-run> [ RUN      ] sourceToSink.forcedUnwindUcaughtExceptions
-nix-util-tests-run> ../serialise.cc:76: Failure
-nix-util-tests-run> Expected equality of these values:
-nix-util-tests-run>   uncaughtExceptions
-nix-util-tests-run>     Which is: 0
-nix-util-tests-run>   1
-nix-util-tests-run>
-nix-util-tests-run> [  FAILED  ] sourceToSink.forcedUnwindUcaughtExceptions (0 ms)
-```
+Retroactive maintainer review: LGTM, though an upstream ticket + reference to it would've been nice.
 
-Not sure if this is on my end or a general problem.
+https://github.com/punesemu/puNES/issues/457
