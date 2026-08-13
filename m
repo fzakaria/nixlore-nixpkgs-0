@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postsrsd: 2.3.0 -> 2.4.0
-Date: Thu, 13 Aug 2026 12:23:06 +0000
-Message-ID: <551880.rc3775272275@nixpkgs.nixlore.dev>
-In-Reply-To: <551880@nixpkgs.nixlore.dev>
-References: <551880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 2.9.3 -> 2.9.4
+Date: Thu, 13 Aug 2026 12:28:50 +0000
+Message-ID: <552029.c5280406808@nixpkgs.nixlore.dev>
+In-Reply-To: <552029@nixpkgs.nixlore.dev>
+References: <552029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551880#discussion_r3775272275
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552029#issuecomment-5280406808
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/go2rtc.nix b/nixos/tests/go2rtc.nix
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-That seems unrelated
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3237
