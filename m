@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] pnpm: 11.20.0 -> 11.21.0
-Date: Thu, 13 Aug 2026 23:38:47 +0000
-Message-ID: <552474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pnpm: 11.20.0 -> 11.21.0
+Date: Thu, 13 Aug 2026 23:38:48 +0000
+Message-ID: <552474.patch.394aa214ce75@nixpkgs.nixlore.dev>
+In-Reply-To: <552474@nixpkgs.nixlore.dev>
+References: <552474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552474/commits/394aa214ce7514f9f79729054cdc572bbe790f32
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #552027.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 69bdc46745b8a36894656ca1895ddcf93e1d82c8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552474
-base-commit: bf817068f9eb336bfd314cab423f826af5b56a6a
+ pkgs/development/tools/pnpm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
+index 63d0aee7da4e..4d4444515db3 100644
+--- a/pkgs/development/tools/pnpm/default.nix
++++ b/pkgs/development/tools/pnpm/default.nix
+@@ -53,8 +53,8 @@ let
+       hash = "sha256-WOFDJYhx31FYm2UcBiBdq+xIdmpdu6PCWZm2m1C+WY4=";
+     };
+     "11" = {
+-      version = "11.20.0";
+-      hash = "sha256-NOGYyx5DI3UX7O39MfmuJqbAo+U2bOWKLQX0sh+18Zo=";
++      version = "11.21.0";
++      hash = "sha256-hyN9N+rbedxiagV26zpS0j1wQiwyOuXgD8BckfQyN4A=";
+     };
+   };
+ 
