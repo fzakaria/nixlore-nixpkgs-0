@@ -1,40 +1,38 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/98] llhttp: 9.4.2 -> 9.4.3
-Date: Thu, 13 Aug 2026 05:41:07 +0000
-Message-ID: <552126.patch.008fca4b338e@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/98] python314: 3.14.6 -> 3.14.7
+Date: Thu, 13 Aug 2026 05:41:08 +0000
+Message-ID: <552126.patch.78981bc555f6@nixpkgs.nixlore.dev>
 In-Reply-To: <552126@nixpkgs.nixlore.dev>
 References: <552126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552126/commits/008fca4b338e19e6bb2913412daf4b13d553ab05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552126/commits/78981bc555f664e9227dd6eaed06f5b6ee3b4694
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/nodejs/llhttp/releases/tag/release%2Fv9.4.3
-(cherry picked from commit 8d9f27a18773794e07c89d56e442bde19da651a8)
+https://docs.python.org/release/3.14.7/whatsnew/changelog.html
+
+(cherry picked from commit 0ef9e3a24027db909c89c6df6b14366dadd736e3)
 ---
- pkgs/by-name/ll/llhttp/package.nix | 4 ++--
+ pkgs/development/interpreters/python/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ll/llhttp/package.nix b/pkgs/by-name/ll/llhttp/package.nix
-index 4487a4518360..a1909b67b458 100644
---- a/pkgs/by-name/ll/llhttp/package.nix
-+++ b/pkgs/by-name/ll/llhttp/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index 1d7b5fe795e0..b94cdecfe957 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -79,10 +79,10 @@
+       sourceVersion = {
+         major = "3";
+         minor = "14";
+-        patch = "6";
++        patch = "7";
+         suffix = "";
+       };
+-      hash = "sha256-FDsd3e+uw70uIeO4ObNKK3+5hCJyiDxXZCDWBenzDGM=";
++      hash = "sha256-O0jayPtZ9i6qZ6yDwesSvaG3oIQG3ShuJSwRpmvif4E=";
+       inherit passthruFun;
+     };
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "llhttp";
--  version = "9.4.2";
-+  version = "9.4.3";
- 
-   src = fetchFromGitHub {
-     owner = "nodejs";
-     repo = "llhttp";
-     tag = "release/v${finalAttrs.version}";
--    hash = "sha256-LS8HS8CnXJ3X8WlIvtxBLc0h1wLL/HmTqZWHlvBjTEo=";
-+    hash = "sha256-wz87FgdZn0vtdlTWOZL5/Ujhs/uzSwFMHzQ6D9S7dH8=";
-   };
- 
-   outputs = [
