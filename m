@@ -1,34 +1,31 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nss_latest: 3.126 -> 3.127
-Date: Thu, 13 Aug 2026 20:14:02 +0000
-Message-ID: <552406.patch.6cb968ffd1a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nss: update changelog url
+Date: Thu, 13 Aug 2026 20:14:03 +0000
+Message-ID: <552406.patch.42b65a6bc83b@nixpkgs.nixlore.dev>
 In-Reply-To: <552406@nixpkgs.nixlore.dev>
 References: <552406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552406/commits/6cb968ffd1a7d65f337ed3a7b5156fdf24fc9c80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552406/commits/42b65a6bc83b9d6c298a4ff91703ef6651ba8027
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mozilla/nss/blob/master/doc/src/releases/nss_3_127.md
 ---
- pkgs/development/libraries/nss/latest.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/nss/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index 81261040032a..4bbe446610e2 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,8 +5,8 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
- 
- import ./generic.nix {
--  version = "3.126";
--  hash = "sha256-+yiBEc8WLZ6qiO8MBQBiIXfm4OEJ9EFgmw2rY+U/bp8=";
-+  version = "3.127";
-+  hash = "sha256-SiaKDkDTHqhTCs/pcwOAk0lgIayeMKOwGLAZr9WKS4Q=";
-   filename = "latest.nix";
-   versionRegex = "NSS_(\\d+)_(\\d+)(?:_(\\d+))?_RTM";
- }
+diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
+index 1892cbdaa803..c72fb989532f 100644
+--- a/pkgs/development/libraries/nss/generic.nix
++++ b/pkgs/development/libraries/nss/generic.nix
+@@ -260,7 +260,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     homepage = "https://developer.mozilla.org/en-US/docs/Mozilla/Projects/NSS";
+     description = "Set of libraries for development of security-enabled client and server applications";
+-    changelog = "https://github.com/mozilla/nss/blob/master/doc/rst/releases/nss_${underscoreVersion}.rst";
++    changelog = "https://github.com/mozilla/nss/blob/master/doc/src/releases/nss_${underscoreVersion}.md";
+     maintainers = with lib.maintainers; [
+       hexa
+       ajs124
