@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metapac: 0.10.0 -> 0.10.1
-Date: Wed, 12 Aug 2026 23:50:32 +0000
-Message-ID: <551773.merged.1786578632@nixpkgs.nixlore.dev>
-In-Reply-To: <551773@nixpkgs.nixlore.dev>
-References: <551773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vicinae: 0.23.2 -> 0.26.3
+Date: Thu, 13 Aug 2026 00:00:03 +0000
+Message-ID: <552037.c5274200793@nixpkgs.nixlore.dev>
+In-Reply-To: <552037@nixpkgs.nixlore.dev>
+References: <552037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551773
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552037#issuecomment-5274200793
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 431bf5d9ff2ec579365109c435924000c141c3c5.
+could probably squash https://github.com/NixOS/nixpkgs/pull/552037/commits/1cfa59c5e7f7d51148c20674fa9d2df44661eaa5 and https://github.com/NixOS/nixpkgs/pull/552037/commits/f26dd3984f5a9027c9be1c7197b7e8d61c2aa68b
