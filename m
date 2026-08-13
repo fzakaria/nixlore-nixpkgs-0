@@ -1,40 +1,52 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] t3code: 0.0.32 -> 0.0.33
-Date: Thu, 13 Aug 2026 01:31:30 +0000
-Message-ID: <552082.patch.e59ac735302d@nixpkgs.nixlore.dev>
-In-Reply-To: <552082@nixpkgs.nixlore.dev>
-References: <552082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] codeql: 2.25.6 -> 2.26.3
+Date: Thu, 13 Aug 2026 01:33:19 +0000
+Message-ID: <552083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552082/commits/e59ac735302d2e80c8942fe15c9e231db949f150
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552083
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/t3/t3code/unwrapped.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
-index a0535506d9f1..e74cfebc115b 100644
---- a/pkgs/by-name/t3/t3code/unwrapped.nix
-+++ b/pkgs/by-name/t3/t3code/unwrapped.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation (
-   in
-   {
-     pname = "t3code-unwrapped";
--    version = "0.0.32";
-+    version = "0.0.33";
-     strictDeps = true;
-     __structuredAttrs = true;
- 
-@@ -45,7 +45,7 @@ stdenv.mkDerivation (
-       owner = "pingdotgg";
-       repo = "t3code";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-Gmn3Fz0E32TnHPEun6cReXcW/dxfl6qI1TIFHzdWRzU=";
-+      hash = "sha256-qZi9hMGzqpmnpqvvVtsQvkZIiVqTgOMWv1y15MiSAYg=";
-     };
- 
-     postPatch = ''
+Release:
+https://github.com/github/codeql-cli-binaries/releases/tag/v2.26.3
+
+Added myself as maintainer because https://github.com/NixOS/nixpkgs/pull/539505 seems stuck to never merge and I depend on this tool for research.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552083
+base-commit: ec155e4b28476a6feac1c2bc3bceffb5b4d21f7e
