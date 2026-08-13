@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] wordpress_6_8: 6.8.7 -> 6.8.8, wordpress_6_9: 6.9.6 -> 6.9.7, wordpress_7_0: 7.0.3 -> 7.0.4
-Date: Thu, 13 Aug 2026 21:23:22 +0000
-Message-ID: <552425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wordpress_6_8: 6.8.7 -> 6.8.8
+Date: Thu, 13 Aug 2026 21:23:23 +0000
+Message-ID: <552425.patch.b904635f3e26@nixpkgs.nixlore.dev>
+In-Reply-To: <552425@nixpkgs.nixlore.dev>
+References: <552425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552425/commits/b904635f3e267134e75096fe2df0796a2ff480e5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #551923.
+Fixes a security vulnerability (privilege escalation).
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Fixes: GHSA-8vr3-7mxf-gx8w
+Fixes: CVE-2026-65640
+Announcement: https://wordpress.org/news/2026/08/wordpress-7-0-4-release/
+(cherry picked from commit 0d7539270d1e871971ece3fefbc3b238dc238f47)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552425
-base-commit: 3b092843f28e56527c3c6505e06115e715304f5a
+ pkgs/servers/web-apps/wordpress/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
+index 2cc6453bc5f6..ac069ac2b503 100644
+--- a/pkgs/servers/web-apps/wordpress/default.nix
++++ b/pkgs/servers/web-apps/wordpress/default.nix
+@@ -6,8 +6,8 @@ builtins.mapAttrs (_: callPackage ./generic.nix) rec {
+     hash = "sha256-IS9B6kwjWLYLybmWG2Ym5+JAgFExMqhcEQsJJF2puXg=";
+   };
+   wordpress_6_8 = {
+-    version = "6.8.7";
+-    hash = "sha256-Fu0P83henBEdNbXXVb7cKc69zcLrGyRMx7LcTea+if0=";
++    version = "6.8.8";
++    hash = "sha256-U4jnqPpGLDLkHOXKu3luIijNGHtrgNFdBpqNXm7NPgU=";
+   };
+   wordpress_6_9 = {
+     version = "6.9.6";
