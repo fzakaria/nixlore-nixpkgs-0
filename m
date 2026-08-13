@@ -1,17 +1,17 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runapp: unpin gcc15Stdenv
-Date: Thu, 13 Aug 2026 13:46:44 +0000
-Message-ID: <552293.r4927755918@nixpkgs.nixlore.dev>
-In-Reply-To: <552293@nixpkgs.nixlore.dev>
-References: <552293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs_2_4: more backports
+Date: Thu, 13 Aug 2026 13:46:54 +0000
+Message-ID: <552221.c5281277187@nixpkgs.nixlore.dev>
+In-Reply-To: <552221@nixpkgs.nixlore.dev>
+References: <552221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552293#pullrequestreview-4927755918
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552221#issuecomment-5281277187
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Right, I honestly don't give it much attention myself, and I'm not sure if others even care about that package any longer.
 
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+Either way, if upstream isn't signing off on 7.1 support for 2.4.3, I don't want to either. If you want to loosen the kernel requirements, that's why I point you to unstable which is a more acceptable place to test such.
