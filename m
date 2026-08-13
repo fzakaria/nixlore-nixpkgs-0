@@ -1,28 +1,24 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "truewulf" <truewulf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlit-tui: add missing pytz dependency, fix UI test exclusion
-Date: Thu, 13 Aug 2026 20:17:08 +0000
-Message-ID: <552261.c5285904302@nixpkgs.nixlore.dev>
-In-Reply-To: <552261@nixpkgs.nixlore.dev>
-References: <552261@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wolfetch: init at 0.5.4
+Date: Thu, 13 Aug 2026 20:17:34 +0000
+Message-ID: <552407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552261#issuecomment-5285904302
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552407
+X-GitHub-Login: truewulf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Add wolfetch, a tiny and fast system fetch for Linux and BSD.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Upstream release: https://github.com/TrueWulf/wolfetch/releases/tag/v0.5.4
+- License: GPL-3.0-only
+- The package builds from the upstream Cargo.lock.
+- Both wolfetch and wfetch are installed.
 
-Command: `nixpkgs-review pr 552261`
-Commit: `668a64fa3a0453eecb376838665aa815991d4ac7`
+This is a new package submission.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- sqlit-tui
-- sqlit-tui.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/552407
+base-commit: 195edfe80bb23dae2b5c23a1e0415e42afd17897
