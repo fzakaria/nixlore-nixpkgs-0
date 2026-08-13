@@ -1,107 +1,49 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] system-sendmail: write package tests
-Date: Thu, 13 Aug 2026 01:08:30 +0000
-Message-ID: <552078.patch.96f16359812d@nixpkgs.nixlore.dev>
-In-Reply-To: <552078@nixpkgs.nixlore.dev>
-References: <552078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixVersions.nix_2_35: 2.35.1 -> 2.35.2
+Date: Thu, 13 Aug 2026 01:08:59 +0000
+Message-ID: <552079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552078/commits/96f16359812dee3d1326515230401f7201e47677
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552079
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/system-sendmail/package.nix |  7 ++-
- pkgs/by-name/sy/system-sendmail/test.nix    | 50 +++++++++++++++++++++
- 2 files changed, 55 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/sy/system-sendmail/test.nix
+Diff: https://github.com/NixOS/nix/compare/2.35.1...2.35.2
 
-diff --git a/pkgs/by-name/sy/system-sendmail/package.nix b/pkgs/by-name/sy/system-sendmail/package.nix
-index f381a140846d..497bfa589538 100644
---- a/pkgs/by-name/sy/system-sendmail/package.nix
-+++ b/pkgs/by-name/sy/system-sendmail/package.nix
-@@ -1,9 +1,10 @@
- {
-   lib,
-   stdenv,
-+  callPackage,
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "system-sendmail";
-   version = lib.trivial.release;
- 
-@@ -26,6 +27,8 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
- 
-+  passthru.tests = callPackage ./test.nix { system-sendmail = finalAttrs.finalPackage; };
-+
-   meta = {
-     description = ''
-       A sendmail wrapper that calls the system sendmail. Do not install as system-wide sendmail!
-@@ -35,4 +38,4 @@ stdenv.mkDerivation {
-     mainProgram = "sendmail";
-     maintainers = with lib.maintainers; [ h7x4 ];
-   };
--}
-+})
-diff --git a/pkgs/by-name/sy/system-sendmail/test.nix b/pkgs/by-name/sy/system-sendmail/test.nix
-new file mode 100644
-index 000000000000..f5e1db23ff36
---- /dev/null
-+++ b/pkgs/by-name/sy/system-sendmail/test.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  runCommand,
-+  writeShellScriptBin,
-+  system-sendmail,
-+}:
-+
-+let
-+  sendmail = lib.getExe system-sendmail;
-+
-+  fakeSendmail = writeShellScriptBin "sendmail" ''
-+    echo "fake sendmail called with: $*"
-+  '';
-+in
-+{
-+  forwards-args =
-+    runCommand "system-sendmail-test-forwards-args" { nativeBuildInputs = [ fakeSendmail ]; }
-+      ''
-+        actual="$('${sendmail}' -t -oi)"
-+        expected="fake sendmail called with: -t -oi"
-+
-+        if [ "$actual" != "$expected" ]; then
-+          echo "Expected: $expected"
-+          echo "Actual:   $actual"
-+          exit 1
-+        fi
-+
-+        touch "$out"
-+      '';
-+
-+  skips-self = runCommand "system-sendmail-test-skips-self" { } ''
-+    set +e
-+    output="$(PATH="${system-sendmail}/bin" '${sendmail}' -t 2>&1)"
-+    status="$?"
-+    set -e
-+
-+    if [ "$status" -eq 0 ]; then
-+      echo "Expected system-sendmail to fail when no real sendmail is available"
-+      echo "Output: $output"
-+      exit 1
-+    fi
-+
-+    if [ "$output" != "Unable to find system sendmail." ]; then
-+      echo "Unexpected output: $output"
-+      exit 1
-+    fi
-+
-+    touch "$out"
-+  '';
-+}
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552079
+base-commit: 7748ec2c38e44fff2fe85f2a9160d6b3c4521312
