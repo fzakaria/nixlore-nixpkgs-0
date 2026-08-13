@@ -1,37 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] casacpp: 6.7.5.18 -> 6.7.6.14
-Date: Thu, 13 Aug 2026 13:10:10 +0000
-Message-ID: <552290.patch.2953805b9dc2@nixpkgs.nixlore.dev>
-In-Reply-To: <552290@nixpkgs.nixlore.dev>
-References: <552290@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libresplit: unpin gcc15Stdenv
+Date: Thu, 13 Aug 2026 13:10:34 +0000
+Message-ID: <552291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552290/commits/2953805b9dc25acf767953f46a4f213fc3fcb88a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552291
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/casacpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+libresplit pinned this in order to get features that were not in gcc 14, the default at the time: https://github.com/NixOS/nixpkgs/pull/454352#discussion_r2527094601. now, gcc 15 is the default and this will prevent libresplit from automatically being able to leverage features from gcc 16 and newer as we update, so lets drop the pin given it's no longer necessary.
 
-diff --git a/pkgs/by-name/ca/casacpp/package.nix b/pkgs/by-name/ca/casacpp/package.nix
-index 26495a1573e6..86216bc2b310 100644
---- a/pkgs/by-name/ca/casacpp/package.nix
-+++ b/pkgs/by-name/ca/casacpp/package.nix
-@@ -44,12 +44,12 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "casacpp";
--  version = "6.7.5.18";
-+  version = "6.7.6.14";
- 
-   src = fetchgit {
-     url = "https://open-bitbucket.nrao.edu/scm/casa/casa6.git";
-     rev = "refs/tags/${finalAttrs.version}";
--    hash = "sha256-75oIlaNAyu70KWSjz38LoYAvV7RJgzH/X9uBnGpriF4=";
-+    hash = "sha256-ZMcowd7EqP5CO6JNbvbOZ3X9boPKKMUwRL2RBCHTo34=";
-     fetchSubmodules = false;
-   };
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552291
+base-commit: 7901e285e8b54a2f0e51ce6183980738447130e5
