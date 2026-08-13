@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.jupyterlab: 4.5.8 -> 4.5.10
-Date: Thu, 13 Aug 2026 19:50:09 +0000
-Message-ID: <549820.rc3778616033@nixpkgs.nixlore.dev>
-In-Reply-To: <549820.patch.9bdc1c94550f@nixpkgs.nixlore.dev>
-References: <549820@nixpkgs.nixlore.dev> <549820.patch.9bdc1c94550f@nixpkgs.nixlore.dev>
+Date: Thu, 13 Aug 2026 20:04:06 +0000
+Message-ID: <549820.rc3778705051@nixpkgs.nixlore.dev>
+In-Reply-To: <549820.rc3778616033@nixpkgs.nixlore.dev>
+References: <549820@nixpkgs.nixlore.dev> <549820.rc3778616033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549820#discussion_r3778616033
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549820#discussion_r3778705051
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,13 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    makeWrapperArgs+=(--set JUPYTERLAB_DIR "$out/share/jupyter/lab")
 > +  '';
 
-Does
-```suggestion
-  makeWrapperArgs = [
-    "--set"
-    "JUPYTERLAB_DIR"
-    "${placeholder "out"}/share/jupyter/lab"
-  ];
-```
-work?
-I also think this change should be made in a separate commit that explains the rationale.
++1 for using `placeholder` and moving to another commit
