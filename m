@@ -1,72 +1,60 @@
-From: "sterni" <sternenseemann@systemli.org>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.yesod-static: patch to use ram over memory
-Date: Thu, 13 Aug 2026 08:08:55 +0000
-Message-ID: <552197.patch.3f450dd19be6@nixpkgs.nixlore.dev>
-In-Reply-To: <552197@nixpkgs.nixlore.dev>
-References: <552197@nixpkgs.nixlore.dev>
+Subject: regclient may leak authentication credentials to external blob stores
+Date: Thu, 13 Aug 2026 08:08:56 +0000
+Message-ID: <552198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552197/commits/3f450dd19be66465faa202c6bed64ae04196a15e
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552198
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, the package will not work together with crypton >= 1.1.
-Since we know our version of crypton and, that memory will not be used,
-we end up with a very simple patch.
----
- .../haskell-modules/configuration-common.nix  |  6 +++++
- .../yesod-static-crypton-1.1-and-ram.patch    | 26 +++++++++++++++++++
- 2 files changed, 32 insertions(+)
- create mode 100644 pkgs/development/haskell-modules/patches/yesod-static-crypton-1.1-and-ram.patch
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2430)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 3db95aa5530c..db59d2ec1291 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -430,6 +430,12 @@ with haskellLib;
-   # https://github.com/yesodweb/shakespeare/issues/294
-   shakespeare = dontCheck super.shakespeare;
- 
-+  # Switch yesod-static from memory to ram to match crypton >= 1.1,
-+  # waiting on https://github.com/yesodweb/yesod/pull/1916
-+  yesod-static = appendPatches [
-+    ./patches/yesod-static-crypton-1.1-and-ram.patch
-+  ] (super.yesod-static.override { memory = self.ram; });
-+
-   # https://github.com/haskell-numerics/random-fu/issues/100
-   rvar = appendPatch (fetchpatch {
-     url = "https://github.com/adamConnerSax/random-fu/commit/51ba79d2cea5279821523a3861d4ec7196e71759.patch";
-diff --git a/pkgs/development/haskell-modules/patches/yesod-static-crypton-1.1-and-ram.patch b/pkgs/development/haskell-modules/patches/yesod-static-crypton-1.1-and-ram.patch
-new file mode 100644
-index 000000000000..8f7a7907ef31
---- /dev/null
-+++ b/pkgs/development/haskell-modules/patches/yesod-static-crypton-1.1-and-ram.patch
-@@ -0,0 +1,26 @@
-+Compare https://github.com/yesodweb/yesod/pull/1916
-+
-+---
-+
-+diff --git a/yesod-static/yesod-static.cabal b/yesod-static/yesod-static.cabal
-+index f91c905c..50881677 100644
-+--- a/yesod-static.cabal
-++++ b/yesod-static.cabal
-+@@ -45,7 +45,7 @@ library
-+                    , hashable              >= 1.1
-+                    , hjsmin
-+                    , http-types            >= 0.7
-+-                   , memory
-++                   , ram                   >= 0.21 && < 0.23
-+                    , mime-types            >= 0.1
-+                    , process
-+                    , template-haskell
-+@@ -106,7 +106,7 @@ test-suite tests
-+                    , filepath
-+                    , hjsmin
-+                    , http-types
-+-                   , memory
-++                   , ram
-+                    , mime-types
-+                    , process
-+                    , template-haskell
+## [CVE-2026-49349](https://nvd.nist.gov/vuln/detail/CVE-2026-49349)
+
+**6.8 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:L/UI:R/S:C/C:H/I:N/A:N
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Required (R)
+- Scope (S): Changed (C)
+- Confidentiality (C): High (H)
+- Integrity (I): None (N)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Changed (C)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): None (N)
+
+**regclient may leak authentication credentials to external blob stores**
+regclient is a Docker and OCI Registry Client in Go. Prior to version 0.11.5, credentials for a registry may be inadvertently leaked to external servers. A prerequisite for this attack is a malicious registry server, a malicious blob store, or a registry that does not restrict the external URLs for foreign blobs. Version 0.11.5 fixes the issue.
+
+### References
+
+- [https://github.com/regclient/regclient/security/advisories/GHSA-qvqc-4c52-x6qp](https://github.com/regclient/regclient/security/advisories/GHSA-qvqc-4c52-x6qp) (`x_refsource_CONFIRM`)
+
+### Affected packages
+
+- `regclient` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+regclient+in%3Atitle+-%3E+in%3Atitle))
+  - 0.11.3@nixos-26.05
+  - 0.11.3@nixos-unstable
+Affected package maintainers: cc @maxbrunet
+
+### Additional comment
+```
+Needs backport
+```
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/552198
