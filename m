@@ -1,41 +1,49 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] harper-desktop: 2.7.0 -> 2.8.0
-Date: Thu, 13 Aug 2026 19:44:11 +0000
-Message-ID: <552390.patch.e3bdf09e51ad@nixpkgs.nixlore.dev>
-In-Reply-To: <552390@nixpkgs.nixlore.dev>
-References: <552390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.iscream: fix build with more robust filtering
+Date: Thu, 13 Aug 2026 19:44:56 +0000
+Message-ID: <552391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552390/commits/e3bdf09e51adcaafcda8d401bbf5d74038642404
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552391
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Automattic/harper/releases/tag/v2.8.0
-Diff: https://github.com/Automattic/harper/compare/v2.7.0...v2.8.0
----
- pkgs/by-name/ha/harper-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Targeting https://github.com/NixOS/nixpkgs/pull/552051
 
-diff --git a/pkgs/by-name/ha/harper-desktop/package.nix b/pkgs/by-name/ha/harper-desktop/package.nix
-index 98448c621860..367254108641 100644
---- a/pkgs/by-name/ha/harper-desktop/package.nix
-+++ b/pkgs/by-name/ha/harper-desktop/package.nix
-@@ -8,14 +8,14 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "harper-desktop";
--  version = "2.7.0";
-+  version = "2.8.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-   src = fetchurl {
-     url = "https://github.com/Automattic/harper/releases/download/v${finalAttrs.version}/Harper_${finalAttrs.version}_universal.dmg";
--    hash = "sha256-/hVrBnfCun4nmx1k8eJZHdP5pZBJ52GpKkjt9gJ8FC0=";
-+    hash = "sha256-qF9FGsSGzf9lD1jXutFgKTGmgKdgSDXKraFKPA3tvJY=";
-   };
- 
-   sourceRoot = ".";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552391
+base-commit: 21bc93c9676aff71b562127359ba98338c3d1773
