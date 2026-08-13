@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ast-grep: 0.45.0 -> 0.45.1
-Date: Thu, 13 Aug 2026 22:18:23 +0000
-Message-ID: <552452.patch.08957aabf42d@nixpkgs.nixlore.dev>
-In-Reply-To: <552452@nixpkgs.nixlore.dev>
-References: <552452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] xq-xml: 1.4.0 -> 1.5.0
+Date: Thu, 13 Aug 2026 22:18:24 +0000
+Message-ID: <552449.c5287042327@nixpkgs.nixlore.dev>
+In-Reply-To: <552449@nixpkgs.nixlore.dev>
+References: <552449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552452/commits/08957aabf42dc158c49b3b0b9e7c35a92078432d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552449#issuecomment-5287042327
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/ast-grep/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@JarvisCraft wants to merge this PR.
 
-diff --git a/pkgs/by-name/as/ast-grep/package.nix b/pkgs/by-name/as/ast-grep/package.nix
-index f0715ceff5d1..da19c09a27f3 100644
---- a/pkgs/by-name/as/ast-grep/package.nix
-+++ b/pkgs/by-name/as/ast-grep/package.nix
-@@ -11,13 +11,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ast-grep";
--  version = "0.45.0";
-+  version = "0.45.1";
- 
-   src = fetchFromGitHub {
-     owner = "ast-grep";
-     repo = "ast-grep";
-     tag = finalAttrs.version;
--    hash = "sha256-njMkegbthIvJAI0tlSVg1G+/wRwSqWwXu4ZjM216Lys=";
-+    hash = "sha256-YNn49WuILwe3gyvHSKh3dH5BZKhtR+YeSCCGDu0qulg=";
-   };
- 
-   # error: linker `aarch64-linux-gnu-gcc` not found
-@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     rm .cargo/config.toml
-   '';
- 
--  cargoHash = "sha256-1i5NK6B1bT5UAac5VPVZcReFI24r6wboy+d1eSdbfXU=";
-+  cargoHash = "sha256-6ZqV9SJes6++TJxcj/Dmi8DyaoTa164CKi4C/EyfnuQ=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: JarvisCraft is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: JarvisCraft is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
