@@ -1,15 +1,21 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] n8n: 2.32.6 -> 2.33.7
-Date: Thu, 13 Aug 2026 12:37:26 +0000
-Message-ID: <550721.closed.1786624646@nixpkgs.nixlore.dev>
-In-Reply-To: <550721@nixpkgs.nixlore.dev>
-References: <550721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tractor: 5.1.0 -> 5.2.0
+Date: Thu, 13 Aug 2026 15:38:41 +0000
+Message-ID: <550784.rc3776784694@nixpkgs.nixlore.dev>
+In-Reply-To: <550784.patch.5695c7a0f4ac@nixpkgs.nixlore.dev>
+References: <550784@nixpkgs.nixlore.dev> <550784.patch.5695c7a0f4ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550721
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550784#discussion_r3776784694
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/tr/tractor/package.nix b/pkgs/by-name/tr/tractor/package.nix
+> @@ -17,7 +17,7 @@
+>  
+>  let
+>    # This package should be updated together with pkgs/by-name/ca/carburetor/package.nix
+
+What about this comment?
