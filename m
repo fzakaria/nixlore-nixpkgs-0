@@ -1,66 +1,50 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] materialx: 1.39.4 -> 1.39.5; migrate to pkgs/by-name
-Date: Sun, 09 Aug 2026 07:07:34 +0000
-Message-ID: <524524.c5230291051@nixpkgs.nixlore.dev>
-In-Reply-To: <524524@nixpkgs.nixlore.dev>
-References: <524524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python3Packages.mlx{,-bin,-metal}: add Darwin wheel packaging
+Date: Thu, 13 Aug 2026 00:46:07 +0000
+Message-ID: <524484.rc3771489056@nixpkgs.nixlore.dev>
+In-Reply-To: <524484.patch.f9273e0e9e1e@nixpkgs.nixlore.dev>
+References: <524484@nixpkgs.nixlore.dev> <524484.patch.f9273e0e9e1e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524524#issuecomment-5230291051
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524484#discussion_r3771489056
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/mlx-metal/default.nix b/pkgs/development/python-modules/mlx-metal/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +  buildPythonPackage,
+> +  fetchPypi,
+> +  lib,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "mlx-metal";
+> +  version = "0.31.2";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 524524`
-Commit: `10a35c9f4f55685c5197c710805c905b2966deff`
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- vtk_9_6
-
-  :white_check_mark: 13 packages built:
-
-- blender
-- blendfarm
-- exhibit
-- f3d
-- materialx
-- openusd
-- python313Packages.f3d
-- python313Packages.materialx
-- python313Packages.openusd
-- python314Packages.f3d
-- python314Packages.materialx
-- python314Packages.openusd
-- tests.config-nix-unit
-
----
-
-vtk_9_6
-<pre>
-  Targets not yet defined: usd_m, boost, python, arch, tf, gf, js, trace,
-  work, plug, vt, ts, ar, kind, sdf, sdr, pcp, usd, usdGeom, usdVol,
-  usdMedia, usdShade, usdLux, usdProc, usdRender, usdHydra, usdRi,
-  usdSemantics, usdSkel, usdUI, usdUtils, usdPhysics, usdAbc, usdDraco,
-  sdrOsl, usdShaders, vdf, ef, esf, esfUsd, exec, execUsd, execGeom, execIr,
-  usdValidation, usdGeomValidators, usdPhysicsValidators, usdShadeValidators,
-  usdSkelValidators, usdUtilsValidators, garch, hf, hio, cameraUtil, pxOsd,
-  geomUtil, glf, hgi, hgiGL, hgiInterop, hd, hdar, hdGp, hdsi, hdSt, hdx,
-  hdStorm, hdEmbree, hioOpenEXR, hioAvif, usdImaging, usdImagingGL,
-  usdProcImaging, usdSkelImaging, usdVolImaging, usdAppUtils, usdviewq,
-  sdrGlslfx
-
-Call Stack (most recent call first):
-  /nix/store/s0n0kgc2mb5m9l8giqy490zvl743nvnm-python3.14-openusd-26.05/pxrConfig.cmake:122 (include)
-  CMake/vtkModule.cmake:5394 (find_package)
-  IO/USD/CMakeLists.txt:4 (vtk_module_find_package)
-
--- Configuring incomplete, errors occurred!</pre>
+Without an update script, this will become stale. Can we add one? I tried to run the maintainers script but it currently fails:
+```
+nix-shell ./maintainers/scripts/update.nix --argstr package python314Packages.mlx-metal
+[...]
+Traceback (most recent call last):
+  File "/nix/store/dxcaw63bpg4rhhvhcn4r5rflm01q49fj-nix-update-1.16.0/bin/.nix-update-wrapped", line 9, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/nix/store/dxcaw63bpg4rhhvhcn4r5rflm01q49fj-nix-update-1.16.0/lib/python3.13/site-packages/nix_update/__init__.py", line 482, in main
+    package = update(options)
+  File "/nix/store/dxcaw63bpg4rhhvhcn4r5rflm01q49fj-nix-update-1.16.0/lib/python3.13/site-packages/nix_update/update.py", line 214, in update
+    update_hash = update_version(
+        opts,
+    ...<3 lines>...
+        opts.version_regex,
+    )
+  File "/nix/store/dxcaw63bpg4rhhvhcn4r5rflm01q49fj-nix-update-1.16.0/lib/python3.13/site-packages/nix_update/update.py", line 118, in update_version
+    new_version = fetch_new_version(opts, package, version, preference, version_regex)
+  File "/nix/store/dxcaw63bpg4rhhvhcn4r5rflm01q49fj-nix-update-1.16.0/lib/python3.13/site-packages/nix_update/update.py", line 108, in fetch_new_version
+    return fetch_latest_version(package.parsed_url, config)
+  File "/nix/store/dxcaw63bpg4rhhvhcn4r5rflm01q49fj-nix-update-1.16.0/lib/python3.13/site-packages/nix_update/version/__init__.py", line 215, in fetch_latest_version
+    raise VersionError(msg)
+nix_update.errors.VersionError: Please specify the version. We can only get the latest version from codeberg/crates.io/gitea/github/gitlab/pypi/savannah/sourcehut/rubygems/npm projects right now
+```
