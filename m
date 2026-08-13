@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] zvbi: 0.2.44 -> 0.2.45
-Date: Thu, 13 Aug 2026 11:12:10 +0000
-Message-ID: <552248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zvbi: 0.2.44 -> 0.2.45
+Date: Thu, 13 Aug 2026 11:12:11 +0000
+Message-ID: <552248.patch.b019603c2d9e@nixpkgs.nixlore.dev>
+In-Reply-To: <552248@nixpkgs.nixlore.dev>
+References: <552248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552248/commits/b019603c2d9e641cd9bf1d956efaeeb8a2f6e796
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #552042.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changes: https://github.com/zapping-vbi/zvbi/compare/v0.2.44...v0.2.45
+(cherry picked from commit 709a758bfcd66bdecf728767aa69714b7c35e8ad)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552248
-base-commit: f47d69e721a8574424bc1028ea55f9e017a83f29
+ pkgs/by-name/zv/zvbi/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/zv/zvbi/package.nix b/pkgs/by-name/zv/zvbi/package.nix
+index 50c58744efab..ea33b1e12e8e 100644
+--- a/pkgs/by-name/zv/zvbi/package.nix
++++ b/pkgs/by-name/zv/zvbi/package.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zvbi";
+-  version = "0.2.44";
++  version = "0.2.45";
+ 
+   src = fetchFromGitHub {
+     owner = "zapping-vbi";
+     repo = "zvbi";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-knc9PejugU6K4EQflfz91keZr3ZJqZu2TKFQFFJrxiI=";
++    hash = "sha256-Nkg/Y7tHYAEi3ndbiJwwutVrGCOIE5RUCNQW3j12BkM=";
+   };
+ 
+   configureFlags = lib.optionals (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) [
