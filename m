@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mBornand" <mBornand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zvbi: 0.2.44 -> 0.2.45
-Date: Thu, 13 Aug 2026 11:12:13 +0000
-Message-ID: <552042.c5279656704@nixpkgs.nixlore.dev>
-In-Reply-To: <552042@nixpkgs.nixlore.dev>
-References: <552042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 153.0.3-1 -> 153.0.4-1
+Date: Thu, 13 Aug 2026 11:12:32 +0000
+Message-ID: <551782.c5279660044@nixpkgs.nixlore.dev>
+In-Reply-To: <551782@nixpkgs.nixlore.dev>
+References: <551782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552042#issuecomment-5279656704
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551782#issuecomment-5279660044
+X-GitHub-Login: mBornand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #552248
+Just checked by removing any existing policies and config that I had and made a new profile, "I did not configure any manually", so no search engine is configured at all. Is this intended with the upstream changes?
