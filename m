@@ -1,31 +1,38 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] free5gc: init; linuxKernel.packages.linux_6_6.gtp5g: init at 0.10.2
-Date: Thu, 13 Aug 2026 07:04:07 +0000
-Message-ID: <513782.c5277144735@nixpkgs.nixlore.dev>
+Date: Thu, 13 Aug 2026 07:45:59 +0000
+Message-ID: <513782.c5277529762@nixpkgs.nixlore.dev>
 In-Reply-To: <513782@nixpkgs.nixlore.dev>
 References: <513782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513782#issuecomment-5277144735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513782#issuecomment-5277529762
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
 Command: `nixpkgs-review pr 513782`
-Commit: [`9ec84da66b3fc2b7fb40f583727242e2d14f11c8`](https://github.com/NixOS/nixpkgs/commit/9ec84da66b3fc2b7fb40f583727242e2d14f11c8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ec84da66b3fc2b7fb40f583727242e2d14f11c8..pull/513782/head))
-Merge: [`08a0b4ff0adb8b41c1a4deb540886ecb92afa85d`](https://github.com/NixOS/nixpkgs/commit/08a0b4ff0adb8b41c1a4deb540886ecb92afa85d)
+Commit: [`35fb24fd22cf28342f7321ff1f87af092ac45124`](https://github.com/NixOS/nixpkgs/commit/35fb24fd22cf28342f7321ff1f87af092ac45124) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/35fb24fd22cf28342f7321ff1f87af092ac45124..pull/513782/head))
+Merge: [`d922661dc94b1741bb358d565b81fe7a7bb99d19`](https://github.com/NixOS/nixpkgs/commit/d922661dc94b1741bb358d565b81fe7a7bb99d19)
 
 Triggered by @felbinger (26925347)
-Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/31674997191/attempts/1
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/31677768168/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 14 packages built:
+:x: 5 packages failed to build:
+
+- linuxPackages.gtp5g (linuxKernel.packages.linux_6_18.gtp5g)
+- linuxPackages_latest.gtp5g (linuxKernel.packages.linux_7_1.gtp5g)
+- linuxPackages_xanmod.gtp5g (linuxKernel.packages.linux_xanmod.gtp5g)
+- linuxPackages_xanmod_latest.gtp5g (linuxKernel.packages.linux_xanmod_latest.gtp5g, linuxPackages_xanmod_stable.gtp5g)
+- linuxPackages_zen.gtp5g (linuxKernel.packages.linux_zen.gtp5g)
+:white_check_mark: 19 packages built:
 
 - free5gc-amf
 - free5gc-ausf
@@ -41,10 +48,19 @@ Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/31674997191/a
 - free5gc-udm
 - free5gc-udr
 - free5gc-upf
+- linuxKernel.packages.linux_5_10.gtp5g
+- linuxKernel.packages.linux_5_15.gtp5g
+- linuxKernel.packages.linux_6_1.gtp5g
+- linuxKernel.packages.linux_6_12.gtp5g
+- linuxKernel.packages.linux_6_6.gtp5g
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 14 packages built:
+:x: 2 packages failed to build:
+
+- linuxPackages.gtp5g (linuxKernel.packages.linux_6_18.gtp5g)
+- linuxPackages_latest.gtp5g (linuxKernel.packages.linux_7_1.gtp5g)
+:white_check_mark: 19 packages built:
 
 - free5gc-amf
 - free5gc-ausf
@@ -60,6 +76,11 @@ Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/31674997191/a
 - free5gc-udm
 - free5gc-udr
 - free5gc-upf
+- linuxKernel.packages.linux_5_10.gtp5g
+- linuxKernel.packages.linux_5_15.gtp5g
+- linuxKernel.packages.linux_6_1.gtp5g
+- linuxKernel.packages.linux_6_12.gtp5g
+- linuxKernel.packages.linux_6_6.gtp5g
 
 ---
 ### `x86_64-darwin`
