@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Chloe A" <chloe@sapphic.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] chiri: 0.9.2 -> 1.0.0
-Date: Thu, 13 Aug 2026 19:47:26 +0000
-Message-ID: <552395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chiri: 0.9.2 -> 1.0.0
+Date: Thu, 13 Aug 2026 19:47:27 +0000
+Message-ID: <552395.patch.1757cecfa908@nixpkgs.nixlore.dev>
+In-Reply-To: <552395@nixpkgs.nixlore.dev>
+References: <552395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552395/commits/1757cecfa908c25620a07b8c7bdd1f309c10410d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #552382.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cbab3010c592a7d2b2c888554aa68122391a7b00)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552395
-base-commit: 4a641127ae776c8ed4573efbc206c3f42cdb05af
+ pkgs/by-name/ch/chiri/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ch/chiri/package.nix b/pkgs/by-name/ch/chiri/package.nix
+index ffa912d6876d..50d10beedcb0 100644
+--- a/pkgs/by-name/ch/chiri/package.nix
++++ b/pkgs/by-name/ch/chiri/package.nix
+@@ -41,21 +41,21 @@ rustPlatform.buildRustPackage (
+   in
+   {
+     pname = "chiri";
+-    version = "0.9.2";
++    version = "1.0.0";
+ 
+     src = fetchFromGitHub {
+       owner = "chiriapp";
+       repo = "chiri";
+       tag = "app-v${finalAttrs.version}";
+-      hash = "sha256-zBv/egEvmsZXklhKtN5fd2DOKH+UWcaGUUkFxz0G+JI=";
++      hash = "sha256-ASmDHMlp+jNA/8uJ78SLv/2plG41KYkKdel2WpMGwq8=";
+     };
+ 
+-    cargoHash = "sha256-69r9ILhSov7A9zdWcPphGMXur/8lYyZYo7qSGPW9IzM=";
++    cargoHash = "sha256-BeEpTFKWr81vNBUhHOnfrJ/yNgpZGDExnaxvIbwkBMs=";
+ 
+     pnpmDeps = fetchPnpmDeps {
+       inherit (finalAttrs) pname version src;
+       pnpm = pnpm-patched;
+-      hash = "sha256-1S1XR/E611LGivXpIK0kvkvXWPNqDzvFKPT7a1Qu1zg=";
++      hash = "sha256-IQgYbkGsPC0TbqcDxhOgVWFmpxprCCwrQI7QJx4IpAc=";
+       fetcherVersion = 4;
+     };
+ 
