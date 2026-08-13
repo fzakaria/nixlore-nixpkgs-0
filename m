@@ -1,15 +1,44 @@
-From: "AiyionPrime" <AiyionPrime@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] openocd-adi: 0.12.0-1.3.1-2 -> 0.12.0-1.4.0
-Date: Thu, 13 Aug 2026 21:32:54 +0000
-Message-ID: <552426.c5286635434@nixpkgs.nixlore.dev>
-In-Reply-To: <552426@nixpkgs.nixlore.dev>
-References: <552426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.jupysql: cleanup, fix
+Date: Thu, 13 Aug 2026 21:32:59 +0000
+Message-ID: <552213.c5286636121@nixpkgs.nixlore.dev>
+In-Reply-To: <552213@nixpkgs.nixlore.dev>
+References: <552213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552426#issuecomment-5286635434
-X-GitHub-Login: AiyionPrime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552213#issuecomment-5286636121
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552213`
+Commit: `a5d02407696689649d4940f5aa84918eff30778e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.jupysql
+- python314Packages.jupysql
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.jupysql
+- python314Packages.jupysql
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.jupysql
+- python314Packages.jupysql
