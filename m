@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] domoticz: 2026.2-unstable-2026-07-09 -> 2026.3
-Date: Thu, 13 Aug 2026 20:03:06 +0000
-Message-ID: <548931.c5285767592@nixpkgs.nixlore.dev>
-In-Reply-To: <548931@nixpkgs.nixlore.dev>
-References: <548931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.reditorsupport.r: prefer R from PATH
+Date: Thu, 13 Aug 2026 20:06:00 +0000
+Message-ID: <549025.rc3778715802@nixpkgs.nixlore.dev>
+In-Reply-To: <549025.patch.73d6aa1fa2aa@nixpkgs.nixlore.dev>
+References: <549025@nixpkgs.nixlore.dev> <549025.patch.73d6aa1fa2aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548931#issuecomment-5285767592
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549025#discussion_r3778715802
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/applications/editors/vscode/extensions/reditorsupport.r/default.nix b/pkgs/applications/editors/vscode/extensions/reditorsupport.r/default.nix
+> @@ -23,11 +36,10 @@ vscode-utils.buildVscodeMarketplaceExtension {
+> [...]
+>    postInstall = ''
+>      cd "$out/$installPrefix"
+> -    jq '.contributes.configuration.properties."r.rpath.mac".default = "${lib.getExe' R "R"}"' package.json | sponge package.json
+> -    jq '.contributes.configuration.properties."r.rpath.linux".default = "${lib.getExe' R "R"}"' package.json | sponge package.json
+> -    jq '.contributes.configuration.properties."r.rterm.mac".default = "${lib.getExe radian}"' package.json | sponge package.json
+> -    jq '.contributes.configuration.properties."r.rterm.linux".default = "${lib.getExe radian}"' package.json | sponge package.json
+> -    jq '.contributes.configuration.properties."r.libPaths".default = [ "${languageserver}/library" ]' package.json | sponge package.json
+> +    jq '.contributes.configuration.properties."r.rpath.mac".default = "${rPathFirst}"' package.json | sponge package.json
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3238
+If this is a pattern you're planning to establish vscode-extensions-wide, then consider inlining the `lib.getExe'` logic into the helper.
+
+```suggestion
+    jq '.contributes.configuration.properties."r.rpath.mac".default = "${getFromPathOrExe R' "R"}"' package.json | sponge package.json
+```
