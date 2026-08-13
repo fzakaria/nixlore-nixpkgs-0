@@ -1,27 +1,24 @@
-From: "screwys" <screwys@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rufin: 0.12.5 -> 0.13.0
-Date: Thu, 13 Aug 2026 20:20:50 +0000
-Message-ID: <551447.rc3778810594@nixpkgs.nixlore.dev>
-In-Reply-To: <551447.rc3778453657@nixpkgs.nixlore.dev>
-References: <551447@nixpkgs.nixlore.dev> <551447.rc3778453657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unearth: fix CVE-2026-73030
+Date: Thu, 13 Aug 2026 20:21:02 +0000
+Message-ID: <551542.c5285943041@nixpkgs.nixlore.dev>
+In-Reply-To: <551542@nixpkgs.nixlore.dev>
+References: <551542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551447#discussion_r3778810594
-X-GitHub-Login: screwys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551542#issuecomment-5285943041
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rufin/package.nix b/pkgs/by-name/ru/rufin/package.nix
-> @@ -52,46 +52,35 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +    if [ -z "$rufin_binary" ] || [ -z "$xtask_binary" ]; then
-> +      echo "The Rufin or xtask build output is missing." >&2
-> +      exit 1
-> +    fi
-> +    "$xtask_binary" install linux \
-> +      --binary "$rufin_binary" \
-> +      --destdir "$out" \
-> +      --prefix /
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-Thanks, I didn't consider this
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-551542-to-release-26.05 origin/release-26.05
+cd .worktree/backport-551542-to-release-26.05
+git switch --create backport-551542-to-release-26.05
+git cherry-pick -x a34877a5d64ecf457971af72c6dd5f5858320eee
+```
