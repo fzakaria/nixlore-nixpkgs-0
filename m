@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/paperless: Startup error when passwordFile is unset
-Date: Wed, 12 Aug 2026 23:19:07 +0000
-Message-ID: <545905.closed.1786576747@nixpkgs.nixlore.dev>
-In-Reply-To: <545905@nixpkgs.nixlore.dev>
-References: <545905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] freecad: 1.1.1 -> 1.1.3
+Date: Thu, 13 Aug 2026 08:04:23 +0000
+Message-ID: <545893.c5277693968@nixpkgs.nixlore.dev>
+In-Reply-To: <545893@nixpkgs.nixlore.dev>
+References: <545893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545905
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545893#issuecomment-5277693968
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-26.05`:
+- #552174
