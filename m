@@ -1,24 +1,30 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mango: 0.16.0 -> 0.16.1, swayfx-unwrapped: 0.5.3 -> 0.6, merge scenefx
-Date: Thu, 13 Aug 2026 11:06:08 +0000
-Message-ID: <552219.rc3774775171@nixpkgs.nixlore.dev>
-In-Reply-To: <552219.rc3774316521@nixpkgs.nixlore.dev>
-References: <552219@nixpkgs.nixlore.dev> <552219.rc3774316521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] fosrl-pangolin: 1.19.4 -> 1.21.0
+Date: Thu, 13 Aug 2026 11:07:51 +0000
+Message-ID: <552237.c5279609621@nixpkgs.nixlore.dev>
+In-Reply-To: <552237@nixpkgs.nixlore.dev>
+References: <552237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552219#discussion_r3774775171
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552237#issuecomment-5279609621
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8798,12 +8798,6 @@ with pkgs;
->      wlroots_0_20
->      ;
->  
-> -  inherit (callPackages ../development/libraries/scenefx { })
-> -    scenefx_0_4
-> -    scenefx_0_5
+@jackrosenberg wants to merge this PR.
 
-`swayfx` and `mango` are the only 2 packages which required `scenefx` as a dependency, now that there aren't any version conflicts, it has been moved to where it was. Nixpkgs need not be bloated with pkgs/aliases that aren't relevant.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jackrosenberg is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jackrosenberg is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
