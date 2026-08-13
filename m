@@ -1,15 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "gabyx" <gabyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] lib.fileset: Optimise source filters
-Date: Thu, 13 Aug 2026 00:18:42 +0000
-Message-ID: <549885.merged.1786580322@nixpkgs.nixlore.dev>
-In-Reply-To: <549885@nixpkgs.nixlore.dev>
-References: <549885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix: suggest better solution for missing Cargo.lock file
+Date: Thu, 13 Aug 2026 05:39:23 +0000
+Message-ID: <549835.c5276413806@nixpkgs.nixlore.dev>
+In-Reply-To: <549835@nixpkgs.nixlore.dev>
+References: <549835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549885
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549835#issuecomment-5276413806
+X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 761f9ebfce508090c303991786ced3d9510cc484.
+Good question: At the moment I cant reproduce it, weird... I close that. Sorry.
