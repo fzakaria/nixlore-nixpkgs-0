@@ -1,15 +1,19 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fromager: 0.91.0 -> 0.93.0
-Date: Thu, 13 Aug 2026 00:16:32 +0000
-Message-ID: <550304.closed.1786580192@nixpkgs.nixlore.dev>
-In-Reply-To: <550304@nixpkgs.nixlore.dev>
-References: <550304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Change networking.firewall.checkReversePath to "loose"
+Date: Thu, 13 Aug 2026 08:14:48 +0000
+Message-ID: <550306.r4924852646@nixpkgs.nixlore.dev>
+In-Reply-To: <550306@nixpkgs.nixlore.dev>
+References: <550306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550304
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550306#pullrequestreview-4924852646
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Should this be mentioned in the release notes?
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
