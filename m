@@ -1,19 +1,27 @@
-From: "Niols" <Niols@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlgg: init at 20260721
-Date: Thu, 13 Aug 2026 20:17:34 +0000
-Message-ID: <546715.c5285908541@nixpkgs.nixlore.dev>
-In-Reply-To: <546715@nixpkgs.nixlore.dev>
-References: <546715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dasher: fix version, license; use hash
+Date: Thu, 13 Aug 2026 20:18:34 +0000
+Message-ID: <546910.c5285918494@nixpkgs.nixlore.dev>
+In-Reply-To: <546910@nixpkgs.nixlore.dev>
+References: <546910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546715#issuecomment-5285908541
-X-GitHub-Login: Niols
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546910#issuecomment-5285918494
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It would be better if it would be written into the repo, otherwise the next person questions the same thing.
+## `nixpkgs-review` result
 
-Fair enough, but the `mybuild.opam` file is in the repo and does contain the license field; I had missed that at first. Or do you mean a license file, or at least a mention in the README?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I can also leave a comment in the Nix package file.
+Command: `nixpkgs-review pr 546910`
+Commit: `92b841734da507be9e900faf640ba5d2992c70ff`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dasher
