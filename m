@@ -1,47 +1,37 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] dotnet: august 2026 releases
-Date: Thu, 13 Aug 2026 16:08:53 +0000
-Message-ID: <552339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] dotnet/source/vmr.nix: fix global.json patching
+Date: Thu, 13 Aug 2026 16:08:54 +0000
+Message-ID: <552339.patch.94da0e061900@nixpkgs.nixlore.dev>
+In-Reply-To: <552339@nixpkgs.nixlore.dev>
+References: <552339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552339/commits/94da0e061900280831f4e87c0634925b7714c6fb
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This allows the sdk version in global.json to be downgraded without
+'dotnet --version' failing.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552339
-base-commit: b93d794a9a0a2abb82bfca365d62bfd3c016af5c
+ pkgs/development/compilers/dotnet/source/vmr.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/dotnet/source/vmr.nix b/pkgs/development/compilers/dotnet/source/vmr.nix
+index fec51026975d..e33ff88cf32d 100644
+--- a/pkgs/development/compilers/dotnet/source/vmr.nix
++++ b/pkgs/development/compilers/dotnet/source/vmr.nix
+@@ -159,9 +159,10 @@ stdenv.mkDerivation {
+ 
+   postPatch = ''
+     # set the sdk version in global.json to match the bootstrap sdk
++    # we purposely rename global.json first, because it can break dotnet --version
++    mv global.json{,~}
+     sdk_version=$(${bootstrapSdk}/bin/dotnet --version)
+-    jq '(.tools.dotnet=$dotnet)' global.json --arg dotnet "$sdk_version" > global.json~
+-    mv global.json{~,}
++    jq '(.tools.dotnet=$dotnet)' global.json~ --arg dotnet "$sdk_version" > global.json
+ 
+     patchShebangs $(find -name \*.sh -type f -executable)
+ 
