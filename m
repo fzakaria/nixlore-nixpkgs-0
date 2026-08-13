@@ -1,18 +1,47 @@
-From: "illegalprime" <illegalprime@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scroll-reverser: fix "app is damaged" error on launch
-Date: Thu, 13 Aug 2026 13:17:41 +0000
-Message-ID: <551917.rc3775672736@nixpkgs.nixlore.dev>
-In-Reply-To: <551917.rc3767938646@nixpkgs.nixlore.dev>
-References: <551917@nixpkgs.nixlore.dev> <551917.rc3767938646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-policy-agent: fix darwin build
+Date: Thu, 13 Aug 2026 13:23:52 +0000
+Message-ID: <551950.c5281012942@nixpkgs.nixlore.dev>
+In-Reply-To: <551950@nixpkgs.nixlore.dev>
+References: <551950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551917#discussion_r3775672736
-X-GitHub-Login: illegalprime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551950#issuecomment-5281012942
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scroll-reverser/package.nix b/pkgs/by-name/sc/scroll-reverser/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-@SuperSandro2000 would you mind giving this an approval or should I refactor to use unpackCmd?
-I just wanted to keep the diff small.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 551950`
+Commit: [`78179ccd3839e71080182dbedef76ad3f265700f`](https://github.com/NixOS/nixpkgs/commit/78179ccd3839e71080182dbedef76ad3f265700f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/78179ccd3839e71080182dbedef76ad3f265700f..pull/551950/head))
+Merge: [`e2295a59645c917cf5d43399540e21799bcb27da`](https://github.com/NixOS/nixpkgs/commit/e2295a59645c917cf5d43399540e21799bcb27da)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/31702261269/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- matrix-authentication-service
+- open-policy-agent
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- matrix-authentication-service
+- open-policy-agent
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- matrix-authentication-service
+- open-policy-agent
