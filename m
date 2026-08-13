@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] source-meta-json-schema: 16.5.0 -> 16.7.0
-Date: Thu, 13 Aug 2026 11:20:25 +0000
-Message-ID: <552251.patch.a83f83adee75@nixpkgs.nixlore.dev>
-In-Reply-To: <552251@nixpkgs.nixlore.dev>
-References: <552251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-privacy: patch Python 3.14 incompatibility
+Date: Thu, 13 Aug 2026 11:20:51 +0000
+Message-ID: <552228.rc3774868514@nixpkgs.nixlore.dev>
+In-Reply-To: <552228.patch.0057ba7cf74d@nixpkgs.nixlore.dev>
+References: <552228@nixpkgs.nixlore.dev> <552228.patch.0057ba7cf74d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552251/commits/a83f83adee75e6f64f8cf9c5fd9a804d99093da1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552228#discussion_r3774868514
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/source-meta-json-schema/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gi/git-privacy/package.nix b/pkgs/by-name/gi/git-privacy/package.nix
+> @@ -13,39 +13,47 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+> [...]
+>    ];
+>  
+>    nativeCheckInputs = with python3.pkgs; [
+> -    git
+> +    gitMinimal
+> +    packaging
+>      pytestCheckHook
+> +    setuptools
 
-diff --git a/pkgs/by-name/so/source-meta-json-schema/package.nix b/pkgs/by-name/so/source-meta-json-schema/package.nix
-index e855e09bffbd..f37578f0a5fc 100644
---- a/pkgs/by-name/so/source-meta-json-schema/package.nix
-+++ b/pkgs/by-name/so/source-meta-json-schema/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "source-meta-json-schema";
--  version = "16.5.0";
-+  version = "16.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "sourcemeta";
-     repo = "jsonschema";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5oVWIvI4GRhyR7osJww5WMGFXcoAQwXH3QDWPZHn4lY=";
-+    hash = "sha256-mW3tVzXy/CY6xTdG3/xkVMB2Z8iT88ZOrG390mdUwbQ=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    pytestCheckHook
+```
+we already have those in the env
