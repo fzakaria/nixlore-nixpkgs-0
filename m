@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "bouk" <bouk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] folly,fizz,mvfst,wangle,fbthrift,fb303,edencommon,watchman: 2026.01.19.00 -> 2026.07.27.00
-Date: Thu, 13 Aug 2026 05:38:50 +0000
-Message-ID: <547897.merged.1786599530@nixpkgs.nixlore.dev>
-In-Reply-To: <547897@nixpkgs.nixlore.dev>
-References: <547897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prime-server: 0.7.0 -> 0.13.1
+Date: Thu, 13 Aug 2026 09:32:42 +0000
+Message-ID: <547724.c5278558952@nixpkgs.nixlore.dev>
+In-Reply-To: <547724@nixpkgs.nixlore.dev>
+References: <547724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547897
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547724#issuecomment-5278558952
+X-GitHub-Login: bouk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e251e24a4f24e036a084b6b4b2d2491af4167f4.
+Just came across this as I was trying to get valhalla working on macOS, related: https://github.com/NixOS/nixpkgs/pull/552222
