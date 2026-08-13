@@ -1,17 +1,19 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd: 2.9.3 -> 2.9.4
-Date: Thu, 13 Aug 2026 12:50:24 +0000
-Message-ID: <552029.r4927228722@nixpkgs.nixlore.dev>
-In-Reply-To: <552029@nixpkgs.nixlore.dev>
-References: <552029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytensor: 3.2.4 -> 3.3.0
+Date: Thu, 13 Aug 2026 12:53:44 +0000
+Message-ID: <551815.r4927257703@nixpkgs.nixlore.dev>
+In-Reply-To: <551815@nixpkgs.nixlore.dev>
+References: <551815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552029#pullrequestreview-4927228722
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551815#pullrequestreview-4927257703
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: jlesquembre <jlesquembre@users.noreply.github.com>
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
