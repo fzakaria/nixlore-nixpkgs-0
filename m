@@ -1,15 +1,17 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gimoji: 1.3.0 -> 1.4.0
-Date: Thu, 13 Aug 2026 20:31:31 +0000
-Message-ID: <552354.c5286055168@nixpkgs.nixlore.dev>
-In-Reply-To: <552354@nixpkgs.nixlore.dev>
-References: <552354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-workspace: 1.10.1 -> 1.11.0
+Date: Thu, 13 Aug 2026 20:31:35 +0000
+Message-ID: <552273.r4931341124@nixpkgs.nixlore.dev>
+In-Reply-To: <552273@nixpkgs.nixlore.dev>
+References: <552273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552354#issuecomment-5286055168
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552273#pullrequestreview-4931341124
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
