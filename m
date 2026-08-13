@@ -1,45 +1,51 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/34] audacious-plugins: use finalAttrs
-Date: Thu, 13 Aug 2026 20:20:30 +0000
-Message-ID: <552408.patch.a667eab3bcf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/34] audio-mirroring: use finalAttrs
+Date: Thu, 13 Aug 2026 20:20:31 +0000
+Message-ID: <552408.patch.e3cdfba8540b@nixpkgs.nixlore.dev>
 In-Reply-To: <552408@nixpkgs.nixlore.dev>
 References: <552408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552408/commits/a667eab3bcf9f48411c53d4dee221a6f78cf7b1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552408/commits/e3cdfba8540b5441387df1078810e688cb4976a0
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/au/audacious-plugins/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/au/audio-mirroring/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/au/audacious-plugins/package.nix b/pkgs/by-name/au/audacious-plugins/package.nix
-index e46343068b56..51ee5b25f292 100644
---- a/pkgs/by-name/au/audacious-plugins/package.nix
-+++ b/pkgs/by-name/au/audacious-plugins/package.nix
-@@ -45,14 +45,14 @@
-   wavpack,
+diff --git a/pkgs/by-name/au/audio-mirroring/package.nix b/pkgs/by-name/au/audio-mirroring/package.nix
+index 975a56206512..19403089becc 100644
+--- a/pkgs/by-name/au/audio-mirroring/package.nix
++++ b/pkgs/by-name/au/audio-mirroring/package.nix
+@@ -16,19 +16,19 @@
+   wrapGAppsHook4,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "audacious-plugins";
-   version = "4.5.1";
+   pname = "audio-mirroring";
+   version = "0.1.3";
  
    src = fetchFromGitHub {
-     owner = "audacious-media-player";
-     repo = "audacious-plugins";
--    rev = "${pname}-${version}";
-+    rev = "audacious-plugins-${finalAttrs.version}";
-     hash = "sha256-HfO59DOIYsEpBzUyaLYh/gXfz+zvH8lIY2yBVCn3wks=";
+     owner = "mkg20001";
+     repo = "audio-mirroring";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-Idu15ZfY8JYVZhub0LRXYtWdiVCMVRyC3MVTX4JcbzY=";
    };
  
-@@ -134,4 +134,4 @@ stdenv.mkDerivation rec {
-     description = "Plugins for Audacious music player";
-     downloadPage = "https://github.com/audacious-media-player/audacious-plugins";
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit pname version src;
++    inherit (finalAttrs) pname version src;
+     hash = "sha256-kiDGCl3De5dhDwwCf1F38gnGtfNpAVot0G0+Gxmyyp0=";
+   };
+ 
+@@ -59,4 +59,4 @@ stdenv.mkDerivation rec {
+     platforms = platforms.linux;
+     mainProgram = "audio-mirroring";
    };
 -}
 +})
