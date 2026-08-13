@@ -1,54 +1,43 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/34] arp-scan: use finalAttrs
-Date: Thu, 13 Aug 2026 20:20:22 +0000
-Message-ID: <552408.patch.e23b712dd349@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/34] arphic-ukai: use finalAttrs
+Date: Thu, 13 Aug 2026 20:20:23 +0000
+Message-ID: <552408.patch.5578c7b00a61@nixpkgs.nixlore.dev>
 In-Reply-To: <552408@nixpkgs.nixlore.dev>
 References: <552408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552408/commits/e23b712dd3499370488496487054205333c21023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552408/commits/5578c7b00a61685455a00a579047116f97193ef0
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/arp-scan/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ar/arphic-ukai/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ar/arp-scan/package.nix b/pkgs/by-name/ar/arp-scan/package.nix
-index 0efca7f8033f..dea9f8e42486 100644
---- a/pkgs/by-name/ar/arp-scan/package.nix
-+++ b/pkgs/by-name/ar/arp-scan/package.nix
-@@ -8,14 +8,14 @@
-   perlPackages,
+diff --git a/pkgs/by-name/ar/arphic-ukai/package.nix b/pkgs/by-name/ar/arphic-ukai/package.nix
+index f81cf01fb727..0cea135a0ee3 100644
+--- a/pkgs/by-name/ar/arphic-ukai/package.nix
++++ b/pkgs/by-name/ar/arphic-ukai/package.nix
+@@ -6,12 +6,12 @@
+   mkfontscale,
  }:
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "arp-scan";
-   version = "1.10.0";
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "arphic-ukai";
+   version = "0.2.20080216.2";
  
-   src = fetchFromGitHub {
-     owner = "royhills";
-     repo = "arp-scan";
--    tag = version;
-+    tag = finalAttrs.version;
-     sha256 = "sha256-BS+ItZd6cSMX92M6XGYrIeAiCB2iBdvbMvKdLfwawLQ=";
+   src = fetchurl {
+-    url = "mirror://ubuntu/pool/main/f/fonts-arphic-ukai/fonts-arphic-ukai_${version}.orig.tar.bz2";
++    url = "mirror://ubuntu/pool/main/f/fonts-arphic-ukai/fonts-arphic-ukai_${finalAttrs.version}.orig.tar.bz2";
+     hash = "sha256-tJaNc1GfT4dH6FVI+4XSG2Zdob8bqQCnxJmXbmqK49I=";
    };
  
-@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
- 
-   postInstall = ''
-     for binary in get-{oui,iab}; do
--      wrapProgram "$out/bin/$binary" --set PERL5LIB "${perlPackages.makeFullPerlPath perlModules}"
-+      wrapProgram "$out/bin/$binary" --set PERL5LIB "${perlPackages.makeFullPerlPath finalAttrs.perlModules}"
-     done;
-   '';
- 
-@@ -62,4 +62,4 @@ stdenv.mkDerivation rec {
-     ];
-     mainProgram = "arp-scan";
+@@ -39,4 +39,4 @@ stdenvNoCC.mkDerivation rec {
+     maintainers = [ lib.maintainers.changlinli ];
+     platforms = lib.platforms.all;
    };
 -}
 +})
