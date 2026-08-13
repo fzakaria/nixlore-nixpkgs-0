@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkmate: 1.3.3 -> 1.5.0
-Date: Thu, 13 Aug 2026 20:31:16 +0000
-Message-ID: <552308.merged.1786653076@nixpkgs.nixlore.dev>
-In-Reply-To: <552308@nixpkgs.nixlore.dev>
-References: <552308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimoji: 1.3.0 -> 1.4.0
+Date: Thu, 13 Aug 2026 20:31:31 +0000
+Message-ID: <552354.c5286055168@nixpkgs.nixlore.dev>
+In-Reply-To: <552354@nixpkgs.nixlore.dev>
+References: <552354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552308
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552354#issuecomment-5286055168
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8aac64fea69ec1352e456972d679516311b781ff.
+@NixOS/nixpkgs-merge-bot merge
