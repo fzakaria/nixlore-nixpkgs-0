@@ -1,15 +1,16 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsStatic.giflib: fix build
-Date: Thu, 13 Aug 2026 21:00:57 +0000
-Message-ID: <547234.merged.1786654857@nixpkgs.nixlore.dev>
-In-Reply-To: <547234@nixpkgs.nixlore.dev>
-References: <547234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openocd-adi: 0.12.0-1.3.1-2 -> 0.12.0-1.4.0
+Date: Thu, 13 Aug 2026 21:23:26 +0000
+Message-ID: <547155.c5286550589@nixpkgs.nixlore.dev>
+In-Reply-To: <547155@nixpkgs.nixlore.dev>
+References: <547155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547234
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547155#issuecomment-5286550589
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e184e63dd8ff25f56fadac52bed6c19dbab98bd.
+Successfully created backport PR for `release-26.05`:
+- #552426
