@@ -1,18 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.ghc9142: init at 9.14.1.20260728 [ghc-9.14.2-rc1]
-Date: Thu, 13 Aug 2026 07:52:46 +0000
-Message-ID: <551805.c5277589488@nixpkgs.nixlore.dev>
-In-Reply-To: <551805@nixpkgs.nixlore.dev>
-References: <551805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/jellyfin: add plugins option
+Date: Thu, 13 Aug 2026 07:52:57 +0000
+Message-ID: <551938.c5277591000@nixpkgs.nixlore.dev>
+In-Reply-To: <551938@nixpkgs.nixlore.dev>
+References: <551938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551805#issuecomment-5277589488
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551938#issuecomment-5277591000
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-scrod and haskell-debugger now fail with 9.14.2, but this looks like API changes in an internal lib or something.
-
-- https://hydra.nixos.org/build/341922196/step/174
-- https://hydra.nixos.org/build/341922194/step/10
+I'm sorry, but I'm going ahead and close this. It seems to be vibecoded, based on the "not guaranteed to be stable" data dir file structure, and a proposition to add a whole package set to maintain (namely: Jellyfin plugins). Maintenance is already pretty rough, and in my opinion LLM adds to the problem
