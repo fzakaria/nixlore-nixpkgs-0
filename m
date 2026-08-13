@@ -1,15 +1,15 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-pangolin: 1.21.0 -> 1.21.1
-Date: Thu, 13 Aug 2026 09:18:53 +0000
-Message-ID: <551911.c5278414823@nixpkgs.nixlore.dev>
-In-Reply-To: <551911@nixpkgs.nixlore.dev>
-References: <551911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] util-linux: enable strictDeps, enable structuredAttrs
+Date: Thu, 13 Aug 2026 09:19:14 +0000
+Message-ID: <552011.merged.1786612754@nixpkgs.nixlore.dev>
+In-Reply-To: <552011@nixpkgs.nixlore.dev>
+References: <552011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551911#issuecomment-5278414823
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552011
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested and confirmed working on my VPS.
+Merged into staging as fae6d2cb4aece87ad732ac22ee65a684db733cc1.
