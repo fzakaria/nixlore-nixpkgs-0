@@ -1,15 +1,30 @@
-From: "rebizzz" <rebizzz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ananicy-cpp: fix missing <cstring> include with glibc 2.42
-Date: Thu, 13 Aug 2026 09:40:26 +0000
-Message-ID: <552211.c5278637584@nixpkgs.nixlore.dev>
-In-Reply-To: <552211@nixpkgs.nixlore.dev>
-References: <552211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpsoffice-cn: 12.1.2.26885 -> 12.1.2.28080
+Date: Thu, 13 Aug 2026 09:42:04 +0000
+Message-ID: <552203.c5278653157@nixpkgs.nixlore.dev>
+In-Reply-To: <552203@nixpkgs.nixlore.dev>
+References: <552203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552211#issuecomment-5278637584
-X-GitHub-Login: rebizzz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552203#issuecomment-5278653157
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FriedrichAltheide updated the patch to include missing `<cstring>` and `<cstdint>` headers across all affected files (including `backtrace.cpp`, `cgroups.cpp`, `config.cpp`, `singleton_process.cpp`, `argument.cpp`, and `argument_parser.cpp`). Tested and verified builds with both `withBpf = true` and `withBpf = false`.
+@chillcicada wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: chillcicada is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
