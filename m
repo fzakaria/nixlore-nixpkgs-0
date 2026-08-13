@@ -1,30 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] regclient: Remove usage of rec and with
-Date: Thu, 13 Aug 2026 14:51:30 +0000
-Message-ID: <552303.c5282022002@nixpkgs.nixlore.dev>
-In-Reply-To: <552303@nixpkgs.nixlore.dev>
-References: <552303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.staticmap: migrate to pyproject
+Date: Thu, 13 Aug 2026 14:53:44 +0000
+Message-ID: <552320.c5282048918@nixpkgs.nixlore.dev>
+In-Reply-To: <552320@nixpkgs.nixlore.dev>
+References: <552320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552303#issuecomment-5282022002
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552320#issuecomment-5282048918
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@maxbrunet wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: maxbrunet is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: maxbrunet is a maintainer of all touched packages on the release-26.05 branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Command: `nixpkgs-review pr 552320`
+Commit: [`566cfdb62274f4696b11261f9818611a3506c5e3`](https://github.com/NixOS/nixpkgs/commit/566cfdb62274f4696b11261f9818611a3506c5e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/566cfdb62274f4696b11261f9818611a3506c5e3..pull/552320/head))
+Merge: [`15a76622f756d9e9e70d5bfd1e4bd00702e4c7e5`](https://github.com/NixOS/nixpkgs/commit/15a76622f756d9e9e70d5bfd1e4bd00702e4c7e5)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/31711891237/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.staticmap
+- python314Packages.staticmap
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.staticmap
+- python314Packages.staticmap
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.staticmap
+- python314Packages.staticmap
