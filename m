@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia-mig-parted: 0.14.4 -> 0.14.5
-Date: Thu, 13 Aug 2026 16:35:15 +0000
-Message-ID: <552343.patch.195b4fc839d5@nixpkgs.nixlore.dev>
-In-Reply-To: <552343@nixpkgs.nixlore.dev>
-References: <552343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] regclient: 0.11.3 -> 0.11.5
+Date: Thu, 13 Aug 2026 16:35:19 +0000
+Message-ID: <552338.c5283572209@nixpkgs.nixlore.dev>
+In-Reply-To: <552338@nixpkgs.nixlore.dev>
+References: <552338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552343/commits/195b4fc839d5287c5a097f143d526ea2c291ed37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552338#issuecomment-5283572209
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nv/nvidia-mig-parted/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@maxbrunet wants to merge this PR.
 
-diff --git a/pkgs/by-name/nv/nvidia-mig-parted/package.nix b/pkgs/by-name/nv/nvidia-mig-parted/package.nix
-index 7be5061d3cac..6502e7ca6eb3 100644
---- a/pkgs/by-name/nv/nvidia-mig-parted/package.nix
-+++ b/pkgs/by-name/nv/nvidia-mig-parted/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "nvidia-mig-parted";
--  version = "0.14.4";
-+  version = "0.14.5";
- 
-   src = fetchFromGitHub {
-     owner = "NVIDIA";
-     repo = "mig-parted";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iizYj7JEfBiGfSuuysAIWA2EujxoKclsHho8EHUmuFc=";
-+    hash = "sha256-2e5bUQKQmZKVTePu8uoFl91rMgrAc2ikYH112OOnUrE=";
-   };
- 
-   vendorHash = null;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: maxbrunet is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: maxbrunet is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
