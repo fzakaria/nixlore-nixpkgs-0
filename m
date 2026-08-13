@@ -1,30 +1,17 @@
 From: "neobrain" <neobrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zed-editor: 1.14.2 -> 1.15.0
-Date: Thu, 13 Aug 2026 09:44:39 +0000
-Message-ID: <551932.c5278679456@nixpkgs.nixlore.dev>
+Date: Thu, 13 Aug 2026 09:44:51 +0000
+Message-ID: <551932.r4925612015@nixpkgs.nixlore.dev>
 In-Reply-To: <551932@nixpkgs.nixlore.dev>
 References: <551932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551932#issuecomment-5278679456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551932#pullrequestreview-4925612015
 X-GitHub-Login: neobrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working fine here:
+Approved.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 551932`
-Commit: `a7b26b3f500970ea4fca3c6cdf0cd4283fbbd1aa`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- zed-editor
-- zed-editor-fhs
+Reviewed-by: neobrain <neobrain@users.noreply.github.com>
