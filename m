@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_xournalpp:_1.3.6_=E2=86=92_1.3.7?=
-Date: Thu, 13 Aug 2026 19:54:41 +0000
-Message-ID: <552020.r4931060565@nixpkgs.nixlore.dev>
-In-Reply-To: <552020@nixpkgs.nixlore.dev>
-References: <552020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.saoudrizwan.claude-dev: 4.1.3 -> 4.1.8
+Date: Thu, 13 Aug 2026 19:55:38 +0000
+Message-ID: <552040.r4931067437@nixpkgs.nixlore.dev>
+In-Reply-To: <552040@nixpkgs.nixlore.dev>
+References: <552040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552020#pullrequestreview-4931060565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552040#pullrequestreview-4931067437
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
