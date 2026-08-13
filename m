@@ -1,37 +1,35 @@
-From: "NonsensicalNickname" <NonsensicalNickname@users.noreply.github.com>
+From: "ceridwen15" <ceridwen@tutamail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xroar: init at 1.13.0.dev-unstable-2026-08-07
-Date: Thu, 13 Aug 2026 14:35:32 +0000
-Message-ID: <552319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ceridwen15
+Date: Thu, 13 Aug 2026 14:35:33 +0000
+Message-ID: <552319.patch.7f1ced7b075d@nixpkgs.nixlore.dev>
+In-Reply-To: <552319@nixpkgs.nixlore.dev>
+References: <552319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552319/commits/7f1ced7b075d0dff12542f80bf952e81b05e014b
 X-GitHub-Login: NonsensicalNickname
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added xroar at version 1.13.0.dev-unstable-2026-08-07. [XRoar](https://www.6809.org.uk/xroar/) is an emulator for the Dragon32/64, Tandy CoCo, and others.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552319
-base-commit: 19e57a9b881cca44dff04970d89ad320366dff7e
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a51f0db04b84..1f7727050f6c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4869,6 +4869,12 @@
+     githubId = 543423;
+     name = "Alex Wied";
+   };
++  ceridwen15 = {
++    email = "me@cdwn.gay";
++    github = "NonsensicalNickname";
++    githubId = 118519066;
++    name = "Ceridwen Weaving";
++  };
+   cfouche = {
+     email = "chaddai.fouche@gmail.com";
+     github = "Chaddai";
