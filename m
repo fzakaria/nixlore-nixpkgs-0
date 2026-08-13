@@ -1,19 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scion: 0.12.0 -> 0.15.1
-Date: Thu, 13 Aug 2026 16:13:29 +0000
-Message-ID: <551948.rc3777063896@nixpkgs.nixlore.dev>
-In-Reply-To: <551948.rc3772504803@nixpkgs.nixlore.dev>
-References: <551948@nixpkgs.nixlore.dev> <551948.rc3772504803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lstk: 0.20.1 -> 0.21.0
+Date: Thu, 13 Aug 2026 16:18:54 +0000
+Message-ID: <551785.r4929232711@nixpkgs.nixlore.dev>
+In-Reply-To: <551785@nixpkgs.nixlore.dev>
+References: <551785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551948#discussion_r3777063896
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551785#pullrequestreview-4929232711
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scion/package.nix b/pkgs/by-name/sc/scion/package.nix
+Approved.
 
-You maybe right about trying to understand what the root cause of this flakiness is and reporting it upstream. I think it's good practice to fix it upstream if possible. 
+@NixOS/nixpkgs-merge-bot merge
 
-But if the flakiness can't be fixed, then it might be better to just disable the checks phase, so that it doesn't cause a build from source on users' machines occasionally.
+Reviewed-by: purcell <purcell@users.noreply.github.com>
