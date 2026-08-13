@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Leon Klingele" <git@leonklingele.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_83/98]_[Backport_staging-next-26.05]_openssh,_openssh=5F?= =?utf-8?q?hpn:_10.4p1,_10.3p1_->=E2=80=A6?=
-Date: Thu, 13 Aug 2026 05:42:08 +0000
-Message-ID: <552126.patch.e1ad47be2eb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 84/98] go_1_26: 1.26.5 -> 1.26.6
+Date: Thu, 13 Aug 2026 05:42:09 +0000
+Message-ID: <552126.patch.a5d32f8c86e7@nixpkgs.nixlore.dev>
 In-Reply-To: <552126@nixpkgs.nixlore.dev>
 References: <552126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552126/commits/e1ad47be2eb7eb11a82a76ff2b5a71621422bc65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552126/commits/a5d32f8c86e7ca9388fd8b75758168f30174b218
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit e1ad47be2eb7eb11a82a76ff2b5a71621422bc65 is a merge and has no patch of its own.]
+(cherry picked from commit efef4deb458e5d0234c7ebf3b15e3abf984019a9)
+---
+ pkgs/development/compilers/go/1.26.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.26.nix b/pkgs/development/compilers/go/1.26.nix
+index b9c04a91729c..9f52b27211ef 100644
+--- a/pkgs/development/compilers/go/1.26.nix
++++ b/pkgs/development/compilers/go/1.26.nix
+@@ -25,11 +25,11 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "go";
+-  version = "1.26.5";
++  version = "1.26.6";
+ 
+   src = fetchurl {
+     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
+-    hash = "sha256-SVvkvIcXasVnOS5bQRar2YRm0z17SdQedkzMaXay3EI=";
++    hash = "sha256-oHIcVMaIkBRI13rZs+x+p8R0cwdV/4kTgukuy5P/LLE=";
+   };
+ 
+   strictDeps = true;
