@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vapoursynth-editor: inherit pname and version
-Date: Thu, 13 Aug 2026 23:19:37 +0000
-Message-ID: <551389.merged.1786663177@nixpkgs.nixlore.dev>
-In-Reply-To: <551389@nixpkgs.nixlore.dev>
-References: <551389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] qemu: 11.0.3 -> 11.1.0
+Date: Thu, 13 Aug 2026 23:24:46 +0000
+Message-ID: <551496.c5287523124@nixpkgs.nixlore.dev>
+In-Reply-To: <551496@nixpkgs.nixlore.dev>
+References: <551496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551389
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551496#issuecomment-5287523124
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f17e5c08216ede1c172a7b070c82c717d375b449.
+Built `qemu.passthru.tests` on aarch64-darwin.
