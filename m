@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karakeep: 0.32.0 -> 0.33.0
-Date: Thu, 13 Aug 2026 00:32:05 +0000
-Message-ID: <548307.c5274423595@nixpkgs.nixlore.dev>
-In-Reply-To: <548307@nixpkgs.nixlore.dev>
-References: <548307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcpkg: 2026.06.24 -> 2026.10.16
+Date: Thu, 13 Aug 2026 02:31:44 +0000
+Message-ID: <548299.c5275240406@nixpkgs.nixlore.dev>
+In-Reply-To: <548299@nixpkgs.nixlore.dev>
+References: <548299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548307#issuecomment-5274423595
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548299#issuecomment-5275240406
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+Seems like vcpkg-tool doesn't have any auto-updater script, and is stuck all the way back in 2025.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-548307-to-release-26.05 origin/release-26.05
-cd .worktree/backport-548307-to-release-26.05
-git switch --create backport-548307-to-release-26.05
-git cherry-pick -x b14e7c409ce54a0d0b78eb98b3ce1cdf9ef50a56
-```
+https://github.com/NixOS/nixpkgs/pull/552097
