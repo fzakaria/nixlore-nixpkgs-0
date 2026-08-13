@@ -1,98 +1,199 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.sphinxcontrib-restbuilder: init at 0.3
-Date: Thu, 13 Aug 2026 16:56:29 +0000
-Message-ID: <552348.patch.6435307ab70d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.formulas: init at 1.3.4
+Date: Thu, 13 Aug 2026 16:56:30 +0000
+Message-ID: <552348.patch.3f59e8858f88@nixpkgs.nixlore.dev>
 In-Reply-To: <552348@nixpkgs.nixlore.dev>
 References: <552348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552348/commits/6435307ab70d54c282b6efafb614cdb154056fec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552348/commits/3f59e8858f88d7074769b936e7bf93b36c05b3e9
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sphinx reST builder used by formulas setup long_description tests.
+Excel formula interpreter and CLI (NGI0 Formulas).
 
 Assisted-by: Grok Build (xAI Grok 4.6)
 ---
- .../sphinxcontrib-restbuilder/default.nix     | 56 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinxcontrib-restbuilder/default.nix
+ .../python-modules/formulas/default.nix       | 157 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 159 insertions(+)
+ create mode 100644 pkgs/development/python-modules/formulas/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-restbuilder/default.nix b/pkgs/development/python-modules/sphinxcontrib-restbuilder/default.nix
+diff --git a/pkgs/development/python-modules/formulas/default.nix b/pkgs/development/python-modules/formulas/default.nix
 new file mode 100644
-index 000000000000..0cc722cdb8c3
+index 000000000000..9e9fd8db0ebf
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinxcontrib-restbuilder/default.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/development/python-modules/formulas/default.nix
+@@ -0,0 +1,157 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  fetchpatch,
 +  gitUpdater,
++  pythonAtLeast,
++
++  # build-system
 +  setuptools,
-+  sphinx,
++
++  # dependencies
++  bahttext,
++  click,
++  click-log,
++  dictdiffer,
++  ezodf,
++  flask,
++  lxml,
++  numpy,
++  numpy-financial,
++  openpyxl,
++  python-dateutil,
++  regex,
++  schedula,
++  scipy,
++  statsmodels,
++  tqdm,
++
++  # optional-dependencies
++  docutils,
++  graphviz,
++  jinja2,
++  pygments,
++
++  # tests
++  ddt,
++  dill,
 +  pytestCheckHook,
++  sphinx,
++  sphinx-click,
++  sphinx-rtd-theme,
++  sphinxcontrib-restbuilder,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "sphinxcontrib-restbuilder";
-+  version = "0.3";
++  pname = "formulas";
++  version = "1.3.4";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "sphinx-contrib";
-+    repo = "restbuilder";
-+    tag = finalAttrs.version;
-+    hash = "sha256-gm3TxcKorRBn1UcqlZtfjBAshNTE1smgLseSM7dddC0=";
++    owner = "vinci1it2000";
++    repo = "formulas";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-mcHGoXtZtBqZBh68/bsRDz75q1oHCMKoUUVlEsnPdNI=";
 +  };
++
++  patches = [
++    (fetchpatch {
++      name = "linest-aarch64-blas-rounding.patch";
++      url = "https://github.com/vinci1it2000/formulas/commit/2d68e59d1abb10433feefef5c7cdcab378459159.patch";
++      hash = "sha256-5jnE7f2HypuFrP8g9rhWZovNw//T+vbHMfbBXhA4UmE=";
++    })
++  ];
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [ sphinx ];
++  dependencies = [
++    bahttext
++    click
++    click-log
++    dictdiffer
++    ezodf
++    flask
++    lxml
++    numpy
++    numpy-financial
++    openpyxl
++    python-dateutil
++    regex
++    schedula
++    scipy
++    statsmodels
++    tqdm
++  ];
 +
-+  postPatch = ''
-+    # pkg_resources.declare_namespace shadows other sphinxcontrib.* packages
-+    substituteInPlace setup.py \
-+      --replace-fail "from setuptools import setup, find_packages" "from setuptools import setup, find_namespace_packages" \
-+      --replace-fail "packages=find_packages(exclude=['tests'])," "packages=find_namespace_packages(exclude=['tests*'])," \
-+      --replace-fail "namespace_packages=['sphinxcontrib']," ""
-+    rm -f sphinxcontrib/__init__.py
-+    # Sphinx 9: versionadded wording is "Added in", goldens still say "New in"
-+    substituteInPlace tests/expected/sphinx-directives/versionadded.rst \
-+      --replace-fail "New in version" "Added in version"
++  optional-dependencies =
++    let
++      excelDeps = [
++        dictdiffer
++        ezodf
++        lxml
++        openpyxl
++      ];
++    in
++    {
++      excel = excelDeps;
++      plot = [
++        docutils
++        flask
++        graphviz
++        jinja2
++        pygments
++        regex
++      ];
++      cli = excelDeps ++ [
++        click-log
++        flask
++      ];
++    };
++
++  nativeCheckInputs = [
++    ddt
++    dill
++    docutils
++    graphviz
++    jinja2
++    pygments
++    pytestCheckHook
++    sphinx
++    sphinx-click
++    sphinx-rtd-theme
++    sphinxcontrib-restbuilder
++  ];
++
++  # itertools.count is not picklable on 3.14; schedula stores count().__next__
++  # https://github.com/python/cpython/issues/101588
++  postPatch = lib.optionalString (pythonAtLeast "3.14") ''
++    cat > test/conftest.py << 'EOF'
++    import copyreg
++    import itertools
++
++
++    def _reduce_count(_obj):
++        return itertools.count, ()
++
++
++    copyreg.pickle(itertools.count, _reduce_count)
++    EOF
 +  '';
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  pythonImportsCheck = [ "formulas" ];
 +
-+  pythonNamespaces = [ "sphinxcontrib" ];
-+
-+  pythonImportsCheck = [ "sphinxcontrib.writers.rst" ];
-+
-+  passthru.updateScript = gitUpdater { };
++  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
 +
 +  meta = {
-+    description = "Sphinx extension to output reST files";
-+    homepage = "https://github.com/sphinx-contrib/restbuilder";
-+    changelog = "https://github.com/sphinx-contrib/restbuilder/blob/${finalAttrs.version}/CHANGES.rst";
-+    license = lib.licenses.bsd2;
++    description = "Parse and compile Excel formulas and workbooks in Python code";
++    homepage = "https://github.com/vinci1it2000/formulas";
++    changelog = "https://github.com/vinci1it2000/formulas/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
++    license = lib.licenses.eupl11;
 +    maintainers = [ lib.maintainers.lucasew ];
 +    teams = [ lib.teams.ngi ];
++    mainProgram = "formulas";
++    platforms = lib.platforms.linux;
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8b1b69f8b413..f6d9e58b44e2 100644
+index f6d9e58b44e2..4ffbc9a177a8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19366,6 +19366,8 @@ self: super: with self; {
+@@ -6400,6 +6400,8 @@ self: super: with self; {
  
-   sphinxcontrib-qthelp = callPackage ../development/python-modules/sphinxcontrib-qthelp { };
+   formulaic = callPackage ../development/python-modules/formulaic { };
  
-+  sphinxcontrib-restbuilder = callPackage ../development/python-modules/sphinxcontrib-restbuilder { };
++  formulas = callPackage ../development/python-modules/formulas { };
 +
-   sphinxcontrib-seqdiag = callPackage ../development/python-modules/sphinxcontrib-seqdiag { };
+   fortiosapi = callPackage ../development/python-modules/fortiosapi { };
  
-   sphinxcontrib-serializinghtml =
+   fortune = callPackage ../development/python-modules/fortune { };
