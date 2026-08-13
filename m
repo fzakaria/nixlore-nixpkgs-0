@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minify: 2.24.14 -> 2.24.17
-Date: Thu, 13 Aug 2026 20:27:29 +0000
-Message-ID: <552241.r4931311950@nixpkgs.nixlore.dev>
-In-Reply-To: <552241@nixpkgs.nixlore.dev>
-References: <552241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 15.5.0 -> 15.6.0
+Date: Thu, 13 Aug 2026 20:28:06 +0000
+Message-ID: <552243.r4931316092@nixpkgs.nixlore.dev>
+In-Reply-To: <552243@nixpkgs.nixlore.dev>
+References: <552243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552241#pullrequestreview-4931311950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552243#pullrequestreview-4931316092
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
