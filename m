@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unciv: update to 4.22.11 and add Darwin app bundle support
-Date: Wed, 12 Aug 2026 12:05:24 +0000
-Message-ID: <521745.c5266568975@nixpkgs.nixlore.dev>
-In-Reply-To: <521745@nixpkgs.nixlore.dev>
-References: <521745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.geoip2: allow local networking on Darwin
+Date: Thu, 13 Aug 2026 09:17:10 +0000
+Message-ID: <521815.merged.1786612630@nixpkgs.nixlore.dev>
+In-Reply-To: <521815@nixpkgs.nixlore.dev>
+References: <521815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521745#issuecomment-5266568975
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521815
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still failing on Darwin with: `Could not connect to the Gradle daemon.`
+Merged into staging as 1d74dc4da808e564f8884581f02827bbe2fa24f6.
