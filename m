@@ -1,23 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] haskell.packages.ghc914: test more packages
-Date: Thu, 13 Aug 2026 21:08:55 +0000
-Message-ID: <552232.rc3779114928@nixpkgs.nixlore.dev>
-In-Reply-To: <552232.rc3778847800@nixpkgs.nixlore.dev>
-References: <552232@nixpkgs.nixlore.dev> <552232.rc3778847800@nixpkgs.nixlore.dev>
+Date: Thu, 13 Aug 2026 21:09:14 +0000
+Message-ID: <552232.r4931616721@nixpkgs.nixlore.dev>
+In-Reply-To: <552232@nixpkgs.nixlore.dev>
+References: <552232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552232#discussion_r3779114928
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552232#pullrequestreview-4931616721
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-> @@ -1,5 +1,5 @@
->  import ./common-hadrian.nix {
-> -  version = "10.1.20260513";
-> -  rev = "38b76b2f1d918f10d2f9d3e57bd0459dfe671d4f";
-> -  sha256 = "sha256-b0AZsWVmGi6EaWEtPWPOQAxvTlxG2aBwegw5l5HBPDo=";
-> +  version = "10.1.20270810";
-
-Should be fixed now.
+Diff LGTM; did not build due to rebuilds on haskell-updates. Triggered a hydra run to get a fresh cache.
