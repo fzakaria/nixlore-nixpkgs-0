@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phraze: 0.3.25 -> 0.3.28
-Date: Thu, 13 Aug 2026 20:23:19 +0000
-Message-ID: <551314.merged.1786652599@nixpkgs.nixlore.dev>
-In-Reply-To: <551314@nixpkgs.nixlore.dev>
-References: <551314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdrhistogram_c: fix pkgsStatic build
+Date: Thu, 13 Aug 2026 20:28:16 +0000
+Message-ID: <551082.merged.1786652896@nixpkgs.nixlore.dev>
+In-Reply-To: <551082@nixpkgs.nixlore.dev>
+References: <551082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551314
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551082
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d79b12d1dde13a99cad6c6aa4c1209b53861c74a.
+Merged into staging as 34a18715563f4707c678c56850b4c27011c88555.
