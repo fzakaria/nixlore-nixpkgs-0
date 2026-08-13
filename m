@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] models-dev: sdk-v0.0.5-unstable-2026-08-11 -> sdk-v0.0.5-unstable-2026-08-13
-Date: Thu, 13 Aug 2026 03:12:35 +0000
-Message-ID: <552102.patch.3f7fba0bc2c8@nixpkgs.nixlore.dev>
-In-Reply-To: <552102@nixpkgs.nixlore.dev>
-References: <552102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resterm: 0.49.4 -> 1.2.4
+Date: Thu, 13 Aug 2026 03:22:20 +0000
+Message-ID: <552101.c5275560130@nixpkgs.nixlore.dev>
+In-Reply-To: <552101@nixpkgs.nixlore.dev>
+References: <552101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552102/commits/3f7fba0bc2c87040d97adfe1a362fa3fb6a507ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552101#issuecomment-5275560130
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/models-dev/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/models-dev/package.nix b/pkgs/by-name/mo/models-dev/package.nix
-index b644a16bd0d9..c0dd3a2adef2 100644
---- a/pkgs/by-name/mo/models-dev/package.nix
-+++ b/pkgs/by-name/mo/models-dev/package.nix
-@@ -60,7 +60,7 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "models-dev";
--  version = "sdk-v0.0.5-unstable-2026-08-11";
-+  version = "sdk-v0.0.5-unstable-2026-08-13";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -68,8 +68,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "anomalyco";
-     repo = "models.dev";
--    rev = "4abaeb87f8c672300eb65e050d6ffc41b1d4046b";
--    hash = "sha256-ttfFpm/0hdBgCS920wf8f4ydW9UGj96SDlrP4WnwZT4=";
-+    rev = "7ac862dc68caf19a58214dc9b0e6463ed641aeb0";
-+    hash = "sha256-bPsBe/qIBRsKijdxqpYMSMG4sjXCkCOCe0IzIvSDo+g=";
-   };
- 
-   nativeBuildInputs = [ bun ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`bac4d25`](https://github.com/Defelo/nixpkgs-review-gha/commit/bac4d2540fad4bcec79d4636a51fc880552d21ac))
+
+Command: `nixpkgs-review pr 552101`
+Commit: [`924fc79795e0ff6ce09da1fc94764824e0f3f919`](https://github.com/NixOS/nixpkgs/commit/924fc79795e0ff6ce09da1fc94764824e0f3f919) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/924fc79795e0ff6ce09da1fc94764824e0f3f919..pull/552101/head))
+Merge: [`49b2eed650dd77d86a3b5ae0806c9695496ed123`](https://github.com/NixOS/nixpkgs/commit/49b2eed650dd77d86a3b5ae0806c9695496ed123)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/31663237118/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resterm
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- resterm
