@@ -1,21 +1,39 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Squawkykaka" <Squawkykaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pfixtools: pcre -> pcre2
-Date: Thu, 13 Aug 2026 03:01:31 +0000
-Message-ID: <532824.c5275422562@nixpkgs.nixlore.dev>
-In-Reply-To: <532824@nixpkgs.nixlore.dev>
-References: <532824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ncro: init at 2.4.0; init module
+Date: Thu, 13 Aug 2026 08:22:16 +0000
+Message-ID: <533027.rc3773639739@nixpkgs.nixlore.dev>
+In-Reply-To: <533027.patch.b459c017d60f@nixpkgs.nixlore.dev>
+References: <533027@nixpkgs.nixlore.dev> <533027.patch.b459c017d60f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532824#issuecomment-5275422562
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533027#discussion_r3773639739
+X-GitHub-Login: Squawkykaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looking at upstream having last made a change a decade ago, why not migrate to postsrsd, if what you want is Sender Rewriting Scheme support?
-> 
-> Then we could drop this dead package.
+> diff --git a/nixos/modules/services/networking/ncro.nix b/nixos/modules/services/networking/ncro.nix
+> @@ -0,0 +1,166 @@
+> [...]
+> +    if lib.hasPrefix ":" raw then "0.0.0.0${raw}" else raw;
+> +
+> +  fallbackPublicKeys = lib.optional (cfg.settings.fallback_cache.enabled or false) (
+> +    cfg.settings.fallback_cache.public_key
+> +      or "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+> +  );
+> +
+> +  upstreamPublicKeys = lib.pipe ((cfg.settings.upstreams or [ ]) ++ fallbackPublicKeys) [
 
-Sorry for the delayed response, I was mostly offline for the last 3 weeks.
+`lib.pipe` is bad practice, lib.concatMap also means the call to filter can be skipped
 
-SRS is indeed what I'm interested in, so I will look into switching my mail server to use `postsrsd` and, if that works, am happy to drop `pfixtools` from nixpkgs.
+```suggestion
+  upstreamPublicKeys = lib.unique (
+    lib.concatMap (
+      upstream:
+      let
+        key = if builtins.isAttrs upstream then upstream.public_key or "" else upstream;
+      in
+      if key == "" then [ ] else [ key ]
+    ) ((cfg.settings.upstreams or [ ]) ++ fallbackPublicKeys)
+  );
+```
