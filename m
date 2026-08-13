@@ -1,47 +1,29 @@
-From: "Zane van Iperen" <zane@zanevaniperen.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supersonic: 0.22.0 -> 0.22.1
-Date: Thu, 13 Aug 2026 17:56:39 +0000
-Message-ID: <552367.patch.41351f9e9a7f@nixpkgs.nixlore.dev>
-In-Reply-To: <552367@nixpkgs.nixlore.dev>
-References: <552367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 4.2.3 -> 4.2.4
+Date: Thu, 13 Aug 2026 17:58:12 +0000
+Message-ID: <552349.c5284454963@nixpkgs.nixlore.dev>
+In-Reply-To: <552349@nixpkgs.nixlore.dev>
+References: <552349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552367/commits/41351f9e9a7f45f095ff676a62ff8b44bc4d138b
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552349#issuecomment-5284454963
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/supersonic/package.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+@saschagrunert wants to merge this PR.
 
-diff --git a/pkgs/by-name/su/supersonic/package.nix b/pkgs/by-name/su/supersonic/package.nix
-index 2f9caf6fe321..f357dbb16923 100644
---- a/pkgs/by-name/su/supersonic/package.nix
-+++ b/pkgs/by-name/su/supersonic/package.nix
-@@ -23,20 +23,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "supersonic";
--  version = "0.22.0";
-+  version = "0.22.1";
- 
-   src = fetchFromGitHub {
--    owner = "dweymouth";
-+    owner = "supersonic-app";
-     repo = "supersonic";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ynw/NLDk2AVmn30llFtt/A9hEheUZ+/VZqXOIdiUSxQ=";
-+    hash = "sha256-cK5iFVvu7aGtxQXdFN13EWHoxfC1CPIUqLglfdMq+Ww=";
-   };
- 
--  vendorHash = "sha256-W5Uwma72lqJB+QHkSasi7WArsYlfXLVPph9TlDSxFEk=";
--
--  # "go mod vendor" fails to build; go-gl/glfw fails with an error like:
--  # xdg-shell-client-protocol.h: No such file or directory
--  proxyVendor = true;
-+  vendorHash = "sha256-2mbWUaHB+jJkuwYrZ0xqrl5Ndj4Kuh07t1LSz66SWO8=";
- 
-   nativeBuildInputs = [
-     copyDesktopItems
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: saschagrunert is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
