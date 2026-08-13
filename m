@@ -1,45 +1,43 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/34] autotrace: use finalAttrs
-Date: Thu, 13 Aug 2026 20:20:36 +0000
-Message-ID: <552408.patch.a4b74a90bf1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/34] avahi: use finalAttrs
+Date: Thu, 13 Aug 2026 20:20:37 +0000
+Message-ID: <552408.patch.4b9c5ce3a484@nixpkgs.nixlore.dev>
 In-Reply-To: <552408@nixpkgs.nixlore.dev>
 References: <552408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552408/commits/a4b74a90bf1a800561f9f467d64127af0b3ebb0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552408/commits/4b9c5ce3a484bc4a9df80a327a254365e41c525d
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/au/autotrace/package.nix | 6 +++---
+ pkgs/by-name/av/avahi/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/au/autotrace/package.nix b/pkgs/by-name/au/autotrace/package.nix
-index 0517ccac08e3..8a1483531e18 100644
---- a/pkgs/by-name/au/autotrace/package.nix
-+++ b/pkgs/by-name/au/autotrace/package.nix
-@@ -13,14 +13,14 @@
-   pstoedit,
+diff --git a/pkgs/by-name/av/avahi/package.nix b/pkgs/by-name/av/avahi/package.nix
+index dc9b7fee4dc6..c50e02c0c838 100644
+--- a/pkgs/by-name/av/avahi/package.nix
++++ b/pkgs/by-name/av/avahi/package.nix
+@@ -25,12 +25,12 @@
+   withPython ? false,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "autotrace";
-   version = "0.31.10";
+   pname = "avahi${lib.optionalString withLibdnssdCompat "-compat"}";
+   version = "0.8";
  
-   src = fetchFromGitHub {
-     owner = "autotrace";
-     repo = "autotrace";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-PbEK5+7jcYIwYmgxBIOpNyj2KJNPfqKBKb+wYwoLKSo=";
+   src = fetchurl {
+-    url = "https://github.com/lathiat/avahi/releases/download/v${version}/avahi-${version}.tar.gz";
++    url = "https://github.com/lathiat/avahi/releases/download/v${finalAttrs.version}/avahi-${finalAttrs.version}.tar.gz";
+     sha256 = "1npdixwxxn3s9q1f365x9n9rc5xgfz39hxf23faqvlrklgbhj0q6";
    };
  
-@@ -46,4 +46,4 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.gpl2;
-     mainProgram = "autotrace";
+@@ -295,4 +295,4 @@ stdenv.mkDerivation rec {
+       # "CVE-2024-52615: Avahi Wide-Area DNS Uses Constant Source Port"
+     ];
    };
 -}
 +})
