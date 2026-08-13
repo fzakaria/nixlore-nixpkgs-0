@@ -1,39 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.whoisdomain: 2.20260709.1 -> 2.20260806.3
-Date: Thu, 13 Aug 2026 06:39:18 +0000
-Message-ID: <552141.patch.f77d7d8b8734@nixpkgs.nixlore.dev>
-In-Reply-To: <552141@nixpkgs.nixlore.dev>
-References: <552141@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_openssh_10.4p1_=E2=86=92_10.5p1?=
+Date: Thu, 13 Aug 2026 06:39:42 +0000
+Message-ID: <552142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552141/commits/f77d7d8b8734da23d844424bbfa7f753711ed0e4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552142
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/whoisdomain/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/whoisdomain/default.nix b/pkgs/development/python-modules/whoisdomain/default.nix
-index f67f132336bc..26c0937d245a 100644
---- a/pkgs/development/python-modules/whoisdomain/default.nix
-+++ b/pkgs/development/python-modules/whoisdomain/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "whoisdomain";
--  version = "2.20260709.1";
-+  version = "2.20260806.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "mboot-github";
-     repo = "WhoisDomain";
-     tag = finalAttrs.version;
--    hash = "sha256-9oXKqMdZZFC0orrWMgcpL1mmJil3ENRY5fZjlISupF0=";
-+    hash = "sha256-qQbwtwyACTPNcrs8QMEIBwDu4guMmOMc+TuF5MXY1cE=";
-   };
- 
-   build-system = [ hatchling ];
+_All/both maintained versions._
+
+### Package name
+
+openssh
+
+### Upstream version
+
+10.5p1
+
+### Nixpkgs version
+
+10.4p1
+
+### Changelog
+
+https://www.openssh.org/releasenotes.html#10.5
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@dasJ @helsinki-Jo @numinit @philiptaron @balsoft @andir @leona-ya @pyrox0
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/552142
