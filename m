@@ -1,70 +1,98 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "poz" <poz@poz.pet>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vellum: init at 0.6.0, nixos/vellum: init module
-Date: Thu, 13 Aug 2026 20:40:32 +0000
-Message-ID: <552415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vellum: init at 0.6.0
+Date: Thu, 13 Aug 2026 20:40:33 +0000
+Message-ID: <552415.patch.256268f3fb92@nixpkgs.nixlore.dev>
+In-Reply-To: <552415@nixpkgs.nixlore.dev>
+References: <552415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552415/commits/256268f3fb92d26a35e8419b8ec5d571f625ef6a
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/greyxp1/vellum
-
-the module adds a user systemd service and writes config to `/etc/xdg/vellum/config.toml`
-
-@greyxp1
-
-for anyone wanting to test this, add the following input:
-```nix
-inputs.nixpkgs-vellum.url = "github:imnotpoz/nixpkgs/vellum";
-```
-then somewhere in your config do:
-```nix
-imports = [ "${inputs.nixpkgs-vellum}/nixos/modules/programs/vellum.nix" ];
-
-programs.vellum = {
-  enable = true;
-  package = inputs.nixpkgs-vellum.legacyPackages.${pkgs.stdenv.system}.vellum;
-  settings = {
-    # your config
-    # ...
-  };
-};
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552415
-base-commit: bb5522fbf3c01ddb111c2f29ff0a9dce3c18da12
+ pkgs/by-name/ve/vellum/package.nix | 73 ++++++++++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/ve/vellum/package.nix
+
+diff --git a/pkgs/by-name/ve/vellum/package.nix b/pkgs/by-name/ve/vellum/package.nix
+new file mode 100644
+index 000000000000..de66b9f9b8bf
+--- /dev/null
++++ b/pkgs/by-name/ve/vellum/package.nix
+@@ -0,0 +1,73 @@
++{
++  fetchFromGitHub,
++  installShellFiles,
++  lib,
++  libGL,
++  libxkbcommon,
++  makeBinaryWrapper,
++  pkg-config,
++  rustPlatform,
++  versionCheckHook,
++  vulkan-loader,
++  wayland,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "vellum";
++  version = "0.6.0";
++
++  src = fetchFromGitHub {
++    owner = "greyxp1";
++    repo = "vellum";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-uWGaCeENwaqg2+wbtfgpDAjxIsJbgUcMnvSPauwjcBI=";
++  };
++
++  cargoHash = "sha256-quZW6jkGzvRHNgkJQS4entJyXeYftBOV89hKaFfQCDw=";
++
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    installShellFiles
++    makeBinaryWrapper
++    pkg-config
++  ];
++
++  buildInputs = [
++    libxkbcommon
++    wayland
++  ];
++
++  postInstall = ''
++    manDir=$(find target -type d -path '*/build/vellum-*/out/man' -print -quit)
++    installManPage "$manDir"/*.1
++
++    wrapProgram $out/bin/vellum \
++      --prefix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath [
++          libGL
++          vulkan-loader
++          wayland
++        ]
++      }
++  '';
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  meta = {
++    description = "Live screen annotation overlay for Wayland";
++    homepage = "https://github.com/greyxp1/vellum";
++    changelog = "https://github.com/greyxp1/vellum/releases/tag/v${finalAttrs.version}";
++    downloadPage = "https://github.com/greyxp1/vellum/releases";
++    license =
++      with lib.licenses;
++      AND [
++        isc
++        mit
++      ];
++    maintainers = with lib.maintainers; [ poz ];
++    platforms = lib.platforms.linux;
++    mainProgram = "vellum";
++  };
++})
