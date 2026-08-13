@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Christopher Crouse" <mail@amz-x.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] openlinkhub: 0.8.9 -> 0.9.0
-Date: Thu, 13 Aug 2026 03:56:38 +0000
-Message-ID: <552109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openlinkhub: 0.8.9 -> 0.9.0
+Date: Thu, 13 Aug 2026 03:56:39 +0000
+Message-ID: <552109.patch.8c98ef1b1f3b@nixpkgs.nixlore.dev>
+In-Reply-To: <552109@nixpkgs.nixlore.dev>
+References: <552109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552109/commits/8c98ef1b1f3b4eec2d564d48f0b8123e30198464
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #550092.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d3687538328f6578ccad6455e83ef9b583344bd2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552109
-base-commit: 8176b2dea96de7918c8dbbb6442ee55329a2a7b2
+ pkgs/by-name/op/openlinkhub/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/openlinkhub/package.nix b/pkgs/by-name/op/openlinkhub/package.nix
+index d056564f6c43..7330c386cb13 100644
+--- a/pkgs/by-name/op/openlinkhub/package.nix
++++ b/pkgs/by-name/op/openlinkhub/package.nix
+@@ -11,17 +11,17 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "openlinkhub";
+-  version = "0.8.9";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jurkovic-nikola";
+     repo = "OpenLinkHub";
+     tag = finalAttrs.version;
+-    hash = "sha256-g8ZdiBaEelS+LhnOA23mMR+irN1wKD6Rp66sCnSD2tU=";
++    hash = "sha256-VGrLQmg+ze60LRVmzeN8y8W8ZQt1Zxk8iENOsxNaOZ4=";
+   };
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-/itomxsbTDT7ML52bpUfDZIBZ/Rh/zx4Blg+PP7m7gE=";
++  vendorHash = "sha256-d0tA2XVDF/PzmBKqBSjfKJ3C3Lt0gMi3i2bx5LKRgj8=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
