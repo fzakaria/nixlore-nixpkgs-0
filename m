@@ -1,81 +1,98 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.bahttext: init at 1.0.2-unstable-2020-05-31
-Date: Thu, 13 Aug 2026 16:56:28 +0000
-Message-ID: <552348.patch.367e542a5e50@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.sphinxcontrib-restbuilder: init at 0.3
+Date: Thu, 13 Aug 2026 16:56:29 +0000
+Message-ID: <552348.patch.6435307ab70d@nixpkgs.nixlore.dev>
 In-Reply-To: <552348@nixpkgs.nixlore.dev>
 References: <552348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552348/commits/367e542a5e507996800c7ce9d1c1637a738b9733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552348/commits/6435307ab70d54c282b6efafb614cdb154056fec
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thai Baht number-to-text helper used by formulas BAHTTEXT.
-No release tags; track master with unstableGitUpdater.
+Sphinx reST builder used by formulas setup long_description tests.
 
 Assisted-by: Grok Build (xAI Grok 4.6)
 ---
- .../python-modules/bahttext/default.nix       | 38 +++++++++++++++++++
+ .../sphinxcontrib-restbuilder/default.nix     | 56 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/development/python-modules/bahttext/default.nix
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinxcontrib-restbuilder/default.nix
 
-diff --git a/pkgs/development/python-modules/bahttext/default.nix b/pkgs/development/python-modules/bahttext/default.nix
+diff --git a/pkgs/development/python-modules/sphinxcontrib-restbuilder/default.nix b/pkgs/development/python-modules/sphinxcontrib-restbuilder/default.nix
 new file mode 100644
-index 000000000000..5f8500900ada
+index 000000000000..0cc722cdb8c3
 --- /dev/null
-+++ b/pkgs/development/python-modules/bahttext/default.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/development/python-modules/sphinxcontrib-restbuilder/default.nix
+@@ -0,0 +1,56 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  gitUpdater,
 +  setuptools,
-+  unittestCheckHook,
-+  unstableGitUpdater,
++  sphinx,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "bahttext";
-+  version = "1.0.2-unstable-2020-05-31";
++  pname = "sphinxcontrib-restbuilder";
++  version = "0.3";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "sekz";
-+    repo = "bahttext";
-+    rev = "5dc3a6e9056a81cefb199c49ca69f9a7a9fa835b";
-+    hash = "sha256-q/z64c5Nqq0PbUGBzyODQchTs2bV9ksujCMLB8ZCB/Y=";
++    owner = "sphinx-contrib";
++    repo = "restbuilder";
++    tag = finalAttrs.version;
++    hash = "sha256-gm3TxcKorRBn1UcqlZtfjBAshNTE1smgLseSM7dddC0=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  nativeCheckInputs = [ unittestCheckHook ];
++  dependencies = [ sphinx ];
 +
-+  pythonImportsCheck = [ "bahttext" ];
++  postPatch = ''
++    # pkg_resources.declare_namespace shadows other sphinxcontrib.* packages
++    substituteInPlace setup.py \
++      --replace-fail "from setuptools import setup, find_packages" "from setuptools import setup, find_namespace_packages" \
++      --replace-fail "packages=find_packages(exclude=['tests'])," "packages=find_namespace_packages(exclude=['tests*'])," \
++      --replace-fail "namespace_packages=['sphinxcontrib']," ""
++    rm -f sphinxcontrib/__init__.py
++    # Sphinx 9: versionadded wording is "Added in", goldens still say "New in"
++    substituteInPlace tests/expected/sphinx-directives/versionadded.rst \
++      --replace-fail "New in version" "Added in version"
++  '';
 +
-+  passthru.updateScript = unstableGitUpdater { };
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonNamespaces = [ "sphinxcontrib" ];
++
++  pythonImportsCheck = [ "sphinxcontrib.writers.rst" ];
++
++  passthru.updateScript = gitUpdater { };
 +
 +  meta = {
-+    description = "Convert currency numbers to Thai Baht text";
-+    homepage = "https://github.com/sekz/bahttext";
-+    license = lib.licenses.bsd3;
++    description = "Sphinx extension to output reST files";
++    homepage = "https://github.com/sphinx-contrib/restbuilder";
++    changelog = "https://github.com/sphinx-contrib/restbuilder/blob/${finalAttrs.version}/CHANGES.rst";
++    license = lib.licenses.bsd2;
 +    maintainers = [ lib.maintainers.lucasew ];
 +    teams = [ lib.teams.ngi ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ed8bc8d44391..8b1b69f8b413 100644
+index 8b1b69f8b413..f6d9e58b44e2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2153,6 +2153,8 @@ self: super: with self; {
+@@ -19366,6 +19366,8 @@ self: super: with self; {
  
-   bagit = callPackage ../development/python-modules/bagit { };
+   sphinxcontrib-qthelp = callPackage ../development/python-modules/sphinxcontrib-qthelp { };
  
-+  bahttext = callPackage ../development/python-modules/bahttext { };
++  sphinxcontrib-restbuilder = callPackage ../development/python-modules/sphinxcontrib-restbuilder { };
 +
-   baidu-aip = callPackage ../development/python-modules/baidu-aip { };
+   sphinxcontrib-seqdiag = callPackage ../development/python-modules/sphinxcontrib-seqdiag { };
  
-   baize = callPackage ../development/python-modules/baize { };
+   sphinxcontrib-serializinghtml =
