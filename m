@@ -1,57 +1,38 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/openthread-border-router: allow web interface to access agent socket
-Date: Thu, 13 Aug 2026 05:00:44 +0000
-Message-ID: <552119.patch.a29c89ee2139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openthread-border-router: allow web interface to access agent socket
+Date: Thu, 13 Aug 2026 05:06:29 +0000
+Message-ID: <552119.c5276201182@nixpkgs.nixlore.dev>
 In-Reply-To: <552119@nixpkgs.nixlore.dev>
 References: <552119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552119/commits/a29c89ee2139ba220d4ee921254016d43049b648
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552119#issuecomment-5276201182
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/home-automation/openthread-border-router.nix  | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/modules/services/home-automation/openthread-border-router.nix b/nixos/modules/services/home-automation/openthread-border-router.nix
-index 6ca8c8ffdc6d..5be4facce644 100644
---- a/nixos/modules/services/home-automation/openthread-border-router.nix
-+++ b/nixos/modules/services/home-automation/openthread-border-router.nix
-@@ -181,6 +181,9 @@ in
-     # ot-ctl can be used to query the router instance
-     environment.systemPackages = [ cfg.package ];
- 
-+    # Shared by the agent and web interface for the OpenThread control socket.
-+    users.groups.otbr = { };
-+
-     # Make sure we have ipv6 support, and that forwarding is enabled
-     networking.enableIPv6 = true;
-     networking.firewall.allowedTCPPorts =
-@@ -217,6 +220,7 @@ in
-           THREAD_IF = cfg.interfaceName;
-         };
-         serviceConfig = {
-+          Group = "otbr";
-           ExecStartPre = "${utils.escapeSystemdExecArg (lib.getExe' cfg.package "otbr-firewall")} start";
-           ExecStart = lib.concatStringsSep " " (
-             lib.concatLists [
-@@ -269,7 +273,7 @@ in
-           RestrictRealtime = true;
-           RestrictSUIDSGID = true;
-           SystemCallArchitectures = "native";
--          UMask = "0077";
-+          UMask = "0007";
- 
-           CapabilityBoundingSet = [
-             "CAP_NET_ADMIN"
-@@ -288,6 +292,7 @@ in
-         after = [ "otbr-agent.service" ];
-         wantedBy = [ "multi-user.target" ];
-         serviceConfig = {
-+          Group = "otbr";
-           ExecStart = lib.concatStringsSep " " (
-             lib.concatLists [
-               [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+
+Command: `nixpkgs-review pr 552119`
+Commit: [`a29c89ee2139ba220d4ee921254016d43049b648`](https://github.com/NixOS/nixpkgs/commit/a29c89ee2139ba220d4ee921254016d43049b648) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a29c89ee2139ba220d4ee921254016d43049b648..pull/552119/head))
+Merge: [`469020aace0879068efee0d6b351bb2b8860e366`](https://github.com/NixOS/nixpkgs/commit/469020aace0879068efee0d6b351bb2b8860e366)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/31668868122/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
