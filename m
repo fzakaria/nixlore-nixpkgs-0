@@ -1,29 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kobweb-cli: init at 0.9.21
-Date: Wed, 22 Jul 2026 10:51:45 +0000
-Message-ID: <452229.rc3629607025@nixpkgs.nixlore.dev>
-In-Reply-To: <452229.patch.e0ebe6d83295@nixpkgs.nixlore.dev>
-References: <452229@nixpkgs.nixlore.dev> <452229.patch.e0ebe6d83295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.berkeleydb: 18.1.14 -> 18.1.15
+Date: Fri, 14 Aug 2026 16:38:55 +0000
+Message-ID: <452181.c5295797936@nixpkgs.nixlore.dev>
+In-Reply-To: <452181@nixpkgs.nixlore.dev>
+References: <452181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452229#discussion_r3629607025
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/452181#issuecomment-5295797936
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/kobweb-cli/package.nix b/pkgs/by-name/ko/kobweb-cli/package.nix
-> @@ -0,0 +1,60 @@
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchFromGitHub,
-> +  makeWrapper,
-> +  nix-update-script,
-> +  jdk11,
-> +  gradle,
-
-```suggestion
-  gradle_8,
-```
-And below.
+Done in https://github.com/NixOS/nixpkgs/commit/5ea0364ef2f2905bce9243d48640bf70c7966af8.
