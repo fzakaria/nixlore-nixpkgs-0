@@ -1,33 +1,27 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanidm_1_11: 1.11.0 -> 1.11.1
-Date: Fri, 14 Aug 2026 07:21:43 +0000
-Message-ID: <552569.patch.62353f74b1ce@nixpkgs.nixlore.dev>
-In-Reply-To: <552569@nixpkgs.nixlore.dev>
-References: <552569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2026-08-11 -> 2026-08-12
+Date: Fri, 14 Aug 2026 07:21:45 +0000
+Message-ID: <552564.c5290663895@nixpkgs.nixlore.dev>
+In-Reply-To: <552564@nixpkgs.nixlore.dev>
+References: <552564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552569/commits/62353f74b1ce81de92817e0290064f4cc7a56031
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552564#issuecomment-5290663895
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/kanidm/kanidm/releases/tag/v1.11.1
-(cherry picked from commit 32edd5f8d328be198e2baa034aaf4ffab6e4e0ab)
----
- pkgs/servers/kanidm/1_11.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/kanidm/1_11.nix b/pkgs/servers/kanidm/1_11.nix
-index c06b30750207..f32d50c1d5b1 100644
---- a/pkgs/servers/kanidm/1_11.nix
-+++ b/pkgs/servers/kanidm/1_11.nix
-@@ -1,5 +1,5 @@
- import ./generic.nix {
--  version = "1.11.0";
--  hash = "sha256-3dcJxJx8UFebW6WMdVTH6kfsNBed+55JFwHWVhZulOU=";
--  cargoHash = "sha256-qOs/uSs3iaiTGsqydpNbZ6KSLNE+k+5bM7k3ijRzNT0=";
-+  version = "1.11.1";
-+  hash = "sha256-IQmXHl+Gx7QLuLUCmIh919o+ziCy2q2NvVabwQwhML0=";
-+  cargoHash = "sha256-DSYynKWb9jjFp3u3c6z9dFXts8ydgEho7xoFlL6cPXs=";
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552564`
+Commit: `5a0ab49a20622bb643be6356c16cec5df25f8b78`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- exploitdb
