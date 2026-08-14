@@ -1,78 +1,49 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] glitchtip: 6.2.0 -> 6.2.6
-Date: Fri, 14 Aug 2026 00:48:59 +0000
-Message-ID: <552485.patch.681803bac877@nixpkgs.nixlore.dev>
-In-Reply-To: <552485@nixpkgs.nixlore.dev>
-References: <552485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grig: drop
+Date: Fri, 14 Aug 2026 00:50:25 +0000
+Message-ID: <552486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552485/commits/681803bac877fc48a264cceb60caaa8762475186
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552486
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/glitchtip/glitchtip-backend/-/compare/v6.2.0...6.2.6
+grig depends on the deprecated gtk 2 engine, which is being removed from nixpkgs (#410814). debian dropped it for similar reasons. while upstream appears to be maintained, an issue about porting to gtk 3 (https://github.com/fillods/grig/issues/13) has been open since early 2023, with the last major code contributions to that effort being around the same time. the maintainer said in may 2026 that they don't have the capacity to do new development, mostly just maintenance, so unfortunately it seems unlikely that this will change in the near future.
 
-Changelog: https://gitlab.com/glitchtip/glitchtip-backend/-/blob/v6.2.1/CHANGELOG
-Changelog: https://gitlab.com/glitchtip/glitchtip-backend/-/blob/v6.2.2/CHANGELOG
-Changelog: https://gitlab.com/glitchtip/glitchtip-backend/-/blob/v6.2.3/CHANGELOG
-Changelog: https://gitlab.com/glitchtip/glitchtip-backend/-/blob/v6.2.4/CHANGELOG
-Changelog: https://gitlab.com/glitchtip/glitchtip-backend/-/blob/v6.2.5/CHANGELOG
-Changelog: https://gitlab.com/glitchtip/glitchtip-backend/-/blob/v6.2.6/CHANGELOG
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/gl/glitchtip/package.nix | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/gl/glitchtip/package.nix b/pkgs/by-name/gl/glitchtip/package.nix
-index 4fb6a9d894cd..1d5fc8812991 100644
---- a/pkgs/by-name/gl/glitchtip/package.nix
-+++ b/pkgs/by-name/gl/glitchtip/package.nix
-@@ -28,7 +28,7 @@ let
-       boto3
-       cxxfilt
-       django
--      django-allauth
-+      django-allauth-async
-       django-anymail
-       django-async-backend
-       django-cors-headers
-@@ -61,9 +61,9 @@ let
-       uwsgi-chunked
-       whitenoise
-     ]
--    ++ django-allauth.optional-dependencies.headless-spec
--    ++ django-allauth.optional-dependencies.mfa
--    ++ django-allauth.optional-dependencies.socialaccount
-+    ++ django-allauth-async.optional-dependencies.headless-spec
-+    ++ django-allauth-async.optional-dependencies.mfa
-+    ++ django-allauth-async.optional-dependencies.socialaccount
-     ++ django-storages.optional-dependencies.boto3
-     ++ django-storages.optional-dependencies.azure
-     ++ django-storages.optional-dependencies.google
-@@ -71,8 +71,6 @@ let
-     ++ granian.optional-dependencies.reload
-     ++ granian.optional-dependencies.uvloop
-     ++ mcp.optional-dependencies.cli
--    ++ psycopg.optional-dependencies.c
--    ++ psycopg.optional-dependencies.pool
-     ++ pydantic.optional-dependencies.email;
- 
-   frontend = callPackage ./frontend.nix { };
-@@ -80,14 +78,14 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glitchtip";
--  version = "6.2.0";
-+  version = "6.2.6";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "glitchtip";
-     repo = "glitchtip-backend";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-E1YwJwfL5+Q68xRfnoi2Sg+vAZxGQa0IKfOSVuLVnK0=";
-+    hash = "sha256-RGYD6HAFZZTSNJWd8n7/gMy9FkjZno9LO1jGxav5d9M=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/552486
+base-commit: d9507283e60f11ad9fcb53b734cbf59154fc3b01
