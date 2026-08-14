@@ -1,15 +1,17 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scopehal-apps: 0.1.1 -> 0.2
-Date: Fri, 14 Aug 2026 05:57:59 +0000
-Message-ID: <551873.c5290024162@nixpkgs.nixlore.dev>
-In-Reply-To: <551873@nixpkgs.nixlore.dev>
-References: <551873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scion: 0.12.0 -> 0.15.1
+Date: Fri, 14 Aug 2026 06:01:04 +0000
+Message-ID: <551948.r4934408856@nixpkgs.nixlore.dev>
+In-Reply-To: <551948@nixpkgs.nixlore.dev>
+References: <551948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551873#issuecomment-5290024162
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551948#pullrequestreview-4934408856
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-now addressed in https://github.com/NixOS/nixpkgs/pull/552528
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
