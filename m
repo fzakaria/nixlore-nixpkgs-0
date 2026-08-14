@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-speedtest-exporter: 1.0.0 -> 1.1.0
-Date: Fri, 14 Aug 2026 08:52:44 +0000
-Message-ID: <548359.c5291413128@nixpkgs.nixlore.dev>
-In-Reply-To: <548359@nixpkgs.nixlore.dev>
-References: <548359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnu-config: enable structuredAttrs
+Date: Fri, 14 Aug 2026 12:00:01 +0000
+Message-ID: <548538.merged.1786708801@nixpkgs.nixlore.dev>
+In-Reply-To: <548538@nixpkgs.nixlore.dev>
+References: <548538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548359#issuecomment-5291413128
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548538
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #552591
+Merged into staging as 6f1cc22884cba1c3150480c249b0c84fc70533f5.
