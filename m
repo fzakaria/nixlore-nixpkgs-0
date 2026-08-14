@@ -1,15 +1,15 @@
-From: "luytan" <luytan@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cardwire: init and nixos/cardwired: init
-Date: Fri, 14 Aug 2026 08:02:07 +0000
-Message-ID: <520557.c5290986793@nixpkgs.nixlore.dev>
-In-Reply-To: <520557@nixpkgs.nixlore.dev>
-References: <520557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marble-shell-theme: drop
+Date: Fri, 14 Aug 2026 13:45:11 +0000
+Message-ID: <520656.closed.1786715111@nixpkgs.nixlore.dev>
+In-Reply-To: <520656@nixpkgs.nixlore.dev>
+References: <520656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520557#issuecomment-5290986793
-X-GitHub-Login: luytan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520656
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-resolved
+Closed without merging.
