@@ -1,32 +1,47 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icu*: enable strictDeps, enable structuredAttrs
-Date: Fri, 14 Aug 2026 15:39:09 +0000
-Message-ID: <552686.patch.69d9691be6b5@nixpkgs.nixlore.dev>
-In-Reply-To: <552686@nixpkgs.nixlore.dev>
-References: <552686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] re2: enable strictDeps, enable structuredAttrs, modernize
+Date: Fri, 14 Aug 2026 15:39:48 +0000
+Message-ID: <552687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552686/commits/69d9691be6b5c413eb8b7a2f5a3bd5ebc0c9f634
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552687
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/icu/make-icu.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/libraries/icu/make-icu.nix b/pkgs/development/libraries/icu/make-icu.nix
-index e97f986af205..7dd0310648ea 100644
---- a/pkgs/development/libraries/icu/make-icu.nix
-+++ b/pkgs/development/libraries/icu/make-icu.nix
-@@ -81,6 +81,9 @@ let
- 
-     enableParallelBuilding = true;
- 
-+    strictDeps = true;
-+    __structuredAttrs = true;
-+
-     meta = {
-       description = "Unicode and globalization support library";
-       homepage = "https://icu.unicode.org/";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552687
+base-commit: d16604da0c1d8a56466c4c4e5fe94e92b7a53143
