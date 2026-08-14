@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.awkward: 2.12.0 -> 2.13.0
-Date: Fri, 14 Aug 2026 22:56:44 +0000
-Message-ID: <552783.c5298966978@nixpkgs.nixlore.dev>
-In-Reply-To: <552783@nixpkgs.nixlore.dev>
-References: <552783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [26.05] postgresql: minor updates August 2026
+Date: Fri, 14 Aug 2026 22:57:53 +0000
+Message-ID: <552811.c5298974079@nixpkgs.nixlore.dev>
+In-Reply-To: <552811@nixpkgs.nixlore.dev>
+References: <552811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552783#issuecomment-5298966978
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552811#issuecomment-5298974079
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,71 +16,103 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 552783`
-Commit: `a4e888b221bf2c8ba1e6784c5ab45ce4e6afaccb`
+Command: `nixpkgs-review pr 552811 --package postgresql_14.tests --package postgresql_14 --package postgresql_18.tests --package postgresql_15.tests --packa`
+Commit: `354e36e9fdf65f08e060cdd83ae6159bd57f7c47`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 16 packages built:
+  :white_check_mark: 35 packages built:
 
-- python313Packages.awkward
-- python313Packages.awkward-cpp
-- python313Packages.awkward-pandas
-- python313Packages.correctionlib
-- python313Packages.hepdata-lib
-- python313Packages.hist
-- python313Packages.mplhep
-- python313Packages.uproot
-- python314Packages.awkward
-- python314Packages.awkward-cpp
-- python314Packages.awkward-pandas
-- python314Packages.correctionlib
-- python314Packages.hepdata-lib
-- python314Packages.hist
-- python314Packages.mplhep
-- python314Packages.uproot
+- postgresql_14
+- postgresql_14.tests.pkg-config
+- postgresql_14.tests.postgresql-jit
+- postgresql_14.tests.postgresql-replication
+- postgresql_14.tests.postgresql-tls-client-cert
+- postgresql_14.tests.postgresql-wal-receiver
+- postgresql_14.tests.postgresql.postgresql-clauses
+- postgresql_15
+- postgresql_15.tests.pkg-config
+- postgresql_15.tests.postgresql-jit
+- postgresql_15.tests.postgresql-replication
+- postgresql_15.tests.postgresql-tls-client-cert
+- postgresql_15.tests.postgresql-wal-receiver
+- postgresql_15.tests.postgresql.postgresql-clauses
+- postgresql_16
+- postgresql_16.tests.pkg-config
+- postgresql_16.tests.postgresql-jit
+- postgresql_16.tests.postgresql-replication
+- postgresql_16.tests.postgresql-tls-client-cert
+- postgresql_16.tests.postgresql-wal-receiver
+- postgresql_16.tests.postgresql.postgresql-clauses
+- postgresql_17
+- postgresql_17.tests.pkg-config
+- postgresql_17.tests.postgresql-jit
+- postgresql_17.tests.postgresql-replication
+- postgresql_17.tests.postgresql-tls-client-cert
+- postgresql_17.tests.postgresql-wal-receiver
+- postgresql_17.tests.postgresql.postgresql-clauses
+- postgresql_18
+- postgresql_18.tests.pkg-config
+- postgresql_18.tests.postgresql-jit
+- postgresql_18.tests.postgresql-replication
+- postgresql_18.tests.postgresql-tls-client-cert
+- postgresql_18.tests.postgresql-wal-receiver
+- postgresql_18.tests.postgresql.postgresql-clauses
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 16 packages built:
+  :white_check_mark: 35 packages built:
 
-- python313Packages.awkward
-- python313Packages.awkward-cpp
-- python313Packages.awkward-pandas
-- python313Packages.correctionlib
-- python313Packages.hepdata-lib
-- python313Packages.hist
-- python313Packages.mplhep
-- python313Packages.uproot
-- python314Packages.awkward
-- python314Packages.awkward-cpp
-- python314Packages.awkward-pandas
-- python314Packages.correctionlib
-- python314Packages.hepdata-lib
-- python314Packages.hist
-- python314Packages.mplhep
-- python314Packages.uproot
+- postgresql_14
+- postgresql_14.tests.pkg-config
+- postgresql_14.tests.postgresql-jit
+- postgresql_14.tests.postgresql-replication
+- postgresql_14.tests.postgresql-tls-client-cert
+- postgresql_14.tests.postgresql-wal-receiver
+- postgresql_14.tests.postgresql.postgresql-clauses
+- postgresql_15
+- postgresql_15.tests.pkg-config
+- postgresql_15.tests.postgresql-jit
+- postgresql_15.tests.postgresql-replication
+- postgresql_15.tests.postgresql-tls-client-cert
+- postgresql_15.tests.postgresql-wal-receiver
+- postgresql_15.tests.postgresql.postgresql-clauses
+- postgresql_16
+- postgresql_16.tests.pkg-config
+- postgresql_16.tests.postgresql-jit
+- postgresql_16.tests.postgresql-replication
+- postgresql_16.tests.postgresql-tls-client-cert
+- postgresql_16.tests.postgresql-wal-receiver
+- postgresql_16.tests.postgresql.postgresql-clauses
+- postgresql_17
+- postgresql_17.tests.pkg-config
+- postgresql_17.tests.postgresql-jit
+- postgresql_17.tests.postgresql-replication
+- postgresql_17.tests.postgresql-tls-client-cert
+- postgresql_17.tests.postgresql-wal-receiver
+- postgresql_17.tests.postgresql.postgresql-clauses
+- postgresql_18
+- postgresql_18.tests.pkg-config
+- postgresql_18.tests.postgresql-jit
+- postgresql_18.tests.postgresql-replication
+- postgresql_18.tests.postgresql-tls-client-cert
+- postgresql_18.tests.postgresql-wal-receiver
+- postgresql_18.tests.postgresql.postgresql-clauses
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 16 packages built:
+  :white_check_mark: 10 packages built:
 
-- python313Packages.awkward
-- python313Packages.awkward-cpp
-- python313Packages.awkward-pandas
-- python313Packages.correctionlib
-- python313Packages.hepdata-lib
-- python313Packages.hist
-- python313Packages.mplhep
-- python313Packages.uproot
-- python314Packages.awkward
-- python314Packages.awkward-cpp
-- python314Packages.awkward-pandas
-- python314Packages.correctionlib
-- python314Packages.hepdata-lib
-- python314Packages.hist
-- python314Packages.mplhep
-- python314Packages.uproot
+- postgresql_14
+- postgresql_14.tests.pkg-config
+- postgresql_15
+- postgresql_15.tests.pkg-config
+- postgresql_16
+- postgresql_16.tests.pkg-config
+- postgresql_17
+- postgresql_17.tests.pkg-config
+- postgresql_18
+- postgresql_18.tests.pkg-config
