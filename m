@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aml: 0.3.0 -> 1.0.0
-Date: Fri, 14 Aug 2026 13:19:44 +0000
-Message-ID: <428858.closed.1786713584@nixpkgs.nixlore.dev>
-In-Reply-To: <428858@nixpkgs.nixlore.dev>
-References: <428858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zlib: use default configure script on windows
+Date: Fri, 14 Aug 2026 15:40:20 +0000
+Message-ID: <428871.rc3785183859@nixpkgs.nixlore.dev>
+In-Reply-To: <428871.rc3774288899@nixpkgs.nixlore.dev>
+References: <428871@nixpkgs.nixlore.dev> <428871.rc3774288899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428858
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428871#discussion_r3785183859
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/libraries/zlib/default.nix b/pkgs/development/libraries/zlib/default.nix
+> @@ -116,7 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
+>          [ "-static-libgcc" ] ++ lib.optional stdenv.hostPlatform.isCygwin "-DHAVE_UNISTD_H"
+>        );
+>      }
+> -    // lib.optionalAttrs (stdenv.hostPlatform.linker == "lld") {
+> +    // lib.optionalAttrs (stdenv.hostPlatform.linker == "lld" && !stdenv.hostPlatform.isWindows) {
+
+Could you also explain why windows needs this `NIX_LDFLAGS` variable?
