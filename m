@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] networkd-dispatcher: use pygobject3 without cairo
-Date: Thu, 13 Aug 2026 18:02:03 +0000
-Message-ID: <497018.c5284499316@nixpkgs.nixlore.dev>
-In-Reply-To: <497018@nixpkgs.nixlore.dev>
-References: <497018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-websocket: 0.2.1 -> 0.3.0
+Date: Fri, 14 Aug 2026 19:33:38 +0000
+Message-ID: <496563.c5297374239@nixpkgs.nixlore.dev>
+In-Reply-To: <496563@nixpkgs.nixlore.dev>
+References: <496563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497018#issuecomment-5284499316
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496563#issuecomment-5297374239
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the same as https://github.com/NixOS/nixpkgs/pull/526138, isn't it?
+Done in #500857.
