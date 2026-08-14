@@ -1,13 +1,13 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sandhole: 0.10.2 -> 0.10.3
-Date: Fri, 14 Aug 2026 22:56:27 +0000
-Message-ID: <552814.c5298965446@nixpkgs.nixlore.dev>
-In-Reply-To: <552814@nixpkgs.nixlore.dev>
-References: <552814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.awkward: 2.12.0 -> 2.13.0
+Date: Fri, 14 Aug 2026 22:56:44 +0000
+Message-ID: <552783.c5298966978@nixpkgs.nixlore.dev>
+In-Reply-To: <552783@nixpkgs.nixlore.dev>
+References: <552783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552814#issuecomment-5298965446
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552783#issuecomment-5298966978
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,71 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 552814`
-Commit: `f9ef1d4ae61cf45819bd74866656e10f009beec8`
+Command: `nixpkgs-review pr 552783`
+Commit: `a4e888b221bf2c8ba1e6784c5ab45ce4e6afaccb`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 16 packages built:
 
-- sandhole
+- python313Packages.awkward
+- python313Packages.awkward-cpp
+- python313Packages.awkward-pandas
+- python313Packages.correctionlib
+- python313Packages.hepdata-lib
+- python313Packages.hist
+- python313Packages.mplhep
+- python313Packages.uproot
+- python314Packages.awkward
+- python314Packages.awkward-cpp
+- python314Packages.awkward-pandas
+- python314Packages.correctionlib
+- python314Packages.hepdata-lib
+- python314Packages.hist
+- python314Packages.mplhep
+- python314Packages.uproot
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python313Packages.awkward
+- python313Packages.awkward-cpp
+- python313Packages.awkward-pandas
+- python313Packages.correctionlib
+- python313Packages.hepdata-lib
+- python313Packages.hist
+- python313Packages.mplhep
+- python313Packages.uproot
+- python314Packages.awkward
+- python314Packages.awkward-cpp
+- python314Packages.awkward-pandas
+- python314Packages.correctionlib
+- python314Packages.hepdata-lib
+- python314Packages.hist
+- python314Packages.mplhep
+- python314Packages.uproot
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- python313Packages.awkward
+- python313Packages.awkward-cpp
+- python313Packages.awkward-pandas
+- python313Packages.correctionlib
+- python313Packages.hepdata-lib
+- python313Packages.hist
+- python313Packages.mplhep
+- python313Packages.uproot
+- python314Packages.awkward
+- python314Packages.awkward-cpp
+- python314Packages.awkward-pandas
+- python314Packages.correctionlib
+- python314Packages.hepdata-lib
+- python314Packages.hist
+- python314Packages.mplhep
+- python314Packages.uproot
