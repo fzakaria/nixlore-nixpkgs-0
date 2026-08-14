@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytapo: 3.4.15 -> 3.4.18
-Date: Thu, 13 Aug 2026 20:42:23 +0000
-Message-ID: <538555.merged.1786653743@nixpkgs.nixlore.dev>
-In-Reply-To: <538555@nixpkgs.nixlore.dev>
-References: <538555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nanoboyadvance: 1.8.2 -> 1.8.3
+Date: Fri, 14 Aug 2026 01:42:42 +0000
+Message-ID: <538223.c5288440688@nixpkgs.nixlore.dev>
+In-Reply-To: <538223@nixpkgs.nixlore.dev>
+References: <538223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538555
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538223#issuecomment-5288440688
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 741408f8f0b8d4259139e34f58572f1c0bd61849.
+@TomaSajt btw thanks for looking at this & helping out by pushing fixes as the maintainer
