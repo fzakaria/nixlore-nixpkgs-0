@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/29] python3Packages.py-nymta: 0.4.0 -> 0.4.1
-Date: Fri, 14 Aug 2026 19:53:16 +0000
-Message-ID: <552745.patch.7f7b6b74da28@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/29] python3Packages.xknx: 3.18.0 -> 3.19.0
+Date: Fri, 14 Aug 2026 19:53:17 +0000
+Message-ID: <552745.patch.df655b2456e0@nixpkgs.nixlore.dev>
 In-Reply-To: <552745@nixpkgs.nixlore.dev>
 References: <552745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552745/commits/7f7b6b74da28609d416edd238d4493594c1c7a68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552745/commits/df655b2456e02cfef5aaaa66f2020b31d5d73305
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/OnFreund/py-nymta/compare/0.4.0...0.4.1
+Diff: https://github.com/XKNX/xknx/compare/3.18.0...3.19.0
 
-Changelog: https://github.com/OnFreund/py-nymta/releases/tag/0.4.1
+Changelog: https://github.com/XKNX/xknx/releases/tag/3.19.0
 ---
- pkgs/development/python-modules/py-nymta/default.nix | 4 ++--
+ pkgs/development/python-modules/xknx/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-nymta/default.nix b/pkgs/development/python-modules/py-nymta/default.nix
-index add160580ec8..147c4ab45ba3 100644
---- a/pkgs/development/python-modules/py-nymta/default.nix
-+++ b/pkgs/development/python-modules/py-nymta/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
+index 4beb113aa212..b9431ff20e51 100644
+--- a/pkgs/development/python-modules/xknx/default.nix
++++ b/pkgs/development/python-modules/xknx/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "py-nymta";
--  version = "0.4.0";
-+  version = "0.4.1";
+   pname = "xknx";
+-  version = "3.18.0";
++  version = "3.19.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "OnFreund";
-     repo = "py-nymta";
+     owner = "XKNX";
+     repo = "xknx";
      tag = finalAttrs.version;
--    hash = "sha256-JVcdpS7qcrULOLnlV2ZJr7NQPJGGUKfrQCFcb64X2ak=";
-+    hash = "sha256-K7GJ8UsUjgdlzQ0AWhVN3dIJMWpRy82L2kp0m03A+tE=";
+-    hash = "sha256-AW7l5uLaaZj86UFRaRa3dPTORkcVqoRypNmgCRswmV8=";
++    hash = "sha256-md9EcVSWwWufFrx/CGlEaLL1EppOw9PUMcny7nMZ8FE=";
    };
  
    build-system = [ setuptools ];
