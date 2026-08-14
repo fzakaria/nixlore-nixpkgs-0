@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openpgp-ca: 0.14.0 -> 0.14.1
-Date: Fri, 14 Aug 2026 12:29:39 +0000
-Message-ID: <552635.patch.111bc849e07f@nixpkgs.nixlore.dev>
-In-Reply-To: <552635@nixpkgs.nixlore.dev>
-References: <552635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-language-server: 3.19.0 -> 3.19.1
+Date: Fri, 14 Aug 2026 12:30:12 +0000
+Message-ID: <552629.c5293300067@nixpkgs.nixlore.dev>
+In-Reply-To: <552629@nixpkgs.nixlore.dev>
+References: <552629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552635/commits/111bc849e07fdc04b738e2ffe5e5b9de3e8eb802
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552629#issuecomment-5293300067
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openpgp-ca/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openpgp-ca/package.nix b/pkgs/by-name/op/openpgp-ca/package.nix
-index 522c980a65c4..1e310229002f 100644
---- a/pkgs/by-name/op/openpgp-ca/package.nix
-+++ b/pkgs/by-name/op/openpgp-ca/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "openpgp-ca";
--  version = "0.14.0";
-+  version = "0.14.1";
- 
-   src = fetchFromGitLab {
-     owner = "openpgp-ca";
-     repo = "openpgp-ca";
-     rev = "openpgp-ca/v${finalAttrs.version}";
--    hash = "sha256-71SApct2yQV3ueWDlZv7ScK1s0nWWS57cPCvoMutlLA=";
-+    hash = "sha256-JbT/YB1FBYjibRMTQhT7l7ZmtjVnmrcTEQZpJL++Whc=";
-   };
- 
--  cargoHash = "sha256-uftsBw8ZegnaoFel/wEqCMhVxiGR13jKbKqVSm+23T4=";
-+  cargoHash = "sha256-LT2GZrz0fspYuM/NwhM4dbV2votxSou20l4TbIg2D3A=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552629 --package lua-language-server.passthru.tests`
+Commit: `bd7038ab7b9bfb6fdf26ba66bf02a2deca21f8a5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lua-language-server.passthru.tests.smoke
