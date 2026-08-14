@@ -1,56 +1,79 @@
-From: "KangaZero" <KangaZero@users.noreply.github.com>
+From: "KangaZero" <samuelyongw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libfishsound: 1.0.0 -> 1.0.1
-Date: Fri, 14 Aug 2026 07:57:44 +0000
-Message-ID: <552578@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libfishsound: 1.0.0 -> 1.0.1
+Date: Fri, 14 Aug 2026 07:57:45 +0000
+Message-ID: <552578.patch.85facaec8693@nixpkgs.nixlore.dev>
+In-Reply-To: <552578@nixpkgs.nixlore.dev>
+References: <552578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552578/commits/85facaec869342592fa91a71f47a84f0fbdf451e
 X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump `libfishsound` from 1.0.0 to 1.0.1
-
 Drop the three Debian patches: all are now merged upstream in 1.0.1
 
 Upstream (gitlab.xiph.org/xiph/libfishsound), tag 1.0.1:
-- Patch configure.ac to specify config macro dir https://gitlab.xiph.org/xiph/libfishsound/-/merge_requests/2
-- flac: set vendor_string.length = 0 https://gitlab.xiph.org/xiph/libfishsound/-/commit/9201079c51
-- Fixed incompatible flac callback types https://gitlab.xiph.org/xiph/libfishsound/-/commit/4a9d94aec6
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- Patch configure.ac to specify config macro dir
+  https://gitlab.xiph.org/xiph/libfishsound/-/merge_requests/2
+- flac: set vendor_string.length = 0
+  https://gitlab.xiph.org/xiph/libfishsound/-/commit/9201079c51
+- Fixed incompatible flac callback types
+  https://gitlab.xiph.org/xiph/libfishsound/-/commit/4a9d94aec6
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552578
-base-commit: bfccdddc2b0f2e427b0de6c0dcd0534340798ad8
+ pkgs/by-name/li/libfishsound/package.nix | 29 ++----------------------
+ 1 file changed, 2 insertions(+), 27 deletions(-)
+
+diff --git a/pkgs/by-name/li/libfishsound/package.nix b/pkgs/by-name/li/libfishsound/package.nix
+index a0df69b7b2a2..87b37d951f19 100644
+--- a/pkgs/by-name/li/libfishsound/package.nix
++++ b/pkgs/by-name/li/libfishsound/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  fetchpatch,
+   autoreconfHook,
+   libvorbis,
+   speex,
+@@ -12,37 +11,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libfishsound";
+-  version = "1.0.0";
++  version = "1.0.1";
+ 
+   src = fetchurl {
+     url = "https://downloads.xiph.org/releases/libfishsound/libfishsound-${finalAttrs.version}.tar.gz";
+-    sha256 = "1iz7mn6hw2wg8ljaw74f4g2zdj68ib88x4vjxxg3gjgc5z75f2rf";
++    sha256 = "sha256-A+sWAeIwatyIx3av3yEiF8ZUeZDS0PnKVE2tmoqdu48=";
+   };
+ 
+-  patches =
+-    let
+-      fetchDebPatch =
+-        { name, hash }:
+-        fetchpatch {
+-          inherit name hash;
+-          url = "https://salsa.debian.org/multimedia-team/libfishsound/-/raw/f25f31a13dd2ce008614427889b08e6f2222898f/debian/patches/${name}";
+-        };
+-    in
+-    map fetchDebPatch [
+-      {
+-        name = "0001-Patch-configure.ac-to-specify-config-macro-dir.patch";
+-        hash = "sha256-3cijMhgxqwFisc5nt8826QUwOqPI7H425QkDcjnD4iM=";
+-      }
+-      {
+-        name = "0002-flac-set-vendor_string.length-0.patch";
+-        hash = "sha256-8195rU9IAhFL3MgB4jLwtJv6BWgz22A38+RmIymIQoo=";
+-      }
+-      {
+-        name = "0003-Fix-incompatible-flac-callback-types.patch";
+-        hash = "sha256-BxG1hlThzhJ6VeGcsNpDEtVyKSJTLGFKeHFpFoXW54A=";
+-      }
+-    ];
+-
+   propagatedBuildInputs = [
+     libvorbis
+     speex
