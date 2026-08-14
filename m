@@ -1,15 +1,15 @@
-From: "fliiiix" <fliiiix@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trafficserver10: init at 10.2.1
-Date: Fri, 14 Aug 2026 07:27:04 +0000
-Message-ID: <474177.c5290706924@nixpkgs.nixlore.dev>
-In-Reply-To: <474177@nixpkgs.nixlore.dev>
-References: <474177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] everforest-gtk-theme: 0-unstable-2025-10-15 -> 0-unstable-2025-10-23
+Date: Fri, 14 Aug 2026 17:53:51 +0000
+Message-ID: <474498.c5296495787@nixpkgs.nixlore.dev>
+In-Reply-To: <474498@nixpkgs.nixlore.dev>
+References: <474498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474177#issuecomment-5290706924
-X-GitHub-Login: fliiiix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474498#issuecomment-5296495787
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume the latest tag https://github.com/apache/trafficserver/releases/tag/10.1.4 could be built without PCRE 1 support?
+Done in https://github.com/NixOS/nixpkgs/commit/05ebe0fe669a254c9822e8a1680c574d6097d0e8.
