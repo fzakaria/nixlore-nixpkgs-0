@@ -1,32 +1,32 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] beekeeper-studio: mark as insecure due to EOL vendored Electron
-Date: Fri, 14 Aug 2026 19:53:50 +0000
-Message-ID: <552746.patch.85f31d2d1895@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] keybase-gui: Mark as insecure due to EOL vendored Electron
+Date: Fri, 14 Aug 2026 19:53:51 +0000
+Message-ID: <552746.patch.fe208fc94afd@nixpkgs.nixlore.dev>
 In-Reply-To: <552746@nixpkgs.nixlore.dev>
 References: <552746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552746/commits/85f31d2d1895a71aff6ad6f27c1e0b24889c8bb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552746/commits/fe208fc94afd1813579d2985c67ffd21b1397f45
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/be/beekeeper-studio/package.nix | 4 ++++
+ pkgs/tools/security/keybase/gui.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/be/beekeeper-studio/package.nix b/pkgs/by-name/be/beekeeper-studio/package.nix
-index 92adbc36c79e..d9504bce7523 100644
---- a/pkgs/by-name/be/beekeeper-studio/package.nix
-+++ b/pkgs/by-name/be/beekeeper-studio/package.nix
-@@ -160,5 +160,9 @@ stdenv.mkDerivation (finalAttrs: {
-       "aarch64-darwin"
-       "x86_64-darwin"
+diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
+index dc3ae3bec622..ae31263feed4 100644
+--- a/pkgs/tools/security/keybase/gui.nix
++++ b/pkgs/tools/security/keybase/gui.nix
+@@ -158,5 +158,9 @@ stdenv.mkDerivation rec {
      ];
-+    # https://github.com/beekeeper-studio/beekeeper-studio/blob/a19c6bc11aaad4692d44f303be150443734c7fb7/apps/studio/package.json#L200
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     license = lib.licenses.bsd3;
++    # https://github.com/keybase/client/blob/19f9cfeddb22d7206404987aed5300bfd667d7df/shared/package.json#L172
 +    knownVulnerabilities = [
-+      "Electron 39 is EOL"
++      "Electron 23 is EOL"
 +    ];
    };
- })
+ }
