@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tb148" <tb148@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libphonenumber: 9.0.36 -> 9.0.37
-Date: Fri, 14 Aug 2026 01:25:05 +0000
-Message-ID: <552494.patch.d07d57044cc0@nixpkgs.nixlore.dev>
-In-Reply-To: <552494@nixpkgs.nixlore.dev>
-References: <552494@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.oxygen: oxygen-demo5 crashes
+Date: Fri, 14 Aug 2026 01:25:31 +0000
+Message-ID: <552327.c5288338129@nixpkgs.nixlore.dev>
+In-Reply-To: <552327@nixpkgs.nixlore.dev>
+References: <552327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552494/commits/d07d57044cc07947650928eb6dbcfb80e98bd0ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552327#issuecomment-5288338129
+X-GitHub-Login: tb148
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libphonenumber/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> > If I set `QT_STYLE_OVERRIDE` to `Oxygen` and run `qt5ct`, it crashes too.
+> 
+> Why are you doing that? Just set Oxygen style in the qt5ct GUI
 
-diff --git a/pkgs/by-name/li/libphonenumber/package.nix b/pkgs/by-name/li/libphonenumber/package.nix
-index 1fcc934c7702..1e412f8e48e2 100644
---- a/pkgs/by-name/li/libphonenumber/package.nix
-+++ b/pkgs/by-name/li/libphonenumber/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libphonenumber";
--  version = "9.0.36";
-+  version = "9.0.37";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "libphonenumber";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bIeG10N0tWVrbAYuko9ByzHXx68hi7sB0lCo0j0N4Ns=";
-+    hash = "sha256-RBYLcJdnf+n4Bq+mw8EyWjJGNr6lTOHMmduV8YXKLQs=";
-   };
- 
-   patches = [
+I was trying to set the style to Oxygen in the qt5ct GUI. It saved to qt5ct.conf, but once I restart qt5ct with the changed qt5ct.conf it also crashes.
+
+> > Oxygen being simultaneously available and invalid suggests that there is at least something wrong with the style.
+> 
+> Launch any crashing application with `QT_DEBUG_PLUGINS=1` and provide output
+
+
+Here is the output of `QT_STYLE_OVERRIDE=Oxygen QT_DEBUG_PLUGINS=1 nix shell nixpkgs#vlc -c vlc 2>vlc.log`
+
+[vlc.log](https://github.com/user-attachments/files/31050008/vlc.log)
+
+The most interesting line seems to be line 458:
+
+```
+QLibraryPrivate::loadPlugin failed on "/nix/store/frk3d1pad28fkmva8y5v61nz83rbfp5v-oxygen-6.7.4-qt5/lib/qt-5.15.19/plugins/styles/oxygen5.so" : "Cannot load library /nix/store/frk3d1pad28fkmva8y5v61nz83rbfp5v-oxygen-6.7.4-qt5/lib/qt-5.15.19/plugins/styles/oxygen5.so: (liboxygenstyle5.so.6: cannot open shared object file: No such file or directory)"
+```
