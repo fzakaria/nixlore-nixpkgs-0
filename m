@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] langgraph-cli: 0.4.30 -> 0.4.31
-Date: Fri, 14 Aug 2026 23:22:51 +0000
-Message-ID: <541885.closed.1786749771@nixpkgs.nixlore.dev>
-In-Reply-To: <541885@nixpkgs.nixlore.dev>
-References: <541885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.oralb-ble: 1.1.0 -> 1.1.3
+Date: Fri, 14 Aug 2026 23:42:55 +0000
+Message-ID: <541711.c5299238864@nixpkgs.nixlore.dev>
+In-Reply-To: <541711@nixpkgs.nixlore.dev>
+References: <541711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541711#issuecomment-5299238864
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in https://github.com/NixOS/nixpkgs/commit/19819de61a2c21e5079083b1fa756510dc43328c.
