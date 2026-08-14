@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinentry-egui: init at 0-unstable-2026-07-10
-Date: Fri, 14 Aug 2026 14:27:38 +0000
-Message-ID: <546505.merged.1786717658@nixpkgs.nixlore.dev>
-In-Reply-To: <546505@nixpkgs.nixlore.dev>
-References: <546505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moonshine: 0.13.5 -> 0.15.0
+Date: Fri, 14 Aug 2026 15:11:18 +0000
+Message-ID: <546531.merged.1786720278@nixpkgs.nixlore.dev>
+In-Reply-To: <546531@nixpkgs.nixlore.dev>
+References: <546531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546531
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5310c7920758d134a3ff940d14df89dfb267baa4.
+Merged into master as 9e8ae8568cb01df749d9c4e4b7c9ed0442dd37a7.
