@@ -1,12 +1,12 @@
 From: "supermarin" <supermarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bashd: init at v0.2.3
-Date: Fri, 14 Aug 2026 14:07:22 +0000
-Message-ID: <552110.rc3784381308@nixpkgs.nixlore.dev>
+Date: Fri, 14 Aug 2026 14:10:46 +0000
+Message-ID: <552110.rc3784414743@nixpkgs.nixlore.dev>
 In-Reply-To: <552110.rc3784158364@nixpkgs.nixlore.dev>
 References: <552110@nixpkgs.nixlore.dev> <552110.rc3784158364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552110#discussion_r3784381308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552110#discussion_r3784414743
 X-GitHub-Login: supermarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeBuildInputs = [ makeWrapper ];
 
-sounds good, thanks!
+oh I see, `makeBinaryWrapper` creates a compiled executable vs a script.
