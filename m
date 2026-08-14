@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] free5gc-n3iwf: 1.3.3 -> 1.3.5
-Date: Fri, 14 Aug 2026 04:41:08 +0000
-Message-ID: <552440.c5289561490@nixpkgs.nixlore.dev>
-In-Reply-To: <552440@nixpkgs.nixlore.dev>
-References: <552440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] free5gc-bsf: 1.0.2 -> 1.0.4
+Date: Fri, 14 Aug 2026 04:41:09 +0000
+Message-ID: <552443.c5289561557@nixpkgs.nixlore.dev>
+In-Reply-To: <552443@nixpkgs.nixlore.dev>
+References: <552443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552440#issuecomment-5289561490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552443#issuecomment-5289561557
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
