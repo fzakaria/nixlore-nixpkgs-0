@@ -1,79 +1,184 @@
-From: "DeeKahy" <DeeKahy@users.noreply.github.com>
+From: "DeeKahy" <lennart.diego.kahn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fluxer-canary-bin: init at 2026.1113.44516
-Date: Fri, 14 Aug 2026 23:29:42 +0000
-Message-ID: <552820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluxer-canary-bin: init at 2026.1113.44516
+Date: Fri, 14 Aug 2026 23:29:43 +0000
+Message-ID: <552820.patch.1b95f1120af2@nixpkgs.nixlore.dev>
+In-Reply-To: <552820@nixpkgs.nixlore.dev>
+References: <552820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552820/commits/1b95f1120af2651e7451dacd3a5c5c6083c88223
 X-GitHub-Login: DeeKahy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Why a binary repack rather than a source build
+Package the Fluxer canary desktop client (Electron, distributed as an
+AppImage) with appimageTools.wrapType2.
 
-A source build was attempted in #497870 by @niklaskorz and closed with:
+Upstream serves release metadata containing the version and a matching
+sha256, so passthru.updateScript resolves the hash directly. The versioned
+download path is pinned rather than the /latest/ alias, and points at
+pkgs.fluxer.com, where the older api.canary.fluxer.app routes now redirect.
 
-> The recently pushed refactored client has somewhat more complicated build requirements, so I'm unwilling to maintain this package for the time being.
+The x86_64 and aarch64 AppImages are published from the same build and
+share a version, so one sources attrset keyed by system covers both.
 
-I looked at reviving it and hit the same wall. `fluxer_desktop` now has a `workspace:*` dependency, so the `rootDir` approach in that PR no longer applies and the whole monorepo has to be fetched. `pnpm --filter=fluxer_desktop` keeps the install tractable (615 packages rather than 1979), but `scripts/build.mjs` then shells out to `cargo` against `tools/ci` to generate `src/common/BuildChannel.tsx`, and separately builds 22 local napi modules that are also Rust. Doing it properly means vendoring the workspace's 581-crate `Cargo.lock` alongside pnpm and electron-builder. I'm not signing up to maintain that, and a build with `FLUXER_SKIP_NATIVE=true` loses voice, video and screen capture, which is most of the point of the app.
+FLUXER_DISABLE_DESKTOP_FILE=1 is set in the FHS profile. Without it the app
+writes its own desktop entry on launch with Exec pointing at the extracted
+AppImage contents, which have no FHS environment and cannot run. That entry
+shadows the one installed here. Upstream provides this opt-out for packagers
+and still registers the fluxer:// protocol handler when it is set.
 
-### Why the canary channel
+Electron dlopens libnotify, libappindicator and speechd-minimal at runtime,
+so they are added to the FHS environment. libva is added as libva.out: its
+default output is dev, so a bare libva installs headers and no libva.so.2,
+and Chromium's VA-API probe for hardware video decode then fails exactly as
+it would with nothing listed. The VA-API driver itself comes from the host
+graphics stack, which the FHS environment already bind-mounts.
 
-Upstream publishes two desktop channels out of the same pipeline, and both are live and moving: as of 2026-10-18, stable is at `2026.1018.223338` and canary at `2026.1018.223341`, cut three seconds apart, each shipping distinct artifacts with a real `sha256` in its release metadata.
+The desktop entry shipped in the AppImage hardcodes an /opt path in its two
+Desktop Action blocks, so those Exec lines are rewritten alongside the main
+one. Upstream ships a single 1024x1024 icon, a size hicolor's index does not
+list, so some launchers never find it; the original is installed as-is and
+scaled down into the standard sizes alongside it.
 
-This packages canary, the pre-release channel, as nixpkgs already does with `discord-canary` alongside `discord`. It is not a substitute for stable: stable belongs in its own `fluxer-bin`, which is #490554, and the two can land independently.
-
-An earlier revision of this description argued that stable had been abandoned, since the stable endpoint had served 0.0.8 (2026-01-06) for seven months and returned `"sha256": null`. That stopped being true with the 2026-10-16 release — thanks @charludo for flagging it.
-
-### Notes
-
-`FLUXER_DISABLE_DESKTOP_FILE=1` is set in the FHS profile. Without it the app writes its own `.desktop` entry into `$XDG_DATA_HOME/applications` on every launch, with `Exec` pointing at the extracted AppImage contents. Those have no FHS environment and fail with "Could not start dynamically linked executable", and the entry shadows the one installed by this package, so launching from a desktop menu silently does nothing. Upstream provides this opt-out for packagers and still registers the `fluxer://` protocol handler when it is set.
-
-The download host moved: `api.canary.fluxer.app/dl/...` now 302s to `pkgs.fluxer.com`. The package pins the final location directly.
-
-`passthru.updateScript` reads upstream's release metadata endpoint (`https://pkgs.fluxer.com/desktop/canary/linux/<arch>/latest.json`), which serves the version and matching sha256 directly, so no fixed-output rebuild cycle is needed. Canary moves several times a day, so the version pinned here will drift from latest while the PR is open; that is expected, and the update script picks it up once merged.
-
-The desktop entry inside the AppImage is `app.fluxer.FluxerDesktopCanary.desktop` and hardcodes an `/opt` path in both of its `Desktop Action` blocks, so three `Exec=` lines are rewritten, not one. `Icon=` and `StartupWMClass=` deliberately keep upstream's canary names: the former has to match the installed icon files, the latter the WM class the binary actually sets. Upstream ships only a 1024x1024 icon, which hicolor's index does not list, so some launchers never find it; the original is installed as-is and scaled down into the standard sizes alongside it.
-
-x86_64-linux and aarch64-linux. Both AppImages come from the same upstream build and share a version. I built and ran x86_64-linux at `2026.1018.223341`. @Tomuus built and ran aarch64-linux on Asahi (kernel 7.1.5) at the earlier `2026.814.215154`; aarch64 has not been re-tested at the current version.
-
-Renamed from `fluxer-canary` to `fluxer-canary-bin` per the request on the Fluxer NixOS server, which also matches the `-bin` convention for binary repacks and the naming in #490554.
-
-Disclosure per the automation/AI policy: this package was written with Claude Code assisting (claude-opus-5). I reviewed every line, built and ran the result, and the commit carries an `Assisted-by:` trailer.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552820
-base-commit: 9298df729fb17547fe63571fd03edc041c0c7fea
+ pkgs/by-name/fl/fluxer-canary-bin/package.nix | 104 ++++++++++++++++++
+ pkgs/by-name/fl/fluxer-canary-bin/update.sh   |  16 +++
+ 2 files changed, 120 insertions(+)
+ create mode 100644 pkgs/by-name/fl/fluxer-canary-bin/package.nix
+ create mode 100755 pkgs/by-name/fl/fluxer-canary-bin/update.sh
+
+diff --git a/pkgs/by-name/fl/fluxer-canary-bin/package.nix b/pkgs/by-name/fl/fluxer-canary-bin/package.nix
+new file mode 100644
+index 000000000000..c02c45b042df
+--- /dev/null
++++ b/pkgs/by-name/fl/fluxer-canary-bin/package.nix
+@@ -0,0 +1,104 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  appimageTools,
++  imagemagick,
++}:
++
++let
++  pname = "fluxer-canary-bin";
++  version = "2026.1113.44516";
++
++  sources = {
++    x86_64-linux = {
++      arch = "x64";
++      hash = "sha256-Y779nmtqoTr4U5qoMT8u9EGqiSFFJVxO9WNWSmLuVrg=";
++    };
++    aarch64-linux = {
++      arch = "arm64";
++      hash = "sha256-+Y3uppMEjf8cMND5z/nKv1EcYa6MSAfsKGVhOjFbO6Q=";
++    };
++  };
++
++  # Deliberately falls back rather than throwing: a throw here would also break
++  # evaluation on unsupported platforms. See nixpkgs#542642.
++  source = sources.${stdenv.hostPlatform.system} or sources.x86_64-linux;
++
++  src = fetchurl {
++    name = "${pname}-${version}.AppImage";
++    url = "https://pkgs.fluxer.com/desktop/canary/linux/${source.arch}/${version}/appimage";
++    inherit (source) hash;
++  };
++
++  # The AppImage is still built under upstream's canary branding, so everything
++  # inside it - the binary, the icon, the desktop entry's basename and its
++  # Icon= key - is named this regardless of what the package is called.
++  upstreamName = "fluxer-canary";
++  desktopName = "app.fluxer.FluxerDesktopCanary";
++
++  appimageContents = appimageTools.extract { inherit pname version src; };
++in
++appimageTools.wrapType2 {
++  inherit pname version src;
++
++  # Build-time only: used by extraInstallCommands to rescale the icon.
++  nativeBuildInputs = [ imagemagick ];
++
++  extraPkgs =
++    pkgs: with pkgs; [
++      # Electron dlopens these at runtime; they are not in appimageTools'
++      # default environment.
++      libnotify # desktop notifications
++      libappindicator # tray icon
++      speechd-minimal # Chromium text-to-speech
++
++      libva.out
++    ];
++
++  profile = ''
++    export FLUXER_DISABLE_DESKTOP_FILE=1
++  '';
++
++  extraInstallCommands = ''
++    install -Dm444 ${appimageContents}/${desktopName}.desktop -t $out/share/applications
++
++    substituteInPlace $out/share/applications/${desktopName}.desktop \
++      --replace-fail 'Exec=AppRun' 'Exec=${pname}' \
++      --replace-fail '"/opt/${upstreamName}/${upstreamName}"' '${pname}'
++
++    # Upstream ships a single 1024x1024 icon, which is not a size hicolor's
++    # index lists, so some launchers fail to find it. Keep the original and
++    # scale it down into the standard sizes.
++    install -Dm444 \
++      ${appimageContents}/usr/share/icons/hicolor/1024x1024/apps/${upstreamName}.png \
++      $out/share/icons/hicolor/1024x1024/apps/${upstreamName}.png
++
++    for size in 16 24 32 48 64 128 256 512; do
++      dir=$out/share/icons/hicolor/''${size}x''${size}/apps
++      mkdir -p "$dir"
++      magick \
++        ${appimageContents}/usr/share/icons/hicolor/1024x1024/apps/${upstreamName}.png \
++        -resize ''${size}x''${size} "$dir/${upstreamName}.png"
++    done
++  '';
++
++  passthru.updateScript = ./update.sh;
++
++  meta = {
++    description = "Free and open source instant messaging and VoIP chat app (canary channel)";
++    longDescription = ''
++      Fluxer is a self-hostable chat platform with messaging, voice, video and
++      communities. This packages the canary channel, which receives frequent
++      pre-release builds.
++    '';
++    homepage = "https://fluxer.app";
++    downloadPage = "https://canary.fluxer.app/download";
++    changelog = "https://fluxer.app/blog";
++    license = lib.licenses.agpl3Plus;
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    maintainers = with lib.maintainers; [ deekahy ];
++    platforms = lib.attrNames sources;
++    mainProgram = pname;
++  };
++}
+diff --git a/pkgs/by-name/fl/fluxer-canary-bin/update.sh b/pkgs/by-name/fl/fluxer-canary-bin/update.sh
+new file mode 100755
+index 000000000000..7a380ceb2c53
+--- /dev/null
++++ b/pkgs/by-name/fl/fluxer-canary-bin/update.sh
+@@ -0,0 +1,16 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p curl jq common-updater-scripts nix
++set -euo pipefail
++
++while read -r system arch; do
++  latest=$(curl -sSfL "https://pkgs.fluxer.com/desktop/canary/linux/$arch/latest.json")
++
++  version=$(jq -r '.version' <<<"$latest")
++  hash=$(nix hash convert --hash-algo sha256 --to sri "$(jq -r '.files.appimage.sha256' <<<"$latest")")
++
++  update-source-version fluxer-canary-bin "$version" "$hash" \
++    --system="$system" --ignore-same-version
++done <<'SYSTEMS'
++x86_64-linux x64
++aarch64-linux arm64
++SYSTEMS
