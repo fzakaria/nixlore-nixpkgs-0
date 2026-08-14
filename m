@@ -1,27 +1,19 @@
-From: "semi710" <semi710@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workmux: init at 0.1.184
-Date: Wed, 12 Aug 2026 21:04:06 +0000
-Message-ID: <511317.c5272775896@nixpkgs.nixlore.dev>
-In-Reply-To: <511317@nixpkgs.nixlore.dev>
-References: <511317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.matplotlib: fix 64 bit -> 32 bit cross
+Date: Fri, 14 Aug 2026 20:27:55 +0000
+Message-ID: <511517.r4940948935@nixpkgs.nixlore.dev>
+In-Reply-To: <511517@nixpkgs.nixlore.dev>
+References: <511517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511317#issuecomment-5272775896
-X-GitHub-Login: semi710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511517#pullrequestreview-4940948935
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Needs a rebase
 
-Command: `nixpkgs-review pr 511317`
-Commit: `5f304eaa0ebb04889c4961eb10ca38e7f39ddeb0`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- workmux
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>
