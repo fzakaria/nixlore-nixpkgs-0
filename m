@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zingo-pc: init at 2.0.28-204
-Date: Fri, 14 Aug 2026 18:46:56 +0000
-Message-ID: <541239.c5296965288@nixpkgs.nixlore.dev>
-In-Reply-To: <541239@nixpkgs.nixlore.dev>
-References: <541239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handheld-daemon: 4.1.10 -> 4.1.12
+Date: Fri, 14 Aug 2026 23:19:04 +0000
+Message-ID: <541179.c5299102890@nixpkgs.nixlore.dev>
+In-Reply-To: <541179@nixpkgs.nixlore.dev>
+References: <541179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541239#issuecomment-5296965288
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541179#issuecomment-5299102890
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7399
+Done in #549170.
