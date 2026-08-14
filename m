@@ -1,42 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.microsoft-kiota-serialization-text: 1.11.7 -> 1.11.8
-Date: Fri, 14 Aug 2026 07:10:24 +0000
-Message-ID: <552565.patch.28d5495326bf@nixpkgs.nixlore.dev>
-In-Reply-To: <552565@nixpkgs.nixlore.dev>
-References: <552565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.claude-agent-sdk: 0.2.134 -> 0.2.138
+Date: Fri, 14 Aug 2026 07:11:10 +0000
+Message-ID: <552556.c5290582581@nixpkgs.nixlore.dev>
+In-Reply-To: <552556@nixpkgs.nixlore.dev>
+References: <552556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552565/commits/28d5495326bff762cbcfc3a7f715b4740eaeab3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552556#issuecomment-5290582581
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/microsoft/kiota-python/compare/microsoft-kiota-serialization-text-v1.11.7...microsoft-kiota-serialization-text-v1.11.8
+## `nixpkgs-review` result
 
-Changelog: https://github.com/microsoft/kiota-python/releases/tag/microsoft-kiota-serialization-text-microsoft-kiota-serialization-text-v1.11.8
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552556`
+Commit: `cc85f1c27f188cd8ce12550d7f7f70634e8770a8`
+
 ---
- .../microsoft-kiota-serialization-text/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/microsoft-kiota-serialization-text/default.nix b/pkgs/development/python-modules/microsoft-kiota-serialization-text/default.nix
-index 8293507d456e..161b84069fb6 100644
---- a/pkgs/development/python-modules/microsoft-kiota-serialization-text/default.nix
-+++ b/pkgs/development/python-modules/microsoft-kiota-serialization-text/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "microsoft-kiota-serialization-text";
--  version = "1.11.7";
-+  version = "1.11.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "kiota-python";
-     tag = "microsoft-kiota-serialization-text-v${version}";
--    hash = "sha256-Fd9XSO3H1Au8y+Acft5to7hi7QNwWcmP0/NeWZlufjg=";
-+    hash = "sha256-KF3KRcD8KP7MFtw5SgP84UVxNxOnW/VzEGmM92V16GE=";
-   };
- 
-   sourceRoot = "${src.name}/packages/serialization/text/";
+  :white_check_mark: 5 packages built:
+
+- pentestgpt
+- python313Packages.claude-agent-sdk
+- python313Packages.openinference-instrumentation-claude-agent-sdk
+- python314Packages.claude-agent-sdk
+- python314Packages.openinference-instrumentation-claude-agent-sdk
