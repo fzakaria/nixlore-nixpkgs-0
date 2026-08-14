@@ -1,15 +1,48 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Th1nkK1D" <Th1nkK1D@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xen: 4.20.4 -> 4.22.0
-Date: Thu, 13 Aug 2026 15:28:20 +0000
-Message-ID: <471250.c5282452747@nixpkgs.nixlore.dev>
-In-Reply-To: <471250@nixpkgs.nixlore.dev>
-References: <471250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ark: init wrapper
+Date: Fri, 14 Aug 2026 13:41:45 +0000
+Message-ID: <471079.c5293983017@nixpkgs.nixlore.dev>
+In-Reply-To: <471079@nixpkgs.nixlore.dev>
+References: <471079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471250#issuecomment-5282452747
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471079#issuecomment-5293983017
+X-GitHub-Login: Th1nkK1D
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been running the 4.22 RCs for a bit, but I have a horrible impure hack I use to test the xenstored which overrides what the module does here, so I do need someone to double-check if Xen uses the correct oxenstored on a clean-ish test environment.
+> I pushed a proposed fix here: #551302
+> 
+> EDIT: aand it's merged immediately haha.
+
+The PR landed on unstable, I tested it, and now it's working. Here is my final NixOS config for Ark with R packages:
+
+```nix
+let
+  rPackagesList = with pkgs.rPackages; [
+    tidyverse
+  ];
+  arkWithPackages = pkgs.ark.override { R = rWithPackages; };
+in
+{
+  environment = {
+    sessionVariables = {
+      JUPYTER_PATH = pkgs.jupyter-kernel.create {
+        definitions = {
+          ark = (pkgs.r-ark-kernel.override { ark = arkWithPackages; }).definition;
+        };
+      };
+    };
+  };
+  users = {
+    users."name" = {
+      packages = with pkgs; [
+        arkWithPackages
+      ];
+    };
+  };
+}
+```
+
+This PR now can be closed, since all the intended behavior was implemented.
