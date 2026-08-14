@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clingo: 5.8.1 -> 5.8.2
-Date: Fri, 14 Aug 2026 15:32:32 +0000
-Message-ID: <552681.patch.4507b69d1f47@nixpkgs.nixlore.dev>
-In-Reply-To: <552681@nixpkgs.nixlore.dev>
-References: <552681@nixpkgs.nixlore.dev>
+Subject: Re: Backport to Stable: noctalia 5.0.x
+Date: Fri, 14 Aug 2026 15:32:38 +0000
+Message-ID: <552651.closed.1786721558@nixpkgs.nixlore.dev>
+In-Reply-To: <552651@nixpkgs.nixlore.dev>
+References: <552651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552681/commits/4507b69d1f479aa5c792920be8d2721d82e9e2bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552651
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clingo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cl/clingo/package.nix b/pkgs/by-name/cl/clingo/package.nix
-index 9c6a21e60d64..d6d13cbe2ab8 100644
---- a/pkgs/by-name/cl/clingo/package.nix
-+++ b/pkgs/by-name/cl/clingo/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clingo";
--  version = "5.8.1";
-+  version = "5.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "potassco";
-     repo = "clingo";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-icZVAesFVzaV4TuobNqM+3S8qFTF1Why0LLJfpEX9sg=";
-+    sha256 = "sha256-kf3KKdzO/B3xxf1zHkuGzCJzcoITksBZOShbYxZm//k=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Closed as not planned.
