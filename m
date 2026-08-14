@@ -1,31 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nilearn: 0.13.1 -> 0.14.0, unbreak
-Date: Fri, 14 Aug 2026 23:17:34 +0000
-Message-ID: <552801.rc3787729731@nixpkgs.nixlore.dev>
-In-Reply-To: <552801.patch.76b600913fe4@nixpkgs.nixlore.dev>
-References: <552801@nixpkgs.nixlore.dev> <552801.patch.76b600913fe4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] versatiles: 4.6.1 -> 4.7.0
+Date: Fri, 14 Aug 2026 23:20:54 +0000
+Message-ID: <552744.merged.1786749654@nixpkgs.nixlore.dev>
+In-Reply-To: <552744@nixpkgs.nixlore.dev>
+References: <552744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552801#discussion_r3787729731
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552744
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nilearn/default.nix b/pkgs/development/python-modules/nilearn/default.nix
-> @@ -9,30 +9,32 @@
-> [...]
-> +  polars,
->  }:
->  
->  buildPythonPackage (finalAttrs: {
->    pname = "nilearn";
-> -  version = "0.13.1";
-> +  version = "0.14.0";
->    pyproject = true;
-
-```suggestion
-  pyproject = true;
-  __finalAttrs = true;
-```
-If you don't mind.
+Merged into master as 8ff36cc4da2caa4e7c81d7321dae5fa0cb3a4d0d.
