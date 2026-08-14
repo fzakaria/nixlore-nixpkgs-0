@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nolight132" <nolight132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krill: 0.15.1 -> 0.16.0
-Date: Fri, 14 Aug 2026 10:17:25 +0000
-Message-ID: <551833.merged.1786702645@nixpkgs.nixlore.dev>
-In-Reply-To: <551833@nixpkgs.nixlore.dev>
-References: <551833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vicinae: 0.23.2 -> 0.26.3
+Date: Fri, 14 Aug 2026 10:23:27 +0000
+Message-ID: <552037.c5292233828@nixpkgs.nixlore.dev>
+In-Reply-To: <552037@nixpkgs.nixlore.dev>
+References: <552037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551833
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552037#issuecomment-5292233828
+X-GitHub-Login: nolight132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0451e5e24649ee7422235f9394d1a20c7dc4a27.
+Done. Good to go now?
