@@ -1,55 +1,71 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] glitchtip.frontend: 6.2.0 -> 6.2.6
-Date: Fri, 14 Aug 2026 00:48:57 +0000
-Message-ID: <552485.patch.e88808626deb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] glitchtip.glitchtip-rust: 0.3.0 -> 0.9.0
+Date: Fri, 14 Aug 2026 00:48:58 +0000
+Message-ID: <552485.patch.1f0fd9312778@nixpkgs.nixlore.dev>
 In-Reply-To: <552485@nixpkgs.nixlore.dev>
 References: <552485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552485/commits/e88808626deb51ef4bbb52fbe793e16d5521524a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552485/commits/1f0fd9312778ddec66bb64403d6430e844aa5b71
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/glitchtip/glitchtip-frontend/-/compare/v6.2.0...6.2.6
+Diff: https://gitlab.com/glitchtip/glitchtip-rust/-/compare/v0.3.0...v0.9.0
 
-Changelog: https://gitlab.com/glitchtip/glitchtip-frontend/-/releases/v6.2.1
-Changelog: https://gitlab.com/glitchtip/glitchtip-frontend/-/releases/v6.2.2
-Changelog: https://gitlab.com/glitchtip/glitchtip-frontend/-/releases/v6.2.3
-Changelog: https://gitlab.com/glitchtip/glitchtip-frontend/-/releases/v6.2.4
-Changelog: https://gitlab.com/glitchtip/glitchtip-frontend/-/releases/v6.2.5
-Changelog: https://gitlab.com/glitchtip/glitchtip-frontend/-/releases/v6.2.6
+Changelog: https://gitlab.com/glitchtip/glitchtip-rust/-/tags/v0.3.1
+Changelog: https://gitlab.com/glitchtip/glitchtip-rust/-/tags/v0.4.0
+Changelog: https://gitlab.com/glitchtip/glitchtip-rust/-/tags/v0.5.0
+Changelog: https://gitlab.com/glitchtip/glitchtip-rust/-/tags/v0.6.0
+Changelog: https://gitlab.com/glitchtip/glitchtip-rust/-/tags/v0.6.1
+Changelog: https://gitlab.com/glitchtip/glitchtip-rust/-/tags/v0.7.0
+Changelog: https://gitlab.com/glitchtip/glitchtip-rust/-/tags/v0.8.0
+Changelog: https://gitlab.com/glitchtip/glitchtip-rust/-/tags/v0.9.0
 ---
- pkgs/by-name/gl/glitchtip/frontend.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gl/glitchtip/glitchtip-rust.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gl/glitchtip/frontend.nix b/pkgs/by-name/gl/glitchtip/frontend.nix
-index e3b4406c9d5f..ccb9235ec6ee 100644
---- a/pkgs/by-name/gl/glitchtip/frontend.nix
-+++ b/pkgs/by-name/gl/glitchtip/frontend.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/by-name/gl/glitchtip/glitchtip-rust.nix b/pkgs/by-name/gl/glitchtip/glitchtip-rust.nix
+index 455d00a4614a..49673167c3a3 100644
+--- a/pkgs/by-name/gl/glitchtip/glitchtip-rust.nix
++++ b/pkgs/by-name/gl/glitchtip/glitchtip-rust.nix
+@@ -1,25 +1,26 @@
+ {
+   lib,
+   buildPythonPackage,
++  django-vpg,
+   fetchFromGitLab,
+   rustPlatform,
+ }:
  
- buildNpmPackage (finalAttrs: {
-   pname = "glitchtip-frontend";
--  version = "6.2.0";
-+  version = "6.2.6";
+ buildPythonPackage (finalAttrs: {
+   pname = "glitchtip-rust";
+-  version = "0.3.0";
++  version = "0.9.0";
+   pyproject = true;
  
    src = fetchFromGitLab {
      owner = "glitchtip";
-     repo = "glitchtip-frontend";
+     repo = "glitchtip-rust";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-iKY1w9lmfuyvDblH/TlnUwAnda17qWGxmx1qtmQRENg=";
-+    hash = "sha256-i4ZlIyWIlRIW7bOu8Ae+3Yu84VBHacW0rnkLvd7D0Lk=";
+-    hash = "sha256-0FG+seIWqfyOG3JR0WF4ICnxMAPx9FO0JyFSB43CttU=";
++    hash = "sha256-XQoJJ3w1HTyOtzjnsU2OD2IkOMLUSvIf+9Xd0sF9s5E=";
    };
  
-   nodejs = nodejs_22;
-@@ -26,7 +26,7 @@ buildNpmPackage (finalAttrs: {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-     inherit (finalAttrs) src;
-     fetcherVersion = 2;
--    hash = "sha256-xobZg0Hc+Yi9+q6kMwuKtBb4pjdYNS4T9VdFy5hARlw=";
-+    hash = "sha256-6+YQoMEg9jTOzzOdDQoJCbuvQtaVLIm54olzxKiR+5g=";
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-14j7h4TgQhTE5oihnvjAxtGZhPajuTRD4Cga8xzN9Lg=";
++    hash = "sha256-vXRcONfyrHCjcdfjHjpauoRTgiqcHgkBsNIS6VDPWpo=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
+@@ -27,6 +28,8 @@ buildPythonPackage (finalAttrs: {
+     rustPlatform.maturinBuildHook
+   ];
+ 
++  dependencies = [ django-vpg ];
++
+   pythonImportsCheck = [ "gt_rust" ];
+ 
+   meta = {
