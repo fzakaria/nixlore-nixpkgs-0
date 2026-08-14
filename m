@@ -1,52 +1,88 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jovarela" <jovarela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cursor-cli: 0-unstable-2026-07-23 -> 0-unstable-2026-08-11
-Date: Fri, 14 Aug 2026 08:35:22 +0000
-Message-ID: <552587.patch.a85480088a17@nixpkgs.nixlore.dev>
-In-Reply-To: <552587@nixpkgs.nixlore.dev>
-References: <552587@nixpkgs.nixlore.dev>
+Subject: microcode-intel: Regression: Instant reboot on Core Ultra (Meteor Lake) with microcode 20260811 (rev 0x2a)
+Date: Fri, 14 Aug 2026 08:40:14 +0000
+Message-ID: <552588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552587/commits/a85480088a17c2168dbeed21ba7fac9950a3ec6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552588
+X-GitHub-Login: jovarela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/cursor-cli/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/cu/cursor-cli/package.nix b/pkgs/by-name/cu/cursor-cli/package.nix
-index 9e42836bf76b..159d6133d742 100644
---- a/pkgs/by-name/cu/cursor-cli/package.nix
-+++ b/pkgs/by-name/cu/cursor-cli/package.nix
-@@ -10,22 +10,22 @@ let
-   inherit (stdenv) hostPlatform;
-   sources = {
-     x86_64-linux = fetchurl {
--      url = "https://downloads.cursor.com/lab/2026.07.23-e383d2b/linux/x64/agent-cli-package.tar.gz";
--      hash = "sha256-cCrVlSE77l3wJovp+AoZ8p/M6qKkL8VeOfK1GZBR8MQ=";
-+      url = "https://downloads.cursor.com/lab/2026.08.11-e8db854/linux/x64/agent-cli-package.tar.gz";
-+      hash = "sha256-v/9L9vTp3TDB0O8KcLYHewdAFd0pSOTFBoXVOv3Pzlo=";
-     };
-     aarch64-linux = fetchurl {
--      url = "https://downloads.cursor.com/lab/2026.07.23-e383d2b/linux/arm64/agent-cli-package.tar.gz";
--      hash = "sha256-9AuZZHyyTg2ohel2IKIEgDTx/olhkQ1XPYJ9d8TSbcs=";
-+      url = "https://downloads.cursor.com/lab/2026.08.11-e8db854/linux/arm64/agent-cli-package.tar.gz";
-+      hash = "sha256-6hP5LilfUjqZzo2PV9aJTSHl0eLQMP+tcYzNWVXKLu0=";
-     };
-     aarch64-darwin = fetchurl {
--      url = "https://downloads.cursor.com/lab/2026.07.23-e383d2b/darwin/arm64/agent-cli-package.tar.gz";
--      hash = "sha256-8uslhR8gedzfBVioFuBsQC0Yer/KkyVdNRZwIEOeu/I=";
-+      url = "https://downloads.cursor.com/lab/2026.08.11-e8db854/darwin/arm64/agent-cli-package.tar.gz";
-+      hash = "sha256-RgRNbXvL17SaDPHNAapMp5qqLqXyx6MpZfwOvimEF5A=";
-     };
-   };
- in
- stdenv.mkDerivation {
-   pname = "cursor-cli";
--  version = "0-unstable-2026-07-23";
-+  version = "0-unstable-2026-08-11";
- 
-   src = sources.${hostPlatform.system};
- 
+- Stable (26.05)
+
+### Describe the bug
+
+After last upgrade of microcode-intel package on NixOS 26.05 stable release https://github.com/NixOS/nixpkgs/commit/ce8773e2b2b39a5eb104e7d7cea721558e0e732d 
+
+My machine, dell latitude 7450 Ultra 7 165U, just reboot just after the boot menu selection. 
+
+After disabling microcode updates with hardware.cpu.intel.updateMicrocode = false, everything went back to normal. 
+
+Exploring the issue, there is a reported regression to intel that probably the root cause of the problem https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/issues/112
+
+### Steps to reproduce
+
+In a NixOS 26.05 stable
+1. Enable hardware.cpu.intel.updateMicrocode = true 
+2. Upgrade microcode-intel package to 20260811 version
+3. reboot, select the new configuration from the boot menu --> it will hang and reboot (sometimes in my laptop apears a red led near the power connector previous to the reboot)
+
+
+### Expected behaviour
+
+To don't reboot and start the system
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+No logs are recorded, no messages of error.
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.1.8-zen1, NixOS, 26.05 (Yarara), 26.05.20260812.9f78f44`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - channels(root): `"home-manager-25.11.tar.gz, nixos-25.11, nixos-hardware, nixos-unstable"`
+ - nixpkgs: `/nix/store/g7zjvyb4yam5yrjkgf3p6z63rmyqjcmj-source`
+
+### Notify maintainers
+
+@felixsinger 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/552588
