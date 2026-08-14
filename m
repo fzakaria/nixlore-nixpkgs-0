@@ -1,15 +1,15 @@
-From: "schuelermine" <schuelermine@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: frequent stutters/short freezes
-Date: Sun, 09 Aug 2026 19:36:18 +0000
-Message-ID: <460464.closed.1786304178@nixpkgs.nixlore.dev>
-In-Reply-To: <460464@nixpkgs.nixlore.dev>
-References: <460464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aroccPackages.latest-unwrapped: 0-unstable-2025-03-05 -> 0-unstable-2025-11-09
+Date: Fri, 14 Aug 2026 17:51:47 +0000
+Message-ID: <460245.c5296476441@nixpkgs.nixlore.dev>
+In-Reply-To: <460245@nixpkgs.nixlore.dev>
+References: <460245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/460464
-X-GitHub-Login: schuelermine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460245#issuecomment-5296476441
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Thanks! Merged to master now 🙂
