@@ -1,38 +1,15 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aroccPackages.latest-unwrapped: 0-unstable-2025-11-09 -> 0-unstable-2026-04-02
-Date: Fri, 14 Aug 2026 20:58:53 +0000
-Message-ID: <552779.patch.f1f02f03cf9a@nixpkgs.nixlore.dev>
-In-Reply-To: <552779@nixpkgs.nixlore.dev>
-References: <552779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpq: 18.4 -> 18.6
+Date: Fri, 14 Aug 2026 20:58:54 +0000
+Message-ID: <552771.c5298113212@nixpkgs.nixlore.dev>
+In-Reply-To: <552771@nixpkgs.nixlore.dev>
+References: <552771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552779/commits/f1f02f03cf9a86b9b703ee27840aca9e35e8fc24
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552771#issuecomment-5298113212
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/arocc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/compilers/arocc/default.nix b/pkgs/development/compilers/arocc/default.nix
-index 47bb659cbde6..a017b60b9a4e 100644
---- a/pkgs/development/compilers/arocc/default.nix
-+++ b/pkgs/development/compilers/arocc/default.nix
-@@ -8,12 +8,12 @@ let
-   versions = [
-     {
-       inherit zig;
--      version = "0-unstable-2025-11-09";
-+      version = "0-unstable-2026-04-02";
-       src = fetchFromGitHub {
-         owner = "Vexu";
-         repo = "arocc";
--        rev = "3fb778c201718bd82bf1f08cd46ea133c4697b76";
--        hash = "sha256-Hac+rhf7wB3KTs2OIfdcGVq2+H/81yXMl3cq//LUeRk=";
-+        rev = "5f5a050569a95ecc40a426f0c3666ae7ef987ede";
-+        hash = "sha256-f8Z0SXWx5Uia2TCMB5SUpcO8+xUnaWk32Oknva7xcxw=";
-       };
-     }
-   ];
+(so much for self-merging quickly - missed the mistake in the commit message. ofc its 18.6, not 18.16... gnah)
