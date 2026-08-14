@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sandhole: 0.10.2 -> 0.10.3
-Date: Fri, 14 Aug 2026 14:10:41 +0000
-Message-ID: <552661.patch.cc66582c9b3f@nixpkgs.nixlore.dev>
-In-Reply-To: <552661@nixpkgs.nixlore.dev>
-References: <552661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aks-mcp-server: fix darwin tests
+Date: Fri, 14 Aug 2026 14:12:21 +0000
+Message-ID: <552659.c5294290443@nixpkgs.nixlore.dev>
+In-Reply-To: <552659@nixpkgs.nixlore.dev>
+References: <552659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552661/commits/cc66582c9b3f567e31d4b1e4a6ee571d68547f7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552659#issuecomment-5294290443
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/sandhole/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sa/sandhole/package.nix b/pkgs/by-name/sa/sandhole/package.nix
-index 50dc64b57804..1a846fe8d79c 100644
---- a/pkgs/by-name/sa/sandhole/package.nix
-+++ b/pkgs/by-name/sa/sandhole/package.nix
-@@ -11,16 +11,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sandhole";
--  version = "0.10.2";
-+  version = "0.10.3";
- 
-   src = fetchFromGitHub {
-     owner = "EpicEric";
-     repo = "sandhole";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iU9rMBiI+nlEqGthb/zHKsG/KPdBd16BKUsvzyCR0UY=";
-+    hash = "sha256-9Bs8J+aHxKoHX8ksxe/iwl297rVyKDk4nm3+vzzh7Lo=";
-   };
- 
--  cargoHash = "sha256-PX2tRsNC60S2sc6kVuRS7uqFvX4CYV37v7HOqspEb7M=";
-+  cargoHash = "sha256-DQWVTI7cwVuqWSXMkAw4RwRtp1SXeJj0idP3C68QTT4=";
- 
-   nativeBuildInputs = [
-     cmake
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+
+Command: `nixpkgs-review pr 552659`
+Commit: [`93bf5557c78b131906946671706f80480e847453`](https://github.com/NixOS/nixpkgs/commit/93bf5557c78b131906946671706f80480e847453) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93bf5557c78b131906946671706f80480e847453..pull/552659/head))
+Merge: [`8cda682514e6593aaa5f83a4a73424702634e948`](https://github.com/NixOS/nixpkgs/commit/8cda682514e6593aaa5f83a4a73424702634e948)
+
+Triggered by @sheeeng (305414)
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/31807406848/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- aks-mcp-server
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- aks-mcp-server
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- aks-mcp-server
