@@ -1,30 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmeters: 1.12.0 -> 1.13.0
-Date: Fri, 14 Aug 2026 04:01:14 +0000
-Message-ID: <552499.c5289296785@nixpkgs.nixlore.dev>
-In-Reply-To: <552499@nixpkgs.nixlore.dev>
-References: <552499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] glitchtip: 6.2.0 -> 6.2.6
+Date: Fri, 14 Aug 2026 04:02:14 +0000
+Message-ID: <552485.rc3780974341@nixpkgs.nixlore.dev>
+In-Reply-To: <552485.patch.4310d6ac325e@nixpkgs.nixlore.dev>
+References: <552485@nixpkgs.nixlore.dev> <552485.patch.4310d6ac325e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552499#issuecomment-5289296785
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552485#discussion_r3780974341
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bitbloxhub wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/django-vpg/default.nix b/pkgs/development/python-modules/django-vpg/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +  rustPlatform,
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "django-vpg";
+> +  version = "0.4.0";
+> +  pyproject = true;
+> +
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: bitbloxhub is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: bitbloxhub is a maintainer of all touched packages on the master branch.
+```suggestion
+  __structuredAttrs = true;
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```
