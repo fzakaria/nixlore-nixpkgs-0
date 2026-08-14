@@ -1,39 +1,39 @@
-From: "ultsaza" <torimitsu.s.aa@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] codex: 0.142.2 -> 0.142.3
-Date: Fri, 14 Aug 2026 10:45:56 +0000
-Message-ID: <552615.patch.eebecaba6fbe@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] codex: 0.142.3 -> 0.142.5
+Date: Fri, 14 Aug 2026 10:45:57 +0000
+Message-ID: <552615.patch.d11221ae890e@nixpkgs.nixlore.dev>
 In-Reply-To: <552615@nixpkgs.nixlore.dev>
 References: <552615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552615/commits/eebecaba6fbee7a42a549a3f07198713bc7f10db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552615/commits/d11221ae890e0a135513ec317ccb85cce31f3f6c
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cdc182f67c30d8f1feffafe967b4d0ccb615a2f4)
+(cherry picked from commit 38bc3d8f2cac3d221b0a8918432fd2f22872783d)
 ---
  pkgs/by-name/co/codex/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index 4dded060e51a..ddce6625ad54 100644
+index ddce6625ad54..bb15ec6f77af 100644
 --- a/pkgs/by-name/co/codex/package.nix
 +++ b/pkgs/by-name/co/codex/package.nix
 @@ -26,13 +26,13 @@
  }:
  rustPlatform.buildRustPackage (finalAttrs: {
    pname = "codex";
--  version = "0.142.2";
-+  version = "0.142.3";
+-  version = "0.142.3";
++  version = "0.142.5";
  
    src = fetchFromGitHub {
      owner = "openai";
      repo = "codex";
      tag = "rust-v${finalAttrs.version}";
--    hash = "sha256-580LZSn3+lqyW5x7zkVX0TjW+d6apb/P1eG4q586dio=";
-+    hash = "sha256-dxkyaWpgzqpAVFojDYQ6JpMPNBIX+d7xjIyLic4Cs8A=";
+-    hash = "sha256-dxkyaWpgzqpAVFojDYQ6JpMPNBIX+d7xjIyLic4Cs8A=";
++    hash = "sha256-Ua1UVArTvjHcg3bPK1FYyShYiIUH3AOxtoUTvA4UZwU=";
    };
  
    sourceRoot = "${finalAttrs.src.name}/codex-rs";
