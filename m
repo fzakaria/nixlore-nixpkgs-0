@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openssh: security issues < 10.5
-Date: Fri, 14 Aug 2026 05:04:41 +0000
-Message-ID: <552175.c5289699473@nixpkgs.nixlore.dev>
-In-Reply-To: <552175@nixpkgs.nixlore.dev>
-References: <552175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_9: 9.0 -> 9.0.1
+Date: Fri, 14 Aug 2026 05:05:33 +0000
+Message-ID: <552518.closed.1786683933@nixpkgs.nixlore.dev>
+In-Reply-To: <552518@nixpkgs.nixlore.dev>
+References: <552518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552175#issuecomment-5289699473
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552518
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Handled by #552161 and its backport
+Closed without merging.
