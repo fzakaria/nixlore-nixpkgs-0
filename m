@@ -1,15 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.huaweicloudsdk*: init at 3.1.210
-Date: Fri, 14 Aug 2026 20:50:56 +0000
-Message-ID: <552726.merged.1786740656@nixpkgs.nixlore.dev>
-In-Reply-To: <552726@nixpkgs.nixlore.dev>
-References: <552726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jemalloc: enable strictDeps, enable structuredAttrs
+Date: Fri, 14 Aug 2026 20:54:42 +0000
+Message-ID: <552698.c5298080081@nixpkgs.nixlore.dev>
+In-Reply-To: <552698@nixpkgs.nixlore.dev>
+References: <552698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552726
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552698#issuecomment-5298080081
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45554af6668a2fef9cb2665cd924ac780038a402.
+You caught this one at least, two scripts indeed didn't get patched.
+I'll try to go through the rest tomorrow - my build server is occupied and my desktop can't cope well.
+
+This one is now CA-identical.
