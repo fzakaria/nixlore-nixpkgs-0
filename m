@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiortm: 0.12.0 -> 0.20.0
-Date: Fri, 14 Aug 2026 06:55:56 +0000
-Message-ID: <552552@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiortm: 0.12.0 -> 0.20.0
+Date: Fri, 14 Aug 2026 06:55:57 +0000
+Message-ID: <552552.patch.1ed4737a07d0@nixpkgs.nixlore.dev>
+In-Reply-To: <552552@nixpkgs.nixlore.dev>
+References: <552552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552552/commits/1ed4737a07d08d25a9f65f797202763ec7ae1eb3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,75 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/MartinHjelmare/aiortm/compare/v0.12.0...v0.20.0
 
 Changelog: https://github.com/MartinHjelmare/aiortm/blob/v0.20.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552552
-base-commit: f2b17eb1b90f6a359082035b4538d4c63017aec3
+ .../python-modules/aiortm/default.nix         | 21 ++++++++++---------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiortm/default.nix b/pkgs/development/python-modules/aiortm/default.nix
+index 7f5525ac1d6e..9440772d50d6 100644
+--- a/pkgs/development/python-modules/aiortm/default.nix
++++ b/pkgs/development/python-modules/aiortm/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   aiohttp,
++  aiointercept,
+   aioresponses,
+   buildPythonPackage,
+   ciso8601,
+@@ -9,24 +10,22 @@
+   pytest-asyncio,
+   pytest-cov-stub,
+   pytestCheckHook,
+-  pythonOlder,
+   setuptools,
++  sybil,
+   typer,
+   yarl,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "aiortm";
+-  version = "0.12.0";
++  version = "0.20.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.12";
+-
+   src = fetchFromGitHub {
+     owner = "MartinHjelmare";
+     repo = "aiortm";
+-    tag = "v${version}";
+-    hash = "sha256-6idPxFW1h9kyeivBdZ8tEznPCmZLK7Uno+ZKP21WoeA=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-WtcpODzewytX5AyF3YbFyCqe6EWc0UJUvB90FU3MYCo=";
+   };
+ 
+   pythonRelaxDeps = [ "typer" ];
+@@ -46,20 +45,22 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     aioresponses
++    aiointercept
+     pytest-asyncio
+     pytest-cov-stub
+     pytestCheckHook
++    sybil
+   ]
+-  ++ lib.concatAttrValues optional-dependencies;
++  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
+ 
+   pythonImportsCheck = [ "aiortm" ];
+ 
+   meta = {
+     description = "Library for the Remember the Milk API";
+     homepage = "https://github.com/MartinHjelmare/aiortm";
+-    changelog = "https://github.com/MartinHjelmare/aiortm/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/MartinHjelmare/aiortm/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "aiortm";
+   };
+-}
++})
