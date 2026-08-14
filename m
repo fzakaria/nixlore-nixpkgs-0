@@ -1,46 +1,47 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchmtn: enable strictDeps, enable structuredAttrs
-Date: Fri, 14 Aug 2026 20:27:08 +0000
-Message-ID: <552756.patch.512f945325fb@nixpkgs.nixlore.dev>
-In-Reply-To: <552756@nixpkgs.nixlore.dev>
-References: <552756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchMavenArtifact: enable strictDeps, enable structuredAttrs
+Date: Fri, 14 Aug 2026 20:27:27 +0000
+Message-ID: <552757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552756/commits/512f945325fb5aca6e69d5d941d96b4f3304769b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552757
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/fetchmtn/builder.sh  | 2 +-
- pkgs/build-support/fetchmtn/default.nix | 3 +++
- 2 files changed, 4 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/build-support/fetchmtn/builder.sh b/pkgs/build-support/fetchmtn/builder.sh
-index cace650df841..23ba381a4c33 100644
---- a/pkgs/build-support/fetchmtn/builder.sh
-+++ b/pkgs/build-support/fetchmtn/builder.sh
-@@ -8,7 +8,7 @@ fi
- echo "getting revision $selector";
- 
- done=;
--for source in $dbs; do
-+for source in "${dbs[@]}"; do
-     if mtn pull --db "$cacheDB" "$source" "${branch}"; then
-         revision="$(mtn --db "$cacheDB" au toposort $(mtn --db "$cacheDB" au select "$selector") | tail -1)";
-         if [ -n "$revision" ]; then
-diff --git a/pkgs/build-support/fetchmtn/default.nix b/pkgs/build-support/fetchmtn/default.nix
-index 1332bace3b12..c9b1c88483b0 100644
---- a/pkgs/build-support/fetchmtn/default.nix
-+++ b/pkgs/build-support/fetchmtn/default.nix
-@@ -23,6 +23,9 @@ lib.fetchers.withNormalizedHash { } (
-     builder = ./builder.sh;
-     nativeBuildInputs = [ monotone ];
- 
-+    strictDeps = true;
-+    __structuredAttrs = true;
-+
-     inherit outputHash outputHashAlgo;
-     outputHashMode = "recursive";
- 
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552757
+base-commit: abde846a0129337b96648870964a50c92da70946
