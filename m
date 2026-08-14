@@ -1,47 +1,55 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "TheRealGramdalf" <gramdalftech@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] Ffmpeg
-Date: Fri, 14 Aug 2026 05:06:35 +0000
-Message-ID: <552519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] nixos/paperless: add group option
+Date: Fri, 14 Aug 2026 05:06:36 +0000
+Message-ID: <552519.patch.0abea6c80d77@nixpkgs.nixlore.dev>
+In-Reply-To: <552519@nixpkgs.nixlore.dev>
+References: <552519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552519/commits/0abea6c80d77fd04d308b4fcedadf4e73e9b5689
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Add a `group` option to simplify the module and stop relying on `users.users.${cfg.user}.group`,
+which may not be present if `cfg.user` is created imperatively. See #547947
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552519
-base-commit: ae8ce673bd8f057a08cf979479fc54f62328115a
+ nixos/modules/services/misc/paperless.nix | 24 ++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+index 7d4182799c15..72e64df7fe06 100644
+--- a/nixos/modules/services/misc/paperless.nix
++++ b/nixos/modules/services/misc/paperless.nix
+@@ -270,7 +270,29 @@ in
+     user = lib.mkOption {
+       type = lib.types.str;
+       default = defaultUser;
+-      description = "User under which Paperless runs.";
++      description = ''
++        User under which Paperless runs
++
++        ::: {.note}
++        If left as the default value this user will automatically be
++        created on system activation, otherwise you are responsible for
++        ensuring the group exists before the paperless service starts.
++        :::
++      '';
++    };
++
++    group = lib.mkOption {
++      type = lib.types.str;
++      default = defaultUser;
++      description = ''
++        Primary group under which Paperless runs
++
++        ::: {.note}
++        If left as the default value this group will automatically be
++        created on system activation, otherwise you are responsible for
++        ensuring the group exists before the redis service starts.
++        :::
++      '';
+     };
+ 
+     package = lib.mkPackageOption pkgs "paperless-ngx" { } // {
