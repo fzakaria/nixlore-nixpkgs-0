@@ -1,61 +1,285 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "Vladyslav Pekker" <agilesteel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] sbt: 1.12.13 -> 2.0.6, move to by-name, misc fixes
-Date: Fri, 14 Aug 2026 21:11:50 +0000
-Message-ID: <552788@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] sbt: move to pkgs/by-name
+Date: Fri, 14 Aug 2026 21:11:51 +0000
+Message-ID: <552788.patch.575b4919e43d@nixpkgs.nixlore.dev>
+In-Reply-To: <552788@nixpkgs.nixlore.dev>
+References: <552788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552788/commits/575b4919e43dc0986ab2cb9b0ad0b7850a4f6ba1
 X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates sbt 1.12.13 → 2.0.6 ([changelog](https://github.com/sbt/sbt/releases/tag/v2.0.6)), moves it to `pkgs/by-name`, and fixes several long-standing issues. Supersedes #537442.
+Only PRs to packages in pkgs/by-name can be merged with the merge bot, so
+this is what lets the package's maintainers act on r-ryantm's bumps.
 
-**The bump is less scary than it looks**: what nixpkgs packages is the *runner*, not the build tool a project uses — every project pins its own sbt in `project/build.properties`, which the 2.x runner reads and honours. Verified against a project pinned to 1.12.15: `sbt --version` reports runner 2.0.6, project 1.12.15, and the build works. Only a directory with no `build.properties` now defaults to 2.x.
+Both callPackage calls took empty argument sets, so no .override interface
+changes. simpleBuildTool stays in all-packages.nix, being an alias rather
+than a definition.
 
-- **`installCheckPhase` existed but never ran** (`doInstallCheck` was never set); it runs now (`--version --allow-empty`, offline), plus a `passthru.tests.version`.
-- **`sbtn` was symlinked on every platform**, but upstream only ships native clients for three; on the others the foreign binary was silently skipped by autoPatchelf and shipped broken. It is now installed only where upstream ships one, and wrapped so `infocmp` (ncurses) is actually on its PATH — the previous `propagatedBuildInputs = [ ncurses ]` never reached a running sbt. Note: dependents no longer get ncurses in their environment.
-- **`-java-home` is baked into `conf/sbtopts`**, so the jre this derivation is given is the one every sbt invocation runs on, with an eval-time assert for sbt 2's Java 17 floor.
-- **License corrected bsd3 → asl20** (sbt has been Apache-2.0 for years); `meta.changelog` added; `platforms` follows the jre; adds myself as maintainer.
-- **Update script added**: sbt keeps 1.x and 2.x alive at once and ships them the same day (v2.0.6 and v1.12.15 both landed 2026-08-07), so anything keyed on the most recently *published* release can propose a downgrade; the script picks the highest version from tags, filters RCs, and refuses to go backwards.
-- `sbt-with-scala-native`: description now mentions the toolchain (it shares plain sbt's derivation name), and it wraps `sbtn` alongside `sbt`.
-
-Built with `passthru.tests` on x86_64-linux for both `sbt` and `sbt-with-scala-native`; the runner exercised by hand against 1.x- and 2.x-pinned projects, including under a hostile `JAVA_HOME=/nonexistent`; `nixpkgs-vet` passes. One of nine independent per-tool cleanups of the Scala toolchain.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-Automation disclosure: the commits (see their `Assisted-by:` trailers) and this summary were prepared with assistance from Claude Code (Claude Opus 5). All changes were reviewed, built, and manually exercised by the author.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552788
-base-commit: 0f7470c543b6660c8f9df31b59d44314d481a5c2
+ .../sb/sbt-with-scala-native/package.nix      | 39 +++++++++++
+ pkgs/by-name/sb/sbt/package.nix               | 68 +++++++++++++++++++
+ .../tools/build-managers/sbt/default.nix      | 68 -------------------
+ .../tools/build-managers/sbt/scala-native.nix | 39 -----------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 107 insertions(+), 109 deletions(-)
+ create mode 100644 pkgs/by-name/sb/sbt-with-scala-native/package.nix
+ create mode 100644 pkgs/by-name/sb/sbt/package.nix
+ delete mode 100644 pkgs/development/tools/build-managers/sbt/default.nix
+ delete mode 100644 pkgs/development/tools/build-managers/sbt/scala-native.nix
+
+diff --git a/pkgs/by-name/sb/sbt-with-scala-native/package.nix b/pkgs/by-name/sb/sbt-with-scala-native/package.nix
+new file mode 100644
+index 000000000000..012b5507494c
+--- /dev/null
++++ b/pkgs/by-name/sb/sbt-with-scala-native/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  sbt,
++  makeWrapper,
++  boehmgc,
++  libunwind,
++  re2,
++  llvmPackages,
++  zlib,
++}:
++
++sbt.overrideAttrs (previousAttrs: {
++  nativeBuildInputs = (previousAttrs.nativeBuildInputs or [ ]) ++ [ makeWrapper ];
++
++  postFixup = (previousAttrs.postFixup or "") + ''
++    wrapProgram $out/bin/sbt \
++      --set CLANG_PATH      "${llvmPackages.clang}/bin/clang" \
++      --set CLANGPP_PATH    "${llvmPackages.clang}/bin/clang" \
++      --set CPATH           "${
++        lib.makeSearchPathOutput "dev" "include" [
++          re2
++          zlib
++          boehmgc
++          libunwind
++          llvmPackages.libcxx
++        ]
++      }/c++/v1" \
++      --set LIBRARY_PATH    "${
++        lib.makeLibraryPath [
++          re2
++          zlib
++          boehmgc
++          libunwind
++          llvmPackages.libcxx
++        ]
++      }" \
++      --set NIX_CFLAGS_LINK "-lc++"
++  '';
++})
+diff --git a/pkgs/by-name/sb/sbt/package.nix b/pkgs/by-name/sb/sbt/package.nix
+new file mode 100644
+index 000000000000..75486f4d0692
+--- /dev/null
++++ b/pkgs/by-name/sb/sbt/package.nix
+@@ -0,0 +1,68 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  jre,
++  autoPatchelfHook,
++  zlib,
++  ncurses,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "sbt";
++  version = "1.12.13";
++
++  src = fetchurl {
++    url = "https://github.com/sbt/sbt/releases/download/v${finalAttrs.version}/sbt-${finalAttrs.version}.tgz";
++    hash = "sha256-gmcpLmAjXGDC0l6ho48lyS1uxHdY1SImNrjB7PCM1ec=";
++  };
++
++  postPatch = ''
++    echo -java-home ${jre.home} >>conf/sbtopts
++  '';
++
++  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
++    stdenv.cc.cc # libstdc++.so.6
++    zlib
++  ];
++
++  propagatedBuildInputs = [
++    # for infocmp
++    ncurses
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/sbt $out/bin
++    cp -ra . $out/share/sbt
++    ln -sT ../share/sbt/bin/sbt $out/bin/sbt
++    ln -sT ../share/sbt/bin/sbtn-${
++      if (stdenv.hostPlatform.isDarwin) then
++        "universal-apple-darwin"
++      else if (stdenv.hostPlatform.isAarch64) then
++        "aarch64-pc-linux"
++      else
++        "x86_64-pc-linux"
++    } $out/bin/sbtn
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://www.scala-sbt.org/";
++    license = lib.licenses.bsd3;
++    sourceProvenance = with lib.sourceTypes; [
++      binaryBytecode
++      binaryNativeCode
++    ];
++    description = "Build tool for Scala, Java and more";
++    maintainers = with lib.maintainers; [
++      kashw2
++    ];
++    platforms = lib.platforms.unix;
++    mainProgram = "sbt";
++  };
++})
+diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
+deleted file mode 100644
+index 75486f4d0692..000000000000
+--- a/pkgs/development/tools/build-managers/sbt/default.nix
++++ /dev/null
+@@ -1,68 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  jre,
+-  autoPatchelfHook,
+-  zlib,
+-  ncurses,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "sbt";
+-  version = "1.12.13";
+-
+-  src = fetchurl {
+-    url = "https://github.com/sbt/sbt/releases/download/v${finalAttrs.version}/sbt-${finalAttrs.version}.tgz";
+-    hash = "sha256-gmcpLmAjXGDC0l6ho48lyS1uxHdY1SImNrjB7PCM1ec=";
+-  };
+-
+-  postPatch = ''
+-    echo -java-home ${jre.home} >>conf/sbtopts
+-  '';
+-
+-  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
+-
+-  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
+-    stdenv.cc.cc # libstdc++.so.6
+-    zlib
+-  ];
+-
+-  propagatedBuildInputs = [
+-    # for infocmp
+-    ncurses
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/share/sbt $out/bin
+-    cp -ra . $out/share/sbt
+-    ln -sT ../share/sbt/bin/sbt $out/bin/sbt
+-    ln -sT ../share/sbt/bin/sbtn-${
+-      if (stdenv.hostPlatform.isDarwin) then
+-        "universal-apple-darwin"
+-      else if (stdenv.hostPlatform.isAarch64) then
+-        "aarch64-pc-linux"
+-      else
+-        "x86_64-pc-linux"
+-    } $out/bin/sbtn
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    homepage = "https://www.scala-sbt.org/";
+-    license = lib.licenses.bsd3;
+-    sourceProvenance = with lib.sourceTypes; [
+-      binaryBytecode
+-      binaryNativeCode
+-    ];
+-    description = "Build tool for Scala, Java and more";
+-    maintainers = with lib.maintainers; [
+-      kashw2
+-    ];
+-    platforms = lib.platforms.unix;
+-    mainProgram = "sbt";
+-  };
+-})
+diff --git a/pkgs/development/tools/build-managers/sbt/scala-native.nix b/pkgs/development/tools/build-managers/sbt/scala-native.nix
+deleted file mode 100644
+index 012b5507494c..000000000000
+--- a/pkgs/development/tools/build-managers/sbt/scala-native.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{
+-  lib,
+-  sbt,
+-  makeWrapper,
+-  boehmgc,
+-  libunwind,
+-  re2,
+-  llvmPackages,
+-  zlib,
+-}:
+-
+-sbt.overrideAttrs (previousAttrs: {
+-  nativeBuildInputs = (previousAttrs.nativeBuildInputs or [ ]) ++ [ makeWrapper ];
+-
+-  postFixup = (previousAttrs.postFixup or "") + ''
+-    wrapProgram $out/bin/sbt \
+-      --set CLANG_PATH      "${llvmPackages.clang}/bin/clang" \
+-      --set CLANGPP_PATH    "${llvmPackages.clang}/bin/clang" \
+-      --set CPATH           "${
+-        lib.makeSearchPathOutput "dev" "include" [
+-          re2
+-          zlib
+-          boehmgc
+-          libunwind
+-          llvmPackages.libcxx
+-        ]
+-      }/c++/v1" \
+-      --set LIBRARY_PATH    "${
+-        lib.makeLibraryPath [
+-          re2
+-          zlib
+-          boehmgc
+-          libunwind
+-          llvmPackages.libcxx
+-        ]
+-      }" \
+-      --set NIX_CFLAGS_LINK "-lc++"
+-  '';
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 17754b9aa31d..73b8bbf77c3b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5289,8 +5289,6 @@ with pkgs;
+     buildDocs = false;
+   };
+ 
+-  sbt = callPackage ../development/tools/build-managers/sbt { };
+-  sbt-with-scala-native = callPackage ../development/tools/build-managers/sbt/scala-native.nix { };
+   simpleBuildTool = sbt;
+ 
+   shake =
