@@ -1,15 +1,15 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] semtools: 1.2.0 -> 3.0.0
-Date: Sun, 09 Aug 2026 18:30:02 +0000
-Message-ID: <450848.closed.1786300202@nixpkgs.nixlore.dev>
-In-Reply-To: <450848@nixpkgs.nixlore.dev>
-References: <450848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastcrc: 0.3.5 -> 0.3.6
+Date: Fri, 14 Aug 2026 16:41:54 +0000
+Message-ID: <450950.c5295825128@nixpkgs.nixlore.dev>
+In-Reply-To: <450950@nixpkgs.nixlore.dev>
+References: <450950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450848
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450950#issuecomment-5295825128
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in https://github.com/NixOS/nixpkgs/commit/7fdd7a0a4391345cb2bbc9e825101f826a38e2d8.
