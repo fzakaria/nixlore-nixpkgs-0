@@ -1,39 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jhony Angulo" <leohjaf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] codex: 0.144.1 -> 0.144.4
-Date: Fri, 14 Aug 2026 10:45:59 +0000
-Message-ID: <552615.patch.b32e9fd35184@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] codex: 0.144.4 -> 0.145.0
+Date: Fri, 14 Aug 2026 10:46:00 +0000
+Message-ID: <552615.patch.b769b19f3239@nixpkgs.nixlore.dev>
 In-Reply-To: <552615@nixpkgs.nixlore.dev>
 References: <552615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552615/commits/b32e9fd3518446df905b25a5d4b3a43501c81097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552615/commits/b769b19f323999906f74e4a27f7c0bec8052d2de
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f361a82ad8e4170a3bcdcfa7816206d8f5fd066e)
+Remove obsolete WebRTC workaround
+
+(cherry picked from commit fa905e6a7245802fb54f3ebe02c31293d7ad3a49)
 ---
- pkgs/by-name/co/codex/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/codex/package.nix | 14 +++-----------
+ 1 file changed, 3 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index 6fa2aff8ea20..ad87fcd174e5 100644
+index ad87fcd174e5..6b7f883be89f 100644
 --- a/pkgs/by-name/co/codex/package.nix
 +++ b/pkgs/by-name/co/codex/package.nix
-@@ -26,13 +26,13 @@
+@@ -14,7 +14,6 @@
+   librusty_v8 ? callPackage ./librusty_v8.nix {
+     inherit (callPackage ./fetchers.nix { }) fetchLibrustyV8;
+   },
+-  livekit-libwebrtc,
+   lld,
+   makeBinaryWrapper,
+   nix-update-script,
+@@ -26,18 +25,18 @@
  }:
  rustPlatform.buildRustPackage (finalAttrs: {
    pname = "codex";
--  version = "0.144.1";
-+  version = "0.144.4";
+-  version = "0.144.4";
++  version = "0.145.0";
  
    src = fetchFromGitHub {
      owner = "openai";
      repo = "codex";
      tag = "rust-v${finalAttrs.version}";
--    hash = "sha256-KHgrqIZyAmLhTZSRYbb7huBO8neOib/B1Vx/oPW2nEU=";
-+    hash = "sha256-NmYZxjNFPkRWN4rw+eeka10pJt6/oU3ZoLXBxj3dPRU=";
+-    hash = "sha256-NmYZxjNFPkRWN4rw+eeka10pJt6/oU3ZoLXBxj3dPRU=";
++    hash = "sha256-/r4mBoJhHB1v5NTA4Hk565/D5B0deYJf9xJW330hyf0=";
    };
  
    sourceRoot = "${finalAttrs.src.name}/codex-rs";
+ 
+-  cargoHash = "sha256-S4dsZXfmKvJItL2XYKyxfhqdCMATEG6oPjrtVRwkuYc=";
++  cargoHash = "sha256-t9IMRK9R+Z67ThEcgBI0HQU0E4aJHcOjKp22RFclh9U=";
+ 
+   __structuredAttrs = true;
+ 
+@@ -57,12 +56,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   postPatch = ''
+-    # webrtc-sys asks rustc to link libwebrtc statically by default,
+-    # but nixpkgs provides libwebrtc as a shared library.
+-    # use LK_CUSTOM_WEBRTC to point to the packaged library and adjust linking
+-    # to use the shared library instead
+-    substituteInPlace $cargoDepsCopy/*/webrtc-sys-*/build.rs \
+-      --replace-fail "cargo:rustc-link-lib=static=webrtc" "cargo:rustc-link-lib=dylib=webrtc"
+     substituteInPlace Cargo.toml \
+       --replace-fail 'lto = "thin"' "" \
+       --replace-fail 'codegen-units = 4' ""
+@@ -91,7 +84,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # character-conversion warning-as-error disabled.
+   env = {
+     LIBCLANG_PATH = "${lib.getLib libclang}/lib";
+-    LK_CUSTOM_WEBRTC = lib.getDev livekit-libwebrtc;
+     NIX_CFLAGS_COMPILE = toString (
+       lib.optionals stdenv.cc.isGNU [
+         "-Wno-error=stringop-overflow"
