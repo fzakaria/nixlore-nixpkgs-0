@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "honsunrise" <honsunrise@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python313Packages.pipx
-Date: Thu, 13 Aug 2026 21:46:26 +0000
-Message-ID: <522307.c5286758705@nixpkgs.nixlore.dev>
-In-Reply-To: <522307@nixpkgs.nixlore.dev>
-References: <522307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubootNanoPCT4: fix build
+Date: Fri, 14 Aug 2026 06:19:13 +0000
+Message-ID: <522462.c5290164574@nixpkgs.nixlore.dev>
+In-Reply-To: <522462@nixpkgs.nixlore.dev>
+References: <522462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/522307#issuecomment-5286758705
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522462#issuecomment-5290164574
+X-GitHub-Login: honsunrise
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unstable (26.05)
-
-26.05 is stable, unstable is 26.11, what are you using?
+It’s still necessary. Based on my testing, if we remove it, the resulting image cannot boot when flashed to the eMMC using `rkdeveloptool`. Also, as mentioned in the PR, the current U-Boot package is already able to generate the correct `idbloader.img`. So, in order to eliminate unnecessary steps and simplify the build process, keeping it is still necessary.
