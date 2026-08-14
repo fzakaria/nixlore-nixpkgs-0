@@ -1,10 +1,12 @@
-From: "pilz0" <pilz0@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mcp-grafana: 0.14.0 -> 1.1.0 (backport https://github.com/NixOS/nixpkgs/issues/552189) CVE-2026-19516
-Date: Fri, 14 Aug 2026 12:43:14 +0000
-Message-ID: <552639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mcp-grafana: 1.0.0 -> 1.1.0
+Date: Fri, 14 Aug 2026 12:43:15 +0000
+Message-ID: <552639.patch.8fdd84efbd04@nixpkgs.nixlore.dev>
+In-Reply-To: <552639@nixpkgs.nixlore.dev>
+References: <552639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552639/commits/8fdd84efbd04a66708fd2fb5e368e0ddf7cfe6ac
 X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit b260a4080d0d1d5572d82fb474f1482bb7908fd3)
 
-see https://github.com/NixOS/nixpkgs/issues/552189
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Sonnet 5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552639
-base-commit: 0e6ed10c3ec725bb85303ee6d0808509ba0a7b18
+ pkgs/by-name/mc/mcp-grafana/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mc/mcp-grafana/package.nix b/pkgs/by-name/mc/mcp-grafana/package.nix
+index 0c4afffab866..84bf0939d344 100644
+--- a/pkgs/by-name/mc/mcp-grafana/package.nix
++++ b/pkgs/by-name/mc/mcp-grafana/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "mcp-grafana";
+-  version = "0.14.0";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "grafana";
+     repo = "mcp-grafana";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-YV+loz2C8CSonfqv5RgvTHAmC5zXGSZikeMf/QBCG7k=";
++    hash = "sha256-7x3aqsKBrdv1x8WcCLpj45klZipr3vjjiZt/4pN+jXs=";
+   };
+ 
+-  vendorHash = "sha256-gTTvEJ2TUpQ526K70gYBIMrlqTjTbze+zbh+Jf6/s+Y=";
++  vendorHash = "sha256-SovR9UxTqN397oczKgJqlJ9iOFnCrZGqPWhhfcjSNPg=";
+ 
+   ldflags = [
+     "-s"
