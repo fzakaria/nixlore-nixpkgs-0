@@ -1,19 +1,15 @@
-From: "N4CH723HR3R" <N4CH723HR3R@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] formats.kdl: init (usage ergonomics)
-Date: Wed, 29 Apr 2026 01:47:56 +0000
-Message-ID: <426828.c4340295282@nixpkgs.nixlore.dev>
-In-Reply-To: <426828@nixpkgs.nixlore.dev>
-References: <426828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: use generic installation script on loongarch64
+Date: Fri, 14 Aug 2026 13:30:55 +0000
+Message-ID: <426834.c5293872280@nixpkgs.nixlore.dev>
+In-Reply-To: <426834@nixpkgs.nixlore.dev>
+References: <426834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426828#issuecomment-4340295282
-X-GitHub-Login: N4CH723HR3R
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/426834#issuecomment-5293872280
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Stale pr? I would love to have this, even it its would do IFD, but as idea, would it be better to implement this at the `builtins` level? As a nix function like `toJSON`, it would offer the same benefits as the rust implementation of this as well as be incredibly fast.
-
-no, to be a builtins function you would need to ALWAYS provide the same input/output as long as the tree stays the same. there is a reason why [builtins.toTOML](https://github.com/NixOS/nix/issues/3929) doesnt exist
-
-> By relying on a library, we are subjected to all changes in its output format, (...) for Nix this is not acceptable, because the output of evaluation must be byte for byte reproducible, as it affects derivation hashes.
+Do we still need those kernels at all? We have 6.18 LTS now, maybe we can just mark the older ones broken on loongarch?
