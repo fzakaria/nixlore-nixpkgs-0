@@ -1,12 +1,12 @@
 From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] ammonite: fix jre handling, rework update script, misc cleanup
-Date: Fri, 14 Aug 2026 21:24:13 +0000
-Message-ID: <552781.c5298314426@nixpkgs.nixlore.dev>
-In-Reply-To: <552781@nixpkgs.nixlore.dev>
-References: <552781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] bloop: fix completions and jre-less wrapper, add update script
+Date: Fri, 14 Aug 2026 21:24:29 +0000
+Message-ID: <552782.c5298316351@nixpkgs.nixlore.dev>
+In-Reply-To: <552782@nixpkgs.nixlore.dev>
+References: <552782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552781#issuecomment-5298314426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552782#issuecomment-5298316351
 X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 552781`
-Commit: `9081ee558494230b1535bb216c94a894cf890c6b`
+Command: `nixpkgs-review pr 552782`
+Commit: `c9576c0fe2c123a33a7c71b5787cc31c8115d03b`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- ammonite (ammonite_3_3)
-- ammonite_2_12
-- ammonite_2_13
+- bloop
