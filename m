@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] orca: Add missing dependency and enable tests
-Date: Thu, 13 Aug 2026 22:26:22 +0000
-Message-ID: <540921.c5287101281@nixpkgs.nixlore.dev>
-In-Reply-To: <540921@nixpkgs.nixlore.dev>
-References: <540921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] legit-web: make package easier to customize
+Date: Fri, 14 Aug 2026 04:30:42 +0000
+Message-ID: <540614.merged.1786681842@nixpkgs.nixlore.dev>
+In-Reply-To: <540614@nixpkgs.nixlore.dev>
+References: <540614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540921#issuecomment-5287101281
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540614
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #552456
+Merged into master as e17aac9b0a9cac59d9122d4e02e4549d360cf659.
