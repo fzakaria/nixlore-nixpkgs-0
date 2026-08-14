@@ -1,17 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] go_1_25: 1.25.12 -> 1.25.13
-Date: Fri, 14 Aug 2026 07:04:43 +0000
-Message-ID: <552550.r4934799140@nixpkgs.nixlore.dev>
-In-Reply-To: <552550@nixpkgs.nixlore.dev>
-References: <552550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-dynamic-dns: 4.5.2 -> 4.5.3
+Date: Fri, 14 Aug 2026 07:04:44 +0000
+Message-ID: <552548.merged.1786691084@nixpkgs.nixlore.dev>
+In-Reply-To: <552548@nixpkgs.nixlore.dev>
+References: <552548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552550#pullrequestreview-4934799140
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552548
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: katexochen <katexochen@users.noreply.github.com>
+Merged into master as 77fdfff352774b330c6fb507b7c67eae1e345b6d.
