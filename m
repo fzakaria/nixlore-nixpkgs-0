@@ -1,263 +1,206 @@
 From: "4evy" <git@evy.pink>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/hister: init
-Date: Fri, 14 Aug 2026 09:34:20 +0000
-Message-ID: <552601.patch.c262786b4342@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.hister: init
+Date: Fri, 14 Aug 2026 09:34:21 +0000
+Message-ID: <552601.patch.7b1277414654@nixpkgs.nixlore.dev>
 In-Reply-To: <552601@nixpkgs.nixlore.dev>
 References: <552601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552601/commits/c262786b4342920fe8fc0dc52779210ca5ef46b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552601/commits/7b127741465404d044245382fc4c9ac2d871b7b6
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dcb6fc8d1213d5a91e07c956b41f9240981d5a42)
+(cherry picked from commit f5087b90fbe241ae40e35f9dd4c1f20e1bba215f)
 ---
- nixos/modules/module-list.nix              |   1 +
- nixos/modules/services/web-apps/hister.nix | 224 +++++++++++++++++++++
- 2 files changed, 225 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/hister.nix
+ nixos/tests/all-tests.nix          |   1 +
+ nixos/tests/hister.nix             | 146 +++++++++++++++++++++++++++++
+ pkgs/by-name/hi/hister/package.nix |   2 +
+ 3 files changed, 149 insertions(+)
+ create mode 100644 nixos/tests/hister.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 4a2b951d915e..d5d571570a0e 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1679,6 +1679,7 @@
-   ./services/web-apps/haven.nix
-   ./services/web-apps/healthchecks.nix
-   ./services/web-apps/hedgedoc.nix
-+  ./services/web-apps/hister.nix
-   ./services/web-apps/hledger-web.nix
-   ./services/web-apps/homebox.nix
-   ./services/web-apps/homer.nix
-diff --git a/nixos/modules/services/web-apps/hister.nix b/nixos/modules/services/web-apps/hister.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 09eb2c1af7bc..c36088fe2d28 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -763,6 +763,7 @@ in
+   hibernate-systemd-stage-1 = handleTestOn [ "x86_64-linux" ] ./hibernate.nix {
+     systemdStage1 = true;
+   };
++  hister = runTest ./hister.nix;
+   hitch = handleTest ./hitch { };
+   hledger-web = runTest ./hledger-web.nix;
+   hockeypuck = runTest ./hockeypuck.nix;
+diff --git a/nixos/tests/hister.nix b/nixos/tests/hister.nix
 new file mode 100644
-index 000000000000..8b0ecab66a94
+index 000000000000..9958581f180a
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/hister.nix
-@@ -0,0 +1,224 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
++++ b/nixos/tests/hister.nix
+@@ -0,0 +1,146 @@
++{ lib, pkgs, ... }:
 +let
-+  cfg = config.services.hister;
-+
-+  yamlFormat = pkgs.formats.yaml { };
-+
-+  dataDir = if cfg.dataDir != null then cfg.dataDir else "/var/lib/hister";
-+  generatedConfig = yamlFormat.generate "hister-config.yml" cfg.settings;
-+  hasConfig = cfg.configPath != null || cfg.settings != { };
-+  runtimeConfigSource = if cfg.settings != { } then generatedConfig else cfg.configPath;
-+  runtimeConfig = "/run/hister/config.yml";
-+
-+  histerEnv =
-+    lib.optionalAttrs (cfg.port != null) {
-+      HISTER_PORT = toString cfg.port;
-+    }
-+    // lib.optionalAttrs hasConfig {
-+      HISTER_CONFIG = runtimeConfig;
-+    }
-+    // {
-+      HISTER_DATA_DIR = dataDir;
-+    };
-+
-+  privilegedPort = cfg.port != null && cfg.port < 1024;
++  configPathConfig = pkgs.writeText "hister-config.yml" ''
++    app:
++      title: NixOS Hister Config Path
++      search_url: https://config.example.invalid/?q={query}
++    hotkeys:
++      web:
++        alt+c: open_query_in_search_engine
++  '';
 +in
 +{
-+  meta.maintainers = with lib.maintainers; [ _4evy ];
++  name = "hister";
 +
-+  options.services.hister = {
-+    enable = lib.mkEnableOption "Hister, a web history service with content-based search";
++  meta = {
++    maintainers = with lib.maintainers; [ _4evy ];
++  };
 +
-+    package = lib.mkPackageOption pkgs "hister" { };
++  nodes.machine = {
++    environment.systemPackages = [ pkgs.jq ];
 +
-+    user = lib.mkOption {
-+      type = lib.types.str;
-+      default = "hister";
-+      description = "User account under which Hister runs.";
++    systemd.tmpfiles.settings."10-hister-env"."/run/hister.env"."f" = {
++      mode = "0600";
++      user = "root";
++      group = "root";
++      argument = "HISTER__APP__ACCESS_TOKEN=test-token";
 +    };
 +
-+    group = lib.mkOption {
-+      type = lib.types.str;
-+      default = "hister";
-+      description = "Group under which Hister runs.";
-+    };
-+
-+    dataDir = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-+      default = null;
-+      example = "/var/lib/hister";
-+      description = ''
-+        Directory where Hister stores its data. When `null` (the default), the
-+        service is isolated under `/var/lib/hister` via systemd's
-+        `StateDirectory=`. When set to an explicit path, that path is created
-+        with `systemd-tmpfiles` and granted via `ReadWritePaths=` instead.
-+      '';
-+    };
-+
-+    port = lib.mkOption {
-+      type = lib.types.nullOr lib.types.port;
-+      default = null;
-+      example = 4433;
-+      description = ''
-+        Port on which Hister listens. When set, this overrides the port in
-+        `server.address` from the configuration file via the `HISTER_PORT`
-+        environment variable.
-+      '';
-+    };
-+
-+    openFirewall = lib.mkOption {
-+      type = lib.types.bool;
-+      default = false;
-+      description = ''
-+        Whether to open {option}`services.hister.port` in the firewall. Has no
-+        effect if `port` is `null`.
-+      '';
-+    };
-+
-+    configPath = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-+      default = null;
-+      example = "/etc/hister/config.yml";
-+      description = ''
-+        Path to an existing Hister configuration file mounted read-only into
-+        the service runtime directory and passed via `HISTER_CONFIG`. Mutually
-+        exclusive with {option}`services.hister.settings`.
-+      '';
-+    };
-+
-+    environmentFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-+      default = null;
-+      example = "/run/secrets/hister.env";
-+      description = ''
-+        Path to an environment file (read at service start) used to inject
-+        secrets such as `HISTER__APP__ACCESS_TOKEN` without placing them in the
-+        world-readable Nix store.
-+      '';
-+    };
-+
-+    settings = lib.mkOption {
-+      type = yamlFormat.type;
-+      default = { };
-+      description = ''
-+        Hister configuration rendered to YAML and passed via `HISTER_CONFIG`.
-+        Accepts any structure the server accepts: see the `app`, `server`,
-+        `indexer`, `crawler`, `hotkeys`, `extractors`, `semantic_search`, and
-+        `sensitive_content_patterns` blocks documented upstream.
-+      '';
-+      example = lib.literalExpression ''
-+        {
++    specialisation = {
++      inline_settings.configuration.services.hister = {
++        enable = true;
++        port = 4433;
++        environmentFile = "/run/hister.env";
++        settings = {
 +          app = {
-+            search_url = "https://google.com/search?q={query}";
-+            log_level = "info";
++            log_level = "debug";
++            title = "NixOS Hister";
++            search_url = "https://search.example.invalid/?q={query}";
++            open_results_on_new_tab = true;
 +          };
-+          server = {
-+            address = "127.0.0.1:4433";
-+            database = "db.sqlite3";
-+          };
-+          hotkeys.web = {
-+            "/" = "focus_search_input";
-+            "enter" = "open_result";
-+          };
-+        }
-+      '';
++          hotkeys.web."alt+n" = "open_query_in_search_engine";
++        };
++      };
++
++      config_file.configuration.services.hister = {
++        enable = true;
++        port = 4434;
++        configPath = configPathConfig;
++      };
++
++      custom_data_dir.configuration.services.hister = {
++        enable = true;
++        port = 4435;
++        dataDir = "/srv/hister-data";
++        settings.app.title = "NixOS Hister Custom Data";
++      };
 +    };
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion = !(cfg.configPath != null && cfg.settings != { });
-+        message = "Only one of services.hister.configPath and services.hister.settings can be set";
-+      }
-+    ];
++  testScript =
++    { nodes, ... }:
++    let
++      switchTo =
++        name:
++        "${nodes.machine.system.build.toplevel}/specialisation/${name}/bin/switch-to-configuration test";
++    in
++    ''
++      start_all()
 +
-+    environment.systemPackages = [ cfg.package ];
++      with subtest("inline settings"):
++        machine.succeed("${switchTo "inline_settings"}")
++        machine.systemctl("restart hister.service")
++        machine.wait_for_unit("hister.service")
++        machine.wait_for_open_port(4433)
++        machine.succeed("curl -fsS http://localhost:4433/ | grep -F '<title>Hister</title>'")
++        machine.succeed("test $(stat -c %a /var/lib/hister) = 750")
++        machine.succeed("test $(stat -c %a /run/hister) = 750")
++        machine.succeed("test -s /run/hister/tui.yaml")
++        machine.succeed("test -s /var/lib/hister/db.sqlite3")
++        machine.succeed("test -s /var/lib/hister/.secret_key")
++        machine.succeed("test -s /var/lib/hister/rules.json")
++        machine.succeed(
++            "curl -fsS http://localhost:4433/api/config"
++            + " | jq -e "
++            + "'"
++            + '.baseUrl == "http://127.0.0.1:4433"'
++            + ' and .title == "NixOS Hister"'
++            + ' and .searchUrl == "https://search.example.invalid/?q={query}"'
++            + ' and .openResultsOnNewTab == true'
++            + ' and .hotkeys."alt+n" == "open_query_in_search_engine"'
++            + ' and .authMode == "token"'
++            + "'"
++        )
++        machine.fail("journalctl -u hister.service | grep -F 'Failed to create tui.yaml'")
 +
-+    users.users = lib.mkIf (cfg.user == "hister") {
-+      hister = {
-+        description = "Hister web history service";
-+        group = cfg.group;
-+        isSystemUser = true;
-+      };
-+    };
++      with subtest("configPath"):
++        machine.succeed("${switchTo "config_file"}")
++        machine.systemctl("restart hister.service")
++        machine.wait_for_unit("hister.service")
++        machine.wait_for_open_port(4434)
++        machine.succeed("curl -fsS http://localhost:4434/ >/dev/null")
++        machine.succeed("test $(stat -c %a /run/hister) = 750")
++        machine.succeed("test -s /run/hister/tui.yaml")
++        machine.succeed("test -s /var/lib/hister/db.sqlite3")
++        machine.succeed("test -s /var/lib/hister/.secret_key")
++        machine.succeed("test -s /var/lib/hister/rules.json")
++        machine.succeed(
++            "curl -fsS http://localhost:4434/api/config"
++            + " | jq -e "
++            + "'"
++            + '.baseUrl == "http://127.0.0.1:4434"'
++            + ' and .title == "NixOS Hister Config Path"'
++            + ' and .searchUrl == "https://config.example.invalid/?q={query}"'
++            + ' and .hotkeys."alt+c" == "open_query_in_search_engine"'
++            + ' and .authMode == "none"'
++            + "'"
++        )
++        machine.fail("journalctl -u hister.service | grep -F 'Failed to create tui.yaml'")
 +
-+    users.groups = lib.mkIf (cfg.group == "hister") {
-+      hister = { };
-+    };
-+
-+    systemd.tmpfiles.settings."10-hister"."${dataDir}".d = lib.mkIf (cfg.dataDir != null) {
-+      user = cfg.user;
-+      group = cfg.group;
-+      mode = "0750";
-+    };
-+
-+    systemd.services.hister = {
-+      description = "Hister web history service";
-+      after = [
-+        "network.target"
-+        "systemd-tmpfiles-setup.service"
-+        "systemd-tmpfiles-resetup.service"
-+      ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      environment = histerEnv;
-+
-+      serviceConfig = {
-+        ExecStart = "${lib.getExe cfg.package} listen";
-+        Restart = "on-failure";
-+        User = cfg.user;
-+        Group = cfg.group;
-+        RuntimeDirectory = lib.mkIf hasConfig "hister";
-+        RuntimeDirectoryMode = lib.mkIf hasConfig "0750";
-+        BindReadOnlyPaths = lib.mkIf hasConfig [ "${runtimeConfigSource}:${runtimeConfig}" ];
-+        StateDirectory = lib.mkIf (cfg.dataDir == null) "hister";
-+        StateDirectoryMode = lib.mkIf (cfg.dataDir == null) "0750";
-+        ReadWritePaths = lib.mkIf (cfg.dataDir != null) [ cfg.dataDir ];
-+        EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
-+
-+        AmbientCapabilities = lib.mkIf privilegedPort [ "CAP_NET_BIND_SERVICE" ];
-+        CapabilityBoundingSet = if privilegedPort then [ "CAP_NET_BIND_SERVICE" ] else [ "" ];
-+
-+        NoNewPrivileges = true;
-+        ProtectSystem = "strict";
-+        ProtectHome = true;
-+        PrivateTmp = true;
-+        PrivateDevices = true;
-+        ProtectKernelTunables = true;
-+        ProtectKernelModules = true;
-+        ProtectKernelLogs = true;
-+        ProtectControlGroups = true;
-+        ProtectClock = true;
-+        ProtectHostname = true;
-+        ProtectProc = "invisible";
-+        ProcSubset = "pid";
-+        LockPersonality = true;
-+        RestrictNamespaces = true;
-+        RestrictRealtime = true;
-+        RestrictSUIDSGID = true;
-+        RemoveIPC = true;
-+        RestrictAddressFamilies = [
-+          "AF_INET"
-+          "AF_INET6"
-+          "AF_UNIX"
-+        ];
-+        SystemCallArchitectures = "native";
-+        SystemCallFilter = [
-+          "@system-service"
-+          "~@privileged"
-+        ];
-+        MemoryDenyWriteExecute = true;
-+        UMask = "0077";
-+      };
-+    };
-+
-+    networking.firewall.allowedTCPPorts = lib.mkIf (cfg.openFirewall && cfg.port != null) [ cfg.port ];
-+  };
++      with subtest("custom dataDir"):
++        machine.systemctl("stop hister.service")
++        machine.succeed("rm -rf /var/lib/hister")
++        machine.succeed("${switchTo "custom_data_dir"}")
++        machine.systemctl("restart hister.service")
++        machine.wait_for_unit("hister.service")
++        machine.wait_for_open_port(4435)
++        machine.succeed("curl -fsS http://localhost:4435/ >/dev/null")
++        machine.succeed("test $(stat -c %U:%G:%a /srv/hister-data) = hister:hister:750")
++        machine.succeed("test $(stat -c %a /run/hister) = 750")
++        machine.succeed("test -s /run/hister/tui.yaml")
++        machine.succeed("test -s /srv/hister-data/db.sqlite3")
++        machine.succeed("test -s /srv/hister-data/.secret_key")
++        machine.succeed("test -s /srv/hister-data/rules.json")
++        machine.succeed("test ! -e /var/lib/hister")
++        machine.succeed(
++            "curl -fsS http://localhost:4435/api/config"
++            + " | jq -e "
++            + "'"
++            + '.baseUrl == "http://127.0.0.1:4435"'
++            + ' and .title == "NixOS Hister Custom Data"'
++            + ' and .authMode == "none"'
++            + "'"
++        )
++        machine.fail("journalctl -u hister.service | grep -F 'Failed to create tui.yaml'")
++    '';
 +}
+diff --git a/pkgs/by-name/hi/hister/package.nix b/pkgs/by-name/hi/hister/package.nix
+index c9da331f7313..78d213c38f54 100644
+--- a/pkgs/by-name/hi/hister/package.nix
++++ b/pkgs/by-name/hi/hister/package.nix
+@@ -10,6 +10,7 @@
+   nix-update-script,
+   pkg-config,
+   versionCheckHook,
++  nixosTests,
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "hister";
+@@ -87,6 +88,7 @@ buildGoModule (finalAttrs: {
+         "frontend"
+       ];
+     };
++    tests = { inherit (nixosTests) hister; };
+   };
+ 
+   meta = {
