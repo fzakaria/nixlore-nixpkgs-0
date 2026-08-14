@@ -1,15 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidromePlugins.listenbrainz-daily-playlist: 5.0.2 -> 6.0.0
-Date: Fri, 14 Aug 2026 22:04:17 +0000
-Message-ID: <541800.c5298618909@nixpkgs.nixlore.dev>
-In-Reply-To: <541800@nixpkgs.nixlore.dev>
-References: <541800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s6-dns: 2.4.1.2 -> 2.4.1.3
+Date: Fri, 14 Aug 2026 23:20:38 +0000
+Message-ID: <542037.c5299111855@nixpkgs.nixlore.dev>
+In-Reply-To: <542037@nixpkgs.nixlore.dev>
+References: <542037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541800#issuecomment-5298618909
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542037#issuecomment-5299111855
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@supersandro if you have a chance to re-review would appreciate
+Done in https://github.com/NixOS/nixpkgs/commit/81db60c21f8dc06d70ddf8d0c2007b938536b611.
