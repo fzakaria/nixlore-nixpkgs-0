@@ -1,49 +1,78 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchdocker: enable strictDeps, enable structuredAttrs
-Date: Fri, 14 Aug 2026 20:30:35 +0000
-Message-ID: <552766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchdocker: enable strictDeps, enable structuredAttrs, use stdenvNoCC
+Date: Fri, 14 Aug 2026 20:30:36 +0000
+Message-ID: <552766.patch.32d78c2329de@nixpkgs.nixlore.dev>
+In-Reply-To: <552766@nixpkgs.nixlore.dev>
+References: <552766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552766/commits/32d78c2329deeaea3a510d7508d5bf335e7f5f33
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not quite sure how to test this - I kind of assumed that only `nativeBuildInputs` would make sense for a fetcher?
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552766
-base-commit: 0dc5c0dfd4e416d22bc586e926c857cb92daac3f
+ pkgs/build-support/fetchdocker/default.nix         | 10 +++++++---
+ pkgs/build-support/fetchdocker/generic-fetcher.nix |  9 ++++++---
+ 2 files changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/build-support/fetchdocker/default.nix b/pkgs/build-support/fetchdocker/default.nix
+index d851f982086d..4956f086c615 100644
+--- a/pkgs/build-support/fetchdocker/default.nix
++++ b/pkgs/build-support/fetchdocker/default.nix
+@@ -1,5 +1,5 @@
+ {
+-  stdenv,
++  stdenvNoCC,
+   lib,
+   coreutils,
+   bash,
+@@ -56,9 +56,13 @@ let
+     lib.concatStringsSep "\n" ((lib.unique imageLayers) ++ [ imageConfig ])
+   );
+ in
+-stdenv.mkDerivation {
++stdenvNoCC.mkDerivation {
+   builder = ./fetchdocker-builder.sh;
+-  buildInputs = [ coreutils ];
++  nativeBuildInputs = [ coreutils ];
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   preferLocalBuild = true;
+ 
+   inherit
+diff --git a/pkgs/build-support/fetchdocker/generic-fetcher.nix b/pkgs/build-support/fetchdocker/generic-fetcher.nix
+index 9d435231934e..92a2ca2b66db 100644
+--- a/pkgs/build-support/fetchdocker/generic-fetcher.nix
++++ b/pkgs/build-support/fetchdocker/generic-fetcher.nix
+@@ -1,5 +1,5 @@
+ {
+-  stdenv,
++  stdenvNoCC,
+   lib,
+   haskellPackages,
+   writeText,
+@@ -40,7 +40,7 @@ assert (if layerDigest != "" then !lib.hasPrefix "sha256:" layerDigest else true
+ let
+   layerDigestFlag = lib.optionalString (layerDigest != "") "--layer ${layerDigest}";
+ in
+-stdenv.mkDerivation {
++stdenvNoCC.mkDerivation {
+   inherit name;
+   builder = writeText "${fetcher}-builder.sh" ''
+     echo "${fetcher} exporting to $out"
+@@ -86,7 +86,10 @@ stdenv.mkDerivation {
+       "${tag}"
+   '';
+ 
+-  buildInputs = [ haskellPackages.hocker ];
++  nativeBuildInputs = [ haskellPackages.hocker ];
++
++  strictDeps = true;
++  __structuredAttrs = true;
+ 
+   outputHashAlgo = "sha256";
+   outputHashMode = "flat";
