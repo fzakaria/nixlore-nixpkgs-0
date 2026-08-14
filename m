@@ -1,45 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ultsaza" <torimitsu.s.aa@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/14] codex: 0.142.0 -> 0.142.2
-Date: Fri, 14 Aug 2026 10:45:55 +0000
-Message-ID: <552615.patch.fe6ce90b8642@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/14] codex: 0.142.2 -> 0.142.3
+Date: Fri, 14 Aug 2026 10:45:56 +0000
+Message-ID: <552615.patch.eebecaba6fbe@nixpkgs.nixlore.dev>
 In-Reply-To: <552615@nixpkgs.nixlore.dev>
 References: <552615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552615/commits/fe6ce90b8642b92f12fb4fd9c4d96ae24f676b86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552615/commits/eebecaba6fbee7a42a549a3f07198713bc7f10db
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 398e27c34805b8195374d00621886e22f0baae86)
+(cherry picked from commit cdc182f67c30d8f1feffafe967b4d0ccb615a2f4)
 ---
- pkgs/by-name/co/codex/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/codex/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index 4514766a1ba0..4dded060e51a 100644
+index 4dded060e51a..ddce6625ad54 100644
 --- a/pkgs/by-name/co/codex/package.nix
 +++ b/pkgs/by-name/co/codex/package.nix
-@@ -26,18 +26,18 @@
+@@ -26,13 +26,13 @@
  }:
  rustPlatform.buildRustPackage (finalAttrs: {
    pname = "codex";
--  version = "0.142.0";
-+  version = "0.142.2";
+-  version = "0.142.2";
++  version = "0.142.3";
  
    src = fetchFromGitHub {
      owner = "openai";
      repo = "codex";
      tag = "rust-v${finalAttrs.version}";
--    hash = "sha256-F8wlv0vSuljNFDgIzoeuVxvD0dk90z2FBtpBTMih7AA=";
-+    hash = "sha256-580LZSn3+lqyW5x7zkVX0TjW+d6apb/P1eG4q586dio=";
+-    hash = "sha256-580LZSn3+lqyW5x7zkVX0TjW+d6apb/P1eG4q586dio=";
++    hash = "sha256-dxkyaWpgzqpAVFojDYQ6JpMPNBIX+d7xjIyLic4Cs8A=";
    };
  
    sourceRoot = "${finalAttrs.src.name}/codex-rs";
- 
--  cargoHash = "sha256-fvEFNE12J6zaLZrN6oQB8X+jXoKPSCWrL17Sl28+7/c=";
-+  cargoHash = "sha256-1gDiCB3Nf/0aIm+EoL3g9C0xbCi3cv6TfH5VytjJpOY=";
- 
-   __structuredAttrs = true;
- 
