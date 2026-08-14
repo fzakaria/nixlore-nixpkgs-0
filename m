@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.elevenlabs: 2.60.0 -> 2.62.0
-Date: Fri, 14 Aug 2026 20:05:52 +0000
-Message-ID: <551287.closed.1786737952@nixpkgs.nixlore.dev>
-In-Reply-To: <551287@nixpkgs.nixlore.dev>
-References: <551287@nixpkgs.nixlore.dev>
+Subject: Re: cpio: security issues (CVE-2026-66484, CVE-2026-66485, CVE-2026-66486)
+Date: Fri, 14 Aug 2026 23:58:06 +0000
+Message-ID: <551385.closed.1786751886@nixpkgs.nixlore.dev>
+In-Reply-To: <551385@nixpkgs.nixlore.dev>
+References: <551385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551385
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
