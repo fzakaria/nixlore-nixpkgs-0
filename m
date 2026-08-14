@@ -1,18 +1,42 @@
-From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pumpkin: init at 0-unstable-2026-07-25; nixos/pumpkin: init module
-Date: Fri, 14 Aug 2026 08:47:00 +0000
-Message-ID: <545183.c5291365001@nixpkgs.nixlore.dev>
-In-Reply-To: <545183@nixpkgs.nixlore.dev>
-References: <545183@nixpkgs.nixlore.dev>
+Subject: Re: build failure: No package metadata was found for python-tree-sitter-bash/...
+Date: Fri, 14 Aug 2026 12:13:35 +0000
+Message-ID: <545533.c5293154467@nixpkgs.nixlore.dev>
+In-Reply-To: <545533@nixpkgs.nixlore.dev>
+References: <545533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545183#issuecomment-5291365001
-X-GitHub-Login: DerGrumpf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545533#issuecomment-5293154467
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've given you the exact block of nix you need to add to the package (bar updating the hash) & refers to the single commit of that PR and the PR link ([Pumpkin-MC/Pumpkin#2554](https://github.com/Pumpkin-MC/Pumpkin/pull/2554)) above in a comment. I'm sorry but it can't possibly be clearer than that.
+I guess it is a same bug @elijahr @Biswa96 @mweinelt
+```
+       > Traceback (most recent call last):
+       >   File "/nix/store/f5bawl7z7w0qzimg659zg5qn7awmzww5-python3-3.13.15/lib/python3.13/importlib/metadata/__init__.py", line 407, in from_name
+       >     return next(iter(cls.discover(name=name)))
+       > StopIteration
+       >
+       > During handling of the above exception, another exception occurred:
+       >
+       > Traceback (most recent call last):
+       >   File "<string>", line 1, in <module>
+       >     from importlib.metadata import version; import sys; print(version(sys.argv[1]))
+       >                                                               ~~~~~~~^^^^^^^^^^^^^
+       >   File "/nix/store/f5bawl7z7w0qzimg659zg5qn7awmzww5-python3-3.13.15/lib/python3.13/importlib/metadata/__init__.py", line 987, in version
+       >     return distribution(distribution_name).version
+       >            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+       >   File "/nix/store/f5bawl7z7w0qzimg659zg5qn7awmzww5-python3-3.13.15/lib/python3.13/importlib/metadata/__init__.py", line 960, in distribution
+       >     return Distribution.from_name(distribution_name)
+       >            ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+       >   File "/nix/store/f5bawl7z7w0qzimg659zg5qn7awmzww5-python3-3.13.15/lib/python3.13/importlib/metadata/__init__.py", line 409, in from_name
+       >     raise PackageNotFoundError(name)
+       > importlib.metadata.PackageNotFoundError: No package metadata was found for python-autopxd2
+       For full logs, run:
+         nix log /nix/store/kxvxssx0l99jz7ras8d3kr1fpraki8f8-python3.13-python-autopxd2-3.2.3.drv
+```
+Moreover, I doubt more packages exist this problem.
 
-Guess what that block was false, you need cargoPatches, I didnt know that feature exists so what :).
-everything in place now as you requested or something else that needs to change now?
+#524341
