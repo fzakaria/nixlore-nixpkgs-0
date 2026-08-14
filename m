@@ -1,118 +1,41 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "safwannoobcoder" <safwannoobcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [26.05] postgresql: minor updates August 2026
-Date: Fri, 14 Aug 2026 22:57:53 +0000
-Message-ID: <552811.c5298974079@nixpkgs.nixlore.dev>
-In-Reply-To: <552811@nixpkgs.nixlore.dev>
-References: <552811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] waterfox: init at 6.6.17
+Date: Fri, 14 Aug 2026 22:58:28 +0000
+Message-ID: <552815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552811#issuecomment-5298974079
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552815
+X-GitHub-Login: safwannoobcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Adds `waterfox-bin-unwrapped`, packaging the official prebuilt Linux binary
+release of [Waterfox](https://www.waterfox.com), a Firefox-derived browser
+focused on privacy and speed.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This is a binary-release package (fetches the official upstream tarball),
+similar in structure to `librewolf-bin-unwrapped`. Waterfox has been
+requested in nixpkgs multiple times over the years but was never packaged:
 
-Command: `nixpkgs-review pr 552811 --package postgresql_14.tests --package postgresql_14 --package postgresql_18.tests --package postgresql_15.tests --packa`
-Commit: `354e36e9fdf65f08e060cdd83ae6159bd57f7c47`
+- https://github.com/NixOS/nixpkgs/issues/38617
+- https://github.com/NixOS/nixpkgs/issues/153357
+- https://github.com/NixOS/nixpkgs/issues/188883
 
----
-### `x86_64-linux`
+I use this package myself daily on NixOS and have tested that it builds
+and runs correctly.
 
-  :white_check_mark: 35 packages built:
+## Things done
 
-- postgresql_14
-- postgresql_14.tests.pkg-config
-- postgresql_14.tests.postgresql-jit
-- postgresql_14.tests.postgresql-replication
-- postgresql_14.tests.postgresql-tls-client-cert
-- postgresql_14.tests.postgresql-wal-receiver
-- postgresql_14.tests.postgresql.postgresql-clauses
-- postgresql_15
-- postgresql_15.tests.pkg-config
-- postgresql_15.tests.postgresql-jit
-- postgresql_15.tests.postgresql-replication
-- postgresql_15.tests.postgresql-tls-client-cert
-- postgresql_15.tests.postgresql-wal-receiver
-- postgresql_15.tests.postgresql.postgresql-clauses
-- postgresql_16
-- postgresql_16.tests.pkg-config
-- postgresql_16.tests.postgresql-jit
-- postgresql_16.tests.postgresql-replication
-- postgresql_16.tests.postgresql-tls-client-cert
-- postgresql_16.tests.postgresql-wal-receiver
-- postgresql_16.tests.postgresql.postgresql-clauses
-- postgresql_17
-- postgresql_17.tests.pkg-config
-- postgresql_17.tests.postgresql-jit
-- postgresql_17.tests.postgresql-replication
-- postgresql_17.tests.postgresql-tls-client-cert
-- postgresql_17.tests.postgresql-wal-receiver
-- postgresql_17.tests.postgresql.postgresql-clauses
-- postgresql_18
-- postgresql_18.tests.pkg-config
-- postgresql_18.tests.postgresql-jit
-- postgresql_18.tests.postgresql-replication
-- postgresql_18.tests.postgresql-tls-client-cert
-- postgresql_18.tests.postgresql-wal-receiver
-- postgresql_18.tests.postgresql.postgresql-clauses
+- [x] Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested via `nix-build -A waterfox-bin-unwrapped`, confirmed the
+      resulting binary launches correctly
+- [x] Added myself as maintainer in `maintainers/maintainer-list.nix`
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 35 packages built:
-
-- postgresql_14
-- postgresql_14.tests.pkg-config
-- postgresql_14.tests.postgresql-jit
-- postgresql_14.tests.postgresql-replication
-- postgresql_14.tests.postgresql-tls-client-cert
-- postgresql_14.tests.postgresql-wal-receiver
-- postgresql_14.tests.postgresql.postgresql-clauses
-- postgresql_15
-- postgresql_15.tests.pkg-config
-- postgresql_15.tests.postgresql-jit
-- postgresql_15.tests.postgresql-replication
-- postgresql_15.tests.postgresql-tls-client-cert
-- postgresql_15.tests.postgresql-wal-receiver
-- postgresql_15.tests.postgresql.postgresql-clauses
-- postgresql_16
-- postgresql_16.tests.pkg-config
-- postgresql_16.tests.postgresql-jit
-- postgresql_16.tests.postgresql-replication
-- postgresql_16.tests.postgresql-tls-client-cert
-- postgresql_16.tests.postgresql-wal-receiver
-- postgresql_16.tests.postgresql.postgresql-clauses
-- postgresql_17
-- postgresql_17.tests.pkg-config
-- postgresql_17.tests.postgresql-jit
-- postgresql_17.tests.postgresql-replication
-- postgresql_17.tests.postgresql-tls-client-cert
-- postgresql_17.tests.postgresql-wal-receiver
-- postgresql_17.tests.postgresql.postgresql-clauses
-- postgresql_18
-- postgresql_18.tests.pkg-config
-- postgresql_18.tests.postgresql-jit
-- postgresql_18.tests.postgresql-replication
-- postgresql_18.tests.postgresql-tls-client-cert
-- postgresql_18.tests.postgresql-wal-receiver
-- postgresql_18.tests.postgresql.postgresql-clauses
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 10 packages built:
-
-- postgresql_14
-- postgresql_14.tests.pkg-config
-- postgresql_15
-- postgresql_15.tests.pkg-config
-- postgresql_16
-- postgresql_16.tests.pkg-config
-- postgresql_17
-- postgresql_17.tests.pkg-config
-- postgresql_18
-- postgresql_18.tests.pkg-config
+GitHub: https://github.com/NixOS/nixpkgs/pull/552815
+base-commit: 1b4d03e767747f1259ef602e0ddc3bcd116d4faa
