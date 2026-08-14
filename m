@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] free5gc-udr: 1.4.3 -> 1.4.4
-Date: Fri, 14 Aug 2026 04:41:04 +0000
-Message-ID: <552436.c5289561102@nixpkgs.nixlore.dev>
-In-Reply-To: <552436@nixpkgs.nixlore.dev>
-References: <552436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] free5gc-nef: 1.2.3 -> 1.2.5
+Date: Fri, 14 Aug 2026 04:41:05 +0000
+Message-ID: <552437.c5289561200@nixpkgs.nixlore.dev>
+In-Reply-To: <552437@nixpkgs.nixlore.dev>
+References: <552437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552436#issuecomment-5289561102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552437#issuecomment-5289561200
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
