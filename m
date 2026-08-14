@@ -1,12 +1,12 @@
 From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] scala-cli: fish completions, rework update script, cleanup
-Date: Fri, 14 Aug 2026 21:33:50 +0000
-Message-ID: <552789.c5298386467@nixpkgs.nixlore.dev>
-In-Reply-To: <552789@nixpkgs.nixlore.dev>
-References: <552789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scalafmt: rework update script, misc cleanups
+Date: Fri, 14 Aug 2026 21:34:01 +0000
+Message-ID: <552790.c5298387862@nixpkgs.nixlore.dev>
+In-Reply-To: <552790@nixpkgs.nixlore.dev>
+References: <552790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552789#issuecomment-5298386467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552790#issuecomment-5298387862
 X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,5 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 552789`
-Commit: `ab2964ad539d187123caf83435242436ea08c160`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- scala-cli
+Command: `nixpkgs-review pr 552790`
+Commit: `7fe8c5dddbe359ad6bf333b42af62b4529f64623`
