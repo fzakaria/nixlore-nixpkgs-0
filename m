@@ -1,66 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] acdi: init at 0.5.2
-Date: Fri, 14 Aug 2026 12:37:50 +0000
-Message-ID: <552637.patch.9c24b9676250@nixpkgs.nixlore.dev>
-In-Reply-To: <552637@nixpkgs.nixlore.dev>
-References: <552637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freefilesync: 14.10 -> 14.11
+Date: Fri, 14 Aug 2026 12:42:43 +0000
+Message-ID: <552638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552637/commits/9c24b9676250c1e3216f40c9f9212ab743b23d19
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552638
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Automated Cryptography Discovery & Inventory Scanner
+https://freefilesync.org/download.php
 
-https://github.com/vral-parmar/acdi
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ac/acdi/package.nix | 38 ++++++++++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/ac/acdi/package.nix
-
-diff --git a/pkgs/by-name/ac/acdi/package.nix b/pkgs/by-name/ac/acdi/package.nix
-new file mode 100644
-index 000000000000..d7e5d5e68973
---- /dev/null
-+++ b/pkgs/by-name/ac/acdi/package.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  rustPlatform,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "acdi";
-+  version = "0.5.2";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "vral-parmar";
-+    repo = "acdi";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-IYFsUi+MF6fjzSS+2Muoh08lD6tCMxz9wjubX7Inlbk=";
-+  };
-+
-+  cargoHash = "sha256-J9raJea/7jjVdYn/8WvjkPDXzOs5jzPyyAWEsqr2BhM=";
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Automated Cryptography Discovery & Inventory Scanner";
-+    homepage = "https://github.com/vral-parmar/acdi";
-+    changelog = "https://github.com/vral-parmar/acdi/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "acdi";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/552638
+base-commit: d7fb18d46cefae48a7df3d049d2b3934e090d93d
