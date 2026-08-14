@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "acuteaangle" <acuteaangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nezha-agent: 2.3.1 -> 2.3.3
-Date: Fri, 14 Aug 2026 03:02:35 +0000
-Message-ID: <552502.c5288911265@nixpkgs.nixlore.dev>
-In-Reply-To: <552502@nixpkgs.nixlore.dev>
-References: <552502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freecad: add missing graphviz runtime dependency
+Date: Fri, 14 Aug 2026 03:04:50 +0000
+Message-ID: <552411.r4933440244@nixpkgs.nixlore.dev>
+In-Reply-To: <552411@nixpkgs.nixlore.dev>
+References: <552411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552502#issuecomment-5288911265
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552411#pullrequestreview-4933440244
+X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
+Tested on `x86_64-linux`
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: acuteaangle <acuteaangle@users.noreply.github.com>
