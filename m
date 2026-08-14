@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-next-26.05] openssh, openssh_hpn: 10.4p1, 10.3p1 -> 10.5p1
-Date: Fri, 14 Aug 2026 04:49:58 +0000
-Message-ID: <552515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openssh: 10.4p1 -> 10.5p1
+Date: Fri, 14 Aug 2026 04:49:59 +0000
+Message-ID: <552515.patch.d6ea029d9c30@nixpkgs.nixlore.dev>
+In-Reply-To: <552515@nixpkgs.nixlore.dev>
+References: <552515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552515/commits/d6ea029d9c304642bdb56547f33c55081e7a02f1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-next-26.05`, triggered by a label in #552161.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b350ef752a8d12dd34a24923265f4758b23c5833)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552515
-base-commit: d7ef033e62af84ecf0ed2666ace9a1c01f1ed197
+ pkgs/tools/networking/openssh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index f128f5e7b700..16bd0cddddf3 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -14,11 +14,11 @@ in
+ {
+   openssh = common rec {
+     pname = "openssh";
+-    version = "10.4p1";
++    version = "10.5p1";
+ 
+     src = fetchurl {
+       url = urlFor version;
+-      hash = "sha256-72Am3SrqjVYFljjV0yYpAsiSzrqfiDlYNeDQbT+2Mjg=";
++      hash = "sha256-1E0oqDnqna+WnMaRUP3lmRCys5Nh2tgaO9bL0ZIY2xE=";
+     };
+ 
+     extraPatches = [
