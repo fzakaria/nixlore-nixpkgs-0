@@ -1,15 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: finalAttrs.doCheck -> finalAttrs.finalPackage.doCheck
-Date: Fri, 14 Aug 2026 11:11:35 +0000
-Message-ID: <552561.r4936604529@nixpkgs.nixlore.dev>
-In-Reply-To: <552561@nixpkgs.nixlore.dev>
-References: <552561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datadog-pup: 1.10.4 -> 1.10.8
+Date: Fri, 14 Aug 2026 11:13:33 +0000
+Message-ID: <552607.merged.1786706013@nixpkgs.nixlore.dev>
+In-Reply-To: <552607@nixpkgs.nixlore.dev>
+References: <552607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552561#pullrequestreview-4936604529
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552607
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks !
+Merged into master as 8f072261fb2293790477b84ec2002c2e7d79c8bd.
