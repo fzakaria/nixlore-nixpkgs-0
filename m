@@ -1,132 +1,31 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rPackages: add more empty list default logic
-Date: Fri, 14 Aug 2026 16:30:40 +0000
-Message-ID: <552702.patch.16eadf108d62@nixpkgs.nixlore.dev>
-In-Reply-To: <552702@nixpkgs.nixlore.dev>
-References: <552702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dirsearch: 0.4.3 -> 0.5.0, add top level alias (with toPythonApplication)
+Date: Fri, 14 Aug 2026 16:33:15 +0000
+Message-ID: <552696.c5295743655@nixpkgs.nixlore.dev>
+In-Reply-To: <552696@nixpkgs.nixlore.dev>
+References: <552696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552702/commits/16eadf108d624aec5153e451ebd0ec91a138b3ae
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552696#issuecomment-5295743655
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 28 ++++++++++++--------------
- 1 file changed, 13 insertions(+), 15 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index fdbbec213fce..92262c74d37f 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -140,7 +140,7 @@ let
-   #
-   # {
-   #   foo = old.foo.overrideAttrs (attrs: {
--  #     nativeBuildInputs = attrs.nativeBuildInputs ++ [ pkgs.bar ];
-+  #     nativeBuildInputs = (attrs.nativeBuildInputs or [ ]) ++ [ pkgs.bar ];
-   #   });
-   # }
-   overrideNativeBuildInputs =
-@@ -148,7 +148,7 @@ let
-     lib.mapAttrs (
-       name: value:
-       (builtins.getAttr name old).overrideAttrs (attrs: {
--        nativeBuildInputs = attrs.nativeBuildInputs ++ value;
-+        nativeBuildInputs = (attrs.nativeBuildInputs or [ ]) ++ value;
-       })
-     ) overrides;
- 
-@@ -163,7 +163,7 @@ let
-   #
-   # {
-   #   foo = old.foo.overrideAttrs (attrs: {
--  #     buildInputs = attrs.buildInputs ++ [ pkgs.bar ];
-+  #     buildInputs = (attrs.buildInputs or [ ]) ++ [ pkgs.bar ];
-   #   });
-   # }
-   overrideBuildInputs =
-@@ -171,7 +171,7 @@ let
-     lib.mapAttrs (
-       name: value:
-       (builtins.getAttr name old).overrideAttrs (attrs: {
--        buildInputs = attrs.buildInputs ++ value;
-+        buildInputs = (attrs.buildInputs or [ ]) ++ value;
-       })
-     ) overrides;
- 
-@@ -209,7 +209,6 @@ let
-   #
-   # {
-   #   foo = old.foo.overrideAttrs (attrs: {
--  #     nativeBuildInputs = attrs.nativeBuildInputs ++ [ self.bar ];
-   #     propagatedBuildInputs = attrs.propagatedBuildInputs ++ [ self.bar ];
-   #   });
-   # }
-@@ -218,7 +217,6 @@ let
-     lib.mapAttrs (
-       name: value:
-       (builtins.getAttr name old).overrideAttrs (attrs: {
--        nativeBuildInputs = (attrs.nativeBuildInputs or [ ]) ++ value;
-         propagatedBuildInputs = (attrs.propagatedBuildInputs or [ ]) ++ value;
-       })
-     ) overrides;
-@@ -2191,15 +2189,15 @@ let
-     Rhdf5lib =
-       let
-         hdf5 = pkgs.hdf5.overrideAttrs (attrs: {
--          cmakeFlags = attrs.cmakeFlags ++ [ "-DHDF5_ENABLE_ROS3_VFD:BOOL=TRUE" ];
--          buildInputs = attrs.buildInputs ++ [ pkgs.curl ];
--          postInstall = attrs.postInstall or "" + ''
-+          cmakeFlags = (attrs.cmakeFlags or [ ]) ++ [ "-DHDF5_ENABLE_ROS3_VFD:BOOL=TRUE" ];
-+          buildInputs = (attrs.buildInputs or [ ]) ++ [ pkgs.curl ];
-+          postInstall = (attrs.postInstall or "") + ''
-             cp src/libhdf5.settings $dev/lib
-           '';
-         });
-       in
-       old.Rhdf5lib.overrideAttrs (attrs: {
--        propagatedBuildInputs = attrs.propagatedBuildInputs ++ [
-+        propagatedBuildInputs = (attrs.propagatedBuildInputs or [ ]) ++ [
-           hdf5
-           pkgs.libaec
-         ];
-@@ -2370,7 +2368,7 @@ let
-       src = pkgs.arrow-cpp.src;
-       name = "r-arrow-${pkgs.arrow-cpp.version}";
-       prePatch = "cd r";
--      buildInputs = attrs.buildInputs ++ [
-+      buildInputs = (attrs.buildInputs or [ ]) ++ [
-         pkgs.arrow-cpp
-       ];
-     });
-@@ -2441,7 +2439,7 @@ let
-     });
- 
-     geojsonio = old.geojsonio.overrideAttrs (attrs: {
--      buildInputs = [ cacert ] ++ attrs.buildInputs;
-+      buildInputs = (attrs.buildInputs or [ ]) ++ [ cacert ];
-     });
- 
-     geomorph = old.geomorph.overrideAttrs (attrs: {
-@@ -2483,8 +2481,8 @@ let
-     });
- 
-     hdf5r = old.hdf5r.overrideAttrs (attrs: {
--      nativeBuildInputs = attrs.nativeBuildInputs ++ [ new.Rhdf5lib.hdf5 ];
--      buildInputs = attrs.buildInputs ++ [ new.Rhdf5lib.hdf5 ];
-+      nativeBuildInputs = (attrs.nativeBuildInputs or [ ]) ++ [ new.Rhdf5lib.hdf5 ];
-+      buildInputs = (attrs.buildInputs or [ ]) ++ [ new.Rhdf5lib.hdf5 ];
-     });
- 
-     immunotation =
-@@ -2616,7 +2614,7 @@ let
-         });
-       in
-       old.opencv.overrideAttrs (attrs: {
--        buildInputs = attrs.buildInputs ++ [ opencvGtk ];
-+        buildInputs = (attrs.buildInputs or [ ]) ++ [ opencvGtk ];
-       });
- 
-     openssl = old.openssl.overrideAttrs (attrs: {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+
+Command: `nixpkgs-review pr 552696`
+Commit: [`6d602bcdcf365e71332389161fd5089ebba6dd12`](https://github.com/NixOS/nixpkgs/commit/6d602bcdcf365e71332389161fd5089ebba6dd12) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6d602bcdcf365e71332389161fd5089ebba6dd12..pull/552696/head))
+Merge: [`56cdb509b1b481d213c9fee8adcda5b075600eb8`](https://github.com/NixOS/nixpkgs/commit/56cdb509b1b481d213c9fee8adcda5b075600eb8)
+
+Triggered by @quantenzitrone (74491719)
+Logs: https://github.com/quantenzitrone/nixpkgs-review-gha/actions/runs/31819420030/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- python313Packages.dirsearch
+- python314Packages.dirsearch
