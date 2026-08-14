@@ -1,27 +1,15 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bashd: init at v0.2.3
-Date: Fri, 14 Aug 2026 14:10:46 +0000
-Message-ID: <552110.rc3784414743@nixpkgs.nixlore.dev>
-In-Reply-To: <552110.rc3784158364@nixpkgs.nixlore.dev>
-References: <552110@nixpkgs.nixlore.dev> <552110.rc3784158364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gccNGPackages.libstdcxx: stop silently dropping `std::stacktrace`
+Date: Fri, 14 Aug 2026 14:15:57 +0000
+Message-ID: <552489.merged.1786716957@nixpkgs.nixlore.dev>
+In-Reply-To: <552489@nixpkgs.nixlore.dev>
+References: <552489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552110#discussion_r3784414743
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552489
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/bashd/package.nix b/pkgs/by-name/ba/bashd/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    repo = "bashd";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-KTfoOEdgPWVe/1HQnBsTOzhZDK1DP5NRiJewTh+DGmg=";
-> +  };
-> +
-> +  vendorHash = "sha256-B4szacVckxUeF0xndHX3T6FnGTF0BkGo9k8uZUWURVM=";
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-
-oh I see, `makeBinaryWrapper` creates a compiled executable vs a script.
+Merged into master as 0cf2d1bd1ada71bc21a679449656ebaa10047a7b.
