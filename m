@@ -1,28 +1,51 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] sbt: 1.12.13 -> 2.0.6, move to by-name, misc fixes
-Date: Fri, 14 Aug 2026 21:32:49 +0000
-Message-ID: <552788.c5298379206@nixpkgs.nixlore.dev>
-In-Reply-To: <552788@nixpkgs.nixlore.dev>
-References: <552788@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.qcodes: ignore PendingDeprecationWarning
+Date: Fri, 14 Aug 2026 21:33:26 +0000
+Message-ID: <552796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552788#issuecomment-5298379206
-X-GitHub-Login: agilesteel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552796
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Not an issue for distribution, but rather a signal to the developer
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+fixes https://hydra.nixos.org/build/341651392
 
-Command: `nixpkgs-review pr 552788`
-Commit: `94418ccbb397c7a652ca28483eff100a70fcf8da`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- sbt (simpleBuildTool)
-- sbt-with-scala-native
+GitHub: https://github.com/NixOS/nixpkgs/pull/552796
+base-commit: 9e0dcbdba3c85a67cd3bc5a41841ef27ad1bbc1d
