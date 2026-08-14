@@ -1,19 +1,20 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "mornepousse" <mornepousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/google-chrome: system-wide module
-Date: Fri, 31 Jul 2026 19:17:47 +0000
-Message-ID: <493396.rc3692831756@nixpkgs.nixlore.dev>
-In-Reply-To: <493396.rc3680056407@nixpkgs.nixlore.dev>
-References: <493396@nixpkgs.nixlore.dev> <493396.rc3680056407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minicom: 2.10 -> 2.11.1
+Date: Fri, 14 Aug 2026 04:31:31 +0000
+Message-ID: <493303.c5289502567@nixpkgs.nixlore.dev>
+In-Reply-To: <493303@nixpkgs.nixlore.dev>
+References: <493303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493396#discussion_r3692831756
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493303#issuecomment-5289502567
+X-GitHub-Login: mornepousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/google-chrome.nix b/nixos/modules/programs/google-chrome.nix
-> @@ -0,0 +1,68 @@
-> +{
+Tested on x86_64-linux. Used it as an actual serial console over a CH340
+adapter at 115200 baud, against two targets: an embedded Debian box and an
+ESP32. RX and TX both fine, and `Ctrl-A` Z/O/X behave as expected.
 
-Hi, thanks for the review, added!! :D
+Note the PR description is stale — it mentions 2.11, but the diff builds
+2.11.1, which is what `minicom --version` prints.
