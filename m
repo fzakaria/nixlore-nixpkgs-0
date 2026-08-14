@@ -1,70 +1,159 @@
 From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.mintotp: init at 0.3.0
-Date: Fri, 14 Aug 2026 19:10:06 +0000
-Message-ID: <552737.patch.df88375402f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.trailbase: init at 0.7.2
+Date: Fri, 14 Aug 2026 19:10:07 +0000
+Message-ID: <552737.patch.ec2d39e9afa3@nixpkgs.nixlore.dev>
 In-Reply-To: <552737@nixpkgs.nixlore.dev>
 References: <552737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552737/commits/df88375402f95afa4d828aea16e07eb04b62bfe6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552737/commits/ec2d39e9afa3388a4e847c480e7d3caea84c34e1
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed as a test dependency of python3Packages.trailbase.
+Python client for TrailBase. Tests run against the packaged server.
 
 Assisted-by: Grok 4.6 (xAI)
 ---
- .../python-modules/mintotp/default.nix        | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/mintotp/default.nix
+ .../python-modules/trailbase/default.nix      | 85 +++++++++++++++++++
+ .../trailbase/use-packaged-server.patch       | 24 ++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 111 insertions(+)
+ create mode 100644 pkgs/development/python-modules/trailbase/default.nix
+ create mode 100644 pkgs/development/python-modules/trailbase/use-packaged-server.patch
 
-diff --git a/pkgs/development/python-modules/mintotp/default.nix b/pkgs/development/python-modules/mintotp/default.nix
+diff --git a/pkgs/development/python-modules/trailbase/default.nix b/pkgs/development/python-modules/trailbase/default.nix
 new file mode 100644
-index 000000000000..188baf5732e4
+index 000000000000..b0c1ef17a86e
 --- /dev/null
-+++ b/pkgs/development/python-modules/mintotp/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/trailbase/default.nix
+@@ -0,0 +1,85 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
-+  setuptools,
++  poetry-core,
++  pythonOlder,
++  httpx,
++  pyjwt,
++  cryptography,
++  pytestCheckHook,
++  mintotp,
++  trailbase,
++  writableTmpDirAsHomeHook,
++  nix-update-script,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "mintotp";
-+  version = "0.3.0";
++  pname = "trailbase";
++  version = "0.7.2";
 +  pyproject = true;
++
++  disabled = pythonOlder "3.13";
 +
 +  src = fetchPypi {
 +    inherit (finalAttrs) pname version;
-+    hash = "sha256-0PTbXts4p0gRIBdqUm6MKVObnoBYHdLcwYEVV9d8+tU=";
++    hash = "sha256-iWdxMgjEPd5RkCRY3JnzuaJ1nW6LOESciTB6j2lzPzM=";
 +  };
 +
-+  build-system = [ setuptools ];
++  # Tests are not on PyPI.
++  prePatch = ''
++    cp -r ${trailbase.src}/client/python/tests tests
++    chmod -R u+w tests
++  '';
 +
-+  pythonImportsCheck = [ "mintotp" ];
++  patches = [ ./use-packaged-server.patch ];
++
++  build-system = [ poetry-core ];
++
++  pythonRelaxDeps = [
++    "httpx"
++    "cryptography"
++  ];
++
++  dependencies = [
++    cryptography
++    httpx
++    pyjwt
++  ];
++
++  nativeCheckInputs = [
++    mintotp
++    pytestCheckHook
++    trailbase
++    writableTmpDirAsHomeHook
++  ];
++
++  preCheck = ''
++    export TRAILBASE_BIN=${lib.getExe trailbase}
++    export TRAILBASE_TESTFIXTURE="$TMPDIR/testfixture"
++    cp -r ${trailbase.src}/client/testfixture "$TRAILBASE_TESTFIXTURE"
++    chmod -R u+w "$TRAILBASE_TESTFIXTURE"
++
++    # promote_anonymous tries to send mail; the fixture has no SMTP.
++    mkdir -p "$TMPDIR/bin"
++    printf '%s\n' '#!/bin/sh' 'cat >/dev/null' > "$TMPDIR/bin/sendmail"
++    chmod +x "$TMPDIR/bin/sendmail"
++    export PATH="$TMPDIR/bin:$PATH"
++  '';
++
++  pythonImportsCheck = [ "trailbase" ];
++
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Minimal TOTP generator";
-+    homepage = "https://github.com/susam/mintotp";
-+    license = lib.licenses.mit;
++    description = "TrailBase client for Python";
++    homepage = "https://pypi.org/project/trailbase/";
++    changelog = "https://github.com/trailbaseio/trailbase/releases";
++    license = with lib.licenses; [
++      asl20
++      osl3
++    ];
 +    maintainers = [ lib.maintainers.lucasew ];
++    teams = [ lib.teams.ngi ];
 +  };
 +})
+diff --git a/pkgs/development/python-modules/trailbase/use-packaged-server.patch b/pkgs/development/python-modules/trailbase/use-packaged-server.patch
+new file mode 100644
+index 000000000000..6fe12376fd8a
+--- /dev/null
++++ b/pkgs/development/python-modules/trailbase/use-packaged-server.patch
+@@ -0,0 +1,24 @@
++--- a/tests/test_client.py
+++++ b/tests/test_client.py
++@@ -37,19 +37,12 @@
++     process: None | subprocess.Popen[bytes]
++ 
++     def __init__(self) -> None:
++-        cwd = os.getcwd()
++-        traildepot = "../testfixture" if cwd.endswith("python") else "client/testfixture"
++-
++-        logger.info("Building TrailBase")
++-        build = subprocess.run(["cargo", "build"])
++-        assert build.returncode == 0, f"{build.stderr}"
+++        traildepot = os.environ["TRAILBASE_TESTFIXTURE"]
++ 
++         logger.info("Starting TrailBase")
++         self.process = subprocess.Popen(
++             [
++-                "cargo",
++-                "run",
++-                "--",
+++                os.environ.get("TRAILBASE_BIN", "trail"),
++                 "--data-dir",
++                 traildepot,
++                 "run",
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ed8bc8d44391..52fd6db199fd 100644
+index 52fd6db199fd..04de9e0acbb4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10592,6 +10592,8 @@ self: super: with self; {
+@@ -20699,6 +20699,8 @@ self: super: with self; {
  
-   miniupnpc = callPackage ../development/python-modules/miniupnpc { };
+   trafilatura = callPackage ../development/python-modules/trafilatura { };
  
-+  mintotp = callPackage ../development/python-modules/mintotp { };
++  trailbase = callPackage ../development/python-modules/trailbase { inherit (pkgs) trailbase; };
 +
-   mip = callPackage ../development/python-modules/mip { };
+   trailrunner = callPackage ../development/python-modules/trailrunner { };
  
-   mir-eval = callPackage ../development/python-modules/mir-eval { };
+   trainer = callPackage ../development/python-modules/trainer { };
