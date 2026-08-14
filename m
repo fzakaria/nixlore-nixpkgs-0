@@ -1,47 +1,19 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ta-lib: cleanup
-Date: Fri, 14 Aug 2026 20:10:30 +0000
-Message-ID: <552749.patch.afea4ae202bf@nixpkgs.nixlore.dev>
-In-Reply-To: <552749@nixpkgs.nixlore.dev>
-References: <552749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jemalloc: enable strictDeps, enable structuredAttrs
+Date: Fri, 14 Aug 2026 20:12:26 +0000
+Message-ID: <552698.r4940848968@nixpkgs.nixlore.dev>
+In-Reply-To: <552698@nixpkgs.nixlore.dev>
+References: <552698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552749/commits/afea4ae202bf400b6b22f950c38870a5c33fb7ae
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552698#pullrequestreview-4940848968
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/ta-lib/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Changes requested.
 
-diff --git a/pkgs/by-name/ta/ta-lib/package.nix b/pkgs/by-name/ta/ta-lib/package.nix
-index 0a03243552c0..7250f9dcf79f 100644
---- a/pkgs/by-name/ta/ta-lib/package.nix
-+++ b/pkgs/by-name/ta/ta-lib/package.nix
-@@ -8,17 +8,24 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ta-lib";
-   version = "0.7.1";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchFromGitHub {
-     owner = "TA-Lib";
-     repo = "ta-lib";
-     tag = "v${finalAttrs.version}";
-     hash = "sha256-tme5YuTWdf4lCsWXF97kSeka7Vmqte0vTjwtaUNN+kA=";
-   };
-+
-   nativeBuildInputs = [ autoreconfHook ];
-+
-   meta = {
-     description = "Add technical analysis to your own financial market trading applications";
-     mainProgram = "ta-lib-config";
-     homepage = "https://ta-lib.org/";
-+    changelog = "https://github.com/TA-Lib/ta-lib-python/blob/${finalAttrs.src.rev}/CHANGELOG";
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [ rafael ];
+Same question as to all other of your recent PRs that enable `strictDeps`, does the output meaningfully change? I.e. does `nix store make-content-addressed` give the same output before and after?
+
+From personal experience, `strictDeps` occasionally stops bash from being picked up by shebang patching and requires something like adding `bashNonInteractive` to `buildInputs`. Or other similar issues that do not cause build failures, but might manifest later, at runtime.
