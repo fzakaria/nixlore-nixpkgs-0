@@ -1,29 +1,27 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cook-cli: re-add server
-Date: Fri, 14 Aug 2026 14:34:53 +0000
-Message-ID: <552347.rc3784624009@nixpkgs.nixlore.dev>
-In-Reply-To: <552347.patch.424cb5bde295@nixpkgs.nixlore.dev>
-References: <552347@nixpkgs.nixlore.dev> <552347.patch.424cb5bde295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rhash: fix cross-compilation to windows
+Date: Fri, 14 Aug 2026 14:44:36 +0000
+Message-ID: <552477.c5294632359@nixpkgs.nixlore.dev>
+In-Reply-To: <552477@nixpkgs.nixlore.dev>
+References: <552477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552347#discussion_r3784624009
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552477#issuecomment-5294632359
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cook-cli/package.nix b/pkgs/by-name/co/cook-cli/package.nix
-> @@ -24,6 +28,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +    ++ lib.optionals withImport [ "import" ]
-> +    ++ lib.optionals withLSP [ "lsp" ];
-> +
-> +  checkFlags = [
-> +    # set to false because it fails a test
-> +    # see this issue https://github.com/cooklang/cookcli/issues/440
-> +    "--skip=test_help_output"
-> +  ];
+## `nixpkgs-review` result
 
-This could be removed with the next release
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/cooklang/cookcli/pull/444/changes#diff-fa5189d479a4d41c181866eee44ab65e00b1dcd8a1e98cca5c2dcf40dcf82f98L319
+Command: `nixpkgs-review pr 552477 --package pkgsCross.mingwW64.rhash`
+Commit: `33bba33e4cbc449fb9a2169f1100ffe7e568450a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsCross.mingwW64.rhash
