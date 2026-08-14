@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.grafana_grafana: 4.43.0 -> 4.45.1
+Subject: Re: [PATCH 0/1] cbom: init at 0.1.1
 Date: Fri, 14 Aug 2026 20:51:48 +0000
-Message-ID: <552606.merged.1786740708@nixpkgs.nixlore.dev>
-In-Reply-To: <552606@nixpkgs.nixlore.dev>
-References: <552606@nixpkgs.nixlore.dev>
+Message-ID: <552643.merged.1786740708@nixpkgs.nixlore.dev>
+In-Reply-To: <552643@nixpkgs.nixlore.dev>
+References: <552643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552606
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552643
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3021c7435156ffb8cc9e75ee4faae64dd7f0de2c.
+Merged into master as bf500f1957c763a18315a7eae1883b2654dca8f8.
