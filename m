@@ -1,17 +1,17 @@
 From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libarchive: enable strictDeps, enable structuredAttrs
-Date: Fri, 14 Aug 2026 20:34:14 +0000
-Message-ID: <551984.r4940996958@nixpkgs.nixlore.dev>
-In-Reply-To: <551984@nixpkgs.nixlore.dev>
-References: <551984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] net-tools: enable strictDeps, enable structuredAttrs, modernize
+Date: Fri, 14 Aug 2026 20:35:16 +0000
+Message-ID: <551975.rc3787003375@nixpkgs.nixlore.dev>
+In-Reply-To: <551975.patch.a66df804a468@nixpkgs.nixlore.dev>
+References: <551975@nixpkgs.nixlore.dev> <551975.patch.a66df804a468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551984#pullrequestreview-4940996958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551975#discussion_r3787003375
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/os-specific/linux/net-tools/default.nix b/pkgs/os-specific/linux/net-tools/default.nix
 
-LGTM, but see my comment from https://github.com/NixOS/nixpkgs/pull/552698#pullrequestreview-4940848968
+I personally really don't like this pattern of guessing an executable name. Not a blocker tho.
