@@ -1,30 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.formulas: init at 1.3.4
-Date: Fri, 14 Aug 2026 15:03:08 +0000
-Message-ID: <552348.rc3784880822@nixpkgs.nixlore.dev>
-In-Reply-To: <552348.patch.6435307ab70d@nixpkgs.nixlore.dev>
-References: <552348@nixpkgs.nixlore.dev> <552348.patch.6435307ab70d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-{beta,devedition}-unwrapped: 154.0b9 -> 154.0b10
+Date: Fri, 14 Aug 2026 15:04:59 +0000
+Message-ID: <552329.merged.1786719899@nixpkgs.nixlore.dev>
+In-Reply-To: <552329@nixpkgs.nixlore.dev>
+References: <552329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552348#discussion_r3784880822
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552329
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinxcontrib-restbuilder/default.nix b/pkgs/development/python-modules/sphinxcontrib-restbuilder/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  pytestCheckHook,
-> +}:
-> +
-> +buildPythonPackage (finalAttrs: {
-> +  pname = "sphinxcontrib-restbuilder";
-> +  version = "0.3";
-> +  pyproject = true;
-> +
-
-```suggestion
-  __structuredAttrs = true;
-
-```
+Merged into master as 2c86850cfcb331314897f9c9e971920a9fd65d2a.
