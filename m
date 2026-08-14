@@ -1,48 +1,48 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/tests/hibernate: disable all shared directories
-Date: Fri, 14 Aug 2026 20:41:55 +0000
-Message-ID: <552774.patch.c04500f01985@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixos/tests/qemu-vm-store: check for virtiofs instead of 9p
+Date: Fri, 14 Aug 2026 20:41:56 +0000
+Message-ID: <552774.patch.97ec03a35edd@nixpkgs.nixlore.dev>
 In-Reply-To: <552774@nixpkgs.nixlore.dev>
 References: <552774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552774/commits/c04500f019853aebcac32e4d5270fca678a90a66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552774/commits/97ec03a35edd482b9ef688811e6fea1f6878cb29
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix | 4 +---
- nixos/tests/hibernate.nix | 2 ++
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/qemu-vm-store.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 647f548ba3d3..e8736824eceb 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -785,9 +785,7 @@ in
-   healthchecks = runTest ./web-apps/healthchecks.nix;
-   hedgedoc = runTest ./hedgedoc.nix;
-   herbstluftwm = runTest ./herbstluftwm.nix;
--  # 9pnet_virtio used to mount /nix partition doesn't support
--  # hibernation. This test happens to work on x86_64-linux but
--  # not on other platforms.
-+  # This test happens to work on x86_64-linux but not on other platforms.
-   hibernate = handleTestOn [ "x86_64-linux" ] ./hibernate.nix {
-     systemdStage1 = false;
-   };
-diff --git a/nixos/tests/hibernate.nix b/nixos/tests/hibernate.nix
-index 53daec48d6c0..24e0c91e84df 100644
---- a/nixos/tests/hibernate.nix
-+++ b/nixos/tests/hibernate.nix
-@@ -29,7 +29,9 @@ makeTest {
-         powerManagement.resumeCommands = "systemctl --no-block restart backdoor.service";
+diff --git a/nixos/tests/qemu-vm-store.nix b/nixos/tests/qemu-vm-store.nix
+index 1824ef559159..00301b6185be 100644
+--- a/nixos/tests/qemu-vm-store.nix
++++ b/nixos/tests/qemu-vm-store.nix
+@@ -51,17 +51,16 @@
+       sharedReadOnly.fail(build_derivation)
+       imageReadOnly.fail(build_derivation)
  
-         virtualisation.emptyDiskImages = [ (2 * config.virtualisation.memorySize) ];
-+        # virtiofs doesn't support hibernation
-         virtualisation.useNixStoreImage = true;
-+        virtualisation.sharedDirectories = lib.mkForce { };
+-    # Checking whether the fs type is 9P is just a proxy to test whether the
+-    # Nix Store is shared. If we switch to a different technology (e.g.
+-    # virtiofs) for sharing, we need to adjust these tests.
++    # Checking whether the fs type is virtiofs is just a proxy to test whether the
++    # Nix Store is shared.
  
-         swapDevices = lib.mkOverride 0 [
-           {
+-    with subtest("Nix store is shared from the host via 9P"):
+-      sharedWritable.succeed("findmnt --kernel --type 9P /nix/.ro-store")
+-      sharedReadOnly.succeed("findmnt --kernel --type 9P /nix/.ro-store")
++    with subtest("Nix store is shared from the host via virtiofs"):
++      sharedWritable.succeed("findmnt --kernel --type virtiofs /nix/.ro-store")
++      sharedReadOnly.succeed("findmnt --kernel --type virtiofs /nix/.ro-store")
+ 
+-    with subtest("Nix store is not shared via 9P"):
+-      imageWritable.fail("findmnt --kernel --type 9P /nix/.ro-store")
+-      imageReadOnly.fail("findmnt --kernel --type 9P /nix/.ro-store")
++    with subtest("Nix store is not shared via virtiofs"):
++      imageWritable.fail("findmnt --kernel --type virtiofs /nix/.ro-store")
++      imageReadOnly.fail("findmnt --kernel --type virtiofs /nix/.ro-store")
+ 
+     with subtest("Nix store is not mounted separately"):
+       rootDevice = fullDisk.succeed("stat -c %d /")
