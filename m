@@ -1,27 +1,44 @@
-From: "mtul0729" <mtul0729@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] siyuan: 3.7.3 -> 3.8.0
-Date: Fri, 14 Aug 2026 09:06:47 +0000
-Message-ID: <552595.c5291535195@nixpkgs.nixlore.dev>
-In-Reply-To: <552595@nixpkgs.nixlore.dev>
-References: <552595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cni-plugin-flannel: update source hash
+Date: Fri, 14 Aug 2026 09:07:36 +0000
+Message-ID: <552589.c5291542551@nixpkgs.nixlore.dev>
+In-Reply-To: <552589@nixpkgs.nixlore.dev>
+References: <552589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552595#issuecomment-5291535195
-X-GitHub-Login: mtul0729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552589#issuecomment-5291542551
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Generated using https://github.com/jian-lin/niriga.
+Run: https://github.com/panchoh/niriga/actions/runs/31786370830/job/94723464496
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 552595`
-Commit: `5cc9a2ebaea4249d6022bc9a09d3331e89f465db`
+Command: `nixpkgs-review pr 552589`
+Commit: `b5fd952888bbc7a13b05a0cf8964b0fd8eae4d89`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cni-plugin-flannel
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552589`
+Commit: `b5fd952888bbc7a13b05a0cf8964b0fd8eae4d89`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- siyuan
+- cni-plugin-flannel
