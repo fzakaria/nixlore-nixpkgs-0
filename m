@@ -1,44 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.microsoft-kiota-authentication-azure: 1.11.7 -> 1.11.8
-Date: Fri, 14 Aug 2026 07:19:53 +0000
-Message-ID: <552565.c5290649652@nixpkgs.nixlore.dev>
-In-Reply-To: <552565@nixpkgs.nixlore.dev>
-References: <552565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] kanidm_1_11: 1.11.0 -> 1.11.1
+Date: Fri, 14 Aug 2026 07:21:42 +0000
+Message-ID: <552569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552565#issuecomment-5290649652
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552569
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #552543.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 552565`
-Commit: `28d5495326bff762cbcfc3a7f715b4740eaeab3c`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 18 packages built:
-
-- authentik
-- parsedmarc
-- prowler
-- python313Packages.microsoft-kiota-authentication-azure
-- python313Packages.microsoft-kiota-serialization-json
-- python313Packages.microsoft-kiota-serialization-multipart
-- python313Packages.microsoft-kiota-serialization-text
-- python313Packages.msgraph-core
-- python313Packages.msgraph-sdk
-- python313Packages.parsedmarc
-- python314Packages.microsoft-kiota-authentication-azure
-- python314Packages.microsoft-kiota-serialization-json
-- python314Packages.microsoft-kiota-serialization-multipart
-- python314Packages.microsoft-kiota-serialization-text
-- python314Packages.msgraph-core
-- python314Packages.msgraph-sdk
-- python314Packages.parsedmarc
-- scoutsuite
+GitHub: https://github.com/NixOS/nixpkgs/pull/552569
+base-commit: e5bcd467cf926a27830bf0bced347f434271ac0c
