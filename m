@@ -1,17 +1,17 @@
-From: "mBornand" <mBornand@users.noreply.github.com>
+From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: librewolf: systematic crash on unlock session
-Date: Thu, 13 Aug 2026 14:09:29 +0000
-Message-ID: <550198.c5281543626@nixpkgs.nixlore.dev>
-In-Reply-To: <550198@nixpkgs.nixlore.dev>
-References: <550198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] grayjay: build frontend in the main derivation; grayjay-libcurlshim: simplify
+Date: Fri, 14 Aug 2026 04:01:46 +0000
+Message-ID: <550255.r4933831700@nixpkgs.nixlore.dev>
+In-Reply-To: <550255@nixpkgs.nixlore.dev>
+References: <550255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550198#issuecomment-5281543626
-X-GitHub-Login: mBornand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550255#pullrequestreview-4933831700
+X-GitHub-Login: Kruziikrel13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two questions that could help reproduce:
-- Is it also the case on later versions? We currently have librewolf 153.0.3
-- Could you provide details on the desktop environment? I could not reproduce it with my configuration of hyprland.
+Approved.
+
+Reviewed-by: Kruziikrel13 <Kruziikrel13@users.noreply.github.com>
