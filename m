@@ -1,15 +1,15 @@
-From: "akotro" <akotro@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacetimedb: 2.8.0 -> 2.8.1
-Date: Fri, 14 Aug 2026 08:59:31 +0000
-Message-ID: <552466.c5291471766@nixpkgs.nixlore.dev>
-In-Reply-To: <552466@nixpkgs.nixlore.dev>
-References: <552466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-health-probe: 0.4.54 -> 0.4.55
+Date: Fri, 14 Aug 2026 08:59:48 +0000
+Message-ID: <552501.merged.1786697988@nixpkgs.nixlore.dev>
+In-Reply-To: <552501@nixpkgs.nixlore.dev>
+References: <552501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552466#issuecomment-5291471766
-X-GitHub-Login: akotro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552501
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as f048621804aba8ad73efbd7fbdc3fc778e5573cb.
