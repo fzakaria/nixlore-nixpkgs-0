@@ -1,25 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] emacsPackages.manualPackages: update on 2025-12-06
-Date: Sat, 08 Aug 2026 14:23:47 +0000
-Message-ID: <468382.rc3740851180@nixpkgs.nixlore.dev>
-In-Reply-To: <468382.patch.834b0372be09@nixpkgs.nixlore.dev>
-References: <468382@nixpkgs.nixlore.dev> <468382.patch.834b0372be09@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinxcontrib-svg2pdfconverter: 1.3.0 -> 2.0.0
+Date: Fri, 14 Aug 2026 17:38:06 +0000
+Message-ID: <468418.c5296354332@nixpkgs.nixlore.dev>
+In-Reply-To: <468418@nixpkgs.nixlore.dev>
+References: <468418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468382#discussion_r3740851180
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468418#issuecomment-5296354332
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/wat-mode/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/wat-mode/package.nix
-> @@ -16,7 +16,7 @@ melpaBuild {
->      hash = "sha256-jV5V3TRY+D3cPSz3yFwVWn9yInhGOYIaUTPEhsOBxto=";
->    };
->  
-> -  passthru.updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
-> +  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-
-I do not see good reason for this change so I reverted it in https://github.com/NixOS/nixpkgs/pull/550498.
-
-Both updateScripts work.
+Done in https://github.com/NixOS/nixpkgs/commit/cef9d97c7842a2e6dd08167317f79480606ae5e1.
