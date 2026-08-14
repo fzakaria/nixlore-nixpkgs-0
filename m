@@ -1,55 +1,61 @@
-From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
+From: "Ardenet" <Ardenet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] stdenv: build OpenBSD static binaries as PIE
-Date: Fri, 14 Aug 2026 03:42:46 +0000
-Message-ID: <552510.patch.0da3b750304d@nixpkgs.nixlore.dev>
-In-Reply-To: <552510@nixpkgs.nixlore.dev>
-References: <552510@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_localsend_1.17.0_=E2=86=92_1.18.1?=
+Date: Fri, 14 Aug 2026 03:44:45 +0000
+Message-ID: <552511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552510/commits/0da3b750304d96c952a4a85ceb08e6fa6f9469dc
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552511
+X-GitHub-Login: Ardenet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenBSD's rcrt0 expects the linker-provided _DYNAMIC symbol.
+### Nixpkgs version
 
-Assisted-by: Codex (GPT-5.6-Sol)
+- Unstable (26.11)
+
+### Package name
+
+localsend
+
+### Upstream version
+
+1.18.1
+
+### Nixpkgs version
+
+1.17.0
+
+### Changelog
+
+https://github.com/localsend/localsend/blob/main/app/assets/CHANGELOG.md
+
+### Additional context
+
+A major feature update that has been delayed has be released on 2026.8.10. Following this, the project team has released 1.18.1 (a hotfix version) on 2026.8.11. Should we consider splitting this into two versions for submission to maintain synchronization between nixpkgs and the upstream project versions?
+
+### Notify maintainers
+
+@sikmir @linsui @Pandapip1
+
 ---
- pkgs/stdenv/adapters.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-index fb15a93de819..c8e12c7ede12 100644
---- a/pkgs/stdenv/adapters.nix
-+++ b/pkgs/stdenv/adapters.nix
-@@ -95,6 +95,8 @@ rec {
-             (mkDerivationSuper args).overrideAttrs (
-               args:
-               (
-+                # OpenBSD's rcrt0 expects the linker-provided _DYNAMIC symbol
-+                # emitted for static PIE executables.
-                 if (args ? NIX_CFLAGS_LINK) then
-                   lib.warn
-                     (
-@@ -103,12 +105,18 @@ rec {
-                       + lib.optionalString (args ? version) "-${args.version}"
-                     )
-                     {
--                      NIX_CFLAGS_LINK = toString (args.NIX_CFLAGS_LINK or "") + " -static";
-+                      NIX_CFLAGS_LINK =
-+                        toString (args.NIX_CFLAGS_LINK or "")
-+                        + " -static"
-+                        + lib.optionalString stdenv.hostPlatform.isOpenBSD " -pie";
-                     }
-                 else
-                   {
-                     env = (args.env or { }) // {
--                      NIX_CFLAGS_LINK = toString (args.env.NIX_CFLAGS_LINK or "") + " -static";
-+                      NIX_CFLAGS_LINK =
-+                        toString (args.env.NIX_CFLAGS_LINK or "")
-+                        + " -static"
-+                        + lib.optionalString stdenv.hostPlatform.isOpenBSD " -pie";
-                     };
-                   }
-               )
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/552511
