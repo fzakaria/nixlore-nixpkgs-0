@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dash: enable structuredAttrs
-Date: Fri, 14 Aug 2026 12:36:43 +0000
-Message-ID: <552003.merged.1786711003@nixpkgs.nixlore.dev>
-In-Reply-To: <552003@nixpkgs.nixlore.dev>
-References: <552003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-coding-agent: Prune development dependencies
+Date: Fri, 14 Aug 2026 12:42:12 +0000
+Message-ID: <552036.merged.1786711332@nixpkgs.nixlore.dev>
+In-Reply-To: <552036@nixpkgs.nixlore.dev>
+References: <552036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552003
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552036
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4396f34ddf43dd0d58147f9a30b7fd1f6754933c.
+Merged into master as d7fb18d46cefae48a7df3d049d2b3934e090d93d.
