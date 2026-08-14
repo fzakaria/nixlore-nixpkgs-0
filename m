@@ -1,45 +1,35 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "poacher" <poacher@poacher.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/tests/mediawiki: reduce code duplication
+Subject: [PATCH 1/2] maintainers: add poacher
 Date: Fri, 14 Aug 2026 20:50:18 +0000
-Message-ID: <552777.patch.478ef0a5bad9@nixpkgs.nixlore.dev>
-In-Reply-To: <552777@nixpkgs.nixlore.dev>
-References: <552777@nixpkgs.nixlore.dev>
+Message-ID: <552778.patch.7a345c2d3f66@nixpkgs.nixlore.dev>
+In-Reply-To: <552778@nixpkgs.nixlore.dev>
+References: <552778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552777/commits/478ef0a5bad9110485f114839bc140c49387ef1f
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552778/commits/7a345c2d3f6691bbed8de338c0a4d4aada12b72d
+X-GitHub-Login: poach3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/mediawiki.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/nixos/tests/mediawiki.nix b/nixos/tests/mediawiki.nix
-index 14c1efe5078b..1257a42f30e3 100644
---- a/nixos/tests/mediawiki.nix
-+++ b/nixos/tests/mediawiki.nix
-@@ -4,12 +4,16 @@ let
-   shared =
-     { pkgs, ... }:
-     {
--      services.mediawiki.enable = true;
--      services.mediawiki.httpd.virtualHost.hostName = "localhost";
--      services.mediawiki.httpd.virtualHost.adminAddr = "root@example.com";
--      services.mediawiki.passwordFile = pkgs.writeText "password" "correcthorsebatterystaple";
--      services.mediawiki.extensions = {
--        ParserFunctions = null;
-+      services.mediawiki = {
-+        enable = true;
-+        httpd.virtualHost = {
-+          hostName = "localhost";
-+          adminAddr = "root@example.com";
-+        };
-+        passwordFile = pkgs.writeText "password" "correcthorsebatterystaple";
-+        extensions = {
-+          ParserFunctions = null;
-+        };
-       };
-     };
- 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a51f0db04b84..ba7f17a52b39 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -22741,6 +22741,12 @@
+     name = "Kevin Mullins";
+     keys = [ { fingerprint = "2CD2 B030 BD22 32EF DF5A  008A 3618 20A4 5DB4 1E9A"; } ];
+   };
++  poacher = {
++    email = "poacher@poacher.dev";
++    github = "poach3r";
++    githubId = 58641438;
++    name = "Henry Matonis";
++  };
+   podium868909 = {
+     email = "89096245@proton.me";
+     github = "podium868909";
