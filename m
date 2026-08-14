@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.pypdf: 6.14.2 -> 6.15.0
-Date: Fri, 14 Aug 2026 11:12:39 +0000
-Message-ID: <551429.merged.1786705959@nixpkgs.nixlore.dev>
-In-Reply-To: <551429@nixpkgs.nixlore.dev>
-References: <551429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [nixos-26.05] fittrackee: mark as insecure by GHSA-rc38-72q6-pc7w
+Date: Fri, 14 Aug 2026 11:23:35 +0000
+Message-ID: <551140.c5292738375@nixpkgs.nixlore.dev>
+In-Reply-To: <551140@nixpkgs.nixlore.dev>
+References: <551140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551140#issuecomment-5292738375
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as d35e2f90da4ef8895648ce7625ec0139c528d3f3.
+I quickly edited the commit message to finally get this merged.
