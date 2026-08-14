@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textual-fastdatatable: 0.14.0 -> 0.16.0
-Date: Fri, 14 Aug 2026 00:33:09 +0000
-Message-ID: <549741.closed.1786667589@nixpkgs.nixlore.dev>
-In-Reply-To: <549741@nixpkgs.nixlore.dev>
-References: <549741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave, brave-origin: 1.93.129 -> 1.93.132
+Date: Fri, 14 Aug 2026 02:02:04 +0000
+Message-ID: <549715.c5288557319@nixpkgs.nixlore.dev>
+In-Reply-To: <549715@nixpkgs.nixlore.dev>
+References: <549715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549741
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549715#issuecomment-5288557319
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Now-released `1.93.136` is security though :thinking: @wazzydotdev can you able to update this?
