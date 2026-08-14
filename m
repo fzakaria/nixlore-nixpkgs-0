@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openocd-adi: 0.12.0-1.3.1-2 -> 0.12.0-1.4.0
-Date: Thu, 13 Aug 2026 21:23:26 +0000
-Message-ID: <547155.c5286550589@nixpkgs.nixlore.dev>
-In-Reply-To: <547155@nixpkgs.nixlore.dev>
-References: <547155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] (Draft) NixOS vars
+Date: Fri, 14 Aug 2026 07:42:38 +0000
+Message-ID: <547171.c5290828935@nixpkgs.nixlore.dev>
+In-Reply-To: <547171@nixpkgs.nixlore.dev>
+References: <547171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547155#issuecomment-5286550589
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#issuecomment-5290828935
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #552426
+There is now https://github.com/NixOS/nix/pull/16300
