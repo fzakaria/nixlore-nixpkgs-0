@@ -1,32 +1,17 @@
-From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wio: enable strictDeps, structuredAttrs
-Date: Fri, 14 Aug 2026 07:40:29 +0000
-Message-ID: <552576.patch.9893e7da9aaf@nixpkgs.nixlore.dev>
-In-Reply-To: <552576@nixpkgs.nixlore.dev>
-References: <552576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifont: fix cross compilation
+Date: Fri, 14 Aug 2026 07:44:21 +0000
+Message-ID: <552574.r4935054298@nixpkgs.nixlore.dev>
+In-Reply-To: <552574@nixpkgs.nixlore.dev>
+References: <552574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552576/commits/9893e7da9aaf0b5629c79c72d21e341feae2673f
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552574#pullrequestreview-4935054298
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wio/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/by-name/wi/wio/package.nix b/pkgs/by-name/wi/wio/package.nix
-index 5c32f37c5756..5177fc94b50e 100644
---- a/pkgs/by-name/wi/wio/package.nix
-+++ b/pkgs/by-name/wi/wio/package.nix
-@@ -50,7 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
-     xwayland
-   ];
- 
--  strictDeps = false; # why is it so hard?
-+  strictDeps = true;
-+  __structuredAttrs = true;
- 
-   env.NIX_CFLAGS_COMPILE = "-Wno-error=maybe-uninitialized";
- 
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
