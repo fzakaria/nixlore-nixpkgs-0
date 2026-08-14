@@ -1,15 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karakeep: 0.33.0 -> 0.33.1
-Date: Fri, 14 Aug 2026 20:04:59 +0000
-Message-ID: <551606.merged.1786737899@nixpkgs.nixlore.dev>
-In-Reply-To: <551606@nixpkgs.nixlore.dev>
-References: <551606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.coverage: 7.15.2 -> 7.15.4
+Date: Fri, 14 Aug 2026 20:10:02 +0000
+Message-ID: <551673.merged.1786738202@nixpkgs.nixlore.dev>
+In-Reply-To: <551673@nixpkgs.nixlore.dev>
+References: <551673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551673
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b58277f4b07a257b80dda93f2d0a7347c15e198f.
+Merged into master as 519f8038a63c95df5b874ec2af21d6c2330bf077.
