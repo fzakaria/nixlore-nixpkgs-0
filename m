@@ -1,27 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sstorytime: init at 0-unstable-2026-08-12
-Date: Fri, 14 Aug 2026 13:49:14 +0000
-Message-ID: <548837.rc3784223371@nixpkgs.nixlore.dev>
-In-Reply-To: <548837.rc3781984132@nixpkgs.nixlore.dev>
-References: <548837@nixpkgs.nixlore.dev> <548837.rc3781984132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dawarich: 1.10.3 -> 1.14.0
+Date: Fri, 14 Aug 2026 14:14:14 +0000
+Message-ID: <548615.r4938034340@nixpkgs.nixlore.dev>
+In-Reply-To: <548615@nixpkgs.nixlore.dev>
+References: <548615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548837#discussion_r3784223371
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548615#pullrequestreview-4938034340
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/sstorytime.nix b/nixos/modules/services/web-apps/sstorytime.nix
-> @@ -0,0 +1,255 @@
-> [...]
-> +      };
-> +      default = { };
-> +      example = {
-> +        POSTGRESQL_URI = "postgresql://sstoryline@/sstoryline?host=/run/postgresql";
-> +      };
-> +      description = ''
-> +        Environment for the service and {command}`sstorytime-run`.
-> +        Null values are omitted. Upstream reads `POSTGRESQL_URI` and `SST_CONFIG_PATH`.
+Approved.
 
-Done
+LGTM
+
+Reviewed-by: hesiod <hesiod@users.noreply.github.com>
