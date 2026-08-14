@@ -1,15 +1,15 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Migrate from fuse (2.x) to fuse3 (3.x)
-Date: Fri, 14 Aug 2026 17:23:37 +0000
-Message-ID: <526161.c5296225595@nixpkgs.nixlore.dev>
-In-Reply-To: <526161@nixpkgs.nixlore.dev>
-References: <526161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-homewizard-energy: 10.1.0 -> 10.2.0
+Date: Fri, 14 Aug 2026 22:44:49 +0000
+Message-ID: <526228.c5298893876@nixpkgs.nixlore.dev>
+In-Reply-To: <526228@nixpkgs.nixlore.dev>
+References: <526228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526161#issuecomment-5296225595
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526228#issuecomment-5298893876
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mark chunkfs blocked by upstream as the current package maintainer is trying to merge a patch for fuse3 https://github.com/NixOS/nixpkgs/pull/552463#issuecomment-5290881435.
+Done in https://github.com/NixOS/nixpkgs/commit/82f6a91164b570f9f82c54dd0a3ef6a22c3812ee.
