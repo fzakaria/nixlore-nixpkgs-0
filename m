@@ -1,15 +1,25 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.228 -> 2.1.232
-Date: Fri, 14 Aug 2026 11:52:17 +0000
-Message-ID: <552535.merged.1786708337@nixpkgs.nixlore.dev>
-In-Reply-To: <552535@nixpkgs.nixlore.dev>
-References: <552535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ml-dtypes: 0.5.4 -> 0.6.0
+Date: Fri, 14 Aug 2026 11:54:25 +0000
+Message-ID: <552337.rc3783420296@nixpkgs.nixlore.dev>
+In-Reply-To: <552337.patch.cb7a58cd19ab@nixpkgs.nixlore.dev>
+References: <552337@nixpkgs.nixlore.dev> <552337.patch.cb7a58cd19ab@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552535
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552337#discussion_r3783420296
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9787b9f4adb4170f6368980d32033f5d8646136a.
+> diff --git a/pkgs/development/python-modules/ml-dtypes/default.nix b/pkgs/development/python-modules/ml-dtypes/default.nix
+> @@ -55,21 +47,19 @@ buildPythonPackage rec {
+>    ];
+>  
+>    preCheck = ''
+> -    # remove src module, so tests use the installed module instead
+> -    mv ./ml_dtypes/tests ./tests
+> -    rm -rf ./ml_dtypes
+> +    rm ml_dtypes/__init__.py
+
+why remove __init__.py?
