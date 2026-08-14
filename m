@@ -1,15 +1,19 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zennotes-desktop: 2.27.0 -> 2.28.1
-Date: Fri, 14 Aug 2026 08:32:56 +0000
-Message-ID: <552487.r4935409293@nixpkgs.nixlore.dev>
-In-Reply-To: <552487@nixpkgs.nixlore.dev>
-References: <552487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-health-probe: 0.4.54 -> 0.4.55
+Date: Fri, 14 Aug 2026 08:37:25 +0000
+Message-ID: <552501.r4935455085@nixpkgs.nixlore.dev>
+In-Reply-To: <552501@nixpkgs.nixlore.dev>
+References: <552501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552487#pullrequestreview-4935409293
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552501#pullrequestreview-4935455085
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: jpds <jpds@users.noreply.github.com>
