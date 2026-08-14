@@ -1,42 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] eclipse-mat: fix launch on darwin, workspace location and window class on linux
-Date: Fri, 14 Aug 2026 21:14:12 +0000
-Message-ID: <552770.c5298233905@nixpkgs.nixlore.dev>
-In-Reply-To: <552770@nixpkgs.nixlore.dev>
-References: <552770@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librewolf-bin-unwrapped: 152.0.5-1 -> 153.0.4-1
+Date: Fri, 14 Aug 2026 21:16:18 +0000
+Message-ID: <552791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552770#issuecomment-5298233905
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552791
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+closes #543996
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+## Things done
 
-Command: `nixpkgs-review pr 552770`
-Commit: [`8b56684d1d21da95bec7cf9bccd5a891b9926c76`](https://github.com/NixOS/nixpkgs/commit/8b56684d1d21da95bec7cf9bccd5a891b9926c76) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8b56684d1d21da95bec7cf9bccd5a891b9926c76..pull/552770/head))
-Merge: [`72d4ffe878e5e9fa0c6d3ac28b917582571e3793`](https://github.com/NixOS/nixpkgs/commit/72d4ffe878e5e9fa0c6d3ac28b917582571e3793)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @dfjay (41841630)
-Logs: https://github.com/dfjay/nixpkgs-review-gha/actions/runs/31841250659/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- eclipse-mat
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- eclipse-mat
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- eclipse-mat
+GitHub: https://github.com/NixOS/nixpkgs/pull/552791
+base-commit: 0f7470c543b6660c8f9df31b59d44314d481a5c2
