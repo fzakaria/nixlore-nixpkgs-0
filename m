@@ -1,40 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.comfy-kitchen: 0.2.33 -> 0.2.35
-Date: Fri, 14 Aug 2026 06:12:48 +0000
-Message-ID: <552538.patch.fd80cedb6a4a@nixpkgs.nixlore.dev>
-In-Reply-To: <552538@nixpkgs.nixlore.dev>
-References: <552538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.228 -> 2.1.232
+Date: Fri, 14 Aug 2026 06:13:32 +0000
+Message-ID: <552535.c5290127200@nixpkgs.nixlore.dev>
+In-Reply-To: <552535@nixpkgs.nixlore.dev>
+References: <552535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552538/commits/fd80cedb6a4a3977d3c52c50b43beea72c56e03d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552535#issuecomment-5290127200
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/comfy-kitchen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/comfy-kitchen/default.nix b/pkgs/development/python-modules/comfy-kitchen/default.nix
-index 322db3afb236..87273d9d5ee4 100644
---- a/pkgs/development/python-modules/comfy-kitchen/default.nix
-+++ b/pkgs/development/python-modules/comfy-kitchen/default.nix
-@@ -17,7 +17,7 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "comfy-kitchen";
--  version = "0.2.33";
-+  version = "0.2.35";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -25,7 +25,7 @@ buildPythonPackage (finalAttrs: {
-     repo = "comfy-kitchen";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-2wiUIF6zWSn8y/FK0czuKcuH5wD1HWNhyiQ2yC7AFT4=";
-+    hash = "sha256-ymNZ4uuM59cOf+neC6tfr+NXH9f7LpF9ml7gsYfB4Fk=";
-   };
- 
-   buildInputs = lib.optionals cudaSupport (
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 552535`
+Commit: [`ed95558baad3ae0b0acc9475a5b3b6476b141f0c`](https://github.com/NixOS/nixpkgs/commit/ed95558baad3ae0b0acc9475a5b3b6476b141f0c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ed95558baad3ae0b0acc9475a5b3b6476b141f0c..pull/552535/head))
+Merge: [`21e48992e4676eead61c3749016fcacd2f89687b`](https://github.com/NixOS/nixpkgs/commit/21e48992e4676eead61c3749016fcacd2f89687b)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/31775253263/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
