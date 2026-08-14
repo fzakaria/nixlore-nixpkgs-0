@@ -1,34 +1,49 @@
-From: "tb148" <tb148@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kdePackages.oxygen: oxygen-demo5 crashes
-Date: Fri, 14 Aug 2026 01:25:31 +0000
-Message-ID: <552327.c5288338129@nixpkgs.nixlore.dev>
-In-Reply-To: <552327@nixpkgs.nixlore.dev>
-References: <552327@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openshot-qt, libopenshot: pin to ffmpeg 8, fix build, update
+Date: Fri, 14 Aug 2026 01:33:21 +0000
+Message-ID: <552495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552327#issuecomment-5288338129
-X-GitHub-Login: tb148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552495
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > If I set `QT_STYLE_OVERRIDE` to `Oxygen` and run `qt5ct`, it crashes too.
-> 
-> Why are you doing that? Just set Oxygen style in the qt5ct GUI
+…026-07-23
 
-I was trying to set the style to Oxygen in the qt5ct GUI. It saved to qt5ct.conf, but once I restart qt5ct with the changed qt5ct.conf it also crashes.
+## Things done
 
-> > Oxygen being simultaneously available and invalid suggests that there is at least something wrong with the style.
-> 
-> Launch any crashing application with `QT_DEBUG_PLUGINS=1` and provide output
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Here is the output of `QT_STYLE_OVERRIDE=Oxygen QT_DEBUG_PLUGINS=1 nix shell nixpkgs#vlc -c vlc 2>vlc.log`
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-[vlc.log](https://github.com/user-attachments/files/31050008/vlc.log)
-
-The most interesting line seems to be line 458:
-
-```
-QLibraryPrivate::loadPlugin failed on "/nix/store/frk3d1pad28fkmva8y5v61nz83rbfp5v-oxygen-6.7.4-qt5/lib/qt-5.15.19/plugins/styles/oxygen5.so" : "Cannot load library /nix/store/frk3d1pad28fkmva8y5v61nz83rbfp5v-oxygen-6.7.4-qt5/lib/qt-5.15.19/plugins/styles/oxygen5.so: (liboxygenstyle5.so.6: cannot open shared object file: No such file or directory)"
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552495
+base-commit: 1c21631155ea2bc6c2885c908f2a6e4a627301da
