@@ -1,17 +1,19 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "kdeldycke" <kdeldycke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] asphalt: init at 2.0.2
-Date: Fri, 14 Aug 2026 04:17:43 +0000
-Message-ID: <506404.c5289415034@nixpkgs.nixlore.dev>
-In-Reply-To: <506404@nixpkgs.nixlore.dev>
-References: <506404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] meta-package-manager: init at 8.3.1
+Date: Fri, 14 Aug 2026 06:37:02 +0000
+Message-ID: <506145.c5290302229@nixpkgs.nixlore.dev>
+In-Reply-To: <506145@nixpkgs.nixlore.dev>
+References: <506145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506404#issuecomment-5289415034
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506145#issuecomment-5290302229
+X-GitHub-Login: kdeldycke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Another ping - could someone please merge this?
+Thanks for the ping @yzhou216, just received the review bot notification this morning! :)
 
-Can you resolve the comments first by the committer, then request another review?
+`aarch64-darwin` failed because of networking-related tests in `click-extra`. So I borrow the `_darwinAllowLocalNetworking = true` workaround that `pytest-httpserver` itself use in `nixpkgs`.
+
+Also used the opportunity to upgrade all package version and rebase on top of `master`.
