@@ -1,37 +1,38 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] calamares-nixos-extensions: don't enable X11 for GNOME
-Date: Fri, 14 Aug 2026 14:42:19 +0000
-Message-ID: <552667.patch.defd9e6097dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] calamares-nixos-extensions: use renamed GNOME options
+Date: Fri, 14 Aug 2026 14:42:20 +0000
+Message-ID: <552667.patch.39cab9b2a1db@nixpkgs.nixlore.dev>
 In-Reply-To: <552667@nixpkgs.nixlore.dev>
 References: <552667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552667/commits/defd9e6097dc8c5d4056aec288c860c199d9cb5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552667/commits/39cab9b2a1db9ffaae2096843057b6e8c894116f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GNOME 50 removed the X11 backend.
+Use the newer `services.displayManager.gdm` and
+`services.desktopManager.gnome` options instead of the deprecated
+`services.xserver.*` options.
 
-(cherry picked from commit d637ac4c84f0a60c293bd77b96a22dd4a22c6fb7)
+(cherry picked from commit 505042a43725350dec24809b5808d68f9b06e33d)
 ---
- .../ca/calamares-nixos-extensions/src/modules/nixos/main.py  | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ .../ca/calamares-nixos-extensions/src/modules/nixos/main.py   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py
-index b078774f4c6c..3f4794914b81 100644
+index 3f4794914b81..b7c57c222a87 100644
 --- a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py
 +++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py
-@@ -117,10 +117,7 @@ cfglocaleextra = """  i18n.extraLocaleSettings = {
- 
+@@ -118,8 +118,8 @@ cfglocaleextra = """  i18n.extraLocaleSettings = {
  """
  
--cfggnome = """  # Enable the X11 windowing system.
--  services.xserver.enable = true;
--
--  # Enable the GNOME Desktop Environment.
-+cfggnome = """  # Enable the GNOME Desktop Environment.
-   services.xserver.displayManager.gdm.enable = true;
-   services.xserver.desktopManager.gnome.enable = true;
+ cfggnome = """  # Enable the GNOME Desktop Environment.
+-  services.xserver.displayManager.gdm.enable = true;
+-  services.xserver.desktopManager.gnome.enable = true;
++  services.displayManager.gdm.enable = true;
++  services.desktopManager.gnome.enable = true;
+ 
+ """
  
