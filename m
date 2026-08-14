@@ -1,12 +1,12 @@
 From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] metals: fix env leaks, add update script, tests, misc cleanups
-Date: Fri, 14 Aug 2026 21:31:37 +0000
-Message-ID: <552786.c5298369988@nixpkgs.nixlore.dev>
-In-Reply-To: <552786@nixpkgs.nixlore.dev>
-References: <552786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] mill: 1.1.7 -> 1.1.8, rework update script
+Date: Fri, 14 Aug 2026 21:32:34 +0000
+Message-ID: <552787.c5298377374@nixpkgs.nixlore.dev>
+In-Reply-To: <552787@nixpkgs.nixlore.dev>
+References: <552787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552786#issuecomment-5298369988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552787#issuecomment-5298377374
 X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 552786`
-Commit: `9b9c9713dffd64e48f21bbdc4bfa5a5f852d3091`
+Command: `nixpkgs-review pr 552787`
+Commit: `142941fdcf873189b43cf8fe075b06401411f212`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- metals
+- mill
+- vyxal
