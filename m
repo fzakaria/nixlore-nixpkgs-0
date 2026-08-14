@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rime-wanxiang: 17.2.2 -> 17.5.8
-Date: Fri, 14 Aug 2026 13:20:10 +0000
-Message-ID: <552648.patch.ae86e69a5687@nixpkgs.nixlore.dev>
-In-Reply-To: <552648@nixpkgs.nixlore.dev>
-References: <552648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flclash: 0.8.94 -> 0.8.95
+Date: Fri, 14 Aug 2026 13:22:41 +0000
+Message-ID: <552592.rc3783965433@nixpkgs.nixlore.dev>
+In-Reply-To: <552592.rc3783543429@nixpkgs.nixlore.dev>
+References: <552592@nixpkgs.nixlore.dev> <552592.rc3783543429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552648/commits/ae86e69a568781d446056a48e4218175ae9ec828
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552592#discussion_r3783965433
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rime-wanxiang/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fl/flclash/package.nix b/pkgs/by-name/fl/flclash/package.nix
+> @@ -119,6 +119,9 @@ flutter344.buildFlutterApplication {
+>    ];
+>  
+>    customSourceBuilders = {
+> +    sqlcipher_flutter_libs = { src, ... }: src;
+> +    sqlite3_flutter_libs = { src, ... }: src;
+> +
 
-diff --git a/pkgs/by-name/ri/rime-wanxiang/package.nix b/pkgs/by-name/ri/rime-wanxiang/package.nix
-index c3b4f59ea453..ed35e0fbb303 100644
---- a/pkgs/by-name/ri/rime-wanxiang/package.nix
-+++ b/pkgs/by-name/ri/rime-wanxiang/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "rime-wanxiang";
--  version = "17.2.2";
-+  version = "17.5.8";
- 
-   src = fetchFromGitHub {
-     owner = "amzxyz";
-     repo = "rime-wanxiang";
-     tag = "v" + finalAttrs.version;
--    hash = "sha256-wMBhRSSo/PwQ8kW7URflrYO5xqB7qCEo1ME+ai0SJQ4=";
-+    hash = "sha256-QAiDWgNzQRjSLvxZVySZ4W2GtJ1swHjuhW8LXul0jhk=";
-   };
- 
-   installPhase = ''
+Modifications were made to `pkgs/development/compilers/dart/package-source-builders` regarding these two packages, but the new version no longer requires them, so they need to be overridden here; logic to fix `pkgs/development/compilers/dart/package-source-builders` exists in other PRs but has not yet been merged.
