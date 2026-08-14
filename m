@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyschlage: 2025.9.0 -> 2026.7.0
-Date: Fri, 14 Aug 2026 22:41:45 +0000
-Message-ID: <543754.closed.1786747305@nixpkgs.nixlore.dev>
-In-Reply-To: <543754@nixpkgs.nixlore.dev>
-References: <543754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goaccess: 1.10.2 -> 1.11
+Date: Fri, 14 Aug 2026 23:26:30 +0000
+Message-ID: <544021.c5299146991@nixpkgs.nixlore.dev>
+In-Reply-To: <544021@nixpkgs.nixlore.dev>
+References: <544021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544021#issuecomment-5299146991
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in #548246.
