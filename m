@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acdi: init at 0.5.2
-Date: Fri, 14 Aug 2026 13:01:38 +0000
-Message-ID: <552637.c5293585178@nixpkgs.nixlore.dev>
-In-Reply-To: <552637@nixpkgs.nixlore.dev>
-References: <552637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mastodon: 4.6.5 -> 4.6.6
+Date: Fri, 14 Aug 2026 13:03:24 +0000
+Message-ID: <552623.c5293601170@nixpkgs.nixlore.dev>
+In-Reply-To: <552623@nixpkgs.nixlore.dev>
+References: <552623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552637#issuecomment-5293585178
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552623#issuecomment-5293601170
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 552637`
-Commit: `9c24b9676250c1e3216f40c9f9212ab743b23d19`
+Command: `nixpkgs-review pr 552623`
+Commit: `8191a53815af4e26429df7bcfab71ae9708c6285`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- acdi
+- mastodon
