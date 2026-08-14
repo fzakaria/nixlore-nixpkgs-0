@@ -1,19 +1,15 @@
-From: "devurandom" <devurandom@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eca: init at 0.173.1
-Date: Sat, 08 Aug 2026 09:07:02 +0000
-Message-ID: <479537.r4888531090@nixpkgs.nixlore.dev>
-In-Reply-To: <479537@nixpkgs.nixlore.dev>
-References: <479537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.datafusion: 52.3.0 -> 53.0.0
+Date: Fri, 14 Aug 2026 18:18:11 +0000
+Message-ID: <479186.c5296712931@nixpkgs.nixlore.dev>
+In-Reply-To: <479186@nixpkgs.nixlore.dev>
+References: <479186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479537#pullrequestreview-4888531090
-X-GitHub-Login: devurandom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479186#issuecomment-5296712931
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: devurandom <devurandom@users.noreply.github.com>
+Done in https://github.com/NixOS/nixpkgs/commit/e24bd9a2d06da5b7b45f6ea1ec3cf68ce808543f.
