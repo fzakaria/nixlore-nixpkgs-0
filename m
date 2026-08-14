@@ -1,19 +1,15 @@
-From: "Feyorsh" <Feyorsh@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gophernicus: init at 3.1.1 with nixos module
-Date: Mon, 10 Aug 2026 17:51:10 +0000
-Message-ID: <443747.r4899492380@nixpkgs.nixlore.dev>
-In-Reply-To: <443747@nixpkgs.nixlore.dev>
-References: <443747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-two-factor-auth: 1.17.0 -> 1.18.1
+Date: Fri, 14 Aug 2026 14:02:09 +0000
+Message-ID: <443644.c5294185117@nixpkgs.nixlore.dev>
+In-Reply-To: <443644@nixpkgs.nixlore.dev>
+References: <443644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443747#pullrequestreview-4899492380
-X-GitHub-Login: Feyorsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443644#issuecomment-5294185117
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Few more things I overlooked initially, everything else looks good
-
-Reviewed-by: Feyorsh <Feyorsh@users.noreply.github.com>
+Done in https://github.com/NixOS/nixpkgs/commit/5c3ce53cc0e1d666e5898b5ecd907c5f00c2de33.
