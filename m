@@ -1,12 +1,12 @@
 From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] bloop: fix completions and jre-less wrapper, add update script
-Date: Fri, 14 Aug 2026 21:24:48 +0000
-Message-ID: <552782.c5298318786@nixpkgs.nixlore.dev>
-In-Reply-To: <552782@nixpkgs.nixlore.dev>
-References: <552782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] coursier: fix update script, restrict platforms, misc cleanup
+Date: Fri, 14 Aug 2026 21:26:11 +0000
+Message-ID: <552784.c5298329045@nixpkgs.nixlore.dev>
+In-Reply-To: <552784@nixpkgs.nixlore.dev>
+References: <552784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552782#issuecomment-5298318786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552784#issuecomment-5298329045
 X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,20 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 552782`
-Commit: `c9576c0fe2c123a33a7c71b5787cc31c8115d03b`
+Command: `nixpkgs-review pr 552784`
+Commit: `3747e0844422099dda4131c786069604c58cd3a7`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 9 packages built:
 
-- bloop
+- changedetection-io
+- coursier
+- jj-pre-push
+- pre-commit
+- python313Packages.pyppeteer-ng
+- python314Packages.pyppeteer-ng
+- scala-runners
+- tt-smi
+- tt-system-tools
