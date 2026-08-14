@@ -1,15 +1,15 @@
-From: "j2udev" <j2udev@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] terragrunt: 1.0.4 -> 1.1.2
-Date: Fri, 14 Aug 2026 13:19:37 +0000
-Message-ID: <544720.c5293759630@nixpkgs.nixlore.dev>
-In-Reply-To: <544720@nixpkgs.nixlore.dev>
-References: <544720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocqPackages.micromega-plugin: 1.1.0 -> 1.1.1
+Date: Fri, 14 Aug 2026 23:29:10 +0000
+Message-ID: <544861.c5299161646@nixpkgs.nixlore.dev>
+In-Reply-To: <544861@nixpkgs.nixlore.dev>
+References: <544861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544720#issuecomment-5293759630
-X-GitHub-Login: j2udev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544861#issuecomment-5299161646
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure what the holdup on this is, it looks like to checks are stuck?  Also since you're still waiting @jlbribeiro mind to bump it to 1.1.3 (released yesterday and adds a pretty important fix for stack dependencies)
+Done in https://github.com/NixOS/nixpkgs/commit/54f8f8a82989783ce771a10c7eb754afaa3880ad.
