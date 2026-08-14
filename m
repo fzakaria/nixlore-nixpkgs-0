@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel-npu-driver: 1.28.0 -> 1.35.0
-Date: Thu, 13 Aug 2026 22:56:57 +0000
-Message-ID: <549075.merged.1786661817@nixpkgs.nixlore.dev>
-In-Reply-To: <549075@nixpkgs.nixlore.dev>
-References: <549075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textual-textarea: cleanup disabled tests
+Date: Fri, 14 Aug 2026 00:31:10 +0000
+Message-ID: <549451.c5287967095@nixpkgs.nixlore.dev>
+In-Reply-To: <549451@nixpkgs.nixlore.dev>
+References: <549451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549075
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549451#issuecomment-5287967095
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as c3debea96a9906981baaccb942f194e5381f6b62.
+The package update was merged in that PR, this is now only a small cleanup.
