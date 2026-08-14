@@ -1,30 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glow: 2.1.2 -> 3.0.0
-Date: Fri, 14 Aug 2026 02:01:17 +0000
-Message-ID: <552205.c5288552206@nixpkgs.nixlore.dev>
-In-Reply-To: <552205@nixpkgs.nixlore.dev>
-References: <552205@nixpkgs.nixlore.dev>
+Subject: Re: kdePackages.oxygen: oxygen-demo5 crashes
+Date: Fri, 14 Aug 2026 02:03:27 +0000
+Message-ID: <552327.c5288565224@nixpkgs.nixlore.dev>
+In-Reply-To: <552327@nixpkgs.nixlore.dev>
+References: <552327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552205#issuecomment-5288552206
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552327#issuecomment-5288565224
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@HigherOrderLogic wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: HigherOrderLogic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: HigherOrderLogic is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+You can use `environment.sessionVariables.LD_LIBRARY_PATH = [ "${pkgs.kdePackages.oxygen.qt5}/lib" ]` as a temporary workaround
