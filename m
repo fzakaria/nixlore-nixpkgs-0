@@ -1,41 +1,27 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scopehal-apps: 0.1.1 -> 0.2.2
-Date: Fri, 14 Aug 2026 10:16:52 +0000
-Message-ID: <552528.c5292177616@nixpkgs.nixlore.dev>
-In-Reply-To: <552528@nixpkgs.nixlore.dev>
-References: <552528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.formulas: init at 1.3.4
+Date: Fri, 14 Aug 2026 10:35:21 +0000
+Message-ID: <552348.rc3782983082@nixpkgs.nixlore.dev>
+In-Reply-To: <552348.patch.3f59e8858f88@nixpkgs.nixlore.dev>
+References: <552348@nixpkgs.nixlore.dev> <552348.patch.3f59e8858f88@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552528#issuecomment-5292177616
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552348#discussion_r3782983082
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/formulas/default.nix b/pkgs/development/python-modules/formulas/default.nix
+> @@ -0,0 +1,146 @@
+> [...]
+> +let
+> +  excelDeps = [
+> +    dictdiffer
+> +    ezodf
+> +    lxml
+> +    openpyxl
+> +  ];
+> +in
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 552528`
-Commit: `4b73ef7e3caf3dcd36e677a261fc8ded43692a0f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- scopehal-apps
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- scopehal-apps
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- scopehal-apps
+imo its better to move this let bind to where its used below
