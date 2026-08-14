@@ -1,62 +1,39 @@
-From: "Jhony Angulo" <leohjaf@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/14] codex: 0.142.5 -> 0.144.1
-Date: Fri, 14 Aug 2026 10:45:58 +0000
-Message-ID: <552615.patch.4dcce686d72f@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/14] codex: 0.144.1 -> 0.144.4
+Date: Fri, 14 Aug 2026 10:45:59 +0000
+Message-ID: <552615.patch.b32e9fd35184@nixpkgs.nixlore.dev>
 In-Reply-To: <552615@nixpkgs.nixlore.dev>
 References: <552615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552615/commits/4dcce686d72f201934df96ae8e531eab652f825f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552615/commits/b32e9fd3518446df905b25a5d4b3a43501c81097
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4e6c396fbc0974adf2d938594afe665df15999fd)
+(cherry picked from commit f361a82ad8e4170a3bcdcfa7816206d8f5fd066e)
 ---
- pkgs/by-name/co/codex/package.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ pkgs/by-name/co/codex/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index bb15ec6f77af..6fa2aff8ea20 100644
+index 6fa2aff8ea20..ad87fcd174e5 100644
 --- a/pkgs/by-name/co/codex/package.nix
 +++ b/pkgs/by-name/co/codex/package.nix
-@@ -26,29 +26,34 @@
+@@ -26,13 +26,13 @@
  }:
  rustPlatform.buildRustPackage (finalAttrs: {
    pname = "codex";
--  version = "0.142.5";
-+  version = "0.144.1";
+-  version = "0.144.1";
++  version = "0.144.4";
  
    src = fetchFromGitHub {
      owner = "openai";
      repo = "codex";
      tag = "rust-v${finalAttrs.version}";
--    hash = "sha256-Ua1UVArTvjHcg3bPK1FYyShYiIUH3AOxtoUTvA4UZwU=";
-+    hash = "sha256-KHgrqIZyAmLhTZSRYbb7huBO8neOib/B1Vx/oPW2nEU=";
+-    hash = "sha256-KHgrqIZyAmLhTZSRYbb7huBO8neOib/B1Vx/oPW2nEU=";
++    hash = "sha256-NmYZxjNFPkRWN4rw+eeka10pJt6/oU3ZoLXBxj3dPRU=";
    };
  
    sourceRoot = "${finalAttrs.src.name}/codex-rs";
- 
--  cargoHash = "sha256-1gDiCB3Nf/0aIm+EoL3g9C0xbCi3cv6TfH5VytjJpOY=";
-+  cargoHash = "sha256-S4dsZXfmKvJItL2XYKyxfhqdCMATEG6oPjrtVRwkuYc=";
- 
-   __structuredAttrs = true;
- 
--  # Match upstream's release build for the codex binary only.
-+  # Match upstream's release build for the codex binary, plus its
-+  # codex-code-mode-host runtime companion for out-of-process V8 execution.
-   cargoBuildFlags = [
-     "--package"
-     "codex-cli"
-+    "--package"
-+    "codex-code-mode-host"
-   ];
-   cargoCheckFlags = [
-     "--package"
-     "codex-cli"
-+    "--package"
-+    "codex-code-mode-host"
-   ];
- 
-   postPatch = ''
