@@ -1,24 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flclash: 0.8.94 -> 0.8.95
-Date: Fri, 14 Aug 2026 13:22:41 +0000
-Message-ID: <552592.rc3783965433@nixpkgs.nixlore.dev>
-In-Reply-To: <552592.rc3783543429@nixpkgs.nixlore.dev>
-References: <552592@nixpkgs.nixlore.dev> <552592.rc3783543429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ausweisapp: 2.5.4 -> 2.5.5
+Date: Fri, 14 Aug 2026 13:24:36 +0000
+Message-ID: <552612.c5293807856@nixpkgs.nixlore.dev>
+In-Reply-To: <552612@nixpkgs.nixlore.dev>
+References: <552612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552592#discussion_r3783965433
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552612#issuecomment-5293807856
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/flclash/package.nix b/pkgs/by-name/fl/flclash/package.nix
-> @@ -119,6 +119,9 @@ flutter344.buildFlutterApplication {
->    ];
->  
->    customSourceBuilders = {
-> +    sqlcipher_flutter_libs = { src, ... }: src;
-> +    sqlite3_flutter_libs = { src, ... }: src;
-> +
+## :white_check_mark: `nixpkgs-review` result
 
-Modifications were made to `pkgs/development/compilers/dart/package-source-builders` regarding these two packages, but the new version no longer requires them, so they need to be overridden here; logic to fix `pkgs/development/compilers/dart/package-source-builders` exists in other PRs but has not yet been merged.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 552612`
+Commit: [`c3b6e356732292c31ab96d8f666d4cdd79d55228`](https://github.com/NixOS/nixpkgs/commit/c3b6e356732292c31ab96d8f666d4cdd79d55228) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c3b6e356732292c31ab96d8f666d4cdd79d55228..pull/552612/head))
+Merge: [`dfce4f64e0fdb59210bd0f8fc5307c3860a9dd80`](https://github.com/NixOS/nixpkgs/commit/dfce4f64e0fdb59210bd0f8fc5307c3860a9dd80)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/31801672637/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ausweisapp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ausweisapp
