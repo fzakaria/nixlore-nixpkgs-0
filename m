@@ -1,43 +1,50 @@
 From: "Vladyslav Pekker" <agilesteel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] sbt: add an install check
-Date: Fri, 14 Aug 2026 21:12:00 +0000
-Message-ID: <552788.patch.ad200d888f86@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] sbt: add a passthru test
+Date: Fri, 14 Aug 2026 21:12:01 +0000
+Message-ID: <552788.patch.75f0cb85baf8@nixpkgs.nixlore.dev>
 In-Reply-To: <552788@nixpkgs.nixlore.dev>
 References: <552788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552788/commits/ad200d888f862ea423c8bb8006476a96c0be9e81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552788/commits/75f0cb85baf8cf79c87de1223cd786ef0bdc764f
 X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nothing verified the built sbt runs. --version --allow-empty needs neither
-a project nor the network, so the runner can be exercised in the sandbox.
+Asserts on the runner version the binary reports, rather than on its exit
+status, and takes finalAttrs.finalPackage so an override is what gets
+tested.
+
+testers.testVersion is not used here because the runner needs a writable
+HOME and --allow-empty to run outside a project.
 
 Assisted-by: Claude Code (Claude Opus 5)
 ---
- pkgs/by-name/sb/sbt/package.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+ pkgs/by-name/sb/sbt/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/by-name/sb/sbt/package.nix b/pkgs/by-name/sb/sbt/package.nix
-index c65ba7b47008..060d2d67ded1 100644
+index 060d2d67ded1..f55ccb8e8ef6 100644
 --- a/pkgs/by-name/sb/sbt/package.nix
 +++ b/pkgs/by-name/sb/sbt/package.nix
-@@ -69,6 +69,18 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
+@@ -7,6 +7,7 @@
+   makeWrapper,
+   zlib,
+   ncurses,
++  runCommand,
+ }:
+ 
+ let
+@@ -81,6 +82,13 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstallCheck
    '';
  
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    # --allow-empty because there is no project here, and the runner reports its
-+    # own version without reaching the network.
++  passthru.tests.version = runCommand "${finalAttrs.pname}-version" { } ''
 +    export HOME="$TMPDIR"
-+    $out/bin/sbt --version --allow-empty | grep -q "${finalAttrs.version}"
-+
-+    runHook postInstallCheck
++    ${lib.getExe finalAttrs.finalPackage} --version --allow-empty > version.txt
++    grep -q 'sbt runner version: ${finalAttrs.version}' version.txt
++    touch $out
 +  '';
 +
    meta = {
