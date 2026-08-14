@@ -1,13 +1,13 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] jetbrains.*: move pkgs to by-name
-Date: Fri, 14 Aug 2026 15:05:15 +0000
-Message-ID: <551369.rc3784896452@nixpkgs.nixlore.dev>
+Date: Fri, 14 Aug 2026 15:10:42 +0000
+Message-ID: <551369.rc3784940544@nixpkgs.nixlore.dev>
 In-Reply-To: <551369.rc3779252182@nixpkgs.nixlore.dev>
 References: <551369@nixpkgs.nixlore.dev> <551369.rc3779252182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551369#discussion_r3784896452
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551369#discussion_r3784940544
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  rust-rover = lib.warnOnInstantiate "'jetbrains.rust-rover' has been renamed to/replaced by 'rust-rover'" rust-rover;
 > +  webstorm = lib.warnOnInstantiate "'jetbrains.webstorm' has been renamed to/replaced by 'webstorm'" webstorm;
 
-So the workflow is I do `clion = toplevel.clion # Added 2026-08-XX`, then later the script gets run, converts it into a warning and later into a drop?
-
-Will i need to do run it later or is this somehow done automatically for the package sets as well? If I need to do it: is it documented somewhere when exactly these need to be converted?
+afaik it is not
