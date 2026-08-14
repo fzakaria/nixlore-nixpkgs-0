@@ -1,15 +1,17 @@
 From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parla: 0.7.6 -> 0.7.8
-Date: Fri, 14 Aug 2026 13:34:02 +0000
-Message-ID: <552471.merged.1786714442@nixpkgs.nixlore.dev>
-In-Reply-To: <552471@nixpkgs.nixlore.dev>
-References: <552471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commafeed: 7.2.1 -> 7.3.0
+Date: Fri, 14 Aug 2026 13:35:09 +0000
+Message-ID: <552365.r4937650568@nixpkgs.nixlore.dev>
+In-Reply-To: <552365@nixpkgs.nixlore.dev>
+References: <552365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552365#pullrequestreview-4937650568
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fc3b877b6e511a0b6094b32ea8b412bef72d4ac.
+Approved.
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
