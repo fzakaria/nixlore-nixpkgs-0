@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bosh-cli: 7.10.8 -> 7.11.3
-Date: Fri, 14 Aug 2026 06:34:00 +0000
-Message-ID: <552547.patch.b9a63cac7307@nixpkgs.nixlore.dev>
-In-Reply-To: <552547@nixpkgs.nixlore.dev>
-References: <552547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Package.python-sat: 1.9.dev7 -> 1.9.dev13
+Date: Fri, 14 Aug 2026 06:40:21 +0000
+Message-ID: <552330.c5290325735@nixpkgs.nixlore.dev>
+In-Reply-To: <552330@nixpkgs.nixlore.dev>
+References: <552330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552547/commits/b9a63cac7307e67b9cf8658fd6d56e03ae770472
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552330#issuecomment-5290325735
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bosh-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bo/bosh-cli/package.nix b/pkgs/by-name/bo/bosh-cli/package.nix
-index be0c350756a0..4323c81ee599 100644
---- a/pkgs/by-name/bo/bosh-cli/package.nix
-+++ b/pkgs/by-name/bo/bosh-cli/package.nix
-@@ -9,13 +9,13 @@
- buildGoModule (finalAttrs: {
-   pname = "bosh-cli";
- 
--  version = "7.10.8";
-+  version = "7.11.3";
- 
-   src = fetchFromGitHub {
-     owner = "cloudfoundry";
-     repo = "bosh-cli";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-MNXmSjkUNFWh0OQNefHAQEeD3TzoLJdLW/1WM9sxJK4=";
-+    sha256 = "sha256-HmL1PvhQsAtV5Dt99GRn6iwkhYicxghF2H0Xy5Ho4x0=";
-   };
-   vendorHash = null;
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552330`
+Commit: `4efa16eca68d256ca46d417d181a092c5566e0d1`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- portmod
+- python313Packages.python-sat
+- python314Packages.python-sat
