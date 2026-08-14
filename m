@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pianoteq.{stage_9, trial_9}: init at 9.1.2
-Date: Tue, 21 Jul 2026 15:23:29 +0000
-Message-ID: <494080.merged.1784647409@nixpkgs.nixlore.dev>
-In-Reply-To: <494080@nixpkgs.nixlore.dev>
-References: <494080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cato-client: 5.5.0.2620 -> 5.6.0.4138
+Date: Fri, 14 Aug 2026 19:26:07 +0000
+Message-ID: <494095.c5297308062@nixpkgs.nixlore.dev>
+In-Reply-To: <494095@nixpkgs.nixlore.dev>
+References: <494095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494080
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/494095#issuecomment-5297308062
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eff25f518ebc775683076d34498bf3df4323f526.
+Deprecated by #520156.
