@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wordpressPackages: add plugins; update
-Date: Fri, 14 Aug 2026 12:50:16 +0000
-Message-ID: <510492.closed.1786711816@nixpkgs.nixlore.dev>
-In-Reply-To: <510492@nixpkgs.nixlore.dev>
-References: <510492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fabric: 3.2.2 -> 3.2.3
+Date: Fri, 14 Aug 2026 20:24:07 +0000
+Message-ID: <510290.c5297825598@nixpkgs.nixlore.dev>
+In-Reply-To: <510290@nixpkgs.nixlore.dev>
+References: <510290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510492
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510290#issuecomment-5297825598
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in https://github.com/NixOS/nixpkgs/commit/74b33ba41fbae2ead356807b854c80bc428c4cf8.
