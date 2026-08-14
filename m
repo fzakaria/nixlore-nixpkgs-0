@@ -1,61 +1,307 @@
-From: "willfish" <willfish@users.noreply.github.com>
+From: "William Fish" <william.michael.fish@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] forte: init at 1.1.0
-Date: Fri, 14 Aug 2026 08:21:09 +0000
-Message-ID: <552583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] forte: init at 1.1.0
+Date: Fri, 14 Aug 2026 08:21:10 +0000
+Message-ID: <552583.patch.72629cee7c45@nixpkgs.nixlore.dev>
+In-Reply-To: <552583@nixpkgs.nixlore.dev>
+References: <552583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552583/commits/72629cee7c453121bbcb2823eedb05162da407c8
 X-GitHub-Login: willfish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [Forte](https://github.com/willfish/forte), a desktop music player. Internet radio works out of the box; a local library plus Subsonic and Jellyfin servers are optional. Playback is built on mpv.
+Add a Go/Wails desktop music player from the upstream v1.1.0 tag.
+Linux gets GTK4/WebKitGTK and desktop assets; Darwin still builds the
+binary and app bundle. Checks use writableTmpDirAsHomeHook.
 
-Packaged with `buildGoModule` from the `v1.1.0` tag under `pkgs/by-name/fo/forte`.
-
-Changelog: https://github.com/willfish/forte/releases/tag/v1.1.0
-
-`meta.platforms` is Linux + Darwin. GTK4/WebKitGTK, desktop entry, and icons are Linux-only. Darwin still builds the binary and `.app` bundle. Hydra-supported systems: `x86_64-linux`, `aarch64-linux`, `aarch64-darwin`. I am the upstream author and listed maintainer (`willfish`).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-Local x86_64-linux evidence: `nix build -f . forte` (sandbox), package `checkPhase` (`ok github.com/willfish/forte`), `versionCheckHook` (`forte 1.1.0`), `./result/bin/forte --help`, and installed desktop/icon files. Check-time HOME uses `writableTmpDirAsHomeHook` rather than a hand-rolled `HOME=` setup.
-
-### Automation/AI disclosure
-
-xAI Grok using `grok-4.6` assisted with the package expression, commit message, and PR description. I drove the intent and remained actively involved in the decisions and wording. I reviewed the final contribution and established confidence through the sandbox build, package tests, version check, binary smoke tests, and installed-asset checks listed above.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Issue: No ticket/issue
+Assisted-by: xAI Grok (grok-4.6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552583
-base-commit: d23e2536a100b5108d22367a9c28785f48e3e4c8
+ pkgs/by-name/fo/forte/package.nix | 276 ++++++++++++++++++++++++++++++
+ 1 file changed, 276 insertions(+)
+ create mode 100644 pkgs/by-name/fo/forte/package.nix
+
+diff --git a/pkgs/by-name/fo/forte/package.nix b/pkgs/by-name/fo/forte/package.nix
+new file mode 100644
+index 000000000000..aa8fdb566b16
+--- /dev/null
++++ b/pkgs/by-name/fo/forte/package.nix
+@@ -0,0 +1,276 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  buildNpmPackage,
++  fetchFromGitHub,
++  pkg-config,
++  makeWrapper,
++  wrapGAppsHook4,
++  imagemagick,
++  desktop-file-utils,
++  mpv,
++  gtk4,
++  webkitgtk_6_0,
++  nodejs_22,
++  ffmpeg,
++  writableTmpDirAsHomeHook,
++  nix-update-script,
++  removeReferencesTo,
++  versionCheckHook,
++  go,
++}:
++
++buildGoModule (
++  finalAttrs:
++  let
++    frontend = buildNpmPackage {
++      pname = "forte-frontend";
++      inherit (finalAttrs) version;
++      src = finalAttrs.src + "/frontend";
++      nodejs = nodejs_22;
++      npmDepsHash = "sha256-2AQVj9sZNYmOx9Qwln7cg7kzVErKg3nQzvVGqWuWPnA=";
++      npmBuildScript = "build";
++      installPhase = ''
++        runHook preInstall
++        mkdir -p $out
++        cp -r dist/* $out/
++        runHook postInstall
++      '';
++    };
++  in
++  {
++    pname = "forte";
++    version = "1.1.0";
++
++    src = fetchFromGitHub {
++      owner = "willfish";
++      repo = "forte";
++      tag = "v${finalAttrs.version}";
++      hash = "sha256-oWJwcQfvYu0cQDT+Br/z6EH3fIRbxw7fACkjUuOfEJ8=";
++    };
++
++    __structuredAttrs = true;
++
++    # Linux vendoring applies Wails GTK patches; Darwin vendorHash is separate.
++    vendorHash =
++      if stdenv.hostPlatform.isDarwin then
++        "sha256-1zMhKwEbh5ef9tjDumsX1bsFvrMk2QvaHyTFqDwVc6E="
++      else
++        "sha256-QlhQms3GnvLVvpQF4r2uEfBOMCCSMtq87PJzo/hmT2k=";
++
++    # Wails vendor tree needs WebView2Loader stubs, and Linux applies GTK patches.
++    modBuildPhase = ''
++      runHook preBuild
++
++      if [ -d vendor ]; then
++        echo "vendor folder exists, please set 'vendorHash = null;' in your expression"
++        exit 10
++      fi
++
++      export GIT_SSL_CAINFO=$NIX_SSL_CERT_FILE
++      go mod download
++
++      # Wails embeds WebView2Loader.dll placeholders that are not present in the
++      # module source used by go mod vendor. Stub empty DLLs so embeds resolve.
++      mod_cache="$(go env GOMODCACHE)"
++      if [ -z "$mod_cache" ]; then
++        mod_cache="''${GOPATH:-$HOME/go}/pkg/mod"
++      fi
++      find "$mod_cache" -type d \( \
++        -path '*/wails/webview2@*/webviewloader' -o \
++        -path '*/wails/v3@*/internal/webview2/webviewloader' \
++      \) 2>/dev/null | while read -r webview2Loader; do
++        chmod -R u+w "$(dirname "$webview2Loader")"
++        mkdir -p "$webview2Loader/x86" "$webview2Loader/x64" "$webview2Loader/arm64"
++        : > "$webview2Loader/x86/WebView2Loader.dll"
++        : > "$webview2Loader/x64/WebView2Loader.dll"
++        : > "$webview2Loader/arm64/WebView2Loader.dll"
++      done
++
++      if (( "''${NIX_DEBUG:-0}" >= 1 )); then
++        goModVendorFlags+=(-v)
++      fi
++      go mod vendor "''${goModVendorFlags[@]}"
++      ${lib.optionalString stdenv.hostPlatform.isLinux ''
++        patch -p1 -d vendor/github.com/wailsapp/wails/v3 < "$src/patches/wails-status-notifier-icon-name.patch"
++        patch -p1 -d vendor/github.com/wailsapp/wails/v3 < "$src/patches/wails-gtk4-transparent-window.patch"
++      ''}
++
++      mkdir -p vendor
++      runHook postBuild
++    '';
++
++    tags = [
++      "production"
++      "nocgo"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [ "gtk4" ];
++
++    ldflags = [
++      "-s"
++      "-w"
++      "-X main.version=${finalAttrs.version}"
++    ];
++
++    subPackages = [ "." ];
++
++    doCheck = true;
++    nativeCheckInputs = [
++      writableTmpDirAsHomeHook
++      ffmpeg
++      mpv
++    ];
++    checkFlags = [
++      "-tags=nocgo"
++    ];
++    # go-mpv (nocgo/purego) dlopens libmpv at package init.
++    preCheck = ''
++      export LD_LIBRARY_PATH="${lib.makeLibraryPath [ mpv ]}:''${LD_LIBRARY_PATH-}"
++    '';
++
++    nativeBuildInputs = [
++      pkg-config
++      makeWrapper
++      removeReferencesTo
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      wrapGAppsHook4
++      imagemagick
++      desktop-file-utils
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      imagemagick
++    ];
++
++    buildInputs = [
++      mpv
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      gtk4
++      webkitgtk_6_0
++    ];
++
++    preBuild = ''
++      rm -rf frontend/dist
++      mkdir -p frontend/dist
++      cp -r ${frontend}/* frontend/dist/
++    '';
++
++    postInstall = ''
++      ${lib.optionalString stdenv.hostPlatform.isLinux ''
++        for size in 16 24 32 48 64 128 256 512; do
++          install -d "$out/share/icons/hicolor/''${size}x''${size}/apps"
++          magick build/appicon.png -resize "''${size}x''${size}" \
++            "$out/share/icons/hicolor/''${size}x''${size}/apps/io.github.willfish.forte.png"
++          cp "$out/share/icons/hicolor/''${size}x''${size}/apps/io.github.willfish.forte.png" \
++            "$out/share/icons/hicolor/''${size}x''${size}/apps/forte.png"
++        done
++        install -Dm644 build/logo.svg $out/share/icons/hicolor/scalable/apps/io.github.willfish.forte.svg
++        install -Dm644 build/logo.svg $out/share/icons/hicolor/scalable/apps/forte.svg
++        install -Dm644 build/tray-idle.svg $out/share/icons/hicolor/scalable/apps/io.github.willfish.forte-tray-idle.svg
++        install -Dm644 build/tray-playing.svg $out/share/icons/hicolor/scalable/apps/io.github.willfish.forte-tray-playing.svg
++        for size in 16 24 32 48; do
++          install -Dm644 "build/tray-idle-''${size}.png" \
++            "$out/share/icons/hicolor/''${size}x''${size}/apps/io.github.willfish.forte-tray-idle.png"
++          install -Dm644 "build/tray-playing-''${size}.png" \
++            "$out/share/icons/hicolor/''${size}x''${size}/apps/io.github.willfish.forte-tray-playing.png"
++        done
++        for theme in green-dark green-light blue-dark blue-light financial-times-dark financial-times-light; do
++          install -Dm644 "build/tray-''${theme}-idle-32.png" \
++            "$out/share/icons/hicolor/32x32/apps/io.github.willfish.forte-tray-''${theme}-idle.png"
++          install -Dm644 "build/tray-''${theme}-playing-32.png" \
++            "$out/share/icons/hicolor/32x32/apps/io.github.willfish.forte-tray-''${theme}-playing.png"
++        done
++        install -Dm644 build/appicon.png $out/share/pixmaps/forte.png
++        install -Dm644 build/linux/forte.desktop $out/share/applications/io.github.willfish.forte.desktop
++        desktop-file-validate $out/share/applications/io.github.willfish.forte.desktop
++      ''}
++
++      ${lib.optionalString stdenv.hostPlatform.isDarwin ''
++        appDir="$out/Applications/Forte.app"
++        mkdir -p "$appDir/Contents"/{MacOS,Resources}
++        cp build/appicon.png "$appDir/Contents/Resources/appicon.png"
++        mkdir -p "$appDir/Contents/Resources/icon.iconset"
++        for s in 16 32 128 256 512; do
++          magick build/appicon.png -resize "''${s}x''${s}" -background none \
++            "$appDir/Contents/Resources/icon.iconset/icon_''${s}x''${s}.png"
++          magick build/appicon.png -resize "''${s}x''${s}" -background none \
++            "$appDir/Contents/Resources/icon.iconset/icon_''${s}x''${s}@2x.png"
++        done
++        cat > "$appDir/Contents/Info.plist" <<PLIST
++        <?xml version="1.0" encoding="UTF-8"?>
++        <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
++        <plist version="1.0">
++        <dict>
++          <key>CFBundleDevelopmentRegion</key>
++          <string>en</string>
++          <key>CFBundleExecutable</key>
++          <string>forte</string>
++          <key>CFBundleIconFile</key>
++          <string>appicon</string>
++          <key>CFBundleIdentifier</key>
++          <string>io.github.willfish.forte</string>
++          <key>CFBundleInfoDictionaryVersion</key>
++          <string>6.0</string>
++          <key>CFBundleName</key>
++          <string>Forte</string>
++          <key>CFBundlePackageType</key>
++          <string>APPL</string>
++          <key>CFBundleShortVersionString</key>
++          <string>${finalAttrs.version}</string>
++          <key>CFBundleVersion</key>
++          <string>${finalAttrs.version}</string>
++          <key>LSMinimumSystemVersion</key>
++          <string>10.13</string>
++          <key>NSHighResolutionCapable</key>
++          <true/>
++        </dict>
++        </plist>
++        PLIST
++        cp $out/bin/forte "$appDir/Contents/MacOS/forte-bin"
++        chmod +x "$appDir/Contents/MacOS/forte-bin"
++        makeWrapper "$appDir/Contents/MacOS/forte-bin" "$appDir/Contents/MacOS/forte" \
++          --prefix DYLD_LIBRARY_PATH : "${lib.makeLibraryPath [ mpv ]}"
++        rm -f $out/bin/forte || true
++        makeWrapper "$appDir/Contents/MacOS/forte" "$out/bin/forte" \
++          --prefix DYLD_LIBRARY_PATH : "${lib.makeLibraryPath [ mpv ]}"
++      ''}
++    '';
++
++    preFixup = lib.optionalString stdenv.hostPlatform.isLinux ''
++      gappsWrapperArgs+=(
++        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ mpv ]}"
++      )
++    '';
++
++    # modernc/sqlite and similar embed toolchain paths; nixpkgs forbids Go in $out.
++    postFixup = ''
++      find "$out" -type f -exec remove-references-to -t ${go} '{}' +
++    '';
++
++    nativeInstallCheckInputs = [ versionCheckHook ];
++    versionCheckProgramArg = "--version";
++    doInstallCheck = true;
++
++    passthru = {
++      inherit frontend;
++      updateScript = nix-update-script { };
++    };
++
++    meta = {
++      description = "Play internet radio and local or streaming music libraries";
++      longDescription = ''
++        Forte is a desktop music player. It plays internet radio out of the box
++        and can optionally manage a local music library plus Subsonic and
++        Jellyfin servers in the same collection. Playback is built on mpv.
++      '';
++      homepage = "https://github.com/willfish/forte";
++      changelog = "https://github.com/willfish/forte/releases/tag/v${finalAttrs.version}";
++      license = lib.licenses.gpl3Only;
++      maintainers = with lib.maintainers; [ willfish ];
++      mainProgram = "forte";
++      platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    };
++  }
++)
