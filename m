@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.ecoflow_cloud: 1.4.1 -> 1.5.0-shp3.9
-Date: Fri, 14 Aug 2026 21:53:13 +0000
-Message-ID: <551780.merged.1786744393@nixpkgs.nixlore.dev>
-In-Reply-To: <551780@nixpkgs.nixlore.dev>
-References: <551780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 153.0.3-1 -> 153.0.4-1
+Date: Fri, 14 Aug 2026 22:19:07 +0000
+Message-ID: <551782.r4941599315@nixpkgs.nixlore.dev>
+In-Reply-To: <551782@nixpkgs.nixlore.dev>
+References: <551782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551780
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551782#pullrequestreview-4941599315
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f76071f7816ae8feac4f9dc199d6f139ef6d322c.
+Approved.
+
+Search config changes work as expected and are the same as in the updated binary package. Tested in a fresh VM. LGTM.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
