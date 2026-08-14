@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "supermarin" <supermarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] airshipper: fix executable patchers and update dependencies
-Date: Fri, 14 Aug 2026 13:57:37 +0000
-Message-ID: <552298.merged.1786715857@nixpkgs.nixlore.dev>
-In-Reply-To: <552298@nixpkgs.nixlore.dev>
-References: <552298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashd: init at v0.2.3
+Date: Fri, 14 Aug 2026 14:07:22 +0000
+Message-ID: <552110.rc3784381308@nixpkgs.nixlore.dev>
+In-Reply-To: <552110.rc3784158364@nixpkgs.nixlore.dev>
+References: <552110@nixpkgs.nixlore.dev> <552110.rc3784158364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552298
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552110#discussion_r3784381308
+X-GitHub-Login: supermarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20d8f181ae25ec335dbe976426bb0215d4f13c0b.
+> diff --git a/pkgs/by-name/ba/bashd/package.nix b/pkgs/by-name/ba/bashd/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    repo = "bashd";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-KTfoOEdgPWVe/1HQnBsTOzhZDK1DP5NRiJewTh+DGmg=";
+> +  };
+> +
+> +  vendorHash = "sha256-B4szacVckxUeF0xndHX3T6FnGTF0BkGo9k8uZUWURVM=";
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+
+sounds good, thanks!
