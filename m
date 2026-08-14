@@ -1,82 +1,73 @@
 From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] foomatic-db{,-ppds}: fix cross-compile with `coreutils`
-Date: Fri, 14 Aug 2026 13:41:01 +0000
-Message-ID: <552653.patch.4d17cbc8a17f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] foomatic-db-engine: move `curl` to `nativeBuildInputs`
+Date: Fri, 14 Aug 2026 13:41:02 +0000
+Message-ID: <552653.patch.11a214a10649@nixpkgs.nixlore.dev>
 In-Reply-To: <552653@nixpkgs.nixlore.dev>
 References: <552653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552653/commits/4d17cbc8a17f136825d86ac78c976a7528691c08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552653/commits/11a214a1064901615f0e840b8ca36f6c8ff0351c
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While stdenv contains `coreutils` as a built-time dependency,
-it is not provided as a runtime dependency by default.
-When cross-compiling, or with `strictDeps`,
-`patchPpdFilesHook` would complain about missing `cat`.
-So we add `coretuils` to `buildInputs`.
----
- pkgs/by-name/fo/foomatic-db-ppds/package.nix | 4 +++-
- pkgs/by-name/fo/foomatic-db/package.nix      | 4 +++-
- 2 files changed, 6 insertions(+), 2 deletions(-)
+...in preparation of `strictDeps`.
 
-diff --git a/pkgs/by-name/fo/foomatic-db-ppds/package.nix b/pkgs/by-name/fo/foomatic-db-ppds/package.nix
-index 95f0721fe6a6..6426c0e949b9 100644
---- a/pkgs/by-name/fo/foomatic-db-ppds/package.nix
-+++ b/pkgs/by-name/fo/foomatic-db-ppds/package.nix
-@@ -5,6 +5,7 @@
-   buildEnv,
-   foomatic-db-engine,
-   stdenv,
-+  coreutils,
-   cups-filters,
-   ghostscript,
-   netpbm,
-@@ -52,6 +53,7 @@ stdenv.mkDerivation {
+Without doing so, this error would arise:
+
+> checking for wget... no
+> checking for curl... no
+> configure: error: "cannot find wget or curl.  You need to install at least one"
+
+(Unfortunatelly, nixfmt reindents all `buildInputs`.)
+---
+ .../by-name/fo/foomatic-db-engine/package.nix | 31 +++++++++----------
+ 1 file changed, 15 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/by-name/fo/foomatic-db-engine/package.nix b/pkgs/by-name/fo/foomatic-db-engine/package.nix
+index b2179b863663..f2868e5431a1 100644
+--- a/pkgs/by-name/fo/foomatic-db-engine/package.nix
++++ b/pkgs/by-name/fo/foomatic-db-engine/package.nix
+@@ -37,26 +37,25 @@ perlPackages.buildPerlPackage rec {
+     perlPackages.XMLLibXML
    ];
  
-   buildInputs = [
-+    coreutils
-     cups-filters
-     ghostscript
-     netpbm
-@@ -77,7 +79,7 @@ stdenv.mkDerivation {
-   # Comments indicate the respective
-   # package the command is contained in.
-   ppdFileCommands = [
--    "cat"
-+    "cat" # coreutils
-     "echo" # coreutils
-     "foomatic-rip" # cups-filters or foomatic-filters
-     "gs" # ghostscript
-diff --git a/pkgs/by-name/fo/foomatic-db/package.nix b/pkgs/by-name/fo/foomatic-db/package.nix
-index 42b27aec5a86..e8b1f10cdb60 100644
---- a/pkgs/by-name/fo/foomatic-db/package.nix
-+++ b/pkgs/by-name/fo/foomatic-db/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  coreutils,
-   cups,
-   cups-filters,
-   ghostscript,
-@@ -26,6 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
+-  buildInputs = [
+-    curl
+-  ]
+-  # provide some "cups-*" commands to `foomatic-{configure,printjob}`
+-  # so that they can manage a local cups server (add queues, add jobs...)
+-  ++ lib.optionals withCupsAccess [
+-    cups
+-    cups-filters
+-  ]
+-  # the commands `foomatic-{configure,getpjloptions}` need
+-  # netcat if they are used to query or alter a network
+-  # printer via AppSocket/HP JetDirect protocol
+-  ++ lib.optional withSocketAccess netcat-gnu
+-  # `foomatic-configure` can be used to access printers that are
+-  # shared via the SMB protocol, but it needs the `smbclient` binary
+-  ++ lib.optional withSMBAccess samba;
++  buildInputs =
++    # provide some "cups-*" commands to `foomatic-{configure,printjob}`
++    # so that they can manage a local cups server (add queues, add jobs...)
++    lib.optionals withCupsAccess [
++      cups
++      cups-filters
++    ]
++    # the commands `foomatic-{configure,getpjloptions}` need
++    # netcat if they are used to query or alter a network
++    # printer via AppSocket/HP JetDirect protocol
++    ++ lib.optional withSocketAccess netcat-gnu
++    # `foomatic-configure` can be used to access printers that are
++    # shared via the SMB protocol, but it needs the `smbclient` binary
++    ++ lib.optional withSMBAccess samba;
  
-   buildInputs = [
-+    coreutils
-     cups
-     cups-filters
-     ghostscript
-@@ -75,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # Comments indicate the respective
-   # package the command is contained in.
-   ppdFileCommands = [
--    "cat"
-+    "cat" # coreutils
-     "date"
-     "printf" # coreutils
-     "rastertohp" # cups
+   nativeBuildInputs = [
+     autoconf
+     automake
++    curl
+     file
+     makeWrapper
+   ];
