@@ -1,31 +1,27 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multi-scrobbler: 0.15.0 -> 0.16.2
-Date: Fri, 14 Aug 2026 12:57:18 +0000
-Message-ID: <550869.c5293542021@nixpkgs.nixlore.dev>
-In-Reply-To: <550869@nixpkgs.nixlore.dev>
-References: <550869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knockoutcitylauncher: init at 2.4.6
+Date: Fri, 14 Aug 2026 14:25:43 +0000
+Message-ID: <550811.rc3784557850@nixpkgs.nixlore.dev>
+In-Reply-To: <550811.patch.7817c77a65fd@nixpkgs.nixlore.dev>
+References: <550811@nixpkgs.nixlore.dev> <550811.patch.7817c77a65fd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550869#issuecomment-5293542021
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550811#discussion_r3784557850
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/kn/knockoutcitylauncher/package.nix b/pkgs/by-name/kn/knockoutcitylauncher/package.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +    mkdir -p "$out/share/${finalAttrs.pname}"
+> +    rm -f "$out/share/${finalAttrs.pname}/resources/default_app.asar"
+> +
+> +    mkdir -p "$out/share/${finalAttrs.pname}"
+> +    cp -r dist/*-unpacked/resources{,.pak} "$out/share/${finalAttrs.pname}"
+> +
+> +    makeWrapper ${lib.getExe electron} "$out/bin/${finalAttrs.pname}" \
+> +      --add-flag $out/share/${finalAttrs.pname}/resources/app.asar \
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 550869`
-Commit: `44e65a3588a97097d32c93a3d5832a7eadd19dc9`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- tests.config-nix-unit
-
-  :white_check_mark: 1 package built:
-
-- multi-scrobbler
+Please replace pname with the literal strings. Any overwrite that changes pname likely breaks the package and this is an anti pattern which is actively being removed.
