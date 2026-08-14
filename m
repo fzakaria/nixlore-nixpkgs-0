@@ -1,17 +1,17 @@
 From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] net-tools: enable strictDeps, enable structuredAttrs, modernize
-Date: Fri, 14 Aug 2026 20:35:23 +0000
-Message-ID: <551975.r4941003397@nixpkgs.nixlore.dev>
-In-Reply-To: <551975@nixpkgs.nixlore.dev>
-References: <551975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libgpg-error: enable strictDeps, enable structuredAttrs
+Date: Fri, 14 Aug 2026 20:36:08 +0000
+Message-ID: <551973.rc3787007617@nixpkgs.nixlore.dev>
+In-Reply-To: <551973.patch.f428ae8e15c6@nixpkgs.nixlore.dev>
+References: <551973@nixpkgs.nixlore.dev> <551973.patch.f428ae8e15c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551975#pullrequestreview-4941003397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551973#discussion_r3787007617
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/li/libgpg-error/package.nix b/pkgs/by-name/li/libgpg-error/package.nix
 
-LGTM, but see my comment from https://github.com/NixOS/nixpkgs/pull/552698#pullrequestreview-4940848968
+`finalAttrs` maybe?
