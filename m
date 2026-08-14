@@ -1,58 +1,83 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "Vladyslav Pekker" <agilesteel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] scala-cli: fish completions, rework update script, cleanup
-Date: Fri, 14 Aug 2026 21:12:45 +0000
-Message-ID: <552789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] scala-cli: use SRI hashes in sources.json
+Date: Fri, 14 Aug 2026 21:12:46 +0000
+Message-ID: <552789.patch.3d0af17bec4a@nixpkgs.nixlore.dev>
+In-Reply-To: <552789@nixpkgs.nixlore.dev>
+References: <552789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552789/commits/3d0af17bec4aa6594e445e462b335b0c60e93c00
 X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Completions and update-script improvements for scala-cli:
+Renames the sha256 key to hash and converts the values, matching current
+nixpkgs style.
 
-- **Fish completions are now installed** — upstream supports bash/zsh/fish, but only the first two were packaged.
-- **A `passthru.tests.completions` syntax-checks all three installed completions** and guards against a regression where the `$0`-derived compdef would bake a store path into the generated files.
-- **`sources.json` switched to SRI hashes**, and the update script was reworked: `writeShellApplication` (ShellCheck at build time), version validation before splicing into Nix expressions, an assets-exist check against the GitHub release before any prefetch, atomic rewrite of `sources.json`, downgrade refusal, and the `commit` protocol.
-- `passthru.tests.version` now tests `finalAttrs.finalPackage` (so overrides are what actually get tested) via `scala-cli version --offline`.
-- `meta.changelog` added; maintainer list sorted.
+The fetched artifacts are unchanged, so the store path stays the same.
 
-Built with all `passthru.tests` on x86_64-linux; the binary exercised by hand (`scala-cli version --offline`, compile+run of a real script), including under a hostile `JAVA_HOME=/nonexistent`; `nixpkgs-vet` passes. One of nine independent per-tool cleanups of the Scala toolchain.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-Automation disclosure: the commits (see their `Assisted-by:` trailers) and this summary were prepared with assistance from Claude Code (Claude Opus 5). All changes were reviewed, built, and manually exercised by the author.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552789
-base-commit: fe3315bc460b16b01630c6451569cf5053b9e2cd
+ pkgs/by-name/sc/scala-cli/package.nix  | 2 +-
+ pkgs/by-name/sc/scala-cli/sources.json | 6 +++---
+ pkgs/by-name/sc/scala-cli/update.nix   | 6 +++---
+ 3 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/sc/scala-cli/package.nix b/pkgs/by-name/sc/scala-cli/package.nix
+index 328185e77d2b..894d42f38580 100644
+--- a/pkgs/by-name/sc/scala-cli/package.nix
++++ b/pkgs/by-name/sc/scala-cli/package.nix
+@@ -44,7 +44,7 @@ stdenv.mkDerivation {
+     in
+     fetchurl {
+       url = "https://github.com/Virtuslab/scala-cli/releases/download/v${version}/${asset.asset}";
+-      sha256 = asset.sha256;
++      inherit (asset) hash;
+     };
+   unpackPhase = ''
+     runHook preUnpack
+diff --git a/pkgs/by-name/sc/scala-cli/sources.json b/pkgs/by-name/sc/scala-cli/sources.json
+index 30008296d9fa..9ebfcfc5ef63 100644
+--- a/pkgs/by-name/sc/scala-cli/sources.json
++++ b/pkgs/by-name/sc/scala-cli/sources.json
+@@ -3,15 +3,15 @@
+   "assets": {
+     "aarch64-darwin": {
+       "asset": "scala-cli-aarch64-apple-darwin.gz",
+-      "sha256": "1n04im0mzzfik8dkjmg9gad6lnkch97ni7h4ana5fk3g41l2xhkz"
++      "hash": "sha256-f8IuaCBvTFeUVQSeaE+CbFpqmnrpVTkbmtH9X0GNBNg="
+     },
+     "aarch64-linux": {
+       "asset": "scala-cli-aarch64-pc-linux.gz",
+-      "sha256": "0q9r3024847cgy9y6gskjb4k24rran6zbvz327mcfwcx8dbp459d"
++      "hash": "sha256-LRVyV0OdccfqEePv9Y1VORMxyZJTP+OTf+wQRAQYOWE="
+     },
+     "x86_64-linux": {
+       "asset": "scala-cli-x86_64-pc-linux.gz",
+-      "sha256": "093rag4iwfdlhsgdl6dxc85y1lygvyrpdi353zl9qjjx62vlqdin"
++      "hash": "sha256-NjZMtzBdSpzoH2XEdrPfz9PgC2K9GdqehrQ5HslTeSQ="
+     }
+   }
+ }
+diff --git a/pkgs/by-name/sc/scala-cli/update.nix b/pkgs/by-name/sc/scala-cli/update.nix
+index 6fad7c96e307..d7dfcfc69649 100644
+--- a/pkgs/by-name/sc/scala-cli/update.nix
++++ b/pkgs/by-name/sc/scala-cli/update.nix
+@@ -43,13 +43,13 @@ writeShellScript "${pname}-update-script" ''
+     asset=$(jq ".assets.\"$platform\".asset" --raw-output < $sources_json)
+     release_asset_url="https://github.com/Virtuslab/scala-cli/releases/download/v$latest_version/$asset"
+ 
+-    asset_hash=$(nix-prefetch-url "$release_asset_url")
++    asset_hash=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url "$release_asset_url")")
+ 
+     asset_object=$(jq --compact-output --null-input \
+       --arg asset "$asset" \
+-      --arg sha256 "$asset_hash" \
++      --arg hash "$asset_hash" \
+       --arg platform "$platform" \
+-      '{asset: $asset, sha256: $sha256, platform: $platform}')
++      '{asset: $asset, hash: $hash, platform: $platform}')
+     platform_assets+=($asset_object)
+   done
+ 
