@@ -1,27 +1,34 @@
 From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] antigravity-hub: init at 2.12.2
-Date: Fri, 14 Aug 2026 18:45:32 +0000
-Message-ID: <524225.rc3786355778@nixpkgs.nixlore.dev>
+Date: Fri, 14 Aug 2026 18:46:27 +0000
+Message-ID: <524225.rc3786361330@nixpkgs.nixlore.dev>
 In-Reply-To: <524225.patch.a89bc30a9c73@nixpkgs.nixlore.dev>
 References: <524225@nixpkgs.nixlore.dev> <524225.patch.a89bc30a9c73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524225#discussion_r3786355778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524225#discussion_r3786361330
 X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/antigravity-hub/package.nix b/pkgs/by-name/an/antigravity-hub/package.nix
-> @@ -0,0 +1,183 @@
+> diff --git a/pkgs/by-name/an/antigravity-hub/update.sh b/pkgs/by-name/an/antigravity-hub/update.sh
+> @@ -0,0 +1,110 @@
 > [...]
-> +    cp -r . $out/share/antigravity/
 > +
-> +    mkdir -p $out/bin
-> +    makeWrapper $out/share/antigravity/antigravity $out/bin/antigravity \
-> +      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
-> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath desktopLibs} \
-> +      --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}" \
-> +      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}"
+> +    if [[ -z "$ver" || -z "$exec_id" ]]; then
+> +        echo "Error: Failed to parse version or execution ID from $manifest_url" >&2
+> +        exit 1
+> +    fi
+> +
+> +    echo "$ver" "$exec_id"
+> +}
 
-Same, I think adding `wrapGAppsHook3` (/ `gappsWrapperArgs`) to `nativeBuildInputs` automatically handles GTK schema environment paths
+couldn't it be something way simpler akin to
+
+```sh
+    resolve_platform() {
+      local manifest_url="${MANIFEST_BASE_URL}/latest-$1-linux.yml"
+      curl -sfL "$manifest_url" | yq eval '.version + " " + .files[0].url' -
+    }
+```
