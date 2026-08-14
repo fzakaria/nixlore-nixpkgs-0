@@ -1,27 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] jetbrains.*: move pkgs to by-name
-Date: Fri, 14 Aug 2026 15:10:42 +0000
-Message-ID: <551369.rc3784940544@nixpkgs.nixlore.dev>
-In-Reply-To: <551369.rc3779252182@nixpkgs.nixlore.dev>
-References: <551369@nixpkgs.nixlore.dev> <551369.rc3779252182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] tcl*: enable strictDeps and structuredAttrs, modernize
+Date: Fri, 14 Aug 2026 15:28:07 +0000
+Message-ID: <551143.r4938759293@nixpkgs.nixlore.dev>
+In-Reply-To: <551143@nixpkgs.nixlore.dev>
+References: <551143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551369#discussion_r3784940544
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551143#pullrequestreview-4938759293
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-> @@ -1,128 +1,67 @@
-> [...]
-> +  mps = lib.warnOnInstantiate "'jetbrains.mps' has been renamed to/replaced by 'jetbrains-mps'" jetbrains-mps;
-> +  phpstorm = lib.warnOnInstantiate "'jetbrains.phpstorm' has been renamed to/replaced by 'phpstorm'" phpstorm;
-> +  pycharm = lib.warnOnInstantiate "'jetbrains.pycharm' has been renamed to/replaced by 'pycharm'" pycharm;
-> +  pycharm-oss = lib.warnOnInstantiate "'jetbrains.pycharm-oss' has been renamed to/replaced by 'pycharm-oss'" pycharm-oss;
-> +  rider = lib.warnOnInstantiate "'jetbrains.rider' has been renamed to/replaced by 'rider'" rider;
-> +  ruby-mine = lib.warnOnInstantiate "'jetbrains.ruby-mine' has been renamed to/replaced by 'ruby-mine'" ruby-mine;
-> +  rust-rover = lib.warnOnInstantiate "'jetbrains.rust-rover' has been renamed to/replaced by 'rust-rover'" rust-rover;
-> +  webstorm = lib.warnOnInstantiate "'jetbrains.webstorm' has been renamed to/replaced by 'webstorm'" webstorm;
+Approved.
 
-afaik it is not
+Reviewed-by: greg-hellings <greg-hellings@users.noreply.github.com>
