@@ -1,51 +1,94 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.transformer-engine: 2.17.1 -> 2.18
-Date: Fri, 14 Aug 2026 20:40:43 +0000
-Message-ID: <552773@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.transformer-engine: 2.17.1 -> 2.18
+Date: Fri, 14 Aug 2026 20:40:44 +0000
+Message-ID: <552773.patch.befeb1cde6dd@nixpkgs.nixlore.dev>
+In-Reply-To: <552773@nixpkgs.nixlore.dev>
+References: <552773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552773/commits/befeb1cde6ddb36fe8de779934d28362394ce0c0
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/NVIDIA/TransformerEngine/compare/v2.17.1...v2.18
+
 Changelog: https://github.com/NVIDIA/TransformerEngine/releases/tag/v2.18
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552773
-base-commit: 8411df742f0a7e47b95bff1207ba139b14b7f167
+ .../python-modules/transformer-engine/default.nix   | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/transformer-engine/default.nix b/pkgs/development/python-modules/transformer-engine/default.nix
+index 437fac99f160..5f1805f5dc68 100644
+--- a/pkgs/development/python-modules/transformer-engine/default.nix
++++ b/pkgs/development/python-modules/transformer-engine/default.nix
+@@ -15,6 +15,7 @@
+   # build-system
+   cmake,
+   ninja,
++  nvidia-cudnn-frontend,
+   pybind11,
+   setuptools,
+   # jax-only
+@@ -23,6 +24,9 @@
+   # pytorch-only:
+   torch,
+ 
++  # buildInputs
++  nlohmann_json,
++
+   # dependencies
+   importlib-metadata,
+   packaging,
+@@ -82,7 +86,7 @@ let
+ in
+ buildPythonPackage.override { stdenv = backendStdenv; } (finalAttrs: {
+   pname = "transformer-engine";
+-  version = "2.17.1";
++  version = "2.18";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -92,7 +96,7 @@ buildPythonPackage.override { stdenv = backendStdenv; } (finalAttrs: {
+     tag = "v${finalAttrs.version}";
+     # Their CMakeLists.txt does not easily let us inject dependencies
+     fetchSubmodules = true;
+-    hash = "sha256-W9aWSmYCV7wYrLSAlYE2prfPfucXkPjWGA7NAMfBJ9E=";
++    hash = "sha256-NKky2b5grlfVdWsPf6HO4QZAvVuibCKvmfU0DxUIfvs=";
+   };
+ 
+   patches = optionals cudaSupport [
+@@ -114,7 +118,7 @@ buildPythonPackage.override { stdenv = backendStdenv; } (finalAttrs: {
+     ''
+       substituteInPlace pyproject.toml \
+         --replace-fail "pybind11[global]" "pybind11" \
+-        --replace-fail '"pip", "torch>=2.1", "jax>=0.5.0", "flax>=0.7.1"' ""
++        --replace-fail '"pip", "torch>=2.1", "jax>=0.5.0", "flax>=0.7.1",' ""
+     ''
+     # Hardcode the path to the output store path that transformer_engine will use to import
+     # - libtransformer_engine.so
+@@ -180,6 +184,7 @@ buildPythonPackage.override { stdenv = backendStdenv; } (finalAttrs: {
+   build-system = [
+     cmake
+     ninja
++    nvidia-cudnn-frontend
+     pybind11
+     setuptools
+   ]
+@@ -217,6 +222,7 @@ buildPythonPackage.override { stdenv = backendStdenv; } (finalAttrs: {
+     cudaPackages.libcusolver # cusolverDn.h
+     cudaPackages.libcusparse # cusparse.h
+     cudaPackages.nccl # nccl.h
++    nlohmann_json
+     pybind11 # pybind11/pybind11.h
+   ]
+   ++ optionals withMpi [
+@@ -298,6 +304,7 @@ buildPythonPackage.override { stdenv = backendStdenv; } (finalAttrs: {
+     changelog = "https://github.com/NVIDIA/TransformerEngine/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
++    teams = [ lib.teams.cuda ];
+     broken = !cudaSupport;
+   };
+ })
