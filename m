@@ -1,15 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnu-smalltalk: remove gtk2 support
-Date: Fri, 14 Aug 2026 02:47:17 +0000
-Message-ID: <550547.c5288822340@nixpkgs.nixlore.dev>
-In-Reply-To: <550547@nixpkgs.nixlore.dev>
-References: <550547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ci/github-script: prep for typescript, convert check-target-branch
+Date: Fri, 14 Aug 2026 08:12:06 +0000
+Message-ID: <550500.c5291070109@nixpkgs.nixlore.dev>
+In-Reply-To: <550500@nixpkgs.nixlore.dev>
+References: <550500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550547#issuecomment-5288822340
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550500#issuecomment-5291070109
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm unsure, I have been just focused on removing gtk2 where possible.
+This means that every PR with a base before this was merged needs rebasing when pushed to again, I guess? That’s quite a long tail; I think a fallback would be warranted even now.
