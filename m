@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_25: 1.25.12 -> 1.25.13
-Date: Fri, 14 Aug 2026 06:53:54 +0000
-Message-ID: <552453.c5290422930@nixpkgs.nixlore.dev>
-In-Reply-To: <552453@nixpkgs.nixlore.dev>
-References: <552453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moonlight-qt: 6.1.0 -> 6.1.0-unstable-2026-08-06, update to ffmpeg9
+Date: Fri, 14 Aug 2026 06:55:31 +0000
+Message-ID: <552544.c5290435292@nixpkgs.nixlore.dev>
+In-Reply-To: <552544@nixpkgs.nixlore.dev>
+References: <552544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552453#issuecomment-5290422930
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552544#issuecomment-5290435292
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #552550
+Thanks!!!!!
+I use this package a lot for my dev workflow so I just wanted to make sure.
