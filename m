@@ -1,50 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/29] home-assistant-custom-components.browser-mod: 3.2.0 -> 3.2.1
-Date: Fri, 14 Aug 2026 19:53:24 +0000
-Message-ID: <552745.patch.55bd39c8cc4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/29] home-assistant-custom-components.daikin_onecta: 4.6.13 -> 4.6.15
+Date: Fri, 14 Aug 2026 19:53:25 +0000
+Message-ID: <552745.patch.5dcc1416f7f0@nixpkgs.nixlore.dev>
 In-Reply-To: <552745@nixpkgs.nixlore.dev>
 References: <552745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552745/commits/55bd39c8cc4a67380b2d3bcfd205859eadd6681f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552745/commits/5dcc1416f7f0fc3cfc4040d3a1979832e8a07db3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/thomasloven/hass-browser_mod/compare/v3.2.0...v3.2.1
+Diff: https://github.com/jwillemsen/daikin_onecta/compare/v4.6.13...v4.6.15
 
-Changelog: https://github.com/thomasloven/hass-browser_mod/blob/v3.2.1/CHANGELOG.md
+Changelog: https://github.com/jwillemsen/daikin_onecta/releases/tag/v4.6.15
 ---
- .../custom-components/browser-mod/package.nix               | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../custom-components/daikin_onecta/package.nix               | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix b/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix
-index d32f3dd07261..ad11fe3124ba 100644
---- a/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/browser-mod/package.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix b/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
+index 563e201fbcad..7891d1194a20 100644
+--- a/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
+@@ -7,13 +7,13 @@
  buildHomeAssistantComponent rec {
-   owner = "thomasloven";
-   domain = "browser_mod";
--  version = "3.2.0";
-+  version = "3.2.1";
+   owner = "jwillemsen";
+   domain = "daikin_onecta";
+-  version = "4.6.13";
++  version = "4.6.15";
  
    src = fetchFromGitHub {
-     inherit owner;
-     repo = "hass-browser_mod";
+     owner = "jwillemsen";
+     repo = "daikin_onecta";
      tag = "v${version}";
--    hash = "sha256-85s68pLPQJApVyTVd6XCL5SMBuzmGVwTXbiGHd/6FGU=";
-+    hash = "sha256-G/cxktjreZq2rC0oo54hDAUcFuZTz7LZM8+5Hb2PBKA=";
+-    hash = "sha256-8fQ3BevlZUlfMHhf9leZtIwCMegBbe4GeZEWfdsUQOo=";
++    hash = "sha256-pIb6Jxst7CuxvPo0mqXXEiOlI3ISIYmk+JWstjqqHos=";
    };
  
-   nativeBuildInputs = [
-@@ -27,7 +27,7 @@ buildHomeAssistantComponent rec {
- 
-   npmDeps = fetchNpmDeps {
-     inherit src;
--    hash = "sha256-MbTb2x4uUGUGtAD600yPfnjdxmhR2ujeP3LqJTcjDHE=";
-+    hash = "sha256-L7SgaFMhDvFNFWcxjArghveXF3w7pgIHbppfPppq+hs=";
-   };
- 
-   npmBuildScript = "build";
+   meta = {
