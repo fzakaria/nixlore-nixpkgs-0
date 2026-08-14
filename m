@@ -1,44 +1,44 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libpq: 18.4 -> 18.16
-Date: Fri, 14 Aug 2026 20:34:03 +0000
-Message-ID: <552771.patch.1e1128d44308@nixpkgs.nixlore.dev>
-In-Reply-To: <552771@nixpkgs.nixlore.dev>
-References: <552771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskjuggler: 3.8.1 -> 3.8.4, fix net-imap vulnerabilty
+Date: Fri, 14 Aug 2026 20:35:01 +0000
+Message-ID: <552761.c5297921019@nixpkgs.nixlore.dev>
+In-Reply-To: <552761@nixpkgs.nixlore.dev>
+References: <552761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552771/commits/1e1128d44308d31fef7d5372bafe89d9bd496eca
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552761#issuecomment-5297921019
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release Notes:
-https://www.postgresql.org/about/news/postgresql-186-1711-1615-1519-1424-and-19-beta-3-released-3365/
+## :white_check_mark: `nixpkgs-review` result
 
-Note: 18.5 was not shipped due to a regression.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eb39ed`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eb39ede13ae3cbb7e537088d8225e11ff156695))
+
+Command: `nixpkgs-review pr 552761`
+Commit: [`d96a126ee8f0a2eb5d49fd3fdc166103700583e6`](https://github.com/NixOS/nixpkgs/commit/d96a126ee8f0a2eb5d49fd3fdc166103700583e6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d96a126ee8f0a2eb5d49fd3fdc166103700583e6..pull/552761/head))
+Merge: [`c8c0bc0859ab52ff2676efa67be330123434ad9b`](https://github.com/NixOS/nixpkgs/commit/c8c0bc0859ab52ff2676efa67be330123434ad9b)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/31838115936/attempts/1
+
 ---
- pkgs/servers/sql/postgresql/libpq.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/servers/sql/postgresql/libpq.nix b/pkgs/servers/sql/postgresql/libpq.nix
-index 5ea0c5113225..96c05fdf54c6 100644
---- a/pkgs/servers/sql/postgresql/libpq.nix
-+++ b/pkgs/servers/sql/postgresql/libpq.nix
-@@ -40,14 +40,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libpq";
--  version = "18.4";
-+  version = "18.6";
- 
-   src = fetchFromGitHub {
-     owner = "postgres";
-     repo = "postgres";
-     # rev, not tag, on purpose: see generic.nix.
--    rev = "refs/tags/REL_18_4";
--    hash = "sha256-Ac/Dqcj8vjcW3my5vsnKaMiQqTq/HPtUzckJ3SMyrfA=";
-+    rev = "refs/tags/REL_18_6";
-+    hash = "sha256-ySffxlG7jlNyzx++BmIN+WuaQ9TMAJt/qER9wIjd6B8=";
-   };
- 
-   __structuredAttrs = true;
+  :white_check_mark: 1 package built:
+
+- taskjuggler
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- taskjuggler
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- taskjuggler
