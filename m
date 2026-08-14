@@ -1,12 +1,12 @@
 From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cunit: enable strictDeps, enable structuredAttrs
-Date: Fri, 14 Aug 2026 18:01:07 +0000
-Message-ID: <551853.r4939956020@nixpkgs.nixlore.dev>
-In-Reply-To: <551853@nixpkgs.nixlore.dev>
-References: <551853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] patchelfUnstable: enable strictDeps, enable structuredAttrs, modernize
+Date: Fri, 14 Aug 2026 18:01:25 +0000
+Message-ID: <551840.r4939958117@nixpkgs.nixlore.dev>
+In-Reply-To: <551840@nixpkgs.nixlore.dev>
+References: <551840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551853#pullrequestreview-4939956020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551840#pullrequestreview-4939958117
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
