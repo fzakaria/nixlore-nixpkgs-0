@@ -1,25 +1,53 @@
-From: "jf-uu" <jf-uu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: multi-scrobbler
-Date: Fri, 14 Aug 2026 12:56:35 +0000
-Message-ID: <552618.c5293535533@nixpkgs.nixlore.dev>
-In-Reply-To: <552618@nixpkgs.nixlore.dev>
-References: <552618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cbom: init at 0.1.1
+Date: Fri, 14 Aug 2026 12:58:22 +0000
+Message-ID: <552643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552618#issuecomment-5293535533
-X-GitHub-Login: jf-uu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552643
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Missed that PR - agreed probably just best waiting for that. In the meantime I'm using this overlay:
-```nix
-(final: prev: {
-  multi-scrobbler = prev.multi-scrobbler.overrideAttrs (prevAttrs: {
-    npmDeps = final.fetchNpmDeps {
-      inherit (prevAttrs.npmDeps) src name fetcherVersion;
-      hash = "sha256-vtBKgMLnwoM3beu4Ar9lkqRXKfSoS7XL2dxIHdBxfbI=";
-    };
-  });
-})
-```
+CBOM Generator & PQC Readiness Scanner
+
+https://github.com/qelens/cbom
+
+Related to https://github.com/NixOS/nixpkgs/issues/81418
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552643
+base-commit: 796682553ec7cc1547732fa7911e6a024e644bd5
