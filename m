@@ -1,40 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.whenever: 0.10.4 -> 0.10.5
-Date: Fri, 14 Aug 2026 13:52:16 +0000
-Message-ID: <552658.patch.2d6708a1fb66@nixpkgs.nixlore.dev>
-In-Reply-To: <552658@nixpkgs.nixlore.dev>
-References: <552658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify: update ffmpeg from 4 to 7
+Date: Fri, 14 Aug 2026 13:59:46 +0000
+Message-ID: <552655.c5294161225@nixpkgs.nixlore.dev>
+In-Reply-To: <552655@nixpkgs.nixlore.dev>
+References: <552655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552658/commits/2d6708a1fb66613e3da2ee2a9519125c06635396
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552655#issuecomment-5294161225
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cd99a78cd95b3b3eea1c6bd0f761f0ee5a53d218)
----
- pkgs/development/python-modules/whenever/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/whenever/default.nix b/pkgs/development/python-modules/whenever/default.nix
-index b76997879701..7767a5601904 100644
---- a/pkgs/development/python-modules/whenever/default.nix
-+++ b/pkgs/development/python-modules/whenever/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "whenever";
--  version = "0.10.4";
-+  version = "0.10.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ariebovenberg";
-     repo = "whenever";
-     tag = version;
--    hash = "sha256-yDI5TAnEyVPNYXqsCEitFrQnk+Ed0CyRKcCykxFqeWU=";
-+    hash = "sha256-axysocowBamYcNZ9IS58SefSltWC8mdO1Ovf65vMxTk=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+
+Command: `nixpkgs-review pr 552655`
+Commit: [`8ef92c2e370cd8f65615c76acc3a67430995bbcd`](https://github.com/NixOS/nixpkgs/commit/8ef92c2e370cd8f65615c76acc3a67430995bbcd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8ef92c2e370cd8f65615c76acc3a67430995bbcd..pull/552655/head))
+Merge: [`3141d2cdab234f3871f8965f4cdc1fa1912cfb49`](https://github.com/NixOS/nixpkgs/commit/3141d2cdab234f3871f8965f4cdc1fa1912cfb49)
+
+Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/31806527108/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- spotify
+- spotifywm
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
