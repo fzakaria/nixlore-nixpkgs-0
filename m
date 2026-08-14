@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scion: 0.12.0 -> 0.15.1
-Date: Fri, 14 Aug 2026 06:01:04 +0000
-Message-ID: <551948.r4934408856@nixpkgs.nixlore.dev>
-In-Reply-To: <551948@nixpkgs.nixlore.dev>
-References: <551948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yosys: refactor
+Date: Fri, 14 Aug 2026 07:02:26 +0000
+Message-ID: <551816.c5290496801@nixpkgs.nixlore.dev>
+In-Reply-To: <551816@nixpkgs.nixlore.dev>
+References: <551816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551948#pullrequestreview-4934408856
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551816#issuecomment-5290496801
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Please rebase.
