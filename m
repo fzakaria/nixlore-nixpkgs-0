@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvgm: 0-unstable-2026-06-23 -> 0-unstable-2026-08-11
-Date: Fri, 14 Aug 2026 20:51:45 +0000
-Message-ID: <552600.r4941097700@nixpkgs.nixlore.dev>
-In-Reply-To: <552600@nixpkgs.nixlore.dev>
-References: <552600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.grafana_grafana: 4.43.0 -> 4.45.1
+Date: Fri, 14 Aug 2026 20:51:48 +0000
+Message-ID: <552606.merged.1786740708@nixpkgs.nixlore.dev>
+In-Reply-To: <552606@nixpkgs.nixlore.dev>
+References: <552606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552600#pullrequestreview-4941097700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552606
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 3021c7435156ffb8cc9e75ee4faae64dd7f0de2c.
