@@ -1,27 +1,27 @@
-From: "poach3r" <poach3r@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] es-de: init at 3.4.1
-Date: Fri, 14 Aug 2026 22:53:34 +0000
-Message-ID: <552778.rc3787646763@nixpkgs.nixlore.dev>
-In-Reply-To: <552778.rc3787641990@nixpkgs.nixlore.dev>
-References: <552778@nixpkgs.nixlore.dev> <552778.rc3787641990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandhole: 0.10.2 -> 0.10.3
+Date: Fri, 14 Aug 2026 22:56:27 +0000
+Message-ID: <552814.c5298965446@nixpkgs.nixlore.dev>
+In-Reply-To: <552814@nixpkgs.nixlore.dev>
+References: <552814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552778#discussion_r3787646763
-X-GitHub-Login: poach3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552814#issuecomment-5298965446
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/es/es-de/package.nix b/pkgs/by-name/es/es-de/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  fetchurl,
-> +}:
-> +appimageTools.wrapType2 (finalAttrs: {
-> +  pname = "es-de";
-> +  version = "3.4.1";
-> +
-> +  src = fetchurl {
-> +    url = "https://gitlab.com/es-de/emulationstation-de/-/package_files/288156961/download";
+## `nixpkgs-review` result
 
-`libfreeimage` is no longer in nixpkgs which es-de depends on so it can't be built from source.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552814`
+Commit: `f9ef1d4ae61cf45819bd74866656e10f009beec8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sandhole
