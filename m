@@ -1,27 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "antoineco" <antoineco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] jetbrains.*: move pkgs to by-name
-Date: Fri, 14 Aug 2026 08:25:52 +0000
-Message-ID: <551369.rc3782214953@nixpkgs.nixlore.dev>
-In-Reply-To: <551369.rc3779252182@nixpkgs.nixlore.dev>
-References: <551369@nixpkgs.nixlore.dev> <551369.rc3779252182@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cni-plugin-name
+Date: Fri, 14 Aug 2026 08:29:29 +0000
+Message-ID: <551380.c5291215286@nixpkgs.nixlore.dev>
+In-Reply-To: <551380@nixpkgs.nixlore.dev>
+References: <551380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551369#discussion_r3782214953
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551380#issuecomment-5291215286
+X-GitHub-Login: antoineco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-> @@ -1,128 +1,67 @@
-> [...]
-> +  mps = lib.warnOnInstantiate "'jetbrains.mps' has been renamed to/replaced by 'jetbrains-mps'" jetbrains-mps;
-> +  phpstorm = lib.warnOnInstantiate "'jetbrains.phpstorm' has been renamed to/replaced by 'phpstorm'" phpstorm;
-> +  pycharm = lib.warnOnInstantiate "'jetbrains.pycharm' has been renamed to/replaced by 'pycharm'" pycharm;
-> +  pycharm-oss = lib.warnOnInstantiate "'jetbrains.pycharm-oss' has been renamed to/replaced by 'pycharm-oss'" pycharm-oss;
-> +  rider = lib.warnOnInstantiate "'jetbrains.rider' has been renamed to/replaced by 'rider'" rider;
-> +  ruby-mine = lib.warnOnInstantiate "'jetbrains.ruby-mine' has been renamed to/replaced by 'ruby-mine'" ruby-mine;
-> +  rust-rover = lib.warnOnInstantiate "'jetbrains.rust-rover' has been renamed to/replaced by 'rust-rover'" rust-rover;
-> +  webstorm = lib.warnOnInstantiate "'jetbrains.webstorm' has been renamed to/replaced by 'webstorm'" webstorm;
-
-I didn't know there was a script for that, can you point me in the right direction?
+Upstream moved the `v1.9.1-flannel3` tag on 2026-08-07 (it now points at [b380f201](https://github.com/flannel-io/cni-plugin/commit/b380f201008e9bed159703846cf10d3c50b4f9ce), one commit past what was tagged the day before), so the source hash Nixpkgs recorded in d31ef8cc3 on 2026-08-06 no longer matches the tarball GitHub serves.
