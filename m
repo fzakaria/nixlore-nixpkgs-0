@@ -1,18 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] python312: 3.12.13 -> 3.12.14
-Date: Fri, 14 Aug 2026 12:25:02 +0000
-Message-ID: <552393.c5293254864@nixpkgs.nixlore.dev>
-In-Reply-To: <552393@nixpkgs.nixlore.dev>
-References: <552393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libresplit: unpin gcc15Stdenv
+Date: Fri, 14 Aug 2026 12:28:52 +0000
+Message-ID: <552291.r4937098930@nixpkgs.nixlore.dev>
+In-Reply-To: <552291@nixpkgs.nixlore.dev>
+References: <552291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552393#issuecomment-5293254864
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552291#pullrequestreview-4937098930
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke cryptography on 3.11/3.12.
+Approved.
 
-b8e8ef279380136c1ceccb4c442afec26d7ef41f
-fbc8fd8ee3a085a4dbe937d6d579a07aabc77a93
+Thanks!
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
