@@ -1,33 +1,26 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "rebizzz" <rebizzz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg_9: 9.0 -> 9.0.1
-Date: Fri, 14 Aug 2026 05:21:02 +0000
-Message-ID: <552522.patch.278d4d59cf8b@nixpkgs.nixlore.dev>
-In-Reply-To: <552522@nixpkgs.nixlore.dev>
-References: <552522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ananicy-cpp: fix missing <cstring> include with glibc 2.42
+Date: Fri, 14 Aug 2026 05:38:54 +0000
+Message-ID: <552211.c5289904828@nixpkgs.nixlore.dev>
+In-Reply-To: <552211@nixpkgs.nixlore.dev>
+References: <552211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552522/commits/278d4d59cf8b300aa63ca22905d3d563ebf6273d
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552211#issuecomment-5289904828
+X-GitHub-Login: rebizzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/ffmpeg/default.nix b/pkgs/development/libraries/ffmpeg/default.nix
-index 9a37a2d12637..492830ac3f5d 100644
---- a/pkgs/development/libraries/ffmpeg/default.nix
-+++ b/pkgs/development/libraries/ffmpeg/default.nix
-@@ -36,8 +36,8 @@ let
-   };
- 
-   v9 = {
--    version = "9.0";
--    hash = "sha256-LbHwxvylAPh5lb/H+o+9eMVTB9X+tphrxYYX0cqAL0k=";
-+    version = "9.0.1";
-+    hash = "sha256-9Vnryl9jSSXRfvt2jPsNp7vHWL0KYdWA29D2zDRAZ+0=";
-   };
- in
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552211`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ananicy-cpp
