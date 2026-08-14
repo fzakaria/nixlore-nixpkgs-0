@@ -1,15 +1,17 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librandombytes: update `meta.license`
-Date: Fri, 14 Aug 2026 09:36:26 +0000
-Message-ID: <549492.merged.1786700186@nixpkgs.nixlore.dev>
-In-Reply-To: <549492@nixpkgs.nixlore.dev>
-References: <549492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/mautrix-meta: add new instagram mode, fix tests
+Date: Fri, 14 Aug 2026 14:49:49 +0000
+Message-ID: <549465.c5294685821@nixpkgs.nixlore.dev>
+In-Reply-To: <549465@nixpkgs.nixlore.dev>
+References: <549465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549492
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549465#issuecomment-5294685821
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3f7abb2fd15a91153c2fe83b7b8ba070e4ab123.
+> Hi! Can this change be backported to stable please? Since the old version of the bridge can't connect to instagram anymore
+
+The backport is merged :partying_face:
