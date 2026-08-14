@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/29] home-assistant-custom-lovelace-modules.custom-brand-icons: 2026.08.0 -> 2026.08.2
-Date: Fri, 14 Aug 2026 19:53:36 +0000
-Message-ID: <552745.patch.83d74a54123a@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/29] home-assistant-custom-lovelace-modules.multiple-entity-row: 4.9.0 -> 4.10.1
+Date: Fri, 14 Aug 2026 19:53:37 +0000
+Message-ID: <552745.patch.75686aa6f4a3@nixpkgs.nixlore.dev>
 In-Reply-To: <552745@nixpkgs.nixlore.dev>
 References: <552745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552745/commits/83d74a54123a55390fbbbd90350048693ed7c0ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552745/commits/75686aa6f4a315e29983ccbf955f6bd5e4f8d98f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/elax46/custom-brand-icons/compare/2026.08.0...2026.08.2
+Diff: https://github.com/benct/lovelace-multiple-entity-row/compare/v4.9.0...v4.10.1
 
-Changelog: https://github.com/elax46/custom-brand-icons/releases/tag/2026.08.2
+Changelog: https://github.com/benct/lovelace-multiple-entity-row/blob/v4.10.1/CHANGELOG.md
 ---
- .../custom-lovelace-modules/custom-brand-icons/package.nix    | 4 ++--
+ .../custom-lovelace-modules/multiple-entity-row/package.nix   | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
-index 07b260dfb72e..c855e3d262f3 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.nix
+index bd496ec0f2ea..688982068710 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/multiple-entity-row/package.nix
+@@ -10,13 +10,13 @@
  
- buildNpmPackage (finalAttrs: {
-   pname = "custom-brand-icons";
--  version = "2026.08.0";
-+  version = "2026.08.2";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "multiple-entity-row";
+-  version = "4.9.0";
++  version = "4.10.1";
  
    src = fetchFromGitHub {
-     owner = "elax46";
-     repo = "custom-brand-icons";
-     tag = finalAttrs.version;
--    hash = "sha256-4GegsGLLz/2QNC+DrkyPzIeVR4JLI4owFpJ4suUGo1k=";
-+    hash = "sha256-2IiJTwTm7HzUl7/nic5Sask7gflNsxJRnKnlQ7stur8=";
+     owner = "benct";
+     repo = "lovelace-multiple-entity-row";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cX45gq30/XFJt1ihLWm2NkOHkG+RquwGcCPv0/bl828=";
++    hash = "sha256-6fZpiqQyya0I8GOw5EHGlkXXZ/j1cuKDXlYu7GQBtWE=";
    };
  
-   npmDepsHash = "sha256-+Kn2WQ1MQMKTJ0He/k9NxUpoac9sB61zWRt2wha6c7g=";
+   offlineCache = fetchYarnDeps {
