@@ -1,15 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "poach3r" <poach3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.goharbor_harbor: 3.12.3 -> 3.12.4
-Date: Fri, 14 Aug 2026 22:34:28 +0000
-Message-ID: <552733.merged.1786746868@nixpkgs.nixlore.dev>
-In-Reply-To: <552733@nixpkgs.nixlore.dev>
-References: <552733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] es-de: init at 3.4.1
+Date: Fri, 14 Aug 2026 22:37:10 +0000
+Message-ID: <552778.rc3787585179@nixpkgs.nixlore.dev>
+In-Reply-To: <552778.rc3787237472@nixpkgs.nixlore.dev>
+References: <552778@nixpkgs.nixlore.dev> <552778.rc3787237472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552733
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552778#discussion_r3787585179
+X-GitHub-Login: poach3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fa79df38a63407dccfefc8ebf8213a0f48e6925.
+> diff --git a/pkgs/by-name/es/es-de/package.nix b/pkgs/by-name/es/es-de/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    sha256 = "sha256-PGGkTXONVRY9qljt5wcgtCWg32JGDATcI908pYZyNYE=";
+> +  };
+> +
+> +  appimageContents = appimageTools.extract {
+> +    inherit pname version src;
+> +  };
+> +in
+> +appimageTools.wrapType2 {
+
+I'm using finalAttrs now (forgot that was a thing), but I'm still using a `let-in` in `extraInstallCommands` so I don't need to extract the AppImage twice, is that fine?
