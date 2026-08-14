@@ -1,127 +1,263 @@
 From: "4evy" <git@evy.pink>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] hister: init at 0.17.0
-Date: Fri, 14 Aug 2026 09:34:19 +0000
-Message-ID: <552601.patch.09397e19e962@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/hister: init
+Date: Fri, 14 Aug 2026 09:34:20 +0000
+Message-ID: <552601.patch.c262786b4342@nixpkgs.nixlore.dev>
 In-Reply-To: <552601@nixpkgs.nixlore.dev>
 References: <552601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552601/commits/09397e19e96284faa883aec2d649d40fc57babe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552601/commits/c262786b4342920fe8fc0dc52779210ca5ef46b7
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3792e2049d37edaaf11d4e1cc3ea9e7273f9ba48)
+(cherry picked from commit dcb6fc8d1213d5a91e07c956b41f9240981d5a42)
 ---
- pkgs/by-name/hi/hister/package.nix | 101 +++++++++++++++++++++++++++++
- 1 file changed, 101 insertions(+)
- create mode 100644 pkgs/by-name/hi/hister/package.nix
+ nixos/modules/module-list.nix              |   1 +
+ nixos/modules/services/web-apps/hister.nix | 224 +++++++++++++++++++++
+ 2 files changed, 225 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/hister.nix
 
-diff --git a/pkgs/by-name/hi/hister/package.nix b/pkgs/by-name/hi/hister/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 4a2b951d915e..d5d571570a0e 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1679,6 +1679,7 @@
+   ./services/web-apps/haven.nix
+   ./services/web-apps/healthchecks.nix
+   ./services/web-apps/hedgedoc.nix
++  ./services/web-apps/hister.nix
+   ./services/web-apps/hledger-web.nix
+   ./services/web-apps/homebox.nix
+   ./services/web-apps/homer.nix
+diff --git a/nixos/modules/services/web-apps/hister.nix b/nixos/modules/services/web-apps/hister.nix
 new file mode 100644
-index 000000000000..c9da331f7313
+index 000000000000..8b0ecab66a94
 --- /dev/null
-+++ b/pkgs/by-name/hi/hister/package.nix
-@@ -0,0 +1,101 @@
++++ b/nixos/modules/services/web-apps/hister.nix
+@@ -0,0 +1,224 @@
 +{
++  config,
 +  lib,
-+  buildGoModule,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  nodejs_22,
-+  sqlite,
-+  yt-dlp-light,
-+  makeBinaryWrapper,
-+  nix-update-script,
-+  pkg-config,
-+  versionCheckHook,
++  pkgs,
++  ...
 +}:
-+buildGoModule (finalAttrs: {
-+  pname = "hister";
-+  version = "0.17.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "asciimoo";
-+    repo = "hister";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-UIKQVs2hbzalDeRL1ILUgfMQnues5IFrzWn9Eg5sm30=";
-+  };
++let
++  cfg = config.services.hister;
 +
-+  __structuredAttrs = true;
-+  strictDeps = true;
++  yamlFormat = pkgs.formats.yaml { };
 +
-+  vendorHash = "sha256-ozTULKnUrzBy+tK/eSq7exPVjXp43mSzg4EOWG+r1No=";
-+  proxyVendor = true;
++  dataDir = if cfg.dataDir != null then cfg.dataDir else "/var/lib/hister";
++  generatedConfig = yamlFormat.generate "hister-config.yml" cfg.settings;
++  hasConfig = cfg.configPath != null || cfg.settings != { };
++  runtimeConfigSource = if cfg.settings != { } then generatedConfig else cfg.configPath;
++  runtimeConfig = "/run/hister/config.yml";
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeBinaryWrapper
-+  ];
-+  buildInputs = [ sqlite ];
++  histerEnv =
++    lib.optionalAttrs (cfg.port != null) {
++      HISTER_PORT = toString cfg.port;
++    }
++    // lib.optionalAttrs hasConfig {
++      HISTER_CONFIG = runtimeConfig;
++    }
++    // {
++      HISTER_DATA_DIR = dataDir;
++    };
 +
-+  tags = [ "libsqlite3" ];
++  privilegedPort = cfg.port != null && cfg.port < 1024;
++in
++{
++  meta.maintainers = with lib.maintainers; [ _4evy ];
 +
-+  preBuild = ''
-+    mkdir -p server/static/app
-+    cp -r ${finalAttrs.passthru.frontend}/* server/static/app/
-+  '';
++  options.services.hister = {
++    enable = lib.mkEnableOption "Hister, a web history service with content-based search";
 +
-+  ldflags = [
-+    "-s"
-+  ];
++    package = lib.mkPackageOption pkgs "hister" { };
 +
-+  subPackages = [ "." ];
++    user = lib.mkOption {
++      type = lib.types.str;
++      default = "hister";
++      description = "User account under which Hister runs.";
++    };
 +
-+  postInstall = ''
-+    wrapProgram $out/bin/hister \
-+      --prefix PATH : ${lib.makeBinPath [ yt-dlp-light ]}
-+  '';
++    group = lib.mkOption {
++      type = lib.types.str;
++      default = "hister";
++      description = "Group under which Hister runs.";
++    };
 +
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru = {
-+    frontend = (buildNpmPackage.override { nodejs = nodejs_22; }) {
-+      pname = "${finalAttrs.pname}-frontend";
-+      inherit (finalAttrs) version src;
-+
-+      strictDeps = true;
-+
-+      npmWorkspace = "webui/app";
-+      npmDepsFetcherVersion = 2;
-+      npmDepsHash = "sha256-ueGtZYMrmQeYsJXmA5RRV5GHCEH5Ui+6PDiQ/Nd1quM=";
-+
-+      # vite 8's rolldown pipeline does a dns.lookup('localhost') during `vite build`
-+      # which fails in darwin's relaxed sandbox without loopback access
-+      __darwinAllowLocalNetworking = true;
-+
-+      preBuild = ''
-+        patchShebangs webui
-+      '';
-+
-+      installPhase = ''
-+        runHook preInstall
-+        mkdir -p "$out"
-+        cp -r webui/app/build/* "$out/"
-+        runHook postInstall
++    dataDir = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
++      default = null;
++      example = "/var/lib/hister";
++      description = ''
++        Directory where Hister stores its data. When `null` (the default), the
++        service is isolated under `/var/lib/hister` via systemd's
++        `StateDirectory=`. When set to an explicit path, that path is created
++        with `systemd-tmpfiles` and granted via `ReadWritePaths=` instead.
 +      '';
 +    };
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--subpackage"
-+        "frontend"
++
++    port = lib.mkOption {
++      type = lib.types.nullOr lib.types.port;
++      default = null;
++      example = 4433;
++      description = ''
++        Port on which Hister listens. When set, this overrides the port in
++        `server.address` from the configuration file via the `HISTER_PORT`
++        environment variable.
++      '';
++    };
++
++    openFirewall = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = ''
++        Whether to open {option}`services.hister.port` in the firewall. Has no
++        effect if `port` is `null`.
++      '';
++    };
++
++    configPath = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
++      default = null;
++      example = "/etc/hister/config.yml";
++      description = ''
++        Path to an existing Hister configuration file mounted read-only into
++        the service runtime directory and passed via `HISTER_CONFIG`. Mutually
++        exclusive with {option}`services.hister.settings`.
++      '';
++    };
++
++    environmentFile = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
++      default = null;
++      example = "/run/secrets/hister.env";
++      description = ''
++        Path to an environment file (read at service start) used to inject
++        secrets such as `HISTER__APP__ACCESS_TOKEN` without placing them in the
++        world-readable Nix store.
++      '';
++    };
++
++    settings = lib.mkOption {
++      type = yamlFormat.type;
++      default = { };
++      description = ''
++        Hister configuration rendered to YAML and passed via `HISTER_CONFIG`.
++        Accepts any structure the server accepts: see the `app`, `server`,
++        `indexer`, `crawler`, `hotkeys`, `extractors`, `semantic_search`, and
++        `sensitive_content_patterns` blocks documented upstream.
++      '';
++      example = lib.literalExpression ''
++        {
++          app = {
++            search_url = "https://google.com/search?q={query}";
++            log_level = "info";
++          };
++          server = {
++            address = "127.0.0.1:4433";
++            database = "db.sqlite3";
++          };
++          hotkeys.web = {
++            "/" = "focus_search_input";
++            "enter" = "open_result";
++          };
++        }
++      '';
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    assertions = [
++      {
++        assertion = !(cfg.configPath != null && cfg.settings != { });
++        message = "Only one of services.hister.configPath and services.hister.settings can be set";
++      }
++    ];
++
++    environment.systemPackages = [ cfg.package ];
++
++    users.users = lib.mkIf (cfg.user == "hister") {
++      hister = {
++        description = "Hister web history service";
++        group = cfg.group;
++        isSystemUser = true;
++      };
++    };
++
++    users.groups = lib.mkIf (cfg.group == "hister") {
++      hister = { };
++    };
++
++    systemd.tmpfiles.settings."10-hister"."${dataDir}".d = lib.mkIf (cfg.dataDir != null) {
++      user = cfg.user;
++      group = cfg.group;
++      mode = "0750";
++    };
++
++    systemd.services.hister = {
++      description = "Hister web history service";
++      after = [
++        "network.target"
++        "systemd-tmpfiles-setup.service"
++        "systemd-tmpfiles-resetup.service"
 +      ];
-+    };
-+  };
++      wantedBy = [ "multi-user.target" ];
 +
-+  meta = {
-+    changelog = "https://github.com/asciimoo/hister/releases/tag/v${finalAttrs.version}";
-+    description = "Web history on steroids - blazing fast, content-based search for visited websites";
-+    homepage = "https://github.com/asciimoo/hister";
-+    license = lib.licenses.agpl3Plus;
-+    mainProgram = "hister";
-+    maintainers = with lib.maintainers; [ _4evy ];
-+    platforms = lib.platforms.unix;
++      environment = histerEnv;
++
++      serviceConfig = {
++        ExecStart = "${lib.getExe cfg.package} listen";
++        Restart = "on-failure";
++        User = cfg.user;
++        Group = cfg.group;
++        RuntimeDirectory = lib.mkIf hasConfig "hister";
++        RuntimeDirectoryMode = lib.mkIf hasConfig "0750";
++        BindReadOnlyPaths = lib.mkIf hasConfig [ "${runtimeConfigSource}:${runtimeConfig}" ];
++        StateDirectory = lib.mkIf (cfg.dataDir == null) "hister";
++        StateDirectoryMode = lib.mkIf (cfg.dataDir == null) "0750";
++        ReadWritePaths = lib.mkIf (cfg.dataDir != null) [ cfg.dataDir ];
++        EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
++
++        AmbientCapabilities = lib.mkIf privilegedPort [ "CAP_NET_BIND_SERVICE" ];
++        CapabilityBoundingSet = if privilegedPort then [ "CAP_NET_BIND_SERVICE" ] else [ "" ];
++
++        NoNewPrivileges = true;
++        ProtectSystem = "strict";
++        ProtectHome = true;
++        PrivateTmp = true;
++        PrivateDevices = true;
++        ProtectKernelTunables = true;
++        ProtectKernelModules = true;
++        ProtectKernelLogs = true;
++        ProtectControlGroups = true;
++        ProtectClock = true;
++        ProtectHostname = true;
++        ProtectProc = "invisible";
++        ProcSubset = "pid";
++        LockPersonality = true;
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        RestrictSUIDSGID = true;
++        RemoveIPC = true;
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++          "AF_UNIX"
++        ];
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "@system-service"
++          "~@privileged"
++        ];
++        MemoryDenyWriteExecute = true;
++        UMask = "0077";
++      };
++    };
++
++    networking.firewall.allowedTCPPorts = lib.mkIf (cfg.openFirewall && cfg.port != null) [ cfg.port ];
 +  };
-+})
++}
