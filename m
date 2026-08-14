@@ -1,42 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apftool-rs: 1.2.3 -> 1.2.5
-Date: Fri, 14 Aug 2026 06:27:57 +0000
-Message-ID: <552546.patch.5c1f2da3720e@nixpkgs.nixlore.dev>
-In-Reply-To: <552546@nixpkgs.nixlore.dev>
-References: <552546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openboard: fix build with ffmpeg 9
+Date: Fri, 14 Aug 2026 06:33:39 +0000
+Message-ID: <552497.c5290277512@nixpkgs.nixlore.dev>
+In-Reply-To: <552497@nixpkgs.nixlore.dev>
+References: <552497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552546/commits/5c1f2da3720e5dcf801c3d04013501f693efbf9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552497#issuecomment-5290277512
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apftool-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ap/apftool-rs/package.nix b/pkgs/by-name/ap/apftool-rs/package.nix
-index 5524b8dcf583..a836a04fab95 100644
---- a/pkgs/by-name/ap/apftool-rs/package.nix
-+++ b/pkgs/by-name/ap/apftool-rs/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "apftool-rs";
--  version = "1.2.3";
-+  version = "1.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "suyulin";
-     repo = "afptool-rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bcXZIY0CDyWE3vh04IU3kXRxi/uUm5TD8ifA0jq47rc=";
-+    hash = "sha256-bu6iaKGoaj+EKLJ7ulYdKyKSQuaX++zXnyiwBNUKz3Q=";
-   };
- 
--  cargoHash = "sha256-Ufe82fJALRlMjRSQ7Y2wFTOzXKtuwQyrWfxZjdEtuc0=";
-+  cargoHash = "sha256-/AJ5UCrh3RYklrfQ7zb1N9n2rXsdPrvH+QGYnKGU1dc=";
- 
-   meta = {
-     description = "About Tools for Rockchip image unpack tool";
+There is a comment in the issue linked https://github.com/OpenBoard-org/OpenBoard/issues/1519#issuecomment-5286686615 that says the dev branch contains an official patch possibly here https://github.com/OpenBoard-org/OpenBoard/blob/82ea870c953a89315f8c07ae09c623369a7e10cf/src/podcast/ffmpeg/UBFFmpegVideoEncoder.cpp#L459-L467
+Maybe vendoring is not needed?
