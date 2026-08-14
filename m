@@ -1,22 +1,27 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wayvr: 26.7.1 -> 26.8.0, fix xwayland-satellite executable path, fix uidev
-Date: Fri, 14 Aug 2026 01:43:00 +0000
-Message-ID: <550990.rc3780397962@nixpkgs.nixlore.dev>
-In-Reply-To: <550990.rc3747101745@nixpkgs.nixlore.dev>
-References: <550990@nixpkgs.nixlore.dev> <550990.rc3747101745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prime-agent: init at 0.9.8
+Date: Fri, 14 Aug 2026 02:24:34 +0000
+Message-ID: <550774.rc3780554878@nixpkgs.nixlore.dev>
+In-Reply-To: <550774.rc3770432991@nixpkgs.nixlore.dev>
+References: <550774@nixpkgs.nixlore.dev> <550774.rc3770432991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550990#discussion_r3780397962
-X-GitHub-Login: ImSapphire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550774#discussion_r3780554878
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/wayvr/package.nix b/pkgs/by-name/wa/wayvr/package.nix
-> @@ -77,6 +89,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    ]
->    ++ lib.optionals withOpenVR [ "openvr" ];
->  
-> +  postFixup = ''
+> diff --git a/pkgs/by-name/pr/prime-agent/package.nix b/pkgs/by-name/pr/prime-agent/package.nix
+> @@ -0,0 +1,230 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "PrimeIntellect-ai";
+> +    repo = "prime-agent";
+> +    rev = "95afd319a78ae017a41241d50b013d656a0685ce";
+> +    hash = "sha256-0QheD6herrWiLxEugmQytSJ0yd48SY+k7uDHiS88AoA=";
+> +    # The upstream lockfile omits registry metadata for workspace dependencies.
+> +    postFetch = ''
+> +      ${lib.optionalString stdenv.hostPlatform.isDarwin "export REQUESTS_CA_BUNDLE=${cacert}/etc/ssl/certs/ca-bundle.crt"}
 
-Moved to using `--add-needed` in `preFixup`
+I would not wait for it
