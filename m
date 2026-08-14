@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librandombytes: update `meta.license`
-Date: Fri, 14 Aug 2026 09:18:52 +0000
-Message-ID: <549492.c5291644696@nixpkgs.nixlore.dev>
-In-Reply-To: <549492@nixpkgs.nixlore.dev>
-References: <549492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcpucycles: update `meta.license`
+Date: Fri, 14 Aug 2026 09:18:56 +0000
+Message-ID: <549507.c5291645241@nixpkgs.nixlore.dev>
+In-Reply-To: <549507@nixpkgs.nixlore.dev>
+References: <549507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549492#issuecomment-5291644696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549507#issuecomment-5291645241
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
