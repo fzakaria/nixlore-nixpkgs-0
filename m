@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nezha-agent: 2.3.1 -> 2.3.3
-Date: Fri, 14 Aug 2026 02:36:38 +0000
-Message-ID: <552502.patch.96b1e13a768a@nixpkgs.nixlore.dev>
-In-Reply-To: <552502@nixpkgs.nixlore.dev>
-References: <552502@nixpkgs.nixlore.dev>
+Subject: Re: nixos/image/repart: flaky reproducibility with erofs and squashfs
+Date: Fri, 14 Aug 2026 02:37:19 +0000
+Message-ID: <552280.c5288767596@nixpkgs.nixlore.dev>
+In-Reply-To: <552280@nixpkgs.nixlore.dev>
+References: <552280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552502/commits/96b1e13a768ac064402b3e114ddae4ce7d93c05d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552280#issuecomment-5288767596
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nezha-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Somewhat related: #537940 though in that instance it was realistically a bug in mtools because directory order should be normalized. When it comes to *hard links*, I'm not quite so sure upstream systemd is going to agree that it's repart's job to care about that. It's probably worth raising an issue upstream and seeing what they think. Obviously NixOS *does* need to care about that, because the nix store model just *does not* make any guarantees about hard links in the store, so we have to be ready for anything. If upstream thinks it makes sense for repart to avoid making hardlinks, then great, we can just get an upstream fix. Otherwise yea we'll need to do something to make sure the NixOS module takes care of it.
 
-diff --git a/pkgs/by-name/ne/nezha-agent/package.nix b/pkgs/by-name/ne/nezha-agent/package.nix
-index 41339962c0c2..873b20b90ed6 100644
---- a/pkgs/by-name/ne/nezha-agent/package.nix
-+++ b/pkgs/by-name/ne/nezha-agent/package.nix
-@@ -8,16 +8,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "nezha-agent";
--  version = "2.3.1";
-+  version = "2.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "nezhahq";
-     repo = "agent";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Gpk1KWAumWF31MXMM7UytBaChOiPgsqC6PhdqSocpA4=";
-+    hash = "sha256-cSjioxBFbokyPwFhPhzpMUUIHAOaJtVsbyBrUiAt99Y=";
-   };
- 
--  vendorHash = "sha256-RGaU55R8si4N6CBr582ooZcOmVwQX3zneCi/q4GnZiw=";
-+  vendorHash = "sha256-Cwg3xi0kmEwrOOJPbthqwA5yHZKGyEZaNFAlKSwaeAo=";
- 
-   ldflags = [
-     "-s"
+/cc @nikstur, @WilliButz
