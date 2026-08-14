@@ -1,79 +1,132 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rPackages.buildRPackage: remove unneeded deps
-Date: Fri, 14 Aug 2026 16:30:39 +0000
-Message-ID: <552702.patch.196647045609@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rPackages: add more empty list default logic
+Date: Fri, 14 Aug 2026 16:30:40 +0000
+Message-ID: <552702.patch.16eadf108d62@nixpkgs.nixlore.dev>
 In-Reply-To: <552702@nixpkgs.nixlore.dev>
 References: <552702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552702/commits/19664704560935f99bb1e47ed43e6842e3dfc2aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552702/commits/16eadf108d624aec5153e451ebd0ec91a138b3ae
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/r-modules/default.nix        |  1 -
- .../development/r-modules/generic-builder.nix | 19 -------------------
- 2 files changed, 20 deletions(-)
+ pkgs/development/r-modules/default.nix | 28 ++++++++++++--------------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index f96c482b44b7..fdbbec213fce 100644
+index fdbbec213fce..92262c74d37f 100644
 --- a/pkgs/development/r-modules/default.nix
 +++ b/pkgs/development/r-modules/default.nix
-@@ -25,7 +25,6 @@ let
+@@ -140,7 +140,7 @@ let
+   #
+   # {
+   #   foo = old.foo.overrideAttrs (attrs: {
+-  #     nativeBuildInputs = attrs.nativeBuildInputs ++ [ pkgs.bar ];
++  #     nativeBuildInputs = (attrs.nativeBuildInputs or [ ]) ++ [ pkgs.bar ];
+   #   });
+   # }
+   overrideNativeBuildInputs =
+@@ -148,7 +148,7 @@ let
+     lib.mapAttrs (
+       name: value:
+       (builtins.getAttr name old).overrideAttrs (attrs: {
+-        nativeBuildInputs = attrs.nativeBuildInputs ++ value;
++        nativeBuildInputs = (attrs.nativeBuildInputs or [ ]) ++ value;
+       })
+     ) overrides;
  
-   buildRPackage = pkgs.callPackage ./generic-builder.nix {
-     inherit R;
--    inherit (pkgs) gettext gfortran;
-   };
+@@ -163,7 +163,7 @@ let
+   #
+   # {
+   #   foo = old.foo.overrideAttrs (attrs: {
+-  #     buildInputs = attrs.buildInputs ++ [ pkgs.bar ];
++  #     buildInputs = (attrs.buildInputs or [ ]) ++ [ pkgs.bar ];
+   #   });
+   # }
+   overrideBuildInputs =
+@@ -171,7 +171,7 @@ let
+     lib.mapAttrs (
+       name: value:
+       (builtins.getAttr name old).overrideAttrs (attrs: {
+-        buildInputs = attrs.buildInputs ++ value;
++        buildInputs = (attrs.buildInputs or [ ]) ++ value;
+       })
+     ) overrides;
  
-   # Generates package templates given per-repository settings
-diff --git a/pkgs/development/r-modules/generic-builder.nix b/pkgs/development/r-modules/generic-builder.nix
-index 70521d3e22ee..50b8d70c0cc3 100644
---- a/pkgs/development/r-modules/generic-builder.nix
-+++ b/pkgs/development/r-modules/generic-builder.nix
-@@ -4,9 +4,6 @@
-   R,
-   xvfb-run,
-   util-linux,
--  gettext,
--  gfortran,
--  libiconv,
- }:
- 
- attrs:
-@@ -25,25 +22,10 @@ stdenv.mkDerivation (
-       (attrs.nativeBuildInputs or [ ])
-       ++ [
-         R
--        gettext
-       ]
-       ++ lib.optionals finalAttrs.requireX [
-         util-linux
-         xvfb-run
--      ]
--      ++ lib.optionals stdenv.hostPlatform.isDarwin [
--        gfortran
--      ];
--
--    buildInputs =
--      (attrs.buildInputs or [ ])
--      ++ [
--        R
--        gettext
--      ]
--      ++ lib.optionals stdenv.hostPlatform.isDarwin [
--        gfortran
--        libiconv
+@@ -209,7 +209,6 @@ let
+   #
+   # {
+   #   foo = old.foo.overrideAttrs (attrs: {
+-  #     nativeBuildInputs = attrs.nativeBuildInputs ++ [ self.bar ];
+   #     propagatedBuildInputs = attrs.propagatedBuildInputs ++ [ self.bar ];
+   #   });
+   # }
+@@ -218,7 +217,6 @@ let
+     lib.mapAttrs (
+       name: value:
+       (builtins.getAttr name old).overrideAttrs (attrs: {
+-        nativeBuildInputs = (attrs.nativeBuildInputs or [ ]) ++ value;
+         propagatedBuildInputs = (attrs.propagatedBuildInputs or [ ]) ++ value;
+       })
+     ) overrides;
+@@ -2191,15 +2189,15 @@ let
+     Rhdf5lib =
+       let
+         hdf5 = pkgs.hdf5.overrideAttrs (attrs: {
+-          cmakeFlags = attrs.cmakeFlags ++ [ "-DHDF5_ENABLE_ROS3_VFD:BOOL=TRUE" ];
+-          buildInputs = attrs.buildInputs ++ [ pkgs.curl ];
+-          postInstall = attrs.postInstall or "" + ''
++          cmakeFlags = (attrs.cmakeFlags or [ ]) ++ [ "-DHDF5_ENABLE_ROS3_VFD:BOOL=TRUE" ];
++          buildInputs = (attrs.buildInputs or [ ]) ++ [ pkgs.curl ];
++          postInstall = (attrs.postInstall or "") + ''
+             cp src/libhdf5.settings $dev/lib
+           '';
+         });
+       in
+       old.Rhdf5lib.overrideAttrs (attrs: {
+-        propagatedBuildInputs = attrs.propagatedBuildInputs ++ [
++        propagatedBuildInputs = (attrs.propagatedBuildInputs or [ ]) ++ [
+           hdf5
+           pkgs.libaec
+         ];
+@@ -2370,7 +2368,7 @@ let
+       src = pkgs.arrow-cpp.src;
+       name = "r-arrow-${pkgs.arrow-cpp.version}";
+       prePatch = "cd r";
+-      buildInputs = attrs.buildInputs ++ [
++      buildInputs = (attrs.buildInputs or [ ]) ++ [
+         pkgs.arrow-cpp
        ];
+     });
+@@ -2441,7 +2439,7 @@ let
+     });
  
-     enableParallelBuilding = true;
-@@ -123,7 +105,6 @@ stdenv.mkDerivation (
-     # if not listed, the passed value will override the default value
-     "name"
-     "nativeBuildInputs"
--    "buildInputs"
-     "env"
-     "installFlags"
-     "postFixup"
+     geojsonio = old.geojsonio.overrideAttrs (attrs: {
+-      buildInputs = [ cacert ] ++ attrs.buildInputs;
++      buildInputs = (attrs.buildInputs or [ ]) ++ [ cacert ];
+     });
+ 
+     geomorph = old.geomorph.overrideAttrs (attrs: {
+@@ -2483,8 +2481,8 @@ let
+     });
+ 
+     hdf5r = old.hdf5r.overrideAttrs (attrs: {
+-      nativeBuildInputs = attrs.nativeBuildInputs ++ [ new.Rhdf5lib.hdf5 ];
+-      buildInputs = attrs.buildInputs ++ [ new.Rhdf5lib.hdf5 ];
++      nativeBuildInputs = (attrs.nativeBuildInputs or [ ]) ++ [ new.Rhdf5lib.hdf5 ];
++      buildInputs = (attrs.buildInputs or [ ]) ++ [ new.Rhdf5lib.hdf5 ];
+     });
+ 
+     immunotation =
+@@ -2616,7 +2614,7 @@ let
+         });
+       in
+       old.opencv.overrideAttrs (attrs: {
+-        buildInputs = attrs.buildInputs ++ [ opencvGtk ];
++        buildInputs = (attrs.buildInputs or [ ]) ++ [ opencvGtk ];
+       });
+ 
+     openssl = old.openssl.overrideAttrs (attrs: {
