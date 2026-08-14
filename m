@@ -1,17 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] SDL_audiolib: fmt -> fmt_11, unbreak
-Date: Fri, 14 Aug 2026 16:54:50 +0000
-Message-ID: <552375.c5295942379@nixpkgs.nixlore.dev>
-In-Reply-To: <552375@nixpkgs.nixlore.dev>
-References: <552375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] routedns: 0.1.226 -> 0.1.233
+Date: Fri, 14 Aug 2026 17:14:57 +0000
+Message-ID: <552418.r4939618755@nixpkgs.nixlore.dev>
+In-Reply-To: <552418@nixpkgs.nixlore.dev>
+References: <552418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552375#issuecomment-5295942379
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552418#pullrequestreview-4939618755
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, even pinning that to `fmt_11` it still explodes, and i am confused.
+Approved.
 
-builds for me O.o
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
