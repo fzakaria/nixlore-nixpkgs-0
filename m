@@ -1,12 +1,12 @@
 From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.advanced-scene-switcher: 1.35.1 -> 1.36.1
-Date: Fri, 14 Aug 2026 13:28:51 +0000
-Message-ID: <552461.r4937583104@nixpkgs.nixlore.dev>
-In-Reply-To: <552461@nixpkgs.nixlore.dev>
-References: <552461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coroot-node-agent: add allsimon as maintainer
+Date: Fri, 14 Aug 2026 13:30:11 +0000
+Message-ID: <552434.r4937597718@nixpkgs.nixlore.dev>
+In-Reply-To: <552434@nixpkgs.nixlore.dev>
+References: <552434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552461#pullrequestreview-4937583104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552434#pullrequestreview-4937597718
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
