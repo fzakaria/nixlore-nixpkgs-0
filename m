@@ -2,14 +2,14 @@ From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.findpython: 0.7.1 -> 0.8.0
 Date: Fri, 14 Aug 2026 22:26:26 +0000
-Message-ID: <517144.c5298775443@nixpkgs.nixlore.dev>
+Message-ID: <517144.closed.1786746386@nixpkgs.nixlore.dev>
 In-Reply-To: <517144@nixpkgs.nixlore.dev>
 References: <517144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517144#issuecomment-5298775443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517144
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in https://github.com/NixOS/nixpkgs/commit/46bfe83cc17bb0dbeb1b3224b0913c999a2132d1.
+Closed without merging.
