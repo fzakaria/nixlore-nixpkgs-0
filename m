@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] free5gc: init; linuxKernel.packages.linux_6_6.gtp5g: init at 0.10.2
-Date: Thu, 13 Aug 2026 16:57:48 +0000
-Message-ID: <513782.merged.1786640268@nixpkgs.nixlore.dev>
-In-Reply-To: <513782@nixpkgs.nixlore.dev>
-References: <513782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nawk: 20251225 -> 20260426
+Date: Fri, 14 Aug 2026 20:39:34 +0000
+Message-ID: <514006.c5297957699@nixpkgs.nixlore.dev>
+In-Reply-To: <514006@nixpkgs.nixlore.dev>
+References: <514006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513782
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514006#issuecomment-5297957699
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74de4ca56e733814ac72917958f325c7d8d817a4.
+Done in https://github.com/NixOS/nixpkgs/commit/c2a6fda55675b4b7bccc9523add5d273376657e6.
