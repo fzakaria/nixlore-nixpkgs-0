@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openresolv: 3.17.0 -> 3.17.4
-Date: Mon, 20 Jul 2026 21:54:16 +0000
-Message-ID: <469731.c5027655657@nixpkgs.nixlore.dev>
-In-Reply-To: <469731@nixpkgs.nixlore.dev>
-References: <469731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hyperscan: 0.8.0 -> 0.8.2
+Date: Fri, 14 Aug 2026 17:33:15 +0000
+Message-ID: <469650.c5296310096@nixpkgs.nixlore.dev>
+In-Reply-To: <469650@nixpkgs.nixlore.dev>
+References: <469650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469731#issuecomment-5027655657
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469650#issuecomment-5296310096
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-nixos-26.05`:
-- #543987
+Done in https://github.com/NixOS/nixpkgs/commit/fe38f663cd785fae5bfe25cee262bdd4ee2b0283.
