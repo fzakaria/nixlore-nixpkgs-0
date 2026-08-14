@@ -1,45 +1,45 @@
-From: "Jakob Stender Guldberg" <jakob1379@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/14] codex: 0.141.0 -> 0.142.0
-Date: Fri, 14 Aug 2026 10:45:54 +0000
-Message-ID: <552615.patch.fedb29c13cf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/14] codex: 0.142.0 -> 0.142.2
+Date: Fri, 14 Aug 2026 10:45:55 +0000
+Message-ID: <552615.patch.fe6ce90b8642@nixpkgs.nixlore.dev>
 In-Reply-To: <552615@nixpkgs.nixlore.dev>
 References: <552615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552615/commits/fedb29c13cf635ae491d78c089e029cd944c0e01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552615/commits/fe6ce90b8642b92f12fb4fd9c4d96ae24f676b86
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 862009492e9dccc43a36432dfa8f49020551c845)
+(cherry picked from commit 398e27c34805b8195374d00621886e22f0baae86)
 ---
  pkgs/by-name/co/codex/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index a310f105cd68..4514766a1ba0 100644
+index 4514766a1ba0..4dded060e51a 100644
 --- a/pkgs/by-name/co/codex/package.nix
 +++ b/pkgs/by-name/co/codex/package.nix
 @@ -26,18 +26,18 @@
  }:
  rustPlatform.buildRustPackage (finalAttrs: {
    pname = "codex";
--  version = "0.141.0";
-+  version = "0.142.0";
+-  version = "0.142.0";
++  version = "0.142.2";
  
    src = fetchFromGitHub {
      owner = "openai";
      repo = "codex";
      tag = "rust-v${finalAttrs.version}";
--    hash = "sha256-1ZOaZlwAkH6DJpxlInfbXpaqmsbOIOGrFoj2dYehBMA=";
-+    hash = "sha256-F8wlv0vSuljNFDgIzoeuVxvD0dk90z2FBtpBTMih7AA=";
+-    hash = "sha256-F8wlv0vSuljNFDgIzoeuVxvD0dk90z2FBtpBTMih7AA=";
++    hash = "sha256-580LZSn3+lqyW5x7zkVX0TjW+d6apb/P1eG4q586dio=";
    };
  
    sourceRoot = "${finalAttrs.src.name}/codex-rs";
  
--  cargoHash = "sha256-bQPeRKTrNYeGCO20hpu+F37sScFOGr1EPOVf1E0FU+4=";
-+  cargoHash = "sha256-fvEFNE12J6zaLZrN6oQB8X+jXoKPSCWrL17Sl28+7/c=";
+-  cargoHash = "sha256-fvEFNE12J6zaLZrN6oQB8X+jXoKPSCWrL17Sl28+7/c=";
++  cargoHash = "sha256-1gDiCB3Nf/0aIm+EoL3g9C0xbCi3cv6TfH5VytjJpOY=";
  
    __structuredAttrs = true;
  
