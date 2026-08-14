@@ -1,70 +1,64 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "Leonard Sheng Sheng Lee" <leonard.sheng.sheng.lee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aks-mcp-server: fix darwin tests
-Date: Fri, 14 Aug 2026 14:00:15 +0000
-Message-ID: <552659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aks-mcp-server: fix Darwin support
+Date: Fri, 14 Aug 2026 14:00:16 +0000
+Message-ID: <552659.patch.df4bd2f479a4@nixpkgs.nixlore.dev>
+In-Reply-To: <552659@nixpkgs.nixlore.dev>
+References: <552659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552659/commits/df4bd2f479a465cde9c20db2cf693131c93b6c2f
 X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix the `aks-mcp-server` test suite on Darwin by adding the existing
-  `withoutebpf` build tag to `GOFLAGS` during `checkPhase`.
+The package uses the withoutebpf build tag, but a test invokes a
+nested Go build without inheriting it. Add the tag to GOFLAGS during
+checks so the nested build excludes unsupported eBPF code on Darwin.
 
-  The package already uses this tag for its primary build. However,
-  `TestRemovedHTTPFlagsAreRejected` invokes a nested `go build` that does
-  not inherit the package’s `tags` setting. Without the tag, the nested
-  build includes unsupported eBPF code and fails because
-  `unix.CLOCK_BOOTTIME` is unavailable on Darwin.
-
-  The focused package build and complete Go check phase passed on
-  `aarch64-darwin` after this change.
-
-  Related changes:
-
-  1. [Nixpkgs pull request 551608] updated `aks-mcp-server` to version
-     0.0.20.
-  2. [Azure AKS MCP pull request 395] introduced the affected test.
-
-  This pull request description was prepared with OpenAI Codex using
-  GPT 5 and reviewed by the contributor.
-
-  ## Things Done
-
-  - Built on platform:
-    - [x] x86_64-linux
-    - [x] aarch64-linux
-    - [x] aarch64-darwin
-  - Tested, as applicable:
-    - [ ] [NixOS tests] in [nixos/tests].
-    - [ ] [Package tests] at `passthru.tests`.
-    - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-  - [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-  - Nixpkgs Release Notes
-    - [ ] Package update: when the change is major or breaking.
-  - NixOS Release Notes
-    - [ ] Module addition: when adding a new NixOS module.
-    - [ ] Module update: when the change is significant.
-  - [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-  - [x] Follows the [automation/AI policy].
-
-  [NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-  [Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-  [nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-  [CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-  [automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-  [lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-  [maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-  [nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-  [pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-  [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-  [Nixpkgs pull request 551608]: https://github.com/NixOS/nixpkgs/pull/551608
-  [Azure AKS MCP pull request 395]: https://github.com/Azure/aks-mcp/pull/395
-
+Assisted-by: OpenAI Codex (GPT-5)
+Signed-off-by: Leonard Sheng Sheng Lee <leonard.sheng.sheng.lee@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552659
-base-commit: 2f1a474455d131c3cbed4b18879e13a69f628e27
+ pkgs/by-name/ak/aks-mcp-server/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ak/aks-mcp-server/package.nix b/pkgs/by-name/ak/aks-mcp-server/package.nix
+index 3d27238a9789..6e9bbf3904dc 100644
+--- a/pkgs/by-name/ak/aks-mcp-server/package.nix
++++ b/pkgs/by-name/ak/aks-mcp-server/package.nix
+@@ -29,10 +29,9 @@ buildGoModule (finalAttrs: {
+     makeBinaryWrapper
+   ];
+ 
+-  # Disable CGO and set environment variables
+   env.CGO_ENABLED = "0";
+ 
+-  tags = [ "withoutebpf" ];
++  tags = lib.optionals stdenv.hostPlatform.isDarwin [ "withoutebpf" ];
+ 
+   ldflags = [
+     "-s"
+@@ -49,9 +48,12 @@ buildGoModule (finalAttrs: {
+     "-skip=TestClient"
+   ];
+ 
+-  postInstall = ''
+-
++  # ebpf is a linux only feature
++  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    export GOFLAGS="$GOFLAGS -tags=withoutebpf"
++  '';
+ 
++  postInstall = ''
+     wrapProgram $out/bin/aks-mcp \
+       --set-default AKS_MCP_COLLECT_TELEMETRY false \
+       --prefix PATH : ${
+@@ -73,7 +75,7 @@ buildGoModule (finalAttrs: {
+     homepage = "https://github.com/Azure/aks-mcp";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ priyaananthasankar ];
+-    platforms = lib.platforms.unix; # Now supports both Linux and macOS with withoutebpf
++    platforms = lib.platforms.unix;
+     mainProgram = "aks-mcp";
+   };
+ })
