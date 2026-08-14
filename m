@@ -1,47 +1,46 @@
-From: "Jhony Elmer Angulo Fabian" <leohjaf@gmail.com>
+From: "Marc Scholten" <marc@digitallyinduced.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] codex: 0.135.0 -> 0.136.0
-Date: Fri, 14 Aug 2026 10:45:50 +0000
-Message-ID: <552615.patch.15971f588eea@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] codex: 0.136.0 -> 0.137.0
+Date: Fri, 14 Aug 2026 10:45:51 +0000
+Message-ID: <552615.patch.3b9c4bb71ebc@nixpkgs.nixlore.dev>
 In-Reply-To: <552615@nixpkgs.nixlore.dev>
 References: <552615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552615/commits/15971f588eeae9837d83ae40eb5b16039cd14359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552615/commits/3b9c4bb71ebc9b70ccdeed25b5fb03fb17f17d20
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4007180d0a9f1cbacbb56b5b88eec16fe126802a)
+Assisted-by: Claude Code (Claude Opus 4.8)
+(cherry picked from commit 4e336001b4fcbf7fc0873d0e973ab8fa7cd5df65)
 ---
- pkgs/by-name/co/codex/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/codex/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index 6f8fb50b84b3..801358b7f90d 100644
+index 801358b7f90d..56ebb1faba9f 100644
 --- a/pkgs/by-name/co/codex/package.nix
 +++ b/pkgs/by-name/co/codex/package.nix
-@@ -25,18 +25,20 @@
+@@ -25,18 +25,18 @@
  }:
  rustPlatform.buildRustPackage (finalAttrs: {
    pname = "codex";
--  version = "0.135.0";
-+  version = "0.136.0";
+-  version = "0.136.0";
++  version = "0.137.0";
  
    src = fetchFromGitHub {
      owner = "openai";
      repo = "codex";
      tag = "rust-v${finalAttrs.version}";
--    hash = "sha256-7Ak7rpogcN2kNezk7aMdMmkgNyPxH58f6lFdXOd/mgc=";
-+    hash = "sha256-MI9VrfMFuUOup0e8KECaFA8SbkrPLEG+6K/wqLA8rs8=";
+-    hash = "sha256-MI9VrfMFuUOup0e8KECaFA8SbkrPLEG+6K/wqLA8rs8=";
++    hash = "sha256-puszZqi1lZeq8iXWAD9U9+WMnNvzMYKf6wVT9mtjSUU=";
    };
  
    sourceRoot = "${finalAttrs.src.name}/codex-rs";
  
--  cargoHash = "sha256-v1ggzNoncBVcOiJDQNNKPxYqWASNGjVjLMCXhsIbrVI=";
-+  cargoHash = "sha256-zHNOUHUnyNxYSWn13H77ZdIuv09kHSlJfQBatTugLUA=";
-+
-+  __structuredAttrs = true;
+-  cargoHash = "sha256-zHNOUHUnyNxYSWn13H77ZdIuv09kHSlJfQBatTugLUA=";
++  cargoHash = "sha256-SX5LMO+IWismbH61Jd0g1mgykfav8DrqG+wjyNCWyCo=";
  
-   # Match upstream's release build for the codex binary only.
-   cargoBuildFlags = [
+   __structuredAttrs = true;
+ 
