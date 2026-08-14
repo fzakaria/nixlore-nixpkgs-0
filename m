@@ -1,47 +1,38 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_aroccPackages.latest-unwrapped:_0-unstable-2025-11-?= =?utf-8?q?09_->_0-unstable-2=E2=80=A6?=
-Date: Fri, 14 Aug 2026 20:58:52 +0000
-Message-ID: <552779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aroccPackages.latest-unwrapped: 0-unstable-2025-11-09 -> 0-unstable-2026-04-02
+Date: Fri, 14 Aug 2026 20:58:53 +0000
+Message-ID: <552779.patch.f1f02f03cf9a@nixpkgs.nixlore.dev>
+In-Reply-To: <552779@nixpkgs.nixlore.dev>
+References: <552779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552779/commits/f1f02f03cf9a86b9b703ee27840aca9e35e8fc24
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552779
-base-commit: a9e2c5e05f4f1867ad3b88608627886dfb80bafd
+ pkgs/development/compilers/arocc/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/compilers/arocc/default.nix b/pkgs/development/compilers/arocc/default.nix
+index 47bb659cbde6..a017b60b9a4e 100644
+--- a/pkgs/development/compilers/arocc/default.nix
++++ b/pkgs/development/compilers/arocc/default.nix
+@@ -8,12 +8,12 @@ let
+   versions = [
+     {
+       inherit zig;
+-      version = "0-unstable-2025-11-09";
++      version = "0-unstable-2026-04-02";
+       src = fetchFromGitHub {
+         owner = "Vexu";
+         repo = "arocc";
+-        rev = "3fb778c201718bd82bf1f08cd46ea133c4697b76";
+-        hash = "sha256-Hac+rhf7wB3KTs2OIfdcGVq2+H/81yXMl3cq//LUeRk=";
++        rev = "5f5a050569a95ecc40a426f0c3666ae7ef987ede";
++        hash = "sha256-f8Z0SXWx5Uia2TCMB5SUpcO8+xUnaWk32Oknva7xcxw=";
+       };
+     }
+   ];
