@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] empserver: init at 4.4.1
-Date: Thu, 13 Aug 2026 19:35:05 +0000
-Message-ID: <546097.c5285489646@nixpkgs.nixlore.dev>
-In-Reply-To: <546097@nixpkgs.nixlore.dev>
-References: <546097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pebble: 5.2.0 -> 5.2.1
+Date: Fri, 14 Aug 2026 02:20:22 +0000
+Message-ID: <546303.merged.1786674022@nixpkgs.nixlore.dev>
+In-Reply-To: <546303@nixpkgs.nixlore.dev>
+References: <546303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546097#issuecomment-5285489646
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546303
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7393
+Merged into master as db234fcb98b023636a3d431583bec554ccdf7ef6.
