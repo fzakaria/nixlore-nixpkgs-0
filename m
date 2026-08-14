@@ -1,46 +1,40 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.thorlabspm100: use finalAttrs
-Date: Fri, 14 Aug 2026 21:59:29 +0000
-Message-ID: <552803.patch.730499ee594b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.thorlabspm100: use pytestCheckHook
+Date: Fri, 14 Aug 2026 21:59:30 +0000
+Message-ID: <552803.patch.afeada1ab389@nixpkgs.nixlore.dev>
 In-Reply-To: <552803@nixpkgs.nixlore.dev>
 References: <552803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552803/commits/730499ee594b76aaeedf3393d889793bcf0a46cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552803/commits/afeada1ab389464b8b0a1cb1a80ee63fc3bfc614
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/thorlabspm100/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/thorlabspm100/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/thorlabspm100/default.nix b/pkgs/development/python-modules/thorlabspm100/default.nix
-index 52195a1fffd7..ae7d8df01db3 100644
+index ae7d8df01db3..09c6e9455321 100644
 --- a/pkgs/development/python-modules/thorlabspm100/default.nix
 +++ b/pkgs/development/python-modules/thorlabspm100/default.nix
-@@ -6,7 +6,7 @@
+@@ -2,7 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  unittestCheckHook,
++  pytestCheckHook,
    setuptools-scm,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "thorlabspm100";
-   version = "1.2.2";
-   pyproject = true;
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "clade";
-     repo = "ThorlabsPM100";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-X4qEow6u4aE0sbFwZfK3YEso2RS0c9j4iaWJPHaPQV4=";
-   };
+@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
  
-@@ -30,4 +30,4 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ fsagbuya ];
-   };
--}
-+})
+   build-system = [ setuptools-scm ];
+ 
+-  nativeCheckInputs = [ unittestCheckHook ];
++  nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "ThorlabsPM100" ];
+ 
