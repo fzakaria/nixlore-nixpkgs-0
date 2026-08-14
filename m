@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.whenever: 0.10.4 -> 0.10.5
-Date: Fri, 14 Aug 2026 13:52:15 +0000
-Message-ID: <552658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.whenever: 0.10.4 -> 0.10.5
+Date: Fri, 14 Aug 2026 13:52:16 +0000
+Message-ID: <552658.patch.2d6708a1fb66@nixpkgs.nixlore.dev>
+In-Reply-To: <552658@nixpkgs.nixlore.dev>
+References: <552658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552658/commits/2d6708a1fb66613e3da2ee2a9519125c06635396
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #551812.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cd99a78cd95b3b3eea1c6bd0f761f0ee5a53d218)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552658
-base-commit: 7ff4674a680161dbe9f4e0477ca215c465668f3e
+ pkgs/development/python-modules/whenever/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/whenever/default.nix b/pkgs/development/python-modules/whenever/default.nix
+index b76997879701..7767a5601904 100644
+--- a/pkgs/development/python-modules/whenever/default.nix
++++ b/pkgs/development/python-modules/whenever/default.nix
+@@ -19,14 +19,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "whenever";
+-  version = "0.10.4";
++  version = "0.10.5";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ariebovenberg";
+     repo = "whenever";
+     tag = version;
+-    hash = "sha256-yDI5TAnEyVPNYXqsCEitFrQnk+Ed0CyRKcCykxFqeWU=";
++    hash = "sha256-axysocowBamYcNZ9IS58SefSltWC8mdO1Ovf65vMxTk=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
