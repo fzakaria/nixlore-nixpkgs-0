@@ -1,42 +1,47 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] catch2: enable structuredAttrs, use tag/hash
-Date: Fri, 14 Aug 2026 15:42:08 +0000
-Message-ID: <552692.patch.a512cc03d660@nixpkgs.nixlore.dev>
-In-Reply-To: <552692@nixpkgs.nixlore.dev>
-References: <552692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] boost-build: enable strictDeps, enable structuredAttrs, modernize
+Date: Fri, 14 Aug 2026 15:42:38 +0000
+Message-ID: <552693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552692/commits/a512cc03d66083c8ea983b7c9c22381a12cb0199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552693
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/catch2/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ca/catch2/package.nix b/pkgs/by-name/ca/catch2/package.nix
-index 3e45188b1c63..1565a2d1ae73 100644
---- a/pkgs/by-name/ca/catch2/package.nix
-+++ b/pkgs/by-name/ca/catch2/package.nix
-@@ -12,8 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "catchorg";
-     repo = "Catch2";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-XnT2ziES94Y4uzWmaxSw7nWegJFQjAqFUG8PkwK5nLU=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-XnT2ziES94Y4uzWmaxSw7nWegJFQjAqFUG8PkwK5nLU=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cmakeFlags = [ "-H.." ];
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Multi-paradigm automated test framework for C++ and Objective-C (and, maybe, C)";
-     homepage = "http://catch-lib.net";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552693
+base-commit: d16604da0c1d8a56466c4c4e5fe94e92b7a53143
