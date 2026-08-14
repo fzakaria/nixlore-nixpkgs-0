@@ -1,32 +1,15 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanidm_1_11: 1.11.0 -> 1.11.1
-Date: Fri, 14 Aug 2026 06:21:09 +0000
-Message-ID: <552543.patch.32edd5f8d328@nixpkgs.nixlore.dev>
-In-Reply-To: <552543@nixpkgs.nixlore.dev>
-References: <552543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.228 -> 2.1.229
+Date: Fri, 14 Aug 2026 06:21:26 +0000
+Message-ID: <552129.c5290179158@nixpkgs.nixlore.dev>
+In-Reply-To: <552129@nixpkgs.nixlore.dev>
+References: <552129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552543/commits/32edd5f8d328be198e2baa034aaf4ffab6e4e0ab
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552129#issuecomment-5290179158
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/kanidm/kanidm/releases/tag/v1.11.1
----
- pkgs/servers/kanidm/1_11.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/kanidm/1_11.nix b/pkgs/servers/kanidm/1_11.nix
-index c06b30750207..f32d50c1d5b1 100644
---- a/pkgs/servers/kanidm/1_11.nix
-+++ b/pkgs/servers/kanidm/1_11.nix
-@@ -1,5 +1,5 @@
- import ./generic.nix {
--  version = "1.11.0";
--  hash = "sha256-3dcJxJx8UFebW6WMdVTH6kfsNBed+55JFwHWVhZulOU=";
--  cargoHash = "sha256-qOs/uSs3iaiTGsqydpNbZ6KSLNE+k+5bM7k3ijRzNT0=";
-+  version = "1.11.1";
-+  hash = "sha256-IQmXHl+Gx7QLuLUCmIh919o+ziCy2q2NvVabwQwhML0=";
-+  cargoHash = "sha256-DSYynKWb9jjFp3u3c6z9dFXts8ydgEho7xoFlL6cPXs=";
- }
+Superseded by #552535, which bumps straight to 2.1.232.
