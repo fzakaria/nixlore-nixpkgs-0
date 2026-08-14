@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "a4blue" <a4blue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stash: 0.29.1 -> 0.31.1
-Date: Fri, 14 Aug 2026 11:16:50 +0000
-Message-ID: <510274.rc3783221439@nixpkgs.nixlore.dev>
-In-Reply-To: <510274.patch.b476aa4791f8@nixpkgs.nixlore.dev>
-References: <510274@nixpkgs.nixlore.dev> <510274.patch.b476aa4791f8@nixpkgs.nixlore.dev>
+Date: Fri, 14 Aug 2026 11:29:17 +0000
+Message-ID: <510274.rc3783283715@nixpkgs.nixlore.dev>
+In-Reply-To: <510274.rc3783221439@nixpkgs.nixlore.dev>
+References: <510274@nixpkgs.nixlore.dev> <510274.rc3783221439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510274#discussion_r3783221439
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510274#discussion_r3783283715
+X-GitHub-Login: a4blue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +          ;
 > +        fetcherVersion = 3;
 
-I think we have version 4 by now.
+so i have completely screwed up the code 🙈
+you are welcome to post suggestions, i think i was too tired in the night to think straight, hopefully i will do better this afternoon 🙂
