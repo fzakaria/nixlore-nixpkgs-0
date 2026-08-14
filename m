@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: fix darwin crashes when dealing with unicode filenames
-Date: Fri, 14 Aug 2026 12:46:10 +0000
-Message-ID: <540166.c5293440439@nixpkgs.nixlore.dev>
-In-Reply-To: <540166@nixpkgs.nixlore.dev>
-References: <540166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.boto3-stubs: 1.43.64 -> 1.43.65
+Date: Fri, 14 Aug 2026 23:40:31 +0000
+Message-ID: <540401.c5299225991@nixpkgs.nixlore.dev>
+In-Reply-To: <540401@nixpkgs.nixlore.dev>
+References: <540401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540166#issuecomment-5293440439
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540401#issuecomment-5299225991
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-26.05
-git worktree add -d .worktree/backport-540166-to-staging-26.05 origin/staging-26.05
-cd .worktree/backport-540166-to-staging-26.05
-git switch --create backport-540166-to-staging-26.05
-git cherry-pick -x 8faec7a14645ab696e6631426e2cc4d915ae1202
-```
+Done in https://github.com/NixOS/nixpkgs/commit/786c0f805ced7855f73c3233321c47f023a51f69.
