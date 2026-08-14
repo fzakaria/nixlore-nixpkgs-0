@@ -1,41 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obliteratus: 0-unstable-2026-06-17 -> 0-unstable-2026-08-14
-Date: Fri, 14 Aug 2026 08:43:29 +0000
-Message-ID: <552590.patch.400020ceec0e@nixpkgs.nixlore.dev>
-In-Reply-To: <552590@nixpkgs.nixlore.dev>
-References: <552590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] prometheus-speedtest-exporter: 1.0.0 -> 1.1.0
+Date: Fri, 14 Aug 2026 08:52:43 +0000
+Message-ID: <552591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552590/commits/400020ceec0ee3f5e80bb322928842947ecb586c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552591
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ob/obliteratus/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #548359.
 
-diff --git a/pkgs/by-name/ob/obliteratus/package.nix b/pkgs/by-name/ob/obliteratus/package.nix
-index bab9f30f17b4..1f0e9e073108 100644
---- a/pkgs/by-name/ob/obliteratus/package.nix
-+++ b/pkgs/by-name/ob/obliteratus/package.nix
-@@ -8,15 +8,15 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "obliteratus";
--  version = "0-unstable-2026-06-17";
-+  version = "0-unstable-2026-08-14";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "elder-plinius";
-     repo = "OBLITERATUS";
--    rev = "a5a1ffa5849b442cf188b3c03fd4de71ddf5bdcc";
--    hash = "sha256-IxIpUlVlZRzXan53mCCsH8AYg/ajNofSm56iUO9XPrg=";
-+    rev = "2295ef3571f64dec95e3fb3e42036b35d2efa43d";
-+    hash = "sha256-LgtJQrIrOvWyxZ0vtPwQfzA4GRPJDjcO+gTwFAUKBgo=";
-   };
- 
-   build-system = with python3Packages; [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552591
+base-commit: 101d8332047c8acf380dd27e61f4db5db111de02
