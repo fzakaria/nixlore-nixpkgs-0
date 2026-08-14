@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-pangolin: allow edition to be overridden
-Date: Thu, 13 Aug 2026 09:07:34 +0000
-Message-ID: <526560.c5278303571@nixpkgs.nixlore.dev>
-In-Reply-To: <526560@nixpkgs.nixlore.dev>
-References: <526560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koreader: 2025.10 -> 2026.03
+Date: Fri, 14 Aug 2026 22:17:46 +0000
+Message-ID: <526667.c5298712703@nixpkgs.nixlore.dev>
+In-Reply-To: <526667@nixpkgs.nixlore.dev>
+References: <526667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526560#issuecomment-5278303571
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526667#issuecomment-5298712703
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #552216
+Done in #532010.
