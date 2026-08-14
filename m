@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] prometheus-speedtest-exporter: 1.0.0 -> 1.1.0
-Date: Fri, 14 Aug 2026 08:52:43 +0000
-Message-ID: <552591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-speedtest-exporter: 1.0.0 -> 1.1.0
+Date: Fri, 14 Aug 2026 08:52:44 +0000
+Message-ID: <552591.patch.2849f5553ff2@nixpkgs.nixlore.dev>
+In-Reply-To: <552591@nixpkgs.nixlore.dev>
+References: <552591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552591/commits/2849f5553ff21150016651953724774834d7e77f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #548359.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6c35fcaa40efeee05a012edac8846a62e55dd830)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552591
-base-commit: 101d8332047c8acf380dd27e61f4db5db111de02
+ pkgs/by-name/pr/prometheus-speedtest-exporter/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prometheus-speedtest-exporter/package.nix b/pkgs/by-name/pr/prometheus-speedtest-exporter/package.nix
+index 8eee84e785da..35418e89eae5 100644
+--- a/pkgs/by-name/pr/prometheus-speedtest-exporter/package.nix
++++ b/pkgs/by-name/pr/prometheus-speedtest-exporter/package.nix
+@@ -7,13 +7,13 @@
+ buildGoModule (finalAttrs: {
+   __structuredAttrs = true;
+   pname = "prometheus-speedtest-exporter";
+-  version = "1.0.0";
++  version = "1.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "podocarp";
+     repo = "speedtest_exporter";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-n9eunZRssS13mTOeFeZ/PpfSj430DKf3ZRS10hY4Ps8=";
++    hash = "sha256-xXTyxwECGlYv9bBco09zvlOpF4GcHeT3yZMNUQTPPoo=";
+   };
+ 
+   vendorHash = "sha256-HBg44D0CUc4HYCBwGrswnrqG5o5ltA6UT8L0oWetlIc=";
