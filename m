@@ -1,17 +1,22 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "greyxp1" <greyxp1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixl: 1.3.2 -> 1.4.0
-Date: Fri, 14 Aug 2026 16:47:45 +0000
-Message-ID: <552533.r4939395722@nixpkgs.nixlore.dev>
-In-Reply-To: <552533@nixpkgs.nixlore.dev>
-References: <552533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vellum: init at 0.6.0, nixos/vellum: init module
+Date: Fri, 14 Aug 2026 16:49:19 +0000
+Message-ID: <552415.r4939405438@nixpkgs.nixlore.dev>
+In-Reply-To: <552415@nixpkgs.nixlore.dev>
+References: <552415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552533#pullrequestreview-4939395722
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552415#pullrequestreview-4939405438
+X-GitHub-Login: greyxp1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+In v0.4.0, Vellum now generates man pages during the Cargo build but they need to be installed explicitly by the Nix package. Could you add `installShellFiles` to the arguments and `nativeBuildInputs` then install the generated pages in `postInstall`?
+
+```nix
+manDir=$(find target -type d -path '*/build/vellum-*/out/man' -print -quit)
+installManPage "$manDir"/*.1
+```
