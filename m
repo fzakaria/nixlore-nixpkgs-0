@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-sat: 1.9.dev7 -> 1.9.dev15
-Date: Fri, 14 Aug 2026 11:46:15 +0000
-Message-ID: <552630.patch.1af3c0f85faa@nixpkgs.nixlore.dev>
-In-Reply-To: <552630@nixpkgs.nixlore.dev>
-References: <552630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mastodon: 4.6.5 -> 4.6.6
+Date: Fri, 14 Aug 2026 11:57:21 +0000
+Message-ID: <552623.r4936892590@nixpkgs.nixlore.dev>
+In-Reply-To: <552623@nixpkgs.nixlore.dev>
+References: <552623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552630/commits/1af3c0f85faa5122ceadf9ca5652c57bfec50d2e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552623#pullrequestreview-4936892590
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-sat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/python-sat/default.nix b/pkgs/development/python-modules/python-sat/default.nix
-index cbe768f894ab..f1aeef43c62c 100644
---- a/pkgs/development/python-modules/python-sat/default.nix
-+++ b/pkgs/development/python-modules/python-sat/default.nix
-@@ -20,7 +20,7 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "python-sat";
--  version = "1.9.dev7";
-+  version = "1.9.dev15";
-   pyproject = true;
- 
-   build-system = [ setuptools ];
-@@ -28,7 +28,7 @@ buildPythonPackage (finalAttrs: {
-   src = fetchPypi {
-     inherit (finalAttrs) version;
-     pname = "python_sat";
--    hash = "sha256-UG+o4M/6j8AIMSjVeR9rjruaOkK7+Te6oMgKvVwaPDA=";
-+    hash = "sha256-WipYAiJIziz5OVtWBoUYXkdzxFKinrCuhmLWdhEzbNM=";
-   };
- 
-   # The kissat source archive is not included in the repo and pysat attempts to
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
