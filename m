@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proton-cli: 1.10.0 -> 2.2.3
-Date: Fri, 14 Aug 2026 11:25:09 +0000
-Message-ID: <552622.patch.0cacd9396557@nixpkgs.nixlore.dev>
-In-Reply-To: <552622@nixpkgs.nixlore.dev>
-References: <552622@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mastodon: 4.6.5 -> 4.6.6
+Date: Fri, 14 Aug 2026 11:25:27 +0000
+Message-ID: <552623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552622/commits/0cacd9396557ef670359d88308d1df0fac00e619
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552623
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proton-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #552616.
 
-diff --git a/pkgs/by-name/pr/proton-cli/package.nix b/pkgs/by-name/pr/proton-cli/package.nix
-index a31f7df781d2..98d1c34cb576 100644
---- a/pkgs/by-name/pr/proton-cli/package.nix
-+++ b/pkgs/by-name/pr/proton-cli/package.nix
-@@ -13,7 +13,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "proton-cli";
--  version = "1.10.0";
-+  version = "2.2.3";
- 
-   __structuredAttrs = true;
- 
-@@ -21,10 +21,10 @@ buildGoModule (finalAttrs: {
-     owner = "roman-16";
-     repo = "proton-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Amu7mHH7o5KEqvIjitvnPWNmDrQvz0AgehDOmhiW9YM=";
-+    hash = "sha256-Mw+hfBStq0Ga/FrKll92//YjFt0XreZ5tjqZGY0enzw=";
-   };
- 
--  vendorHash = "sha256-bFpBsxU9dehg4X5xBjzb8es7S+RdnTeHDiqlUM1kIuY=";
-+  vendorHash = "sha256-VjLuSaHW7C1Ar84vusMRjBWVikgVCdLBwd+OFT7ufiQ=";
- 
-   subPackages = [ "." ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552623
+base-commit: d35e2f90da4ef8895648ce7625ec0139c528d3f3
