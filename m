@@ -1,55 +1,74 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] makeSetupHook: use explicit substitution and enable structuredAttrs
-Date: Fri, 14 Aug 2026 16:50:40 +0000
-Message-ID: <552708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] makeSetupHook: use explicit substitution and enable structuredAttrs
+Date: Fri, 14 Aug 2026 16:50:41 +0000
+Message-ID: <552708.patch.c82ff0ab02ec@nixpkgs.nixlore.dev>
+In-Reply-To: <552708@nixpkgs.nixlore.dev>
+References: <552708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552708/commits/c82ff0ab02ecd25cd9f43fb10d9418f260983736
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By avoiding the use of `substituteAll` we don't need the substutions to be exported when `__structuredAttrs` is enabled, and by using `--subst-var` I think we avoid argument length issues in practice (since we only use variable names as arguments, not their contents). There is also prior art in https://github.com/NixOS/nixpkgs/blob/ad466008250e04e2633c1a174fb1284840bdc6fb/pkgs/build-support/replace-vars/replace-vars-with.nix#L94 (that function uses `--replace-fail` instead to be more strict about failed substitutions, but using that in this PR would complicate things I think - maybe something to consider in future).
-
-Alternatively, we could keep `substituteAll` and explicitly export all substitution variables beforehand, which is a bit uglier but avoids the argument length issues.
-
-What we cannot do is keep `substituteAll` and put the substitions into `env`, because a substitution can have the same attrname as one of the derivation arguments (e.g. `pname` substitution appears in `nixpkgs`), which causes an eval failure. So I don't really understand the comment I removed.
-
-I have tested this on top of https://github.com/NixOS/nixpkgs/pull/551108 (via the same tests) , so it should pass the sniff test, but it wasn't exhaustively tested on all hooks.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552708
-base-commit: 7cbc6c094ab0e87e2e919e428fdb8d1855d506ac
+ doc/release-notes/rl-2611.section.md            |  2 ++
+ pkgs/build-support/trivial-builders/default.nix | 10 ++++------
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 33cdf427dd32..15a83e96970d 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -136,6 +136,8 @@
+   [pnpm `fetcherVersion` section](#javascript-pnpm-fetcherVersion) of the manual
+   for details.
+ 
++- `makeSetupHook` now uses structured attributes and only makes substitutions based on the values of the `substitutions` argument - other derivation attributes are no longer considered.
++
+ - `rebuilderd` has been updated to 0.27.0 introducing breaking changes. See upstream changelog for details: [0.26.0](https://github.com/kpcyrd/rebuilderd/releases/tag/v0.26.0), [0.27.0](https://github.com/kpcyrd/rebuilderd/releases/tag/v0.27.0)
+ 
+ - Starting with v14, `flameshot` will primarily utilise xdg-desktop-portal calls for screenshotting. This will directly affect users on X11 window managers due to the lack of a compatible portal with Screenshot feature. See [upstream changelog](https://github.com/flameshot-org/flameshot/releases/tag/v14.0.0) or [NixOS Flameshot](https://wiki.nixos.org/wiki/Flameshot) wiki page for workarounds.
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index b33f75e34676..4f4b6a9e5911 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -735,7 +735,6 @@ rec {
+       meta ? { },
+       passthru ? { },
+       substitutions ? { },
+-      __structuredAttrs ? false,
+     }@args:
+     script:
+     runCommand name
+@@ -745,10 +744,6 @@ rec {
+           # Make the position of the derivation accurate.
+           # Since not having `name` is deprecated, this should be fairly accurate.
+           pos = lib.unsafeGetAttrPos "name" args;
+-          # TODO(@Artturin:) substitutions should be inside the env attrset
+-          # but users are likely passing non-substitution arguments through substitutions
+-          # turn off __structuredAttrs to unbreak substituteAll
+-          inherit __structuredAttrs;
+           pname = name;
+           version = "26.05pre-git";
+           inherit meta;
+@@ -756,6 +751,7 @@ rec {
+           inherit propagatedBuildInputs;
+           inherit propagatedNativeBuildInputs;
+           strictDeps = true;
++          __structuredAttrs = true;
+           # TODO 2023-01, no backport: simplify to inherit passthru;
+           passthru =
+             passthru
+@@ -771,7 +767,9 @@ rec {
+           recordPropagatedDependencies
+         ''
+         + lib.optionalString (substitutions != { }) ''
+-          substituteAll ${script} $out/nix-support/setup-hook
++          substitute ${script} $out/nix-support/setup-hook ${
++            lib.concatMapAttrsStringSep " " (name: _: "--subst-var ${name}") substitutions
++          }
+         ''
+       );
+ 
