@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/btrfs-heatmap: init
-Date: Thu, 13 Aug 2026 01:28:24 +0000
-Message-ID: <529685.merged.1786584504@nixpkgs.nixlore.dev>
-In-Reply-To: <529685@nixpkgs.nixlore.dev>
-References: <529685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] litestream: 0.5.11 -> 0.5.15
+Date: Fri, 14 Aug 2026 22:19:46 +0000
+Message-ID: <529653.c5298725976@nixpkgs.nixlore.dev>
+In-Reply-To: <529653@nixpkgs.nixlore.dev>
+References: <529653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529685
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529653#issuecomment-5298725976
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec155e4b28476a6feac1c2bc3bceffb5b4d21f7e.
+Done in #545223.
