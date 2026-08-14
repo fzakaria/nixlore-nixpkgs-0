@@ -1,43 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "jfmartin" <jfmartin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] comfyui: 0.32.0 -> 0.33.1
-Date: Fri, 14 Aug 2026 12:11:56 +0000
-Message-ID: <552634.patch.04e423be3799@nixpkgs.nixlore.dev>
-In-Reply-To: <552634@nixpkgs.nixlore.dev>
-References: <552634@nixpkgs.nixlore.dev>
+Subject: Re: extra-container: failed to create container with error option 'environment.variables' does not exist
+Date: Fri, 14 Aug 2026 12:14:06 +0000
+Message-ID: <552633.c5293158863@nixpkgs.nixlore.dev>
+In-Reply-To: <552633@nixpkgs.nixlore.dev>
+References: <552633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552634/commits/04e423be3799179e7c3b212799b90660512913bb
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552633#issuecomment-5293158863
+X-GitHub-Login: jfmartin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Comfy-Org/ComfyUI/compare/v0.32.0...v0.33.1
-
-Changelog: https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.33.1
----
- pkgs/by-name/co/comfyui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/co/comfyui/package.nix b/pkgs/by-name/co/comfyui/package.nix
-index 85aff9f52f0b..3d19ff7358f2 100644
---- a/pkgs/by-name/co/comfyui/package.nix
-+++ b/pkgs/by-name/co/comfyui/package.nix
-@@ -74,7 +74,7 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "comfyui";
--  version = "0.32.0";
-+  version = "0.33.1";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -83,7 +83,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "Comfy-Org";
-     repo = "ComfyUI";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LlJHF/wEL8HhJAKw2DaxsoMltLpV3DtFWDlTW3AZZuI=";
-+    hash = "sha256-r6amApYXBjfE8+UvhiJ/7VcUibd4kd5i+JLPXxo8H9w=";
-   };
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
+The [change](https://github.com/erikarvstedt/extra-container/pull/41/changes/7157178f1926420570479fee3ccc3c82db69c800) add the missing options.
