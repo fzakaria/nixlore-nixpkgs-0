@@ -1,15 +1,17 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "Chaddai" <Chaddai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libreoffice: 26.2.1.2, 25.8.5.2 -> 26.2.5.2
-Date: Fri, 14 Aug 2026 09:56:18 +0000
-Message-ID: <551328.c5291993002@nixpkgs.nixlore.dev>
-In-Reply-To: <551328@nixpkgs.nixlore.dev>
-References: <551328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texmaker: 6.0.1 -> 6.0.2
+Date: Fri, 14 Aug 2026 10:21:28 +0000
+Message-ID: <551479.r4936263802@nixpkgs.nixlore.dev>
+In-Reply-To: <551479@nixpkgs.nixlore.dev>
+References: <551479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551328#issuecomment-5291993002
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551479#pullrequestreview-4936263802
+X-GitHub-Login: Chaddai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, sorry, the way GitHub adds more suggested reviewers _above_ previously suggested ones is counterintuitive (well, what isn't on modern GitHub)
+Approved.
+
+Reviewed-by: Chaddai <Chaddai@users.noreply.github.com>
