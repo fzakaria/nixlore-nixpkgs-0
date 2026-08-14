@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] free5gc-tngf: 1.1.3 -> 1.1.5
-Date: Fri, 14 Aug 2026 04:57:09 +0000
-Message-ID: <552446.merged.1786683429@nixpkgs.nixlore.dev>
-In-Reply-To: <552446@nixpkgs.nixlore.dev>
-References: <552446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] python312: 3.12.13 -> 3.12.14
+Date: Fri, 14 Aug 2026 04:57:41 +0000
+Message-ID: <552393.r4934118066@nixpkgs.nixlore.dev>
+In-Reply-To: <552393@nixpkgs.nixlore.dev>
+References: <552393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552446
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552393#pullrequestreview-4934118066
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5f836f9aee6863f1479da65c3224f94bb9c306e.
+Approved.
+
+tested `python311.tests` and `python312.tests` on major platforms
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>
