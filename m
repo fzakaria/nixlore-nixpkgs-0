@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.entrance: 1.1.20 -> 1.1.21
-Date: Fri, 14 Aug 2026 18:16:21 +0000
-Message-ID: <479982.closed.1786731381@nixpkgs.nixlore.dev>
-In-Reply-To: <479982@nixpkgs.nixlore.dev>
-References: <479982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages_latest.lambda-term: 3.3.2 -> 3.3.3
+Date: Fri, 14 Aug 2026 18:17:05 +0000
+Message-ID: <479973.closed.1786731425@nixpkgs.nixlore.dev>
+In-Reply-To: <479973@nixpkgs.nixlore.dev>
+References: <479973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479973
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
