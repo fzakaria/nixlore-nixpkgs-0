@@ -1,15 +1,15 @@
-From: "liamthexpl0rer" <liamthexpl0rer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knockoutcitylauncher: init at 2.4.6
-Date: Fri, 14 Aug 2026 19:30:19 +0000
-Message-ID: <550811.c5297344601@nixpkgs.nixlore.dev>
-In-Reply-To: <550811@nixpkgs.nixlore.dev>
-References: <550811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.openai: 2.41.1 -> 2.53.0
+Date: Fri, 14 Aug 2026 20:07:25 +0000
+Message-ID: <550842.merged.1786738045@nixpkgs.nixlore.dev>
+In-Reply-To: <550842@nixpkgs.nixlore.dev>
+References: <550842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550811#issuecomment-5297344601
-X-GitHub-Login: liamthexpl0rer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550842
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I've applied your wanted changes now.  ^^
+Merged into staging as abde846a0129337b96648870964a50c92da70946.
