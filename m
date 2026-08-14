@@ -1,32 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc: update release notes for replaceVars(With)
-Date: Fri, 14 Aug 2026 16:53:02 +0000
-Message-ID: <552709.patch.92aa4636bcc7@nixpkgs.nixlore.dev>
-In-Reply-To: <552709@nixpkgs.nixlore.dev>
-References: <552709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zvbi: fix build with `pkgsLLVM`
+Date: Fri, 14 Aug 2026 16:55:18 +0000
+Message-ID: <552707.r4939446547@nixpkgs.nixlore.dev>
+In-Reply-To: <552707@nixpkgs.nixlore.dev>
+References: <552707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552709/commits/92aa4636bcc7837c966860d61cdcb3d6b5c9b089
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552707#pullrequestreview-4939446547
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2611.section.md | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index 33cdf427dd32..d0e9d5225cf7 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -111,6 +111,9 @@
-     Users who must continue using ingress-nginx will now need to manually provide the rke2-images-ingress-nginx tarball.
-   - Future Removal: The ingress-nginx chart will not receive any additional updates and will be completely removed in v1.37 for community users.
- 
-+- `replaceVarsWith` now enables `strictDeps` and `__structuredAttrs` and passing these attributes to the function is no longer allowed.
-+   By extension, `replaceVars` now also enables `strictDeps` and `__structuredAttrs`.
-+
- - `buildFHSEnvChroot` has been removed after deprecation in 23.05.
- 
- - `leafnode` has been removed, as it was an unmaintained alpha-release of leafnode 2 and has a dependency on the EOL PRCE-library. Consider using `leafnode1` instead, which is still maintained.
+The PR's base branch is set to `master`, but this PR causes 9325 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
