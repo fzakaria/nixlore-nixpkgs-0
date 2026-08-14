@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lomenzel" <lomenzel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.podman: 5.7.0 -> 5.8.0
-Date: Fri, 14 Aug 2026 20:01:22 +0000
-Message-ID: <504026.closed.1786737682@nixpkgs.nixlore.dev>
-In-Reply-To: <504026@nixpkgs.nixlore.dev>
-References: <504026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-chess: add gnuchess as engine
+Date: Fri, 14 Aug 2026 20:07:43 +0000
+Message-ID: <503668.c5297682482@nixpkgs.nixlore.dev>
+In-Reply-To: <503668@nixpkgs.nixlore.dev>
+References: <503668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504026
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503668#issuecomment-5297682482
+X-GitHub-Login: lomenzel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+yeah, probably was a bad idea, but i thought it might be cool to have a default available one for the out of the box experience.
