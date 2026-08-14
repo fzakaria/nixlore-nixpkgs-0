@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] gitea: 1.27.1 -> 1.27.2
-Date: Fri, 14 Aug 2026 13:17:47 +0000
-Message-ID: <552647@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitea: 1.27.1 -> 1.27.2
+Date: Fri, 14 Aug 2026 13:17:48 +0000
+Message-ID: <552647.patch.875ed9d84d39@nixpkgs.nixlore.dev>
+In-Reply-To: <552647@nixpkgs.nixlore.dev>
+References: <552647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552647/commits/875ed9d84d39553a43b03ee0d66dc71baa47d8c4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #552464.
+Diff: https://github.com/go-gitea/gitea/compare/v1.27.1...v1.27.2
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/go-gitea/gitea/releases/tag/v1.27.2
+(cherry picked from commit cfbbc801192ddf3166cd05e25320b1b7d7f54392)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552647
-base-commit: d343bd8a9186a81233c6f09e376e9f64e48ba6c0
+ pkgs/by-name/gi/gitea/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitea/package.nix b/pkgs/by-name/gi/gitea/package.nix
+index 191debfcf551..72a33ae59aff 100644
+--- a/pkgs/by-name/gi/gitea/package.nix
++++ b/pkgs/by-name/gi/gitea/package.nix
+@@ -30,7 +30,7 @@ let
+       inherit (finalAttrs) pname version src;
+       inherit pnpm;
+       fetcherVersion = 4;
+-      hash = "sha256-VAXSj+AYV6uEdCAD/sEzeydqn4cqNL+ITfrGq41jaLI=";
++      hash = "sha256-rduD3GqgdUlF95HTnKe8smToyHop4RrO6QDTRzh2RCk=";
+     };
+ 
+     nativeBuildInputs = [
+@@ -53,13 +53,13 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "gitea";
+-  version = "1.27.1";
++  version = "1.27.2";
+ 
+   src = fetchFromGitHub {
+     owner = "go-gitea";
+     repo = "gitea";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-OCThp8432WAD+9v7c7phY2u4JndXAfve4XRbJTLdn6g=";
++    hash = "sha256-376YyRYcZGya/k5zg2zL2iqtrE7r2Q/DMd3DbOnKyOA=";
+   };
+ 
+   proxyVendor = true;
