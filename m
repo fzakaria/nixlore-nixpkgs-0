@@ -1,44 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] jemalloc: enable strictDeps
-Date: Fri, 14 Aug 2026 15:49:14 +0000
-Message-ID: <552698.patch.003028cfc54d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jemalloc: enable structuredAttrs
+Date: Fri, 14 Aug 2026 15:49:15 +0000
+Message-ID: <552698.patch.3dda88ce7731@nixpkgs.nixlore.dev>
 In-Reply-To: <552698@nixpkgs.nixlore.dev>
 References: <552698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552698/commits/003028cfc54d9b7d093c6a5b82c333663c089afb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552698/commits/3dda88ce7731815fb58a8617a5a5f2b56af3bc0a
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need bashNonInteractive because scripts need to have their interpreter line patched.
 ---
- pkgs/by-name/je/jemalloc/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/je/jemalloc/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/je/jemalloc/package.nix b/pkgs/by-name/je/jemalloc/package.nix
-index 6aa346468eed..0669c9716c22 100644
+index 0669c9716c22..4c353c3617aa 100644
 --- a/pkgs/by-name/je/jemalloc/package.nix
 +++ b/pkgs/by-name/je/jemalloc/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   fetchpatch,
-   autoreconfHook,
-+  bashNonInteractive,
-   # By default, jemalloc puts a je_ prefix onto all its symbols on OSX, which
-   # then stops downstream builds (mariadb in particular) from detecting it. This
-   # option should remove the prefix and give us a working jemalloc.
-@@ -76,6 +77,12 @@ stdenv.mkDerivation (finalAttrs: {
-     autoreconfHook
-   ];
+@@ -115,6 +115,8 @@ stdenv.mkDerivation (finalAttrs: {
+   # Parallel builds break reproducibility.
+   enableParallelBuilding = false;
  
-+  buildInputs = [
-+    bashNonInteractive
-+  ];
++  __structuredAttrs = true;
 +
-+  strictDeps = true;
-+
-   configureFlags = [
-     "--with-version=${finalAttrs.version}-0-g0000000000000000000000000000000000000000"
-     "--with-lg-vaddr=${with stdenv.hostPlatform; toString (if isILP32 then 32 else parsed.cpu.bits)}"
+   meta = {
+     homepage = "https://jemalloc.net/";
+     downloadPage = "https://github.com/jemalloc/jemalloc";
