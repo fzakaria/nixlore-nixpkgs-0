@@ -1,36 +1,35 @@
 From: "dfjay" <mail@dfjay.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] eclipse-mat: set the workspace location on linux
-Date: Fri, 14 Aug 2026 20:33:11 +0000
-Message-ID: <552770.patch.3d6b1554a79c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] eclipse-mat: set the window class on linux
+Date: Fri, 14 Aug 2026 20:33:12 +0000
+Message-ID: <552770.patch.75726da3a284@nixpkgs.nixlore.dev>
 In-Reply-To: <552770@nixpkgs.nixlore.dev>
 References: <552770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552770/commits/3d6b1554a79c5eeb3e3fcb3656924efdf1044ac2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552770/commits/75726da3a284cfe2a8bad7ab0fa47f3221996be6
 X-GitHub-Login: dfjay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without -data, Eclipse creates a workspace directory in whatever
-directory eclipse-mat happens to be started from.
+The window's app_id is "Eclipse Memory Analyzer", which matches neither
+the desktop file id nor the launcher's -name, so shells cannot map a
+running window back to the entry and show no icon for it.
 
 Assisted-by: Claude Code (claude-opus-5)
 ---
- pkgs/by-name/ec/eclipse-mat/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/ec/eclipse-mat/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/ec/eclipse-mat/package.nix b/pkgs/by-name/ec/eclipse-mat/package.nix
-index 14d721bc959f..419a10c0f382 100644
+index 419a10c0f382..69d33022cbda 100644
 --- a/pkgs/by-name/ec/eclipse-mat/package.nix
 +++ b/pkgs/by-name/ec/eclipse-mat/package.nix
-@@ -144,7 +144,8 @@ stdenvNoCC.mkDerivation (
-               ]
-             } \
-             --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
--            --add-flags "-configuration \$HOME/.eclipse-mat/${finalAttrs.version}/configuration"
-+            --add-flags "-configuration \$HOME/.eclipse-mat/${finalAttrs.version}/configuration" \
-+            --add-flags "-data \$HOME/.eclipse-mat/${finalAttrs.version}/workspace"
+@@ -103,6 +103,7 @@ stdenvNoCC.mkDerivation (
+           "Development"
+           "Profiling"
+         ];
++        startupWMClass = "Eclipse Memory Analyzer";
+       })
+     ];
  
-           unzip -j -q mat/plugins/org.eclipse.mat.ui.rcp_*.jar "icons/memory_analyzer_*.png" -d icons
-           for size in 32 48 64 128 256; do
