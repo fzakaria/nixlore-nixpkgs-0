@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/29] home-assistant-custom-components.versatile_thermostat: 10.0.2 -> 10.1.0
-Date: Fri, 14 Aug 2026 19:53:35 +0000
-Message-ID: <552745.patch.1ed61040b099@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/29] home-assistant-custom-lovelace-modules.custom-brand-icons: 2026.08.0 -> 2026.08.2
+Date: Fri, 14 Aug 2026 19:53:36 +0000
+Message-ID: <552745.patch.83d74a54123a@nixpkgs.nixlore.dev>
 In-Reply-To: <552745@nixpkgs.nixlore.dev>
 References: <552745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552745/commits/1ed61040b0990f5296ff458486a450ee0ac9fc62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552745/commits/83d74a54123a55390fbbbd90350048693ed7c0ae
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jmcollin78/versatile_thermostat/compare/10.0.2...10.1.0
+Diff: https://github.com/elax46/custom-brand-icons/compare/2026.08.0...2026.08.2
 
-Changelog: https://github.com/jmcollin78/versatile_thermostat/releases/tag/10.1.0
+Changelog: https://github.com/elax46/custom-brand-icons/releases/tag/2026.08.2
 ---
- .../custom-components/versatile_thermostat/package.nix        | 4 ++--
+ .../custom-lovelace-modules/custom-brand-icons/package.nix    | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix b/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix
-index 028596f033f1..056802756c52 100644
---- a/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/versatile_thermostat/package.nix
-@@ -11,13 +11,13 @@
- buildHomeAssistantComponent rec {
-   owner = "jmcollin78";
-   domain = "versatile_thermostat";
--  version = "10.0.2";
-+  version = "10.1.0";
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
+index 07b260dfb72e..c855e3d262f3 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/custom-brand-icons/package.nix
+@@ -6,13 +6,13 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "custom-brand-icons";
+-  version = "2026.08.0";
++  version = "2026.08.2";
  
    src = fetchFromGitHub {
-     inherit owner;
-     repo = domain;
-     tag = version;
--    hash = "sha256-WnhOsvBhIyumWkEiX2Id2fz4GQQTZxBOLPtR6zHqsXw=";
-+    hash = "sha256-RN2oWA2Aua46Cu2Ft6RLWAdMxCXplXjvdcPOGMXIP/M=";
+     owner = "elax46";
+     repo = "custom-brand-icons";
+     tag = finalAttrs.version;
+-    hash = "sha256-4GegsGLLz/2QNC+DrkyPzIeVR4JLI4owFpJ4suUGo1k=";
++    hash = "sha256-2IiJTwTm7HzUl7/nic5Sask7gflNsxJRnKnlQ7stur8=";
    };
  
-   dependencies = [
+   npmDepsHash = "sha256-+Kn2WQ1MQMKTJ0He/k9NxUpoac9sB61zWRt2wha6c7g=";
