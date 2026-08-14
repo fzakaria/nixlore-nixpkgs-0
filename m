@@ -1,25 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "acuteaangle" <acuteaangle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ml-dtypes: 0.5.4 -> 0.6.0
-Date: Fri, 14 Aug 2026 11:54:25 +0000
-Message-ID: <552337.rc3783420296@nixpkgs.nixlore.dev>
-In-Reply-To: <552337.patch.cb7a58cd19ab@nixpkgs.nixlore.dev>
-References: <552337@nixpkgs.nixlore.dev> <552337.patch.cb7a58cd19ab@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_localsend_1.17.0_=E2=86=92_1.18.1?=
+Date: Fri, 14 Aug 2026 11:55:02 +0000
+Message-ID: <552511.c5292996644@nixpkgs.nixlore.dev>
+In-Reply-To: <552511@nixpkgs.nixlore.dev>
+References: <552511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552337#discussion_r3783420296
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552511#issuecomment-5292996644
+X-GitHub-Login: acuteaangle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ml-dtypes/default.nix b/pkgs/development/python-modules/ml-dtypes/default.nix
-> @@ -55,21 +47,19 @@ buildPythonPackage rec {
->    ];
->  
->    preCheck = ''
-> -    # remove src module, so tests use the installed module instead
-> -    mv ./ml_dtypes/tests ./tests
-> -    rm -rf ./ml_dtypes
-> +    rm ml_dtypes/__init__.py
-
-why remove __init__.py?
+I spent a few hours trying to update the package to 1.18.0 (1.18.1 only contains mobile changes, and does not include a binary for Darwin) today, but was not able to get it to build—someone more experienced with packaging Flutter programs may have better luck.
