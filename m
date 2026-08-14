@@ -1,15 +1,17 @@
-From: "podocarp" <podocarp@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] speedtest-exporter: 1.0.0 -> 1.1.0
-Date: Fri, 14 Aug 2026 08:26:30 +0000
-Message-ID: <548297.closed.1786695990@nixpkgs.nixlore.dev>
-In-Reply-To: <548297@nixpkgs.nixlore.dev>
-References: <548297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-speedtest-exporter: 1.0.0 -> 1.1.0
+Date: Fri, 14 Aug 2026 08:42:33 +0000
+Message-ID: <548359.r4935508452@nixpkgs.nixlore.dev>
+In-Reply-To: <548359@nixpkgs.nixlore.dev>
+References: <548359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548297
-X-GitHub-Login: podocarp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548359#pullrequestreview-4935508452
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
