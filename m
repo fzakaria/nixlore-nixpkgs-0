@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] calamares-nixos-extensions: clean up config generation
-Date: Fri, 14 Aug 2026 14:41:48 +0000
-Message-ID: <536241.merged.1786718508@nixpkgs.nixlore.dev>
+Date: Fri, 14 Aug 2026 14:42:21 +0000
+Message-ID: <536241.c5294609766@nixpkgs.nixlore.dev>
 In-Reply-To: <536241@nixpkgs.nixlore.dev>
 References: <536241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536241
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536241#issuecomment-5294609766
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da71e83101922bcd26fede21fa27df3a9a0fe3c9.
+Successfully created backport PR for `release-26.05`:
+- #552667
