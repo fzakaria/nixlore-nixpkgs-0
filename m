@@ -1,27 +1,15 @@
-From: "Q00" <Q00@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ouroboros-ai: init at 0.51.1
-Date: Fri, 14 Aug 2026 12:40:01 +0000
-Message-ID: <551171.rc3783669107@nixpkgs.nixlore.dev>
-In-Reply-To: <551171.rc3782668797@nixpkgs.nixlore.dev>
-References: <551171@nixpkgs.nixlore.dev> <551171.rc3782668797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] nixos/mautrix-meta: add new instagram mode, fix tests
+Date: Fri, 14 Aug 2026 14:35:59 +0000
+Message-ID: <551341.merged.1786718159@nixpkgs.nixlore.dev>
+In-Reply-To: <551341@nixpkgs.nixlore.dev>
+References: <551341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551171#discussion_r3783669107
-X-GitHub-Login: Q00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551341
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ou/ouroboros-ai/package.nix b/pkgs/by-name/ou/ouroboros-ai/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +      into a pinned acceptance spec, then loops coding agents against it:
-> +      each iteration is generated, independently verified against the spec,
-> +      and re-attempted on failure. The verify command and expected output
-> +      are withheld from the worker contract, so agents cannot overfit to
-> +      the checker.
-> +    '';
-> +    homepage = "https://github.com/Q00/ouroboros";
-> +    changelog = "https://github.com/Q00/ouroboros/releases/tag/v${finalAttrs.version}";
-
-Done
+Merged into release-26.05 as ef8e29650b1a64ac403c3225414d0f3b8b20f007.
