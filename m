@@ -1,33 +1,15 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg_9: 9.0 -> 9.0.1
-Date: Fri, 14 Aug 2026 05:04:39 +0000
-Message-ID: <552518.patch.70cd0abd0f75@nixpkgs.nixlore.dev>
-In-Reply-To: <552518@nixpkgs.nixlore.dev>
-References: <552518@nixpkgs.nixlore.dev>
+Subject: Re: openssh: security issues < 10.5
+Date: Fri, 14 Aug 2026 05:04:41 +0000
+Message-ID: <552175.c5289699473@nixpkgs.nixlore.dev>
+In-Reply-To: <552175@nixpkgs.nixlore.dev>
+References: <552175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552518/commits/70cd0abd0f751b9276c4f66bb43beb8d3025974c
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552175#issuecomment-5289699473
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/ffmpeg/default.nix b/pkgs/development/libraries/ffmpeg/default.nix
-index 9a37a2d12637..492830ac3f5d 100644
---- a/pkgs/development/libraries/ffmpeg/default.nix
-+++ b/pkgs/development/libraries/ffmpeg/default.nix
-@@ -36,8 +36,8 @@ let
-   };
- 
-   v9 = {
--    version = "9.0";
--    hash = "sha256-LbHwxvylAPh5lb/H+o+9eMVTB9X+tphrxYYX0cqAL0k=";
-+    version = "9.0.1";
-+    hash = "sha256-9Vnryl9jSSXRfvt2jPsNp7vHWL0KYdWA29D2zDRAZ+0=";
-   };
- in
- 
+Handled by #552161 and its backport
