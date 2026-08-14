@@ -1,15 +1,15 @@
 From: "luytan" <luytan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cardwire: init and nixos/cardwired: init
-Date: Fri, 14 Aug 2026 07:45:12 +0000
-Message-ID: <520557.c5290849658@nixpkgs.nixlore.dev>
+Date: Fri, 14 Aug 2026 08:02:07 +0000
+Message-ID: <520557.c5290986793@nixpkgs.nixlore.dev>
 In-Reply-To: <520557@nixpkgs.nixlore.dev>
 References: <520557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520557#issuecomment-5290849658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520557#issuecomment-5290986793
 X-GitHub-Login: luytan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh it conflics now
+resolved
