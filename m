@@ -1,1932 +1,1345 @@
 From: "qzylinra" <qzylinra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] expidus: drop
-Date: Fri, 14 Aug 2026 07:15:29 +0000
-Message-ID: <552567.patch.5881ee7b8d11@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] flutterPackages-source: drop
+Date: Fri, 14 Aug 2026 07:15:30 +0000
+Message-ID: <552567.patch.6188b7af000b@nixpkgs.nixlore.dev>
 In-Reply-To: <552567@nixpkgs.nixlore.dev>
 References: <552567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552567/commits/5881ee7b8d11e29631708649f1e5cbda56fd220e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552567/commits/6188b7af000be93baa426ba048766b2b032b5b8c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ci/OWNERS                                     |   3 +-
- pkgs/desktops/expidus/calculator/default.nix  |  58 --
- .../expidus/calculator/pubspec.lock.json      | 790 ---------------
- pkgs/desktops/expidus/default.nix             |  10 -
- .../desktops/expidus/file-manager/default.nix |  58 --
- .../expidus/file-manager/pubspec.lock.json    | 910 ------------------
+ .../development/compilers/flutter/default.nix |  11 -
+ .../compilers/flutter/engine/constants.nix    |  48 ---
+ .../compilers/flutter/engine/dart.nix         |  12 -
+ .../compilers/flutter/engine/default.nix      |  81 ----
+ .../compilers/flutter/engine/package.nix      | 389 ------------------
+ .../compilers/flutter/engine/source.nix       | 103 -----
+ .../compilers/flutter/engine/tools.nix        |  65 ++-
+ .../development/compilers/flutter/flutter.nix |  39 +-
+ .../flutter/update/get-engine-hashes.nix.in   |  36 --
+ .../update/get-engine-swiftshader.nix.in      |  10 -
+ .../compilers/flutter/update/update.py        |  91 +---
+ .../compilers/flutter/versions/3_29/data.json |  12 -
+ .../compilers/flutter/versions/3_32/data.json |  12 -
+ .../compilers/flutter/versions/3_35/data.json |  12 -
+ .../compilers/flutter/versions/3_38/data.json |  12 -
+ .../compilers/flutter/versions/3_41/data.json |  12 -
+ .../compilers/flutter/versions/3_44/data.json |  12 -
+ .../development/compilers/flutter/wrapper.nix |   8 +-
  pkgs/top-level/aliases.nix                    |   1 +
- pkgs/top-level/all-packages.nix               |   8 -
- 8 files changed, 2 insertions(+), 1836 deletions(-)
- delete mode 100644 pkgs/desktops/expidus/calculator/default.nix
- delete mode 100644 pkgs/desktops/expidus/calculator/pubspec.lock.json
- delete mode 100644 pkgs/desktops/expidus/default.nix
- delete mode 100644 pkgs/desktops/expidus/file-manager/default.nix
- delete mode 100644 pkgs/desktops/expidus/file-manager/pubspec.lock.json
+ pkgs/top-level/all-packages.nix               |   3 -
+ 20 files changed, 70 insertions(+), 899 deletions(-)
+ delete mode 100644 pkgs/development/compilers/flutter/engine/constants.nix
+ delete mode 100644 pkgs/development/compilers/flutter/engine/dart.nix
+ delete mode 100644 pkgs/development/compilers/flutter/engine/default.nix
+ delete mode 100644 pkgs/development/compilers/flutter/engine/package.nix
+ delete mode 100644 pkgs/development/compilers/flutter/engine/source.nix
+ delete mode 100644 pkgs/development/compilers/flutter/update/get-engine-hashes.nix.in
+ delete mode 100644 pkgs/development/compilers/flutter/update/get-engine-swiftshader.nix.in
 
-diff --git a/ci/OWNERS b/ci/OWNERS
-index bf76b2bdf1fd..7f54633c4a9b 100644
---- a/ci/OWNERS
-+++ b/ci/OWNERS
-@@ -466,9 +466,8 @@ nixos/tests/incus/                      @adamcstephens
- pkgs/by-name/in/incus/                  @adamcstephens
- pkgs/by-name/lx/lxc*                    @adamcstephens
+diff --git a/pkgs/development/compilers/flutter/default.nix b/pkgs/development/compilers/flutter/default.nix
+index 2c886bf529fc..59453eb93b8d 100644
+--- a/pkgs/development/compilers/flutter/default.nix
++++ b/pkgs/development/compilers/flutter/default.nix
+@@ -1,5 +1,4 @@
+ {
+-  useNixpkgsEngine ? false,
+   callPackage,
+   fetchzip,
+   fetchFromGitHub,
+@@ -22,10 +21,6 @@ let
+     {
+       version,
+       engineVersion,
+-      engineSwiftShaderHash,
+-      engineSwiftShaderRev,
+-      engineHashes,
+-      enginePatches,
+       dartVersion,
+       flutterHash,
+       dartHash,
+@@ -39,14 +34,9 @@ let
+         inherit
+           version
+           engineVersion
+-          engineSwiftShaderRev
+-          engineSwiftShaderHash
+-          engineHashes
+-          enginePatches
+           patches
+           pubspecLock
+           artifactHashes
+-          useNixpkgsEngine
+           channel
+           ;
  
--# ExpidusOS, Flutter
-+# Flutter
- /pkgs/development/compilers/flutter @RossComputerGuy
--/pkgs/desktops/expidus              @RossComputerGuy
- 
- # GNU Tar & Zip
- /pkgs/by-name/gn/gnutar        @RossComputerGuy
-diff --git a/pkgs/desktops/expidus/calculator/default.nix b/pkgs/desktops/expidus/calculator/default.nix
+@@ -123,7 +113,6 @@ let
+         mkFlutter (
+           {
+             patches = (getPatches ./patches) ++ (getPatches (versionDir + "/patches"));
+-            enginePatches = (getPatches ./engine/patches) ++ (getPatches (versionDir + "/engine/patches"));
+           }
+           // data
+         )
+diff --git a/pkgs/development/compilers/flutter/engine/constants.nix b/pkgs/development/compilers/flutter/engine/constants.nix
 deleted file mode 100644
-index f005dcf52969..000000000000
---- a/pkgs/desktops/expidus/calculator/default.nix
+index 768f103e849f..000000000000
+--- a/pkgs/development/compilers/flutter/engine/constants.nix
 +++ /dev/null
-@@ -1,58 +0,0 @@
--{
--  lib,
--  flutter,
--  fetchFromGitHub,
--}:
--flutter.buildFlutterApplication rec {
--  pname = "expidus-calculator";
--  version = "0.1.1-alpha";
+@@ -1,48 +0,0 @@
+-{ lib, platform }:
+-let
+-  self = {
+-    os =
+-      if platform.isLinux then
+-        "linux"
+-      else if platform.isDarwin then
+-        "macos"
+-      else if platform.isWindows then
+-        "windows"
+-      else
+-        throw "Unsupported OS \"${platform.parsed.kernel.name}\"";
 -
--  src = fetchFromGitHub {
--    owner = "ExpidusOS";
--    repo = "calculator";
--    rev = version;
--    hash = "sha256-O3LHp10Fo3PW3zoN7mFSQEKh+AAaR+IqkRtc6nQrIZE=";
+-    alt-os = if platform.isDarwin then "mac" else self.os;
+-
+-    arch =
+-      if platform.isx86_64 then
+-        "amd64"
+-      else if platform.isx86 && platform.is32bit then
+-        "386"
+-      else if platform.isAarch64 then
+-        "arm64"
+-      else if platform.isMips && platform.parsed.cpu.significantByte == "littleEndian" then
+-        "mipsle"
+-      else if platform.isMips64 then
+-        "mips64${lib.optionalString (platform.parsed.cpu.significantByte == "littleEndian") "le"}"
+-      else if platform.isPower64 then
+-        "ppc64${lib.optionalString (platform.parsed.cpu.significantByte == "littleEndian") "le"}"
+-      else if platform.isS390x then
+-        "s390x"
+-      else if platform.isRiscV64 then
+-        "riscv64"
+-      else
+-        throw "Unsupported CPU \"${platform.parsed.cpu.name}\"";
+-
+-    alt-arch =
+-      if platform.isx86_64 then
+-        "x64"
+-      else if platform.isAarch64 then
+-        "arm64"
+-      else
+-        platform.parsed.cpu.name;
+-
+-    platform = "${self.os}-${self.arch}";
+-    alt-platform = "${self.os}-${self.alt-arch}";
 -  };
--
--  flutterBuildFlags = [
--    "--dart-define=COMMIT_HASH=a5d8f54404b9994f83beb367a1cd11e04a6420cb"
--  ];
--
--  pubspecLock = lib.importJSON ./pubspec.lock.json;
--
--  gitHashes = {
--    libtokyo = "sha256-T0+vyfSfijLv7MvM+zt3bkVpb3aVrlDnse2xyNMp9GU=";
--    libtokyo_flutter = "sha256-T0+vyfSfijLv7MvM+zt3bkVpb3aVrlDnse2xyNMp9GU=";
--  };
--
--  postInstall = ''
--    rm $out/bin/calculator
--    ln -s $out/app/$pname/calculator $out/bin/expidus-calculator
--
--    mkdir -p $out/share/applications
--    mv $out/app/$pname/data/com.expidusos.calculator.desktop $out/share/applications
--
--    mkdir -p $out/share/icons
--    mv $out/app/$pname/data/com.expidusos.calculator.png $out/share/icons
--
--    mkdir -p $out/share/metainfo
--    mv $out/app/$pname/data/com.expidusos.calculator.metainfo.xml $out/share/metainfo
--
--    substituteInPlace "$out/share/applications/com.expidusos.calculator.desktop" \
--      --replace "Exec=calculator" "Exec=$out/bin/expidus-calculator" \
--      --replace "Icon=com.expidusos.calculator" "Icon=$out/share/icons/com.expidusos.calculator.png"
--  '';
--
--  meta = {
--    broken = true;
--    description = "ExpidusOS Calculator";
--    homepage = "https://expidusos.com";
--    license = lib.licenses.gpl3Only;
--    maintainers = with lib.maintainers; [ RossComputerGuy ];
--    platforms = [
--      "x86_64-linux"
--      "aarch64-linux"
--    ];
--    mainProgram = "expidus-calculator";
--  };
--}
-diff --git a/pkgs/desktops/expidus/calculator/pubspec.lock.json b/pkgs/desktops/expidus/calculator/pubspec.lock.json
+-in
+-self
+diff --git a/pkgs/development/compilers/flutter/engine/dart.nix b/pkgs/development/compilers/flutter/engine/dart.nix
 deleted file mode 100644
-index a2e6f2e46776..000000000000
---- a/pkgs/desktops/expidus/calculator/pubspec.lock.json
+index 4846392aa8ba..000000000000
+--- a/pkgs/development/compilers/flutter/engine/dart.nix
 +++ /dev/null
-@@ -1,790 +0,0 @@
--{
--  "packages": {
--    "args": {
--      "dependency": "transitive",
--      "description": {
--        "name": "args",
--        "sha256": "eef6c46b622e0494a36c5a12d10d77fb4e855501a91c1b9ef9339326e58f0596",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.4.2"
--    },
--    "async": {
--      "dependency": "transitive",
--      "description": {
--        "name": "async",
--        "sha256": "947bfcf187f74dbc5e146c9eb9c0f10c9f8b30743e341481c1e2ed3ecc18c20c",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.11.0"
--    },
--    "bitsdojo_window": {
--      "dependency": "direct main",
--      "description": {
--        "name": "bitsdojo_window",
--        "sha256": "1118bc1cd16e6f358431ca4473af57cc1b287d2ceab46dfab6d59a9463160622",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.1.5"
--    },
--    "bitsdojo_window_linux": {
--      "dependency": "transitive",
--      "description": {
--        "name": "bitsdojo_window_linux",
--        "sha256": "d3804a30315fcbb43b28acc86d1180ce0be22c0c738ad2da9e5ade4d8dbd9655",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.1.3"
--    },
--    "bitsdojo_window_macos": {
--      "dependency": "transitive",
--      "description": {
--        "name": "bitsdojo_window_macos",
--        "sha256": "d2a9886c74516c5b84c1dd65ab8ee5d1c52055b265ebf0e7d664dee28366b521",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.1.3"
--    },
--    "bitsdojo_window_platform_interface": {
--      "dependency": "transitive",
--      "description": {
--        "name": "bitsdojo_window_platform_interface",
--        "sha256": "65daa015a0c6dba749bdd35a0f092e7a8ba8b0766aa0480eb3ef808086f6e27c",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.1.2"
--    },
--    "bitsdojo_window_windows": {
--      "dependency": "transitive",
--      "description": {
--        "name": "bitsdojo_window_windows",
--        "sha256": "8766a40aac84a6d7bdcaa716b24997e028fc9a9a1800495fc031721fd5a22ed0",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.1.5"
--    },
--    "boolean_selector": {
--      "dependency": "transitive",
--      "description": {
--        "name": "boolean_selector",
--        "sha256": "6cfb5af12253eaf2b368f07bacc5a80d1301a071c73360d746b7f2e32d762c66",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.1.1"
--    },
--    "characters": {
--      "dependency": "transitive",
--      "description": {
--        "name": "characters",
--        "sha256": "04a925763edad70e8443c99234dc3328f442e811f1d8fd1a72f1c8ad0f69a605",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.3.0"
--    },
--    "clock": {
--      "dependency": "transitive",
--      "description": {
--        "name": "clock",
--        "sha256": "cb6d7f03e1de671e34607e909a7213e31d7752be4fb66a86d29fe1eb14bfb5cf",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.1.1"
--    },
--    "collection": {
--      "dependency": "transitive",
--      "description": {
--        "name": "collection",
--        "sha256": "4a07be6cb69c84d677a6c3096fcf960cc3285a8330b4603e0d463d15d9bd934c",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.17.1"
--    },
--    "crypto": {
--      "dependency": "transitive",
--      "description": {
--        "name": "crypto",
--        "sha256": "ff625774173754681d66daaf4a448684fb04b78f902da9cb3d308c19cc5e8bab",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.0.3"
--    },
--    "fake_async": {
--      "dependency": "transitive",
--      "description": {
--        "name": "fake_async",
--        "sha256": "511392330127add0b769b75a987850d136345d9227c6b94c96a04cf4a391bf78",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.3.1"
--    },
--    "ffi": {
--      "dependency": "transitive",
--      "description": {
--        "name": "ffi",
--        "sha256": "7bf0adc28a23d395f19f3f1eb21dd7cfd1dd9f8e1c50051c069122e6853bc878",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.1.0"
--    },
--    "file": {
--      "dependency": "transitive",
--      "description": {
--        "name": "file",
--        "sha256": "1b92bec4fc2a72f59a8e15af5f52cd441e4a7860b49499d69dfa817af20e925d",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "6.1.4"
--    },
--    "filesize": {
--      "dependency": "transitive",
--      "description": {
--        "name": "filesize",
--        "sha256": "f53df1f27ff60e466eefcd9df239e02d4722d5e2debee92a87dfd99ac66de2af",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.0.1"
--    },
--    "flutter": {
--      "dependency": "direct main",
--      "description": "flutter",
--      "source": "sdk",
--      "version": "0.0.0"
--    },
--    "flutter_adaptive_scaffold": {
--      "dependency": "direct main",
--      "description": {
--        "name": "flutter_adaptive_scaffold",
--        "sha256": "3e78be8b9c95b1c9832b2f8ec4a845adac205c4bb5e7bd3fb204b07990229167",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.1.7+1"
--    },
--    "flutter_lints": {
--      "dependency": "direct dev",
--      "description": {
--        "name": "flutter_lints",
--        "sha256": "a25a15ebbdfc33ab1cd26c63a6ee519df92338a9c10f122adda92938253bef04",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.0.3"
--    },
--    "flutter_localizations": {
--      "dependency": "direct main",
--      "description": "flutter",
--      "source": "sdk",
--      "version": "0.0.0"
--    },
--    "flutter_markdown": {
--      "dependency": "direct main",
--      "description": {
--        "name": "flutter_markdown",
--        "sha256": "d4a1cb250c4e059586af0235f32e02882860a508e189b61f2b31b8810c1e1330",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.6.17+2"
--    },
--    "flutter_test": {
--      "dependency": "direct dev",
--      "description": "flutter",
--      "source": "sdk",
--      "version": "0.0.0"
--    },
--    "flutter_web_plugins": {
--      "dependency": "transitive",
--      "description": "flutter",
--      "source": "sdk",
--      "version": "0.0.0"
--    },
--    "http": {
--      "dependency": "transitive",
--      "description": {
--        "name": "http",
--        "sha256": "5895291c13fa8a3bd82e76d5627f69e0d85ca6a30dcac95c4ea19a5d555879c2",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.13.6"
--    },
--    "http_parser": {
--      "dependency": "transitive",
--      "description": {
--        "name": "http_parser",
--        "sha256": "2aa08ce0341cc9b354a498388e30986515406668dbcc4f7c950c3e715496693b",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "4.0.2"
--    },
--    "intl": {
--      "dependency": "transitive",
--      "description": {
--        "name": "intl",
--        "sha256": "a3715e3bc90294e971cb7dc063fbf3cd9ee0ebf8604ffeafabd9e6f16abbdbe6",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.18.0"
--    },
--    "js": {
--      "dependency": "transitive",
--      "description": {
--        "name": "js",
--        "sha256": "f2c445dce49627136094980615a031419f7f3eb393237e4ecd97ac15dea343f3",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.6.7"
--    },
--    "libtokyo": {
--      "dependency": "direct main",
--      "description": {
--        "path": "packages/libtokyo",
--        "ref": "f48d528ebfc22fe827fe9f2d1965be1d339ccfb7",
--        "resolved-ref": "f48d528ebfc22fe827fe9f2d1965be1d339ccfb7",
--        "url": "https://github.com/ExpidusOS/libtokyo.git"
--      },
--      "source": "git",
--      "version": "0.1.0"
--    },
--    "libtokyo_flutter": {
--      "dependency": "direct main",
--      "description": {
--        "path": "packages/libtokyo_flutter",
--        "ref": "f48d528ebfc22fe827fe9f2d1965be1d339ccfb7",
--        "resolved-ref": "f48d528ebfc22fe827fe9f2d1965be1d339ccfb7",
--        "url": "https://github.com/ExpidusOS/libtokyo.git"
--      },
--      "source": "git",
--      "version": "0.1.0"
--    },
--    "lints": {
--      "dependency": "transitive",
--      "description": {
--        "name": "lints",
--        "sha256": "0a217c6c989d21039f1498c3ed9f3ed71b354e69873f13a8dfc3c9fe76f1b452",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.1.1"
--    },
--    "markdown": {
--      "dependency": "direct main",
--      "description": {
--        "name": "markdown",
--        "sha256": "acf35edccc0463a9d7384e437c015a3535772e09714cf60e07eeef3a15870dcd",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "7.1.1"
--    },
--    "matcher": {
--      "dependency": "transitive",
--      "description": {
--        "name": "matcher",
--        "sha256": "6501fbd55da300384b768785b83e5ce66991266cec21af89ab9ae7f5ce1c4cbb",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.12.15"
--    },
--    "material_color_utilities": {
--      "dependency": "transitive",
--      "description": {
--        "name": "material_color_utilities",
--        "sha256": "d92141dc6fe1dad30722f9aa826c7fbc896d021d792f80678280601aff8cf724",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.2.0"
--    },
--    "material_theme_builder": {
--      "dependency": "transitive",
--      "description": {
--        "name": "material_theme_builder",
--        "sha256": "380ab70835e01f4ee0c37904eebae9e36ed37b5cf8ed40d67412ea3244a2afd6",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.0.4"
--    },
--    "math_expressions": {
--      "dependency": "direct main",
--      "description": {
--        "name": "math_expressions",
--        "sha256": "3576593617c3870d75728a751f6ec6e606706d44e363f088ac394b5a28a98064",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.4.0"
--    },
--    "meta": {
--      "dependency": "transitive",
--      "description": {
--        "name": "meta",
--        "sha256": "3c74dbf8763d36539f114c799d8a2d87343b5067e9d796ca22b5eb8437090ee3",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.9.1"
--    },
--    "nested": {
--      "dependency": "transitive",
--      "description": {
--        "name": "nested",
--        "sha256": "03bac4c528c64c95c722ec99280375a6f2fc708eec17c7b3f07253b626cd2a20",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.0.0"
--    },
--    "package_info_plus": {
--      "dependency": "direct main",
--      "description": {
--        "name": "package_info_plus",
--        "sha256": "10259b111176fba5c505b102e3a5b022b51dd97e30522e906d6922c745584745",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.1.2"
--    },
--    "package_info_plus_platform_interface": {
--      "dependency": "transitive",
--      "description": {
--        "name": "package_info_plus_platform_interface",
--        "sha256": "9bc8ba46813a4cc42c66ab781470711781940780fd8beddd0c3da62506d3a6c6",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.0.1"
--    },
--    "path": {
--      "dependency": "transitive",
--      "description": {
--        "name": "path",
--        "sha256": "8829d8a55c13fc0e37127c29fedf290c102f4e40ae94ada574091fe0ff96c917",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.8.3"
--    },
--    "path_provider_linux": {
--      "dependency": "transitive",
--      "description": {
--        "name": "path_provider_linux",
--        "sha256": "f7a1fe3a634fe7734c8d3f2766ad746ae2a2884abe22e241a8b301bf5cac3279",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.2.1"
--    },
--    "path_provider_platform_interface": {
--      "dependency": "transitive",
--      "description": {
--        "name": "path_provider_platform_interface",
--        "sha256": "94b1e0dd80970c1ce43d5d4e050a9918fce4f4a775e6142424c30a29a363265c",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.1.1"
--    },
--    "path_provider_windows": {
--      "dependency": "transitive",
--      "description": {
--        "name": "path_provider_windows",
--        "sha256": "8bc9f22eee8690981c22aa7fc602f5c85b497a6fb2ceb35ee5a5e5ed85ad8170",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.2.1"
--    },
--    "platform": {
--      "dependency": "transitive",
--      "description": {
--        "name": "platform",
--        "sha256": "ae68c7bfcd7383af3629daafb32fb4e8681c7154428da4febcff06200585f102",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.1.2"
--    },
--    "plugin_platform_interface": {
--      "dependency": "transitive",
--      "description": {
--        "name": "plugin_platform_interface",
--        "sha256": "da3fdfeccc4d4ff2da8f8c556704c08f912542c5fb3cf2233ed75372384a034d",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.1.6"
--    },
--    "provider": {
--      "dependency": "direct main",
--      "description": {
--        "name": "provider",
--        "sha256": "cdbe7530b12ecd9eb455bdaa2fcb8d4dad22e80b8afb4798b41479d5ce26847f",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "6.0.5"
--    },
--    "pub_semver": {
--      "dependency": "direct main",
--      "description": {
--        "name": "pub_semver",
--        "sha256": "40d3ab1bbd474c4c2328c91e3a7df8c6dd629b79ece4c4bd04bee496a224fb0c",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.1.4"
--    },
--    "pubspec": {
--      "dependency": "direct main",
--      "description": {
--        "name": "pubspec",
--        "sha256": "f534a50a2b4d48dc3bc0ec147c8bd7c304280fff23b153f3f11803c4d49d927e",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.3.0"
--    },
--    "quiver": {
--      "dependency": "transitive",
--      "description": {
--        "name": "quiver",
--        "sha256": "b1c1ac5ce6688d77f65f3375a9abb9319b3cb32486bdc7a1e0fdf004d7ba4e47",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.2.1"
--    },
--    "sentry": {
--      "dependency": "transitive",
--      "description": {
--        "name": "sentry",
--        "sha256": "39c23342fc96105da449914f7774139a17a0ca8a4e70d9ad5200171f7e47d6ba",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "7.9.0"
--    },
--    "sentry_flutter": {
--      "dependency": "direct main",
--      "description": {
--        "name": "sentry_flutter",
--        "sha256": "ff68ab31918690da004a42e20204242a3ad9ad57da7e2712da8487060ac9767f",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "7.9.0"
--    },
--    "shared_preferences": {
--      "dependency": "direct main",
--      "description": {
--        "name": "shared_preferences",
--        "sha256": "b7f41bad7e521d205998772545de63ff4e6c97714775902c199353f8bf1511ac",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.2.1"
--    },
--    "shared_preferences_android": {
--      "dependency": "transitive",
--      "description": {
--        "name": "shared_preferences_android",
--        "sha256": "8568a389334b6e83415b6aae55378e158fbc2314e074983362d20c562780fb06",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.2.1"
--    },
--    "shared_preferences_foundation": {
--      "dependency": "transitive",
--      "description": {
--        "name": "shared_preferences_foundation",
--        "sha256": "7bf53a9f2d007329ee6f3df7268fd498f8373602f943c975598bbb34649b62a7",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.3.4"
--    },
--    "shared_preferences_linux": {
--      "dependency": "transitive",
--      "description": {
--        "name": "shared_preferences_linux",
--        "sha256": "c2eb5bf57a2fe9ad6988121609e47d3e07bb3bdca5b6f8444e4cf302428a128a",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.3.1"
--    },
--    "shared_preferences_platform_interface": {
--      "dependency": "transitive",
--      "description": {
--        "name": "shared_preferences_platform_interface",
--        "sha256": "d4ec5fc9ebb2f2e056c617112aa75dcf92fc2e4faaf2ae999caa297473f75d8a",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.3.1"
--    },
--    "shared_preferences_web": {
--      "dependency": "transitive",
--      "description": {
--        "name": "shared_preferences_web",
--        "sha256": "d762709c2bbe80626ecc819143013cc820fa49ca5e363620ee20a8b15a3e3daf",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.2.1"
--    },
--    "shared_preferences_windows": {
--      "dependency": "transitive",
--      "description": {
--        "name": "shared_preferences_windows",
--        "sha256": "f763a101313bd3be87edffe0560037500967de9c394a714cd598d945517f694f",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.3.1"
--    },
--    "sky_engine": {
--      "dependency": "transitive",
--      "description": "flutter",
--      "source": "sdk",
--      "version": "0.0.99"
--    },
--    "source_span": {
--      "dependency": "transitive",
--      "description": {
--        "name": "source_span",
--        "sha256": "dd904f795d4b4f3b870833847c461801f6750a9fa8e61ea5ac53f9422b31f250",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.9.1"
--    },
--    "stack_trace": {
--      "dependency": "transitive",
--      "description": {
--        "name": "stack_trace",
--        "sha256": "c3c7d8edb15bee7f0f74debd4b9c5f3c2ea86766fe4178eb2a18eb30a0bdaed5",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.11.0"
--    },
--    "stream_channel": {
--      "dependency": "transitive",
--      "description": {
--        "name": "stream_channel",
--        "sha256": "83615bee9045c1d322bbbd1ba209b7a749c2cbcdcb3fdd1df8eb488b3279c1c8",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.1.1"
--    },
--    "string_scanner": {
--      "dependency": "transitive",
--      "description": {
--        "name": "string_scanner",
--        "sha256": "556692adab6cfa87322a115640c11f13cb77b3f076ddcc5d6ae3c20242bedcde",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.2.0"
--    },
--    "term_glyph": {
--      "dependency": "transitive",
--      "description": {
--        "name": "term_glyph",
--        "sha256": "a29248a84fbb7c79282b40b8c72a1209db169a2e0542bce341da992fe1bc7e84",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.2.1"
--    },
--    "test_api": {
--      "dependency": "transitive",
--      "description": {
--        "name": "test_api",
--        "sha256": "eb6ac1540b26de412b3403a163d919ba86f6a973fe6cc50ae3541b80092fdcfb",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.5.1"
--    },
--    "typed_data": {
--      "dependency": "transitive",
--      "description": {
--        "name": "typed_data",
--        "sha256": "facc8d6582f16042dd49f2463ff1bd6e2c9ef9f3d5da3d9b087e244a7b564b3c",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.3.2"
--    },
--    "uri": {
--      "dependency": "transitive",
--      "description": {
--        "name": "uri",
--        "sha256": "889eea21e953187c6099802b7b4cf5219ba8f3518f604a1033064d45b1b8268a",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.0.0"
--    },
--    "url_launcher": {
--      "dependency": "direct main",
--      "description": {
--        "name": "url_launcher",
--        "sha256": "47e208a6711459d813ba18af120d9663c20bdf6985d6ad39fe165d2538378d27",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "6.1.14"
--    },
--    "url_launcher_android": {
--      "dependency": "transitive",
--      "description": {
--        "name": "url_launcher_android",
--        "sha256": "b04af59516ab45762b2ca6da40fa830d72d0f6045cd97744450b73493fa76330",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "6.1.0"
--    },
--    "url_launcher_ios": {
--      "dependency": "transitive",
--      "description": {
--        "name": "url_launcher_ios",
--        "sha256": "7c65021d5dee51813d652357bc65b8dd4a6177082a9966bc8ba6ee477baa795f",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "6.1.5"
--    },
--    "url_launcher_linux": {
--      "dependency": "transitive",
--      "description": {
--        "name": "url_launcher_linux",
--        "sha256": "b651aad005e0cb06a01dbd84b428a301916dc75f0e7ea6165f80057fee2d8e8e",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.0.6"
--    },
--    "url_launcher_macos": {
--      "dependency": "transitive",
--      "description": {
--        "name": "url_launcher_macos",
--        "sha256": "b55486791f666e62e0e8ff825e58a023fd6b1f71c49926483f1128d3bbd8fe88",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.0.7"
--    },
--    "url_launcher_platform_interface": {
--      "dependency": "transitive",
--      "description": {
--        "name": "url_launcher_platform_interface",
--        "sha256": "95465b39f83bfe95fcb9d174829d6476216f2d548b79c38ab2506e0458787618",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.1.5"
--    },
--    "url_launcher_web": {
--      "dependency": "transitive",
--      "description": {
--        "name": "url_launcher_web",
--        "sha256": "ba140138558fcc3eead51a1c42e92a9fb074a1b1149ed3c73e66035b2ccd94f2",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.0.19"
--    },
--    "url_launcher_windows": {
--      "dependency": "transitive",
--      "description": {
--        "name": "url_launcher_windows",
--        "sha256": "95fef3129dc7cfaba2bc3d5ba2e16063bb561fc6d78e63eee16162bc70029069",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.0.8"
--    },
--    "uuid": {
--      "dependency": "transitive",
--      "description": {
--        "name": "uuid",
--        "sha256": "648e103079f7c64a36dc7d39369cabb358d377078a051d6ae2ad3aa539519313",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.0.7"
--    },
--    "vector_math": {
--      "dependency": "transitive",
--      "description": {
--        "name": "vector_math",
--        "sha256": "80b3257d1492ce4d091729e3a67a60407d227c27241d6927be0130c98e741803",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.1.4"
--    },
--    "win32": {
--      "dependency": "transitive",
--      "description": {
--        "name": "win32",
--        "sha256": "a6f0236dbda0f63aa9a25ad1ff9a9d8a4eaaa5012da0dc59d21afdb1dc361ca4",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.1.4"
--    },
--    "xdg_directories": {
--      "dependency": "transitive",
--      "description": {
--        "name": "xdg_directories",
--        "sha256": "589ada45ba9e39405c198fe34eb0f607cddb2108527e658136120892beac46d2",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.0.3"
--    },
--    "yaml": {
--      "dependency": "transitive",
--      "description": {
--        "name": "yaml",
--        "sha256": "75769501ea3489fca56601ff33454fe45507ea3bfb014161abc3b43ae25989d5",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.1.2"
--    }
--  },
--  "sdks": {
--    "dart": ">=3.0.5 <4.0.0",
--    "flutter": ">=3.10.0"
+@@ -1,12 +0,0 @@
+-{ engine, runCommand }:
+-runCommand "flutter-engine-${engine.version}-dart"
+-  {
+-    version = engine.dartSdkVersion;
+-
+-    meta = engine.meta // {
+-      description = "Dart SDK compiled from the Flutter Engine";
+-    };
 -  }
--}
-diff --git a/pkgs/desktops/expidus/default.nix b/pkgs/desktops/expidus/default.nix
+-  ''
+-    ln --symbolic ${engine}/out/${engine.outName}/dart-sdk $out
+-  ''
+diff --git a/pkgs/development/compilers/flutter/engine/default.nix b/pkgs/development/compilers/flutter/engine/default.nix
 deleted file mode 100644
-index 3506e1e51699..000000000000
---- a/pkgs/desktops/expidus/default.nix
+index ca6684d00e9e..000000000000
+--- a/pkgs/development/compilers/flutter/engine/default.nix
 +++ /dev/null
-@@ -1,10 +0,0 @@
--{ callPackage, flutterPackages }:
+@@ -1,81 +0,0 @@
 -{
--  calculator = callPackage ./calculator {
--    flutter = flutterPackages.v3_35;
--  };
--
--  file-manager = callPackage ./file-manager {
--    flutter = flutterPackages.v3_35;
--  };
--}
-diff --git a/pkgs/desktops/expidus/file-manager/default.nix b/pkgs/desktops/expidus/file-manager/default.nix
-deleted file mode 100644
-index ffd2c4dd838f..000000000000
---- a/pkgs/desktops/expidus/file-manager/default.nix
-+++ /dev/null
-@@ -1,58 +0,0 @@
--{
+-  callPackage,
+-  dartSdkVersion,
+-  flutterVersion,
+-  swiftshaderHash,
+-  swiftshaderRev,
+-  version,
+-  hashes,
+-  url,
+-  patches,
+-  runtimeModes,
 -  lib,
--  flutter,
--  fetchFromGitHub,
--}:
--flutter.buildFlutterApplication rec {
--  pname = "expidus-file-manager";
--  version = "0.2.1";
+-  stdenv,
+-  ...
+-}@args:
+-let
+-  mainRuntimeMode = args.mainRuntimeMode or builtins.elemAt runtimeModes 0;
+-  altRuntimeMode = args.altRuntimeMode or builtins.elemAt runtimeModes 1;
 -
--  src = fetchFromGitHub {
--    owner = "ExpidusOS";
--    repo = "file-manager";
--    rev = version;
--    hash = "sha256-R6eszy4Dz8tAPRTwZzRiZWIgVMiGv5zlhFB/HcD6gqg=";
--  };
--
--  flutterBuildFlags = [
--    "--dart-define=COMMIT_HASH=b4181b9cff18a07e958c81d8f41840d2d36a6705"
--  ];
--
--  pubspecLock = lib.importJSON ./pubspec.lock.json;
--
--  gitHashes = {
--    libtokyo = "sha256-T0+vyfSfijLv7MvM+zt3bkVpb3aVrlDnse2xyNMp9GU=";
--    libtokyo_flutter = "sha256-T0+vyfSfijLv7MvM+zt3bkVpb3aVrlDnse2xyNMp9GU=";
--  };
--
--  postInstall = ''
--    rm $out/bin/file_manager
--    ln -s $out/app/$pname/file_manager $out/bin/expidus-file-manager
--
--    mkdir -p $out/share/applications
--    mv $out/app/$pname/data/com.expidusos.file_manager.desktop $out/share/applications
--
--    mkdir -p $out/share/icons
--    mv $out/app/$pname/data/com.expidusos.file_manager.png $out/share/icons
--
--    mkdir -p $out/share/metainfo
--    mv $out/app/$pname/data/com.expidusos.file_manager.metainfo.xml $out/share/metainfo
--
--    substituteInPlace "$out/share/applications/com.expidusos.file_manager.desktop" \
--      --replace "Exec=file_manager" "Exec=$out/bin/expidus-file-manager" \
--      --replace "Icon=com.expidusos.file_manager" "Icon=$out/share/icons/com.expidusos.file_manager.png"
--  '';
--
--  meta = {
--    broken = true;
--    description = "ExpidusOS File Manager";
--    homepage = "https://expidusos.com";
--    license = lib.licenses.gpl3;
--    maintainers = with lib.maintainers; [ RossComputerGuy ];
--    platforms = [
--      "x86_64-linux"
--      "aarch64-linux"
--    ];
--    mainProgram = "expidus-file-manager";
--  };
--}
-diff --git a/pkgs/desktops/expidus/file-manager/pubspec.lock.json b/pkgs/desktops/expidus/file-manager/pubspec.lock.json
-deleted file mode 100644
-index 048127e70dab..000000000000
---- a/pkgs/desktops/expidus/file-manager/pubspec.lock.json
-+++ /dev/null
-@@ -1,910 +0,0 @@
--{
--  "packages": {
--    "args": {
--      "dependency": "transitive",
--      "description": {
--        "name": "args",
--        "sha256": "eef6c46b622e0494a36c5a12d10d77fb4e855501a91c1b9ef9339326e58f0596",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.4.2"
--    },
--    "async": {
--      "dependency": "transitive",
--      "description": {
--        "name": "async",
--        "sha256": "947bfcf187f74dbc5e146c9eb9c0f10c9f8b30743e341481c1e2ed3ecc18c20c",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.11.0"
--    },
--    "bitsdojo_window": {
--      "dependency": "direct main",
--      "description": {
--        "name": "bitsdojo_window",
--        "sha256": "1118bc1cd16e6f358431ca4473af57cc1b287d2ceab46dfab6d59a9463160622",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.1.5"
--    },
--    "bitsdojo_window_linux": {
--      "dependency": "transitive",
--      "description": {
--        "name": "bitsdojo_window_linux",
--        "sha256": "d3804a30315fcbb43b28acc86d1180ce0be22c0c738ad2da9e5ade4d8dbd9655",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.1.3"
--    },
--    "bitsdojo_window_macos": {
--      "dependency": "transitive",
--      "description": {
--        "name": "bitsdojo_window_macos",
--        "sha256": "d2a9886c74516c5b84c1dd65ab8ee5d1c52055b265ebf0e7d664dee28366b521",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.1.3"
--    },
--    "bitsdojo_window_platform_interface": {
--      "dependency": "transitive",
--      "description": {
--        "name": "bitsdojo_window_platform_interface",
--        "sha256": "65daa015a0c6dba749bdd35a0f092e7a8ba8b0766aa0480eb3ef808086f6e27c",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.1.2"
--    },
--    "bitsdojo_window_windows": {
--      "dependency": "transitive",
--      "description": {
--        "name": "bitsdojo_window_windows",
--        "sha256": "8766a40aac84a6d7bdcaa716b24997e028fc9a9a1800495fc031721fd5a22ed0",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.1.5"
--    },
--    "boolean_selector": {
--      "dependency": "transitive",
--      "description": {
--        "name": "boolean_selector",
--        "sha256": "6cfb5af12253eaf2b368f07bacc5a80d1301a071c73360d746b7f2e32d762c66",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.1.1"
--    },
--    "characters": {
--      "dependency": "transitive",
--      "description": {
--        "name": "characters",
--        "sha256": "04a925763edad70e8443c99234dc3328f442e811f1d8fd1a72f1c8ad0f69a605",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.3.0"
--    },
--    "clock": {
--      "dependency": "transitive",
--      "description": {
--        "name": "clock",
--        "sha256": "cb6d7f03e1de671e34607e909a7213e31d7752be4fb66a86d29fe1eb14bfb5cf",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.1.1"
--    },
--    "collection": {
--      "dependency": "direct main",
--      "description": {
--        "name": "collection",
--        "sha256": "f092b211a4319e98e5ff58223576de6c2803db36221657b46c82574721240687",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.17.2"
--    },
--    "crypto": {
--      "dependency": "transitive",
--      "description": {
--        "name": "crypto",
--        "sha256": "ff625774173754681d66daaf4a448684fb04b78f902da9cb3d308c19cc5e8bab",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.0.3"
--    },
--    "dbus": {
--      "dependency": "transitive",
--      "description": {
--        "name": "dbus",
--        "sha256": "6f07cba3f7b3448d42d015bfd3d53fe12e5b36da2423f23838efc1d5fb31a263",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.7.8"
--    },
--    "fake_async": {
--      "dependency": "transitive",
--      "description": {
--        "name": "fake_async",
--        "sha256": "511392330127add0b769b75a987850d136345d9227c6b94c96a04cf4a391bf78",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.3.1"
--    },
--    "ffi": {
--      "dependency": "direct main",
--      "description": {
--        "name": "ffi",
--        "sha256": "7bf0adc28a23d395f19f3f1eb21dd7cfd1dd9f8e1c50051c069122e6853bc878",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.1.0"
--    },
--    "file": {
--      "dependency": "transitive",
--      "description": {
--        "name": "file",
--        "sha256": "1b92bec4fc2a72f59a8e15af5f52cd441e4a7860b49499d69dfa817af20e925d",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "6.1.4"
--    },
--    "filesize": {
--      "dependency": "direct main",
--      "description": {
--        "name": "filesize",
--        "sha256": "f53df1f27ff60e466eefcd9df239e02d4722d5e2debee92a87dfd99ac66de2af",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.0.1"
--    },
--    "flutter": {
--      "dependency": "direct main",
--      "description": "flutter",
--      "source": "sdk",
--      "version": "0.0.0"
--    },
--    "flutter_adaptive_scaffold": {
--      "dependency": "direct main",
--      "description": {
--        "name": "flutter_adaptive_scaffold",
--        "sha256": "4f448902314bc9b6cf820c85d5bad4de6489c0eff75dcedf5098f3a53ec981ee",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.1.6"
--    },
--    "flutter_lints": {
--      "dependency": "direct dev",
--      "description": {
--        "name": "flutter_lints",
--        "sha256": "2118df84ef0c3ca93f96123a616ae8540879991b8b57af2f81b76a7ada49b2a4",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.0.2"
--    },
--    "flutter_localizations": {
--      "dependency": "direct main",
--      "description": "flutter",
--      "source": "sdk",
--      "version": "0.0.0"
--    },
--    "flutter_markdown": {
--      "dependency": "direct main",
--      "description": {
--        "name": "flutter_markdown",
--        "sha256": "2b206d397dd7836ea60035b2d43825c8a303a76a5098e66f42d55a753e18d431",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.6.17+1"
--    },
--    "flutter_test": {
--      "dependency": "direct dev",
--      "description": "flutter",
--      "source": "sdk",
--      "version": "0.0.0"
--    },
--    "flutter_web_plugins": {
--      "dependency": "transitive",
--      "description": "flutter",
--      "source": "sdk",
--      "version": "0.0.0"
--    },
--    "http": {
--      "dependency": "transitive",
--      "description": {
--        "name": "http",
--        "sha256": "5895291c13fa8a3bd82e76d5627f69e0d85ca6a30dcac95c4ea19a5d555879c2",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.13.6"
--    },
--    "http_parser": {
--      "dependency": "transitive",
--      "description": {
--        "name": "http_parser",
--        "sha256": "2aa08ce0341cc9b354a498388e30986515406668dbcc4f7c950c3e715496693b",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "4.0.2"
--    },
--    "intl": {
--      "dependency": "direct main",
--      "description": {
--        "name": "intl",
--        "sha256": "3bc132a9dbce73a7e4a21a17d06e1878839ffbf975568bc875c60537824b0c4d",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.18.1"
--    },
--    "libtokyo": {
--      "dependency": "direct main",
--      "description": {
--        "path": "packages/libtokyo",
--        "ref": "f48d528ebfc22fe827fe9f2d1965be1d339ccfb7",
--        "resolved-ref": "f48d528ebfc22fe827fe9f2d1965be1d339ccfb7",
--        "url": "https://github.com/ExpidusOS/libtokyo.git"
--      },
--      "source": "git",
--      "version": "0.1.0"
--    },
--    "libtokyo_flutter": {
--      "dependency": "direct main",
--      "description": {
--        "path": "packages/libtokyo_flutter",
--        "ref": "f48d528ebfc22fe827fe9f2d1965be1d339ccfb7",
--        "resolved-ref": "f48d528ebfc22fe827fe9f2d1965be1d339ccfb7",
--        "url": "https://github.com/ExpidusOS/libtokyo.git"
--      },
--      "source": "git",
--      "version": "0.1.0"
--    },
--    "lints": {
--      "dependency": "transitive",
--      "description": {
--        "name": "lints",
--        "sha256": "0a217c6c989d21039f1498c3ed9f3ed71b354e69873f13a8dfc3c9fe76f1b452",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.1.1"
--    },
--    "markdown": {
--      "dependency": "transitive",
--      "description": {
--        "name": "markdown",
--        "sha256": "acf35edccc0463a9d7384e437c015a3535772e09714cf60e07eeef3a15870dcd",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "7.1.1"
--    },
--    "matcher": {
--      "dependency": "transitive",
--      "description": {
--        "name": "matcher",
--        "sha256": "1803e76e6653768d64ed8ff2e1e67bea3ad4b923eb5c56a295c3e634bad5960e",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.12.16"
--    },
--    "material_color_utilities": {
--      "dependency": "transitive",
--      "description": {
--        "name": "material_color_utilities",
--        "sha256": "9528f2f296073ff54cb9fee677df673ace1218163c3bc7628093e7eed5203d41",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.5.0"
--    },
--    "material_theme_builder": {
--      "dependency": "transitive",
--      "description": {
--        "name": "material_theme_builder",
--        "sha256": "380ab70835e01f4ee0c37904eebae9e36ed37b5cf8ed40d67412ea3244a2afd6",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.0.4"
--    },
--    "meta": {
--      "dependency": "transitive",
--      "description": {
--        "name": "meta",
--        "sha256": "3c74dbf8763d36539f114c799d8a2d87343b5067e9d796ca22b5eb8437090ee3",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.9.1"
--    },
--    "nested": {
--      "dependency": "transitive",
--      "description": {
--        "name": "nested",
--        "sha256": "03bac4c528c64c95c722ec99280375a6f2fc708eec17c7b3f07253b626cd2a20",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.0.0"
--    },
--    "open_file_plus": {
--      "dependency": "direct main",
--      "description": {
--        "name": "open_file_plus",
--        "sha256": "f087e32722ffe4bac71925e7a1a9848a1008fd789e47c6628da3ed7845922227",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.4.1"
--    },
--    "package_info_plus": {
--      "dependency": "direct main",
--      "description": {
--        "name": "package_info_plus",
--        "sha256": "10259b111176fba5c505b102e3a5b022b51dd97e30522e906d6922c745584745",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.1.2"
--    },
--    "package_info_plus_platform_interface": {
--      "dependency": "transitive",
--      "description": {
--        "name": "package_info_plus_platform_interface",
--        "sha256": "9bc8ba46813a4cc42c66ab781470711781940780fd8beddd0c3da62506d3a6c6",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.0.1"
--    },
--    "path": {
--      "dependency": "direct main",
--      "description": {
--        "name": "path",
--        "sha256": "8829d8a55c13fc0e37127c29fedf290c102f4e40ae94ada574091fe0ff96c917",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.8.3"
--    },
--    "path_provider": {
--      "dependency": "direct main",
--      "description": {
--        "name": "path_provider",
--        "sha256": "909b84830485dbcd0308edf6f7368bc8fd76afa26a270420f34cabea2a6467a0",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.1.0"
--    },
--    "path_provider_android": {
--      "dependency": "transitive",
--      "description": {
--        "name": "path_provider_android",
--        "sha256": "5d44fc3314d969b84816b569070d7ace0f1dea04bd94a83f74c4829615d22ad8",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.1.0"
--    },
--    "path_provider_foundation": {
--      "dependency": "transitive",
--      "description": {
--        "name": "path_provider_foundation",
--        "sha256": "1b744d3d774e5a879bb76d6cd1ecee2ba2c6960c03b1020cd35212f6aa267ac5",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.3.0"
--    },
--    "path_provider_linux": {
--      "dependency": "transitive",
--      "description": {
--        "name": "path_provider_linux",
--        "sha256": "ba2b77f0c52a33db09fc8caf85b12df691bf28d983e84cf87ff6d693cfa007b3",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.2.0"
--    },
--    "path_provider_platform_interface": {
--      "dependency": "direct main",
--      "description": {
--        "name": "path_provider_platform_interface",
--        "sha256": "bced5679c7df11190e1ddc35f3222c858f328fff85c3942e46e7f5589bf9eb84",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.1.0"
--    },
--    "path_provider_windows": {
--      "dependency": "direct main",
--      "description": {
--        "name": "path_provider_windows",
--        "sha256": "ee0e0d164516b90ae1f970bdf29f726f1aa730d7cfc449ecc74c495378b705da",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.2.0"
--    },
--    "permission_handler": {
--      "dependency": "direct main",
--      "description": {
--        "name": "permission_handler",
--        "sha256": "63e5216aae014a72fe9579ccd027323395ce7a98271d9defa9d57320d001af81",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "10.4.3"
--    },
--    "permission_handler_android": {
--      "dependency": "transitive",
--      "description": {
--        "name": "permission_handler_android",
--        "sha256": "2ffaf52a21f64ac9b35fe7369bb9533edbd4f698e5604db8645b1064ff4cf221",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "10.3.3"
--    },
--    "permission_handler_apple": {
--      "dependency": "transitive",
--      "description": {
--        "name": "permission_handler_apple",
--        "sha256": "99e220bce3f8877c78e4ace901082fb29fa1b4ebde529ad0932d8d664b34f3f5",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "9.1.4"
--    },
--    "permission_handler_platform_interface": {
--      "dependency": "transitive",
--      "description": {
--        "name": "permission_handler_platform_interface",
--        "sha256": "7c6b1500385dd1d2ca61bb89e2488ca178e274a69144d26bbd65e33eae7c02a9",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.11.3"
--    },
--    "permission_handler_windows": {
--      "dependency": "transitive",
--      "description": {
--        "name": "permission_handler_windows",
--        "sha256": "cc074aace208760f1eee6aa4fae766b45d947df85bc831cde77009cdb4720098",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.1.3"
--    },
--    "petitparser": {
--      "dependency": "transitive",
--      "description": {
--        "name": "petitparser",
--        "sha256": "cb3798bef7fc021ac45b308f4b51208a152792445cce0448c9a4ba5879dd8750",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "5.4.0"
--    },
--    "platform": {
--      "dependency": "transitive",
--      "description": {
--        "name": "platform",
--        "sha256": "4a451831508d7d6ca779f7ac6e212b4023dd5a7d08a27a63da33756410e32b76",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.1.0"
--    },
--    "plugin_platform_interface": {
--      "dependency": "transitive",
--      "description": {
--        "name": "plugin_platform_interface",
--        "sha256": "43798d895c929056255600343db8f049921cbec94d31ec87f1dc5c16c01935dd",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.1.5"
--    },
--    "provider": {
--      "dependency": "direct main",
--      "description": {
--        "name": "provider",
--        "sha256": "cdbe7530b12ecd9eb455bdaa2fcb8d4dad22e80b8afb4798b41479d5ce26847f",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "6.0.5"
--    },
--    "pub_semver": {
--      "dependency": "direct main",
--      "description": {
--        "name": "pub_semver",
--        "sha256": "40d3ab1bbd474c4c2328c91e3a7df8c6dd629b79ece4c4bd04bee496a224fb0c",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.1.4"
--    },
--    "pubspec": {
--      "dependency": "direct main",
--      "description": {
--        "name": "pubspec",
--        "sha256": "f534a50a2b4d48dc3bc0ec147c8bd7c304280fff23b153f3f11803c4d49d927e",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.3.0"
--    },
--    "quiver": {
--      "dependency": "transitive",
--      "description": {
--        "name": "quiver",
--        "sha256": "b1c1ac5ce6688d77f65f3375a9abb9319b3cb32486bdc7a1e0fdf004d7ba4e47",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.2.1"
--    },
--    "sentry": {
--      "dependency": "transitive",
--      "description": {
--        "name": "sentry",
--        "sha256": "39c23342fc96105da449914f7774139a17a0ca8a4e70d9ad5200171f7e47d6ba",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "7.9.0"
--    },
--    "sentry_flutter": {
--      "dependency": "direct main",
--      "description": {
--        "name": "sentry_flutter",
--        "sha256": "ff68ab31918690da004a42e20204242a3ad9ad57da7e2712da8487060ac9767f",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "7.9.0"
--    },
--    "shared_preferences": {
--      "dependency": "direct main",
--      "description": {
--        "name": "shared_preferences",
--        "sha256": "0344316c947ffeb3a529eac929e1978fcd37c26be4e8468628bac399365a3ca1",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.2.0"
--    },
--    "shared_preferences_android": {
--      "dependency": "transitive",
--      "description": {
--        "name": "shared_preferences_android",
--        "sha256": "fe8401ec5b6dcd739a0fe9588802069e608c3fdbfd3c3c93e546cf2f90438076",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.2.0"
--    },
--    "shared_preferences_foundation": {
--      "dependency": "transitive",
--      "description": {
--        "name": "shared_preferences_foundation",
--        "sha256": "f39696b83e844923b642ce9dd4bd31736c17e697f6731a5adf445b1274cf3cd4",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.3.2"
--    },
--    "shared_preferences_linux": {
--      "dependency": "transitive",
--      "description": {
--        "name": "shared_preferences_linux",
--        "sha256": "71d6806d1449b0a9d4e85e0c7a917771e672a3d5dc61149cc9fac871115018e1",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.3.0"
--    },
--    "shared_preferences_platform_interface": {
--      "dependency": "transitive",
--      "description": {
--        "name": "shared_preferences_platform_interface",
--        "sha256": "23b052f17a25b90ff2b61aad4cc962154da76fb62848a9ce088efe30d7c50ab1",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.3.0"
--    },
--    "shared_preferences_web": {
--      "dependency": "transitive",
--      "description": {
--        "name": "shared_preferences_web",
--        "sha256": "7347b194fb0bbeb4058e6a4e87ee70350b6b2b90f8ac5f8bd5b3a01548f6d33a",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.2.0"
--    },
--    "shared_preferences_windows": {
--      "dependency": "transitive",
--      "description": {
--        "name": "shared_preferences_windows",
--        "sha256": "f95e6a43162bce43c9c3405f3eb6f39e5b5d11f65fab19196cf8225e2777624d",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.3.0"
--    },
--    "sky_engine": {
--      "dependency": "transitive",
--      "description": "flutter",
--      "source": "sdk",
--      "version": "0.0.99"
--    },
--    "source_span": {
--      "dependency": "transitive",
--      "description": {
--        "name": "source_span",
--        "sha256": "53e943d4206a5e30df338fd4c6e7a077e02254531b138a15aec3bd143c1a8b3c",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.10.0"
--    },
--    "stack_trace": {
--      "dependency": "transitive",
--      "description": {
--        "name": "stack_trace",
--        "sha256": "c3c7d8edb15bee7f0f74debd4b9c5f3c2ea86766fe4178eb2a18eb30a0bdaed5",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.11.0"
--    },
--    "stream_channel": {
--      "dependency": "transitive",
--      "description": {
--        "name": "stream_channel",
--        "sha256": "83615bee9045c1d322bbbd1ba209b7a749c2cbcdcb3fdd1df8eb488b3279c1c8",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.1.1"
--    },
--    "string_scanner": {
--      "dependency": "transitive",
--      "description": {
--        "name": "string_scanner",
--        "sha256": "556692adab6cfa87322a115640c11f13cb77b3f076ddcc5d6ae3c20242bedcde",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.2.0"
--    },
--    "term_glyph": {
--      "dependency": "transitive",
--      "description": {
--        "name": "term_glyph",
--        "sha256": "a29248a84fbb7c79282b40b8c72a1209db169a2e0542bce341da992fe1bc7e84",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.2.1"
--    },
--    "test_api": {
--      "dependency": "transitive",
--      "description": {
--        "name": "test_api",
--        "sha256": "75760ffd7786fffdfb9597c35c5b27eaeec82be8edfb6d71d32651128ed7aab8",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.6.0"
--    },
--    "typed_data": {
--      "dependency": "transitive",
--      "description": {
--        "name": "typed_data",
--        "sha256": "facc8d6582f16042dd49f2463ff1bd6e2c9ef9f3d5da3d9b087e244a7b564b3c",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.3.2"
--    },
--    "udisks": {
--      "dependency": "direct main",
--      "description": {
--        "name": "udisks",
--        "sha256": "847144fb868b9e3602895e89f438f77c2a4fda9e4b02f7d368dc1d2c6a40b475",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.4.0"
--    },
--    "uri": {
--      "dependency": "transitive",
--      "description": {
--        "name": "uri",
--        "sha256": "889eea21e953187c6099802b7b4cf5219ba8f3518f604a1033064d45b1b8268a",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.0.0"
--    },
--    "url_launcher": {
--      "dependency": "direct main",
--      "description": {
--        "name": "url_launcher",
--        "sha256": "781bd58a1eb16069412365c98597726cd8810ae27435f04b3b4d3a470bacd61e",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "6.1.12"
--    },
--    "url_launcher_android": {
--      "dependency": "transitive",
--      "description": {
--        "name": "url_launcher_android",
--        "sha256": "3dd2388cc0c42912eee04434531a26a82512b9cb1827e0214430c9bcbddfe025",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "6.0.38"
--    },
--    "url_launcher_ios": {
--      "dependency": "transitive",
--      "description": {
--        "name": "url_launcher_ios",
--        "sha256": "9af7ea73259886b92199f9e42c116072f05ff9bea2dcb339ab935dfc957392c2",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "6.1.4"
--    },
--    "url_launcher_linux": {
--      "dependency": "transitive",
--      "description": {
--        "name": "url_launcher_linux",
--        "sha256": "207f4ddda99b95b4d4868320a352d374b0b7e05eefad95a4a26f57da413443f5",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.0.5"
--    },
--    "url_launcher_macos": {
--      "dependency": "transitive",
--      "description": {
--        "name": "url_launcher_macos",
--        "sha256": "1c4fdc0bfea61a70792ce97157e5cc17260f61abbe4f39354513f39ec6fd73b1",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.0.6"
--    },
--    "url_launcher_platform_interface": {
--      "dependency": "transitive",
--      "description": {
--        "name": "url_launcher_platform_interface",
--        "sha256": "bfdfa402f1f3298637d71ca8ecfe840b4696698213d5346e9d12d4ab647ee2ea",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.1.3"
--    },
--    "url_launcher_web": {
--      "dependency": "transitive",
--      "description": {
--        "name": "url_launcher_web",
--        "sha256": "cc26720eefe98c1b71d85f9dc7ef0cada5132617046369d9dc296b3ecaa5cbb4",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.0.18"
--    },
--    "url_launcher_windows": {
--      "dependency": "transitive",
--      "description": {
--        "name": "url_launcher_windows",
--        "sha256": "7967065dd2b5fccc18c653b97958fdf839c5478c28e767c61ee879f4e7882422",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.0.7"
--    },
--    "uuid": {
--      "dependency": "transitive",
--      "description": {
--        "name": "uuid",
--        "sha256": "648e103079f7c64a36dc7d39369cabb358d377078a051d6ae2ad3aa539519313",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.0.7"
--    },
--    "vector_math": {
--      "dependency": "transitive",
--      "description": {
--        "name": "vector_math",
--        "sha256": "80b3257d1492ce4d091729e3a67a60407d227c27241d6927be0130c98e741803",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "2.1.4"
--    },
--    "web": {
--      "dependency": "transitive",
--      "description": {
--        "name": "web",
--        "sha256": "dc8ccd225a2005c1be616fe02951e2e342092edf968cf0844220383757ef8f10",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "0.1.4-beta"
--    },
--    "win32": {
--      "dependency": "direct main",
--      "description": {
--        "name": "win32",
--        "sha256": "a6f0236dbda0f63aa9a25ad1ff9a9d8a4eaaa5012da0dc59d21afdb1dc361ca4",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.1.4"
--    },
--    "xdg_directories": {
--      "dependency": "direct main",
--      "description": {
--        "name": "xdg_directories",
--        "sha256": "f0c26453a2d47aa4c2570c6a033246a3fc62da2fe23c7ffdd0a7495086dc0247",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "1.0.2"
--    },
--    "xml": {
--      "dependency": "transitive",
--      "description": {
--        "name": "xml",
--        "sha256": "5bc72e1e45e941d825fd7468b9b4cc3b9327942649aeb6fc5cdbf135f0a86e84",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "6.3.0"
--    },
--    "yaml": {
--      "dependency": "transitive",
--      "description": {
--        "name": "yaml",
--        "sha256": "75769501ea3489fca56601ff33454fe45507ea3bfb014161abc3b43ae25989d5",
--        "url": "https://pub.dev"
--      },
--      "source": "hosted",
--      "version": "3.1.2"
--    }
--  },
--  "sdks": {
--    "dart": ">=3.1.0-185.0.dev <4.0.0",
--    "flutter": ">=3.10.0"
--  }
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 66eb84d58c52..dfb77664dd7b 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -786,6 +786,7 @@ mapAliases {
-   evolve-core = throw "'evolve-core' has been removed, as it hindered the removal of flutter329"; # Added 2026-01-25
-   eww-wayland = throw "'eww-wayland' has been renamed to/replaced by 'eww'"; # Converted to throw 2025-10-27
-   ex_doc = warnAlias "'ex_doc' is deprecated in favor of using the beamPackages sets. Use 'beamPackages.ex_doc' instead." beamPackages.ex_doc; # added 2026-06-15
-+  expidus = throw "'expidus' has been removed from nixpkgs due to it not being maintained"; # Added 2026-07-28
-   ext4fuse = throw "'ext4fuse' has been removed as it is unmaintained, and depends on the unmaintained fuse2 library"; # added 2026-08-12
-   f3d_egl = warnAlias "'f3d' now build with egl support by default, so `f3d_egl` is deprecated, consider using 'f3d' instead." f3d; # Added 2025-07-18
-   fabs = throw "'fabs' has been removed due to being broken for more than a year; see RFC 180"; # Added 2026-02-05
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 17754b9aa31d..3ac66eeeef66 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10071,14 +10071,6 @@ with pkgs;
- 
-   enlightenment = recurseIntoAttrs (callPackage ../desktops/enlightenment { });
- 
--  expidus = recurseIntoAttrs (
--    callPackages ../desktops/expidus {
--      # Use the Nix built Flutter Engine for testing.
--      # Also needed when we eventually package Genesis Shell.
--      flutterPackages = flutterPackages-source;
+-  runtimeModesBuilds = lib.genAttrs runtimeModes (
+-    runtimeMode:
+-    callPackage ./package.nix {
+-      inherit
+-        dartSdkVersion
+-        flutterVersion
+-        swiftshaderHash
+-        swiftshaderRev
+-        version
+-        hashes
+-        url
+-        patches
+-        runtimeMode
+-        ;
+-      isOptimized = args.isOptimized or runtimeMode != "debug";
 -    }
 -  );
+-in
+-stdenv.mkDerivation (
+-  {
+-    pname = "flutter-engine";
+-    inherit url runtimeModes altRuntimeMode;
+-    inherit (runtimeModesBuilds.${mainRuntimeMode}) version src meta;
 -
-   gnome = recurseIntoAttrs (callPackage ../desktops/gnome { });
+-    strictDeps = true;
+-    __structuredAttrs = true;
+-
+-    dontUnpack = true;
+-    dontBuild = true;
+-
+-    installPhase = ''
+-      runHook preInstall
+-
+-      mkdir --parents $out/out
+-    ''
+-    + lib.concatMapStrings (
+-      runtimeMode:
+-      let
+-        runtimeModeBuild = runtimeModesBuilds.${runtimeMode};
+-        runtimeModeOut = runtimeModeBuild.outName;
+-      in
+-      ''
+-        ln --symbolic --force ${runtimeModeBuild}/out/${runtimeModeOut} $out/out/${runtimeModeOut}
+-      ''
+-    ) runtimeModes
+-    + ''
+-      runHook postInstall
+-    '';
+-
+-    passthru = {
+-      inherit (runtimeModesBuilds.${mainRuntimeMode})
+-        dartSdkVersion
+-        isOptimized
+-        runtimeMode
+-        outName
+-        dart
+-        swiftshader
+-        ;
+-    };
+-  }
+-  // runtimeModesBuilds
+-)
+diff --git a/pkgs/development/compilers/flutter/engine/package.nix b/pkgs/development/compilers/flutter/engine/package.nix
+deleted file mode 100644
+index 9c3fc0d2bb43..000000000000
+--- a/pkgs/development/compilers/flutter/engine/package.nix
++++ /dev/null
+@@ -1,389 +0,0 @@
+-{
+-  lib,
+-  callPackage,
+-  fetchurl,
+-  bash,
+-  symlinkJoin,
+-  darwin,
+-  clang,
+-  tools ? callPackage ./tools.nix {
+-    inherit (stdenv)
+-      hostPlatform
+-      buildPlatform
+-      ;
+-  },
+-  stdenv,
+-  dart,
+-  fetchgit,
+-  llvmPackages,
+-  patchelf,
+-  gn,
+-  openbox,
+-  xorg-server,
+-  libxxf86vm,
+-  libxrender,
+-  libxrandr,
+-  libxi,
+-  libxinerama,
+-  libxfixes,
+-  libxext,
+-  libxcursor,
+-  libx11,
+-  xorgproto,
+-  libxcb,
+-  libglvnd,
+-  libepoxy,
+-  wayland,
+-  freetype,
+-  pango,
+-  glib,
+-  harfbuzz,
+-  cairo,
+-  gdk-pixbuf,
+-  at-spi2-atk,
+-  zlib,
+-  gtk3,
+-  pkg-config,
+-  ninja,
+-  python312,
+-  gitMinimal,
+-  version,
+-  flutterVersion,
+-  dartSdkVersion,
+-  swiftshaderHash,
+-  swiftshaderRev,
+-  hashes,
+-  patches,
+-  url,
+-  runtimeMode ? "release",
+-  isOptimized ? runtimeMode != "debug",
+-}:
+-let
+-  constants = callPackage ./constants.nix { platform = stdenv.targetPlatform; };
+-
+-  python3 = python312;
+-
+-  src = callPackage ./source.nix {
+-    inherit
+-      flutterVersion
+-      version
+-      hashes
+-      url
+-      ;
+-    inherit (stdenv)
+-      hostPlatform
+-      buildPlatform
+-      targetPlatform
+-      ;
+-  };
+-
+-  swiftshader = fetchgit {
+-    url = "https://swiftshader.googlesource.com/SwiftShader.git";
+-    hash = swiftshaderHash;
+-    rev = swiftshaderRev;
+-
+-    postFetch = ''
+-      rm --recursive --force $out/third_party/llvm-project
+-    '';
+-  };
+-
+-  llvm = symlinkJoin {
+-    name = "llvm";
+-    paths = [
+-      clang
+-      llvmPackages.llvm
+-    ];
+-  };
+-
+-  outName = "host_${runtimeMode}${lib.optionalString (!isOptimized) "_unopt"}";
+-
+-  dartPath = "flutter/third_party/dart";
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "flutter-engine-${runtimeMode}${lib.optionalString (!isOptimized) "-unopt"}";
+-  inherit version src patches;
+-
+-  setOutputFlags = false;
+-  doStrip = isOptimized;
+-
+-  toolchain = symlinkJoin {
+-    name = "flutter-engine-toolchain-${version}";
+-
+-    paths =
+-      lib.flatten (
+-        map (dep: lib.optionals (lib.isDerivation dep) ([ dep ] ++ map (output: dep.${output}) dep.outputs))
+-          (
+-            lib.optionals (stdenv.hostPlatform.isLinux) [
+-              gtk3
+-              wayland
+-              libepoxy
+-              libglvnd
+-              freetype
+-              at-spi2-atk
+-              glib
+-              gdk-pixbuf
+-              harfbuzz
+-              pango
+-              cairo
+-              libxcb
+-              libx11
+-              libxcursor
+-              libxrandr
+-              libxrender
+-              libxinerama
+-              libxi
+-              libxext
+-              libxfixes
+-              libxxf86vm
+-              xorgproto
+-              zlib
+-            ]
+-            ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
+-              clang
+-              llvm
+-            ]
+-          )
+-      )
+-      ++ [
+-        stdenv.cc.libc_dev
+-        stdenv.cc.libc_lib
+-      ];
+-
+-    # Needed due to Flutter expecting everything to be relative to $out
+-    # and not true absolute path (ie relative to "/").
+-    postBuild = ''
+-      mkdir --parents $(dirname $(dirname "$out/$out"))
+-      ln --symbolic $(dirname "$out") $out/$(dirname "$out")
+-    '';
+-  };
+-
+-  NIX_CFLAGS_COMPILE = [
+-    "-I${finalAttrs.toolchain}/include"
+-    "-O2"
+-    "-Wno-error"
+-    "-Wno-absolute-value"
+-    "-Wno-implicit-float-conversion"
+-  ]
+-  ++ lib.optional (!isOptimized) "-U_FORTIFY_SOURCE";
+-
+-  nativeCheckInputs = lib.optionals stdenv.hostPlatform.isLinux [
+-    xorg-server
+-    openbox
+-  ];
+-
+-  nativeBuildInputs = [
+-    (python3.withPackages (
+-      ps: with ps; [
+-        pyyaml
+-      ]
+-    ))
+-    (tools.vpython python3)
+-    gitMinimal
+-    pkg-config
+-    ninja
+-    dart
+-  ]
+-  ++ lib.optionals (stdenv.hostPlatform.isLinux) [ patchelf ]
+-  ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
+-    darwin.system_cmds
+-    darwin.xcode
+-    tools.xcode-select
+-  ]
+-  ++ lib.optionals (stdenv.cc.libc ? bin) [ stdenv.cc.libc.bin ];
+-
+-  buildInputs = [
+-    gtk3
+-    libepoxy
+-  ]
+-  ++ lib.optionals (lib.versionAtLeast flutterVersion "3.41") [
+-    at-spi2-atk
+-    glib
+-  ];
+-
+-  dontPatch = true;
+-
+-  env.patchgit = toString [
+-    dartPath
+-    "flutter"
+-    "."
+-    "flutter/third_party/skia"
+-  ];
+-
+-  postUnpack =
+-    lib.optionalString (lib.versionAtLeast flutterVersion "3.38") ''
+-      chmod +w .
+-      mkdir --parents bin/internal
+-      echo '#!${lib.getExe bash}' > bin/internal/content_aware_hash.sh
+-      echo 'echo 1111111111111111111111111111111111111111' >> bin/internal/content_aware_hash.sh
+-      chmod +x bin/internal/content_aware_hash.sh
+-    ''
+-    + ''
+-      pushd ${finalAttrs.src.name}
+-
+-      cp ${
+-        fetchurl {
+-          url = "https://raw.githubusercontent.com/chromium/chromium/631a813125b886a52274653144019fd1681a0e97/build/config/linux/pkg-config.py";
+-          hash = "sha256-9coRpgCewlkFXSGrMVkudaZUll0IFc9jDRBP+2PloOI=";
+-        }
+-      } src/build/config/linux/pkg-config.py
+-
+-      cp --preserve=mode,ownership,timestamps --recursive --reflink=auto ${swiftshader} src/flutter/third_party/swiftshader
+-      chmod --recursive u+w -- src/flutter/third_party/swiftshader
+-
+-      ln --symbolic ${llvmPackages.llvm.monorepoSrc} src/flutter/third_party/swiftshader/third_party/llvm-project
+-
+-      mkdir --parents src/flutter/buildtools/${constants.alt-platform}
+-      ln --symbolic ${llvm} src/flutter/buildtools/${constants.alt-platform}/clang
+-
+-      mkdir --parents src/buildtools/${constants.alt-platform}
+-      ln --symbolic ${llvm} src/buildtools/${constants.alt-platform}/clang
+-
+-      mkdir --parents src/${dartPath}/tools/sdks
+-      ln --symbolic ${dart} src/${dartPath}/tools/sdks/dart-sdk
+-
+-      mkdir --parents src/flutter/third_party/gn/
+-      ln --symbolic --force ${lib.getExe gn} src/flutter/third_party/gn/gn
+-
+-      for dir in ''${patchgit[@]}; do
+-        pushd src/$dir
+-        rm --recursive --force .git
+-        git init
+-        git add .
+-        git config user.name "nobody"
+-        git config user.email "nobody@local.host"
+-        git commit --all --message="$dir" --quiet
+-        popd
+-      done
+-
+-      dart src/${dartPath}/tools/generate_package_config.dart
+-      echo "${dartSdkVersion}" >src/${dartPath}/sdk/version
+-      python3 src/flutter/third_party/dart/tools/generate_sdk_version_file.py
+-      rm --recursive --force src/third_party/angle/.git
+-      python3 src/flutter/tools/pub_get_offline.py
+-
+-      pushd src/flutter
+-
+-      for p in ''${patches[@]}; do
+-        patch -p1 -i $p
+-      done
+-
+-      popd
+-    ''
+-    # error: 'close_range' is missing exception specification 'noexcept(true)'
+-    + lib.optionalString (lib.versionAtLeast flutterVersion "3.35") ''
+-      substituteInPlace src/flutter/third_party/dart/runtime/bin/process_linux.cc \
+-        --replace-fail "(unsigned int first, unsigned int last, int flags)" "(unsigned int first, unsigned int last, int flags) noexcept(true)"
+-    ''
+-    # src/flutter/third_party/libcxx/include/__type_traits/is_referenceable.h:33:1: error: templates must have C++ linkage
+-    + lib.optionalString (lib.versionAtLeast flutterVersion "3.41") ''
+-      substituteInPlace src/flutter/shell/platform/linux/fl_view_accessible.cc \
+-        --replace-fail "// Workaround missing C code compatibility in ATK header." "#include <glib.h>"
+-    ''
+-    + ''
+-      popd
+-    '';
+-
+-  configureFlags = [
+-    "--no-prebuilt-dart-sdk"
+-    "--embedder-for-target"
+-    "--no-goma"
+-    "--no-dart-version-git-info"
+-  ]
+-  ++ lib.optionals (stdenv.targetPlatform.isx86_64 == false) [
+-    "--linux"
+-    "--linux-cpu ${constants.alt-arch}"
+-  ]
+-  ++ lib.optional (!isOptimized) "--unoptimized"
+-  ++ lib.optional (runtimeMode == "debug") "--no-stripped"
+-  ++ lib.optional finalAttrs.finalPackage.doCheck "--enable-unittests"
+-  ++ lib.optional (!finalAttrs.finalPackage.doCheck) "--no-enable-unittests";
+-
+-  configurePhase = ''
+-    runHook preConfigure
+-
+-    export PYTHONPATH=$src/src/build
+-  ''
+-  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    export PATH=${darwin.xcode}/Contents/Developer/usr/bin/:$PATH
+-  ''
+-  + ''
+-    python3 ./src/flutter/tools/gn $configureFlags \
+-      --runtime-mode ${runtimeMode} \
+-      --out-dir $out \
+-      --target-sysroot ${finalAttrs.toolchain} \
+-      --target-dir ${outName} \
+-      --target-triple ${stdenv.targetPlatform.config} \
+-      --enable-fontconfig
+-
+-    runHook postConfigure
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    export TERM=dumb
+-  ''
+-  # ValueError: ZIP does not support timestamps before 1980
+-  + ''
+-    substituteInPlace src/flutter/build/zip.py \
+-      --replace-fail "zipfile.ZipFile(args.output, 'w', zipfile.ZIP_DEFLATED)" "zipfile.ZipFile(args.output, 'w', zipfile.ZIP_DEFLATED, strict_timestamps=False)"
+-  ''
+-  + ''
+-    ninja -C $out/out/${outName} -j$NIX_BUILD_CORES
+-
+-    runHook postBuild
+-  '';
+-
+-  # Tests are broken
+-  doCheck = false;
+-  checkPhase = ''
+-    runHook preCheck
+-
+-    ln --symbolic $out/out src/out
+-    touch src/out/run_tests.log
+-    sh src/flutter/testing/run_tests.sh ${outName}
+-    rm src/out/run_tests.log
+-
+-    runHook postCheck
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    rm --recursive --force $out/out/${outName}/{obj,exe.unstripped,lib.unstripped,zip_archives}
+-    rm $out/out/${outName}/{args.gn,build.ninja,build.ninja.d,compile_commands.json,toolchain.ninja}
+-    find $out/out/${outName} -name '*_unittests' -delete
+-    find $out/out/${outName} -name '*_benchmarks' -delete
+-  ''
+-  + lib.optionalString (finalAttrs.finalPackage.doCheck) ''
+-    rm $out/out/${outName}/{display_list_rendertests,flutter_tester}
+-  ''
+-  + ''
+-    runHook postInstall
+-  '';
+-
+-  passthru = {
+-    inherit
+-      dartSdkVersion
+-      isOptimized
+-      runtimeMode
+-      outName
+-      swiftshader
+-      ;
+-    dart = callPackage ./dart.nix { engine = finalAttrs.finalPackage; };
+-  };
+-
+-  meta = {
+-    # Very broken on Darwin
+-    broken = stdenv.hostPlatform.isDarwin;
+-    description = "Flutter engine";
+-    homepage = "https://flutter.dev";
+-    maintainers = with lib.maintainers; [ RossComputerGuy ];
+-    license = lib.licenses.bsd3;
+-    platforms = [
+-      "x86_64-linux"
+-      "aarch64-linux"
+-      "aarch64-darwin"
+-    ];
+-  };
+-})
+diff --git a/pkgs/development/compilers/flutter/engine/source.nix b/pkgs/development/compilers/flutter/engine/source.nix
+deleted file mode 100644
+index e95828c0b8ab..000000000000
+--- a/pkgs/development/compilers/flutter/engine/source.nix
++++ /dev/null
+@@ -1,103 +0,0 @@
+-{
+-  lib,
+-  callPackage,
+-  curlMinimal,
+-  pkg-config,
+-  gitMinimal,
+-  python312,
+-  runCommand,
+-  writeText,
+-  cacert,
+-  flutterVersion,
+-  version,
+-  hashes,
+-  url,
+-  hostPlatform,
+-  targetPlatform,
+-  buildPlatform,
+-  ...
+-}@pkgs:
+-let
+-  target-constants = callPackage ./constants.nix { platform = targetPlatform; };
+-  build-constants = callPackage ./constants.nix { platform = buildPlatform; };
+-  tools = pkgs.tools or (callPackage ./tools.nix { inherit hostPlatform buildPlatform; });
+-
+-  boolOption = value: if value then "True" else "False";
+-
+-  gclient = writeText "flutter-${version}.gclient" ''
+-    solutions = [{
+-      "managed": False,
+-      "name": ".",
+-      "url": "${url}",
+-      "custom_vars": {
+-        "download_fuchsia_deps": False,
+-        "download_android_deps": False,
+-        "download_linux_deps": ${boolOption targetPlatform.isLinux},
+-        "setup_githooks": False,
+-        "download_esbuild": False,
+-        "download_dart_sdk": True,
+-        "host_cpu": "${build-constants.alt-arch}",
+-        "host_os": "${build-constants.alt-os}",
+-      },
+-    }]
+-
+-    target_os_only = True
+-    target_os = [
+-      "${target-constants.alt-os}"
+-    ]
+-
+-    target_cpu_only = True
+-    target_cpu = [
+-      "${target-constants.alt-arch}"
+-    ]
+-  '';
+-in
+-runCommand "flutter-engine-source-${version}-${buildPlatform.system}-${targetPlatform.system}"
+-  {
+-    pname = "flutter-engine-source";
+-    inherit version;
+-
+-    nativeBuildInputs = [
+-      curlMinimal
+-      pkg-config
+-      gitMinimal
+-      tools.cipd
+-      (python312.withPackages (
+-        ps: with ps; [
+-          httplib2
+-          six
+-        ]
+-      ))
+-    ];
+-
+-    env = {
+-      NIX_SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-      GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-      SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+-      DEPOT_TOOLS_UPDATE = "0";
+-      DEPOT_TOOLS_COLLECT_METRICS = "0";
+-      PYTHONDONTWRITEBYTECODE = "1";
+-    };
+-
+-    outputHashAlgo = "sha256";
+-    outputHashMode = "recursive";
+-    outputHash =
+-      (hashes."${buildPlatform.system}" or { })."${targetPlatform.system}"
+-        or (throw "Hash not set for ${targetPlatform.system} on ${buildPlatform.system}");
+-  }
+-  ''
+-    source ${../../../../build-support/fetchgit/deterministic-git}
+-    export -f clean_git
+-    export -f make_deterministic_repo
+-
+-    mkdir --parents flutter
+-    cp ${gclient} flutter/.gclient
+-    cd flutter
+-    export PATH=$PATH:${tools.depot_tools}
+-    python3 ${tools.depot_tools}/gclient.py sync --no-history --shallow --nohooks -j $NIX_BUILD_CORES
+-    mv engine $out
+-
+-    find $out -name '.git' -exec rm --recursive --force {} \; || true
+-
+-    rm --recursive $out/src/flutter/{buildtools,prebuilts,third_party/swiftshader,third_party/gn/.versions,third_party/dart/tools/sdks/dart-sdk}
+-  ''
+diff --git a/pkgs/development/compilers/flutter/engine/tools.nix b/pkgs/development/compilers/flutter/engine/tools.nix
+index fcc841eaae47..0076fab49667 100644
+--- a/pkgs/development/compilers/flutter/engine/tools.nix
++++ b/pkgs/development/compilers/flutter/engine/tools.nix
+@@ -2,7 +2,7 @@
+   stdenv,
+   buildPlatform,
+   hostPlatform,
+-  callPackage,
++  lib,
+   fetchgit,
+   fetchurl,
+   writeText,
+@@ -34,9 +34,66 @@
+   },
+ }:
+ let
+-  constants = callPackage ./constants.nix { platform = buildPlatform; };
+-  host-constants = callPackage ./constants.nix { platform = hostPlatform; };
+-  stdenv-constants = callPackage ./constants.nix { platform = stdenv.hostPlatform; };
++  # Pure function computing the CIPD platform string for a given nixpkgs
++  # platform. Previously lived in ./constants.nix, which was removed together
++  # with the flutterPackages-source mechanism (#546540).
++  mkConstants =
++    platform:
++    let
++      os =
++        if platform.isLinux then
++          "linux"
++        else if platform.isDarwin then
++          "macos"
++        else if platform.isWindows then
++          "windows"
++        else
++          throw "Unsupported OS \"${platform.parsed.kernel.name}\"";
++
++      alt-os = if platform.isDarwin then "mac" else os;
++
++      arch =
++        if platform.isx86_64 then
++          "amd64"
++        else if platform.isx86 && platform.is32bit then
++          "386"
++        else if platform.isAarch64 then
++          "arm64"
++        else if platform.isMips && platform.parsed.cpu.significantByte == "littleEndian" then
++          "mipsle"
++        else if platform.isMips64 then
++          "mips64${lib.optionalString (platform.parsed.cpu.significantByte == "littleEndian") "le"}"
++        else if platform.isPower64 then
++          "ppc64${lib.optionalString (platform.parsed.cpu.significantByte == "littleEndian") "le"}"
++        else if platform.isS390x then
++          "s390x"
++        else if platform.isRiscV64 then
++          "riscv64"
++        else
++          throw "Unsupported CPU \"${platform.parsed.cpu.name}\"";
++
++      alt-arch =
++        if platform.isx86_64 then
++          "x64"
++        else if platform.isAarch64 then
++          "arm64"
++        else
++          platform.parsed.cpu.name;
++    in
++    {
++      inherit
++        os
++        alt-os
++        arch
++        alt-arch
++        ;
++      platform = "${os}-${arch}";
++      alt-platform = "${os}-${alt-arch}";
++    };
++
++  constants = mkConstants buildPlatform;
++  host-constants = mkConstants hostPlatform;
++  stdenv-constants = mkConstants stdenv.hostPlatform;
+ in
+ {
+   depot_tools = fetchgit {
+diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
+index 4f546902fd30..6011f1523b0f 100644
+--- a/pkgs/development/compilers/flutter/flutter.nix
++++ b/pkgs/development/compilers/flutter/flutter.nix
+@@ -1,16 +1,6 @@
+ {
+-  useNixpkgsEngine ? false,
+   version,
+   engineVersion,
+-  engineHashes ? { },
+-  engineUrl ? "https://github.com/flutter/flutter.git@${engineVersion}",
+-  enginePatches ? [ ],
+-  engineRuntimeModes ? [
+-    "release"
+-    "debug"
+-  ],
+-  engineSwiftShaderHash,
+-  engineSwiftShaderRev,
+   patches,
+   channel,
+   dart,
+@@ -31,24 +21,7 @@
+ }@args:
  
-   inherit (callPackage ../desktops/gnome/extensions { })
+ let
+-  engine =
+-    if args.useNixpkgsEngine or false then
+-      callPackage ./engine/default.nix {
+-        inherit (args) dart;
+-        dartSdkVersion = args.dart.version;
+-        flutterVersion = version;
+-        swiftshaderRev = engineSwiftShaderRev;
+-        swiftshaderHash = engineSwiftShaderHash;
+-        version = engineVersion;
+-        hashes = engineHashes;
+-        url = engineUrl;
+-        patches = enginePatches;
+-        runtimeModes = engineRuntimeModes;
+-      }
+-    else
+-      null;
+-
+-  dart = if args.useNixpkgsEngine or false then engine.dart else args.dart;
++  dart = args.dart;
+ 
+   flutterTools =
+     args.flutterTools or (callPackage ./flutter-tools.nix {
+@@ -197,15 +170,9 @@ let
+       # When other derivations wrap this one, any unmodified files
+       # found here should be included as-is, for tooling compatibility.
+       sdk = unwrapped;
+-    }
+-    // lib.optionalAttrs (engine != null) {
+-      inherit engine;
+     };
+ 
+     meta = {
+-      # TODO: investigate why nixpkgs engine fails for versions >= 3.34
+-      broken =
+-        ((lib.versionOlder version "3.32") || lib.versionAtLeast version "3.34") && useNixpkgsEngine;
+       description = "Makes it easy and fast to build beautiful apps for mobile and beyond";
+       longDescription = ''
+         Flutter is Google's SDK for crafting beautiful,
+@@ -213,9 +180,7 @@ let
+       '';
+       homepage = "https://flutter.dev";
+       license = lib.licenses.bsd3;
+-      sourceProvenance =
+-        with lib.sourceTypes;
+-        if useNixpkgsEngine then [ fromSource ] else [ binaryNativeCode ];
++      sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+       platforms = [
+         "x86_64-linux"
+         "aarch64-linux"
+diff --git a/pkgs/development/compilers/flutter/update/get-engine-hashes.nix.in b/pkgs/development/compilers/flutter/update/get-engine-hashes.nix.in
+deleted file mode 100644
+index c96a7b9adad2..000000000000
+--- a/pkgs/development/compilers/flutter/update/get-engine-hashes.nix.in
++++ /dev/null
+@@ -1,36 +0,0 @@
+-{
+-  callPackage,
+-  symlinkJoin,
+-  lib,
+-}:
+-let
+-  nixpkgsRoot = "@nixpkgs_root@";
+-  version = "@flutter_version@";
+-  engineVersion = "@engine_version@";
+-
+-  systemPlatforms = [
+-    "x86_64-linux"
+-    "aarch64-linux"
+-  ];
+-
+-  derivations = lib.foldl' (
+-    acc: buildPlatform:
+-    acc
+-    ++ (map (
+-      targetPlatform:
+-      callPackage "${nixpkgsRoot}/pkgs/development/compilers/flutter/engine/source.nix" {
+-        targetPlatform = lib.systems.elaborate targetPlatform;
+-        hostPlatform = lib.systems.elaborate buildPlatform;
+-        buildPlatform = lib.systems.elaborate buildPlatform;
+-        flutterVersion = version;
+-        version = engineVersion;
+-        url = "https://github.com/flutter/flutter.git@${engineVersion}";
+-        hashes."${buildPlatform}"."${targetPlatform}" = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+-      }
+-    ) systemPlatforms)
+-  ) [ ] systemPlatforms;
+-in
+-symlinkJoin {
+-  name = "evaluate-derivations";
+-  paths = derivations;
+-}
+diff --git a/pkgs/development/compilers/flutter/update/get-engine-swiftshader.nix.in b/pkgs/development/compilers/flutter/update/get-engine-swiftshader.nix.in
+deleted file mode 100644
+index aa71f8ae2ad3..000000000000
+--- a/pkgs/development/compilers/flutter/update/get-engine-swiftshader.nix.in
++++ /dev/null
+@@ -1,10 +0,0 @@
+-{ fetchgit }:
+-fetchgit {
+-  url = "https://swiftshader.googlesource.com/SwiftShader.git";
+-  rev = "@engine_swiftshader_rev@";
+-
+-  # Keep with in sync of pkgs/development/compilers/flutter/engine/package.nix
+-  postFetch = ''
+-    rm -rf $out/third_party/llvm-project
+-  '';
+-}
+diff --git a/pkgs/development/compilers/flutter/update/update.py b/pkgs/development/compilers/flutter/update/update.py
+index 971af0d17285..34e4b2fbf97c 100755
+--- a/pkgs/development/compilers/flutter/update/update.py
++++ b/pkgs/development/compilers/flutter/update/update.py
+@@ -16,9 +16,8 @@ import yaml
+ FAKE_HASH = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+ 
+ NIXPKGS_ROOT = (
+-    subprocess.Popen(
+-        ["git", "rev-parse", "--show-toplevel"], stdout=subprocess.PIPE, text=True
+-    )
++    subprocess
++    .Popen(["git", "rev-parse", "--show-toplevel"], stdout=subprocess.PIPE, text=True)
+     .communicate()[0]
+     .strip()
+ )
+@@ -95,35 +94,6 @@ def nix_build_to_fail(code):
+     return stderr
+ 
+ 
+-def get_engine_hashes(engine_version, flutter_version):
+-    code = load_code(
+-        "get-engine-hashes.nix",
+-        nixpkgs_root=NIXPKGS_ROOT,
+-        flutter_version=flutter_version,
+-        engine_version=engine_version,
+-    )
+-
+-    stderr = nix_build_to_fail(code)
+-
+-    pattern = re.compile(
+-        rf"/nix/store/.*-flutter-engine-source-{engine_version}-(.+?-.+?)-(.+?-.+?).drv':\n\s+specified: .*\n\s+got:\s+(.+?)\n"
+-    )
+-    matches = pattern.findall(stderr)
+-    result_dict = {}
+-
+-    for match in matches:
+-        flutter_platform, architecture, got = match
+-        result_dict.setdefault(flutter_platform, {})[architecture] = got
+-
+-    def sort_dict_recursive(d):
+-        return {
+-            k: sort_dict_recursive(v) if isinstance(v, dict) else v
+-            for k, v in sorted(d.items())
+-        }
+-
+-    return sort_dict_recursive(result_dict)
+-
+-
+ def get_artifact_hashes(flutter_compact_version):
+     code = load_code(
+         "get-artifact-hashes.nix",
+@@ -210,37 +180,11 @@ def get_pubspec_lock(flutter_compact_version, flutter_src):
+     return yaml.safe_load(pubspec_lock_yaml)
+ 
+ 
+-def get_engine_swiftshader_rev(engine_version):
+-    with urllib.request.urlopen(
+-        f"https://github.com/flutter/flutter/raw/{engine_version}/DEPS"
+-    ) as f:
+-        deps = f.read().decode("utf-8")
+-        pattern = re.compile(
+-            r"Var\('swiftshader_git'\) \+ '\/SwiftShader\.git' \+ '@' \+ \'([0-9a-fA-F]{40})\'\,"
+-        )
+-        return pattern.findall(deps)[0]
+-
+-
+-def get_engine_swiftshader_hash(engine_swiftshader_rev):
+-    code = load_code(
+-        "get-engine-swiftshader.nix",
+-        engine_swiftshader_rev=engine_swiftshader_rev,
+-        hash="",
+-    )
+-
+-    stderr = nix_build_to_fail(code)
+-    pattern = re.compile(r"got:\s+(.+?)\n")
+-    return pattern.findall(stderr)[0]
+-
+-
+ def write_data(
+     nixpkgs_flutter_version_directory,
+     flutter_version,
+     channel,
+     engine_hash,
+-    engine_hashes,
+-    engine_swiftshader_hash,
+-    engine_swiftshader_rev,
+     dart_version,
+     dart_hash,
+     flutter_hash,
+@@ -255,10 +199,7 @@ def write_data(
+                 {
+                     "version": flutter_version,
+                     "engineVersion": engine_hash,
+-                    "engineSwiftShaderHash": engine_swiftshader_hash,
+-                    "engineSwiftShaderRev": engine_swiftshader_rev,
+                     "channel": channel,
+-                    "engineHashes": engine_hashes,
+                     "dartVersion": dart_version,
+                     "dartHash": dart_hash,
+                     "flutterHash": flutter_hash,
+@@ -282,9 +223,6 @@ def update_all_packages():
+ 
+     new_content = [
+         "flutterPackages-bin = recurseIntoAttrs (callPackage ../development/compilers/flutter { });",
+-        "flutterPackages-source = recurseIntoAttrs (",
+-        "  callPackage ../development/compilers/flutter { useNixpkgsEngine = true; }",
+-        ");",
+         "flutterPackages = flutterPackages-bin;",
+         "flutter = flutterPackages.stable;",
+     ] + [
+@@ -319,7 +257,7 @@ def update_all_packages():
+         file.write("".join(lines))
+ 
+ 
+-# Finds Flutter version, Dart version, and Engine hash.
++# Finds Flutter version, and Dart version.
+ # If the Flutter version is given, it uses that. Otherwise finds the
+ # latest stable Flutter version.
+ def find_versions(flutter_version=None, channel=None):
+@@ -345,7 +283,8 @@ def find_versions(flutter_version=None, channel=None):
+         flutter_version = release["version"]
+ 
+     tags = (
+-        subprocess.Popen(
++        subprocess
++        .Popen(
+             ["git", "ls-remote", "--tags", "https://github.com/flutter/flutter.git"],
+             stdout=subprocess.PIPE,
+             text=True,
+@@ -445,9 +384,6 @@ def main():
+     write_data(
+         pubspec_lock={},
+         artifact_hashes={},
+-        engine_hashes={},
+-        engine_swiftshader_hash=FAKE_HASH,
+-        engine_swiftshader_rev="0",
+         **common_data_args,
+     )
+ 
+@@ -456,9 +392,6 @@ def main():
+     write_data(
+         pubspec_lock=pubspec_lock,
+         artifact_hashes={},
+-        engine_hashes={},
+-        engine_swiftshader_hash=FAKE_HASH,
+-        engine_swiftshader_rev="0",
+         **common_data_args,
+     )
+ 
+@@ -467,32 +400,18 @@ def main():
+     write_data(
+         pubspec_lock=pubspec_lock,
+         artifact_hashes=artifact_hashes,
+-        engine_hashes={},
+-        engine_swiftshader_hash=FAKE_HASH,
+-        engine_swiftshader_rev="0",
+         **common_data_args,
+     )
+ 
+-    engine_hashes = get_engine_hashes(engine_hash, flutter_version)
+-
+     write_data(
+         pubspec_lock=pubspec_lock,
+         artifact_hashes=artifact_hashes,
+-        engine_hashes=engine_hashes,
+-        engine_swiftshader_hash=FAKE_HASH,
+-        engine_swiftshader_rev="0",
+         **common_data_args,
+     )
+ 
+-    engine_swiftshader_rev = get_engine_swiftshader_rev(engine_hash)
+-    engine_swiftshader_hash = get_engine_swiftshader_hash(engine_swiftshader_rev)
+-
+     write_data(
+         pubspec_lock=pubspec_lock,
+         artifact_hashes=artifact_hashes,
+-        engine_hashes=engine_hashes,
+-        engine_swiftshader_hash=engine_swiftshader_hash,
+-        engine_swiftshader_rev=engine_swiftshader_rev,
+         **common_data_args,
+     )
+ 
+diff --git a/pkgs/development/compilers/flutter/versions/3_29/data.json b/pkgs/development/compilers/flutter/versions/3_29/data.json
+index 4c6757f3bace..2a490d7086ac 100644
+--- a/pkgs/development/compilers/flutter/versions/3_29/data.json
++++ b/pkgs/development/compilers/flutter/versions/3_29/data.json
+@@ -1,19 +1,7 @@
+ {
+   "version": "3.29.3",
+   "engineVersion": "cf56914b326edb0ccb123ffdc60f00060bd513fa",
+-  "engineSwiftShaderHash": "sha256-mRLCvhNkmHz7Rv6GzXkY7OB1opBSq+ATWZ466qZdgto=",
+-  "engineSwiftShaderRev": "2fa7e9b99ae4e70ea5ae2cc9c8d3afb43391384f",
+   "channel": "stable",
+-  "engineHashes": {
+-    "aarch64-linux": {
+-      "aarch64-linux": "sha256-3BIBG9z433CDsBqX1T6K2y5kUI5ZTqXBBXLoCrX/f2A=",
+-      "x86_64-linux": "sha256-3BIBG9z433CDsBqX1T6K2y5kUI5ZTqXBBXLoCrX/f2A="
+-    },
+-    "x86_64-linux": {
+-      "aarch64-linux": "sha256-+4CswkW7+0gBcZKrLjugTIG5NWAxCB8y39iUxdND2I4=",
+-      "x86_64-linux": "sha256-+4CswkW7+0gBcZKrLjugTIG5NWAxCB8y39iUxdND2I4="
+-    }
+-  },
+   "dartVersion": "3.7.2",
+   "dartHash": {
+     "x86_64-linux": "sha256-ClgSWEu0+lLcPIlabVvBY197/c/kyio6Zoq3KppbW3Y=",
+diff --git a/pkgs/development/compilers/flutter/versions/3_32/data.json b/pkgs/development/compilers/flutter/versions/3_32/data.json
+index 53b3a3840ba2..711d79907722 100644
+--- a/pkgs/development/compilers/flutter/versions/3_32/data.json
++++ b/pkgs/development/compilers/flutter/versions/3_32/data.json
+@@ -1,19 +1,7 @@
+ {
+   "version": "3.32.8",
+   "engineVersion": "ef0cd000916d64fa0c5d09cc809fa7ad244a5767",
+-  "engineSwiftShaderHash": "sha256-ATVcuxqPHqHOWYyO7DoX9LdgUiO3INUi7m9Mc6ccc1M=",
+-  "engineSwiftShaderRev": "d040a5bab638bf7c226235c95787ba6288bb6416",
+   "channel": "stable",
+-  "engineHashes": {
+-    "aarch64-linux": {
+-      "aarch64-linux": "sha256-JrbIMYwdfe36y6bHj1eAjYOKPGGp7mfWxWDCoCm7wiQ=",
+-      "x86_64-linux": "sha256-JrbIMYwdfe36y6bHj1eAjYOKPGGp7mfWxWDCoCm7wiQ="
+-    },
+-    "x86_64-linux": {
+-      "aarch64-linux": "sha256-R0ut5hzzBgfjbZFB1ofK4jEmr3CcBKHFJUl3c7nmn0E=",
+-      "x86_64-linux": "sha256-R0ut5hzzBgfjbZFB1ofK4jEmr3CcBKHFJUl3c7nmn0E="
+-    }
+-  },
+   "dartVersion": "3.8.1",
+   "dartHash": {
+     "x86_64-linux": "sha256-3eE40VMwrPFD502lIaz+CkD7mBnSI/WqJ3C4DVQ01Z4=",
+diff --git a/pkgs/development/compilers/flutter/versions/3_35/data.json b/pkgs/development/compilers/flutter/versions/3_35/data.json
+index 8fb3d6bbd85e..5ae15afa580b 100644
+--- a/pkgs/development/compilers/flutter/versions/3_35/data.json
++++ b/pkgs/development/compilers/flutter/versions/3_35/data.json
+@@ -1,19 +1,7 @@
+ {
+   "version": "3.35.7",
+   "engineVersion": "035316565ad77281a75305515e4682e6c4c6f7ca",
+-  "engineSwiftShaderHash": "sha256-ATVcuxqPHqHOWYyO7DoX9LdgUiO3INUi7m9Mc6ccc1M=",
+-  "engineSwiftShaderRev": "d040a5bab638bf7c226235c95787ba6288bb6416",
+   "channel": "stable",
+-  "engineHashes": {
+-    "aarch64-linux": {
+-      "aarch64-linux": "sha256-v2L0MQRTXvWngb8fu/AR9iofq2CDq1HFedXE8cSzOws=",
+-      "x86_64-linux": "sha256-v2L0MQRTXvWngb8fu/AR9iofq2CDq1HFedXE8cSzOws="
+-    },
+-    "x86_64-linux": {
+-      "aarch64-linux": "sha256-RKfKhFwlwVEguWqI6OinTqdCM3yNTP/5PwevREmS4Nk=",
+-      "x86_64-linux": "sha256-RKfKhFwlwVEguWqI6OinTqdCM3yNTP/5PwevREmS4Nk="
+-    }
+-  },
+   "dartVersion": "3.9.2",
+   "dartHash": {
+     "x86_64-linux": "sha256-ZJcii2WBCE4PNt5+S2nH4hj+WoZuhRLFkzMlSZEa01Y=",
+diff --git a/pkgs/development/compilers/flutter/versions/3_38/data.json b/pkgs/development/compilers/flutter/versions/3_38/data.json
+index 0561fac74b8b..f324eb631f91 100644
+--- a/pkgs/development/compilers/flutter/versions/3_38/data.json
++++ b/pkgs/development/compilers/flutter/versions/3_38/data.json
+@@ -1,19 +1,7 @@
+ {
+   "version": "3.38.10",
+   "engineVersion": "cafcda5721a78a7884db92f13c5e89f7643d52dd",
+-  "engineSwiftShaderHash": "sha256-ATVcuxqPHqHOWYyO7DoX9LdgUiO3INUi7m9Mc6ccc1M=",
+-  "engineSwiftShaderRev": "d040a5bab638bf7c226235c95787ba6288bb6416",
+   "channel": "stable",
+-  "engineHashes": {
+-    "aarch64-linux": {
+-      "aarch64-linux": "sha256-qhOj6VT1aKhBApEr5R10NwalozUPMQKuUXfhcscTDTs=",
+-      "x86_64-linux": "sha256-qhOj6VT1aKhBApEr5R10NwalozUPMQKuUXfhcscTDTs="
+-    },
+-    "x86_64-linux": {
+-      "aarch64-linux": "sha256-VriQI7YmeM/HrZvLPRllxn5D/0r5xJiCzsn4XeBXO+A=",
+-      "x86_64-linux": "sha256-VriQI7YmeM/HrZvLPRllxn5D/0r5xJiCzsn4XeBXO+A="
+-    }
+-  },
+   "dartVersion": "3.10.9",
+   "dartHash": {
+     "x86_64-linux": "sha256-Js8cesRAseVfa5CCQSmnJJVBYl+S7Zy7ax/vNbWMjQ0=",
+diff --git a/pkgs/development/compilers/flutter/versions/3_41/data.json b/pkgs/development/compilers/flutter/versions/3_41/data.json
+index 8bc39d31b938..94852c605734 100644
+--- a/pkgs/development/compilers/flutter/versions/3_41/data.json
++++ b/pkgs/development/compilers/flutter/versions/3_41/data.json
+@@ -1,19 +1,7 @@
+ {
+   "version": "3.41.9",
+   "engineVersion": "42d3d75a56efe1a2e9902f52dc8006099c45d937",
+-  "engineSwiftShaderHash": "sha256-qbtCl2nTpmtp9dnaoXc7rF3RqLnAZEmzw1BzPoCRWrc=",
+-  "engineSwiftShaderRev": "794b0cfce1d828d187637e6d932bae484fbe0976",
+   "channel": "stable",
+-  "engineHashes": {
+-    "aarch64-linux": {
+-      "aarch64-linux": "sha256-2nXNMgSXP2bwYUrHxofN1uu8ZnIPSVewR7Lg50BIW0E=",
+-      "x86_64-linux": "sha256-2nXNMgSXP2bwYUrHxofN1uu8ZnIPSVewR7Lg50BIW0E="
+-    },
+-    "x86_64-linux": {
+-      "aarch64-linux": "sha256-Tu0gC4wxbV8sGU46bODhQETlVs3D8fI4ziuL26Gt8Fw=",
+-      "x86_64-linux": "sha256-Tu0gC4wxbV8sGU46bODhQETlVs3D8fI4ziuL26Gt8Fw="
+-    }
+-  },
+   "dartVersion": "3.11.5",
+   "dartHash": {
+     "x86_64-linux": "sha256-V/OrWsJIgwYLH/ErzaxHLtdlY+xzZOiPim1B5PDbB18=",
+diff --git a/pkgs/development/compilers/flutter/versions/3_44/data.json b/pkgs/development/compilers/flutter/versions/3_44/data.json
+index a8de805e4bb6..d32f78d79a9f 100644
+--- a/pkgs/development/compilers/flutter/versions/3_44/data.json
++++ b/pkgs/development/compilers/flutter/versions/3_44/data.json
+@@ -1,19 +1,7 @@
+ {
+   "version": "3.44.4",
+   "engineVersion": "a10d8ac38de835021c8d2f920dbf50a920ccc030",
+-  "engineSwiftShaderHash": "sha256-qbtCl2nTpmtp9dnaoXc7rF3RqLnAZEmzw1BzPoCRWrc=",
+-  "engineSwiftShaderRev": "794b0cfce1d828d187637e6d932bae484fbe0976",
+   "channel": "stable",
+-  "engineHashes": {
+-    "aarch64-linux": {
+-      "aarch64-linux": "sha256-R9xvuvdeoHLX4K52S7lAQW8iA7DIuIMjjntk1RcMVR8=",
+-      "x86_64-linux": "sha256-R9xvuvdeoHLX4K52S7lAQW8iA7DIuIMjjntk1RcMVR8="
+-    },
+-    "x86_64-linux": {
+-      "aarch64-linux": "sha256-zEbGTWZbsRG91YgHsyDU3wbXCLM0nk5TdbOAyjq1uMM=",
+-      "x86_64-linux": "sha256-zEbGTWZbsRG91YgHsyDU3wbXCLM0nk5TdbOAyjq1uMM="
+-    }
+-  },
+   "dartVersion": "3.12.2",
+   "dartHash": {
+     "x86_64-linux": "sha256-KOR7RM8HXzZ3EEbAaLsNF0IBz5x2CHRK7RzCMgQpnC0=",
+diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
+index 250c79afb0c4..60cc0234d881 100644
+--- a/pkgs/development/compilers/flutter/wrapper.nix
++++ b/pkgs/development/compilers/flutter/wrapper.nix
+@@ -8,7 +8,7 @@
+     "universal"
+     "web"
+   ]
+-  ++ lib.optional (stdenv.hostPlatform.isLinux && !(flutter ? engine)) "linux"
++  ++ lib.optional stdenv.hostPlatform.isLinux "linux"
+   ++ lib.optional (stdenv.hostPlatform.isx86_64 || stdenv.hostPlatform.isDarwin) "android"
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     "macos"
+@@ -190,12 +190,6 @@ in
+       mkdir --parents $out/bin
+       makeWrapper '${immutableFlutter}' $out/bin/flutter \
+         --set-default ANDROID_EMULATOR_USE_SYSTEM_LIBS 1 \
+-    ''
+-    + lib.optionalString (flutter ? engine && flutter.engine.meta.available) ''
+-      --set-default FLUTTER_ENGINE "${flutter.engine}" \
+-      --add-flags "--local-engine-host ${flutter.engine.outName}" \
+-    ''
+-    + ''
+         --suffix PATH : '${lib.makeBinPath (tools ++ buildTools)}' \
+         --suffix PKG_CONFIG_PATH : "$FLUTTER_PKG_CONFIG_PATH" \
+         --suffix LIBRARY_PATH : '${lib.makeLibraryPath appStaticBuildDeps}' \
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index dfb77664dd7b..f60814ba46c4 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -842,6 +842,7 @@ mapAliases {
+   flutter324 = throw "flutter324 has been removed because it isn't updated anymore, and no packages in nixpkgs use it. If you still need it, use flutter.mkFlutter to get a custom version"; # Added 2025-10-28
+   flutter326 = throw "flutter326 has been removed because it isn't updated anymore, and no packages in nixpkgs use it. If you still need it, use flutter.mkFlutter to get a custom version"; # Added 2025-06-08
+   flutter327 = throw "flutter327 has been removed because it isn't updated anymore, and no packages in nixpkgs use it. If you still need it, use flutter.mkFlutter to get a custom version"; # Added 2025-10-28
++  flutterPackages-source = throw "'flutterPackages-source' is unmaintained and has been removed"; # Added 2026-07-28
+   fmsynth = throw "'fmsynth' has been removed as it was broken and unmaintained both upstream and in nixpkgs."; # Added 2025-09-01
+   follow = warnAlias "follow has been renamed to folo" folo; # Added 2025-05-18
+   fondo = throw "'fondo' has been removed as it was unmaintained upstream and depended on libsoup 2.4"; # Added 2026-06-07
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3ac66eeeef66..bfe6b29dbb1b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3217,9 +3217,6 @@ with pkgs;
+   filecheck = with python3Packages; toPythonApplication filecheck;
+ 
+   flutterPackages-bin = recurseIntoAttrs (callPackage ../development/compilers/flutter { });
+-  flutterPackages-source = recurseIntoAttrs (
+-    callPackage ../development/compilers/flutter { useNixpkgsEngine = true; }
+-  );
+   flutterPackages = flutterPackages-bin;
+   flutter = flutterPackages.stable;
+   flutter344 = flutterPackages.v3_44;
