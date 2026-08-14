@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recoll-krunner: init at ${recoll.version}
-Date: Fri, 14 Aug 2026 14:46:29 +0000
-Message-ID: <541568.rc3784725396@nixpkgs.nixlore.dev>
-In-Reply-To: <541568.patch.b6130279e490@nixpkgs.nixlore.dev>
-References: <541568@nixpkgs.nixlore.dev> <541568.patch.b6130279e490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidromePlugins.listenbrainz-daily-playlist: 5.0.2 -> 6.0.0
+Date: Fri, 14 Aug 2026 22:04:17 +0000
+Message-ID: <541800.c5298618909@nixpkgs.nixlore.dev>
+In-Reply-To: <541800@nixpkgs.nixlore.dev>
+References: <541800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541568#discussion_r3784725396
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541800#issuecomment-5298618909
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/recoll-krunner/package.nix b/pkgs/by-name/re/recoll-krunner/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  xapian,
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "recoll-krunner";
-> +  version = recoll.version;
-> +
-> +  src = recoll.src;
-
-```suggestion
-   inherit (recoll) version src;
-```
+@supersandro if you have a chance to re-review would appreciate
