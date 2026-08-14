@@ -1,17 +1,17 @@
 From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] flex, flex_2_5_35: enable strictDeps, enable structuredAttrs, modernize
-Date: Fri, 14 Aug 2026 20:26:52 +0000
-Message-ID: <552007.r4940936302@nixpkgs.nixlore.dev>
-In-Reply-To: <552007@nixpkgs.nixlore.dev>
-References: <552007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coccinelle: migrate to by-name, modernize derivation
+Date: Fri, 14 Aug 2026 20:27:19 +0000
+Message-ID: <552032.r4940945332@nixpkgs.nixlore.dev>
+In-Reply-To: <552032@nixpkgs.nixlore.dev>
+References: <552032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552007#pullrequestreview-4940936302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552032#pullrequestreview-4940945332
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-LGTM, but see my comment from https://github.com/NixOS/nixpkgs/pull/552698#pullrequestreview-4940848968
+Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
