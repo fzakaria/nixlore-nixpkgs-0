@@ -1,15 +1,15 @@
-From: "podocarp" <podocarp@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] speedtest-ookla-exporter: init at 1.1.4 + nixos/prometheus-exporters: init speedtest-ookla-exporter
-Date: Sun, 02 Aug 2026 02:41:22 +0000
-Message-ID: <467982.c5154736696@nixpkgs.nixlore.dev>
-In-Reply-To: <467982@nixpkgs.nixlore.dev>
-References: <467982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-leaflet: 0.32.0 -> 0.33.0
+Date: Fri, 14 Aug 2026 17:40:04 +0000
+Message-ID: <467853.c5296371646@nixpkgs.nixlore.dev>
+In-Reply-To: <467853@nixpkgs.nixlore.dev>
+References: <467853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467982#issuecomment-5154736696
-X-GitHub-Login: podocarp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/467853#issuecomment-5296371646
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/548297
+Done in https://github.com/NixOS/nixpkgs/commit/2be745d0ccad15c8ee0fe15aca7ea0101c131e0e.
