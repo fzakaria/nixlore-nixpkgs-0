@@ -1,22 +1,30 @@
-From: "Linus Warnatz" <linus@libewa.xyz>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hamr: init at 1.1
-Date: Fri, 14 Aug 2026 08:11:04 +0000
-Message-ID: <552580.patch.9d9bebb33c20@nixpkgs.nixlore.dev>
-In-Reply-To: <552580@nixpkgs.nixlore.dev>
-References: <552580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernix: 0.3.4 -> 0.3.5
+Date: Fri, 14 Aug 2026 08:13:02 +0000
+Message-ID: <552577.c5291078720@nixpkgs.nixlore.dev>
+In-Reply-To: <552577@nixpkgs.nixlore.dev>
+References: <552577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552580/commits/9d9bebb33c20a21ac707a2312409f836b74141c8
-X-GitHub-Login: libewa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552577#issuecomment-5291078720
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hamr is a link compressor. This commandline tool allows compressing and
-decompressing links even without a connection to ha.mr.
+@saschagrunert wants to merge this PR.
 
-Co-authored-by: Ross George <rpgeorg@clemson.edu>
----
-[nixlore: this commit changes 53837 files, too many to show as a patch.]
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: saschagrunert is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: saschagrunert is a maintainer of all touched packages on the master branch.
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/9d9bebb33c20a21ac707a2312409f836b74141c8.patch
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
