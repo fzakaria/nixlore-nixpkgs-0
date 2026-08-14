@@ -1,47 +1,59 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] abseil*: enable structuredAttrs
-Date: Fri, 14 Aug 2026 15:42:59 +0000
-Message-ID: <552694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] abseil*: enable structuredAttrs
+Date: Fri, 14 Aug 2026 15:43:00 +0000
+Message-ID: <552694.patch.e70344ac2d05@nixpkgs.nixlore.dev>
+In-Reply-To: <552694@nixpkgs.nixlore.dev>
+References: <552694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552694/commits/e70344ac2d05ef5864c06b91b7933a0c28544c87
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552694
-base-commit: d16604da0c1d8a56466c4c4e5fe94e92b7a53143
+ pkgs/by-name/ab/abseil-cpp_202505/package.nix | 2 ++
+ pkgs/by-name/ab/abseil-cpp_202508/package.nix | 2 ++
+ pkgs/by-name/ab/abseil-cpp_202601/package.nix | 2 ++
+ 3 files changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/ab/abseil-cpp_202505/package.nix b/pkgs/by-name/ab/abseil-cpp_202505/package.nix
+index 9dd41332758e..2485b170ce43 100644
+--- a/pkgs/by-name/ab/abseil-cpp_202505/package.nix
++++ b/pkgs/by-name/ab/abseil-cpp_202505/package.nix
+@@ -45,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
+     };
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Open-source collection of C++ code designed to augment the C++ standard library";
+     homepage = "https://abseil.io/";
+diff --git a/pkgs/by-name/ab/abseil-cpp_202508/package.nix b/pkgs/by-name/ab/abseil-cpp_202508/package.nix
+index 4c5a7b415cfe..c15d08514b2d 100644
+--- a/pkgs/by-name/ab/abseil-cpp_202508/package.nix
++++ b/pkgs/by-name/ab/abseil-cpp_202508/package.nix
+@@ -50,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
+     };
+   };
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Open-source collection of C++ code designed to augment the C++ standard library";
+     homepage = "https://abseil.io/";
+diff --git a/pkgs/by-name/ab/abseil-cpp_202601/package.nix b/pkgs/by-name/ab/abseil-cpp_202601/package.nix
+index f71a2aedf920..15d8d2a42a22 100644
+--- a/pkgs/by-name/ab/abseil-cpp_202601/package.nix
++++ b/pkgs/by-name/ab/abseil-cpp_202601/package.nix
+@@ -39,6 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [ gtest ];
+ 
++  __structuredAttrs = true;
++
+   meta = {
+     description = "Open-source collection of C++ code designed to augment the C++ standard library";
+     homepage = "https://abseil.io/";
