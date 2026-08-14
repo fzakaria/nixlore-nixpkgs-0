@@ -1,43 +1,71 @@
 From: "Vladyslav Pekker" <agilesteel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] metals: pass the packaged jre to child processes
-Date: Fri, 14 Aug 2026 21:08:02 +0000
-Message-ID: <552786.patch.72e875578092@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] metals: require Java 17 or newer
+Date: Fri, 14 Aug 2026 21:08:03 +0000
+Message-ID: <552786.patch.2fe0012f9484@nixpkgs.nixlore.dev>
 In-Reply-To: <552786@nixpkgs.nixlore.dev>
 References: <552786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552786/commits/72e875578092e5894129b9150cc55d364a36c47b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552786/commits/2fe0012f9484941e26cba0247590a3c45d03fc94
 X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-metals runs on the packaged jre but handed its children nothing, so the
-build server and everything else it spawns picked up whatever jdk the
-shell had - which made overriding jre look like it did nothing.
-
-metals.javaHome still selects the jdk metals indexes and builds against.
+Its main class is class-file 61, so on an older jre it dies with
+UnsupportedClassVersionError at run time. The minimum of 11 in the metals
+docs is the floor for the jdk it indexes and builds against, which
+metals.javaHome still selects independently of this.
 
 Assisted-by: Claude Code (Claude Opus 5)
 ---
- pkgs/by-name/me/metals/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/me/metals/package.nix | 32 ++++++++++++++++++------------
+ 1 file changed, 19 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/by-name/me/metals/package.nix b/pkgs/by-name/me/metals/package.nix
-index 1f46ab61b0a9..b676bf4bf151 100644
+index b676bf4bf151..b5ae05b864ab 100644
 --- a/pkgs/by-name/me/metals/package.nix
 +++ b/pkgs/by-name/me/metals/package.nix
-@@ -27,9 +27,13 @@ stdenv.mkDerivation (finalAttrs: {
-     mkdir -p $out/bin
+@@ -21,23 +21,29 @@ stdenv.mkDerivation (finalAttrs: {
  
-     makeWrapper ${jre}/bin/java $out/bin/metals \
-+      --prefix PATH : ${lib.makeBinPath [ jre ]} \
-+      --set JAVA_HOME ${jre.home} \
-       --add-flags "${extraJavaOpts} -cp $CLASSPATH scala.meta.metals.Main"
+   dontUnpack = true;
  
-     makeWrapper ${jre}/bin/java $out/bin/metals-mcp \
-+      --prefix PATH : ${lib.makeBinPath [ jre ]} \
-+      --set JAVA_HOME ${jre.home} \
-       --add-flags "${extraJavaOpts} -cp $CLASSPATH scala.meta.metals.McpMain"
+-  installPhase = ''
+-    runHook preInstall
++  # metals itself is class-file 61; its own docs' minimum of 11 is the floor for
++  # the jdk it indexes and builds against, which metals.javaHome still selects.
++  installPhase =
++    assert lib.assertMsg (lib.versionAtLeast jre.version "17.0.0") ''
++      metals requires Java 17 or newer, but ${jre.name} is ${jre.version}
++    '';
++    ''
++      runHook preInstall
  
-     runHook postInstall
+-    mkdir -p $out/bin
++      mkdir -p $out/bin
+ 
+-    makeWrapper ${jre}/bin/java $out/bin/metals \
+-      --prefix PATH : ${lib.makeBinPath [ jre ]} \
+-      --set JAVA_HOME ${jre.home} \
+-      --add-flags "${extraJavaOpts} -cp $CLASSPATH scala.meta.metals.Main"
++      makeWrapper ${jre}/bin/java $out/bin/metals \
++        --prefix PATH : ${lib.makeBinPath [ jre ]} \
++        --set JAVA_HOME ${jre.home} \
++        --add-flags "${extraJavaOpts} -cp $CLASSPATH scala.meta.metals.Main"
+ 
+-    makeWrapper ${jre}/bin/java $out/bin/metals-mcp \
+-      --prefix PATH : ${lib.makeBinPath [ jre ]} \
+-      --set JAVA_HOME ${jre.home} \
+-      --add-flags "${extraJavaOpts} -cp $CLASSPATH scala.meta.metals.McpMain"
++      makeWrapper ${jre}/bin/java $out/bin/metals-mcp \
++        --prefix PATH : ${lib.makeBinPath [ jre ]} \
++        --set JAVA_HOME ${jre.home} \
++        --add-flags "${extraJavaOpts} -cp $CLASSPATH scala.meta.metals.McpMain"
+ 
+-    runHook postInstall
+-  '';
++      runHook postInstall
++    '';
+ 
+   passthru.updateScript = {
+     command = lib.getExe (callPackage ./update.nix { });
