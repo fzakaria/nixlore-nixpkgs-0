@@ -1,31 +1,45 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jemalloc: enable structuredAttrs
-Date: Fri, 14 Aug 2026 15:49:15 +0000
-Message-ID: <552698.patch.3dda88ce7731@nixpkgs.nixlore.dev>
-In-Reply-To: <552698@nixpkgs.nixlore.dev>
-References: <552698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dirsearch: 0.4.3 -> 0.5.0, add top level alias (with toPythonApplication)
+Date: Fri, 14 Aug 2026 15:52:03 +0000
+Message-ID: <552696.c5295350490@nixpkgs.nixlore.dev>
+In-Reply-To: <552696@nixpkgs.nixlore.dev>
+References: <552696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552698/commits/3dda88ce7731815fb58a8617a5a5f2b56af3bc0a
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552696#issuecomment-5295350490
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jemalloc/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/je/jemalloc/package.nix b/pkgs/by-name/je/jemalloc/package.nix
-index 0669c9716c22..4c353c3617aa 100644
---- a/pkgs/by-name/je/jemalloc/package.nix
-+++ b/pkgs/by-name/je/jemalloc/package.nix
-@@ -115,6 +115,8 @@ stdenv.mkDerivation (finalAttrs: {
-   # Parallel builds break reproducibility.
-   enableParallelBuilding = false;
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://jemalloc.net/";
-     downloadPage = "https://github.com/jemalloc/jemalloc";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`ac985e1`](https://github.com/Defelo/nixpkgs-review-gha/commit/ac985e1d141cc79d2534cb297b5a43c1fdf9493b))
+
+Command: `nixpkgs-review pr 552696`
+Commit: [`15cb21cfb58844172bf818b410099f5bb9deb650`](https://github.com/NixOS/nixpkgs/commit/15cb21cfb58844172bf818b410099f5bb9deb650) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/15cb21cfb58844172bf818b410099f5bb9deb650..pull/552696/head))
+Merge: [`5d542671797c478e16b5136fc99171ba8709d956`](https://github.com/NixOS/nixpkgs/commit/5d542671797c478e16b5136fc99171ba8709d956)
+
+Triggered by @quantenzitrone (74491719)
+Logs: https://github.com/quantenzitrone/nixpkgs-review-gha/actions/runs/31816104794/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- python313Packages.dirsearch
+- python314Packages.dirsearch
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- python313Packages.dirsearch
+- python314Packages.dirsearch
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 2 packages failed to build:
+
+- python313Packages.dirsearch
+- python314Packages.dirsearch
