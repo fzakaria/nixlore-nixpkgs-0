@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Herbers" <mail@tomherbers.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] kanidm_1_11: 1.11.0 -> 1.11.1
-Date: Fri, 14 Aug 2026 07:21:42 +0000
-Message-ID: <552569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kanidm_1_11: 1.11.0 -> 1.11.1
+Date: Fri, 14 Aug 2026 07:21:43 +0000
+Message-ID: <552569.patch.62353f74b1ce@nixpkgs.nixlore.dev>
+In-Reply-To: <552569@nixpkgs.nixlore.dev>
+References: <552569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552569/commits/62353f74b1ce81de92817e0290064f4cc7a56031
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #552543.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/kanidm/kanidm/releases/tag/v1.11.1
+(cherry picked from commit 32edd5f8d328be198e2baa034aaf4ffab6e4e0ab)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552569
-base-commit: e5bcd467cf926a27830bf0bced347f434271ac0c
+ pkgs/servers/kanidm/1_11.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/kanidm/1_11.nix b/pkgs/servers/kanidm/1_11.nix
+index c06b30750207..f32d50c1d5b1 100644
+--- a/pkgs/servers/kanidm/1_11.nix
++++ b/pkgs/servers/kanidm/1_11.nix
+@@ -1,5 +1,5 @@
+ import ./generic.nix {
+-  version = "1.11.0";
+-  hash = "sha256-3dcJxJx8UFebW6WMdVTH6kfsNBed+55JFwHWVhZulOU=";
+-  cargoHash = "sha256-qOs/uSs3iaiTGsqydpNbZ6KSLNE+k+5bM7k3ijRzNT0=";
++  version = "1.11.1";
++  hash = "sha256-IQmXHl+Gx7QLuLUCmIh919o+ziCy2q2NvVabwQwhML0=";
++  cargoHash = "sha256-DSYynKWb9jjFp3u3c6z9dFXts8ydgEho7xoFlL6cPXs=";
+ }
