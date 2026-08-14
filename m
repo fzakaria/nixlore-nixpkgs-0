@@ -1,15 +1,17 @@
-From: "nielmin" <nielmin@users.noreply.github.com>
+From: "3L0C" <3L0C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gopodder: init gopodder
-Date: Fri, 14 Aug 2026 21:28:14 +0000
-Message-ID: <552505.c5298344463@nixpkgs.nixlore.dev>
-In-Reply-To: <552505@nixpkgs.nixlore.dev>
-References: <552505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deadlock-mod-manager: 1.0.0 -> 1.1.0
+Date: Fri, 14 Aug 2026 21:50:57 +0000
+Message-ID: <552400.c5298520874@nixpkgs.nixlore.dev>
+In-Reply-To: <552400@nixpkgs.nixlore.dev>
+References: <552400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552505#issuecomment-5298344463
-X-GitHub-Login: nielmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552400#issuecomment-5298520874
+X-GitHub-Login: 3L0C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-UPDATE: I replaced the password string option for a path to an environment file. I did not know the password would be publicly exposed.
+> you mention using claude in the PR description. but your commits are not following the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+
+My bad. Should be fixed now.
