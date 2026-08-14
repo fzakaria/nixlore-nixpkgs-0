@@ -1,17 +1,19 @@
-From: "chreekat" <chreekat@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.yesod-static: patch to use ram over memory
-Date: Fri, 14 Aug 2026 11:19:16 +0000
-Message-ID: <552197.c5292704307@nixpkgs.nixlore.dev>
-In-Reply-To: <552197@nixpkgs.nixlore.dev>
-References: <552197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.49.0 -> 0.50.0
+Date: Fri, 14 Aug 2026 11:22:21 +0000
+Message-ID: <552366.r4936670169@nixpkgs.nixlore.dev>
+In-Reply-To: <552366@nixpkgs.nixlore.dev>
+References: <552366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552197#issuecomment-5292704307
-X-GitHub-Login: chreekat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552366#pullrequestreview-4936670169
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> once https://github.com/commercialhaskell/all-cabal-hashes/issues/23 is resolved.
+Approved.
 
-It's resolved now. :)
+Tested
+
+Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
