@@ -1,27 +1,17 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "CnTeng" <CnTeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prime-agent: init at 0.9.8
-Date: Fri, 14 Aug 2026 02:24:34 +0000
-Message-ID: <550774.rc3780554878@nixpkgs.nixlore.dev>
-In-Reply-To: <550774.rc3770432991@nixpkgs.nixlore.dev>
-References: <550774@nixpkgs.nixlore.dev> <550774.rc3770432991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silverbullet: 2.9.0 -> 2.10.0
+Date: Fri, 14 Aug 2026 06:16:56 +0000
+Message-ID: <550873.r4934483849@nixpkgs.nixlore.dev>
+In-Reply-To: <550873@nixpkgs.nixlore.dev>
+References: <550873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550774#discussion_r3780554878
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550873#pullrequestreview-4934483849
+X-GitHub-Login: CnTeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prime-agent/package.nix b/pkgs/by-name/pr/prime-agent/package.nix
-> @@ -0,0 +1,230 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "PrimeIntellect-ai";
-> +    repo = "prime-agent";
-> +    rev = "95afd319a78ae017a41241d50b013d656a0685ce";
-> +    hash = "sha256-0QheD6herrWiLxEugmQytSJ0yd48SY+k7uDHiS88AoA=";
-> +    # The upstream lockfile omits registry metadata for workspace dependencies.
-> +    postFetch = ''
-> +      ${lib.optionalString stdenv.hostPlatform.isDarwin "export REQUESTS_CA_BUNDLE=${cacert}/etc/ssl/certs/ca-bundle.crt"}
+Approved.
 
-I would not wait for it
+Reviewed-by: CnTeng <CnTeng@users.noreply.github.com>
