@@ -1,10 +1,12 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unifont: fix cross compilation
-Date: Fri, 14 Aug 2026 07:39:38 +0000
-Message-ID: <552574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unifont: fix cross compilation
+Date: Fri, 14 Aug 2026 07:39:39 +0000
+Message-ID: <552574.patch.254d04d4bc80@nixpkgs.nixlore.dev>
+In-Reply-To: <552574@nixpkgs.nixlore.dev>
+References: <552574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552574/commits/254d04d4bc8095e8aa8933d9d2b3cb7f06bcac89
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,68 @@ Content-Transfer-Encoding: 8bit
 
 fixes `nix-build -A pkgsCross.aarch64-multiplatform.unifont`.
 
-unifont uses binaries produced early in the build to perform the later build steps. that would mean invoking binaries built for the wrong architecture when cross-compiling, but they provide a `BINDIR=...` Makefile option for us to provide the build-time binaries in this case.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+unifont uses binaries produced early in the build to perform the later
+build steps. that would mean invoking binaries built for the wrong
+architecture when cross-compiling, but they provide a `BINDIR=...`
+Makefile option for us to provide the build-time binaries in this case.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552574
-base-commit: 3c6f64a2906083177e65ae162dcc798622726d59
+ pkgs/by-name/un/unifont/package.nix | 22 +++++++++++++++++++++-
+ 1 file changed, 21 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/un/unifont/package.nix b/pkgs/by-name/un/unifont/package.nix
+index 04323ca1cb29..f008da06a492 100644
+--- a/pkgs/by-name/un/unifont/package.nix
++++ b/pkgs/by-name/un/unifont/package.nix
+@@ -1,6 +1,8 @@
+ {
+   lib,
+   stdenv,
++  bashNonInteractive,
++  buildPackages,
+   fetchurl,
+   perl,
+   bdftopcf,
+@@ -25,6 +27,14 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+     rm -r font/precompiled
+     patchShebangs ./src
++    ${lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++      substituteInPlace Makefile --replace-fail \
++        'bin/unigenwidth ' \
++        '$(BINDIR)/unigenwidth '
++      substituteInPlace font/Makefile --replace-fail \
++        '"BINDIR:../../../$(BINDIR)/"' \
++        '"BINDIR:$(BINDIR)/"'
++    ''}
+   '';
+ 
+   nativeBuildInputs = [
+@@ -35,10 +45,16 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    bashNonInteractive
+     perlenv
+   ];
+ 
+-  makeFlags = [ "PREFIX=${placeholder "out"}" ];
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++  ]
++  ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++    "BINDIR=${buildPackages.unifont.bin}/bin"
++  ];
+ 
+   buildFlags = [ "BUILDFONT=1" ];
+ 
+@@ -47,6 +63,10 @@ stdenv.mkDerivation (finalAttrs: {
+     moveToOutput share/unifont "$doc"
+   '';
+ 
++  postFixup = ''
++    patchShebangs --host --update "$bin"
++  '';
++
+   outputs = [
+     "out"
+     "bin"
