@@ -1,17 +1,15 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/mautrix-meta: add new instagram mode, fix tests
-Date: Fri, 14 Aug 2026 14:49:49 +0000
-Message-ID: <549465.c5294685821@nixpkgs.nixlore.dev>
-In-Reply-To: <549465@nixpkgs.nixlore.dev>
-References: <549465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] xwayland-satellite: 0.8.1 -> 0.8.2
+Date: Fri, 14 Aug 2026 18:29:39 +0000
+Message-ID: <549311.merged.1786732179@nixpkgs.nixlore.dev>
+In-Reply-To: <549311@nixpkgs.nixlore.dev>
+References: <549311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549465#issuecomment-5294685821
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549311
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi! Can this change be backported to stable please? Since the old version of the bridge can't connect to instagram anymore
-
-The backport is merged :partying_face:
+Merged into release-26.05 as e8933cf43b7c6fedede9e35eb3dca30f26a3f950.
