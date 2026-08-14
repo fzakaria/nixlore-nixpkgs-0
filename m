@@ -1,35 +1,61 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] postgresql_19: 19beta2 -> 19beta3
-Date: Fri, 14 Aug 2026 20:21:36 +0000
-Message-ID: <552752.patch.219d2fcdba39@nixpkgs.nixlore.dev>
-In-Reply-To: <552752@nixpkgs.nixlore.dev>
-References: <552752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 327 -> 328
+Date: Fri, 14 Aug 2026 20:24:33 +0000
+Message-ID: <552750.c5297828994@nixpkgs.nixlore.dev>
+In-Reply-To: <552750@nixpkgs.nixlore.dev>
+References: <552750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552752/commits/219d2fcdba399d68a2a528974324c5b84bed1d66
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552750#issuecomment-5297828994
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release Notes:
-https://www.postgresql.org/about/news/postgresql-186-1711-1615-1519-1424-and-19-beta-3-released-3365/
----
- pkgs/servers/sql/postgresql/19.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/sql/postgresql/19.nix b/pkgs/servers/sql/postgresql/19.nix
-index f606db9806f7..1b42f5fc9226 100644
---- a/pkgs/servers/sql/postgresql/19.nix
-+++ b/pkgs/servers/sql/postgresql/19.nix
-@@ -1,7 +1,7 @@
- {
--  version = "19beta2";
--  rev = "refs/tags/REL_19_BETA2";
--  hash = "sha256-3bfWDt6+iXJG/Wy2i8R7B+H7fMbLsSSD3qzuOXTpmtc=";
-+  version = "19beta3";
-+  rev = "refs/tags/REL_19_BETA3";
-+  hash = "sha256-Mcf46ksAzOn9hqCiF5kUwNskfFCBxrzqvznnxdwHfnM=";
-   muslPatches = {
-     dont-use-locale-a = {
-       url = "https://git.alpinelinux.org/aports/plain/main/postgresql17/dont-use-locale-a-on-musl.patch?id=d69ead2c87230118ae7f72cef7d761e761e1f37e";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552750`
+Commit: `72997994635d49bf6239e56d95697849f84422c2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 35 packages built:
+
+- diffoscope
+- diffoscopeMinimal
+- tests.dotnet.final-attrs.check-output
+- tests.dotnet.final-attrs.output-matches-const
+- tests.dotnet.final-attrs.override-has-no-effect
+- tests.dotnet.final-attrs.override-modifies-output
+- tests.dotnet.structured-attrs.check-output
+- tests.dotnet.use-dotnet-from-env.fallback
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+- tests.replaceVars.replaceVars.succeeds
+- tests.replaceVars.replaceVars.succeeds-with-exemption
+- tests.replaceVars.replaceVarsWith.succeeds
+- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
+- tests.substitute.legacySingleArg
+- tests.substitute.legacySingleReplace
+- tests.substitute.legacyString
+- tests.substitute.legacyVar
+- tests.substitute.substitutions
+- tests.testers.testEqualContents.emptyFileAndDir
+- tests.testers.testEqualContents.equalDir
+- tests.testers.testEqualContents.equalExe
+- tests.testers.testEqualContents.fileDiff
+- tests.testers.testEqualContents.fileMissing
+- tests.testers.testEqualContents.nonExistentPath
+- tests.testers.testEqualContents.unequalExe
+- tests.testers.testEqualContents.unequalExeInDir
+- tests.trivial-builders.symlinkJoin.symlinkJoin
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
+- tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs
+- tests.writers.data.json
+- tests.writers.data.toml
+- tests.writers.data.yaml
