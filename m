@@ -1,18 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Switch Cygwin over to GCC NG
-Date: Fri, 14 Aug 2026 03:09:49 +0000
-Message-ID: <552087.r4933461566@nixpkgs.nixlore.dev>
-In-Reply-To: <552087@nixpkgs.nixlore.dev>
-References: <552087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha-agent: 2.3.1 -> 2.3.3
+Date: Fri, 14 Aug 2026 03:10:06 +0000
+Message-ID: <552502.merged.1786677006@nixpkgs.nixlore.dev>
+In-Reply-To: <552502@nixpkgs.nixlore.dev>
+References: <552502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552087#pullrequestreview-4933461566
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552502
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 973 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+Merged into master as 77ae70a6880918e5358e862be93a04eb7a07f450.
