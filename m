@@ -1,40 +1,15 @@
-From: "Jack Kelly" <jpk.lly@gmail.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ups: run killpower driver as root
-Date: Fri, 14 Aug 2026 16:17:48 +0000
-Message-ID: <552701.patch.f4d444ddff63@nixpkgs.nixlore.dev>
-In-Reply-To: <552701@nixpkgs.nixlore.dev>
-References: <552701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dirsearch: 0.4.3 -> 0.5.0, add top level alias (with toPythonApplication)
+Date: Fri, 14 Aug 2026 16:21:33 +0000
+Message-ID: <552696.c5295634031@nixpkgs.nixlore.dev>
+In-Reply-To: <552696@nixpkgs.nixlore.dev>
+References: <552696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552701/commits/f4d444ddff6304b489b9ad9a56e9f81f405a4b02
-X-GitHub-Login: jack-kelly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552696#issuecomment-5295634031
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upsdrv starts the driver with `upsdrvctl -u root start`, but
-ups-killpower invokes a bare `upsdrvctl shutdown`. Since nut
-is built --with-user=nutmon, nut fails to read both /var/lib/nut
-and the USB device with "insufficient permissions on everything".
-The UPS is then never told to cut its outlets: it keeps draining
-battery after the OS has halted, and cannot power-cycle the machine
-when mains returns.
-
-Ergo, run the shutdown as root.
----
- nixos/modules/services/monitoring/ups.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/monitoring/ups.nix b/nixos/modules/services/monitoring/ups.nix
-index 7ca9a63d95af..24d013c642e2 100644
---- a/nixos/modules/services/monitoring/ups.nix
-+++ b/nixos/modules/services/monitoring/ups.nix
-@@ -679,7 +679,7 @@ in
-       environment = envVars;
-       serviceConfig = {
-         Type = "oneshot";
--        ExecStart = "${cfg.package}/bin/upsdrvctl shutdown";
-+        ExecStart = "${cfg.package}/bin/upsdrvctl -u root shutdown";
-       };
-     };
- 
+Seems to just need `__darwinAllowLocalNetworking = true;` to get past the tests
