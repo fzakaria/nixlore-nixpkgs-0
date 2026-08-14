@@ -1,101 +1,194 @@
 From: "Vladyslav Pekker" <agilesteel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] mill: collapse the platform tables
-Date: Fri, 14 Aug 2026 21:09:04 +0000
-Message-ID: <552787.patch.80ecba1f7f6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] mill: rework update script
+Date: Fri, 14 Aug 2026 21:09:05 +0000
+Message-ID: <552787.patch.bb281ebb7c3f@nixpkgs.nixlore.dev>
 In-Reply-To: <552787@nixpkgs.nixlore.dev>
 References: <552787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552787/commits/80ecba1f7f6c533abce5cd9d97ccbbbd49a8e191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552787/commits/bb281ebb7c3f89d4bbc47d36d02b5d239f6841bd
 X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The artifact suffix, the hash and meta.platforms were three lists of the
-same three systems that had to agree by hand; the update script iterated
-meta.platforms and threw if a system was missing from the suffix table.
-They are now one table, with meta.platforms derived from it.
+It called nix-prefetch-url and `nix hash convert` without nix on its
+pinned PATH, so it only worked through the ambient PATH it appended.
 
-The legacy sha256 attribute held SRI values, so it becomes hash.
+It also rewrote package.nix once per platform with no way back, so a
+failure on the second or third left the file half updated. It now restores
+the file unless the whole run succeeds, refuses to downgrade, passes
+--fail to curl, honours $UPDATE_NIX_ATTR_PATH and supports the `commit`
+updateScript feature. writeShellApplication runs shellcheck over it at
+build time.
 
 Assisted-by: Claude Code (Claude Opus 5)
 ---
- pkgs/by-name/mi/mill/package.nix | 42 +++++++++++++++++---------------
- 1 file changed, 22 insertions(+), 20 deletions(-)
+ pkgs/by-name/mi/mill/package.nix | 138 +++++++++++++++++++++----------
+ 1 file changed, 96 insertions(+), 42 deletions(-)
 
 diff --git a/pkgs/by-name/mi/mill/package.nix b/pkgs/by-name/mi/mill/package.nix
-index 10c0867f85df..0d1ddc04d564 100644
+index 0d1ddc04d564..9f235a0fa6f3 100644
 --- a/pkgs/by-name/mi/mill/package.nix
 +++ b/pkgs/by-name/mi/mill/package.nix
-@@ -16,13 +16,25 @@
+@@ -6,13 +6,16 @@
+   makeWrapper,
+   stdenvNoCC,
+   zlib,
+-  writeScript,
++  writeShellApplication,
+   stdenv,
++  common-updater-scripts,
+   coreutils,
+   curl,
++  git,
+   gnugrep,
+   gnused,
+-  common-updater-scripts,
++  jq,
++  nix,
  }:
  
  let
--  suffixMap = {
--    aarch64-darwin = "native-mac-aarch64";
--    aarch64-linux = "native-linux-aarch64";
--    x86_64-linux = "native-linux-amd64";
-+  # One table per platform: the artifact suffix and its hash belong together, and
-+  # meta.platforms is derived from it so the two cannot drift.
-+  sources = {
-+    aarch64-darwin = {
-+      suffix = "native-mac-aarch64";
-+      hash = "sha256-tQpV0Goe9Oq16rm14mavS5ELl7z4Bsu7JBVbbFgauPE=";
-+    };
-+    aarch64-linux = {
-+      suffix = "native-linux-aarch64";
-+      hash = "sha256-lq0mR0lFhl7ESY+BM6kVRjyI3bpZOSwj+bSo37dAkaI=";
-+    };
-+    x86_64-linux = {
-+      suffix = "native-linux-amd64";
-+      hash = "sha256-2GSLEvRTlH9QPzkGM52sYiJh6OqXQzn/V0sPQ+SA39s=";
-+    };
-   };
--  suffix =
--    suffixMap.${stdenv.hostPlatform.system}
+@@ -71,50 +74,101 @@ stdenvNoCC.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  passthru.updateScript = writeScript "${pname}-updater" ''
+-    #!${stdenv.shell}
+-    set -eu -o pipefail
+-    PATH=${
+-      lib.makeBinPath [
++  passthru.updateScript = {
++    command = lib.getExe (writeShellApplication {
++      name = "update-mill";
 +
-+  source =
-+    sources.${stdenv.hostPlatform.system}
-       or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
- in
- stdenvNoCC.mkDerivation rec {
-@@ -30,14 +42,8 @@ stdenvNoCC.mkDerivation rec {
-   version = "1.1.7";
++      runtimeInputs = [
++        common-updater-scripts
+         coreutils
+         curl
++        git
+         gnugrep
+         gnused
+-        common-updater-scripts
+-      ]
+-    }:$PATH
+-    metadataUrl="https://repo1.maven.org/maven2/com/lihaoyi/mill-dist/maven-metadata.xml"
+-    # Maven's <release>/<latest> just reflect whatever was published most recently, which
+-    # for mill includes milestone (-M1, -M2, ...) and per-commit dev builds (-N-<sha>).
+-    # Filter the full <version> list down to plain X.Y.Z semver and take the highest.
+-    latestVersion="$(
+-      curl -sS $metadataUrl \
+-        | grep -oE '<version>[0-9]+\.[0-9]+\.[0-9]+</version>' \
+-        | sed -E 's#</?version>##g' \
+-        | sort -V \
+-        | tail -n1
+-    )"
+-
+-    ${lib.strings.concatStrings (
+-      builtins.map (
+-        platform:
+-        let
+-          suffix = sources.${platform}.suffix;
+-        in
+-        ''
+-          {
+-            dlUrl="https://repo1.maven.org/maven2/com/lihaoyi/mill-dist-${suffix}/$latestVersion/mill-dist-${suffix}-$latestVersion.exe"
+-
+-            prefetch="$(nix-prefetch-url $dlUrl)"
+-            hash=$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri $prefetch)
+-
+-
+-            update-source-version mill "$latestVersion" "$hash" --system=${platform} --ignore-same-version
+-          }
+-        ''
+-      ) meta.platforms
+-    )}
+-  '';
++        jq
++        nix
++      ];
++
++      text = ''
++        # stdout is reserved for the JSON expected by the `commit` updateScript
++        # feature, everything else has to go to stderr.
++        attr_path="''${UPDATE_NIX_ATTR_PATH:-mill}"
++
++        nixpkgs=$(git rev-parse --show-toplevel)
++        position=$(nix-instantiate --eval --raw --attr "$attr_path.meta.position" "$nixpkgs")
++        package_nix="''${position%:*}"
++        old_version=$(nix-instantiate --eval --raw --attr "$attr_path.version" "$nixpkgs")
++
++        # Maven's <release>/<latest> just reflect whatever was published most
++        # recently, which for mill includes milestones (-M1, -M2, ...) and
++        # per-commit dev builds (-N-<sha>). Filter the full <version> list down to
++        # plain X.Y.Z semver and take the highest.
++        new_version=$(curl --silent --show-error --fail \
++          "https://repo1.maven.org/maven2/com/lihaoyi/mill-dist/maven-metadata.xml" \
++          | grep -oE '<version>[0-9]+\.[0-9]+\.[0-9]+</version>' \
++          | sed -E 's#</?version>##g' \
++          | sort -V \
++          | tail -n1)
++
++        if [[ -z "$new_version" ]]; then
++          echo "no plain X.Y.Z release found in the maven metadata" >&2
++          exit 1
++        fi
++
++        order=$(nix-instantiate --eval \
++          --expr "builtins.compareVersions \"$new_version\" \"$old_version\"")
++
++        case "$order" in
++          0)
++            echo "$attr_path is already at the latest version $new_version." >&2
++            echo '[]'
++            exit 0
++            ;;
++          -1)
++            echo "refusing to downgrade $attr_path from $old_version to $new_version." >&2
++            exit 1
++            ;;
++        esac
++
++        # update-source-version rewrites package.nix in place, once per platform,
++        # so put the file back if any of them fails rather than leaving it half
++        # updated.
++        backup=$(mktemp)
++        cp "$package_nix" "$backup"
++        trap 'cp "$backup" "$package_nix"; rm -f "$backup"' EXIT
++
++        refresh() {
++          local system="$1" suffix="$2" hash
++          hash=$(nix-hash --to-sri --type sha256 "$(nix-prefetch-url \
++            "https://repo1.maven.org/maven2/com/lihaoyi/mill-dist-$suffix/$new_version/mill-dist-$suffix-$new_version.exe")")
++
++          update-source-version "$attr_path" "$new_version" "$hash" \
++            --system="$system" --ignore-same-version >&2
++        }
++
++        ${lib.concatMapStrings (system: ''
++          refresh ${system} ${sources.${system}.suffix}
++        '') (builtins.attrNames sources)}
++
++        trap - EXIT
++        rm -f "$backup"
++
++        jq --null-input --compact-output \
++          --arg attrPath "$attr_path" \
++          --arg oldVersion "$old_version" \
++          --arg newVersion "$new_version" \
++          --arg file "$package_nix" \
++          '[ {
++            attrPath: $attrPath,
++            oldVersion: $oldVersion,
++            newVersion: $newVersion,
++            files: [ $file ],
++            commitBody: "https://github.com/com-lihaoyi/mill/releases/tag/\($newVersion)"
++          } ]'
++      '';
++    });
++    supportedFeatures = [ "commit" ];
++  };
  
-   src = fetchurl {
--    url = "https://repo1.maven.org/maven2/com/lihaoyi/mill-dist-${suffix}/${version}/mill-dist-${suffix}-${version}.exe";
--    sha256 =
--      {
--        aarch64-darwin = "sha256-tQpV0Goe9Oq16rm14mavS5ELl7z4Bsu7JBVbbFgauPE=";
--        aarch64-linux = "sha256-lq0mR0lFhl7ESY+BM6kVRjyI3bpZOSwj+bSo37dAkaI=";
--        x86_64-linux = "sha256-2GSLEvRTlH9QPzkGM52sYiJh6OqXQzn/V0sPQ+SA39s=";
--      }
--      .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+    url = "https://repo1.maven.org/maven2/com/lihaoyi/mill-dist-${source.suffix}/${version}/mill-dist-${source.suffix}-${version}.exe";
-+    inherit (source) hash;
-   };
- 
-   buildInputs = [ zlib ];
-@@ -93,7 +99,7 @@ stdenvNoCC.mkDerivation rec {
-       builtins.map (
-         platform:
-         let
--          suffix = suffixMap.${platform} or (throw "Platform not in suffixMap: ${platform}");
-+          suffix = sources.${platform}.suffix;
-         in
-         ''
-           {
-@@ -127,11 +133,7 @@ stdenvNoCC.mkDerivation rec {
-       agilesteel
-       zenithal
-     ];
--    platforms = [
--      "x86_64-linux"
--      "aarch64-linux"
--      "aarch64-darwin"
--    ];
-+    platforms = builtins.attrNames sources;
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
- }
+   meta = {
+     homepage = "https://com-lihaoyi.github.io/mill/";
