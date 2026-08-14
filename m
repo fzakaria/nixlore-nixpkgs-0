@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roam-research: drop
-Date: Fri, 14 Aug 2026 16:37:13 +0000
-Message-ID: <521013.merged.1786725433@nixpkgs.nixlore.dev>
-In-Reply-To: <521013@nixpkgs.nixlore.dev>
-References: <521013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cardwire: init and nixos/cardwired: init
+Date: Fri, 14 Aug 2026 18:42:11 +0000
+Message-ID: <520557.r4940223723@nixpkgs.nixlore.dev>
+In-Reply-To: <520557@nixpkgs.nixlore.dev>
+References: <520557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521013
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520557#pullrequestreview-4940223723
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 19315e221b53426a830cc4743612c9a5d1582e3f.
+Approved.
+
+Thank you :)
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
