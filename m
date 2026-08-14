@@ -1,15 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-vault: 1.2.14 -> 1.3.2
-Date: Fri, 14 Aug 2026 00:17:35 +0000
-Message-ID: <530998.merged.1786666655@nixpkgs.nixlore.dev>
-In-Reply-To: <530998@nixpkgs.nixlore.dev>
-References: <530998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libcamera: 0.7.0 -> 0.7.2
+Date: Fri, 14 Aug 2026 08:25:04 +0000
+Message-ID: <530557.rc3782211057@nixpkgs.nixlore.dev>
+In-Reply-To: <530557.patch.038675afe21c@nixpkgs.nixlore.dev>
+References: <530557@nixpkgs.nixlore.dev> <530557.patch.038675afe21c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530998
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530557#discussion_r3782211057
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8061af0c387a957d5b0ff6c3a38b0900d41556b.
+> diff --git a/pkgs/by-name/li/libcamera/package.nix b/pkgs/by-name/li/libcamera/package.nix
+
+```suggestion
+    pkgConfigModules = [
+      "libcamera"
+      "libcamera-base"
+    ];
+```
+along with
+```
+passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+```
