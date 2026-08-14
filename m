@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia-container-toolkit: 1.19.1 -> 1.20.0
+Subject: [PATCH 1/1] nvidiaCtkPackages.nvidia-container-toolkit-docker: 1.19.1 -> 1.20.0
 Date: Fri, 14 Aug 2026 02:46:36 +0000
-Message-ID: <552503.patch.d6272dc7ce0f@nixpkgs.nixlore.dev>
-In-Reply-To: <552503@nixpkgs.nixlore.dev>
-References: <552503@nixpkgs.nixlore.dev>
+Message-ID: <552504.patch.9ee7548885f0@nixpkgs.nixlore.dev>
+In-Reply-To: <552504@nixpkgs.nixlore.dev>
+References: <552504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552503/commits/d6272dc7ce0f34944105e6095cba6e1b57315668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552504/commits/9ee7548885f03f38c88e0e415c7e8f2a39ef914e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
