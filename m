@@ -1,60 +1,48 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mistral-rs: 0.9.0 -> 0.9.1
-Date: Fri, 14 Aug 2026 19:55:26 +0000
-Message-ID: <552748.patch.c5811ac1d4bc@nixpkgs.nixlore.dev>
-In-Reply-To: <552748@nixpkgs.nixlore.dev>
-References: <552748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] trailbase: init at 0.32.2
+Date: Fri, 14 Aug 2026 20:00:19 +0000
+Message-ID: <552737.c5297603140@nixpkgs.nixlore.dev>
+In-Reply-To: <552737@nixpkgs.nixlore.dev>
+References: <552737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552748/commits/c5811ac1d4bc5361b9e00032e80da5245cdba7d6
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552737#issuecomment-5297603140
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/EricLBuehler/mistral.rs/compare/v0.9.0...v0.9.1
+## :x: `nixpkgs-review` result
 
-Changelog: https://github.com/EricLBuehler/mistral.rs/releases/tag/v0.9.1
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+
+Command: `nixpkgs-review pr 552737 -p nixosTests.trailbase`
+Commit: [`0e670c4ef6499ad852cc78fd2537accede0e7687`](https://github.com/NixOS/nixpkgs/commit/0e670c4ef6499ad852cc78fd2537accede0e7687) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0e670c4ef6499ad852cc78fd2537accede0e7687..pull/552737/head))
+Merge: [`3b979aff6f6188339a16fb272d1bfd81a16cbaf5`](https://github.com/NixOS/nixpkgs/commit/3b979aff6f6188339a16fb272d1bfd81a16cbaf5)
+
+Logs: https://github.com/lucasew/nixpkgs-review-gha/actions/runs/31833087243/attempts/1
+
 ---
- pkgs/by-name/mi/mistral-rs/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/mi/mistral-rs/package.nix b/pkgs/by-name/mi/mistral-rs/package.nix
-index b7799c0aa1a6..17dcc8d3cade 100644
---- a/pkgs/by-name/mi/mistral-rs/package.nix
-+++ b/pkgs/by-name/mi/mistral-rs/package.nix
-@@ -74,14 +74,14 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mistral-rs";
--  version = "0.9.0";
-+  version = "0.9.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "EricLBuehler";
-     repo = "mistral.rs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3p/e7UZ8BLwT+dpb61NmzX2Z1QxxEgkgjlNzv5lWybM=";
-+    hash = "sha256-5W/CBFw28xBC7GnbpQ9jxRAdxXBtTdsD3X/YNR6z6iI=";
-   };
- 
-   patches = [
-@@ -130,7 +130,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-           ""
-     '';
- 
--  cargoHash = "sha256-TULJ3mEAWp1ktPDPeBbUJGHhsEuo5T2qh3/JpS+8+ds=";
-+  cargoHash = "sha256-VivnZNtIjnu1JOKaE7nEIse8300oB9oqGP0aly+9/OQ=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -242,6 +242,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # mistralrs: error while loading shared libraries: libcuda.so.1: cannot open shared object file: No such file or directory
-   doInstallCheck = !cudaSupport;
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   passthru = {
-     tests = {
-       withMkl = lib.optionalAttrs (hostPlatform.isLinux && hostPlatform.isx86_64) (
+  :x: 1 package failed to build:
+
+- nixosTests.trailbase
+
+---
+### `aarch64-linux`
+
+  :grey_question: 1 package not supported on this runner:
+
+- nixosTests.trailbase
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :grey_question: 1 package not supported on this runner:
+
+- nixosTests.trailbase
