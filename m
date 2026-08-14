@@ -1,19 +1,15 @@
-From: "sudosubin" <sudosubin@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2026-07-23 -> 0-unstable-2026-08-11
-Date: Fri, 14 Aug 2026 09:19:44 +0000
-Message-ID: <552587.r4935812927@nixpkgs.nixlore.dev>
-In-Reply-To: <552587@nixpkgs.nixlore.dev>
-References: <552587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.mongodb_mongodbatlas: 2.15.0 -> 2.16.0
+Date: Fri, 14 Aug 2026 09:20:04 +0000
+Message-ID: <552575.merged.1786699204@nixpkgs.nixlore.dev>
+In-Reply-To: <552575@nixpkgs.nixlore.dev>
+References: <552575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552587#pullrequestreview-4935812927
-X-GitHub-Login: sudosubin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552575
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: sudosubin <sudosubin@users.noreply.github.com>
+Merged into master as 2faadc8823f96578a6f7ae2faf63a8ad3316ba80.
