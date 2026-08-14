@@ -1,23 +1,31 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ci/github-script: prep for typescript, convert check-target-branch
-Date: Fri, 14 Aug 2026 10:29:15 +0000
-Message-ID: <550500.c5292282124@nixpkgs.nixlore.dev>
-In-Reply-To: <550500@nixpkgs.nixlore.dev>
-References: <550500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] upki: init at 0.1.0-beta.3
+Date: Fri, 14 Aug 2026 14:42:46 +0000
+Message-ID: <550386.rc3784698734@nixpkgs.nixlore.dev>
+In-Reply-To: <550386.patch.18f3bdf865f7@nixpkgs.nixlore.dev>
+References: <550386@nixpkgs.nixlore.dev> <550386.patch.18f3bdf865f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550500#issuecomment-5292282124
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550386#discussion_r3784698734
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This means that every PR with a base before this was merged needs rebasing when pushed to again, I guess? That’s quite a long tail; I think a fallback would be warranted even now.
+> diff --git a/pkgs/by-name/up/upki/package.nix b/pkgs/by-name/up/upki/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "upki";
+> +  version = "1.0.0-beta.3";
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
 
-I agree a fallback would be useful, but this shouldn't affect PRs with an old base; only PRs whose base branch does not have this change _at all_.
+```suggestion
 
-The "trusted" code is checked out from the _latest HEAD_ of the base branch ref, not the actual base commit SHA. Usually that means "latest `master`" or "latest `staging`", for example.
+  outputs = [ "out" "dev" ];
 
-> Although I rebased https://github.com/NixOS/nixpkgs/pull/549373 and it’s still failing. Some new issue with stacked PRs?
-
-That PR shows `wip-emily/push-nvpsyzzvkvyq` as its base branch, so we don't get the usual benefits of "latest base branch HEAD".
+```
