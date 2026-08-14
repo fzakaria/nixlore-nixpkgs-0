@@ -1,10 +1,12 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpq: 18.4 -> 18.6
-Date: Fri, 14 Aug 2026 20:34:02 +0000
-Message-ID: <552771@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpq: 18.4 -> 18.16
+Date: Fri, 14 Aug 2026 20:34:03 +0000
+Message-ID: <552771.patch.1e1128d44308@nixpkgs.nixlore.dev>
+In-Reply-To: <552771@nixpkgs.nixlore.dev>
+References: <552771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552771/commits/1e1128d44308d31fef7d5372bafe89d9bd496eca
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +16,29 @@ Release Notes:
 https://www.postgresql.org/about/news/postgresql-186-1711-1615-1519-1424-and-19-beta-3-released-3365/
 
 Note: 18.5 was not shipped due to a regression.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552771
-base-commit: abde846a0129337b96648870964a50c92da70946
+ pkgs/servers/sql/postgresql/libpq.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/libpq.nix b/pkgs/servers/sql/postgresql/libpq.nix
+index 5ea0c5113225..96c05fdf54c6 100644
+--- a/pkgs/servers/sql/postgresql/libpq.nix
++++ b/pkgs/servers/sql/postgresql/libpq.nix
+@@ -40,14 +40,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libpq";
+-  version = "18.4";
++  version = "18.6";
+ 
+   src = fetchFromGitHub {
+     owner = "postgres";
+     repo = "postgres";
+     # rev, not tag, on purpose: see generic.nix.
+-    rev = "refs/tags/REL_18_4";
+-    hash = "sha256-Ac/Dqcj8vjcW3my5vsnKaMiQqTq/HPtUzckJ3SMyrfA=";
++    rev = "refs/tags/REL_18_6";
++    hash = "sha256-ySffxlG7jlNyzx++BmIN+WuaQ9TMAJt/qER9wIjd6B8=";
+   };
+ 
+   __structuredAttrs = true;
