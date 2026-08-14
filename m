@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.hoomd-blue: 6.0.0 -> 7.2.0
-Date: Wed, 05 Aug 2026 19:04:09 +0000
-Message-ID: <488269.c5196125998@nixpkgs.nixlore.dev>
+Date: Fri, 14 Aug 2026 10:52:32 +0000
+Message-ID: <488269.c5292480391@nixpkgs.nixlore.dev>
 In-Reply-To: <488269@nixpkgs.nixlore.dev>
 References: <488269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488269#issuecomment-5196125998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488269#issuecomment-5292480391
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for python3Packages.hoomd-blue is: HOOMD-blue is a general-purp
 
 meta.homepage for python3Packages.hoomd-blue is: https://glotzerlab.engin.umich.edu/software/
 
-meta.changelog for python3Packages.hoomd-blue is: https://github.com/glotzerlab/hoomd-blue/blob/v7.1.1/CHANGELOG.rst
+meta.changelog for python3Packages.hoomd-blue is: https://github.com/glotzerlab/hoomd-blue/blob/v7.1.2/CHANGELOG.rst
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,14 +33,14 @@ meta.changelog for python3Packages.hoomd-blue is: https://github.com/glotzerlab/
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 7.1.1 with grep in /nix/store/qqkmqmk4l03kj5js8bqlqxp26lbb575g-python3.14-hoomd-blue-7.1.1
-- found 7.1.1 in filename of file in /nix/store/qqkmqmk4l03kj5js8bqlqxp26lbb575g-python3.14-hoomd-blue-7.1.1
+- found 7.1.2 with grep in /nix/store/m1sb5sjr5p2lfvqscisc3b8s0lv0wlrz-python3.14-hoomd-blue-7.1.2
+- found 7.1.2 in filename of file in /nix/store/m1sb5sjr5p2lfvqscisc3b8s0lv0wlrz-python3.14-hoomd-blue-7.1.2
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-6 total rebuild path(s)
+10 total rebuild path(s)
 
 4 package rebuild(s)
 
@@ -55,7 +55,7 @@ python314Packages.hoomd-blue
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/qqkmqmk4l03kj5js8bqlqxp26lbb575g-python3.14-hoomd-blue-7.1.1 \
+nix-store -r /nix/store/m1sb5sjr5p2lfvqscisc3b8s0lv0wlrz-python3.14-hoomd-blue-7.1.2 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -67,16 +67,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A python3Packages.hoomd-blue https://github.com/r-ryantm/nixpkgs/archive/2d147352d107ef415a3104e95f43375d7992d237.tar.gz
+nix-build -A python3Packages.hoomd-blue https://github.com/r-ryantm/nixpkgs/archive/60a24359b8792cf55681b5100b2df227a891dc5b.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/2d147352d107ef415a3104e95f43375d7992d237#python3Packages.hoomd-blue
+nix build github:r-ryantm/nixpkgs/60a24359b8792cf55681b5100b2df227a891dc5b#python3Packages.hoomd-blue
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/qqkmqmk4l03kj5js8bqlqxp26lbb575g-python3.14-hoomd-blue-7.1.1
-ls -la /nix/store/qqkmqmk4l03kj5js8bqlqxp26lbb575g-python3.14-hoomd-blue-7.1.1/bin
+ls -la /nix/store/m1sb5sjr5p2lfvqscisc3b8s0lv0wlrz-python3.14-hoomd-blue-7.1.2
+ls -la /nix/store/m1sb5sjr5p2lfvqscisc3b8s0lv0wlrz-python3.14-hoomd-blue-7.1.2/bin
 ```
 ---
 
@@ -94,15 +94,15 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `2d147352d107ef415a3104e95f43375d7992d237`
+Commit: `60a24359b8792cf55681b5100b2df227a891dc5b`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 
-- python313Packages.hoomd-blue
 - python314Packages.hoomd-blue
+- python313Packages.hoomd-blue
 
 ---
 
