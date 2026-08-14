@@ -1,12 +1,12 @@
 From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.tadasets: migrate to pyproject
-Date: Fri, 14 Aug 2026 20:10:07 +0000
-Message-ID: <550005.c5297702297@nixpkgs.nixlore.dev>
-In-Reply-To: <550005@nixpkgs.nixlore.dev>
-References: <550005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sslib: migrate to pyproject
+Date: Fri, 14 Aug 2026 20:15:00 +0000
+Message-ID: <549912.c5297748246@nixpkgs.nixlore.dev>
+In-Reply-To: <549912@nixpkgs.nixlore.dev>
+References: <549912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550005#issuecomment-5297702297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549912#issuecomment-5297748246
 X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 550005`
-Commit: `3c059ee6ae57a02a87774f6d57e23e4bf588ea91`
+Command: `nixpkgs-review pr 549912`
+Commit: `870ec2acbaa2319b019d8104efe063524e31079d`
 
 ---
 ### `x86_64-linux`
@@ -26,9 +26,7 @@ Commit: `3c059ee6ae57a02a87774f6d57e23e4bf588ea91`
 
 - tests.config-nix-unit
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- python313Packages.scikit-tda
-- python313Packages.tadasets
-- python314Packages.scikit-tda
-- python314Packages.tadasets
+- python313Packages.sslib
+- python314Packages.sslib
