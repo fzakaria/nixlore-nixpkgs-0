@@ -1,33 +1,47 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libstemmer: tweak substitution
-Date: Fri, 14 Aug 2026 15:40:35 +0000
-Message-ID: <552689.patch.50d9364ebe5b@nixpkgs.nixlore.dev>
-In-Reply-To: <552689@nixpkgs.nixlore.dev>
-References: <552689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gbenchmark: enable strictDeps, enable structuredAttrs
+Date: Fri, 14 Aug 2026 15:41:09 +0000
+Message-ID: <552690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552689/commits/50d9364ebe5b66ba8ce86476e798399720f62f35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552690
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-'./snowball' would also match 'STEMMING_DATA ?= ../snowball-data',
-which doesn't seem appropriate.
----
- pkgs/by-name/li/libstemmer/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/li/libstemmer/package.nix b/pkgs/by-name/li/libstemmer/package.nix
-index 2cbf6c6cf910..675bbd84b178 100644
---- a/pkgs/by-name/li/libstemmer/package.nix
-+++ b/pkgs/by-name/li/libstemmer/package.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ''
-   + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     substituteInPlace GNUmakefile \
--      --replace './snowball' '${lib.getBin buildPackages.libstemmer}/bin/snowball'
-+      --replace-fail './snowball ' '${lib.getExe' buildPackages.libstemmer "snowball"} '
-   '';
- 
-   makeTarget = "libstemmer.a";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552690
+base-commit: d16604da0c1d8a56466c4c4e5fe94e92b7a53143
