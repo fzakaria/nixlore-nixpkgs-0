@@ -1,19 +1,25 @@
-From: "psmedianator" <psmedianator@users.noreply.github.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rtl_wmbus: init at 1.1.0
-Date: Sat, 15 Aug 2026 03:00:05 +0000
-Message-ID: <470684.c5300210758@nixpkgs.nixlore.dev>
-In-Reply-To: <470684@nixpkgs.nixlore.dev>
-References: <470684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fail2ban: load xt_multiport kernel module
+Date: Sat, 15 Aug 2026 04:09:29 +0000
+Message-ID: <470784.rc3788450765@nixpkgs.nixlore.dev>
+In-Reply-To: <470784.patch.3cc237dce4d1@nixpkgs.nixlore.dev>
+References: <470784@nixpkgs.nixlore.dev> <470784.patch.3cc237dce4d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470684#issuecomment-5300210758
-X-GitHub-Login: psmedianator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470784#discussion_r3788450765
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @prauscher, thanks for your work with getting `rtl-wmbus` package on NixOS ❤️. I'm running it with `wmbusmeters` package (your version) already for few months without any issues. I have made only 2 changes. The first one was changing git tag and package version to `1.1.0` which is the latest tagged release of `rtl-wmbus` that contains few really important fixes which where needed for me to run it. Second change was disabling `doInstallCheck` that was failing on my setup. I would be awesome to get this merged in nixpkgs.
+> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
+> @@ -460,5 +460,7 @@ in
+>      # Benefits from verbose sshd logging to observe failed login attempts,
+>      # so we set that here unless the user overrode it.
+>      services.openssh.settings.LogLevel = lib.mkDefault "VERBOSE";
+> +
+> +    boot.kernelModules = [ "xt_multiport" ];
 
-> Does the PR is mergeable in all other aspects? I'll add myself as maintainer, but this will include a merge conflict, so I prefer to take this step as late as possible.
+Would it be possible to load the kernel module only when `iptables-multiport` is set as `banaction` in a jail (including the default one)?
 
-I think it can be safely merged after changing git tag and version to latest `1.1.0`, adding yourself to `maintainers.nix` and filling `meta.maintainers` entry.
+If not, can you please add a comment with a short explanation why this module is required (to make sure people do not have to sift through the commit history to get this information).
