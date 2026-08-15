@@ -1,15 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyreqwest: 0.12.2 -> 0.12.4
-Date: Sat, 15 Aug 2026 22:38:35 +0000
-Message-ID: <552998.merged.1786833515@nixpkgs.nixlore.dev>
-In-Reply-To: <552998@nixpkgs.nixlore.dev>
-References: <552998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.transformer-engine: 2.17.1 -> 2.18
+Date: Sat, 15 Aug 2026 22:46:00 +0000
+Message-ID: <552773.c5304591541@nixpkgs.nixlore.dev>
+In-Reply-To: <552773@nixpkgs.nixlore.dev>
+References: <552773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552998
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552773#issuecomment-5304591541
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66a93244c936a6d1da8905e02ade6e9841301b65.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552773 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `a4aff3c0db6939dbb2cf6ea4cf1b15a7d4bc708b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.transformer-engine
+- python313Packages.transformer-engine-jax
+- python313Packages.transformer-engine-pytorch
+- python314Packages.transformer-engine-pytorch
