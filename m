@@ -1,15 +1,18 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.newrelic_newrelic: 3.96.0 -> 3.96.2
-Date: Sat, 15 Aug 2026 07:47:52 +0000
-Message-ID: <552878.merged.1786780072@nixpkgs.nixlore.dev>
-In-Reply-To: <552878@nixpkgs.nixlore.dev>
-References: <552878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages: Frameworks 6.28 -> 6.29
+Date: Sat, 15 Aug 2026 07:49:33 +0000
+Message-ID: <552905.r4943293683@nixpkgs.nixlore.dev>
+In-Reply-To: <552905@nixpkgs.nixlore.dev>
+References: <552905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552878
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552905#pullrequestreview-4943293683
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5777823758b3605ce8f79ecbb9719f749d382bc1.
+The PR's base branch is set to `master`, and this PR causes 761 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
