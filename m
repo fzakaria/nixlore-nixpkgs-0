@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plantuml: 1.2026.3 -> 1.2026.6, build from source
-Date: Sat, 15 Aug 2026 20:51:58 +0000
-Message-ID: <534611.merged.1786827118@nixpkgs.nixlore.dev>
-In-Reply-To: <534611@nixpkgs.nixlore.dev>
-References: <534611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: clarify that root commands need a login shell
+Date: Sat, 15 Aug 2026 21:43:27 +0000
+Message-ID: <534690.c5304369860@nixpkgs.nixlore.dev>
+In-Reply-To: <534690@nixpkgs.nixlore.dev>
+References: <534690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534611
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534690#issuecomment-5304369860
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b4ff23e202189f0883e4fb29a35527e9b4d8eae.
+Implemented review feedback
