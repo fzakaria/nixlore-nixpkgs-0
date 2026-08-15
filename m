@@ -1,41 +1,25 @@
-From: "asiantuntija" <asiantuntija@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] goose-cli: 1.28.0 -> 1.47.0; goose-desktop: init at 1.47.0
-Date: Sat, 15 Aug 2026 06:29:06 +0000
-Message-ID: <511735.c5300942749@nixpkgs.nixlore.dev>
+Date: Sat, 15 Aug 2026 07:17:05 +0000
+Message-ID: <511735.c5301114013@nixpkgs.nixlore.dev>
 In-Reply-To: <511735@nixpkgs.nixlore.dev>
 References: <511735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511735#issuecomment-5300942749
-X-GitHub-Login: asiantuntija
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511735#issuecomment-5301114013
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a working 1.46.0 bump for `goose-cli` — built, full test suite, `nixpkgs-review` clean on x86_64-linux — and wanted to coordinate rather than open something conflicting. Since this PR has been open a while, I've opened #552895 covering just the CLI half. Happy to close it if you'd rather take this one to 1.46.0 yourself.
+@asiantuntija, thank you! We can work together from here going forward if you don't mind closing the other PR.
 
-### Things that changed above 1.33.x
+Taking #511735 to 1.46.0 covering both halves, with your work folded in:
 
-These will affect this PR whenever it moves forward:
+- CLI: I'll cherry-pick your commit (61c6e3c) with authorship preserved onto a fresh master base — that also clears the merge-conflict label.
+- Desktop: please share your 1.46.0 diff against our current head (caniko:goose-cli-1.31.1 @ c147da6). Whatever's easiest — git diff/git format-patch attached to a comment, a gist, or a branch on your fork. I'll fold it into the init commit with Co-authored-by attribution.
+- Maintainers: a reviewer asked for extra maintainers on goose-desktop. If you'd like to co-maintain, say the word and you're in the commit.
 
-- Upstream removed the `goose-server` crate, so there's no `goosed` binary any more. `cargoBuildFlags` needs adjusting, and `goose-desktop`'s bundled-`goosed` approach needs rethinking — the app now spawns `goose serve`.
-- The Xenova tokenizer pre-fetch is dead code since the move to tiktoken-rs.
-- Roughly 15 `checkFlags` entries reference tests that no longer exist.
-- The ACP test binaries hit a rustc query-depth overflow. Fixed upstream in aaif-goose/goose#<your merged PR>, shipped in 1.46.0.
-- A few tests race on process-global state under parallel execution: aaif-goose/goose#11059, aaif-goose/goose#11262.
+Once the combined branch is pushed I'll link it here — please close #552895 as superseded at that point.
 
-### `goose-desktop`
-
-I have this working at 1.46.0, based on your derivation. The deltas are:
-
-- an sdk build step (`pnpm --dir sdk run build`) before packaging
-- copying the ACP schema files, which `generate-schema.ts` resolves outside `ui/`
-- `goose` replacing `goosed` in `resources/bin`
-- a patch to `gooseServe.ts` so backend path resolution works under a system electron — `process.resourcesPath` points at electron's own resources, and `GOOSE_BINARY` is rejected in packaged mode
-- electron 41 → 43
-
-It's your package, so I'd rather hand you that diff than open a competing init. Let me know what's most useful.
-
----
-
-Disclosure per the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy): prepared with assistance from Claude (claude.ai).
+Assisted by DeepSeek V4
