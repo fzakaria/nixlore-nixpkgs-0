@@ -1,50 +1,97 @@
-From: "yaaaarn" <yaaaarn@users.noreply.github.com>
+From: "yaaaarn" <git@yarncat.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tiktok-sans: init at 4.000
-Date: Sat, 15 Aug 2026 01:50:10 +0000
-Message-ID: <552841@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tiktok-sans: init at 4.000
+Date: Sat, 15 Aug 2026 01:50:11 +0000
+Message-ID: <552841.patch.fda9e5eb0d81@nixpkgs.nixlore.dev>
+In-Reply-To: <552841@nixpkgs.nixlore.dev>
+References: <552841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552841/commits/fda9e5eb0d81fc8a735a284e08e50c305ed20be7
 X-GitHub-Login: yaaaarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://tiktok.com/font
-https://github.com/tiktok/TikTokSans
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552841
-base-commit: cf23be96cf1762af96a87cb01ee9f8307378a659
+ pkgs/by-name/ti/tiktok-sans/package.nix | 72 +++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+ create mode 100644 pkgs/by-name/ti/tiktok-sans/package.nix
+
+diff --git a/pkgs/by-name/ti/tiktok-sans/package.nix b/pkgs/by-name/ti/tiktok-sans/package.nix
+new file mode 100644
+index 000000000000..6a3f146165cc
+--- /dev/null
++++ b/pkgs/by-name/ti/tiktok-sans/package.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  python3,
++  installFonts,
++}:
++
++let
++  pythonEnv =
++    (python3.override {
++      packageOverrides = self: super: {
++        fonttools = super.fonttools.overridePythonAttrs (old: {
++          propagatedBuildInputs = (old.propagatedBuildInputs or [ ]) ++ [ self.brotli ];
++        });
++      };
++    }).withPackages
++      (ps: [ ps.gftools ]);
++in
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "tiktok-sans";
++  version = "4.000";
++
++  outputs = [
++    "out"
++    "webfont"
++  ];
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "tiktok";
++    repo = "TikTokSans";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-TT56I8G2yK6FEReNvpicwuanY25afvraIjydhbprA1c=";
++  };
++
++  nativeBuildInputs = [
++    pythonEnv
++    installFonts
++  ];
++
++  makeFlags = [ "build" ];
++
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace-fail "build.stamp: venv sources/config.yaml" "build.stamp: sources/config.yaml" \
++      --replace-fail ". venv/bin/activate; " "" \
++      --replace-fail "python3.10 " "python3 "
++  '';
++
++  # remove proprietary VTT-hinted font
++  postBuild = ''
++    rm -f sources/hinting/TikTok-VTT.ttf
++  '';
++
++  # skip default `make install`.
++  installPhase = ''
++    runHook preInstall
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://tiktok.com/font";
++    changelog = "https://github.com/tiktok/TikTokSans/releases/tag/v${finalAttrs.version}";
++    description = "A free and open-source font by TikTok";
++    license = lib.licenses.ofl;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ yarn ];
++  };
++})
