@@ -1,19 +1,30 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi{-unwrapped}: 26.5.6 -> 26.8.15
-Date: Sat, 15 Aug 2026 12:11:05 +0000
-Message-ID: <552921.r4943805817@nixpkgs.nixlore.dev>
-In-Reply-To: <552921@nixpkgs.nixlore.dev>
-References: <552921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlist: 4.2.4 -> 4.2.5
+Date: Sat, 15 Aug 2026 12:14:28 +0000
+Message-ID: <552888.c5302173207@nixpkgs.nixlore.dev>
+In-Reply-To: <552888@nixpkgs.nixlore.dev>
+References: <552888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552921#pullrequestreview-4943805817
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552888#issuecomment-5302173207
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Moraxyc wants to merge this PR.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
 
-Reviewed-by: XYenon <XYenon@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
