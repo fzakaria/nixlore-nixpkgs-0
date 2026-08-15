@@ -1,33 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mailpit: 1.30.6 -> 1.30.7
-Date: Sat, 15 Aug 2026 04:41:51 +0000
-Message-ID: <552884.patch.0cd5ed212abe@nixpkgs.nixlore.dev>
-In-Reply-To: <552884@nixpkgs.nixlore.dev>
-References: <552884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] waterfox: init at 6.6.17
+Date: Sat, 15 Aug 2026 04:51:55 +0000
+Message-ID: <552815.c5300608827@nixpkgs.nixlore.dev>
+In-Reply-To: <552815@nixpkgs.nixlore.dev>
+References: <552815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552884/commits/0cd5ed212abe2e6ac7a6c3a8ff76bc1506699b86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552815#issuecomment-5300608827
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mailpit/source.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/ma/mailpit/source.nix b/pkgs/by-name/ma/mailpit/source.nix
-index 574ebd869266..d192e12799f8 100644
---- a/pkgs/by-name/ma/mailpit/source.nix
-+++ b/pkgs/by-name/ma/mailpit/source.nix
-@@ -1,6 +1,6 @@
- {
--  version = "1.30.6";
--  hash = "sha256-XB88EPRfZAcseYvPWsJSuI5FEtbH9VYTg6TuSh503uQ=";
--  npmDepsHash = "sha256-BgNbQ+hH04GOQllXm0/K0v7YM2DoKE/KXLR6z9p2Bso=";
--  vendorHash = "sha256-2HPXdCuFAg5AR0hLPlKdzxlkJL6XOdBjZPU+x66wtDE=";
-+  version = "1.30.7";
-+  hash = "sha256-d5JNwHLSwY2AbOgTkV+2dSwHAK1JDYG0I7Pet4zzM7Q=";
-+  npmDepsHash = "sha256-Imj09aydZBtOpECIkU6oWoxRjTxDyuY3+jBrhL0VtNM=";
-+  vendorHash = "sha256-xbajtiWFfXDz430SgJ+C9rqMEl+UcHp6TJj7obKDQH0=";
- }
+Few issues:
+* In nixpkgs we use rebasing, not merging, in PRs. Please drop the merge commit and rebase on master if needed.
+* You don't need to rebase unless there's a merge conflict or a commit that you really depend on.
+* In general, do aim to pass CI.
+~~* I doubt the benefit of adding more load on infra for another bespoke browser build.~~
