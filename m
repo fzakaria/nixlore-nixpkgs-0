@@ -1,19 +1,21 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] indilib: 2.2.0 -> 2.2.4.2; indi-3rdparty: 2.2.0 -> 2.2.4
-Date: Sat, 15 Aug 2026 14:44:29 +0000
-Message-ID: <548533.c5302733358@nixpkgs.nixlore.dev>
-In-Reply-To: <548533@nixpkgs.nixlore.dev>
-References: <548533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qmplay2: 26.06.27 -> 26.08.02
+Date: Sat, 15 Aug 2026 15:57:09 +0000
+Message-ID: <548515.rc3789705703@nixpkgs.nixlore.dev>
+In-Reply-To: <548515.patch.47028569141c@nixpkgs.nixlore.dev>
+References: <548515@nixpkgs.nixlore.dev> <548515.patch.47028569141c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548533#issuecomment-5302733358
-X-GitHub-Login: returntoreality
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515#discussion_r3789705703
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> w.r.t. [#548533 (comment)](https://github.com/NixOS/nixpkgs/pull/548533#discussion_r3708308383)
-> 
-> is this submitted upstream?
+> diff --git a/pkgs/by-name/qm/qmplay2/sources.nix b/pkgs/by-name/qm/qmplay2/sources.nix
+> @@ -21,13 +21,13 @@
+>      let
+>        self = {
+>          pname = "vulkan-headers";
 
-I removed the patch and disabled "-Werror" with a cmake flag.
+Why are we not using the global vulkan headers package?
