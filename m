@@ -1,31 +1,32 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/32] llvmPackages.mlir: enable strictDeps
-Date: Sat, 15 Aug 2026 20:48:47 +0000
-Message-ID: <553112.patch.2e17f188f716@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/32] llvmPackages.mlir: enable structuredAttrs
+Date: Sat, 15 Aug 2026 20:48:48 +0000
+Message-ID: <553112.patch.fd7ab9664f8e@nixpkgs.nixlore.dev>
 In-Reply-To: <553112@nixpkgs.nixlore.dev>
 References: <553112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553112/commits/2e17f188f716f3a3f4b4764c682eac2b25324267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553112/commits/fd7ab9664f8eb728d2f4d2a953f338358e2d3998
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/common/mlir/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/compilers/llvm/common/mlir/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/compilers/llvm/common/mlir/default.nix b/pkgs/development/compilers/llvm/common/mlir/default.nix
-index 40bfddc38ee2..c922df7133c4 100644
+index c922df7133c4..c9a71d6c6f31 100644
 --- a/pkgs/development/compilers/llvm/common/mlir/default.nix
 +++ b/pkgs/development/compilers/llvm/common/mlir/default.nix
-@@ -65,6 +65,8 @@ stdenv.mkDerivation (finalAttrs: {
-     libxml2
+@@ -98,6 +98,9 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
-+  strictDeps = true;
+   requiredSystemFeatures = [ "big-parallel" ];
 +
-   cmakeFlags = [
-     (lib.cmakeBool "LLVM_BUILD_TOOLS" true)
-     # Install headers as well
++  __structuredAttrs = true;
++
+   meta = llvm_meta // {
+     homepage = "https://mlir.llvm.org/";
+     description = "Multi-Level IR Compiler Framework";
