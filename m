@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-export: 3.9.0 -> 3.9.1
-Date: Sat, 15 Aug 2026 19:52:53 +0000
-Message-ID: <553086.patch.20956ff31fd7@nixpkgs.nixlore.dev>
-In-Reply-To: <553086@nixpkgs.nixlore.dev>
-References: <553086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite: Fix cross builds with TCL, and Windows builds
+Date: Sat, 15 Aug 2026 19:53:14 +0000
+Message-ID: <553056.rc3790136275@nixpkgs.nixlore.dev>
+In-Reply-To: <553056.patch.97ab3112c6a8@nixpkgs.nixlore.dev>
+References: <553056@nixpkgs.nixlore.dev> <553056.patch.97ab3112c6a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553086/commits/20956ff31fd7c4ce5cb4725d4ea6deed3b6ac158
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553056#discussion_r3790136275
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/signal-export/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+> @@ -58,6 +58,40 @@ stdenv.mkDerivation rec {
+> [...]
+> +    ./separate-build-and-host-tcl.patch
+> +  ];
+> +
+> +  # Upstream seems to have forgotten a `-DBUILD_sqlite` which meant that
+> +  # dllexport vs dllimport got messed up in the TCL-linking Windows build.
+> +  # Reported in the forum post linked below.
+> +  #
+> +  # TODO make unconditional (`lib.optionalString` if it is upstreamed in
 
-diff --git a/pkgs/by-name/si/signal-export/package.nix b/pkgs/by-name/si/signal-export/package.nix
-index 7d212d3d71d9..50a6959d959d 100644
---- a/pkgs/by-name/si/signal-export/package.nix
-+++ b/pkgs/by-name/si/signal-export/package.nix
-@@ -7,13 +7,13 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "signal-export";
--  version = "3.9.0";
-+  version = "3.9.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) version;
-     pname = "signal_export";
--    hash = "sha256-iJfbeY1xVWsg95TpZqauTyy9uywWp6jZAdMlZaPDDmQ=";
-+    hash = "sha256-wzaVP1wnInpH6N07EFxspoR1kVowChniUHKDH75ZnLc=";
-   };
- 
-   build-system = with python3.pkgs; [
+```suggestion
+  # TODO(@Ericson2314): make unconditional (`lib.optionalString` if it is upstreamed in
+```
+
+Let's make that easy to find for you ;)
