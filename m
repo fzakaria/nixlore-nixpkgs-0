@@ -1,18 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asdf-astropy: unbreak, ignore CacheMissingWarning
-Date: Sat, 15 Aug 2026 16:37:35 +0000
-Message-ID: <552806.c5303194007@nixpkgs.nixlore.dev>
-In-Reply-To: <552806@nixpkgs.nixlore.dev>
-References: <552806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zoneminder: 1.38.3 -> 1.38.4, enable nix-update-script
+Date: Sat, 15 Aug 2026 16:39:37 +0000
+Message-ID: <553031.c5303202083@nixpkgs.nixlore.dev>
+In-Reply-To: <553031@nixpkgs.nixlore.dev>
+References: <553031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552806#issuecomment-5303194007
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553031#issuecomment-5303202083
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pre-existing 
+## `nixpkgs-review` result
 
-https://hydra.nixos.org/build/340746111
-https://hydra.nixos.org/build/341459192
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553031`
+Commit: `3fc214489d62a07f8212f316e3cedd32f6cf4721`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zoneminder
