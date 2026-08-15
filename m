@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.reqif: 0.0.52 -> 0.0.54
-Date: Sat, 15 Aug 2026 03:09:44 +0000
-Message-ID: <548292.merged.1786763384@nixpkgs.nixlore.dev>
-In-Reply-To: <548292@nixpkgs.nixlore.dev>
-References: <548292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] indilib: 2.2.0 -> 2.2.4.2; indi-3rdparty: 2.2.0 -> 2.2.4
+Date: Sat, 15 Aug 2026 14:43:16 +0000
+Message-ID: <548533.rc3789570393@nixpkgs.nixlore.dev>
+In-Reply-To: <548533.rc3708308383@nixpkgs.nixlore.dev>
+References: <548533@nixpkgs.nixlore.dev> <548533.rc3708308383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548292
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548533#discussion_r3789570393
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb4c76dbd14bb80aa8a3dba3a77fdb5571cc097a.
+> diff --git a/pkgs/development/libraries/science/astronomy/indilib/default.nix b/pkgs/development/libraries/science/astronomy/indilib/default.nix
+> @@ -23,35 +27,40 @@
+> [...]
+>      owner = "indilib";
+>      repo = "indi";
+>      rev = "v${finalAttrs.version}";
+> -    hash = "sha256-XTb+etafMRTP/Arb087s+kZoqFT50RT1fpVDeHaGdmY=";
+> +    hash = "sha256-J/zOS5JiZ1WqcVyXBPSTBi/vX1E6haMAWqBB8rkOVto=";
+>    };
+>  
+> +  patches = [ ./01-fix-gcc-warnings.patch ];
+
+I removed the patch and used a cmake flag to disable the "-Werror" flag.
