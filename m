@@ -1,16 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidromePlugins.listenbrainz-daily-playlist: 5.0.2 -> 6.0.0
-Date: Sat, 15 Aug 2026 10:16:12 +0000
-Message-ID: <541800.c5301775711@nixpkgs.nixlore.dev>
-In-Reply-To: <541800@nixpkgs.nixlore.dev>
-References: <541800@nixpkgs.nixlore.dev>
+Subject: Re: devin-desktop: Runtime segfault when launching the `devin` extension (x86_64-linux)
+Date: Sat, 15 Aug 2026 16:31:34 +0000
+Message-ID: <541912.c5303169428@nixpkgs.nixlore.dev>
+In-Reply-To: <541912@nixpkgs.nixlore.dev>
+References: <541912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541800#issuecomment-5301775711
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541912#issuecomment-5303169428
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #552938
+Per `devin` support:
+> I did reproduce this crash, and believe I have a preliminary root cause; the bundled devin binary is a statically-linked position-independent executable. When nixpkgs' fixup phase runs `patchelf --set-rpath` on it, the rewrite corrupts the binary's self-relocation bootstrap, causing an immediate SIGSEGV at startup.
+>
+> Thanks for maintaining the package — let us know if we can help validate the fixed derivation.
