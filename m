@@ -1,46 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiktok-sans: init at 4.000
-Date: Sat, 15 Aug 2026 03:21:44 +0000
-Message-ID: <552841.c5300289389@nixpkgs.nixlore.dev>
-In-Reply-To: <552841@nixpkgs.nixlore.dev>
-References: <552841@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] harmonist: fix src hash, modernize
+Date: Sat, 15 Aug 2026 03:24:33 +0000
+Message-ID: <552868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552841#issuecomment-5300289389
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552868
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+- **harmonist: fix Darwin src hash**
+- **harmonist: add versionCheckHook**
+- **harmonist: enable __structuredAttrs**
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+~~Not sure how but https://github.com/NixOS/nixpkgs/pull/550353 broke the build yet still passed ryantm...~~ ah... case insensitive filesystem quirk...
 
-Command: `nixpkgs-review pr 552841`
-Commit: [`ebc3df07e59b2d1cf279cb09efe50148d2b74656`](https://github.com/NixOS/nixpkgs/commit/ebc3df07e59b2d1cf279cb09efe50148d2b74656) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ebc3df07e59b2d1cf279cb09efe50148d2b74656..pull/552841/head))
-Merge: [`c578c5322e59306b6bce7a12b3f758e8d4f1d8a0`](https://github.com/NixOS/nixpkgs/commit/c578c5322e59306b6bce7a12b3f758e8d4f1d8a0)
+## Things done
 
-Triggered by @coolcuber (35880825)
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/31861452529/attempts/1
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- tiktok-sans
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- tiktok-sans
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- tiktok-sans
+GitHub: https://github.com/NixOS/nixpkgs/pull/552868
+base-commit: 1437d98f18b49b2f6755fec749ee441cb41555ef
