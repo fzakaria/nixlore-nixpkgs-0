@@ -1,49 +1,55 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Hexyl: install man page & shell completions
-Date: Sat, 15 Aug 2026 20:22:24 +0000
-Message-ID: <553097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] hexyl: Add shell completions to output
+Date: Sat, 15 Aug 2026 20:22:25 +0000
+Message-ID: <553097.patch.5cb6e97002d8@nixpkgs.nixlore.dev>
+In-Reply-To: <553097@nixpkgs.nixlore.dev>
+References: <553097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553097/commits/5cb6e97002d87599a94b3f9806888f00d9d9d2f4
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-As the title says. I also added the OR license combinator & enabled structuredAttrs while I was in there.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553097
-base-commit: 4f60e8ab1f35068bb7f70456f8aa5e93eaa11266
+ pkgs/by-name/he/hexyl/package.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/he/hexyl/package.nix b/pkgs/by-name/he/hexyl/package.nix
+index cc32109056fb..335370686dd9 100644
+--- a/pkgs/by-name/he/hexyl/package.nix
++++ b/pkgs/by-name/he/hexyl/package.nix
+@@ -1,7 +1,9 @@
+ {
+   lib,
++  stdenv,
+   rustPlatform,
+   fetchFromGitHub,
++  installShellFiles,
+   versionCheckHook,
+   nix-update-script,
+ }:
+@@ -19,11 +21,21 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-/+0oRyA9gfucfBTdkN9Q5eUZOWNDIAOj634yAc7Hzn0=";
+ 
+-  nativeInstallCheckInputs = [ versionCheckHook ];
++  nativeInstallCheckInputs = [
++    versionCheckHook
++    installShellFiles
++  ];
+   doInstallCheck = true;
+ 
+   passthru.updateScript = nix-update-script { };
+ 
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd hexyl \
++      --bash <($out/bin/hexyl --completion bash) \
++      --fish <($out/bin/hexyl --completion fish) \
++      --zsh <($out/bin/hexyl --completion zsh)
++  '';
++
+   meta = {
+     description = "Command-line hex viewer";
+     longDescription = ''
