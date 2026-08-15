@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update gepbird
-Date: Sat, 15 Aug 2026 18:29:58 +0000
-Message-ID: <552957.merged.1786818598@nixpkgs.nixlore.dev>
-In-Reply-To: <552957@nixpkgs.nixlore.dev>
-References: <552957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] omniwm: init at 0.6.3
+Date: Sat, 15 Aug 2026 18:32:52 +0000
+Message-ID: <553034.rc3789986319@nixpkgs.nixlore.dev>
+In-Reply-To: <553034.patch.622f9b32a385@nixpkgs.nixlore.dev>
+References: <553034@nixpkgs.nixlore.dev> <553034.patch.622f9b32a385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552957
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553034#discussion_r3789986319
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a22d0963886946ba055b817356390b9d0344c90a.
+> diff --git a/pkgs/by-name/om/omniwm/package.nix b/pkgs/by-name/om/omniwm/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  fetchurl,
+> +  libarchive,
+> +  lib,
+> +  stdenvNoCC,
+> +}:
+> +stdenvNoCC.mkDerivation (finalAttrs: rec {
+> +  pname = "OmniWM";
+> +  version = "0.4.7.4";
+
+latest release is 0.6.2, bump it and make sure it still builds
