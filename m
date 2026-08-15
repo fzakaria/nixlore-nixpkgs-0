@@ -1,17 +1,15 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotip: 0.9.0 -> 0.10.1
-Date: Sat, 15 Aug 2026 20:10:24 +0000
-Message-ID: <553070.r4944627890@nixpkgs.nixlore.dev>
-In-Reply-To: <553070@nixpkgs.nixlore.dev>
-References: <553070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlmap: 1.10.6 -> 1.10.8
+Date: Sat, 15 Aug 2026 20:12:50 +0000
+Message-ID: <553065.merged.1786824770@nixpkgs.nixlore.dev>
+In-Reply-To: <553065@nixpkgs.nixlore.dev>
+References: <553065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553070#pullrequestreview-4944627890
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553065
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
+Merged into master as 4f60e8ab1f35068bb7f70456f8aa5e93eaa11266.
