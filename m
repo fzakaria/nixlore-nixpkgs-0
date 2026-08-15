@@ -1,26 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutter: apply patch to fix HDR with 50.4
-Date: Sat, 15 Aug 2026 11:40:32 +0000
-Message-ID: <552942.rc3789285310@nixpkgs.nixlore.dev>
-In-Reply-To: <552942.patch.0638e1cb05cf@nixpkgs.nixlore.dev>
-References: <552942@nixpkgs.nixlore.dev> <552942.patch.0638e1cb05cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] mill: 1.1.7 -> 1.1.8, rework update script
+Date: Sat, 15 Aug 2026 11:42:04 +0000
+Message-ID: <552787.c5302060326@nixpkgs.nixlore.dev>
+In-Reply-To: <552787@nixpkgs.nixlore.dev>
+References: <552787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552942#discussion_r3789285310
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552787#issuecomment-5302060326
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
-> @@ -184,6 +184,8 @@ stdenv.mkDerivation (finalAttrs: {
->      ]))
->    ];
->  
-> +  patches = [ ./revert-hdr-metadata.patch ];
+> If you are willing to take over more, I am happy to see me removed from the maintainer list.
 
-Can we fetchpatch with `revert = true` instead? https://nixos.org/manual/nixpkgs/stable/#fetchpatch
-
-That'd be preferable as per `pkgs/README.md`.
-
-(Note: Reviewing from phone, will review and test properly ASAP.)
+Honestly I'm not even a mill user. I just went through all the Scala tools listed in my flake at https://github.com/devinsideyou/scala-seed (that hopefully other people use) and cleaned them up. Yesterday claude and I opened like 9 PRs similar to this one.
