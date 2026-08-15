@@ -1,29 +1,21 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Ioquake3: fix riscv cross-compiation
-Date: Sat, 15 Aug 2026 11:37:01 +0000
-Message-ID: <550737.c5302044091@nixpkgs.nixlore.dev>
-In-Reply-To: <550737@nixpkgs.nixlore.dev>
-References: <550737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gn: 0-unstable-2026-05-27 -> 0-unstable-2026-07-23
+Date: Sat, 15 Aug 2026 12:05:23 +0000
+Message-ID: <550998.r4943798420@nixpkgs.nixlore.dev>
+In-Reply-To: <550998@nixpkgs.nixlore.dev>
+References: <550998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550737#issuecomment-5302044091
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550998#pullrequestreview-4943798420
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ## `nixpkgs-review` result
-> 
-> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-> 
-> Command: `nixpkgs-review pr 550737` Commit: `5252590203eca927b74d473481b94db0a8efeb97`
-> ### `x86_64-linux`
-> ❌ 3 packages failed to build:
-> 
-> 
-> ✅ 3 packages built:
-> 
-> 
-> ioq3-scion
+Approved.
 
-@lschulz would you mind rebase your ioquake3-scion fork? there are probably many bug fixes and improvements to the build system, most of them should be easy to merge
+Diff: https://gn.googlesource.com/gn/+log/3357c4f51b1a9e676378c695dd9c7e9911c35ee6..1d86777e7f2562a86ecea77d1809ac4f82bb5bfe?pretty=fuller
+
+Tested by building `signal-desktop.webrtc`.
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
