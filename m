@@ -1,15 +1,50 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "yaaaarn" <yaaaarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: multi-scrobbler: docs not being built
-Date: Sat, 15 Aug 2026 16:05:20 +0000
-Message-ID: <553022.c5303060008@nixpkgs.nixlore.dev>
-In-Reply-To: <553022@nixpkgs.nixlore.dev>
-References: <553022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiktok-sans: init at 4.000
+Date: Sat, 15 Aug 2026 16:06:10 +0000
+Message-ID: <552841.c5303063401@nixpkgs.nixlore.dev>
+In-Reply-To: <552841@nixpkgs.nixlore.dev>
+References: <552841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553022#issuecomment-5303060008
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552841#issuecomment-5303063401
+X-GitHub-Login: yaaaarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm on it :)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552841`
+Commit: `3b97613e0d1acaab92218f874b74b7ad6a669eab`
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- tiktok-sans
+
+---
+
+tiktok-sans
+<pre>    ~~~~~~~~~~^^^^^^^^^^^
+  File &quot;/nix/store/ibjwcqw30wcg81y5gg72fbmc2fhxmhcz-python3-3.14.7-env/lib/python3.14/site-packages/fontTools/ttLib/woff2.py&quot;, line 1517, in compress
+    font.flavorData = WOFF2FlavorData(
+                      ~~~~~~~~~~~~~~~^
+        data=font.flavorData, transformedTables=transform_tables
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File &quot;/nix/store/ibjwcqw30wcg81y5gg72fbmc2fhxmhcz-python3-3.14.7-env/lib/python3.14/site-packages/fontTools/ttLib/woff2.py&quot;, line 1307, in __init__
+    raise ImportError(&quot;No module named brotli&quot;)
+ImportError: No module named brotli
+
+[177/257] buildOTF
+/nix/store/28jjaaqi0brk9lb01hxfc7vy6cv19msv-python3-3.14.7-env/bin/fontmake --output-path /nix/var/nix/b/7vxzwwhx2kilr408nw6hwqh5wm/tmpru5gyict -o otf -u instance_ufos/TikTokSans12pt-ExtraBoldItalic.ufo.json --filter ... --filter FlattenComponentsFilter --filter DecomposeTransformedComponentsFilter --verbose DEBUG
+
+[178/257] buildOTF
+/nix/store/28jjaaqi0brk9lb01hxfc7vy6cv19msv-python3-3.14.7-env/bin/fontmake --output-path /nix/var/nix/b/7vxzwwhx2kilr408nw6hwqh5wm/tmp78dt2dcy -o otf -u instance_ufos/TikTokSans12pt-BlackItalic.ufo.json --filter ... --filter FlattenComponentsFilter --filter DecomposeTransformedComponentsFilter --verbose DEBUG
+ninja: build stopped: subcommand failed.
+make: *** [Makefile:33: build.stamp] Error 1</pre>
