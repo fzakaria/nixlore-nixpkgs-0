@@ -1,31 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xarray: enable local networking on darwin to fix tests
-Date: Sat, 15 Aug 2026 19:56:18 +0000
-Message-ID: <553089.patch.7fc4785fac07@nixpkgs.nixlore.dev>
-In-Reply-To: <553089@nixpkgs.nixlore.dev>
-References: <553089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: do not ask for a host shell where there is none
+Date: Sat, 15 Aug 2026 19:57:25 +0000
+Message-ID: <553075.rc3790143493@nixpkgs.nixlore.dev>
+In-Reply-To: <553075.patch.30cf6b6a9aac@nixpkgs.nixlore.dev>
+References: <553075@nixpkgs.nixlore.dev> <553075.patch.30cf6b6a9aac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553089/commits/7fc4785fac07f070ccd10fce9147bf3a13515af1
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553075#discussion_r3790143493
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xarray/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
+> @@ -105,8 +105,26 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +          [[ "$f" == scripts/wcurl ]] || patchShebangs "$f"
+> +        done
+> +      ''
+> +    else
+> +      ''
+> +        patchShebangs scripts
+> +      ''
+> +  );
 
-diff --git a/pkgs/development/python-modules/xarray/default.nix b/pkgs/development/python-modules/xarray/default.nix
-index 0c20185fabe1..bb4ffd542d8d 100644
---- a/pkgs/development/python-modules/xarray/default.nix
-+++ b/pkgs/development/python-modules/xarray/default.nix
-@@ -128,6 +128,8 @@ buildPythonPackage (finalAttrs: {
- 
-   pythonImportsCheck = [ "xarray" ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     changelog = "https://github.com/pydata/xarray/blob/${finalAttrs.src.tag}/doc/whats-new.rst";
-     description = "N-D labeled arrays and datasets in Python";
+Could we pick the flag `--host` vs `--build` based on the file name?
