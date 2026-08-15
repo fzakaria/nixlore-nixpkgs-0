@@ -1,52 +1,30 @@
-From: "cloudglides" <cloudglides@users.noreply.github.com>
+From: "cloudglides" <cloudglides@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lookout: init at 0.3.10
-Date: Sat, 15 Aug 2026 17:51:10 +0000
-Message-ID: <553047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lookout: init at 0.3.10
+Date: Sat, 15 Aug 2026 17:51:11 +0000
+Message-ID: <553047.patch.6ff2c0ef5ed0@nixpkgs.nixlore.dev>
+In-Reply-To: <553047@nixpkgs.nixlore.dev>
+References: <553047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553047/commits/6ff2c0ef5ed0b5b8df754f4226875a364cdfd786
 X-GitHub-Login: cloudglides
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds Lookout, Hack Club's time-tracking desktop app.
+Hack Club's time-tracking desktop app. Tauri v2 frontend with a Rust
+backend that captures periodic screenshots.
 
-What it does
-------------
+The app ships a self-updater through tauri-plugin-updater. Per the
+nixpkgs policy of not bundling in-app downloaders, the plugin is
+stripped and the updater capability is removed. A stub keeps the
+frontend's update hook returning an idle state.
 
-Looks like a Tauri v2 desktop app (Vite/React frontend, Rust backend) that
-takes periodic screenshots so you can review how you spent your day. I use
-it as my own time tracker, which is why I wanted it in nixpkgs.
+Uses the cargo-tauri.hook with rustPlatform.buildRustPackage and
+fetchNpmDeps, following doc/hooks/tauri.section.md and test-app.nix.
 
-How it's packaged
------------------
-
-Follows the pattern in doc/hooks/tauri.section.md, same as the cargo-tauri
-test app. Uses rustPlatform.buildRustPackage with the cargo-tauri hook and
-fetchNpmDeps for the npm workspace.
-
-The app ships a self-updater (tauri-plugin-updater, a frontend poll loop,
-and createUpdaterArtifacts). nixpkgs doesn't allow apps to download their
-own updates, so the plugin and the updater capability are stripped, and the
-frontend hook is stubbed to an idle state. Nothing else is affected.
-
-Tested
-------
-
-- nix build succeeds, binary launches and stays running
-- nix flake check passes
-- 53 unit and integration tests pass (I skipped one doctest because the
-  doc comment contains ASCII box-drawing art that the rustdoc lexer
-  rejects)
-- nixfmt clean
-
-Maintainer
-----------
-
-I'm adding myself (cloudglides) as maintainer since I'll be the one
-keeping this up to date.
-
+Assisted-by: opencode (deepseek-v4-flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553047
-base-commit: a526329a4f2ebe350bc16391401516fc909f2db8
+[nixlore: this commit changes 53854 files, too many to show as a patch.]
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/6ff2c0ef5ed0b5b8df754f4226875a364cdfd786.patch
