@@ -1,21 +1,44 @@
-From: "ErenAri" <ErenAri@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aegisbpf: init at 0.10.0-unstable-2026-08-12
-Date: Sat, 15 Aug 2026 09:43:34 +0000
-Message-ID: <551808.c5301650758@nixpkgs.nixlore.dev>
-In-Reply-To: <551808@nixpkgs.nixlore.dev>
-References: <551808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qrc: init at 0.9.0
+Date: Sat, 15 Aug 2026 10:03:37 +0000
+Message-ID: <551886.c5301729792@nixpkgs.nixlore.dev>
+In-Reply-To: <551886@nixpkgs.nixlore.dev>
+References: <551886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551808#issuecomment-5301650758
-X-GitHub-Login: ErenAri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551886#issuecomment-5301729792
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review, @GraysonTinker — all three addressed:
+## :white_check_mark: `nixpkgs-review` result
 
-- **Version convention** — fixed to `0.9.0-unstable-2026-08-12` (previous release + date, not the next version). Updated the commit subject to match.
-- **Dropped the line comment** near `platforms`.
-- **Why an unstable pin instead of the latest stable (0.9.0)?** The build needs upstream's `-DVMLINUX_H=<path>` CMake option so it can use the checked-in `vmlinux.h` instead of generating one from `/sys/kernel/btf/vmlinux` at build time (which isn't available in the Nix sandbox — the build isn't hermetic without it). That option landed after v0.9.0 (it's in the pinned commit `d0fa001`, not in any tagged release yet), so a stable tag can't build hermetically today. I'll switch this to a normal stable release as soon as upstream cuts one that includes it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
-Disclosure: I use Claude Code to assist with this packaging; I'm the accountable maintainer and have reviewed and verified these changes (nix parse + prior hermetic build check in a `nixos/nix` container).
+Command: `nixpkgs-review pr 551886`
+Commit: [`f6acec258c779880fd7e6cbe32aa7df13183cc78`](https://github.com/NixOS/nixpkgs/commit/f6acec258c779880fd7e6cbe32aa7df13183cc78) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f6acec258c779880fd7e6cbe32aa7df13183cc78..pull/551886/head))
+Merge: [`4840d650e6c7c86efca7ff6f954a4354ec3a9918`](https://github.com/NixOS/nixpkgs/commit/4840d650e6c7c86efca7ff6f954a4354ec3a9918)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/31878369316/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qrc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qrc
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- qrc
