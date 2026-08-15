@@ -1,28 +1,17 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oneclient: init at 2.9.0
-Date: Sat, 15 Aug 2026 14:12:29 +0000
-Message-ID: <545530.rc3789519228@nixpkgs.nixlore.dev>
-In-Reply-To: <545530.patch.839f2fc4a2ea@nixpkgs.nixlore.dev>
-References: <545530@nixpkgs.nixlore.dev> <545530.patch.839f2fc4a2ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kenku-fm: init at 1.5.5
+Date: Sat, 15 Aug 2026 14:15:18 +0000
+Message-ID: <545261.r4943996117@nixpkgs.nixlore.dev>
+In-Reply-To: <545261@nixpkgs.nixlore.dev>
+References: <545261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545530#discussion_r3789519228
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545261#pullrequestreview-4943996117
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/oneclient/package.nix b/pkgs/by-name/on/oneclient/package.nix
-> @@ -0,0 +1,265 @@
-> [...]
-> +    hash = "sha256-6F6hqxFQN8VfjeD20iyNF3e2Pzri4iBYQrjcDkfgFhA=";
-> +  };
-> +
-> +  cargoHash = "sha256-Bn3i3+kbAmJctJGcm9hhNCqBnEuVheOEggUhJdIomz0=";
-> +
-> +  env = {
-> +    # See pkgs/by-name/ne/neovide/package.nix
-> +    SKIA_SOURCE_DIR =
+Changes requested.
 
-It would be better to import neovide and use 
-`inherit (neovide) SKIA_SOURCE_DIR`, to avoid code duplication
+Nixpkgs explicitly does not permit vibe-coded contributions. It is clear that you've commanded an LLM to open this PR, given how much of the PR description template has been mangled and the fact that the package commit is entirely missing. If you'd like to contribute to Nixpkgs, please carefully review our contribution guidelines, and open a new PR.
