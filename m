@@ -1,66 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] python3Packages.aiobtclientapi: 1.1.4 -> 2.0.1
-Date: Sat, 15 Aug 2026 04:07:37 +0000
-Message-ID: <552880.patch.9118867e1fe8@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] upsies: 2026.06.12 -> 2026.08.09
+Date: Sat, 15 Aug 2026 04:07:38 +0000
+Message-ID: <552880.patch.12bd8032925c@nixpkgs.nixlore.dev>
 In-Reply-To: <552880@nixpkgs.nixlore.dev>
 References: <552880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552880/commits/9118867e1fe8cbf1da939f1ab13b60fad790bfea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552880/commits/12bd8032925c83dc8e1fab4c23bfc13c793781fc
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://codeberg.org/plotski/upsies/compare/v2026.06.12...v2026.08.09
 ---
- .../python-modules/aiobtclientapi/default.nix      | 14 ++++++--------
- 1 file changed, 6 insertions(+), 8 deletions(-)
+ pkgs/by-name/up/upsies/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiobtclientapi/default.nix b/pkgs/development/python-modules/aiobtclientapi/default.nix
-index 68b95bd79d98..6820c40b303e 100644
---- a/pkgs/development/python-modules/aiobtclientapi/default.nix
-+++ b/pkgs/development/python-modules/aiobtclientapi/default.nix
-@@ -7,6 +7,7 @@
-   httpx,
-   torf,
-   pytest-asyncio,
-+  pytest-cov-stub,
-   pytest-mock,
-   pytestCheckHook,
-   setuptools,
-@@ -14,23 +15,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aiobtclientapi";
--  version = "1.1.4";
-+  version = "2.0.1";
+diff --git a/pkgs/by-name/up/upsies/package.nix b/pkgs/by-name/up/upsies/package.nix
+index 3a8d72df53b5..ea96d18e3552 100644
+--- a/pkgs/by-name/up/upsies/package.nix
++++ b/pkgs/by-name/up/upsies/package.nix
+@@ -18,14 +18,14 @@ let
+ in
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "upsies";
+-  version = "2026.06.12";
++  version = "2026.08.09";
    pyproject = true;
  
    src = fetchFromCodeberg {
      owner = "plotski";
-     repo = "aiobtclientapi";
+     repo = "upsies";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-ga3EyKhfdEKkjFktUlgLSX54QbTc/a48vmWjmRqa+4w=";
-+    hash = "sha256-7LpLkbN1PJCLOGjPm3HN2LWS0JeFzP7se6NGEtZb6uk=";
+-    hash = "sha256-Hf26kYWnThpcemEerpx9cHlBVUa1pQ9ZP+AZeeJahSo=";
++    hash = "sha256-gM+kFerwULfco2BGryXIl97q87dMhjuToXEx3XHIyNw=";
    };
  
--  pythonRelaxDeps = [
--    "async-timeout"
--  ];
-+  pythonRelaxDeps = [ "async-timeout" ];
- 
--  build-system = [
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
-   dependencies = [
-     aiobtclientrpc
-@@ -41,6 +38,7 @@ buildPythonPackage (finalAttrs: {
- 
-   nativeCheckInputs = [
-     pytest-asyncio
-+    pytest-cov-stub
-     pytest-mock
-     pytestCheckHook
-   ];
+   patches = [
