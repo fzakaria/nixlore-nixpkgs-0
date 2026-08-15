@@ -1,26 +1,54 @@
-From: "safwannoobcoder" <safwannoobcoder@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waterfox: init at 6.6.17
-Date: Sat, 15 Aug 2026 00:02:20 +0000
-Message-ID: <552815.c5299341023@nixpkgs.nixlore.dev>
-In-Reply-To: <552815@nixpkgs.nixlore.dev>
-References: <552815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] healthchecks: django compress before collectstatic
+Date: Sat, 15 Aug 2026 00:02:37 +0000
+Message-ID: <552823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552815#issuecomment-5299341023
-X-GitHub-Login: safwannoobcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552823
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank for the info!
+Previously, collectstatic was called before compress, causing it to miss certain libraries (namely moment.js) that prevent the Events list from displaying properly. This also matches the suggested order in the healthchecks documentation:
+> Management commands that need to be run during each version upgrade.
+> - manage.py compress – creates combined JS and CSS bundles and places them in the static-collected directory.
+> - manage.py collectstatic – collects static files in the static-collected directory.
 
-On Friday, August 14th, 2026 at 8:00 PM, Sapi ***@***.***> wrote:
+I am using this patch locally and can confirm that it fixes the issue.
 
-> tree-sapii left a comment [(NixOS/nixpkgs#552815)](https://github.com/NixOS/nixpkgs/pull/552815#issuecomment-5299327811)
->
-> I think the process is that you can look for them in the matrix or ask in the discourse. Basically a call to any committer who wants to maintain this, and if one wants to maintain, you add them to the meta.maintainers and this gets merged.
->
-> —
-> Reply to this email directly, [view it on GitHub](https://github.com/NixOS/nixpkgs/pull/552815?email_source=notifications&email_token=CK3VQ3FDCMZ34IU7R2XS66T5J6RYZA5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTKMRZHEZTENZYGEY2M4TFMFZW63VGMF2XI2DPOKSWK5TFNZ2KYZTPN52GK4S7MNWGSY3L#issuecomment-5299327811), or [unsubscribe](https://github.com/notifications/unsubscribe-auth/CK3VQ3HJS3RZBGAU6FST2CD5J6RYZAVCNFSNUABDKJSXA33TNF2G64TZHM2DKNBSG4YTMO2JONZXKZJ3GUYTKNRSHEZDCNBRUF3AE).
-> Triage notifications, keep track of coding agent tasks and review pull requests on the go with GitHub Mobile for [iOS](https://github.com/notifications/mobile/ios/CK3VQ3FEYLLFBQTIZSSE5V35J6RYZA5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTKMRZHEZTENZYGEY2M4TFMFZW63VGMF2XI2DPOKSWK5TFNZ2KUZTPN52GK4S7NFXXG) and [Android](https://github.com/notifications/mobile/android/CK3VQ3CT42NBD4SOZDVC4Q35J6RYZA5CNFSNUABFM5UWIORPF5TWS5BNNB2WEL2JONZXKZKDN5WW2ZLOOQXTKMRZHEZTENZYGEY2M4TFMFZW63VGMF2XI2DPOKSWK5TFNZ2K4ZTPN52GK4S7MFXGI4TPNFSA). Download it today!
-> You are receiving this because you authored the thread.Message ID: ***@***.***>
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552823
+base-commit: 21e486671e60b2f013fc17265b8a764f8c1ab99a
