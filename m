@@ -1,13 +1,13 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] nixos/tests: implement X11 for nspawn; nixos/tests/firefox*: migrate to nspawn
-Date: Sat, 15 Aug 2026 03:07:02 +0000
-Message-ID: <543078.rc3788336592@nixpkgs.nixlore.dev>
+Date: Sat, 15 Aug 2026 03:24:02 +0000
+Message-ID: <543078.rc3788363321@nixpkgs.nixlore.dev>
 In-Reply-To: <543078.rc3738050025@nixpkgs.nixlore.dev>
 References: <543078@nixpkgs.nixlore.dev> <543078.rc3738050025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078#discussion_r3788336592
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078#discussion_r3788363321
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,10 +20,12 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  isHeadless = config.boot.isNspawnContainer;
 
-> one would start a VNC server like x11vnc inside the container, attach it to DISPLAY :0, then connect a VNC client to the server port (in the namespace)
+I _will_ at least explore the VNC path for X11 on Linux. This sounds like the easiest piece of all of the above. I am vague right now on how this would translate if/when we move to Wayland, but I assume `wayvnc` could be bent in a similar fashion.
 
-That would be really cool to see! Are you up for exploring that?
+---
 
-> Is it possible to do so on all platforms that currently work with interactive driver?
+I _am_ a MacOS user so I can't sympathize with leaving Darwin folks to bite the dust. :)
 
-Given that a macOS machine would need to be doing some virtualization to *run* nspawn tests, I think it's completely fine if they'd need some virtualization to *debug* them as well. Could we do an interactive-only qemu node that runs a VNC client? (As a non-macos user, I don't personally feel that building this has to block this PR, just knowing there's a way to do it feels sufficient to me.)
+But it's a good point that regardless of exact mechanism, _some_ kernel virtualization layer will have to be involved. Whether it's qemu or apple containers (running through `Virtualization.Framework`) is a matter of little _fundamental_ consequence (though apple containers could be computationally cheaper - for the cost of building OCI images with ~~full~~ NixOS system).
+
+So I would say the **acceptance criteria** _for MacOS_ would be that one *can* run an interactive test session and see what is going on there, even if it's not as computationally effective as native nspawn on Linux.
