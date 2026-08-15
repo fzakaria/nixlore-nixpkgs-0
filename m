@@ -1,15 +1,16 @@
-From: "AkosSeres" <AkosSeres@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multica-cli: 0.4.20 -> 0.4.26
-Date: Sat, 15 Aug 2026 20:32:41 +0000
-Message-ID: <553054.c5304107926@nixpkgs.nixlore.dev>
-In-Reply-To: <553054@nixpkgs.nixlore.dev>
-References: <553054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart_0_16: 0.16.16 -> 0.16.17
+Date: Sat, 15 Aug 2026 20:41:57 +0000
+Message-ID: <552944.c5304143745@nixpkgs.nixlore.dev>
+In-Reply-To: <552944@nixpkgs.nixlore.dev>
+References: <552944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553054#issuecomment-5304107926
-X-GitHub-Login: AkosSeres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552944#issuecomment-5304143745
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Can you run a nixpkgs review when you have a moment ?
+Code diff looks good.
