@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "willshuttleworth" <willshuttleworth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] glitchtip: 6.2.0 -> 6.2.6
-Date: Sat, 15 Aug 2026 13:11:50 +0000
-Message-ID: <552485.merged.1786799510@nixpkgs.nixlore.dev>
-In-Reply-To: <552485@nixpkgs.nixlore.dev>
-References: <552485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bulletty: 0.2.2 -> 0.3.0
+Date: Sat, 15 Aug 2026 14:27:42 +0000
+Message-ID: <552508.c5302667973@nixpkgs.nixlore.dev>
+In-Reply-To: <552508@nixpkgs.nixlore.dev>
+References: <552508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552485
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552508#issuecomment-5302667973
+X-GitHub-Login: willshuttleworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 769e7162ac24c5b2ef2cc146e6c8b57b887be2fb.
+ok, I added `__darwinAllowLocalNetworking = true;` since that allows us to preserve all of upstream's tests, lets see if that works.
