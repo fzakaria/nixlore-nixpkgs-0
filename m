@@ -1,49 +1,35 @@
-From: "johnhamelink" <johnhamelink@users.noreply.github.com>
+From: "John Hamelink" <me@johnhame.link>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] emacsPackages.wile: init at 0-unstable-2025-03-27
-Date: Sat, 15 Aug 2026 13:09:13 +0000
-Message-ID: <552974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add johnhamelink
+Date: Sat, 15 Aug 2026 13:09:14 +0000
+Message-ID: <552974.patch.00c669580390@nixpkgs.nixlore.dev>
+In-Reply-To: <552974@nixpkgs.nixlore.dev>
+References: <552974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552974/commits/00c6695803900dac514f53593bdc45fa7a604866
 X-GitHub-Login: johnhamelink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[iwd](https://iwd.wiki.kernel.org/) project provides the executable iwctl to control WiFi devices on GNU/Linux. In addition it also provides dbus interfaces for doing the same tasks (iwctl uses these under the hood.) This package uses the dbus integration of Emacs to do various WiFi related operations directly from Emacs.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552974
-base-commit: e3b5e0c0bfda227b9eb6f4511e8687a5dcc4b10b
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ed1f2c3b5540..c0d06508a70e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13611,6 +13611,12 @@
+     githubId = 32305209;
+     name = "John Children";
+   };
++  johnhamelink = {
++    email = "me@johnhame.link";
++    github = "johnhamelink";
++    githubId = 101739;
++    name = "John Hamelink";
++  };
+   johnjohnstone = {
+     email = "jjohnstone@riseup.net";
+     github = "johnjohnstone";
