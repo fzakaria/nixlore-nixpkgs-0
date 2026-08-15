@@ -1,15 +1,15 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netwatch: 0.28.1 -> 0.29.2
-Date: Sat, 15 Aug 2026 08:38:38 +0000
-Message-ID: <551234.c5301414493@nixpkgs.nixlore.dev>
-In-Reply-To: <551234@nixpkgs.nixlore.dev>
-References: <551234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Gccng misc fixes
+Date: Sat, 15 Aug 2026 09:07:19 +0000
+Message-ID: <551313.c5301523849@nixpkgs.nixlore.dev>
+In-Reply-To: <551313@nixpkgs.nixlore.dev>
+References: <551313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551234#issuecomment-5301414493
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551313#issuecomment-5301523849
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 0.29.1
+This does not really touch stdenv stuff.  (as you can see in CI, "default stdenvs" do not get rebuilt)
