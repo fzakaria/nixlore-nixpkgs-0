@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] rhash: add GraysonTinker as maintainer
-Date: Sat, 15 Aug 2026 05:56:26 +0000
-Message-ID: <552892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rhash: add GraysonTinker as maintainer
+Date: Sat, 15 Aug 2026 05:56:27 +0000
+Message-ID: <552892.patch.4737d452caf1@nixpkgs.nixlore.dev>
+In-Reply-To: <552892@nixpkgs.nixlore.dev>
+References: <552892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552892/commits/4737d452caf13ae2270932b4ca1c4443e1325405
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #552021.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit eadb67ba0ef2b4b629cb5ee2eeef4bad75a021d1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552892
-base-commit: 1fb71ab2beebb8ff3b99626ce1dbf254cfdc3293
+ pkgs/by-name/rh/rhash/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/rh/rhash/package.nix b/pkgs/by-name/rh/rhash/package.nix
+index adb2c682ce6d..9d5622740a45 100644
+--- a/pkgs/by-name/rh/rhash/package.nix
++++ b/pkgs/by-name/rh/rhash/package.nix
+@@ -50,6 +50,6 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "Console utility and library for computing and verifying hash sums of files";
+     license = lib.licenses.bsd0;
+     platforms = lib.platforms.all;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ graysontinker ];
+   };
+ })
