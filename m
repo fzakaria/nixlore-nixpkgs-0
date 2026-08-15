@@ -1,57 +1,89 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/10] python3Packages.trakit: 0.2.5 -> 0.3.0
-Date: Sat, 15 Aug 2026 04:07:39 +0000
-Message-ID: <552880.patch.c0b3b15e78f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/10] python3Packages.knowit: 0.5.11 -> 0.6.1
+Date: Sat, 15 Aug 2026 04:07:40 +0000
+Message-ID: <552880.patch.5703c1ec0ab9@nixpkgs.nixlore.dev>
 In-Reply-To: <552880@nixpkgs.nixlore.dev>
 References: <552880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552880/commits/c0b3b15e78f1d0eb6cd61eb55c28f8613cf2841b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552880/commits/5703c1ec0ab9e8ce6acd78ee56a0e5c76c93b18d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ratoaq2/trakit/compare/0.2.5...0.3.0
+Diff: https://github.com/ratoaq2/knowit/compare/0.5.11...0.6.1
 
-Changelog: https://github.com/ratoaq2/trakit/releases/tag/0.3.0
+Changelog: https://github.com/ratoaq2/knowit/releases/tag/0.6.1
 ---
- pkgs/development/python-modules/trakit/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../python-modules/knowit/default.nix         | 24 ++++++++-----------
+ 1 file changed, 10 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trakit/default.nix b/pkgs/development/python-modules/trakit/default.nix
-index d6fd6f95c356..6478d300288a 100644
---- a/pkgs/development/python-modules/trakit/default.nix
-+++ b/pkgs/development/python-modules/trakit/default.nix
-@@ -16,16 +16,16 @@
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/knowit/default.nix b/pkgs/development/python-modules/knowit/default.nix
+index c4c49ebddf0f..7f3bcd9ae8eb 100644
+--- a/pkgs/development/python-modules/knowit/default.nix
++++ b/pkgs/development/python-modules/knowit/default.nix
+@@ -23,16 +23,16 @@
+   requests,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "trakit";
--  version = "0.2.5";
-+  version = "0.3.0";
+   pname = "knowit";
+-  version = "0.5.11";
++  version = "0.6.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "ratoaq2";
-     repo = "trakit";
+     repo = "knowit";
 -    tag = version;
--    hash = "sha256-x/83yRzvQ81+wS0lJr52KYBMoPvSVDr17ppxG/lSfUg=";
+-    hash = "sha256-JqzCLdXEWZyvqXpeTJRW0zhY+wVcHLuBYrJbuSqfgkg=";
 +    tag = finalAttrs.version;
-+    hash = "sha256-uKLuXkvyZWjCMx5MHlsTKvTJwHYYV+wnRyE+D8BtCC0=";
++    hash = "sha256-krrAeroM1eQZXi2onV4FdrKIQdPLkZS+/ypyY0Kc+Pw=";
    };
  
-   build-system = [ poetry-core ];
-@@ -51,8 +51,8 @@ buildPythonPackage rec {
+   matroska_test_zip = fetchzip {
+@@ -43,12 +43,10 @@ buildPythonPackage rec {
+ 
+   postPatch = ''
+     mkdir -p tests/data/videos
+-    cp ${matroska_test_zip}/*.mkv tests/data/videos/
++    cp ${finalAttrs.matroska_test_zip}/*.mkv tests/data/videos/
+   '';
+ 
+-  build-system = [
+-    poetry-core
+-  ];
++  build-system = [ poetry-core ];
+ 
+   dependencies = [
+     babelfish
+@@ -64,10 +62,6 @@ buildPythonPackage rec {
+     ];
+   };
+ 
+-  pythonImportsCheck = [
+-    "knowit"
+-  ];
+-
+   nativeCheckInputs = [
+     pytestCheckHook
+     ffmpeg
+@@ -76,12 +70,14 @@ buildPythonPackage rec {
+     requests
+   ];
+ 
++  pythonImportsCheck = [ "knowit" ];
++
    meta = {
-     description = "Guess additional information from track titles";
-     homepage = "https://github.com/ratoaq2/trakit";
--    changelog = "https://github.com/ratoaq2/trakit/releases/tag/${src.tag}";
-+    changelog = "https://github.com/ratoaq2/trakit/releases/tag/${finalAttrs.src.tag}";
+-    changelog = "https://github.com/ratoaq2/knowit/releases/tag/${src.tag}";
+     description = "Extract metadata from media files";
+     homepage = "https://github.com/ratoaq2/knowit";
++    changelog = "https://github.com/ratoaq2/knowit/releases/tag/${finalAttrs.src.tag}";
      license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ eljamm ];
+     maintainers = with lib.maintainers; [ iynaix ];
+     mainProgram = "knowit";
    };
 -}
 +})
