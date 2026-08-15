@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-protocols: 0-unstable-2026-07-10 -> 0-unstable-2026-08-14
-Date: Sat, 15 Aug 2026 20:29:58 +0000
-Message-ID: <553071.c5304097642@nixpkgs.nixlore.dev>
-In-Reply-To: <553071@nixpkgs.nixlore.dev>
-References: <553071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: do not ask for a host shell where there is none
+Date: Sat, 15 Aug 2026 20:30:40 +0000
+Message-ID: <553075.rc3790203986@nixpkgs.nixlore.dev>
+In-Reply-To: <553075.rc3790143493@nixpkgs.nixlore.dev>
+References: <553075@nixpkgs.nixlore.dev> <553075.rc3790143493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553071#issuecomment-5304097642
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553075#discussion_r3790203986
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@a-kenji wants to merge this PR.
+> diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
+> @@ -105,8 +105,26 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +          [[ "$f" == scripts/wcurl ]] || patchShebangs "$f"
+> +        done
+> +      ''
+> +    else
+> +      ''
+> +        patchShebangs scripts
+> +      ''
+> +  );
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: a-kenji is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: a-kenji is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+oh good idea!
