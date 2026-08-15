@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] swig: fix cross-compilation
-Date: Sat, 15 Aug 2026 18:42:33 +0000
-Message-ID: <544392.rc3790005457@nixpkgs.nixlore.dev>
-In-Reply-To: <544392.patch.6d980c226487@nixpkgs.nixlore.dev>
-References: <544392@nixpkgs.nixlore.dev> <544392.patch.6d980c226487@nixpkgs.nixlore.dev>
+Date: Sat, 15 Aug 2026 18:59:18 +0000
+Message-ID: <544392.rc3790038190@nixpkgs.nixlore.dev>
+In-Reply-To: <544392.rc3790005457@nixpkgs.nixlore.dev>
+References: <544392@nixpkgs.nixlore.dev> <544392.rc3790005457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544392#discussion_r3790005457
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544392#discussion_r3790038190
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      bison
 > -    pcre2
 
-Using pcre2.dev or buildPackages.pcre2.dev does not work?
+You could use `buildPackages.targetPackages.pcre2`; see https://github.com/NixOS/nixpkgs/pull/544392#issuecomment-5161137237. Using `pcre2.dev` or `buildPackages.pcre2.dev` won't work as both reference the `pcre2-config` binary from the builder, not the target. IMO both approaches are fine.
