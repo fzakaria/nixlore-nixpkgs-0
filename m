@@ -1,42 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.airgradient: 0.9.2 -> 0.10.0
-Date: Sat, 15 Aug 2026 09:39:56 +0000
-Message-ID: <552926.patch.0e47923d046f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.airgradient: migrate to finalAttrs
+Date: Sat, 15 Aug 2026 09:39:57 +0000
+Message-ID: <552926.patch.98d708901885@nixpkgs.nixlore.dev>
 In-Reply-To: <552926@nixpkgs.nixlore.dev>
 References: <552926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552926/commits/0e47923d046f3158c23d1eee918fa5f9f0f61e7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552926/commits/98d7089018854c12c06cd9dd0693df29650bce1f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/airgradienthq/python-airgradient/compare/v0.9.2...v0.10.0
-
-Changelog: https://github.com/airgradienthq/python-airgradient/releases/tag/v0.10.0
 ---
- pkgs/development/python-modules/airgradient/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/airgradient/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/airgradient/default.nix b/pkgs/development/python-modules/airgradient/default.nix
-index c671ac7aeedd..ab4c912ac7ee 100644
+index ab4c912ac7ee..4f347b81d2f5 100644
 --- a/pkgs/development/python-modules/airgradient/default.nix
 +++ b/pkgs/development/python-modules/airgradient/default.nix
-@@ -17,14 +17,14 @@
+@@ -15,7 +15,7 @@
+   yarl,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "airgradient";
--  version = "0.9.2";
-+  version = "0.10.0";
+   version = "0.10.0";
    pyproject = true;
- 
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "airgradienthq";
      repo = "python-airgradient";
-     tag = "v${version}";
--    hash = "sha256-llhdLqVueATKCb4wyPYjnsdOpbbE2BnUU0PH0jwHPMU=";
-+    hash = "sha256-OlCCImVvoDqOA/LiSShCXwQACHw5Hmwc10BXaMz1DD8=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-OlCCImVvoDqOA/LiSShCXwQACHw5Hmwc10BXaMz1DD8=";
    };
  
-   nativeBuildInputs = [ pyprojectVersionPatchHook ];
+@@ -51,8 +51,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Module for AirGradient";
+     homepage = "https://github.com/airgradienthq/python-airgradient";
+-    changelog = "https://github.com/airgradienthq/python-airgradient/releases/tag/v${version}";
++    changelog = "https://github.com/airgradienthq/python-airgradient/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
