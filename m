@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmvs: move to by-name, cleanup
-Date: Fri, 14 Aug 2026 16:47:08 +0000
-Message-ID: <449277.merged.1786726028@nixpkgs.nixlore.dev>
-In-Reply-To: <449277@nixpkgs.nixlore.dev>
-References: <449277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] odpic: 5.6.2 -> 6.0.0
+Date: Sat, 15 Aug 2026 12:10:15 +0000
+Message-ID: <449319.c5302158379@nixpkgs.nixlore.dev>
+In-Reply-To: <449319@nixpkgs.nixlore.dev>
+References: <449319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449277
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/449319#issuecomment-5302158379
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0316afe154e969f9d99eb3abc881474489f7ba9.
+python3Packages.cx-oracle is broken anyway...
