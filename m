@@ -1,40 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/32] llvmPackages.lldbPlugins.llef: enable structuredAttrs, use tag
-Date: Sat, 15 Aug 2026 20:48:42 +0000
-Message-ID: <553112.patch.949fdee377de@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/32] llvmPackages.lldb: enable strictDeps
+Date: Sat, 15 Aug 2026 20:48:43 +0000
+Message-ID: <553112.patch.c9ada647b9b3@nixpkgs.nixlore.dev>
 In-Reply-To: <553112@nixpkgs.nixlore.dev>
 References: <553112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553112/commits/949fdee377dee7bc8395522493ad25278d816abe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553112/commits/c9ada647b9b395fbb968032dd4b9fa315b05d540
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/common/lldb-plugins/llef.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/llvm/common/lldb/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/compilers/llvm/common/lldb-plugins/llef.nix b/pkgs/development/compilers/llvm/common/lldb-plugins/llef.nix
-index f472de2dd1fc..21ad66b41691 100644
---- a/pkgs/development/compilers/llvm/common/lldb-plugins/llef.nix
-+++ b/pkgs/development/compilers/llvm/common/lldb-plugins/llef.nix
-@@ -13,7 +13,7 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "foundryzero";
-     repo = "llef";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-pUZ2d9ch1mQzfWqHy0srOJwNULGH7dUgVapCaImLa0g=";
-   };
+diff --git a/pkgs/development/compilers/llvm/common/lldb/default.nix b/pkgs/development/compilers/llvm/common/lldb/default.nix
+index 75bdebc71906..fdd8ccf0914f 100644
+--- a/pkgs/development/compilers/llvm/common/lldb/default.nix
++++ b/pkgs/development/compilers/llvm/common/lldb/default.nix
+@@ -109,6 +109,8 @@ stdenv.mkDerivation (
+       darwin.bootstrap_cmds
+     ];
  
-@@ -35,6 +35,8 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  __structuredAttrs = true;
++    strictDeps = true;
 +
-   meta = {
-     description = "LLEF is a plugin for LLDB to make it more useful for RE and VR";
-     homepage = "https://github.com/foundryzero/llef";
+     hardeningDisable = [ "format" ];
+ 
+     cmakeFlags = [
