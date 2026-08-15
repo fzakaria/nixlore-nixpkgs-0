@@ -1,53 +1,66 @@
-From: "0x2B-bin" <0x2B-bin@users.noreply.github.com>
+From: "0x2B" <nhagan345@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ufbt: init at 0.2.6
-Date: Sat, 15 Aug 2026 00:09:46 +0000
-Message-ID: <552825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ufbt: init at 0.2.6
+Date: Sat, 15 Aug 2026 00:09:47 +0000
+Message-ID: <552825.patch.5f79a349d98e@nixpkgs.nixlore.dev>
+In-Reply-To: <552825@nixpkgs.nixlore.dev>
+References: <552825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552825/commits/5f79a349d98ed133b1e533c58bbf34c2c7c5777a
 X-GitHub-Login: 0x2B-bin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Initial packaging of ufbt at version 0.2.6.
-
-ufbt (micro Flipper Build Tool) is a compact tool for building and debugging applications for Flipper Zero.
-
-Rebound constraint on setuptools-git-versioning in postPatch to match current nixpkgs dependencies.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552825
-base-commit: 1055f58374f42fd07626aec0ef4fb1d658add341
+ pkgs/by-name/uf/ufbt/package.nix | 41 ++++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/uf/ufbt/package.nix
+
+diff --git a/pkgs/by-name/uf/ufbt/package.nix b/pkgs/by-name/uf/ufbt/package.nix
+new file mode 100644
+index 000000000000..294514fa4dbe
+--- /dev/null
++++ b/pkgs/by-name/uf/ufbt/package.nix
+@@ -0,0 +1,41 @@
++{
++  python3Packages,
++  fetchPypi,
++  lib,
++}:
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "ufbt";
++  version = "0.2.6";
++  pyproject = true;
++
++  __structuredAttrs = true;
++
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-TxqFiFhZjtLiW7q2ni6mBLwAdYw7Ho7PiXophmFXNjs=";
++  };
++
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools-git-versioning<2" "setuptools-git-versioning"
++  '';
++
++  doCheck = false;
++
++  build-system = with python3Packages; [
++    setuptools
++    setuptools-git-versioning
++  ];
++
++  dependencies = with python3Packages; [
++    oslex
++  ];
++
++  meta = {
++    description = "Compact tool for building and debugging applications for Flipper Zero.";
++    homepage = "https://github.com/flipperdevices/flipperzero-ufbt";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ _0x2B ];
++    mainProgram = "ufbt";
++  };
++})
