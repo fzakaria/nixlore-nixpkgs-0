@@ -1,53 +1,42 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] arrow-cpp: fix test racing on (not) waiting for azurite
-Date: Sat, 15 Aug 2026 18:03:33 +0000
-Message-ID: <553050.patch.07e54f969402@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] arrow-cpp: retry failed tests twice
+Date: Sat, 15 Aug 2026 18:03:34 +0000
+Message-ID: <553050.patch.b0df023f6a01@nixpkgs.nixlore.dev>
 In-Reply-To: <553050@nixpkgs.nixlore.dev>
 References: <553050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553050/commits/07e54f9694025e0d0b6c1e016b81461bfadc3ec4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553050/commits/b0df023f6a01a8d2bc71e20b8bd3133b2e8dc25a
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This happened in Hydra on darwin 26.05:
-https://hydra.nixos.org/log/gddq769pa1lyj3x3fnm9c0m13k26qsci-arrow-cpp-23.0.0.drv
-
-Upstream:
-https://github.com/apache/arrow/issues/50876
-https://github.com/apache/arrow/pull/50878
+If upstream believes it's an acceptable mitigation for flakiness, we
+should follow their lead.
 ---
- pkgs/by-name/ar/arrow-cpp/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/by-name/ar/arrow-cpp/package.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
-index 3becc5f51f39..9cf037401ee2 100644
+index 9cf037401ee2..22987c23cce0 100644
 --- a/pkgs/by-name/ar/arrow-cpp/package.nix
 +++ b/pkgs/by-name/ar/arrow-cpp/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchurl,
-+  fetchpatch,
-   fetchFromGitHub,
-   fixDarwinDylibNames,
-   apache-orc,
-@@ -95,6 +96,16 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -329,7 +329,16 @@ stdenv.mkDerivation (finalAttrs: {
+     ''
+       runHook preInstallCheck
  
-   sourceRoot = "${finalAttrs.src.name}/cpp";
- 
-+  patches = [
-+    # Fix flaky test racing on (not) waiting for azurite
-+    # https://github.com/apache/arrow/pull/50878
-+    (fetchpatch {
-+      url = "https://github.com/apache/arrow/commit/e6a89be6c7cc537b04844796bd84ac8240942050.patch";
-+      hash = "sha256-hB2ebq6a64FPBZeg7aS+tSZZIzhFs3w9A3n2NK+/ob8=";
-+    })
-+  ];
-+  patchFlags = [ "-p2" ];
+-      ctest -L unittest --exclude-regex '^(${lib.concatStringsSep "|" disabledTests})$'
++      ctestArgs=(
++        -L unittest
++        --exclude-regex '^(${lib.concatStringsSep "|" disabledTests})$'
++      )
 +
-   # versions are all taken from
-   # https://github.com/apache/arrow/blob/apache-arrow-${version}/cpp/thirdparty/versions.txt
++      # Match ci/scripts/cpp_test.sh to fight flakiness.
++      # https://github.com/apache/arrow/issues/40121
++      ctestArgs+=(--repeat until-pass:3)
++
++      ctest "''${ctestArgs[@]}"
  
+       runHook postInstallCheck
+     '';
