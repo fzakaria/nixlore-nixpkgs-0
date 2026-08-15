@@ -1,12 +1,12 @@
 From: "Gestalt337" <haoyuan.shi322@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add gestalt337
-Date: Sat, 15 Aug 2026 22:12:22 +0000
-Message-ID: <553134.patch.9bcab3aed0f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] deepseek-harness: init at 0.1.0-rc.6
+Date: Sat, 15 Aug 2026 22:12:23 +0000
+Message-ID: <553134.patch.315fa59abe8f@nixpkgs.nixlore.dev>
 In-Reply-To: <553134@nixpkgs.nixlore.dev>
 References: <553134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553134/commits/9bcab3aed0f537a42fbab46adb71547fbddff9eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553134/commits/315fa59abe8fa01c8dc94f24d276a52ccc88a48b
 X-GitHub-Login: Gestalt337
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (GPT-5)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../de/deepseek-harness/package-lock.json     | 9027 +++++++++++++++++
+ pkgs/by-name/de/deepseek-harness/package.nix  |  190 +
+ .../remove-dev-dependencies.patch             |   27 +
+ .../de/deepseek-harness/use-nix-bash.patch    |    8 +
+ 4 files changed, 9252 insertions(+)
+ create mode 100644 pkgs/by-name/de/deepseek-harness/package-lock.json
+ create mode 100644 pkgs/by-name/de/deepseek-harness/package.nix
+ create mode 100644 pkgs/by-name/de/deepseek-harness/remove-dev-dependencies.patch
+ create mode 100644 pkgs/by-name/de/deepseek-harness/use-nix-bash.patch
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index beef1a7bc5a7..b835d519d0aa 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10220,6 +10220,12 @@
-       { fingerprint = "8102 3AF7 84FC 4DA7 B9D7  ECFF A0AF 4AD2 D44C C6FE"; }
-     ];
-   };
-+  gestalt337 = {
-+    email = "haoyuan.shi322@outlook.com";
-+    github = "Gestalt337";
-+    githubId = 97210329;
-+    name = "Gestalt337";
-+  };
-   getchoo = {
-     name = "Seth Flynn";
-     email = "getchoo@tuta.io";
+[nixlore: this patch is 384248 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/by-name/de/deepseek-harness/package-lock.json b/pkgs/by-name/de/deepseek-harness/package-lock.json
+diff --git a/pkgs/by-name/de/deepseek-harness/package.nix b/pkgs/by-name/de/deepseek-harness/package.nix
+diff --git a/pkgs/by-name/de/deepseek-harness/remove-dev-dependencies.patch b/pkgs/by-name/de/deepseek-harness/remove-dev-dependencies.patch
+diff --git a/pkgs/by-name/de/deepseek-harness/use-nix-bash.patch b/pkgs/by-name/de/deepseek-harness/use-nix-bash.patch
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/315fa59abe8fa01c8dc94f24d276a52ccc88a48b.patch
