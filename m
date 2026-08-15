@@ -1,64 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nvchecker: 2.21 -> 2.22
-Date: Sat, 15 Aug 2026 13:16:31 +0000
-Message-ID: <552976.patch.97c9f3cf1adb@nixpkgs.nixlore.dev>
-In-Reply-To: <552976@nixpkgs.nixlore.dev>
-References: <552976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nezha: 2.3.2 -> 2.3.7; nezha-theme-admin: 2.2.5 -> 2.3.4
+Date: Sat, 15 Aug 2026 13:17:36 +0000
+Message-ID: <552977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552976/commits/97c9f3cf1adb9242f9aa8316b9920c8e2b553841
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552977
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Michael Daniels <mdaniels5757@gmail.com>
----
- pkgs/development/python-modules/nvchecker/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+- **nezha-theme-admin: 2.2.5 -> 2.3.4**
+- **nezha: 2.3.2 -> 2.3.6**
+- **nezha: 2.3.6 -> 2.3.7**
 
-diff --git a/pkgs/development/python-modules/nvchecker/default.nix b/pkgs/development/python-modules/nvchecker/default.nix
-index 1317b88aa8c0..5fc9e3275336 100644
---- a/pkgs/development/python-modules/nvchecker/default.nix
-+++ b/pkgs/development/python-modules/nvchecker/default.nix
-@@ -18,6 +18,7 @@
-   pytest-asyncio,
-   pytestCheckHook,
-   pytest-httpbin,
-+  pytest-rerunfailures,
-   pythonOlder,
-   setuptools,
-   structlog,
-@@ -27,14 +28,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "nvchecker";
--  version = "2.21";
-+  version = "2.22";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lilydjwg";
-     repo = "nvchecker";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XQrroiuDM9ISmfQLUbYIAzBOSYtO6q1MXqMfC3X8BUI=";
-+    hash = "sha256-QNcL1zlcFkQgJwrBnk9ubDPUyNYvAsaZ0kZHl71AqEU=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
-@@ -56,6 +57,7 @@ buildPythonPackage (finalAttrs: {
-   optional-dependencies = {
-     # vercmp = [ pyalpm ];
-     awesomeversion = [ awesomeversion ];
-+    # portage = [ portage ];
-     pypi = [ packaging ];
-     htmlparser = [ lxml ];
-     rpmrepo = [ lxml ] ++ lib.optionals (pythonOlder "3.14") [ zstandard ];
-@@ -72,6 +74,7 @@ buildPythonPackage (finalAttrs: {
-     flaky
-     pytest-asyncio
-     pytest-httpbin
-+    pytest-rerunfailures
-     pytestCheckHook
-   ]
-   ++ builtins.concatLists (builtins.attrValues finalAttrs.passthru.optional-dependencies);
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552977
+base-commit: 6a93c88c15749c834a0f47f8ec2568fc6297af82
