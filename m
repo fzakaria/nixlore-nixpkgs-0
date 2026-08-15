@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libstemmer: enable strictDeps, enable structuredAttrs, modernize
-Date: Sat, 15 Aug 2026 10:30:12 +0000
-Message-ID: <552689.c5301823906@nixpkgs.nixlore.dev>
-In-Reply-To: <552689@nixpkgs.nixlore.dev>
-References: <552689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.blueprints-updater: 2.11.1 -> 2.12.2
+Date: Sat, 15 Aug 2026 10:30:16 +0000
+Message-ID: <552859.merged.1786789816@nixpkgs.nixlore.dev>
+In-Reply-To: <552859@nixpkgs.nixlore.dev>
+References: <552859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552689#issuecomment-5301823906
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552859
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Checked CA - no change, either native `x86_64-linux`, or cross to `aarch64-multiplatform` (to test the substitution).
+Merged into master as 6d3ab2eebcce6be16a393c17a4ed339be9f2bac6.
