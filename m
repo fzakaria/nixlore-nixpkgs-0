@@ -1,49 +1,56 @@
-From: "fjij" <fjij@users.noreply.github.com>
+From: "fjij" <30779570+fjij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stackblaster: init
-Date: Sat, 15 Aug 2026 02:39:14 +0000
-Message-ID: <552853@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stackblaster: init
+Date: Sat, 15 Aug 2026 02:39:15 +0000
+Message-ID: <552853.patch.ddad36623f7e@nixpkgs.nixlore.dev>
+In-Reply-To: <552853@nixpkgs.nixlore.dev>
+References: <552853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552853/commits/ddad36623f7e2050b3df7ebd1b137ab37a9cbeb1
 X-GitHub-Login: fjij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [stackblaster](https://github.com/fjij/stackblaster), a CLI tool for managing Github stacks.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552853
-base-commit: 0639e165b2e207c6f2ae62dd30dc929440846ee0
+ pkgs/by-name/st/stackblaster/package.nix | 31 ++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/st/stackblaster/package.nix
+
+diff --git a/pkgs/by-name/st/stackblaster/package.nix b/pkgs/by-name/st/stackblaster/package.nix
+new file mode 100644
+index 000000000000..abbe00d0c7c0
+--- /dev/null
++++ b/pkgs/by-name/st/stackblaster/package.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++, git
++}:
++
++buildGoModule {
++  pname = "stackblaster";
++  version = "unstable-2026-08-14";
++
++  src = fetchFromGitHub {
++    owner = "fjij";
++    repo = "stackblaster";
++    rev = "b7df4fcbf703f1ee469b82dd049a934680c6c685";
++    hash = "sha256-9GEFqhvPlDmpfWIS6TzvxUlp1+Za32Dr6kIAJj98J7Q=";
++  };
++
++  vendorHash = "sha256-+m/P4ISOp+l/CDSW8yLbebSeedlSG7uDb4ngYSkApzA=";
++
++  subPackages = [ "cmd/sb" ];
++
++  nativeCheckInputs = [ git ];
++
++  meta = with lib; {
++    description = "TODO";
++    homepage = "https://github.com/fjij/stackblaster";
++    license = licenses.mit;
++    maintainers = with lib.maintainers; [ ];
++    mainProgram = "stackblaster";
++  };
++}
