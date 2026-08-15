@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyairnow: 1.3.1 -> 1.4.1
-Date: Fri, 14 Aug 2026 23:53:14 +0000
-Message-ID: <542473.closed.1786751594@nixpkgs.nixlore.dev>
-In-Reply-To: <542473@nixpkgs.nixlore.dev>
-References: <542473@nixpkgs.nixlore.dev>
+Subject: Re: flutter: `flutter build apk` fails in a new project
+Date: Sat, 15 Aug 2026 07:03:51 +0000
+Message-ID: <542493.c5301066482@nixpkgs.nixlore.dev>
+In-Reply-To: <542493@nixpkgs.nixlore.dev>
+References: <542493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542473
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542493#issuecomment-5301066482
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This should be able to be closed now.
