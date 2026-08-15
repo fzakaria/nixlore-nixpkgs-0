@@ -1,38 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.itkwasm-downsample-emscripten: 2.0.0 -> 2.0.2
-Date: Sat, 15 Aug 2026 10:12:46 +0000
-Message-ID: <552937.patch.f7ade4bcfd79@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.itkwasm-downsample-wasi: 2.0.0 -> 2.0.2
+Date: Sat, 15 Aug 2026 10:12:47 +0000
+Message-ID: <552937.patch.41e5720ba50f@nixpkgs.nixlore.dev>
 In-Reply-To: <552937@nixpkgs.nixlore.dev>
 References: <552937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552937/commits/f7ade4bcfd79330314ff8889378b29cc4674c82e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552937/commits/41e5720ba50f40472551c54cf332ea38627eae3a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/itkwasm-downsample-emscripten/default.nix  | 4 ++--
+ .../python-modules/itkwasm-downsample-wasi/default.nix        | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/itkwasm-downsample-emscripten/default.nix b/pkgs/development/python-modules/itkwasm-downsample-emscripten/default.nix
-index 3531b3a5affb..bf4522d9f8e7 100644
---- a/pkgs/development/python-modules/itkwasm-downsample-emscripten/default.nix
-+++ b/pkgs/development/python-modules/itkwasm-downsample-emscripten/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/development/python-modules/itkwasm-downsample-wasi/default.nix b/pkgs/development/python-modules/itkwasm-downsample-wasi/default.nix
+index 7622612ffa21..5435883bdd89 100644
+--- a/pkgs/development/python-modules/itkwasm-downsample-wasi/default.nix
++++ b/pkgs/development/python-modules/itkwasm-downsample-wasi/default.nix
+@@ -11,13 +11,13 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "itkwasm-downsample-emscripten";
+   pname = "itkwasm-downsample-wasi";
 -  version = "2.0.0";
 +  version = "2.0.2";
    pyproject = true;
  
    src = fetchPypi {
-     pname = "itkwasm_downsample_emscripten";
+     pname = "itkwasm_downsample_wasi";
      inherit (finalAttrs) version;
--    hash = "sha256-Gz4sO6udvY/5AZzQcB5DE6+pk2cmSMmuQor7wNj9Wv8=";
-+    hash = "sha256-XXyuPiaiP6UIkOXlC/WzjfRIobfzBW7SQgLbBFV+zuQ=";
+-    hash = "sha256-5vqw+sb9Zb0npYiDtzUla3JT5zEimOD5gAnwxcYi4cM=";
++    hash = "sha256-sPYO5KJD7PuJdAaoCGwSVj0YRM9mVyKZTQyVqCYBt4U=";
    };
  
    build-system = [
