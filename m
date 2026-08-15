@@ -1,102 +1,31 @@
 From: "Holiu618" <165534185+Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ytdownloader: 3.19.3 -> 3.22.0
-Date: Sat, 15 Aug 2026 09:43:47 +0000
-Message-ID: <552928.patch.d8a795e5cf8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ytdownloader: add Holiu618 to maintainers
+Date: Sat, 15 Aug 2026 09:43:48 +0000
+Message-ID: <552928.patch.7da5634b4d5c@nixpkgs.nixlore.dev>
 In-Reply-To: <552928@nixpkgs.nixlore.dev>
 References: <552928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552928/commits/d8a795e5cf8c654a1a38e9ed46667068c98f9c59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552928/commits/7da5634b4d5cfa1c9e887d71f7b70bf76e5d0471
 X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/yt/ytdownloader/config-dir.patch | 12 +++++-----
- pkgs/by-name/yt/ytdownloader/package.nix      | 22 ++++++++++---------
- 2 files changed, 17 insertions(+), 17 deletions(-)
+ pkgs/by-name/yt/ytdownloader/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/yt/ytdownloader/config-dir.patch b/pkgs/by-name/yt/ytdownloader/config-dir.patch
-index eb3684a24887..13b6a71a435d 100644
---- a/pkgs/by-name/yt/ytdownloader/config-dir.patch
-+++ b/pkgs/by-name/yt/ytdownloader/config-dir.patch
-@@ -1,10 +1,9 @@
- --- a/main.js
- +++ b/main.js
--@@ -13,6 +13,15 @@
-- const fs = require("fs");
-- const path = require("path");
-+@@ -19,6 +19,14 @@ const { platform } = require("os");
-+ process.env.ELECTRON_DISABLE_SECURITY_WARNINGS = "true";
-  autoUpdater.autoDownload = false;
--+
-+ 
- +// Set the config directory to XDG_CONFIG_HOME/ytdownloader
- +const xdgConfigHome = process.env.XDG_CONFIG_HOME;
- +let configDir = app.getPath('home') + "/.config/ytdownloader";
-@@ -13,6 +12,5 @@
- +}
- +app.setPath ('userData', configDir);
- +
-- /**@type {BrowserWindow} */
-- let win = null;
-- let secondaryWindow = null;
-+ const USER_DATA_PATH = app.getPath("userData");
-+ const CONFIG_FILE_PATH = path.join(USER_DATA_PATH, "ytdownloader.json");
 diff --git a/pkgs/by-name/yt/ytdownloader/package.nix b/pkgs/by-name/yt/ytdownloader/package.nix
-index 12458bf88c85..ca193fa12def 100644
+index ca193fa12def..7725aae9d0bc 100644
 --- a/pkgs/by-name/yt/ytdownloader/package.nix
 +++ b/pkgs/by-name/yt/ytdownloader/package.nix
-@@ -12,16 +12,16 @@
- 
- buildNpmPackage rec {
-   pname = "ytDownloader";
--  version = "3.19.3";
-+  version = "3.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "aandrew-me";
-     repo = "ytDownloader";
-     tag = "v${version}";
--    hash = "sha256-6HYVNtjGOQICiby4je3iYG9mPGMEXWTY+87HuUMaA2A=";
-+    hash = "sha256-zAHDBLQJa0FFX2esz7jVRnIY6aBwnoGp6Kr2jWDX+lg=";
+@@ -79,7 +79,7 @@ buildNpmPackage rec {
+     description = "Modern GUI video and audio downloader";
+     homepage = "https://github.com/aandrew-me/ytDownloader";
+     license = lib.licenses.gpl3Only;
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ Holiu618 ];
+     platforms = lib.platforms.all;
+     mainProgram = "ytdownloader";
    };
- 
--  npmDepsHash = "sha256-FiWtZBixg7iz/9YgqnhIIG6MYNql7ITOUXH7aBBv7Co=";
-+  npmDepsHash = "sha256-J/3m6HN2/gndtTrxf4rwhZtBAQUv1oQYbo8HeNLV8Xw=";
-   makeCacheWritable = true;
- 
-   nativeBuildInputs = [
-@@ -53,22 +53,24 @@ buildNpmPackage rec {
-   # Otherwise it stores config in ~/.config/Electron
-   patches = [ ./config-dir.patch ];
- 
--  # Replace hardcoded ffmpeg and ytdlp paths
--  # Also stop it from downloading ytdlp
-   postPatch = ''
--    substituteInPlace src/renderer.js \
--      --replace-fail $\{__dirname}/../ffmpeg '${lib.getExe ffmpeg-headless}' \
--      --replace-fail 'path.join(os.homedir(), ".ytDownloader", "ytdlp")' '`${lib.getExe yt-dlp}`' \
--      --replace-fail 'let ytDlpIsPresent = false;' 'let ytDlpIsPresent = true;'
-     # Disable auto-updates
-     substituteInPlace src/preferences.js \
-       --replace-warn 'const autoUpdateDisabled = getId("autoUpdateDisabled");' 'const autoUpdateDisabled = "true";'
-   '';
- 
-   postInstall = ''
-+    # Set paths to use system ffmpeg and yt-dlp to prevent downloading
-     makeWrapper ${electron}/bin/electron $out/bin/ytdownloader \
-         --add-flags $out/lib/node_modules/ytdownloader/main.js \
--        --prefix PATH : ${lib.makeBinPath [ ffmpeg-headless ]}
-+        --set YTDOWNLOADER_FFMPEG_PATH "${lib.getExe ffmpeg-headless}" \
-+        --set YTDOWNLOADER_YTDLP_PATH "${lib.getExe yt-dlp}" \
-+        --prefix PATH : ${
-+          lib.makeBinPath [
-+            ffmpeg-headless
-+            yt-dlp
-+          ]
-+        }
- 
-     install -Dm444 assets/images/icon.png $out/share/icons/hicolor/512x512/apps/ytdownloader.png
-   '';
