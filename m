@@ -1,53 +1,48 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] harmonist: fix src hash, modernize
-Date: Sat, 15 Aug 2026 03:24:33 +0000
-Message-ID: <552868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] harmonist: fix Darwin src hash
+Date: Sat, 15 Aug 2026 03:24:34 +0000
+Message-ID: <552868.patch.381bc104b088@nixpkgs.nixlore.dev>
+In-Reply-To: <552868@nixpkgs.nixlore.dev>
+References: <552868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552868/commits/381bc104b08874eaf78308db556e952820b79ecd
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **harmonist: fix Darwin src hash**
-- **harmonist: add versionCheckHook**
-- **harmonist: enable __structuredAttrs**
+Unfortunate weird darwin case-insensitivity bug...
+map-d.png vs map-D.png :(
 
-~~Not sure how but https://github.com/NixOS/nixpkgs/pull/550353 broke the build yet still passed ryantm...~~ ah... case insensitive filesystem quirk...
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552868
-base-commit: 1437d98f18b49b2f6755fec749ee441cb41555ef
+ pkgs/by-name/ha/harmonist/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ha/harmonist/package.nix b/pkgs/by-name/ha/harmonist/package.nix
+index 4a79cb375c34..006f2ca9ded1 100644
+--- a/pkgs/by-name/ha/harmonist/package.nix
++++ b/pkgs/by-name/ha/harmonist/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildGoModule,
+   fetchFromCodeberg,
+ }:
+@@ -12,7 +13,13 @@ buildGoModule (finalAttrs: {
+     owner = "anaseto";
+     repo = "harmonist";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-9cEKkvQze+hg4CwDe5epTpuQPevylwnSP5xQAVGJ/wQ=";
++    hash =
++      # darwin's case-insensitive filesystem produces a different source hash because of map-d vs map-D
++      # is this a correctness issue?
++      if stdenv.hostPlatform.isDarwin then
++        "sha256-yNPGoCvCdrmFaUjtA1p8pgPIC9ekIizhG6oMiYRFYGA="
++      else
++        "sha256-9cEKkvQze+hg4CwDe5epTpuQPevylwnSP5xQAVGJ/wQ=";
+   };
+ 
+   vendorHash = "sha256-wibNLDdykV2psOnJbMKu0EZSrrhKRxrN/OTWXmUz2FM=";
