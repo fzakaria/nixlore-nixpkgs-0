@@ -1,12 +1,12 @@
 From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emscripten: 6.0.5 -> 6.0.6
-Date: Sat, 15 Aug 2026 12:34:50 +0000
-Message-ID: <552929.r4943840146@nixpkgs.nixlore.dev>
+Date: Sat, 15 Aug 2026 12:35:17 +0000
+Message-ID: <552929.r4943840736@nixpkgs.nixlore.dev>
 In-Reply-To: <552929@nixpkgs.nixlore.dev>
 References: <552929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552929#pullrequestreview-4943840146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552929#pullrequestreview-4943840736
 X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
