@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Gccng misc fixes
-Date: Sat, 15 Aug 2026 09:07:19 +0000
-Message-ID: <551313.c5301523849@nixpkgs.nixlore.dev>
-In-Reply-To: <551313@nixpkgs.nixlore.dev>
-References: <551313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vector-blf: init at 2.4.2
+Date: Sat, 15 Aug 2026 09:35:16 +0000
+Message-ID: <551146.merged.1786786516@nixpkgs.nixlore.dev>
+In-Reply-To: <551146@nixpkgs.nixlore.dev>
+References: <551146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551313#issuecomment-5301523849
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551146
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This does not really touch stdenv stuff.  (as you can see in CI, "default stdenvs" do not get rebuilt)
+Merged into master as 5851ce0e762e82650b8f0c739cc990dc3f135ee3.
