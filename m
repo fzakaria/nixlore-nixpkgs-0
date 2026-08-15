@@ -1,44 +1,47 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noise-repellent: 0.2.0 -> 0.3.2
-Date: Sat, 15 Aug 2026 22:43:00 +0000
-Message-ID: <553138.c5304581270@nixpkgs.nixlore.dev>
-In-Reply-To: <553138@nixpkgs.nixlore.dev>
-References: <553138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph.tests: Fix dashboard test timeout, move it to bluestore test
+Date: Sat, 15 Aug 2026 22:45:14 +0000
+Message-ID: <553058.c5304588956@nixpkgs.nixlore.dev>
+In-Reply-To: <553058@nixpkgs.nixlore.dev>
+References: <553058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553138#issuecomment-5304581270
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553058#issuecomment-5304588956
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 553138`
-Commit: [`937250cb18757fd2628748e6a7c14d09823a59a8`](https://github.com/NixOS/nixpkgs/commit/937250cb18757fd2628748e6a7c14d09823a59a8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/937250cb18757fd2628748e6a7c14d09823a59a8..pull/553138/head))
-Merge: [`c0f76a587ecaa3a28fe4aed8bdd55b0d1a8cc9d6`](https://github.com/NixOS/nixpkgs/commit/c0f76a587ecaa3a28fe4aed8bdd55b0d1a8cc9d6)
-
-Triggered by @quantenzitrone (74491719)
-Logs: https://github.com/quantenzitrone/nixpkgs-review-gha/actions/runs/31912617155/attempts/1
+Command: `nixpkgs-review pr 553058 --package ceph.tests`
+Commit: `3944d5927958e0ec942bb00d72b2afb0105f7031`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 2 packages built:
 
-- libspecbleach
-- noise-repellent
+  :white_check_mark: 6 packages built:
+
+- ceph.tests.ceph-multi-node-bluestore
+- ceph.tests.ceph-multi-node-bluestore-cephfs
+- ceph.tests.ceph-multi-node-deprecated-filestore
+- ceph.tests.ceph-single-node-bluestore
+- ceph.tests.ceph-single-node-bluestore-dmcrypt
+- ceph.tests.ceph-single-node-deprecated-filestore
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 2 packages built:
 
-- libspecbleach
-- noise-repellent
+  :white_check_mark: 6 packages built:
+
+- ceph.tests.ceph-multi-node-bluestore
+- ceph.tests.ceph-multi-node-bluestore-cephfs
+- ceph.tests.ceph-multi-node-deprecated-filestore
+- ceph.tests.ceph-single-node-bluestore
+- ceph.tests.ceph-single-node-bluestore-dmcrypt
+- ceph.tests.ceph-single-node-deprecated-filestore
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- libspecbleach
+### `aarch64-darwin`
