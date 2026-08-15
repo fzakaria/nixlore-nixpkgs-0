@@ -1,47 +1,162 @@
-From: "hrenard" <hrenard@users.noreply.github.com>
+From: "Hugo Renard" <hugo.renard@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aurral: init at 2.8.0
-Date: Sat, 15 Aug 2026 13:55:57 +0000
-Message-ID: <552984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] aurral: init 2.8.0
+Date: Sat, 15 Aug 2026 13:55:58 +0000
+Message-ID: <552984.patch.396c1a93ab05@nixpkgs.nixlore.dev>
+In-Reply-To: <552984@nixpkgs.nixlore.dev>
+References: <552984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552984/commits/396c1a93ab05de7f828a2a2da1e4dd1e729ba63a
 X-GitHub-Login: hrenard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552984
-base-commit: b56ca2f3eea9b5fdc167f238d0cd93780ed8b65f
+ pkgs/by-name/au/aurral/package.json.patch |  15 +++
+ pkgs/by-name/au/aurral/package.nix        | 114 ++++++++++++++++++++++
+ 2 files changed, 129 insertions(+)
+ create mode 100644 pkgs/by-name/au/aurral/package.json.patch
+ create mode 100644 pkgs/by-name/au/aurral/package.nix
+
+diff --git a/pkgs/by-name/au/aurral/package.json.patch b/pkgs/by-name/au/aurral/package.json.patch
+new file mode 100644
+index 000000000000..2ce732affad2
+--- /dev/null
++++ b/pkgs/by-name/au/aurral/package.json.patch
+@@ -0,0 +1,15 @@
++diff --git a/package.json b/package.json
++index 5e1328e5..0f289597 100644
++--- a/package.json
+++++ b/package.json
++@@ -4,9 +4,7 @@
++   "description": "Aurral artist request manager",
++   "private": true,
++   "type": "module",
++-  "engines": {
++-    "node": "22.23.x"
++-  },
+++  "files": ["backend/*", "frontend/dist/*", "lib/*"],
++   "workspaces": [
++     "backend",
++     "frontend"
+diff --git a/pkgs/by-name/au/aurral/package.nix b/pkgs/by-name/au/aurral/package.nix
+new file mode 100644
+index 000000000000..efb66d38fc35
+--- /dev/null
++++ b/pkgs/by-name/au/aurral/package.nix
+@@ -0,0 +1,114 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  nix-update-script,
++  nodejs_26,
++  sqlite,
++  ffmpeg,
++  yt-dlp,
++  jemalloc,
++  runtimeShell,
++  makeFontsConf,
++  noto-fonts-color-emoji,
++  dejavu_fonts,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "aurral";
++  version = "2.8.0";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "lklynet";
++    repo = "aurral";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Ceo5CHIGa+98XFLazqmAyAV64rzDYqB0gvJ95AKwfUk=";
++  };
++
++  # Specifies files to package leveraging npm & nix hooks. Not used by upstream.
++  # Remove engine constraint not matching upstream dockerfile.
++  patches = [
++    ./package.json.patch
++  ];
++
++  npmDepsHash = "sha256-Qa/TcKzMEY/w8FWKMiHUeqVB9cMxxWtEwF30y0nndkg=";
++
++  nodejs = nodejs_26;
++
++  env.VITE_APP_VERSION = finalAttrs.version;
++
++  npmInstallFlags = [
++    "--include=optional"
++    "--include-workspace-root=false"
++  ];
++
++  npmBuildFlags = [ "--workspace=frontend" ];
++
++  npmPruneFlags = [
++    "--workspace=backend"
++    "--include=optional"
++    "--include-workspace-root=false"
++  ];
++
++  postInstall = ''
++    mkdir $out/bin
++    cat > $out/bin/aurral <<EOL
++    #!${runtimeShell} -e
++    export LD_PRELOAD=${lib.getLib jemalloc}/lib/libjemalloc.so
++    export LD_LIBRARY_PATH=${
++      lib.makeLibraryPath [
++        sqlite
++      ]
++    }
++    export PATH=${
++      lib.makeBinPath [
++        finalAttrs.nodejs
++        ffmpeg
++        yt-dlp
++      ]
++    }\''${PATH:+:}\$PATH
++    export FONTCONFIG_FILE=${
++      makeFontsConf {
++        fontDirectories = [
++          noto-fonts-color-emoji
++          dejavu_fonts
++        ];
++      }
++    }
++    export APP_VERSION=${finalAttrs.version}
++    export NODE_ENV=production
++    case "\$1" in
++        resetAdminPassword)
++        exec node $out/lib/node_modules/aurral/backend/scripts/resetAdminPassword.js "\$@"
++        ;;
++        server|"")
++        exec node $out/lib/node_modules/aurral/backend/server.js
++        ;;
++        -h|--help|*)
++        echo "Usage: (server|resetAdminPassword)"
++        echo
++        echo "We recommend using it in the service namespace. Example:"
++        echo "sudo nsenter -t \\\$(systemctl show --property MainPID --value aurral.service) -a -e -S follow -G follow aurral resetAdminPassword -g"
++        ;;
++    esac
++    EOL
++    chmod +x $out/bin/aurral
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Aurral is the Lidarr companion for self-hosted music discovery";
++    mainProgram = "aurral";
++    homepage = "https://aurral.org";
++    changelog = "https://github.com/lklynet/aurral/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    platforms = lib.intersectLists lib.platforms.linux (lib.platforms.x86_64 ++ lib.platforms.aarch64);
++    maintainers = with lib.maintainers; [
++      hougo
++      staticdev
++    ];
++  };
++})
