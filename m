@@ -1,25 +1,19 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omniwm: init at 0.6.3
-Date: Sat, 15 Aug 2026 18:50:53 +0000
-Message-ID: <553034.rc3790019864@nixpkgs.nixlore.dev>
-In-Reply-To: <553034.patch.622f9b32a385@nixpkgs.nixlore.dev>
-References: <553034@nixpkgs.nixlore.dev> <553034.patch.622f9b32a385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.model-checker: 1.2.12 -> 1.3.3
+Date: Sat, 15 Aug 2026 18:52:17 +0000
+Message-ID: <552936.r4944491086@nixpkgs.nixlore.dev>
+In-Reply-To: <552936@nixpkgs.nixlore.dev>
+References: <552936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553034#discussion_r3790019864
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552936#pullrequestreview-4944491086
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/om/omniwm/package.nix b/pkgs/by-name/om/omniwm/package.nix
-> @@ -0,0 +1,52 @@
-> +{
-> +  fetchurl,
-> +  libarchive,
-> +  lib,
-> +  stdenvNoCC,
-> +}:
-> +stdenvNoCC.mkDerivation (finalAttrs: rec {
+Approved.
 
-don't need `rec` and `finalAttrs`, i would just drop `rec` and use `finalAttrs.version` in the fetchurl url
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
