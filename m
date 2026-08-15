@@ -1,17 +1,30 @@
-From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: Mark packages with EOL vendored Electron as insecure
-Date: Sat, 15 Aug 2026 12:50:00 +0000
-Message-ID: <552746.r4943874494@nixpkgs.nixlore.dev>
-In-Reply-To: <552746@nixpkgs.nixlore.dev>
-References: <552746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nicegui: 3.15.0 -> 3.16.0
+Date: Sat, 15 Aug 2026 12:50:27 +0000
+Message-ID: <552940.c5302305782@nixpkgs.nixlore.dev>
+In-Reply-To: <552940@nixpkgs.nixlore.dev>
+References: <552940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552746#pullrequestreview-4943874494
-X-GitHub-Login: mio-aotearoa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552940#issuecomment-5302305782
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: mio-aotearoa <mio-aotearoa@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552940`
+Commit: `d315d2372f98d5230ebc2060186ab2323af7febe`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.nicegui
+- python313Packages.nicegui-highcharts
+- python314Packages.nicegui
+- python314Packages.nicegui-highcharts
