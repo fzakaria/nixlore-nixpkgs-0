@@ -1,12 +1,12 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/32] llvmPackages.libunwind: enable strictDeps
-Date: Sat, 15 Aug 2026 20:48:37 +0000
-Message-ID: <553112.patch.99f51bc70ce1@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/32] llvmPackages.libunwind: enable structuredAttrs
+Date: Sat, 15 Aug 2026 20:48:38 +0000
+Message-ID: <553112.patch.e3a1b84fa29b@nixpkgs.nixlore.dev>
 In-Reply-To: <553112@nixpkgs.nixlore.dev>
 References: <553112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553112/commits/99f51bc70ce11d844bfd382486542ccc2be951f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553112/commits/e3a1b84fa29b4ebb2e68d3e5d0cf4372bd74e19a
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/compilers/llvm/common/libunwind/default.nix b/pkgs/development/compilers/llvm/common/libunwind/default.nix
-index bbd33110149f..a87f773fd278 100644
+index a87f773fd278..67ac750a231e 100644
 --- a/pkgs/development/compilers/llvm/common/libunwind/default.nix
 +++ b/pkgs/development/compilers/llvm/common/libunwind/default.nix
-@@ -51,6 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
-     python3
-   ];
+@@ -76,6 +76,8 @@ stdenv.mkDerivation (finalAttrs: {
+       ln -s $out/lib/libunwind.dll.a $out/lib/libgcc_s.dll.a
+     '';
  
-+  strictDeps = true;
++  __structuredAttrs = true;
 +
-   cmakeFlags = [
-     (lib.cmakeBool "LIBUNWIND_ENABLE_SHARED" enableShared)
-     (lib.cmakeFeature "LLVM_ENABLE_RUNTIMES" "libunwind")
+   meta = llvm_meta // {
+     # Details: https://github.com/llvm/llvm-project/blob/main/libunwind/docs/index.rst
+     homepage = "https://clang.llvm.org/docs/Toolchain.html#unwind-library";
