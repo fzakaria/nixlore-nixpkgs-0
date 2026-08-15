@@ -1,30 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi{-unwrapped}: 26.5.6 -> 26.8.15
+Subject: Re: [PATCH 0/3] python3Packages.itkwasm-*: 2.0.0 -> 2.0.2
 Date: Sat, 15 Aug 2026 12:42:50 +0000
-Message-ID: <552921.c5302276502@nixpkgs.nixlore.dev>
-In-Reply-To: <552921@nixpkgs.nixlore.dev>
-References: <552921@nixpkgs.nixlore.dev>
+Message-ID: <552937.c5302276494@nixpkgs.nixlore.dev>
+In-Reply-To: <552937@nixpkgs.nixlore.dev>
+References: <552937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552921#issuecomment-5302276502
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552937#issuecomment-5302276494
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: matthiasbeyer is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 552937`
+Commit: `41e5720ba50f40472551c54cf332ea38627eae3a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- python313Packages.itkwasm-downsample
+- python313Packages.itkwasm-downsample-emscripten
+- python313Packages.itkwasm-downsample-wasi
+- python313Packages.multiscale-spatial-image
+- python313Packages.ngff-zarr
+- python314Packages.itkwasm-downsample
+- python314Packages.itkwasm-downsample-emscripten
+- python314Packages.itkwasm-downsample-wasi
+- python314Packages.multiscale-spatial-image
+- python314Packages.ngff-zarr
