@@ -1,17 +1,17 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mnemon: init at 0.2.14
-Date: Sat, 15 Aug 2026 18:16:09 +0000
-Message-ID: <552871.r4944426438@nixpkgs.nixlore.dev>
-In-Reply-To: <552871@nixpkgs.nixlore.dev>
-References: <552871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codediff-nvim: 2.66.0 -> 2.67.0
+Date: Sat, 15 Aug 2026 18:16:25 +0000
+Message-ID: <553046.r4944426817@nixpkgs.nixlore.dev>
+In-Reply-To: <553046@nixpkgs.nixlore.dev>
+References: <553046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552871#pullrequestreview-4944426438
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553046#pullrequestreview-4944426817
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
