@@ -1,13 +1,13 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] writers.writeNu: check using nushell's nu-check built-in
-Date: Sat, 15 Aug 2026 14:16:18 +0000
-Message-ID: <526412.rc3789525393@nixpkgs.nixlore.dev>
-In-Reply-To: <526412.patch.772d673fc0f7@nixpkgs.nixlore.dev>
-References: <526412@nixpkgs.nixlore.dev> <526412.patch.772d673fc0f7@nixpkgs.nixlore.dev>
+Date: Sat, 15 Aug 2026 22:20:14 +0000
+Message-ID: <526412.rc3790387146@nixpkgs.nixlore.dev>
+In-Reply-To: <526412.rc3789525393@nixpkgs.nixlore.dev>
+References: <526412@nixpkgs.nixlore.dev> <526412.rc3789525393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526412#discussion_r3789525393
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526412#discussion_r3790387146
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      ) name
 > +      makeScriptWriter (argsOrScript // { inherit interpreter check; }) name
 
-Imo this is better since it allows user to overwrite the check.
-
-```suggestion
-      makeScriptWriter ({ inherit check; } // argsOrScript // { inherit interpreter; }) name
-```
+Right! Thanks!
