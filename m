@@ -1,34 +1,21 @@
-From: "michaelvanstraten" <michaelvanstraten@users.noreply.github.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fosrl-pangolin: fix permission issues
-Date: Sat, 15 Aug 2026 17:43:27 +0000
-Message-ID: <548313.rc3789896659@nixpkgs.nixlore.dev>
-In-Reply-To: <548313.rc3767030249@nixpkgs.nixlore.dev>
-References: <548313@nixpkgs.nixlore.dev> <548313.rc3767030249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qmplay2: 26.06.27 -> 26.08.02
+Date: Sat, 15 Aug 2026 18:24:42 +0000
+Message-ID: <548515.rc3789972166@nixpkgs.nixlore.dev>
+In-Reply-To: <548515.rc3789705703@nixpkgs.nixlore.dev>
+References: <548515@nixpkgs.nixlore.dev> <548515.rc3789705703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548313#discussion_r3789896659
-X-GitHub-Login: michaelvanstraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515#discussion_r3789972166
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/fosrl-pangolin/package.nix b/pkgs/by-name/fo/fosrl-pangolin/package.nix
-> @@ -130,7 +130,9 @@ buildNpmPackage (finalAttrs: {
->                 dir:
->                 "test -f ${dir}/.nix_skip_setup || { rm -${lib.optionalString (dir == ".next") "r"}f ${dir} && ${
->                   if (dir == ".next") then "cp -rd" else "ln -s"
-> -               } ${placeholder "out"}/share/pangolin/${dir} .; }"
-> +               } ${placeholder "out"}/share/pangolin/${dir} .${
+> diff --git a/pkgs/by-name/qm/qmplay2/sources.nix b/pkgs/by-name/qm/qmplay2/sources.nix
+> @@ -21,13 +21,13 @@
+>      let
+>        self = {
+>          pname = "vulkan-headers";
 
-I have this in my personal overrides that I need to upstream:
-
-```nix
-          package = pkgs.fosrl-pangolin.overrideAttrs (
-            final: prev: {
-              postInstall = (prev.postInstall or "") + ''
-                rm -rf $out/share/pangolin/.next/cache
-                ln -s /var/cache/pangolin $out/share/pangolin/.next/cache
-              '';
-            }
-          );
-```
+I just bumped the pinned version to a newer one, and it compiled fine. I can try switching to the global vulkan-headers package if that's preferred.
