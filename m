@@ -1,15 +1,27 @@
-From: "safwannoobcoder" <safwannoobcoder@users.noreply.github.com>
+From: "EllianCarlos" <EllianCarlos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waterfox: init at 6.6.17
-Date: Sat, 15 Aug 2026 17:45:58 +0000
-Message-ID: <552815.closed.1786815958@nixpkgs.nixlore.dev>
-In-Reply-To: <552815@nixpkgs.nixlore.dev>
-References: <552815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mnemon: init at 0.2.14
+Date: Sat, 15 Aug 2026 17:46:30 +0000
+Message-ID: <552871.rc3789902270@nixpkgs.nixlore.dev>
+In-Reply-To: <552871.rc3788689852@nixpkgs.nixlore.dev>
+References: <552871@nixpkgs.nixlore.dev> <552871.rc3788689852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552815
-X-GitHub-Login: safwannoobcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552871#discussion_r3789902270
+X-GitHub-Login: EllianCarlos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/mn/mnemon/package.nix b/pkgs/by-name/mn/mnemon/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  vendorHash = "sha256-h8gGcff5mheT3kt7UFR2+yQffG52gu/zWqbREzmID/w=";
+> +
+> +  __structuredAttrs = true;
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+
+Will fix it, thanks!
