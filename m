@@ -1,49 +1,251 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "Mistyttm" <contact@mistyttm.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jellystat: init at 1.1.11
-Date: Sat, 15 Aug 2026 09:25:41 +0000
-Message-ID: <552923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellystat: init at 1.1.11
+Date: Sat, 15 Aug 2026 09:25:42 +0000
+Message-ID: <552923.patch.3ea3d743cf7d@nixpkgs.nixlore.dev>
+In-Reply-To: <552923@nixpkgs.nixlore.dev>
+References: <552923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552923/commits/3ea3d743cf7def854d9afcdc019647d751148477
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the jellystat package. This is a fairly widely used equivalent to tautulli but for jellyfin. Upstream is going through a re-write apparently, but this version is still maintained. I've been maintaining this package for a few months now and figure others might find use for this being native
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552923
-base-commit: 2e2198bc110ddb485bc106f86831d09c9ecbc8c1
+ pkgs/by-name/je/jellystat/package.nix         |  66 ++++++++
+ .../je/jellystat/remove-hardcoded-path.patch  | 151 ++++++++++++++++++
+ 2 files changed, 217 insertions(+)
+ create mode 100644 pkgs/by-name/je/jellystat/package.nix
+ create mode 100644 pkgs/by-name/je/jellystat/remove-hardcoded-path.patch
+
+diff --git a/pkgs/by-name/je/jellystat/package.nix b/pkgs/by-name/je/jellystat/package.nix
+new file mode 100644
+index 000000000000..94a5321cd40c
+--- /dev/null
++++ b/pkgs/by-name/je/jellystat/package.nix
+@@ -0,0 +1,66 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  makeWrapper,
++  nodejs_22,
++}:
++buildNpmPackage (finalAttrs: {
++  pname = "jellystat";
++  version = "1.1.11";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "CyferShepard";
++    repo = "Jellystat";
++    tag = finalAttrs.version;
++    hash = "sha256-HuLSXhj90fPfxv5qyCVCY67w07WwTBGp220iG9dGZyk=";
++  };
++
++  patches = [
++    ./remove-hardcoded-path.patch
++  ];
++
++  npmDepsFetcherVersion = 2;
++
++  npmDepsHash = "sha256-yfcrBLbD11x3Siqv670jw8A3K11DrwnBj0VSC64JBP0=";
++
++  makeCacheWritable = true;
++
++  nodejs = nodejs_22;
++
++  npmPackFlags = [ "--ignore-scripts" ];
++  npmFlags = [ "--legacy-peer-deps" ];
++
++  env.NODE_OPTIONS = "--openssl-legacy-provider";
++
++  postPatch = ''
++    substituteInPlace backend/server.js \
++      --replace-fail "const PORT = 3000;" "const PORT = Number(process.env.JS_PORT || 3000);"
++  '';
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/jellystat $out/bin
++    cp -r . $out/share/jellystat/
++
++    makeWrapper ${nodejs_22}/bin/node $out/bin/jellystat \
++      --chdir $out/share/jellystat \
++      --add-flags $out/share/jellystat/backend/server.js
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "Jellystat is a free and open source Statistics App for Jellyfin";
++    homepage = "https://github.com/CyferShepard/Jellystat";
++    license = licenses.mit;
++    maintainers = with maintainers; [ mistyttm ];
++    mainProgram = "jellystat";
++    platforms = platforms.linux;
++  };
++})
+diff --git a/pkgs/by-name/je/jellystat/remove-hardcoded-path.patch b/pkgs/by-name/je/jellystat/remove-hardcoded-path.patch
+new file mode 100644
+index 000000000000..08564c6e4d15
+--- /dev/null
++++ b/pkgs/by-name/je/jellystat/remove-hardcoded-path.patch
+@@ -0,0 +1,151 @@
++diff --git a/backend/classes/backup.js b/backend/classes/backup.js
++index 981b7d6..c6b4124 100644
++--- a/backend/classes/backup.js
+++++ b/backend/classes/backup.js
++@@ -15,7 +15,9 @@ const postgresPassword = process.env.POSTGRES_PASSWORD;
++ const postgresIp = process.env.POSTGRES_IP;
++ const postgresPort = process.env.POSTGRES_PORT;
++ const postgresDatabase = process.env.POSTGRES_DB || "jfstat";
++-const backupfolder = "backup-data";
+++const backupfolder = process.env.JS_BACKUP_DIR
+++  ? path.resolve(process.env.JS_BACKUP_DIR)
+++  : path.join(__dirname, "..", "backup-data");
++ 
++ function checkFolderWritePermission(folderPath) {
++   try {
++@@ -51,7 +53,7 @@ async function backup(refLog) {
++ 
++   try {
++     let now = dayjs();
++-    const backuppath = "./" + backupfolder;
+++    const backuppath = backupfolder;
++ 
++     if (!fs.existsSync(backuppath)) {
++       fs.mkdirSync(backuppath);
++@@ -79,7 +81,7 @@ async function backup(refLog) {
++     }
++ 
++     // const backupPath = `../backup-data/backup_${now.format('YYYY-MM-DD HH-mm-ss')}.json`;
++-    const directoryPath = path.join(__dirname, "..", backupfolder, `backup_${now.format("YYYY-MM-DD HH-mm-ss")}.json`);
+++    const directoryPath = path.join(backupfolder, `backup_${now.format("YYYY-MM-DD HH-mm-ss")}.json`);
++     refLog.logData.push({ color: "yellow", Message: "Begin Backup " + directoryPath });
++     const stream = fs.createWriteStream(directoryPath, { flags: "a" });
++     stream.on("error", async (error) => {
++@@ -105,7 +107,7 @@ async function backup(refLog) {
++ 
++     //Cleanup excess backups
++     let deleteCount = 0;
++-    const directoryPathDelete = path.join(__dirname, "..", backupfolder);
+++    const directoryPathDelete = backupfolder;
++ 
++     const files = await new Promise((resolve, reject) => {
++       fs.readdir(directoryPathDelete, (err, files) => {
++@@ -132,7 +134,7 @@ async function backup(refLog) {
++     fileData = fileData.sort((a, b) => new Date(b.datecreated) - new Date(a.datecreated)).slice(5);
++ 
++     for (var oldBackup of fileData) {
++-      const oldBackupFile = path.join(__dirname, "..", backupfolder, oldBackup.name);
+++      const oldBackupFile = path.join(backupfolder, oldBackup.name);
++ 
++       await new Promise((resolve, reject) => {
++         fs.unlink(oldBackupFile, (err) => {
++diff --git a/backend/classes/env.js b/backend/classes/env.js
++index afb76e7..5863934 100644
++--- a/backend/classes/env.js
+++++ b/backend/classes/env.js
++@@ -16,7 +16,12 @@ async function writeEnvVariables() {
++   const envContent = `window.env = ${JSON.stringify(envVariables, null, 2)};`;
++ 
++   // Define the output file path
++-  const outputPath = path.join(__dirname, "..", "..", "dist", "env.js");
+++  const envDir = process.env.JS_ENV_DIR ? path.resolve(process.env.JS_ENV_DIR) : path.join(__dirname, "..", "..", "dist");
+++  const outputPath = path.join(envDir, "env.js");
+++
+++  if (process.env.JS_ENV_DIR) {
+++    fs.mkdirSync(envDir, { recursive: true });
+++  }
++ 
++   // Write the environment variables to the file
++   fs.writeFile(outputPath, envContent, "utf8", (err) => {
++diff --git a/backend/routes/backup.js b/backend/routes/backup.js
++index cfc3d3f..12d9b32 100644
++--- a/backend/routes/backup.js
+++++ b/backend/routes/backup.js
++@@ -25,7 +25,9 @@ const postgresPort = process.env.POSTGRES_PORT;
++ const postgresDatabase = process.env.POSTGRES_DB || "jfstat";
++ const postgresSslRejectUnauthorized = process.env.POSTGRES_SSL_REJECT_UNAUTHORIZED === undefined ? true : process.env.POSTGRES_SSL_REJECT_UNAUTHORIZED === "true";
++ 
++-const backupfolder = "backup-data";
+++const backupfolder = process.env.JS_BACKUP_DIR
+++  ? path.resolve(process.env.JS_BACKUP_DIR)
+++  : path.join(__dirname, "..", "backup-data");
++ 
++ // Restore function
++ 
++@@ -187,7 +189,7 @@ router.get("/restore/:filename", async (req, res) => {
++     Logging.insertLog(uuid, triggertype.Manual, taskName.restore);
++ 
++     const filename = sanitizeFilename(req.params.filename);
++-    const filePath = path.join(__dirname, "..", backupfolder, filename);
+++    const filePath = path.join(backupfolder, filename);
++ 
++     await restore(filePath, refLog);
++     Logging.updateLog(uuid, refLog.logData, taskstate.SUCCESS);
++@@ -202,7 +204,7 @@ router.get("/restore/:filename", async (req, res) => {
++ 
++ router.get("/files", (req, res) => {
++   try {
++-    const directoryPath = path.join(__dirname, "..", backupfolder);
+++    const directoryPath = backupfolder;
++     fs.readdir(directoryPath, (err, files) => {
++       if (err) {
++         res.status(500).send("Unable to read directory");
++@@ -229,7 +231,7 @@ router.get("/files", (req, res) => {
++ //download backup file
++ router.get("/files/:filename", (req, res) => {
++   const filename = sanitizeFilename(req.params.filename);
++-  const filePath = path.join(__dirname, "..", backupfolder, filename);
+++  const filePath = path.join(backupfolder, filename);
++   res.download(filePath);
++ });
++ 
++@@ -237,7 +239,7 @@ router.get("/files/:filename", (req, res) => {
++ router.delete("/files/:filename", (req, res) => {
++   try {
++     const filename = sanitizeFilename(req.params.filename);
++-    const filePath = path.join(__dirname, "..", backupfolder, filename);
+++    const filePath = path.join(backupfolder, filename);
++ 
++     fs.unlink(filePath, (err) => {
++       if (err) {
++@@ -256,7 +258,7 @@ router.delete("/files/:filename", (req, res) => {
++ 
++ const storage = multer.diskStorage({
++   destination: function (req, file, cb) {
++-    cb(null, path.join(__dirname, "..", backupfolder)); // Set the destination folder for uploaded files
+++    cb(null, backupfolder); // Set the destination folder for uploaded files
++   },
++   filename: function (req, file, cb) {
++     cb(null, file.originalname); // Set the file name
++diff --git a/backend/server.js b/backend/server.js
++index d70975d..1898ec6 100644
++--- a/backend/server.js
+++++ b/backend/server.js
++@@ -106,6 +106,17 @@ const findFile = (dir, fileName) => {
++ 
++ const root = path.join(__dirname, "..", "dist");
++ 
+++// When JS_ENV_DIR is set, env.js is written outside of `root` (e.g. because
+++// `root` lives on a read-only filesystem), so serve it explicitly from
+++// there instead of relying on the findFile() lookup below, which only
+++// searches under `root`.
+++if (process.env.JS_ENV_DIR) {
+++  const envDir = path.resolve(process.env.JS_ENV_DIR);
+++  app.get(/\/env\.js$/, (req, res) => {
+++    res.sendFile(path.join(envDir, "env.js"));
+++  });
+++}
+++
++ //hacky middleware to handle basename changes for UI
++ 
++ app.use((req, res, next) => {
+\ No newline at end of file
