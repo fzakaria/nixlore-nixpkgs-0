@@ -1,30 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-vault: 7.13.3 -> 7.13.4
-Date: Sat, 15 Aug 2026 19:44:45 +0000
-Message-ID: <553069.c5303927962@nixpkgs.nixlore.dev>
-In-Reply-To: <553069@nixpkgs.nixlore.dev>
-References: <553069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nnn: 5.2 -> 5.3
+Date: Sat, 15 Aug 2026 19:46:22 +0000
+Message-ID: <553077.c5303933986@nixpkgs.nixlore.dev>
+In-Reply-To: <553077@nixpkgs.nixlore.dev>
+References: <553077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553069#issuecomment-5303927962
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553077#issuecomment-5303933986
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@er0k wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: er0k is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: er0k is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 553077`
+Commit: [`dd5b6da26288d35dd0d3bf1d2c8b4f1ab0b0946d`](https://github.com/NixOS/nixpkgs/commit/dd5b6da26288d35dd0d3bf1d2c8b4f1ab0b0946d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dd5b6da26288d35dd0d3bf1d2c8b4f1ab0b0946d..pull/553077/head))
+Merge: [`abce24f4929176bfc8d3a4cf4de35809276f7032`](https://github.com/NixOS/nixpkgs/commit/abce24f4929176bfc8d3a4cf4de35809276f7032)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/31904681601/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- nnn
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- nnn
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- nnn
