@@ -1,15 +1,18 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libevent: enable strictDeps, enable structuredAttrs, modernize
-Date: Sat, 15 Aug 2026 11:57:20 +0000
-Message-ID: <551849.merged.1786795040@nixpkgs.nixlore.dev>
-In-Reply-To: <551849@nixpkgs.nixlore.dev>
-References: <551849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.17.3 -> 0.17.5
+Date: Sat, 15 Aug 2026 12:09:21 +0000
+Message-ID: <551810.c5302155000@nixpkgs.nixlore.dev>
+In-Reply-To: <551810@nixpkgs.nixlore.dev>
+References: <551810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551849
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551810#issuecomment-5302155000
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 68e064f313474bdd77a807d10f5eb8fc5290c4a6.
+changelog: https://github.com/modrinth/code/releases/tag/v0.17.5
+diff: https://github.com/modrinth/code/compare/v0.17.3...v0.17.5
+
+SGTM.
