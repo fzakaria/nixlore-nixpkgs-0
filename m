@@ -1,19 +1,19 @@
-From: "tmssngr" <tmssngr@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smartgit: 26.1.050 -> 26.1.052
-Date: Sat, 15 Aug 2026 06:12:42 +0000
-Message-ID: <552736.r4943068705@nixpkgs.nixlore.dev>
-In-Reply-To: <552736@nixpkgs.nixlore.dev>
-References: <552736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keepingyouawake: init at 1.6.8
+Date: Sat, 15 Aug 2026 06:15:28 +0000
+Message-ID: <552849.r4943072513@nixpkgs.nixlore.dev>
+In-Reply-To: <552849@nixpkgs.nixlore.dev>
+References: <552849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552736#pullrequestreview-4943068705
-X-GitHub-Login: tmssngr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552849#pullrequestreview-4943072513
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good to me. Though I haven't checked the hash.
+Welcome to Nixpkgs!
 
-Reviewed-by: tmssngr <tmssngr@users.noreply.github.com>
+Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
