@@ -1,15 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetty: 12.1.11 -> 12.1.12
-Date: Sat, 15 Aug 2026 01:08:32 +0000
-Message-ID: <551432.merged.1786756112@nixpkgs.nixlore.dev>
-In-Reply-To: <551432@nixpkgs.nixlore.dev>
-References: <551432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rot8: 1.0.0 -> 1.0.1
+Date: Sat, 15 Aug 2026 01:12:54 +0000
+Message-ID: <551258.merged.1786756374@nixpkgs.nixlore.dev>
+In-Reply-To: <551258@nixpkgs.nixlore.dev>
+References: <551258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551258
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6238a73900ad1f23b4e79b35cfb21fe2468c2d3d.
+Merged into master as 9b74e4a80209724a17f42429e830f5fbaefe17c1.
