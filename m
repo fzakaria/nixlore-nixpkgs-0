@@ -1,8 +1,8 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ananicy-cpp: fix missing <cstring> include with glibc 2.42
-Date: Sat, 15 Aug 2026 21:08:06 +0000
-Message-ID: <552211.closed.1786828086@nixpkgs.nixlore.dev>
+Date: Sat, 15 Aug 2026 21:08:10 +0000
+Message-ID: <552211.reopened.1786828090@nixpkgs.nixlore.dev>
 In-Reply-To: <552211@nixpkgs.nixlore.dev>
 References: <552211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
