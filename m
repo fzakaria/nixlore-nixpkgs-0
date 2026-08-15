@@ -1,44 +1,43 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] steampipe: 2.3.6 -> 2.4.5
-Date: Sat, 15 Aug 2026 17:32:38 +0000
-Message-ID: <553013.r4944348870@nixpkgs.nixlore.dev>
-In-Reply-To: <553013@nixpkgs.nixlore.dev>
-References: <553013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-plugins: 1.2.33 -> 1.2.34
+Date: Sat, 15 Aug 2026 17:38:00 +0000
+Message-ID: <552991.c5303433325@nixpkgs.nixlore.dev>
+In-Reply-To: <552991@nixpkgs.nixlore.dev>
+References: <552991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553013#pullrequestreview-4944348870
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552991#issuecomment-5303433325
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#553013](https://github.com/NixOS/nixpkgs/pull/553013)
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5941a8`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5941a8f7e111045780febc797a0203413ce720d))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
 
-Command: `nixpkgs-review pr 553013`
-Commit: [`bfa7afb902d66c4eecad2a210d326de2a257db7a`](https://github.com/NixOS/nixpkgs/commit/bfa7afb902d66c4eecad2a210d326de2a257db7a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bfa7afb902d66c4eecad2a210d326de2a257db7a..pull/553013/head))
-Merge: [`7d7bd31a41163a5685129280d25c2ae03b865f05`](https://github.com/NixOS/nixpkgs/commit/7d7bd31a41163a5685129280d25c2ae03b865f05)
+Command: `nixpkgs-review pr 552991`
+Commit: [`dcea481fb14d3910a4a1b6fd4cbf9c59dbb1fe55`](https://github.com/NixOS/nixpkgs/commit/dcea481fb14d3910a4a1b6fd4cbf9c59dbb1fe55) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dcea481fb14d3910a4a1b6fd4cbf9c59dbb1fe55..pull/552991/head))
+Merge: [`d0fbcaa7136a2da4613c90c54e25db7ffdc7ea83`](https://github.com/NixOS/nixpkgs/commit/d0fbcaa7136a2da4613c90c54e25db7ffdc7ea83)
 
-Logs: https://github.com/Holiu618/nixpkgs-review-gha/actions/runs/31897579260/attempts/1
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/31893305807/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- steampipe
+- easyeffects
+- gnomeExtensions.easyeffects-preset-selector
+- lsp-plugins
+- pulseeffects-legacy
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- steampipe
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- steampipe
+- easyeffects
+- gnomeExtensions.easyeffects-preset-selector
+- lsp-plugins
+- pulseeffects-legacy
