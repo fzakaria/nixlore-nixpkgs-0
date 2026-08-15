@@ -1,49 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emscripten: 6.0.5 -> 6.0.6
-Date: Sat, 15 Aug 2026 09:45:45 +0000
-Message-ID: <552929.patch.5bf2285dd8bb@nixpkgs.nixlore.dev>
-In-Reply-To: <552929@nixpkgs.nixlore.dev>
-References: <552929@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.claude-agent-sdk: 0.2.138 -> 0.2.139
+Date: Sat, 15 Aug 2026 09:46:59 +0000
+Message-ID: <552930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552929/commits/5bf2285dd8bb60cf415947456b71dca8c3521597
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552930
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/emscripten/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/anthropics/claude-agent-sdk-python/compare/v0.2.138...v0.2.139
 
-diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
-index 28cc69a4cb4d..b7f14eb14e8f 100644
---- a/pkgs/development/compilers/emscripten/default.nix
-+++ b/pkgs/development/compilers/emscripten/default.nix
-@@ -22,7 +22,7 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "emscripten";
--  version = "6.0.5";
-+  version = "6.0.6";
- 
-   llvmEnv = symlinkJoin {
-     name = "emscripten-llvm-${version}";
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-     name = "emscripten-node-modules-${version}";
-     inherit pname version src;
- 
--    npmDepsHash = "sha256-iVK19noxfVIduglYPyqWcTN1DABgZKzhU63BuGj5kMM=";
-+    npmDepsHash = "sha256-kvWxM0Omq5y6y3vuwFs2Tb2/u9AAwxvmBJWeVhAQagk=";
- 
-     dontBuild = true;
- 
-@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "emscripten-core";
-     repo = "emscripten";
--    hash = "sha256-OhLNKqlWGseAN6Qqes5Iu6B7pQ9w9bJmLhMBFb/Rr68=";
-+    hash = "sha256-yb8TcrVQC2Qbpe55+WXnruxTg6bmPX4bTmKPQOYlj54=";
-     rev = version;
-   };
- 
+Changelog: https://github.com/anthropics/claude-agent-sdk-python/blob/v0.2.139/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552930
+base-commit: 5851ce0e762e82650b8f0c739cc990dc3f135ee3
