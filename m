@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "markasoftware" <markasoftware@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zingo-pc: init at 2.0.28-204
-Date: Sat, 15 Aug 2026 16:43:27 +0000
-Message-ID: <541239.rc3789789256@nixpkgs.nixlore.dev>
-In-Reply-To: <541239.patch.ae27a4751bf2@nixpkgs.nixlore.dev>
-References: <541239@nixpkgs.nixlore.dev> <541239.patch.ae27a4751bf2@nixpkgs.nixlore.dev>
+Date: Sat, 15 Aug 2026 18:48:59 +0000
+Message-ID: <541239.rc3790016398@nixpkgs.nixlore.dev>
+In-Reply-To: <541239.rc3789789256@nixpkgs.nixlore.dev>
+References: <541239@nixpkgs.nixlore.dev> <541239.rc3789789256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541239#discussion_r3789789256
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541239#discussion_r3790016398
+X-GitHub-Login: markasoftware
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  saplingOutputParams = fetchurl {
 > +    url = "https://download.z.cash/downloads/sapling-output.params";
 
-Please use that through web.archive.org
+any reason why? I see many (most) cases throughout nixpkgs where non-archive urls are used with `fetchurl`.
