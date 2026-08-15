@@ -1,27 +1,15 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zoneminder: 1.38.3 -> 1.38.4, enable nix-update-script
-Date: Sat, 15 Aug 2026 16:39:37 +0000
-Message-ID: <553031.c5303202083@nixpkgs.nixlore.dev>
-In-Reply-To: <553031@nixpkgs.nixlore.dev>
-References: <553031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flycast: add tallesCoelho as maintainer
+Date: Sat, 15 Aug 2026 16:40:30 +0000
+Message-ID: <552955.merged.1786812030@nixpkgs.nixlore.dev>
+In-Reply-To: <552955@nixpkgs.nixlore.dev>
+References: <552955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553031#issuecomment-5303202083
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552955
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 553031`
-Commit: `3fc214489d62a07f8212f316e3cedd32f6cf4721`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zoneminder
+Merged into master as e162cb12fa93e7833e7c823c7ad150f247969c4e.
