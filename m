@@ -1,27 +1,22 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prettier: adjust method of loading prettier plugins
-Date: Sat, 15 Aug 2026 10:11:14 +0000
-Message-ID: <551820.rc3789157704@nixpkgs.nixlore.dev>
-In-Reply-To: <551820.rc3773388293@nixpkgs.nixlore.dev>
-References: <551820@nixpkgs.nixlore.dev> <551820.rc3773388293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-notify_push: 1.3.5 -> 1.4.0
+Date: Sat, 15 Aug 2026 10:13:55 +0000
+Message-ID: <552014.c5301768393@nixpkgs.nixlore.dev>
+In-Reply-To: <552014@nixpkgs.nixlore.dev>
+References: <552014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551820#discussion_r3789157704
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552014#issuecomment-5301768393
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prettier/package.nix b/pkgs/by-name/pr/prettier/package.nix
-> @@ -10,7 +11,15 @@
-> [...]
-> +  # providing prettier plugins (can be used in combination):
-> +  # adding plugins that can be loaded by name via `.prettierrc` config
-> +  # works better with other non-nix prettier users
-> +  # e.g. `prettier.override { plugins = [ pkgs.prettier-plugin-go-template ]; }`
->    plugins ? [ ],
-> +  # adding plugins via the `--plugin` flag which will auto load them
-> +  # e.g. prettier.override { plugins-always-on = [ pkgs.prettier-plugin-go-template ]; }
-> +  plugins-always-on ? [ ],
+I just cherry-picked this commit on top of unstable to verify it still works and for my setup it does:
 
-I'm not trying to argue for the removal of the "always on" plugin feature, I'm just saying having any kind of `X` and `X-with-suffix` pair of options is going to be confusing to a new user. Are they additive? If not, which one takes precedence? The comments should be explicit about this, and the options should have clear names, even if that means renaming the existing option.
+```
+nextcloud-app-notify_push: 1.3.5 → 1.4.0, 200.1 KiB
+notify_push: 1.3.5 → 1.4.0, 57.5 KiB
+```
+
+If you have a good idea how to prevent similar errors in the future, feel free to drop a PR.
