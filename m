@@ -1,12 +1,12 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprland: use packaged udis86, udis86: update
-Date: Sat, 15 Aug 2026 22:07:19 +0000
-Message-ID: <542362.c5304456347@nixpkgs.nixlore.dev>
-In-Reply-To: <542362@nixpkgs.nixlore.dev>
-References: <542362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] glaze: disable SSL support by default, drop stale interop option
+Date: Sat, 15 Aug 2026 22:31:24 +0000
+Message-ID: <542366.c5304540735@nixpkgs.nixlore.dev>
+In-Reply-To: <542366@nixpkgs.nixlore.dev>
+References: <542366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542362#issuecomment-5304456347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542366#issuecomment-5304540735
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
 
-Command: `nixpkgs-review pr 542362`
-Commit: [`053ca3ef7ae333fbca67504b03e9d71eaaaa4c96`](https://github.com/NixOS/nixpkgs/commit/053ca3ef7ae333fbca67504b03e9d71eaaaa4c96) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/053ca3ef7ae333fbca67504b03e9d71eaaaa4c96..pull/542362/head))
-Merge: [`7092ef088417b7f59b5ab6298d4a3910cad9eda5`](https://github.com/NixOS/nixpkgs/commit/7092ef088417b7f59b5ab6298d4a3910cad9eda5)
+Command: `nixpkgs-review pr 542366`
+Commit: [`2c93b0ebf8d61870f5c3d6ccc65a3b90b4f5c9eb`](https://github.com/NixOS/nixpkgs/commit/2c93b0ebf8d61870f5c3d6ccc65a3b90b4f5c9eb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2c93b0ebf8d61870f5c3d6ccc65a3b90b4f5c9eb..pull/542366/head))
+Merge: [`fea37aa2e2ac4c5ca248d5450d30f00194f2ffb4`](https://github.com/NixOS/nixpkgs/commit/fea37aa2e2ac4c5ca248d5450d30f00194f2ffb4)
 
-Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/31909248001/attempts/1
+Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/31909632270/attempts/1
 
 ---
 ### `x86_64-linux`
@@ -32,14 +32,10 @@ Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/31909248001/att
 - hyprlandPlugins.hyprsplit
 - hyprlandPlugins.imgborders
 
-  :white_check_mark: 23 packages built:
+  :white_check_mark: 21 packages built:
 
-- factor-lang (factor-lang-0_101, factorPackages-0_101.factor-lang, factorPackages.factor-lang)
-- factor-lang-0_100 (factorPackages-0_100.factor-lang)
-- factor-lang-0_99 (factorPackages-0_99.factor-lang)
-- factorPackages-0_100.factor-no-gui
-- factorPackages.factor-no-gui (factorPackages-0_101.factor-no-gui)
-- factorPackages-0_99.factor-no-gui
+- contour
+- glaze
 - grimblast
 - hdrop
 - hyprland
@@ -54,8 +50,10 @@ Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/31909248001/att
 - hyprshade
 - hyprshell
 - hyprshot
+- hyprshutdown
 - nwg-panel
-- udis86
+- termbench-pro
+- vicinae
 - xdg-desktop-portal-hyprland
 
 ---
@@ -68,8 +66,10 @@ Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/31909248001/att
 - hyprlandPlugins.hyprsplit
 - hyprlandPlugins.imgborders
 
-  :white_check_mark: 17 packages built:
+  :white_check_mark: 21 packages built:
 
+- contour
+- glaze
 - grimblast
 - hdrop
 - hyprland
@@ -84,13 +84,21 @@ Logs: https://github.com/qweered/nixpkgs-review-gha/actions/runs/31909248001/att
 - hyprshade
 - hyprshell
 - hyprshot
+- hyprshutdown
 - nwg-panel
-- udis86
+- termbench-pro
+- vicinae
 - xdg-desktop-portal-hyprland
 
 ---
 ### `aarch64-darwin` (sandbox = false)
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- udis86
+- contour
+
+  :white_check_mark: 3 packages built:
+
+- glaze
+- termbench-pro
+- vicinae
