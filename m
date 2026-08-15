@@ -1,48 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rekor-cli: 1.5.1 -> 1.5.2
-Date: Sat, 15 Aug 2026 14:37:54 +0000
-Message-ID: <552996.patch.fad5e1dcc632@nixpkgs.nixlore.dev>
-In-Reply-To: <552996@nixpkgs.nixlore.dev>
-References: <552996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] fulcio: 1.8.5 -> 1.8.6
+Date: Sat, 15 Aug 2026 14:38:29 +0000
+Message-ID: <552997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552996/commits/fad5e1dcc63212c73dde29ed6b087cafc75b15b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552997
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1186b0abd02f3a5715ee231c4aa93fcbc563dacd)
----
- pkgs/tools/security/rekor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #524667.
 
-diff --git a/pkgs/tools/security/rekor/default.nix b/pkgs/tools/security/rekor/default.nix
-index 625ae654a3d7..4e080f972acd 100644
---- a/pkgs/tools/security/rekor/default.nix
-+++ b/pkgs/tools/security/rekor/default.nix
-@@ -15,13 +15,13 @@ let
-     }:
-     buildGoModule rec {
-       inherit pname;
--      version = "1.5.1";
-+      version = "1.5.2";
- 
-       src = fetchFromGitHub {
-         owner = "sigstore";
-         repo = "rekor";
-         rev = "v${version}";
--        hash = "sha256-ZaeacpzdBG3QBGPQ0rTW8cJyTe5S8ff6OIVv1/VcbL4=";
-+        hash = "sha256-imtdI8nWII2l24FgWXVU0LKg4hYmZHi6DGzenoEfOgA=";
-         # populate values that require us to use git. By doing this in postFetch we
-         # can delete .git afterwards and maintain better reproducibility of the src.
-         leaveDotGit = true;
-@@ -34,7 +34,7 @@ let
-         '';
-       };
- 
--      vendorHash = "sha256-xrsiFrC8o4l1nPvxNzsXPY9nshKsy5sVei8yHAee46s=";
-+      vendorHash = "sha256-QxIw3rGTntNpLNhLZq9G6OiuTd+UbjA5B60TYBqFiSY=";
- 
-       nativeBuildInputs = [ installShellFiles ];
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552997
+base-commit: fb6190b5a8b6f3aea028ee65e874b519596d92b9
