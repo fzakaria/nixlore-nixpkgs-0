@@ -1,74 +1,47 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotip: 0.9.0 -> 0.10.1
-Date: Sat, 15 Aug 2026 20:14:03 +0000
-Message-ID: <553070.c5304037673@nixpkgs.nixlore.dev>
-In-Reply-To: <553070@nixpkgs.nixlore.dev>
-References: <553070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.lookyloo-models: 0.3.0 -> 0.3.1, python3Packages.playwrightcapture: 1.40.5 -> 1.40.8, python3Packages.lacuscore: 1.25.1 -> 1.25.2
+Date: Sat, 15 Aug 2026 20:14:19 +0000
+Message-ID: <553093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553070#issuecomment-5304037673
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553093
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 553070`
-Commit: [`26a097066464a9c33a0918d02c6c4c88c7dd27f3`](https://github.com/NixOS/nixpkgs/commit/26a097066464a9c33a0918d02c6c4c88c7dd27f3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/26a097066464a9c33a0918d02c6c4c88c7dd27f3..pull/553070/head))
-Merge: [`cd5fd7c3ec3e92e1c7c2e567729685b2cd274977`](https://github.com/NixOS/nixpkgs/commit/cd5fd7c3ec3e92e1c7c2e567729685b2cd274977)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @yzhou216 (50000936)
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/31905955875/attempts/1
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/h1gyxaax9hqjx169h8cgsf1kxmv5cg83-gotip-0.10.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/5l2c232klxrchikdhlc561d0dgx7i6wi-gotip-0.10.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/dw2za2yznd34ld23plh85kd50n3jrlab-gotip-0.10.1
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- gotip
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- gotip
-
----
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 1 package built:
-
-- gotip
+GitHub: https://github.com/NixOS/nixpkgs/pull/553093
+base-commit: 4f60e8ab1f35068bb7f70456f8aa5e93eaa11266
