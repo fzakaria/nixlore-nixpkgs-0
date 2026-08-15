@@ -1,17 +1,24 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twitch-dl: 3.3.1 -> 3.3.2
-Date: Sat, 15 Aug 2026 05:37:07 +0000
-Message-ID: <552879.r4942968944@nixpkgs.nixlore.dev>
-In-Reply-To: <552879@nixpkgs.nixlore.dev>
-References: <552879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] rhash: add GraysonTinker as maintainer
+Date: Sat, 15 Aug 2026 05:56:26 +0000
+Message-ID: <552892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552879#pullrequestreview-4942968944
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552892
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #552021.
 
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552892
+base-commit: 1fb71ab2beebb8ff3b99626ce1dbf254cfdc3293
