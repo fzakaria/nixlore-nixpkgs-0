@@ -1,19 +1,26 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchurl: enable strictDeps, rework mirrorsFile
-Date: Sat, 15 Aug 2026 12:40:32 +0000
-Message-ID: <552662.c5302266262@nixpkgs.nixlore.dev>
-In-Reply-To: <552662@nixpkgs.nixlore.dev>
-References: <552662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stable-diffusion-cpp: master-797-5ef4a75 -> master-820-de298c2
+Date: Sat, 15 Aug 2026 12:54:35 +0000
+Message-ID: <552664.rc3789398158@nixpkgs.nixlore.dev>
+In-Reply-To: <552664.rc3787243027@nixpkgs.nixlore.dev>
+References: <552664@nixpkgs.nixlore.dev> <552664.rc3787243027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552662#issuecomment-5302266262
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552664#discussion_r3789398158
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's somewhat unsatisfactory to flatten the structured arrays, but since the builder is hacky anyway (as declared by its own comment), and this at least doesn't complicate things too much, it's perhaps acceptable?
+> diff --git a/pkgs/by-name/st/stable-diffusion-cpp/package.nix b/pkgs/by-name/st/stable-diffusion-cpp/package.nix
+> @@ -51,8 +51,8 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+>    src = fetchFromGitHub {
+>      owner = "leejet";
+>      repo = "stable-diffusion.cpp";
+> -    rev = "master-797-5ef4a75";
+> -    hash = "sha256-Bfft6ZqEK1+U6SoEZNKorPDNVDQNPQnt7kb+hQj6qbQ=";
+> +    tag = finalAttrs.version;
 
-Alternatively, we could allow them to be arrays, but then we need to also change how `./builder.sh` treats it, while still respecting that `NIX_MIRRORS_$site` (if set) will still be a space-separated string.
-
-I think I prefer the current (flattened) implementation because we can just check that the mirrors file is identical and things downstream of that should not notice the change at all.
+rev can pick up commits, branches, or tags.
+Previously the safest way to force matching a tag when there was a branch of the same name was to do `refs/tags/<name>`
+Now fetchFromGitHub has the `tag` attribute which will do that safer option for you.
