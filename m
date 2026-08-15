@@ -1,15 +1,16 @@
-From: "screwys" <screwys@users.noreply.github.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rufin: 0.12.5 -> 0.13.1
-Date: Sat, 15 Aug 2026 21:46:54 +0000
-Message-ID: <553126.c5304382683@nixpkgs.nixlore.dev>
-In-Reply-To: <553126@nixpkgs.nixlore.dev>
-References: <553126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xarray: enable local networking on darwin to fix tests
+Date: Sat, 15 Aug 2026 21:49:29 +0000
+Message-ID: <553089.c5304392000@nixpkgs.nixlore.dev>
+In-Reply-To: <553089@nixpkgs.nixlore.dev>
+References: <553089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553126#issuecomment-5304382683
-X-GitHub-Login: screwys
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553089#issuecomment-5304392000
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I need https://github.com/NixOS/nixpkgs/pull/551447 to be merged before this
+@GaetanLepage I have an alternative PR that disables the affected tests instead of disabling the sandbox:
+https://github.com/NixOS/nixpkgs/pull/553127
