@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bomly: 0.18.0 -> 0.23.0
-Date: Sat, 15 Aug 2026 20:10:16 +0000
-Message-ID: <553073.merged.1786824616@nixpkgs.nixlore.dev>
-In-Reply-To: <553073@nixpkgs.nixlore.dev>
-References: <553073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotip: 0.9.0 -> 0.10.1
+Date: Sat, 15 Aug 2026 20:10:24 +0000
+Message-ID: <553070.r4944627890@nixpkgs.nixlore.dev>
+In-Reply-To: <553070@nixpkgs.nixlore.dev>
+References: <553070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553073
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553070#pullrequestreview-4944627890
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bb39344662b127f8de124ba38339d1817edef6d.
+Approved.
+
+Reviewed-by: yzhou216 <yzhou216@users.noreply.github.com>
