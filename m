@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mprisence: 1.8.0 -> 1.8.2
-Date: Sat, 15 Aug 2026 16:16:43 +0000
-Message-ID: <552995.c5303107682@nixpkgs.nixlore.dev>
-In-Reply-To: <552995@nixpkgs.nixlore.dev>
-References: <552995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustfs: 1.0.0-rc.1 -> 1.0.0-rc.2
+Date: Sat, 15 Aug 2026 16:20:07 +0000
+Message-ID: <552874.rc3789746390@nixpkgs.nixlore.dev>
+In-Reply-To: <552874.patch.05470d45ba35@nixpkgs.nixlore.dev>
+References: <552874@nixpkgs.nixlore.dev> <552874.patch.05470d45ba35@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552995#issuecomment-5303107682
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552874#discussion_r3789746390
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ToasterUwU wants to merge this PR.
+> diff --git a/pkgs/by-name/ru/rustfs/package.nix b/pkgs/by-name/ru/rustfs/package.nix
+> @@ -50,30 +52,32 @@ let
+> [...]
+> +  cargoHash = "sha256-UM0Fewx87npHYCZU5K/MQ5FofoojuAaQ7g/dEIF3KF4=";
+>  
+>    nativeBuildInputs = [
+>      protobuf
+>      cacert
+>    ];
+>  
+> +  inherit console;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ToasterUwU is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+This probably also should go into passthru?
