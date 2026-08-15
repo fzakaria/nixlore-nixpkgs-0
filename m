@@ -1,45 +1,30 @@
-From: "cloudglides" <cloudglides@proton.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lookout: enable structuredAttrs and strictDeps
-Date: Sat, 15 Aug 2026 17:51:12 +0000
-Message-ID: <553047.patch.48af6449e9f8@nixpkgs.nixlore.dev>
-In-Reply-To: <553047@nixpkgs.nixlore.dev>
-References: <553047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lsp-plugins: 1.2.33 -> 1.2.34
+Date: Sat, 15 Aug 2026 17:53:32 +0000
+Message-ID: <552991.c5303495036@nixpkgs.nixlore.dev>
+In-Reply-To: <552991@nixpkgs.nixlore.dev>
+References: <552991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553047/commits/48af6449e9f8e0d99a129e33718d59fd8f3e9bb3
-X-GitHub-Login: cloudglides
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552991#issuecomment-5303495036
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lookout/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+@magnetophon wants to merge this PR.
 
-diff --git a/pkgs/by-name/lo/lookout/package.nix b/pkgs/by-name/lo/lookout/package.nix
-index 63e169bc1a71..86937e39abf8 100644
---- a/pkgs/by-name/lo/lookout/package.nix
-+++ b/pkgs/by-name/lo/lookout/package.nix
-@@ -26,6 +26,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lookout";
-   version = "0.3.10";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchFromGitHub {
-     owner = "hackclub";
-     repo = "lookout";
-@@ -61,8 +64,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [ wrapGAppsHook4 ];
- 
--  env.LIBCLANG_PATH = "${libclang.lib}/lib";
--  BINDGEN_EXTRA_CLANG_ARGS = "-isystem ${stdenv.cc.libc.dev}/include -isystem ${libclang.lib}/lib/clang/${lib.versions.major libclang.version}/include";
-+  env = {
-+    LIBCLANG_PATH = "${libclang.lib}/lib";
-+    BINDGEN_EXTRA_CLANG_ARGS = "-isystem ${stdenv.cc.libc.dev}/include -isystem ${libclang.lib}/lib/clang/${lib.versions.major libclang.version}/include";
-+  };
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-     glib-networking
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: magnetophon is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
