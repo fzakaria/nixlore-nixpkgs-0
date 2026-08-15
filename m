@@ -1,107 +1,140 @@
 From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gawkextlib: unstable-2022-10-20->0-unstable-2024-01-21
-Date: Sat, 15 Aug 2026 23:45:40 +0000
-Message-ID: <553154.patch.011b7d60e046@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gawkextlib: add versions
+Date: Sat, 15 Aug 2026 23:45:41 +0000
+Message-ID: <553154.patch.b1c1ed92b0a8@nixpkgs.nixlore.dev>
 In-Reply-To: <553154@nixpkgs.nixlore.dev>
 References: <553154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553154/commits/011b7d60e046913b5472636a2bd3461c97f17359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553154/commits/b1c1ed92b0a83e3592c1c26ff2bc7288495b0551
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/gawk/gawkextlib.nix | 28 +++++++---------------------
- pkgs/top-level/all-packages.nix     |  6 +++++-
- 2 files changed, 12 insertions(+), 22 deletions(-)
+ pkgs/tools/text/gawk/gawkextlib.nix | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/tools/text/gawk/gawkextlib.nix b/pkgs/tools/text/gawk/gawkextlib.nix
-index 7fc2b6177fc7..654aac098afa 100644
+index 654aac098afa..2846dc797f1f 100644
 --- a/pkgs/tools/text/gawk/gawkextlib.nix
 +++ b/pkgs/tools/text/gawk/gawkextlib.nix
-@@ -42,12 +42,12 @@ let
+@@ -35,14 +35,15 @@ let
+       patches ? [ ],
+       extraPostPatch ? "",
+       env ? { },
++      version ? "0",
+       broken ? null,
+     }:
+     let
+       is_extension = gawkextlib != null;
      in
-     stdenv.mkDerivation rec {
+-    stdenv.mkDerivation rec {
++    stdenv.mkDerivation {
        pname = "gawkextlib-${name}";
--      version = "unstable-2022-10-20";
-+      version = "0-unstable-2024-01-21";
+-      version = "0-unstable-2024-01-21";
++      version = "${version}-unstable-2024-01-21";
  
        src = fetchgit {
          url = "git://git.code.sf.net/p/gawkextlib/code";
--        rev = "f6c75b4ac1e0cd8d70c2f6c7a8d58b4d94cfde97";
--        sha256 = "sha256-0p3CrQ3TBl7UcveZytK/9rkAzn69RRM2GwY2eCeqlkg=";
-+        rev = "9f5761589277bc1270ff671aa3afcca5bbc45e57";
-+        hash = "sha256-NxkgVkA9YHhHOb2weQ+veVk8/VD0YpaDPwK2cGkQRKQ=";
-       };
- 
-       inherit patches;
-@@ -118,9 +118,6 @@ let
+@@ -105,23 +106,28 @@ let
+     abort = buildExtension {
+       inherit gawkextlib;
+       name = "abort";
++      version = "1.0.1";
+     };
+     aregex = buildExtension {
+       inherit gawkextlib;
+       name = "aregex";
++      version = "1.1.0";
+       extraBuildInputs = [ tre ];
+     };
+     csv = buildExtension {
+       inherit gawkextlib;
+       name = "csv";
++      version = "1.0.0";
+     };
      errno = buildExtension {
        inherit gawkextlib;
        name = "errno";
--      extraPostPatch = ''
--        substituteInPlace Makefile.am --replace-fail 'cpp -M' '${stdenv.cc.targetPrefix}cpp -M'
--      '';
++      version = "1.1.1";
      };
      gd = buildExtension {
        inherit gawkextlib;
-@@ -149,15 +146,7 @@ let
+       name = "gd";
++      version = "1.0.3";
+       extraBuildInputs = [ gd ];
+       # GCC 14 makes this an error by default, remove when fixed upstream
+       env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
+@@ -129,6 +135,7 @@ let
+     haru = buildExtension {
+       inherit gawkextlib;
+       name = "haru";
++      version = "1.0.2";
+       extraBuildInputs = [ libharu ];
+       patches = [
+         # Renames references to two identifiers with typos that libharu fixed in 2.4.4
+@@ -141,16 +148,19 @@ let
+     json = buildExtension {
+       inherit gawkextlib;
+       name = "json";
++      version = "2.1.0";
+       extraBuildInputs = [ rapidjson ];
+     };
      lmdb = buildExtension {
        inherit gawkextlib;
        name = "lmdb";
--      extraPostPatch = ''
--        substituteInPlace Makefile.am --replace-fail 'cpp -M' '${stdenv.cc.targetPrefix}cpp -M'
--      '';
++      version = "1.1.3";
        extraBuildInputs = [ lmdb ];
--      #  mdb_env_open(env, /dev/null)
--      #! No such device
--      #  mdb_env_open(env, /dev/null)
--      #! Operation not supported by device
--      doCheck = !stdenv.hostPlatform.isDarwin;
      };
      mbs = buildExtension {
        inherit gawkextlib;
-@@ -183,6 +172,10 @@ let
+       name = "mbs";
++      version = "1.0.0";
+       extraBuildInputs = [ glibcLocales ];
+       #! "spät": length: 5, mbs_length: 6, wcswidth: 4
+       doCheck = !stdenv.hostPlatform.isDarwin;
+@@ -158,6 +168,7 @@ let
+     mpfr = buildExtension {
+       inherit gawkextlib;
+       name = "mpfr";
++      version = "1.1.0";
+       extraBuildInputs = [
+         gmp
+         mpfr
+@@ -166,28 +177,34 @@ let
+     nl_langinfo = buildExtension {
+       inherit gawkextlib;
+       name = "nl_langinfo";
++      version = "1.1.0";
+     };
+     pgsql = buildExtension {
+       inherit gawkextlib;
        name = "pgsql";
++      version = "1.1.2";
        extraBuildInputs = [ libpq ];
      };
-+    reclen = buildExtension {
-+      inherit gawkextlib;
-+      name = "reclen";
-+    };
+     reclen = buildExtension {
+       inherit gawkextlib;
+       name = "reclen";
++      version = "1.0.1";
+     };
      redis = buildExtension {
        inherit gawkextlib;
        name = "redis";
-@@ -191,13 +184,6 @@ let
++      version = "1.7.4";
+       extraBuildInputs = [ hiredis ];
+     };
      select = buildExtension {
        inherit gawkextlib;
        name = "select";
--      extraPostPatch = ''
--        substituteInPlace Makefile.am --replace-fail 'cpp -M' '${stdenv.cc.targetPrefix}cpp -M'
--      '';
--    };
--    timex = buildExtension {
--      inherit gawkextlib;
--      name = "timex";
++      version = "1.1.4";
      };
      xml = buildExtension {
        inherit gawkextlib;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ee88cde4d479..13f283254498 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2049,7 +2049,11 @@ with pkgs;
-   gawk-with-extensions = callPackage ../tools/text/gawk/gawk-with-extensions.nix {
-     extensions = gawkextlib.full;
-   };
--  gawkextlib = callPackage ../tools/text/gawk/gawkextlib.nix { };
-+  gawkextlib =
-+    (callPackage ../tools/text/gawk/gawkextlib.nix { })
-+    // lib.optionalAttrs config.allowAliases {
-+      timex = throw "'gawkextlib.timex' has been removed because the funcionality is available in the core 'time' extension"; # Added 2026-08-15
-+    };
- 
-   gawkInteractive = gawk.override { interactive = true; };
- 
+       name = "xml";
++      version = "1.1.2";
+       extraBuildInputs = [
+         expat
+         libiconv
