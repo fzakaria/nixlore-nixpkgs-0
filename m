@@ -1,13 +1,13 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.30.6 -> 1.30.7
-Date: Sat, 15 Aug 2026 05:07:48 +0000
-Message-ID: <552884.c5300664318@nixpkgs.nixlore.dev>
-In-Reply-To: <552884@nixpkgs.nixlore.dev>
-References: <552884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spec-kit: 0.16.1 -> 0.16.3
+Date: Sat, 15 Aug 2026 05:08:27 +0000
+Message-ID: <552700.c5300666583@nixpkgs.nixlore.dev>
+In-Reply-To: <552700@nixpkgs.nixlore.dev>
+References: <552700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552884#issuecomment-5300664318
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552700#issuecomment-5300666583
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
