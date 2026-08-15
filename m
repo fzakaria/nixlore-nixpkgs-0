@@ -1,13 +1,13 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smlnj: 2026.1 -> 2026.2
-Date: Sat, 15 Aug 2026 20:38:35 +0000
-Message-ID: <553083.c5304130879@nixpkgs.nixlore.dev>
-In-Reply-To: <553083@nixpkgs.nixlore.dev>
-References: <553083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.lookyloo-models: 0.3.0 -> 0.3.1, python3Packages.playwrightcapture: 1.40.5 -> 1.40.8, python3Packages.lacuscore: 1.25.1 -> 1.25.2
+Date: Sat, 15 Aug 2026 20:39:01 +0000
+Message-ID: <553093.c5304132603@nixpkgs.nixlore.dev>
+In-Reply-To: <553093@nixpkgs.nixlore.dev>
+References: <553093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553083#issuecomment-5304130879
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553093#issuecomment-5304132603
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,41 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 553083`
-Commit: `31653c1eb76ec7beb468e979c1827e243fdf4f25`
+Command: `nixpkgs-review pr 553093`
+Commit: `89ced6577accfa36036a176deb8cef5424cc3508`
 
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 11 packages built:
 
-- celf
-
-  :white_check_mark: 2 packages built:
-
-- smlnj
-- twelf
-
----
-
-celf
-<pre>TopLevelUtil.sml:9.1-9.29 Warning: definition not tracked by CM
-TopLevelUtil.sml:10.1-10.34 Warning: definition not tracked by CM
-TopLevelUtil.sml:11.1-13.53 Warning: definition not tracked by CM
-TopLevelUtil.sml:14.1-14.27 Warning: definition not tracked by CM
-TopLevelUtil.sml:15.1-15.29 Warning: definition not tracked by CM
-TopLevelUtil.sml:20.1-20.55 Warning: definition not tracked by CM
-[ml-ulex: parsing]
-[ml-ulex: DFA gen]
- 39 states in full DFA
-[ml-ulex: SML gen]
-celf.lex.sml:102.1 Error: syntax error: inserting  ASTERISK
-sources.cm:28.1-28.9 Error: syntax error
-6 shift/reduce conflicts
-val it = false : bool
-stdIn:21.31-21.44 Error: unbound structure: Main in path Main.celfMain
--
-Running phase: installPhase
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installPhase&quot; }
-cp: missing destination file operand after &#x27;/nix/store/1ldl6zg7fb7vcj4cbvs2awxfln5v86jv-celf-2.9.3-unstable-2013-07-25/bin/&#x27;
-Try &#x27;cp --help&#x27; for more information.</pre>
+- lacus
+- python313Packages.lacuscore
+- python313Packages.lookyloo-models
+- python313Packages.playwrightcapture
+- python313Packages.pylacus
+- python313Packages.pylookyloo
+- python314Packages.lacuscore
+- python314Packages.lookyloo-models
+- python314Packages.playwrightcapture
+- python314Packages.pylacus
+- python314Packages.pylookyloo
