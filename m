@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] gp{auth,client}: fix build in darwin sandbox
-Date: Sat, 15 Aug 2026 03:09:43 +0000
-Message-ID: <552862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gpauth: fix build in darwin sandbox
+Date: Sat, 15 Aug 2026 03:09:44 +0000
+Message-ID: <552862.patch.35947752090f@nixpkgs.nixlore.dev>
+In-Reply-To: <552862@nixpkgs.nixlore.dev>
+References: <552862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552862/commits/35947752090f16caf4099e39a21e5aa347e7e96b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #551680.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9531495b0640282ee00d52c7f375ed1b70a87332)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552862
-base-commit: 1fb71ab2beebb8ff3b99626ce1dbf254cfdc3293
+ pkgs/by-name/gp/gpauth/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/gp/gpauth/package.nix b/pkgs/by-name/gp/gpauth/package.nix
+index c7759ccae790..3c2dec71168c 100644
+--- a/pkgs/by-name/gp/gpauth/package.nix
++++ b/pkgs/by-name/gp/gpauth/package.nix
+@@ -37,6 +37,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     webkitgtk_4_1
+   ];
+ 
++  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Fail in sandbox because netdev tries to read SystemConfiguration
++    "--skip=cli::tests::host_id_arg_sets_profile_host_id_seed"
++    "--skip=cli::tests::client_version_arg_sets_profile_client_version"
++  ];
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
