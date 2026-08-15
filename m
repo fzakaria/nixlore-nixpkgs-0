@@ -1,40 +1,23 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] usacloud: modernize slightly
-Date: Sat, 15 Aug 2026 02:42:38 +0000
-Message-ID: <552856.patch.fbabf422cb53@nixpkgs.nixlore.dev>
-In-Reply-To: <552856@nixpkgs.nixlore.dev>
-References: <552856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] coursier: fix update script, restrict platforms, misc cleanup
+Date: Sat, 15 Aug 2026 02:43:04 +0000
+Message-ID: <552784.c5300136905@nixpkgs.nixlore.dev>
+In-Reply-To: <552784@nixpkgs.nixlore.dev>
+References: <552784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552856/commits/fbabf422cb53692678f32187953cdeaaed422dde
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552784#issuecomment-5300136905
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/us/usacloud/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+The aarch64-darwin `jj-pre-push` failure above is unrelated to this change:
 
-diff --git a/pkgs/by-name/us/usacloud/package.nix b/pkgs/by-name/us/usacloud/package.nix
-index 37ab99361365..d837f439e008 100644
---- a/pkgs/by-name/us/usacloud/package.nix
-+++ b/pkgs/by-name/us/usacloud/package.nix
-@@ -11,6 +11,8 @@ buildGoModule (finalAttrs: {
-   pname = "usacloud";
-   version = "1.22.8";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "sacloud";
-     repo = "usacloud";
-@@ -22,7 +24,6 @@ buildGoModule (finalAttrs: {
- 
-   ldflags = [
-     "-s"
--    "-w"
-     "-X=github.com/sacloud/usacloud/pkg/version.Revision=${finalAttrs.src.rev}"
-   ];
- 
+- `jj-pre-push` only rebuilds here because `pre-commit` supports coursier as a hook language (`jj-pre-push` → `pre-commit` → `coursier`); nothing in its build executes coursier.
+- The failure is in its own completion generation — `$out/bin/jj-pre-push --show-completion …` producing empty output in `postInstall` — and the identical change builds it fine on x86_64-linux (first review above).
+- Hydra's last finished aarch64-darwin build of `jj-pre-push` predates 0.5.1, so there is no green darwin signal for the current version to regress from.
+
+Related: the reworked update script also prevents the failure mode behind #380579 (a milestone bump to `2.1.25-M26`) — it filters to plain `X.Y.Z` releases — so that PR can be closed once this lands.
+
+Drafted with assistance from Claude Code (Claude Fable 5), per the automation/AI policy.
