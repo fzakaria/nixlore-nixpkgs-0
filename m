@@ -1,13 +1,13 @@
-From: "DaRacci" <DaRacci@users.noreply.github.com>
+From: "Tarinaky" <Tarinaky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lycheeslicer: fix meta.mainProgram
-Date: Sat, 15 Aug 2026 09:22:19 +0000
-Message-ID: <497821.rc3789061161@nixpkgs.nixlore.dev>
+Date: Sat, 15 Aug 2026 12:34:11 +0000
+Message-ID: <497821.rc3789362410@nixpkgs.nixlore.dev>
 In-Reply-To: <497821.rc3779148217@nixpkgs.nixlore.dev>
 References: <497821@nixpkgs.nixlore.dev> <497821.rc3779148217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497821#discussion_r3789061161
-X-GitHub-Login: DaRacci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497821#discussion_r3789362410
+X-GitHub-Login: Tarinaky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace "$out/share/applications/Lychee Slicer.desktop" \
 > +      --replace-fail "Exec=lychee" "Exec=lycheeslicer"
 
-it seems like the upstream name is lychee but in nixpkgs its always been lycheeslicer it seems, lile i said this fixed it im not sure if it was always broken or if it was broken at some later point
+There's another, unrelated, package in nixpkgs called Lychee. So this had to be LycheeSlicer to differentiate it.
