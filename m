@@ -1,15 +1,15 @@
-From: "DirectXMan12" <DirectXMan12@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [roon-server] we're gonna need a change to our installPhase when 2.71.1684 or above lands in stable
-Date: Sat, 15 Aug 2026 05:21:52 +0000
-Message-ID: <552889.c5300712953@nixpkgs.nixlore.dev>
-In-Reply-To: <552889@nixpkgs.nixlore.dev>
-References: <552889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spec-kit: 0.16.1 -> 0.16.3
+Date: Sat, 15 Aug 2026 05:22:30 +0000
+Message-ID: <552700.merged.1786771350@nixpkgs.nixlore.dev>
+In-Reply-To: <552700@nixpkgs.nixlore.dev>
+References: <552700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552889#issuecomment-5300712953
-X-GitHub-Login: DirectXMan12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552700
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ramblurr @lovesegfault fyi
+Merged into master as f676c070f589147446ac13ed0ce35a018cf663eb.
