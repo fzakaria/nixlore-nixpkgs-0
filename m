@@ -1,47 +1,78 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <36977733+linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] readeck: 0.22.3 -> 0.23.0
-Date: Sat, 15 Aug 2026 02:23:48 +0000
-Message-ID: <552846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] readeck: 0.22.3 -> 0.23.0
+Date: Sat, 15 Aug 2026 02:23:49 +0000
+Message-ID: <552846.patch.041bce7c99ce@nixpkgs.nixlore.dev>
+In-Reply-To: <552846@nixpkgs.nixlore.dev>
+References: <552846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552846/commits/041bce7c99ce5fe2cf1a1c429a8869a929738ab1
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552846
-base-commit: 0639e165b2e207c6f2ae62dd30dc929440846ee0
+ pkgs/by-name/re/readeck/package.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/re/readeck/package.nix b/pkgs/by-name/re/readeck/package.nix
+index e2efa0a3c495..dd758d1431ea 100644
+--- a/pkgs/by-name/re/readeck/package.nix
++++ b/pkgs/by-name/re/readeck/package.nix
+@@ -6,32 +6,39 @@
+   nodejs_22,
+   npmHooks,
+   python3,
++  templ,
+   nix-update-script,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+   pname = "readeck";
+-  version = "0.22.3";
++  version = "0.23.0";
+ 
+   src = fetchFromCodeberg {
+     owner = "readeck";
+     repo = "readeck";
+     tag = finalAttrs.version;
+-    hash = "sha256-F4aj+vgCmwCnSBNa72kgCINNtmS6Zk1oeILZVXF5G+Y=";
++    hash = "sha256-NH1d3kf0Q9IOAlI3qYpmttXTQsrciMrQJkWGF+Ji62I=";
+   };
+ 
+   nativeBuildInputs = [
+     nodejs_22
+     npmHooks.npmConfigHook
+     (python3.withPackages (ps: with ps; [ babel ]))
++    templ
+   ];
+ 
+   npmRoot = "web";
+ 
+   env.NODE_PATH = "$npmDeps";
+ 
++  postPatch = ''
++    substituteInPlace go.mod --replace-fail "1.26.6" "1.26.5"
++    templ generate
++  '';
++
+   preBuild = ''
+-    make generate
++    make TEMPL=templ generate
+   '';
+ 
+   subPackages = [ "." ];
+@@ -62,10 +69,10 @@ buildGoModule (finalAttrs: {
+ 
+   npmDeps = fetchNpmDeps {
+     src = "${finalAttrs.src}/web";
+-    hash = "sha256-ysDEkoL0e84udmCmvfTMA5lWS08aSyyTuCq+/8s3FMw=";
++    hash = "sha256-y+bma874Xd/N2urPia8vYFzavgBJsM29VuSS5iQWayA=";
+   };
+ 
+-  vendorHash = "sha256-cfd52pO2uUT5fdqCXM2rreXztb63FzUWv0s5/wbKXDw=";
++  vendorHash = "sha256-hAqQRtlaHcMrtatMowL/lmS5U+Jx6AmF0Q2tuiXqTTs=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
