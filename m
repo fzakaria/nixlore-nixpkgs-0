@@ -1,49 +1,51 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] octavePackages.signal: 1.4.7 -> 1.4.8
-Date: Sat, 15 Aug 2026 18:16:41 +0000
-Message-ID: <553053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] octavePackages.signal: Add inputs and environment for passthru testing
+Date: Sat, 15 Aug 2026 18:16:42 +0000
+Message-ID: <553053.patch.6382be2c7c5b@nixpkgs.nixlore.dev>
+In-Reply-To: <553053@nixpkgs.nixlore.dev>
+References: <553053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553053/commits/6382be2c7c5b560d257cd9d996653f356e616373
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates the `passthru.test` environment for `octavePackages.signal` so that r-ryantm's automatic update to `octavePackages.signal` (#553028) passes all unit tests in `passthru.tests`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signal gained some more unit tests. Some of them in zplane.m create a
+figure, which requires a graphics toolkit. gnuplot provides such a
+toolkit and the fontconfig stuff is to make gnuplot happy.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553053
-base-commit: ac2aa7188f3f2e755bb174e34180ed8e6bac3a71
+ pkgs/development/octave-modules/signal/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/development/octave-modules/signal/default.nix b/pkgs/development/octave-modules/signal/default.nix
+index 296278341448..c72607b1e2f0 100644
+--- a/pkgs/development/octave-modules/signal/default.nix
++++ b/pkgs/development/octave-modules/signal/default.nix
+@@ -3,6 +3,9 @@
+   lib,
+   fetchFromGitHub,
+   control,
++  gnuplot,
++  makeFontsConf,
++  writableTmpDirAsHomeHook,
+   nix-update-script,
+ }:
+ 
+@@ -21,6 +24,15 @@ buildOctavePackage rec {
+     control
+   ];
+ 
++  nativeOctavePkgTestInputs = [
++    gnuplot
++    writableTmpDirAsHomeHook
++  ];
++
++  octavePkgTestEnv.FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
++
++  __structuredAttrs = true;
++
+   meta = {
+     homepage = "https://gnu-octave.github.io/packages/signal/";
+     license = lib.licenses.gpl3Plus;
