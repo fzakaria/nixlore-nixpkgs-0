@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Holiu618" <165534185+Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] steampipe: 2.3.6 -> 2.4.5
-Date: Sat, 15 Aug 2026 15:19:15 +0000
-Message-ID: <553013@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] steampipe: 2.3.6 -> 2.4.5
+Date: Sat, 15 Aug 2026 15:19:16 +0000
+Message-ID: <553013.patch.bfa7afb902d6@nixpkgs.nixlore.dev>
+In-Reply-To: <553013@nixpkgs.nixlore.dev>
+References: <553013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553013
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553013/commits/bfa7afb902d66c4eecad2a210d326de2a257db7a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #551168.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f0708158fa29923ce0140d5515d054b35fbae531)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553013
-base-commit: bea2b535ed8186e55c3550c83b3e86a66ff79a62
+ pkgs/by-name/st/steampipe/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/st/steampipe/package.nix b/pkgs/by-name/st/steampipe/package.nix
+index 5754d60bb87e..882c359d206c 100644
+--- a/pkgs/by-name/st/steampipe/package.nix
++++ b/pkgs/by-name/st/steampipe/package.nix
+@@ -11,7 +11,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "steampipe";
+-  version = "2.3.6";
++  version = "2.4.5";
+ 
+   env.CGO_ENABLED = 0;
+ 
+@@ -19,10 +19,10 @@ buildGoModule (finalAttrs: {
+     owner = "turbot";
+     repo = "steampipe";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-b7F3Eo+/vJq8EqWig4O3y2UkqllWhUg38pend/JKeWA=";
++    hash = "sha256-xlMoDT91IrM1+sqAOqQ/Utzu2T0A7tJObCVzlxM9EsE=";
+   };
+ 
+-  vendorHash = "sha256-Xu5bxjmFRzABifA6GsvHbwh8CJgKrOlwfNXIH8XYz6s=";
++  vendorHash = "sha256-peqcrkRX6QlXnFl2V+e//ROmpT8HOtRbvzJM9zZUaT8=";
+   proxyVendor = true;
+ 
+   postPatch = ''
