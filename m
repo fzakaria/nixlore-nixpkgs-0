@@ -1,8 +1,8 @@
 From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hyprland: use packaged udis86, udis86: update
-Date: Sat, 15 Aug 2026 21:32:05 +0000
-Message-ID: <542362.closed.1786829525@nixpkgs.nixlore.dev>
+Date: Sat, 15 Aug 2026 21:32:09 +0000
+Message-ID: <542362.reopened.1786829529@nixpkgs.nixlore.dev>
 In-Reply-To: <542362@nixpkgs.nixlore.dev>
 References: <542362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
