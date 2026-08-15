@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readeck: 0.22.3 -> 0.23.0
-Date: Sat, 15 Aug 2026 03:57:00 +0000
-Message-ID: <552846.c5300415404@nixpkgs.nixlore.dev>
-In-Reply-To: <552846@nixpkgs.nixlore.dev>
-References: <552846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] server-box: 1.0.1466 -> 1.0.1480
+Date: Sat, 15 Aug 2026 03:57:14 +0000
+Message-ID: <552830.r4942747964@nixpkgs.nixlore.dev>
+In-Reply-To: <552830@nixpkgs.nixlore.dev>
+References: <552830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552846#issuecomment-5300415404
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552830#pullrequestreview-4942747964
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixosTests built for me.
+Approved.
+
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
