@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "johnhamelink" <johnhamelink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama-vulkan: 0.32.11 -> 0.32.13
-Date: Sat, 15 Aug 2026 01:42:24 +0000
-Message-ID: <552839.patch.c8fb11347400@nixpkgs.nixlore.dev>
-In-Reply-To: <552839@nixpkgs.nixlore.dev>
-References: <552839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] emacsPackages.calc-currency: init at 0-unstable-2024-12-07
+Date: Sat, 15 Aug 2026 01:44:26 +0000
+Message-ID: <552840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552839/commits/c8fb113474009932060cdea7d537feb75e7b1660
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552840
+X-GitHub-Login: johnhamelink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ollama/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+calc-currency extends Emacs' calc package to provide currency conversion functionality. It's a handy little package, but unfortunately is not on MELPA.
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index d0eb5e7f76ab..a0aaa9a6ed08 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -152,13 +152,13 @@ let
- in
- goBuild (finalAttrs: {
-   pname = "ollama";
--  version = "0.32.11";
-+  version = "0.32.13";
- 
-   src = fetchFromGitHub {
-     owner = "ollama";
-     repo = "ollama";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TD/EH1/0LholwtNxcM9IyQP8Zgh2+04k+lKZkCj5F4M=";
-+    hash = "sha256-KSvw7LsvpUVeSm9BKJ4wIp/fWGHjMp8bOTMUpFJCDmw=";
-   };
- 
-   vendorHash = "sha256-HMwoaFBMbpoy8f0I+O+i7kIa9BslLu3FcVWeaIOkpvs=";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552840
+base-commit: 5f3bae703531b8d4d6cd7d09f482d603a130a768
