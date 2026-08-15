@@ -1,22 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groff-full: init
-Date: Sat, 15 Aug 2026 16:27:28 +0000
-Message-ID: <549309.rc3789760384@nixpkgs.nixlore.dev>
-In-Reply-To: <549309.patch.e658fa3a9d58@nixpkgs.nixlore.dev>
-References: <549309@nixpkgs.nixlore.dev> <549309.patch.e658fa3a9d58@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyinfra: 3.9.2 -> 3.10.0, add pyinfra-testing
+Date: Sat, 15 Aug 2026 18:41:50 +0000
+Message-ID: <549338.c5303685522@nixpkgs.nixlore.dev>
+In-Reply-To: <549338@nixpkgs.nixlore.dev>
+References: <549338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549309#discussion_r3789760384
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549338#issuecomment-5303685522
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/groff-full/package.nix b/pkgs/by-name/gr/groff-full/package.nix
-> @@ -0,0 +1,16 @@
-> +{
-> +  groff,
-> +  ...
+## `nixpkgs-review` result
 
-```suggestion
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549338`
+Commit: `e938e7ae93d26e40973aa339600f1ad0521b88cd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- pyinfra
+- pyinfra.dist
+- python313Packages.pyinfra
+- python313Packages.pyinfra-testing
+- python313Packages.pyinfra-testing.dist
+- python313Packages.pyinfra.dist
+- python314Packages.pyinfra
+- python314Packages.pyinfra-testing
+- python314Packages.pyinfra-testing.dist
+- python314Packages.pyinfra.dist
