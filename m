@@ -1,35 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.publicsuffixlist: 1.0.2.20260726 -> 1.0.2.20260815
-Date: Sat, 15 Aug 2026 09:31:34 +0000
-Message-ID: <552916.c5301610784@nixpkgs.nixlore.dev>
-In-Reply-To: <552916@nixpkgs.nixlore.dev>
-References: <552916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 0-unstable-2026-08-05 -> 0-unstable-2026-08-12
+Date: Sat, 15 Aug 2026 09:31:50 +0000
+Message-ID: <552902.merged.1786786310@nixpkgs.nixlore.dev>
+In-Reply-To: <552902@nixpkgs.nixlore.dev>
+References: <552902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552916#issuecomment-5301610784
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552902
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 552916`
-Commit: `3b387c49d3959be81eefc2ce652eeecf20889581`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- parsedmarc
-- pretalx
-- python313Packages.checkdmarc
-- python313Packages.parsedmarc
-- python313Packages.publicsuffixlist
-- python314Packages.checkdmarc
-- python314Packages.parsedmarc
-- python314Packages.publicsuffixlist
-- trustymail
+Merged into master as 3b6377db16fa94b60a9af0939cf366fc4ea82127.
