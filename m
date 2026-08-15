@@ -1,24 +1,15 @@
-From: "5huanghuai" <5huanghuai@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] deepseek-harness: init at 0.1.0-rc.5
-Date: Sat, 15 Aug 2026 06:13:34 +0000
-Message-ID: <552467.c5300888771@nixpkgs.nixlore.dev>
-In-Reply-To: <552467@nixpkgs.nixlore.dev>
-References: <552467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wolfetch: init at 0.5.4
+Date: Sat, 15 Aug 2026 06:28:54 +0000
+Message-ID: <552407.c5300942047@nixpkgs.nixlore.dev>
+In-Reply-To: <552407@nixpkgs.nixlore.dev>
+References: <552407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552467#issuecomment-5300888771
-X-GitHub-Login: 5huanghuai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552407#issuecomment-5300942047
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tried building on aarch64-darwin (macOS Apple Silicon) — it's currently blocked by `meta.platforms = [ "x86_64-linux" ]`:
-
-```
-error: Refusing to evaluate package 'deepseek-harness-0-unstable-2026-08-13'
-       because it is not available on the requested hostPlatform:
-         hostPlatform.system = "aarch64-darwin"
-         package.meta.platforms = [ "x86_64-linux" ]
-```
-
-The `native/landlock-run` build (musl-gcc) is Linux-only, but the core `dsh` is pure TypeScript — is there any plan to make it build on darwin with that native part conditionally disabled? Lots of macOS Nix users (nix-darwin + home-manager) would want this.
+Welcome to Nixpkgs. I concur entirely with coolcuber's comments, indeed they've left me nothing else to say! For those reasons I will close this PR for the time being and encourage you pursue the alternative of the NUR that they mentioned. You are of course welcome to reopen and/or make a new PR once the package grows some more. Hope to see you back here :)
