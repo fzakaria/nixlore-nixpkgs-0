@@ -1,49 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python3Packages.httpx-socks: 0.11.0 -> 0.13.1
-Date: Sat, 15 Aug 2026 20:02:29 +0000
-Message-ID: <552880.c5303994194@nixpkgs.nixlore.dev>
-In-Reply-To: <552880@nixpkgs.nixlore.dev>
-References: <552880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coin3d: link zlib instead of dlopening it at runtime
+Date: Sat, 15 Aug 2026 20:06:47 +0000
+Message-ID: <553049.r4944622072@nixpkgs.nixlore.dev>
+In-Reply-To: <553049@nixpkgs.nixlore.dev>
+References: <553049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552880#issuecomment-5303994194
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553049#pullrequestreview-4944622072
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+No problem, thanks for fixing that. Fix seems to make sense to me. I'll note the upstream config also has [a number of other similar flags](https://github.com/coin3d/coin/blob/158a510310e82ca25bec3f7ad31e006d18b451ca/CMakeLists.txt#L103-L110) -- if you care about this package then perhaps it could be a good idea to go through those and see if any others should be set?
 
-Command: `nixpkgs-review pr 552880`
-Commit: `8d6d9d045177c3692569a0a5ea8746407d49a4d6`
+(nixpkgs-review running now.)
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 23 packages built:
-
-- flexget
-- mnamer
-- mpvScripts.autosub
-- pgsrip
-- python313Packages.aiobtclientapi
-- python313Packages.aiobtclientrpc
-- python313Packages.guessit
-- python313Packages.httpx-socks
-- python313Packages.knowit
-- python313Packages.rebulk
-- python313Packages.subliminal
-- python313Packages.trakit
-- python314Packages.aiobtclientapi
-- python314Packages.aiobtclientrpc
-- python314Packages.guessit
-- python314Packages.httpx-socks
-- python314Packages.knowit
-- python314Packages.rebulk
-- python314Packages.subliminal
-- python314Packages.trakit
-- sabnzbd
-- searxng
-- upsies
+Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
