@@ -1,42 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "wazzydotdev" <wazzydotdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snyk: 1.1306.1 -> 1.1306.4
-Date: Sat, 15 Aug 2026 01:19:57 +0000
-Message-ID: <552798.c5299777733@nixpkgs.nixlore.dev>
-In-Reply-To: <552798@nixpkgs.nixlore.dev>
-References: <552798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave, brave-origin: 1.93.129 -> 1.93.136
+Date: Sat, 15 Aug 2026 01:21:29 +0000
+Message-ID: <552835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552798#issuecomment-5299777733
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552835
+X-GitHub-Login: wazzydotdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+https://community.brave.app/t/release-channel-1-93-136/656920
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+Tested basic functionality of brave & brave-origin
 
-Command: `nixpkgs-review pr 552798`
-Commit: [`1f11c4ac3cd978f3c5186ec5aa3d0af42fb41d61`](https://github.com/NixOS/nixpkgs/commit/1f11c4ac3cd978f3c5186ec5aa3d0af42fb41d61) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1f11c4ac3cd978f3c5186ec5aa3d0af42fb41d61..pull/552798/head))
-Merge: [`37d366fb535fd05ea2495da50a09433b28d1ec4f`](https://github.com/NixOS/nixpkgs/commit/37d366fb535fd05ea2495da50a09433b28d1ec4f)
+## Things done
 
-Triggered by @iamanaws (78835633)
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/31855822781/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- snyk
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- snyk
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- snyk
+GitHub: https://github.com/NixOS/nixpkgs/pull/552835
+base-commit: 80144404d6bbec8b7f93c7c408042aab7cffcb7f
