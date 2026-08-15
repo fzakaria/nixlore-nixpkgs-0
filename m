@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.librouteros: 3.4.1 -> 3.4.2
-Date: Fri, 14 Aug 2026 19:11:03 +0000
-Message-ID: <489702.closed.1786734663@nixpkgs.nixlore.dev>
-In-Reply-To: <489702@nixpkgs.nixlore.dev>
-References: <489702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopeed: 1.9.0 -> 1.9.3
+Date: Sat, 15 Aug 2026 20:30:03 +0000
+Message-ID: <489820.merged.1786825803@nixpkgs.nixlore.dev>
+In-Reply-To: <489820@nixpkgs.nixlore.dev>
+References: <489820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489820
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 3c5df19021122ce737c3bbdbd7b6deec7f1e404a.
