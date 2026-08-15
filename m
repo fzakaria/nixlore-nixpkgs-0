@@ -1,31 +1,32 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/32] llvmPackages.bolt: enable structuredAttrs
-Date: Sat, 15 Aug 2026 20:48:21 +0000
-Message-ID: <553112.patch.a6dae6443dbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/32] llvmPackages.clang-tools: enable strictDeps, enable structuredAttrs
+Date: Sat, 15 Aug 2026 20:48:22 +0000
+Message-ID: <553112.patch.5f9906340189@nixpkgs.nixlore.dev>
 In-Reply-To: <553112@nixpkgs.nixlore.dev>
 References: <553112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553112/commits/a6dae6443dbcb5d63036076558175ab7412a4d02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553112/commits/5f990634018942c596e96afde166d62dee55a446
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/common/bolt/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/compilers/llvm/common/clang-tools/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/compilers/llvm/common/bolt/default.nix b/pkgs/development/compilers/llvm/common/bolt/default.nix
-index b64eecc5b26a..989f849ef2fb 100644
---- a/pkgs/development/compilers/llvm/common/bolt/default.nix
-+++ b/pkgs/development/compilers/llvm/common/bolt/default.nix
-@@ -87,6 +87,8 @@ stdenv.mkDerivation (finalAttrs: {
-     "dev"
-   ];
+diff --git a/pkgs/development/compilers/llvm/common/clang-tools/default.nix b/pkgs/development/compilers/llvm/common/clang-tools/default.nix
+index 5d11dd05276f..37376a198a90 100644
+--- a/pkgs/development/compilers/llvm/common/clang-tools/default.nix
++++ b/pkgs/development/compilers/llvm/common/clang-tools/default.nix
+@@ -18,6 +18,9 @@ stdenv.mkDerivation (finalAttrs: {
+   dontUnpack = true;
+   clang = if enableLibcxx then libcxxClang else clang;
  
++  strictDeps = true;
 +  __structuredAttrs = true;
 +
-   meta = llvm_meta // {
-     homepage = "https://github.com/llvm/llvm-project/tree/main/bolt";
-     description = "LLVM post-link optimizer";
+   installPhase = ''
+     runHook preInstall
+ 
