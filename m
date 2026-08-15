@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] publicsuffix-list: 0-unstable-2026-07-25 -> 0-unstable-2026-08-14
-Date: Sat, 15 Aug 2026 08:42:33 +0000
-Message-ID: <552915.patch.b120c4cd31be@nixpkgs.nixlore.dev>
-In-Reply-To: <552915@nixpkgs.nixlore.dev>
-References: <552915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotenvx: 2.19.2 -> 2.21.0
+Date: Sat, 15 Aug 2026 08:45:43 +0000
+Message-ID: <552717.c5301438167@nixpkgs.nixlore.dev>
+In-Reply-To: <552717@nixpkgs.nixlore.dev>
+References: <552717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552915/commits/b120c4cd31beae0905cdbae44422175e0dac6f3c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552717#issuecomment-5301438167
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/publicsuffix-list/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pu/publicsuffix-list/package.nix b/pkgs/by-name/pu/publicsuffix-list/package.nix
-index d6c15745fa64..7eea2c3139bd 100644
---- a/pkgs/by-name/pu/publicsuffix-list/package.nix
-+++ b/pkgs/by-name/pu/publicsuffix-list/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "publicsuffix-list";
--  version = "0-unstable-2026-07-25";
-+  version = "0-unstable-2026-08-14";
- 
-   src = fetchFromGitHub {
-     owner = "publicsuffix";
-     repo = "list";
--    rev = "e1b8015c3b2f0f4f8c18659c2480fc1a22c07b20";
--    hash = "sha256-F+OmANpg7I4dBFL7PM3oJlhpDzfxrRTfo+50lQHdU2M=";
-+    rev = "a77cfe0674a4b05c6e2448c01f3cb2c965a1b6d8";
-+    hash = "sha256-b/8hOFxgnoGQHGfgZ3Xz8H4Gu5ssxwHOCHswX2uQHMc=";
-   };
- 
-   dontBuild = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+
+Command: `nixpkgs-review pr 552717`
+Commit: [`024ee86097bd135afc9584c111b8423fe74a473b`](https://github.com/NixOS/nixpkgs/commit/024ee86097bd135afc9584c111b8423fe74a473b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/024ee86097bd135afc9584c111b8423fe74a473b..pull/552717/head))
+Merge: [`6bbdda5c9f154789e6fc43ed2a663392d090579f`](https://github.com/NixOS/nixpkgs/commit/6bbdda5c9f154789e6fc43ed2a663392d090579f)
+
+Triggered by @kaynetik (48174247)
+Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/31875120852/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- dotenvx
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- dotenvx
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
+
+- dotenvx
