@@ -1,54 +1,51 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "markasoftware" <markasoftware@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.anyio: Fetch patch for test_keyboard_interrupt_does_not_resume_test timeout
-Date: Sat, 15 Aug 2026 22:59:29 +0000
-Message-ID: <553146.patch.27f0b4544fdd@nixpkgs.nixlore.dev>
-In-Reply-To: <553146@nixpkgs.nixlore.dev>
-References: <553146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electrum: move trezor into default dependencies
+Date: Sat, 15 Aug 2026 23:02:02 +0000
+Message-ID: <553147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553146/commits/27f0b4544fdd06b26cdd30885d21611fafaa11ce
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553147
+X-GitHub-Login: markasoftware
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/anyio/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+The `python3.pkgs.trezor` no longer requires the insecure python ecdsa module so should be included by default to help people with Trezor devices.
 
-diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
-index 616b07091526..0fde9aa4637a 100644
---- a/pkgs/development/python-modules/anyio/default.nix
-+++ b/pkgs/development/python-modules/anyio/default.nix
-@@ -3,6 +3,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   pythonOlder,
- 
-   # build-system
-@@ -42,6 +43,14 @@ buildPythonPackage rec {
-     hash = "sha256-MEU0c8/NI1vlyNtBsg/hGLv6DR619ZqoZzNY1eJLEWM=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "0001-anyio-Fixed-timeout-in-test_keyboard_interrupt_does_not_resume_test.patch";
-+      url = "https://github.com/agronholm/anyio/commit/61af6c65c4f047fe5f2d71ca0d4983537a18950c.patch";
-+      hash = "sha256-xSyoq7B4u9ygc/fZGDyF5uHhZud8IQ84Yb+/C1oL8WM=";
-+    })
-+  ];
-+
-   build-system = [ setuptools-scm ];
- 
-   dependencies = [
-@@ -92,8 +101,6 @@ buildPythonPackage rec {
-     #  3 second timeout expired
-     "test_keyboardinterrupt_during_test"
-     "test_dynamic_async_fixture_access_does_not_hang"
--    # 5 second timeout expires on weak hardware
--    "test_keyboard_interrupt_does_not_resume_test"
-     # racy with high thread count, see https://github.com/NixOS/nixpkgs/issues/448125
-     "test_multiple_threads"
- 
+I do not have a Trezor device to test with but this is a pretty minimal change.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553147
+base-commit: d202d8e93b5b99007c8fe109c5e877a582958517
