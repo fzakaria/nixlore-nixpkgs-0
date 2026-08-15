@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mio-aotearoa" <mio-aotearoa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pycfmodel: 2.1.1 -> 2.1.2
-Date: Sat, 15 Aug 2026 12:49:52 +0000
-Message-ID: <552941.c5302303649@nixpkgs.nixlore.dev>
-In-Reply-To: <552941@nixpkgs.nixlore.dev>
-References: <552941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] treewide: Mark packages with EOL vendored Electron as insecure
+Date: Sat, 15 Aug 2026 12:50:00 +0000
+Message-ID: <552746.r4943874494@nixpkgs.nixlore.dev>
+In-Reply-To: <552746@nixpkgs.nixlore.dev>
+References: <552746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552941#issuecomment-5302303649
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552746#pullrequestreview-4943874494
+X-GitHub-Login: mio-aotearoa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 552941`
-Commit: `944bf4a8b14f4801d01a8f63bb4422d6e77e17c9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- cfripper
-- python313Packages.pycfmodel
-- python314Packages.pycfmodel
+Reviewed-by: mio-aotearoa <mio-aotearoa@users.noreply.github.com>
