@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "wazzydotdev" <wazzydotdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.snes9x2010: 0-unstable-2026-07-23 -> 0-unstable-2026-08-11
-Date: Fri, 14 Aug 2026 19:01:14 +0000
-Message-ID: <549713.merged.1786734074@nixpkgs.nixlore.dev>
-In-Reply-To: <549713@nixpkgs.nixlore.dev>
-References: <549713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave, brave-origin: 1.93.129 -> 1.93.132
+Date: Sat, 15 Aug 2026 01:22:22 +0000
+Message-ID: <549715.c5299789514@nixpkgs.nixlore.dev>
+In-Reply-To: <549715@nixpkgs.nixlore.dev>
+References: <549715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549713
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549715#issuecomment-5299789514
+X-GitHub-Login: wazzydotdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6c763f2c7929a1540f393b1a2473e5806f9c444.
+Closing this because there is a new one: https://github.com/NixOS/nixpkgs/pull/552835
