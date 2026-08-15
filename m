@@ -1,76 +1,44 @@
-From: "jf-uu" <jf-uu@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: multi-scrobbler: docs not being built
-Date: Sat, 15 Aug 2026 15:55:14 +0000
-Message-ID: <553022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdktn-cli: 0.23.3 -> 0.24.0
+Date: Sat, 15 Aug 2026 15:57:09 +0000
+Message-ID: <552740.c5303027016@nixpkgs.nixlore.dev>
+In-Reply-To: <552740@nixpkgs.nixlore.dev>
+References: <552740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553022
-X-GitHub-Login: jf-uu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552740#issuecomment-5303027016
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
-### Describe the bug
+Command: `nixpkgs-review pr 552740`
+Commit: [`70f14cf94e582d2ec7608881f0c55008d80dc4ed`](https://github.com/NixOS/nixpkgs/commit/70f14cf94e582d2ec7608881f0c55008d80dc4ed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/70f14cf94e582d2ec7608881f0c55008d80dc4ed..pull/552740/head))
+Merge: [`4568a66966333fd6bd85aaa93a174233bedda790`](https://github.com/NixOS/nixpkgs/commit/4568a66966333fd6bd85aaa93a174233bedda790)
 
-The docs for `multi-scrobbler` are not built and bundled into the application:
-
-https://github.com/user-attachments/assets/2e74c029-ae53-45c4-b130-d08212886361
-
-### Steps to reproduce
-
-1. Run multi-scrobbler and open the web interface
-2. Click the "Docs" button in the header
-
-### Expected behaviour
-
-Docs should load
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.1.8, NixOS, 26.11 (Zokor), 26.11.20260813.bca7c59`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - nixpkgs: `/nix/store/x1pwymz83n6z1vx78is5vb5rl54fllf0-source`
-
-### Notify maintainers
-
-@philocalyst
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/31893350907/attempts/1
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- cdktn-cli
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/553022
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cdktn-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- cdktn-cli
