@@ -1,15 +1,15 @@
-From: "lunagl" <lunagl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart_0_16: 0.16.16 -> 0.16.17
-Date: Sat, 15 Aug 2026 20:48:03 +0000
-Message-ID: <552944.c5304166583@nixpkgs.nixlore.dev>
-In-Reply-To: <552944@nixpkgs.nixlore.dev>
-References: <552944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multica-cli: 0.4.20 -> 0.4.26
+Date: Sat, 15 Aug 2026 20:49:51 +0000
+Message-ID: <553054.merged.1786826991@nixpkgs.nixlore.dev>
+In-Reply-To: <553054@nixpkgs.nixlore.dev>
+References: <553054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552944#issuecomment-5304166583
-X-GitHub-Login: lunagl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553054
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had already built both packages manually, so I don't think this added anything new, but here you go
+Merged into master as a40a18735633d62615a90f62193327f5dd0bbfd0.
