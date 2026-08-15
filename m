@@ -1,32 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/32] llvmPackages.mlir: enable structuredAttrs
-Date: Sat, 15 Aug 2026 20:48:48 +0000
-Message-ID: <553112.patch.fd7ab9664f8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/32] llvmPackages.openmp: enable strictDeps
+Date: Sat, 15 Aug 2026 20:48:49 +0000
+Message-ID: <553112.patch.8276a9b6c064@nixpkgs.nixlore.dev>
 In-Reply-To: <553112@nixpkgs.nixlore.dev>
 References: <553112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553112/commits/fd7ab9664f8eb728d2f4d2a953f338358e2d3998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553112/commits/8276a9b6c064bdda1571c4f0b049f76395b4afe7
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/common/mlir/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/compilers/llvm/common/openmp/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/compilers/llvm/common/mlir/default.nix b/pkgs/development/compilers/llvm/common/mlir/default.nix
-index c922df7133c4..c9a71d6c6f31 100644
---- a/pkgs/development/compilers/llvm/common/mlir/default.nix
-+++ b/pkgs/development/compilers/llvm/common/mlir/default.nix
-@@ -98,6 +98,9 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/compilers/llvm/common/openmp/default.nix b/pkgs/development/compilers/llvm/common/openmp/default.nix
+index 0b971ea1d0ef..a61dbbb937ac 100644
+--- a/pkgs/development/compilers/llvm/common/openmp/default.nix
++++ b/pkgs/development/compilers/llvm/common/openmp/default.nix
+@@ -71,6 +71,8 @@ stdenv.mkDerivation (finalAttrs: {
+     python3
    ];
  
-   requiredSystemFeatures = [ "big-parallel" ];
++  strictDeps = true;
 +
-+  __structuredAttrs = true;
-+
-   meta = llvm_meta // {
-     homepage = "https://mlir.llvm.org/";
-     description = "Multi-Level IR Compiler Framework";
+   cmakeFlags = [
+     (lib.cmakeBool "LIBOMP_ENABLE_SHARED" (
+       !stdenv.hostPlatform.isStatic && stdenv.hostPlatform.hasSharedLibraries
