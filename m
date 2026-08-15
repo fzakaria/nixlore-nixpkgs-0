@@ -1,26 +1,25 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omniwm: init at 0.6.3
-Date: Sat, 15 Aug 2026 18:36:31 +0000
-Message-ID: <553034.rc3789992379@nixpkgs.nixlore.dev>
-In-Reply-To: <553034.patch.622f9b32a385@nixpkgs.nixlore.dev>
-References: <553034@nixpkgs.nixlore.dev> <553034.patch.622f9b32a385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] octavePackages.signal: 1.4.7 -> 1.4.8
+Date: Sat, 15 Aug 2026 18:38:38 +0000
+Message-ID: <553053.c5303672448@nixpkgs.nixlore.dev>
+In-Reply-To: <553053@nixpkgs.nixlore.dev>
+References: <553053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553034#discussion_r3789992379
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553053#issuecomment-5303672448
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/om/omniwm/package.nix b/pkgs/by-name/om/omniwm/package.nix
-> @@ -0,0 +1,52 @@
-> +{
-> +  fetchurl,
-> +  libarchive,
-> +  lib,
-> +  stdenvNoCC,
-> +}:
-> +stdenvNoCC.mkDerivation (finalAttrs: rec {
-> +  pname = "OmniWM";
+```
+Fixed test scripts:
 
-pname should be lowercase (`omniwm`)
+                                                        total time (CPU | CLOCK)  [  18.1s |   12.7s]
+Summary:
+
+  PASS                             1314
+  FAIL                                0
+
+See the file fntests.log
+```
