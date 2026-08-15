@@ -1,47 +1,72 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zig: fix build with `pkgsLLVM`
-Date: Sat, 15 Aug 2026 03:39:42 +0000
-Message-ID: <552872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zig: fix build with `pkgsLLVM`
+Date: Sat, 15 Aug 2026 03:39:43 +0000
+Message-ID: <552872.patch.cc08ef335f32@nixpkgs.nixlore.dev>
+In-Reply-To: <552872@nixpkgs.nixlore.dev>
+References: <552872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552872/commits/cc08ef335f3216361c19952962254b1f40ba7ab9
 X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/552872
-base-commit: dda137241bb2ecc034fb780f986f2d0a9f7a4099
+ pkgs/development/compilers/zig/generic.nix | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/zig/generic.nix b/pkgs/development/compilers/zig/generic.nix
+index d300608b5d15..0d039092dbc7 100644
+--- a/pkgs/development/compilers/zig/generic.nix
++++ b/pkgs/development/compilers/zig/generic.nix
+@@ -18,7 +18,9 @@
+   wrapBintoolsWith,
+   ...
+ }@args:
+-
++let
++  inherit (stdenv.hostPlatform) useLLVM;
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zig";
+   inherit version;
+@@ -34,10 +36,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     cmake
+-    (lib.getDev llvmPackages.llvm.dev)
+     ninja
+     removeReferencesTo
+   ]
++  ++ lib.optional useLLVM (lib.getDev llvmPackages.llvm)
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # provides xcode-select, which is required for SDK detection
+     xcbuild
+@@ -60,6 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeFeature "ZIG_TARGET_MCPU" "baseline")
+     # always link against static build of LLVM
+     (lib.cmakeBool "ZIG_STATIC_LLVM" true)
++    # use Zig's CMake logic to find the target libraries
++    (lib.cmakeBool "ZIG_USE_LLVM_CONFIG" useLLVM)
+   ];
+ 
+   outputs = [
+@@ -89,6 +93,17 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+     substituteInPlace lib/std/zig/system.zig \
+       --replace-fail "/usr/bin/env" "${lib.getExe' coreutils "env"}"
++  ''
++  # Add missing libraries needed by LLVM.
++  + lib.optionalString (lib.versionAtLeast finalAttrs.version "0.16") ''
++    substituteInPlace cmake/Findllvm.cmake \
++      --replace-fail \
++        '  FIND_AND_ADD_LLVM_LIB(LLVMExtensions)' \
++        $'  FIND_AND_ADD_LLVM_LIB(LLVMExtensions)\n  FIND_AND_ADD_LLVM_LIB(Polly)\n  FIND_AND_ADD_LLVM_LIB(PollyISL)'
++    substituteInPlace CMakeLists.txt \
++      --replace-fail \
++        'find_package(lld 21)' \
++        $'find_package(lld 21)\n\nif(NOT ZIG_USE_LLVM_CONFIG)\n  list(APPEND LLVM_LIBRARIES -lrt -ldl -lm -lz -lxml2)\nendif()'
+   '';
+ 
+   postBuild =
