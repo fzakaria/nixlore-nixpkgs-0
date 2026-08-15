@@ -1,19 +1,19 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slang-server: init at 0.2.10
-Date: Sat, 15 Aug 2026 01:55:30 +0000
-Message-ID: <551676.rc3788182759@nixpkgs.nixlore.dev>
-In-Reply-To: <551676.rc3788158846@nixpkgs.nixlore.dev>
-References: <551676@nixpkgs.nixlore.dev> <551676.rc3788158846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libevent: enable strictDeps, enable structuredAttrs, modernize
+Date: Sat, 15 Aug 2026 02:28:00 +0000
+Message-ID: <551849.r4942479753@nixpkgs.nixlore.dev>
+In-Reply-To: <551849@nixpkgs.nixlore.dev>
+References: <551849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551676#discussion_r3788182759
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551849#pullrequestreview-4942479753
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slang-server/package.nix b/pkgs/by-name/sl/slang-server/package.nix
+Approved.
 
-google search ai misled me :sweat_smile: 
+seems reasonable enough to me. we don't know too much about libevent (we just made the most recent update) or structured attrs, but nothing in here seems like it'd be problematic with `strictDeps` or `__structuredAttrs` and diffoscoping builds reports no differences in outputs other than store paths to libevent itself.
 
-thanks!
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
