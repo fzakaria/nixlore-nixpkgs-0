@@ -1,18 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `sane-airscan`: `libsane-airscan.so.1` No such file or directory
-Date: Sat, 15 Aug 2026 12:35:34 +0000
-Message-ID: <551744.c5302248042@nixpkgs.nixlore.dev>
-In-Reply-To: <551744@nixpkgs.nixlore.dev>
-References: <551744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libuv: enable strictDeps, enable structuredAttrs, clean up
+Date: Sat, 15 Aug 2026 13:07:24 +0000
+Message-ID: <551857.c5302368454@nixpkgs.nixlore.dev>
+In-Reply-To: <551857@nixpkgs.nixlore.dev>
+References: <551857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551744#issuecomment-5302248042
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551857#issuecomment-5302368454
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can you check that:
-- `$LD_LIBRARY_PATH` is `/etc/sane-libs` (see https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/hardware/sane.nix#L34 )
-- `/etc/sane-libs` contains `libsane-airscan.so.1`
-Also, are you using any overlay mixing stable and unstable ?
+Ok, it seems `separateDebugInfo` was the culprit for the CA change - if I disable that the CA hash doesn't change.
