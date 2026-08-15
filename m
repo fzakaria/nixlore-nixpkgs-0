@@ -1,42 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cyclopts: 4.22.0 -> 4.22.5
-Date: Sat, 15 Aug 2026 19:54:34 +0000
-Message-ID: <553087.patch.12f20a141edf@nixpkgs.nixlore.dev>
-In-Reply-To: <553087@nixpkgs.nixlore.dev>
-References: <553087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite: Fix cross builds with TCL, and Windows builds
+Date: Sat, 15 Aug 2026 19:55:29 +0000
+Message-ID: <553056.rc3790140193@nixpkgs.nixlore.dev>
+In-Reply-To: <553056.rc3790134585@nixpkgs.nixlore.dev>
+References: <553056@nixpkgs.nixlore.dev> <553056.rc3790134585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553087/commits/12f20a141edf6d6287edf69da7446b3135a7dbfc
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553056#discussion_r3790140193
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/BrianPugh/cyclopts/compare/v4.22.0...v4.22.5
+> diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+> @@ -58,6 +58,40 @@ stdenv.mkDerivation rec {
+> [...]
+> +    # https://sqlite.org/forum/forumpost?udc=1&name=fe9e99eb27c8c2ba
+> +    #
+> +    # The intent is to submit it there once I have enough forum privileges
+> +    # to do so. The Nixpkgs copy will remain the sole copy in the meantime.
+> +    #
+> +    # TODO make it unconditional next mass rebuild. If version of this is
+> +    # upstreamed, also replace this with a fetchpatch of the final landed
+> +    # change for older versions.
 
-Changelog: https://github.com/BrianPugh/cyclopts/releases/tag/v4.22.5
----
- pkgs/development/python-modules/cyclopts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cyclopts/default.nix b/pkgs/development/python-modules/cyclopts/default.nix
-index b4235a2d240a..194ab97cd429 100644
---- a/pkgs/development/python-modules/cyclopts/default.nix
-+++ b/pkgs/development/python-modules/cyclopts/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cyclopts";
--  version = "4.22.0";
-+  version = "4.22.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "BrianPugh";
-     repo = "cyclopts";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FETG1YIkIzbtxZ1J4VADT/FR1YmRrT3THhTnCbQW6TI=";
-+    hash = "sha256-Jjhlo8QWettZMvgHzY/QP6Q74IBSqdCqZWK6lYlYUng=";
-   };
- 
-   pythonRelaxDeps = [ "rich-rst" ];
+I have a number of things on top of these so I rather do that separately. I promise to do so
