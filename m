@@ -1,78 +1,50 @@
-From: "emanuel" <134736553+EmanuelM153@users.noreply.github.com>
+From: "yaaaarn" <yaaaarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-adventure: 1.20 -> 1.22
-Date: Sat, 15 Aug 2026 16:48:37 +0000
-Message-ID: <553033.patch.8742e4d1094a@nixpkgs.nixlore.dev>
-In-Reply-To: <553033@nixpkgs.nixlore.dev>
-References: <553033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiktok-sans: init at 4.000
+Date: Sat, 15 Aug 2026 16:51:20 +0000
+Message-ID: <552841.c5303249186@nixpkgs.nixlore.dev>
+In-Reply-To: <552841@nixpkgs.nixlore.dev>
+References: <552841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553033/commits/8742e4d1094ab1f80edbd68175713840436af190
-X-GitHub-Login: EmanuelM153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552841#issuecomment-5303249186
+X-GitHub-Login: yaaaarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.com/esr/open-adventure/-/raw/master/NEWS.adoc
+## `nixpkgs-review` result
 
-Nix changes
-- Added automatic package updates with nix-update-script
-- Moved pyyaml from buildInputs to nativeBuildInputs
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552841`
+Commit: `a4083b0b2fadff82670683c24cacc5ac1c9b0e88`
+
 ---
- pkgs/by-name/op/open-adventure/package.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+### `aarch64-darwin`
 
-diff --git a/pkgs/by-name/op/open-adventure/package.nix b/pkgs/by-name/op/open-adventure/package.nix
-index 76b23b9ac12e..2f35c22f2d57 100644
---- a/pkgs/by-name/op/open-adventure/package.nix
-+++ b/pkgs/by-name/op/open-adventure/package.nix
-@@ -8,26 +8,27 @@
-   cppcheck,
-   coreutils,
-   asciidoctor,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "open-adventure";
--  version = "1.20";
-+  version = "1.22";
-   src = fetchFromGitLab {
-     owner = "esr";
-     repo = "open-adventure";
-     tag = finalAttrs.version;
--    hash = "sha256-xbsMz99CNLhpM6BSJVcRzxPB6tUYfPy/3Z+8BKt8b1E=";
-+    hash = "sha256-mms4mSnJnXirnzw2UtIsnqejS2iyoNGQ5k1Ghvn2Ajc=";
-   };
- 
-   nativeBuildInputs = [
-     python3Packages.python
-+    python3Packages.pyyaml
-     pkg-config
-     asciidoctor
-   ];
- 
-   buildInputs = [
--    python3Packages.pyyaml
-     libedit
-   ];
- 
-@@ -40,10 +41,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     patchShebangs --build make_dungeon.py
--
--    # https://gitlab.com/esr/open-adventure/-/issues/70
--    substituteInPlace Makefile --replace-fail "--template " "--template="
--
-     substituteInPlace tests/tapview --replace-fail "/bin/echo" ${lib.getExe' coreutils "echo"}
-   '';
- 
-@@ -63,6 +60,8 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Forward-port of the Crowther/Woods Adventure 2.5 game from 1995";
-     longDescription = ''
+  :x: 1 package failed to build:
+
+- tiktok-sans
+
+---
+
+tiktok-sans
+<pre>    )
+    ^
+  File &quot;/nix/store/ibjwcqw30wcg81y5gg72fbmc2fhxmhcz-python3-3.14.7-env/lib/python3.14/site-packages/fontTools/ttLib/woff2.py&quot;, line 1307, in __init__
+    raise ImportError(&quot;No module named brotli&quot;)
+ImportError: No module named brotli
+
+[173/257] buildOTF
+/nix/store/28jjaaqi0brk9lb01hxfc7vy6cv19msv-python3-3.14.7-env/bin/fontmake --output-path /nix/var/nix/b/7gfl7mw2zhn939ich5ikpasgbz/tmpm3cqtysx -o otf -u instance_ufos/TikTokSans12pt-SemiBoldItalic.ufo.json --filter ... --filter FlattenComponentsFilter --filter DecomposeTransformedComponentsFilter --verbose DEBUG
+
+[174/257] buildOTF
+/nix/store/28jjaaqi0brk9lb01hxfc7vy6cv19msv-python3-3.14.7-env/bin/fontmake --output-path /nix/var/nix/b/7gfl7mw2zhn939ich5ikpasgbz/tmpou8ldpiy -o otf -u instance_ufos/TikTokSans12pt-BoldItalic.ufo.json --filter ... --filter FlattenComponentsFilter --filter DecomposeTransformedComponentsFilter --verbose DEBUG
+
+[175/257] buildOTF
+/nix/store/28jjaaqi0brk9lb01hxfc7vy6cv19msv-python3-3.14.7-env/bin/fontmake --output-path /nix/var/nix/b/7gfl7mw2zhn939ich5ikpasgbz/tmp752pct_u -o otf -u instance_ufos/TikTokSans12pt-ExtraBoldItalic.ufo.json --filter ... --filter FlattenComponentsFilter --filter DecomposeTransformedComponentsFilter --verbose DEBUG
+
+[176/257] buildOTF
+/nix/store/28jjaaqi0brk9lb01hxfc7vy6cv19msv-python3-3.14.7-env/bin/fontmake --output-path /nix/var/nix/b/7gfl7mw2zhn939ich5ikpasgbz/tmpzm25egjm -o otf -u instance_ufos/TikTokSans12pt-BlackItalic.ufo.json --filter ... --filter FlattenComponentsFilter --filter DecomposeTransformedComponentsFilter --verbose DEBUG
+ninja: build stopped: subcommand failed.
+make: *** [Makefile:33: build.stamp] Error 1</pre>
