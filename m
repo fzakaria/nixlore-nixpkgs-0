@@ -1,57 +1,57 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tcl: Cross compile to MinGW and Cygwin
-Date: Sat, 15 Aug 2026 15:42:41 +0000
-Message-ID: <553016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tcl, tk: Drop leftovers from Tcl/Tk 8.5
+Date: Sat, 15 Aug 2026 15:42:42 +0000
+Message-ID: <553016.patch.a5258381b285@nixpkgs.nixlore.dev>
+In-Reply-To: <553016@nixpkgs.nixlore.dev>
+References: <553016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553016/commits/a5258381b28511c09a3d397388d0aac50c5a0b8a
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tcl has two separate build systems, in `win` and `unix`, which makes it hard to avoid conditional soup here. Cygwin is not Windows for this purpose -- it is POSIX enough to use the `unix` one -- so this is really three configurations, not two. MinGW gets the `win` one: its own configure directory, a smaller set of options, `tclsh86.exe` rather than `tclsh8.6`, and a native `tcl` to run `install-msgs`, which is written in Tcl there.
+Both were added for 8.5 alone -- `ac_cv_header_stdc=yes` in `tcl-8_5: fix
+build`, and the `-std=gnu17` in `tk-8_5: fix GCC 15 compatibility` -- and
+their `versionOlder ... "8.6"` guards became unreachable when 8.5 was
+removed.
 
-`win` had no `--with-tzdata`, so nothing could tell it to skip the timezone data we already have. I filed https://core.tcl-lang.org/tcl/tktview/4bd630f167e6708a48656a4db0e1f8ba01a642c5 and Jan Nijtmans fixed it, so 9.0 takes a `fetchpatch` of the upstream commit (from the git mirror, the fossil original is behind captchas) and 8.6 a backport of the same option. Both touch only `configure.ac`/`configure.in` and `Makefile.in`, leaving the generated `configure` to `autoreconfHook`. `--with-tzdata=no` therefore works everywhere now, rather than being something the `win` build could not be told.
-
-`configureFlags` is still a mess of version and platform gates, some of them mistakes rather than intent, but untangling it is a mass rebuild. I will do that separately to staging. Nothing here changes an existing native derivation: it is all gated on `isWindows` or `isCygwin`.
+No rebuild: both guards already evaluated to nothing for 8.6 and 9.0.
 
 Assisted-by: Claude Code (Claude Opus 5)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-     - [x] Mingw cross
-     - [x] Cygwin cross
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553016
-base-commit: 1cc54f3923e94820b57529f5a1b7f30d1f8bcb2b
+ pkgs/development/interpreters/tcl/generic.nix | 4 ----
+ pkgs/development/libraries/tk/generic.nix     | 4 ----
+ 2 files changed, 8 deletions(-)
+
+diff --git a/pkgs/development/interpreters/tcl/generic.nix b/pkgs/development/interpreters/tcl/generic.nix
+index 13ab408ab607..8bf38acc8388 100644
+--- a/pkgs/development/interpreters/tcl/generic.nix
++++ b/pkgs/development/interpreters/tcl/generic.nix
+@@ -64,10 +64,6 @@ let
+         # Don't install tzdata because NixOS already has a more up-to-date copy.
+         "--with-tzdata=no"
+       ]
+-      ++ lib.optionals (lib.versionOlder version "8.6") [
+-        # configure check broke due to GCC 14
+-        "ac_cv_header_stdc=yes"
+-      ]
+       ++ lib.optionals (lib.versionAtLeast version "9.0") [
+         # By default, tcl libraries get zipped and embedded into libtcl*.so,
+         # which gets `zipfs mount`ed at runtime. This is fragile (for example
+diff --git a/pkgs/development/libraries/tk/generic.nix b/pkgs/development/libraries/tk/generic.nix
+index 8cf2f57cdb1c..dae3651d64be 100644
+--- a/pkgs/development/libraries/tk/generic.nix
++++ b/pkgs/development/libraries/tk/generic.nix
+@@ -89,10 +89,6 @@ tcl.mkTclDerivation {
+ 
+   inherit tcl;
+ 
+-  env = lib.optionalAttrs (lib.versionOlder tcl.version "8.6") {
+-    NIX_CFLAGS_COMPILE = "-std=gnu17";
+-  };
+-
+   passthru = rec {
+     inherit (tcl) release version;
+     libPrefix = "tk${tcl.release}";
