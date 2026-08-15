@@ -1,15 +1,15 @@
-From: "tallesCoelho" <tallesCoelho@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] par2cmdline: 0.8.1 -> 1.0.0
-Date: Thu, 13 Aug 2026 19:26:44 +0000
-Message-ID: <466405.c5285405692@nixpkgs.nixlore.dev>
-In-Reply-To: <466405@nixpkgs.nixlore.dev>
-References: <466405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stardust-xr-gravity: 0-unstable-2024-12-29 -> 0.51.1-unstable-2026-03-19
+Date: Sat, 15 Aug 2026 00:22:56 +0000
+Message-ID: <466340.c5299466918@nixpkgs.nixlore.dev>
+In-Reply-To: <466340@nixpkgs.nixlore.dev>
+References: <466340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466405#issuecomment-5285405692
-X-GitHub-Login: tallesCoelho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466340#issuecomment-5299466918
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseded by #403054
+Closed by #457027.
