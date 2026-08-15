@@ -1,34 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cdcs: 0.2.6 -> 0.2.7
-Date: Sat, 15 Aug 2026 10:14:25 +0000
-Message-ID: <552932.c5301770026@nixpkgs.nixlore.dev>
-In-Reply-To: <552932@nixpkgs.nixlore.dev>
-References: <552932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] navidromePlugins.listenbrainz-daily-playlist: 5.0.2 -> 6.0.0
+Date: Sat, 15 Aug 2026 10:16:10 +0000
+Message-ID: <552938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552932#issuecomment-5301770026
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552938
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #541800.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 552932`
-Commit: `ac05c37a4709c987d3d255c68c8300a1f82305ea`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python313Packages.atomman
-- python313Packages.cdcs
-- python313Packages.potentials
-- python313Packages.yabadaba
-- python314Packages.atomman
-- python314Packages.cdcs
-- python314Packages.potentials
-- python314Packages.yabadaba
+GitHub: https://github.com/NixOS/nixpkgs/pull/552938
+base-commit: 0e2e9727e5b61944ace350b56264fb1d180a5170
