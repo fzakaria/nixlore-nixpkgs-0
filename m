@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] arrow-cpp: fix test race; retry failed tests twice
-Date: Sat, 15 Aug 2026 18:06:07 +0000
-Message-ID: <553050.closed.1786817167@nixpkgs.nixlore.dev>
+Date: Sat, 15 Aug 2026 18:06:08 +0000
+Message-ID: <553050.reopened.1786817168@nixpkgs.nixlore.dev>
 In-Reply-To: <553050@nixpkgs.nixlore.dev>
 References: <553050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
