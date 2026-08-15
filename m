@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flux9s: 1.0.1 -> 1.0.2
-Date: Sat, 15 Aug 2026 08:04:35 +0000
-Message-ID: <552908.patch.19749358cc9b@nixpkgs.nixlore.dev>
-In-Reply-To: <552908@nixpkgs.nixlore.dev>
-References: <552908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdktn-cli: 0.23.3 -> 0.24.0
+Date: Sat, 15 Aug 2026 08:05:58 +0000
+Message-ID: <552740.c5301292941@nixpkgs.nixlore.dev>
+In-Reply-To: <552740@nixpkgs.nixlore.dev>
+References: <552740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552908/commits/19749358cc9b3f9fcc08d7bdb8998aa84c5cb427
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552740#issuecomment-5301292941
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flux9s/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/fl/flux9s/package.nix b/pkgs/by-name/fl/flux9s/package.nix
-index a19f06844b0e..508c542d780d 100644
---- a/pkgs/by-name/fl/flux9s/package.nix
-+++ b/pkgs/by-name/fl/flux9s/package.nix
-@@ -9,17 +9,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "flux9s";
--  version = "1.0.1";
-+  version = "1.0.2";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "dgunzy";
-     repo = "flux9s";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7ZxGzhbEuNZA2eBGOVil6PqbZa4GawBjl0qj4Jeh+18=";
-+    hash = "sha256-4D5gR4d6+typ7W9OYAsETO9q3tnfP0PweuxZSlXWQyI=";
-   };
- 
--  cargoHash = "sha256-go1HfGDufV/XDhsgHbvTThaHQSlfdLQXx/i6ZqG3h/s=";
-+  cargoHash = "sha256-Z3vhRCvlfzLxYw/fWri0eil6+H+gPHHA8tMxPqSU7ok=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7400
