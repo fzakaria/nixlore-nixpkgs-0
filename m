@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ghostfolio: 3.43.0 -> 3.50.0
-Date: Sat, 15 Aug 2026 12:49:28 +0000
-Message-ID: <552960.merged.1786798168@nixpkgs.nixlore.dev>
-In-Reply-To: <552960@nixpkgs.nixlore.dev>
-References: <552960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycfmodel: 2.1.1 -> 2.1.2
+Date: Sat, 15 Aug 2026 12:49:52 +0000
+Message-ID: <552941.c5302303649@nixpkgs.nixlore.dev>
+In-Reply-To: <552941@nixpkgs.nixlore.dev>
+References: <552941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552960
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552941#issuecomment-5302303649
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as fb6190b5a8b6f3aea028ee65e874b519596d92b9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552941`
+Commit: `944bf4a8b14f4801d01a8f63bb4422d6e77e17c9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- cfripper
+- python313Packages.pycfmodel
+- python314Packages.pycfmodel
