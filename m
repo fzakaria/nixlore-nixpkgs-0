@@ -1,40 +1,57 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] upsies: 2026.06.12 -> 2026.08.09
-Date: Sat, 15 Aug 2026 04:07:38 +0000
-Message-ID: <552880.patch.12bd8032925c@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] python3Packages.trakit: 0.2.5 -> 0.3.0
+Date: Sat, 15 Aug 2026 04:07:39 +0000
+Message-ID: <552880.patch.c0b3b15e78f1@nixpkgs.nixlore.dev>
 In-Reply-To: <552880@nixpkgs.nixlore.dev>
 References: <552880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552880/commits/12bd8032925c83dc8e1fab4c23bfc13c793781fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552880/commits/c0b3b15e78f1d0eb6cd61eb55c28f8613cf2841b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://codeberg.org/plotski/upsies/compare/v2026.06.12...v2026.08.09
----
- pkgs/by-name/up/upsies/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/ratoaq2/trakit/compare/0.2.5...0.3.0
 
-diff --git a/pkgs/by-name/up/upsies/package.nix b/pkgs/by-name/up/upsies/package.nix
-index 3a8d72df53b5..ea96d18e3552 100644
---- a/pkgs/by-name/up/upsies/package.nix
-+++ b/pkgs/by-name/up/upsies/package.nix
-@@ -18,14 +18,14 @@ let
- in
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "upsies";
--  version = "2026.06.12";
-+  version = "2026.08.09";
+Changelog: https://github.com/ratoaq2/trakit/releases/tag/0.3.0
+---
+ pkgs/development/python-modules/trakit/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/trakit/default.nix b/pkgs/development/python-modules/trakit/default.nix
+index d6fd6f95c356..6478d300288a 100644
+--- a/pkgs/development/python-modules/trakit/default.nix
++++ b/pkgs/development/python-modules/trakit/default.nix
+@@ -16,16 +16,16 @@
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "trakit";
+-  version = "0.2.5";
++  version = "0.3.0";
    pyproject = true;
  
-   src = fetchFromCodeberg {
-     owner = "plotski";
-     repo = "upsies";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Hf26kYWnThpcemEerpx9cHlBVUa1pQ9ZP+AZeeJahSo=";
-+    hash = "sha256-gM+kFerwULfco2BGryXIl97q87dMhjuToXEx3XHIyNw=";
+   src = fetchFromGitHub {
+     owner = "ratoaq2";
+     repo = "trakit";
+-    tag = version;
+-    hash = "sha256-x/83yRzvQ81+wS0lJr52KYBMoPvSVDr17ppxG/lSfUg=";
++    tag = finalAttrs.version;
++    hash = "sha256-uKLuXkvyZWjCMx5MHlsTKvTJwHYYV+wnRyE+D8BtCC0=";
    };
  
-   patches = [
+   build-system = [ poetry-core ];
+@@ -51,8 +51,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Guess additional information from track titles";
+     homepage = "https://github.com/ratoaq2/trakit";
+-    changelog = "https://github.com/ratoaq2/trakit/releases/tag/${src.tag}";
++    changelog = "https://github.com/ratoaq2/trakit/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ eljamm ];
+   };
+-}
++})
