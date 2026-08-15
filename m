@@ -1,68 +1,36 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyarrow: use pure tzdata in tests
-Date: Sat, 15 Aug 2026 22:45:32 +0000
-Message-ID: <553144.patch.e119515fbb4b@nixpkgs.nixlore.dev>
-In-Reply-To: <553144@nixpkgs.nixlore.dev>
-References: <553144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resonarium: 0.0.11 -> 0.1.0
+Date: Sat, 15 Aug 2026 22:49:16 +0000
+Message-ID: <553139.c5304602429@nixpkgs.nixlore.dev>
+In-Reply-To: <553139@nixpkgs.nixlore.dev>
+References: <553139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553144/commits/e119515fbb4b58ffaa3239bac5450d542a60b297
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553139#issuecomment-5304602429
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test_orc.py tests may fail on darwin because they try to read from
-/usr/share/zoneinfo which may not work in darwin sandbox.
+## :white_check_mark: `nixpkgs-review` result
 
-This was reported multiple times, see:
-https://github.com/NixOS/nixpkgs/pull/477944
-https://github.com/NixOS/nixpkgs/pull/485004
-https://github.com/NixOS/nixpkgs/issues/483241
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
 
-I also hit it myself in my personal flake CI.
+Command: `nixpkgs-review pr 553139`
+Commit: [`03b6b0194c21c0143a20d613142a599ef5b63b5d`](https://github.com/NixOS/nixpkgs/commit/03b6b0194c21c0143a20d613142a599ef5b63b5d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/03b6b0194c21c0143a20d613142a599ef5b63b5d..pull/553139/head))
+Merge: [`68739f7c40ce56f5492d66b2163254b4e0383de7`](https://github.com/NixOS/nixpkgs/commit/68739f7c40ce56f5492d66b2163254b4e0383de7)
 
-This patch switches the test to use pure tzdata to avoid the sandbox
-issue for darwin and re-enables one of previously skipped test_orc.py
-cases (for both platforms).
+Triggered by @quantenzitrone (74491719)
+Logs: https://github.com/quantenzitrone/nixpkgs-review-gha/actions/runs/31912671770/attempts/1
 
-Fixes #483241
 ---
- pkgs/development/python-modules/pyarrow/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
-index f21dac9e39cc..d911cff61143 100644
---- a/pkgs/development/python-modules/pyarrow/default.nix
-+++ b/pkgs/development/python-modules/pyarrow/default.nix
-@@ -21,6 +21,7 @@
-   scikit-build-core,
-   setuptools,
-   setuptools-scm,
-+  tzdata,
- }:
- 
- let
-@@ -121,8 +122,6 @@ buildPythonPackage rec {
-     "pyarrow/tests/test_csv.py::TestThreadedCSVTableRead::test_cancellation"
-     # expects arrow-cpp headers to be bundled.
-     "pyarrow/tests/test_cpp_internals.py::test_pyarrow_include"
--    # Searches for TZDATA in /usr.
--    "pyarrow/tests/test_orc.py::test_example_using_json"
-     # AssertionError: assert 'Europe/Monaco' == 'Europe/Paris'
-     "pyarrow/tests/test_types.py::test_dateutil_tzinfo_to_string"
-     # These fail with xxx_fixture not found.
-@@ -168,6 +167,13 @@ buildPythonPackage rec {
-   disabledTests = [ "GcsFileSystem" ];
- 
-   preCheck = ''
-+    # Prepare r/w zoneinfo that test_orc can then copy and modify.
-+    export TZDIR="$TMPDIR/zoneinfo"
-+    cp -R "${tzdata}/${python.sitePackages}/tzdata/zoneinfo" "$TZDIR"
-+    chmod -R u+w "$TZDIR"
-+    substituteInPlace pyarrow/tests/test_orc.py \
-+      --replace-fail "Path('/usr/share/zoneinfo')" "Path('$TZDIR')"
-+
-     export PARQUET_TEST_DATA="${arrow-cpp.env.PARQUET_TEST_DATA}"
-     shopt -s extglob
-     rm -r pyarrow/!(conftest.py|tests)
+- resonarium
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- resonarium
