@@ -1,19 +1,15 @@
-From: "idkdontaskm3" <idkdontaskm3@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libinklevel: 0.9.4 -> 0.9.7
-Date: Sat, 15 Aug 2026 14:43:48 +0000
-Message-ID: <552514.r4944040999@nixpkgs.nixlore.dev>
-In-Reply-To: <552514@nixpkgs.nixlore.dev>
-References: <552514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] dracut: fix CVE-2026-15816
+Date: Sat, 15 Aug 2026 14:48:33 +0000
+Message-ID: <552368.merged.1786805313@nixpkgs.nixlore.dev>
+In-Reply-To: <552368@nixpkgs.nixlore.dev>
+References: <552368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552514#pullrequestreview-4944040999
-X-GitHub-Login: idkdontaskm3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552368
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: idkdontaskm3 <idkdontaskm3@users.noreply.github.com>
+Merged into release-26.05 as 4e124b8384fb92325ab4dbff44de3c7fe8dbc5cd.
