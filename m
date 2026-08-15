@@ -1,15 +1,15 @@
-From: "philipmw" <philipmw@users.noreply.github.com>
+From: "elliottslaughter" <elliottslaughter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xarray: skip distributed tests on Darwin
-Date: Sat, 15 Aug 2026 23:31:14 +0000
-Message-ID: <553127.closed.1786836674@nixpkgs.nixlore.dev>
-In-Reply-To: <553127@nixpkgs.nixlore.dev>
-References: <553127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terra: 1.2.1 -> 1.2.2
+Date: Sat, 15 Aug 2026 23:32:10 +0000
+Message-ID: <553153.c5304744646@nixpkgs.nixlore.dev>
+In-Reply-To: <553153@nixpkgs.nixlore.dev>
+References: <553153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553127
-X-GitHub-Login: philipmw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553153#issuecomment-5304744646
+X-GitHub-Login: elliottslaughter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+You'll need to update LuaJIT to commit 14d8a7a27dc8c626ab9e7c7e9e50b6df6def4f03 for this version. Hash should be `sha256-c2f9wCiDyC+G16ryLNcBp8nm+rLNXAsgafJgXHaQUTk=` (or you can check yourself).
