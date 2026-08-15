@@ -1,15 +1,18 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gdbm: enable strictDeps, enable structuredAttrs
-Date: Sat, 15 Aug 2026 12:20:35 +0000
-Message-ID: <551851.merged.1786796435@nixpkgs.nixlore.dev>
-In-Reply-To: <551851@nixpkgs.nixlore.dev>
-References: <551851@nixpkgs.nixlore.dev>
+Subject: Re: `sane-airscan`: `libsane-airscan.so.1` No such file or directory
+Date: Sat, 15 Aug 2026 12:35:34 +0000
+Message-ID: <551744.c5302248042@nixpkgs.nixlore.dev>
+In-Reply-To: <551744@nixpkgs.nixlore.dev>
+References: <551744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551851
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551744#issuecomment-5302248042
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 16127a5152e4c751213ab3e83ab8854f2b42bb34.
+can you check that:
+- `$LD_LIBRARY_PATH` is `/etc/sane-libs` (see https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/hardware/sane.nix#L34 )
+- `/etc/sane-libs` contains `libsane-airscan.so.1`
+Also, are you using any overlay mixing stable and unstable ?
