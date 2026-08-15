@@ -1,30 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acli: 1.3.22-stable -> 1.3.23-stable
-Date: Sat, 15 Aug 2026 12:14:30 +0000
-Message-ID: <552599.c5302173350@nixpkgs.nixlore.dev>
-In-Reply-To: <552599@nixpkgs.nixlore.dev>
-References: <552599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchurl: enable strictDeps, rework mirrorsFile
+Date: Sat, 15 Aug 2026 12:17:08 +0000
+Message-ID: <552662.rc3789337550@nixpkgs.nixlore.dev>
+In-Reply-To: <552662.rc3786938347@nixpkgs.nixlore.dev>
+References: <552662@nixpkgs.nixlore.dev> <552662.rc3786938347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552599#issuecomment-5302173350
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552662#discussion_r3789337550
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+> diff --git a/pkgs/build-support/fetchurl/default.nix b/pkgs/build-support/fetchurl/default.nix
+> @@ -44,6 +44,7 @@ let
+>        strictDeps = true;
+>        builder = ./write-mirror-list.sh;
+>        preferLocalBuild = true;
+> +      __structuredAttrs = true;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
+The `./write-mirror-list.sh` only greps on the output of `set` and variables don't need to be exported to show up there, so I *think* it's okay, but I need to find out how I can build the mirror list directly to compare.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Edit: nope, doesn't work correctly.
