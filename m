@@ -1,43 +1,38 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.shtab: 1.9.2 -> 1.10.0
-Date: Sat, 15 Aug 2026 16:07:51 +0000
-Message-ID: <553025.patch.1239d6202f5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.shtab: remove unused pytest-timeout dep
+Date: Sat, 15 Aug 2026 16:07:52 +0000
+Message-ID: <553025.patch.ec85496bc62c@nixpkgs.nixlore.dev>
 In-Reply-To: <553025@nixpkgs.nixlore.dev>
 References: <553025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553025/commits/1239d6202f5f5261ac614f3be698318209e0963c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553025/commits/ec85496bc62c983a83d96b3fb5d2bb527c416a48
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tqdm/shtab/compare/v1.9.2...v1.10.0
-
-Release note for v1.9.3: https://github.com/tqdm/shtab/releases/tag/v1.9.3
-Release note for v1.10.0: https://github.com/tqdm/shtab/releases/tag/v1.10.0
 ---
- pkgs/development/python-modules/shtab/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/shtab/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/shtab/default.nix b/pkgs/development/python-modules/shtab/default.nix
-index 605f1b5d8138..42be50a7ff6c 100644
+index 42be50a7ff6c..66409183b9d6 100644
 --- a/pkgs/development/python-modules/shtab/default.nix
 +++ b/pkgs/development/python-modules/shtab/default.nix
-@@ -12,14 +12,14 @@
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pytest-timeout,
+   pytestCheckHook,
+   pytest-cov-stub,
+   setuptools,
+@@ -29,7 +28,6 @@ buildPythonPackage (finalAttrs: {
  
- buildPythonPackage (finalAttrs: {
-   pname = "shtab";
--  version = "1.9.2";
-+  version = "1.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tqdm";
-     repo = "shtab";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+9M0IfiD5CJcg4AHqCfq1UON/E63etwzvx7Gc82H0PE=";
-+    hash = "sha256-O4F7fW+anH/DVqLFpOlPlHX9dAv4S3sG6SAYZkyOdUw=";
-   };
- 
-   nativeBuildInputs = [
+   nativeCheckInputs = [
+     bashInteractive
+-    pytest-timeout
+     pytestCheckHook
+     pytest-cov-stub
+   ];
