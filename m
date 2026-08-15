@@ -1,19 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.joserfc: 1.6.9 -> 1.7.4
-Date: Sat, 15 Aug 2026 20:57:54 +0000
-Message-ID: <553115.r4944708405@nixpkgs.nixlore.dev>
-In-Reply-To: <553115@nixpkgs.nixlore.dev>
-References: <553115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stunnel: 5.79 -> 5.80
+Date: Sat, 15 Aug 2026 20:58:22 +0000
+Message-ID: <553103.r4944709085@nixpkgs.nixlore.dev>
+In-Reply-To: <553103@nixpkgs.nixlore.dev>
+References: <553103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553115#pullrequestreview-4944708405
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553103#pullrequestreview-4944709085
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-The PR's base branch is set to `master`, but this PR causes 2455 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
