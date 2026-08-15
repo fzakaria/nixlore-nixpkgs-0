@@ -1,17 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvm-tblgen: enable strictDeps
-Date: Sat, 15 Aug 2026 11:53:24 +0000
-Message-ID: <551999.rc3789305007@nixpkgs.nixlore.dev>
-In-Reply-To: <551999.rc3786982733@nixpkgs.nixlore.dev>
-References: <551999@nixpkgs.nixlore.dev> <551999.rc3786982733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-notify_push: 1.3.5 -> 1.4.0
+Date: Sat, 15 Aug 2026 11:54:53 +0000
+Message-ID: <552014.c5302104995@nixpkgs.nixlore.dev>
+In-Reply-To: <552014@nixpkgs.nixlore.dev>
+References: <552014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551999#discussion_r3789305007
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552014#issuecomment-5302104995
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/tblgen.nix b/pkgs/development/compilers/llvm/common/tblgen.nix
+> I assume you are not using the module and the declarative app installation method
 
-Not sure either, in this file it has always been like this.
+I am
