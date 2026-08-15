@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mmfallacy" <mmfallacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.vmware_avi: 32.1.1 -> 32.1.2
-Date: Sat, 15 Aug 2026 17:10:57 +0000
-Message-ID: <553040.patch.e40b23012b77@nixpkgs.nixlore.dev>
-In-Reply-To: <553040@nixpkgs.nixlore.dev>
-References: <553040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] omniwm: init at 0.6.3
+Date: Sat, 15 Aug 2026 17:11:45 +0000
+Message-ID: <553034.c5303330759@nixpkgs.nixlore.dev>
+In-Reply-To: <553034@nixpkgs.nixlore.dev>
+References: <553034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553040/commits/e40b23012b77c336ef42ca6dbd4f1f4617ef153f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553034#issuecomment-5303330759
+X-GitHub-Login: mmfallacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index a26739b54c72..10313b72e780 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1454,13 +1454,13 @@
-     "vendorHash": "sha256-G3OCHFeCUCN5YUusxGNx+xnbpYoA2F+uGdpEn70ExN8="
-   },
-   "vmware_avi": {
--    "hash": "sha256-OPmsbEI9NgzolQSLH/OKJq8a7gvYfWNk1VVz+J9F0JA=",
-+    "hash": "sha256-jhP8b6BpsBBMjYP2IPvoq9cvGQ+LMDcZyYAFTYbnhC8=",
-     "homepage": "https://registry.terraform.io/providers/vmware/avi",
-     "owner": "vmware",
-     "repo": "terraform-provider-avi",
--    "rev": "v32.1.1",
-+    "rev": "v32.1.2",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-WXw9H/BQj0ZEW5YLRHWTiXF4VyaVpwlxWO4Hfy4/NdM="
-+    "vendorHash": "sha256-3vlOA/0w2JKtSkz+p8VQcsLD42beIXa81Ahw7/jkkqs="
-   },
-   "vmware_vcd": {
-     "hash": "sha256-/o1bINYaSJXqFkda3N2iRwno2QVCE+KaLLGjvlllMEw=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+
+Command: `nixpkgs-review pr 553034`
+Commit: [`abb64cdb55eaa6f599e6b0baa269084bc0068da8`](https://github.com/NixOS/nixpkgs/commit/abb64cdb55eaa6f599e6b0baa269084bc0068da8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/abb64cdb55eaa6f599e6b0baa269084bc0068da8..pull/553034/head))
+Merge: [`eff2651dbad0d426bfa13db706bdb806900a4328`](https://github.com/NixOS/nixpkgs/commit/eff2651dbad0d426bfa13db706bdb806900a4328)
+
+Logs: https://github.com/mmfallacy/nixpkgs-review-gha/actions/runs/31897451012/attempts/1
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- omniwm
