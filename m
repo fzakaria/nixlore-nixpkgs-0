@@ -1,114 +1,181 @@
-From: "Aliaksandr" <grubian2@gmail.com>
+From: "quotejericho" <quotejericho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] animdl: drop
-Date: Sat, 15 Aug 2026 23:14:46 +0000
-Message-ID: <553151.patch.3b7413d417e9@nixpkgs.nixlore.dev>
-In-Reply-To: <553151@nixpkgs.nixlore.dev>
-References: <553151@nixpkgs.nixlore.dev>
+Subject: portmaster: Split Tunnel Issues
+Date: Sat, 15 Aug 2026 23:15:00 +0000
+Message-ID: <553152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553151/commits/3b7413d417e926e68694ecbf0e8cecfe86cad3bf
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553152
+X-GitHub-Login: quotejericho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unmaintained upstream since June 2024, and none of its scraper
-providers work anymore. Its only in-tree consumer, adl, was dropped
-in the preceding commit.
+### Nixpkgs version
 
-Also drops the now-dangling 'animdl' recommendation from the
-anime-downloader removal message.
+- Unstable (26.11)
 
-Assisted-by: claude-code with claude-opus-5[1m]-high
+### Describe the bug
+
+Hello!
+
+Firstly thank you to those who brought portmaster over to nixOS its something I was wanting for a long time!
+
+The bug is that currently whenever I try to play an online game launched by steam (only tested games that use proton if that's worth considering), the application will be 'half-tunneled', meaning some parts of the game and the Steam overlay in its entirety will tunnel correctly, but rest will instead be unable to connect at all, causing connectivity issues.
+
+
+Thank you for reading 🙇‍♀️ 
+
+### Steps to reproduce
+
+1. Use Portmaster with or without iVPN.
+2. Launch Steam with it set to use the split tunnel beforehand.
+3. Launch an online game.
+4. The game will seem to be connected but will not be able to actually connect to any games. (Example. opening Deadlock, a game made by Valve, will be unable to queue until i turn the split tunnel module off).
+
+### Expected behaviour
+
+All processes created by the allowed app(s) would use the split-tunnel. 
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+Note: The VPN used is iVPN
+
+Things I have tried:
+- Turning off the VPN and enabling split tunnel (doesn't work)
+- Turning on the VPN and enabling split tunnel (doesn't work)
+- Turning on the VPN and disabling split tunnel (does work, but the game is unable to connect as its using a VPN)
+- Turning off the VPN and disabling split tunnel (does work)
+- Writing in a configuration manually after facing the issue rather than using the UI (IMPORTANT: Claude was used to assist in creating this).
+
+
+```
+{ ... }:
+{
+  flake.nixosModules.portmaster =
+    {pkgs, ... }:
+    {
+      # Fixes freezing
+      environment.variables.WEBKIT_DISABLE_DMABUF_RENDERER = "1";
+
+      services.portmaster = {
+        enable = true;
+
+        profiles = {
+          exceptions = {
+            name = "Exceptions";
+            packages = [
+              {
+                package = pkgs.steam;
+                wrapped = true;
+                strictHead = true;
+                strictLast = false;
+              }
+              {
+                package = pkgs.vivaldi;
+                wrapped = true;
+                strictHead = true;
+                strictLast = false;
+              }
+              {
+                package = pkgs.vesktop;
+                wrapped = true;
+                strictHead = true;
+                strictLast = false;
+              }
+            ];
+
+            fingerprints = [
+              {
+                type = "path";
+                operation = "prefix";
+                value = "/home/silk/.local/share/Steam/steamapps/common/";
+              }
+              {
+                type = "path";
+                operation = "prefix";
+                value = "/home/silk/.local/share/Steam/steamapps/compatdata/";
+              }
+              {
+                type = "path";
+                operation = "prefix";
+                value = "/home/silk/.local/share/Steam/compatibilitytools.d/";
+              }
+            ];
+            settings = {
+              "splittun/use" = true;
+            };
+          };
+        };
+
+        settings = {
+          "core/expertiseLevel" = "user";
+
+          "dns/nameservers" = [
+            "dot://dns.quad9.net?ip=9.9.9.9&name=Quad9&blockedif=empty"
+            "dot://dns.quad9.net?ip=149.112.112.112&name=Quad9&blockedif=empty"
+          ];
+
+          "filter/blockInbound" = true;
+
+          "splittun/enable" = true;
+          "splittun/networkInterface" = "eno1";
+          "splittun/use" = true;
+        };
+      };
+    };
+}
+```
+
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.1.8-zen1, NixOS, 26.11 (Zokor), 26.11.20260813.0e251e2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.95.2
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux, x86_64-v4-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/silk/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/silk/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/silk/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/silk/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/silk/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/x15b0ykc29vpllra7s7vz20li7bbwbkw-lix-2.95.2/share`
+ - nixpkgs: `/nix/store/31w94yhfpllma9jnlgavjkzsfs548ijx-source`
+
+### Notify maintainers
+
+@WitteShadovv @nyabinary 
+
 ---
- pkgs/by-name/an/animdl/package.nix | 66 ------------------------------
- pkgs/top-level/aliases.nix         |  3 +-
- 2 files changed, 2 insertions(+), 67 deletions(-)
- delete mode 100644 pkgs/by-name/an/animdl/package.nix
 
-diff --git a/pkgs/by-name/an/animdl/package.nix b/pkgs/by-name/an/animdl/package.nix
-deleted file mode 100644
-index 99dc42e8e962..000000000000
---- a/pkgs/by-name/an/animdl/package.nix
-+++ /dev/null
-@@ -1,66 +0,0 @@
--{
--  lib,
--  fetchFromGitHub,
--  python3Packages,
--}:
--python3Packages.buildPythonApplication {
--  pname = "animdl";
--  version = "1.7.27";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "justfoolingaround";
--    repo = "animdl";
--    # Using the commit hash because upstream does not have releases. https://github.com/justfoolingaround/animdl/issues/277
--    rev = "c7c3b79198e66695e0bbbc576f9d9b788616957f";
--    hash = "sha256-kn6vCCFhJNlruxoO+PTHVIwTf1E5j1aSdBhrFuGzUq4=";
--  };
--
--  pythonRemoveDeps = [
--    "comtypes" # windows only
--  ];
--
--  pythonRelaxDeps = [
--    "click"
--    "cssselect"
--    "httpx"
--    "lxml"
--    "packaging"
--    "pycryptodomex"
--    "regex"
--    "rich"
--    "tqdm"
--    "yarl"
--  ];
--
--  build-system = with python3Packages; [
--    poetry-core
--  ];
--
--  dependencies = with python3Packages; [
--    anchor-kr
--    anitopy
--    click
--    cssselect
--    httpx
--    lxml
--    packaging
--    pkginfo
--    pycryptodomex
--    pyyaml
--    regex
--    rich
--    tqdm
--    yarl
--  ];
--
--  doCheck = true;
--
--  meta = {
--    description = "Highly efficient, powerful and fast anime scraper";
--    homepage = "https://github.com/justfoolingaround/animdl";
--    license = lib.licenses.gpl3Only;
--    mainProgram = "animdl";
--    maintainers = with lib.maintainers; [ passivelemon ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 5237b01e5775..abd613fd630d 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -303,7 +303,8 @@ mapAliases {
-   androidndkPkgs_26 = throw "androidndkPkgs_26 has been removed, as it is EOL"; # Added 2025-08-09
-   andromeda-gtk-theme = throw "'andromeda-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
-   anew = throw "'anew' has been removed, as it has been unmaintained upstream since March 2022"; # Added 2026-01-01
--  anime-downloader = throw "'anime-downloader' has been removed as it was broken and unmaintained. Consider using 'animdl' instead"; # Added 2026-05-03
-+  animdl = throw "'animdl' has been removed as it was unmaintained upstream since June 2024 and its scraper providers no longer work"; # Added 2026-08-16
-+  anime-downloader = throw "'anime-downloader' has been removed as it was broken and unmaintained"; # Added 2026-05-03
-   anonymousPro = anonymous-pro-fonts; # Added 2026-02-08
-   ansible-later = throw "ansible-later has been discontinued. The author recommends switching to ansible-lint"; # Added 2025-08-24
-   ansible_2_16 = throw "ansible_2_16 has been removed, as it is EOL"; # Added 2025-11-10
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/553152
