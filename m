@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.git-revise: 0.7.0-unstable-2025-01-28 -> 0.8.0
-Date: Fri, 14 Aug 2026 19:26:38 +0000
-Message-ID: <493304.closed.1786735598@nixpkgs.nixlore.dev>
-In-Reply-To: <493304@nixpkgs.nixlore.dev>
-References: <493304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cypress: make updateScript update all sources
+Date: Sat, 15 Aug 2026 12:28:50 +0000
+Message-ID: <493374.merged.1786796930@nixpkgs.nixlore.dev>
+In-Reply-To: <493374@nixpkgs.nixlore.dev>
+References: <493374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493374
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 358dd56573a3406c9e027102aeb0c16b25a8efe4.
