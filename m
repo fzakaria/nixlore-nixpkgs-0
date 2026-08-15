@@ -1,19 +1,17 @@
-From: "idkdontaskm3" <idkdontaskm3@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlos-host-utils: init at 0.1.3
-Date: Sat, 15 Aug 2026 00:04:26 +0000
-Message-ID: <552654.r4942026579@nixpkgs.nixlore.dev>
-In-Reply-To: <552654@nixpkgs.nixlore.dev>
-References: <552654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gitea: 1.27.1 -> 1.27.2
+Date: Sat, 15 Aug 2026 00:34:57 +0000
+Message-ID: <552647.r4942138963@nixpkgs.nixlore.dev>
+In-Reply-To: <552647@nixpkgs.nixlore.dev>
+References: <552647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552654#pullrequestreview-4942026579
-X-GitHub-Login: idkdontaskm3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552647#pullrequestreview-4942138963
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM! :3
-
-Reviewed-by: idkdontaskm3 <idkdontaskm3@users.noreply.github.com>
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
