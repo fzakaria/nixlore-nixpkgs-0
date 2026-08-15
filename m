@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ttls: 1.10.0 -> 1.11.1
+Subject: Re: [PATCH 0/2] python3Packages.google-cloud-dns: 0.36.1 -> 0.37.0
 Date: Sat, 15 Aug 2026 21:29:52 +0000
-Message-ID: <553111.merged.1786829392@nixpkgs.nixlore.dev>
-In-Reply-To: <553111@nixpkgs.nixlore.dev>
-References: <553111@nixpkgs.nixlore.dev>
+Message-ID: <553119.merged.1786829392@nixpkgs.nixlore.dev>
+In-Reply-To: <553119@nixpkgs.nixlore.dev>
+References: <553119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553119
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa71f588ffd04787733e2e12d33d4dc93da513ff.
+Merged into master as 444a41bffebf89ae9c160aab92e5653be45d08b9.
