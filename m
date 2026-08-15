@@ -1,17 +1,17 @@
-From: "gbtb" <gbtb@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tortoisehg: 7.0.1 -> 7.2.2
-Date: Sat, 15 Aug 2026 17:44:50 +0000
-Message-ID: <551248.r4944372542@nixpkgs.nixlore.dev>
-In-Reply-To: <551248@nixpkgs.nixlore.dev>
-References: <551248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netwatch: 0.28.1 -> 0.29.2
+Date: Sat, 15 Aug 2026 20:03:14 +0000
+Message-ID: <551234.c5303997068@nixpkgs.nixlore.dev>
+In-Reply-To: <551234@nixpkgs.nixlore.dev>
+References: <551234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551248#pullrequestreview-4944372542
-X-GitHub-Login: gbtb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551234#issuecomment-5303997068
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: gbtb <gbtb@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7402
