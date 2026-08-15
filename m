@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.playwrightcapture: 1.40.5 -> 1.40.8
-Date: Sat, 15 Aug 2026 20:14:21 +0000
-Message-ID: <553093.patch.dd8669fd30d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.lacuscore: 1.25.1 -> 1.25.2
+Date: Sat, 15 Aug 2026 20:14:22 +0000
+Message-ID: <553093.patch.89ced6577acc@nixpkgs.nixlore.dev>
 In-Reply-To: <553093@nixpkgs.nixlore.dev>
 References: <553093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553093/commits/dd8669fd30d5be3e7bde5e5ce1a70f76947deaa6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553093/commits/89ced6577accfa36036a176deb8cef5424cc3508
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Lookyloo/PlaywrightCapture/releases/tag/v1.40.8
+Changelog: https://github.com/ail-project/LacusCore/releases/tag/v1.25.2
 ---
- pkgs/development/python-modules/playwrightcapture/default.nix | 4 ++--
+ pkgs/development/python-modules/lacuscore/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/playwrightcapture/default.nix b/pkgs/development/python-modules/playwrightcapture/default.nix
-index 0a2a32413190..4678f17c3a9a 100644
---- a/pkgs/development/python-modules/playwrightcapture/default.nix
-+++ b/pkgs/development/python-modules/playwrightcapture/default.nix
-@@ -26,14 +26,14 @@
+diff --git a/pkgs/development/python-modules/lacuscore/default.nix b/pkgs/development/python-modules/lacuscore/default.nix
+index 9233dce4d2e9..4c086fa1e1ed 100644
+--- a/pkgs/development/python-modules/lacuscore/default.nix
++++ b/pkgs/development/python-modules/lacuscore/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "playwrightcapture";
--  version = "1.40.5";
-+  version = "1.40.8";
+   pname = "lacuscore";
+-  version = "1.25.1";
++  version = "1.25.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Lookyloo";
-     repo = "PlaywrightCapture";
+     owner = "ail-project";
+     repo = "LacusCore";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-yyAIQOOc39iRqQZOqnGpuW6DyqWeq4rE4OBt+62mwTg=";
-+    hash = "sha256-UWWHU0ePW8ThHbC1jumpYot8k/yZLeBou9nsIEbObEA=";
+-    hash = "sha256-wbs/EZuK6eK8mKOB7sb0l4Y/orhugmoEnwy1bclusoU=";
++    hash = "sha256-jsNbd0UtvzuyGzzHG22N187d9q5ZXPn2bSLa5QdygUQ=";
    };
  
    pythonRelaxDeps = [
