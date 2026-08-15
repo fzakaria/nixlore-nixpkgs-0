@@ -1,15 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nuitka: 2.8.10 -> 4.1.3
-Date: Sat, 15 Aug 2026 12:59:09 +0000
-Message-ID: <451861.closed.1786798749@nixpkgs.nixlore.dev>
-In-Reply-To: <451861@nixpkgs.nixlore.dev>
-References: <451861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gprojector: 3.1.0 -> 3.4.8 and unreadable text fix
+Date: Sat, 15 Aug 2026 13:01:03 +0000
+Message-ID: <451953.rc3789407874@nixpkgs.nixlore.dev>
+In-Reply-To: <451953.rc3507681328@nixpkgs.nixlore.dev>
+References: <451953@nixpkgs.nixlore.dev> <451953.rc3507681328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451861
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451953#discussion_r3789407874
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/gp/gprojector/package.nix b/pkgs/by-name/gp/gprojector/package.nix
+> @@ -11,11 +11,11 @@
+>  
+>  stdenvNoCC.mkDerivation rec {
+>    pname = "gprojector";
+> -  version = "3.1.0";
+> +  version = "3.4.6";
+
+Yes, I guess. We should perhaps use https://web.archive.org/ as well.
