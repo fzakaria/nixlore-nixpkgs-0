@@ -1,15 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightdm: Fix switching users
-Date: Sat, 15 Aug 2026 19:00:08 +0000
-Message-ID: <552861.c5303756378@nixpkgs.nixlore.dev>
-In-Reply-To: <552861@nixpkgs.nixlore.dev>
-References: <552861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] omniwm: init at 0.6.3
+Date: Sat, 15 Aug 2026 19:02:54 +0000
+Message-ID: <553034.rc3790044924@nixpkgs.nixlore.dev>
+In-Reply-To: <553034.patch.622f9b32a385@nixpkgs.nixlore.dev>
+References: <553034@nixpkgs.nixlore.dev> <553034.patch.622f9b32a385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552861#issuecomment-5303756378
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553034#discussion_r3790044924
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why not use a proper URL (https://github.com/ubuntu/lightdm/issues/400) in the git commit message?
+> diff --git a/pkgs/by-name/om/omniwm/package.nix b/pkgs/by-name/om/omniwm/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    ln -s $out/Applications/OmniWM.app/Contents/MacOS/OmniWM $out/bin/OmniWM
+> +    ln -s $out/Applications/OmniWM.app/Contents/MacOS/omniwmctl $out/bin/omniwmctl
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  # No version checks are possible as `omniwmctl version` expects a running OmniWM instance with IPC enabled.
+> +
+
+add `passthru.updateScript = nix-update-script { };` somewhere as well as adding `nix-update-script` to inputs at the top of the file so the package can be automatically bumped
