@@ -1,57 +1,59 @@
-From: "Thomas Bemme" <thomas.bemme@gmail.com>
+From: "asiantuntija" <asiantuntija@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librewolf-unwrapped: 153.0.3-1 -> 153.0.4-1
-Date: Sat, 15 Aug 2026 06:26:56 +0000
-Message-ID: <552894.patch.01708fbeb431@nixpkgs.nixlore.dev>
-In-Reply-To: <552894@nixpkgs.nixlore.dev>
-References: <552894@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] goose-cli: 1.28.0 -> 1.46.0
+Date: Sat, 15 Aug 2026 06:28:30 +0000
+Message-ID: <552895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552894/commits/01708fbeb431459f8df09fec854078707bbe83b4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552895
+X-GitHub-Login: asiantuntija
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c0b889ca22bbd3cdae05299b07157a59d95ab08f)
----
- pkgs/by-name/li/librewolf-unwrapped/librewolf.nix |  5 ++++-
- pkgs/by-name/li/librewolf-unwrapped/src.json      | 10 +++++-----
- 2 files changed, 9 insertions(+), 6 deletions(-)
+Updates goose-cli from 1.28.0 to 1.46.0.
 
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
-index dca96ea94fb5..e633da31cc11 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
-+++ b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
-@@ -38,7 +38,10 @@ rec {
-     rm -rf toolkit/components/ml/vendor/openai
- 
-     cp -r ${source}/themes/browser .
--    cp ${source}/assets/search-config.json services/settings/dumps/main/search-config.json
-+    cp ${source}/assets/search-config-v2.json services/settings/dumps/main/search-config-v2.json
-+    cp ${source}/assets/search-config-icons.json services/settings/dumps/main/search-config-icons.json
-+    cp ${source}/assets/2c4b8834-030c-4097-a887-c7506689095c services/settings/dumps/main/search-config-icons
-+    cp ${source}/assets/2c4b8834-030c-4097-a887-c7506689095c.meta.json services/settings/dumps/main/search-config-icons
-     sed -i '/MOZ_SERVICES_HEALTHREPORT/ s/True/False/' browser/moz.configure
- 
-     cp ${source}/patches/pref-pane/category-librewolf.svg browser/themes/shared/preferences
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/src.json b/pkgs/by-name/li/librewolf-unwrapped/src.json
-index 025d8ea759f2..07577047724b 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/src.json
-+++ b/pkgs/by-name/li/librewolf-unwrapped/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "153.0.3-1",
-+  "packageVersion": "153.0.4-1",
-   "source": {
--    "rev": "153.0.3-1",
--    "hash": "sha256-ND8ESSw/7SHUW0h+5LaYVKGHYNWUjBa9PLvRYb13N4Q="
-+    "rev": "153.0.4-1",
-+    "hash": "sha256-Wa62qksr9/N768dqbTuJ7etZkTbe7QPSXQ4w7YD1xRE="
-   },
-   "firefox": {
--    "version": "153.0.3",
--    "hash": "sha512-RJ8wxRyU9T3yzrReJ9eickJpySlRkVkUnenI9j95evLByytc0Kaq9nMmzP0MI8Ez/WgxuDKvGiWGMtpahkgkvA=="
-+    "version": "153.0.4",
-+    "hash": "sha512-kIG+7X8IeXwhKAlBac+Vr0o14gj9IrunCb+xoZ4V0VqkhPzK5xFU0q4P+VW/YpzWNMx+1rGANxrqeS2vfGif9w=="
-   }
- }
+Changelog: https://github.com/aaif-goose/goose/releases/tag/v1.46.0
+
+**Breaking:** upstream removed the `goose-server` crate, so the package no longer builds or installs the `goosed` binary.
+
+Other packaging changes:
+
+- Token counting moved to tiktoken-rs upstream, so the pre-fetched Xenova tokenizer files and the `preBuild` that linked them are dead code — dropped, along with the `fetchurl` import. The package no longer fetches anything from huggingface.co.
+- Added `git` to `nativeCheckInputs`; the plugin tests create git-backed fixture repositories.
+- Pruned `checkFlags` entries for tests that no longer exist upstream — mostly ones removed along with `goose-server` (`routes::*`, `transport::streamable_http::*`, `tunnel::lapstone_test::*`), plus the network/pricing tests and both previously Linux-only skips. Each remaining entry was checked against the 1.46.0 sources.
+- Added skips for tests that race on process-global state (env vars, `OnceLock` caches) when run in parallel. These are upstream test-isolation bugs, tracked at aaif-goose/goose#11059, and nine of them are fixed by aaif-goose/goose#11262 — the skips can be dropped once that lands in a release.
+- Added `meta.changelog`.
+
+This supersedes the goose-cli half of #511735, which has been open since April and last saw activity on 2026-08-04. I've commented there to coordinate; the `goose-desktop` half of that PR is unaffected by this change and I'm not duplicating it here.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+I left the release-notes box unticked — happy to add an entry for the `goosed` removal if reviewers think it warrants one.
+
+**AI disclosure:** prepared with assistance from Claude (claude.ai). Derivation changes, hash computation, and build-failure analysis were AI-assisted; every change was built, debugged and reviewed by me, and `nixpkgs-review` passes.
+
+Result of `nixpkgs-review rev HEAD` run on x86_64-linux
+1 package built:
+goose-cli
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/552895
+base-commit: f0cb10b8febbb00e4777eab9e5b387677d78d8c7
