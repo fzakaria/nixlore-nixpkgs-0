@@ -1,10 +1,12 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <niklas@benaco.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ceph.tests: Fix dashboard test timeout, move it to bluestore test
-Date: Sat, 15 Aug 2026 18:40:38 +0000
-Message-ID: <553058@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ceph.tests.ceph-single-node-deprecated-filestore: Fix dashboard test timing out
+Date: Sat, 15 Aug 2026 18:40:39 +0000
+Message-ID: <553058.patch.d829a1338d53@nixpkgs.nixlore.dev>
+In-Reply-To: <553058@nixpkgs.nixlore.dev>
+References: <553058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553058/commits/d829a1338d53658d8752590dfdc0d1f48e771564
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,55 @@ Content-Transfer-Encoding: 8bit
 
 Fixes https://github.com/NixOS/nixpkgs/pull/548582#issuecomment-5266506577
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Opus 5 in Zoo Code, human review
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553058
-base-commit: ba41d6ba8cb32173bc1d58ba40201ab15930df57
+ .../ceph-single-node-deprecated-filestore.nix | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/tests/ceph-single-node-deprecated-filestore.nix b/nixos/tests/ceph-single-node-deprecated-filestore.nix
+index c08238559155..dd62ba321293 100644
+--- a/nixos/tests/ceph-single-node-deprecated-filestore.nix
++++ b/nixos/tests/ceph-single-node-deprecated-filestore.nix
+@@ -237,8 +237,17 @@ let
+         # default is 8080 but it's better to be explicit
+         "ceph config set mgr mgr/dashboard/server_port 8080",
+     )
+-    monA.wait_for_open_port(8080)
+-    monA.wait_until_succeeds("curl -q --fail http://localhost:8080")
++
++    # The dashboard does not listen on localhost:
++    `server_addr` defaults to the wildcard address, but the dashboard module
++    # resolves that to the active mgr's own IP and binds only to it,
++    # so loopback is never bound.
++    # See https://github.com/ceph/ceph/blob/v20.2.2/src/pybind/mgr/dashboard/module.py#L213-L214
++    # Therefore address the dashboard via the mgr's IP instead of localhost.
++    dashboard = "http://${cfg.monA.ip}:8080"
++
++    monA.wait_for_open_port(8080, addr="${cfg.monA.ip}")
++    monA.wait_until_succeeds(f"curl -q --fail {dashboard}")
+     monA.wait_until_succeeds("ceph -s | grep 'HEALTH_OK'")
+ 
+     # Initialize dashboard creds
+@@ -251,19 +260,19 @@ let
+     # Get dashboard auth token
+     auth_payload = json.dumps({"username": "admin", "password": "foo bar baz qux"})
+     auth_response = json.loads(monA.succeed(
+-        f"curl --fail -s -X POST -H 'Accept: application/vnd.ceph.api.v1.0+json' -H 'Content-Type: application/json' -d '{auth_payload}' http://localhost:8080/api/auth",
++        f"curl --fail -s -X POST -H 'Accept: application/vnd.ceph.api.v1.0+json' -H 'Content-Type: application/json' -d '{auth_payload}' {dashboard}/api/auth",
+     ))
+     token = auth_response["token"]
+ 
+     # Check cluster health via dashboard API
+     health = json.loads(monA.succeed(
+-        f"curl --fail -s -H 'Accept: application/vnd.ceph.api.v1.0+json' -H 'Authorization: Bearer {token}' http://localhost:8080/api/health/minimal",
++        f"curl --fail -s -H 'Accept: application/vnd.ceph.api.v1.0+json' -H 'Authorization: Bearer {token}' {dashboard}/api/health/minimal",
+     ))
+     assert health["health"]["status"] == "HEALTH_OK"
+ 
+     # List daemons via REST API
+     rgw_daemons = json.loads(monA.succeed(
+-        f"curl --fail -s -H 'Accept: application/vnd.ceph.api.v1.0+json' -H 'Authorization: Bearer {token}' http://localhost:8080/api/rgw/daemon",
++        f"curl --fail -s -H 'Accept: application/vnd.ceph.api.v1.0+json' -H 'Authorization: Bearer {token}' {dashboard}/api/rgw/daemon",
+     ))
+     assert rgw_daemons[0]["id"] == "a"
+   '';
