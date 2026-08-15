@@ -1,46 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fffuu: fix version, use hash
-Date: Sat, 15 Aug 2026 21:04:13 +0000
-Message-ID: <553117.c5304225980@nixpkgs.nixlore.dev>
-In-Reply-To: <553117@nixpkgs.nixlore.dev>
-References: <553117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] filegive: fix version, use finalAttrs
+Date: Sat, 15 Aug 2026 21:07:17 +0000
+Message-ID: <553118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553117#issuecomment-5304225980
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553118
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+- (#541820)
+  - [pinned commit](https://viric.name/cgi-bin/filegive/info/5b28e7087a530ae8)
+  - [version list](https://viric.name/cgi-bin/filegive/taglist)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+## Things done
 
-Command: `nixpkgs-review pr 553117`
-Commit: [`916a2b92fb3d2b02382dfd3cd92db4487096bb2f`](https://github.com/NixOS/nixpkgs/commit/916a2b92fb3d2b02382dfd3cd92db4487096bb2f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/916a2b92fb3d2b02382dfd3cd92db4487096bb2f..pull/553117/head))
-Merge: [`0a92323549ce7c90cbc4fea7b5c29f0533ab339e`](https://github.com/NixOS/nixpkgs/commit/0a92323549ce7c90cbc4fea7b5c29f0533ab339e)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @coolcuber (35880825)
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/31908126928/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- fffuu
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- fffuu
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- fffuu
+GitHub: https://github.com/NixOS/nixpkgs/pull/553118
+base-commit: 7e4e60c95b52b28851ce5b6fcb6040ae01cf3488
