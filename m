@@ -1,42 +1,20 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd-initrd: allow /nixos-closure to always exist
-Date: Sat, 15 Aug 2026 01:02:33 +0000
-Message-ID: <552833.patch.b3c789f62185@nixpkgs.nixlore.dev>
-In-Reply-To: <552833@nixpkgs.nixlore.dev>
-References: <552833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] scalafmt: rework update script, misc cleanups
+Date: Sat, 15 Aug 2026 01:02:45 +0000
+Message-ID: <552790.c5299686224@nixpkgs.nixlore.dev>
+In-Reply-To: <552790@nixpkgs.nixlore.dev>
+References: <552790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552833/commits/b3c789f62185b4fb6ce1024edaf58de3425e3257
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552790#issuecomment-5299686224
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The symlink at /nixos-closure that is used by
-initrd-nixos-activation is created by
-initrd-find-nixos-closure, but there is no relationship declared
-between the two services. In some environments, I've encountered issues
-where systemd schedules initrd-nixos-activation before
-initrd-find-nixos-closure, resulting in a nixos system that never leaves
-the initrd. This change ensures that initrd-nixos-activation only runs
-after /nixos-closure is populated.
----
- nixos/modules/system/boot/systemd/initrd.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/system/boot/systemd/initrd.nix b/nixos/modules/system/boot/systemd/initrd.nix
-index c30acd2cf732..5e06c542bef3 100644
---- a/nixos/modules/system/boot/systemd/initrd.nix
-+++ b/nixos/modules/system/boot/systemd/initrd.nix
-@@ -772,7 +772,10 @@ in
-       ];
- 
-       services.initrd-nixos-activation = lib.mkIf (!config.system.nixos-init.enable) {
--        after = [ "initrd-switch-root.target" ];
-+        after = [
-+          "initrd-find-nixos-closure.service"
-+          "initrd-switch-root.target"
-+        ];
-         requiredBy = [ "initrd-switch-root.service" ];
-         before = [ "initrd-switch-root.service" ];
-         unitConfig.DefaultDependencies = false;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552790`
+Commit: `7fe8c5dddbe359ad6bf333b42af62b4529f64623`
