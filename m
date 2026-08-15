@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-cloud: 2.13.0 -> 2.14.0
-Date: Sat, 15 Aug 2026 09:07:49 +0000
-Message-ID: <552914.merged.1786784869@nixpkgs.nixlore.dev>
-In-Reply-To: <552914@nixpkgs.nixlore.dev>
-References: <552914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 0-unstable-2026-08-05 -> 0-unstable-2026-08-12
+Date: Sat, 15 Aug 2026 09:10:04 +0000
+Message-ID: <552902.c5301535069@nixpkgs.nixlore.dev>
+In-Reply-To: <552902@nixpkgs.nixlore.dev>
+References: <552902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552914
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552902#issuecomment-5301535069
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2158dd9cd0aaa7c183dafa890215b1ded7b61f51.
+@NixOS/nixpkgs-merge-bot merge
