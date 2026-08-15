@@ -1,21 +1,19 @@
-From: "wrvsrx" <wrvsrx@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metacubexd: 1.249.2 -> 1.271.0
-Date: Fri, 14 Aug 2026 16:08:35 +0000
-Message-ID: <530956.r4939112487@nixpkgs.nixlore.dev>
-In-Reply-To: <530956@nixpkgs.nixlore.dev>
-References: <530956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libcamera: 0.7.0 -> 0.7.2
+Date: Sat, 15 Aug 2026 10:20:16 +0000
+Message-ID: <530557.r4943639476@nixpkgs.nixlore.dev>
+In-Reply-To: <530557@nixpkgs.nixlore.dev>
+References: <530557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530956#pullrequestreview-4939112487
-X-GitHub-Login: wrvsrx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530557#pullrequestreview-4943639476
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Tested on x86_64-linux with mihomo 1.19.29. Updating metacubexd from 1.249.2 to 1.271.0 fixes per-node latency tests for proxy-provider nodes, which previously always timed out despite the proxy working normally.
+Well, if everyone thinks it should be 2 commits, I guess I'm fine with it too, although I don't think that's the intention of the 'logical unit' policy, and I don't see the point in preserving middle steps that nobody will use in nixpkgs history.
 
-This appears to be a metacubexd/mihomo compatibility issue. LGTM.
-
-Reviewed-by: wrvsrx <wrvsrx@users.noreply.github.com>
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
