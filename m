@@ -1,41 +1,54 @@
-From: "Mark Polyakov" <mark@markasoftware.com>
+From: "fmbearmf" <fmbearmf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] electrum: move trezor into default dependencies
-Date: Sat, 15 Aug 2026 23:02:03 +0000
-Message-ID: <553147.patch.d0da9f0d5974@nixpkgs.nixlore.dev>
-In-Reply-To: <553147@nixpkgs.nixlore.dev>
-References: <553147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] widevine-cdm: 4.10.3050.0 -> 4.10.3112.0 and update build process
+Date: Sat, 15 Aug 2026 23:05:46 +0000
+Message-ID: <553148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553147/commits/d0da9f0d5974816bef06398b27923b8cb1ad1017
-X-GitHub-Login: markasoftware
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553148
+X-GitHub-Login: fmbearmf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Trezor dependency (which enables support for the Trezor hardware wallet) was gated behind the
-enablePythonEcdsa override prior to this change because the trezor python package used to depend on
-the ecdsa python package which is marked insecure. However, modern versions of the trezor package no
-longer depend on ecdsa so it should be enabled by default, like the Ledger hardware wallet package.
----
- pkgs/applications/misc/electrum/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Motivated by https://github.com/NixOS/nixpkgs/issues/550933
+Closes #550933
 
-diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
-index ae0950b70b13..57139a1ab172 100644
---- a/pkgs/applications/misc/electrum/default.nix
-+++ b/pkgs/applications/misc/electrum/default.nix
-@@ -67,13 +67,13 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-       ledger-bitcoin
-       cbor2
-       pyserial
-+      trezor
-     ]
-     ++ lib.optionals enablePythonEcdsa [
-       # enablePythonEcdsa gates plugins known to pull in python-ecdsa, which we
-       # avoid by default due to CVE-2024-23342.
-       ckcc-protocol
-       keepkey
--      trezor
-       bitbox02
-     ]
-     ++ lib.optionals enableQt [
+widevine-cdm is now built by extracting Google's official Chrome .deb packages.
+
+I'm not able to test the build on aarch64-linux or test the functionality of the built package. That should be done before merging.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553148
+base-commit: 0eed88700d7cfbb1fb1fcb450998653f89e24132
