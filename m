@@ -1,33 +1,17 @@
-From: "ngkz" <ngkz@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/limine: fwupd is broken with secureboot
-Date: Sat, 15 Aug 2026 02:03:35 +0000
-Message-ID: <534574.c5299973188@nixpkgs.nixlore.dev>
-In-Reply-To: <534574@nixpkgs.nixlore.dev>
-References: <534574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2026.3 -> 1.2026.6, build from source
+Date: Sat, 15 Aug 2026 15:51:56 +0000
+Message-ID: <534611.rc3789695581@nixpkgs.nixlore.dev>
+In-Reply-To: <534611.rc3699713276@nixpkgs.nixlore.dev>
+References: <534611@nixpkgs.nixlore.dev> <534611.rc3699713276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/534574#issuecomment-5299973188
-X-GitHub-Login: ngkz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534611#discussion_r3789695581
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hit the same big w/26.05. Rend0e's workaround worked.
-```
-~ ❯ fwupdmgr update
-╔══════════════════════════════════════════════════════════════════════════════╗
-║ System Firmware を 0.1.12 から 0.1.15 にアップグレードしますか?              ║
-╠══════════════════════════════════════════════════════════════════════════════╣
-║ Lenovo ThinkPad T14 Gen 6 System Firmware Version 1.15                       ║
-║                                                                              ║
-║ This stable release fixes the following issues:                              ║
-║                                                                              ║
-║ • Update includes a security fix.                                            ║
-║                                                                              ║
-║ 損傷を避けるため、アップデート中は 21QGCTO1WW                                ║
-║ を電源に接続したままにしておく必要があります。                               ║
-╚══════════════════════════════════════════════════════════════════════════════╝
-操作を実行しますか? [Y|n]: 
-認証しています…          ▕⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿▏⣿⣿⣿▏  1 分未満です…
-/nix/store/4mr5illraf66m60fd7clfpihgclybsy6-fwupd-efi-1.8/libexec/fwupd/efi/fwupdx64.efi.signed cannot be found
-```
+> diff --git a/pkgs/by-name/pl/plantuml/package.nix b/pkgs/by-name/pl/plantuml/package.nix
+
+I actually tried that, but upstream removed the `-pdf` jar, so further adaptions would be required. As this version would never be built by hydra or tested by users, I really don't like to further do this here.
