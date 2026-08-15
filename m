@@ -1,45 +1,38 @@
-From: "Karl Hallsby" <karl@hallsby.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] octavePackages.datatypes: Add inputs for passthru tests
-Date: Sat, 15 Aug 2026 18:53:24 +0000
-Message-ID: <553064.patch.61c657e9553a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] octavePackages.datatypes: 1.2.6 -> 1.3.3
+Date: Sat, 15 Aug 2026 18:53:25 +0000
+Message-ID: <553064.patch.925c73d314cd@nixpkgs.nixlore.dev>
 In-Reply-To: <553064@nixpkgs.nixlore.dev>
 References: <553064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553064/commits/61c657e9553a91d6cc0f80150918c11d54372325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553064/commits/925c73d314cde226ee42c00502576c6d46cdc796
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/octave-modules/datatypes/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/development/octave-modules/datatypes/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/octave-modules/datatypes/default.nix b/pkgs/development/octave-modules/datatypes/default.nix
-index cab09eb45a8a..5ff3bd3dbcb2 100644
+index 5ff3bd3dbcb2..e6b926ffcecb 100644
 --- a/pkgs/development/octave-modules/datatypes/default.nix
 +++ b/pkgs/development/octave-modules/datatypes/default.nix
-@@ -2,6 +2,9 @@
-   buildOctavePackage,
-   lib,
-   fetchFromGitHub,
-+  zip,
-+  unzip,
-+  writableTmpDirAsHomeHook,
-   nix-update-script,
- }:
+@@ -10,13 +10,13 @@
  
-@@ -16,6 +19,12 @@ buildOctavePackage rec {
-     sha256 = "sha256-8gOBjU9YJbS90iR/dgUzg5DHdb3x5PmEqmaDUbRZAyM=";
+ buildOctavePackage rec {
+   pname = "datatypes";
+-  version = "1.2.6";
++  version = "1.3.3";
+ 
+   src = fetchFromGitHub {
+     owner = "pr0m1th3as";
+     repo = "datatypes";
+     tag = "release-${version}";
+-    sha256 = "sha256-8gOBjU9YJbS90iR/dgUzg5DHdb3x5PmEqmaDUbRZAyM=";
++    sha256 = "sha256-Odjx44GYvQOZhPFWQ0ueKpDkXaWeN2mufpLARBhZqic=";
    };
  
-+  nativeOctavePkgTestInputs = [
-+    zip
-+    unzip
-+    writableTmpDirAsHomeHook
-+  ];
-+
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=release-(.*)" ]; };
- 
-   meta = {
+   nativeOctavePkgTestInputs = [
