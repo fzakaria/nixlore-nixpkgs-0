@@ -1,55 +1,38 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.shtab: install completions for shtab command
-Date: Sat, 15 Aug 2026 16:10:24 +0000
-Message-ID: <553026.patch.5df83b898ca2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.shtab: use versionCheckHook
+Date: Sat, 15 Aug 2026 16:10:25 +0000
+Message-ID: <553026.patch.c6065371e239@nixpkgs.nixlore.dev>
 In-Reply-To: <553026@nixpkgs.nixlore.dev>
 References: <553026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553026/commits/5df83b898ca21e8aa75a624d13ca84135a2c12c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553026/commits/c6065371e239d91e75f016a5833b379b079c425c
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: dotlambda <github@dotlambda.de>
 ---
- pkgs/development/python-modules/shtab/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/development/python-modules/shtab/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/python-modules/shtab/default.nix b/pkgs/development/python-modules/shtab/default.nix
-index ad7cb5a554a5..213e69894e7b 100644
+index 213e69894e7b..e6a8548f8a64 100644
 --- a/pkgs/development/python-modules/shtab/default.nix
 +++ b/pkgs/development/python-modules/shtab/default.nix
-@@ -1,7 +1,9 @@
- {
-   lib,
-+  stdenvNoCC,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  installShellFiles,
-   pytestCheckHook,
+@@ -8,6 +8,7 @@
    pytest-cov-stub,
    setuptools,
-@@ -24,6 +26,7 @@ buildPythonPackage (finalAttrs: {
-   };
- 
-   nativeBuildInputs = [
-+    installShellFiles
-     setuptools
-     setuptools-scm
+   setuptools-scm,
++  versionCheckHook,
+   bashInteractive,
+   fish,
+   zsh,
+@@ -36,6 +37,7 @@ buildPythonPackage (finalAttrs: {
+     fish
+     pytestCheckHook
+     pytest-cov-stub
++    versionCheckHook
+     zsh
    ];
-@@ -38,6 +41,13 @@ buildPythonPackage (finalAttrs: {
  
-   pythonImportsCheck = [ "shtab" ];
- 
-+  postInstall = lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
-+    installShellCompletion --cmd shtab \
-+        --bash <("$out/bin/shtab" --print-own-completion bash) \
-+        --fish <("$out/bin/shtab" --print-own-completion fish) \
-+        --zsh <("$out/bin/shtab" --print-own-completion zsh)
-+  '';
-+
-   meta = {
-     description = "Automagic shell tab completion for Python CLI applications";
-     mainProgram = "shtab";
