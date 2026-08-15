@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifly: 0.9.2 -> 0.10.0
-Date: Sat, 15 Aug 2026 10:21:09 +0000
-Message-ID: <551036.merged.1786789269@nixpkgs.nixlore.dev>
-In-Reply-To: <551036@nixpkgs.nixlore.dev>
-References: <551036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] gtkmm2: drop
+Date: Sat, 15 Aug 2026 10:26:04 +0000
+Message-ID: <550819.merged.1786789564@nixpkgs.nixlore.dev>
+In-Reply-To: <550819@nixpkgs.nixlore.dev>
+References: <550819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550819
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8dceda98a2d10edd641fdcfb1a7a161d0a29b43.
+Merged into master as e493b69104cb93083e09de5bccf3f145451c37f8.
