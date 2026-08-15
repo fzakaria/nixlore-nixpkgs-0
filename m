@@ -1,40 +1,46 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aioruckus: 0.46.3 -> 0.47.0
-Date: Sat, 15 Aug 2026 09:40:17 +0000
-Message-ID: <552927.patch.20831760fadb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.aioruckus: migrate to finalAttrs
+Date: Sat, 15 Aug 2026 09:40:18 +0000
+Message-ID: <552927.patch.bb3723ffabcb@nixpkgs.nixlore.dev>
 In-Reply-To: <552927@nixpkgs.nixlore.dev>
 References: <552927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552927/commits/20831760fadb98e2b710fb2ab1361e1dac3e87d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552927/commits/bb3723ffabcbe169f41c6550bd6eaa1274fff32c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ms264556/aioruckus/compare/v0.46.3...v0.47.0
 ---
- pkgs/development/python-modules/aioruckus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aioruckus/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/aioruckus/default.nix b/pkgs/development/python-modules/aioruckus/default.nix
-index 47b80bfbd148..d04872b80b6f 100644
+index d04872b80b6f..94e648aa25b8 100644
 --- a/pkgs/development/python-modules/aioruckus/default.nix
 +++ b/pkgs/development/python-modules/aioruckus/default.nix
-@@ -14,14 +14,14 @@
+@@ -12,7 +12,7 @@
+   xmltodict,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "aioruckus";
--  version = "0.46.3";
-+  version = "0.47.0";
+   version = "0.47.0";
    pyproject = true;
- 
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "ms264556";
      repo = "aioruckus";
-     tag = "v${version}";
--    hash = "sha256-17vcYdggtoeAtGShshseBMB4PSiIOf00nRNIHOAP9Jw=";
-+    hash = "sha256-tfoMjZbQ/8uzTHka//LAwUZZuPuqSmPyuYqFr2TVPxY=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-tfoMjZbQ/8uzTHka//LAwUZZuPuqSmPyuYqFr2TVPxY=";
    };
  
-   build-system = [
+@@ -61,4 +61,4 @@ buildPythonPackage rec {
+     license = lib.licenses.bsd0;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
