@@ -1,19 +1,53 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waterfox: init at 6.6.17
-Date: Sat, 15 Aug 2026 04:51:55 +0000
-Message-ID: <552815.c5300608827@nixpkgs.nixlore.dev>
-In-Reply-To: <552815@nixpkgs.nixlore.dev>
-References: <552815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailpit: 1.30.6 -> 1.30.7
+Date: Sat, 15 Aug 2026 04:52:59 +0000
+Message-ID: <552884.c5300612557@nixpkgs.nixlore.dev>
+In-Reply-To: <552884@nixpkgs.nixlore.dev>
+References: <552884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552815#issuecomment-5300608827
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552884#issuecomment-5300612557
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Few issues:
-* In nixpkgs we use rebasing, not merging, in PRs. Please drop the merge commit and rebase on master if needed.
-* You don't need to rebase unless there's a merge conflict or a commit that you really depend on.
-* In general, do aim to pass CI.
-~~* I doubt the benefit of adding more load on infra for another bespoke browser build.~~
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 552884 -a mailpit.passthru.tests`
+Commit: [`0cd5ed212abe2e6ac7a6c3a8ff76bc1506699b86`](https://github.com/NixOS/nixpkgs/commit/0cd5ed212abe2e6ac7a6c3a8ff76bc1506699b86) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0cd5ed212abe2e6ac7a6c3a8ff76bc1506699b86..pull/552884/head))
+Merge: [`ff50cbab2aadffda7e45b2e98b85d60760a35033`](https://github.com/NixOS/nixpkgs/commit/ff50cbab2aadffda7e45b2e98b85d60760a35033)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/31865184206/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- mailpit
+- mailpit.passthru.tests.mailpit
+- mailpit.passthru.tests.version
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- mailpit
+- mailpit.passthru.tests.mailpit
+- mailpit.passthru.tests.version
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- mailpit
+- mailpit.passthru.tests.version
