@@ -1,25 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] libdjinterop: 0.26.1 -> 0.27.1
-Date: Sat, 15 Aug 2026 15:34:59 +0000
-Message-ID: <536693.rc3789661661@nixpkgs.nixlore.dev>
-In-Reply-To: <536693.patch.c8d6e7790c69@nixpkgs.nixlore.dev>
-References: <536693@nixpkgs.nixlore.dev> <536693.patch.c8d6e7790c69@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite_modern_cpp: init at 3.2-unstable-2023-12-03
+Date: Sat, 15 Aug 2026 20:48:34 +0000
+Message-ID: <537032.merged.1786826914@nixpkgs.nixlore.dev>
+In-Reply-To: <537032@nixpkgs.nixlore.dev>
+References: <537032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536693#discussion_r3789661661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537032
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mixxx/package.nix b/pkgs/by-name/mi/mixxx/package.nix
-> @@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
->    # Should be removed when bumping to 2.6.x
->    postPatch = ''
->      substituteInPlace CMakeLists.txt \
-> -      --replace-warn "LIBDJINTEROP_VERSION 0.24.3" "LIBDJINTEROP_VERSION 0.26.1"
-> +      --replace-warn "LIBDJINTEROP_VERSION 0.24.3" "LIBDJINTEROP_VERSION 0.27.1"
-
-```suggestion
-      --replace-warn "LIBDJINTEROP_VERSION 0.24.3" "LIBDJINTEROP_VERSION ${libdjinterop.version}"
-```
+Merged into master as cd5284eee40eb2973beef8af72e8f10e7ca28017.
