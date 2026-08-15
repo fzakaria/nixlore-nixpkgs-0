@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] node-core-utils: 7.0.0 -> 7.1.0
-Date: Sat, 15 Aug 2026 15:26:19 +0000
-Message-ID: <553014.patch.96c320d909ee@nixpkgs.nixlore.dev>
-In-Reply-To: <553014@nixpkgs.nixlore.dev>
-References: <553014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vermouth: 2.0.1 -> 2.0.2
+Date: Sat, 15 Aug 2026 15:28:49 +0000
+Message-ID: <553012.merged.1786807729@nixpkgs.nixlore.dev>
+In-Reply-To: <553012@nixpkgs.nixlore.dev>
+References: <553012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553014/commits/96c320d909ee958679a54da83f6feacf005e86b8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553012
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/node-core-utils/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/no/node-core-utils/package.nix b/pkgs/by-name/no/node-core-utils/package.nix
-index 21ff00f26b55..79a936d6edd4 100644
---- a/pkgs/by-name/no/node-core-utils/package.nix
-+++ b/pkgs/by-name/no/node-core-utils/package.nix
-@@ -9,16 +9,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "node-core-utils";
--  version = "7.0.0";
-+  version = "7.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "nodejs";
-     repo = "node-core-utils";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cnnzFa8RK7HSuOcbW1Cwz+gQ1+jbcOYD844F2hXlSBI=";
-+    hash = "sha256-qNyBR4rRr9moRpy7iVObtnDLZwjJuUhrNuLlFrJ7+lE=";
-   };
- 
--  npmDepsHash = "sha256-K6wY8NmzrE/uCyK/EAc8oAiO/0jmYYHhgcIO37AANO0=";
-+  npmDepsHash = "sha256-uASahJmUBtm0k15MCixQpngmZnoBpie6+rj+UnJXtBc=";
- 
-   dontNpmBuild = true;
-   dontNpmPrune = true;
+Merged into master as 9adf91479146ac4a4e674478d4e4720499724385.
