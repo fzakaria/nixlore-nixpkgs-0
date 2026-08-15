@@ -2,26 +2,26 @@ From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] goose-cli: 1.28.0 -> 1.47.0; goose-desktop: init at 1.47.0
 Date: Sat, 15 Aug 2026 10:31:03 +0000
-Message-ID: <511735.rc3789189343@nixpkgs.nixlore.dev>
-In-Reply-To: <511735.rc3157748815@nixpkgs.nixlore.dev>
-References: <511735@nixpkgs.nixlore.dev> <511735.rc3157748815@nixpkgs.nixlore.dev>
+Message-ID: <511735.rc3789189344@nixpkgs.nixlore.dev>
+In-Reply-To: <511735.rc3157764916@nixpkgs.nixlore.dev>
+References: <511735@nixpkgs.nixlore.dev> <511735.rc3157764916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511735#discussion_r3789189343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511735#discussion_r3789189344
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/goose-cli/package.nix b/pkgs/by-name/go/goose-cli/package.nix
-> @@ -177,11 +164,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> diff --git a/pkgs/by-name/go/goose-cli/update/update.sh b/pkgs/by-name/go/goose-cli/update/update.sh
+> @@ -0,0 +1,322 @@
 > [...]
-> -  passthru.updateScript = nix-update-script { };
-> +  passthru.updateScript = ./update/update.sh;
->  
->    meta = {
->      description = "Open-source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM";
-> -    homepage = "https://github.com/block/goose";
-> +    homepage = "https://github.com/aaif-goose/goose";
-> +    changelog = "https://github.com/aaif-goose/goose/releases/tag/v${finalAttrs.version}";
+> +  "$v8_version" \
+> +  "$archive_prefix" \
+> +  "${rusty_hashes[x86_64-linux]}" \
+> +  "${rusty_hashes[aarch64-linux]}" \
+> +  "${rusty_hashes[x86_64-darwin]}" \
+> +  "${rusty_hashes[aarch64-darwin]}"
+> +
+> +log "Update complete"
 
-Applied; the CLI changelog now follows `${finalAttrs.src.tag}`.
+The single-use helper functions disappeared with the custom updater.
