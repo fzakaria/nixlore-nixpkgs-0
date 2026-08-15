@@ -1,53 +1,63 @@
-From: "luytan" <luytan@users.noreply.github.com>
+From: "luytan" <luytan@khora.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] asusctl: 6.3.8 -> 6.4.0
-Date: Sat, 15 Aug 2026 19:42:45 +0000
-Message-ID: <553081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] asusctl: 6.3.8 -> 6.4.0
+Date: Sat, 15 Aug 2026 19:42:46 +0000
+Message-ID: <553081.patch.1f52d37100e2@nixpkgs.nixlore.dev>
+In-Reply-To: <553081@nixpkgs.nixlore.dev>
+References: <553081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553081/commits/1f52d37100e2186d25245be528107999b9149371
 X-GitHub-Login: luytan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated asusctl from 6.3.8 to 6.4.0.
-This needed a fix in the `package.nix`, i removed the `sg` crate patch (sg has been moved to a `sg.rs` file directly in asusctl repo), and added gettex for the Rog Control Center Translation.
-I also added myself as maintainer
-
-Changelog: https://github.com/OpenGamingCollective/asusctl/releases/tag/6.4.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553081
-base-commit: 422d9d9bcae0c2361f1508574c80a346987aa163
+ pkgs/by-name/as/asusctl/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/as/asusctl/package.nix b/pkgs/by-name/as/asusctl/package.nix
+index 85fef9f9b827..8237e2a24c48 100644
+--- a/pkgs/by-name/as/asusctl/package.nix
++++ b/pkgs/by-name/as/asusctl/package.nix
+@@ -15,19 +15,20 @@
+   wayland,
+   glibc,
+   udevCheckHook,
++  gettext,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "asusctl";
+-  version = "6.3.8";
++  version = "6.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenGamingCollective";
+     repo = "asusctl";
+     tag = finalAttrs.version;
+-    hash = "sha256-DXpuKZmjYKiQp8ULH39EYtY75muZ77YzwYmE/yF1wEY=";
++    hash = "sha256-qLdOdZaQm3t7LhvoCCo/FwZo4O7Z9aP1KPPlERgZX00=";
+   };
+ 
+-  cargoHash = "sha256-nZDpKuL+7IIuV5q/W4qWHa7C/HEoX5YaerUMcDQQVtg=";
++  cargoHash = "sha256-sAJ4el6URZXHD2NWiWpJSBf8Qeq2v/y+F9KpMCc8BbE=";
+ 
+   postPatch = ''
+     files="
+@@ -55,15 +56,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+     substituteInPlace Makefile \
+       --replace-fail /usr/bin/grep ${lib.getExe gnugrep}
+-
+-    substituteInPlace /build/asusctl-${finalAttrs.version}-vendor/source-*/sg-*/build.rs \
+-      --replace-fail /usr/include ${lib.getDev glibc}/include
+   '';
+ 
+   nativeBuildInputs = [
+     pkg-config
+     rustPlatform.bindgenHook
+     udevCheckHook
++    gettext
+   ];
+ 
+   buildInputs = [
