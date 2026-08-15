@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pysyncobj: 0.3.15 -> 0.3.16
-Date: Sat, 15 Aug 2026 20:44:26 +0000
-Message-ID: <553110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pysyncobj: 0.3.15 -> 0.3.16
+Date: Sat, 15 Aug 2026 20:44:27 +0000
+Message-ID: <553110.patch.43d9cc835da7@nixpkgs.nixlore.dev>
+In-Reply-To: <553110@nixpkgs.nixlore.dev>
+References: <553110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553110/commits/43d9cc835da7d13de92faf1c1d60881a09dc4e1a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/bakwc/PySyncObj/compare/v0.3.15...v0.3.16
 
 Changelog: https://github.com/bakwc/PySyncObj/releases/tag/v0.3.16
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553110
-base-commit: 9706b29a900b09fc669283ef61e2d6776abd9adb
+ pkgs/development/python-modules/pysyncobj/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pysyncobj/default.nix b/pkgs/development/python-modules/pysyncobj/default.nix
+index 7ad999c52dbd..2bf20a86b2ec 100644
+--- a/pkgs/development/python-modules/pysyncobj/default.nix
++++ b/pkgs/development/python-modules/pysyncobj/default.nix
+@@ -7,14 +7,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "pysyncobj";
+-  version = "0.3.15";
++  version = "0.3.16";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bakwc";
+     repo = "PySyncObj";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-6kvWcKSyVtK3sdeetJxx1golIXRY/RYkFCpWBfs10rg=";
++    hash = "sha256-/+vWvUe5oMdEJhqwmK89SE/P9zvpdhuB4qPTjgTR1kM=";
+   };
+ 
+   build-system = [ setuptools ];
