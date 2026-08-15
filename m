@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-initrd: allow /nixos-closure to always exist
-Date: Sat, 15 Aug 2026 01:11:49 +0000
-Message-ID: <552833.closed.1786756309@nixpkgs.nixlore.dev>
+Date: Sat, 15 Aug 2026 01:11:50 +0000
+Message-ID: <552833.reopened.1786756310@nixpkgs.nixlore.dev>
 In-Reply-To: <552833@nixpkgs.nixlore.dev>
 References: <552833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
