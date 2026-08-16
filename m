@@ -1,17 +1,24 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs.pkgs.telega: use MELPA rolling instead of stable
-Date: Sun, 16 Aug 2026 04:52:16 +0000
-Message-ID: <552866.r4945365489@nixpkgs.nixlore.dev>
-In-Reply-To: <552866@nixpkgs.nixlore.dev>
-References: <552866@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2026 04:55:10 +0000
+Message-ID: <552866.rc3790975813@nixpkgs.nixlore.dev>
+In-Reply-To: <552866.patch.8e91f475fa33@nixpkgs.nixlore.dev>
+References: <552866@nixpkgs.nixlore.dev> <552866.patch.8e91f475fa33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552866#pullrequestreview-4945365489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552866#discussion_r3790975813
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+> @@ -489,6 +489,49 @@ let
+>                pkgs.zlib
+>              ];
+>              nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.pkg-config ];
+> +            propagatedUserEnvPkgs = (old.propagatedUserEnvPkgs or [ ]) ++ [ pkgs.qrencode ];
+> +
+> +            preBuild =
 
-cc tdlib maintainer, Emacs user and maybe telega user @Vonfry for review
+Please put `preBuild` between existing `postPatch` and `postBuild`.
