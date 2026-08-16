@@ -1,95 +1,47 @@
-From: "AhmedAmrNabil" <ahmedamr24680@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/gpu-screen-recorder: add UI option with UI and notification package
-Date: Sun, 16 Aug 2026 11:29:47 +0000
-Message-ID: <553293.patch.ea2cc05cf573@nixpkgs.nixlore.dev>
-In-Reply-To: <553293@nixpkgs.nixlore.dev>
-References: <553293@nixpkgs.nixlore.dev>
+Subject: Build failure: badkeys
+Date: Sun, 16 Aug 2026 11:30:31 +0000
+Message-ID: <553294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553293/commits/ea2cc05cf573a5693741a6ff26763fe0d7ca9503
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553294
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add option for ui.enable to install gsr-ui package and setup correct set_cap for hotkeys
+### Describe the bug
 
-(cherry picked from commit 790b03919754fa477a5b7e842326572e48db79f0)
+The `badkeys` python package fails its tests on `nixos-unstable`. Specifically, the `tests/test_rsainvalid.py::test_rsainvalid` test fails with an AssertionError. This is likely due to recent updates to its `cryptography` dependency in `nixpkgs`.
+
+### Steps To Reproduce
+
+Steps to reproduce the behavior:
+1. `nix build --impure --expr '(import <nixpkgs> {}).badkeys'`
+
+### Expected behavior
+
+Tests should pass successfully.
+
+### Additional context
+```
+> =================================== FAILURES ===================================
+> ________________________ TestRSAInvalid.test_rsainvalid ________________________
+>
+> self = <tests.test_rsainvalid.TestRSAInvalid testMethod=test_rsainvalid>
+>
+>     def test_rsainvalid(self):
+>         with open(f"{TDPATH}rsa-e1.key") as f:
+>             key = f.read()
+>         r = badkeys.checkpubkey(key, checks=["rsainvalid"])
+> >       self.assertTrue("rsainvalid" in r["results"])
+> E       AssertionError: False is not true
+>
+> tests/test_rsainvalid.py:14: AssertionError
+```
+### Notify maintainers
+
+@getchoo @NixOS/ngi
+
 ---
- .../modules/programs/gpu-screen-recorder.nix  | 53 +++++++++++++++----
- 1 file changed, 43 insertions(+), 10 deletions(-)
-
-diff --git a/nixos/modules/programs/gpu-screen-recorder.nix b/nixos/modules/programs/gpu-screen-recorder.nix
-index 21ecabdc7dfa..2778d6258641 100644
---- a/nixos/modules/programs/gpu-screen-recorder.nix
-+++ b/nixos/modules/programs/gpu-screen-recorder.nix
-@@ -10,6 +10,11 @@ let
-   package = cfg.package.override {
-     inherit (config.security) wrapperDir;
-   };
-+
-+  uiPackage = cfg.ui.package.override {
-+    gpu-screen-recorder = package;
-+    inherit (config.security) wrapperDir;
-+  };
- in
- {
-   options = {
-@@ -24,19 +29,47 @@ in
-           wrappers for promptless recording.
-         '';
-       };
-+
-+      ui = {
-+        enable = lib.mkEnableOption "the GPU Screen Recorder overlay UI";
-+        package = lib.mkPackageOption pkgs "gpu-screen-recorder-ui" { };
-+        notifPackage = lib.mkPackageOption pkgs "gpu-screen-recorder-notification" { };
-+      };
-     };
-   };
- 
--  config = lib.mkIf cfg.enable {
--    environment.systemPackages = [ cfg.package ];
-+  config = lib.mkIf cfg.enable (
-+    lib.mkMerge [
-+      {
-+        environment.systemPackages = [ cfg.package ];
- 
--    security.wrappers."gsr-kms-server" = {
--      owner = "root";
--      group = "root";
--      capabilities = "cap_sys_admin+ep";
--      source = lib.getExe' package "gsr-kms-server";
--    };
--  };
-+        security.wrappers."gsr-kms-server" = {
-+          owner = "root";
-+          group = "root";
-+          capabilities = "cap_sys_admin+ep";
-+          source = lib.getExe' package "gsr-kms-server";
-+        };
-+      }
-+
-+      (lib.mkIf cfg.ui.enable {
-+        environment.systemPackages = [
-+          cfg.ui.package
-+          cfg.ui.notifPackage
-+        ];
-+
-+        security.wrappers."gsr-global-hotkeys" = {
-+          owner = "root";
-+          group = "root";
-+          capabilities = "cap_setuid+ep";
-+          source = lib.getExe' uiPackage "gsr-global-hotkeys";
-+        };
-+      })
-+    ]
-+  );
- 
--  meta.maintainers = with lib.maintainers; [ timschumi ];
-+  meta.maintainers = with lib.maintainers; [
-+    timschumi
-+    AhmedAmr
-+    keenanweaver
-+  ];
- }
+GitHub: https://github.com/NixOS/nixpkgs/issues/553294
