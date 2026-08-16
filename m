@@ -1,98 +1,126 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] python3Packages.sanic-cors: init at 2.2.0
-Date: Sun, 16 Aug 2026 22:53:47 +0000
-Message-ID: <553463.patch.cc4b12835ddb@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] python3Packages.pyshacl: init at 0.40.1
+Date: Sun, 16 Aug 2026 22:53:48 +0000
+Message-ID: <553463.patch.ba05b890200e@nixpkgs.nixlore.dev>
 In-Reply-To: <553463@nixpkgs.nixlore.dev>
 References: <553463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553463/commits/cc4b12835ddb69d82b7d7e82f02c45c09f825872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553463/commits/ba05b890200e5bca8f1228f249f938a573743d83
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sanic extension for handling Cross Origin Resource Sharing (CORS)
+Python validator for SHACL
 
-https://github.com/ashleysommer/sanic-cors
+https://github.com/rdflib/pyshacl
 ---
- .../python-modules/sanic-cors/default.nix     | 56 +++++++++++++++++++
+ .../python-modules/pyshacl/default.nix        | 84 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/sanic-cors/default.nix
+ 2 files changed, 86 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyshacl/default.nix
 
-diff --git a/pkgs/development/python-modules/sanic-cors/default.nix b/pkgs/development/python-modules/sanic-cors/default.nix
+diff --git a/pkgs/development/python-modules/pyshacl/default.nix b/pkgs/development/python-modules/pyshacl/default.nix
 new file mode 100644
-index 000000000000..d70b1c2795da
+index 000000000000..df2325fbaef9
 --- /dev/null
-+++ b/pkgs/development/python-modules/sanic-cors/default.nix
-@@ -0,0 +1,56 @@
++++ b/pkgs/development/python-modules/pyshacl/default.nix
+@@ -0,0 +1,84 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  importlib-metadata,
 +  nix-update-script,
++  owlrl,
 +  packaging,
++  poetry-core,
++  prettytable,
++  pyduktape2,
++  pyoxigraph,
++  pytest-cov-stub,
 +  pytestCheckHook,
++  rdflib,
++  sanic-cors,
++  sanic-ext,
 +  sanic,
-+  sanic-testing,
-+  setuptools,
++  types-setuptools,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "sanic-cors";
-+  version = "2.2.0";
++  pname = "pyshacl";
++  version = "0.40.1";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "ashleysommer";
-+    repo = "sanic-cors";
-+    tag = finalAttrs.version;
-+    hash = "sha256-MZlTyP7O7p5bu7wvmMGeUkXD44IuV+Oq5BRdCScci2M=";
++    owner = "rdflib";
++    repo = "pyshacl";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-wShpDfxHAW057NnWZSo74QjJh8xXEVgZxPqrdqoX08w=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ poetry-core ];
 +
 +  dependencies = [
++    importlib-metadata
++    owlrl
 +    packaging
-+    sanic
++    prettytable
++    rdflib
 +  ];
++
++  optional-dependencies = {
++    http = [
++      sanic
++      sanic-cors
++      sanic-ext
++    ];
++    js = [ pyduktape2 ];
++    oxigraph = [ pyoxigraph ];
++  };
 +
 +  nativeCheckInputs = [
++    pytest-cov-stub
 +    pytestCheckHook
-+    sanic-testing
++  ]
++  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
++
++  disabledTests = [
++    # Tests require network access
++    "test_154"
++    "test_cmdline_web"
++    "test_cmdline_jsonld"
++    "test_web_retrieve"
++    "test_web_retrieve_fail"
++    "test_owl_imports"
++    "test_owl_imports_fail"
 +  ];
 +
-+  disabledTestPaths = [
-+    # Fails with current Sanic due to stricter duplicate route-name checks
-+    "tests/decorator/test_exception_interception.py"
-+    "tests/extension/test_app_extension.py"
-+  ];
-+
-+  pythonImportsCheck = [ "sanic_cors" ];
++  pythonImportsCheck = [ "pyshacl" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Sanic extension for handling Cross Origin Resource Sharing (CORS)";
-+    homepage = "https://github.com/ashleysommer/sanic-cors";
-+    changelog = "https://github.com/ashleysommer/sanic-cors/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
++    description = "Python validator for SHACL";
++    homepage = "https://github.com/rdflib/pyshacl";
++    changelog = "https://github.com/rdflib/pyshacl/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 60c9c878bfc2..c4e9750da5a4 100644
+index c4e9750da5a4..16e793e8372e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18428,6 +18428,8 @@ self: super: with self; {
+@@ -16084,6 +16084,8 @@ self: super: with self; {
  
-   sanic-auth = callPackage ../development/python-modules/sanic-auth { };
+   pysftp = callPackage ../development/python-modules/pysftp { };
  
-+  sanic-cors = callPackage ../development/python-modules/sanic-cors { };
++  pyshacl = callPackage ../development/python-modules/pyshacl { };
 +
-   sanic-ext = callPackage ../development/python-modules/sanic-ext { };
+   pyshark = callPackage ../development/python-modules/pyshark { };
  
-   sanic-routing = callPackage ../development/python-modules/sanic-routing { };
+   pyshp = callPackage ../development/python-modules/pyshp { };
