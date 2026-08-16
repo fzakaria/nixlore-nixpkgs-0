@@ -1,25 +1,29 @@
-From: "ckgxrg-salt" <ckgxrg-salt@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildDartApplication: rm passAsFile
-Date: Sun, 16 Aug 2026 17:09:51 +0000
-Message-ID: <553331.rc3792303094@nixpkgs.nixlore.dev>
-In-Reply-To: <553331.rc3792276899@nixpkgs.nixlore.dev>
-References: <553331@nixpkgs.nixlore.dev> <553331.rc3792276899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] jetbrains.*: expose libdbm, general cleanups
+Date: Sun, 16 Aug 2026 17:10:22 +0000
+Message-ID: <553326.rc3792304032@nixpkgs.nixlore.dev>
+In-Reply-To: <553326.patch.c9211d1b1fb6@nixpkgs.nixlore.dev>
+References: <553326@nixpkgs.nixlore.dev> <553326.patch.c9211d1b1fb6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553331#discussion_r3792303094
-X-GitHub-Login: ckgxrg-salt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553326#discussion_r3792304032
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/commet-chat/package.nix b/pkgs/by-name/co/commet-chat/package.nix
-> @@ -50,7 +50,7 @@ flutter341.buildFlutterApplication (finalAttrs: {
->    strictDeps = true;
->    sourceRoot = "${finalAttrs.src.name}/commet";
->  
-> -  pubspecLockFilePath = "../pubspec.lock";
-> +  env.pubspecLockFilePath = "../pubspec.lock";
+> diff --git a/pkgs/applications/editors/jetbrains/builder/linux.nix b/pkgs/applications/editors/jetbrains/builder/linux.nix
+> @@ -1,47 +1,45 @@
+> [...]
+> -  udev,
+> -  e2fsprogs,
+> -  python3,
+> -  autoPatchelfHook,
+> -  glibcLocales,
+> -  fontconfig,
+> -  libGL,
+> -  libx11,
 
-~~Will this work? commet put their `pubspec.lock` in the root directory while the actual code is in the `commet` subdir.
-I'm not sure whether changes in this pr can catch the subdir behaviour, ignore this if I got it wrong.~~
-Nevermind, I got it now.
+Thanks for making "sorting" a separate commit; it makes git history much easier to follow.
+
+Optionally, if you're wanting to enforce this long-term you could add [keep-sorted](https://github.com/google/keep-sorted) directives, which our treefmt config will enforce.
