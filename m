@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Dev380" <Dev380@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnscontrol: 4.45.0 -> 4.46.0
-Date: Sun, 16 Aug 2026 18:57:52 +0000
-Message-ID: <553403.patch.9e20f7709c06@nixpkgs.nixlore.dev>
-In-Reply-To: <553403@nixpkgs.nixlore.dev>
-References: <553403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] intel-npu-driver: 1.28.0 -> 1.35.0
+Date: Sun, 16 Aug 2026 19:00:12 +0000
+Message-ID: <553404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553403/commits/9e20f7709c06a47568b1f882f33d8475bfa5d31f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553404
+X-GitHub-Login: Dev380
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dn/dnscontrol/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/dn/dnscontrol/package.nix b/pkgs/by-name/dn/dnscontrol/package.nix
-index 59dea1e9fb79..5c85cf498f10 100644
---- a/pkgs/by-name/dn/dnscontrol/package.nix
-+++ b/pkgs/by-name/dn/dnscontrol/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dnscontrol";
--  version = "4.45.0";
-+  version = "4.46.0";
- 
-   src = fetchFromGitHub {
-     owner = "DNSControl";
-     repo = "dnscontrol";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-P3krRUpoNEVNtTREy+YsE8A9pHelaSBbjo/A1mgKIjc=";
-+    hash = "sha256-pckjHak61FyPV6YikUwvIAVP2NeLMUtGqn0utXaly4w=";
-   };
- 
--  vendorHash = "sha256-DV0JBu95O6s1xt7v8qo9jZUzqF7tnf0/fBgwVWfVIIU=";
-+  vendorHash = "sha256-MhF/ZUPj3slDD9Pn3j4Gy0WT3iGHlF7o7sMjo6DS+y8=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Update intel-npu-driver from 1.28.0 (8 months ago) to latest version [1.35.0](https://github.com/intel/linux-npu-driver/releases/tag/v1.35.0).
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable: (note: this PR has no tests)
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553404
+base-commit: ff24caf1fc62b51936cd5823b972c427e5a6bc00
