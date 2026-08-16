@@ -1,17 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] jetbrains.*: expose libdbm, general cleanups
-Date: Sun, 16 Aug 2026 17:11:05 +0000
-Message-ID: <553326.r4946616487@nixpkgs.nixlore.dev>
-In-Reply-To: <553326@nixpkgs.nixlore.dev>
-References: <553326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] llvmPackages.*: enable strict Deps, enable structuredAttrs
+Date: Sun, 16 Aug 2026 17:12:25 +0000
+Message-ID: <553112.c5308635278@nixpkgs.nixlore.dev>
+In-Reply-To: <553112@nixpkgs.nixlore.dev>
+References: <553112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553326#pullrequestreview-4946616487
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553112#issuecomment-5308635278
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks like a massive step in the right direction!
+## `nixpkgs-review` result
 
-I've reviewed the diff commit-by-commit and left comments as I went.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553112 --package pkgsLLVM.hello`
+Commit: `bbd1098378d335ad2e8976a93a793ce7e57faafe`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsLLVM.hello
