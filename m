@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ddccontrol-db: 20260731 -> 20260813
-Date: Sun, 16 Aug 2026 14:10:37 +0000
-Message-ID: <553334.patch.c9f605a6501a@nixpkgs.nixlore.dev>
-In-Reply-To: <553334@nixpkgs.nixlore.dev>
-References: <553334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] feedparser-sgmllib: init at 2.1.0
+Date: Sun, 16 Aug 2026 14:16:25 +0000
+Message-ID: <553300.merged.1786889785@nixpkgs.nixlore.dev>
+In-Reply-To: <553300@nixpkgs.nixlore.dev>
+References: <553300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553334/commits/c9f605a6501a4458be004a5e9dab65e1828cadd9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553300
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dd/ddccontrol-db/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/dd/ddccontrol-db/package.nix b/pkgs/by-name/dd/ddccontrol-db/package.nix
-index 5e67ede45afd..0c67cb52e4dc 100644
---- a/pkgs/by-name/dd/ddccontrol-db/package.nix
-+++ b/pkgs/by-name/dd/ddccontrol-db/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ddccontrol-db";
--  version = "20260731";
-+  version = "20260813";
- 
-   src = fetchFromGitHub {
-     owner = "ddccontrol";
-     repo = "ddccontrol-db";
-     tag = finalAttrs.version;
--    sha256 = "sha256-CDBLEZwoVg7Wy6xOrUVWmOUyMBlvqVWNBCBzdt6Ba0M=";
-+    sha256 = "sha256-8FSPHOK5/2nSpb8qSOXY/SdtkWfpzNKMq9pm8wL7UCg=";
-   };
- 
-   nativeBuildInputs = [
+Merged into release-26.05 as 99828d1ab65980d97f6d0b205dd3cde380978cd5.
