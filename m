@@ -1,25 +1,113 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] jetbrains.*: expose libdbm, general cleanups
-Date: Sun, 16 Aug 2026 17:07:06 +0000
-Message-ID: <553326.rc3792298236@nixpkgs.nixlore.dev>
-In-Reply-To: <553326.patch.c9211d1b1fb6@nixpkgs.nixlore.dev>
-References: <553326@nixpkgs.nixlore.dev> <553326.patch.c9211d1b1fb6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.slang-server-nvim init at 2026-06-22
+Date: Sun, 16 Aug 2026 17:07:24 +0000
+Message-ID: <553368.c5308613994@nixpkgs.nixlore.dev>
+In-Reply-To: <553368@nixpkgs.nixlore.dev>
+References: <553368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553326#discussion_r3792298236
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553368#issuecomment-5308613994
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/builder/default.nix b/pkgs/applications/editors/jetbrains/builder/default.nix
-> @@ -58,9 +58,5 @@ lib.extendMkDerivation {
->            plugins = callPackage ../plugins/tests.nix { ide = finalAttrs.finalPackage; };
->          };
->        };
-> -
-> -      meta = meta // {
-> -        teams = [ lib.teams.jetbrains ];
-> -      };
+## `nixpkgs-review` result
 
-Agreed. This is an obvious separation of concerns win; the builder is responsible for building packages, but the packages themselves should be responsible for declaring who maintains them. It is entirely possible that someone else will maintain a package built with this builder, or that this builder will be used outside of Nixpkgs. E.g., maybe at some point, we'll migrate Android Studio to using this builder too...
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553368 --package vimPlugins.slang-server-nvim`
+Commit: `6b95b5f13510cfbb600bb2b28d7fe16922d17332`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- vimPlugins.slang-server-nvim
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- vimPlugins.slang-server-nvim
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- vimPlugins.slang-server-nvim
+
+---
+
+vimPlugins.slang-server-nvim
+<pre>  - slang-server._core.config
+  - slang-server._core.highlights
+  - slang-server._lsp.capabilities
+  - slang-server._lsp.client
+  - slang-server._lsp.types
+  - slang-server.handlers
+  - slang-server
+  - slang-server.types
+  - slang-server.util
+All lua modules were checked.
+
+Require check failed for the following modules:
+  - slang-server._core.ui
+  - slang-server.hierarchy
+  - slang-server.navigation.cells
+  - slang-server.navigation.hierarchy
+  - slang-server.navigation.init
+
+Checkout https://nixos.org/manual/nixpkgs/unstable/#testing-neovim-plugins-neovim-require-check
+======================================================</pre>
+
+---
+
+vimPlugins.slang-server-nvim
+<pre>  - slang-server._commands.setTopLevel
+  - slang-server._commands.addToWaves
+  - slang-server._commands.setBuildFile
+  - slang-server.util
+  - slang-server.types
+  - slang-server._lsp.types
+  - slang-server._lsp.client
+  - slang-server._lsp.capabilities
+  - slang-server.handlers
+All lua modules were checked.
+
+Require check failed for the following modules:
+  - slang-server.navigation.init
+  - slang-server.navigation.hierarchy
+  - slang-server.navigation.cells
+  - slang-server._core.ui
+  - slang-server.hierarchy
+
+Checkout https://nixos.org/manual/nixpkgs/unstable/#testing-neovim-plugins-neovim-require-check
+======================================================</pre>
+
+---
+
+vimPlugins.slang-server-nvim
+<pre>  - slang-server._commands.addToWaves
+  - slang-server._commands.setBuildFile
+  - slang-server._lsp.capabilities
+  - slang-server._lsp.types
+  - slang-server._lsp.client
+  - slang-server.types
+  - slang-server.util
+  - slang-server.handlers
+  - lazy
+All lua modules were checked.
+
+Require check failed for the following modules:
+  - slang-server._core.ui
+  - slang-server.navigation.cells
+  - slang-server.navigation.init
+  - slang-server.navigation.hierarchy
+  - slang-server.hierarchy
+
+Checkout https://nixos.org/manual/nixpkgs/unstable/#testing-neovim-plugins-neovim-require-check
+======================================================</pre>
