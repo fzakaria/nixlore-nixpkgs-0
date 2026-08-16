@@ -1,85 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffuf: 2.1.0 -> 2.2.1
-Date: Sun, 16 Aug 2026 08:08:36 +0000
-Message-ID: <553252.patch.fa7aee2fbbfa@nixpkgs.nixlore.dev>
-In-Reply-To: <553252@nixpkgs.nixlore.dev>
-References: <553252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prek: 0.4.12 -> 0.4.13
+Date: Sun, 16 Aug 2026 08:09:40 +0000
+Message-ID: <553242.c5306468240@nixpkgs.nixlore.dev>
+In-Reply-To: <553242@nixpkgs.nixlore.dev>
+References: <553242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553252/commits/fa7aee2fbbfab031b25dba6e0b7c4e1ee364c0db
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553242#issuecomment-5306468240
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ffuf/ffuf/releases/tag/v2.2.1
----
- pkgs/by-name/ff/ffuf/package.nix | 30 ++++++++++++++----------------
- 1 file changed, 14 insertions(+), 16 deletions(-)
+@thunze wants to merge this PR.
 
-diff --git a/pkgs/by-name/ff/ffuf/package.nix b/pkgs/by-name/ff/ffuf/package.nix
-index aecd44015f42..6ee6b5defded 100644
---- a/pkgs/by-name/ff/ffuf/package.nix
-+++ b/pkgs/by-name/ff/ffuf/package.nix
-@@ -2,47 +2,45 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
--  fetchpatch,
-+  versionCheckHook,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "ffuf";
--  version = "2.1.0";
-+  version = "2.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "ffuf";
-     repo = "ffuf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+wcNqQHtB8yCLiJXMBxolCWsYZbBAsBGS1hs7j1lzUU=";
-+    hash = "sha256-xN7FxxxIpkaGlfBgs0RwEPlzo/HLMfioC6MAMVP2su8=";
-   };
- 
-   vendorHash = "sha256-SrC6Q7RKf+gwjJbxSZkWARw+kRtkwVv1UJshc/TkNdc=";
- 
--  patches = [
--    # Fix CSV test, https://github.com/ffuf/ffuf/pull/731
--    (fetchpatch {
--      name = "fix-csv-test.patch";
--      url = "https://github.com/ffuf/ffuf/commit/7f2aae005ad73988a1fa13c1c33dab71f4ae5bbd.patch";
--      hash = "sha256-/v9shGICmsbFfEJe4qBkBHB9PVbBlrjY3uFmODxHu9M=";
--    })
--  ];
--
-   ldflags = [
--    "-w"
-     "-s"
-+    "-X github.com/ffuf/ffuf/v${(lib.versions.major finalAttrs.version)}/pkg/ffuf.VERSION=${finalAttrs.version}"
-+    "-X github.com/ffuf/ffuf/v${(lib.versions.major finalAttrs.version)}/pkg/ffuf.VERSION_APPENDIX="
-   ];
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  doInstallCheck = true;
-+
-+  versionCheckProgramArg = "-V";
-+
-   meta = {
-     description = "Tool for web fuzzing";
--    mainProgram = "ffuf";
-     longDescription = ''
--      FFUF, or “Fuzz Faster you Fool” is an open source web fuzzing tool,
-+      FFUF, or "Fuzz Faster you Fool" is an open source web fuzzing tool,
-       intended for discovering elements and content within web applications
-       or web servers.
-     '';
-     homepage = "https://github.com/ffuf/ffuf";
--    changelog = "https://github.com/ffuf/ffuf/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/ffuf/ffuf/releases/tag/v${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "ffuf";
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: thunze is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: thunze is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
