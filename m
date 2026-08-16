@@ -1,15 +1,24 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wipeout-rewrite: Housekeeping, fix gamecontrollerdb loading
-Date: Sun, 16 Aug 2026 17:20:22 +0000
-Message-ID: <553379.merged.1786900822@nixpkgs.nixlore.dev>
-In-Reply-To: <553379@nixpkgs.nixlore.dev>
-References: <553379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ghgrab: 2.0.1 -> 2.0.2
+Date: Sun, 16 Aug 2026 17:20:46 +0000
+Message-ID: <553386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553379
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553386
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81a9d2dc4cfd0545f2439376ffa0da27b481fcbe.
+Bot-based backport to `release-26.05`, triggered by a label in #553337.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553386
+base-commit: 3e1cc6fcaea73f97935e80718e9f7e69f1b689af
