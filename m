@@ -1,47 +1,42 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pipewire: replace systemd dependency with systemdLibs
-Date: Sun, 16 Aug 2026 22:32:10 +0000
-Message-ID: <553461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pipewire: replace systemd dependency with systemdLibs
+Date: Sun, 16 Aug 2026 22:32:11 +0000
+Message-ID: <553461.patch.d1db2c4b5346@nixpkgs.nixlore.dev>
+In-Reply-To: <553461@nixpkgs.nixlore.dev>
+References: <553461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553461/commits/d1db2c4b534628ac6b94024df500f02fa0f9345f
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553461
-base-commit: 953a280e8f725fbaee72ff2392d8a785b1f5b233
+ pkgs/by-name/pi/pipewire/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pi/pipewire/package.nix b/pkgs/by-name/pi/pipewire/package.nix
+index 144def6c59a9..981c7f867324 100644
+--- a/pkgs/by-name/pi/pipewire/package.nix
++++ b/pkgs/by-name/pi/pipewire/package.nix
+@@ -12,8 +12,8 @@
+   elogind,
+   libinotify-kqueue,
+   epoll-shim,
+-  systemd,
+-  enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd, # enableSystemd=false maintained by maintainers.highghlow.
++  systemdLibs,
++  enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs, # enableSystemd=false maintained by maintainers.highghlow.
+   pkg-config,
+   docutils,
+   doxygen,
+@@ -157,7 +157,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ (
+     if enableSystemd then
+-      [ systemd ]
++      [ systemdLibs ]
+     else if stdenv.hostPlatform.isLinux then
+       [
+         elogind
