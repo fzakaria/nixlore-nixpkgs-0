@@ -1,27 +1,24 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] jetbrains.*: expose libdbm, general cleanups
-Date: Sun, 16 Aug 2026 16:32:46 +0000
-Message-ID: <553326.rc3792230527@nixpkgs.nixlore.dev>
-In-Reply-To: <553326.patch.c9211d1b1fb6@nixpkgs.nixlore.dev>
-References: <553326@nixpkgs.nixlore.dev> <553326.patch.c9211d1b1fb6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildDartApplication: rm passAsFile
+Date: Sun, 16 Aug 2026 16:37:30 +0000
+Message-ID: <553331.rc3792239669@nixpkgs.nixlore.dev>
+In-Reply-To: <553331.patch.c3e2dd6a2e83@nixpkgs.nixlore.dev>
+References: <553331@nixpkgs.nixlore.dev> <553331.patch.c3e2dd6a2e83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553326#discussion_r3792230527
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553331#discussion_r3792239669
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-> @@ -8,37 +8,9 @@
-> [...]
-> -    path: extras:
-> -    callPackage path (
-> -      {
-> -        mkJetBrainsProduct = jetbrainsBuilder jetbrains.jdk-no-jcef;
-> -      }
-> -      // extras
-> -    );
-> -
+> diff --git a/pkgs/build-support/dart/build-dart-application/default.nix b/pkgs/build-support/dart/build-dart-application/default.nix
+> @@ -201,7 +201,10 @@ lib.extendMkDerivation {
+>        # runs instead of the expected program. Don't strip if it's an exe output.
+>        dontStrip = args.dontStrip or (dartOutputType == "exe");
+>  
+> -      passAsFile = [ "pubspecLockFile" ];
+> +      env = {
+> +        pubspecLockFilePath = writeText "pubspec.lock" (builtins.toJSON pubspecLockFile);
 
-Great to see this indirection disappear!
+pubspec.lock is a yaml
