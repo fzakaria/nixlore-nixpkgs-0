@@ -1,32 +1,27 @@
-From: "pinarruiz" <pinarruiz@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `sane-airscan`: `libsane-airscan.so.1` No such file or directory
-Date: Sun, 16 Aug 2026 16:14:58 +0000
-Message-ID: <551744.c5308391037@nixpkgs.nixlore.dev>
-In-Reply-To: <551744@nixpkgs.nixlore.dev>
-References: <551744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gridtracker2: 2.260723.0 -> 260808.2
+Date: Sun, 16 Aug 2026 16:24:11 +0000
+Message-ID: <551610.rc3792214004@nixpkgs.nixlore.dev>
+In-Reply-To: <551610.patch.38c9bb8f7133@nixpkgs.nixlore.dev>
+References: <551610@nixpkgs.nixlore.dev> <551610.patch.38c9bb8f7133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551744#issuecomment-5308391037
-X-GitHub-Login: pinarruiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551610#discussion_r3792214004
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The fact that LD_LIBRARY_PATH is empty means either the configuration was never applied.
+> diff --git a/pkgs/by-name/gr/gridtracker2/package.nix b/pkgs/by-name/gr/gridtracker2/package.nix
+> @@ -11,13 +11,13 @@
+>  }:
+>  buildNpmPackage (finalAttrs: {
+>    pname = "gridtracker2";
+> -  version = "2.260723.0";
+> +  version = "260808.2";
 
-Yep, it's weird, i also have nix-ld enabled, you think it could causing interference with it?
+does not match
 
-> Have you tried logging out/in or a reboot?
+https://gridtracker.org/index.php/downloads/gridtracker-downloads
 
-Yeah, i just tried it, as I wasn't sure, i just rebooted, but still, nothing.
-
-```console
-$ env | grep LD
-NIX_LD_LIBRARY_PATH=/run/current-system/sw/share/nix-ld/lib
-NIX_LD=/run/current-system/sw/share/nix-ld/lib/ld.so
-```
-
-```console
-$ uptime
- 18:15:07  arriba  0:02,  1 user,  carga promedio: 0,17, 0,09, 0,03
-```
+https://repology.org/project/gridtracker2/versions
