@@ -1,58 +1,30 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.zenoh: fix pname for pythonMetadataCheckPhase
-Date: Sun, 16 Aug 2026 20:01:40 +0000
-Message-ID: <553422.patch.1b037777b5c0@nixpkgs.nixlore.dev>
-In-Reply-To: <553422@nixpkgs.nixlore.dev>
-References: <553422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-desktop: 3.6.3 -> 3.6.4
+Date: Sun, 16 Aug 2026 20:03:42 +0000
+Message-ID: <553398.c5309411376@nixpkgs.nixlore.dev>
+In-Reply-To: <553398@nixpkgs.nixlore.dev>
+References: <553398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553422/commits/1b037777b5c0cdf06cfa797426ae5f949a4a998f
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553398#issuecomment-5309411376
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix https://hydra.nixos.org/build/338779552/log/tail
+@dtomvan wants to merge this PR.
 
-ref. https://github.com/eclipse-zenoh/zenoh-python/blob/1.9.0/pyproject.toml#L22
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: dtomvan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dtomvan is a maintainer of all touched packages on the master branch.
 
-while here switch to finalAttrs and tag
----
- pkgs/development/python-modules/zenoh/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/zenoh/default.nix b/pkgs/development/python-modules/zenoh/default.nix
-index c74b906ce3a5..a5a9f2393097 100644
---- a/pkgs/development/python-modules/zenoh/default.nix
-+++ b/pkgs/development/python-modules/zenoh/default.nix
-@@ -7,20 +7,20 @@
-   rustc,
- }:
- 
--buildPythonPackage rec {
--  pname = "zenoh";
-+buildPythonPackage (finalAttrs: {
-+  pname = "eclipse-zenoh";
-   version = "1.9.0"; # nixpkgs-update: no auto update
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "eclipse-zenoh";
-     repo = "zenoh-python";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-rKWbJti5bgwAfc8LpQFsU6KhhcWyWAwOX+SF1UAGRbk=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit src pname version;
-+    inherit (finalAttrs) src pname version;
-     hash = "sha256-g7Om2QvlbwVmB0wGcbuafUELh53IJ2uM+miHyzBKQQI=";
-   };
- 
-@@ -44,4 +44,4 @@ buildPythonPackage rec {
-     ];
-     maintainers = with lib.maintainers; [ markuskowa ];
-   };
--}
-+})
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
