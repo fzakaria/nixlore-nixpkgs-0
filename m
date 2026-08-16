@@ -1,15 +1,15 @@
-From: "rebizzz" <rebizzz@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ananicy-cpp: fix missing <cstring> include with glibc 2.42
-Date: Sun, 16 Aug 2026 04:46:02 +0000
-Message-ID: <552211.c5305772914@nixpkgs.nixlore.dev>
-In-Reply-To: <552211@nixpkgs.nixlore.dev>
-References: <552211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.49.0 -> 0.50.0
+Date: Sun, 16 Aug 2026 04:58:33 +0000
+Message-ID: <552366.c5305811334@nixpkgs.nixlore.dev>
+In-Reply-To: <552366@nixpkgs.nixlore.dev>
+References: <552366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552211#issuecomment-5305772914
-X-GitHub-Login: rebizzz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552366#issuecomment-5305811334
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@qweered Squashed the commits into a single commit as requested. Thanks!
+Guess this bump won't be tested on darwin
