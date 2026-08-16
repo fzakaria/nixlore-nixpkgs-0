@@ -1,104 +1,57 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libreswan: 5.3.2 -> 5.4
-Date: Sun, 16 Aug 2026 21:07:29 +0000
-Message-ID: <553440.patch.fac755c2f09a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/libreswan: do not set PATH in ipsec.service
+Date: Sun, 16 Aug 2026 21:07:30 +0000
+Message-ID: <553440.patch.319bf3d05a51@nixpkgs.nixlore.dev>
 In-Reply-To: <553440@nixpkgs.nixlore.dev>
 References: <553440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553440/commits/fac755c2f09a655b682cc0cb102c1638a32e4846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553440/commits/319bf3d05a5192741282313276722dc1e0504354
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- switch to nss_latest for ML-KEM support
+If the PATH contains a lot of paths pluto fails with
+"command too long!"[^1] and does not execute hooks.
 
-- replace /bin/sh with runtimeShell
-
-- set PATH in pluto hooks
+[1]: https://github.com/libreswan/libreswan/commit/4ae2d57aba0
 ---
- pkgs/by-name/li/libreswan/package.nix | 26 ++++++++++++++++++++------
- 1 file changed, 20 insertions(+), 6 deletions(-)
+ nixos/modules/services/networking/libreswan.nix | 9 ---------
+ nixos/tests/libreswan-nat.nix                   | 1 +
+ 2 files changed, 1 insertion(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/li/libreswan/package.nix b/pkgs/by-name/li/libreswan/package.nix
-index ae17e04d0078..ba6f8033a687 100644
---- a/pkgs/by-name/li/libreswan/package.nix
-+++ b/pkgs/by-name/li/libreswan/package.nix
-@@ -23,7 +23,7 @@
-   coreutils,
-   gnused,
-   gawk,
--  nss,
-+  nss_latest,
-   which,
-   python3,
-   libselinux,
-@@ -44,18 +44,18 @@ let
-     coreutils
-     gnused
-     gawk
--    nss.tools
-+    nss_latest.tools
-     which
-   ];
- in
+diff --git a/nixos/modules/services/networking/libreswan.nix b/nixos/modules/services/networking/libreswan.nix
+index 3db291411509..aaff6678b220 100644
+--- a/nixos/modules/services/networking/libreswan.nix
++++ b/nixos/modules/services/networking/libreswan.nix
+@@ -157,17 +157,8 @@ in
+     // policyFiles;
  
- stdenv.mkDerivation rec {
-   pname = "libreswan";
--  version = "5.3.2";
-+  version = "5.4";
- 
-   src = fetchurl {
-     url = "https://download.libreswan.org/libreswan-${version}.tar.gz";
--    hash = "sha256-+5GK+gu5K9BDDB2oYe+AaIZNJdchMN8MYweh+dp2EIg=";
-+    hash = "sha256-0mNAz2JTFsyRJ+BbOSIUokoQiJ9PHZlAwupkurcQqFU=";
-   };
- 
-   strictDeps = true;
-@@ -83,7 +83,7 @@ stdenv.mkDerivation rec {
-     libxcrypt
-     curl
-     nspr
--    nss
-+    nss_latest
-     ldns
-     # needed to patch shebangs
-     python3
-@@ -95,6 +95,14 @@ stdenv.mkDerivation rec {
-     # Replace wget with curl to save a dependency
-     substituteInPlace programs/letsencrypt/letsencrypt.in \
-       --replace-fail 'wget -q -P' '${curl}/bin/curl -s --remote-name-all --output-dir'
-+
-+    # Replace /bin/sh with runtimeShell for purity
-+    substituteInPlace programs/pluto/extract.c \
-+      --replace-fail '/bin/sh' '${runtimeShell}'
-+
-+    # Fix pluto running with empty PATH
-+    substituteInPlace include/pluto_constants.h \
-+      --replace-fail 'ipsec _updown' "$out/bin/ipsec _updown"
-   '';
- 
-   makeFlags = [
-@@ -102,6 +110,7 @@ stdenv.mkDerivation rec {
-     "INITSYSTEM=systemd"
-     "SYSTEMUNITDIR=$(out)/etc/systemd/system/"
-     "TMPFILESDIR=$(out)/lib/tmpfiles.d/"
-+    "SHELL_BINARY=${runtimeShell}"
-     "LINUX_VARIANT=nixos"
-     "DEFAULT_DNSSEC_ROOTKEY_FILE=${dns-root-data}/root.key"
-     # Fix invalid XML files with libxml 2.14
-@@ -123,7 +132,12 @@ stdenv.mkDerivation rec {
-   postFixup = ''
-     # Add a PATH to the main "ipsec" script
-     sed -e '0,/^$/{s||export PATH=${binPath}:$PATH|}' \
--        -i $out/bin/ipsec
-+        -i "$out/bin/ipsec"
-+
-+    # Add a PATH to all pluto hooks
-+    hooks=$(find "$out/libexec" -type f -exec grep -qI . {} \; -print)
-+    sed -e '0,/^$/{s||export PATH=${binPath}:${placeholder "out"}/bin:$PATH|}' \
-+        -i $hooks
-   '';
- 
-   passthru.tests = { inherit (nixosTests) libreswan libreswan-nat; };
+     systemd.services.ipsec = {
+-      description = "Internet Key Exchange (IKE) Protocol Daemon for IPsec";
+       wantedBy = [ "multi-user.target" ];
+       restartTriggers = [ configFile ] ++ lib.mapAttrsToList (n: v: v.source) policyFiles;
+-      path = with pkgs; [
+-        libreswan
+-        iproute2
+-        procps
+-        nssTools
+-        iptables
+-        net-tools
+-      ];
+       preStart = lib.optionalString cfg.disableRedirects ''
+         # Disable send/receive redirects
+         echo 0 | tee /proc/sys/net/ipv4/conf/*/send_redirects
+diff --git a/nixos/tests/libreswan-nat.nix b/nixos/tests/libreswan-nat.nix
+index a8729f3dab2c..48d1729f408e 100644
+--- a/nixos/tests/libreswan-nat.nix
++++ b/nixos/tests/libreswan-nat.nix
+@@ -125,6 +125,7 @@ in
+         leftid=@server
+         leftsubnet=::/0
+         leftupdown=${pkgs.writeScript "updown" ''
++          PATH=${pkgs.iproute2}/bin
+           # act as NDP proxy for VPN clients
+           if test "$PLUTO_VERB" = up-client-v6; then
+             ip neigh add proxy "$PLUTO_PEER_CLIENT_NET" dev eth2
