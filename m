@@ -1,31 +1,51 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] jetbrains.*: expose libdbm, general cleanups
-Date: Sun, 16 Aug 2026 16:23:42 +0000
-Message-ID: <553326.rc3792213126@nixpkgs.nixlore.dev>
-In-Reply-To: <553326.patch.d31d4cc946cc@nixpkgs.nixlore.dev>
-References: <553326@nixpkgs.nixlore.dev> <553326.patch.d31d4cc946cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.slang-server-nvim init at 2026-06-22
+Date: Sun, 16 Aug 2026 16:24:05 +0000
+Message-ID: <553368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553326#discussion_r3792213126
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553368
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/je/jetbrains-libdbm/package.nix b/pkgs/by-name/je/jetbrains-libdbm/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +    configureFlags = old.configureFlags ++ [
-> +      "--enable-static"
-> +    ];
-> +    postInstall = ''
-> +      mkdir -p $out/lib
-> +      cp libdbusmenu-glib/.libs/libdbusmenu-glib.a $out/lib
-> +    '';
-> +  });
+This PR adds the following vim plugin:
 
-Again, strictly speaking this violates the no `overrideAttrs` [policy](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#overrideattrs-and-overridepythonattrs). Here, we can make an exception because it isn't being introduced by this PR; it's just being moved into by-name.
+https://github.com/hudson-trading/slang-server.nvim
 
-Unlike the above example, we don't have the benefit of both sides being maintained by the same team, so it's harder to justify keeping this long term.
+## Things done
 
-IIUC, the main issue with using overrideAttrs to override the `src` here is that the base-package's build script can drift over time and this override can silently break. In this case, the [base package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/li/libdbusmenu/package.nix) isn't excessively large, so it probably makes sense to fully re-implement it at `pkgs/by-name/je/jetbrains-libdbm/libdbusmenu.nix` instead of overriding it.
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [X] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553368
+base-commit: d12d81ea01bbfee8e681fe4a38a0f691b09327fd
