@@ -1,17 +1,15 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] node-core-utils: 7.0.0 -> 7.1.0
-Date: Sun, 16 Aug 2026 17:12:07 +0000
-Message-ID: <553014.r4946718367@nixpkgs.nixlore.dev>
-In-Reply-To: <553014@nixpkgs.nixlore.dev>
-References: <553014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.jsont: 0.2.0 -> 0.3.0
+Date: Sun, 16 Aug 2026 17:16:15 +0000
+Message-ID: <552968.c5308651541@nixpkgs.nixlore.dev>
+In-Reply-To: <552968@nixpkgs.nixlore.dev>
+References: <552968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553014#pullrequestreview-4946718367
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552968#issuecomment-5308651541
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aduh95 <aduh95@users.noreply.github.com>
+@ulrikstrid this seems okay to me
