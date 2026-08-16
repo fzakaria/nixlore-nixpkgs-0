@@ -1,25 +1,19 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] groff-full: init
-Date: Sun, 16 Aug 2026 16:39:02 +0000
-Message-ID: <549309.rc3792242598@nixpkgs.nixlore.dev>
-In-Reply-To: <549309.rc3789759576@nixpkgs.nixlore.dev>
-References: <549309@nixpkgs.nixlore.dev> <549309.rc3789759576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyinfra: 3.9.2 -> 3.10.0, add pyinfra-testing
+Date: Sun, 16 Aug 2026 17:00:36 +0000
+Message-ID: <549338.rc3792286228@nixpkgs.nixlore.dev>
+In-Reply-To: <549338.patch.2ab733d8bfaf@nixpkgs.nixlore.dev>
+References: <549338@nixpkgs.nixlore.dev> <549338.patch.2ab733d8bfaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549309#discussion_r3792242598
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549338#discussion_r3792286228
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/groff/package.nix b/pkgs/by-name/gr/groff/package.nix
-> @@ -42,6 +42,10 @@ in
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "groff";
->    version = "1.24.1";
-> +  # TODO: On the next udpate remove the overrideAttrs from
-> +  # pkgs/by-name/gr/groff-full/package.nix and uncomment
-> +  # the next line:
-> +  #__structuredAttrs = true;
+> diff --git a/pkgs/development/python-modules/pyinfra/default.nix b/pkgs/development/python-modules/pyinfra/default.nix
 
-Decided to target staging straight away to make things easier.
+Just double checked the linked upstream PR and they have indeed dropped the dependency of `pyinfra-testgen` as it can be seen here: https://github.com/pyinfra-dev/pyinfra/pull/1878/changes#diff-50c86b7ed8ac2cf95bd48334961bf0530cdc77b5a56f852c5c61b89d735fd711R65
+
+The package builds fine without the line, therefore we should remove it 🧹
