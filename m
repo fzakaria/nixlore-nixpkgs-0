@@ -1,42 +1,47 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] zenoh: 1.9.0 -> 1.10.0
-Date: Sun, 16 Aug 2026 20:18:08 +0000
-Message-ID: <553427.patch.49b8dbc0d343@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] zenoh-c: 1.9.0 -> 1.10.0
+Date: Sun, 16 Aug 2026 20:18:09 +0000
+Message-ID: <553427.patch.8e758d1414eb@nixpkgs.nixlore.dev>
 In-Reply-To: <553427@nixpkgs.nixlore.dev>
 References: <553427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553427/commits/49b8dbc0d3436aab8f77be0bbe9ca14c24d2610f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553427/commits/8e758d1414ebd250d59afcf2ed62ab6343ea12ef
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ze/zenoh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ze/zenoh-c/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zenoh/package.nix b/pkgs/by-name/ze/zenoh/package.nix
-index 1b9e02a1965f..360df93cc28d 100644
---- a/pkgs/by-name/ze/zenoh/package.nix
-+++ b/pkgs/by-name/ze/zenoh/package.nix
-@@ -8,16 +8,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zenoh";
+diff --git a/pkgs/by-name/ze/zenoh-c/package.nix b/pkgs/by-name/ze/zenoh-c/package.nix
+index 97bf0fed78ac..9c1acd9c654e 100644
+--- a/pkgs/by-name/ze/zenoh-c/package.nix
++++ b/pkgs/by-name/ze/zenoh-c/package.nix
+@@ -10,20 +10,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zenoh-c";
 -  version = "1.9.0"; # nixpkgs-update: no auto update
 +  version = "1.10.0"; # nixpkgs-update: no auto update
  
    src = fetchFromGitHub {
      owner = "eclipse-zenoh";
-     repo = "zenoh";
-     rev = finalAttrs.version;
--    hash = "sha256-sFHUphFu5a+buSa3GQvSmGo8SFtn3V5ZqTOnWMPlvs8=";
-+    hash = "sha256-5cRS9N4MgVkCaydN1FBgzOXRhwyUESnk6UwIfsEnHXE=";
+     repo = "zenoh-c";
+-    # tag = version;
+-    # Use 1.9.0 PR merge commit with up-to-date Cargo.lock file
+-    rev = "8858e129271f4e05bb34d8ae6df3f3d221ef5299";
+-    hash = "sha256-rNvtFFM9tRttuBAIrpaYTadFcUe1El7q5t7PNnMEJXA=";
++    tag = finalAttrs.version;
++    hash = "sha256-p16dbXgPcRcvu+N7OLSVWqFI8JfCWvzLA1iovWqEVSE=";
    };
  
--  cargoHash = "sha256-1PjtZ5/bAnLlMbkcKAA6DCKDafItGiATjct5Pv8muas=";
-+  cargoHash = "sha256-qsULjxLwXcrJQbH2qf9rOhterde8G73hYlBbCQQUUYc=";
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src pname version;
+-    hash = "sha256-7xWu9wgZqDzd60buMnF9B6Y5LRkG5C2JWiG7VwgSCvU=";
++    hash = "sha256-6eDQBXTdA4CwWT3IKFq2RvOfOt3rq4RZrqn0Q6FWRgc=";
+   };
  
-   cargoBuildFlags = [
-     "--workspace"
+   outputs = [
