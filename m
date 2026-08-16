@@ -1,22 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lue: 0.4.0 -> 0.5.0
-Date: Sun, 16 Aug 2026 01:25:15 +0000
-Message-ID: <552602.rc3790673323@nixpkgs.nixlore.dev>
-In-Reply-To: <552602.patch.f02564d0ac85@nixpkgs.nixlore.dev>
-References: <552602@nixpkgs.nixlore.dev> <552602.patch.f02564d0ac85@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nextcloud*: 32.0.13 -> 32.0.14, 33.0.7 -> 33.0.8, 34.0.2 -> 34.0.3
+Date: Sun, 16 Aug 2026 08:17:38 +0000
+Message-ID: <552611.c5306495765@nixpkgs.nixlore.dev>
+In-Reply-To: <552611@nixpkgs.nixlore.dev>
+References: <552611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552602#discussion_r3790673323
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552611#issuecomment-5306495765
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lue/package.nix b/pkgs/by-name/lu/lue/package.nix
-> @@ -45,8 +44,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
->  
->    makeWrapperArgs = [ "--prefix PATH :${lib.makeBinPath [ ffmpeg ]}" ];
->  
-> -  passthru.updateScript = nix-update-script { };
-
-How could it be a cleanup? Update scripts cant detect repo GitHub URL change cause its still valid
+Please also update the apps using https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/nextcloud/packages/generate.sh
