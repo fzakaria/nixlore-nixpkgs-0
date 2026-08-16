@@ -1,19 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tago: drop
-Date: Sun, 16 Aug 2026 07:27:37 +0000
-Message-ID: <550007.r4945678734@nixpkgs.nixlore.dev>
-In-Reply-To: <550007@nixpkgs.nixlore.dev>
-References: <550007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fooyin: 0.11.1 -> 0.12.6
+Date: Sun, 16 Aug 2026 12:53:11 +0000
+Message-ID: <549927.rc3791788865@nixpkgs.nixlore.dev>
+In-Reply-To: <549927.patch.ef0ae638ce0c@nixpkgs.nixlore.dev>
+References: <549927@nixpkgs.nixlore.dev> <549927.patch.ef0ae638ce0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550007#pullrequestreview-4945678734
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549927#discussion_r3791788865
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fo/fooyin/package.nix b/pkgs/by-name/fo/fooyin/package.nix
+> @@ -16,6 +16,7 @@
+>    libopenmpt,
+>    soundtouch,
+>    soxr,
+> +  libpulseaudio,
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+```suggestion
+  libpulseaudio,
+  libprojectm,
+```
