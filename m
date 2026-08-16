@@ -1,43 +1,39 @@
-From: "ArisoN" <arison@duck.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipewire-control-center: 0.5.0 -> 0.5.1
-Date: Sun, 16 Aug 2026 23:18:17 +0000
-Message-ID: <553469.patch.c5c1a0bbd313@nixpkgs.nixlore.dev>
-In-Reply-To: <553469@nixpkgs.nixlore.dev>
-References: <553469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xgrammar: move mlx-lm to optional dependencies
+Date: Sun, 16 Aug 2026 23:18:21 +0000
+Message-ID: <553464.c5310183370@nixpkgs.nixlore.dev>
+In-Reply-To: <553464@nixpkgs.nixlore.dev>
+References: <553464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553469/commits/c5c1a0bbd313b1920053141ddf0c422507105ad3
-X-GitHub-Login: ArisoN-ext
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553464#issuecomment-5310183370
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/knightinfected/PipeWireController/compare/v0.5.0...v0.5.1
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/knightinfected/PipeWireController/blob/refs/tags/v0.5.1/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+
+Command: `nixpkgs-review pr 553464`
+Commit: [`99ac4bb92787875bb809a300699f6823e4b60363`](https://github.com/NixOS/nixpkgs/commit/99ac4bb92787875bb809a300699f6823e4b60363) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/99ac4bb92787875bb809a300699f6823e4b60363..pull/553464/head))
+Merge: [`9d3d31160dd58c1c409d1dcf42e65e1d19783e3e`](https://github.com/NixOS/nixpkgs/commit/9d3d31160dd58c1c409d1dcf42e65e1d19783e3e)
+
+Triggered by @maxbrunet (32458727)
+Logs: https://github.com/maxbrunet/nixpkgs-review-gha/actions/runs/31978403240/attempts/1
+
 ---
- pkgs/by-name/pi/pipewire-control-center/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-diff --git a/pkgs/by-name/pi/pipewire-control-center/package.nix b/pkgs/by-name/pi/pipewire-control-center/package.nix
-index cc1ba1fe91ce..48309c5a4bcf 100644
---- a/pkgs/by-name/pi/pipewire-control-center/package.nix
-+++ b/pkgs/by-name/pi/pipewire-control-center/package.nix
-@@ -13,7 +13,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "pipewire-control-center";
--  version = "0.5.0";
-+  version = "0.5.1";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -21,7 +21,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "knightinfected";
-     repo = "PipeWireController";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-18Tbwv4uv75U+l7TQY+6spppB5OkSfHmDn2pSy5EUGM=";
-+    hash = "sha256-9XODnl2FDQAVZ3mtiP24wgzK5K2qYO9eW1hFr3y5Ra0=";
-   };
- 
-   build-system = [
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 2 packages built:
+
+- python313Packages.xgrammar
+- python314Packages.xgrammar
