@@ -1,15 +1,15 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty-bin: 0.47.4 -> 0.48.2
-Date: Sun, 16 Aug 2026 19:50:30 +0000
-Message-ID: <551414.c5309353006@nixpkgs.nixlore.dev>
-In-Reply-To: <551414@nixpkgs.nixlore.dev>
-References: <551414@nixpkgs.nixlore.dev>
+Subject: Re: lakeFS vulnerable to stored XSS in rendered markdown previews via raw HTML
+Date: Sun, 16 Aug 2026 22:34:13 +0000
+Message-ID: <551115.c5310011838@nixpkgs.nixlore.dev>
+In-Reply-To: <551115@nixpkgs.nixlore.dev>
+References: <551115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551414#issuecomment-5309353006
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551115#issuecomment-5310011838
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I briefly forgot that this package was never part of 26.05 :facepalm:
+Fixed by cfe5477078cb
