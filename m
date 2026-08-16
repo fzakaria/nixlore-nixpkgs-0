@@ -1,60 +1,37 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] jetbrains.*: move pkgs to by-name
-Date: Sun, 16 Aug 2026 17:29:53 +0000
-Message-ID: <551369.rc3792355419@nixpkgs.nixlore.dev>
-In-Reply-To: <551369.rc3792124888@nixpkgs.nixlore.dev>
-References: <551369@nixpkgs.nixlore.dev> <551369.rc3792124888@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2026 17:32:44 +0000
+Message-ID: <551369.rc3792362441@nixpkgs.nixlore.dev>
+In-Reply-To: <551369.rc3789797073@nixpkgs.nixlore.dev>
+References: <551369@nixpkgs.nixlore.dev> <551369.rc3789797073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551369#discussion_r3792355419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551369#discussion_r3792362441
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-> @@ -93,6 +93,11 @@
->    Additionally, the kernel module tree used inside the VM has been split out of the `kernel` argument into a new `kernelModules` argument (defaulting to `kernel`).
->    Callers that overrode `kernel` with a module tree (e.g. from `pkgs.aggregateModules`) to make extra modules available must now pass it via `kernelModules` instead, keeping `kernel` pointing at a bootable kernel derivation.
+> diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
+> @@ -1,128 +1,72 @@
+> [...]
+> +  rust-rover = rust-rover; # Added 2026-08-15
+> +  webstorm = webstorm; # Added 2026-08-15
 >  
-> +- The JetBrains IDEs have all been moved to the top-level:
-> +  - `jetbrains.idea` and `jetbrains.idea-oss` have been renamed to `intellij-idea` and `intellij-idea-oss` respectively.
-> +  - MPS and Gateway require a `jetbrains-` prefix (e.g. `jetbrains.mps` -> `jetbrains-mps`).
-> +  - All other IDEs have directly moved to the top-level with no prefix  (e.g. `jetbrains.pycharm` -> `pycharm`).
+>    # Deprecated products and aliases.
+> -
+>    aqua = throw "jetbrains.aqua: Aqua has been removed as it has been discontinued by JetBrains";
+> -
+>    idea-community = throw "jetbrains.idea-community: IntelliJ IDEA Community has been removed as it has been discontinued by JetBrains. Either switch to 'jetbrains.idea-oss' or 'jetbrains.idea'. See: https://blog.jetbrains.com/idea/2025/07/intellij-idea-unified-distribution-plan/";
 
-#### Release note feedback
-The main thing is to further emphasise that only IDE packages have moved, not plugin packages. Someone skim-reading might assume that everything in the `jetbrains` package set has been moved to top-level attrs.
+> The new names are the new canonical ones and will work from that point on.
 
-We already say "All other IDEs" instead of "All other attrs", but I suspect that's too subtle without further clarification.
+That's true on unstable (26.11), but not on stable (26.05).
 
-#### Package set feedback
-We also dropped all plugin derivations recently, so now `jetbrains.plugins` only contains `addPlugins` and `tests`.
-- Long term, I'd like to see `jetbrains.plugins.addPlugins` replaced by a `<ide>.withPlugins` passthru function which wraps `finalAttrs.finalPackage` with plugins.
-- Short term, I suppose it could move to the top-level as `addJetbrainsPlugins` (if needed).
-- `jetbrains.plugins.tests` could also be moved into the toplevel `tests` package-set, e.g. `tests.jetbrainsPlugins`?
-- This would leave `jetbrains.plugins` empty.
+IIUC, the reason we avoid introducing migration warnings straight away are mostly aligned with the reason we gate some other warnings behind `oldestSupportedReleaseIsAtLeast 2611`; we ideally want to avoid instructing users to do something that doesn't work on _all_ supported versions.
 
-Long term, it also begs the question of whether we should still have a `jetbrains` package set if all of its packages were moved to the top-level; where _should_ builders like `mkJetbrainsProduct` and plugins live? They're probably fine at the top-level, like most other builders:
+Sometimes that's not possible, because breaking changes from stable->unstable are too extreme. But it should always be a consideration.
 
-Details
-```
-nix-repl> mk
-mkBinaryCache         mkLLVMPackages        mkRocqPackages        mkShell               mkYarnModules         mkbootimg-osm0sis     mkchromecast          mkdocs                mkgmap-splitter       mklittlefs            mkp224o               mksh                  mktoc                 mkvtoolnix
-mkCoqPackages         mkNginxPlugin         mkRuby                mkShellNoCC           mkYarnPackage         mkbrr                 mkcl                  mkfontdir             mkinitcpio-nfs-utils  mkmtkhdr              mkpasswd              mkspiffs              mktorrent             mkvtoolnix-cli
-mkGCCNGPackages       mkNugetDeps           mkRubyVersion         mkStdenvNoLibs        mkalias               mkcal                 mkclean               mkfontscale           mkjson                mkosi                 mkrand                mkspiffs-presets      mktxp
-mkKops                mkNugetSource         mkSaneConfig          mkTerraform           mkbootimage           mkcert                mkcue                 mkgmap                mkl                   mkosi-full            mkroot-utils          mktemp                mkuimage
+The second reason we wait a while is to allow other people's pinned revisions of a rolling Nixpkgs channel to catch up; we don't want users using third-party modules or multiple pinned Nixpkgs revisions to have a warning they can address on part of their system but which would break other parts of their system still using older pins.
 
-nix-repl> make
-make-minimal-bootstrap-sources  makeDarwinBundle                makeGCOVReport                  makeInitrdNG                    makeOverridable                 makeScopeWithSplicing'          makeStaticBinaries              makebootfat                     makejinja                       makeself
-makeAutostartItem               makeDesktopItem                 makeHardcodeGsettingsPatch      makeInitrdNGTool                makePkgconfigItem               makeSetupHook                   makeStaticDarwin                makedepend                      makemkv
-makeBinaryWrapper               makeFontsCache                  makeImpureTest                  makeLinuxHeaders                makeRustPlatform                makeShellWrapper                makeStaticLibraries             makefile2graph                  maker-panel
-makeDBusConf                    makeFontsConf                   makeInitrd                      makeModulesClosure              makeScopeWithSplicing           makeStatic                      makeWrapper                     makehuman                       makerpm
-
-nix-repl> build
-build2                         buildDartApplication           buildEnv                       buildGo126Module               buildLakePackage               buildNimSbom                   buildRubyGem                   buildVscode                    buildbot-full                  buildcatrust                   buildkite-cli
-build2-bootstrap               buildDotnetGlobalTool          buildFHSEnv                    buildGo127Module               buildLinux                     buildNpmPackage                buildRustCrate                 buildWasmBindgenCli            buildbot-plugins               buildifier                     buildkite-test-collector-rust
-buildArmTrustedFirmware        buildDotnetModule              buildFHSEnvBubblewrap          buildGoLatestModule            buildMaven                     buildOptee                     buildRustCrateHelpers          buildXenPackage                buildbot-ui                    buildkit                       buildozer
-buildBarebox                   buildDotnetPackage             buildFHSEnvChroot              buildGoModule                  buildMozillaMach               buildPackages                  buildTeleport                  buildah                        buildbot-worker                buildkit-nix                   buildpack
-buildBazelPackage              buildDubPackage                buildGo123Module               buildGraalvmNativeImage        buildNavidromePlugin           buildPgrxExtension             buildTypstPackage              buildah-unwrapped              buildbotPackages               buildkite-agent                buildstream
-buildBowerComponents           buildEmscriptenPackage         buildGo125Module               buildHomeAssistantComponent    buildNimPackage                buildPlatform                  buildUBoot                     buildbot                       buildbox                       buildkite-agent-metrics        buildtorrent
-```
+Based on this interpretation, I believe we should update the pre-existing warnings to the new canonical names _only_ once the new names become available in all supported versions (either via backport or waiting for release cycles).
