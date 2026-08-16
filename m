@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lucasfcnunes" <lucasfcnunes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wonderbrushed: init at 0.45-beta.1
-Date: Sun, 16 Aug 2026 17:38:10 +0000
-Message-ID: <548833.merged.1786901890@nixpkgs.nixlore.dev>
-In-Reply-To: <548833@nixpkgs.nixlore.dev>
-References: <548833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dnscrypt-proxy: fix `.settings` type
+Date: Sun, 16 Aug 2026 20:42:50 +0000
+Message-ID: <548856.c5309574593@nixpkgs.nixlore.dev>
+In-Reply-To: <548856@nixpkgs.nixlore.dev>
+References: <548856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548833
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548856#issuecomment-5309574593
+X-GitHub-Login: lucasfcnunes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d12d81ea01bbfee8e681fe4a38a0f691b09327fd.
+@magicquark, I've changed the title. Is it any better now?
