@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pettingzoo: 1.26.1 -> 1.27.0
-Date: Sun, 16 Aug 2026 09:45:38 +0000
-Message-ID: <552402.merged.1786873538@nixpkgs.nixlore.dev>
-In-Reply-To: <552402@nixpkgs.nixlore.dev>
-References: <552402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pnpm: 11.20.0 -> 11.21.0
+Date: Sun, 16 Aug 2026 10:23:47 +0000
+Message-ID: <552474.merged.1786875827@nixpkgs.nixlore.dev>
+In-Reply-To: <552474@nixpkgs.nixlore.dev>
+References: <552474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552402
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552474
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f499076e339fa7f3f783a35da38c3784d74edfe4.
+Merged into release-26.05 as 86038378b414c3cbcff7f582418bf3032dafb7e5.
