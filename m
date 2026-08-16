@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prettierd: 0.27.0 -> 0.28.0
-Date: Sun, 16 Aug 2026 12:44:09 +0000
-Message-ID: <526165.merged.1786884249@nixpkgs.nixlore.dev>
-In-Reply-To: <526165@nixpkgs.nixlore.dev>
-References: <526165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyenv: 2.6.31 -> 2.8.0
+Date: Sun, 16 Aug 2026 12:45:56 +0000
+Message-ID: <526249.merged.1786884356@nixpkgs.nixlore.dev>
+In-Reply-To: <526249@nixpkgs.nixlore.dev>
+References: <526249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526249
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7227c52b4d9148d01ae7d375950de28acd7bb04d.
+Merged into master as 0db929c9ca16a39d965fa4b62e7ff5bd01ac7788.
