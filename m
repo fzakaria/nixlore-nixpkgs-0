@@ -1,28 +1,15 @@
-From: "jalaziz" <jalaziz@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-mockery: allow local networking in the darwin sandbox
-Date: Sun, 16 Aug 2026 11:11:40 +0000
-Message-ID: <553236.c5307145403@nixpkgs.nixlore.dev>
-In-Reply-To: <553236@nixpkgs.nixlore.dev>
-References: <553236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.discordpy: add optional-dependencies, do not overwrite patchPhase
+Date: Sun, 16 Aug 2026 11:13:12 +0000
+Message-ID: <553123.merged.1786878792@nixpkgs.nixlore.dev>
+In-Reply-To: <553123@nixpkgs.nixlore.dev>
+References: <553123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553236#issuecomment-5307145403
-X-GitHub-Login: jalaziz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553123
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 553236`
-Commit: `13244cd1664bf18fb456ef0a41fd41442de6403b`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- go-mockery
-- sesh
+Merged into master as 22852984ddefd7f4cd049a2a8bc88913badb5d5f.
