@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nilearn: 0.13.1 -> 0.14.0, unbreak
-Date: Sun, 16 Aug 2026 15:03:38 +0000
-Message-ID: <552801.merged.1786892618@nixpkgs.nixlore.dev>
-In-Reply-To: <552801@nixpkgs.nixlore.dev>
-References: <552801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] garnet: 2.1.1 -> 2.1.4
+Date: Sun, 16 Aug 2026 15:05:53 +0000
+Message-ID: <552958.c5308083509@nixpkgs.nixlore.dev>
+In-Reply-To: <552958@nixpkgs.nixlore.dev>
+References: <552958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552801
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552958#issuecomment-5308083509
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6c195a07ac7233b25756a00940bb84f8bbae448.
+@NixOS/nixpkgs-merge-bot merge
