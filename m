@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] libcoap: 4.3.5a -> 4.3.5b
-Date: Sun, 16 Aug 2026 12:02:35 +0000
-Message-ID: <553301@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcoap: 4.3.5a -> 4.3.5b
+Date: Sun, 16 Aug 2026 12:02:36 +0000
+Message-ID: <553301.patch.c0b2a99aa006@nixpkgs.nixlore.dev>
+In-Reply-To: <553301@nixpkgs.nixlore.dev>
+References: <553301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553301/commits/c0b2a99aa0061950b533a081de8a902d0ee4d743
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #509966.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7aed0ebbc1fc47cb2459b4dab1ca5e84fba0f429)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553301
-base-commit: 902b391aff6daefcc33cdea4720941716ef4cb76
+ pkgs/by-name/li/libcoap/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libcoap/package.nix b/pkgs/by-name/li/libcoap/package.nix
+index 42f6f9aa811e..f6bfbbcc92d3 100644
+--- a/pkgs/by-name/li/libcoap/package.nix
++++ b/pkgs/by-name/li/libcoap/package.nix
+@@ -15,13 +15,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libcoap";
+-  version = "4.3.5a";
++  version = "4.3.5b";
+   src = fetchFromGitHub {
+     repo = "libcoap";
+     owner = "obgm";
+     rev = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-mLVGIG2JkWMlnZOlLxFTZVGM0nF6q2PKJoEo0s4Vq54=";
++    hash = "sha256-QPRyySqUu3ZYcuhoJ7g49di66ZhVqYJacDP3wJgDEtY=";
+   };
+   nativeBuildInputs = [
+     automake
