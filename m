@@ -1,17 +1,27 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omniwm: init at 0.6.3
-Date: Sun, 16 Aug 2026 16:53:02 +0000
-Message-ID: <553034.r4946685669@nixpkgs.nixlore.dev>
-In-Reply-To: <553034@nixpkgs.nixlore.dev>
-References: <553034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] node-core-utils: 7.0.0 -> 7.1.0
+Date: Sun, 16 Aug 2026 17:11:50 +0000
+Message-ID: <553014.c5308632858@nixpkgs.nixlore.dev>
+In-Reply-To: <553014@nixpkgs.nixlore.dev>
+References: <553014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553034#pullrequestreview-4946685669
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553014#issuecomment-5308632858
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: samiser <samiser@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553014`
+Commit: `96c320d909ee958679a54da83f6feacf005e86b8`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- node-core-utils
