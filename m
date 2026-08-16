@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timoni: 0.29.0 -> 0.31.0
-Date: Sun, 16 Aug 2026 09:42:30 +0000
-Message-ID: <553201.merged.1786873350@nixpkgs.nixlore.dev>
-In-Reply-To: <553201@nixpkgs.nixlore.dev>
-References: <553201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rlottie: 0.2-unstable-2026-07-03 -> 0.2-unstable-2026-08-11
+Date: Sun, 16 Aug 2026 09:43:46 +0000
+Message-ID: <553259.r4945897749@nixpkgs.nixlore.dev>
+In-Reply-To: <553259@nixpkgs.nixlore.dev>
+References: <553259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553201
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553259#pullrequestreview-4945897749
+X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d8d3509b74318cb3d80e74c2fab6d9998d7d697.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: CRTified <CRTified@users.noreply.github.com>
