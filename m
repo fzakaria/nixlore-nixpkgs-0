@@ -1,49 +1,40 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/cassandra: use structuredAttrs instead of passAsFile
-Date: Sun, 16 Aug 2026 15:09:52 +0000
-Message-ID: <553349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/cassandra: use structuredAttrs instead of passAsFile
+Date: Sun, 16 Aug 2026 15:09:53 +0000
+Message-ID: <553349.patch.6d244d9a212d@nixpkgs.nixlore.dev>
+In-Reply-To: <553349@nixpkgs.nixlore.dev>
+References: <553349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553349/commits/6d244d9a212d693cb0e4826c40ba77252d45e176
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with `nix-build -A nixosTests.cassandra` / manually putting some content into `extraEnvSh`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553349
-base-commit: c2258dcceb2a8afa7aea393f4cf69d4ee33f2acc
+ nixos/modules/services/databases/cassandra.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/databases/cassandra.nix b/nixos/modules/services/databases/cassandra.nix
+index 7ddb083f6a10..c0822577c6d9 100644
+--- a/nixos/modules/services/databases/cassandra.nix
++++ b/nixos/modules/services/databases/cassandra.nix
+@@ -69,7 +69,7 @@ let
+     cassandraEnvPkg = "${cfg.package}/conf/cassandra-env.sh";
+     cassandraLogbackConfig = pkgs.writeText "logback.xml" cfg.logbackConfig;
+ 
+-    passAsFile = [ "extraEnvSh" ];
++    __structuredAttrs = true;
+     inherit (cfg) extraEnvSh package;
+ 
+     buildCommand = ''
+@@ -80,7 +80,7 @@ let
+ 
+       ( cat "$cassandraEnvPkg"
+         echo "# lines from services.cassandra.extraEnvSh: "
+-        cat "$extraEnvShPath"
++        printf "%s" "$extraEnvSh"
+       ) > "$out/cassandra-env.sh"
+ 
+       # Delete default JMX Port, otherwise we can't set it using env variable
