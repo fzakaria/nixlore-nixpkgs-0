@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nemo-relay: init at 0.7.3
-Date: Sun, 16 Aug 2026 14:37:37 +0000
-Message-ID: <553322.r4946416371@nixpkgs.nixlore.dev>
-In-Reply-To: <553322@nixpkgs.nixlore.dev>
-References: <553322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i18next-cli: 1.67.8 -> 1.69.2
+Date: Sun, 16 Aug 2026 14:38:03 +0000
+Message-ID: <553330.merged.1786891083@nixpkgs.nixlore.dev>
+In-Reply-To: <553330@nixpkgs.nixlore.dev>
+References: <553330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553322#pullrequestreview-4946416371
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553330
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as d610b127969aaabaf54d56a0e10cc35d0e90ec9c.
