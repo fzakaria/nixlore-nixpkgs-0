@@ -1,15 +1,57 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "henriquekirchheck" <henriquekirchheck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.slang-server-nvim init at 2026-06-22
-Date: Sun, 16 Aug 2026 18:38:08 +0000
-Message-ID: <553368.c5309043753@nixpkgs.nixlore.dev>
-In-Reply-To: <553368@nixpkgs.nixlore.dev>
-References: <553368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/containers: fix warning messages for container registries
+Date: Sun, 16 Aug 2026 18:38:30 +0000
+Message-ID: <553400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553368#issuecomment-5309043753
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553400
+X-GitHub-Login: henriquekirchheck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @GaetanLepage thanks for merging. I don't know if this is your thing but could you also look at #551676. Its the accompanying language server and includes stuff for this plugin--ie: this plugin won't work without it.
+Fixed warning messages that were introduced in the change from `virtualisation.containers.registries.{search,insecure,block}` to `virtualisation.containers.registries.settings` to correctly add `.containers`
+
+Old warning:
+```
+evaluation warning: the options virtualisation.registries.search / insecure / block are deprecated. See virtualisation.registries.settings instead.
+```
+New warning:
+```
+evaluation warning: the options virtualisation.containers.registries.search / insecure / block are deprecated. See virtualisation.containers.registries.settings instead.
+```
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553400
+base-commit: 3ba0d580c805d8567662feafdad114fe013ea588
