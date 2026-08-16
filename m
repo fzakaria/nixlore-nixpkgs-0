@@ -1,23 +1,17 @@
-From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] millennium: init at 3.6.2
-Date: Sun, 16 Aug 2026 20:50:29 +0000
-Message-ID: <538226.c5309605652@nixpkgs.nixlore.dev>
-In-Reply-To: <538226@nixpkgs.nixlore.dev>
-References: <538226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lib/testing: don't require kvm if only containers are specified
+Date: Sun, 16 Aug 2026 21:18:49 +0000
+Message-ID: <538271.c5309722756@nixpkgs.nixlore.dev>
+In-Reply-To: <538271@nixpkgs.nixlore.dev>
+References: <538271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538226#issuecomment-5309605652
-X-GitHub-Login: DrymarchonShaun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538271#issuecomment-5309722756
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, the point about not messing with the Steam package's internals still stands.
+> In theory the amount of tests probably is lower on 26.05 (like when I opened it) but shrug, it can go to staging-nixos on both.
 
-I wasn't sure if the setup I came up with above was the proper way to do it, so I haven't moved it here from https://github.com/DrymarchonShaun/nixpkgs/commit/b3bd778b12f992f937755f0ab621c84b8d7f4481, I can if you think it's acceptable.
-
-
-
-> Also, to reduce the amount of messing with the Steam package's internals, can the correct `MILLENNIUM_RUNTIME_PATH` be hardcoded at build time? It should be known already.
-
-Possibly, I'll mess with it and see if I can get it to work.
+Hexa (amongst others) converted a bunch more in the past weeks, so that's not a surprise (and also the reason this should go to staging-nixos; if `simple-nspawn` would've been the only one you'd still get the label, but then I would've made an exception here).
