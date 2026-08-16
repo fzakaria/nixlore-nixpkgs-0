@@ -1,15 +1,19 @@
-From: "alexarice" <alexarice@users.noreply.github.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dracula-theme: reinstate at 4.0.0-unstable
-Date: Sun, 16 Aug 2026 11:54:37 +0000
-Message-ID: <548380.c5307302749@nixpkgs.nixlore.dev>
-In-Reply-To: <548380@nixpkgs.nixlore.dev>
-References: <548380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qq: explicitly set `ozone-platform` for latest qq
+Date: Sun, 16 Aug 2026 12:05:44 +0000
+Message-ID: <548395.r4946145485@nixpkgs.nixlore.dev>
+In-Reply-To: <548395@nixpkgs.nixlore.dev>
+References: <548395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548380#issuecomment-5307302749
-X-GitHub-Login: alexarice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548395#pullrequestreview-4946145485
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't added a package in a while and don't have commit rights. Is there anything I need to do to get the CI to run?
+Approved.
+
+LGTM
+
+Reviewed-by: ryan4yin <ryan4yin@users.noreply.github.com>
