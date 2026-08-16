@@ -1,17 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs.pkgs.telega: use MELPA rolling instead of stable
-Date: Sun, 16 Aug 2026 16:19:00 +0000
-Message-ID: <552866.r4946621283@nixpkgs.nixlore.dev>
-In-Reply-To: <552866@nixpkgs.nixlore.dev>
-References: <552866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] server-box: 1.0.1466 -> 1.0.1480
+Date: Sun, 16 Aug 2026 16:33:24 +0000
+Message-ID: <552830.merged.1786898004@nixpkgs.nixlore.dev>
+In-Reply-To: <552830@nixpkgs.nixlore.dev>
+References: <552830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552866#pullrequestreview-4946621283
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552830
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks!
+Merged into master as 1c9af503d5a34f32bab33e53b6cc144b6966f694.
