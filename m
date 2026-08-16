@@ -2,14 +2,14 @@ From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] valeronoi: 0.2.2 -> 0.4.0
 Date: Sun, 16 Aug 2026 10:32:04 +0000
-Message-ID: <513254.c5306979431@nixpkgs.nixlore.dev>
+Message-ID: <513254.closed.1786876324@nixpkgs.nixlore.dev>
 In-Reply-To: <513254@nixpkgs.nixlore.dev>
 References: <513254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513254#issuecomment-5306979431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513254
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.4.1 is out, please open a new PR.
+Closed without merging.
