@@ -1,15 +1,17 @@
 From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i18next-cli: 1.67.8 -> 1.69.2
-Date: Sun, 16 Aug 2026 14:28:30 +0000
-Message-ID: <553330.c5307923993@nixpkgs.nixlore.dev>
-In-Reply-To: <553330@nixpkgs.nixlore.dev>
-References: <553330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixbit: 1.0.0 -> 1.0.1
+Date: Sun, 16 Aug 2026 14:28:51 +0000
+Message-ID: <553282.r4946400204@nixpkgs.nixlore.dev>
+In-Reply-To: <553282@nixpkgs.nixlore.dev>
+References: <553282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553330#issuecomment-5307923993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553282#pullrequestreview-4946400204
 X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: pbek <pbek@users.noreply.github.com>
