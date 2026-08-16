@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smartgit: 26.1.050 -> 26.1.052
-Date: Sun, 16 Aug 2026 15:01:44 +0000
-Message-ID: <552736.merged.1786892504@nixpkgs.nixlore.dev>
-In-Reply-To: <552736@nixpkgs.nixlore.dev>
-References: <552736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nilearn: 0.13.1 -> 0.14.0, unbreak
+Date: Sun, 16 Aug 2026 15:03:38 +0000
+Message-ID: <552801.merged.1786892618@nixpkgs.nixlore.dev>
+In-Reply-To: <552801@nixpkgs.nixlore.dev>
+References: <552801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552736
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552801
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0de26c7656a0002297c40b0b2c3349a5f61d167a.
+Merged into master as d6c195a07ac7233b25756a00940bb84f8bbae448.
