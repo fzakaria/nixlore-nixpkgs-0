@@ -1,27 +1,44 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] lib.options: add `optionToDoc`
-Date: Sun, 16 Aug 2026 23:30:24 +0000
-Message-ID: <553364.rc3793078197@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc3792842014@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc3792842014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire-control-center: 0.5.0 -> 0.5.1
+Date: Sun, 16 Aug 2026 23:31:27 +0000
+Message-ID: <553469.c5310233800@nixpkgs.nixlore.dev>
+In-Reply-To: <553469@nixpkgs.nixlore.dev>
+References: <553469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r3793078197
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553469#issuecomment-5310233800
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -564,66 +564,100 @@ rec {
-> [...]
-> +              (renderOptionValue (opt.defaultText or opt.default or opt.type.emptyValue.value));
-> +        }
-> +    // optionalAttrs (opt ? relatedPackages && opt.relatedPackages != null) {
-> +      inherit (opt) relatedPackages;
-> +    };
-> +
-> +  # Generic traversal algebra over a module option attribute set hierarchy.
-> +  foldOptionSet =
+## :white_check_mark: `nixpkgs-review` result
 
-I can think of how to make it "open for extension" but it would more or less become curying
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 553469`
+Commit: [`c5c1a0bbd313b1920053141ddf0c422507105ad3`](https://github.com/NixOS/nixpkgs/commit/c5c1a0bbd313b1920053141ddf0c422507105ad3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c5c1a0bbd313b1920053141ddf0c422507105ad3..pull/553469/head))
+Merge: [`a678372f70be979f76391fbf35d5df1d2a4f4497`](https://github.com/NixOS/nixpkgs/commit/a678372f70be979f76391fbf35d5df1d2a4f4497)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/31979198392/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pipewire-control-center
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pipewire-control-center
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- pipewire-control-center
