@@ -1,55 +1,25 @@
-From: "pinage404" <pinage404@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mdbook-rss-feed: refactor: move from `all-packages` to `pkgs/by-name`
-Date: Sun, 16 Aug 2026 17:06:43 +0000
-Message-ID: <553380.patch.36a95019eda5@nixpkgs.nixlore.dev>
-In-Reply-To: <553380@nixpkgs.nixlore.dev>
-References: <553380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] jetbrains.*: expose libdbm, general cleanups
+Date: Sun, 16 Aug 2026 17:07:06 +0000
+Message-ID: <553326.rc3792298236@nixpkgs.nixlore.dev>
+In-Reply-To: <553326.patch.c9211d1b1fb6@nixpkgs.nixlore.dev>
+References: <553326@nixpkgs.nixlore.dev> <553326.patch.c9211d1b1fb6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553380/commits/36a95019eda51d4a9951673d2de621b9e9b2916f
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553326#discussion_r3792298236
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-inspired by the curl package
----
- pkgs/by-name/md/mdbook-rss-feed-full/package.nix | 12 ++++++++++++
- pkgs/top-level/all-packages.nix                  |  5 -----
- 2 files changed, 12 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/by-name/md/mdbook-rss-feed-full/package.nix
+> diff --git a/pkgs/applications/editors/jetbrains/builder/default.nix b/pkgs/applications/editors/jetbrains/builder/default.nix
+> @@ -58,9 +58,5 @@ lib.extendMkDerivation {
+>            plugins = callPackage ../plugins/tests.nix { ide = finalAttrs.finalPackage; };
+>          };
+>        };
+> -
+> -      meta = meta // {
+> -        teams = [ lib.teams.jetbrains ];
+> -      };
 
-diff --git a/pkgs/by-name/md/mdbook-rss-feed-full/package.nix b/pkgs/by-name/md/mdbook-rss-feed-full/package.nix
-new file mode 100644
-index 000000000000..e6ac78ecd07e
---- /dev/null
-+++ b/pkgs/by-name/md/mdbook-rss-feed-full/package.nix
-@@ -0,0 +1,12 @@
-+{
-+  mdbook-rss-feed,
-+  ...
-+}@args:
-+
-+mdbook-rss-feed.override (
-+  {
-+    withAtom = true;
-+    withJsonFeed = true;
-+  }
-+  // removeAttrs args [ "mdbook-rss-feed" ]
-+)
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d619cc5bc579..0d9dfb171ffc 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7331,11 +7331,6 @@ with pkgs;
-   inherit (mailmanPackages) mailman mailman-hyperkitty;
-   mailman-web = mailmanPackages.web;
- 
--  mdbook-rss-feed-full = mdbook-rss-feed.override {
--    withAtom = true;
--    withJsonFeed = true;
--  };
--
-   micro-full = micro.wrapper.override {
-     extraPackages = [
-       wl-clipboard
+Agreed. This is an obvious separation of concerns win; the builder is responsible for building packages, but the packages themselves should be responsible for declaring who maintains them. It is entirely possible that someone else will maintain a package built with this builder, or that this builder will be used outside of Nixpkgs. E.g., maybe at some point, we'll migrate Android Studio to using this builder too...
