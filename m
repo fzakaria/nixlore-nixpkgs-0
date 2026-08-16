@@ -1,80 +1,74 @@
 From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] ocamlPackages.ppx_protocol_conv: init at 5.2.3
-Date: Sun, 16 Aug 2026 07:19:46 +0000
-Message-ID: <553241.patch.1f815265573d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] ocamlPackages.ez_subst: init at 0.2.1
+Date: Sun, 16 Aug 2026 07:19:47 +0000
+Message-ID: <553241.patch.15865553cb97@nixpkgs.nixlore.dev>
 In-Reply-To: <553241@nixpkgs.nixlore.dev>
 References: <553241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553241/commits/1f815265573dd8161a2a745cd40f3617e2936981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553241/commits/15865553cb97c4d1f9a74a1885722db78c23dbad
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ppx_protocol_conv/default.nix             | 41 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/ppx_protocol_conv/default.nix
+ .../ocaml-modules/ez_subst/default.nix        | 36 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  1 +
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/ez_subst/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/ppx_protocol_conv/default.nix b/pkgs/development/ocaml-modules/ppx_protocol_conv/default.nix
+diff --git a/pkgs/development/ocaml-modules/ez_subst/default.nix b/pkgs/development/ocaml-modules/ez_subst/default.nix
 new file mode 100644
-index 000000000000..3467abacb860
+index 000000000000..c530dd3bd665
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/ppx_protocol_conv/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/ocaml-modules/ez_subst/default.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
 +  buildDunePackage,
 +  fetchFromGitHub,
-+  ppxlib,
 +  ppx_expect,
-+  ppx_sexp_conv,
-+  sexplib,
-+  alcotest,
++  ppx_inline_test,
 +}:
 +
 +buildDunePackage (finalAttrs: {
-+  pname = "ppx_protocol_conv";
-+  version = "5.2.3";
++  pname = "ez_subst";
++  version = "0.2.1";
 +
++  minimalOCamlVersion = "4.10";
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "andersfugmann";
-+    repo = "ppx_protocol_conv";
-+    tag = finalAttrs.version;
-+    hash = "sha256-G6zMgHioPUCh2i50cjQ6talN8CYO6UhEaWgi0xe3CWA=";
++    owner = "OCamlPro";
++    repo = "ez_subst";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-d0+H9dxLioa9QHnf2mF+MBk563qxc7YBhpmV1A0uv0s=";
 +  };
 +
-+  propagatedBuildInputs = [ ppxlib ];
-+
-+  doCheck = true;
-+  checkInputs = [
++  propagatedBuildInputs = [
++    ppx_inline_test
 +    ppx_expect
-+    ppx_sexp_conv
-+    sexplib
-+    alcotest
 +  ];
 +
++  doCheck = true;
++
 +  meta = {
-+    description = "Pluggable serialization and deserialization of ocaml data strucures based on type_conv";
-+    homepage = "https://github.com/andersfugmann/ppx_protocol_conv";
-+    license = lib.licenses.bsd3;
++    description = "Simple substitution module for OCaml";
++    homepage = "https://github.com/OCamlPro/ez_subst";
++    license = lib.licenses.WITH lib.licenses.lgpl21Only lib.licenses.ocamlLgplLinkingException;
 +    maintainers = [ lib.maintainers.sempiternal-aurora ];
 +  };
 +})
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index fde2980f868a..d8cf970eb5a1 100644
+index d8cf970eb5a1..fc06363be349 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1814,6 +1814,8 @@ let
+@@ -611,6 +611,7 @@ let
+         extunix = callPackage ../development/ocaml-modules/extunix/default.nix { };
  
-         ppx_monad = callPackage ../development/ocaml-modules/ppx_monad { };
+         ez_api = callPackage ../development/ocaml-modules/ez_api { };
++        ez_subst = callPackage ../development/ocaml-modules/ez_subst { };
  
-+        ppx_protocol_conv = callPackage ../development/ocaml-modules/ppx_protocol_conv { };
-+
-         ppx_repr = callPackage ../development/ocaml-modules/repr/ppx.nix { };
+         ezgzip = callPackage ../development/ocaml-modules/ezgzip { };
  
-         ppx_show = callPackage ../development/ocaml-modules/ppx_show { };
