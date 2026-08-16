@@ -1,33 +1,30 @@
-From: "Mae PUGIN" <48982737+mornepousse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/displaylink: kill dlm promptly instead of waiting out the stop timeout
-Date: Sun, 16 Aug 2026 13:04:24 +0000
-Message-ID: <553315.patch.75470a3dba99@nixpkgs.nixlore.dev>
-In-Reply-To: <553315@nixpkgs.nixlore.dev>
-References: <553315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] porxie: 0.3.3 -> 0.3.4
+Date: Sun, 16 Aug 2026 13:04:30 +0000
+Message-ID: <553177.c5307574410@nixpkgs.nixlore.dev>
+In-Reply-To: <553177@nixpkgs.nixlore.dev>
+References: <553177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553315/commits/75470a3dba99a7f8e4464461b1516a039588b03e
-X-GitHub-Login: mornepousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553177#issuecomment-5307574410
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5)
----
- nixos/modules/hardware/video/displaylink.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@Blooym wants to merge this PR.
 
-diff --git a/nixos/modules/hardware/video/displaylink.nix b/nixos/modules/hardware/video/displaylink.nix
-index bee931da1806..ec9097b60f2b 100644
---- a/nixos/modules/hardware/video/displaylink.nix
-+++ b/nixos/modules/hardware/video/displaylink.nix
-@@ -73,6 +73,9 @@ in
-         Restart = "always";
-         RestartSec = 5;
-         LogsDirectory = "displaylink";
-+        # DisplayLinkManager ignores SIGTERM and has no state to flush, so
-+        # systemd waits out the default 90s stop timeout before SIGKILLing it.
-+        TimeoutStopSec = 5;
-       };
-     };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Blooym is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Blooym is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
