@@ -1,126 +1,72 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] python3Packages.pyshacl: init at 0.40.1
-Date: Sun, 16 Aug 2026 22:53:48 +0000
-Message-ID: <553463.patch.ba05b890200e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] python3Packages.types-jsonschema: init at 4.26.0.20260518
+Date: Sun, 16 Aug 2026 22:53:49 +0000
+Message-ID: <553463.patch.d0b19e1b972b@nixpkgs.nixlore.dev>
 In-Reply-To: <553463@nixpkgs.nixlore.dev>
 References: <553463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553463/commits/ba05b890200e5bca8f1228f249f938a573743d83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553463/commits/d0b19e1b972b2e08c6628fb7a31cd18066b6c0d8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python validator for SHACL
-
-https://github.com/rdflib/pyshacl
 ---
- .../python-modules/pyshacl/default.nix        | 84 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 86 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyshacl/default.nix
+ .../types-jsonschema/default.nix              | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/types-jsonschema/default.nix
 
-diff --git a/pkgs/development/python-modules/pyshacl/default.nix b/pkgs/development/python-modules/pyshacl/default.nix
+diff --git a/pkgs/development/python-modules/types-jsonschema/default.nix b/pkgs/development/python-modules/types-jsonschema/default.nix
 new file mode 100644
-index 000000000000..df2325fbaef9
+index 000000000000..5af11420f696
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyshacl/default.nix
-@@ -0,0 +1,84 @@
++++ b/pkgs/development/python-modules/types-jsonschema/default.nix
+@@ -0,0 +1,33 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
-+  importlib-metadata,
++  fetchPypi,
 +  nix-update-script,
-+  owlrl,
-+  packaging,
-+  poetry-core,
-+  prettytable,
-+  pyduktape2,
-+  pyoxigraph,
-+  pytest-cov-stub,
-+  pytestCheckHook,
-+  rdflib,
-+  sanic-cors,
-+  sanic-ext,
-+  sanic,
-+  types-setuptools,
++  referencing,
++  setuptools,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "pyshacl";
-+  version = "0.40.1";
++  pname = "types-jsonschema";
++  version = "4.26.0.20260518";
 +  pyproject = true;
 +
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "rdflib";
-+    repo = "pyshacl";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-wShpDfxHAW057NnWZSo74QjJh8xXEVgZxPqrdqoX08w=";
++  src = fetchPypi {
++    pname = "types_jsonschema";
++    inherit (finalAttrs) version;
++    hash = "sha256-4d1T3JemT17M3W+pg5Zm4Ju1AKjrui22/a8XifrqgaY=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  build-system = [ setuptools ];
 +
-+  dependencies = [
-+    importlib-metadata
-+    owlrl
-+    packaging
-+    prettytable
-+    rdflib
-+  ];
-+
-+  optional-dependencies = {
-+    http = [
-+      sanic
-+      sanic-cors
-+      sanic-ext
-+    ];
-+    js = [ pyduktape2 ];
-+    oxigraph = [ pyoxigraph ];
-+  };
-+
-+  nativeCheckInputs = [
-+    pytest-cov-stub
-+    pytestCheckHook
-+  ]
-+  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
-+
-+  disabledTests = [
-+    # Tests require network access
-+    "test_154"
-+    "test_cmdline_web"
-+    "test_cmdline_jsonld"
-+    "test_web_retrieve"
-+    "test_web_retrieve_fail"
-+    "test_owl_imports"
-+    "test_owl_imports_fail"
-+  ];
-+
-+  pythonImportsCheck = [ "pyshacl" ];
++  dependencies = [ referencing ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Python validator for SHACL";
-+    homepage = "https://github.com/rdflib/pyshacl";
-+    changelog = "https://github.com/rdflib/pyshacl/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    description = "Typing stubs for jsonschema";
++    homepage = "https://github.com/python/typeshed";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c4e9750da5a4..16e793e8372e 100644
+index 16e793e8372e..f7dfc0fdf56a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16084,6 +16084,8 @@ self: super: with self; {
+@@ -21635,6 +21635,8 @@ self: super: with self; {
  
-   pysftp = callPackage ../development/python-modules/pysftp { };
+   types-jinja2 = callPackage ../development/python-modules/types-jinja2 { };
  
-+  pyshacl = callPackage ../development/python-modules/pyshacl { };
++  types-jsonschema = callPackage ../development/python-modules/types-jsonschema { };
 +
-   pyshark = callPackage ../development/python-modules/pyshark { };
+   types-lxml = callPackage ../development/python-modules/types-lxml { };
  
-   pyshp = callPackage ../development/python-modules/pyshp { };
+   types-markdown = callPackage ../development/python-modules/types-markdown { };
