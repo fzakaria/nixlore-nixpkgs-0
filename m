@@ -1,22 +1,22 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.shtab: 1.9.2 -> 1.11.0
-Date: Sun, 16 Aug 2026 16:59:48 +0000
-Message-ID: <553026.c5308580663@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2026 18:39:07 +0000
+Message-ID: <553026.c5309048070@nixpkgs.nixlore.dev>
 In-Reply-To: <553026@nixpkgs.nixlore.dev>
 References: <553026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553026#issuecomment-5308580663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553026#issuecomment-5309048070
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/fe59ce19dce823b608932cf3feb39e29fdaa0694) · 1055f58374f42fd07626aec0ef4fb1d658add341 → 514f3335f50
+## [`npb`](https://github.com/samestep/npb/tree/fe59ce19dce823b608932cf3feb39e29fdaa0694) · 1055f58374f42fd07626aec0ef4fb1d658add341 → 514f3335f5088f5b58be66a979dcd53de5c9a61a
 
 Expand this for a reproducible command.
 ```sh
-npb --base 1055f58374f42fd07626aec0ef4fb1d658add341 --head 514f3335f5088f5b58be66a979dcd53de5c9a61a -s x86_64-linux
+npb --base 1055f58374f42fd07626aec0ef4fb1d658add341 --head 514f3335f5088f5b58be66a979dcd53de5c9a61a -s aarch64-linux
 ```
 Expand this for a legend of all symbols below.
 - ✅ = successfully built
@@ -26,23 +26,26 @@ Expand this for a legend of all symbols below.
 - ⏩ = failed to evaluate
 - ➖ = doesn't exist
 
-### `x86_64-linux`
+### `aarch64-linux`
 
-❌ → ❌ · 55 packages (46 unique)
+❌ → ❌ · 61 packages (52 unique)
 - `das`
 - `deeptools`
 - `gam`
 - `gimme-aws-creds`
-- `maestral.tests.maestral` = `maestral-gui.tests.maestral` = `python313Packages.maestral.tests.maestral` = `python314Packages.maestral.tests.maes`
+- `glances`
+- `maestral.tests.maestral` = `maestral-gui.tests.maestral` = `python313Packages.maestral.tests.maestral` = `python314Packages.maestral.tests.maestral`
 - `mistral-vibe`
+- `music-assistant`
 - `poetryPlugins.poetry-plugin-migrate`
 - `python313Packages.bqplot`
 - `python313Packages.datalad-next`
+- `python313Packages.deepspeed`
 - `python313Packages.holoviews`
 - `python313Packages.invocations`
 - `python313Packages.iplotx`
 - `python313Packages.ipytablewidgets`
-- `python313Packages.jupyter-collaboration` = `python313Packages.jupyter-docprovider.tests` = `python313Packages.jupyter-server-ydoc.tests` = `pyt`
+- `python313Packages.jupyter-collaboration` = `python313Packages.jupyter-docprovider.tests` = `python313Packages.jupyter-server-ydoc.tests` = `python313Packages.jupyter-collaboration-ui.tests`
 - `python313Packages.jupyterlab-execute-time`
 - `python313Packages.llama-index-vector-stores-qdrant`
 - `python313Packages.orbax-export.tests.pytest`
@@ -54,13 +57,15 @@ Expand this for a legend of all symbols below.
 - `python313Packages.stytra`
 - `python313Packages.toggl-cli`
 - `python313Packages.trino-python-client`
+- `python313Packages.vllm`
 - `python314Packages.bqplot`
 - `python314Packages.datalad-next`
+- `python314Packages.deepspeed`
 - `python314Packages.holoviews`
 - `python314Packages.invocations`
 - `python314Packages.iplotx`
 - `python314Packages.ipytablewidgets`
-- `python314Packages.jupyter-collaboration` = `python314Packages.jupyter-docprovider.tests` = `python314Packages.jupyter-server-ydoc.tests` = `pyt`
+- `python314Packages.jupyter-collaboration` = `python314Packages.jupyter-docprovider.tests` = `python314Packages.jupyter-server-ydoc.tests` = `python314Packages.jupyter-collaboration-ui.tests`
 - `python314Packages.jupyter-themes`
 - `python314Packages.jupyterlab-execute-time`
 - `python314Packages.llama-index-vector-stores-qdrant`
@@ -75,11 +80,14 @@ Expand this for a legend of all symbols below.
 - `python314Packages.trino-python-client`
 - `quarto.tests.quarto-check`
 - `sasview`
+- `vllm`
 
-🚫 → 🚫 · 43 packages (41 unique)
+🚫 → 🚫 · 46 packages (44 unique)
 - `datalad-gooey` = `python314Packages.datalad-gooey`
 - `faraday-agent-dispatcher`
 - `gimme-aws-creds.tests.version`
+- `glances.tests.service`
+- `music-assistant.tests`
 - `python313Packages.aligator`
 - `python313Packages.astroquery`
 - `python313Packages.coiled`
@@ -90,6 +98,7 @@ Expand this for a legend of all symbols below.
 - `python313Packages.hvplot`
 - `python313Packages.intake`
 - `python313Packages.ipydatagrid`
+- `python313Packages.kserve`
 - `python313Packages.labelbox`
 - `python313Packages.nbdev`
 - `python313Packages.nbsmoke`
@@ -97,6 +106,7 @@ Expand this for a legend of all symbols below.
 - `python313Packages.qtile-extras.tests.qtile-extras` = `python314Packages.qtile-extras.tests.qtile-extras`
 - `python313Packages.qtile-extras`
 - `python313Packages.spyder`
+- `python313Packages.torchrl`
 - `python313Packages.vega`
 - `python314Packages.aligator`
 - `python314Packages.astroquery`
@@ -117,9 +127,8 @@ Expand this for a legend of all symbols below.
 - `python314Packages.vega`
 - `snowflake-cli`
 - `spyder`
-- `wolfram-notebook`
 
-✅ → ✅ · 905 packages (818 unique)
+✅ → ✅ · 862 packages (786 unique)
 - `adscan`
 - `aider-chat-full`
 - `aider-chat-with-bedrock`
@@ -166,8 +175,6 @@ Expand this for a legend of all symbols below.
 - `git-credential-yahoo`
 - `git-msgraph`
 - `git-protonmail`
-- `glances.tests.service`
-- `glances`
 - `gnome-frog`
 - `gpt-cli`
 - `greenbone-feed-sync`
@@ -207,17 +214,13 @@ Expand this for a legend of all symbols below.
 - `mlflow-server`
 - `mnemosyne`
 - `multiqc`
-- `music-assistant.tests`
-- `music-assistant`
 - `myfitnesspal`
 - `nagiosPlugins.check_systemd`
 - `nagstamon`
 - `nbqa`
 - `newelle`
-- `nixos-rebuild-ng.tests.nixos-rebuild-specialisations` = `lixPackageSets.git.nixos-rebuild-ng.tests.nixos-rebuild-specialisations` = `lixPackage`
-- `nixos-rebuild-ng.tests.nixos-rebuild-store-path` = `lixPackageSets.git.nixos-rebuild-ng.tests.nixos-rebuild-store-path` = `lixPackageSets.lates`
-- `nixos-rebuild-ng.tests.nixos-rebuild-target-host` = `lixPackageSets.git.nixos-rebuild-ng.tests.nixos-rebuild-target-host` = `lixPackageSets.lat`
-- `nixos-rebuild-ng.tests.repl` = `lixPackageSets.git.nixos-rebuild-ng.tests.repl` = `lixPackageSets.latest.nixos-rebuild-ng.tests.repl` = `lixPac`
+- `nixos-rebuild-ng.tests.nixos-rebuild-target-host` = `lixPackageSets.git.nixos-rebuild-ng.tests.nixos-rebuild-target-host` = `lixPackageSets.latest.nixos-rebuild-ng.tests.nixos-rebuild-target-host` = `lixPackageSets.stable.nixos-rebuild-ng.tests.nixos-rebuild-target-host` = `lixPackageSets.lix_2_94.nixos-rebuild-ng.tests.nixos-rebuild-target-host` = `lixPackageSets.lix_2_95.nixos-rebuild-ng.tests.nixos-rebuild-target-host`
+- `nixos-rebuild-ng.tests.repl` = `lixPackageSets.git.nixos-rebuild-ng.tests.repl` = `lixPackageSets.latest.nixos-rebuild-ng.tests.repl` = `lixPackageSets.stable.nixos-rebuild-ng.tests.repl` = `lixPackageSets.lix_2_94.nixos-rebuild-ng.tests.repl` = `lixPackageSets.lix_2_95.nixos-rebuild-ng.tests.repl`
 - `nixos-rebuild-ng`
 - `numberstation`
 - `offlineimap.tests.version`
@@ -226,7 +229,6 @@ Expand this for a legend of all symbols below.
 - `open-webui`
 - `oterm`
 - `owocr`
-- `paperless-ngx.tests.paperless`
 - `paperless-ngx`
 - `pdf-mcp`
 - `pferd`
@@ -237,7 +239,6 @@ Expand this for a legend of all symbols below.
 - `phase-cli`
 - `photini`
 - `pipx`
-- `plasticity`
 - `pocket-tts`
 - `poetryPlugins.poetry-audit-plugin`
 - `poetryPlugins.poetry-plugin-export`
@@ -256,13 +257,11 @@ Expand this for a legend of all symbols below.
 - `pyrosimple`
 - `python313Packages.ale-py`
 - `python313Packages.altair`
-- `python313Packages.amd-aiter`
 - `python313Packages.amd-quark`
 - `python313Packages.ansible-kernel`
 - `python313Packages.anywidget`
 - `python313Packages.argos-translate-files`
 - `python313Packages.argostranslate`
-- `python313Packages.array-record`
 - `python313Packages.arviz-plots`
 - `python313Packages.arviz`
 - `python313Packages.atomman`
@@ -283,7 +282,6 @@ Expand this for a legend of all symbols below.
 - `python313Packages.chatlas`
 - `python313Packages.cleanlab`
 - `python313Packages.cltk`
-- `python313Packages.clu`
 - `python313Packages.codecarbon`
 - `python313Packages.cometx`
 - `python313Packages.compressai`
@@ -299,10 +297,8 @@ Expand this for a legend of all symbols below.
 - `python313Packages.datalad`
 - `python313Packages.deepface`
 - `python313Packages.deepl`
-- `python313Packages.deepspeed`
 - `python313Packages.distrax`
 - `python313Packages.dm-control`
-- `python313Packages.dm-sonnet`
 - `python313Packages.dockerspawner`
 - `python313Packages.dvc-hdfs`
 - `python313Packages.dvc`
@@ -391,7 +387,6 @@ Expand this for a legend of all symbols below.
 - `python313Packages.keyrings-google-artifactregistry-auth`
 - `python313Packages.kmapper`
 - `python313Packages.kokoro`
-- `python313Packages.kserve`
 - `python313Packages.langchain-fireworks`
 - `python313Packages.langchain-google-genai`
 - `python313Packages.layoutparser`
@@ -530,7 +525,6 @@ Expand this for a legend of all symbols below.
 - `python313Packages.rotary-embedding-torch`
 - `python313Packages.sagemaker-mlflow`
 - `python313Packages.sasmodels`
-- `python313Packages.scikit-tda`
 - `python313Packages.scippneutron`
 - `python313Packages.setuptools-generate`
 - `python313Packages.shimmy`
@@ -563,15 +557,12 @@ Expand this for a legend of all symbols below.
 - `python313Packages.syne-tune`
 - `python313Packages.synergy`
 - `python313Packages.tcia-utils`
-- `python313Packages.tensorflow-datasets`
 - `python313Packages.tensorflow-probability`
 - `python313Packages.textacy`
 - `python313Packages.textnets`
 - `python313Packages.thinc`
 - `python313Packages.tianshou`
 - `python313Packages.torch-einops-utils`
-- `python313Packages.torchio`
-- `python313Packages.torchrl`
 - `python313Packages.torchtitan`
 - `python313Packages.translatehtml`
 - `python313Packages.trezor`
@@ -579,15 +570,10 @@ Expand this for a legend of all symbols below.
 - `python313Packages.txtai`
 - `python313Packages.tyro`
 - `python313Packages.unidic`
-- `python313Packages.unsloth-zoo`
-- `python313Packages.unsloth.tests.cuda` = `python313Packages.unsloth.tests.qlora-train-and-merge`
-- `python313Packages.unsloth`
 - `python313Packages.unstructured-api-tools`
-- `python313Packages.unstructured-inference`
 - `python313Packages.upcloud-api`
 - `python313Packages.vegafusion`
 - `python313Packages.viser`
-- `python313Packages.vllm`
 - `python313Packages.vmas`
 - `python313Packages.vqgan-jax`
 - `python313Packages.wandb`
@@ -599,7 +585,6 @@ Expand this for a legend of all symbols below.
 - `python313Packages.xarray-einstats`
 - `python313Packages.xformers`
 - `python314Packages.altair`
-- `python314Packages.amd-aiter`
 - `python314Packages.amd-quark`
 - `python314Packages.ansible-kernel`
 - `python314Packages.anywidget`
@@ -634,7 +619,6 @@ Expand this for a legend of all symbols below.
 - `python314Packages.dash`
 - `python314Packages.datalad`
 - `python314Packages.deepl`
-- `python314Packages.deepspeed`
 - `python314Packages.dockerspawner`
 - `python314Packages.dvc-hdfs`
 - `python314Packages.dvc`
@@ -834,7 +818,6 @@ Expand this for a legend of all symbols below.
 - `python314Packages.rotary-embedding-torch`
 - `python314Packages.sagemaker-mlflow`
 - `python314Packages.sasmodels`
-- `python314Packages.scikit-tda`
 - `python314Packages.scippneutron`
 - `python314Packages.setuptools-generate`
 - `python314Packages.shtab`
@@ -864,7 +847,6 @@ Expand this for a legend of all symbols below.
 - `python314Packages.textnets`
 - `python314Packages.thinc`
 - `python314Packages.torch-einops-utils`
-- `python314Packages.torchio`
 - `python314Packages.torchtitan`
 - `python314Packages.translatehtml`
 - `python314Packages.trezor`
@@ -873,7 +855,6 @@ Expand this for a legend of all symbols below.
 - `python314Packages.tyro`
 - `python314Packages.unidic`
 - `python314Packages.unstructured-api-tools`
-- `python314Packages.unstructured-inference`
 - `python314Packages.upcloud-api`
 - `python314Packages.vegafusion`
 - `python314Packages.viser`
@@ -905,14 +886,14 @@ Expand this for a legend of all symbols below.
 - `sqlit-tui`
 - `streamlit`
 - `strictdoc`
-- `tests.home-assistant-components.abode.tests.nixos` = `tests.home-assistant-components.icloud.tests.nixos` = `tests.home-assistant-components.ev`
-- `tests.home-assistant-components.abode` = `tests.home-assistant-components.abode.tests.components.abode` = `tests.home-assistant-components.iclo`
-- `tests.home-assistant-components.evohome` = `tests.home-assistant-components.abode.tests.components.evohome` = `tests.home-assistant-components.`
-- `tests.home-assistant-components.google_generative_ai_conversation` = `tests.home-assistant-components.abode.tests.components.google_generative_`
-- `tests.home-assistant-components.google_translate` = `tests.home-assistant-components.abode.tests.components.google_translate` = `tests.home-ass`
-- `tests.home-assistant-components.icloud` = `tests.home-assistant-components.abode.tests.components.icloud` = `tests.home-assistant-components.ic`
-- `tests.home-assistant-components.litterrobot` = `tests.home-assistant-components.abode.tests.components.litterrobot` = `tests.home-assistant-com`
-- `tests.home-assistant-components.upcloud` = `tests.home-assistant-components.abode.tests.components.upcloud` = `tests.home-assistant-components.`
+- `tests.home-assistant-components.abode.tests.nixos` = `tests.home-assistant-components.icloud.tests.nixos` = `tests.home-assistant-components.evohome.tests.nixos` = `tests.home-assistant-components.upcloud.tests.nixos` = `tests.home-assistant-components.litterrobot.tests.nixos` = `tests.home-assistant-components.google_translate.tests.nixos` = `tests.home-assistant-components.google_generative_ai_conversation.tests.nixos`
+- `tests.home-assistant-components.abode` = `tests.home-assistant-components.abode.tests.components.abode` = `tests.home-assistant-components.icloud.tests.components.abode` = `tests.home-assistant-components.evohome.tests.components.abode` = `tests.home-assistant-components.upcloud.tests.components.abode` = `tests.home-assistant-components.litterrobot.tests.components.abode` = `tests.home-assistant-components.google_translate.tests.components.abode` = `tests.home-assistant-components.google_generative_ai_conversation.tests.components.abode`
+- `tests.home-assistant-components.evohome` = `tests.home-assistant-components.abode.tests.components.evohome` = `tests.home-assistant-components.icloud.tests.components.evohome` = `tests.home-assistant-components.evohome.tests.components.evohome` = `tests.home-assistant-components.upcloud.tests.components.evohome` = `tests.home-assistant-components.litterrobot.tests.components.evohome` = `tests.home-assistant-components.google_translate.tests.components.evohome` = `tests.home-assistant-components.google_generative_ai_conversation.tests.components.evohome`
+- `tests.home-assistant-components.google_generative_ai_conversation` = `tests.home-assistant-components.abode.tests.components.google_generative_ai_conversation` = `tests.home-assistant-components.icloud.tests.components.google_generative_ai_conversation` = `tests.home-assistant-components.evohome.tests.components.google_generative_ai_conversation` = `tests.home-assistant-components.upcloud.tests.components.google_generative_ai_conversation` = `tests.home-assistant-components.litterrobot.tests.components.google_generative_ai_conversation` = `tests.home-assistant-components.google_translate.tests.components.google_generative_ai_conversation` = `tests.home-assistant-components.google_generative_ai_conversation.tests.components.google_generative_ai_conversation`
+- `tests.home-assistant-components.google_translate` = `tests.home-assistant-components.abode.tests.components.google_translate` = `tests.home-assistant-components.icloud.tests.components.google_translate` = `tests.home-assistant-components.evohome.tests.components.google_translate` = `tests.home-assistant-components.upcloud.tests.components.google_translate` = `tests.home-assistant-components.litterrobot.tests.components.google_translate` = `tests.home-assistant-components.google_translate.tests.components.google_translate` = `tests.home-assistant-components.google_generative_ai_conversation.tests.components.google_translate`
+- `tests.home-assistant-components.icloud` = `tests.home-assistant-components.abode.tests.components.icloud` = `tests.home-assistant-components.icloud.tests.components.icloud` = `tests.home-assistant-components.evohome.tests.components.icloud` = `tests.home-assistant-components.upcloud.tests.components.icloud` = `tests.home-assistant-components.litterrobot.tests.components.icloud` = `tests.home-assistant-components.google_translate.tests.components.icloud` = `tests.home-assistant-components.google_generative_ai_conversation.tests.components.icloud`
+- `tests.home-assistant-components.litterrobot` = `tests.home-assistant-components.abode.tests.components.litterrobot` = `tests.home-assistant-components.icloud.tests.components.litterrobot` = `tests.home-assistant-components.evohome.tests.components.litterrobot` = `tests.home-assistant-components.upcloud.tests.components.litterrobot` = `tests.home-assistant-components.litterrobot.tests.components.litterrobot` = `tests.home-assistant-components.google_translate.tests.components.litterrobot` = `tests.home-assistant-components.google_generative_ai_conversation.tests.components.litterrobot`
+- `tests.home-assistant-components.upcloud` = `tests.home-assistant-components.abode.tests.components.upcloud` = `tests.home-assistant-components.icloud.tests.components.upcloud` = `tests.home-assistant-components.evohome.tests.components.upcloud` = `tests.home-assistant-components.upcloud.tests.components.upcloud` = `tests.home-assistant-components.litterrobot.tests.components.upcloud` = `tests.home-assistant-components.google_translate.tests.components.upcloud` = `tests.home-assistant-components.google_generative_ai_conversation.tests.components.upcloud`
 - `tests.nixos-functions.nixos-test`
 - `tests.testers.lycheeLinkCheck.network`
 - `tests.testers.nixosTest-example`
@@ -926,15 +907,14 @@ Expand this for a legend of all symbols below.
 - `trezorctl`
 - `troubadix`
 - `twine`
-- `unstructured-api`
 - `urlwatch`
-- `vectorcode`
 - `vimPlugins.aider-nvim`
-- `vimPlugins.vectorcode-nvim`
-- `vllm`
 - `wapiti`
 - `whisper-ctranslate2`
 - `whisperx`
 - `wlc`
 - `yubikey-manager`
 - `yubioath-flutter`
+
+❌ → ✅ · 1 package
+- `paperless-ngx.tests.paperless`
