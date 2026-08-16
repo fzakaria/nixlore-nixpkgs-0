@@ -1,61 +1,60 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/19] artix-games-launcher: switch to finalAttrs pattern in appimageTools
-Date: Sun, 16 Aug 2026 16:56:14 +0000
-Message-ID: <553377.patch.540b68829def@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/19] betterdiscord-installer: switch to finalAttrs pattern in appimageTools
+Date: Sun, 16 Aug 2026 16:56:15 +0000
+Message-ID: <553377.patch.94311f6fccdc@nixpkgs.nixlore.dev>
 In-Reply-To: <553377@nixpkgs.nixlore.dev>
 References: <553377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553377/commits/540b68829def61589f7807020d2466897ac37296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553377/commits/94311f6fccdcafa91f5cd3be6f8effaccf63a6da
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/ar/artix-games-launcher/package.nix | 17 ++++++-----------
- 1 file changed, 6 insertions(+), 11 deletions(-)
+ .../be/betterdiscord-installer/package.nix       | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/ar/artix-games-launcher/package.nix b/pkgs/by-name/ar/artix-games-launcher/package.nix
-index 08469ca6f0a4..ca37437f4c4d 100644
---- a/pkgs/by-name/ar/artix-games-launcher/package.nix
-+++ b/pkgs/by-name/ar/artix-games-launcher/package.nix
-@@ -1,27 +1,22 @@
- {
-   appimageTools,
--  stdenv,
+diff --git a/pkgs/by-name/be/betterdiscord-installer/package.nix b/pkgs/by-name/be/betterdiscord-installer/package.nix
+index 72137a628372..71799581a836 100644
+--- a/pkgs/by-name/be/betterdiscord-installer/package.nix
++++ b/pkgs/by-name/be/betterdiscord-installer/package.nix
+@@ -4,25 +4,23 @@
    fetchurl,
-   lib,
+   nix-update-script,
  }:
 -let
 +
 +appimageTools.wrapType2 (finalAttrs: {
-   pname = "artix-games-launcher";
-   version = "2.20";
-+
+   pname = "betterdiscord-installer";
+   version = "1.3.0";
+ 
    src = fetchurl {
-     url = "https://web.archive.org/web/20250924101414/https://launch.artix.com/latest/Artix_Games_Launcher-x86_64.AppImage";
-     hash = "sha256-8eVXOm5g92wErWa6lbTXrCL04MWYlObjonHJk+oUI3E=";
+-    url = "https://github.com/BetterDiscord/Installer/releases/download/v${version}/Betterdiscord-Linux.AppImage";
++    url = "https://github.com/BetterDiscord/Installer/releases/download/v${finalAttrs.version}/Betterdiscord-Linux.AppImage";
+     hash = "sha256-In5J6TWoJsFODDwMXd1lMg3341IZJD2OJebVtgISxP0=";
    };
--  appimageContents = appimageTools.extract {
--    inherit pname version src;
--  };
+ 
+-  appimageContents = appimageTools.extract { inherit pname version src; };
 -in
 -appimageTools.wrapType2 {
 -  inherit pname version src;
++  extraPkgs = pkgs: [ pkgs.libxshmfence ];
  
    extraInstallCommands = ''
-     mkdir -p $out/share/applications
--    install -m 444 -D ${appimageContents}/ArtixGamesLauncher.desktop $out/share/applications/ArtixGamesLauncher.desktop
--    install -m 444 -D ${appimageContents}/ArtixLogo.png $out/share/icons/ArtixLogo.png
-+    install -m 444 -D ${finalAttrs.contents}/ArtixGamesLauncher.desktop $out/share/applications/ArtixGamesLauncher.desktop
-+    install -m 444 -D ${finalAttrs.contents}/ArtixLogo.png $out/share/icons/ArtixLogo.png
-     substituteInPlace $out/share/applications/ArtixGamesLauncher.desktop --replace-fail 'Exec=ArtixGameLauncher %u' 'Exec=artix-games-launcher %u'
+-    install -m 444 -D ${appimageContents}/betterdiscord-installer.desktop -t $out/share/applications
++    install -m 444 -D ${finalAttrs.contents}/betterdiscord-installer.desktop -t $out/share/applications
+     substituteInPlace $out/share/applications/betterdiscord-installer.desktop \
+       --replace-fail 'Exec=AppRun' 'Exec=betterdiscord-installer'
+-    cp -r ${appimageContents}/usr/share/icons $out/share
++    cp -r ${finalAttrs.contents}/usr/share/icons $out/share
    '';
  
-@@ -33,4 +28,4 @@ appimageTools.wrapType2 {
-     maintainers = with lib.maintainers; [ jtliang24 ];
-     platforms = [ "x86_64-linux" ];
+   passthru.updateScript = nix-update-script { };
+@@ -36,4 +34,4 @@ appimageTools.wrapType2 {
+     mainProgram = "betterdiscord-installer";
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
    };
 -}
 +})
