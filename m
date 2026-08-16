@@ -1,15 +1,48 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifont: Don't ship sample font in default output
-Date: Sun, 16 Aug 2026 15:38:06 +0000
-Message-ID: <553341.merged.1786894686@nixpkgs.nixlore.dev>
-In-Reply-To: <553341@nixpkgs.nixlore.dev>
-References: <553341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sv-lang_9: fix build against fmt 12
+Date: Sun, 16 Aug 2026 15:40:02 +0000
+Message-ID: <553267.c5308240621@nixpkgs.nixlore.dev>
+In-Reply-To: <553267@nixpkgs.nixlore.dev>
+References: <553267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553341
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553267#issuecomment-5308240621
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 580904527f783a6b19b845bef688d4406cf4ac50.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553267`
+Commit: `e9ced6e051e70060387578ad538ab2684bf94200`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- circt
+- sv-lang_10
+- sv-lang_9
+- veridian
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- circt
+- sv-lang_10
+- sv-lang_9
+- veridian
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- sv-lang_10
+- sv-lang_9
