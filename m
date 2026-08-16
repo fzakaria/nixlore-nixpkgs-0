@@ -1,26 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ml-dtypes: 0.5.4 -> 0.6.0
-Date: Sun, 16 Aug 2026 18:44:28 +0000
-Message-ID: <552337.rc3792548551@nixpkgs.nixlore.dev>
-In-Reply-To: <552337.rc3783420296@nixpkgs.nixlore.dev>
-References: <552337@nixpkgs.nixlore.dev> <552337.rc3783420296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] mango: 0.16.0 -> 0.16.1, swayfx-unwrapped: 0.5.3 -> 0.6, merge scenefx
+Date: Sun, 16 Aug 2026 18:47:34 +0000
+Message-ID: <552219.r4947037785@nixpkgs.nixlore.dev>
+In-Reply-To: <552219@nixpkgs.nixlore.dev>
+References: <552219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552337#discussion_r3792548551
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552219#pullrequestreview-4947037785
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ml-dtypes/default.nix b/pkgs/development/python-modules/ml-dtypes/default.nix
-> @@ -55,21 +47,19 @@ buildPythonPackage rec {
->    ];
->  
->    preCheck = ''
-> -    # remove src module, so tests use the installed module instead
-> -    mv ./ml_dtypes/tests ./tests
-> -    rm -rf ./ml_dtypes
-> +    rm ml_dtypes/__init__.py
+Changes requested.
 
-It's the usual "Python will import the package from the working directory instead of from the installed files" situation.
-Here we cannot `rm -rf ml_dtypes` as the tests are nested under it.
+if these 2 points are fixed my and this pr are the same, other than the attribute ordering causing more rebuilds in yours and the mango update you randomly slapped on here
