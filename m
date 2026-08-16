@@ -1,15 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nextcloud*: 32.0.13 -> 32.0.14, 33.0.7 -> 33.0.8, 34.0.2 -> 34.0.3
-Date: Sun, 16 Aug 2026 14:09:00 +0000
-Message-ID: <552611.merged.1786889340@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2026 14:09:27 +0000
+Message-ID: <552611.c5307844285@nixpkgs.nixlore.dev>
 In-Reply-To: <552611@nixpkgs.nixlore.dev>
 References: <552611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552611
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552611#issuecomment-5307844285
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 971572688a732fae5bf079c860a0f7c383636797.
+Successfully created backport PR for `release-26.05`:
+- #553333
