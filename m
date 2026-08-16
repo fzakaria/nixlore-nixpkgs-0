@@ -1,58 +1,86 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mendeley: migrate to by-name, refactor
-Date: Sun, 16 Aug 2026 15:28:14 +0000
-Message-ID: <553356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mendeley: simplify AppImage wrapping, remove imagemagick, fix desktop/icon install
+Date: Sun, 16 Aug 2026 15:28:15 +0000
+Message-ID: <553356.patch.446f93fc5e81@nixpkgs.nixlore.dev>
+In-Reply-To: <553356@nixpkgs.nixlore.dev>
+References: <553356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553356/commits/446f93fc5e811db6c5e5754b1c2d9ac0f034ade4
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request migrates the packaging of the `mendeley` application to the new package layout and simplifies its build process. The main changes involve removing the old package definition and replacing it with a streamlined version in the new location, as well as updating references to the package.
-
-**Migration and package restructuring:**
-
-* Removed the old `mendeley` package definition from `pkgs/applications/office/mendeley/default.nix`, including custom extraction and icon handling logic.
-* Added a new, simplified `mendeley` package at `pkgs/by-name/me/mendeley/package.nix` using the new package structure and `appimageTools.wrapType2`, with improved install commands and metadata.
-
-**Reference updates:**
-
-* Updated `pkgs/top-level/all-packages.nix` to remove the old reference to `mendeley`, as the new package location will be picked up automatically.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- Switch to `wrapType2 (finalAttrs: { ... })` style for cleaner access to
+  `finalAttrs.contents` and `finalAttrs.version`.
+- Drop `imagemagick` dependency by installing the bundled 512×512 icon directly.
+- Remove manual renaming of the AppImage binary; rely on wrapType2’s default
+  `mendeley` executable.
+- Install the upstream `.desktop` file from extracted contents and patch Exec to
+  point to the wrapped binary.
+- Update `mainProgram` to `mendeley`.
+- Add strictDeps and structuredAttrs
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553356
-base-commit: 599c7643ca8c0c92df9604195604174d87ab7947
+ pkgs/applications/office/mendeley/default.nix | 31 +++++++------------
+ 1 file changed, 11 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/applications/office/mendeley/default.nix b/pkgs/applications/office/mendeley/default.nix
+index eb08cecb39fb..2c3326af8a21 100644
+--- a/pkgs/applications/office/mendeley/default.nix
++++ b/pkgs/applications/office/mendeley/default.nix
+@@ -2,35 +2,27 @@
+   lib,
+   fetchurl,
+   appimageTools,
+-  imagemagick,
+ }:
+ 
+-let
++appimageTools.wrapType2 (finalAttrs: {
+   pname = "mendeley";
+   version = "2.145.0";
+ 
+-  executableName = "${pname}-reference-manager";
+-
+   src = fetchurl {
+-    url = "https://static.mendeley.com/bin/desktop/mendeley-reference-manager-${version}-x86_64.AppImage";
++    url = "https://static.mendeley.com/bin/desktop/mendeley-reference-manager-${finalAttrs.version}-x86_64.AppImage";
+     hash = "sha256-yuoNGAV6JuPfm5GagzD4R2ojBRpKo9aZ8K92jC63MQE=";
+   };
+ 
+-  appimageContents = appimageTools.extract {
+-    inherit pname version src;
+-  };
+-in
+-appimageTools.wrapType2 {
+-  inherit pname version src;
++  strictDeps = true;
++  __structuredAttrs = true;
+ 
+   extraInstallCommands = ''
+-    mv $out/bin/$pname $out/bin/${executableName}
+-    install -m 444 -D ${appimageContents}/${executableName}.desktop $out/share/applications/${executableName}.desktop
+-    ${imagemagick}/bin/convert ${appimageContents}/${executableName}.png -resize 512x512 ${pname}_512.png
+-    install -m 444 -D ${pname}_512.png $out/share/icons/hicolor/512x512/apps/${executableName}.png
++    install -m 444 -D ${finalAttrs.contents}/mendeley-reference-manager.desktop $out/share/applications/mendeley-reference-manager.desktop
+ 
+-    substituteInPlace $out/share/applications/${executableName}.desktop \
+-      --replace 'Exec=AppRun' 'Exec=${executableName}'
++    install -m 444 -D ${finalAttrs.contents}/mendeley-reference-manager.png $out/share/icons/hicolor/512x512/apps/mendeley-reference-manager.png
++
++    substituteInPlace $out/share/applications/mendeley-reference-manager.desktop \
++      --replace-fail 'Exec=AppRun' 'Exec=mendeley'
+   '';
+ 
+   meta = {
+@@ -40,7 +32,6 @@ appimageTools.wrapType2 {
+     license = lib.licenses.unfree;
+     platforms = [ "x86_64-linux" ];
+     maintainers = [ ];
+-    mainProgram = "mendeley-reference-manager";
++    mainProgram = "mendeley";
+   };
+-
+-}
++})
