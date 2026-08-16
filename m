@@ -1,42 +1,31 @@
-From: "Aaron Andersen" <aaron@fosslib.net>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pipewire: replace systemd dependency with systemdLibs
-Date: Sun, 16 Aug 2026 22:32:11 +0000
-Message-ID: <553461.patch.d1db2c4b5346@nixpkgs.nixlore.dev>
-In-Reply-To: <553461@nixpkgs.nixlore.dev>
-References: <553461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] calibre: 9.11.0 -> 9.13.0
+Date: Sun, 16 Aug 2026 22:36:29 +0000
+Message-ID: <553284.c5310020833@nixpkgs.nixlore.dev>
+In-Reply-To: <553284@nixpkgs.nixlore.dev>
+References: <553284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553461/commits/d1db2c4b534628ac6b94024df500f02fa0f9345f
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553284#issuecomment-5310020833
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pipewire/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pi/pipewire/package.nix b/pkgs/by-name/pi/pipewire/package.nix
-index 144def6c59a9..981c7f867324 100644
---- a/pkgs/by-name/pi/pipewire/package.nix
-+++ b/pkgs/by-name/pi/pipewire/package.nix
-@@ -12,8 +12,8 @@
-   elogind,
-   libinotify-kqueue,
-   epoll-shim,
--  systemd,
--  enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd, # enableSystemd=false maintained by maintainers.highghlow.
-+  systemdLibs,
-+  enableSystemd ? lib.meta.availableOn stdenv.hostPlatform systemdLibs, # enableSystemd=false maintained by maintainers.highghlow.
-   pkg-config,
-   docutils,
-   doxygen,
-@@ -157,7 +157,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ (
-     if enableSystemd then
--      [ systemd ]
-+      [ systemdLibs ]
-     else if stdenv.hostPlatform.isLinux then
-       [
-         elogind
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553284 --package nixosTests.calibre-web --package nixosTests.calibre-server.default --package nixosTests.calibre-server.customLibrary --package nixosTests.calibre-server.hostAndPort --package nixosTests.calibre-server.multipleLibraries`
+Commit: `a43feb110fdc05145f026a5ce3fd78a55470f15c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 tests built:
+
+- nixosTests.calibre-server.customLibrary
+- nixosTests.calibre-server.default
+- nixosTests.calibre-server.hostAndPort
+- nixosTests.calibre-server.multipleLibraries
+- nixosTests.calibre-web
