@@ -1,22 +1,47 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: 26.2.0 can hard-hang Intel iGPUs (i915) with certain apps (e.g. firefox, WezTerm)
-Date: Sun, 16 Aug 2026 14:40:09 +0000
-Message-ID: <553285.c5307973503@nixpkgs.nixlore.dev>
-In-Reply-To: <553285@nixpkgs.nixlore.dev>
-References: <553285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nemo-relay: init at 0.7.3
+Date: Sun, 16 Aug 2026 14:40:41 +0000
+Message-ID: <553322.c5307975897@nixpkgs.nixlore.dev>
+In-Reply-To: <553322@nixpkgs.nixlore.dev>
+References: <553322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553285#issuecomment-5307973503
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553322#issuecomment-5307975897
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can also reproduce this issue using [chatgpt linux](https://github.com/NixOS/nixpkgs/pull/551713)
+## :white_check_mark: `nixpkgs-review` result
 
-System info
- - Mesa 26.2.0
- - Intel Arc Graphics @ 2.35 GHz [Integrated]
- - Intel(R) Core(TM) Ultra 9 185H
- - system: `"x86_64-linux"`
- - host os: `Linux 7.1.6-cachyos-lto, NixOS, 26.11 (Zokor), 26.11.20260810.2fcb964`
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 553322`
+Commit: [`c3e8a9ccb72ffdb9da48c0a8b9c5cf04eff2445f`](https://github.com/NixOS/nixpkgs/commit/c3e8a9ccb72ffdb9da48c0a8b9c5cf04eff2445f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c3e8a9ccb72ffdb9da48c0a8b9c5cf04eff2445f..pull/553322/head))
+Merge: [`0e0a51dc09681700bd9399cb7719e424bfa36da1`](https://github.com/NixOS/nixpkgs/commit/0e0a51dc09681700bd9399cb7719e424bfa36da1)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/31952565291/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.nemo-relay
+- python314Packages.nemo-relay
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.nemo-relay
+- python314Packages.nemo-relay
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.nemo-relay
+- python314Packages.nemo-relay
