@@ -1,635 +1,70 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] beamPackages.mixRelease: convert to use lib.extendMkDerivation
-Date: Sun, 16 Aug 2026 20:24:38 +0000
-Message-ID: <553428.patch.b3e96d1c64e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] akkoma: use finalAttrs pattern
+Date: Sun, 16 Aug 2026 20:24:39 +0000
+Message-ID: <553428.patch.11b858ec89d8@nixpkgs.nixlore.dev>
 In-Reply-To: <553428@nixpkgs.nixlore.dev>
 References: <553428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553428/commits/b3e96d1c64e60fad38e40692fd0671988b23fe07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553428/commits/11b858ec89d8b4c1d4753f967d5554ddf5b79af6
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/languages-frameworks/beam.section.md      |  33 +-
- pkgs/development/beam-modules/mix-release.nix | 533 +++++++++---------
- 2 files changed, 279 insertions(+), 287 deletions(-)
+ pkgs/by-name/ak/akkoma/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
-index aec724999b66..3b205d68236d 100644
---- a/doc/languages-frameworks/beam.section.md
-+++ b/doc/languages-frameworks/beam.section.md
-@@ -206,7 +206,7 @@ Here is how your `default.nix` file would look for a Phoenix project.
-   # beam27Packages or beam29Packages is available if you need a particular version
-   beamPackages,
- }:
--let
+diff --git a/pkgs/by-name/ak/akkoma/package.nix b/pkgs/by-name/ak/akkoma/package.nix
+index f5ebc61c42fd..fb9d509cc167 100644
+--- a/pkgs/by-name/ak/akkoma/package.nix
++++ b/pkgs/by-name/ak/akkoma/package.nix
+@@ -18,7 +18,7 @@ let
+     }
+   );
+ in
+-beamPackages.mixRelease rec {
 +beamPackages.mixRelease (finalAttrs: {
-   pname = "your_project";
-   version = "0.0.1";
+   pname = "akkoma";
+   version = "3.19.0";
  
-@@ -215,24 +215,6 @@ let
-     rev = "replace_with_your_commit";
-   };
+@@ -26,7 +26,7 @@ beamPackages.mixRelease rec {
+     domain = "akkoma.dev";
+     owner = "AkkomaGang";
+     repo = "akkoma";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-ASLnsmuWpfQKwpNNLUgI32Gdn/j+jUW5IBLlT8RUmcE=";
  
--  # if using mix2nix you can use the mixNixDeps attribute
--  mixFodDeps = beamPackages.fetchMixDeps {
--    pname = "mix-deps-${pname}";
+     # upstream repository archive fetching is broken
+@@ -38,7 +38,7 @@ beamPackages.mixRelease rec {
+ 
+   mixFodDeps = beamPackages.fetchMixDeps {
+     pname = "mix-deps-akkoma";
 -    inherit src version;
--    # nix will complain and tell you the right value to replace this with
--    hash = lib.fakeHash;
--    mixEnv = ""; # default is "prod", when empty includes all dependencies, such as "dev", "test".
--    # if you have build time environment variables add them here
--    MY_ENV_VAR = "my_value";
--  };
--in
--beamPackages.mixRelease {
--  inherit
--    src
--    pname
--    version
--    mixFodDeps
--    ;
-   # if you have build time environment variables add them here
-   MY_ENV_VAR = "my_value";
- 
-@@ -242,7 +224,18 @@ beamPackages.mixRelease {
-     mix do deps.loadpaths --no-deps-check, phx.digest
-     mix phx.digest --no-deps-check
-   '';
--}
-+
-+  # if using mix2nix you can use the mixNixDeps attribute
-+  mixFodDeps = beamPackages.fetchMixDeps {
-+    pname = "mix-deps-${finalAttrs.pname}";
 +    inherit (finalAttrs) src version;
-+    # nix will complain and tell you the right value to replace this with
-+    hash = lib.fakeHash;
-+    mixEnv = ""; # default is "prod", when empty includes all dependencies, such as "dev", "test".
-+    # if you have build time environment variables add them here
-+    MY_ENV_VAR = "my_value";
-+  };
+     hash = "sha256-O9A7XuQSSczGMcLMc6Fk0eh7PkjQ6sYJKSwdqoEPJJI=";
+ 
+     postInstall = ''
+@@ -78,7 +78,7 @@ beamPackages.mixRelease rec {
+       inherit akkoma akkoma-confined;
+     };
+ 
+-    inherit mixFodDeps;
++    inherit (finalAttrs) mixFodDeps;
+ 
+     # Used to make sure the service uses the same version of elixir as
+     # the package
+@@ -90,9 +90,9 @@ beamPackages.mixRelease rec {
+   meta = {
+     description = "ActivityPub microblogging server";
+     homepage = "https://akkoma.social";
+-    changelog = "https://akkoma.dev/AkkomaGang/akkoma/releases/tag/v${version}";
++    changelog = "https://akkoma.dev/AkkomaGang/akkoma/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [ mvs ];
+     platforms = lib.platforms.unix;
+   };
+-}
 +})
- ```
- 
- Setup will require the following steps:
-diff --git a/pkgs/development/beam-modules/mix-release.nix b/pkgs/development/beam-modules/mix-release.nix
-index bbbca0625b44..16f0ccf2cac1 100644
---- a/pkgs/development/beam-modules/mix-release.nix
-+++ b/pkgs/development/beam-modules/mix-release.nix
-@@ -7,7 +7,6 @@
-   git,
-   rebar,
-   rebar3,
--  fetchMixDeps,
-   findutils,
-   ripgrep,
-   bbe,
-@@ -19,279 +18,279 @@
-   mixBuildDirHook,
- }@inputs:
- 
--{
--  pname,
--  version,
--  src,
--  nativeBuildInputs ? [ ],
--  buildInputs ? [ ],
--  meta ? { },
--  enableDebugInfo ? false,
--  mixEnv ? "prod",
--  mixTarget ? "host",
--  compileFlags ? [ ],
--  # Build a particular named release.
--  # see https://hexdocs.pm/mix/1.12/Mix.Tasks.Release.html#content
--  mixReleaseName ? "",
--  # If set, the given escript binary will be copied to the output
--  # instead of the release
--  escriptBinName ? null,
--
--  # Options to be passed to the Erlang compiler. As documented in the reference
--  # manual, these must be valid Erlang terms. They will be turned into an
--  # erlang list and set as the ERL_COMPILER_OPTIONS environment variable.
--  # See https://www.erlang.org/doc/man/compile
--  erlangCompilerOptions ? [ ],
--
--  # Deterministic Erlang builds remove full system paths from debug information
--  # among other things to keep builds more reproducible. See their docs for more:
--  # https://www.erlang.org/doc/man/compile
--  erlangDeterministicBuilds ? true,
--
--  # Mix dependencies provided as a fixed output derivation
--  mixFodDeps ? null,
--
--  # Mix dependencies generated by mix2nix
--  #
--  # This assumes each dependency is built by buildMix or buildRebar3. Each
--  # dependency needs to have a setup hook to add the lib path to $ERL_LIBS.
--  # This is how Mix finds dependencies.
--  mixNixDeps ? { },
--
--  elixir ? inputs.elixir,
--  erlang ? inputs.erlang,
--  hex ? inputs.hex.override { inherit elixir; },
--
--  # Remove releases/COOKIE
--  #
--  # People have different views on the nature of cookies. Some believe that they are
--  # secrets, while others believe they are just ids for clustering nodes instead of
--  # secrets.
--  #
--  # If you think cookie is secret, you can set this attr to true, then it will be
--  # removed from nix store. If not, you can set it to false.
--  #
--  # For backward compatibility, it is set to true by default.
--  #
--  # You can always specify a custom cookie by using RELEASE_COOKIE environment
--  # variable, regardless of the value of this attr.
--  removeCookie ? true,
--
--  # This reduces closure size, but can lead to some hard to understand runtime
--  # errors, so use with caution. See e.g.
--  # https://github.com/whitfin/cachex/issues/205
--  # https://framagit.org/framasoft/mobilizon/-/issues/1169
--  stripDebug ? false,
--
--  ...
--}@attrs:
--let
--  # Remove non standard attributes that cannot be coerced to strings
--  overridable = removeAttrs attrs [
-+lib.extendMkDerivation {
-+  constructDrv = stdenv.mkDerivation;
-+
-+  excludeDrvArgNames = [
-     "compileFlags"
-     "erlangCompilerOptions"
-     "mixNixDeps"
-   ];
--in
--assert mixNixDeps != { } -> mixFodDeps == null;
--assert stripDebug -> !enableDebugInfo;
--assert escriptBinName != null -> mixReleaseName == "";
--
--stdenv.mkDerivation (
--  overridable
--  // {
--    nativeBuildInputs =
--      nativeBuildInputs
--      ++
--        # Erlang/Elixir deps
--        [
--          erlang
--          elixir
--          hex
--          git
--          mixBuildDirHook
--        ]
--      ++
--        # Mix deps
--        (builtins.attrValues mixNixDeps)
--      ++
--        # other compile-time deps
--        [
--          findutils
--          ripgrep
--          bbe
--          makeWrapper
--        ];
--
--    buildInputs = buildInputs ++ lib.optionals (escriptBinName != null) [ erlang ];
--
--    __darwinAllowLocalNetworking = true;
--
--    env = {
--      MIX_ENV = mixEnv;
--      MIX_TARGET = mixTarget;
--      MIX_BUILD_PREFIX = (if mixTarget == "host" then "" else "${mixTarget}_") + "${mixEnv}";
--      MIX_DEBUG = if enableDebugInfo then 1 else 0;
--      HEX_OFFLINE = 1;
--
--      DEBUG = if enableDebugInfo then 1 else 0; # for Rebar3 compilation
--      # The API with `mix local.rebar rebar path` makes a copy of the binary
--      # some older dependencies still use rebar.
--      MIX_REBAR = "${rebar}/bin/rebar";
--      MIX_REBAR3 = "${rebar3}/bin/rebar3";
--
--      ERL_COMPILER_OPTIONS =
--        let
--          options = erlangCompilerOptions ++ lib.optionals erlangDeterministicBuilds [ "deterministic" ];
--        in
--        "[${lib.concatStringsSep "," options}]";
--
--      LANG = if stdenv.hostPlatform.isLinux then "C.UTF-8" else "C";
--      LC_CTYPE = if stdenv.hostPlatform.isLinux then "C.UTF-8" else "UTF-8";
--    }
--    // (attrs.env or { });
--
--    postUnpack = ''
--      # Mix and Hex
--      export MIX_HOME="$TEMPDIR/mix"
--      export HEX_HOME="$TEMPDIR/hex"
--
--      # Rebar
--      export REBAR_GLOBAL_CONFIG_DIR="$TEMPDIR/rebar3"
--      export REBAR_CACHE_DIR="$TEMPDIR/rebar3.cache"
--
--      ${lib.optionalString (mixFodDeps != null) ''
--        # Compilation of the dependencies will require that the dependency path is
--        # writable, thus a copy to the $TEMPDIR is inevitable here.
--        export MIX_DEPS_PATH="$TEMPDIR/deps"
--        cp --no-preserve=mode -R "${mixFodDeps}" "$MIX_DEPS_PATH"
--      ''}
--    ''
--    + (attrs.postUnpack or "");
--
--    configurePhase =
--      attrs.configurePhase or ''
--        runHook preConfigure
--
--        # This is needed for projects that have a specific compile step
--        # the dependency needs to be compiled in order for the task
--        # to be available.
--        #
--        # Phoenix projects for example will need compile.phoenix.
--        mix deps.compile --no-deps-check --skip-umbrella-children
--
--        # Symlink dependency sources. This is needed for projects that require
--        # access to the source of their dependencies. For example, Phoenix
--        # projects need javascript assets to build asset bundles.
--        ${lib.optionalString (mixNixDeps != { }) ''
--          mkdir -p deps
--
--          ${lib.concatMapAttrsStringSep "\n" (name: dep: ''
--            dep_path="deps/${name}"
--            if [ -d "${dep}/src" ]; then
--              ln -sv ${dep}/src $dep_path
--            fi
--          '') mixNixDeps}
--        ''}
--
--        # Symlink deps to build root. Similar to above, but allows for mixFodDeps
--        # Phoenix projects to find javascript assets.
--        ${lib.optionalString (mixFodDeps != null) ''
--          ln -s "$MIX_DEPS_PATH" ./deps
--        ''}
--
--        runHook postConfigure
--      '';
--
--    buildPhase =
--      attrs.buildPhase or ''
--        runHook preBuild
- 
--        mix compile --no-deps-check ${lib.concatStringsSep " " compileFlags}
-+  extendDrvArgs =
-+    finalAttrs:
-+    {
-+      pname,
-+      version,
-+      src,
-+      nativeBuildInputs ? [ ],
-+      buildInputs ? [ ],
-+      meta ? { },
-+      enableDebugInfo ? false,
-+      mixEnv ? "prod",
-+      mixTarget ? "host",
-+      compileFlags ? [ ],
-+      # Build a particular named release.
-+      # see https://hexdocs.pm/mix/1.12/Mix.Tasks.Release.html#content
-+      mixReleaseName ? "",
-+      # If set, the given escript binary will be copied to the output
-+      # instead of the release
-+      escriptBinName ? null,
-+
-+      # Options to be passed to the Erlang compiler. As documented in the reference
-+      # manual, these must be valid Erlang terms. They will be turned into an
-+      # erlang list and set as the ERL_COMPILER_OPTIONS environment variable.
-+      # See https://www.erlang.org/doc/man/compile
-+      erlangCompilerOptions ? [ ],
-+
-+      # Deterministic Erlang builds remove full system paths from debug information
-+      # among other things to keep builds more reproducible. See their docs for more:
-+      # https://www.erlang.org/doc/man/compile
-+      erlangDeterministicBuilds ? true,
-+
-+      # Mix dependencies provided as a fixed output derivation
-+      mixFodDeps ? null,
-+
-+      # Mix dependencies generated by mix2nix
-+      #
-+      # This assumes each dependency is built by buildMix or buildRebar3. Each
-+      # dependency needs to have a setup hook to add the lib path to $ERL_LIBS.
-+      # This is how Mix finds dependencies.
-+      mixNixDeps ? { },
-+
-+      elixir ? inputs.elixir,
-+      erlang ? inputs.erlang,
-+      hex ? inputs.hex.override { inherit elixir; },
-+
-+      # Remove releases/COOKIE
-+      #
-+      # People have different views on the nature of cookies. Some believe that they are
-+      # secrets, while others believe they are just ids for clustering nodes instead of
-+      # secrets.
-+      #
-+      # If you think cookie is secret, you can set this attr to true, then it will be
-+      # removed from nix store. If not, you can set it to false.
-+      #
-+      # For backward compatibility, it is set to true by default.
-+      #
-+      # You can always specify a custom cookie by using RELEASE_COOKIE environment
-+      # variable, regardless of the value of this attr.
-+      removeCookie ? true,
-+
-+      # This reduces closure size, but can lead to some hard to understand runtime
-+      # errors, so use with caution. See e.g.
-+      # https://github.com/whitfin/cachex/issues/205
-+      # https://framagit.org/framasoft/mobilizon/-/issues/1169
-+      stripDebug ? false,
-+
-+      ...
-+    }@attrs:
-+    assert mixNixDeps != { } -> mixFodDeps == null;
-+    assert stripDebug -> !enableDebugInfo;
-+    assert escriptBinName != null -> mixReleaseName == "";
-+    {
-+      nativeBuildInputs =
-+        nativeBuildInputs
-+        ++
-+          # Erlang/Elixir deps
-+          [
-+            erlang
-+            elixir
-+            hex
-+            git
-+            mixBuildDirHook
-+          ]
-+        ++
-+          # Mix deps
-+          (builtins.attrValues mixNixDeps)
-+        ++
-+          # other compile-time deps
-+          [
-+            findutils
-+            ripgrep
-+            bbe
-+            makeWrapper
-+          ];
-+
-+      buildInputs = buildInputs ++ lib.optionals (escriptBinName != null) [ erlang ];
-+
-+      __darwinAllowLocalNetworking = true;
-+
-+      env = {
-+        MIX_ENV = mixEnv;
-+        MIX_TARGET = mixTarget;
-+        MIX_BUILD_PREFIX = (if mixTarget == "host" then "" else "${mixTarget}_") + "${mixEnv}";
-+        MIX_DEBUG = if enableDebugInfo then 1 else 0;
-+        HEX_OFFLINE = 1;
-+
-+        DEBUG = if enableDebugInfo then 1 else 0; # for Rebar3 compilation
-+        # The API with `mix local.rebar rebar path` makes a copy of the binary
-+        # some older dependencies still use rebar.
-+        MIX_REBAR = "${rebar}/bin/rebar";
-+        MIX_REBAR3 = "${rebar3}/bin/rebar3";
-+
-+        ERL_COMPILER_OPTIONS =
-+          let
-+            options = erlangCompilerOptions ++ lib.optionals erlangDeterministicBuilds [ "deterministic" ];
-+          in
-+          "[${lib.concatStringsSep "," options}]";
-+
-+        LANG = if stdenv.hostPlatform.isLinux then "C.UTF-8" else "C";
-+        LC_CTYPE = if stdenv.hostPlatform.isLinux then "C.UTF-8" else "UTF-8";
-+      }
-+      // (attrs.env or { });
-+
-+      postUnpack = ''
-+        # Mix and Hex
-+        export MIX_HOME="$TEMPDIR/mix"
-+        export HEX_HOME="$TEMPDIR/hex"
-+
-+        # Rebar
-+        export REBAR_GLOBAL_CONFIG_DIR="$TEMPDIR/rebar3"
-+        export REBAR_CACHE_DIR="$TEMPDIR/rebar3.cache"
- 
--        ${lib.optionalString (escriptBinName != null) ''
--          mix escript.build --no-deps-check
-+        ${lib.optionalString (mixFodDeps != null) ''
-+          # Compilation of the dependencies will require that the dependency path is
-+          # writable, thus a copy to the $TEMPDIR is inevitable here.
-+          export MIX_DEPS_PATH="$TEMPDIR/deps"
-+          cp --no-preserve=mode -R "${mixFodDeps}" "$MIX_DEPS_PATH"
-         ''}
--
--        runHook postBuild
--      '';
--
--    installPhase =
--      attrs.installPhase or ''
--        runHook preInstall
--
--        ${
--          if (escriptBinName != null) then
--            ''
--              mkdir -p $out/bin
--              cp ${escriptBinName} $out/bin
--            ''
--          else
--            ''
--              mix release ${mixReleaseName} --no-deps-check --path "$out"
--            ''
--        }
--
--        runHook postInstall
--      '';
--
--    postFixup = ''
--      echo "removing files for Microsoft Windows"
--      rm -f "$out"/bin/*.bat
--
--      echo "wrapping programs in $out/bin with their runtime deps"
--      for f in $(find $out/bin/ -type f -executable); do
--        wrapProgram "$f" \
--          --prefix PATH : ${
--            lib.makeBinPath [
--              coreutils
--              gnused
--              gnugrep
--              gawk
--            ]
-+      ''
-+      + (attrs.postUnpack or "");
-+
-+      configurePhase =
-+        attrs.configurePhase or ''
-+          runHook preConfigure
-+
-+          # This is needed for projects that have a specific compile step
-+          # the dependency needs to be compiled in order for the task
-+          # to be available.
-+          #
-+          # Phoenix projects for example will need compile.phoenix.
-+          mix deps.compile --no-deps-check --skip-umbrella-children
-+
-+          # Symlink dependency sources. This is needed for projects that require
-+          # access to the source of their dependencies. For example, Phoenix
-+          # projects need javascript assets to build asset bundles.
-+          ${lib.optionalString (mixNixDeps != { }) ''
-+            mkdir -p deps
-+
-+            ${lib.concatMapAttrsStringSep "\n" (name: dep: ''
-+              dep_path="deps/${name}"
-+              if [ -d "${dep}/src" ]; then
-+                ln -sv ${dep}/src $dep_path
-+              fi
-+            '') mixNixDeps}
-+          ''}
-+
-+          # Symlink deps to build root. Similar to above, but allows for mixFodDeps
-+          # Phoenix projects to find javascript assets.
-+          ${lib.optionalString (mixFodDeps != null) ''
-+            ln -s "$MIX_DEPS_PATH" ./deps
-+          ''}
-+
-+          runHook postConfigure
-+        '';
-+
-+      buildPhase =
-+        attrs.buildPhase or ''
-+          runHook preBuild
-+
-+          mix compile --no-deps-check ${lib.concatStringsSep " " compileFlags}
-+
-+          ${lib.optionalString (escriptBinName != null) ''
-+            mix escript.build --no-deps-check
-+          ''}
-+
-+          runHook postBuild
-+        '';
-+
-+      installPhase =
-+        attrs.installPhase or ''
-+          runHook preInstall
-+
-+          ${
-+            if (escriptBinName != null) then
-+              ''
-+                mkdir -p $out/bin
-+                cp ${escriptBinName} $out/bin
-+              ''
-+            else
-+              ''
-+                mix release ${mixReleaseName} --no-deps-check --path "$out"
-+              ''
-           }
--      done
--    ''
--    + lib.optionalString removeCookie ''
--      if [ -e $out/releases/COOKIE ]; then
--        echo "removing $out/releases/COOKIE"
--        rm $out/releases/COOKIE
--      fi
--    ''
--    + ''
--      if [ -e $out/erts-* ]; then
--        # ERTS is included in the release, then erlang is not required as a runtime dependency.
--        # But, erlang is still referenced in some places. To removed references to erlang,
--        # following steps are required.
--
--        # 1. remove references to erlang from plain text files
--        for file in $(rg "${erlang}/lib/erlang" "$out" --files-with-matches); do
--          echo "removing references to erlang in $file"
--          substituteInPlace "$file" --replace "${erlang}/lib/erlang" "$out"
--        done
- 
--        # 2. remove references to erlang from .beam files
--        #
--        # No need to do anything, because it has been handled by "deterministic" option specified
--        # by ERL_COMPILER_OPTIONS.
--
--        # 3. remove references to erlang from normal binary files
--        for file in $(rg "${erlang}/lib/erlang" "$out" --files-with-matches --binary --iglob '!*.beam'); do
--          echo "removing references to erlang in $file"
--          # use bbe to substitute strings in binary files, because using substituteInPlace
--          # on binaries will raise errors
--          bbe -e "s|${erlang}/lib/erlang|$out|" -o "$file".tmp "$file"
--          rm -f "$file"
--          mv "$file".tmp "$file"
-+          runHook postInstall
-+        '';
-+
-+      postFixup = ''
-+        echo "removing files for Microsoft Windows"
-+        rm -f "$out"/bin/*.bat
-+
-+        echo "wrapping programs in $out/bin with their runtime deps"
-+        for f in $(find $out/bin/ -type f -executable); do
-+          wrapProgram "$f" \
-+            --prefix PATH : ${
-+              lib.makeBinPath [
-+                coreutils
-+                gnused
-+                gnugrep
-+                gawk
-+              ]
-+            }
-         done
--
--        # References to erlang should be removed from output after above processing.
--      fi
--    ''
--    + lib.optionalString stripDebug ''
--      # Strip debug symbols to avoid hardreferences to "foreign" closures actually
--      # not needed at runtime, while at the same time reduce size of BEAM files.
--      erl -noinput -eval 'lists:foreach(fun(F) -> io:format("Stripping ~p.~n", [F]), beam_lib:strip(F) end, filelib:wildcard("'"$out"'/**/*.beam"))' -s init stop
--    '';
--  }
--)
-+      ''
-+      + lib.optionalString removeCookie ''
-+        if [ -e $out/releases/COOKIE ]; then
-+          echo "removing $out/releases/COOKIE"
-+          rm $out/releases/COOKIE
-+        fi
-+      ''
-+      + ''
-+        if [ -e $out/erts-* ]; then
-+          # ERTS is included in the release, then erlang is not required as a runtime dependency.
-+          # But, erlang is still referenced in some places. To removed references to erlang,
-+          # following steps are required.
-+
-+          # 1. remove references to erlang from plain text files
-+          for file in $(rg "${erlang}/lib/erlang" "$out" --files-with-matches); do
-+            echo "removing references to erlang in $file"
-+            substituteInPlace "$file" --replace "${erlang}/lib/erlang" "$out"
-+          done
-+
-+          # 2. remove references to erlang from .beam files
-+          #
-+          # No need to do anything, because it has been handled by "deterministic" option specified
-+          # by ERL_COMPILER_OPTIONS.
-+
-+          # 3. remove references to erlang from normal binary files
-+          for file in $(rg "${erlang}/lib/erlang" "$out" --files-with-matches --binary --iglob '!*.beam'); do
-+            echo "removing references to erlang in $file"
-+            # use bbe to substitute strings in binary files, because using substituteInPlace
-+            # on binaries will raise errors
-+            bbe -e "s|${erlang}/lib/erlang|$out|" -o "$file".tmp "$file"
-+            rm -f "$file"
-+            mv "$file".tmp "$file"
-+          done
-+
-+          # References to erlang should be removed from output after above processing.
-+        fi
-+      ''
-+      + lib.optionalString stripDebug ''
-+        # Strip debug symbols to avoid hardreferences to "foreign" closures actually
-+        # not needed at runtime, while at the same time reduce size of BEAM files.
-+        erl -noinput -eval 'lists:foreach(fun(F) -> io:format("Stripping ~p.~n", [F]), beam_lib:strip(F) end, filelib:wildcard("'"$out"'/**/*.beam"))' -s init stop
-+      '';
-+    };
-+}
