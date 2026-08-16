@@ -1,39 +1,33 @@
-From: "Carl Richard Theodor Schneider" <dev.github@crtified.me>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rlottie: 0.2-unstable-2026-07-03 -> 0.2-unstable-2026-08-11
-Date: Sun, 16 Aug 2026 00:48:17 +0000
-Message-ID: <553170.patch.0283bad9440b@nixpkgs.nixlore.dev>
-In-Reply-To: <553170@nixpkgs.nixlore.dev>
-References: <553170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.tt-kmd: 2.10.0 -> 2.11.0
+Date: Sun, 16 Aug 2026 00:49:38 +0000
+Message-ID: <553167.c5305009748@nixpkgs.nixlore.dev>
+In-Reply-To: <553167@nixpkgs.nixlore.dev>
+References: <553167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553170/commits/0283bad9440b51377454092671914264ce408c49
-X-GitHub-Login: CRTified
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553167#issuecomment-5305009748
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rl/rlottie/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/rl/rlottie/package.nix b/pkgs/by-name/rl/rlottie/package.nix
-index f1c415592b5c..e62fc40d8929 100644
---- a/pkgs/by-name/rl/rlottie/package.nix
-+++ b/pkgs/by-name/rl/rlottie/package.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation {
-   pname = "rlottie";
--  version = "0.2-unstable-2026-07-03";
-+  version = "0.2-unstable-2026-08-11";
- 
-   src = fetchFromGitHub {
-     owner = "Samsung";
-     repo = "rlottie";
--    rev = "f487eff2f8086b84ae1c7faa0418abec909e874b";
--    hash = "sha256-/Sv5qX1V6VltJN0+bkKU2utaj8Yw1owb0KjJFWv41Js=";
-+    rev = "27f2f23ece8a98f3e0a870e2c125faaac37e8904";
-+    hash = "sha256-wEcdPKmS0f6C0A/Rg7vsZGoRi2Uv1EmA31BR2EmIlGg=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553167`
+Commit: `0556ae305568234d64504c97f4f9d07e99502f77`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- linuxKernel.packages.linux_5_10.tt-kmd
+- linuxKernel.packages.linux_5_15.tt-kmd
+- linuxKernel.packages.linux_6_1.tt-kmd
+- linuxKernel.packages.linux_6_12.tt-kmd
+- linuxPackages.tt-kmd (linuxKernel.packages.linux_6_18.tt-kmd)
+- linuxKernel.packages.linux_6_6.tt-kmd
+- linuxPackages_latest.tt-kmd (linuxKernel.packages.linux_7_1.tt-kmd)
