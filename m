@@ -1,113 +1,89 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] python3Packages.pyoxigraph: 0.5.5 -> 0.5.9
-Date: Sun, 16 Aug 2026 22:53:44 +0000
-Message-ID: <553463.patch.cc187527c231@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] python3Packages.owlrl: init at 7.6.2
+Date: Sun, 16 Aug 2026 22:53:45 +0000
+Message-ID: <553463.patch.f08ea2bb05c0@nixpkgs.nixlore.dev>
 In-Reply-To: <553463@nixpkgs.nixlore.dev>
 References: <553463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553463/commits/cc187527c23197905492e13d30e925f6796b82e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553463/commits/f08ea2bb05c06854c6aa3d800249f872228285d8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/oxigraph/oxigraph/compare/v0.5.5...v0.5.9
+Implementation of the OWL2 RL Profile
 
-Changelog: https://github.com/oxigraph/oxigraph/releases/tag/v0.5.9
+https://github.com/RDFLib/OWL-RL
 ---
- .../python-modules/pyoxigraph/default.nix     | 47 ++++++++++---------
- 1 file changed, 25 insertions(+), 22 deletions(-)
+ .../python-modules/owlrl/default.nix          | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/owlrl/default.nix
 
-diff --git a/pkgs/development/python-modules/pyoxigraph/default.nix b/pkgs/development/python-modules/pyoxigraph/default.nix
-index adb701b53cc1..899d5aa65965 100644
---- a/pkgs/development/python-modules/pyoxigraph/default.nix
-+++ b/pkgs/development/python-modules/pyoxigraph/default.nix
-@@ -1,37 +1,49 @@
- {
+diff --git a/pkgs/development/python-modules/owlrl/default.nix b/pkgs/development/python-modules/owlrl/default.nix
+new file mode 100644
+index 000000000000..9c9305c66d20
+--- /dev/null
++++ b/pkgs/development/python-modules/owlrl/default.nix
+@@ -0,0 +1,47 @@
++{
 +  lib,
-   stdenv,
-   apple-sdk_15,
-   buildPythonPackage,
-   fetchFromGitHub,
--  lib,
-   pkg-config,
-   pytestCheckHook,
-   rustPlatform,
- }:
--buildPythonPackage rec {
++  buildPythonPackage,
++  fetchFromGitHub,
++  nix-update-script,
++  poetry-core,
++  pyoxigraph,
++  pytestCheckHook,
++  rdflib,
++}:
 +
 +buildPythonPackage (finalAttrs: {
-   pname = "pyoxigraph";
-   pyproject = true;
--  version = "0.5.5";
-+  version = "0.5.9";
++  pname = "owlrl";
++  version = "7.6.2";
++  pyproject = true;
 +
 +  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "oxigraph";
-     repo = "oxigraph";
--    tag = "v${version}";
++
++  src = fetchFromGitHub {
++    owner = "RDFLib";
++    repo = "OWL-RL";
 +    tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-Sg4C9NW2grrlLFY2mDGOdsucX7cdT2028erJL8xaqLE=";
-+    hash = "sha256-I5NI1IoK+FPCmUUcLdyzBao7tuB8XIycPYQ6slYCtJc=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit pname version src;
--    hash = "sha256-fR3s3RSYlpUVqsPOyPwZaCjTSNWoOYwFDBzcYxTE8kY=";
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-QMbhtKoVa1fN6BQwAZfPelxCV5MCqodqpN7qHJs70KE=";
-   };
- 
-   buildAndTestSubdir = "python";
- 
--  dependencies = lib.optionals stdenv.hostPlatform.isDarwin [
--    apple-sdk_15
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.bindgenHook
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-   ];
- 
-+  dependencies = lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_15 ];
++    hash = "sha256-8P8Iuyj1WqEVx0eYxrdj1X/NpqDfBewhf/Yjn8sCO+U=";
++  };
++
++  build-system = [ poetry-core ];
++
++  dependencies = [ rdflib ];
++
++  optional-dependencies = {
++    oxigraph = [ pyoxigraph ];
++  };
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "pyoxigraph" ];
++  pythonImportsCheck = [ "owlrl" ];
 +
-   disabledTests = [
-     "test_update_load"
-   ];
-@@ -44,24 +56,15 @@ buildPythonPackage rec {
-     "oxrocksdb-sys/rocksdb/tools"
-   ];
- 
--  nativeBuildInputs = [
--    pkg-config
--    rustPlatform.bindgenHook
--    rustPlatform.cargoSetupHook
--    rustPlatform.maturinBuildHook
--  ];
--
--  nativeCheckInputs = [ pytestCheckHook ];
--  pythonImportsCheck = [ "pyoxigraph" ];
--
-   meta = {
--    homepage = "https://github.com/oxigraph/oxigraph";
-     description = "SPARQL graph database";
--    maintainers = with lib.maintainers; [ dadada ];
-+    homepage = "https://github.com/oxigraph/oxigraph";
-+    changelog = "https://github.com/oxigraph/oxigraph/releases/tag/${finalAttrs.src.tag}";
-     license = with lib.licenses; [
-       asl20
-       mit
-     ];
-+    maintainers = with lib.maintainers; [ dadada ];
-     platforms = lib.platforms.unix;
-   };
--}
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Implementation of the OWL2 RL Profile";
++    homepage = "https://github.com/RDFLib/OWL-RL";
++    changelog = "https://github.com/RDFLib/OWL-RL/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.w3c;
++    maintainers = with lib.maintainers; [ fab ];
++  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 926cde887290..47a3be6e45d9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12978,6 +12978,8 @@ self: super: with self; {
+ 
+   ovoenergy = callPackage ../development/python-modules/ovoenergy { };
+ 
++  owlrl = callPackage ../development/python-modules/owlrl { };
++
+   owslib = callPackage ../development/python-modules/owslib { };
+ 
+   oyaml = callPackage ../development/python-modules/oyaml { };
