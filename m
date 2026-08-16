@@ -1,31 +1,24 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] jetbrains.*: expose libdbm, general cleanups
-Date: Sun, 16 Aug 2026 16:25:59 +0000
-Message-ID: <553326.rc3792217734@nixpkgs.nixlore.dev>
-In-Reply-To: <553326.patch.d31d4cc946cc@nixpkgs.nixlore.dev>
-References: <553326@nixpkgs.nixlore.dev> <553326.patch.d31d4cc946cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyarrow: use pure tzdata in tests
+Date: Sun, 16 Aug 2026 16:26:00 +0000
+Message-ID: <553144.c5308438248@nixpkgs.nixlore.dev>
+In-Reply-To: <553144@nixpkgs.nixlore.dev>
+References: <553144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553326#discussion_r3792217734
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553144#issuecomment-5308438248
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/je/jetbrains-libdbm/package.nix b/pkgs/by-name/je/jetbrains-libdbm/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +    libx11
-> +    libdbusmenu-jb
-> +  ];
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "jetbrains";
-> +    repo = "intellij-community";
-> +    rev = "idea/${finalAttrs.version}";
+Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
 
-I was worried we were pinning a branch for a second, but this _is_ a tag. Let's be explicit:
-
-```suggestion
-    tag = "idea/${finalAttrs.version}";
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-26.05
+git worktree add -d .worktree/backport-553144-to-staging-26.05 origin/staging-26.05
+cd .worktree/backport-553144-to-staging-26.05
+git switch --create backport-553144-to-staging-26.05
+git cherry-pick -x e119515fbb4b58ffaa3239bac5450d542a60b297
 ```
