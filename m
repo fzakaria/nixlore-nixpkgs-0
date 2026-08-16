@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hebcal: 5.9.4 -> 5.15.0
-Date: Sun, 16 Aug 2026 20:39:06 +0000
-Message-ID: <528575.merged.1786912746@nixpkgs.nixlore.dev>
-In-Reply-To: <528575@nixpkgs.nixlore.dev>
-References: <528575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asccli: 1.5.4 -> 2.5.0
+Date: Sun, 16 Aug 2026 21:01:46 +0000
+Message-ID: <528672.c5309650417@nixpkgs.nixlore.dev>
+In-Reply-To: <528672@nixpkgs.nixlore.dev>
+References: <528672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528672#issuecomment-5309650417
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4164b5114877da475c3abed76418eb6ef9be2131.
+4.4.3 is out, please open a new PR.
