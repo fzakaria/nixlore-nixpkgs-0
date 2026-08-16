@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.resend: 2.35.0 -> 2.36.0
-Date: Sun, 16 Aug 2026 13:49:02 +0000
-Message-ID: <553325.patch.1898f47f0a23@nixpkgs.nixlore.dev>
-In-Reply-To: <553325@nixpkgs.nixlore.dev>
-References: <553325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] arc-theme: reinit without gtk2 theme
+Date: Sun, 16 Aug 2026 13:50:09 +0000
+Message-ID: <553074.r4946327663@nixpkgs.nixlore.dev>
+In-Reply-To: <553074@nixpkgs.nixlore.dev>
+References: <553074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553325/commits/1898f47f0a232c94f033195b05b522df830d106a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553074#pullrequestreview-4946327663
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/resend/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/resend/default.nix b/pkgs/development/python-modules/resend/default.nix
-index 2a3189ee867f..fa574b641b86 100644
---- a/pkgs/development/python-modules/resend/default.nix
-+++ b/pkgs/development/python-modules/resend/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "resend";
--  version = "2.35.0";
-+  version = "2.36.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "resend";
-     repo = "resend-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jzt1f/i7oZlt7JXRGj5j2DSW4KCcvUYlWiNu9oMruPs=";
-+    hash = "sha256-7ok/Bze68hJLrDL2kjdjCzWNt7mYpTfedBEe9KAFwXY=";
-   };
- 
-   build-system = [ setuptools ];
+LGTM
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>
