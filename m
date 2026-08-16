@@ -1,17 +1,22 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "DzmingLi" <DzmingLi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mnemon: init at 0.2.14
-Date: Sun, 16 Aug 2026 06:06:16 +0000
-Message-ID: <552871.r4945543215@nixpkgs.nixlore.dev>
-In-Reply-To: <552871@nixpkgs.nixlore.dev>
-References: <552871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.telega: use MELPA rolling instead of stable
+Date: Sun, 16 Aug 2026 06:29:04 +0000
+Message-ID: <552866.rc3791134852@nixpkgs.nixlore.dev>
+In-Reply-To: <552866.rc3790961841@nixpkgs.nixlore.dev>
+References: <552866@nixpkgs.nixlore.dev> <552866.rc3790961841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552871#pullrequestreview-4945543215
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552866#discussion_r3791134852
+X-GitHub-Login: DzmingLi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+> @@ -489,6 +489,49 @@ let
+>                pkgs.zlib
+>              ];
+>              nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.pkg-config ];
+> +            propagatedUserEnvPkgs = (old.propagatedUserEnvPkgs or [ ]) ++ [ pkgs.qrencode ];
 
-The PR title should be `mnemon: init at 0.1.3`
+Done — I've dropped the propagation and patched the path in postPatch instead.
