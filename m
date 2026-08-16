@@ -1,10 +1,12 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] python3Packages.pyarrow: use pure tzdata in tests
-Date: Sun, 16 Aug 2026 19:10:43 +0000
-Message-ID: <553405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyarrow: use pure tzdata in tests
+Date: Sun, 16 Aug 2026 19:10:44 +0000
+Message-ID: <553405.patch.5958fb7cc8cb@nixpkgs.nixlore.dev>
+In-Reply-To: <553405@nixpkgs.nixlore.dev>
+References: <553405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553405/commits/5958fb7cc8cbc799d0de811fee7c40b2a8465ff3
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,39 +29,42 @@ cases (for both platforms).
 Fixes #483241
 
 (cherry picked from commit e119515fbb4b58ffaa3239bac5450d542a60b297)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553405
-base-commit: 8ae392b11db059c9fcaa01dfa687bae31f43a0f0
+ pkgs/development/python-modules/pyarrow/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyarrow/default.nix b/pkgs/development/python-modules/pyarrow/default.nix
+index 51841a10d6fc..4c7777bce022 100644
+--- a/pkgs/development/python-modules/pyarrow/default.nix
++++ b/pkgs/development/python-modules/pyarrow/default.nix
+@@ -19,6 +19,7 @@
+   setuptools,
+   setuptools-scm,
+   oldest-supported-numpy,
++  tzdata,
+ }:
+ 
+ let
+@@ -116,8 +117,6 @@ buildPythonPackage rec {
+     "pyarrow/tests/test_csv.py::TestThreadedCSVTableRead::test_cancellation"
+     # expects arrow-cpp headers to be bundled.
+     "pyarrow/tests/test_cpp_internals.py::test_pyarrow_include"
+-    # Searches for TZDATA in /usr.
+-    "pyarrow/tests/test_orc.py::test_example_using_json"
+     # AssertionError: assert 'Europe/Monaco' == 'Europe/Paris'
+     "pyarrow/tests/test_types.py::test_dateutil_tzinfo_to_string"
+     # These fail with xxx_fixture not found.
+@@ -163,6 +162,13 @@ buildPythonPackage rec {
+   disabledTests = [ "GcsFileSystem" ];
+ 
+   preCheck = ''
++    # Prepare r/w zoneinfo that test_orc can then copy and modify.
++    export TZDIR="$TMPDIR/zoneinfo"
++    cp -R "${tzdata}/${python.sitePackages}/tzdata/zoneinfo" "$TZDIR"
++    chmod -R u+w "$TZDIR"
++    substituteInPlace pyarrow/tests/test_orc.py \
++      --replace-fail "Path('/usr/share/zoneinfo')" "Path('$TZDIR')"
++
+     export PARQUET_TEST_DATA="${arrow-cpp.env.PARQUET_TEST_DATA}"
+     shopt -s extglob
+     rm -r pyarrow/!(conftest.py|tests)
