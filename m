@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feedparser-sgmllib: init at 2.1.0
-Date: Sun, 16 Aug 2026 12:02:16 +0000
-Message-ID: <551220.c5307330975@nixpkgs.nixlore.dev>
-In-Reply-To: <551220@nixpkgs.nixlore.dev>
-References: <551220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] strace: enable strictDeps, enable structuredAttrs
+Date: Sun, 16 Aug 2026 12:19:29 +0000
+Message-ID: <551454.merged.1786882769@nixpkgs.nixlore.dev>
+In-Reply-To: <551454@nixpkgs.nixlore.dev>
+References: <551454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551220#issuecomment-5307330975
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551454
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #553300
+Merged into staging as 7cbc6c094ab0e87e2e919e428fdb8d1855d506ac.
