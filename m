@@ -1,15 +1,15 @@
-From: "mibmo" <mibmo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.visualstudiotoolsforunity.vstuc: 1.2.2 -> 1.3.1
-Date: Sun, 16 Aug 2026 10:45:15 +0000
-Message-ID: <552304.c5307026953@nixpkgs.nixlore.dev>
-In-Reply-To: <552304@nixpkgs.nixlore.dev>
-References: <552304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] python312: 3.12.13 -> 3.12.14
+Date: Sun, 16 Aug 2026 12:20:59 +0000
+Message-ID: <552393.c5307404626@nixpkgs.nixlore.dev>
+In-Reply-To: <552393@nixpkgs.nixlore.dev>
+References: <552393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552304#issuecomment-5307026953
-X-GitHub-Login: mibmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552393#issuecomment-5307404626
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @NickCao! I don't really use VS Code or Unity, so would you like to take over maintainership perhaps?
+Hm, dunno. They might be linux only. Picked the two commits to staging-next-26.05.
