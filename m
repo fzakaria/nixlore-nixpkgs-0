@@ -1,32 +1,31 @@
 From: "sterni" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] haskell.packages.ghc914.*rmolu: pick compatible versions
-Date: Sun, 16 Aug 2026 14:18:18 +0000
-Message-ID: <553336.patch.c3f4056d8d22@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] haskell.packages.ghc914.ghc-trace-events: allow base >= 4.22
+Date: Sun, 16 Aug 2026 14:18:19 +0000
+Message-ID: <553336.patch.ffd5c0f686f1@nixpkgs.nixlore.dev>
 In-Reply-To: <553336@nixpkgs.nixlore.dev>
 References: <553336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553336/commits/c3f4056d8d2217106b38da19eefff3201850c67a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553336/commits/ffd5c0f686f1d9cf85d40f897271ede10eae8527
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-index ed3d6b31be38..2361dd04a649 100644
+index 2361dd04a649..4c41486b5995 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-@@ -147,6 +147,9 @@ with haskellLib;
-     self.HUnit
-   ] super.ghc-exactprint_1_14_1_0;
+@@ -134,6 +134,8 @@ with haskellLib;
+     ] super.serialise
+   );
  
-+  ormolu = doDistribute self.ormolu_0_8_2_0;
-+  fourmolu = doDistribute self.fourmolu_0_20_1_0;
-+
-   #
-   # Test suite issues
-   #
++  # https://github.com/maoe/ghc-trace-events/pull/17
++  ghc-trace-events = doJailbreak super.ghc-trace-events; # base < 4.22
+ 
+   ghc-exactprint_1_14_1_0 = addBuildDepends [
+     # cabal2nix drops conditional block: impl (ghc >= 9.14)
