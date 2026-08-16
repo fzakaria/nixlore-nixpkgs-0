@@ -1,21 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "pilz0" <pilz0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: update ffmpeg from 4 to 7
-Date: Sun, 16 Aug 2026 13:10:36 +0000
-Message-ID: <552655.c5307598838@nixpkgs.nixlore.dev>
-In-Reply-To: <552655@nixpkgs.nixlore.dev>
-References: <552655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-grafana: 0.14.0 -> 1.1.0 (backport https://github.com/NixOS/nixpkgs/issues/552189) CVE-2026-19516
+Date: Sun, 16 Aug 2026 13:12:42 +0000
+Message-ID: <552639.c5307607063@nixpkgs.nixlore.dev>
+In-Reply-To: <552639@nixpkgs.nixlore.dev>
+References: <552639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552655#issuecomment-5307598838
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552639#issuecomment-5307607063
+X-GitHub-Login: pilz0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Spotify tried to load Versions 58 to 61 for compatability reasons.
-
-Not sure I follow, does that mean it's fine if it's not available anymore?
-
-> Notice that this can also be verified without having to login by using strings:
-
-This only shows the libraries to be loaded (I believe to also get stuff dlopened at runtime?), but not whether it actually works though.
+i dont really understand what the bot wants from me; pr seems fine
