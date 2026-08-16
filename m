@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cava: 0.10.7 -> 1.0.0
-Date: Sun, 16 Aug 2026 21:36:07 +0000
-Message-ID: <549633.merged.1786916167@nixpkgs.nixlore.dev>
-In-Reply-To: <549633@nixpkgs.nixlore.dev>
-References: <549633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Re-enable MODULE_DECOMPRESS and fix out-of-tree module packages
+Date: Sun, 16 Aug 2026 22:05:12 +0000
+Message-ID: <549751.rc3792930820@nixpkgs.nixlore.dev>
+In-Reply-To: <549751.rc3791853988@nixpkgs.nixlore.dev>
+References: <549751@nixpkgs.nixlore.dev> <549751.rc3791853988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549633
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549751#discussion_r3792930820
+X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f25720bd773e5f5042c41acb08d45c6b5d091af2.
+> diff --git a/pkgs/os-specific/linux/kernel/check-module-compression.sh b/pkgs/os-specific/linux/kernel/check-module-compression.sh
+> @@ -0,0 +1,56 @@
+> [...]
+> +    case ${compression_algo,,} in
+> +    # Nothing to check if gzip or zstd, the kernel does not use any special
+> +    # compression parameters with those.
+> +    gzip | zstd) ;;
+> +    xz)
+> +      local module_file
+> +      while read -r module_file; do
+> +        if ! xz --robot --list --verbose "$module_file" | grep --silent '^block.*\sCRC32$'; then
+
+It's what the kernel uses: https://github.com/gregkh/linux/blob/06cf61899d6498b33e4b7c87d99d5bd471ccc375/scripts/Makefile.modinst#L151
