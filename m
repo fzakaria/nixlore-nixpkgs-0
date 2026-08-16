@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncstorage-rs-pgsql: 0.22.2 -> 0.23.3
-Date: Sun, 16 Aug 2026 16:36:55 +0000
-Message-ID: <552989.merged.1786898215@nixpkgs.nixlore.dev>
-In-Reply-To: <552989@nixpkgs.nixlore.dev>
-References: <552989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2ray-rules-dat: 202608052252 -> 202608142215
+Date: Sun, 16 Aug 2026 16:38:17 +0000
+Message-ID: <552947.merged.1786898297@nixpkgs.nixlore.dev>
+In-Reply-To: <552947@nixpkgs.nixlore.dev>
+References: <552947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552947
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9c0bf292a2be9a16350362eb9840a94acf4a94a.
+Merged into master as 14ee816cebd1556d3efe7bc4826dc396ce81fe92.
