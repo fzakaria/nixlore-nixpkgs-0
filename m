@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.flycast: 0-unstable-2026-08-07 -> 0-unstable-2026-08-23
-Date: Sun, 16 Aug 2026 15:00:03 +0000
-Message-ID: <553344.patch.d0876b61c257@nixpkgs.nixlore.dev>
-In-Reply-To: <553344@nixpkgs.nixlore.dev>
-References: <553344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gtest: 1.17.0 -> 1.18.0
+Date: Sun, 16 Aug 2026 15:03:29 +0000
+Message-ID: <553345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553344/commits/d0876b61c25762417e8f02aacea2ba7b10eb1dab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553345
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/flycast.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+changelog: https://github.com/google/googletest/releases/tag/v1.18.0
+diff: https://github.com/google/googletest/compare/v1.17.0...v1.18.0
 
-diff --git a/pkgs/applications/emulators/libretro/cores/flycast.nix b/pkgs/applications/emulators/libretro/cores/flycast.nix
-index 46888f2e8f31..18fd9bf197bd 100644
---- a/pkgs/applications/emulators/libretro/cores/flycast.nix
-+++ b/pkgs/applications/emulators/libretro/cores/flycast.nix
-@@ -8,13 +8,13 @@
- }:
- mkLibretroCore {
-   core = "flycast";
--  version = "0-unstable-2026-08-07";
-+  version = "0-unstable-2026-08-23";
- 
-   src = fetchFromGitHub {
-     owner = "flyinghead";
-     repo = "flycast";
--    rev = "a172e0001351dfbc49b86860a13d5390b1c493fe";
--    hash = "sha256-0vBKit2Ce5ihTtQjOrbwrFBEg1Qig/8+H86eJb7EjZs=";
-+    rev = "c3763d8fc4208dd6f8f0bc456383543b8406a8a0";
-+    hash = "sha256-/QfEDbodvtrfxe2qEqselWFyv6Lx77Z3fJOZhgwMAIk=";
-     fetchSubmodules = true;
-   };
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553345
+base-commit: 82dc9a76c0ef23d715379908d385c58e33d7bc5d
