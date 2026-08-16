@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nilearn: 0.13.1 -> 0.14.0, unbreak
-Date: Sun, 16 Aug 2026 14:58:31 +0000
-Message-ID: <552801.c5308051441@nixpkgs.nixlore.dev>
-In-Reply-To: <552801@nixpkgs.nixlore.dev>
-References: <552801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustfs: 1.0.0-rc.1 -> 1.0.0-rc.2
+Date: Sun, 16 Aug 2026 15:01:07 +0000
+Message-ID: <552874.merged.1786892467@nixpkgs.nixlore.dev>
+In-Reply-To: <552874@nixpkgs.nixlore.dev>
+References: <552874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552801#issuecomment-5308051441
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552874
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's fix the rest in follow-up PRs.
-
-https://github.com/NixOS/nixpkgs/pull/553423
+Merged into master as 9cd877a0d69d21fe735f172e84c506a5527a1ce5.
