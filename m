@@ -1,15 +1,41 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mango: 0.16.0 -> 0.16.1, swayfx-unwrapped: 0.5.3 -> 0.6, merge scenefx
-Date: Sun, 16 Aug 2026 19:09:27 +0000
-Message-ID: <552219.c5309180488@nixpkgs.nixlore.dev>
-In-Reply-To: <552219@nixpkgs.nixlore.dev>
-References: <552219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scopehal-apps: 0.1.1 -> 0.2.2
+Date: Sun, 16 Aug 2026 19:12:40 +0000
+Message-ID: <552528.c5309193995@nixpkgs.nixlore.dev>
+In-Reply-To: <552528@nixpkgs.nixlore.dev>
+References: <552528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552219#issuecomment-5309180488
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552528#issuecomment-5309193995
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done 👍🏼
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552528`
+Commit: `cc698869642d0c46d77ea292d06c175148c91925`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- scopehal-apps
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- scopehal-apps
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- scopehal-apps
