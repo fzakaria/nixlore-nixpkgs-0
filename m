@@ -1,27 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pebble: backport mutex lock fix
-Date: Sun, 16 Aug 2026 21:24:23 +0000
-Message-ID: <552776.rc3792854031@nixpkgs.nixlore.dev>
-In-Reply-To: <552776.patch.17b0667983c3@nixpkgs.nixlore.dev>
-References: <552776@nixpkgs.nixlore.dev> <552776.patch.17b0667983c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcmi: 1.7.4 -> 1.7.5
+Date: Sun, 16 Aug 2026 21:28:14 +0000
+Message-ID: <552975.merged.1786915694@nixpkgs.nixlore.dev>
+In-Reply-To: <552975@nixpkgs.nixlore.dev>
+References: <552975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552776#discussion_r3792854031
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552975
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pebble/default.nix b/pkgs/development/python-modules/pebble/default.nix
-> @@ -19,6 +20,15 @@ buildPythonPackage (finalAttrs: {
->      hash = "sha256-B2TFhBA0TgN+maqH+eELR2tdGUoPq1t31t2NM+K22vQ=";
->    };
->  
-> +  patches = [
-> +    # Fix cvise regression: https://github.com/noxdafox/pebble/issues/164
-> +    (fetchpatch {
-> +      name = "fix-muxex.patch";
-
-```suggestion
-      name = "fix-mutex.patch";
-```
+Merged into master as 88156d25eeced37ce056e4b2495524b24d739c73.
