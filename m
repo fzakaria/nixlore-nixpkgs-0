@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upower: 1.91.2 -> 1.91.3
-Date: Sun, 16 Aug 2026 13:03:19 +0000
-Message-ID: <551058.c5307569525@nixpkgs.nixlore.dev>
-In-Reply-To: <551058@nixpkgs.nixlore.dev>
-References: <551058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] jetbrains.*: move pkgs to by-name
+Date: Sun, 16 Aug 2026 14:30:29 +0000
+Message-ID: <551369.c5307932440@nixpkgs.nixlore.dev>
+In-Reply-To: <551369@nixpkgs.nixlore.dev>
+References: <551369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551058#issuecomment-5307569525
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551369#issuecomment-5307932440
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #553313
+@MattSturgeon had the good suggestion of splitting the cleanups and the actual by-name move. I have created a new PR #553326 that contains all the cleanups and will re-open this PR when the other one is merged.
