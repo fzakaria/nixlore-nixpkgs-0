@@ -1,15 +1,22 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "pjrm" <pjrm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildDartApplication: fix passAsFile
-Date: Sun, 16 Aug 2026 14:08:41 +0000
-Message-ID: <532760.closed.1786889321@nixpkgs.nixlore.dev>
-In-Reply-To: <532760@nixpkgs.nixlore.dev>
-References: <532760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sure: init nixos module
+Date: Sun, 16 Aug 2026 18:46:33 +0000
+Message-ID: <532586.rc3792554093@nixpkgs.nixlore.dev>
+In-Reply-To: <532586.rc3789670669@nixpkgs.nixlore.dev>
+References: <532586@nixpkgs.nixlore.dev> <532586.rc3789670669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532760
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532586#discussion_r3792554093
+X-GitHub-Login: pjrm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/tests/web-apps/sure.nix b/nixos/tests/web-apps/sure.nix
+> @@ -0,0 +1,23 @@
+> +_: {
+> +  name = "sure";
+> +
+> +  nodes.machine = _: {
+
+Good idea! I've applied the suggestion.
