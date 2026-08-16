@@ -1,29 +1,18 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.huawei-lte-api: 1.11.0 -> 2.0.1
-Date: Sun, 16 Aug 2026 16:41:47 +0000
-Message-ID: <553365.c5308504702@nixpkgs.nixlore.dev>
-In-Reply-To: <553365@nixpkgs.nixlore.dev>
-References: <553365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libvalkey: 4.0.1 -> 4.1.0
+Date: Sun, 16 Aug 2026 16:43:08 +0000
+Message-ID: <553371.r4946665581@nixpkgs.nixlore.dev>
+In-Reply-To: <553371@nixpkgs.nixlore.dev>
+References: <553371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553365#issuecomment-5308504702
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553371#pullrequestreview-4946665581
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 553365`
-Commit: `4015340eed43c069076f33cea1ad470d148c639b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.huawei-lte-api
-- python314Packages.huawei-lte-api
-- tests.home-assistant-components.huawei_lte
+The PR's base branch is set to `master`, and this PR causes 631 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
