@@ -1,25 +1,29 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] jetbrains.*: move pkgs to by-name
-Date: Sun, 16 Aug 2026 16:37:04 +0000
-Message-ID: <551369.rc3792238740@nixpkgs.nixlore.dev>
-In-Reply-To: <551369.rc3792124888@nixpkgs.nixlore.dev>
-References: <551369@nixpkgs.nixlore.dev> <551369.rc3792124888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/test-driver: honor retry deadlines and propagate OCR timeouts
+Date: Sun, 16 Aug 2026 16:42:02 +0000
+Message-ID: <551321.rc3792248562@nixpkgs.nixlore.dev>
+In-Reply-To: <551321.patch.a940ebb9f51a@nixpkgs.nixlore.dev>
+References: <551321@nixpkgs.nixlore.dev> <551321.patch.a940ebb9f51a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551369#discussion_r3792238740
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551321#discussion_r3792248562
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-> @@ -93,6 +93,11 @@
->    Additionally, the kernel module tree used inside the VM has been split out of the `kernel` argument into a new `kernelModules` argument (defaulting to `kernel`).
->    Callers that overrode `kernel` with a module tree (e.g. from `pkgs.aggregateModules`) to make extra modules available must now pass it via `kernelModules` instead, keeping `kernel` pointing at a bootable kernel derivation.
->  
-> +- The JetBrains IDEs have all been moved to the top-level:
-> +  - `jetbrains.idea` and `jetbrains.idea-oss` have been renamed to `intellij-idea` and `intellij-idea-oss` respectively.
-> +  - MPS and Gateway require a `jetbrains-` prefix (e.g. `jetbrains.mps` -> `jetbrains-mps`).
-> +  - All other IDEs have directly moved to the top-level with no prefix  (e.g. `jetbrains.pycharm` -> `pycharm`).
+> diff --git a/nixos/lib/test-driver/src/test_driver/machine/ocr.py b/nixos/lib/test-driver/src/test_driver/machine/ocr.py
+> @@ -57,26 +109,34 @@ def _run_tesseract(image: Path) -> str:
+> [...]
+> +                "--psm",
+> +                "11",
+> +            ],
+> +            capture_output=True,
+> +            timeout=timeout,
+> +        )
+> +    except subprocess.TimeoutExpired:
+> +        return ""
 
-Hm, maybe. But I doubt we will move `jetbrains.plugins` out, I don't know where it would even really make sense to put it, it's not really a package.
+This means there's zero indication of a timeout being reached, no?
+
+While I do think this shouldn't throw when there's at least one result, this makes timed out calls appear to be successful, but iwth an empty result which looks kinda awkward to me?
