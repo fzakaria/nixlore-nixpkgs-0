@@ -1,15 +1,19 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsync: enable strictDeps
-Date: Fri, 14 Aug 2026 05:17:43 +0000
-Message-ID: <525750.merged.1786684663@nixpkgs.nixlore.dev>
-In-Reply-To: <525750@nixpkgs.nixlore.dev>
-References: <525750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vapoursynth-editor: R19-mod-4 -> R19-mod-6.8
+Date: Sun, 16 Aug 2026 07:10:50 +0000
+Message-ID: <525992.r4945656076@nixpkgs.nixlore.dev>
+In-Reply-To: <525992@nixpkgs.nixlore.dev>
+References: <525992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525750
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525992#pullrequestreview-4945656076
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a1d32d10a72638773ab9b54c4d4aa675d4eddbb5.
+Approved.
+
+Built and tested on x86_64-linux.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
