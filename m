@@ -1,39 +1,31 @@
-From: "xhalo32" <xhalo32@users.noreply.github.com>
+From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] lean4: 4.30.0 -> 4.33.0
-Date: Sun, 16 Aug 2026 07:32:48 +0000
-Message-ID: <545312.c5306337485@nixpkgs.nixlore.dev>
-In-Reply-To: <545312@nixpkgs.nixlore.dev>
-References: <545312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pumpkin: init at 0-unstable-2026-07-25; nixos/pumpkin: init module
+Date: Sun, 16 Aug 2026 08:40:46 +0000
+Message-ID: <545183.c5306577425@nixpkgs.nixlore.dev>
+In-Reply-To: <545183@nixpkgs.nixlore.dev>
+References: <545183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545312#issuecomment-5306337485
-X-GitHub-Login: xhalo32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545183#issuecomment-5306577425
+X-GitHub-Login: DerGrumpf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+@06kellyjac Should be fine now
 
-## `nixpkgs-review` result
+⇴   git log -2 --format="%H%n%s%n%n%b%n---"
+99561ddbd0c460dd5095862ab330bd3f11e1504b
+nixos/pumpkin: init module
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 545312`
-Commit: `e1d21b51b5cc35e680fb62726c535a0385304b43`
+Assisted-by: Claude Sonnet 5
 
 ---
-### `x86_64-linux`
+f491be96e0214b4aef60741bca3e80bc5c7d0a64
+pumpkin: init at 0.1.0-unstable-2026-07-25
 
-  :white_check_mark: 12 packages built:
 
-- lean4
-- leanPackages.Cli
-- leanPackages.LeanSearchClient
-- leanPackages.Qq
-- leanPackages.aesop
-- leanPackages.batteries
-- leanPackages.importGraph
-- leanPackages.lean4
-- leanPackages.mathlib__archive
-- leanPackages.plausible
-- leanPackages.proofwidgets
-- tests.lake.weak-minimax
+---
+
+
+and the test failed cuz github.
