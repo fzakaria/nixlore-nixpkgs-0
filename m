@@ -1,15 +1,15 @@
 From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pumpkin: init at 0-unstable-2026-07-25; nixos/pumpkin: init module
-Date: Sun, 16 Aug 2026 14:29:27 +0000
-Message-ID: <545183.reopened.1786890567@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2026 14:30:23 +0000
+Message-ID: <545183.c5307932046@nixpkgs.nixlore.dev>
 In-Reply-To: <545183@nixpkgs.nixlore.dev>
 References: <545183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545183#issuecomment-5307932046
 X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Sorry about that, the test failed because of our beloved Github CI having a moment again, made it run again by doing that
