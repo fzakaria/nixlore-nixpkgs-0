@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasticscm-client-gui-unwrapped: 11.0.16.10303 -> 11.0.16.10350
-Date: Sun, 16 Aug 2026 19:20:02 +0000
-Message-ID: <550335.merged.1786908002@nixpkgs.nixlore.dev>
-In-Reply-To: <550335@nixpkgs.nixlore.dev>
-References: <550335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.fuse: 0-unstable-2026-04-20 -> 0-unstable-2026-08-12
+Date: Sun, 16 Aug 2026 19:41:10 +0000
+Message-ID: <550285.r4947155299@nixpkgs.nixlore.dev>
+In-Reply-To: <550285@nixpkgs.nixlore.dev>
+References: <550285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550335
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550285#pullrequestreview-4947155299
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 406d55d27fdd75cb7a977fb37e8f5e990292d9b8.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
