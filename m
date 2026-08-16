@@ -1,57 +1,49 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/libreswan: do not set PATH in ipsec.service
-Date: Sun, 16 Aug 2026 21:07:30 +0000
-Message-ID: <553440.patch.319bf3d05a51@nixpkgs.nixlore.dev>
-In-Reply-To: <553440@nixpkgs.nixlore.dev>
-References: <553440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] racket: 9.2 -> 9.3
+Date: Sun, 16 Aug 2026 21:07:37 +0000
+Message-ID: <553441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553440/commits/319bf3d05a5192741282313276722dc1e0504354
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553441
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If the PATH contains a lot of paths pluto fails with
-"command too long!"[^1] and does not execute hooks.
+## Things done
+Resolves: #553357
+Updating hash. Tested basic functionality
 
-[1]: https://github.com/libreswan/libreswan/commit/4ae2d57aba0
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/services/networking/libreswan.nix | 9 ---------
- nixos/tests/libreswan-nat.nix                   | 1 +
- 2 files changed, 1 insertion(+), 9 deletions(-)
-
-diff --git a/nixos/modules/services/networking/libreswan.nix b/nixos/modules/services/networking/libreswan.nix
-index 3db291411509..aaff6678b220 100644
---- a/nixos/modules/services/networking/libreswan.nix
-+++ b/nixos/modules/services/networking/libreswan.nix
-@@ -157,17 +157,8 @@ in
-     // policyFiles;
- 
-     systemd.services.ipsec = {
--      description = "Internet Key Exchange (IKE) Protocol Daemon for IPsec";
-       wantedBy = [ "multi-user.target" ];
-       restartTriggers = [ configFile ] ++ lib.mapAttrsToList (n: v: v.source) policyFiles;
--      path = with pkgs; [
--        libreswan
--        iproute2
--        procps
--        nssTools
--        iptables
--        net-tools
--      ];
-       preStart = lib.optionalString cfg.disableRedirects ''
-         # Disable send/receive redirects
-         echo 0 | tee /proc/sys/net/ipv4/conf/*/send_redirects
-diff --git a/nixos/tests/libreswan-nat.nix b/nixos/tests/libreswan-nat.nix
-index a8729f3dab2c..48d1729f408e 100644
---- a/nixos/tests/libreswan-nat.nix
-+++ b/nixos/tests/libreswan-nat.nix
-@@ -125,6 +125,7 @@ in
-         leftid=@server
-         leftsubnet=::/0
-         leftupdown=${pkgs.writeScript "updown" ''
-+          PATH=${pkgs.iproute2}/bin
-           # act as NDP proxy for VPN clients
-           if test "$PLUTO_VERB" = up-client-v6; then
-             ip neigh add proxy "$PLUTO_PEER_CLIENT_NET" dev eth2
+GitHub: https://github.com/NixOS/nixpkgs/pull/553441
+base-commit: e70ff92dcf039e5c23ccee3953226543c787fa7e
