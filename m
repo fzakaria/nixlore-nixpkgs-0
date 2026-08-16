@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] equicord: 2026-05-26 -> 2026-08-15
-Date: Sat, 15 Aug 2026 10:25:32 +0000
-Message-ID: <528186.merged.1786789532@nixpkgs.nixlore.dev>
-In-Reply-To: <528186@nixpkgs.nixlore.dev>
-References: <528186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firecracker: 1.15.1 -> 1.16.1
+Date: Sun, 16 Aug 2026 20:41:36 +0000
+Message-ID: <528132.merged.1786912896@nixpkgs.nixlore.dev>
+In-Reply-To: <528132@nixpkgs.nixlore.dev>
+References: <528132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528186
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528132
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa3fcce105b71522b311e363509af72ddb73e4eb.
+Merged into master as 0925486ce824cc97d0eea9926e892926773c4472.
