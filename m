@@ -1,15 +1,15 @@
-From: "ZachDavies" <ZachDavies@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.openwakeword: init at 0.6.0
-Date: Sun, 16 Aug 2026 01:15:14 +0000
-Message-ID: <516731.closed.1786842914@nixpkgs.nixlore.dev>
-In-Reply-To: <516731@nixpkgs.nixlore.dev>
-References: <516731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quba: 1.5.0 -> 1.5.1
+Date: Sun, 16 Aug 2026 14:11:22 +0000
+Message-ID: <516670.c5307852347@nixpkgs.nixlore.dev>
+In-Reply-To: <516670@nixpkgs.nixlore.dev>
+References: <516670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516731
-X-GitHub-Login: ZachDavies
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516670#issuecomment-5307852347
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hash mismatches, please open a new PR.
