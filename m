@@ -1,44 +1,32 @@
 From: "sterni" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] haskell.packages.ghc914: move haskell-debugger overrides
-Date: Sun, 16 Aug 2026 14:18:17 +0000
-Message-ID: <553336.patch.b455c9d33284@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] haskell.packages.ghc914.*rmolu: pick compatible versions
+Date: Sun, 16 Aug 2026 14:18:18 +0000
+Message-ID: <553336.patch.c3f4056d8d22@nixpkgs.nixlore.dev>
 In-Reply-To: <553336@nixpkgs.nixlore.dev>
 References: <553336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553336/commits/b455c9d332842a4df44446427e038ace74c00032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553336/commits/c3f4056d8d2217106b38da19eefff3201850c67a
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Accidentally were in the jailbreaks section.
 ---
- .../haskell-modules/configuration-ghc-9.14.x.nix           | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-index ad2495d97b81..ed3d6b31be38 100644
+index ed3d6b31be38..2361dd04a649 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-@@ -76,6 +76,10 @@ with haskellLib;
+@@ -147,6 +147,9 @@ with haskellLib;
+     self.HUnit
+   ] super.ghc-exactprint_1_14_1_0;
  
-   scrod = doDistribute (unmarkBroken super.scrod);
- 
-+  # haskell-debugger only works with ghc 9.14+
-+  haskell-debugger-view = doDistribute (unmarkBroken super.haskell-debugger-view);
-+  haskell-debugger = doDistribute (doJailbreak super.haskell-debugger); # hie-bios < 0.18, random >=1.3.1
++  ormolu = doDistribute self.ormolu_0_8_2_0;
++  fourmolu = doDistribute self.fourmolu_0_20_1_0;
 +
    #
-   # Version upgrades
+   # Test suite issues
    #
-@@ -130,9 +134,6 @@ with haskellLib;
-     ] super.serialise
-   );
- 
--  # haskell-debugger only works with ghc 9.14+
--  haskell-debugger-view = doDistribute (unmarkBroken super.haskell-debugger-view);
--  haskell-debugger = doDistribute (doJailbreak super.haskell-debugger); # hie-bios < 0.18, random >=1.3.1
- 
-   ghc-exactprint_1_14_1_0 = addBuildDepends [
-     # cabal2nix drops conditional block: impl (ghc >= 9.14)
