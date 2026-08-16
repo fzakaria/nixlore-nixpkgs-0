@@ -1,39 +1,84 @@
-From: "ShowhyT" <mirantuten@yandex.com>
+From: "natsukagami" <natsukagami@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] racket: 9.2 -> 9.3
-Date: Sun, 16 Aug 2026 21:07:38 +0000
-Message-ID: <553441.patch.78dc6fbceb98@nixpkgs.nixlore.dev>
-In-Reply-To: <553441@nixpkgs.nixlore.dev>
-References: <553441@nixpkgs.nixlore.dev>
+Subject: discord, discord-canary: screensharing no longer works on Niri
+Date: Sun, 16 Aug 2026 21:08:11 +0000
+Message-ID: <553442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553441/commits/78dc6fbceb988ca03955b8fc33881fdde437bb64
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553442
+X-GitHub-Login: natsukagami
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/racket/manifest.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ra/racket/manifest.json b/pkgs/by-name/ra/racket/manifest.json
-index b649d150edc6..7a3d2a267b32 100644
---- a/pkgs/by-name/ra/racket/manifest.json
-+++ b/pkgs/by-name/ra/racket/manifest.json
-@@ -1,11 +1,11 @@
- {
--  "version": "9.2",
-+  "version": "9.3",
-   "full": {
--    "filename": "racket-9.2-src.tgz",
--    "sha256": "ccf98fd81444dfb3e3d0fde86e8db0753a7e8568725d45c0189ce5c8b7c4bb19"
-+    "filename": "racket-9.3-src.tgz",
-+    "sha256": "14f974b12c55357a20d187bce3137f999f001d011d81fcae0fdbb287dbfe5afd"
-   },
-   "minimal": {
--    "filename": "racket-minimal-9.2-src.tgz",
--    "sha256": "6292636ee48f8473adc99113fca23419164aa02b30fb482001ab99224cf73074"
-+    "filename": "racket-minimal-9.3-src.tgz",
-+    "sha256": "19bdc4f9507737e7f4a11b6411d184683c336b5942d0700ddaf2f4c54d639146"
-   }
- }
+- Unstable (26.11)
+
+### Describe the bug
+
+Basically as described in https://github.com/NixOS/nixpkgs/pull/544831#issuecomment-5309080253 : starting a stream immediately ends it. 
+
+I suspect the reason why is probably the exact same as the one that was fixed in https://github.com/NixOS/nixpkgs/pull/530836.
+
+The bug comes after https://github.com/NixOS/nixpkgs/pull/544831, and setting `useFHSEnv = true` reverts it, so things work again. 
+
+### Steps to reproduce
+
+On Niri, launch discord / discord-canary and try to start screensharing. After window / screen selection stream immediately ends.
+
+### Expected behaviour
+
+Stream should work
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 7.1.8-xanmod1, NixOS, 26.11 (Zokor), 26.11.20260814.8be7bd0`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - channels(root): `"nixos-21.11"`
+ - channels(nki): `""`
+ - nixpkgs: `/nix/store/lk453zl4b266layvrpg43123ljlnxknm-source`
+
+### Notify maintainers
+
+@4evy 
+@infinidoge
+@jopejoe1
+@Scrumplex
+@sophiebsw
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/553442
