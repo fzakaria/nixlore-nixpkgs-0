@@ -1,21 +1,17 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "max06" <max06@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] scalafmt: rework update script, misc cleanups
-Date: Sun, 16 Aug 2026 08:47:15 +0000
-Message-ID: <552790.c5306601383@nixpkgs.nixlore.dev>
-In-Reply-To: <552790@nixpkgs.nixlore.dev>
-References: <552790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 8.1.4087.61 -> 8.1.4087.66
+Date: Sun, 16 Aug 2026 08:55:31 +0000
+Message-ID: <552847.r4945823232@nixpkgs.nixlore.dev>
+In-Reply-To: <552847@nixpkgs.nixlore.dev>
+References: <552847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552790#issuecomment-5306601383
-X-GitHub-Login: agilesteel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552847#pullrequestreview-4945823232
+X-GitHub-Login: max06
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, all three addressed:
+Approved.
 
-- took your `--show-error` suggestion as-is;
-- you're right about the redundancy — dropped the `installCheckPhase` in favour of the `passthru.tests.version` (retitled that commit accordingly);
-- trimmed the update-script comments.
-
-Drafted with assistance from Claude Code (Claude Fable 5), per the automation/AI policy.
+Reviewed-by: max06 <max06@users.noreply.github.com>
