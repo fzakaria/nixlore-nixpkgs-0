@@ -1,34 +1,47 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] intel-npu-driver: 1.28.0 -> 1.35.0
-Date: Sun, 16 Aug 2026 22:29:47 +0000
-Message-ID: <553404.c5309994981@nixpkgs.nixlore.dev>
-In-Reply-To: <553404@nixpkgs.nixlore.dev>
-References: <553404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pipewire: replace systemd dependency with systemdLibs
+Date: Sun, 16 Aug 2026 22:32:10 +0000
+Message-ID: <553461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553404#issuecomment-5309994981
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553461
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 553404`
-Commit: [`6382018e719d5ac2903f7a5c32059ad3da062a1f`](https://github.com/NixOS/nixpkgs/commit/6382018e719d5ac2903f7a5c32059ad3da062a1f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6382018e719d5ac2903f7a5c32059ad3da062a1f..pull/553404/head))
-Merge: [`224bca957a0564854546fb1cc1b34f36b4dc7729`](https://github.com/NixOS/nixpkgs/commit/224bca957a0564854546fb1cc1b34f36b4dc7729)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/31976237882/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- intel-npu-driver
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/553461
+base-commit: 953a280e8f725fbaee72ff2392d8a785b1f5b233
