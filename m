@@ -1,15 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scipp: 26.7.0 -> 26.8.0
-Date: Sun, 16 Aug 2026 03:58:31 +0000
-Message-ID: <552730.merged.1786852711@nixpkgs.nixlore.dev>
-In-Reply-To: <552730@nixpkgs.nixlore.dev>
-References: <552730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.telega: use MELPA rolling instead of stable
+Date: Sun, 16 Aug 2026 04:05:34 +0000
+Message-ID: <552866.rc3790907091@nixpkgs.nixlore.dev>
+In-Reply-To: <552866.patch.8e91f475fa33@nixpkgs.nixlore.dev>
+References: <552866@nixpkgs.nixlore.dev> <552866.patch.8e91f475fa33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552730
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552866#discussion_r3790907091
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c863a247a5eb31fe984ac66f07890cd1913c6ec.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+> @@ -489,6 +489,49 @@ let
+> [...]
+> +              + "\n"
+> +              + ''
+> +                tdlibVersion="$(pkg-config --modversion tdjson)"
+> +                TELEGA_TDLIB_VERSION="$tdlibVersion" emacs --batch -Q --eval '
+> +                  (let ((tdlib-version (getenv "TELEGA_TDLIB_VERSION"))
+> +                        min-version max-version min-found max-found)
+> +                    (unless (and tdlib-version (not (string= tdlib-version "")))
+> +                      (error "pkg-config returned an empty TDLib version"))
+
+It is better to give different error for `TELEGA_TDLIB_VERSION` not defined and `TELEGA_TDLIB_VERSION` being an empty string.
