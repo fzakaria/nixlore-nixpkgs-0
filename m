@@ -1,59 +1,36 @@
-From: "sterni" <sternenseemann@systemli.org>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] haskell.packages.ghc914.generic-lens: disable doctests
-Date: Sun, 16 Aug 2026 14:18:21 +0000
-Message-ID: <553336.patch.754e7391d26d@nixpkgs.nixlore.dev>
-In-Reply-To: <553336@nixpkgs.nixlore.dev>
-References: <553336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freac: add missing encoders
+Date: Sun, 16 Aug 2026 14:19:33 +0000
+Message-ID: <553120.c5307887104@nixpkgs.nixlore.dev>
+In-Reply-To: <553120@nixpkgs.nixlore.dev>
+References: <553120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553336/commits/754e7391d26da62504874d3acfadb1870fbbbe22
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553120#issuecomment-5307887104
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not clear to me whether it is concerning that this test suite
-fails.
----
- .../haskell-modules/configuration-ghc-9.14.x.nix         | 9 +++++++++
- pkgs/top-level/release-haskell.nix                       | 7 +------
- 2 files changed, 10 insertions(+), 6 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-index 47b0209e14d7..87f893cfef7e 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-@@ -166,6 +166,15 @@ with haskellLib;
- 
-   # Fails to compile with GHC 9.14 https://github.com/snoyberg/mono-traversable/pull/261
-   mono-traversable = dontCheck super.mono-traversable;
-+  # doctests broke with GHC 9.14, something to do with error messages
-+  # https://github.com/kcsongor/generic-lens/issues/174
-+  generic-lens = overrideCabal {
-+    testTargets = [
-+      "generic-lens-bifunctor"
-+      "inspection-tests"
-+      "generic-lens-syb-tree"
-+    ];
-+  } super.generic-lens;
- 
-   # Too strict bound on containers in test suite
-   # https://github.com/jaspervdj/blaze-markup/issues/69
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 0b4783a45ec9..51ab40e2a409 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -598,12 +598,7 @@ let
-         # requires unix >= 2.8.1.0 which implies GHC >= 9.6 for us.
-         compilerNames.ghc967
-       ];
--      weeder = lib.subtractLists [
--        # Currently (2026-08-13) blocked on
--        # https://github.com/kcsongor/generic-lens/issues/174
--        compilerNames.ghc9141
--        compilerNames.ghc9142
--      ] released;
-+      weeder = released;
- 
-       # MicroHs core packages
-       ghc-compat = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+
+Command: `nixpkgs-review pr 553120`
+Commit: [`f753bf2bbe8839ebead1c3887c0c1b97e4ed3b3a`](https://github.com/NixOS/nixpkgs/commit/f753bf2bbe8839ebead1c3887c0c1b97e4ed3b3a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f753bf2bbe8839ebead1c3887c0c1b97e4ed3b3a..pull/553120/head))
+Merge: [`cfec3210d26df80f7b3cc1cc6d56af1b0a37f027`](https://github.com/NixOS/nixpkgs/commit/cfec3210d26df80f7b3cc1cc6d56af1b0a37f027)
+
+Triggered by @VZstless (233668878)
+Logs: https://github.com/VZstless/nixpkgs-review-gha/actions/runs/31952178695/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- freac
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- freac
