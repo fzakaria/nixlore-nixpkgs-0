@@ -1,19 +1,21 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchurl: enable strictDeps, rework mirrorsFile
-Date: Sun, 16 Aug 2026 11:54:25 +0000
-Message-ID: <552662.c5307302025@nixpkgs.nixlore.dev>
-In-Reply-To: <552662@nixpkgs.nixlore.dev>
-References: <552662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify: update ffmpeg from 4 to 7
+Date: Sun, 16 Aug 2026 13:10:36 +0000
+Message-ID: <552655.c5307598838@nixpkgs.nixlore.dev>
+In-Reply-To: <552655@nixpkgs.nixlore.dev>
+References: <552655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552662#issuecomment-5307302025
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552655#issuecomment-5307598838
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you also want to change the representation of the URLs per mirror to a list instead of a space-separated string? Manually constructing the bash `set` representation `mirrorname=([0]="URL" [1]="another_URL")` is a bit annoying - and we'd need to adapt the `fetchurl` `builder.sh` as well.
+> Spotify tried to load Versions 58 to 61 for compatability reasons.
 
-A downside for me at the moment is that it will funnel the derivation through a builder without `strictDeps`/`structuredAttrs`, but I guess `writeTextFile` needs to be tackled at some point anyway.
+Not sure I follow, does that mean it's fine if it's not available anymore?
 
-EDIT: https://github.com/NixOS/nixpkgs/pull/553372
+> Notice that this can also be verified without having to login by using strings:
+
+This only shows the libraries to be loaded (I believe to also get stuff dlopened at runtime?), but not whether it actually works though.
