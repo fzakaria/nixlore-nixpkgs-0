@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sem: 0.35.0 -> 0.36.0
-Date: Sun, 16 Aug 2026 13:22:31 +0000
-Message-ID: <523075.merged.1786886551@nixpkgs.nixlore.dev>
-In-Reply-To: <523075@nixpkgs.nixlore.dev>
-References: <523075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aacgain: 2.0.0-unstable-2022-07-12 -> 2.0.0-unstable-2022-07-13
+Date: Sun, 16 Aug 2026 18:33:45 +0000
+Message-ID: <523098.closed.1786905225@nixpkgs.nixlore.dev>
+In-Reply-To: <523098@nixpkgs.nixlore.dev>
+References: <523098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523098
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c02cb14bf7f898ef9ee1a1577cef50282857eff.
+Closed without merging.
