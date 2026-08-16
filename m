@@ -1,29 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.jsont: 0.2.0 -> 0.3.0
-Date: Sun, 16 Aug 2026 15:55:14 +0000
-Message-ID: <552968.c5308306308@nixpkgs.nixlore.dev>
-In-Reply-To: <552968@nixpkgs.nixlore.dev>
-References: <552968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.awkward: 2.12.0 -> 2.13.0
+Date: Sun, 16 Aug 2026 16:05:55 +0000
+Message-ID: <552783.c5308352253@nixpkgs.nixlore.dev>
+In-Reply-To: <552783@nixpkgs.nixlore.dev>
+References: <552783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552968#issuecomment-5308306308
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552783#issuecomment-5308352253
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@toastal wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: toastal is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 552783`
+Commit: `8eb553ff80351a2fe24a0490986fdd098837acb5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.awkward
+- python313Packages.awkward-cpp
+- python313Packages.awkward-pandas
+- python313Packages.correctionlib
+- python313Packages.mplhep
+- python313Packages.uproot
+- python314Packages.awkward
+- python314Packages.awkward-cpp
+- python314Packages.awkward-pandas
+- python314Packages.correctionlib
+- python314Packages.mplhep
+- python314Packages.uproot
