@@ -1,12 +1,12 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] jetbrains.*: move pkgs to by-name
-Date: Sun, 16 Aug 2026 15:37:25 +0000
-Message-ID: <551369.rc3792120457@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2026 15:39:40 +0000
+Message-ID: <551369.rc3792124888@nixpkgs.nixlore.dev>
 In-Reply-To: <551369.patch.e76f845b53b2@nixpkgs.nixlore.dev>
 References: <551369@nixpkgs.nixlore.dev> <551369.patch.e76f845b53b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551369#discussion_r3792120457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551369#discussion_r3792124888
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,16 +20,10 @@ Content-Transfer-Encoding: 8bit
 > +- The JetBrains IDEs have all been moved to the top-level:
 > +  - `jetbrains.idea` and `jetbrains.idea-oss` have been renamed to `intellij-idea` and `intellij-idea-oss` respectively.
 > +  - MPS and Gateway require a `jetbrains-` prefix (e.g. `jetbrains.mps` -> `jetbrains-mps`).
+> +  - All other IDEs have directly moved to the top-level with no prefix  (e.g. `jetbrains.pycharm` -> `pycharm`).
 
-Could match tha above explicit wording:
+Maybe worth mentioning what hasn't moved yet? E.g.,
 
-
-```suggestion
-  - `jetbrains.mps` and `jetbrains.gateway` have been renamed to `jetbrains-mps` and `jetbrains-gateway` respectively.
-```
-
-Maybe even clearer if split into two bullets:
-```suggestion
-  - `jetbrains.mps` has been renamed to `jetbrains-mps`.
-  - `jetbrains.gateway` has been renamed to `jetbrains-gateway`.
+```markdown
+  - `jetbrains.plugins` remains unchanged for now.
 ```
