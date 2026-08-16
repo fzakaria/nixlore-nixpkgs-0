@@ -1,66 +1,74 @@
-From: "Mershl" <Mershl@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: fex
-Date: Sun, 16 Aug 2026 10:03:38 +0000
-Message-ID: <553274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folia-major: support darwin
+Date: Sun, 16 Aug 2026 10:04:15 +0000
+Message-ID: <553228.c5306877981@nixpkgs.nixlore.dev>
+In-Reply-To: <553228@nixpkgs.nixlore.dev>
+References: <553228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553274
-X-GitHub-Login: Mershl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553228#issuecomment-5306877981
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 553228`
+Commit: [`865303bddabfca280cf75105f49bbebf99749468`](https://github.com/NixOS/nixpkgs/commit/865303bddabfca280cf75105f49bbebf99749468) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/865303bddabfca280cf75105f49bbebf99749468..pull/553228/head))
+Merge: [`b66ed94b515a69aef056b4ee52188b3b2a8bc08e`](https://github.com/NixOS/nixpkgs/commit/b66ed94b515a69aef056b4ee52188b3b2a8bc08e)
 
-build fex on aarch64-linux host
+Triggered by @chillcicada (116548943)
+Logs: https://github.com/chillcicada/nixpkgs-review-gha/actions/runs/31940423330/attempts/1
 
-### Can Hydra reproduce this build failure?
+Download packages from cache:
 
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/341568770
-
-### Relevant log output
-```console
-/nix/store/8p86z4mivdf7abg5xkvmllsjj9d3na50-fmt-12.2.0-dev/include/fmt/base.h:2260:45: error: implicit instantiation of undefined template 'fmt::detail::type_is_unformattable_for<fmt::join_view<__gnu_cxx::__normal_iterator<std::byte *, std::span<std::byte>::__iter_tag>, __gnu_cxx::__normal_iterator<std::byte *, std::span<std::byte>::__iter_tag>>, char>'
- 2260 |     type_is_unformattable_for<T, char_type> _;
-      |                                             ^
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
+  ' \
+  /nix/store/pnqdz3qf8fqvkm4xhkcbn407p5wq55fa-folia-major-0.6.15
 ```
-### Additional context
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
+  ' \
+  /nix/store/jmivr42grj1iwhcb3wnprbn8sq3xhr0r-folia-major-0.6.15
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
+  ' \
+  /nix/store/8i6ch8z5g484w66l26k9aix5hbx48gvk-folia-major-0.6.15
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-_No response_
-
-### System metadata
-
-.
-
-### Notify maintainers
-
-@andre4ik3
+- folia-major
 
 ---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- folia-major
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/553274
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- folia-major
