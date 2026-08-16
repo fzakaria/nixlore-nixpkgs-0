@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixbit: 1.0.0 -> 1.0.1
-Date: Sun, 16 Aug 2026 14:32:12 +0000
-Message-ID: <553282.c5307939863@nixpkgs.nixlore.dev>
-In-Reply-To: <553282@nixpkgs.nixlore.dev>
-References: <553282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i18next-cli: 1.67.8 -> 1.69.2
+Date: Sun, 16 Aug 2026 14:32:13 +0000
+Message-ID: <553330.c5307939925@nixpkgs.nixlore.dev>
+In-Reply-To: <553330@nixpkgs.nixlore.dev>
+References: <553330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553282#issuecomment-5307939863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553330#issuecomment-5307939925
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
