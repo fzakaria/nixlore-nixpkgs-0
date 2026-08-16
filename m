@@ -1,15 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imv: patch shebangs in bin/imv and bin/imv-dir
-Date: Sun, 16 Aug 2026 07:05:27 +0000
-Message-ID: <552715.merged.1786863927@nixpkgs.nixlore.dev>
-In-Reply-To: <552715@nixpkgs.nixlore.dev>
-References: <552715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.telega: use MELPA rolling instead of stable
+Date: Sun, 16 Aug 2026 07:32:04 +0000
+Message-ID: <552866.rc3791236837@nixpkgs.nixlore.dev>
+In-Reply-To: <552866.patch.8e91f475fa33@nixpkgs.nixlore.dev>
+References: <552866@nixpkgs.nixlore.dev> <552866.patch.8e91f475fa33@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552715
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552866#discussion_r3791236837
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3f1bef5adb14ad08ca0db8a9b9d2008e9411d1b.
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+> @@ -499,6 +499,8 @@ let
+>                substituteInPlace telega-sticker.el --replace '"ffmpeg' '"${pkgs.ffmpeg}/bin/ffmpeg'
+>  
+>                substituteInPlace telega-vvnote.el --replace '"ffmpeg' '"${pkgs.ffmpeg}/bin/ffmpeg'
+> +
+> +              substituteInPlace telega-tdlib-events.el --replace '"qrencode"' '"${pkgs.qrencode}/bin/qrencode"'
+
+```suggestion
+              substituteInPlace telega-tdlib-events.el --replace-fail '"qrencode"' '"${lib.getExe pkgs.qrencode}"'
+```
+
+nitpicking: new code should use these
