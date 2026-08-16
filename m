@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dr460nf1r3" <dr460nf1r3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] stb: 0-unstable-2023-01-29 -> 0-unstable-2026-04-15
-Date: Sun, 16 Aug 2026 14:57:29 +0000
-Message-ID: <546521.merged.1786892249@nixpkgs.nixlore.dev>
-In-Reply-To: <546521@nixpkgs.nixlore.dev>
-References: <546521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sweet-nova: fix version, use finalAttrs
+Date: Sun, 16 Aug 2026 16:31:52 +0000
+Message-ID: <546502.r4946645517@nixpkgs.nixlore.dev>
+In-Reply-To: <546502@nixpkgs.nixlore.dev>
+References: <546502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546521
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546502#pullrequestreview-4946645517
+X-GitHub-Login: dr460nf1r3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c948ef90bc462b570fb3a1cabbb713124f7372f9.
+Approved.
+
+Reviewed-by: dr460nf1r3 <dr460nf1r3@users.noreply.github.com>
