@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gretl: 2026a -> 2026b
-Date: Sun, 16 Aug 2026 14:35:56 +0000
-Message-ID: <515248.merged.1786890956@nixpkgs.nixlore.dev>
-In-Reply-To: <515248@nixpkgs.nixlore.dev>
-References: <515248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotify-qt: 4.0.3 -> 4.0.4
+Date: Sun, 16 Aug 2026 14:40:43 +0000
+Message-ID: <515524.merged.1786891243@nixpkgs.nixlore.dev>
+In-Reply-To: <515524@nixpkgs.nixlore.dev>
+References: <515524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515524
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c1203d77b3b4046cb156bd3bef6820c642e4f76.
+Merged into master as a7969e3a80f6bafe43a8e2f047ce57b9614ea59d.
