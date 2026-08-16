@@ -1,60 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hqplayer-desktop: 5.16.2-43 -> 6.0.2-3
-Date: Sun, 16 Aug 2026 06:23:25 +0000
-Message-ID: <553185.c5306103598@nixpkgs.nixlore.dev>
-In-Reply-To: <553185@nixpkgs.nixlore.dev>
-References: <553185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vampire: 5.0.1 -> 5.1.0
+Date: Sun, 16 Aug 2026 06:24:36 +0000
+Message-ID: <553227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553185#issuecomment-5306103598
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553227
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Vampire update and cleanup. Most of the HOL stuff is merged upstream, so next isabelle may use this version. Just some cleanup included alongside the version bump.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+Closes: #558080
 
-Command: `nixpkgs-review pr 553185`
-Commit: [`8b826cd88e287fe006b0406918dad7000782625d`](https://github.com/NixOS/nixpkgs/commit/8b826cd88e287fe006b0406918dad7000782625d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8b826cd88e287fe006b0406918dad7000782625d..pull/553185/head))
-Merge: [`dd8218956da60416255ad2875b97b131c61b253d`](https://github.com/NixOS/nixpkgs/commit/dd8218956da60416255ad2875b97b131c61b253d)
+## Things done
 
-Triggered by @yzhou216 (50000936)
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/31931182122/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/kz678fwq8fvc4kb2pkbz7salb82j7jsr-hqplayer-desktop-6.0.2-3-doc \
-  /nix/store/axqfx4bxp801h9cw28l1aqdx9n631p1r-hqplayer-desktop-6.0.2-3
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/p46vbsrh68y7vh2zcmmfz32n0a576hck-hqplayer-desktop-6.0.2-3-doc \
-  /nix/store/zqv0sblnv5s2libl44iyrwfav9b50s4m-hqplayer-desktop-6.0.2-3
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- hqplayer-desktop
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- hqplayer-desktop
+GitHub: https://github.com/NixOS/nixpkgs/pull/553227
+base-commit: 8d5cf88e289834be614315805755fb064f0fbad6
