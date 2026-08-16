@@ -1,62 +1,61 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/19] buckets: switch to finalAttrs pattern in appimageTools
-Date: Sun, 16 Aug 2026 16:56:19 +0000
-Message-ID: <553377.patch.97e8e4412593@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/19] buttercup-desktop: switch to finalAttrs pattern in appimageTools
+Date: Sun, 16 Aug 2026 16:56:20 +0000
+Message-ID: <553377.patch.f7e5116d2920@nixpkgs.nixlore.dev>
 In-Reply-To: <553377@nixpkgs.nixlore.dev>
 References: <553377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553377/commits/97e8e441259399790479d4d42acf2efe0f4870a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553377/commits/f7e5116d29206bc885d712548804fbae16a9c0dd
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bu/buckets/package.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+ pkgs/by-name/bu/buttercup-desktop/package.nix | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/bu/buckets/package.nix b/pkgs/by-name/bu/buckets/package.nix
-index 82926973f5dc..7994c3e02efa 100644
---- a/pkgs/by-name/bu/buckets/package.nix
-+++ b/pkgs/by-name/bu/buckets/package.nix
-@@ -26,25 +26,26 @@ let
-     }
-     .${system};
+diff --git a/pkgs/by-name/bu/buttercup-desktop/package.nix b/pkgs/by-name/bu/buttercup-desktop/package.nix
+index 2b172cb54e14..fc18eaa3f8da 100644
+--- a/pkgs/by-name/bu/buttercup-desktop/package.nix
++++ b/pkgs/by-name/bu/buttercup-desktop/package.nix
+@@ -4,26 +4,22 @@
+   appimageTools,
+ }:
  
-+in
+-let
 +appimageTools.wrapType2 (finalAttrs: {
-   pname = "buckets";
-   version = "0.80.0";
+   pname = "buttercup-desktop";
+   version = "2.28.1";
 +
    src = fetchurl {
--    url = "https://github.com/buckets/application/releases/download/v${version}/Buckets-linux-latest-${platform}-${version}.AppImage";
-+    url = "https://github.com/buckets/application/releases/download/v${finalAttrs.version}/Buckets-linux-latest-${platform}-${finalAttrs.version}.AppImage";
-     inherit hash;
+-    url = "https://github.com/buttercup/buttercup-desktop/releases/download/v${version}/Buttercup-linux-x86_64.AppImage";
++    url = "https://github.com/buttercup/buttercup-desktop/releases/download/v${finalAttrs.version}/Buttercup-linux-x86_64.AppImage";
+     sha256 = "sha256-iCuvs+FisYPvCmPVg1dhYMX+Lw3WmrMSRytdy6TLrxg=";
    };
--  appimageContents = appimageTools.extract { inherit pname version src; };
+-  appimageContents = appimageTools.extract { inherit pname src version; };
+-
 -in
 -appimageTools.wrapType2 {
--  inherit pname version src;
-+
-   extraPkgs = pkgs: (appimageTools.defaultFhsEnvArgs.multiPkgs pkgs) ++ [ pkgs.libsodium ];
-+
+-  inherit pname src version;
+ 
+   extraPkgs = pkgs: [ pkgs.libsecret ];
+ 
    extraInstallCommands = ''
-     source "${makeWrapper}/nix-support/setup-hook"
-     wrapProgram $out/bin/buckets
--    install -m 444 -D ${appimageContents}/buckets.desktop -t $out/share/applications
-+    install -m 444 -D ${finalAttrs.contents}/buckets.desktop -t $out/share/applications
-     substituteInPlace $out/share/applications/buckets.desktop \
-         --replace-fail 'Exec=AppRun' 'Exec=buckets'
-     for size in 16 32 48 64 128 256 512; do
--        install -m 444 -D ${appimageContents}/usr/share/icons/hicolor/''${size}x''${size}/apps/buckets.png \
-+        install -m 444 -D ${finalAttrs.contents}/usr/share/icons/hicolor/''${size}x''${size}/apps/buckets.png \
-           $out/share/icons/hicolor/''${size}x''${size}/apps/buckets.png
-     done
+-    install -m 444 -D ${appimageContents}/buttercup.desktop -t $out/share/applications
++    install -m 444 -D ${finalAttrs.contents}/buttercup.desktop -t $out/share/applications
+     substituteInPlace $out/share/applications/buttercup.desktop \
+-      --replace 'Exec=AppRun' 'Exec=${pname}'
+-    cp -r ${appimageContents}/usr/share/icons $out/share
++      --replace 'Exec=AppRun' 'Exec=buttercup-desktop'
++    cp -r ${finalAttrs.contents}/usr/share/icons $out/share
    '';
-@@ -60,4 +61,4 @@ appimageTools.wrapType2 {
-     ];
-     mainProgram = "buckets";
+ 
+   meta = {
+@@ -34,4 +30,4 @@ appimageTools.wrapType2 {
+     maintainers = [ ];
+     platforms = [ "x86_64-linux" ];
    };
 -}
 +})
