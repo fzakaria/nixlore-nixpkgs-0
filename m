@@ -1,129 +1,50 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.ipydatagrid: cleanup, fix
-Date: Sun, 16 Aug 2026 21:18:59 +0000
-Message-ID: <553444.patch.eddacd7a5ff7@nixpkgs.nixlore.dev>
-In-Reply-To: <553444@nixpkgs.nixlore.dev>
-References: <553444@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mautrix-signal: 26.07 -> 26.08
+Date: Sun, 16 Aug 2026 21:20:08 +0000
+Message-ID: <553445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553444/commits/eddacd7a5ff7bb7e6692361a32748537be33b02b
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553445
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ipydatagrid/default.nix    | 59 +++++++++++--------
- 1 file changed, 35 insertions(+), 24 deletions(-)
+https://mau.fi/blog/2026-08-mautrix-release/
+https://github.com/mautrix/signal/releases/v0.2608.0
 
-diff --git a/pkgs/development/python-modules/ipydatagrid/default.nix b/pkgs/development/python-modules/ipydatagrid/default.nix
-index 2b4c21903783..909eb2ffb0f2 100644
---- a/pkgs/development/python-modules/ipydatagrid/default.nix
-+++ b/pkgs/development/python-modules/ipydatagrid/default.nix
-@@ -2,45 +2,59 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pytestCheckHook,
- 
-+  # nativeBuildInputs
-+  yarn-berry_3,
-+
-+  # build-system
-   hatchling,
-   hatch-jupyter-builder,
-   jupyterlab,
-+
-+  # dependencies
-   bqplot,
-   ipywidgets,
-   pandas,
-   py2vega,
--  yarn-berry_3,
--}:
- 
--let
--  yarn-berry = yarn-berry_3;
--in
-+  # tests
-+  pytestCheckHook,
-+}:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "ipydatagrid";
-   version = "1.4.0";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "jupyter-widgets";
-     repo = "ipydatagrid";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-6jaIYgLbNXIYzM+mZIVMZ1CXOpcbVK5k9nzGjq5UdLI=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml package.json \
-+      --replace-fail 'jlpm' 'yarn'
-+  '';
-+
-+  yarnOfflineCache = yarn-berry_3.fetchYarnBerryDeps {
-+    inherit (finalAttrs) src;
-+    hash = "sha256-5KZl9mK6xNvy2XdWieH20hEZJ+h/KzvjOfpo78FlWpg=";
-+  };
-+
-+  nativeBuildInputs = [
-+    yarn-berry_3
-+    yarn-berry_3.yarnBerryConfigHook
-+  ];
-+
-   build-system = [
-     hatchling
-     hatch-jupyter-builder
-     jupyterlab
-   ];
- 
--  nativeBuildInputs = [
--    yarn-berry.yarnBerryConfigHook
--    yarn-berry
--  ];
--
-   dependencies = [
-     bqplot
-     ipywidgets
-@@ -48,25 +62,22 @@ buildPythonPackage rec {
-     py2vega
-   ];
- 
--  offlineCache = yarn-berry.fetchYarnBerryDeps {
--    inherit src;
--    hash = "sha256-5KZl9mK6xNvy2XdWieH20hEZJ+h/KzvjOfpo78FlWpg=";
--  };
--
--  preConfigure = ''
--    substituteInPlace pyproject.toml package.json \
--      --replace-fail 'jlpm' 'yarn'
--  '';
-+  pythonImportsCheck = [ "ipydatagrid" ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-   ];
- 
-+  disabledTests = [
-+    # Expects the pandas 2 table schema; pandas 3 tags string columns with `extDtype: "str"`
-+    "test_data_object_generation"
-+  ];
-+
-   meta = {
-     description = "Fast Datagrid widget for the Jupyter Notebook and JupyterLab";
-     homepage = "https://github.com/jupyter-widgets/ipydatagrid";
--    changelog = "https://github.com/jupyter-widgets/ipydatagrid/releases/tag/${version}";
-+    changelog = "https://github.com/jupyter-widgets/ipydatagrid/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ flokli ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553445
+base-commit: eb655e7fdbf8343bd15678ec95fe5de0320579f3
