@@ -1,98 +1,73 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wyoming-faster-whisper: 3.5.0 -> 3.6.0
-Date: Sun, 16 Aug 2026 11:39:10 +0000
-Message-ID: <553295.patch.d67eee933524@nixpkgs.nixlore.dev>
-In-Reply-To: <553295@nixpkgs.nixlore.dev>
-References: <553295@nixpkgs.nixlore.dev>
+Subject: Build failure: llvmPackages.libc
+Date: Sun, 16 Aug 2026 11:39:47 +0000
+Message-ID: <553296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553295/commits/d67eee9335249ef5c77f7a70bf67eff7ffac450d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553296
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OHF-Voice/wyoming-faster-whisper/releases/tag/v3.6.0
----
- .../home-automation/wyoming/faster-whisper.nix      | 13 +++++++++++--
- pkgs/by-name/wy/wyoming-faster-whisper/package.nix  |  9 +++++++--
- 2 files changed, 18 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/nixos/modules/services/home-automation/wyoming/faster-whisper.nix b/nixos/modules/services/home-automation/wyoming/faster-whisper.nix
-index c0851d190ec8..65163d32b7d2 100644
---- a/nixos/modules/services/home-automation/wyoming/faster-whisper.nix
-+++ b/nixos/modules/services/home-automation/wyoming/faster-whisper.nix
-@@ -10,6 +10,8 @@ let
-   cfg = config.services.wyoming.faster-whisper;
- 
-   inherit (lib)
-+    any
-+    hasInfix
-     mapAttrsToList
-     mkOption
-     mkEnableOption
-@@ -69,6 +71,7 @@ in
-                   "auto"
-                   "faster-whisper"
-                   "onnx-asr"
-+                  "qwen3-asr"
-                   "sherpa"
-                   "transformers"
-                 ];
-@@ -311,8 +314,13 @@ in
-     in
-     mkIf (cfg.servers != { }) {
-       assertions = mapAttrsToList (server: options: {
--        assertion = options.sttLibrary != "faster-whisper" -> options.initialPrompt == null;
--        message = "wyoming-faster-whisper/${server}: Initial prompt is only supported when using `faster-whisper` as `sttLibrary`.";
-+        assertion =
-+          !lib.elem options.sttLibrary [
-+            "faster-whisper"
-+            "qwen3-asr"
-+          ]
-+          -> options.initialPrompt == null;
-+        message = "wyoming-faster-whisper/${server}: Initial prompt is only supported when `sttLibrary` is `faster-whisper` or `qwen3-asr`.";
-       }) cfg.servers;
- 
-       systemd.services = mapAttrs' (
-@@ -321,6 +329,7 @@ in
-           finalPackage = cfg.package.overridePythonAttrs (oldAttrs: {
-             dependencies =
-               oldAttrs.dependencies
-+              ++ optionals (any (arg: hasInfix "--hass" arg) cfg.extraArgs) oldAttrs.optional-dependencies.hass
-               ++ optionals options.zeroconf.enable oldAttrs.optional-dependencies.zeroconf
-               ++ optionals (
-                 options.sttLibrary == "onnx-asr" || options.sttLibrary == "auto" && options.language == "ru"
-diff --git a/pkgs/by-name/wy/wyoming-faster-whisper/package.nix b/pkgs/by-name/wy/wyoming-faster-whisper/package.nix
-index 1a3fac7572b7..4522e9992f37 100644
---- a/pkgs/by-name/wy/wyoming-faster-whisper/package.nix
-+++ b/pkgs/by-name/wy/wyoming-faster-whisper/package.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "wyoming-faster-whisper";
--  version = "3.5.0";
-+  version = "3.6.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "OHF-Voice";
-     repo = "wyoming-faster-whisper";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+RmP552zsvWbxIpfhmKNdU4EZSeEImUdaF827g6Tuco=";
-+    hash = "sha256-E1B9Z0gcT5EnRFpfkPGV+c8uHwrpFYf9YqdZjgsnjNE=";
-   };
- 
-   build-system = with python3Packages; [
-@@ -44,6 +44,11 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     ]
-     ++ onnx-asr.optional-dependencies.cpu
-     ++ onnx-asr.optional-dependencies.hub;
-+    qwen3_asr = [
-+      onnxruntime
-+      tokenizers
-+    ];
-+    hass = [ aiohttp ];
-     zeroconf = [
-       wyoming
-     ]
+- Unstable (26.11)
+
+### Steps to reproduce
+
+Attempt to build `llvmPackages.libc`
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/job/nixpkgs/unstable/llvmPackages_21.libc.x86_64-linux
+
+### Relevant log output
+```console
+┃        > FAILED: [code=1] compiler-rt/lib/sanitizer_common/CMakeFiles/RTSanitizerCommon.x86_64.dir/sanitizer_platform_limits_posix.cpp.o
+┃        > /nix/store/xp4knvpm38spcs9rk4dyg1scrg14i9q0-clang-wrapper-21.1.8/bin/clang++ -DHAVE_RPC_XDR_H=0 -D__STDC_CONSTANT_MACROS -D__STDC_FORMAT_MACROS -D__STDC_LIMIT_MACROS -I/build/libc-src-21.1.8/compiler-rt/lib/sanitizer_common/.. …
+┃        > /build/libc-src-21.1.8/compiler-rt/lib/sanitizer_common/sanitizer_platform_limits_posix.cpp:160:10: fatal error: 'linux/scc.h' file not found
+┃        >   160 | #include <linux/scc.h>
+┃        >       |
+```
+### Additional context
+
+I think this may need the same patch as `llvmPackages.compiler-rt`: `# Linux removed `linux/scc.h`, which breaks building compiler-rt. Upstream LLVM has fixed it in LLVM 22 and 23.`
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.44, NixOS, 26.11 (Zokor), 26.11.20260813.0e251e2`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `/nix/store/31w94yhfpllma9jnlgavjkzsfs548ijx-source`
+
+### Notify maintainers
+
+@NixOS/llvm
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/553296
