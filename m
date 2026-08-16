@@ -1,67 +1,70 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/19] beyond-all-reason: switch to finalAttrs pattern in appimageTools
-Date: Sun, 16 Aug 2026 16:56:16 +0000
-Message-ID: <553377.patch.27d3b82417ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/19] bloomrpc: switch to finalAttrs pattern in appimageTools
+Date: Sun, 16 Aug 2026 16:56:17 +0000
+Message-ID: <553377.patch.2d2d9880595f@nixpkgs.nixlore.dev>
 In-Reply-To: <553377@nixpkgs.nixlore.dev>
 References: <553377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553377/commits/27d3b82417ee1d0aaec8659b1bbe207f16636aca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553377/commits/2d2d9880595f83ace0b0179551aa0afbecca6f0b
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/be/beyond-all-reason/package.nix | 17 +++++++----------
- 1 file changed, 7 insertions(+), 10 deletions(-)
+ pkgs/by-name/bl/bloomrpc/package.nix | 25 +++++++++----------------
+ 1 file changed, 9 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/by-name/be/beyond-all-reason/package.nix b/pkgs/by-name/be/beyond-all-reason/package.nix
-index 380da7ac703e..40d3f8ea0895 100644
---- a/pkgs/by-name/be/beyond-all-reason/package.nix
-+++ b/pkgs/by-name/be/beyond-all-reason/package.nix
-@@ -4,24 +4,21 @@
+diff --git a/pkgs/by-name/bl/bloomrpc/package.nix b/pkgs/by-name/bl/bloomrpc/package.nix
+index 6b05050caa79..f7f82bc88dac 100644
+--- a/pkgs/by-name/bl/bloomrpc/package.nix
++++ b/pkgs/by-name/bl/bloomrpc/package.nix
+@@ -4,33 +4,26 @@
    appimageTools,
-   openal,
  }:
+ 
 -let
-+
 +appimageTools.wrapType2 (finalAttrs: {
-   version = "1.2988.0";
-   pname = "beyond-all-reason";
+   pname = "bloomrpc";
+   version = "1.5.3";
  
    src = fetchurl {
--    url = "https://github.com/beyond-all-reason/BYAR-Chobby/releases/download/v${version}/Beyond-All-Reason-${version}.AppImage";
-+    url = "https://github.com/beyond-all-reason/BYAR-Chobby/releases/download/v${finalAttrs.version}/Beyond-All-Reason-${finalAttrs.version}.AppImage";
-     hash = "sha256-ZJW5BdxxqyrM2TJTO0SBp4BXt3ILyi77EZx73X8hqJE=";
+-    url = "https://github.com/uw-labs/${pname}/releases/download/${version}/BloomRPC-${version}.AppImage";
+-    name = "${pname}-${version}.AppImage";
++    url = "https://github.com/uw-labs/bloomrpc/releases/download/${finalAttrs.version}/BloomRPC-${finalAttrs.version}.AppImage";
++    name = "bloomrpc-${finalAttrs.version}.AppImage";
+     hash = "sha512-PebdYDpcplPN5y3mRu1mG6CXenYfYvBXNLgIGEr7ZgKnR5pIaOfJNORSNYSdagdGDb/B1sxuKfX4+4f2cqgb6Q==";
    };
--  appimageContents = appimageTools.extract { inherit pname version src; };
+ 
+-  appimageContents = appimageTools.extract {
+-    inherit pname src version;
+-  };
 -in
 -appimageTools.wrapType2 {
--  inherit pname version src;
- 
-   extraPkgs = pkgs: [ openal ];
+-  inherit pname src version;
+-
+   profile = ''
+     export LC_ALL=C.UTF-8
+   '';
  
    extraInstallCommands = ''
--    install -m 444 -D ${appimageContents}/beyond-all-reason.desktop $out/share/applications/beyond-all-reason.desktop
--    install -m 444 -D ${appimageContents}/beyond-all-reason.png \
-+    install -m 444 -D ${finalAttrs.contents}/beyond-all-reason.desktop $out/share/applications/beyond-all-reason.desktop
-+    install -m 444 -D ${finalAttrs.contents}/beyond-all-reason.png \
-       $out/share/icons/hicolor/256x256/apps/beyond-all-reason.png
-     substituteInPlace $out/share/applications/beyond-all-reason.desktop \
-       --replace-fail 'Exec=AppRun' 'Exec=beyond-all-reason'
-@@ -30,7 +27,7 @@ appimageTools.wrapType2 {
+-    install -m 444 -D ${appimageContents}/${pname}.desktop $out/share/applications/${pname}.desktop
+-    install -m 444 -D ${appimageContents}/${pname}.png \
+-      $out/share/icons/hicolor/512x512/apps/${pname}.png
+-    substituteInPlace $out/share/applications/${pname}.desktop \
+-      --replace 'Exec=AppRun' 'Exec=${pname}'
++    install -m 444 -D ${finalAttrs.contents}/bloomrpc.desktop $out/share/applications/bloomrpc.desktop
++    install -m 444 -D ${finalAttrs.contents}/bloomrpc.png \
++      $out/share/icons/hicolor/512x512/apps/bloomrpc.png
++    substituteInPlace $out/share/applications/bloomrpc.desktop \
++      --replace-fail 'Exec=AppRun' 'Exec=bloomrpc'
+   '';
+ 
    meta = {
-     homepage = "https://www.beyondallreason.info/";
-     downloadPage = "https://www.beyondallreason.info/download";
--    changelog = "https://github.com/beyond-all-reason/BYAR-Chobby/releases/tag/v${version}";
-+    changelog = "https://github.com/beyond-all-reason/BYAR-Chobby/releases/tag/v${finalAttrs.version}";
-     description = "Free Real Time Strategy Game with a grand scale and full physical simulation in a sci-fi setting";
-     license = lib.licenses.gpl2Plus;
+@@ -44,4 +37,4 @@ appimageTools.wrapType2 {
+     maintainers = with lib.maintainers; [ zoedsoupe ];
      platforms = [ "x86_64-linux" ];
-@@ -38,4 +35,4 @@ appimageTools.wrapType2 {
-       kiyotoko
-     ];
    };
 -}
 +})
