@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llmfit: 1.1.8 -> 1.1.9
-Date: Sun, 16 Aug 2026 06:23:08 +0000
-Message-ID: <553226.patch.8248e18b44c3@nixpkgs.nixlore.dev>
-In-Reply-To: <553226@nixpkgs.nixlore.dev>
-References: <553226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hqplayer-desktop: 5.16.2-43 -> 6.0.2-3
+Date: Sun, 16 Aug 2026 06:23:25 +0000
+Message-ID: <553185.c5306103598@nixpkgs.nixlore.dev>
+In-Reply-To: <553185@nixpkgs.nixlore.dev>
+References: <553185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553226/commits/8248e18b44c35081ad7c472d78fd810cfcf2b321
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553185#issuecomment-5306103598
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ll/llmfit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ll/llmfit/package.nix b/pkgs/by-name/ll/llmfit/package.nix
-index 94f1e81b85dc..9f53c13fe98b 100644
---- a/pkgs/by-name/ll/llmfit/package.nix
-+++ b/pkgs/by-name/ll/llmfit/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "llmfit";
--  version = "1.1.8";
-+  version = "1.1.9";
- 
-   src = fetchFromGitHub {
-     owner = "AlexsJones";
-     repo = "llmfit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6mARQqRsPtsN0WAp4oKqG1jl062BqDJ1D9AZBLomel8=";
-+    hash = "sha256-DCJ6TtPza/pA8cbYiVBiK2iyOB2gwSIZsJuL2GeB810=";
-   };
- 
--  cargoHash = "sha256-iUh9VBtDfuil96av1I5XlO/mZ/Q9HccBJitBfJ+i69A=";
-+  cargoHash = "sha256-sKfG6kiqkCZ5vlG71cjR7aMNBGe7RoZCiQogYDywMC4=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+
+Command: `nixpkgs-review pr 553185`
+Commit: [`8b826cd88e287fe006b0406918dad7000782625d`](https://github.com/NixOS/nixpkgs/commit/8b826cd88e287fe006b0406918dad7000782625d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8b826cd88e287fe006b0406918dad7000782625d..pull/553185/head))
+Merge: [`dd8218956da60416255ad2875b97b131c61b253d`](https://github.com/NixOS/nixpkgs/commit/dd8218956da60416255ad2875b97b131c61b253d)
+
+Triggered by @yzhou216 (50000936)
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/31931182122/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/kz678fwq8fvc4kb2pkbz7salb82j7jsr-hqplayer-desktop-6.0.2-3-doc \
+  /nix/store/axqfx4bxp801h9cw28l1aqdx9n631p1r-hqplayer-desktop-6.0.2-3
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/p46vbsrh68y7vh2zcmmfz32n0a576hck-hqplayer-desktop-6.0.2-3-doc \
+  /nix/store/zqv0sblnv5s2libl44iyrwfav9b50s4m-hqplayer-desktop-6.0.2-3
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- hqplayer-desktop
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- hqplayer-desktop
