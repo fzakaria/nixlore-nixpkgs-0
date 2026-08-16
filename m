@@ -1,30 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nemo-relay: init at 0.7.3
-Date: Sun, 16 Aug 2026 13:33:05 +0000
-Message-ID: <553322.rc3791861631@nixpkgs.nixlore.dev>
-In-Reply-To: <553322.patch.c3e8a9ccb72f@nixpkgs.nixlore.dev>
-References: <553322@nixpkgs.nixlore.dev> <553322.patch.c3e8a9ccb72f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-lsp-ruff: 2.3.1 -> 2.3.2
+Date: Sun, 16 Aug 2026 13:33:15 +0000
+Message-ID: <553130.r4946294089@nixpkgs.nixlore.dev>
+In-Reply-To: <553130@nixpkgs.nixlore.dev>
+References: <553130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553322#discussion_r3791861631
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553130#pullrequestreview-4946294089
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nemo-relay/default.nix b/pkgs/development/python-modules/nemo-relay/default.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +    "python/tests/test_dynamic_plugin_host.py::test_worker_activation_executes_and_releases_callbacks"
-> +    "python/tests/test_dynamic_plugin_host.py::test_worker_activation_finalizer_never_waits_on_python_thread"
-> +  ];
-> +
-> +  meta = {
-> +    description = "Python bindings for the NeMo Relay agent runtime";
-> +    homepage = "https://github.com/NVIDIA/NeMo-Relay";
-> +    maintainers = with lib.maintainers; [ SuperSandro2000 ];
+Approved.
 
-```suggestion
-    maintainers = with lib.maintainers; [ SuperSandro2000 ];
-    teams = [ lib.teams.cuda ];
-```
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
