@@ -1,42 +1,42 @@
-From: "rebizzz" <rebizzz@users.noreply.github.com>
+From: "ReBiz" <70316178+rebizzz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lact: 0.9.1 -> 0.10.0
-Date: Sun, 16 Aug 2026 09:57:44 +0000
-Message-ID: <553272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lact: 0.9.1 -> 0.10.0
+Date: Sun, 16 Aug 2026 09:57:45 +0000
+Message-ID: <553272.patch.2fcdc0468c0b@nixpkgs.nixlore.dev>
+In-Reply-To: <553272@nixpkgs.nixlore.dev>
+References: <553272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553272/commits/2fcdc0468c0b34828ace7cd591074217f97963c1
 X-GitHub-Login: rebizzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-
-Updated `lact` from `0.9.1` to `0.10.0`.
-Closes #552950
-
-Diff: https://github.com/ilya-zlobintsev/LACT/compare/v0.9.1...v0.10.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] NixOS tests in nixos/tests.
-  - [x] Package tests at `passthru.tests`.
-  - [ ] Tests in lib/tests or pkgs/test for functions and "core" functionality.
-  - [x] Ran `nixpkgs-review` on this PR.
-  - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
-- [x] Follows the automation/AI policy.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553272
-base-commit: c924c21d1abafdad2c0943ab71556883c5517371
+ pkgs/by-name/la/lact/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/la/lact/package.nix b/pkgs/by-name/la/lact/package.nix
+index 26aaa4854f0f..836a53e5cd40 100644
+--- a/pkgs/by-name/la/lact/package.nix
++++ b/pkgs/by-name/la/lact/package.nix
+@@ -26,16 +26,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lact";
+-  version = "0.9.1";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ilya-zlobintsev";
+     repo = "LACT";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/b5Cfexi/RtE3DkON5J3dc4aEX6aLZvIcAhsg6Kdv7M=";
++    hash = "sha256-dLy/q+PfnHfNJ/PS7Y7MVfiZ5ZoYM+6PpHrUTpdvCp4=";
+   };
+ 
+-  cargoHash = "sha256-XV37VRbCaxySMgEqXmIA0TUpI9uR+6jGOzdMlEfWxDw=";
++  cargoHash = "sha256-h1czRa3xBXhQYZlNHo2psGD7r3AnDiplUWauO4+/l30=";
+ 
+   nativeBuildInputs = [
+     pkg-config
