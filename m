@@ -1,22 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_23.libllvm: disable dsymutil codesign test
-Date: Sun, 16 Aug 2026 22:47:37 +0000
-Message-ID: <552246.r4947486055@nixpkgs.nixlore.dev>
-In-Reply-To: <552246@nixpkgs.nixlore.dev>
-References: <552246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opensurge: 0.6.1.2 -> 0.6.1.3
+Date: Sun, 16 Aug 2026 22:49:00 +0000
+Message-ID: <552422.merged.1786920540@nixpkgs.nixlore.dev>
+In-Reply-To: <552422@nixpkgs.nixlore.dev>
+References: <552422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552246#pullrequestreview-4947486055
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552422
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but 423 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
-  git rebase --onto 43e023d92ee35b9c363036518abeaa2c991e2763 ba5559be4800918afd19684be61a0d2461451316
-  git push --force-with-lease
-  ```
+Merged into master as 369d66816d1996b59a8e04d1c3b60b256bd3b6d4.
