@@ -1,74 +1,79 @@
 From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/17] ocamlPackages.ocplib_stuff: init at 0.4.0
-Date: Sun, 16 Aug 2026 07:19:43 +0000
-Message-ID: <553241.patch.a5ac99750f03@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/17] ocamlPackages.jsonoo: init at 0.3.0
+Date: Sun, 16 Aug 2026 07:19:44 +0000
+Message-ID: <553241.patch.eaec534a0244@nixpkgs.nixlore.dev>
 In-Reply-To: <553241@nixpkgs.nixlore.dev>
 References: <553241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553241/commits/a5ac99750f0388277a619fe48315df718c0000cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553241/commits/eaec534a0244b26019a809b10a583d213d25a6eb
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/ocplib_stuff/default.nix    | 35 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/ocplib_stuff/default.nix
+ .../ocaml-modules/jsonoo/default.nix          | 40 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/jsonoo/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/ocplib_stuff/default.nix b/pkgs/development/ocaml-modules/ocplib_stuff/default.nix
+diff --git a/pkgs/development/ocaml-modules/jsonoo/default.nix b/pkgs/development/ocaml-modules/jsonoo/default.nix
 new file mode 100644
-index 000000000000..e1e359477a43
+index 000000000000..2f3e66226b74
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/ocplib_stuff/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/ocaml-modules/jsonoo/default.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
 +  buildDunePackage,
 +  fetchFromGitHub,
-+  ppx_expect,
-+  ppx_inline_test,
++  ojs,
++  gen_js_api,
 +}:
 +
 +buildDunePackage (finalAttrs: {
-+  pname = "ocplib_stuff";
-+  version = "0.4.0";
++  pname = "jsonoo";
++  version = "0.3.0";
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "OCamlPro";
-+    repo = "ocplib_stuff";
++    owner = "mlantas";
++    repo = "jsonoo";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-eTRdsJttkIthdgGbBEosjgrzES29kgQV2WaIAGCixTo=";
++    hash = "sha256-BElpGAAIiC6Y7TY7yTW60Er5YJVwbn179+vdOZB4jNY=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    ppx_expect
-+    ppx_inline_test
++  nativeBuildInputs = [
++    gen_js_api
 +  ];
 +
-+  doCheck = true;
++  propagatedBuildInputs = [
++    ojs
++    gen_js_api
++  ];
++
++  # Depends on unpackaged webtest
++  doCheck = false;
 +
 +  meta = {
-+    description = "Some basic stuff that is used in some OCP libraries and applications";
-+    homepage = "https://github.com/OCamlPro/ocplib_stuff";
-+    license = lib.licenses.WITH lib.licenses.lgpl21Only lib.licenses.ocamlLgplLinkingException;
++    description = "JSON library for Js_of_ocaml";
++    homepage = "https://github.com/mlantas/jsonoo";
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.sempiternal-aurora ];
 +  };
 +})
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index a5ee7c6e3994..44a0ca0f008f 100644
+index 44a0ca0f008f..4b1d08908419 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1563,6 +1563,8 @@ let
+@@ -1021,6 +1021,8 @@ let
  
-         ocplib-simplex_0_4 = callPackage ../development/ocaml-modules/ocplib-simplex/0_4.nix { };
+         jsonm = callPackage ../development/ocaml-modules/jsonm { };
  
-+        ocplib_stuff = callPackage ../development/ocaml-modules/ocplib_stuff { };
++        jsonoo = callPackage ../development/ocaml-modules/jsonoo { };
 +
-         ocsigen-ppx-rpc = callPackage ../development/ocaml-modules/ocsigen-ppx-rpc { };
+         jsont = callPackage ../development/ocaml-modules/jsont { };
  
-         ocsigen_server = callPackage ../development/ocaml-modules/ocsigen-server { };
+         jsonrpc = callPackage ../development/ocaml-modules/ocaml-lsp/jsonrpc.nix { };
