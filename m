@@ -1,51 +1,30 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "Sergei Volkov" <taranarmo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] julia_110{,-bin}: 1.10.11 -> 1.10.12; julia_112{,-bin}: 1.12.6 -> 1.12.7; julia_19{,-bin}: drop alias
-Date: Sun, 16 Aug 2026 08:45:52 +0000
-Message-ID: <553258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] julia_19: drop alias
+Date: Sun, 16 Aug 2026 08:45:53 +0000
+Message-ID: <553258.patch.7f13fe031110@nixpkgs.nixlore.dev>
+In-Reply-To: <553258@nixpkgs.nixlore.dev>
+References: <553258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553258/commits/7f13fe031110a01d3eec39ca50051f48d029f87b
 X-GitHub-Login: taranarmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes version bump for branches 1.10 and 1.12 and drops aliases for 1.9 which throws error indicating that it's EOL.
-1.13.0 is also on its way thus may be added as well.
-Branch 1.11 is getting backports thus seems to be alive though EOL was reached a while ago, maybe we should expect a release soon as well.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553258
-base-commit: 8411df742f0a7e47b95bff1207ba139b14b7f167
+ pkgs/top-level/aliases.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 66eb84d58c52..4eb83ff233c4 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1178,7 +1178,6 @@ mapAliases {
+   joplin = joplin-cli; # Added 2025-11-03
+   jscoverage = throw "jscoverage has been removed, as it was broken"; # Added 2025-08-25
+   jsduck = throw "jsduck has been removed, as it was broken and unmaintained upstream."; # Added 2025-12-02
+-  julia_19 = throw "Julia 1.9 has reached its end of life and 'julia_19' has been removed. Please use a supported version."; # Added 2025-10-29
+   julia_19-bin = throw "Julia 1.9 has reached its end of life and 'julia_19-bin' has been removed. Please use a supported version."; # Added 2025-10-29
+   jwm-settings-manager = throw "'jwm-settings-manager' has been removed, as it is unmaintained upstream"; # Added 2026-08-01
+   k3s_1_30 = throw "'k3s_1_30' has been removed from nixpkgs as it has reached end of life"; # Added 2025-09-01
