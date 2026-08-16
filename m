@@ -1,70 +1,33 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Artemis Tosini" <artemis.tosini@obsidian.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] sqlite, sqlite-analyzer: 3.53.1 -> 3.53.3
-Date: Sun, 16 Aug 2026 06:36:47 +0000
-Message-ID: <553231.patch.0943f3a9c119@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] sqlite: Do not run tests on BSD
+Date: Sun, 16 Aug 2026 06:36:48 +0000
+Message-ID: <553231.patch.f8b391b67e45@nixpkgs.nixlore.dev>
 In-Reply-To: <553231@nixpkgs.nixlore.dev>
 References: <553231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553231/commits/0943f3a9c11955d09d1b3aa66f42d24536c57e8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553231/commits/f8b391b67e45914bc3d1f03ae9853b9bf33a641c
 X-GitHub-Login: proski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- https://sqlite.org/releaselog/3_53_2.html
-- https://sqlite.org/releaselog/3_53_3.html
-
-(cherry picked from commit 703a55ddf48d1ebb4ace62665dfec573e7cbe933)
+(cherry picked from commit 0d4e839df40466e2020ee321da299ba63c6a0e9b)
 ---
- pkgs/development/libraries/sqlite/default.nix | 6 +++---
- pkgs/development/libraries/sqlite/tools.nix   | 4 ++--
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/sqlite/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index bc27578cda3d..2672613e357e 100644
+index 2672613e357e..07ebaf36371c 100644
 --- a/pkgs/development/libraries/sqlite/default.nix
 +++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -28,17 +28,17 @@ in
+@@ -132,7 +132,8 @@ stdenv.mkDerivation rec {
+   '';
  
- stdenv.mkDerivation rec {
-   pname = "sqlite${lib.optionalString interactive "-interactive"}";
--  version = "3.53.1";
-+  version = "3.53.3";
+   # SQLite’s tests are unreliable on Darwin. Sometimes they run successfully, but often they do not.
+-  doCheck = !stdenv.hostPlatform.isDarwin;
++  # The tests are only defined for Darwin, Linux, Windows, and OpenBSD, not any other unix-like OS.
++  doCheck = stdenv.hostPlatform.isLinux;
+   # When tcl is not available, only run test targets that don't need it.
+   checkTarget = lib.optionalString stdenv.hostPlatform.isStatic "fuzztest sourcetest";
  
-   # nixpkgs-update: no auto update
-   # NB! Make sure to update ./tools.nix src (in the same directory).
-   src = fetchurl {
-     url = "https://sqlite.org/2026/sqlite-src-${archiveVersion version}.zip";
--    hash = "sha256-GytXVdkGTE1dGwv1MHtIsImWPikcQMxzUTGKobYcRg4=";
-+    hash = "sha256-u4C/ijv/wZJBzoq6WkvHTpw5gAE8sLXw8JdqmVFpQq8=";
-   };
-   docsrc = fetchurl {
-     url = "https://sqlite.org/2026/sqlite-doc-${archiveVersion version}.zip";
--    hash = "sha256-n9Bgv33YwseOdBHQb7gdyKqgWeth7sgMZeBlioVFtDM=";
-+    hash = "sha256-Fo+Zhph2vPTbjZPvoqSDqcgVNlN9AZAMWM110KZ8yic=";
-   };
- 
-   outputs = [
-diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
-index 9755b3733273..dfbcad20cad9 100644
---- a/pkgs/development/libraries/sqlite/tools.nix
-+++ b/pkgs/development/libraries/sqlite/tools.nix
-@@ -19,14 +19,14 @@ let
-     }:
-     stdenv.mkDerivation rec {
-       inherit pname;
--      version = "3.53.1";
-+      version = "3.53.3";
- 
-       # nixpkgs-update: no auto update
-       src =
-         assert version == sqlite.version;
-         fetchurl {
-           url = "https://sqlite.org/2026/sqlite-src-${archiveVersion version}.zip";
--          hash = "sha256-GytXVdkGTE1dGwv1MHtIsImWPikcQMxzUTGKobYcRg4=";
-+          hash = "sha256-u4C/ijv/wZJBzoq6WkvHTpw5gAE8sLXw8JdqmVFpQq8=";
-         };
- 
-       nativeBuildInputs = [ unzip ];
