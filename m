@@ -1,36 +1,15 @@
-From: "Nicholas Malcolm" <bubylou@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_vintagestory:_1.22.6_=E2=86=92_1.22.7?=
-Date: Sun, 16 Aug 2026 17:17:50 +0000
-Message-ID: <553384.patch.3e1f44784c29@nixpkgs.nixlore.dev>
-In-Reply-To: <553384@nixpkgs.nixlore.dev>
-References: <553384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mount-zip: 1.12 -> 1.16
+Date: Sun, 16 Aug 2026 17:18:15 +0000
+Message-ID: <553374.merged.1786900695@nixpkgs.nixlore.dev>
+In-Reply-To: <553374@nixpkgs.nixlore.dev>
+References: <553374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553384/commits/3e1f44784c2980ae90507eec236140a3eee9eeea
-X-GitHub-Login: bubylou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553374
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vintagestory/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
-index a4d9d31c98c9..81f5358e683c 100644
---- a/pkgs/by-name/vi/vintagestory/package.nix
-+++ b/pkgs/by-name/vi/vintagestory/package.nix
-@@ -27,11 +27,11 @@ assert waylandSupport -> libxkbcommon != null;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vintagestory";
--  version = "1.22.6";
-+  version = "1.22.7";
- 
-   src = fetchurl {
-     url = "https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_${finalAttrs.version}.tar.gz";
--    hash = "sha256-xJPyaYklEq2BeUX9+7hNPI6WC6ibcQDS+sKeqKYSh3A=";
-+    hash = "sha256-SDzGgnpQwIxcQczQJixvEiPBBOVMpxNcRmBSeNifXeE=";
-   };
- 
-   __structuredAttrs = true;
+Merged into release-26.05 as 3e1cc6fcaea73f97935e80718e9f7e69f1b689af.
