@@ -1,15 +1,17 @@
 From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.plumbum on aarch64-darwin
-Date: Sun, 16 Aug 2026 10:33:42 +0000
-Message-ID: <551001.closed.1786876422@nixpkgs.nixlore.dev>
-In-Reply-To: <551001@nixpkgs.nixlore.dev>
-References: <551001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mindustry: remove @chkno and @TheKostins from maintainers
+Date: Sun, 16 Aug 2026 10:39:15 +0000
+Message-ID: <550830.r4945980302@nixpkgs.nixlore.dev>
+In-Reply-To: <550830@nixpkgs.nixlore.dev>
+References: <550830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550830#pullrequestreview-4945980302
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
