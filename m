@@ -1,24 +1,51 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.trezor: 0.20.0 -> 0.20.2
-Date: Sun, 16 Aug 2026 12:51:49 +0000
-Message-ID: <553308@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.trezor: 0.20.0 -> 0.20.2
+Date: Sun, 16 Aug 2026 12:51:50 +0000
+Message-ID: <553308.patch.cd8b7116a1c2@nixpkgs.nixlore.dev>
+In-Reply-To: <553308@nixpkgs.nixlore.dev>
+References: <553308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553308/commits/cd8b7116a1c2c90020a55047c8a94db134dda363
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #547748.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit efabce55eaeabb5476b80f2adc4870414353a5f7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553308
-base-commit: 902b391aff6daefcc33cdea4720941716ef4cb76
+ pkgs/development/python-modules/trezor/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/trezor/default.nix b/pkgs/development/python-modules/trezor/default.nix
+index 6b124472de72..cc6a730bc3da 100644
+--- a/pkgs/development/python-modules/trezor/default.nix
++++ b/pkgs/development/python-modules/trezor/default.nix
+@@ -3,7 +3,7 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  hatchling,
++  flit-core,
+   pytestCheckHook,
+   pytest-random-order,
+   # dependencies
+@@ -30,15 +30,15 @@
+ 
+ buildPythonPackage rec {
+   pname = "trezor";
+-  version = "0.20.0";
++  version = "0.20.2";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-TAmOIDFbJxZnOr3vQCgi5xiRAVmMfAPyN0ndIBDuJQQ=";
++    hash = "sha256-CrPOu0T+y1Mrd9WitAG1AYeh1wtyUabMLfVJTlL/31c=";
+   };
+ 
+-  build-system = [ hatchling ];
++  build-system = [ flit-core ];
+ 
+   dependencies = [
+     click
