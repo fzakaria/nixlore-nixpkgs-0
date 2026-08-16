@@ -1,27 +1,27 @@
-From: "johnhamelink" <johnhamelink@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.calc-currency: init at 0-unstable-2024-12-07
-Date: Sun, 16 Aug 2026 16:46:30 +0000
-Message-ID: <552840.rc3792259933@nixpkgs.nixlore.dev>
-In-Reply-To: <552840.rc3791012194@nixpkgs.nixlore.dev>
-References: <552840@nixpkgs.nixlore.dev> <552840.rc3791012194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] omniwm: init at 0.6.3
+Date: Sun, 16 Aug 2026 16:52:49 +0000
+Message-ID: <553034.rc3792271764@nixpkgs.nixlore.dev>
+In-Reply-To: <553034.patch.622f9b32a385@nixpkgs.nixlore.dev>
+References: <553034@nixpkgs.nixlore.dev> <553034.patch.622f9b32a385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552840#discussion_r3792259933
-X-GitHub-Login: johnhamelink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553034#discussion_r3792271764
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/calc-currency/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/calc-currency/package.nix
-> @@ -0,0 +1,38 @@
+> diff --git a/pkgs/by-name/om/omniwm/package.nix b/pkgs/by-name/om/omniwm/package.nix
+> @@ -0,0 +1,59 @@
 > [...]
-> +  ];
+> +  '';
 > +
-> +  passthru.updateScript = gitUpdater { };
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  # No version checks are possible as `omniwmctl version` expects a running OmniWM instance with IPC enabled.
 > +
 > +  meta = {
-> +    homepage = "https://github.com/jws85/calc-currency";
-> +    description = "Add currency units to Emacs Calc";
-> +    license = lib.licenses.gpl3Plus;
+> +    description = "MacOS Niri and Hyprland inspired tiling window manager";
 
-Done: https://github.com/jws85/calc-currency/issues/6
+nitpick but MacOS should be macOS here
