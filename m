@@ -1,21 +1,21 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "pinarruiz" <pinarruiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slang-server: init at 0.2.10
-Date: Sun, 16 Aug 2026 19:21:39 +0000
-Message-ID: <551676.rc3792621412@nixpkgs.nixlore.dev>
-In-Reply-To: <551676.rc3792540419@nixpkgs.nixlore.dev>
-References: <551676@nixpkgs.nixlore.dev> <551676.rc3792540419@nixpkgs.nixlore.dev>
+Subject: Re: `sane-airscan`: `libsane-airscan.so.1` No such file or directory
+Date: Sun, 16 Aug 2026 19:23:13 +0000
+Message-ID: <551744.c5309238432@nixpkgs.nixlore.dev>
+In-Reply-To: <551744@nixpkgs.nixlore.dev>
+References: <551744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551676#discussion_r3792621412
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551744#issuecomment-5309238432
+X-GitHub-Login: pinarruiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sl/slang-server/package.nix b/pkgs/by-name/sl/slang-server/package.nix
+> I imagine you test the content of LD_LIBRARY_PATH by opening a terminal emulator inside a graphical session. The display manager of the session is responsible for applying the option environment.sessionVariables. Are you by any chance using an uncommon display manager?
 
-upstream builds on most platforms including windows:
+I'm using hyprland, i have it enabled via [nix options](https://search.nixos.org/options?channel=26.05&query=programs.hyprland) and [home manager](https://home-manager-options.extranix.com/?query=wayland.windowManager.hyprland&release=release-26.05)
 
-https://github.com/hudson-trading/slang-server/releases/tag/v0.2.10
+> Do you have the environment variable set correctly in a tty (CTRL+ALT+F3) ? Do you have the environment variable set correctly with the most vanilla gnome+gdm ?
 
-But I'm going limit it to UNIX platforms for now
+Yep, so the variable gets lost at somepoint by Hyprland, because on a `tty` it's there, with the `/etc/sane-libs`
