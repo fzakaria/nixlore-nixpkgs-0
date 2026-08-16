@@ -1,30 +1,50 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noise-repellent: 0.2.0 -> 0.3.2
-Date: Sun, 16 Aug 2026 02:08:23 +0000
-Message-ID: <553138.rc3790734439@nixpkgs.nixlore.dev>
-In-Reply-To: <553138.patch.d1b134401de7@nixpkgs.nixlore.dev>
-References: <553138@nixpkgs.nixlore.dev> <553138.patch.d1b134401de7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] hqplayer-desktop: 5.16.2-43 -> 6.0.2-3
+Date: Sun, 16 Aug 2026 02:09:33 +0000
+Message-ID: <553185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553138#discussion_r3790734439
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553185
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libspecbleach/package.nix b/pkgs/by-name/li/libspecbleach/package.nix
-> @@ -2,36 +2,39 @@
-> [...]
->    ];
->  
->    meta = {
->      description = "C library for audio noise reduction";
->      homepage = "https://github.com/lucianodato/libspecbleach";
-> -    license = lib.licenses.lgpl2;
-> +    changelog = "https://github.com/lucianodato/libspecbleach/releases/tag/v${finalAttrs.version}";
-> +    license = lib.licenses.lgpl3Only;
+@nixos/darwin-maintainers
+I don't have a darwin machine.  Please help me test it if you can.  Thanks!
 
-```suggestion
-    license = lib.licenses.lgpl2Plus;
-```
-see upstream readme and LICENSE file
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553185
+base-commit: 29559bdc8fb34e51837dd5dae865eb6f20f42be3
