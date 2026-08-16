@@ -1,27 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rush-lyrics: 6.5.2 -> 6.5.3
-Date: Sun, 16 Aug 2026 22:54:47 +0000
-Message-ID: <553408.c5310090243@nixpkgs.nixlore.dev>
-In-Reply-To: <553408@nixpkgs.nixlore.dev>
-References: <553408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmpp-dns: 0.6.3 -> 0.6.4
+Date: Sun, 16 Aug 2026 22:55:57 +0000
+Message-ID: <553270.merged.1786920957@nixpkgs.nixlore.dev>
+In-Reply-To: <553270@nixpkgs.nixlore.dev>
+References: <553270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553408#issuecomment-5310090243
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553270
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 553408`
-Commit: `bcf0abea10c2c997a8da2c5cec37281a04d6cbb2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rush-lyrics
+Merged into master as 2b2e56e51515543e3cac1a5d087316a5ebdcc7e9.
