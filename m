@@ -1,146 +1,95 @@
 From: "AhmedAmrNabil" <ahmedamr24680@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] gpu-screen-recorder-ui: init at 1.13.5
-Date: Sun, 16 Aug 2026 15:15:18 +0000
-Message-ID: <553352.patch.71c1410b5b0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/gpu-screen-recorder: add UI option with UI and notification package
+Date: Sun, 16 Aug 2026 15:15:19 +0000
+Message-ID: <553352.patch.72561e1ba46f@nixpkgs.nixlore.dev>
 In-Reply-To: <553352@nixpkgs.nixlore.dev>
 References: <553352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553352/commits/71c1410b5b0f3a383c53e1f4e94cd955e0a4cb2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553352/commits/72561e1ba46fdafb87b4fc3a8ef9b5e40cda3bce
 X-GitHub-Login: AhmedAmrNabil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 437771eb5962731b2242e67192f96f163d4be27a)
----
- .../gp/gpu-screen-recorder-ui/package.nix     | 120 ++++++++++++++++++
- 1 file changed, 120 insertions(+)
- create mode 100644 pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
+add option for ui.enable to install gsr-ui package and setup correct set_cap for hotkeys
 
-diff --git a/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
-new file mode 100644
-index 000000000000..c75a408d14fa
---- /dev/null
-+++ b/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
-@@ -0,0 +1,120 @@
-+{
-+  dbus,
-+  desktop-file-utils,
-+  fetchgit,
-+  gitUpdater,
-+  gpu-screen-recorder,
-+  gpu-screen-recorder-notification,
-+  gsettings-desktop-schemas,
-+  lib,
-+  libcap,
-+  libdrm,
-+  libglvnd,
-+  libpulseaudio,
-+  libx11,
-+  libxcomposite,
-+  libxcursor,
-+  libxext,
-+  libxfixes,
-+  libxi,
-+  libxkbcommon,
-+  libxrandr,
-+  libxrender,
-+  linuxHeaders,
-+  makeWrapper,
-+  meson,
-+  ninja,
-+  pango,
-+  pkg-config,
-+  stdenv,
-+  wayland-scanner,
-+  wayland,
-+  wrapperDir ? "/run/wrappers/bin",
-+}:
+(cherry picked from commit 790b03919754fa477a5b7e842326572e48db79f0)
+---
+ .../modules/programs/gpu-screen-recorder.nix  | 53 +++++++++++++++----
+ 1 file changed, 43 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/modules/programs/gpu-screen-recorder.nix b/nixos/modules/programs/gpu-screen-recorder.nix
+index 21ecabdc7dfa..2778d6258641 100644
+--- a/nixos/modules/programs/gpu-screen-recorder.nix
++++ b/nixos/modules/programs/gpu-screen-recorder.nix
+@@ -10,6 +10,11 @@ let
+   package = cfg.package.override {
+     inherit (config.security) wrapperDir;
+   };
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "gpu-screen-recorder-ui";
-+  version = "1.13.5";
-+
-+  src = fetchgit {
-+    url = "https://repo.dec05eba.com/gpu-screen-recorder-ui";
-+    tag = finalAttrs.version;
-+    hash = "sha256-ObIN8qD+34nXZv6v6vLK3f6bezVSXqOd0xPGci52awU=";
++  uiPackage = cfg.ui.package.override {
++    gpu-screen-recorder = package;
++    inherit (config.security) wrapperDir;
 +  };
+ in
+ {
+   options = {
+@@ -24,19 +29,47 @@ in
+           wrappers for promptless recording.
+         '';
+       };
 +
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    makeWrapper
-+    desktop-file-utils
-+    wayland-scanner
-+  ];
-+
-+  depsBuildBuild = [ pkg-config ];
-+
-+  buildInputs = [
-+    libx11
-+    libxrandr
-+    libxrender
-+    libxkbcommon
-+    libxcomposite
-+    libxfixes
-+    libxext
-+    libxi
-+    libxcursor
-+    libglvnd
-+    libpulseaudio
-+    libdrm
-+    dbus
-+    linuxHeaders
-+    wayland
-+    pango
-+    libcap
-+    gsettings-desktop-schemas
-+  ];
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  mesonBuildType = "release";
-+
-+  mesonFlags = [
-+    # must be handled in the nixos module as extra file permissions are stripped in the nix store
-+    (lib.mesonBool "capabilities" false)
-+  ];
-+
-+  postInstall =
-+    let
-+      gpu-screen-recorder-wrapped = gpu-screen-recorder.override {
-+        inherit wrapperDir;
++      ui = {
++        enable = lib.mkEnableOption "the GPU Screen Recorder overlay UI";
++        package = lib.mkPackageOption pkgs "gpu-screen-recorder-ui" { };
++        notifPackage = lib.mkPackageOption pkgs "gpu-screen-recorder-notification" { };
 +      };
-+    in
-+    ''
-+      wrapProgram "$out/bin/gsr-ui" \
-+        --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libglvnd ]}" \
-+        --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}" \
-+        --prefix PATH : "${wrapperDir}" \
-+        --suffix PATH : "${
-+          lib.makeBinPath [
-+            gpu-screen-recorder-wrapped
-+            gpu-screen-recorder-notification
-+          ]
-+        }"
-+    '';
+     };
+   };
+ 
+-  config = lib.mkIf cfg.enable {
+-    environment.systemPackages = [ cfg.package ];
++  config = lib.mkIf cfg.enable (
++    lib.mkMerge [
++      {
++        environment.systemPackages = [ cfg.package ];
+ 
+-    security.wrappers."gsr-kms-server" = {
+-      owner = "root";
+-      group = "root";
+-      capabilities = "cap_sys_admin+ep";
+-      source = lib.getExe' package "gsr-kms-server";
+-    };
+-  };
++        security.wrappers."gsr-kms-server" = {
++          owner = "root";
++          group = "root";
++          capabilities = "cap_sys_admin+ep";
++          source = lib.getExe' package "gsr-kms-server";
++        };
++      }
 +
-+  passthru.updateScript = gitUpdater { };
++      (lib.mkIf cfg.ui.enable {
++        environment.systemPackages = [
++          cfg.ui.package
++          cfg.ui.notifPackage
++        ];
 +
-+  meta = {
-+    description = "Fullscreen overlay UI for GPU Screen Recorder in the style of ShadowPlay";
-+    homepage = "https://git.dec05eba.com/gpu-screen-recorder-ui/about";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "gsr-ui";
-+    maintainers = with lib.maintainers; [
-+      AhmedAmr
-+      keenanweaver
-+    ];
-+    platforms = lib.platforms.linux;
-+    sourceProvenance = with lib.sourceTypes; [ fromSource ];
-+  };
-+})
++        security.wrappers."gsr-global-hotkeys" = {
++          owner = "root";
++          group = "root";
++          capabilities = "cap_setuid+ep";
++          source = lib.getExe' uiPackage "gsr-global-hotkeys";
++        };
++      })
++    ]
++  );
+ 
+-  meta.maintainers = with lib.maintainers; [ timschumi ];
++  meta.maintainers = with lib.maintainers; [
++    timschumi
++    AhmedAmr
++    keenanweaver
++  ];
+ }
