@@ -1,40 +1,22 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "RafaelKr" <RafaelKr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] lib.options: add `optionToDoc`
-Date: Sun, 16 Aug 2026 23:36:16 +0000
-Message-ID: <553364.c5310252701@nixpkgs.nixlore.dev>
-In-Reply-To: <553364@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/traefik: update and revamp module
+Date: Sun, 16 Aug 2026 23:41:19 +0000
+Message-ID: <553100.c5310272182@nixpkgs.nixlore.dev>
+In-Reply-To: <553100@nixpkgs.nixlore.dev>
+References: <553100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#issuecomment-5310252701
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553100#issuecomment-5310272182
+X-GitHub-Login: RafaelKr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Splitting a string is one the worst things to require, in my book
+Could you please elaborate why you're using those default options which introduce so much evaluation logic (you call it "glue") on the option level instead of having "dumb" options and merge conditionally on the config level?
 
-I agree because it's brittle and slow
+Don't get me wrong, this is a serious question as I tried to wrap my head around it since the #490985 PR and just don't understand the reason behind it.
 
-I also don't like the `loc` name which I guess means location, while we have "path" in `attrByPath` i.e.
+To me it feels like it makes things much more complicated than they need to be. And it feels unintuitive to my understanding of options as the declaration- and config as the evaluation-layer.
 
-As the tree data structure carry the path (which itself can be used to deduce `name`), and as people using it will also need to adapt their APIs from parsing a list to parsing an attrset, it seems fine to not carry the _legacy_ duplicated `name` and `loc`, BUT:
-
-> "`<name>`" is not in attribute name position anywhere
-
-You can call me a complete idiot but for a long time I didn't understand what this meant when I saw functions in NixOS search
-
-I would be way more comfortable with it being a standard glob `*` **included** in the nested attrset path
-
----
-
-I also think the `optionAttrSetToDocTree` name is bad, actually. I should not have it named this but I just named it that way because I copied from the legacy function.
-`...AttrSet...`: I also handle `isOption`, so that's just wrong
-`...To...`: I'm not sure? it doesn't really look like the trivial `to` conversion we have like `toJSON` and such. at this point it's closer to what I would name a `mk...` or a `get` in my own codebases, except if there are some rules about this naming in nixpkgs @roberth ?
-- `...Doc...`: we can brand it "doc" if we really want but it's more or less _"just"_ the JSON-able representation of an option/attrset of options
-- `...Tree`: that's what a nested attrset is and thus also the type of what a attrset of option also is, BUT then its JSON-able representation is also intuitively of the same type. However it doesn't account, again, that we handle (as we should) `isOption`, which would not produce a tree. so it's misleading in the same fashion of my first remark
-
-`optionToDoc` is thus objectively at least more correct
-We can make it be `mkOptionDoc`, but it might be confusing with `mkOption`/`mkOptionDefault`/`mkOptionType`.
-So maybe then `getOptionDoc`? or if we get rid of the "doc" branding, it can be `getOption` `getOptionJSON`
-There is also `toOptionDoc`
+I think all that glue could be moved to the config layer and it would simplify reading the module code a lot.
+Also using the module would be more intuitive, especially because you could drop your converge logic which filters out `{}` (empty attrsets), which is valid traefik syntax and is used in even the most basic examples in their documentation. So "translating" existing traefik config to their nixos module counterpart would be more or less 1:1.
