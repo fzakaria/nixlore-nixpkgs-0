@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scap-security-guide: 0.1.79 -> 0.1.81
-Date: Fri, 14 Aug 2026 19:33:12 +0000
-Message-ID: <497319.closed.1786735992@nixpkgs.nixlore.dev>
-In-Reply-To: <497319@nixpkgs.nixlore.dev>
-References: <497319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re-flex: 6.0.0 -> 6.3.0
+Date: Sun, 16 Aug 2026 08:21:00 +0000
+Message-ID: <497422.merged.1786868460@nixpkgs.nixlore.dev>
+In-Reply-To: <497422@nixpkgs.nixlore.dev>
+References: <497422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/497422
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as ba7301eb67d7d4d6dbce5104cbd72de2b4c52532.
