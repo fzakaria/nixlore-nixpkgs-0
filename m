@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.astroid: refactor
-Date: Fri, 14 Aug 2026 20:42:02 +0000
-Message-ID: <513760.c5297977904@nixpkgs.nixlore.dev>
-In-Reply-To: <513760@nixpkgs.nixlore.dev>
-References: <513760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] editres: 1.0.9 -> 1.1.1
+Date: Sun, 16 Aug 2026 10:24:47 +0000
+Message-ID: <513797.c5306953343@nixpkgs.nixlore.dev>
+In-Reply-To: <513797@nixpkgs.nixlore.dev>
+References: <513797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513760#issuecomment-5297977904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513797#issuecomment-5306953343
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, probably worth rebasing...
+504, please open a new PR.
