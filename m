@@ -1,25 +1,364 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mango: 0.16.0 -> 0.16.1, swayfx-unwrapped: 0.5.3 -> 0.6, merge scenefx
-Date: Sun, 16 Aug 2026 18:39:21 +0000
-Message-ID: <552219.rc3792536858@nixpkgs.nixlore.dev>
-In-Reply-To: <552219.patch.75eb41f95472@nixpkgs.nixlore.dev>
-References: <552219@nixpkgs.nixlore.dev> <552219.patch.75eb41f95472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ml-dtypes: 0.5.4 -> 0.6.0
+Date: Sun, 16 Aug 2026 18:42:27 +0000
+Message-ID: <552337.c5309062830@nixpkgs.nixlore.dev>
+In-Reply-To: <552337@nixpkgs.nixlore.dev>
+References: <552337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552219#discussion_r3792536858
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552337#issuecomment-5309062830
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -2186,6 +2181,8 @@ mapAliases {
->    sawfish = throw "'sawfish' has been removed as it depended on the deprecated GTK2 engine."; # Added 2026-08-03
->    scantailor = throw "'scantailor' has been renamed to/replaced by 'scantailor-advanced'"; # Converted to throw 2025-10-27
->    scaphandre = throw "'scaphandre' was broken with no upstream progress since February 2025"; # Added 2026-06-14
-> +  scenefx_0_4 = throw "'scenefx_0_4' has been removed as no package depends on it anymore"; # Added 2026-08-14
-> +  scenefx_0_5 = warnAlias "'scenefx_0_5' has been merged into 'scenefx'" scenefx; # Added 2026-08-14
+## `nixpkgs-review` result
 
-"has been merged" is a rather ambiguous wording
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-also immediately jumping to a `warnAlias` is going to make @ bjornfor unhappy (see https://github.com/NixOS/nixpkgs/issues/493853)
+Command: `nixpkgs-review pr 552337`
+Commit: `f808de20e53dd20cf8cdfb83dd5473cbe0573543`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- exo
+
+  :x: 26 packages failed to build:
+
+- aider-chat-full
+- crewai
+- firefox-beta-unwrapped
+- fotema
+- icm
+- python313Packages.bambi
+- python313Packages.baselines
+- python313Packages.blackjax
+- python313Packages.nutpie
+- python313Packages.piper-phonemize
+- python313Packages.pymc
+- python313Packages.pytensor
+- python313Packages.pytorch-pfn-extras
+- python314Packages.blackjax
+- python314Packages.crewai
+- python314Packages.equinox
+- python314Packages.flowmc
+- python314Packages.lancedb
+- python314Packages.lineax
+- python314Packages.optimistix
+- python314Packages.paramax
+- python314Packages.piper-phonemize
+- python314Packages.pylance
+- python314Packages.tinygrad
+- rapidraw
+- vtk_9_6
+
+  :white_check_mark: 302 packages built:
+
+- adoptopenjdk-icedtea-web
+- adscan
+- aider-chat-with-help
+- aitrack
+- alpaca
+- babeldoc
+- calibre
+- calibre-no-speech
+- colmap
+- colmapWithCuda
+- convertx
+- credsweeper
+- crow-translate
+- deface
+- docling
+- docling-serve
+- firefox-devedition-unwrapped
+- firefox-esr-153-unwrapped
+- firefox-unwrapped
+- firefoxpwa-unwrapped
+- frigate
+- handy
+- hieroglyphic
+- hns
+- hyprwhspr-rs
+- ieda
+- immich-machine-learning
+- kikoplay
+- lacus
+- libretranslate
+- librewolf-unwrapped
+- livecaptions
+- lms
+- maa-assistant-arknights
+- maa-cli
+- magika
+- magika-cli
+- markitdown
+- markitdown-mcp
+- monado
+- murmure
+- music-assistant
+- newelle
+- obs-studio-plugins.obs-backgroundremoval
+- onnxruntime
+- open-webui
+- openseeface
+- opentrack
+- owocr
+- paperless-ngx
+- photoprism
+- piper-phonemize
+- piper-tts
+- python313Packages.albucore
+- python313Packages.albumentationsx
+- python313Packages.ale-py
+- python313Packages.amd-quark
+- python313Packages.anndata
+- python313Packages.argos-translate-files
+- python313Packages.argostranslate
+- python313Packages.array-api-compat
+- python313Packages.array-record
+- python313Packages.augmax
+- python313Packages.ax-platform
+- python313Packages.botorch
+- python313Packages.brax
+- python313Packages.chex
+- python313Packages.chromadb
+- python313Packages.cleanlab
+- python313Packages.clu
+- python313Packages.credsweeper
+- python313Packages.crewai
+- python313Packages.daft
+- python313Packages.deepface
+- python313Packages.distrax
+- python313Packages.dm-control
+- python313Packages.dm-haiku
+- python313Packages.dm-sonnet
+- python313Packages.docling
+- python313Packages.docling-jobkit
+- python313Packages.docling-mcp
+- python313Packages.docling-serve
+- python313Packages.docling-slim
+- python313Packages.edward
+- python313Packages.energyflow
+- python313Packages.equinox
+- python313Packages.etils
+- python313Packages.evosax
+- python313Packages.fastembed
+- python313Packages.faster-whisper
+- python313Packages.flax
+- python313Packages.flowjax
+- python313Packages.flowmc
+- python313Packages.gliner
+- python313Packages.gpt-2-simple
+- python313Packages.gymnasium
+- python313Packages.helium
+- python313Packages.hoptorch
+- python313Packages.imgcat
+- python313Packages.insightface
+- python313Packages.jax
+- python313Packages.jax-tap
+- python313Packages.jaxlib (python313Packages.jaxlib-bin)
+- python313Packages.jaxopt
+- python313Packages.jmp
+- python313Packages.keras
+- python313Packages.kserve
+- python313Packages.lacuscore
+- python313Packages.lancedb
+- python313Packages.langchain-chroma
+- python313Packages.langchain-huggingface
+- python313Packages.lerobot
+- python313Packages.libretranslate
+- python313Packages.lineax
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-readers-docling
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llm-sentence-transformers
+- python313Packages.magika
+- python313Packages.manifest-ml
+- python313Packages.markitdown
+- python313Packages.minari
+- python313Packages.minisbd
+- python313Packages.ml-dtypes
+- python313Packages.mlcroissant
+- python313Packages.mmcv
+- python313Packages.mtcnn
+- python313Packages.mujoco
+- python313Packages.mujoco-mjx
+- python313Packages.multiscale-spatial-image
+- python313Packages.ngff-zarr
+- python313Packages.nifty8
+- python313Packages.numkong
+- python313Packages.numpyro
+- python313Packages.onnx
+- python313Packages.onnx-asr
+- python313Packages.onnx-ir
+- python313Packages.onnxconverter-common
+- python313Packages.onnxmltools
+- python313Packages.onnxruntime
+- python313Packages.onnxruntime-tools
+- python313Packages.onnxscript
+- python313Packages.onnxslim
+- python313Packages.optax
+- python313Packages.optimistix
+- python313Packages.optimum-onnx
+- python313Packages.optuna-dashboard
+- python313Packages.orbax-checkpoint
+- python313Packages.orbax-export
+- python313Packages.outlines
+- python313Packages.paramax
+- python313Packages.pettingzoo
+- python313Packages.pylance
+- python313Packages.pymanopt
+- python313Packages.pypasser
+- python313Packages.pyvers
+- python313Packages.rapidocr
+- python313Packages.rapidocr-onnxruntime
+- python313Packages.redisvl
+- python313Packages.rembg
+- python313Packages.retina-face
+- python313Packages.rlax
+- python313Packages.scanpy
+- python313Packages.scikit-bio
+- python313Packages.sentence-transformers
+- python313Packages.sherpa-onnx
+- python313Packages.shimmy
+- python313Packages.skl2onnx
+- python313Packages.skrl
+- python313Packages.speechrecognition
+- python313Packages.stable-baselines3
+- python313Packages.syne-tune
+- python313Packages.tami4edgeapi
+- python313Packages.tensordict
+- python313Packages.tensorflow (python313Packages.tensorflow-bin, python313Packages.tensorflowWithoutCuda)
+- python313Packages.tensorflow-datasets
+- python313Packages.tensorflow-probability
+- python313Packages.tensorflowWithCuda
+- python313Packages.tensorstore
+- python313Packages.tf-keras
+- python313Packages.tf2onnx
+- python313Packages.tflearn
+- python313Packages.tianshou
+- python313Packages.tilelang
+- python313Packages.tinygrad
+- python313Packages.torchrl
+- python313Packages.translatehtml
+- python313Packages.treescope
+- python313Packages.txtai
+- python313Packages.ultralytics
+- python313Packages.unstructured-inference
+- python313Packages.usearch
+- python313Packages.vllm
+- python313Packages.vmas
+- python313Packages.vqgan-jax
+- python313Packages.waymax
+- python313Packages.whisperx
+- python314Packages.albucore
+- python314Packages.albumentationsx
+- python314Packages.amd-quark
+- python314Packages.anndata
+- python314Packages.argos-translate-files
+- python314Packages.argostranslate
+- python314Packages.array-api-compat
+- python314Packages.augmax
+- python314Packages.chex
+- python314Packages.chromadb
+- python314Packages.credsweeper
+- python314Packages.daft
+- python314Packages.dm-haiku
+- python314Packages.docling
+- python314Packages.docling-jobkit
+- python314Packages.docling-mcp
+- python314Packages.docling-serve
+- python314Packages.docling-slim
+- python314Packages.fastembed
+- python314Packages.faster-whisper
+- python314Packages.gliner
+- python314Packages.helium
+- python314Packages.hoptorch
+- python314Packages.insightface
+- python314Packages.jax
+- python314Packages.jax-tap
+- python314Packages.jaxlib (python314Packages.jaxlib-bin)
+- python314Packages.jaxopt
+- python314Packages.jmp
+- python314Packages.lacuscore
+- python314Packages.langchain-chroma
+- python314Packages.langchain-huggingface
+- python314Packages.libretranslate
+- python314Packages.llama-index-embeddings-huggingface
+- python314Packages.llama-index-readers-docling
+- python314Packages.llama-index-vector-stores-chroma
+- python314Packages.llm-sentence-transformers
+- python314Packages.magika
+- python314Packages.manifest-ml
+- python314Packages.markitdown
+- python314Packages.minisbd
+- python314Packages.ml-dtypes
+- python314Packages.mmcv
+- python314Packages.multiscale-spatial-image
+- python314Packages.ngff-zarr
+- python314Packages.nifty8
+- python314Packages.numkong
+- python314Packages.onnx
+- python314Packages.onnx-asr
+- python314Packages.onnx-ir
+- python314Packages.onnxconverter-common
+- python314Packages.onnxmltools
+- python314Packages.onnxruntime
+- python314Packages.onnxruntime-tools
+- python314Packages.onnxscript
+- python314Packages.onnxslim
+- python314Packages.optax
+- python314Packages.optimum-onnx
+- python314Packages.pypasser
+- python314Packages.pytorch-pfn-extras
+- python314Packages.pyvers
+- python314Packages.rapidocr
+- python314Packages.rapidocr-onnxruntime
+- python314Packages.redisvl
+- python314Packages.rembg
+- python314Packages.scanpy
+- python314Packages.scikit-bio
+- python314Packages.sentence-transformers
+- python314Packages.sherpa-onnx
+- python314Packages.skl2onnx
+- python314Packages.speechrecognition
+- python314Packages.tami4edgeapi
+- python314Packages.tensordict
+- python314Packages.tensorstore
+- python314Packages.tilelang
+- python314Packages.translatehtml
+- python314Packages.treescope
+- python314Packages.txtai
+- python314Packages.ultralytics
+- python314Packages.unstructured-inference
+- python314Packages.usearch
+- python314Packages.whisperx
+- rabbit-ng
+- rclip
+- rembg
+- rocmPackages.migraphx
+- rocmPackages.mivisionx (rocmPackages.mivisionx-hip)
+- seagoat
+- sherpa-onnx
+- sitespeed-io
+- tests.home-assistant-components.tami4
+- thunderbird-153-unwrapped (thunderbirdPackages.thunderbird-153)
+- thunderbird-unwrapped (thunderbird-latest-unwrapped, thunderbirdPackages.thunderbird, thunderbirdPackages.thunderbird-latest)
+- ultralytics
+- unbook
+- unstructured-api
+- vcmi
+- vectorcode
+- vimPlugins.vectorcode-nvim
+- vllm
+- voxtype-onnx
+- whisper-ctranslate2
+- whisperx
+- wyoming-faster-whisper
+- wyoming-piper
+
+---
+WARNING: Some logs were not included in this report: there were too many.
