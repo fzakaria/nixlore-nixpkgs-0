@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] modrinth-app-unwrapped: 0.17.3 -> 0.17.5
-Date: Sun, 16 Aug 2026 13:24:33 +0000
-Message-ID: <553320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretro.bsnes: 0-unstable-2026-07-19 -> 0-unstable-2026-08-12
+Date: Sun, 16 Aug 2026 13:24:34 +0000
+Message-ID: <553319.patch.423fda6e5ebd@nixpkgs.nixlore.dev>
+In-Reply-To: <553319@nixpkgs.nixlore.dev>
+References: <553319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553320
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553319/commits/423fda6e5ebd8bd57cdb5584aba2b342a069f96e
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #551810.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553320
-base-commit: f3f8fd36cf98b11e74613713c5ef0d8820b1ea17
+ pkgs/applications/emulators/libretro/cores/bsnes.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/emulators/libretro/cores/bsnes.nix b/pkgs/applications/emulators/libretro/cores/bsnes.nix
+index 59cf62693d39..8756d253dccc 100644
+--- a/pkgs/applications/emulators/libretro/cores/bsnes.nix
++++ b/pkgs/applications/emulators/libretro/cores/bsnes.nix
+@@ -5,13 +5,13 @@
+ }:
+ mkLibretroCore {
+   core = "bsnes";
+-  version = "0-unstable-2026-07-19";
++  version = "0-unstable-2026-08-12";
+ 
+   src = fetchFromGitHub {
+     owner = "libretro";
+     repo = "bsnes-libretro";
+-    rev = "9c1285dda7dd6bb9a9951d37bcee8794ada640e6";
+-    hash = "sha256-hu4Odi+6A8OrpsNbWZI5JrBkFI1brsqp08fyOySFyr8=";
++    rev = "6d19eef5835a792e241e33194b4c1e9b75405b88";
++    hash = "sha256-zR0ZDmASY/KTTce9bbbyKV6LmWEGY668eZlCC/nrg/g=";
+   };
+ 
+   makefile = "Makefile";
