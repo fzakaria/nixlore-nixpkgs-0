@@ -1,15 +1,22 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: 1.16.2 -> 1.19.0
-Date: Fri, 14 Aug 2026 08:18:10 +0000
-Message-ID: <525348.merged.1786695490@nixpkgs.nixlore.dev>
-In-Reply-To: <525348@nixpkgs.nixlore.dev>
-References: <525348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyevtk: 1.6.0 -> 1.7.0
+Date: Sun, 16 Aug 2026 13:29:04 +0000
+Message-ID: <525191.r4946287088@nixpkgs.nixlore.dev>
+In-Reply-To: <525191@nixpkgs.nixlore.dev>
+References: <525191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525348
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525191#pullrequestreview-4946287088
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ef56f8a0d4e1cb3fcddf71f8f2459a3f5a018f4.
+Approved.
+
+changelog: https://github.com/pyscience-projects/pyevtk/releases/tag/v1.7.0
+diff: https://github.com/pyscience-projects/pyevtk/compare/v1.6.0...v1.7.0
+
+Looks sane to me.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
