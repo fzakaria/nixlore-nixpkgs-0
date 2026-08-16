@@ -1,24 +1,105 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "AhmedAmrNabil" <ahmedamr24680@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] nixos/gpu-screen-recorder: add overlayUI option with UI package
-Date: Sun, 16 Aug 2026 11:29:44 +0000
-Message-ID: <553293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gpu-screen-recorder-notification: init at 1.3.4
+Date: Sun, 16 Aug 2026 11:29:45 +0000
+Message-ID: <553293.patch.938741d7920b@nixpkgs.nixlore.dev>
+In-Reply-To: <553293@nixpkgs.nixlore.dev>
+References: <553293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553293/commits/938741d7920bb0c6793df9109021d3d3ef22548c
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #519117.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1ee6dd7581c409048a31f354d86a90ef39709a6e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553293
-base-commit: 902b391aff6daefcc33cdea4720941716ef4cb76
+ .../package.nix                               | 79 +++++++++++++++++++
+ 1 file changed, 79 insertions(+)
+ create mode 100644 pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
+
+diff --git a/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
+new file mode 100644
+index 000000000000..702314da9e71
+--- /dev/null
++++ b/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
+@@ -0,0 +1,79 @@
++{
++  fetchgit,
++  gitUpdater,
++  gsettings-desktop-schemas,
++  lib,
++  libglvnd,
++  libx11,
++  libxext,
++  libxkbcommon,
++  libxrandr,
++  libxrender,
++  makeWrapper,
++  meson,
++  ninja,
++  pango,
++  pkg-config,
++  stdenv,
++  wayland-scanner,
++  wayland,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gpu-screen-recorder-notification";
++  version = "1.3.4";
++
++  src = fetchgit {
++    url = "https://repo.dec05eba.com/gpu-screen-recorder-notification";
++    tag = finalAttrs.version;
++    hash = "sha256-rGredPrTda6/3pG4+0k6fHr4fRSVCRvTC/+sRFytrWo=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    makeWrapper
++    wayland-scanner
++  ];
++
++  depsBuildBuild = [ pkg-config ];
++
++  buildInputs = [
++    libglvnd
++    pango
++    libx11
++    libxrandr
++    libxrender
++    libxkbcommon
++    libxext
++    wayland
++    gsettings-desktop-schemas
++  ];
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  mesonBuildType = "release";
++
++  postInstall = ''
++    wrapProgram "$out/bin/gsr-notify" \
++      --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}" \
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libglvnd ]}"
++  '';
++
++  passthru.updateScript = gitUpdater { };
++
++  meta = {
++    description = "Notification in the style of ShadowPlay";
++    homepage = "https://git.dec05eba.com/gpu-screen-recorder-notification/about";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "gsr-notify";
++    maintainers = with lib.maintainers; [
++      AhmedAmr
++      keenanweaver
++    ];
++    platforms = lib.platforms.linux;
++    sourceProvenance = with lib.sourceTypes; [ fromSource ];
++  };
++})
