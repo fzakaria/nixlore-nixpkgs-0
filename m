@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.twilio: 9.10.5 -> 9.10.9
-Date: Fri, 14 Aug 2026 22:31:10 +0000
-Message-ID: <520049.closed.1786746670@nixpkgs.nixlore.dev>
-In-Reply-To: <520049@nixpkgs.nixlore.dev>
-References: <520049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghorg: 1.11.12 -> 1.11.14
+Date: Sun, 16 Aug 2026 19:07:06 +0000
+Message-ID: <519613.merged.1786907226@nixpkgs.nixlore.dev>
+In-Reply-To: <519613@nixpkgs.nixlore.dev>
+References: <519613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519613
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 639baf9c784a93bb6c611c74401e710130ccd50b.
