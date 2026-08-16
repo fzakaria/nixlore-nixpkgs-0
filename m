@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twitch-dl: 3.3.1 -> 3.3.2
-Date: Sun, 16 Aug 2026 12:50:52 +0000
-Message-ID: <552879.merged.1786884652@nixpkgs.nixlore.dev>
-In-Reply-To: <552879@nixpkgs.nixlore.dev>
-References: <552879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] makeSetupHook: use explicit substitution and enable structuredAttrs
+Date: Sun, 16 Aug 2026 12:54:53 +0000
+Message-ID: <552708.c5307536750@nixpkgs.nixlore.dev>
+In-Reply-To: <552708@nixpkgs.nixlore.dev>
+References: <552708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552879
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552708#issuecomment-5307536750
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03e8dd623b894e2776a339bbe8be14abee8c90d9.
+> Please update the release notes as part of the 1st commit.
+
+Done.
