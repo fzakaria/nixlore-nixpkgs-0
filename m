@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202608151 -> 0.1.202608161
-Date: Sun, 16 Aug 2026 09:03:45 +0000
-Message-ID: <553239.merged.1786871025@nixpkgs.nixlore.dev>
-In-Reply-To: <553239@nixpkgs.nixlore.dev>
-References: <553239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mango: 0.16.0 -> 0.16.1
+Date: Sun, 16 Aug 2026 09:03:52 +0000
+Message-ID: <553262.closed.1786871032@nixpkgs.nixlore.dev>
+In-Reply-To: <553262@nixpkgs.nixlore.dev>
+References: <553262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553239
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553262
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ada5ae960430ee3d9813ef881488998d7a6e8616.
+Closed without merging.
