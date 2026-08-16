@@ -1,18 +1,24 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libvalkey: 4.0.1 -> 4.1.0
-Date: Sun, 16 Aug 2026 16:43:08 +0000
-Message-ID: <553371.r4946665581@nixpkgs.nixlore.dev>
-In-Reply-To: <553371@nixpkgs.nixlore.dev>
-References: <553371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildDartApplication: rm passAsFile
+Date: Sun, 16 Aug 2026 16:43:22 +0000
+Message-ID: <553331.rc3792251802@nixpkgs.nixlore.dev>
+In-Reply-To: <553331.rc3792239669@nixpkgs.nixlore.dev>
+References: <553331@nixpkgs.nixlore.dev> <553331.rc3792239669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553371#pullrequestreview-4946665581
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553331#discussion_r3792251802
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 631 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+> diff --git a/pkgs/build-support/dart/build-dart-application/default.nix b/pkgs/build-support/dart/build-dart-application/default.nix
+> @@ -201,7 +201,10 @@ lib.extendMkDerivation {
+>        # runs instead of the expected program. Don't strip if it's an exe output.
+>        dontStrip = args.dontStrip or (dartOutputType == "exe");
+>  
+> -      passAsFile = [ "pubspecLockFile" ];
+> +      env = {
+> +        pubspecLockFilePath = writeText "pubspec.lock" (builtins.toJSON pubspecLockFile);
+
+Ah right it's already a string.  Fixed now.
