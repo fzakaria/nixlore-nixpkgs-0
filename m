@@ -1,52 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.libvalkey: 4.0.1 -> 4.1.0
-Date: Sun, 16 Aug 2026 16:38:30 +0000
-Message-ID: <553371.patch.a910fbf5ed1b@nixpkgs.nixlore.dev>
-In-Reply-To: <553371@nixpkgs.nixlore.dev>
-References: <553371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] jetbrains.*: expose libdbm, general cleanups
+Date: Sun, 16 Aug 2026 16:39:09 +0000
+Message-ID: <553326.rc3792242840@nixpkgs.nixlore.dev>
+In-Reply-To: <553326.patch.c9211d1b1fb6@nixpkgs.nixlore.dev>
+References: <553326@nixpkgs.nixlore.dev> <553326.patch.c9211d1b1fb6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553371/commits/a910fbf5ed1b356a5ab010671317a25e727bd4bf
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553326#discussion_r3792242840
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/valkey-io/libvalkey-py/compare/v4.0.1...v4.1.0
+> diff --git a/pkgs/applications/editors/jetbrains/hooks/shared-libs.nix b/pkgs/applications/editors/jetbrains/hooks/shared-libs.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  stdenv,
+> +  makeSetupHook,
+> +  patchelf,
+> +}:
+> +makeSetupHook
+> +  {
+> +    name = "shared-libs-hook";
+> +    propagatedBuildInputs = [ patchelf ];
 
-Changelog: https://github.com/valkey-io/libvalkey-py/releases/tag/v4.1.0
----
- pkgs/development/python-modules/libvalkey/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Quoting [the manual](https://nixos.org/manual/nixpkgs/unstable/#sec-pkgs.makeSetupHook):
 
-diff --git a/pkgs/development/python-modules/libvalkey/default.nix b/pkgs/development/python-modules/libvalkey/default.nix
-index 06a80ff2db52..20ccf0cbfa98 100644
---- a/pkgs/development/python-modules/libvalkey/default.nix
-+++ b/pkgs/development/python-modules/libvalkey/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "libvalkey";
--  version = "4.0.1";
-+  version = "4.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -16,7 +16,7 @@ buildPythonPackage (finalAttrs: {
-     repo = "libvalkey-py";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-tOq4SC9xA1rXfclqIzseedu7lyQ+7ZcVy/4ELTAorJ4=";
-+    hash = "sha256-L8qbJxMbYL/0fujzm5aRQAD/gm8UO8USgiwsLeMs6Ag=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -33,7 +33,7 @@ buildPythonPackage (finalAttrs: {
-   '';
- 
-   meta = {
--    changelog = "https://github.com/valkey-io/libvalkey-py/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/valkey-io/libvalkey-py/releases/tag/${finalAttrs.src.tag}";
-     description = "Python wrapper for libvalkey";
-     homepage = "https://github.com/valkey-io/libvalkey-py";
-     license = lib.licenses.mit;
+> Put dependencies [in `propagatedBuildInputs`] if they have hooks or necessary dependencies propagated otherwise prefer direct paths to executables.
+
+In this case, I think we can use a direct path to `${lib.getExe patchelf}` without adding a propagatedBuildInput. Either direct interpolation, or using the [`substitutions`](https://nixos.org/manual/nixpkgs/unstable/#sec-pkgs.makeSetupHook) system.
