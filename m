@@ -1,119 +1,121 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] python3Packages.shacl2code: init at 1.2.0
-Date: Sun, 16 Aug 2026 22:53:50 +0000
-Message-ID: <553463.patch.ea902f8e6f77@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] python3Packages.spdx-python-model: init at 0.0.6
+Date: Sun, 16 Aug 2026 22:53:51 +0000
+Message-ID: <553463.patch.ad6426710cd1@nixpkgs.nixlore.dev>
 In-Reply-To: <553463@nixpkgs.nixlore.dev>
 References: <553463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553463/commits/ea902f8e6f77a1130dd4501d57fb89d6180cb592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553463/commits/ad6426710cd1738fa1f355bcb80ae41d24f999ea
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Convert SHACL model to code bindings
+Generated Python code for SPDX Spec version 3
 
-https://github.com/JPEWdev/shacl2code
+https://github.com/spdx/spdx-python-model
 ---
- .../python-modules/shacl2code/default.nix     | 77 +++++++++++++++++++
+ .../spdx-python-model/default.nix             | 79 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 79 insertions(+)
- create mode 100644 pkgs/development/python-modules/shacl2code/default.nix
+ 2 files changed, 81 insertions(+)
+ create mode 100644 pkgs/development/python-modules/spdx-python-model/default.nix
 
-diff --git a/pkgs/development/python-modules/shacl2code/default.nix b/pkgs/development/python-modules/shacl2code/default.nix
+diff --git a/pkgs/development/python-modules/spdx-python-model/default.nix b/pkgs/development/python-modules/spdx-python-model/default.nix
 new file mode 100644
-index 000000000000..748be754897e
+index 000000000000..e58253237175
 --- /dev/null
-+++ b/pkgs/development/python-modules/shacl2code/default.nix
-@@ -0,0 +1,77 @@
++++ b/pkgs/development/python-modules/spdx-python-model/default.nix
+@@ -0,0 +1,79 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  fetchurl,
++  hatch-build-scripts,
 +  hatchling,
-+  jinja2,
-+  jsonschema,
 +  nix-update-script,
-+  pyrefly,
-+  pyright,
-+  pyshacl,
-+  pytest-cov-stub,
-+  pytest-xdist,
 +  pytestCheckHook,
-+  rdflib,
-+  types-jsonschema,
++  runCommandLocal,
++  shacl2code,
 +}:
 +
++let
++  spdxModel = fetchurl {
++    url = "https://raw.githubusercontent.com/spdx/spdx-spec/gh-pages/3.0.1/rdf/spdx-model.ttl";
++    hash = "sha256-MOu0ry1wqYCQRO9G9EzD3FElIm1w+BilDtLh1fQExZM=";
++  };
++
++  spdxJsonLdAnnotations = fetchurl {
++    url = "https://raw.githubusercontent.com/spdx/spdx-spec/gh-pages/3.0.1/rdf/jsonld-annotations.ttl";
++    hash = "sha256-xqVLUSMOsr87MTAlRq8gHzA+C3kxwdtATX9bcrb4Y+Y=";
++  };
++
++  spdxContext = fetchurl {
++    url = "https://raw.githubusercontent.com/spdx/spdx-spec/gh-pages/3.0.1/rdf/spdx-context.jsonld";
++    hash = "sha256-xysJKPCUyD5cEneE7bHryir3ShBPyswAfDMrI8vHiL0=";
++  };
++
++  spdxData = runCommandLocal "spdx-python-model-spdx-data" { } ''
++    mkdir -p "$out/3.0.1"
++    ln -s ${spdxModel} "$out/3.0.1/spdx-model.ttl"
++    ln -s ${spdxJsonLdAnnotations} "$out/3.0.1/spdx-json-serialize-annotations.ttl"
++    ln -s ${spdxContext} "$out/3.0.1/spdx-context.jsonld"
++  '';
++in
 +buildPythonPackage (finalAttrs: {
-+  pname = "shacl2code";
-+  version = "1.2.0";
++  pname = "spdx-python-model";
++  version = "0.0.6";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "JPEWdev";
-+    repo = "shacl2code";
++    owner = "spdx";
++    repo = "spdx-python-model";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-YGZLvJRoA0sMjTvYYChZMWtERjXLWgHe1WgzNEG9xGc=";
++    hash = "sha256-cf9fNjyeVEVeF41zLS29wB4eJKSam2O0pHZC1JpiLvI=";
 +  };
 +
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    jinja2
-+    rdflib
-+  ];
-+
-+  nativeCheckInputs = [
-+    jsonschema
-+    pyrefly
-+    pyright
-+    pyshacl
-+    pytest-cov-stub
-+    pytest-xdist
-+    pytestCheckHook
-+    types-jsonschema
-+  ];
-+
-+  preCheck = ''
-+    export PATH="$out/bin:$PATH"
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail '"shacl2code == 1.1.0",' '"shacl2code",'
 +  '';
 +
-+  pythonImportsCheck = [ "shacl2code" ];
-+
-+  disabledTestPaths = [
-+    # Tests want to generate and run code
-+    "tests/test_context.py"
-+    "tests/test_cpp.py"
-+    "tests/test_golang.py"
-+    "tests/test_jsonschema.py"
-+    "tests/test_lint.py"
-+    "tests/test_python.py"
-+    "tests/test_rust.py"
++  build-system = [
++    hatch-build-scripts
++    hatchling
++    shacl2code
 +  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  preBuild = ''
++    export SHACL2CODE_SPDX_DIR="${spdxData}"
++  '';
++
++  pythonImportsCheck = [ "spdx_python_model" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Convert SHACL model to code bindings";
-+    homepage = "https://github.com/JPEWdev/shacl2code";
-+    changelog = "https://github.com/JPEWdev/shacl2code/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
++    description = "Generated Python code for SPDX Spec version 3";
++    homepage = "https://github.com/spdx/spdx-python-model";
++    changelog = "https://github.com/spdx/spdx-python-model/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f7dfc0fdf56a..5ac8f6f4033f 100644
+index 5ac8f6f4033f..52cb86a0e029 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18798,6 +18798,8 @@ self: super: with self; {
+@@ -19369,6 +19369,8 @@ self: super: with self; {
  
-   sh = callPackage ../development/python-modules/sh { };
+   spdx-license-list = callPackage ../development/python-modules/spdx-license-list { };
  
-+  shacl2code = callPackage ../development/python-modules/shacl2code { };
++  spdx-python-model = callPackage ../development/python-modules/spdx-python-model { };
 +
-   shamir-mnemonic = callPackage ../development/python-modules/shamir-mnemonic { };
+   spdx-tools = callPackage ../development/python-modules/spdx-tools { };
  
-   shap = callPackage ../development/python-modules/shap { };
+   speak2mary = callPackage ../development/python-modules/speak2mary { };
