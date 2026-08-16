@@ -1,28 +1,24 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] rtmpdump, tinyalsa, libnice: adopt and fix packaging issues
-Date: Sun, 16 Aug 2026 21:27:52 +0000
-Message-ID: <551819.rc3792860809@nixpkgs.nixlore.dev>
-In-Reply-To: <551819.rc3792770920@nixpkgs.nixlore.dev>
-References: <551819@nixpkgs.nixlore.dev> <551819.rc3792770920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unbound: enable strictDeps, enable structuredAttrs
+Date: Sun, 16 Aug 2026 21:28:41 +0000
+Message-ID: <552005.rc3792862495@nixpkgs.nixlore.dev>
+In-Reply-To: <552005.rc3792835568@nixpkgs.nixlore.dev>
+References: <552005@nixpkgs.nixlore.dev> <552005.rc3792835568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551819#discussion_r3792860809
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552005#discussion_r3792862495
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rt/rtmpdump/package.nix b/pkgs/by-name/rt/rtmpdump/package.nix
-> @@ -44,18 +58,38 @@ stdenv.mkDerivation {
-> [...]
->    ];
->  
-> +  # incdir hardcoded to ${prefix}/include, but we move includes to -dev
-> +  # pkg-config version field is specified without "v" prefix
-> +  postFixup = ''
-> +    substituteInPlace $dev/lib/pkgconfig/librtmp.pc \
-> +      --replace-fail 'incdir=''${prefix}/include' "incdir=$dev/include" \
-> +      --replace-fail 'Version: v${finalAttrs.version}' 'Version: ${finalAttrs.version}'
+> diff --git a/pkgs/by-name/un/unbound/package.nix b/pkgs/by-name/un/unbound/package.nix
+> @@ -7,6 +7,7 @@
+>    expat,
+>    flex,
+>    libevent,
+> +  bashNonInteractive,
 
-Note the missing v prefix in the substituted version, it's explained above: `# pkg-config version field is specified without "v" prefix`
-In other words, if we drop that then the pkg-config version check would fail.
+Oh, that one is new for me. I can change it if you want; it's defined in `all-packages.nix` as `runtimeShellPackage = bashNonInteractive;`, so it should not change anything apart from the name. 
+
+Is there documentation somewhere on which is preferred? `bashNonInteractive` is more common in `nixpkgs` at the moment.
