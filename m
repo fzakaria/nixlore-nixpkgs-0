@@ -1,27 +1,25 @@
 From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] jetbrains.*: move pkgs to by-name
-Date: Sun, 16 Aug 2026 16:36:20 +0000
-Message-ID: <551369.rc3792237496@nixpkgs.nixlore.dev>
-In-Reply-To: <551369.rc3789797073@nixpkgs.nixlore.dev>
-References: <551369@nixpkgs.nixlore.dev> <551369.rc3789797073@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2026 16:37:04 +0000
+Message-ID: <551369.rc3792238740@nixpkgs.nixlore.dev>
+In-Reply-To: <551369.rc3792124888@nixpkgs.nixlore.dev>
+References: <551369@nixpkgs.nixlore.dev> <551369.rc3792124888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551369#discussion_r3792237496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551369#discussion_r3792238740
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/default.nix b/pkgs/applications/editors/jetbrains/default.nix
-> @@ -1,128 +1,72 @@
-> [...]
-> +  rust-rover = rust-rover; # Added 2026-08-15
-> +  webstorm = webstorm; # Added 2026-08-15
+> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+> @@ -93,6 +93,11 @@
+>    Additionally, the kernel module tree used inside the VM has been split out of the `kernel` argument into a new `kernelModules` argument (defaulting to `kernel`).
+>    Callers that overrode `kernel` with a module tree (e.g. from `pkgs.aggregateModules`) to make extra modules available must now pass it via `kernelModules` instead, keeping `kernel` pointing at a bootable kernel derivation.
 >  
->    # Deprecated products and aliases.
-> -
->    aqua = throw "jetbrains.aqua: Aqua has been removed as it has been discontinued by JetBrains";
-> -
->    idea-community = throw "jetbrains.idea-community: IntelliJ IDEA Community has been removed as it has been discontinued by JetBrains. Either switch to 'jetbrains.idea-oss' or 'jetbrains.idea'. See: https://blog.jetbrains.com/idea/2025/07/intellij-idea-unified-distribution-plan/";
+> +- The JetBrains IDEs have all been moved to the top-level:
+> +  - `jetbrains.idea` and `jetbrains.idea-oss` have been renamed to `intellij-idea` and `intellij-idea-oss` respectively.
+> +  - MPS and Gateway require a `jetbrains-` prefix (e.g. `jetbrains.mps` -> `jetbrains-mps`).
+> +  - All other IDEs have directly moved to the top-level with no prefix  (e.g. `jetbrains.pycharm` -> `pycharm`).
 
-I mean, if I do the move and just make `jetbrains.*` implicit aliases, we could still tell users to use the new names in these old aliases right? The new names are the new canonical ones and will work from that point on.
+Hm, maybe. But I doubt we will move `jetbrains.plugins` out, I don't know where it would even really make sense to put it, it's not really a package.
