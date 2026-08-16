@@ -1,21 +1,19 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yay: 12.5.7 -> 13.0.1
-Date: Sun, 16 Aug 2026 14:12:14 +0000
-Message-ID: <546980.r4946369856@nixpkgs.nixlore.dev>
-In-Reply-To: <546980@nixpkgs.nixlore.dev>
-References: <546980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-gc: fix version
+Date: Sun, 16 Aug 2026 14:17:24 +0000
+Message-ID: <546926.r4946379437@nixpkgs.nixlore.dev>
+In-Reply-To: <546926@nixpkgs.nixlore.dev>
+References: <546926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546980#pullrequestreview-4946369856
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546926#pullrequestreview-4946379437
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Diff looks fine to me, 
+LGTM for my tracking scope :)
 
-TIL that `subPackages = [ "." ];` is not the default...
-
-Reviewed-by: jackrosenberg <jackrosenberg@users.noreply.github.com>
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
