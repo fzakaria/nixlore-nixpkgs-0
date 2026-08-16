@@ -1,44 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-alloydb-auth-proxy: 1.15.2 -> 1.16.0
-Date: Sun, 16 Aug 2026 00:38:39 +0000
-Message-ID: <553163.patch.0d1c6418c4ff@nixpkgs.nixlore.dev>
-In-Reply-To: <553163@nixpkgs.nixlore.dev>
-References: <553163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghidra-extensions.ghidraninja-ghidra-scripts: fix version, use hash
+Date: Sun, 16 Aug 2026 00:40:22 +0000
+Message-ID: <553164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553163/commits/0d1c6418c4ff9c919765176bef6c548e6700355e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553164
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/google-alloydb-auth-proxy/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- #541820
+  - [pinned commit](https://github.com/ghidraninja/ghidra_scripts/commit/99f2a8644a29479618f51e2d4e28f10ba5e9ac48)
+## Things done
 
-diff --git a/pkgs/by-name/go/google-alloydb-auth-proxy/package.nix b/pkgs/by-name/go/google-alloydb-auth-proxy/package.nix
-index b81475842f4e..19acbc8b3748 100644
---- a/pkgs/by-name/go/google-alloydb-auth-proxy/package.nix
-+++ b/pkgs/by-name/go/google-alloydb-auth-proxy/package.nix
-@@ -7,18 +7,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "google-alloydb-auth-proxy";
--  version = "1.15.2";
-+  version = "1.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "GoogleCloudPlatform";
-     repo = "alloydb-auth-proxy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-b3HpCn1mIgQIMpeOCLXyx79U4MqEO3rhxgNRaNus5Bs=";
-+    hash = "sha256-uxBuAZZcMBNqFZ8c4plE/j2yWcWkNgIv9tnMrG/nOJc=";
-   };
- 
-   subPackages = [ "." ];
- 
--  vendorHash = "sha256-PKIF5M/kJtds+9sgzg7hpnOzXnSHReV1GCKa1DF/tKQ=";
-+  vendorHash = "sha256-s6Rz3GWwX+S4ZGvQkCkl15gUJ2nXeYxSG7eluApRH2g=";
- 
-   checkFlags = [
-     "-short"
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553164
+base-commit: efa487181cc01970ebb09ed193fa71dfe94784b1
