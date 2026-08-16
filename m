@@ -1,15 +1,15 @@
-From: "thesn10" <thesn10@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] gpac: 26.02.0 -> 26.07.0
-Date: Sun, 16 Aug 2026 13:49:36 +0000
-Message-ID: <553009.c5307757793@nixpkgs.nixlore.dev>
-In-Reply-To: <553009@nixpkgs.nixlore.dev>
-References: <553009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] harlequin: 2.8.1 -> 2.9.0
+Date: Sun, 16 Aug 2026 13:59:16 +0000
+Message-ID: <552922.merged.1786888756@nixpkgs.nixlore.dev>
+In-Reply-To: <552922@nixpkgs.nixlore.dev>
+References: <552922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553009#issuecomment-5307757793
-X-GitHub-Login: thesn10
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552922
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as d604481ceb8712e6a9435b49a8fa4dc76f86073f.
