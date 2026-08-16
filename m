@@ -1,17 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "alden" <alden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fooyin: 0.11.1 -> 0.12.6
-Date: Sun, 16 Aug 2026 12:53:44 +0000
-Message-ID: <549927.r4946226170@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2026 14:34:55 +0000
+Message-ID: <549927.c5307951330@nixpkgs.nixlore.dev>
 In-Reply-To: <549927@nixpkgs.nixlore.dev>
 References: <549927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549927#pullrequestreview-4946226170
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549927#issuecomment-5307951330
+X-GitHub-Login: alden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-projectm support was added in a recent version, please add these.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549927`
+Commit: `0628fe5630be741ba8343b4fc6dec10491003f66`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fooyin
