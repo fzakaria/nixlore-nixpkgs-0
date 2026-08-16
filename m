@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fliiiix" <fliiiix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cjs: 140.0 -> 140.1
-Date: Sun, 16 Aug 2026 10:21:25 +0000
-Message-ID: <553165.merged.1786875685@nixpkgs.nixlore.dev>
-In-Reply-To: <553165@nixpkgs.nixlore.dev>
-References: <553165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/printing: migrate to remove PCRE usage
+Date: Sun, 16 Aug 2026 10:27:00 +0000
+Message-ID: <553268.c5306960904@nixpkgs.nixlore.dev>
+In-Reply-To: <553268@nixpkgs.nixlore.dev>
+References: <553268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553165
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553268#issuecomment-5306960904
+X-GitHub-Login: fliiiix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c11ae969ade918e1415e85098054a4c81f36d955.
+Yes as far as i can tell the main thing is to print any txt file, im happy to remove the pcre dependency here completely if thats the correct direction 
+
+I think the counterargument is not much of an argument since this is true for the current pcre txt file as well.   
+
+The risk i see is that the `robots.txt` is significantly smaller and shorter in length.
