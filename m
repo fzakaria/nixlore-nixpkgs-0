@@ -1,34 +1,49 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noise-repellent: 0.2.0 -> 0.3.2
-Date: Sun, 16 Aug 2026 02:22:00 +0000
-Message-ID: <553138.r4945178397@nixpkgs.nixlore.dev>
-In-Reply-To: <553138@nixpkgs.nixlore.dev>
-References: <553138@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] {spaghettikart,starship-sf64}: fix building with fmt_12
+Date: Sun, 16 Aug 2026 02:24:12 +0000
+Message-ID: <553186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553138#pullrequestreview-4945178397
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553186
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+spdlog now uses fmt 12.2
 
-##### Reviewed points
+## Things done
 
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package builds on x86_64-linux
-- [ ] any change of upstream are verified
-- [x] the motives for any special packaging choices are documented
-- [x] all depending packages build
-- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
-- [x] patches that are remotely available are fetched rather than vendored
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-##### Possible improvements
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- fix commit signature being shown as "unverified" by github
-- mention libspecbleach update in commit and pr title
-- see per-line comments
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-##### Comments
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553186
+base-commit: 890c587797f576b31852f20bd2055dd3c7da8b72
