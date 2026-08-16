@@ -1,47 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svelte-language-server: 0.18.3 -> 0.18.4
-Date: Sun, 16 Aug 2026 00:28:56 +0000
-Message-ID: <553161.patch.cb0e1122a325@nixpkgs.nixlore.dev>
-In-Reply-To: <553161@nixpkgs.nixlore.dev>
-References: <553161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gerbil-unstable: fix version
+Date: Sun, 16 Aug 2026 00:29:36 +0000
+Message-ID: <553162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553161/commits/cb0e1122a325fed69c4a079b21e0f3f61ca661e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553162
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svelte-language-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- #541820
+## Things done
 
-diff --git a/pkgs/by-name/sv/svelte-language-server/package.nix b/pkgs/by-name/sv/svelte-language-server/package.nix
-index d6aa7ed229bd..a45a6b2a06b2 100644
---- a/pkgs/by-name/sv/svelte-language-server/package.nix
-+++ b/pkgs/by-name/sv/svelte-language-server/package.nix
-@@ -14,13 +14,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "svelte-language-server";
--  version = "0.18.3";
-+  version = "0.18.4";
- 
-   src = fetchFromGitHub {
-     owner = "sveltejs";
-     repo = "language-tools";
-     tag = "svelte-language-server@${finalAttrs.version}";
--    hash = "sha256-FTOkJPXbsG6R53yr4n0/IR2lzFCovrdV0+epOi07lBQ=";
-+    hash = "sha256-FYM4pceGgYLDWhdoTCk2dLkcxhamkxBd2nBEtReEGAo=";
-   };
- 
-   pnpmWorkspaces = [ "svelte-language-server..." ];
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-fY3hrCkr/soJk1gp39/jec8lT2ZJI27xRBCZi006oWA=";
-+    hash = "sha256-/EyaSBkzkArHbul9tFckVnUsejHUGF03KbmagMgAViE=";
-   };
- 
-   nativeBuildInputs = [
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553162
+base-commit: da56fda0de896c49819e18e1579cf17ac5af1316
