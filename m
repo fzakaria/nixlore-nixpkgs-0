@@ -1,16 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nextcloud*: 32.0.13 -> 32.0.14, 33.0.7 -> 33.0.8, 34.0.2 -> 34.0.3
-Date: Sun, 16 Aug 2026 14:09:27 +0000
-Message-ID: <552611.c5307844285@nixpkgs.nixlore.dev>
-In-Reply-To: <552611@nixpkgs.nixlore.dev>
-References: <552611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rsync: 3.4.4 -> 3.5.0
+Date: Sun, 16 Aug 2026 15:31:20 +0000
+Message-ID: <552582.rc3792106194@nixpkgs.nixlore.dev>
+In-Reply-To: <552582@nixpkgs.nixlore.dev>
+References: <552582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552611#issuecomment-5307844285
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552582#discussion_r3792106194
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #553333
+> diff --git a/pkgs/by-name/rr/rrsync/package.nix b/pkgs/by-name/rr/rrsync/package.nix
+> @@ -17,8 +17,6 @@ stdenv.mkDerivation {
+>    dontConfigure = true;
+>    dontBuild = true;
+>  
+> -  inherit (rsync) patches;
+
+I'm against dropping this, I'd rather rsync feature a empty list of patches than risking forgetting to re-add this inherit in the future.
