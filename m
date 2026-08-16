@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] principia: 2026.07.15 -> 2026.08.16
-Date: Sun, 16 Aug 2026 19:16:01 +0000
-Message-ID: <553407.patch.14b087e4c8d5@nixpkgs.nixlore.dev>
-In-Reply-To: <553407@nixpkgs.nixlore.dev>
-References: <553407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rush-lyrics: 6.5.2 -> 6.5.3
+Date: Sun, 16 Aug 2026 19:17:25 +0000
+Message-ID: <553408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553407/commits/14b087e4c8d5a855562ee24650cc70091376ba83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553408
+X-GitHub-Login: Irgendeinwer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/principia/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bump `rush-lyrics` [6.5.2 -> 6.5.3](https://github.com/shub39/Rush/compare/6.5.2...6.5.3), regenerate `deps.json` and update `remove-android.patch` since upstream Rush modified the build files.
 
-diff --git a/pkgs/by-name/pr/principia/package.nix b/pkgs/by-name/pr/principia/package.nix
-index 4c956d9f11d4..c2582dd68f69 100644
---- a/pkgs/by-name/pr/principia/package.nix
-+++ b/pkgs/by-name/pr/principia/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "principia";
--  version = "2026.07.15";
-+  version = "2026.08.16";
- 
-   src = fetchFromGitHub {
-     owner = "Bithack";
-     repo = "principia";
-     tag = finalAttrs.version;
--    hash = "sha256-kIUi5vXXI3R2P4ZsbfLdfmRexfpk0zWZAMhUjreZPuA=";
-+    hash = "sha256-7PPJvMG8uX6pvsqdkj66SUsSCstuKa9Wg5Pq6EwwRnY=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553408
+base-commit: 55a77af308214cd2169a40170988b32b2a6566cb
