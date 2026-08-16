@@ -1,71 +1,35 @@
-From: "chansuke" <moonset20@gmail.com>
+From: "ryan4yin" <ryan4yin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazy-tmux: init at 0.2.1
-Date: Sun, 16 Aug 2026 14:47:09 +0000
-Message-ID: <553343.patch.fc1a4abad30f@nixpkgs.nixlore.dev>
-In-Reply-To: <553343@nixpkgs.nixlore.dev>
-References: <553343@nixpkgs.nixlore.dev>
+Subject: Re: mesa: 26.2.0 can hard-hang Intel iGPUs (i915) with certain apps (e.g. firefox, WezTerm)
+Date: Sun, 16 Aug 2026 14:48:23 +0000
+Message-ID: <553285.c5308009389@nixpkgs.nixlore.dev>
+In-Reply-To: <553285@nixpkgs.nixlore.dev>
+References: <553285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553343/commits/fc1a4abad30f3d308dc6aa651e222cd54bfb306a
-X-GitHub-Login: chansuke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553285#issuecomment-5308009389
+X-GitHub-Login: ryan4yin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lazy-tmux/package.nix | 46 +++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/la/lazy-tmux/package.nix
+  Adding two detailed cases for comparison:
 
-diff --git a/pkgs/by-name/la/lazy-tmux/package.nix b/pkgs/by-name/la/lazy-tmux/package.nix
-new file mode 100644
-index 000000000000..fd89948056df
---- /dev/null
-+++ b/pkgs/by-name/la/lazy-tmux/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  __structuredAttrs = true;
-+
-+  pname = "lazy-tmux";
-+  version = "0.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "alchemmist";
-+    repo = "lazy-tmux";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-r4XIuYHD7MHkgViaDH6KIJF1rpu5Hj+HrqVF45M1Ojc=";
-+  };
-+
-+  vendorHash = "sha256-wOEt++ZPUJ4fER7o/UiX9kzHaA0iTM3smgqJQdu9aSk=";
-+
-+  subPackages = [ "cmd/lazy-tmux" ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.version=${finalAttrs.version}"
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Fast session manager and saver for tmux";
-+    homepage = "https://github.com/alchemmist/lazy-tmux";
-+    changelog = "https://github.com/alchemmist/lazy-tmux/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ chansuke ];
-+    mainProgram = "lazy-tmux";
-+  };
-+})
+  1. Upstream [Mesa report](https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16066):
+     - CPU: 13th Gen Intel Core i7-13700HX
+     - GPU: Intel UHD Graphics 770 (Alder Lake-HX GT)
+     - Kernel: Linux 7.1.7
+     - Mesa 26.2.0: affected
+     - Mesa 26.1.6: works
+     - Compositor: niri 26.04
+
+  2. My system:
+     - CPU: Intel Core Ultra 7 270K Plus
+     - GPU: Intel Arrow Lake-S Graphics
+     - Kernel: Linux 6.18.44
+     - Mesa 26.2.0: affected
+     - Mesa 26.1.4: works
+     - Driver: i915
+     - Compositor: niri 26.04
+
+  On my system, i915 reports a GPU hang, Firefox triggers a device reset, and the desktop recovers. However, Firefox then enters a repeated freeze/recovery loop while the pointer is over its window and remains unusable until terminated. The whole
+  system does not require a hard reboot.
