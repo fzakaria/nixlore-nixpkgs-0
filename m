@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Blooym" <Blooym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] invidious: Update pcre to pcre2
-Date: Sun, 16 Aug 2026 13:00:08 +0000
-Message-ID: <553306.r4946237868@nixpkgs.nixlore.dev>
-In-Reply-To: <553306@nixpkgs.nixlore.dev>
-References: <553306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] porxie: 0.3.3 -> 0.3.4
+Date: Sun, 16 Aug 2026 13:01:56 +0000
+Message-ID: <553177.c5307564210@nixpkgs.nixlore.dev>
+In-Reply-To: <553177@nixpkgs.nixlore.dev>
+References: <553177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553306#pullrequestreview-4946237868
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553177#issuecomment-5307564210
+X-GitHub-Login: Blooym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
