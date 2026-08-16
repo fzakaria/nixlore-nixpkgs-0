@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: add baseline (x86-64-v2) variant for pre-Haswell CPUs
-Date: Sun, 16 Aug 2026 20:03:45 +0000
-Message-ID: <553390.closed.1786910625@nixpkgs.nixlore.dev>
-In-Reply-To: <553390@nixpkgs.nixlore.dev>
-References: <553390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] localsend: 1.17.0 -> 1.18.0
+Date: Sun, 16 Aug 2026 20:04:17 +0000
+Message-ID: <553391.r4947201420@nixpkgs.nixlore.dev>
+In-Reply-To: <553391@nixpkgs.nixlore.dev>
+References: <553391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553390
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553391#pullrequestreview-4947201420
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
