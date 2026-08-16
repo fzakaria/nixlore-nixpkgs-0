@@ -1,27 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Re-enable MODULE_DECOMPRESS and fix out-of-tree module packages
-Date: Sun, 16 Aug 2026 20:52:58 +0000
-Message-ID: <549751.rc3792794793@nixpkgs.nixlore.dev>
-In-Reply-To: <549751.rc3791853988@nixpkgs.nixlore.dev>
-References: <549751@nixpkgs.nixlore.dev> <549751.rc3791853988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] swayfx-unwrapped: 0.5.3 -> 0.6, scenefx{,_0_4,_0_5}: drop 0.4, move to pkgs/by-name, make 0_5 an alias
+Date: Sun, 16 Aug 2026 20:56:58 +0000
+Message-ID: <549685.merged.1786913818@nixpkgs.nixlore.dev>
+In-Reply-To: <549685@nixpkgs.nixlore.dev>
+References: <549685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549751#discussion_r3792794793
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549685
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/check-module-compression.sh b/pkgs/os-specific/linux/kernel/check-module-compression.sh
-> @@ -0,0 +1,56 @@
-> [...]
-> +    case ${compression_algo,,} in
-> +    # Nothing to check if gzip or zstd, the kernel does not use any special
-> +    # compression parameters with those.
-> +    gzip | zstd) ;;
-> +    xz)
-> +      local module_file
-> +      while read -r module_file; do
-> +        if ! xz --robot --list --verbose "$module_file" | grep --silent '^block.*\sCRC32$'; then
-
-Fun. Then why are we setting it everywhere? :)
+Merged into master as 5199bf4947cfd78dc3e955a78211a132ebd5ab7a.
