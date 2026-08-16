@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pycaption: 2.3.5 -> 2.3.7
-Date: Sun, 16 Aug 2026 16:23:06 +0000
-Message-ID: <553367.patch.7662284676e5@nixpkgs.nixlore.dev>
-In-Reply-To: <553367@nixpkgs.nixlore.dev>
-References: <553367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] jetbrains.*: expose libdbm, general cleanups
+Date: Sun, 16 Aug 2026 16:23:42 +0000
+Message-ID: <553326.rc3792213126@nixpkgs.nixlore.dev>
+In-Reply-To: <553326.patch.d31d4cc946cc@nixpkgs.nixlore.dev>
+References: <553326@nixpkgs.nixlore.dev> <553326.patch.d31d4cc946cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553367/commits/7662284676e56e889e674ddac3def1db9fb5b06e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553326#discussion_r3792213126
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycaption/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/je/jetbrains-libdbm/package.nix b/pkgs/by-name/je/jetbrains-libdbm/package.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +    configureFlags = old.configureFlags ++ [
+> +      "--enable-static"
+> +    ];
+> +    postInstall = ''
+> +      mkdir -p $out/lib
+> +      cp libdbusmenu-glib/.libs/libdbusmenu-glib.a $out/lib
+> +    '';
+> +  });
 
-diff --git a/pkgs/development/python-modules/pycaption/default.nix b/pkgs/development/python-modules/pycaption/default.nix
-index 86e072e817c9..90d50a52c155 100644
---- a/pkgs/development/python-modules/pycaption/default.nix
-+++ b/pkgs/development/python-modules/pycaption/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pycaption";
--  version = "2.3.5";
-+  version = "2.3.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pbs";
-     repo = "pycaption";
-     tag = finalAttrs.version;
--    hash = "sha256-oHgRh6J4+22PWMlglzIMwvptK54vB0dpmzZ7jD0klF0=";
-+    hash = "sha256-yokCL6CTUlsANJp7H31ilaT1GN2jp5JfLTNWJ4FMW1s=";
-   };
- 
-   build-system = [ setuptools ];
+Again, strictly speaking this violates the no `overrideAttrs` [policy](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#overrideattrs-and-overridepythonattrs). Here, we can make an exception because it isn't being introduced by this PR; it's just being moved into by-name.
+
+Unlike the above example, we don't have the benefit of both sides being maintained by the same team, so it's harder to justify keeping this long term.
+
+IIUC, the main issue with using overrideAttrs to override the `src` here is that the base-package's build script can drift over time and this override can silently break. In this case, the [base package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/li/libdbusmenu/package.nix) isn't excessively large, so it probably makes sense to fully re-implement it at `pkgs/by-name/je/jetbrains-libdbm/libdbusmenu.nix` instead of overriding it.
