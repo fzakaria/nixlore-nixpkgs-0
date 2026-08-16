@@ -1,27 +1,29 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gccNGPackages.libstdcxx: stop silently dropping `std::stacktrace`
-Date: Sun, 16 Aug 2026 01:19:42 +0000
-Message-ID: <552489.rc3790665750@nixpkgs.nixlore.dev>
-In-Reply-To: <552489.patch.2a1d427bd9d8@nixpkgs.nixlore.dev>
-References: <552489@nixpkgs.nixlore.dev> <552489.patch.2a1d427bd9d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deltachat2: 1.0.3 -> 2.58.0
+Date: Sun, 16 Aug 2026 01:53:02 +0000
+Message-ID: <552465.c5305215749@nixpkgs.nixlore.dev>
+In-Reply-To: <552465@nixpkgs.nixlore.dev>
+References: <552465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552489#discussion_r3790665750
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552465#issuecomment-5305215749
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libbacktrace/package.nix b/pkgs/by-name/li/libbacktrace/package.nix
-> @@ -8,6 +11,33 @@
-> [...]
-> +  #
-> +  # I would rather this bootstrapping detail not leak into the `package.nix`,
-> +  # but I don't see another solution available since all-package.nix overrides
-> +  # of "by-name" packages are no longer allowed.
-> +  #
-> +  # TODO: hoist this back out to a `stdenvNoCXX` in `all-packages.nix`,
-> +  # where the next package needing a hosted-but-C++-free compiler can
-> +  # share it. `nixpkgs-vet` blocks that today: it wants `strictDeps` and
+## `nixpkgs-review` result
 
-Its okay to bypass ci in such cases, much cleaner than what we have here
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552465`
+Commit: `2511338014cda9b57896c1de5fd9a791c23fd6f9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- arcanechat-tui
+- python313Packages.deltachat2
+- python314Packages.deltachat2
