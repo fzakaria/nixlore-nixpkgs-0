@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strace: enable strictDeps, enable structuredAttrs
-Date: Sun, 16 Aug 2026 06:32:42 +0000
-Message-ID: <551454.c5306133789@nixpkgs.nixlore.dev>
-In-Reply-To: <551454@nixpkgs.nixlore.dev>
-References: <551454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] asahi-audio: 4.0 -> 4.1, alsa-ucm-conf-asahi: 9 -> 10
+Date: Sun, 16 Aug 2026 06:43:52 +0000
+Message-ID: <551181.merged.1786862632@nixpkgs.nixlore.dev>
+In-Reply-To: <551181@nixpkgs.nixlore.dev>
+References: <551181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551454#issuecomment-5306133789
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551181
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3244
+Merged into master as aeac431830b25df1eb034f181f53d97674b105dc.
