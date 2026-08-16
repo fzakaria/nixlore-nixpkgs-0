@@ -1,32 +1,39 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buzz-cli: init at 0.1.0-unstable-2026-08-27
-Date: Sun, 16 Aug 2026 15:07:06 +0000
-Message-ID: <549341.rc3792051529@nixpkgs.nixlore.dev>
-In-Reply-To: <549341.patch.cedeaa030b5b@nixpkgs.nixlore.dev>
-References: <549341@nixpkgs.nixlore.dev> <549341.patch.cedeaa030b5b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-task: 3.48.0 -> 3.52.0
+Date: Sun, 16 Aug 2026 16:21:05 +0000
+Message-ID: <549166.c5308417429@nixpkgs.nixlore.dev>
+In-Reply-To: <549166@nixpkgs.nixlore.dev>
+References: <549166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549341#discussion_r3792051529
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549166#issuecomment-5308417429
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/buzz-cli/package.nix b/pkgs/by-name/bu/buzz-cli/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +
-> +  cargoHash = "sha256-5dscMwSf9EXaQMhZR1sZg9VPKJ63PD/EpALPWaNxM3A=";
-> +  cargoBuildFlags = [ "--package=buzz-cli" ];
-> +  cargoTestFlags = [ "--package=buzz-cli" ];
-> +
-> +  # reqwest initializes its rustls client in tests and needs a CA bundle.
-> +  nativeCheckInputs = [ cacert ];
-> +
+## :white_check_mark: `nixpkgs-review` result
 
-```suggestion
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-  __darwinAllowLocalNetworking = true;
+Command: `nixpkgs-review pr 549166`
+Commit: [`770cf3dc8e4062bc7bc70dd79093257eb7861991`](https://github.com/NixOS/nixpkgs/commit/770cf3dc8e4062bc7bc70dd79093257eb7861991) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/770cf3dc8e4062bc7bc70dd79093257eb7861991..pull/549166/head))
+Merge: [`859bb51b094a2b37e947814dedee63384b38d657`](https://github.com/NixOS/nixpkgs/commit/859bb51b094a2b37e947814dedee63384b38d657)
 
-```
-this is probably missing to build the package with relaxed-sandbox
+Triggered by @afh (16507)
+Logs: https://github.com/afh/nixpkgs-review-gha/actions/runs/30920290184/attempts/4
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 2 packages built:
+
+- go-mockery
+- sesh
