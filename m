@@ -1,17 +1,17 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: 0.2.0-nightly-2026-04-23 -> 0.5.0
-Date: Sun, 16 Aug 2026 20:08:46 +0000
-Message-ID: <543755.r4947209191@nixpkgs.nixlore.dev>
-In-Reply-To: <543755@nixpkgs.nixlore.dev>
-References: <543755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.kanjize: init at 1.6.1
+Date: Sun, 16 Aug 2026 20:31:20 +0000
+Message-ID: <543902.c5309526476@nixpkgs.nixlore.dev>
+In-Reply-To: <543902@nixpkgs.nixlore.dev>
+References: <543902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543755#pullrequestreview-4947209191
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543902#issuecomment-5309526476
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: jchv <jchv@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7408
