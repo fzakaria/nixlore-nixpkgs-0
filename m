@@ -1,13 +1,13 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs.pkgs.telega: use MELPA rolling instead of stable
-Date: Sun, 16 Aug 2026 05:30:38 +0000
-Message-ID: <552866.rc3791023254@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2026 05:43:01 +0000
+Message-ID: <552866.rc3791048324@nixpkgs.nixlore.dev>
 In-Reply-To: <552866.rc3790998272@nixpkgs.nixlore.dev>
 References: <552866@nixpkgs.nixlore.dev> <552866.rc3790998272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552866#discussion_r3791023254
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552866#discussion_r3791048324
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,9 +21,6 @@ Content-Transfer-Encoding: 8bit
 > -        # Prefer the one from melpa stable
 > -        inherit (melpaStablePackages) telega;
 
-@DzmingLi's LLM says tdlib is too new for melpaStablePackages.telega
+Yes. The version between stable and unstable are too far (for both tdlib and telega). It is hard to support them at same. The current tdlib in nixpkgs can only support unstable telega. 
 
-> Stable 0.8.3 declares TDLib 1.8.0 as both its minimum and
-maximum, while nixpkgs provides 1.8.66.
-
-I just checked that is true.
+By the way, it is mainly caused by [weird tdlib release ](https://github.com/tdlib/td/issues/1718#issuecomment-953848719). I agree to use unstable telega and avoid stable override in top level emacs.
