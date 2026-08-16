@@ -1,39 +1,64 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sc-controller: 0.6.2 -> 0.6.6
-Date: Sun, 16 Aug 2026 06:55:11 +0000
-Message-ID: <553235.patch.10ba1b6f2694@nixpkgs.nixlore.dev>
-In-Reply-To: <553235@nixpkgs.nixlore.dev>
-References: <553235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folia-major: support darwin
+Date: Sun, 16 Aug 2026 06:56:08 +0000
+Message-ID: <553228.c5306212493@nixpkgs.nixlore.dev>
+In-Reply-To: <553228@nixpkgs.nixlore.dev>
+References: <553228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553235/commits/10ba1b6f2694b5d6f0ffb3780e97e32607916242
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553228#issuecomment-5306212493
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/sc-controller/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sc/sc-controller/package.nix b/pkgs/by-name/sc/sc-controller/package.nix
-index a11bff9d50b6..026e83ac5899 100644
---- a/pkgs/by-name/sc/sc-controller/package.nix
-+++ b/pkgs/by-name/sc/sc-controller/package.nix
-@@ -21,14 +21,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "sc-controller";
--  version = "0.6.2";
-+  version = "0.6.6";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "C0rn3j";
-     repo = "sc-controller";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jQcp3c3S6G6GrU6j0m5Re9S28eLGJxmvD81dOuHFCz8=";
-+    hash = "sha256-wbhRfTU+e/Xm+TwPyBcLBMypC365XHZwPjiGvJ8YdDU=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 553228`
+Commit: [`2d853590c0e708c7c1be511f6dc3b521af065f73`](https://github.com/NixOS/nixpkgs/commit/2d853590c0e708c7c1be511f6dc3b521af065f73) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2d853590c0e708c7c1be511f6dc3b521af065f73..pull/553228/head))
+Merge: [`5723af3da404eff261ea699ecd66fb926177da68`](https://github.com/NixOS/nixpkgs/commit/5723af3da404eff261ea699ecd66fb926177da68)
+
+Triggered by @chillcicada (116548943)
+Logs: https://github.com/chillcicada/nixpkgs-review-gha/actions/runs/31932288372/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
+  ' \
+  /nix/store/f7g6cf7h0cq03nsg3ppk9qmz44gqn8fy-folia-major-0.6.15
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
+  ' \
+  /nix/store/rl4l4v2fprql5n7skyql8qndaxm34dxg-folia-major-0.6.15
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- folia-major
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- folia-major
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- folia-major
