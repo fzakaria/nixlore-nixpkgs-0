@@ -1,47 +1,27 @@
 From: "Ambossmann" <Ambossmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyexiv2: init at 2.16.0
-Date: Sun, 16 Aug 2026 15:32:01 +0000
-Message-ID: <546026.c5308203164@nixpkgs.nixlore.dev>
-In-Reply-To: <546026@nixpkgs.nixlore.dev>
-References: <546026@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2026 15:33:58 +0000
+Message-ID: <546026.rc3792111742@nixpkgs.nixlore.dev>
+In-Reply-To: <546026.rc3752081738@nixpkgs.nixlore.dev>
+References: <546026@nixpkgs.nixlore.dev> <546026.rc3752081738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546026#issuecomment-5308203164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546026#discussion_r3792111742
 X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#546026](https://github.com/NixOS/nixpkgs/pull/546026)
+> diff --git a/pkgs/development/python-modules/pyexiv2/default.nix b/pkgs/development/python-modules/pyexiv2/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    ln -s ${pkgs.exiv2.lib}/lib/libexiv2.so pyexiv2/lib/libexiv2.so
+> +    pushd pyexiv2/lib
+> +    g++ exiv2api.cpp -o exiv2api.so \
+> +        -std=c++11 -O3 -Wall -shared -fPIC \
+> +        `python -m pybind11 --includes` \
+> +        -I ${pkgs.exiv2.dev}/include \
+> +        -L ${pkgs.exiv2.lib}/lib \
+> +        -l exiv2
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`39d7855`](https://github.com/Defelo/nixpkgs-review-gha/commit/39d78553f8397acb3ee69aafde3832a25a46edbc))
-
-Command: `nixpkgs-review pr 546026`
-Commit: [`4c8b30e2ecdf940b303de76a4c1e7f2d22e0ae6c`](https://github.com/NixOS/nixpkgs/commit/4c8b30e2ecdf940b303de76a4c1e7f2d22e0ae6c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c8b30e2ecdf940b303de76a4c1e7f2d22e0ae6c..pull/546026/head))
-Merge: [`ea110ee10e7083c1cf8206951482d79ed9e75308`](https://github.com/NixOS/nixpkgs/commit/ea110ee10e7083c1cf8206951482d79ed9e75308)
-
-Logs: https://github.com/Ambossmann/nixpkgs-review-gha/actions/runs/31955640618/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.pyexiv2
-- python314Packages.pyexiv2
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.pyexiv2
-- python314Packages.pyexiv2
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.pyexiv2
-- python314Packages.pyexiv2
+Conveniently the newly released 2.16.0 compiles `exiv2api.cpp` by itself in it's build if it is missing, making this whole part obsolete.
