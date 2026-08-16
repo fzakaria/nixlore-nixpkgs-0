@@ -1,17 +1,17 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] sbt: 1.12.13 -> 2.0.6, move to by-name, misc fixes
-Date: Sun, 16 Aug 2026 10:27:45 +0000
-Message-ID: <552788.r4945963209@nixpkgs.nixlore.dev>
-In-Reply-To: <552788@nixpkgs.nixlore.dev>
-References: <552788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] makeSetupHook: use explicit substitution and enable structuredAttrs
+Date: Sun, 16 Aug 2026 10:36:37 +0000
+Message-ID: <552708.c5306995654@nixpkgs.nixlore.dev>
+In-Reply-To: <552708@nixpkgs.nixlore.dev>
+References: <552708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552788#pullrequestreview-4945963209
-X-GitHub-Login: JesusMtnez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552708#issuecomment-5306995654
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Ah, I missed that this is a kind-of-duplicate of https://github.com/NixOS/nixpkgs/pull/548713 .
 
-Reviewed-by: JesusMtnez <JesusMtnez@users.noreply.github.com>
+I prefer straight up enabling `__structuredAttrs` to move towards having it enabled in nixpkgs globally. I'm also not a fan of the list of variables that are automagically substituted in the previous PR.
