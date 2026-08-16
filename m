@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cbor: migrate to pyproject
-Date: Sun, 16 Aug 2026 17:22:58 +0000
-Message-ID: <527332.merged.1786900978@nixpkgs.nixlore.dev>
-In-Reply-To: <527332@nixpkgs.nixlore.dev>
-References: <527332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzssh: 1.2.1 -> 1.3.0
+Date: Sun, 16 Aug 2026 20:44:25 +0000
+Message-ID: <527121.c5309581238@nixpkgs.nixlore.dev>
+In-Reply-To: <527121@nixpkgs.nixlore.dev>
+References: <527121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527332
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527121#issuecomment-5309581238
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 279b33303528e1a7ec15a55163533fec6dbf5485.
+Superseded by #530033.
