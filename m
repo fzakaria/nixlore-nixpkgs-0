@@ -1,27 +1,66 @@
-From: "rebizzz" <rebizzz@users.noreply.github.com>
+From: "Mershl" <Mershl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lact: 0.9.1 -> 0.10.0
-Date: Sun, 16 Aug 2026 10:02:51 +0000
-Message-ID: <553272.c5306872595@nixpkgs.nixlore.dev>
-In-Reply-To: <553272@nixpkgs.nixlore.dev>
-References: <553272@nixpkgs.nixlore.dev>
+Subject: Build failure: fex
+Date: Sun, 16 Aug 2026 10:03:38 +0000
+Message-ID: <553274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553272#issuecomment-5306872595
-X-GitHub-Login: rebizzz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553274
+X-GitHub-Login: Mershl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 553272`
-Commit: `2fcdc0468c0b34828ace7cd591074217f97963c1`
+### Steps to reproduce
+
+build fex on aarch64-linux host
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/341568770
+
+### Relevant log output
+```console
+/nix/store/8p86z4mivdf7abg5xkvmllsjj9d3na50-fmt-12.2.0-dev/include/fmt/base.h:2260:45: error: implicit instantiation of undefined template 'fmt::detail::type_is_unformattable_for<fmt::join_view<__gnu_cxx::__normal_iterator<std::byte *, std::span<std::byte>::__iter_tag>, __gnu_cxx::__normal_iterator<std::byte *, std::span<std::byte>::__iter_tag>>, char>'
+ 2260 |     type_is_unformattable_for<T, char_type> _;
+      |                                             ^
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+.
+
+### Notify maintainers
+
+@andre4ik3
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- lact
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/553274
