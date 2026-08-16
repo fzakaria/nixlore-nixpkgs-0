@@ -1,27 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "johnhamelink" <johnhamelink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacsPackages.nix3: init at 0-unstable-2025-03-15
-Date: Sun, 16 Aug 2026 20:38:31 +0000
-Message-ID: <552973.rc3792768186@nixpkgs.nixlore.dev>
-In-Reply-To: <552973.rc3792714913@nixpkgs.nixlore.dev>
-References: <552973@nixpkgs.nixlore.dev> <552973.rc3792714913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacsPackages.wile: init at 0-unstable-2025-03-27
+Date: Sun, 16 Aug 2026 20:39:39 +0000
+Message-ID: <552974.c5309561107@nixpkgs.nixlore.dev>
+In-Reply-To: <552974@nixpkgs.nixlore.dev>
+References: <552974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552973#discussion_r3792768186
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552974#issuecomment-5309561107
+X-GitHub-Login: johnhamelink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/nix3/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/nix3/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  fetchFromGitHub,
-> +  promise,
-> +  magit-section,
-> +  s,
-> +}:
-> +melpaBuild {
-> +  pname = "nix3";
-> +  version = "0-2025-03-15";
-
-Do not forget to update the commit message (and PR title) :)
+I asked the author if they'd consider publishing to MELPA here: https://codeberg.org/rahguzar/wile/issues/2
