@@ -1,15 +1,30 @@
-From: "dav-wolff" <dav-wolff@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-health-check: 4.4.4 -> 4.5.0
-Date: Sun, 16 Aug 2026 15:15:41 +0000
-Message-ID: <553101.closed.1786893341@nixpkgs.nixlore.dev>
-In-Reply-To: <553101@nixpkgs.nixlore.dev>
-References: <553101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usagi: init at 1.3.0
+Date: Sun, 16 Aug 2026 15:18:05 +0000
+Message-ID: <553332.rc3792073928@nixpkgs.nixlore.dev>
+In-Reply-To: <553332.r4946496466@nixpkgs.nixlore.dev>
+References: <553332@nixpkgs.nixlore.dev> <553332.r4946496466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553101
-X-GitHub-Login: dav-wolff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553332#discussion_r3792073928
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/us/usagi/package.nix b/pkgs/by-name/us/usagi/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "2D game engine for making pixel art games in Lua 5.5";
+> +    homepage = "https://usagiengine.com";
+> +    changelog = "https://codeberg.org/brettchalupa/usagi/raw/tag/${finalAttrs.version}/CONTRIBUTING.md";
+> +    license = with lib.licenses; [
+> +      unlicense
+> +    ];
+
+```suggestion
+    license = lib.licenses.unlicense;
+```
+Use an array only if it's multiple licenses
