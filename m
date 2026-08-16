@@ -1,49 +1,33 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "Timo Kaufmann" <timokau@zoho.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spotify: remove myself from maintainers
-Date: Sun, 16 Aug 2026 20:41:19 +0000
-Message-ID: <553431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spotify: remove myself from maintainers
+Date: Sun, 16 Aug 2026 20:41:20 +0000
+Message-ID: <553431.patch.f7dc1d0334e5@nixpkgs.nixlore.dev>
+In-Reply-To: <553431@nixpkgs.nixlore.dev>
+References: <553431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553431/commits/f7dc1d0334e51b9a137ef0f42b58a12121e93a00
 X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stepping back from spotify maintenance, as I have not been actively involved for a while.
+I have not been actively maintaining this for a while.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (claude-opus-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553431
-base-commit: 5b65e1b3a6e03c5b73185a9769a8bb3bd60dea6c
+ pkgs/by-name/sp/spotify/linux.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/sp/spotify/linux.nix b/pkgs/by-name/sp/spotify/linux.nix
+index c58552b91027..14fd578d31a7 100644
+--- a/pkgs/by-name/sp/spotify/linux.nix
++++ b/pkgs/by-name/sp/spotify/linux.nix
+@@ -249,7 +249,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = meta // {
+     maintainers = with lib.maintainers; [
+-      timokau
+       ma27
+     ];
+   };
