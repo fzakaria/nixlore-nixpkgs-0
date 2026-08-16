@@ -1,21 +1,22 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cook-cli: re-add server
-Date: Sun, 16 Aug 2026 21:41:26 +0000
-Message-ID: <552347.c5309814362@nixpkgs.nixlore.dev>
-In-Reply-To: <552347@nixpkgs.nixlore.dev>
-References: <552347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_23.libllvm: disable dsymutil codesign test
+Date: Sun, 16 Aug 2026 22:47:37 +0000
+Message-ID: <552246.r4947486055@nixpkgs.nixlore.dev>
+In-Reply-To: <552246@nixpkgs.nixlore.dev>
+References: <552246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552347#issuecomment-5309814362
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552246#pullrequestreview-4947486055
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, i removed the last commit
-
-Also, i changed from `lib.optionals withSync [ "sync" ]` to `lib.optional withSync "sync"`
-
----
-
-In another PR, would you accept the change if it was applied to `longDescription` ?
+The PR's base branch is set to `master`, but 423 commits from the `staging` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 43e023d92ee35b9c363036518abeaa2c991e2763 ba5559be4800918afd19684be61a0d2461451316
+  git push --force-with-lease
+  ```
