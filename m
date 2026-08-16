@@ -1,15 +1,15 @@
-From: "aliheidary1381" <aliheidary1381@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cantor: fix dependencies
-Date: Sun, 16 Aug 2026 08:33:46 +0000
-Message-ID: <544033.c5306552513@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2026 13:24:50 +0000
+Message-ID: <544033.c5307656267@nixpkgs.nixlore.dev>
 In-Reply-To: <544033@nixpkgs.nixlore.dev>
 References: <544033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544033#issuecomment-5306552513
-X-GitHub-Login: aliheidary1381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544033#issuecomment-5307656267
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the build was resolving `libpcre2-8.so` from Julia's directory (bundled). `NIX_LDFLAGS` fixed it. `nixpkgs-review` passes successfully now.
+Yeah this is not going to work. We have things linking two different PCRE versions in the same closure, and that's going to explode horribly in the long run.
