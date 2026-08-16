@@ -1,15 +1,19 @@
-From: "Merikei" <Merikei@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3.13-numpy: cannot import on `x86-64` (non `x86-64-v2`)
-Date: Sat, 15 Aug 2026 21:57:20 +0000
-Message-ID: <504266.closed.1786831040@nixpkgs.nixlore.dev>
-In-Reply-To: <504266@nixpkgs.nixlore.dev>
-References: <504266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/redis: add assertion for malloc compat
+Date: Sun, 16 Aug 2026 14:19:26 +0000
+Message-ID: <504384.r4946382970@nixpkgs.nixlore.dev>
+In-Reply-To: <504384@nixpkgs.nixlore.dev>
+References: <504384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504266
-X-GitHub-Login: Merikei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504384#pullrequestreview-4946382970
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+SGTM
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
