@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llmfit: 1.1.8 -> 1.1.9
-Date: Sun, 16 Aug 2026 15:55:03 +0000
-Message-ID: <553226.r4946580798@nixpkgs.nixlore.dev>
-In-Reply-To: <553226@nixpkgs.nixlore.dev>
-References: <553226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flutter.buildFlutterApplication: add macOS support
+Date: Sun, 16 Aug 2026 15:56:58 +0000
+Message-ID: <553314.r4946579555@nixpkgs.nixlore.dev>
+In-Reply-To: <553314@nixpkgs.nixlore.dev>
+References: <553314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553226#pullrequestreview-4946580798
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553314#pullrequestreview-4946579555
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+Changes requested.
