@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.corefreq: 2.1.0 -> 2.1.2
-Date: Sun, 16 Aug 2026 16:41:40 +0000
-Message-ID: <522195.merged.1786898500@nixpkgs.nixlore.dev>
-In-Reply-To: <522195@nixpkgs.nixlore.dev>
-References: <522195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpris-scrobbler: 0.5.7 -> 0.5.9
+Date: Sun, 16 Aug 2026 18:42:50 +0000
+Message-ID: <522218.merged.1786905770@nixpkgs.nixlore.dev>
+In-Reply-To: <522218@nixpkgs.nixlore.dev>
+References: <522218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522195
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522218
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6211ccb49fa000d3b026617ffb6a1dd46493aa6.
+Merged into master as 89064ae65e967b16efb57e98cbb46e7a40ee330d.
