@@ -1,17 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "DzmingLi" <DzmingLi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] makeSetupHook: use explicit substitution and enable structuredAttrs
-Date: Sun, 16 Aug 2026 10:36:37 +0000
-Message-ID: <552708.c5306995654@nixpkgs.nixlore.dev>
-In-Reply-To: <552708@nixpkgs.nixlore.dev>
-References: <552708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs.pkgs.telega: use MELPA rolling instead of stable
+Date: Sun, 16 Aug 2026 10:37:10 +0000
+Message-ID: <552866.c5306997539@nixpkgs.nixlore.dev>
+In-Reply-To: <552866@nixpkgs.nixlore.dev>
+References: <552866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552708#issuecomment-5306995654
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552866#issuecomment-5306997539
+X-GitHub-Login: DzmingLi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I missed that this is a kind-of-duplicate of https://github.com/NixOS/nixpkgs/pull/548713 .
-
-I prefer straight up enabling `__structuredAttrs` to move towards having it enabled in nixpkgs globally. I'm also not a fan of the list of variables that are automagically substituted in the previous PR.
+Thanks for the comments! addressed now
