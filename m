@@ -1,25 +1,34 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flutter.buildFlutterApplication: add macOS support
-Date: Sun, 16 Aug 2026 15:54:24 +0000
-Message-ID: <553314.rc3792157464@nixpkgs.nixlore.dev>
-In-Reply-To: <553314.patch.a112c74f2a6f@nixpkgs.nixlore.dev>
-References: <553314@nixpkgs.nixlore.dev> <553314.patch.a112c74f2a6f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mendeley: migrate to by-name, refactor
+Date: Sun, 16 Aug 2026 15:54:31 +0000
+Message-ID: <553356.c5308303206@nixpkgs.nixlore.dev>
+In-Reply-To: <553356@nixpkgs.nixlore.dev>
+References: <553356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553314#discussion_r3792157464
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553356#issuecomment-5308303206
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/flutter/flutter-tools.nix b/pkgs/development/compilers/flutter/flutter-tools.nix
-> @@ -65,6 +69,10 @@ buildDartApplication.override { inherit dart; } {
->    nativeBuildInputs = [
->      git
->      which
-> +  ]
-> +  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-> +    # Provides plutil, referenced after the postPatch substitution.
-> +    xcbuild
+## :white_check_mark: `nixpkgs-review` result
 
-Could another package be used instead? It looks to me like `xcbuild` has been archived upstream for a long time. Maybe [swiftPackages.Foundation](https://search.nixos.org/packages?channel=unstable&query=plutil#show=swiftPackages.Foundation) could be used instead? If that's unsuitable, I also see [gnustep-base](https://search.nixos.org/packages?channel=unstable&query=plutil#show=gnustep-base) and [re-plistbuddy](https://search.nixos.org/packages?channel=unstable&query=plutil#show=re-plistbuddy).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2eb39ed`](https://github.com/Defelo/nixpkgs-review-gha/commit/2eb39ede13ae3cbb7e537088d8225e11ff156695))
+
+Command: `nixpkgs-review pr 553356`
+Commit: [`b9d4fb2f10a41345b187c0b03c6749132377c3f4`](https://github.com/NixOS/nixpkgs/commit/b9d4fb2f10a41345b187c0b03c6749132377c3f4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b9d4fb2f10a41345b187c0b03c6749132377c3f4..pull/553356/head))
+Merge: [`1edaef0895b9068121d0a55a2b0088f193624fee`](https://github.com/NixOS/nixpkgs/commit/1edaef0895b9068121d0a55a2b0088f193624fee)
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/31956789191/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mendeley
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
