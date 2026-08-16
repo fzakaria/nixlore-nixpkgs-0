@@ -1,132 +1,129 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.bqplot: 0.12.46 -> 0.13.1
-Date: Sun, 16 Aug 2026 21:18:58 +0000
-Message-ID: <553444.patch.29df4769793e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.ipydatagrid: cleanup, fix
+Date: Sun, 16 Aug 2026 21:18:59 +0000
+Message-ID: <553444.patch.eddacd7a5ff7@nixpkgs.nixlore.dev>
 In-Reply-To: <553444@nixpkgs.nixlore.dev>
 References: <553444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553444/commits/29df4769793e6eab2d8a8c4e3321936656e5f5f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553444/commits/eddacd7a5ff7bb7e6692361a32748537be33b02b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bqplot/bqplot/compare/0.12.46...0.13.1
-
-Changelog: https://github.com/bqplot/bqplot/releases/tag/0.13.1
 ---
- .../python-modules/bqplot/default.nix         | 66 ++++++++++++++-----
- 1 file changed, 51 insertions(+), 15 deletions(-)
+ .../python-modules/ipydatagrid/default.nix    | 59 +++++++++++--------
+ 1 file changed, 35 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bqplot/default.nix b/pkgs/development/python-modules/bqplot/default.nix
-index 11d8d7a832a2..590614e4d586 100644
---- a/pkgs/development/python-modules/bqplot/default.nix
-+++ b/pkgs/development/python-modules/bqplot/default.nix
-@@ -1,38 +1,68 @@
- {
+diff --git a/pkgs/development/python-modules/ipydatagrid/default.nix b/pkgs/development/python-modules/ipydatagrid/default.nix
+index 2b4c21903783..909eb2ffb0f2 100644
+--- a/pkgs/development/python-modules/ipydatagrid/default.nix
++++ b/pkgs/development/python-modules/ipydatagrid/default.nix
+@@ -2,45 +2,59 @@
    lib,
    buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-+
+   fetchFromGitHub,
+-  pytestCheckHook,
+ 
 +  # nativeBuildInputs
-+  nodejs,
 +  yarn-berry_3,
 +
 +  # build-system
-   jupyter-packaging,
+   hatchling,
+   hatch-jupyter-builder,
    jupyterlab,
-+  setuptools,
 +
 +  # dependencies
-   bqscales,
+   bqplot,
    ipywidgets,
-   numpy,
    pandas,
-   traitlets,
-   traittypes,
-+
+   py2vega,
+-  yarn-berry_3,
+-}:
+ 
+-let
+-  yarn-berry = yarn-berry_3;
+-in
 +  # tests
-+  nbval,
 +  pytestCheckHook,
- }:
++}:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "bqplot";
--  version = "0.12.46";
-+  version = "0.13.1";
+   pname = "ipydatagrid";
+   version = "1.4.0";
    pyproject = true;
 +  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "bqplot";
-+    repo = "bqplot";
-+    tag = finalAttrs.version;
-+    hash = "sha256-mYeQzmUa7WFDL8o6xsRD2bZ+3E9y4K/KyGE0zr0V4BA=";
-+  };
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-lBdL4+skHJ+h1pelQxMomgvT/ogK3ZbGZA0xY73T0io=";
-+  yarnOfflineCache = yarn-berry_3.fetchYarnBerryDeps {
-+    src = "${finalAttrs.src}/js";
-+    hash = "sha256-/QSZoanK92pV8g3n92g2pK17XjNgyerSe4UCV1/stXY=";
+   src = fetchFromGitHub {
+     owner = "jupyter-widgets";
+     repo = "ipydatagrid";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-6jaIYgLbNXIYzM+mZIVMZ1CXOpcbVK5k9nzGjq5UdLI=";
    };
  
--  # upstream seems in flux for 0.13 release. they seem to want to migrate from
--  # jupyter_packaging to hatch, so let's patch instead of fixing upstream
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace "jupyter_packaging~=" "jupyter_packaging>=" \
--      --replace "jupyterlab~=" "jupyterlab>="
++  postPatch = ''
++    substituteInPlace pyproject.toml package.json \
++      --replace-fail 'jlpm' 'yarn'
++  '';
++
++  yarnOfflineCache = yarn-berry_3.fetchYarnBerryDeps {
++    inherit (finalAttrs) src;
++    hash = "sha256-5KZl9mK6xNvy2XdWieH20hEZJ+h/KzvjOfpo78FlWpg=";
++  };
++
 +  nativeBuildInputs = [
-+    nodejs
 +    yarn-berry_3
 +    yarn-berry_3.yarnBerryConfigHook
 +  ];
 +
-+  # The yarn workspace lives in `js/`, so the offline install has to run from there.
-+  dontYarnBerryInstallDeps = true;
-+
-+  preBuild = ''
-+    pushd js
-+    yarnBerryConfigHook
-+    npm run build
-+    popd
-   '';
- 
    build-system = [
-     jupyter-packaging
+     hatchling
+     hatch-jupyter-builder
      jupyterlab
-+    setuptools
    ];
  
+-  nativeBuildInputs = [
+-    yarn-berry.yarnBerryConfigHook
+-    yarn-berry
+-  ];
+-
    dependencies = [
-@@ -44,8 +74,12 @@ buildPythonPackage rec {
-     traittypes
+     bqplot
+     ipywidgets
+@@ -48,25 +62,22 @@ buildPythonPackage rec {
+     py2vega
    ];
  
--  # no tests in PyPI dist, and not obvious to me how to build the js files from GitHub
--  doCheck = false;
-+  nativeCheckInputs = [
-+    nbval
-+    pytestCheckHook
+-  offlineCache = yarn-berry.fetchYarnBerryDeps {
+-    inherit src;
+-    hash = "sha256-5KZl9mK6xNvy2XdWieH20hEZJ+h/KzvjOfpo78FlWpg=";
+-  };
+-
+-  preConfigure = ''
+-    substituteInPlace pyproject.toml package.json \
+-      --replace-fail 'jlpm' 'yarn'
+-  '';
++  pythonImportsCheck = [ "ipydatagrid" ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+   ];
+ 
++  disabledTests = [
++    # Expects the pandas 2 table schema; pandas 3 tags string columns with `extDtype: "str"`
++    "test_data_object_generation"
 +  ];
 +
-+  enabledTestPaths = [ "tests/" ];
- 
-   pythonImportsCheck = [
-     "bqplot"
-@@ -55,7 +89,9 @@ buildPythonPackage rec {
    meta = {
-     description = "2D plotting library for Jupyter based on Grammar of Graphics";
-     homepage = "https://bqplot.github.io/bqplot";
-+    downloadPage = "https://github.com/bqplot/bqplot";
-+    changelog = "https://github.com/bqplot/bqplot/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ bcdarwin ];
+     description = "Fast Datagrid widget for the Jupyter Notebook and JupyterLab";
+     homepage = "https://github.com/jupyter-widgets/ipydatagrid";
+-    changelog = "https://github.com/jupyter-widgets/ipydatagrid/releases/tag/${version}";
++    changelog = "https://github.com/jupyter-widgets/ipydatagrid/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ flokli ];
    };
 -}
 +})
