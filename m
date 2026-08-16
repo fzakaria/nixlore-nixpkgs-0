@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xbstrap: init at 0.36
-Date: Sun, 16 Aug 2026 17:20:44 +0000
-Message-ID: <551905.rc3792327920@nixpkgs.nixlore.dev>
-In-Reply-To: <551905.patch.3fbb251eae3a@nixpkgs.nixlore.dev>
-References: <551905@nixpkgs.nixlore.dev> <551905.patch.3fbb251eae3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slang-server: init at 0.2.10
+Date: Sun, 16 Aug 2026 18:40:03 +0000
+Message-ID: <551676.rc3792538294@nixpkgs.nixlore.dev>
+In-Reply-To: <551676.rc3763987793@nixpkgs.nixlore.dev>
+References: <551676@nixpkgs.nixlore.dev> <551676.rc3763987793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551905#discussion_r3792327920
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551676#discussion_r3792538294
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/y4/y4/package.nix b/pkgs/by-name/y4/y4/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +}:
-> +
-> +python3Packages.buildPythonApplication (finalAttrs: {
-> +  pname = "y4";
-> +  version = "0.2.1";
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
+> diff --git a/pkgs/by-name/sl/slang-server/package.nix b/pkgs/by-name/sl/slang-server/package.nix
 
-for the tests we probably need to fetch from github
+Please use `lib.cmakeBook`/`lib.cmakeFeature` nonetheless.
