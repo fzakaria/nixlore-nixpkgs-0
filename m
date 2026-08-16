@@ -1,22 +1,27 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pfixtools: remove
-Date: Sun, 16 Aug 2026 22:49:16 +0000
-Message-ID: <553098.rc3793006696@nixpkgs.nixlore.dev>
-In-Reply-To: <553098.rc3791861125@nixpkgs.nixlore.dev>
-References: <553098@nixpkgs.nixlore.dev> <553098.rc3791861125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmpp-dns: 0.6.3 -> 0.6.4
+Date: Sun, 16 Aug 2026 22:50:28 +0000
+Message-ID: <553270.c5310073862@nixpkgs.nixlore.dev>
+In-Reply-To: <553270@nixpkgs.nixlore.dev>
+References: <553270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553098#discussion_r3793006696
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553270#issuecomment-5310073862
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
-> @@ -464,7 +464,7 @@
->  
->  - `services.pds` has been renamed to `services.bluesky-pds`.
->  
-> -- `services.pfix-srsd` now automatically integrates with the local Postfix instance, when enabled. This behavior can disabled using the [services.pfix-srsd.configurePostfix](#opt-services.pfix-srsd.configurePostfix) option.
+## `nixpkgs-review` result
 
-when I first opened the PR, there was a failure building the manual.  Apparently it checks that options referenced in the manual actually exist -- nice, but I didn't know about it until yesterday!  :)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553270`
+Commit: `784dd1ef3242f359cb4e10137ec411fae53a2ce9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xmpp-dns
