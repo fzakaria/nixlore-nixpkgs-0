@@ -1,15 +1,18 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "lunar-seal" <lunar-seal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qq: explicitly set `ozone-platform` for latest qq
-Date: Sun, 16 Aug 2026 12:49:22 +0000
-Message-ID: <548395.merged.1786884562@nixpkgs.nixlore.dev>
-In-Reply-To: <548395@nixpkgs.nixlore.dev>
-References: <548395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sable-desktop: init at 1.21
+Date: Sun, 16 Aug 2026 14:50:50 +0000
+Message-ID: <548099.c5308019424@nixpkgs.nixlore.dev>
+In-Reply-To: <548099@nixpkgs.nixlore.dev>
+References: <548099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548395
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548099#issuecomment-5308019424
+X-GitHub-Login: lunar-seal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a7a0106088ecf360f12010eea68b1270bb0858c.
+sable-desktop now depends on the pnpm dependencies sableclient/matrixrtc and sableclient/tauri-plugin-livekit-mobile
+They are normally compiled during pnpm install. However, that wont work with the pnpm fetcher, as scripts are disabled.
+
+What I've done for now is to build them separately. I don't like this, but I am not aware of a cleaner solution.
