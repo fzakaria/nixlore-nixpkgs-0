@@ -1,19 +1,24 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] lib.options: add `optionToDoc`
-Date: Sun, 16 Aug 2026 16:48:14 +0000
-Message-ID: <553364.c5308533288@nixpkgs.nixlore.dev>
-In-Reply-To: <553364@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mount-zip: 1.12 -> 1.16
+Date: Sun, 16 Aug 2026 16:49:59 +0000
+Message-ID: <553374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#issuecomment-5308533288
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553374
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-loc is better because it's already parsed, that's how `attrByPath` works for example
+Bot-based backport to `release-26.05`, triggered by a label in #550310.
 
-However, I think it's too late to change `optionAttrSetToDocList` anyway because it's already in the API since too long
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-But there is no point to denormalize and duplicate info
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553374
+base-commit: 46d9d621905bb2e2b586927d31d584be857d1f1f
