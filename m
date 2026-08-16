@@ -1,51 +1,42 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] zenoh: 1.9.0 -> 1.10.0
-Date: Sun, 16 Aug 2026 20:18:07 +0000
-Message-ID: <553427@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] zenoh: 1.9.0 -> 1.10.0
+Date: Sun, 16 Aug 2026 20:18:08 +0000
+Message-ID: <553427.patch.49b8dbc0d343@nixpkgs.nixlore.dev>
+In-Reply-To: <553427@nixpkgs.nixlore.dev>
+References: <553427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553427/commits/49b8dbc0d3436aab8f77be0bbe9ca14c24d2610f
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update of the
-Release notes: https://github.com/eclipse-zenoh/zenoh/releases
-
-~~Waiting for the upgrade of zenoh-cpp~~
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553427
-base-commit: cd0711b0cdcd31e38773eff0f95ebb733e386552
+ pkgs/by-name/ze/zenoh/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ze/zenoh/package.nix b/pkgs/by-name/ze/zenoh/package.nix
+index 1b9e02a1965f..360df93cc28d 100644
+--- a/pkgs/by-name/ze/zenoh/package.nix
++++ b/pkgs/by-name/ze/zenoh/package.nix
+@@ -8,16 +8,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zenoh";
+-  version = "1.9.0"; # nixpkgs-update: no auto update
++  version = "1.10.0"; # nixpkgs-update: no auto update
+ 
+   src = fetchFromGitHub {
+     owner = "eclipse-zenoh";
+     repo = "zenoh";
+     rev = finalAttrs.version;
+-    hash = "sha256-sFHUphFu5a+buSa3GQvSmGo8SFtn3V5ZqTOnWMPlvs8=";
++    hash = "sha256-5cRS9N4MgVkCaydN1FBgzOXRhwyUESnk6UwIfsEnHXE=";
+   };
+ 
+-  cargoHash = "sha256-1PjtZ5/bAnLlMbkcKAA6DCKDafItGiATjct5Pv8muas=";
++  cargoHash = "sha256-qsULjxLwXcrJQbH2qf9rOhterde8G73hYlBbCQQUUYc=";
+ 
+   cargoBuildFlags = [
+     "--workspace"
