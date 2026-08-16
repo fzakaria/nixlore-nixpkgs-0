@@ -1,15 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipewire: make package more configurable
-Date: Sun, 16 Aug 2026 21:15:03 +0000
-Message-ID: <553430.reopened.1786914903@nixpkgs.nixlore.dev>
-In-Reply-To: <553430@nixpkgs.nixlore.dev>
-References: <553430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lib.options: add `optionToDoc`
+Date: Sun, 16 Aug 2026 21:16:58 +0000
+Message-ID: <553364.rc3792838655@nixpkgs.nixlore.dev>
+In-Reply-To: <553364.patch.795a14e98f87@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev> <553364.patch.795a14e98f87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553430
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r3792838655
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/lib/options.nix b/lib/options.nix
+> @@ -564,66 +564,100 @@ rec {
+> [...]
+> +            subDocs = if ss != { } then recurse ss else empty;
+> +            subVisible = if isBool visible then visible else visible == "transparent";
+> +          in
+> +          onOption doc (if subVisible then subDocs else empty)
+> +        else if isAttrs tree then
+> +          onAttrSet recurse tree
+> +        else
+> +          empty;
+
+Afaik, we don't need the empty case. An option tree is either an attrset of option trees or an option; anything else is invalid, so we can `throw` right here, or even just turn this last `if` into an `assert`, if the `throw` would not be reachable (idk).
