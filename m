@@ -1,15 +1,15 @@
-From: "willshuttleworth" <willshuttleworth@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bulletty: 0.2.2 -> 0.3.0
-Date: Sun, 16 Aug 2026 23:11:32 +0000
-Message-ID: <552508.c5310156924@nixpkgs.nixlore.dev>
-In-Reply-To: <552508@nixpkgs.nixlore.dev>
-References: <552508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-tools: 1.2.14 -> 1.2.15
+Date: Sun, 16 Aug 2026 23:13:08 +0000
+Message-ID: <552113.merged.1786921988@nixpkgs.nixlore.dev>
+In-Reply-To: <552113@nixpkgs.nixlore.dev>
+References: <552113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552508#issuecomment-5310156924
-X-GitHub-Login: willshuttleworth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552113
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added the sandbox profile tweaks you mentioned, we'll see if that does the trick. If not, i'm in favor of skipping the test.
+Merged into master as a78cb010ed506519f50f959f36cc04cf14598156.
