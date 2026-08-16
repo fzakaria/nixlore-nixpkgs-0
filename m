@@ -1,84 +1,50 @@
-From: "natsukagami" <natsukagami@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: discord, discord-canary: screensharing no longer works on Niri
-Date: Sun, 16 Aug 2026 21:08:11 +0000
-Message-ID: <553442@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] redisinsight: 3.6.0 -> 3.8.0
+Date: Sun, 16 Aug 2026 21:10:02 +0000
+Message-ID: <553443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553442
-X-GitHub-Login: natsukagami
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553443
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+changelog: https://github.com/redis/RedisInsight/releases/tag/3.8.0
+diff: https://github.com/redis/RedisInsight/compare/3.6.0...3.8.0
 
-- Unstable (26.11)
+## Things done
 
-### Describe the bug
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Basically as described in https://github.com/NixOS/nixpkgs/pull/544831#issuecomment-5309080253 : starting a stream immediately ends it. 
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-I suspect the reason why is probably the exact same as the one that was fixed in https://github.com/NixOS/nixpkgs/pull/530836.
-
-The bug comes after https://github.com/NixOS/nixpkgs/pull/544831, and setting `useFHSEnv = true` reverts it, so things work again. 
-
-### Steps to reproduce
-
-On Niri, launch discord / discord-canary and try to start screensharing. After window / screen selection stream immediately ends.
-
-### Expected behaviour
-
-Stream should work
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-- system: `"x86_64-linux"`
- - host os: `Linux 7.1.8-xanmod1, NixOS, 26.11 (Zokor), 26.11.20260814.8be7bd0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - channels(root): `"nixos-21.11"`
- - channels(nki): `""`
- - nixpkgs: `/nix/store/lk453zl4b266layvrpg43123ljlnxknm-source`
-
-### Notify maintainers
-
-@4evy 
-@infinidoge
-@jopejoe1
-@Scrumplex
-@sophiebsw
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/553442
+GitHub: https://github.com/NixOS/nixpkgs/pull/553443
+base-commit: edf18c5eccade45038792c8a341338b46cb5d2b0
