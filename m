@@ -1,17 +1,25 @@
-From: "swflint" <swflint@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-fire: fix version, modernize
-Date: Sun, 16 Aug 2026 16:30:10 +0000
-Message-ID: <553172.r4946642749@nixpkgs.nixlore.dev>
-In-Reply-To: <553172@nixpkgs.nixlore.dev>
-References: <553172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] jetbrains.*: expose libdbm, general cleanups
+Date: Sun, 16 Aug 2026 16:30:57 +0000
+Message-ID: <553326.rc3792227214@nixpkgs.nixlore.dev>
+In-Reply-To: <553326.patch.c9211d1b1fb6@nixpkgs.nixlore.dev>
+References: <553326@nixpkgs.nixlore.dev> <553326.patch.c9211d1b1fb6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553172#pullrequestreview-4946642749
-X-GitHub-Login: swflint
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553326#discussion_r3792227214
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/jetbrains/builder/default.nix b/pkgs/applications/editors/jetbrains/builder/default.nix
+> @@ -5,18 +5,15 @@
+>    stdenv,
+>    callPackage,
+>  
+> -  jdk,
+> -
+>    vmopts ? null,
+> -  forceWayland ? false,
 
-Reviewed-by: swflint <swflint@users.noreply.github.com>
+Does "remove obsolete forceWayland flag" justify its own commit? Currently it's done as part of "make builders reachable via top-level".
