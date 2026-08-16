@@ -1,48 +1,30 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-output-monitor: allow overriding generated package more easily
-Date: Sun, 16 Aug 2026 14:31:16 +0000
-Message-ID: <553339.patch.6d27518c88e9@nixpkgs.nixlore.dev>
-In-Reply-To: <553339@nixpkgs.nixlore.dev>
-References: <553339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixbit: 1.0.0 -> 1.0.1
+Date: Sun, 16 Aug 2026 14:32:12 +0000
+Message-ID: <553282.c5307939863@nixpkgs.nixlore.dev>
+In-Reply-To: <553282@nixpkgs.nixlore.dev>
+References: <553282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553339/commits/6d27518c88e9dfecc2a0474f42627f88c7170b3a
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553282#issuecomment-5307939863
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would find this useful for developing patches out-of-tree and using the
-patched version in other packages (as this allows me to use an overlay
-instead of re-defining the entire nom package).
----
- pkgs/by-name/ni/nix-output-monitor/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+@pbek wants to merge this PR.
 
-diff --git a/pkgs/by-name/ni/nix-output-monitor/package.nix b/pkgs/by-name/ni/nix-output-monitor/package.nix
-index f6f4dda17d45..2787df1ff622 100644
---- a/pkgs/by-name/ni/nix-output-monitor/package.nix
-+++ b/pkgs/by-name/ni/nix-output-monitor/package.nix
-@@ -3,6 +3,7 @@
-   haskellPackages,
-   installShellFiles,
-   lib,
-+  extraComposeFunctions ? [ ],
- }:
- let
-   inherit (haskell.lib.compose) justStaticExecutables overrideCabal;
-@@ -27,7 +28,10 @@ let
-   };
-   raw-pkg = haskellPackages.callPackage ./generated-package.nix { };
- in
--lib.pipe raw-pkg [
--  (overrideCabal overrides)
--  justStaticExecutables
--]
-+lib.pipe raw-pkg (
-+  [
-+    (overrideCabal overrides)
-+    justStaticExecutables
-+  ]
-+  ++ extraComposeFunctions
-+)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: pbek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pbek is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
