@@ -1,36 +1,23 @@
-From: "xDAN7" <xDAN7@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vulkan-profiles: init at 1.4.357.0
-Date: Sun, 16 Aug 2026 13:04:38 +0000
-Message-ID: <553001.c5307574967@nixpkgs.nixlore.dev>
-In-Reply-To: <553001@nixpkgs.nixlore.dev>
-References: <553001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nilearn: 0.13.1 -> 0.14.0, unbreak
+Date: Sun, 16 Aug 2026 13:04:52 +0000
+Message-ID: <552801.rc3791809831@nixpkgs.nixlore.dev>
+In-Reply-To: <552801.patch.76b600913fe4@nixpkgs.nixlore.dev>
+References: <552801@nixpkgs.nixlore.dev> <552801.patch.76b600913fe4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553001#issuecomment-5307574967
-X-GitHub-Login: xDAN7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552801#discussion_r3791809831
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, I went ahead and made a few more changes, so it fits into how the other official Vulkan packages are currently handled:
-- downgraded the package from 1.4.360 to 1.4.357 (latest SDK release)
-- removed passthru update script, and added vulkan-profiles instead to update.sh inside vulkan-headers, which seems to be used to update these packages in one go
-- because I downgraded the package and it hasn't used venv yet, I could remove the postPatch
+> diff --git a/pkgs/development/python-modules/nilearn/default.nix b/pkgs/development/python-modules/nilearn/default.nix
+> @@ -42,6 +43,8 @@ buildPythonPackage (finalAttrs: {
+>        --replace-fail " --template=maint_tools/templates/index.html" ""
+>    '';
+>  
+> +  strictDeps = true;
+> +
 
-If you have a different preference, I would be happy to hear about it
-
----
-
-If you like to build on darwin, I could at least disable the tests:
-```diff
--  doCheck = true;                                                                                                                                                                                                                                                                                          
-+  doCheck = stdenv.hostPlatform.isLinux;
-```
-```diff
--  passthru = {                                                                                                                                                                                                                                                                                           
-+  passthru = lib.optionalAttrs stdenv.hostPlatform.isLinux { 
-```
-```diff
--  platforms = lib.platforms.linux;                                                                                                                                                                                                                                                                                   
-+  platforms = lib.platforms.unix ++ lib.platforms.windows;
-```
+You can remove this one, it's on by default when using `buildPython{Package,Application}`.
