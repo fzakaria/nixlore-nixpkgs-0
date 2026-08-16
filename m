@@ -1,35 +1,30 @@
-From: "Acid Bong" <acidbong@tilde.club>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nerd-font-patcher: make installPhase extensible
-Date: Sun, 16 Aug 2026 18:39:03 +0000
-Message-ID: <553401.patch.b46367e051ee@nixpkgs.nixlore.dev>
-In-Reply-To: <553401@nixpkgs.nixlore.dev>
-References: <553401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] betteralign: 0.14.3 -> 0.14.4
+Date: Sun, 16 Aug 2026 18:40:35 +0000
+Message-ID: <553199.c5309054559@nixpkgs.nixlore.dev>
+In-Reply-To: <553199@nixpkgs.nixlore.dev>
+References: <553199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553401/commits/b46367e051ee75db5b4d002f8c2c23b825a8e0e2
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553199#issuecomment-5309054559
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nerd-font-patcher/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@cterence wants to merge this PR.
 
-diff --git a/pkgs/by-name/ne/nerd-font-patcher/package.nix b/pkgs/by-name/ne/nerd-font-patcher/package.nix
-index 189f8c8ab001..0fc27b25f6c1 100644
---- a/pkgs/by-name/ne/nerd-font-patcher/package.nix
-+++ b/pkgs/by-name/ne/nerd-font-patcher/package.nix
-@@ -25,10 +25,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   dontBuild = true;
- 
-   installPhase = ''
-+    runHook preInstall
-     mkdir -p $out/bin $out/share $out/lib
-     install -Dm755 font-patcher $out/bin/nerd-font-patcher
-     cp -ra src/glyphs $out/share/
-     cp -ra bin/scripts/{braille,name_parser} $out/lib/
-+    runHook postInstall
-   '';
- 
-   meta = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: cterence is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cterence is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
