@@ -1,48 +1,46 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] zenoh: 1.9.0 -> 1.10.0
-Date: Sun, 16 Aug 2026 23:59:01 +0000
-Message-ID: <553427.rc3793142786@nixpkgs.nixlore.dev>
-In-Reply-To: <553427.rc3792748232@nixpkgs.nixlore.dev>
-References: <553427@nixpkgs.nixlore.dev> <553427.rc3792748232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deltachat-desktop: 2.57.0 -> 2.59.0
+Date: Sun, 16 Aug 2026 23:59:28 +0000
+Message-ID: <553182.c5310347992@nixpkgs.nixlore.dev>
+In-Reply-To: <553182@nixpkgs.nixlore.dev>
+References: <553182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553427#discussion_r3793142786
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553182#issuecomment-5310347992
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zenoh/default.nix b/pkgs/development/python-modules/zenoh/default.nix
-> @@ -9,21 +9,26 @@
-> [...]
-> +    hash = "sha256-gCdiJ7FoBa5oHQJJ9Alhl+3Zei2FwYMXOqIaBzN+hh0=";
->    };
->  
-> +  preConfigure = ''
-> +    substituteInPlace ./pyproject.toml --replace \
-> +      'name = "eclipse-zenoh"' 'name = "zenoh"'
-> +  '';
-> +
+## :white_check_mark: `nixpkgs-review` result
 
-I think pythonMetadataCheckPhase also looks for the `depends` attribute of `pyproject.toml`, and double check the `.dist-info` metadata of each dependency.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
-So if somone make a package with eg `uv add eclipse-zenoh`, I guess this would fail.
+Command: `nixpkgs-review pr 553182`
+Commit: [`a4922c454b56487b6ebaf0ce6bbd38f47503810b`](https://github.com/NixOS/nixpkgs/commit/a4922c454b56487b6ebaf0ce6bbd38f47503810b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a4922c454b56487b6ebaf0ce6bbd38f47503810b..pull/553182/head))
+Merge: [`cc7f163e7907dd03af44286747670bd690c7cb33`](https://github.com/NixOS/nixpkgs/commit/cc7f163e7907dd03af44286747670bd690c7cb33)
 
-But it's too hot here for me to be able to express things with words, sorry, here is an example https://github.com/markuskowa/nixpkgs/pull/4
-```
-$ nix build -L .#python3Packages.zenoh.tests.zenoh-test
-[…]
-zenoh-test> pypa build flags: --no-isolation --outdir dist/ --wheel
-zenoh-test> * Getting build dependencies for wheel...
-zenoh-test> * Building wheel...
-zenoh-test> Successfully built zenoh_test-0.1.0-py3-none-any.whl
-zenoh-test> Finished creating a wheel...
-zenoh-test> Finished executing pypaBuildPhase
-zenoh-test> Running phase: pythonRuntimeDepsCheckHook
-zenoh-test> Executing pythonRuntimeDepsCheck
-zenoh-test> Checking runtime dependencies for zenoh_test-0.1.0-py3-none-any.whl
-zenoh-test>   - eclipse-zenoh not installed
-error: Cannot build '/nix/store/lwz9zkw8qjnwm3rmh2srkb55gngcgxv2-zenoh-test.drv'.
-```
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/31979103962/attempts/1
 
-so it is pythonRuntimeDepsCheck and not pythonMetadataCheckPhase this time
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- deltachat-desktop
+- deltachat-tauri
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- deltachat-desktop
+- deltachat-tauri
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- deltachat-tauri
