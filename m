@@ -1,56 +1,45 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] zenoh-cpp: 1.9.0 -> 1.10.0
-Date: Sun, 16 Aug 2026 20:18:10 +0000
-Message-ID: <553427.patch.ab77d1de0e29@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python3Packages.zenoh: 1.9.0 -> 1.10.0
+Date: Sun, 16 Aug 2026 20:18:11 +0000
+Message-ID: <553427.patch.b8c0b3af6737@nixpkgs.nixlore.dev>
 In-Reply-To: <553427@nixpkgs.nixlore.dev>
 References: <553427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553427/commits/ab77d1de0e298a25a73f12d946e0adf281adec39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553427/commits/b8c0b3af67375b726a8f6eafa041ad2035dd058e
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ze/zenoh-cpp/package.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+ pkgs/development/python-modules/zenoh/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zenoh-cpp/package.nix b/pkgs/by-name/ze/zenoh-cpp/package.nix
-index 39dc08446c29..1a64406e28dc 100644
---- a/pkgs/by-name/ze/zenoh-cpp/package.nix
-+++ b/pkgs/by-name/ze/zenoh-cpp/package.nix
-@@ -2,31 +2,21 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch2,
-   cmake,
-   zenoh-c,
- }:
+diff --git a/pkgs/development/python-modules/zenoh/default.nix b/pkgs/development/python-modules/zenoh/default.nix
+index a5a9f2393097..f350cf41ad77 100644
+--- a/pkgs/development/python-modules/zenoh/default.nix
++++ b/pkgs/development/python-modules/zenoh/default.nix
+@@ -9,19 +9,19 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zenoh-cpp";
+ buildPythonPackage (finalAttrs: {
+   pname = "eclipse-zenoh";
 -  version = "1.9.0"; # nixpkgs-update: no auto update
 +  version = "1.10.0"; # nixpkgs-update: no auto update
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "eclipse-zenoh";
-     repo = "zenoh-cpp";
+     repo = "zenoh-python";
      tag = finalAttrs.version;
--    hash = "sha256-MwQKTxrQqfoASCRk+vBeS9EHvmh6sqrpqygQVrdGkWw=";
-+    hash = "sha256-EX3TSm0gAaRS2mj8o90zKsFvSqv2bgjrCnW4b1cC4JM=";
+-    hash = "sha256-rKWbJti5bgwAfc8LpQFsU6KhhcWyWAwOX+SF1UAGRbk=";
++    hash = "sha256-s5vINKV4RLtV/8rFZe7iqOks4wfXeDEY7aUOCeuJCUM=";
    };
  
--  patches = [
--    # ref. https://github.com/eclipse-zenoh/zenoh-cpp/pull/790 merged upstream
--    (fetchpatch2 {
--      name = "fix-cmake-exports-and-pc.patch";
--      url = "https://github.com/eclipse-zenoh/zenoh-cpp/commit/a55543277ce93fa3d0871b5b30fb18c04a283db2.patch?full_index=true";
--      hash = "sha256-oaCeLTrQ7veWzpTEKGo4pDmNLKmnBIjBkuX71vRtjoo=";
--    })
--  ];
--
-   cmakeFlags = [
-     (lib.cmakeBool "ZENOHCXX_ZENOHC" true)
-     (lib.cmakeBool "ZENOHCXX_ZENOHPICO" false)
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src pname version;
+-    hash = "sha256-g7Om2QvlbwVmB0wGcbuafUELh53IJ2uM+miHyzBKQQI=";
++    hash = "sha256-gCdiJ7FoBa5oHQJJ9Alhl+3Zei2FwYMXOqIaBzN+hh0=";
+   };
+ 
+   build-system = [
