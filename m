@@ -1,74 +1,80 @@
 From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] ocamlPackages.ppx_deriving_encoding: init at 0.4.2
-Date: Sun, 16 Aug 2026 07:19:45 +0000
-Message-ID: <553241.patch.bb5fa6774d8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] ocamlPackages.ppx_protocol_conv: init at 5.2.3
+Date: Sun, 16 Aug 2026 07:19:46 +0000
+Message-ID: <553241.patch.1f815265573d@nixpkgs.nixlore.dev>
 In-Reply-To: <553241@nixpkgs.nixlore.dev>
 References: <553241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553241/commits/bb5fa6774d8c96337cbacb13230dc92eeff424a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553241/commits/1f815265573dd8161a2a745cd40f3617e2936981
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ppx_deriving_encoding/default.nix         | 35 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/ppx_deriving_encoding/default.nix
+ .../ppx_protocol_conv/default.nix             | 41 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/ppx_protocol_conv/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/ppx_deriving_encoding/default.nix b/pkgs/development/ocaml-modules/ppx_deriving_encoding/default.nix
+diff --git a/pkgs/development/ocaml-modules/ppx_protocol_conv/default.nix b/pkgs/development/ocaml-modules/ppx_protocol_conv/default.nix
 new file mode 100644
-index 000000000000..34ddf6fd08f3
+index 000000000000..3467abacb860
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/ppx_deriving_encoding/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/development/ocaml-modules/ppx_protocol_conv/default.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  buildDunePackage,
-+  fetchFromGitLab,
++  fetchFromGitHub,
 +  ppxlib,
-+  json-data-encoding,
++  ppx_expect,
++  ppx_sexp_conv,
++  sexplib,
++  alcotest,
 +}:
 +
 +buildDunePackage (finalAttrs: {
-+  pname = "ppx_deriving_encoding";
-+  version = "0.4.2";
++  pname = "ppx_protocol_conv";
++  version = "5.2.3";
 +
-+  minimalOCamlVersion = "4.13";
 +  __structuredAttrs = true;
 +
-+  src = fetchFromGitLab {
-+    domain = "gitlab.com";
-+    owner = "o-labs";
-+    repo = "ppx_deriving_encoding";
++  src = fetchFromGitHub {
++    owner = "andersfugmann";
++    repo = "ppx_protocol_conv";
 +    tag = finalAttrs.version;
-+    hash = "sha256-EJTc5nYvKXkYlfFyTKRm7z/H9EKWtHZFmhyjYCUAMUs=";
++    hash = "sha256-G6zMgHioPUCh2i50cjQ6talN8CYO6UhEaWgi0xe3CWA=";
 +  };
 +
-+  propagatedBuildInputs = [
-+    ppxlib
-+    json-data-encoding
++  propagatedBuildInputs = [ ppxlib ];
++
++  doCheck = true;
++  checkInputs = [
++    ppx_expect
++    ppx_sexp_conv
++    sexplib
++    alcotest
 +  ];
 +
 +  meta = {
-+    description = "Ppx deriver for json_encoding";
-+    homepage = "https://gitlab.com/o-labs/ppx_deriving_encoding";
-+    license = lib.licenses.WITH lib.licenses.lgpl21Only lib.licenses.ocamlLgplLinkingException;
++    description = "Pluggable serialization and deserialization of ocaml data strucures based on type_conv";
++    homepage = "https://github.com/andersfugmann/ppx_protocol_conv";
++    license = lib.licenses.bsd3;
 +    maintainers = [ lib.maintainers.sempiternal-aurora ];
 +  };
 +})
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 4b1d08908419..fde2980f868a 100644
+index fde2980f868a..d8cf970eb5a1 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1784,6 +1784,8 @@ let
-           cmdliner = cmdliner_1;
-         };
+@@ -1814,6 +1814,8 @@ let
  
-+        ppx_deriving_encoding = callPackage ../development/ocaml-modules/ppx_deriving_encoding { };
+         ppx_monad = callPackage ../development/ocaml-modules/ppx_monad { };
+ 
++        ppx_protocol_conv = callPackage ../development/ocaml-modules/ppx_protocol_conv { };
 +
-         ppx_deriving_protobuf = callPackage ../development/ocaml-modules/ppx_deriving_protobuf { };
+         ppx_repr = callPackage ../development/ocaml-modules/repr/ppx.nix { };
  
-         ppx_deriving_qcheck = callPackage ../development/ocaml-modules/qcheck/ppx_deriving_qcheck.nix { };
+         ppx_show = callPackage ../development/ocaml-modules/ppx_show { };
