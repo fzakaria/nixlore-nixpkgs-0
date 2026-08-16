@@ -2,14 +2,14 @@ From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] asccli: 1.5.4 -> 2.5.0
 Date: Sun, 16 Aug 2026 21:01:46 +0000
-Message-ID: <528672.c5309650417@nixpkgs.nixlore.dev>
+Message-ID: <528672.closed.1786914106@nixpkgs.nixlore.dev>
 In-Reply-To: <528672@nixpkgs.nixlore.dev>
 References: <528672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528672#issuecomment-5309650417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528672
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4.4.3 is out, please open a new PR.
+Closed without merging.
