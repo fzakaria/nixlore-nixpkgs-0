@@ -1,15 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ament-cmake: init at 2.9.0, python3Packages.ament-index-python: init at 1.14.0, ament-lint: init at 0.21.0
-Date: Sat, 15 Aug 2026 08:45:45 +0000
-Message-ID: <517456.reopened.1786783545@nixpkgs.nixlore.dev>
-In-Reply-To: <517456@nixpkgs.nixlore.dev>
-References: <517456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manifest-tool: 2.2.1 -> 2.2.2
+Date: Sun, 16 Aug 2026 19:39:30 +0000
+Message-ID: <517320.merged.1786909170@nixpkgs.nixlore.dev>
+In-Reply-To: <517320@nixpkgs.nixlore.dev>
+References: <517320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517456
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517320
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 273c1e8f506f73a213b633f4f5a5053534509820.
