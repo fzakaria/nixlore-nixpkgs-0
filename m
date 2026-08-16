@@ -1,54 +1,74 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] libcamera: refactor mesonFlags and other improvements
-Date: Sun, 16 Aug 2026 18:00:03 +0000
-Message-ID: <553394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] libcamera: switch to fetchFromGitLab
+Date: Sun, 16 Aug 2026 18:00:04 +0000
+Message-ID: <553394.patch.591fd5344851@nixpkgs.nixlore.dev>
+In-Reply-To: <553394@nixpkgs.nixlore.dev>
+References: <553394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553394/commits/591fd5344851aa7b183cc64478d6ae6780dc5ceb
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* switch to fetchFromGitLab to allow using nix-update-script
-* specify and test meta.pkgConfigModules
-* refactor mesonFlags
-* add myself as maintainer
-
-Follow-up from #530557.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Using fetchFromGitLab allows nix-update to autodetect the latest
+version.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553394
-base-commit: 80074c3b67e65f6e308c7031e648de19818286c0
+ pkgs/by-name/li/libcamera/package.nix | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/li/libcamera/package.nix b/pkgs/by-name/li/libcamera/package.nix
+index 403a2f70c0bf..f201fa0f1950 100644
+--- a/pkgs/by-name/li/libcamera/package.nix
++++ b/pkgs/by-name/li/libcamera/package.nix
+@@ -1,6 +1,7 @@
+ {
+   stdenv,
+-  fetchgit,
++  fetchFromGitLab,
++  nix-update-script,
+   lib,
+   meson,
+   ninja,
+@@ -31,13 +32,15 @@
+   SDL2,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libcamera";
+   version = "0.7.2";
+ 
+-  src = fetchgit {
+-    url = "https://git.libcamera.org/libcamera/libcamera.git";
+-    rev = "v${version}";
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "camera";
++    repo = "libcamera";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-vhFkeT1j2KKm+CVvGrtH5BEYJSEdaX7N7DRdA0a9EWk=";
+   };
+ 
+@@ -151,10 +154,13 @@ stdenv.mkDerivation rec {
+     FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
+   };
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Open source camera stack and framework for Linux, Android, and ChromeOS";
+     homepage = "https://libcamera.org";
+-    changelog = "https://git.libcamera.org/libcamera/libcamera.git/tag/?h=${src.rev}";
++    downloadPage = "https://gitlab.freedesktop.org/camera/libcamera";
++    changelog = "https://gitlab.freedesktop.org/camera/libcamera/-/releases/${finalAttrs.src.tag}";
+     license = lib.licenses.lgpl2Plus;
+     maintainers = with lib.maintainers; [ citadelcore ];
+     platforms = lib.platforms.linux;
+@@ -163,4 +169,4 @@ stdenv.mkDerivation rec {
+       lib.systems.inspect.platformPatterns.isStatic
+     ];
+   };
+-}
++})
