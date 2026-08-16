@@ -1,23 +1,49 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/printing: migrate to remove PCRE usage
-Date: Sun, 16 Aug 2026 10:07:48 +0000
-Message-ID: <553268.r4945933216@nixpkgs.nixlore.dev>
-In-Reply-To: <553268@nixpkgs.nixlore.dev>
-References: <553268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qemu: include xenfv patch
+Date: Sun, 16 Aug 2026 10:15:25 +0000
+Message-ID: <553275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553268#pullrequestreview-4945933216
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553275
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+xenfv is a deprecated alias that was removed in QEMU 11. It is still used by some Xen toolstacks, so we have to keep it.
 
-I might be mistaken, but it appears that this test does nothing PCRE-specific. This is purely about printing a `.txt` file and verifying CUPS generates output.
+## Things done
 
-Maybe we can use `${pkgs.cups.out}/share/doc/cups/robots.txt` ?
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Then this test would no longer depend on `pcre` at all, and `cups` is already a dependency.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Counterargument to this approach would be the possibility of `robots.txt` disappearing with a cups update .. but that risk also exists with every other file used here.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553275
+base-commit: 310cd1d904df0c4aaa6928d96bba31d7fecbd60d
