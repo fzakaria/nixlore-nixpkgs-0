@@ -1,47 +1,49 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] starfox64recomp: fix building with gcc16
-Date: Sun, 16 Aug 2026 03:46:36 +0000
-Message-ID: <553200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] starfox64recomp: fix building with gcc16
+Date: Sun, 16 Aug 2026 03:46:37 +0000
+Message-ID: <553200.patch.9b245a617789@nixpkgs.nixlore.dev>
+In-Reply-To: <553200@nixpkgs.nixlore.dev>
+References: <553200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553200/commits/9b245a61778999b12b2d1ec48721095176f11c1f
 X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553200
-base-commit: ebbcc0393f8bc32a873e85f20451723c9e2aa4ea
+ pkgs/by-name/st/starfox64recomp/package.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/by-name/st/starfox64recomp/package.nix b/pkgs/by-name/st/starfox64recomp/package.nix
+index 0dd43b4cb79b..28ad0a77198a 100644
+--- a/pkgs/by-name/st/starfox64recomp/package.nix
++++ b/pkgs/by-name/st/starfox64recomp/package.nix
+@@ -20,6 +20,7 @@
+   n64recomp,
+   sm64tools,
+   directx-shader-compiler,
++  fetchpatch,
+ }:
+ 
+ let
+@@ -61,6 +62,18 @@ llvmPackages_19.stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   strictDeps = true;
++  __structuredAttrs = true;
++
++  patches = [
++    # Fix building with gcc16
++    (fetchpatch {
++      name = "rmlui-cstdint.patch";
++      url = "https://github.com/mikke89/RmlUi/commit/8c27b0a5cb601a3c57ecddc6ce8769ca93a97cb8.patch";
++      stripLen = 1;
++      extraPrefix = "lib/RmlUi/";
++      hash = "sha256-oIyPlnBsLcrGIbylT16i5SLttyXmzF5ZP1js/JDRG3o=";
++    })
++  ];
+ 
+   nativeBuildInputs = [
+     cmake
