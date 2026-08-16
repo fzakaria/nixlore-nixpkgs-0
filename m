@@ -1,36 +1,27 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "giomf" <giomf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: fix darwin crashes when dealing with unicode filenames
-Date: Sun, 16 Aug 2026 19:29:31 +0000
-Message-ID: <553413.patch.22eaad783182@nixpkgs.nixlore.dev>
-In-Reply-To: <553413@nixpkgs.nixlore.dev>
-References: <553413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qlcplus: 4.14.4 -> 5.2.2
+Date: Sun, 16 Aug 2026 19:30:49 +0000
+Message-ID: <553412.c5309270777@nixpkgs.nixlore.dev>
+In-Reply-To: <553412@nixpkgs.nixlore.dev>
+References: <553412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553413/commits/22eaad7831823eead59dc6b8f0b6a2962e8f1ab5
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553412#issuecomment-5309270777
+X-GitHub-Login: giomf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8faec7a14645ab696e6631426e2cc4d915ae1202)
----
- pkgs/by-name/gi/git/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
-index 6721c2110439..bf2f58e2b90e 100644
---- a/pkgs/by-name/gi/git/package.nix
-+++ b/pkgs/by-name/gi/git/package.nix
-@@ -139,6 +139,12 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://lore.kernel.org/git/20251201031040.1120091-1-brianmlyles@gmail.com/raw";
-       hash = "sha256-vvhbvg74OIMzfksHiErSnjOZ+W0M/T9J8GOQ4E4wKbU=";
-     })
-+    # Fix fortify darwin crashes when dealing with unicode filenames.
-+    (fetchurl {
-+      name = "darwin-unicode-filename-fix.patch";
-+      url = "https://lore.kernel.org/git/20260704233724.16928-1-ihar.hrachyshka@gmail.com/raw";
-+      hash = "sha256-lpGz3nFKQvFDtW2TtQLx/684ECJVBLGPGqip0XEtOdU=";
-+    })
-   ]
-   ++ lib.optionals rustSupport [
-     # The above patch doesn’t work with Rust support enabled.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553412`
+Commit: `4f0a7c56a50fd82278bbe4380a2d9c063ce57bc8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qlcplus
