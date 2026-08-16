@@ -1,15 +1,17 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/comfyui: state directory is hardcoded, models cannot be kept outside /var/lib/comfyui
-Date: Sun, 16 Aug 2026 05:19:36 +0000
-Message-ID: <552971.c5305878973@nixpkgs.nixlore.dev>
-In-Reply-To: <552971@nixpkgs.nixlore.dev>
-References: <552971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncstorage-rs-mysql: 0.22.2 -> 0.23.3
+Date: Sun, 16 Aug 2026 05:21:40 +0000
+Message-ID: <552988.r4945466876@nixpkgs.nixlore.dev>
+In-Reply-To: <552988@nixpkgs.nixlore.dev>
+References: <552988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552971#issuecomment-5305878973
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552988#pullrequestreview-4945466876
+X-GitHub-Login: Titaniumtown
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems quite straightforward, and a "good-first-issue". Could you make a PR @rokokol?
+Approved.
+
+Reviewed-by: Titaniumtown <Titaniumtown@users.noreply.github.com>
