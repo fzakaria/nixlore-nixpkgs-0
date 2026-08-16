@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gepetto-viewer, gepetto-viewer-corba, python3Packages.gepetto-gui, osgqt: drop
-Date: Sat, 15 Aug 2026 10:02:41 +0000
-Message-ID: <503051.merged.1786788161@nixpkgs.nixlore.dev>
-In-Reply-To: <503051@nixpkgs.nixlore.dev>
-References: <503051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autokey-wayland: init at 0.97.4
+Date: Sun, 16 Aug 2026 04:28:14 +0000
+Message-ID: <502762.r4945393696@nixpkgs.nixlore.dev>
+In-Reply-To: <502762@nixpkgs.nixlore.dev>
+References: <502762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503051
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502762#pullrequestreview-4945393696
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01d0d4634f40e6bd1b3046414e774630f7aed0cf.
+Changes requested.
+
+please squash the commits
