@@ -1,15 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] python3Packages.trafilatura: 2.0.0 -> 2.1.0
-Date: Sat, 15 Aug 2026 23:22:39 +0000
-Message-ID: <552645.merged.1786836159@nixpkgs.nixlore.dev>
-In-Reply-To: <552645@nixpkgs.nixlore.dev>
-References: <552645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lue: 0.4.0 -> 0.5.0
+Date: Sun, 16 Aug 2026 01:25:15 +0000
+Message-ID: <552602.rc3790673323@nixpkgs.nixlore.dev>
+In-Reply-To: <552602.patch.f02564d0ac85@nixpkgs.nixlore.dev>
+References: <552602@nixpkgs.nixlore.dev> <552602.patch.f02564d0ac85@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552645
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552602#discussion_r3790673323
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as fd2da4c15bf01d233741bce4d401fc2033261e5a.
+> diff --git a/pkgs/by-name/lu/lue/package.nix b/pkgs/by-name/lu/lue/package.nix
+> @@ -45,8 +44,6 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+>  
+>    makeWrapperArgs = [ "--prefix PATH :${lib.makeBinPath [ ffmpeg ]}" ];
+>  
+> -  passthru.updateScript = nix-update-script { };
+
+How could it be a cleanup? Update scripts cant detect repo GitHub URL change cause its still valid
