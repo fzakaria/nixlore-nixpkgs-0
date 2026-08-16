@@ -1,55 +1,15 @@
-From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] millennium: init at 3.6.2
-Date: Sat, 15 Aug 2026 19:00:17 +0000
-Message-ID: <538226.c5303757059@nixpkgs.nixlore.dev>
+Date: Sun, 16 Aug 2026 13:27:06 +0000
+Message-ID: <538226.c5307665205@nixpkgs.nixlore.dev>
 In-Reply-To: <538226@nixpkgs.nixlore.dev>
 References: <538226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538226#issuecomment-5303757059
-X-GitHub-Login: DrymarchonShaun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538226#issuecomment-5307665205
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New nixpkgs-review for millennium 3.4.0
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `ceca2ec4f05ae1b99f983aa13b42bb72a28ab440`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- rimsort
-
-  :white_check_mark: 23 packages built:
-
-- arma3-unix-launcher
-- bs-manager
-- faugus-launcher
-- game-rs
-- heroic
-- heroic-unwrapped
-- itch
-- kodiPackages.steam-launcher
-- lutris
-- me3
-- millennium
-- minigalaxy
-- nero-umu
-- playonlinux
-- protontricks
-- steam
-- steam-run
-- steam-run-free
-- steam-tui
-- steamcmd
-- umu-launcher
-- vermouth
-- xivlauncher
+You probably want to squash the commits into just one "init at 3.4.0" one. Also, the point about not messing with the Steam package's internals still stands. Also, to reduce the amount of messing with the Steam package's internals, can the correct `MILLENNIUM_RUNTIME_PATH` be hardcoded at build time? It should be known already.
