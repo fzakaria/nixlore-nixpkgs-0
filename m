@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iconic: 2025.9.1 -> 2026.4.1
-Date: Sun, 16 Aug 2026 11:00:09 +0000
-Message-ID: <511773.closed.1786878009@nixpkgs.nixlore.dev>
-In-Reply-To: <511773@nixpkgs.nixlore.dev>
-References: <511773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subnetcalc: 2.6.5 -> 2.6.6
+Date: Sun, 16 Aug 2026 11:04:14 +0000
+Message-ID: <511604.merged.1786878254@nixpkgs.nixlore.dev>
+In-Reply-To: <511604@nixpkgs.nixlore.dev>
+References: <511604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511773
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511604
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 83959aeb67ba4a60b8e48f8fee9e4f3053a4a2cc.
