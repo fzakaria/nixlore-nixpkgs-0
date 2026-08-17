@@ -1,19 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/redis: add assertion for malloc compat
-Date: Sun, 16 Aug 2026 14:19:26 +0000
-Message-ID: <504384.r4946382970@nixpkgs.nixlore.dev>
-In-Reply-To: <504384@nixpkgs.nixlore.dev>
-References: <504384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mactrix: init at 0.3.0
+Date: Mon, 17 Aug 2026 12:16:42 +0000
+Message-ID: <504268.r4951470259@nixpkgs.nixlore.dev>
+In-Reply-To: <504268@nixpkgs.nixlore.dev>
+References: <504268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504384#pullrequestreview-4946382970
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504268#pullrequestreview-4951470259
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-SGTM
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Reviewed-by: samiser <samiser@users.noreply.github.com>
