@@ -1,15 +1,24 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] remnote: 1.27.32 -> 1.28.0
-Date: Mon, 17 Aug 2026 18:21:11 +0000
-Message-ID: <553651.merged.1786990871@nixpkgs.nixlore.dev>
-In-Reply-To: <553651@nixpkgs.nixlore.dev>
-References: <553651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chafa: enable strictDeps, enable structuredAttrs, modernize
+Date: Mon, 17 Aug 2026 18:21:16 +0000
+Message-ID: <553658.rc3797802756@nixpkgs.nixlore.dev>
+In-Reply-To: <553658.patch.cc83da71e4ca@nixpkgs.nixlore.dev>
+References: <553658@nixpkgs.nixlore.dev> <553658.patch.cc83da71e4ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553651
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553658#discussion_r3797802756
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46d53b0a108b5358f98a20f06b78ab763b1b68ba.
+> diff --git a/pkgs/by-name/ch/chafa/package.nix b/pkgs/by-name/ch/chafa/package.nix
+
+```suggestion
+  pname = "chafa";
+  
+  __structuredAttrs = true;
+  strictDeps = true;
+```
+
+If you don't mind, can we have them here. It's more common.
