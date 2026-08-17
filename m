@@ -1,27 +1,16 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] rtmpdump, tinyalsa, libnice: adopt and fix packaging issues
-Date: Sun, 16 Aug 2026 21:40:06 +0000
-Message-ID: <551819.rc3792883085@nixpkgs.nixlore.dev>
-In-Reply-To: <551819.rc3792770920@nixpkgs.nixlore.dev>
-References: <551819@nixpkgs.nixlore.dev> <551819.rc3792770920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: cleanup
+Date: Mon, 17 Aug 2026 00:43:03 +0000
+Message-ID: <551800.c5310568030@nixpkgs.nixlore.dev>
+In-Reply-To: <551800@nixpkgs.nixlore.dev>
+References: <551800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551819#discussion_r3792883085
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551800#issuecomment-5310568030
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rt/rtmpdump/package.nix b/pkgs/by-name/rt/rtmpdump/package.nix
-> @@ -44,18 +58,38 @@ stdenv.mkDerivation {
-> [...]
->    ];
->  
-> +  # incdir hardcoded to ${prefix}/include, but we move includes to -dev
-> +  # pkg-config version field is specified without "v" prefix
-> +  postFixup = ''
-> +    substituteInPlace $dev/lib/pkgconfig/librtmp.pc \
-> +      --replace-fail 'incdir=''${prefix}/include' "incdir=$dev/include" \
-> +      --replace-fail 'Version: v${finalAttrs.version}' 'Version: ${finalAttrs.version}'
-
-Ah okay! Thanks, makes sense!
+Successfully created backport PR for `release-26.05`:
+- #553484
