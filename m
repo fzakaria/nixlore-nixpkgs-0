@@ -1,15 +1,17 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "robsliwi" <robsliwi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pipewire: depends on systemd even when enableSystemd is false
-Date: Mon, 17 Aug 2026 06:42:54 +0000
-Message-ID: <549074.c5312729961@nixpkgs.nixlore.dev>
-In-Reply-To: <549074@nixpkgs.nixlore.dev>
-References: <549074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyinfra: 3.9.2 -> 3.10.0, add pyinfra-testing
+Date: Mon, 17 Aug 2026 07:21:54 +0000
+Message-ID: <549338.rc3794480683@nixpkgs.nixlore.dev>
+In-Reply-To: <549338.rc3792286228@nixpkgs.nixlore.dev>
+References: <549338@nixpkgs.nixlore.dev> <549338.rc3792286228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549074#issuecomment-5312729961
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549338#discussion_r3794480683
+X-GitHub-Login: robsliwi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, would be nice to add a team for this
+> diff --git a/pkgs/development/python-modules/pyinfra/default.nix b/pkgs/development/python-modules/pyinfra/default.nix
+
+Right now (at least on mobile) it looks like the `pyinfra-testing` is dropped instead? Was this intended?
