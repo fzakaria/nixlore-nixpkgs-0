@@ -1,23 +1,17 @@
-From: "Snektron" <Snektron@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gst_all_1.gst-plugins-bad: refactor mesonFlags and add support for additional plugins
-Date: Mon, 17 Aug 2026 09:54:47 +0000
-Message-ID: <551844.rc3795386504@nixpkgs.nixlore.dev>
-In-Reply-To: <551844.rc3795317739@nixpkgs.nixlore.dev>
-References: <551844@nixpkgs.nixlore.dev> <551844.rc3795317739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yosys: refactor
+Date: Mon, 17 Aug 2026 10:19:48 +0000
+Message-ID: <551816.c5314790383@nixpkgs.nixlore.dev>
+In-Reply-To: <551816@nixpkgs.nixlore.dev>
+References: <551816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551844#discussion_r3795386504
-X-GitHub-Login: Snektron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551816#issuecomment-5314790383
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
-> @@ -113,6 +113,12 @@
->    gst-plugins-bad,
->    apple-sdk_gstreamer,
->    libexif,
-> +  # disabled by default for now to reduce closure size
-> +  vulkanSupport ? false && stdenv.hostPlatform.isLinux,
+> Please rebase.
 
-I don't feel particularly strong about it :)
+Seems to be done.
