@@ -1,26 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] badkeys: fix tests
-Date: Mon, 17 Aug 2026 10:57:38 +0000
-Message-ID: <553608.rc3795757167@nixpkgs.nixlore.dev>
-In-Reply-To: <553608.patch.24827d9bdeda@nixpkgs.nixlore.dev>
-References: <553608@nixpkgs.nixlore.dev> <553608.patch.24827d9bdeda@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/archisteamfarm: add support for a licenseFile
+Date: Mon, 17 Aug 2026 10:57:40 +0000
+Message-ID: <553613.r4950860668@nixpkgs.nixlore.dev>
+In-Reply-To: <553613@nixpkgs.nixlore.dev>
+References: <553613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553608#discussion_r3795757167
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553613#pullrequestreview-4950860668
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/badkeys/package.nix b/pkgs/by-name/ba/badkeys/package.nix
-> @@ -18,6 +18,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
->      hash = "sha256-i6wKe3djZL2tHjq3UrC+edU6Gz8EYSXSUry61BaI0v4=";
->    };
->  
-> +  patches = [
-> +    # TODO: remove on version > 0.0.19
-> +    ./0001-Adapt-tests-for-rsainvalid-check-for-latest-Python-c.patch
-> +    ./0002-Add-test-for-Diffie-Hellman-DH-key.patch
-> +  ];
+Approved.
 
-Is there a patch `0003-...`?
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
