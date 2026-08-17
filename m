@@ -1,17 +1,24 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyglet: 2.1.12 -> 2.1.16
-Date: Mon, 17 Aug 2026 20:18:26 +0000
-Message-ID: <553392.r4954237397@nixpkgs.nixlore.dev>
-In-Reply-To: <553392@nixpkgs.nixlore.dev>
-References: <553392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight: 2026.7.0 -> 2026.8.0
+Date: Mon, 17 Aug 2026 20:19:27 +0000
+Message-ID: <553253.c5319785715@nixpkgs.nixlore.dev>
+In-Reply-To: <553253@nixpkgs.nixlore.dev>
+References: <553253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553392#pullrequestreview-4954237397
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553253#issuecomment-5319785715
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-553253-to-release-26.05 origin/release-26.05
+cd .worktree/backport-553253-to-release-26.05
+git switch --create backport-553253-to-release-26.05
+git cherry-pick -x 4843135c5685f77843e2b2e8c07971aedd8f70b5
+```
