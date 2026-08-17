@@ -1,49 +1,47 @@
-From: "alikhamze" <alikhamze@users.noreply.github.com>
+From: "Ali K. Hamze" <6139089+alikhamze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-26.05] picard: backport recent nix package updates
-Date: Mon, 17 Aug 2026 04:12:58 +0000
-Message-ID: <553517@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] Cherry pick b812bc2a4a1597b73bc9a5422318fe6bcc9bde34
+Date: Mon, 17 Aug 2026 04:12:59 +0000
+Message-ID: <553517.patch.ff945ea13481@nixpkgs.nixlore.dev>
+In-Reply-To: <553517@nixpkgs.nixlore.dev>
+References: <553517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553517/commits/ff945ea134811cd493a8993628b53459d25602ac
 X-GitHub-Login: alikhamze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport recent updates to picard. The main motivation is because the package in release-26.05 depends on Python 3.12, requiring local compilation. By bumping up to Python 3.13, we can use the binary cache. While I am backporting that, I figured I should bring it fully up to date.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553517
-base-commit: 33da5f36e599b50aa7dbbfacb718254423b18354
+ pkgs/by-name/pi/picard/package.nix | 18 +++++++-----------
+ 1 file changed, 7 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/pi/picard/package.nix b/pkgs/by-name/pi/picard/package.nix
+index db9009ebaedf..51336472ded0 100644
+--- a/pkgs/by-name/pi/picard/package.nix
++++ b/pkgs/by-name/pi/picard/package.nix
+@@ -45,17 +45,13 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+   ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform qt5.qtwayland) [
+     qt5.qtwayland
+   ]
+-  ++ lib.optionals (pyqt5.multimediaEnabled) (
+-    [
+-      qt5.qtmultimedia.bin
+-      gst_all_1.gst-libav
+-      gst_all_1.gst-plugins-base
+-      gst_all_1.gst-plugins-good
+-    ]
+-    ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform gst_all_1.gst-vaapi) [
+-      gst_all_1.gst-vaapi
+-    ]
+-  );
++  ++ lib.optionals (pyqt5.multimediaEnabled) [
++    qt5.qtmultimedia.bin
++    gst_all_1.gst-libav
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++    gst_all_1.gst-plugins-bad
++  ];
+ 
+   pythonRelaxDeps = lib.optionals stdenv.hostPlatform.isDarwin [
+     # Should be resolved in the next version
