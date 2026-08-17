@@ -1,37 +1,38 @@
 From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] zip: fix buffer overflow
-Date: Mon, 17 Aug 2026 11:54:30 +0000
-Message-ID: <553629.patch.d06149fb1614@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] zip: fix command injection
+Date: Mon, 17 Aug 2026 11:54:31 +0000
+Message-ID: <553629.patch.dd9b9f6c0b6d@nixpkgs.nixlore.dev>
 In-Reply-To: <553629@nixpkgs.nixlore.dev>
 References: <553629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553629/commits/d06149fb16148dd0945a04045ee545cd7dc37f42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553629/commits/dd9b9f6c0b6d8f4b0a9de973958689169dd57c70
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2018-13410
+There is no CVE assigned yet. See:
+https://security-tracker.debian.org/tracker/TEMP-1143866-6DBA82
 ---
  pkgs/by-name/zi/zip/package.nix | 8 ++++++++
  1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/by-name/zi/zip/package.nix b/pkgs/by-name/zi/zip/package.nix
-index 5a103ecef2ed..22b7bab6170a 100644
+index 22b7bab6170a..e67be89c2a9b 100644
 --- a/pkgs/by-name/zi/zip/package.nix
 +++ b/pkgs/by-name/zi/zip/package.nix
-@@ -80,6 +80,14 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/app-arch/zip/files/zip-3.0-zipnote-freeze.patch?id=d37d095fc7a2a9e4a8e904a7bf0f597fe99df85a";
-       hash = "sha256-EVr7YS3IytnCRjAYUlkg05GA/kaAY9NRFG7uDt0QLAY=";
+@@ -88,6 +88,14 @@ stdenv.mkDerivation (finalAttrs: {
+       patch = "buffer-overflow-cve-2018-13410.patch";
+       hash = "sha256-Hgy0yrBuSX2XWN1PNASQbjiXfyzSScwHQ+o0fv6Sgs4=";
      })
-+    # Fix buffer overflow (CVE-2018-13410).
-+    # See: https://seclists.org/fulldisclosure/2018/Jul/24
++    # Command injection in zip -T for specially crafted file
++    # names. See: https://seclists.org/oss-sec/2026/q3/494
 +    (fetchDebianPatch {
 +      inherit (finalAttrs) pname version;
 +      debianRevision = "16";
-+      patch = "buffer-overflow-cve-2018-13410.patch";
-+      hash = "sha256-Hgy0yrBuSX2XWN1PNASQbjiXfyzSScwHQ+o0fv6Sgs4=";
++      patch = "fix-command-injection.patch";
++      hash = "sha256-cfE98l98KkPfDS5KT/DB2bqFNPTbHBKyJ7W2+iKgaGI=";
 +    })
    ]
    ++ lib.optionals (enableNLS && !stdenv.hostPlatform.isCygwin) [ ./natspec-gentoo.patch.bz2 ];
