@@ -1,36 +1,90 @@
 From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] minimal-bootstrap.patchelf-static: 0.19.1 -> 0.15.2
-Date: Mon, 17 Aug 2026 18:54:53 +0000
-Message-ID: <553684.patch.9f323b7ef1df@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] stdenv: check minimal-bootstrap package versions
+Date: Mon, 17 Aug 2026 18:54:54 +0000
+Message-ID: <553684.patch.44e81d7b1794@nixpkgs.nixlore.dev>
 In-Reply-To: <553684@nixpkgs.nixlore.dev>
 References: <553684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553684/commits/9f323b7ef1df90fd095c3a0f92f1c5dd9c25fbe6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553684/commits/44e81d7b179492f47c2e946a3fbd1fb322d83e50
 X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+When I updated minimal-bootstrap.glibc beyond the top-level package in
+PR #547879, this broke perl in an intermediate stdenv bootstrap stage.
+To prevent similar breakage in future, we can assert that versions in
+minimal-bootstrap do not get ahead at eval time.
 ---
- pkgs/os-specific/linux/minimal-bootstrap/patchelf/static.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/stdenv/linux/default.nix |  1 +
+ pkgs/stdenv/linux/stage0.nix  | 32 ++++++++++++++++++++++++++++++++
+ 2 files changed, 33 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/patchelf/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/patchelf/static.nix
-index b84c0ae20b28..05a46ac67653 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/patchelf/static.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/patchelf/static.nix
-@@ -17,11 +17,11 @@
- }:
- let
-   pname = "patchelf-static";
--  version = "0.19.1";
-+  version = "0.15.2";
- 
-   src = fetchurl {
-     url = "https://github.com/NixOS/patchelf/releases/download/${version}/patchelf-${version}.tar.gz";
--    sha256 = "sha256-SREIco8SDOBbU5k0tBp1AjUDGm34q8a0flev994VCU0=";
-+    sha256 = "sha256-DWn63A3rY/5GZlu9qZ6gIJy4G7PWDPVRCE+dvsB8u2w=";
-   };
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index c0f33a9efde7..f0d8ff0ea613 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -877,6 +877,7 @@ in
+     assert isBuiltByNixpkgsCompiler prevStage.coreutils;
+     assert isBuiltByNixpkgsCompiler prevStage.gnugrep;
+     assert isBuiltByNixpkgsCompiler prevStage.patchelf;
++    assert stage0.checkBootstrapPackages prevStage;
+     {
+       inherit (prevStage) config overlays stdenv;
+     }
+diff --git a/pkgs/stdenv/linux/stage0.nix b/pkgs/stdenv/linux/stage0.nix
+index e423f7208f05..a9575ea9bb62 100644
+--- a/pkgs/stdenv/linux/stage0.nix
++++ b/pkgs/stdenv/linux/stage0.nix
+@@ -10,6 +10,14 @@ let
+     "x86_64-linux"
+   ];
+   minbootSupported = builtins.elem localSystem.system minbootSupportedSystems;
++  checkVersion =
++    topPackage: bootPackage:
++    let
++      versionOk = lib.versionAtLeast topPackage.version bootPackage.version;
++    in
++    lib.warnIfNot versionOk
++      "stdenv stage0: minimal-bootstrap.${bootPackage.pname} ${bootPackage.version} is newer than pkgs.${topPackage.pname} ${topPackage.version}"
++      versionOk;
  in
- bash.runCommand "${pname}-${version}"
+ if minbootSupported then
+   let
+@@ -94,6 +102,27 @@ if minbootSupported then
+       };
+     };
+     bash = minimal-bootstrap.bash-static;
++    checkBootstrapPackages =
++      toplevelPkgs:
++      with minimal-bootstrap;
++      (localSystem.libc == "glibc" -> checkVersion toplevelPkgs.glibc glibc)
++      && checkVersion toplevelPkgs.musl musl-static
++      && checkVersion toplevelPkgs.bash bash-static
++      && checkVersion toplevelPkgs.binutils binutils-static
++      && checkVersion toplevelPkgs.bzip2 bzip2-static
++      && checkVersion toplevelPkgs.gcc compilerPackage
++      && checkVersion toplevelPkgs.coreutils coreutils-static
++      && checkVersion toplevelPkgs.diffutils diffutils-static
++      && checkVersion toplevelPkgs.findutils findutils-static
++      && checkVersion toplevelPkgs.gawk gawk-static
++      && checkVersion toplevelPkgs.gnugrep gnugrep-static
++      && checkVersion toplevelPkgs.gnumake gnumake-static
++      && checkVersion toplevelPkgs.gnupatch gnupatch-static
++      && checkVersion toplevelPkgs.gnused gnused-static
++      && checkVersion toplevelPkgs.gnutar gnutar-static
++      && checkVersion toplevelPkgs.gzip gzip-static
++      && checkVersion toplevelPkgs.patchelf patchelf-static
++      && checkVersion toplevelPkgs.xz xz-static;
+     initialPath = with minimal-bootstrap; [
+       bash-static
+       binutils-static
+@@ -184,4 +213,7 @@ else
+     bash = bootstrapTools;
+     initialPath = [ bootstrapTools ];
+     disallowedInFinalStdenv = [ bootstrapTools ];
++
++    # no-op. We don't have eval-time version information on bootstrap packages here.
++    checkBootstrapPackages = _: true;
+   }
