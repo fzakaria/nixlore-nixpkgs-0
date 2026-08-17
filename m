@@ -1,25 +1,82 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: enable structuredAttrs
-Date: Mon, 17 Aug 2026 21:07:40 +0000
-Message-ID: <553659.r4954576507@nixpkgs.nixlore.dev>
-In-Reply-To: <553659@nixpkgs.nixlore.dev>
-References: <553659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chafa: enable strictDeps, enable structuredAttrs, modernize
+Date: Mon, 17 Aug 2026 21:11:12 +0000
+Message-ID: <553658.c5320292479@nixpkgs.nixlore.dev>
+In-Reply-To: <553658@nixpkgs.nixlore.dev>
+References: <553658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553659#pullrequestreview-4954576507
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553658#issuecomment-5320292479
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-- Diff LGTM
-- After rebasing on the merge base between `master` and `staging` (3365511f023d35bdc8b913a5642b4b8f4d681c90 at the time of writing) on `x86_64-linux`:
-  - Verified that `glib` builds
-  - Verified that build output differences for all outputs of the package before vs. after this change look harmless
-  - Verified basic functionality of the binaries `gapplication`, `gio`, and `gsettings`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Thanks!
+Command: `nixpkgs-review pr 553658`
+Commit: `cc83da71e4ca4331c75896a5c650a970810ce19e`
 
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 17 packages built:
+
+- caelestia-cli
+- caelestia-shell
+- chafa
+- cliphist
+- ctpv
+- fastfetch
+- fastfetch-unwrapped
+- fetch
+- fzf-preview
+- gophertube
+- kew
+- mdfried
+- noctalia-shell
+- nwg-clipman
+- ueberzugpp
+- yazi
+- ytfzf
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 17 packages built:
+
+- caelestia-cli
+- caelestia-shell
+- chafa
+- cliphist
+- ctpv
+- fastfetch
+- fastfetch-unwrapped
+- fetch
+- fzf-preview
+- gophertube
+- kew
+- mdfried
+- noctalia-shell
+- nwg-clipman
+- ueberzugpp
+- yazi
+- ytfzf
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- chafa
+- fastfetch
+- fastfetch-unwrapped
+- fzf-preview
+- gophertube
+- kew
+- mdfried
+- ueberzugpp
+- yazi
+- ytfzf
