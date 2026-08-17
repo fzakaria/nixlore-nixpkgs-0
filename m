@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Raposa-Coltran" <Raposa-Coltran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig-cli-scanner: 1.27.2 -> 1.29.0
-Date: Mon, 17 Aug 2026 15:30:37 +0000
-Message-ID: <549984.c5317346246@nixpkgs.nixlore.dev>
-In-Reply-To: <549984@nixpkgs.nixlore.dev>
-References: <549984@nixpkgs.nixlore.dev>
+Subject: Re: Parabolic: program provided name clearly incorrect
+Date: Mon, 17 Aug 2026 16:06:03 +0000
+Message-ID: <550019.c5317494411@nixpkgs.nixlore.dev>
+In-Reply-To: <550019@nixpkgs.nixlore.dev>
+References: <550019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549984#issuecomment-5317346246
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550019#issuecomment-5317494411
+X-GitHub-Login: Raposa-Coltran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tembleking wants to merge this PR.
+> https://github.com/NixOS/nixpkgs/blob/fbc062fd43f17bb60e0155d57f64e7e2f84d2847/pkgs/by-name/pa/parabolic/package.nix#L110
+> 
+> So `nix run nixpkgs#parabolic`, for example, Just Works.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: tembleking is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: tembleking is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+isnt this also to suggest that invoking the program with just `parabolic` should work aswell?
