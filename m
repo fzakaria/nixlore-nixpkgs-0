@@ -1,68 +1,47 @@
-From: "antoineco" <antoineco@users.noreply.github.com>
+From: "marcinrogacki" <marcinrogacki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tuigreet: Session list empty since update to 0.11.0
-Date: Mon, 17 Aug 2026 10:47:10 +0000
-Message-ID: <553601.c5315047132@nixpkgs.nixlore.dev>
-In-Reply-To: <553601@nixpkgs.nixlore.dev>
-References: <553601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bashly: 1.2.10 -> 1.4.0
+Date: Mon, 17 Aug 2026 10:52:24 +0000
+Message-ID: <553615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553601#issuecomment-5315047132
-X-GitHub-Login: antoineco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553615
+X-GitHub-Login: marcinrogacki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did this work in the past?
+## Things done
 
-`tuigreet` on NixOS requires the following flag due to its non-standard root layout:
-```nix
---sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions
-```
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Making this the package's default is impossible because:
-1. On NixOS, the path is generation-specific.
-2. Outside of NixOS, such path does not exist.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-We could potentially create a `tuigreet` _module_ that would partially configure greetd for you:
-
-```nix
-services.greetd = {
-  enable = true;
-  useTextGreeter = true;
-  settings.default_session.command = "${lib.getExe pkgs.tuigreet} --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions";
-};
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-_Aside_
-
-Here is what `config.services.displayManager.sessionData.desktops` should resolve to, based on observations on my own workstation:
-
-```console
-$ nix eval --json '.#nixosConfigurations.myhost.config.services.displayManager.sessionData.desktops'
-"/nix/store/j3pr3x987xd8if3llr0ayjnhnwvi49yz-desktops"
-```
-
-```console
-$ tree /nix/store/j3pr3x987xd8if3llr0ayjnhnwvi49yz-desktops
-/nix/store/j3pr3x987xd8if3llr0ayjnhnwvi49yz-desktops
-└── share
-    ├── wayland-sessions
-    │   └── niri.desktop -> /nix/store/v8pcd6q95cjkbb2df84fs8zkm8ynykw3-niri-26.04/share/wayland-sessions/niri.desktop
-    └── xsessions
-```
-
-```console
-$ nixos-option --flake '.#myhost' services.greetd.settings
-Value:
-  {
-    default_session = {
-      command = "/nix/store/gqnsagqnvp5z51zaqh1gzfm6b415g4cx-tuigreet-0.11.0/bin/tuigreet --sessions /nix/store/j3pr3x987xd8if3llr0ayjnhnwvi49yz-desktops/share/wayland-sessions";
-      user = "greeter";
-    };
-    terminal = {
-      vt = 1;
-    };
-  }
-```
+GitHub: https://github.com/NixOS/nixpkgs/pull/553615
+base-commit: 55271ce016eecb9340213264e390c7a1869ffc96
