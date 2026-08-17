@@ -1,15 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify: update ffmpeg from 4 to 7
-Date: Mon, 17 Aug 2026 19:21:42 +0000
-Message-ID: <552655.merged.1786994502@nixpkgs.nixlore.dev>
-In-Reply-To: <552655@nixpkgs.nixlore.dev>
-References: <552655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cni-plugin-flannel: update source hash
+Date: Mon, 17 Aug 2026 23:56:37 +0000
+Message-ID: <552589.r4955599027@nixpkgs.nixlore.dev>
+In-Reply-To: <552589@nixpkgs.nixlore.dev>
+References: <552589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552655
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552589#pullrequestreview-4955599027
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f9ea12e7b7e127caf339434918b24962c18e0f5.
+Approved.
+
+someone should really tell upstream that this is a bad thing to do
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
