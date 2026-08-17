@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-lint: modernize
-Date: Mon, 17 Aug 2026 20:00:36 +0000
-Message-ID: <553532.merged.1786996836@nixpkgs.nixlore.dev>
-In-Reply-To: <553532@nixpkgs.nixlore.dev>
-References: <553532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyglet: 2.1.12 -> 2.1.16
+Date: Mon, 17 Aug 2026 20:18:26 +0000
+Message-ID: <553392.r4954237397@nixpkgs.nixlore.dev>
+In-Reply-To: <553392@nixpkgs.nixlore.dev>
+References: <553392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553532
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553392#pullrequestreview-4954237397
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22b6e7283f5ec44e7c6f88e5b9c5faa8ec4e8496.
+Approved.
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
