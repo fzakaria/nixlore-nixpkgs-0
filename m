@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vgmtools: 0.1-unstable-2026-04-02 -> 0.1-unstable-2026-08-09
-Date: Mon, 17 Aug 2026 21:01:21 +0000
-Message-ID: <553366.merged.1787000481@nixpkgs.nixlore.dev>
-In-Reply-To: <553366@nixpkgs.nixlore.dev>
-References: <553366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pdfservices-sdk: 4.2.0 -> 4.3.0
+Date: Mon, 17 Aug 2026 21:02:32 +0000
+Message-ID: <553395.merged.1787000552@nixpkgs.nixlore.dev>
+In-Reply-To: <553395@nixpkgs.nixlore.dev>
+References: <553395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553395
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9d6f2f152cf2959ad0793a3d3a31dfa2c75b4bb.
+Merged into master as 1c44cb7f5458f59772d7f3136137c7196fc8afe4.
