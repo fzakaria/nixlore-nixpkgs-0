@@ -1,15 +1,29 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "willshuttleworth" <willshuttleworth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lenovo-legion: 0.0.20-unstable-2026-05-12 -> 0.0.21-unstable-2026-08-07
-Date: Mon, 17 Aug 2026 18:42:18 +0000
-Message-ID: <552092.c5318742728@nixpkgs.nixlore.dev>
-In-Reply-To: <552092@nixpkgs.nixlore.dev>
-References: <552092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bulletty: 0.2.2 -> 0.3.0
+Date: Mon, 17 Aug 2026 18:43:56 +0000
+Message-ID: <552508.rc3797922337@nixpkgs.nixlore.dev>
+In-Reply-To: <552508.rc3797449420@nixpkgs.nixlore.dev>
+References: <552508@nixpkgs.nixlore.dev> <552508.rc3797449420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552092#issuecomment-5318742728
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552508#discussion_r3797922337
+X-GitHub-Login: willshuttleworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@i-am-logger FYI, it's possible for you to merge this PR via the merge bot :). If you aren't waiting for any particular reason I'd appreciate if you'd do so as my laptop is waiting on some fixes here.
+> diff --git a/pkgs/by-name/bu/bulletty/package.nix b/pkgs/by-name/bu/bulletty/package.nix
+> @@ -10,27 +11,40 @@
+> [...]
+> +
+> +  # Upstream test binds a localhost TCP listener
+> +  __darwinAllowLocalNetworking = true;
+> +  sandboxProfile = ''
+> +    (allow mach-lookup
+> +     (global-name "com.apple.FSEvents")
+> +     (com.apple.SystemConfiguration.configd)
+> +  '';
+
+:facepalm: 
+
+ok, added that fix as well
