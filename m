@@ -1,34 +1,17 @@
-From: =?utf-8?q?=C4=B0lkecan_Bozdo=C4=9Fan?= <ilkecan@protonmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gamemode: restart the service when the package or the config is changed
-Date: Mon, 17 Aug 2026 22:43:14 +0000
-Message-ID: <553738.patch.1c0a33c98da5@nixpkgs.nixlore.dev>
-In-Reply-To: <553738@nixpkgs.nixlore.dev>
-References: <553738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qbittorrent-api: 2026.8.0 -> 2026.8.1
+Date: Mon, 17 Aug 2026 22:43:17 +0000
+Message-ID: <553690.r4955177292@nixpkgs.nixlore.dev>
+In-Reply-To: <553690@nixpkgs.nixlore.dev>
+References: <553690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553738/commits/1c0a33c98da5931fe65b549203ade03d47d3e5b9
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553690#pullrequestreview-4955177292
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/gamemode.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Approved.
 
-diff --git a/nixos/modules/programs/gamemode.nix b/nixos/modules/programs/gamemode.nix
-index 3e568f9a68aa..12e7d34a8f04 100644
---- a/nixos/modules/programs/gamemode.nix
-+++ b/nixos/modules/programs/gamemode.nix
-@@ -92,6 +92,11 @@ in
-           ]
-         );
- 
-+        restartTriggers = [
-+          cfg.package
-+          config.environment.etc."gamemode.ini".source
-+        ];
-+
-         serviceConfig.ExecStart = lib.mkIf cfg.enableRenice [
-           "" # Tell systemd to clear the existing ExecStart list, to prevent appending to it.
-           "${config.security.wrapperDir}/gamemoded"
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
