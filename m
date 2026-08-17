@@ -1,19 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "pseudocc" <pseudocc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] intel-npu-driver: 1.28.0 -> 1.35.0
-Date: Mon, 17 Aug 2026 03:17:52 +0000
-Message-ID: <553510.r4948170387@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2026 03:20:33 +0000
+Message-ID: <553510.c5311387214@nixpkgs.nixlore.dev>
 In-Reply-To: <553510@nixpkgs.nixlore.dev>
 References: <553510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553510#pullrequestreview-4948170387
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553510#issuecomment-5311387214
+X-GitHub-Login: pseudocc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I think these commits should be merged into master.
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Sorry, I was confused in #549075, I thought that `staging-nixos` would somehow merge back to `master`.
