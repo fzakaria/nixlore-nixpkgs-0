@@ -1,13 +1,13 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] trailbase: init at 0.32.2
-Date: Mon, 17 Aug 2026 13:30:14 +0000
-Message-ID: <552737.rc3796769572@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2026 13:32:16 +0000
+Message-ID: <552737.rc3796782430@nixpkgs.nixlore.dev>
 In-Reply-To: <552737.rc3796174760@nixpkgs.nixlore.dev>
 References: <552737@nixpkgs.nixlore.dev> <552737.rc3796174760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552737#discussion_r3796769572
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552737#discussion_r3796782430
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  pnpmWorkspaces = [ "trailbase-admin-ui..." ];
 
- https://pnpm.io/filtering#--filter-package_name-1
+makes sense, thx
