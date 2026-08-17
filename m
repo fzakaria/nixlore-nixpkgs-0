@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.fnllm: fix build
-Date: Mon, 17 Aug 2026 10:29:07 +0000
-Message-ID: <553599.c5314876850@nixpkgs.nixlore.dev>
-In-Reply-To: <553599@nixpkgs.nixlore.dev>
-References: <553599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nox: 2026.07.11 -> 2026.08.10
+Date: Mon, 17 Aug 2026 10:30:01 +0000
+Message-ID: <553602.c5314884956@nixpkgs.nixlore.dev>
+In-Reply-To: <553602@nixpkgs.nixlore.dev>
+References: <553602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553599#issuecomment-5314876850
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553602#issuecomment-5314884956
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 553599`
-Commit: `09f6ab3fad8e2d91e412425e3c830ca5b1d4f0ff`
+Command: `nixpkgs-review pr 553602`
+Commit: `b4bc1d61d927f23ebdc7aa8c91493bad4383c7eb`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 7 packages built:
 
-- python313Packages.fnllm
+- gcovr
+- python313Packages.langchain-perplexity
+- python313Packages.nox
+- python313Packages.perplexityai
+- python314Packages.langchain-perplexity
+- python314Packages.nox
+- python314Packages.perplexityai
