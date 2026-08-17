@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RadxaYuntian" <RadxaYuntian@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.py-desmume: 0.0.7 -> 0.0.9
-Date: Fri, 14 Aug 2026 17:49:39 +0000
-Message-ID: <470247.closed.1786729779@nixpkgs.nixlore.dev>
-In-Reply-To: <470247@nixpkgs.nixlore.dev>
-References: <470247@nixpkgs.nixlore.dev>
+Subject: Re: nixos/technitium-dns-server: crash on service start
+Date: Mon, 17 Aug 2026 06:43:45 +0000
+Message-ID: <470463.c5312736276@nixpkgs.nixlore.dev>
+In-Reply-To: <470463@nixpkgs.nixlore.dev>
+References: <470463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470247
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/470463#issuecomment-5312736276
+X-GitHub-Login: RadxaYuntian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Seems fixed now.
