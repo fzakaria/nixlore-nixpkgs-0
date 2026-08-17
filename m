@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] flame: init at 2.4.0, add NixOS module
-Date: Mon, 17 Aug 2026 16:31:05 +0000
-Message-ID: <551448.r4952610639@nixpkgs.nixlore.dev>
-In-Reply-To: <551448@nixpkgs.nixlore.dev>
-References: <551448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sketchybar-app-font: 2.0.71 -> 2.0.72
+Date: Mon, 17 Aug 2026 17:55:02 +0000
+Message-ID: <551307.closed.1786989302@nixpkgs.nixlore.dev>
+In-Reply-To: <551307@nixpkgs.nixlore.dev>
+References: <551307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551448#pullrequestreview-4952610639
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551307
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closed without merging.
