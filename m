@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 18.17.0 -> 18.19.0
-Date: Mon, 17 Aug 2026 02:21:06 +0000
-Message-ID: <552912.merged.1786933266@nixpkgs.nixlore.dev>
-In-Reply-To: <552912@nixpkgs.nixlore.dev>
-References: <552912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig: fix build with `pkgsLLVM`
+Date: Mon, 17 Aug 2026 02:27:29 +0000
+Message-ID: <552872.c5311085862@nixpkgs.nixlore.dev>
+In-Reply-To: <552872@nixpkgs.nixlore.dev>
+References: <552872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552912
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552872#issuecomment-5311085862
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc5260afa2068dea39d8c82403a7c86f605a6e34.
+Aside from the Zig 0.13 build, I dont think the other build failures are related.
+
+But tbh, even the Zig 0.13 failure doesnt look related to this change either.
