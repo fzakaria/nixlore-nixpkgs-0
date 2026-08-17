@@ -1,33 +1,49 @@
 From: "Conor" <conorboyle07@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] shira: fix build
-Date: Mon, 17 Aug 2026 19:38:27 +0000
-Message-ID: <553696.patch.a9e39c3aa102@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] shira: enable __structuredAttrs
+Date: Mon, 17 Aug 2026 19:38:28 +0000
+Message-ID: <553696.patch.2fabfbdeb3c4@nixpkgs.nixlore.dev>
 In-Reply-To: <553696@nixpkgs.nixlore.dev>
 References: <553696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553696/commits/a9e39c3aa1022a67956e28b9695c98b32f76a526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553696/commits/2fabfbdeb3c45de4c7b2b69e604d2978bec1b017
 X-GitHub-Login: chocoblocko9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sh/shira/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/sh/shira/package.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/sh/shira/package.nix b/pkgs/by-name/sh/shira/package.nix
-index 418b9d1f3c85..080bc689f4da 100644
+index 080bc689f4da..7de856149e98 100644
 --- a/pkgs/by-name/sh/shira/package.nix
 +++ b/pkgs/by-name/sh/shira/package.nix
-@@ -32,8 +32,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+@@ -10,6 +10,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   version = "1.8.5";
+   pyproject = true;
+ 
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "KraXen72";
+     repo = "shira";
+@@ -40,11 +42,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
    ];
  
-   # Needed because of:
-+  # ytmusicapi==1.12.1 not satisfied by version 1.12.2
-   # yt-dlp==2026.3.17 not satisfied by version 2026.7.4
-   pythonRelaxDeps = [
-+    "ytmusicapi"
-     "yt-dlp"
+   makeWrapperArgs = [
+-    "--prefix PATH : ${
+-      lib.makeBinPath [
+-        ffmpeg
+-      ]
+-    }"
++    "--prefix"
++    "PATH"
++    ":"
++    "${lib.makeBinPath [
++      ffmpeg
++    ]}"
    ];
  
+   meta = {
