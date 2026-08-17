@@ -1,45 +1,51 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] luaPackages.lrexlib-posix: 2.9.3-1 -> 2.9.4-1
-Date: Mon, 17 Aug 2026 21:24:23 +0000
-Message-ID: <553718.patch.2e5c88ede7d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] luaPackages.lsqlite3: 0.9.6-1 -> 0.9.7-1
+Date: Mon, 17 Aug 2026 21:24:24 +0000
+Message-ID: <553718.patch.30de9d9072ab@nixpkgs.nixlore.dev>
 In-Reply-To: <553718@nixpkgs.nixlore.dev>
 References: <553718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553718/commits/2e5c88ede7d5b3e2e81f6c113449cb06f5242e4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553718/commits/30de9d9072ab0bbf67e8aa99fc3d89be3c7bf66e
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../development/lua-modules/generated-packages.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index aad4a29d4754..760133175f1f 100644
+index 760133175f1f..147623ba5aef 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -2006,17 +2006,17 @@ final: prev: {
+@@ -2077,21 +2077,21 @@ final: prev: {
      }:
      buildLuarocksPackage {
-       pname = "lrexlib-posix";
--      version = "2.9.3-1";
-+      version = "2.9.4-1";
+       pname = "lsqlite3";
+-      version = "0.9.6-1";
++      version = "0.9.7-1";
        knownRockspec =
          (fetchurl {
--          url = "mirror://luarocks/lrexlib-posix-2.9.3-1.rockspec";
--          sha256 = "0s8w35x3jvhjn4znram93dj4kck95sv4zrlqcs6mqa4q70d5rl27";
-+          url = "mirror://luarocks/lrexlib-posix-2.9.4-1.rockspec";
-+          sha256 = "1qfp00hhmf1ra0b0zpmf6bz770fcg41rjpa5hkl99fy9yh5x1b04";
+-          url = "mirror://luarocks/lsqlite3-0.9.6-1.rockspec";
+-          sha256 = "1wb51lsfllmbzrjfl0dzxpg597nd54nn06c9plpvqwwjz4l9lrjf";
++          url = "mirror://luarocks/lsqlite3-0.9.7-1.rockspec";
++          sha256 = "0jzsazr3gjay24vvdwswr9zfv7qn4fkh7s428y240qkndfdr7h2p";
          }).outPath;
-       src = fetchFromGitHub {
-         owner = "rrthomas";
-         repo = "lrexlib";
--        tag = "rel-2-9-3";
--        hash = "sha256-7lybrMvNk2YhXish01PQlMpRVW+qlFj03RO33zmgGp4=";
-+        tag = "rel-2-9-4";
-+        hash = "sha256-f2rwr3Am+pzQB3fXOd5FVUzvJsA9e81Jy1Ar/Zqtc3Q=";
+       src = fetchzip {
+-        url = "https://lua.sqlite.org/home/zip/lsqlite3_v096.zip?uuid=v0.9.6";
+-        sha256 = "0p24g17y6s0x1951y9pyndggp71drh4zrzb2a05nb9sk5s3z9dnm";
++        url = "https://lua.sqlite.org/home/zip/lsqlite3_v097.zip?uuid=v0.9.7";
++        sha256 = "08h1hn9i8adm154y5747w1bgxyj3agwk0sfvpdk3l3zd5aa35b9j";
        };
  
-       disabled = luaOlder "5.1";
+-      disabled = luaOlder "5.1" || luaAtLeast "5.5";
++      disabled = luaOlder "5.1" || luaAtLeast "5.6";
+ 
+       meta = {
+-        homepage = "http://lua.sqlite.org/";
++        homepage = "https://lua.sqlite.org/";
+         license = lib.licenses.mit;
+         description = "A binding for Lua to the SQLite3 database library";
+         longDescription = ''
