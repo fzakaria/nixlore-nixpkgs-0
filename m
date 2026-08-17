@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "9ary" <9ary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azurehound: 3.0.0 -> 3.1.0
-Date: Mon, 17 Aug 2026 20:37:34 +0000
-Message-ID: <553706.patch.833733625c59@nixpkgs.nixlore.dev>
-In-Reply-To: <553706@nixpkgs.nixlore.dev>
-References: <553706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factorio: make versions overriding more ergonomic
+Date: Mon, 17 Aug 2026 20:39:44 +0000
+Message-ID: <553707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553706/commits/833733625c59e0e229e9ae78cea39ec2af30a519
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553707
+X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azurehound/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- accept versions in imported attrset form (prioritised)
+- expose versions and versionsJson in passthru
 
-diff --git a/pkgs/by-name/az/azurehound/package.nix b/pkgs/by-name/az/azurehound/package.nix
-index 2d1465d77ac3..8e9399ad2ef7 100644
---- a/pkgs/by-name/az/azurehound/package.nix
-+++ b/pkgs/by-name/az/azurehound/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "azurehound";
--  version = "3.0.0";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "SpecterOps";
-     repo = "AzureHound";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4uc4XSjvuMUSeCsJl9uHBFIaeG1KZ1xDaACXnXkp7v0=";
-+    hash = "sha256-WtT56qFwpAVTyWKH8Bun9irr0DHbzLDcvV3VPXEw8BE=";
-   };
- 
-   vendorHash = "sha256-WF46wXaNU/Em0KpF6hkuuJ+7K1IKLGqpNS/HxpxX5WY=";
+Use-case: [overlay that replaces download URLs with a proxy that holds the secrets](<https://codeberg.org/novenary/nicks/src/commit/4a19c2989f199e235e96be9890ba31db2a5bfea0/overlays/factorio/overlay.nix>).
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553707
+base-commit: b7bf87ce24c19f10d5339edf3fffd3b4e9da6750
