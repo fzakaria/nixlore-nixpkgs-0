@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dump_syms: 2.3.8 -> 2.3.9
-Date: Mon, 17 Aug 2026 13:05:58 +0000
-Message-ID: <552732.c5316446340@nixpkgs.nixlore.dev>
-In-Reply-To: <552732@nixpkgs.nixlore.dev>
-References: <552732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] trailbase: init at 0.32.2
+Date: Mon, 17 Aug 2026 13:15:09 +0000
+Message-ID: <552737.rc3796661533@nixpkgs.nixlore.dev>
+In-Reply-To: <552737.rc3796182526@nixpkgs.nixlore.dev>
+References: <552737@nixpkgs.nixlore.dev> <552737.rc3796182526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552732#issuecomment-5316446340
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552737#discussion_r3796661533
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #553653
+> diff --git a/pkgs/by-name/tr/trailbase/package.nix b/pkgs/by-name/tr/trailbase/package.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +      ;
+> +    inherit pnpm;
+> +    fetcherVersion = 4;
+> +    hash = "sha256-ue2hqveVMWEIB9GUD3NCohPO2VW2G+17L/OqLhz6UeE=";
+> +    pnpmInstallFlags = [
+> +      "--fetch-retries=5"
+> +      "--fetch-timeout=300000"
+> +    ];
+
+this probably was the model trying to mitigate my ass internet
