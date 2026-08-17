@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/comfyui: add dataDir option
-Date: Mon, 17 Aug 2026 13:18:51 +0000
-Message-ID: <553291.rc3796691058@nixpkgs.nixlore.dev>
-In-Reply-To: <553291.rc3791759858@nixpkgs.nixlore.dev>
-References: <553291@nixpkgs.nixlore.dev> <553291.rc3791759858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beamPackages.mixRelease: convert to use lib.extendMkDerivation
+Date: Mon, 17 Aug 2026 13:21:14 +0000
+Message-ID: <553428.c5316625566@nixpkgs.nixlore.dev>
+In-Reply-To: <553428@nixpkgs.nixlore.dev>
+References: <553428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553291#discussion_r3796691058
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553428#issuecomment-5316625566
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/comfyui.nix b/nixos/modules/services/misc/comfyui.nix
-> @@ -46,19 +54,15 @@ in
-> [...]
-> +          so a flag repeated here wins.
->          '';
->        };
->      };
->    };
->  
->    config = lib.mkIf cfg.enable {
-> -    services.comfyui.extraArgs = [
-
-Yeah, if you use mkForce you need to be careful.
+I'd planned to move more of the shell logic into hooks, but this is a good first pass.
