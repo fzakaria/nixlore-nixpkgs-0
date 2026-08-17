@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: exo-explore exo Vision Feature Cache vision.py _image_cache_key weak hash
-Date: Sun, 16 Aug 2026 10:51:26 +0000
-Message-ID: <538886.closed.1786877486@nixpkgs.nixlore.dev>
-In-Reply-To: <538886@nixpkgs.nixlore.dev>
-References: <538886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-cloud: 0.193.0 -> 1.25.0
+Date: Mon, 17 Aug 2026 11:39:16 +0000
+Message-ID: <538918.merged.1786966756@nixpkgs.nixlore.dev>
+In-Reply-To: <538918@nixpkgs.nixlore.dev>
+References: <538918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/538886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538918
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 2eecaf2010e454fc0cdd2166cc725f3d0acc18fc.
