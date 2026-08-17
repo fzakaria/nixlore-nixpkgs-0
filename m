@@ -1,38 +1,49 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/57] qemu: remove obsolete substitution
-Date: Mon, 17 Aug 2026 11:24:37 +0000
-Message-ID: <553626.patch.dbdfa5ea418b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/57] qemu: --replace -> --replace-fail
+Date: Mon, 17 Aug 2026 11:24:38 +0000
+Message-ID: <553626.patch.2febe9cff51e@nixpkgs.nixlore.dev>
 In-Reply-To: <553626@nixpkgs.nixlore.dev>
 References: <553626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553626/commits/dbdfa5ea418b2ef58446fa2207c9563667b4b9cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553626/commits/2febe9cff51e904a39bef44048b32e44664200b9
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qe/qemu/package.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+ pkgs/by-name/qe/qemu/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
-index 664835691af9..72c09004e547 100644
+index 72c09004e547..b38b50cb904c 100644
 --- a/pkgs/by-name/qe/qemu/package.nix
 +++ b/pkgs/by-name/qe/qemu/package.nix
-@@ -405,15 +405,6 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace 'timeout: slow_tests' 'timeout: 50 * slow_tests'
+@@ -402,14 +402,14 @@ stdenv.mkDerivation (finalAttrs: {
+     # time limits are a little meagre for a build machine that's
+     # potentially under load.
+     substituteInPlace tests/unit/meson.build \
+-      --replace 'timeout: slow_tests' 'timeout: 50 * slow_tests'
++      --replace-fail 'timeout: slow_tests' 'timeout: 50 * slow_tests'
      substituteInPlace tests/qtest/meson.build \
-       --replace 'timeout: slow_qtests' 'timeout: 50 * slow_qtests'
--    substituteInPlace tests/fp/meson.build \
--      --replace 'timeout: 90)' 'timeout: 300)'
--
--    # point tests towards correct binaries
--    substituteInPlace tests/unit/test-qga.c \
--      --replace '/bin/bash' "$(type -P bash)" \
--      --replace '/bin/echo' "$(type -P echo)"
--    substituteInPlace tests/unit/test-io-channel-command.c \
--      --replace '/bin/socat' "$(type -P socat)"
+-      --replace 'timeout: slow_qtests' 'timeout: 50 * slow_qtests'
++      --replace-fail 'timeout: slow_qtests' 'timeout: 50 * slow_qtests'
  
      # combined with a long package name, some temp socket paths
      # can end up exceeding max socket name len
+     substituteInPlace tests/qtest/bios-tables-test.c \
+-      --replace 'qemu-test_acpi_%s_tcg_%s' '%s_%s'
++      --replace-fail 'qemu-test_acpi_%s_tcg_%s' '%s_%s'
+ 
+     # get-fsinfo attempts to access block devices, disallowed by sandbox
+     sed -i -e '/\/qga\/get-fsinfo/d' -e '/\/qga\/blacklist/d' \
+@@ -423,7 +423,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # skip test that stalls on darwin, perhaps due to subtle differences
+     # in fifo behaviour
+     substituteInPlace tests/unit/meson.build \
+-      --replace "'test-io-channel-command'" "#'test-io-channel-command'"
++      --replace-fail "'test-io-channel-command'" "#'test-io-channel-command'"
+   '';
+ 
+   # Add a ‘qemu-kvm’ wrapper for compatibility/convenience.
