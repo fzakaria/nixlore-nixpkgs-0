@@ -1,15 +1,27 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] bonfire: init at 1.0.7-beta.4
-Date: Mon, 17 Aug 2026 03:37:23 +0000
-Message-ID: <550073.c5311478290@nixpkgs.nixlore.dev>
-In-Reply-To: <550073@nixpkgs.nixlore.dev>
-References: <550073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firecrawl-cli: init at 1.20.0
+Date: Mon, 17 Aug 2026 09:02:08 +0000
+Message-ID: <550178.rc3795050189@nixpkgs.nixlore.dev>
+In-Reply-To: <550178.rc3789712371@nixpkgs.nixlore.dev>
+References: <550178@nixpkgs.nixlore.dev> <550178.rc3789712371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550073#issuecomment-5311478290
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550178#discussion_r3795050189
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test bonfire
+> diff --git a/pkgs/by-name/fi/firecrawl-cli/package.nix b/pkgs/by-name/fi/firecrawl-cli/package.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +    find -type f \( -name "*.ts" -o -name "*.map" \) -exec rm -rf {} +
+> +    # https://github.com/pnpm/pnpm/issues/3645
+> +    find node_modules -xtype l -delete
+> +    # - remove non-deterministic files
+> +    rm node_modules/{.modules.yaml,.pnpm-workspace-state-v1.json}
+> +    # - copy over node modules
+> +    cp -r dist node_modules $out/lib/firecrawl-cli
+> +    cp package.json $out/lib/firecrawl-cli
+
+just going off some other pnpm packages I use. I can try it
