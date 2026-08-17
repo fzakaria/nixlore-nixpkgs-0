@@ -1,27 +1,15 @@
-From: "chgrv" <chgrv@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ab-av1: Fix ffmpeg missing from PATH, add maintainer
-Date: Mon, 17 Aug 2026 09:41:34 +0000
-Message-ID: <553581.c5314397217@nixpkgs.nixlore.dev>
-In-Reply-To: <553581@nixpkgs.nixlore.dev>
-References: <553581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tarpaulin: 0.37.0 -> 0.37.2
+Date: Mon, 17 Aug 2026 09:41:52 +0000
+Message-ID: <553578.merged.1786959712@nixpkgs.nixlore.dev>
+In-Reply-To: <553578@nixpkgs.nixlore.dev>
+References: <553578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553581#issuecomment-5314397217
-X-GitHub-Login: chgrv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553578
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 553581`
-Commit: `53ca09a868fe45263fdb60378185b97228fc3fba`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ab-av1
+Merged into master as 41baa993ee1a9fc429ed77939a4abc2e02a4b074.
