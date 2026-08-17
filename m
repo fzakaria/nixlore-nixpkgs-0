@@ -1,30 +1,15 @@
-From: "Conor" <conorboyle07@protonmail.com>
+From: "SamirTalwar" <SamirTalwar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] routersploit: fix build
-Date: Mon, 17 Aug 2026 21:30:39 +0000
-Message-ID: <553721.patch.a5b6f697f1fc@nixpkgs.nixlore.dev>
-In-Reply-To: <553721@nixpkgs.nixlore.dev>
-References: <553721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phanpy: init at 2026.08.08.e6a2887
+Date: Mon, 17 Aug 2026 21:31:00 +0000
+Message-ID: <553720.c5320495560@nixpkgs.nixlore.dev>
+In-Reply-To: <553720@nixpkgs.nixlore.dev>
+References: <553720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553721/commits/a5b6f697f1fce90035a3cc895e2c9397ff4dfabb
-X-GitHub-Login: chocoblocko9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553720#issuecomment-5320495560
+X-GitHub-Login: SamirTalwar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/routersploit/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/ro/routersploit/package.nix b/pkgs/by-name/ro/routersploit/package.nix
-index 42d174baf7cc..b20801ea7a5a 100644
---- a/pkgs/by-name/ro/routersploit/package.nix
-+++ b/pkgs/by-name/ro/routersploit/package.nix
-@@ -26,6 +26,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-       pysnmp
-       requests
-       setuptools
-+      standard-pkg-resources
-     ]
-     ++ lib.optionals (pythonAtLeast "3.13") [
-       standard-telnetlib
+This PR supersedes #436823.
