@@ -1,30 +1,15 @@
-From: "Asa Paparo" <asapaparo@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] spirv-llvm-translator: remove unused argument
-Date: Mon, 17 Aug 2026 22:59:15 +0000
-Message-ID: <553742.patch.37d7fb996fb3@nixpkgs.nixlore.dev>
-In-Reply-To: <553742@nixpkgs.nixlore.dev>
-References: <553742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.genesis-plus-gx: 0-unstable-2026-08-07 -> 0-unstable-2026-08-14
+Date: Mon, 17 Aug 2026 22:59:34 +0000
+Message-ID: <553612.merged.1787007574@nixpkgs.nixlore.dev>
+In-Reply-To: <553612@nixpkgs.nixlore.dev>
+References: <553612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553742/commits/37d7fb996fb3101f7f16b04109091bafc9779c60
-X-GitHub-Login: anglesideangle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553612
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spirv-llvm-translator/package.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/by-name/sp/spirv-llvm-translator/package.nix b/pkgs/by-name/sp/spirv-llvm-translator/package.nix
-index b86f3424f750..4fa49a4db564 100644
---- a/pkgs/by-name/sp/spirv-llvm-translator/package.nix
-+++ b/pkgs/by-name/sp/spirv-llvm-translator/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   srcOnly,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
-   pkg-config,
-   lit,
+Merged into master as 00cd54a5e45010f63b82c891b1373cd122011c1a.
