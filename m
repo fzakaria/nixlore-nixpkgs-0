@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] genemichaels: 0.9.6 -> 0.12.2
-Date: Mon, 17 Aug 2026 11:08:33 +0000
-Message-ID: <536411.merged.1786964913@nixpkgs.nixlore.dev>
-In-Reply-To: <536411@nixpkgs.nixlore.dev>
-References: <536411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-analyzer-unwrapped: 2026-06-15 -> 2026-08-03
+Date: Mon, 17 Aug 2026 21:40:22 +0000
+Message-ID: <536491.c5320578181@nixpkgs.nixlore.dev>
+In-Reply-To: <536491@nixpkgs.nixlore.dev>
+References: <536491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536411
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536491#issuecomment-5320578181
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f0c9317e5525771caf3e32513e0b29a999eed66.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7418
