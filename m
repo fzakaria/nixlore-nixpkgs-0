@@ -1,49 +1,37 @@
-From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rPackages.rpanel: add tclPackages.bwidget to search path on load
-Date: Mon, 17 Aug 2026 16:50:46 +0000
-Message-ID: <553675.patch.180812aa8b2f@nixpkgs.nixlore.dev>
-In-Reply-To: <553675@nixpkgs.nixlore.dev>
-References: <553675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkmark: build with wayland support
+Date: Mon, 17 Aug 2026 16:52:19 +0000
+Message-ID: <553646.c5317905048@nixpkgs.nixlore.dev>
+In-Reply-To: <553646@nixpkgs.nixlore.dev>
+References: <553646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553675/commits/180812aa8b2f4245a7d41120f2aa9001319464db
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553646#issuecomment-5317905048
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index d37e9dfeab0c..39fb71e4f279 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -854,7 +854,6 @@ let
-       cargo
-       rustc
-     ];
--    rpanel = [ pkgs.tclPackages.bwidget ];
-     rrd = [ pkgs.pkg-config ];
-     rsamplr = with pkgs; [
-       cargo
-@@ -2790,12 +2789,13 @@ let
-     });
- 
-     rpanel = old.rpanel.overrideAttrs (attrs: {
--      preConfigure = ''
--        export TCLLIBPATH="${pkgs.tclPackages.bwidget}/lib/bwidget${pkgs.tclPackages.bwidget.version}"
-+      postPatch = ''
-+        cat >> R/zzz.R <<EOF
-+        .onLoad <- function(...) {
-+          tcltk::tcl("lappend", "auto_path", "${pkgs.tclPackages.bwidget}/lib/bwidget${pkgs.tclPackages.bwidget.version}")
-+        }
-+        EOF
-       '';
--      env = (attrs.env or { }) // {
--        TCLLIBPATH = "${pkgs.tclPackages.bwidget}/lib/bwidget${pkgs.tclPackages.bwidget.version}";
--      };
-     });
- 
-     rstan = old.rstan.overrideAttrs (attrs: {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 553646`
+Commit: [`c3efa9c3f365ea1f2862742c19558bfe76bebd9e`](https://github.com/NixOS/nixpkgs/commit/c3efa9c3f365ea1f2862742c19558bfe76bebd9e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c3efa9c3f365ea1f2862742c19558bfe76bebd9e..pull/553646/head))
+Merge: [`8b6d1a54f152481400692a85179069cccc187e55`](https://github.com/NixOS/nixpkgs/commit/8b6d1a54f152481400692a85179069cccc187e55)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/32046236639/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vkmark
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vkmark
