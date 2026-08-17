@@ -1,27 +1,27 @@
 From: "usovalx" <usovalx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] udp514-journal: new package and module - forwarding remote logs to journal.
-Date: Mon, 17 Aug 2026 19:23:52 +0000
-Message-ID: <461073.rc3798180588@nixpkgs.nixlore.dev>
-In-Reply-To: <461073.rc3793291830@nixpkgs.nixlore.dev>
-References: <461073@nixpkgs.nixlore.dev> <461073.rc3793291830@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2026 19:31:28 +0000
+Message-ID: <461073.rc3798227150@nixpkgs.nixlore.dev>
+In-Reply-To: <461073.rc3790800213@nixpkgs.nixlore.dev>
+References: <461073@nixpkgs.nixlore.dev> <461073.rc3790800213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461073#discussion_r3798180588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461073#discussion_r3798227150
 X-GitHub-Login: usovalx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/logging/udp514-journal.nix b/nixos/modules/services/logging/udp514-journal.nix
-> @@ -0,0 +1,94 @@
+> diff --git a/nixos/tests/udp514-journal.nix b/nixos/tests/udp514-journal.nix
+> @@ -0,0 +1,26 @@
 > [...]
-> +      serviceConfig = {
-> +        Type = "notify";
-> +        Restart = "always";
-> +        ExecStart = "${cfg.package}/bin/udp514-journal";
-> +        BindReadOnlyPaths = [
-> +          "/run/systemd/journal/socket"
-> +          "-/run/systemd/notify"
-> +        ];
+> +    start_all()
+> +
+> +    machine.wait_for_unit("udp514-journal.service");
+> +
+> +    # send a test log entry via UDP, RFC 5424 format
+> +    machine.execute('echo "<34>1 2026-08-01T00:24:15.123+01:00 router01 - testing" | nc -w1 -u localhost 514')
+> +
+> +    machine.wait_until_succeeds('journalctl -u udp514-journal --grep "router01 - testing"', timeout = datetime.timedelta(seconds=30))
 
-Well, the test seems to work without explicit BindReadOnlyPaths.
+If anything, can bump the timeout a bit, but probably best to keep it.
