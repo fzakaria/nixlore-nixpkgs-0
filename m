@@ -1,27 +1,16 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] openvino: add npu support
-Date: Mon, 17 Aug 2026 01:45:57 +0000
-Message-ID: <553041.rc3793372791@nixpkgs.nixlore.dev>
-In-Reply-To: <553041.rc3793268232@nixpkgs.nixlore.dev>
-References: <553041@nixpkgs.nixlore.dev> <553041.rc3793268232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 18.17.0 -> 18.19.0
+Date: Mon, 17 Aug 2026 01:58:58 +0000
+Message-ID: <552912.c5310932444@nixpkgs.nixlore.dev>
+In-Reply-To: <552912@nixpkgs.nixlore.dev>
+References: <552912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553041#discussion_r3793372791
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552912#issuecomment-5310932444
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openvino/package.nix b/pkgs/by-name/op/openvino/package.nix
-> @@ -92,12 +114,18 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    ];
->  
->    dontUseSconsCheck = true;
->    dontUseSconsBuild = true;
->    dontUseSconsInstall = true;
->  
-> +  preConfigure = lib.optionalString npuSupport ''
-> +    export NPU_PLUGIN_COMPILER_ROOT="${npuCompiler}"
-
-Actually this line isn't doing anything -- the CMake file only reads this variable when the `lsb_release` command returns a supported distribution (just Ubuntu 22.04 and 24.04)
+The build fails on aarch64-darwin because upstream's beforePack hook invokes `/usr/bin/iconutil`, which is unavailable in the Nix build sandbox.
+I will create a separate PR to fix this issue.
