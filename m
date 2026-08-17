@@ -1,27 +1,17 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omp: init at 18.1.17
-Date: Mon, 17 Aug 2026 16:39:20 +0000
-Message-ID: <552262.rc3797262409@nixpkgs.nixlore.dev>
-In-Reply-To: <552262@nixpkgs.nixlore.dev>
-References: <552262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiohttp-socks: 0.11.0 -> 0.12.0
+Date: Mon, 17 Aug 2026 16:39:30 +0000
+Message-ID: <552524.r4952713322@nixpkgs.nixlore.dev>
+In-Reply-To: <552524@nixpkgs.nixlore.dev>
+References: <552524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552262#discussion_r3797262409
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552524#pullrequestreview-4952713322
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/oh/oh-my-pi/package.nix b/pkgs/by-name/oh/oh-my-pi/package.nix
-> @@ -0,0 +1,240 @@
-> [...]
-> +
-> +      mkdir -p $out
-> +      find . -type d -name node_modules -exec cp -R --parents {} $out \;
-> +
-> +      runHook postInstall
-> +    '';
-> +
-> +    dontFixup = true;
+Approved.
 
-Probably makes sense to explain why (because of the symlinks)
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
