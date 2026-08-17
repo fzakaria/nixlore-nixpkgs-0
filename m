@@ -1,54 +1,67 @@
-From: "3JlOy-PYCCKUi" <3JlOy-PYCCKUi@users.noreply.github.com>
+From: "3JlOy_PYCCKUI" <3jl0y_pycckui@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anilibria-winmaclinux: fix darwin build
-Date: Mon, 17 Aug 2026 19:18:08 +0000
-Message-ID: <553689@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anilibria-winmaclinux: fix darwin build
+Date: Mon, 17 Aug 2026 19:18:09 +0000
+Message-ID: <553689.patch.55389918f8a3@nixpkgs.nixlore.dev>
+In-Reply-To: <553689@nixpkgs.nixlore.dev>
+References: <553689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553689/commits/55389918f8a3d28697766e314771dad84c59b3cb
 X-GitHub-Login: 3JlOy-PYCCKUi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. fixed build for darwin
-2. added postInstall phase to add compat with nix run (and move binary to more appropriate place (as i understand)
-
-tests:
-* build tested on github ci
-* build and application functionality itself tested on real device (not mine)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553689
-base-commit: 464f605cb9f2a735f2ccfc510830288c55d21880
+ .../an/anilibria-winmaclinux/package.nix        | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/an/anilibria-winmaclinux/package.nix b/pkgs/by-name/an/anilibria-winmaclinux/package.nix
+index c3a52822ac43..6416bac02f93 100644
+--- a/pkgs/by-name/an/anilibria-winmaclinux/package.nix
++++ b/pkgs/by-name/an/anilibria-winmaclinux/package.nix
+@@ -11,6 +11,7 @@
+   makeDesktopItem,
+   copyDesktopItems,
+   mpv-unwrapped,
++  makeWrapper,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -29,7 +30,14 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     ./0001-disable-version-check.patch
+     (fetchpatch {
+-      name = "0002-fixed-qt6-folder-modal.patch";
++      # https://github.com/anilibria/anilibria-winmaclinux/pull/231
++      name = "0002-do_not_override_pkg-config_when_building_via_nix.patch";
++      url = "https://github.com/anilibria/anilibria-winmaclinux/commit/5ce7429c35fb05334496b5a200058b7952e9aef6.patch";
++      hash = "sha256-OgQLOmHnRZiyH11YIoCx1XeIVLi6wWdoeuV9K80Lgio=";
++      stripLen = 1;
++    })
++    (fetchpatch {
++      name = "0003-fixed-qt6-folder-modal.patch";
+       url = "https://github.com/anilibria/anilibria-winmaclinux/commit/adb4f7e5447d733fc3042f4bff25224ed726f3e6.patch";
+       hash = "sha256-6/oXAObmXS+GKjjLNneMIj2gtKNvz6zHshWDYPv4agY=";
+       stripLen = 1;
+@@ -57,6 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ninja
+     qt6Packages.wrapQtAppsHook
+     copyDesktopItems
++    makeWrapper
+   ];
+ 
+   buildInputs = [
+@@ -73,6 +82,12 @@ stdenv.mkDerivation (finalAttrs: {
+     gstreamer
+   ]);
+ 
++  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir $out/Applications
++    mv $out/AniLiberty.app $out/Applications/
++    makeWrapper $out/Applications/AniLiberty.app/Contents/MacOS/AniLiberty $out/bin/${finalAttrs.meta.mainProgram}
++  '';
++
+   desktopItems = [
+     (makeDesktopItem {
+       name = "AniLiberty";
