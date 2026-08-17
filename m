@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] luaPackages.grug-far-nvim: 1.6.76-1 -> 1.6.78-1
-Date: Mon, 17 Aug 2026 21:24:18 +0000
-Message-ID: <553718.patch.4cf39c660725@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] luaPackages.kulala-nvim: 6.23.2-1 -> 6.28.0-1
+Date: Mon, 17 Aug 2026 21:24:19 +0000
+Message-ID: <553718.patch.bc4bd84a239c@nixpkgs.nixlore.dev>
 In-Reply-To: <553718@nixpkgs.nixlore.dev>
 References: <553718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553718/commits/4cf39c660725eb4486ca9fd44ae728e538117a25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553718/commits/bc4bd84a239c43b5c04be01add7d5ee3d91cdd60
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,27 +17,27 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 1aca25409090..1f0a30548630 100644
+index 1f0a30548630..9b8b623be5f1 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -1237,15 +1237,15 @@ final: prev: {
+@@ -1422,15 +1422,15 @@ final: prev: {
      }:
      buildLuarocksPackage {
-       pname = "grug-far.nvim";
--      version = "1.6.76-1";
-+      version = "1.6.78-1";
+       pname = "kulala.nvim";
+-      version = "6.23.2-1";
++      version = "6.28.0-1";
        knownRockspec =
          (fetchurl {
--          url = "mirror://luarocks/grug-far.nvim-1.6.76-1.rockspec";
--          sha256 = "0ylhh5zm29473nz5myddaywk5hhkp047lf6sy19xqfdxv0isd58c";
-+          url = "mirror://luarocks/grug-far.nvim-1.6.78-1.rockspec";
-+          sha256 = "0h7g3z0abbzs4rpqv5qk7skkvk7kvw5zpvag9jj5b0xyjcy0chmc";
+-          url = "mirror://luarocks/kulala.nvim-6.23.2-1.rockspec";
+-          sha256 = "1z2qv9b98mp99rbqwp2v3li91i5hjccjmfqly3ylf331gjmlz1b7";
++          url = "mirror://luarocks/kulala.nvim-6.28.0-1.rockspec";
++          sha256 = "1frr6g8j32i6b76ry92hl8g29b0r2f6x6cxqddjpf026yd0lp1jd";
          }).outPath;
        src = fetchzip {
--        url = "https://github.com/MagicDuck/grug-far.nvim/archive/6e05398cf6cad05b3fb46569db96b1ccfcbbd402.zip";
--        sha256 = "0bbn4jsryz4x3s6aci7rhik53pgsq4w7xgsg1kgc1lnj7aiql16p";
-+        url = "https://github.com/MagicDuck/grug-far.nvim/archive/11595bf747edc270bce2069d1020502ad4ae56cf.zip";
-+        sha256 = "05r65gxq53m67gmxsfynralwxqr7kaja51526fm677zirrja6ic2";
+-        url = "https://github.com/mistweaverco/kulala.nvim/archive/v6.23.2.zip";
+-        sha256 = "06c1yajrnmv3lbkq1m6zvmm9mpdaixrlz2i3mqk4b6d1hc4zar7c";
++        url = "https://github.com/mistweaverco/kulala.nvim/archive/v6.28.0.zip";
++        sha256 = "02mkgm68a08ipddyr9vgqmdf0bbx52y3i9pdsnaj5z4rbvb8zfdn";
        };
  
        disabled = luaOlder "5.1";
