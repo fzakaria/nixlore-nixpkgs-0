@@ -1,49 +1,51 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] matrix-hookshot: 7.3.2 -> 7.4.0
-Date: Mon, 17 Aug 2026 21:44:25 +0000
-Message-ID: <553726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] matrix-hookshot: 7.3.2 -> 7.3.3
+Date: Mon, 17 Aug 2026 21:44:26 +0000
+Message-ID: <553726.patch.4e0963444bd6@nixpkgs.nixlore.dev>
+In-Reply-To: <553726@nixpkgs.nixlore.dev>
+References: <553726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553726/commits/4e0963444bd6dad964c11a82a52c518da163ef57
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports #553649 to release-26.05
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 8b5c43d823833610e107c9521fe88abef267ba30)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553726
-base-commit: b708157eca9122bd399151b4450efaa3a8509376
+ pkgs/by-name/ma/matrix-hookshot/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-hookshot/package.nix b/pkgs/by-name/ma/matrix-hookshot/package.nix
+index 12377a05339c..85c9fd4dac82 100644
+--- a/pkgs/by-name/ma/matrix-hookshot/package.nix
++++ b/pkgs/by-name/ma/matrix-hookshot/package.nix
+@@ -18,23 +18,23 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "matrix-hookshot";
+-  version = "7.3.2";
++  version = "7.3.3";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-org";
+     repo = "matrix-hookshot";
+     tag = finalAttrs.version;
+-    hash = "sha256-FHxR0rUrony/z8Nxv4HA0XCDlwsdoLXK/yBQlfkC6U4=";
++    hash = "sha256-SVQsXzQU3TTiKjd1manEsqL/Ui6s/sFoZPBf9mWp31k=";
+   };
+ 
+   offlineCache = fetchYarnDeps {
+     inherit (finalAttrs) src;
+-    hash = "sha256-Qodvybg0G2a6Jtcd89Mci/PoLXrozTJCRRVh/fedngk=";
++    hash = "sha256-1J2a0ZRARYOEQE70WnKZlgwjIwafPfmgBtUVXX106lg=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-X0k60VOG/VoffE5+pCJ33C0Oxjr7NsOHHsLNWFb/z6s=";
++    hash = "sha256-EMwrIo17d5+LTczv4/+4m6XALfH0dCHnWtBU17h+mxI=";
+   };
+ 
+   buildInputs = [ openssl ];
