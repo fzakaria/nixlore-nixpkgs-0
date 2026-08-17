@@ -1,104 +1,177 @@
 From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] shadps4-qtlauncher: 224 -> 0-unstable-2026-06-07
-Date: Mon, 17 Aug 2026 05:12:25 +0000
-Message-ID: <553525.patch.4dca7ad292de@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] shadps4: 0.16.0 -> 0.17.0
+Date: Mon, 17 Aug 2026 05:12:26 +0000
+Message-ID: <553525.patch.32ac0a370750@nixpkgs.nixlore.dev>
 In-Reply-To: <553525@nixpkgs.nixlore.dev>
 References: <553525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553525/commits/4dca7ad292de9f2e201561e7aef807f41b52689a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553525/commits/32ac0a370750786e7cdf427791120468f313d891
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 78d24e40e8c32a10ce4abef39d78fa15fddfe59f)
----
- pkgs/by-name/sh/shadps4-qtlauncher/package.nix     | 14 ++++++++------
- .../sh/shadps4-qtlauncher/version-directory.patch  | 10 +++++-----
- 2 files changed, 13 insertions(+), 11 deletions(-)
+https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.17.0
+Diff: https://github.com/shadps4-emu/shadPS4/compare/v.0.16.0...v.0.17.0
 
-diff --git a/pkgs/by-name/sh/shadps4-qtlauncher/package.nix b/pkgs/by-name/sh/shadps4-qtlauncher/package.nix
-index 8b0a0888bef2..943d5c60e7ea 100644
---- a/pkgs/by-name/sh/shadps4-qtlauncher/package.nix
-+++ b/pkgs/by-name/sh/shadps4-qtlauncher/package.nix
-@@ -1,6 +1,6 @@
- {
+(cherry picked from commit 3d43da3db6ce0e201e886765b3d52dfae5c0d608)
+---
+ pkgs/by-name/sh/shadps4/package.nix | 64 ++++++++++++++++++++++-------
+ 1 file changed, 50 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/by-name/sh/shadps4/package.nix b/pkgs/by-name/sh/shadps4/package.nix
+index 250bcf430d9a..4a3df8dc495b 100644
+--- a/pkgs/by-name/sh/shadps4/package.nix
++++ b/pkgs/by-name/sh/shadps4/package.nix
+@@ -2,6 +2,7 @@
    lib,
--  stdenv,
-+  clangStdenv,
+   clangStdenv,
    fetchFromGitHub,
++  fetchpatch2,
+   makeWrapper,
  
-   cmake,
-@@ -13,15 +13,15 @@
- 
-   shadps4,
+   nixosTests,
+@@ -12,7 +13,9 @@
+   cryptopp,
+   ffmpeg,
+   fmt,
++  freetype,
+   half,
++  httplib,
+   jack2,
+   libdecor,
+   libpng,
+@@ -21,6 +24,7 @@
+   libusb1,
+   magic-enum,
+   minimp3,
++  miniupnpc,
+   miniz,
+   nlohmann_json,
+   libgbm,
+@@ -49,27 +53,37 @@
+   vulkan-memory-allocator,
+   xbyak,
+   xxhash,
++  zarchive,
++  zstd,
+   zlib,
+   nix-update-script,
++
++  withRpc ? true,
  }:
--stdenv.mkDerivation (finalAttrs: {
-+clangStdenv.mkDerivation (finalAttrs: {
-   pname = "shadps4-qtlauncher";
--  version = "224";
-+  version = "0-unstable-2026-06-07";
+ 
++let
++  abseilCppSrc = fetchFromGitHub {
++    owner = "abseil";
++    repo = "abseil-cpp";
++    tag = "20250512.1";
++    hash = "sha256-eB7OqTO9Vwts9nYQ/Mdq0Ds4T1KgmmpYdzU09VPWOhk=";
++  };
++in
+ clangStdenv.mkDerivation (finalAttrs: {
+   pname = "shadps4";
+-  version = "0.16.0";
++  version = "0.17.0";
  
    src = fetchFromGitHub {
      owner = "shadps4-emu";
-     repo = "shadps4-qtlauncher";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-lRZH9fokUKN/n3m/ZkTsRHwkwZZ04buvqBMXYLrqqLE=";
-+    rev = "eadffe744d6f2bb7b21aedeef2cc0f66cdffd6ed";
-+    hash = "sha256-tlCP8Cu3UVoclaQ0cIVr89q7wwgkzFVwhMSqpVB6FnM=";
+     repo = "shadPS4";
+     tag = "v.${finalAttrs.version}";
+-    hash = "sha256-SavSUHtnJeRi2mzIyUhLfLk37Y/PSuI3bbbqWA7qVbg=";
++    hash = "sha256-Z3UwxK+0D3RXKTM0ybYG4U42bInjF05KlMXzxN4UcNg=";
  
      postCheckout = ''
-       cd "$out"
-@@ -31,7 +31,9 @@ stdenv.mkDerivation (finalAttrs: {
+-      cd "$out"
+-
+-      git rev-parse --short=8 HEAD > $out/COMMIT
+-      date -u -d "@$(git log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
++      git -C "$out" rev-parse --short=8 HEAD > $out/COMMIT
++      date -u -d "@$(git -C "$out" log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/SOURCE_DATE_EPOCH
  
-       git -C externals submodule update --init --recursive \
-         volk \
--        json
-+        json \
-+        openal-soft \
-+        spdlog
+-      git -C externals submodule update --init --recursive \
++      git -C "$out/externals" submodule update --init --recursive \
+         glslang \
+         zydis \
+         sirit \
+@@ -83,10 +97,20 @@ clangStdenv.mkDerivation (finalAttrs: {
+         aacdec/fdk-aac \
+         spdlog \
+         libressl \
+-        ImGuiFileDialog
++        ImGuiFileDialog \
++        protobuf
      '';
    };
  
-diff --git a/pkgs/by-name/sh/shadps4-qtlauncher/version-directory.patch b/pkgs/by-name/sh/shadps4-qtlauncher/version-directory.patch
-index 77b80208c18e..d3976b585f97 100644
---- a/pkgs/by-name/sh/shadps4-qtlauncher/version-directory.patch
-+++ b/pkgs/by-name/sh/shadps4-qtlauncher/version-directory.patch
-@@ -2,7 +2,7 @@ diff --git a/src/qt_gui/game_install_dialog.cpp b/src/qt_gui/game_install_dialog
- index 8a9b94d..919d4a5 100644
- --- a/src/qt_gui/game_install_dialog.cpp
- +++ b/src/qt_gui/game_install_dialog.cpp
--@@ -144,7 +144,9 @@ void GameInstallDialog::Save() {
-+@@ -148,7 +148,9 @@ void GameInstallDialog::Save() {
-      // Check games directory.
-      auto gamesDirectory = m_gamesDirectory->text();
-      auto addonsDirectory = m_addonsDirectory->text();
-@@ -12,7 +12,7 @@ index 8a9b94d..919d4a5 100644
-  
-      if (gamesDirectory.isEmpty() || !QDir(gamesDirectory).exists() ||
-          !QDir::isAbsolutePath(gamesDirectory)) {
--@@ -167,6 +169,7 @@ void GameInstallDialog::Save() {
-+@@ -171,6 +171,7 @@ void GameInstallDialog::Save() {
-          }
-      }
-  
-@@ -20,15 +20,15 @@ index 8a9b94d..919d4a5 100644
-      if (versionDirectory.isEmpty() || !QDir::isAbsolutePath(versionDirectory)) {
-          QMessageBox::critical(this, tr("Error"),
-                                "The value for location to install emulator versions is not valid.");
--@@ -181,11 +184,14 @@ void GameInstallDialog::Save() {
-+@@ -185,11 +188,14 @@ void GameInstallDialog::Save() {
-              return;
-          }
-      }
- +#endif
-  
-      // Save the directories
--     Config::addGameInstallDir(Common::FS::PathFromQString(gamesDirectory));
--     Config::setAddonInstallDir(Common::FS::PathFromQString(addonsDirectory));
-+     EmulatorSettings.AddGameInstallDir(Common::FS::PathFromQString(gamesDirectory));
-+     EmulatorSettings.SetAddonInstallDir(Common::FS::PathFromQString(addonsDirectory));
- +#ifndef HIDE_VERSION_MANAGER
-      m_gui_settings->SetValue(gui::vm_versionPath, versionDirectory);
- +#endif
++  patches = [
++    # https://github.com/shadps4-emu/shadPS4/pull/4786
++    (fetchpatch2 {
++      name = "use-system-zarchive.patch";
++      url = "https://github.com/shadps4-emu/shadPS4/commit/71c48b43570ac8df545d3d96261b0ec7fa37c808.patch?full_index=1";
++      hash = "sha256-MQiw+DGi/85nTSAVrNw2GmwhbBD7/Xy3lCIDMg1HxxU=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace src/common/scm_rev.cpp.in \
+       --replace-fail @APP_VERSION@ ${finalAttrs.version} \
+@@ -96,6 +120,15 @@ clangStdenv.mkDerivation (finalAttrs: {
+       --replace-fail @BUILD_DATE@ $(cat SOURCE_DATE_EPOCH)
+   '';
+ 
++  # System Zstd is not linked by default
++  env.NIX_LDFLAGS = "-lzstd";
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    makeWrapper
++  ];
++
+   buildInputs = [
+     alsa-lib
+     boost
+@@ -103,7 +136,9 @@ clangStdenv.mkDerivation (finalAttrs: {
+     cryptopp
+     ffmpeg
+     fmt
++    freetype
+     half
++    httplib
+     jack2
+     libdecor
+     libpng
+@@ -120,6 +155,7 @@ clangStdenv.mkDerivation (finalAttrs: {
+     libxtst
+     magic-enum
+     minimp3
++    miniupnpc
+     miniz
+     libgbm
+     nlohmann_json
+@@ -139,17 +175,17 @@ clangStdenv.mkDerivation (finalAttrs: {
+     vulkan-memory-allocator
+     xbyak
+     xxhash
++    zarchive
++    zstd
+     zlib
+   ];
+ 
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    makeWrapper
+-  ];
+-
+   cmakeFlags = [
++    (lib.cmakeBool "ENABLE_DISCORD_RPC" withRpc)
++    (lib.cmakeBool "ENABLE_TESTS" false)
+     (lib.cmakeBool "ENABLE_UPDATER" false)
++    (lib.cmakeBool "ENABLE_SYSTEM_LIBRARIES" true)
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_ABSL" "${abseilCppSrc}")
+   ];
+ 
+   # Still in development, help with debugging
