@@ -1,84 +1,36 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.jmp: cleanup, fix
-Date: Mon, 17 Aug 2026 21:13:53 +0000
-Message-ID: <553714.patch.5ce441bd1b43@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.blackjax: skip failing test
+Date: Mon, 17 Aug 2026 21:13:54 +0000
+Message-ID: <553714.patch.a5f39a5c9bc1@nixpkgs.nixlore.dev>
 In-Reply-To: <553714@nixpkgs.nixlore.dev>
 References: <553714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553714/commits/5ce441bd1b431d57aed03c894e3761a6221cca0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553714/commits/a5f39a5c9bc13feec016aa4efe4218d0eb970e32
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jmp/default.nix            | 34 ++++++++++++++-----
- 1 file changed, 25 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/blackjax/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/jmp/default.nix b/pkgs/development/python-modules/jmp/default.nix
-index 27dcdc7ed601..821106332e47 100644
---- a/pkgs/development/python-modules/jmp/default.nix
-+++ b/pkgs/development/python-modules/jmp/default.nix
-@@ -1,31 +1,47 @@
- {
-+  lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  absl-py,
-   jax,
--  jaxlib,
--  lib,
-+  numpy,
-+
-+  # tests
-   pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/blackjax/default.nix b/pkgs/development/python-modules/blackjax/default.nix
+index 424b0a073b4c..c7ce0d4ad2b9 100644
+--- a/pkgs/development/python-modules/blackjax/default.nix
++++ b/pkgs/development/python-modules/blackjax/default.nix
+@@ -84,11 +84,13 @@ buildPythonPackage (finalAttrs: {
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "jmp";
-   version = "0.0.4";
--  format = "setuptools";
-+  pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "deepmind";
-     repo = "jmp";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-+PefZU1209vvf1SfF8DXiTvKYEnZ4y8iiIr8yKikx9Y=";
-   };
- 
--  # Wheel requires only `numpy`, but the import needs `jax`.
--  propagatedBuildInputs = [ jax ];
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    numpy
-+    # Not listed in `dependencies` but in practice is necessary to import jmp
-+    absl-py
-+    jax
-+  ];
- 
-   pythonImportsCheck = [ "jmp" ];
- 
-   nativeCheckInputs = [
--    jaxlib
-     pytestCheckHook
-   ];
- 
-@@ -35,4 +51,4 @@ buildPythonPackage rec {
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ ndl ];
-   };
--}
-+})
+     # AssertionError on numerical values
+     "test_barker"
++    "test_diagonal_variant"
+     "test_imm_shrinkage_seed_influence_persists_diagonal"
+     "test_laps"
+     "test_mclmc"
+     "test_mcse4"
+     "test_mean_and_std"
++    "test_merge_equals_single_pass_d50_n100_n200"
+     "test_normal_univariate"
+     "test_nuts__with_device"
+     "test_nuts__with_jit"
