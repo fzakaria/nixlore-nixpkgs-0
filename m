@@ -1,27 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/qemu-vm: 9p -> virtiofs
-Date: Mon, 17 Aug 2026 11:26:02 +0000
-Message-ID: <552774.rc3795924428@nixpkgs.nixlore.dev>
-In-Reply-To: <552774.rc3794622607@nixpkgs.nixlore.dev>
-References: <552774@nixpkgs.nixlore.dev> <552774.rc3794622607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] trailbase: init at 0.32.2
+Date: Mon, 17 Aug 2026 12:06:48 +0000
+Message-ID: <552737.rc3796174760@nixpkgs.nixlore.dev>
+In-Reply-To: <552737.patch.8c996ba5679f@nixpkgs.nixlore.dev>
+References: <552737@nixpkgs.nixlore.dev> <552737.patch.8c996ba5679f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552774#discussion_r3795924428
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552737#discussion_r3796174760
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -424,6 +434,14 @@ in
+> diff --git a/pkgs/by-name/tr/trailbase/package.nix b/pkgs/by-name/tr/trailbase/package.nix
+> @@ -0,0 +1,124 @@
 > [...]
-> +      "virtualisation"
-> +      "msize"
-> +    ] "9p was replaced with virtiofs and thus this option is obsolete.")
-> +    (mkRemovedOptionModule [
-> +      "virtualisation"
-> +      "nixStore9pCache"
-> +    ] "9p was replaced with virtiofs and thus this option is obsolete.")
->    ];
+> +    fetchSubmodules = true;
+> +  };
+> +
+> +  cargoHash = "sha256-RUbP49jXJj8UC2Sww0UlH8uyEpkshi2gewNqZ7XYeG4=";
+> +
+> +  patches = [ ./skip-pnpm-install.patch ];
+> +
+> +  pnpmWorkspaces = [ "trailbase-admin-ui..." ];
 
-You can't use mkRemovedOption for a nested option (in a submodule). That's why I didn't add it. How do you suggest we handle this?
+why `...`?
