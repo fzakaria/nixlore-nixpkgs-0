@@ -1,27 +1,19 @@
-From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gloomberb: init at 0.10.4
-Date: Mon, 17 Aug 2026 19:55:53 +0000
-Message-ID: <553698.rc3798374845@nixpkgs.nixlore.dev>
-In-Reply-To: <553698.patch.1e6b6fbefac8@nixpkgs.nixlore.dev>
-References: <553698@nixpkgs.nixlore.dev> <553698.patch.1e6b6fbefac8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/suricata: add new dnp3 rules to default blacklist
+Date: Mon, 17 Aug 2026 19:56:01 +0000
+Message-ID: <553682.r4954079968@nixpkgs.nixlore.dev>
+In-Reply-To: <553682@nixpkgs.nixlore.dev>
+References: <553682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553698#discussion_r3798374845
-X-GitHub-Login: copilot-pull-request-reviewer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553682#pullrequestreview-4954079968
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gl/gloomberb/package.nix b/pkgs/by-name/gl/gloomberb/package.nix
-> @@ -0,0 +1,161 @@
-> [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin
-> +    cp ./dist/gloomberb $out/bin/gloomberb
-> +
-> +    runHook postInstall
-> +  '';
+Approved.
 
-PR description mentions adding an ad-hoc Darwin `codesign` step (like `opencode`), but this derivation doesn’t perform any codesigning. Either add the `codesign` step for Darwin, or update the PR description to avoid claiming it’s present.
+Thanks!
+
+Reviewed-by: felbinger <felbinger@users.noreply.github.com>
