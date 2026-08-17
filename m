@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.genesis-plus-gx: 0-unstable-2026-08-07 -> 0-unstable-2026-08-14
+Subject: Re: [PATCH 0/1] check-jsonschema: 0.37.4 -> 0.38.0
 Date: Mon, 17 Aug 2026 22:59:34 +0000
-Message-ID: <553612.merged.1787007574@nixpkgs.nixlore.dev>
-In-Reply-To: <553612@nixpkgs.nixlore.dev>
-References: <553612@nixpkgs.nixlore.dev>
+Message-ID: <553616.merged.1787007574@nixpkgs.nixlore.dev>
+In-Reply-To: <553616@nixpkgs.nixlore.dev>
+References: <553616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553616
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00cd54a5e45010f63b82c891b1373cd122011c1a.
+Merged into master as 72585d7ccea6815d24658750c024d7a1eb82ed8c.
