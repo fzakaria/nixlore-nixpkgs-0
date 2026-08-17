@@ -1,13 +1,13 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.unittestCheckHook: make discover optional
-Date: Mon, 17 Aug 2026 18:26:22 +0000
-Message-ID: <550521.rc3797827969@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2026 18:54:20 +0000
+Message-ID: <550521.rc3797990627@nixpkgs.nixlore.dev>
 In-Reply-To: <550521.rc3797799561@nixpkgs.nixlore.dev>
 References: <550521@nixpkgs.nixlore.dev> <550521.rc3797799561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550521#discussion_r3797827969
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550521#discussion_r3797990627
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,6 +18,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >      # Compatibility layer to the obsolete unittestFlagsArray
 
-I went on and move this comment down in PR #525430.
-
-Please let me know if this is intended.
+yeah sorry the comment must be moved
