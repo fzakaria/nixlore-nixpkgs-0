@@ -1,43 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixpkgs-hammering: 0-unstable-2026-07-20 -> 0-unstable-2026-08-10
-Date: Mon, 17 Aug 2026 08:29:48 +0000
-Message-ID: <553569.patch.31e6f002129f@nixpkgs.nixlore.dev>
-In-Reply-To: <553569@nixpkgs.nixlore.dev>
-References: <553569@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mise: 2026.8.3 -> 2026.8.6
+Date: Mon, 17 Aug 2026 08:34:10 +0000
+Message-ID: <553570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553569/commits/31e6f002129fbd6207906aa210bd3b83a72508a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553570
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixpkgs-hammering/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+update app + start ignoring all brew:cask tests (a lot of them fail and we don't care about them in nixpkgs).
 
-diff --git a/pkgs/by-name/ni/nixpkgs-hammering/package.nix b/pkgs/by-name/ni/nixpkgs-hammering/package.nix
-index c86b6cc2727b..08f9fe120af6 100644
---- a/pkgs/by-name/ni/nixpkgs-hammering/package.nix
-+++ b/pkgs/by-name/ni/nixpkgs-hammering/package.nix
-@@ -8,16 +8,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nixpkgs-hammering";
--  version = "0-unstable-2026-07-20";
-+  version = "0-unstable-2026-08-10";
- 
-   src = fetchFromGitHub {
-     owner = "jtojnar";
-     repo = "nixpkgs-hammering";
--    rev = "d131eb5c4d92c9b12001f8ff6ee79fcad4dc4f32";
--    hash = "sha256-rzmyA5s+7vlDazKCJSVy3bJH0ql/ekc7B2zsG+8YXLk=";
-+    rev = "259202d424fa9793f2c212b380be047b83daa34f";
-+    hash = "sha256-kCPQVWv/lK11SE9RL4KGTW7djwpE9KRr057l66jYuN0=";
-   };
- 
--  cargoHash = "sha256-0xk/HIK9urjhjotQaNzEJ5CRj50jZlsNOsTCHbfCdy8=";
-+  cargoHash = "sha256-C/H9k7p5XGm+JE8L+BHkTlnBaejDTEwEYg4PI0usRXY=";
- 
-   nativeBuildInputs = [ makeWrapper ];
-   postInstall = ''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553570
+base-commit: 3f07edb9437d7ec38fb71c1ee58b5e8c26e66515
