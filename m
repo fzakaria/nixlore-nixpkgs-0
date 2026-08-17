@@ -1,44 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] just-lsp: 0.6.1 -> 0.6.2
-Date: Mon, 17 Aug 2026 07:05:00 +0000
-Message-ID: <553548.patch.42290aa088bd@nixpkgs.nixlore.dev>
-In-Reply-To: <553548@nixpkgs.nixlore.dev>
-References: <553548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] calibre: cleanup
+Date: Mon, 17 Aug 2026 07:05:21 +0000
+Message-ID: <553484.c5312908003@nixpkgs.nixlore.dev>
+In-Reply-To: <553484@nixpkgs.nixlore.dev>
+References: <553484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553548/commits/42290aa088bd1a3a12d9af3634ed17e5601125fb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553484#issuecomment-5312908003
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ju/just-lsp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ju/just-lsp/package.nix b/pkgs/by-name/ju/just-lsp/package.nix
-index 19ca6c69f1c3..e150fbb3a946 100644
---- a/pkgs/by-name/ju/just-lsp/package.nix
-+++ b/pkgs/by-name/ju/just-lsp/package.nix
-@@ -8,7 +8,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "just-lsp";
--  version = "0.6.1";
-+  version = "0.6.2";
- 
-   __structuredAttrs = true;
- 
-@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "terror";
-     repo = "just-lsp";
-     tag = finalAttrs.version;
--    hash = "sha256-oBNCY9FBdGYzKsmikQoY+sYpDhFNQCmK3x4GU6c61QQ=";
-+    hash = "sha256-B9ydV1q73auAVVaW9FyYmgyPncX9OXlE4w1IPst9buU=";
-   };
- 
--  cargoHash = "sha256-kclF+p+tacyAlKimS+ilbGwKe4R7xWuzQ07lRLo4lyU=";
-+  cargoHash = "sha256-vUILbwu5/EQFG/8GCr3tQtmipGrVVwzgoV1oyDHWx0o=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553484`
+Commit: `69dd4a4f3ca12daf35ba0d74f749c87f1418b51b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- calibre
+- calibre-no-speech
+- convertx
+- unbook
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- calibre
+- calibre-no-speech
+- convertx
+- unbook
