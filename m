@@ -1,17 +1,27 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] proton-ge-bin: GE-Proton11-3 -> GE-Proton11-5, add support for aarch64-linux
-Date: Mon, 17 Aug 2026 19:24:39 +0000
-Message-ID: <551916.c5319226086@nixpkgs.nixlore.dev>
-In-Reply-To: <551916@nixpkgs.nixlore.dev>
-References: <551916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openroad: 26Q2 -> 26Q3
+Date: Mon, 17 Aug 2026 19:31:14 +0000
+Message-ID: <551828.rc3798225680@nixpkgs.nixlore.dev>
+In-Reply-To: <551828.rc3779691900@nixpkgs.nixlore.dev>
+References: <551828@nixpkgs.nixlore.dev> <551828.rc3779691900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551916#issuecomment-5319226086
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551828#discussion_r3798225680
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, I have applied your diff and added you as co-author. I also made sure this didn't break the update script and `substitudeInPlace` in `postFixup`.
+> diff --git a/pkgs/by-name/op/openroad/package.nix b/pkgs/by-name/op/openroad/package.nix
+> @@ -104,32 +105,37 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    })
+> +    # Note: the from_chars feature-test patch (OpenSTA commit a5921d1ca) and
+> +    # the sprintf -> snprintf Logger::error patch (OpenROAD PR #10127) that
+> +    # used to live here are both already resolved upstream as of 26Q3: the
+> +    # from_chars feature-test guard is already present in the vendored
+> +    # OpenSTA source (patch fails as "already applied"), and error() was
+> +    # independently rewritten to use fmt::format instead of a raw sprintf
+> +    # buffer (patch fails on changed context) -- both dropped.
 
-But, I see this made an happy little accident with `dwproton`, I didn't know we had other proton version in nixpkgs, I will fix this shortly.
+Done.
