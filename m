@@ -1,15 +1,15 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stats: fails to launch on aarch64-darwin
-Date: Mon, 17 Aug 2026 13:25:48 +0000
-Message-ID: <553424.c5316675974@nixpkgs.nixlore.dev>
-In-Reply-To: <553424@nixpkgs.nixlore.dev>
-References: <553424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beamPackages.mixRelease: convert to use lib.extendMkDerivation
+Date: Mon, 17 Aug 2026 13:26:38 +0000
+Message-ID: <553428.merged.1786973198@nixpkgs.nixlore.dev>
+In-Reply-To: <553428@nixpkgs.nixlore.dev>
+References: <553428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553424#issuecomment-5316675974
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553428
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also to be clear, it's not a realistic security risk since the data would be difficult for an attacker to control (it's read from the SSD controller) and doesn't reach the return address so you can't use it for control flow.
+Merged into master as f6497d9fdc0a50b3f5bcb56dc9748a7f554c5b07.
