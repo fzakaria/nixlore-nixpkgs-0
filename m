@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "codec0w" <codec0w@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kvrocks: unwrap list-coerced settings
-Date: Mon, 17 Aug 2026 03:36:03 +0000
-Message-ID: <553504.merged.1786937763@nixpkgs.nixlore.dev>
-In-Reply-To: <553504@nixpkgs.nixlore.dev>
-References: <553504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ergochat: 2.17.0 -> 2.19.1
+Date: Mon, 17 Aug 2026 03:36:11 +0000
+Message-ID: <553229.c5311471471@nixpkgs.nixlore.dev>
+In-Reply-To: <553229@nixpkgs.nixlore.dev>
+References: <553229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553504
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553229#issuecomment-5311471471
+X-GitHub-Login: codec0w
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fad83cbb8bef3cdb5addccb35d08f79a174976e5.
+Upstream merged my PR so ergochat 2.20.0 will make the patch no longer necessary.
