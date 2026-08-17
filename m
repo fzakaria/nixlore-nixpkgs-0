@@ -1,15 +1,17 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restream: 1.4.0 -> 1.5.0
-Date: Sun, 16 Aug 2026 21:27:10 +0000
-Message-ID: <530267.merged.1786915630@nixpkgs.nixlore.dev>
-In-Reply-To: <530267@nixpkgs.nixlore.dev>
-References: <530267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipekit: 6.65.5 -> 8.6.1
+Date: Mon, 17 Aug 2026 12:56:48 +0000
+Message-ID: <530202.rc3796528050@nixpkgs.nixlore.dev>
+In-Reply-To: <530202.patch.a6dc50608536@nixpkgs.nixlore.dev>
+References: <530202@nixpkgs.nixlore.dev> <530202.patch.a6dc50608536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530202#discussion_r3796528050
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20398413bc40deb6151104e146bc34f98e2e2473.
+> diff --git a/pkgs/by-name/pi/pipekit/package.nix b/pkgs/by-name/pi/pipekit/package.nix
+
+Needs update
