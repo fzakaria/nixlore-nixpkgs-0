@@ -1,15 +1,15 @@
-From: "just1602" <just1602@users.noreply.github.com>
+From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gimp2: drop
-Date: Mon, 17 Aug 2026 16:34:30 +0000
-Message-ID: <552743.c5317746371@nixpkgs.nixlore.dev>
-In-Reply-To: <552743@nixpkgs.nixlore.dev>
-References: <552743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cudaPackages.cudnn-frontend: 1.25.0 -> 1.27.0
+Date: Mon, 17 Aug 2026 16:42:03 +0000
+Message-ID: <552804.merged.1786984923@nixpkgs.nixlore.dev>
+In-Reply-To: <552804@nixpkgs.nixlore.dev>
+References: <552804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552743#issuecomment-5317746371
-X-GitHub-Login: just1602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552804
+X-GitHub-Login: ConnorBaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought gimp3 was supposed to work on darwin before we drop gimp2 as assumed in #411189
+Merged into master as 5d9cf341d385f115ee30a3e42d0e642dce9779e1.
