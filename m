@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.home-assistant-chip-wheels: fix cross compilation
-Date: Sun, 16 Aug 2026 18:07:58 +0000
-Message-ID: <547037.merged.1786903678@nixpkgs.nixlore.dev>
-In-Reply-To: <547037@nixpkgs.nixlore.dev>
-References: <547037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libarchive: 3.8.8 -> 3.8.9
+Date: Mon, 17 Aug 2026 14:04:45 +0000
+Message-ID: <546722.c5316932666@nixpkgs.nixlore.dev>
+In-Reply-To: <546722@nixpkgs.nixlore.dev>
+References: <546722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547037
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546722#issuecomment-5316932666
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3af51d023f32d964dd2dd189e68fe6bb1d529b9.
+seems like it flaked >.>
