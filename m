@@ -1,50 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.microsoft-kiota-*: 1.11.8 -> 1.11.9
-Date: Mon, 17 Aug 2026 06:59:42 +0000
-Message-ID: <553543.c5312861013@nixpkgs.nixlore.dev>
-In-Reply-To: <553543@nixpkgs.nixlore.dev>
-References: <553543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mutter: apply patch to fix HDR with 50.4
+Date: Mon, 17 Aug 2026 07:01:58 +0000
+Message-ID: <553545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553543#issuecomment-5312861013
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553545
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #552942.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 553543`
-Commit: `6465d6f21f3c98455af7ffa5a51a06c37a17d3d9`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 24 packages built:
-
-- authentik
-- parsedmarc
-- prowler
-- python313Packages.microsoft-kiota-abstractions
-- python313Packages.microsoft-kiota-authentication-azure
-- python313Packages.microsoft-kiota-http
-- python313Packages.microsoft-kiota-serialization-form
-- python313Packages.microsoft-kiota-serialization-json
-- python313Packages.microsoft-kiota-serialization-multipart
-- python313Packages.microsoft-kiota-serialization-text
-- python313Packages.msgraph-core
-- python313Packages.msgraph-sdk
-- python313Packages.parsedmarc
-- python314Packages.microsoft-kiota-abstractions
-- python314Packages.microsoft-kiota-authentication-azure
-- python314Packages.microsoft-kiota-http
-- python314Packages.microsoft-kiota-serialization-form
-- python314Packages.microsoft-kiota-serialization-json
-- python314Packages.microsoft-kiota-serialization-multipart
-- python314Packages.microsoft-kiota-serialization-text
-- python314Packages.msgraph-core
-- python314Packages.msgraph-sdk
-- python314Packages.parsedmarc
-- scoutsuite
+GitHub: https://github.com/NixOS/nixpkgs/pull/553545
+base-commit: e01b84f3699b9f49b29c965feb1d29e273c7f34c
