@@ -1,67 +1,114 @@
 From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] minimp3: init at 0-unstable-2026-03-12
-Date: Mon, 17 Aug 2026 05:12:23 +0000
-Message-ID: <553525.patch.2c7448641a4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] shadps4: 0.15.0 -> 0.16.0
+Date: Mon, 17 Aug 2026 05:12:24 +0000
+Message-ID: <553525.patch.a9174f3099ec@nixpkgs.nixlore.dev>
 In-Reply-To: <553525@nixpkgs.nixlore.dev>
 References: <553525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553525/commits/2c7448641a4ba3942bc4d01639a3f73452d89667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553525/commits/a9174f3099ec92a273006341294c1ea8540091d7
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ced209c57f549eb653a1bd501d82543d30938e2a)
----
- pkgs/by-name/mi/minimp3/package.nix | 41 +++++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
- create mode 100644 pkgs/by-name/mi/minimp3/package.nix
+https://github.com/shadps4-emu/shadPS4/releases/tag/v.0.16.0
+Diff: https://github.com/shadps4-emu/shadPS4/compare/v.0.15.0...v.0.16.0
 
-diff --git a/pkgs/by-name/mi/minimp3/package.nix b/pkgs/by-name/mi/minimp3/package.nix
-new file mode 100644
-index 000000000000..6e037c0400ff
---- /dev/null
-+++ b/pkgs/by-name/mi/minimp3/package.nix
-@@ -0,0 +1,41 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "minimp3";
-+  version = "0-unstable-2026-03-12";
+(cherry picked from commit d0c62a851d7cbf09fb45ab8d8052c145ae0fc572)
+---
+ nixos/tests/shadps4.nix             |  3 +++
+ pkgs/by-name/sh/shadps4/package.nix | 21 +++++++++++----------
+ 2 files changed, 14 insertions(+), 10 deletions(-)
+
+diff --git a/nixos/tests/shadps4.nix b/nixos/tests/shadps4.nix
+index 76c282394dae..b5d0dfbb54ae 100644
+--- a/nixos/tests/shadps4.nix
++++ b/nixos/tests/shadps4.nix
+@@ -88,6 +88,9 @@
+ 
+         machine.succeed("shadps4 /etc/openorbis-sample-packages/OpenOrbis-PNG-Sample/uroot/eboot.bin >&2 &")
+ 
++        machine.wait_for_text("Save Migration")
++        machine.succeed("xdotool mousemove 879 182 click 1")
 +
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "lieff";
-+    repo = "minimp3";
-+    rev = "7b590fdcfa5a79c033e76eacc05d0c3e4c79f536";
-+    hash = "sha256-ZDYPan9f3Nx+JQpY44NmF9RkOa+MV7V0rOiPJ4pKyU0=";
-+  };
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/include
-+    install -Dm644 minimp3*.h -t $out/include
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Minimalistic MP3 decoder single header library";
-+    homepage = "https://github.com/lieff/minimp3";
-+    license = lib.licenses.cc0;
-+    maintainers = [ lib.maintainers.ryand56 ];
-+    platforms = lib.intersectLists lib.platforms.linux (
-+      lib.platforms.x86 ++ lib.platforms.x86_64 ++ lib.platforms.aarch64
-+    );
-+  };
-+})
+         # Look for logo
+         with machine.nested("Waiting for the screen to have openorbisColor {} on it:".format(openorbisColor)):
+             retry(check_for_color(openorbisColor))
+diff --git a/pkgs/by-name/sh/shadps4/package.nix b/pkgs/by-name/sh/shadps4/package.nix
+index a5820c0f0314..250bcf430d9a 100644
+--- a/pkgs/by-name/sh/shadps4/package.nix
++++ b/pkgs/by-name/sh/shadps4/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  stdenv,
++  clangStdenv,
+   fetchFromGitHub,
+   makeWrapper,
+ 
+@@ -20,6 +20,7 @@
+   libunwind,
+   libusb1,
+   magic-enum,
++  minimp3,
+   miniz,
+   nlohmann_json,
+   libgbm,
+@@ -52,15 +53,15 @@
+   nix-update-script,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++clangStdenv.mkDerivation (finalAttrs: {
+   pname = "shadps4";
+-  version = "0.15.0";
++  version = "0.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "shadps4-emu";
+     repo = "shadPS4";
+     tag = "v.${finalAttrs.version}";
+-    hash = "sha256-76rbxOf4grDWPVILy8nF35wQ6/NcxHQkmiQOB0u4oJo=";
++    hash = "sha256-SavSUHtnJeRi2mzIyUhLfLk37Y/PSuI3bbbqWA7qVbg=";
+ 
+     postCheckout = ''
+       cd "$out"
+@@ -73,13 +74,16 @@ stdenv.mkDerivation (finalAttrs: {
+         zydis \
+         sirit \
+         tracy \
+-        ext-libusb \
++        libusb \
+         discord-rpc \
+         hwinfo \
+         openal-soft \
+         dear_imgui \
+         LibAtrac9 \
+-        aacdec/fdk-aac
++        aacdec/fdk-aac \
++        spdlog \
++        libressl \
++        ImGuiFileDialog
+     '';
+   };
+ 
+@@ -90,10 +94,6 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail @GIT_BRANCH@ ${finalAttrs.version} \
+       --replace-fail @GIT_DESC@ nixpkgs \
+       --replace-fail @BUILD_DATE@ $(cat SOURCE_DATE_EPOCH)
+-
+-    substituteInPlace src/core/libraries/np/trophy_ui.cpp \
+-      --replace-fail "MIX_SetMasterGain" "MIX_SetMixerGain" \
+-      --replace-fail "MIX_GetMasterGain" "MIX_GetMixerGain"
+   '';
+ 
+   buildInputs = [
+@@ -119,6 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libxscrnsaver
+     libxtst
+     magic-enum
++    minimp3
+     miniz
+     libgbm
+     nlohmann_json
