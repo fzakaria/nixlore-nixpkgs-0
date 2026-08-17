@@ -1,41 +1,30 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant-custom-components.volkswagencarnet: 5.4.12 -> 5.5.1
-Date: Mon, 17 Aug 2026 17:03:55 +0000
-Message-ID: <553676.patch.cf63d72c5331@nixpkgs.nixlore.dev>
-In-Reply-To: <553676@nixpkgs.nixlore.dev>
-References: <553676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-hammering: 0-unstable-2026-07-20 -> 0-unstable-2026-08-10
+Date: Mon, 17 Aug 2026 17:04:12 +0000
+Message-ID: <553569.c5318020068@nixpkgs.nixlore.dev>
+In-Reply-To: <553569@nixpkgs.nixlore.dev>
+References: <553569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553676/commits/cf63d72c5331ab5dfd73feabf4047a426ad998fc
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553569#issuecomment-5318020068
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/robinostlund/homeassistant-volkswagencarnet/compare/v5.4.12...v5.5.1
+@iamanaws wants to merge this PR.
 
-Changelog: https://github.com/robinostlund/homeassistant-volkswagencarnet/releases/tag/v5.5.1
----
- .../custom-components/volkswagencarnet/package.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/volkswagencarnet/package.nix b/pkgs/servers/home-assistant/custom-components/volkswagencarnet/package.nix
-index d4ea95cd308a..eb3df4f36ef8 100644
---- a/pkgs/servers/home-assistant/custom-components/volkswagencarnet/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/volkswagencarnet/package.nix
-@@ -10,13 +10,13 @@
- buildHomeAssistantComponent rec {
-   owner = "robinostlund";
-   domain = "volkswagencarnet";
--  version = "5.4.12";
-+  version = "5.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "robinostlund";
-     repo = "homeassistant-volkswagencarnet";
-     tag = "v${version}";
--    hash = "sha256-LtNyzWTyROXYcki/hhExD77Ah6Ka8G8zVLxV4RP0Z1w=";
-+    hash = "sha256-2UNLDZLwpVMxdUCIVUlyedTfGxyioCZjMGaE5HK6NHg=";
-   };
- 
-   postPatch = ''
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
