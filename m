@@ -1,41 +1,32 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Ali K. Hamze" <6139089+alikhamze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] picard: remove unnecessary brackets
-Date: Mon, 17 Aug 2026 12:36:26 +0000
-Message-ID: <553643.patch.47cd723b1d23@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] pkgs/by-name: fix typos
+Date: Mon, 17 Aug 2026 12:36:27 +0000
+Message-ID: <553643.patch.c389f32c305c@nixpkgs.nixlore.dev>
 In-Reply-To: <553643@nixpkgs.nixlore.dev>
 References: <553643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553643/commits/47cd723b1d23adfe456cded21c0e6a6a4d805874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553643/commits/c389f32c305cc59055699b30081d4a6b3187b7ac
 X-GitHub-Login: alikhamze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0c9d1fd9ea7a33cf04e510fe3650fb13695ace9e)
+Not-cherry-picked-because: large commit modifying many files, leading to merge conflicts if I cherry-pick the entire thing.
 ---
- pkgs/by-name/pi/picard/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pi/picard/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/pi/picard/package.nix b/pkgs/by-name/pi/picard/package.nix
-index f6446d8d44dc..cac8e2bd6906 100644
+index cac8e2bd6906..ddcb9c1ec4a9 100644
 --- a/pkgs/by-name/pi/picard/package.nix
 +++ b/pkgs/by-name/pi/picard/package.nix
-@@ -47,7 +47,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-   ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform qt5.qtwayland) [
-     qt5.qtwayland
-   ]
--  ++ lib.optionals (pyqt5.multimediaEnabled) [
-+  ++ lib.optionals pyqt5.multimediaEnabled [
-     qt5.qtmultimedia.bin
-     gst_all_1.gst-libav
-     gst_all_1.gst-plugins-base
-@@ -106,7 +106,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-   preFixup = ''
-     makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-   ''
--  + lib.optionalString (pyqt5.multimediaEnabled) ''
-+  + lib.optionalString pyqt5.multimediaEnabled ''
-     makeWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
-   '';
+@@ -16,7 +16,7 @@
+ }:
  
+ let
+-  # A few more tests fail with python314Pacakges, indicating the code isn't
++  # A few more tests fail with python314Packages, indicating the code isn't
+   # ready for it yet.
+   pythonPackages = python313Packages;
+   pyqt5 = if enablePlayback then pythonPackages.pyqt5-multimedia else pythonPackages.pyqt5;
