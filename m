@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schemacrawler: 17.11.4 -> 17.12.2
-Date: Mon, 17 Aug 2026 21:37:47 +0000
-Message-ID: <541679.merged.1787002667@nixpkgs.nixlore.dev>
-In-Reply-To: <541679@nixpkgs.nixlore.dev>
-References: <541679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igir: 5.3.0 -> 5.4.0
+Date: Mon, 17 Aug 2026 21:42:10 +0000
+Message-ID: <541985.merged.1787002930@nixpkgs.nixlore.dev>
+In-Reply-To: <541985@nixpkgs.nixlore.dev>
+References: <541985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541985
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7bfe4e68212c853081ea322abe17808197e6268b.
+Merged into master as 74f43aba31da93c487e41bb1ef5f395e394ff061.
