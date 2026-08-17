@@ -1,49 +1,36 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/57] qemu: --replace -> --replace-fail
-Date: Mon, 17 Aug 2026 11:24:38 +0000
-Message-ID: <553626.patch.2febe9cff51e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/57] qemu: 11.0.3 -> 11.1.0
+Date: Mon, 17 Aug 2026 11:24:39 +0000
+Message-ID: <553626.patch.e76f373ea39f@nixpkgs.nixlore.dev>
 In-Reply-To: <553626@nixpkgs.nixlore.dev>
 References: <553626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553626/commits/2febe9cff51e904a39bef44048b32e44664200b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553626/commits/e76f373ea39f8687d28be327ffc8139a8423745f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qe/qemu/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/qe/qemu/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
-index 72c09004e547..b38b50cb904c 100644
+index b38b50cb904c..fa09731c3b04 100644
 --- a/pkgs/by-name/qe/qemu/package.nix
 +++ b/pkgs/by-name/qe/qemu/package.nix
-@@ -402,14 +402,14 @@ stdenv.mkDerivation (finalAttrs: {
-     # time limits are a little meagre for a build machine that's
-     # potentially under load.
-     substituteInPlace tests/unit/meson.build \
--      --replace 'timeout: slow_tests' 'timeout: 50 * slow_tests'
-+      --replace-fail 'timeout: slow_tests' 'timeout: 50 * slow_tests'
-     substituteInPlace tests/qtest/meson.build \
--      --replace 'timeout: slow_qtests' 'timeout: 50 * slow_qtests'
-+      --replace-fail 'timeout: slow_qtests' 'timeout: 50 * slow_qtests'
+@@ -143,11 +143,11 @@ stdenv.mkDerivation (finalAttrs: {
+     + lib.optionalString nixosTestRunner "-for-vm-tests"
+     + lib.optionalString toolsOnly "-utils"
+     + lib.optionalString userOnly "-user";
+-  version = "11.0.3";
++  version = "11.1.0";
  
-     # combined with a long package name, some temp socket paths
-     # can end up exceeding max socket name len
-     substituteInPlace tests/qtest/bios-tables-test.c \
--      --replace 'qemu-test_acpi_%s_tcg_%s' '%s_%s'
-+      --replace-fail 'qemu-test_acpi_%s_tcg_%s' '%s_%s'
+   src = fetchurl {
+     url = "https://download.qemu.org/qemu-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-2l/P/DJ2KCBWi4KO1DCnKIZNNNULbS8wNYWXdgy7BSM=";
++    hash = "sha256-buHRph9oISR2snEIwm2l9EncCbYm1C+CeboNwuCPqFg=";
+   };
  
-     # get-fsinfo attempts to access block devices, disallowed by sandbox
-     sed -i -e '/\/qga\/get-fsinfo/d' -e '/\/qga\/blacklist/d' \
-@@ -423,7 +423,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # skip test that stalls on darwin, perhaps due to subtle differences
-     # in fifo behaviour
-     substituteInPlace tests/unit/meson.build \
--      --replace "'test-io-channel-command'" "#'test-io-channel-command'"
-+      --replace-fail "'test-io-channel-command'" "#'test-io-channel-command'"
-   '';
- 
-   # Add a ‘qemu-kvm’ wrapper for compatibility/convenience.
+   depsBuildBuild = [
