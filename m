@@ -1,39 +1,47 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openbsd: fix eval on riscv64-linux
-Date: Mon, 17 Aug 2026 12:02:31 +0000
-Message-ID: <553633.patch.e9e66ee2708a@nixpkgs.nixlore.dev>
-In-Reply-To: <553633@nixpkgs.nixlore.dev>
-References: <553633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ggml: 0.19.0 -> 0.20.1
+Date: Mon, 17 Aug 2026 12:03:29 +0000
+Message-ID: <553628.c5315770588@nixpkgs.nixlore.dev>
+In-Reply-To: <553628@nixpkgs.nixlore.dev>
+References: <553628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553633/commits/e9e66ee2708a2687a288c5c616efdb1ecfc02a38
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553628#issuecomment-5315770588
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2743a20db7ba62de7dba12588ebd98d2d7a15629)
----
- pkgs/os-specific/bsd/openbsd/pkgs/mkDerivation.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/bsd/openbsd/pkgs/mkDerivation.nix b/pkgs/os-specific/bsd/openbsd/pkgs/mkDerivation.nix
-index 6a618c88ebaf..7bc9aa4c15e9 100644
---- a/pkgs/os-specific/bsd/openbsd/pkgs/mkDerivation.nix
-+++ b/pkgs/os-specific/bsd/openbsd/pkgs/mkDerivation.nix
-@@ -35,6 +35,7 @@ lib.makeOverridable (
-       i586 = "i386";
-       i686 = "i386";
-       x86_64 = "amd64";
-+      riscv64 = "riscv64";
-     };
- 
-     archMap = {
-@@ -44,6 +45,7 @@ lib.makeOverridable (
-       i586 = "i386";
-       i686 = "i386";
-       x86_64 = "amd64";
-+      riscv64 = "riscv64";
-     };
- 
-   in
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553628`
+Commit: `5aca3b7d856fd2e20866b95a3ab3c57c0038196a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ggml
+- python313Packages.ggml-python
+- python314Packages.ggml-python
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- ggml
+- python313Packages.ggml-python
+- python314Packages.ggml-python
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- ggml
+- python313Packages.ggml-python
+- python314Packages.ggml-python
