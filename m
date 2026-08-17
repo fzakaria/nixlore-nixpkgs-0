@@ -1,38 +1,42 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/19] vimPlugins.project-nvim: 6.0.0-1 -> 6.0.1-1
-Date: Mon, 17 Aug 2026 21:21:13 +0000
-Message-ID: <553716.patch.a98cc145ecb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/19] vimPlugins.xeno-nvim: 0-unstable-2025-10-23 -> 1.1.1
+Date: Mon, 17 Aug 2026 21:21:14 +0000
+Message-ID: <553716.patch.bc4bd683f955@nixpkgs.nixlore.dev>
 In-Reply-To: <553716@nixpkgs.nixlore.dev>
 References: <553716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553716/commits/a98cc145ecb79ee9c3a589ad6bae4a95b005679e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553716/commits/bc4bd683f955fe3295fd33ca2e54da7b1a29df75
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vim/plugins/generated.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index ee4dceea7432..c67aeb5f20ad 100644
+index c67aeb5f20ad..8d7baa730ceb 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -15290,12 +15290,12 @@ final: prev: {
+@@ -25927,15 +25927,15 @@ final: prev: {
  
-   project-nvim = buildVimPlugin {
-     pname = "project.nvim";
--    version = "6.0.0-1";
-+    version = "6.0.1-1";
+   xeno-nvim = buildVimPlugin {
+     pname = "xeno.nvim";
+-    version = "0-unstable-2025-10-23";
++    version = "1.1.1";
      src = fetchFromGitHub {
-       owner = "DrKJeff16";
-       repo = "project.nvim";
--      tag = "v6.0.0-1";
--      hash = "sha256-SdfPU7WC3bkh2glZnt8Y0xshV/ze5KzIQSV2z32poZs=";
-+      tag = "v6.0.1-1";
-+      hash = "sha256-j6N2M6YUjnqrhQt8F/AoGb/cDUa5TQc/EV5xX5hGyic=";
+       owner = "kyzabuilds";
+       repo = "xeno.nvim";
+-      rev = "f70c22447c7d954973f35c10dd9e9942cd7fb2eb";
+-      hash = "sha256-zTGclrlxThgqEvj8K3fQ87G98g3VDqvp/dCnZwSm4I8=";
++      tag = "xeno@1.1.1";
++      hash = "sha256-HQ0/zAJK5ZWp9Z4KpxZeLuiWKVdSwh5y0xqz6kVn+aY=";
      };
-     meta.homepage = "https://github.com/DrKJeff16/project.nvim/";
-     meta.license = getLicenseFromSpdxId "Apache-2.0";
+     meta.homepage = "https://github.com/kyzabuilds/xeno.nvim/";
+-    meta.license = unfree;
++    meta.license = getLicenseFromSpdxId "MIT";
+     meta.hydraPlatforms = [ ];
+   };
+ 
