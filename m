@@ -1,30 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] cargo-tarpaulin: 0.37.0 -> 0.37.2
-Date: Mon, 17 Aug 2026 12:08:40 +0000
-Message-ID: <553586.c5315821643@nixpkgs.nixlore.dev>
-In-Reply-To: <553586@nixpkgs.nixlore.dev>
-References: <553586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchgit: respect user-provided derivationArgs.env
+Date: Mon, 17 Aug 2026 12:08:51 +0000
+Message-ID: <553631.c5315823648@nixpkgs.nixlore.dev>
+In-Reply-To: <553631@nixpkgs.nixlore.dev>
+References: <553631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553586#issuecomment-5315821643
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553631#issuecomment-5315823648
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JarvisCraft wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: JarvisCraft is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: JarvisCraft is a maintainer of all touched packages on the release-26.05 branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`71d8654`](https://github.com/Defelo/nixpkgs-review-gha/commit/71d865464aa149e8ac87cc23305ece0506089a89))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Command: `nixpkgs-review pr 553631`
+Commit: [`43e5eeb5b82b32bed825131024c85fa36afab5ea`](https://github.com/NixOS/nixpkgs/commit/43e5eeb5b82b32bed825131024c85fa36afab5ea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43e5eeb5b82b32bed825131024c85fa36afab5ea..pull/553631/head))
+Merge: [`e2e839e80ad0d35d22acc817b78c8bb875815b15`](https://github.com/NixOS/nixpkgs/commit/e2e839e80ad0d35d22acc817b78c8bb875815b15)
+
+Triggered by @ShamrockLee (44064051)
+Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/32028071574/attempts/1
+
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
