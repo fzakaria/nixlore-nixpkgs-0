@@ -1,48 +1,53 @@
-From: "Ali K. Hamze" <6139089+alikhamze@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] treewide: drop gst-vaapi
-Date: Mon, 17 Aug 2026 12:36:22 +0000
-Message-ID: <553643.patch.0fd8bf0e5880@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] picard: move update script comment to proper update script
+Date: Mon, 17 Aug 2026 12:36:23 +0000
+Message-ID: <553643.patch.b4a85980e4aa@nixpkgs.nixlore.dev>
 In-Reply-To: <553643@nixpkgs.nixlore.dev>
 References: <553643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553643/commits/0fd8bf0e588092ec02bedbced282e52f6904765e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553643/commits/b4a85980e4aabf2f8a22f2586481922900263fa1
 X-GitHub-Login: alikhamze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not-cherry-picked-because: this commit modified many files, leading to merge conflicts when cherry-picking.
+(cherry picked from commit e20dc30419aa762fb1dc7901dddbe8198a863514)
 ---
- pkgs/by-name/pi/picard/package.nix | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ pkgs/by-name/pi/picard/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/pi/picard/package.nix b/pkgs/by-name/pi/picard/package.nix
-index db9009ebaedf..51336472ded0 100644
+index 51336472ded0..5b1673638009 100644
 --- a/pkgs/by-name/pi/picard/package.nix
 +++ b/pkgs/by-name/pi/picard/package.nix
-@@ -45,17 +45,13 @@ pythonPackages.buildPythonApplication (finalAttrs: {
-   ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform qt5.qtwayland) [
-     qt5.qtwayland
-   ]
--  ++ lib.optionals (pyqt5.multimediaEnabled) (
--    [
--      qt5.qtmultimedia.bin
--      gst_all_1.gst-libav
--      gst_all_1.gst-plugins-base
--      gst_all_1.gst-plugins-good
--    ]
--    ++ lib.optionals (lib.meta.availableOn stdenv.hostPlatform gst_all_1.gst-vaapi) [
--      gst_all_1.gst-vaapi
--    ]
--  );
-+  ++ lib.optionals (pyqt5.multimediaEnabled) [
-+    qt5.qtmultimedia.bin
-+    gst_all_1.gst-libav
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gst-plugins-good
-+    gst_all_1.gst-plugins-bad
-+  ];
+@@ -12,6 +12,7 @@
+   gst_all_1,
  
-   pythonRelaxDeps = lib.optionals stdenv.hostPlatform.isDarwin [
-     # Should be resolved in the next version
+   writableTmpDirAsHomeHook,
++  nix-update-script,
+ }:
+ 
+ let
+@@ -20,7 +21,6 @@ let
+ in
+ pythonPackages.buildPythonApplication (finalAttrs: {
+   pname = "picard";
+-  # nix-update --commit picard --version-regex 'release-(.*)'
+   version = "2.13.3";
+   pyproject = true;
+   strictDeps = true;
+@@ -108,6 +108,13 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+     makeWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
+   '';
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "release-(.*)"
++    ];
++  };
++
+   meta = {
+     homepage = "https://picard.musicbrainz.org";
+     changelog = "https://picard.musicbrainz.org/changelog";
