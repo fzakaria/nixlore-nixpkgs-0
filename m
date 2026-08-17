@@ -1,15 +1,15 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Ioquake3: fix riscv cross-compiation
-Date: Mon, 17 Aug 2026 19:52:09 +0000
-Message-ID: <550737.c5319513005@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2026 19:57:24 +0000
+Message-ID: <550737.merged.1786996644@nixpkgs.nixlore.dev>
 In-Reply-To: <550737@nixpkgs.nixlore.dev>
 References: <550737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550737#issuecomment-5319513005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550737
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you @dwt
+Merged into master as c71fd3aa5dd90ee09ccdff8e60f84e69b685a584.
