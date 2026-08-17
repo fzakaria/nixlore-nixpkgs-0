@@ -1,21 +1,30 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_CloudCompare_2.13.2_=E2=86=92_master?=
-Date: Mon, 17 Aug 2026 03:55:37 +0000
-Message-ID: <553490.c5311572401@nixpkgs.nixlore.dev>
-In-Reply-To: <553490@nixpkgs.nixlore.dev>
-References: <553490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-vandelay: 1.0.7 -> 1.0.8
+Date: Mon, 17 Aug 2026 03:58:07 +0000
+Message-ID: <553480.c5311585730@nixpkgs.nixlore.dev>
+In-Reply-To: <553480@nixpkgs.nixlore.dev>
+References: <553480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553490#issuecomment-5311572401
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553480#issuecomment-5311585730
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(maintainer) I have sympathy for this request.
+@debtquity wants to merge this PR.
 
-Most people on Windows use the 2.14 alpha (now since recently, beta) versions that upstream distributes on https://www.cloudcompare.org as the first download button.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: debtquity is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: debtquity is a maintainer of all touched packages on the master branch.
 
-I would also want to use that, because the "stable" versions have some significant bugs that are only fixed in the unstable versions, for a long time.
-
-We could also package both, e.g. add `cloudcompare-unstable`.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
