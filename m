@@ -1,38 +1,106 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixosTests.taskchampion-sync-server: fix since DynamicUser
-Date: Mon, 17 Aug 2026 12:43:22 +0000
-Message-ID: <553645.patch.75dd11656807@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] taskwarrior3: 3.4.2 -> 3.5.0
+Date: Mon, 17 Aug 2026 12:43:23 +0000
+Message-ID: <553645.patch.e78efecc9bd7@nixpkgs.nixlore.dev>
 In-Reply-To: <553645@nixpkgs.nixlore.dev>
 References: <553645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553645/commits/75dd11656807baaa966fb592150e8f1084475c40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553645/commits/e78efecc9bd7174b6177b6f5ac9c18945282fb19
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed since 95fc26d18a19207b20acfee182db120efc36d1d3 (#494338)
----
- nixos/tests/taskchampion-sync-server.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Diff: https://github.com/GothenburgBitFactory/taskwarrior/compare/v3.4.2...v3.5.0
 
-diff --git a/nixos/tests/taskchampion-sync-server.nix b/nixos/tests/taskchampion-sync-server.nix
-index 489b28a12a2b..8e73fe4ea12a 100644
---- a/nixos/tests/taskchampion-sync-server.nix
-+++ b/nixos/tests/taskchampion-sync-server.nix
-@@ -42,6 +42,13 @@
+Changelog: https://github.com/GothenburgBitFactory/taskwarrior/releases/tag/v3.5.0
+---
+ pkgs/by-name/ta/taskwarrior3/package.nix | 40 +++++++++++++-----------
+ 1 file changed, 22 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/by-name/ta/taskwarrior3/package.nix b/pkgs/by-name/ta/taskwarrior3/package.nix
+index 78473a434bfb..1e738ab904a9 100644
+--- a/pkgs/by-name/ta/taskwarrior3/package.nix
++++ b/pkgs/by-name/ta/taskwarrior3/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
  
-       # Useful for debugging
-       client.copy_from_machine("/root/.task", "client")
--      server.copy_from_machine("${cfg.dataDir}", "server")
-+      server.copy_from_machine(
-+          # Ever since DynamicUser defaults to true[1], dataDir is a symlink
-+          # into /var/lib/private, and symlink resolving is needed.
-+          #
-+          # [1]: https://github.com/NixOS/nixpkgs/commit/95fc26d18a19207b20acfee182db120efc36d1d3
-+          server.succeed("readlink -f ${cfg.dataDir}").strip(),
-+          "server",
-+      )
-     '';
- }
+   # nativeBuildInputs
+   cmake,
+@@ -25,18 +26,26 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "taskwarrior";
+-  version = "3.4.2";
++  version = "3.5.0";
+   src = fetchFromGitHub {
+     owner = "GothenburgBitFactory";
+     repo = "taskwarrior";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Y0jnAW4OtPI9GCOSFRPf8/wo4qBB6O1FASj40S601+E=";
++    hash = "sha256-ckVYO7Z5nF2xvPU4K/dktx/ht4gKTASlzZNkDjXXKyg=";
+     fetchSubmodules = true;
+   };
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-03HG8AGe6PJ516zL23iNjGUYmGOZa8NuFljb1ll2pjs=";
++    hash = "sha256-vNi/gVzIzTXuuPkWNimDwPJG7COWJATzGaT6J4UrrTk=";
+   };
++  patches = [
++    # Installs properly Bash scripts, just like fish. See:
++    # https://github.com/GothenburgBitFactory/taskwarrior/pull/4173
++    (fetchpatch {
++      url = "https://github.com/GothenburgBitFactory/taskwarrior/commit/c1958786deb9be8b245b4fc4c3efd0258cd70782.patch";
++      hash = "sha256-i/9m/ipF+yc2iMNoNWH4i2myUOilyKNqP2A5zWkCJaQ=";
++    })
++  ];
+ 
+   # The CMakeLists files used by upstream issue a `cargo install` command to
+   # install a rust tool (cxxbridge-cmd) that is supposed to be included in the Cargo.toml's and
+@@ -81,32 +90,27 @@ stdenv.mkDerivation (finalAttrs: {
+     libuuid
+   ];
+ 
+-  doCheck = true;
++  # The test suite is run as an installCheck instead of a check: since
++  # https://github.com/GothenburgBitFactory/taskwarrior/commit/76537e107da1654e81df9713df25dbb8fadf4320
++  # (3.5.0) the default config includes `default.theme`, which `task` looks
++  # up at its compiled-in $out/share/doc/task/rc (TASK_RCDIR). That path is
++  # only populated once `installPhase` has run, so the tests need to run
++  # after install, not before.
++  doInstallCheck = true;
+   # See:
+   # https://github.com/GothenburgBitFactory/taskwarrior/blob/v3.4.1/doc/devel/contrib/development.md#run-the-test-suite
+-  preCheck = ''
++  preInstallCheck = ''
+     make test_runner
+   '';
+-  nativeCheckInputs = [
+-    python3
+-  ];
+-
+-  doInstallCheck = true;
+-
++  installCheckTarget = "test";
+   nativeInstallCheckInputs = [
++    python3
+     versionCheckHook
+   ];
+ 
+   versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
+ 
+   postInstall = ''
+-    # ZSH is installed automatically from some reason, only bash and fish need
+-    # manual installation
+-    installShellCompletion --cmd task \
+-      --bash $out/share/doc/task/scripts/bash/task.sh \
+-      --fish $out/share/doc/task/scripts/fish/task.fish
+-    rm -r $out/share/doc/task/scripts/bash
+-    rm -r $out/share/doc/task/scripts/fish
+     # Install vim and neovim plugin
+     mkdir -p $out/share/vim-plugins
+     mv $out/share/doc/task/scripts/vim $out/share/vim-plugins/task
