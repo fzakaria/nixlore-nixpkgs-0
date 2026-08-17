@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiohttp-socks: 0.11.0 -> 0.12.0
-Date: Mon, 17 Aug 2026 16:39:30 +0000
-Message-ID: <552524.r4952713322@nixpkgs.nixlore.dev>
-In-Reply-To: <552524@nixpkgs.nixlore.dev>
-References: <552524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omp: init at 18.1.17
+Date: Mon, 17 Aug 2026 16:40:04 +0000
+Message-ID: <552262.rc3797266470@nixpkgs.nixlore.dev>
+In-Reply-To: <552262@nixpkgs.nixlore.dev>
+References: <552262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552524#pullrequestreview-4952713322
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552262#discussion_r3797266470
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/oh/oh-my-pi/package.nix b/pkgs/by-name/oh/oh-my-pi/package.nix
+> @@ -0,0 +1,240 @@
+> [...]
+> +  ++ lib.optionals withWaylandScreencast [ pipewire ];
+> +
+> +  dontStrip = true;
+> +
+> +  env = {
+> +    RUSTC_BOOTSTRAP = "1";
+> +  }
+> +  // lib.optionalAttrs stdenv.hostPlatform.isx86_64 { RUSTFLAGS = "-C target-cpu=x86-64-v2"; }
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Why is the cpu flag necessary?
