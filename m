@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.mirage-crypto: 2.3.0 -> 2.4.1
-Date: Mon, 17 Aug 2026 17:48:21 +0000
-Message-ID: <553662.reopened.1786988901@nixpkgs.nixlore.dev>
-In-Reply-To: <553662@nixpkgs.nixlore.dev>
-References: <553662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-hookshot: 7.3.3 -> 7.4.0
+Date: Mon, 17 Aug 2026 17:49:27 +0000
+Message-ID: <553649.c5318336638@nixpkgs.nixlore.dev>
+In-Reply-To: <553649@nixpkgs.nixlore.dev>
+References: <553649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553662
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553649#issuecomment-5318336638
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@NixOS/nixpkgs-merge-bot merge
