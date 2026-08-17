@@ -1,78 +1,55 @@
-From: "claymorwan" <claymorwan@fembois.dev>
+From: "kintrix007" <kintrix007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtl88x2bu: unstable-2025-12-04 -> unstable-2026-08-18
-Date: Mon, 17 Aug 2026 23:00:26 +0000
-Message-ID: <553743.patch.fec8499e39e1@nixpkgs.nixlore.dev>
-In-Reply-To: <553743@nixpkgs.nixlore.dev>
-References: <553743@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pay-respects: Add default parameters to allow configuring the build
+Date: Mon, 17 Aug 2026 23:05:49 +0000
+Message-ID: <553744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553743/commits/fec8499e39e1e068db408921713ce96cda622436
-X-GitHub-Login: claymorwan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553744
+X-GitHub-Login: kintrix007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rtl88x2bu/default.nix | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+Added parameters:
+- `withRuntimeRules`: build with the runtime-rules module (default: yes)
+- `withRequestAi`: build with the request-ai module (default: yes)
 
-diff --git a/pkgs/os-specific/linux/rtl88x2bu/default.nix b/pkgs/os-specific/linux/rtl88x2bu/default.nix
-index c7a6451b0691..93795741f147 100644
---- a/pkgs/os-specific/linux/rtl88x2bu/default.nix
-+++ b/pkgs/os-specific/linux/rtl88x2bu/default.nix
-@@ -5,29 +5,32 @@
-   kernel,
-   kernelModuleMakeFlags,
-   bc,
-+  nix-update-script,
- }:
- 
- stdenv.mkDerivation {
-   pname = "rtl88x2bu";
--  version = "${kernel.version}-unstable-2025-12-04";
-+  version = "${kernel.version}-unstable-2026-08-18";
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "RinCat";
-     repo = "RTL88x2BU-Linux-Driver";
--    rev = "825556e195ecde9ce8f5f4cbad9953f398c8598e";
--    hash = "sha256-MkvVCWyMOCBzCRufbKMuaaFOPhokZdFnXHYnrAwBe6M=";
-+    rev = "ad889cc324baf2f13724e3d7b6e880804d3adae7";
-+    hash = "sha256-COMFTSlaDeWdRLMmpJOK7hyCXeUC9QX2D5YIortl/ko=";
-   };
- 
-   hardeningDisable = [ "pic" ];
- 
-   nativeBuildInputs = [ bc ] ++ kernel.moduleBuildDependencies;
--  makeFlags = kernelModuleMakeFlags;
-+  makeFlags = kernelModuleMakeFlags ++ [
-+    "MODDESTDIR=$(out)/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-+  ];
- 
-   prePatch = ''
-     substituteInPlace ./Makefile \
-       --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
--      --replace /sbin/depmod \# \
--      --replace '$(MODDESTDIR)' "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
-+      --replace /sbin/depmod \#
-   '';
- 
-   preInstall = ''
-@@ -36,6 +39,8 @@ stdenv.mkDerivation {
- 
-   enableParallelBuilding = true;
- 
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+
-   meta = {
-     description = "Realtek rtl88x2bu driver";
-     homepage = "https://github.com/RinCat/RTL88x2BU-Linux-Driver";
-@@ -45,6 +50,7 @@ stdenv.mkDerivation {
-       otavio
-       claymorwan
-     ];
-+
-     broken = kernel.kernelOlder "5.11";
-   };
- }
+This allows buillding the package with some of these features disabled with a simple `.override`.
+
+I have tested the basic functionality of `pay-respects.override {withRequestAi = false;}` and `pay-respects.override {withRequestAi = false; withRuntimeRules = false;}`. Both seem to work as intended.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553744
+base-commit: 0f40ac68c8997e61e97485885f36206e2f413284
