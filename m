@@ -1,49 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ctx7: 0.5.7 -> 0.5.8
-Date: Mon, 17 Aug 2026 22:26:33 +0000
-Message-ID: <553736.patch.ca7d595f5ead@nixpkgs.nixlore.dev>
-In-Reply-To: <553736@nixpkgs.nixlore.dev>
-References: <553736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.options: add `mkEnabledOption`
+Date: Mon, 17 Aug 2026 22:27:32 +0000
+Message-ID: <553735.c5320989265@nixpkgs.nixlore.dev>
+In-Reply-To: <553735@nixpkgs.nixlore.dev>
+References: <553735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553736/commits/ca7d595f5ead1eb09792366b1cc4ad208cd608ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553735#issuecomment-5320989265
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ct/ctx7/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/ct/ctx7/package.nix b/pkgs/by-name/ct/ctx7/package.nix
-index ecf0121f9f32..86afcd891849 100644
---- a/pkgs/by-name/ct/ctx7/package.nix
-+++ b/pkgs/by-name/ct/ctx7/package.nix
-@@ -16,7 +16,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ctx7";
--  version = "0.5.7";
-+  version = "0.5.8";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "upstash";
-     repo = "context7";
-     tag = "${finalAttrs.pname}@${finalAttrs.version}";
--    hash = "sha256-nltS7ziDgJ/U+vstycNP2oZqUPa+GWCyeSSIjQngrP0=";
-+    hash = "sha256-ocO8tXxooMIOWuCTpSgORRg4hjMs0o0uoBxEkaNKCu8=";
-   };
- 
-   nativeBuildInputs = [
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-yFppXHv3sBcS8YYERYLTuRPw2jmhi1G+taiPVH1Vix4=";
-+    hash = "sha256-F3c2/y3fgtPiUQOsg3hFdAp9b85AFs2mCTO1Eoa0i5E=";
-   };
- 
-   buildPhase = ''
+https://discourse.nixos.org/t/lib-options-add-mkdisableoption/79646/1
