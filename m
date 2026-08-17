@@ -1,40 +1,30 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] shadps4-qtlauncher: 0-unstable-2026-08-08 -> 0-unstable-2026-08-18
-Date: Mon, 17 Aug 2026 05:12:30 +0000
-Message-ID: <553525.patch.e36d64aa57ba@nixpkgs.nixlore.dev>
-In-Reply-To: <553525@nixpkgs.nixlore.dev>
-References: <553525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] euphonica: 0.99.5-beta -> 0.99.6-beta
+Date: Mon, 17 Aug 2026 05:14:48 +0000
+Message-ID: <553465.c5312132589@nixpkgs.nixlore.dev>
+In-Reply-To: <553465@nixpkgs.nixlore.dev>
+References: <553465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553525/commits/e36d64aa57baa27934929310b3153b3e767d26be
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553465#issuecomment-5312132589
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7253623883a0d391a4f382ec4e2699125d2e2359)
----
- pkgs/by-name/sh/shadps4-qtlauncher/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@aaravrav wants to merge this PR.
 
-diff --git a/pkgs/by-name/sh/shadps4-qtlauncher/package.nix b/pkgs/by-name/sh/shadps4-qtlauncher/package.nix
-index ffce5fba7fb1..1e85e03905de 100644
---- a/pkgs/by-name/sh/shadps4-qtlauncher/package.nix
-+++ b/pkgs/by-name/sh/shadps4-qtlauncher/package.nix
-@@ -17,13 +17,13 @@
- }:
- clangStdenv.mkDerivation (finalAttrs: {
-   pname = "shadps4-qtlauncher";
--  version = "0-unstable-2026-08-08";
-+  version = "0-unstable-2026-08-18";
- 
-   src = fetchFromGitHub {
-     owner = "shadps4-emu";
-     repo = "shadps4-qtlauncher";
--    rev = "a12b988ef35d98f2222a614c05498b27fef87121";
--    hash = "sha256-ux9iXNV5QiBCyLCyDYTN1WtO+DyMlXrr+8xWX/4TmD4=";
-+    rev = "a30486c3e0a17460c44cf1caf15559c6f3331e57";
-+    hash = "sha256-uVTy+0JvJUREY0qt+hkggSjyN1swGdG9aAYQvWNiNs4=";
- 
-     postCheckout = ''
-       git -C "$out" rev-parse --short=8 HEAD > $out/COMMIT
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: aaravrav is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aaravrav is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
