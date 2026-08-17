@@ -1,35 +1,17 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bulletty: 0.2.2 -> 0.3.0
-Date: Mon, 17 Aug 2026 17:32:41 +0000
-Message-ID: <552508.rc3797561013@nixpkgs.nixlore.dev>
-In-Reply-To: <552508.rc3797449420@nixpkgs.nixlore.dev>
-References: <552508@nixpkgs.nixlore.dev> <552508.rc3797449420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omp: init at 18.1.17
+Date: Mon, 17 Aug 2026 17:58:25 +0000
+Message-ID: <552262.c5318395886@nixpkgs.nixlore.dev>
+In-Reply-To: <552262@nixpkgs.nixlore.dev>
+References: <552262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552508#discussion_r3797561013
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552262#issuecomment-5318395886
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/bulletty/package.nix b/pkgs/by-name/bu/bulletty/package.nix
-> @@ -10,27 +11,40 @@
-> [...]
-> +
-> +  # Upstream test binds a localhost TCP listener
-> +  __darwinAllowLocalNetworking = true;
-> +  sandboxProfile = ''
-> +    (allow mach-lookup
-> +     (global-name "com.apple.FSEvents")
-> +     (com.apple.SystemConfiguration.configd)
-> +  '';
+I'm done trying to make CI pass for the day, GitHub has been a dumpster fire for 3 hours already.
 
-no problem, you would also need the following
-
-```suggestion
-  sandboxProfile = ''
-    (allow mach-lookup
-     (global-name "com.apple.FSEvents")
-     (global-name "com.apple.SystemConfiguration.configd"))
-  '';
-```
+https://github.com/user-attachments/assets/0699153a-baa3-43cc-bd12-fba0dc7e92e3
