@@ -1,24 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Murazaki" <Murazaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-id: 2.12.0 -> 2.13.0
-Date: Mon, 17 Aug 2026 22:33:49 +0000
-Message-ID: <550209.c5321033824@nixpkgs.nixlore.dev>
-In-Reply-To: <550209@nixpkgs.nixlore.dev>
-References: <550209@nixpkgs.nixlore.dev>
+Subject: Re: librewolf: systematic crash on unlock session
+Date: Mon, 17 Aug 2026 22:43:36 +0000
+Message-ID: <550198.c5321104623@nixpkgs.nixlore.dev>
+In-Reply-To: <550198@nixpkgs.nixlore.dev>
+References: <550198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550209#issuecomment-5321033824
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550198#issuecomment-5321104623
+X-GitHub-Login: Murazaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+> # Environment:
+> NixOs unstable channel (Updated every day)
+> KDE
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-550209-to-release-26.05 origin/release-26.05
-cd .worktree/backport-550209-to-release-26.05
-git switch --create backport-550209-to-release-26.05
-git cherry-pick -x fbf60643de88ec89ea240963a1465143a6ebf921
-```
+I also have the same setup. my nixos config is here : https://git.balamb.fr/mehdibenadel/nixos-config/
+I have seen the issue on the Ifrit config (did not use the others a lot lately)
