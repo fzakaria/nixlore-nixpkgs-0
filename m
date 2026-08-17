@@ -1,30 +1,24 @@
-From: "Dev380" <49997896+Dev380@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] intel-npu-driver: remove superfluous git dependency
-Date: Mon, 17 Aug 2026 03:13:01 +0000
-Message-ID: <553510.patch.85439152013e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] intel-npu-driver: 1.28.0 -> 1.35.0
+Date: Mon, 17 Aug 2026 03:13:23 +0000
+Message-ID: <553510.r4948157334@nixpkgs.nixlore.dev>
 In-Reply-To: <553510@nixpkgs.nixlore.dev>
 References: <553510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553510/commits/85439152013e8733989efac1822438de1f162fcf
-X-GitHub-Login: pseudocc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553510#pullrequestreview-4948157334
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/intel-npu-driver/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/in/intel-npu-driver/package.nix b/pkgs/by-name/in/intel-npu-driver/package.nix
-index 71b4b0c17b26..1ae4d6b2461d 100644
---- a/pkgs/by-name/in/intel-npu-driver/package.nix
-+++ b/pkgs/by-name/in/intel-npu-driver/package.nix
-@@ -5,7 +5,6 @@
-   openssl,
-   boost,
-   cmake,
--  git,
-   level-zero,
-   pkg-config,
-   fetchFromGitHub,
+The PR's base branch is set to `master`, but 2 commits from the `staging-nixos` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging-nixos` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging-nixos HEAD)
+  git rebase --onto e72e4f299401a3689d4b3d5fc6496b11db7064eb e890d0032f07097fb38d6a2c6ca684d2ed7e60d5
+  git push --force-with-lease
+  ```
