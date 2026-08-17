@@ -1,15 +1,15 @@
-From: "ReStranger" <ReStranger@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6ct: add kdeSupport patch
-Date: Mon, 17 Aug 2026 16:40:04 +0000
-Message-ID: <553358.c5317793801@nixpkgs.nixlore.dev>
-In-Reply-To: <553358@nixpkgs.nixlore.dev>
-References: <553358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/comfyui: add dataDir option
+Date: Mon, 17 Aug 2026 16:47:23 +0000
+Message-ID: <553291.merged.1786985243@nixpkgs.nixlore.dev>
+In-Reply-To: <553291@nixpkgs.nixlore.dev>
+References: <553291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553358#issuecomment-5317793801
-X-GitHub-Login: ReStranger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553291
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another question is how best to indicate the authorship of the patch.  I took it to aur and judging by the words of the attendant, he wrote it himself
+Merged into master as f526f1dba247146bd4ebfe6c0cad2a1efb627af4.
