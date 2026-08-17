@@ -1,51 +1,64 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] docstrfmt: 2.0.2 -> 2.2.0
-Date: Mon, 17 Aug 2026 08:52:43 +0000
-Message-ID: <553574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] docstrfmt: switch to `python3Packages`
+Date: Mon, 17 Aug 2026 08:52:44 +0000
+Message-ID: <553574.patch.963db4ae44a4@nixpkgs.nixlore.dev>
+In-Reply-To: <553574@nixpkgs.nixlore.dev>
+References: <553574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553574/commits/963db4ae44a48211ba1b6864536618328c1d42c2
 X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* https://github.com/LilSpazJoekp/docstrfmt/releases/tag/v2.1.0
-* https://github.com/LilSpazJoekp/docstrfmt/releases/tag/v2.1.1
-* https://github.com/LilSpazJoekp/docstrfmt/releases/tag/v2.2.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Makes cross compilation a bit more accurate, see:
+https://github.com/NixOS/nixpkgs/issues/211340
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553574
-base-commit: fc0b5fb3701677bfcdf35d7972b520bd677a3a40
+ pkgs/by-name/do/docstrfmt/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/do/docstrfmt/package.nix b/pkgs/by-name/do/docstrfmt/package.nix
+index 2aeb29fae8fb..abc41b8c0ab9 100644
+--- a/pkgs/by-name/do/docstrfmt/package.nix
++++ b/pkgs/by-name/do/docstrfmt/package.nix
+@@ -1,10 +1,10 @@
+ {
+   lib,
+-  python3,
++  python3Packages,
+   fetchFromGitHub,
+ }:
+ 
+-python3.pkgs.buildPythonApplication (finalAttrs: {
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "docstrfmt";
+   version = "2.0.2";
+   pyproject = true;
+@@ -17,7 +17,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   };
+ 
+   build-system = [
+-    python3.pkgs.flit-core
++    python3Packages.flit-core
+   ];
+ 
+   pythonRelaxDeps = [
+@@ -25,7 +25,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     "types-docutils"
+   ];
+ 
+-  dependencies = with python3.pkgs; [
++  dependencies = with python3Packages; [
+     black
+     click
+     coverage
+@@ -40,7 +40,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     types-docutils
+   ];
+ 
+-  nativeCheckInputs = with python3.pkgs; [
++  nativeCheckInputs = with python3Packages; [
+     pytestCheckHook
+     pytest-aiohttp
+   ];
