@@ -1,48 +1,38 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] taskwarrior3: 3.4.2 -> 3.5.0
-Date: Mon, 17 Aug 2026 12:43:21 +0000
-Message-ID: <553645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.taskchampion-sync-server: fix since DynamicUser
+Date: Mon, 17 Aug 2026 12:43:22 +0000
+Message-ID: <553645.patch.75dd11656807@nixpkgs.nixlore.dev>
+In-Reply-To: <553645@nixpkgs.nixlore.dev>
+References: <553645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553645/commits/75dd11656807baaa966fb592150e8f1084475c40
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Needed since 95fc26d18a19207b20acfee182db120efc36d1d3 (#494338)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553645
-base-commit: d3773e0bc0825f6ec550fb05d56f61f206556a1f
+ nixos/tests/taskchampion-sync-server.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/tests/taskchampion-sync-server.nix b/nixos/tests/taskchampion-sync-server.nix
+index 489b28a12a2b..8e73fe4ea12a 100644
+--- a/nixos/tests/taskchampion-sync-server.nix
++++ b/nixos/tests/taskchampion-sync-server.nix
+@@ -42,6 +42,13 @@
+ 
+       # Useful for debugging
+       client.copy_from_machine("/root/.task", "client")
+-      server.copy_from_machine("${cfg.dataDir}", "server")
++      server.copy_from_machine(
++          # Ever since DynamicUser defaults to true[1], dataDir is a symlink
++          # into /var/lib/private, and symlink resolving is needed.
++          #
++          # [1]: https://github.com/NixOS/nixpkgs/commit/95fc26d18a19207b20acfee182db120efc36d1d3
++          server.succeed("readlink -f ${cfg.dataDir}").strip(),
++          "server",
++      )
+     '';
+ }
