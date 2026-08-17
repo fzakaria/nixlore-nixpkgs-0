@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] makeSetupHook: use explicit substitution and enable structuredAttrs
-Date: Mon, 17 Aug 2026 10:06:45 +0000
-Message-ID: <552708.merged.1786961205@nixpkgs.nixlore.dev>
-In-Reply-To: <552708@nixpkgs.nixlore.dev>
-References: <552708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-patchelf: enable strictDeps
+Date: Mon, 17 Aug 2026 10:10:12 +0000
+Message-ID: <552985.r4950531649@nixpkgs.nixlore.dev>
+In-Reply-To: <552985@nixpkgs.nixlore.dev>
+References: <552985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552708
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552985#pullrequestreview-4950531649
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 30c43efc77bbf632757154e71ee74e745066dfe6.
+Approved.
+
+Reviewed-by: layus <layus@users.noreply.github.com>
