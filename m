@@ -1,27 +1,27 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "utopiatopia" <utopiatopia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] lib.options: add `optionToDoc`
-Date: Mon, 17 Aug 2026 02:26:23 +0000
-Message-ID: <553364.rc3793474433@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc3792838655@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc3792838655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-editor: 31.0.0 -> 31.6.0
+Date: Mon, 17 Aug 2026 02:26:26 +0000
+Message-ID: <553500.c5311080107@nixpkgs.nixlore.dev>
+In-Reply-To: <553500@nixpkgs.nixlore.dev>
+References: <553500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r3793474433
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553500#issuecomment-5311080107
+X-GitHub-Login: utopiatopia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -564,66 +564,100 @@ rec {
-> [...]
-> +            subDocs = if ss != { } then recurse ss else empty;
-> +            subVisible = if isBool visible then visible else visible == "transparent";
-> +          in
-> +          onOption doc (if subVisible then subDocs else empty)
-> +        else if isAttrs tree then
-> +          onAttrSet recurse tree
-> +        else
-> +          empty;
+## `nixpkgs-review` result
 
-done in a07e7ae7932aab6214e0c7685ab365dd1248bdd3
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553500`
+Commit: `ee35ed15ae2bceae894ffba701803c1362c42b7e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- auto-editor
