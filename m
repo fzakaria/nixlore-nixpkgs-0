@@ -1,49 +1,60 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "xorg-server: re-enable strictflexarrays1 on darwin"
-Date: Mon, 17 Aug 2026 15:35:12 +0000
-Message-ID: <553665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "xorg-server: re-enable strictflexarrays1 on darwin"
+Date: Mon, 17 Aug 2026 15:35:13 +0000
+Message-ID: <553665.patch.b4b2820068f7@nixpkgs.nixlore.dev>
+In-Reply-To: <553665@nixpkgs.nixlore.dev>
+References: <553665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553665/commits/b4b2820068f7c311bbca3303f553b0add95d2a49
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mass rebuild.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553665
-base-commit: 7ada45a6066a985d4cde353bfc02f0d552a6b26d
+ pkgs/by-name/xo/xorg-server/package.nix | 3 +++
+ pkgs/by-name/xt/xtrans/package.nix      | 9 ---------
+ 2 files changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/xo/xorg-server/package.nix b/pkgs/by-name/xo/xorg-server/package.nix
+index 3cfd2b124c1a..63d1bd16f1bd 100644
+--- a/pkgs/by-name/xo/xorg-server/package.nix
++++ b/pkgs/by-name/xo/xorg-server/package.nix
+@@ -176,6 +176,9 @@ stdenv.mkDerivation (finalAttrs: {
+       --subst-var-by XQUARTZ_APP "$out/Applications/XQuartz.app"
+   '';
+ 
++  # avoid linux rebuilds
++  ${if stdenv.hostPlatform.isDarwin then "hardeningDisable" else null} = [ "strictflexarrays1" ];
++
+   # default X install symlinks this to Xorg, we want XQuartz
+   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     ln -sf $out/bin/Xquartz $out/bin/X
+diff --git a/pkgs/by-name/xt/xtrans/package.nix b/pkgs/by-name/xt/xtrans/package.nix
+index 5f6a4b9b7eaa..f5b69cdf854d 100644
+--- a/pkgs/by-name/xt/xtrans/package.nix
++++ b/pkgs/by-name/xt/xtrans/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  fetchpatch,
+   pkg-config,
+   writeScript,
+   testers,
+@@ -16,14 +15,6 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-+q/qFmvyRRoXPZ1ZM1KUDsZAQUXF0dpcITQjzk01npI=";
+   };
+ 
+-  patches = [
+-    # fix darwin crashes with fortify when using launchctl socket activation
+-    (fetchpatch {
+-      url = "https://gitlab.freedesktop.org/xorg/lib/libxtrans/-/commit/79f6b0bfe2170496e8c37626043d009f4cd3f1e1.patch";
+-      hash = "sha256-Y8QY1yAiOI/rSNi71/Qhsn6UEql556/pS2av7+vmGQA=";
+-    })
+-  ];
+-
+   strictDeps = true;
+ 
+   nativeBuildInputs = [ pkg-config ];
