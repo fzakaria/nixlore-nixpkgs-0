@@ -1,17 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/archisteamfarm: add support for a licenseFile
-Date: Mon, 17 Aug 2026 10:57:40 +0000
-Message-ID: <553613.r4950860668@nixpkgs.nixlore.dev>
-In-Reply-To: <553613@nixpkgs.nixlore.dev>
-References: <553613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_7_2: init at 7.2
+Date: Mon, 17 Aug 2026 10:59:03 +0000
+Message-ID: <553583.rc3795765553@nixpkgs.nixlore.dev>
+In-Reply-To: <553583.patch.5c6681a09d4c@nixpkgs.nixlore.dev>
+References: <553583@nixpkgs.nixlore.dev> <553583.patch.5c6681a09d4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553613#pullrequestreview-4950860668
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553583#discussion_r3795765553
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
+> @@ -366,6 +366,10 @@ in
+>            "hid_corsair"
+>  
+>          ]
+> +        ++ optionals (versionAtLeast kernel.version "7.2") [
+> +          # xhci-pci defers AMD 800-series chipset controllers to this driver.
+> +          "xhci_pci_prom21"
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Seems sensible to add this, I found it because my keyboard wasn't working on initrd.
