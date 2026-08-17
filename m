@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-musicfox: 4.8.1 -> 5.1.0
-Date: Mon, 17 Aug 2026 01:10:10 +0000
-Message-ID: <550039.merged.1786929010@nixpkgs.nixlore.dev>
-In-Reply-To: <550039@nixpkgs.nixlore.dev>
-References: <550039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gstreamer: 1.28.5 -> 1.28.6
+Date: Mon, 17 Aug 2026 09:38:49 +0000
+Message-ID: <549902.r4950287892@nixpkgs.nixlore.dev>
+In-Reply-To: <549902@nixpkgs.nixlore.dev>
+References: <549902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550039
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549902#pullrequestreview-4950287892
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5df4e25b78c5f022c6c909a7090580988eedddac.
+Approved.
+
+Looks fine here, though i only built the stuff on x86_64-linux, don't have a powerful enough aarch64 box for all this rn.
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
