@@ -1,19 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6ct: add kdeSupport patch
-Date: Mon, 17 Aug 2026 18:35:37 +0000
-Message-ID: <553358.c5318683405@nixpkgs.nixlore.dev>
-In-Reply-To: <553358@nixpkgs.nixlore.dev>
-References: <553358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kirocrew: init at 0.11.2
+Date: Mon, 17 Aug 2026 18:37:04 +0000
+Message-ID: <553381.rc3797881580@nixpkgs.nixlore.dev>
+In-Reply-To: <553381.patch.ca17ae732692@nixpkgs.nixlore.dev>
+References: <553381@nixpkgs.nixlore.dev> <553381.patch.ca17ae732692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553358#issuecomment-5318683405
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553381#discussion_r3797881580
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Shouldn't we use the upstream MR here? [opencode.net/trialuser/qt6ct/-/merge_requests/9](https://www.opencode.net/trialuser/qt6ct/-/merge_requests/9)
-> 
-> The author of this patch and the author of PR are the same person :D so there is no difference in the code
+> diff --git a/pkgs/by-name/ki/kirocrew/package.nix b/pkgs/by-name/ki/kirocrew/package.nix
+> @@ -0,0 +1,189 @@
+> [...]
+> +
+> +python3.pkgs.buildPythonApplication (finalAttrs: {
+> +  pname = "kirocrew";
+> +  version = "0.2.0";
+> +
+> +  # Use the pre-built wheel from GitHub releases which includes the dashboard
+> +  # Building from source requires Node.js to build the dashboard. Upstream does
+> +  # not publish to PyPI, so the release asset is the only available source.
 
-From what I could tell there were differences at a glance. Sadly I haven't had time to look into it yet.
+We have many packages that build such a dashboard separately, so I do not see this as a blocker.
