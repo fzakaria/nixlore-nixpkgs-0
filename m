@@ -1,19 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wireless: add pkcs11 option for smartcard/TPM EAP-TLS
-Date: Mon, 17 Aug 2026 07:43:39 +0000
-Message-ID: <550650.c5313242817@nixpkgs.nixlore.dev>
-In-Reply-To: <550650@nixpkgs.nixlore.dev>
-References: <550650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: 20260601_a -> 20260801_a
+Date: Mon, 17 Aug 2026 08:50:48 +0000
+Message-ID: <550568.c5313867686@nixpkgs.nixlore.dev>
+In-Reply-To: <550568@nixpkgs.nixlore.dev>
+References: <550568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550650#issuecomment-5313242817
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550568#issuecomment-5313867686
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it cannot find the engine: it loads it through OpenSSL's dynamic engine mechanism, which searches only OpenSSL's own store path, and the pkcs11 engine is built separately in libp11.
+## `nixpkgs-review` result
 
-> the only way out is rebuilding wpa_supplicant with CONFIG_PKCS11_ENGINE_PATH pointed at libp11
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I don't see the problem, why not just do that? Moreover, if set at build time it would also work for users that run wpa_supplicant manually.
+Command: `nixpkgs-review pr 550568`
+Commit: `cd3399fc2386165925576a203e2cbb74dc531c79`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- tests.config-nix-unit
+
+  :white_check_mark: 1 package built:
+
+- gildas
