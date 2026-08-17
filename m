@@ -1,42 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iamdata: 0.1.202608161 -> 0.1.202608171
-Date: Mon, 17 Aug 2026 07:02:18 +0000
-Message-ID: <553546.patch.fffd75ed630f@nixpkgs.nixlore.dev>
-In-Reply-To: <553546@nixpkgs.nixlore.dev>
-References: <553546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synology-drive-client: 4.0.3-17892 -> 4.2.0-20058
+Date: Mon, 17 Aug 2026 07:04:11 +0000
+Message-ID: <553541.c5312898810@nixpkgs.nixlore.dev>
+In-Reply-To: <553541@nixpkgs.nixlore.dev>
+References: <553541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553546/commits/fffd75ed630f7a20ae0ee93f4b9943b6487c431a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553541#issuecomment-5312898810
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202608161...v0.1.202608171
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202608171
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+
+Command: `nixpkgs-review pr 553541`
+Commit: [`5d3b8c98eda5dc03958d47fefd1dd36a64a80c56`](https://github.com/NixOS/nixpkgs/commit/5d3b8c98eda5dc03958d47fefd1dd36a64a80c56) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5d3b8c98eda5dc03958d47fefd1dd36a64a80c56..pull/553541/head))
+Merge: [`2b45c6c48864306849f9713baba649f7144e7e9d`](https://github.com/NixOS/nixpkgs/commit/2b45c6c48864306849f9713baba649f7144e7e9d)
+
+Triggered by @Nivalux (88719017)
+Logs: https://github.com/Nivalux/nixpkgs-review-gha/actions/runs/32003861458/attempts/1
+
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index bfbc52e5ed77..c749cc7144cd 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202608161";
-+  version = "0.1.202608171";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nrd1A4ICMNWxPHlaxjFyrBfsV9A4C2Ec80eX3sZfD+4=";
-+    hash = "sha256-Z4+TzL4RKCopdNCVr46SMXaIjYTmx2NWnRFbnmPK32w=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+- synology-drive-client
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- synology-drive-client
