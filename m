@@ -1,17 +1,17 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nerd-font-patcher: soft refactor
-Date: Mon, 17 Aug 2026 06:33:44 +0000
-Message-ID: <553409.r4948980475@nixpkgs.nixlore.dev>
-In-Reply-To: <553409@nixpkgs.nixlore.dev>
-References: <553409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: replace systemd dependency with systemdLibs
+Date: Mon, 17 Aug 2026 06:34:11 +0000
+Message-ID: <553461.r4948982748@nixpkgs.nixlore.dev>
+In-Reply-To: <553461@nixpkgs.nixlore.dev>
+References: <553461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553409#pullrequestreview-4948980475
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553461#pullrequestreview-4948982748
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+Reviewed-by: qweered <qweered@users.noreply.github.com>
