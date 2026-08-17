@@ -1,55 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tabularis: 0.18.0 -> 0.19.0
-Date: Mon, 17 Aug 2026 16:37:03 +0000
-Message-ID: <553673.patch.f3e00863fde3@nixpkgs.nixlore.dev>
-In-Reply-To: <553673@nixpkgs.nixlore.dev>
-References: <553673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mattermost-desktop: apply patchelf to the bundled koffi binary
+Date: Mon, 17 Aug 2026 16:41:47 +0000
+Message-ID: <553674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553673/commits/f3e00863fde34850fe7730ba431c2699913bcce5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553674
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tabularis/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Use autoPatchelfHook to patch [koffi](https://www.npmjs.com/package/koffi) module that uses a pre-built binary.
 
-diff --git a/pkgs/by-name/ta/tabularis/package.nix b/pkgs/by-name/ta/tabularis/package.nix
-index 039dd8d8a83f..18e4ffd08bdc 100644
---- a/pkgs/by-name/ta/tabularis/package.nix
-+++ b/pkgs/by-name/ta/tabularis/package.nix
-@@ -19,14 +19,14 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tabularis";
--  version = "0.18.0";
-+  version = "0.19.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "TabularisDB";
-     repo = "tabularis";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Z+cvIKa5Ly81PmE8A4X6umKObe+ConLRIumNOk1iNrE=";
-+    hash = "sha256-vLdfrzVZF9ickck5OsDtkl169+f1L041KOyLcSQ6J4k=";
-   };
- 
-   strictDeps = true;
-@@ -34,13 +34,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   cargoRoot = "src-tauri";
-   buildAndTestSubdir = finalAttrs.cargoRoot;
- 
--  cargoHash = "sha256-kVhKEnqNNEF1IaXFATE2XiSPebb7v6PDd2x9evktOJI=";
-+  cargoHash = "sha256-sa3tj6YmMlUG4yHkTrzISK+sQPX1657H19lmOmER1oU=";
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-SZNu6RjRpc3o5Dzz+Xh2ZwGnRcxwqI8cJ3rAJ6969/4=";
-+    hash = "sha256-pvocyG5wDCqpokUcYp3yoiOMK+Cbg2xKlYj0W1CtPME=";
-   };
- 
-   postPatch = ''
+Fixes the issue reported at https://github.com/NixOS/nixpkgs/pull/552245#issuecomment-5313115848
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553674
+base-commit: cf3fde45310cd7c9daa57e602d9b7c9487721c83
