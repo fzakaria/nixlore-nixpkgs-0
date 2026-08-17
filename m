@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.16.104 -> 3.16.106
-Date: Mon, 17 Aug 2026 19:03:08 +0000
-Message-ID: <553623.merged.1786993388@nixpkgs.nixlore.dev>
-In-Reply-To: <553623@nixpkgs.nixlore.dev>
-References: <553623@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] wayvr: 26.7.1 -> 26.8.0, fix xwayland-satellite executable path, fix uidev
+Date: Mon, 17 Aug 2026 19:04:42 +0000
+Message-ID: <553687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553623
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553687
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d848f91667d2d30051df4948bb16981835641c2.
+Bot-based backport to `release-26.05`, triggered by a label in #550990.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553687
+base-commit: bb5d754b352e39d6165899c4cf495dc42fb233c7
