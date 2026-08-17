@@ -1,17 +1,48 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pipewire: make package more configurable
-Date: Mon, 17 Aug 2026 11:11:44 +0000
-Message-ID: <553430.c5315276885@nixpkgs.nixlore.dev>
-In-Reply-To: <553430@nixpkgs.nixlore.dev>
-References: <553430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sv-lang_9: fix build against fmt 12
+Date: Mon, 17 Aug 2026 11:15:30 +0000
+Message-ID: <553267.c5315313020@nixpkgs.nixlore.dev>
+In-Reply-To: <553267@nixpkgs.nixlore.dev>
+References: <553267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553430#issuecomment-5315276885
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553267#issuecomment-5315313020
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `systemdLibs` commit probably helps everyone. A very thin cut in the dependency block.
+## `nixpkgs-review` result
 
-@aanderse, I'm curious about what hit you. Trying to use Nixpkgs' full pipewire in Alpine/Void random container? Or some smaller package that depends on pipewire?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553267`
+Commit: `e9ced6e051e70060387578ad538ab2684bf94200`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- circt
+- sv-lang_10
+- sv-lang_9
+- veridian
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- circt
+- sv-lang_10
+- sv-lang_9
+- veridian
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- sv-lang_10
+- sv-lang_9
