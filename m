@@ -1,12 +1,12 @@
 From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] omp: init at 18.1.17
-Date: Mon, 17 Aug 2026 16:40:04 +0000
-Message-ID: <552262.rc3797266470@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2026 16:42:24 +0000
+Message-ID: <552262.rc3797279387@nixpkgs.nixlore.dev>
 In-Reply-To: <552262@nixpkgs.nixlore.dev>
 References: <552262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552262#discussion_r3797266470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552262#discussion_r3797279387
 X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/oh/oh-my-pi/package.nix b/pkgs/by-name/oh/oh-my-pi/package.nix
 > @@ -0,0 +1,240 @@
 > [...]
-> +  ++ lib.optionals withWaylandScreencast [ pipewire ];
+> +  passthru.node_modules = stdenv.mkDerivation {
+> +    pname = "oh-my-pi-node_modules";
+> +    inherit (finalAttrs) version src;
 > +
-> +  dontStrip = true;
-> +
-> +  env = {
-> +    RUSTC_BOOTSTRAP = "1";
-> +  }
-> +  // lib.optionalAttrs stdenv.hostPlatform.isx86_64 { RUSTFLAGS = "-C target-cpu=x86-64-v2"; }
+> +    impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
+> +      "GIT_PROXY_COMMAND"
+> +      "SOCKS_SERVER"
+> +    ];
 
-Why is the cpu flag necessary?
+Why do we need these?
