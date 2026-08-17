@@ -1,30 +1,51 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: load tcp_diag kernel module if tcpstat node collector is enabled
-Date: Mon, 17 Aug 2026 19:58:34 +0000
-Message-ID: <535387.rc3798391704@nixpkgs.nixlore.dev>
-In-Reply-To: <535387.rc3797054495@nixpkgs.nixlore.dev>
-References: <535387@nixpkgs.nixlore.dev> <535387.rc3797054495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] yocto-cooker: init at 1.5.0
+Date: Mon, 17 Aug 2026 21:59:22 +0000
+Message-ID: <535506.c5320751952@nixpkgs.nixlore.dev>
+In-Reply-To: <535506@nixpkgs.nixlore.dev>
+References: <535506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535387#discussion_r3798391704
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535506#issuecomment-5320751952
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
-> @@ -577,6 +577,18 @@ in
->          hardware.rtl-sdr.enable = mkDefault true;
->        })
->      ]
-> +    ++ [
-> +      (mkIf config.services.prometheus.exporters.node.enable {
-> +        # tcpstat depends on tcp_diag kernel module.
-> +        # If security.lockKernelModules is enabled, this module can't be loaded at runtime despite being required.
-> +        # Fix: load the kernel module if tcpstat is enabled.
+## :white_check_mark: `nixpkgs-review` result for [#535506](https://github.com/NixOS/nixpkgs/pull/535506)
 
-See below:
-```
-lib.elem "tcpstat" config.services.prometheus.exporters.node.enabledCollectors
-```
-Which is part of rfc42 freeform config in this very file. The example for node collectors is even explicitly in 442. *This is where that config is made*. I am still confused as to what you actually want here - i am changing what that setting does in the file that setting is defined, what else am i supposed to do in your mind?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`1426eb0`](https://github.com/Defelo/nixpkgs-review-gha/commit/1426eb0f2432c16ca2c139c349835d0584dfdcf8))
+
+Command: `nixpkgs-review pr 535506`
+Commit: [`783d4cee7d40ff4b383be7f86e3a11aa104f75e8`](https://github.com/NixOS/nixpkgs/commit/783d4cee7d40ff4b383be7f86e3a11aa104f75e8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/783d4cee7d40ff4b383be7f86e3a11aa104f75e8..pull/535506/head))
+Merge: [`04920448de94ea49316815ddbfe67c236662712e`](https://github.com/NixOS/nixpkgs/commit/04920448de94ea49316815ddbfe67c236662712e)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/32071560536/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yocto-cooker
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yocto-cooker
+
+---
+### `x86_64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- yocto-cooker
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- yocto-cooker
