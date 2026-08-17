@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "airone01" <airone01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wavelog: 3.0.2 -> 3.1.0
-Date: Mon, 17 Aug 2026 17:17:40 +0000
-Message-ID: <553559.c5318111414@nixpkgs.nixlore.dev>
-In-Reply-To: <553559@nixpkgs.nixlore.dev>
-References: <553559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad{,-vpn}: 2026.3 -> 2026.4
+Date: Mon, 17 Aug 2026 17:19:52 +0000
+Message-ID: <553630.c5318126924@nixpkgs.nixlore.dev>
+In-Reply-To: <553630@nixpkgs.nixlore.dev>
+References: <553630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553559#issuecomment-5318111414
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553630#issuecomment-5318126924
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Sorry that isn't what I meant, I meant that I was coming home soon. But I did run a nixpkgs-review remotely that I canceled now. Thanks for the heads up.
