@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just-lsp: 0.6.1 -> 0.6.2
-Date: Mon, 17 Aug 2026 07:28:26 +0000
-Message-ID: <553548.merged.1786951706@nixpkgs.nixlore.dev>
-In-Reply-To: <553548@nixpkgs.nixlore.dev>
-References: <553548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syswatch: 0.8.0 -> 0.9.0
+Date: Mon, 17 Aug 2026 07:32:21 +0000
+Message-ID: <553553.r4949351986@nixpkgs.nixlore.dev>
+In-Reply-To: <553553@nixpkgs.nixlore.dev>
+References: <553553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553548
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553553#pullrequestreview-4949351986
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79b76a1b82e2e0a380b8bee98ed63af8089912ff.
+Approved.
+
+Reviewed-by: tomasriveral <tomasriveral@users.noreply.github.com>
