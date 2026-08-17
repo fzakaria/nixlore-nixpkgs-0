@@ -1,17 +1,15 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "ChickenChunk579" <ChickenChunk579@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: remove obsolete rpcServer workaround
-Date: Mon, 17 Aug 2026 14:20:58 +0000
-Message-ID: <553057.c5317020425@nixpkgs.nixlore.dev>
-In-Reply-To: <553057@nixpkgs.nixlore.dev>
-References: <553057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usagi: init at 1.3.0
+Date: Mon, 17 Aug 2026 14:46:03 +0000
+Message-ID: <553332.closed.1786977963@nixpkgs.nixlore.dev>
+In-Reply-To: <553332@nixpkgs.nixlore.dev>
+References: <553332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553057#issuecomment-5317020425
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553332
+X-GitHub-Login: ChickenChunk579
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Might be worth keeping around incase older versions will use it, but I don't think that will ever happen, and even if it does we can just look here or older commits.
-
-I'm happy to merge this if other maintainers are as well.
+Closed without merging.
