@@ -1,92 +1,70 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] nixos/tests: disable nix in most tests
-Date: Mon, 17 Aug 2026 21:51:39 +0000
-Message-ID: <553728.patch.cdec91b7c259@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] nixos/nixos-containers: support nix.enable = false
+Date: Mon, 17 Aug 2026 21:51:40 +0000
+Message-ID: <553728.patch.4c9db6cedbb2@nixpkgs.nixlore.dev>
 In-Reply-To: <553728@nixpkgs.nixlore.dev>
 References: <553728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553728/commits/cdec91b7c2594dfd22ee1bc6a82a2223219bb41a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553728/commits/4c9db6cedbb2db0d454c1434f9e65f27259240f6
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Goal: reduce the reverse dependency closure of the `nix` package
----
- .../writing-nixos-tests.section.md            |  6 ++++
- nixos/tests/all-tests.nix                     | 30 ++++++++++++++++++-
- 2 files changed, 35 insertions(+), 1 deletion(-)
+The container tests generally don't need this, it seems to work fine
+so far, and this could genuinely be useful in image-based deployments.
 
-diff --git a/nixos/doc/manual/development/writing-nixos-tests.section.md b/nixos/doc/manual/development/writing-nixos-tests.section.md
-index ef5dc6984c2d..a6c16f02077f 100644
---- a/nixos/doc/manual/development/writing-nixos-tests.section.md
-+++ b/nixos/doc/manual/development/writing-nixos-tests.section.md
-@@ -92,6 +92,10 @@ cd /my/git/clone/of/nixpkgs
- nix-build -A nixosTests.hostname
- ```
- 
-+In-tree tests run with a few changes to defaults, notably
-+- The `pkgs.*` are read only by default. You can opt out with `node.pkgsReadOnly = false;` at the test level.
-+- `nix.enable` defaults to `false` to reduce build closure size; in particular the reverse build closure of `nix` and its dependencies.
-+
- ### Testing outside the NixOS project {#sec-call-nixos-test-outside-nixos}
- 
- Outside the `nixpkgs` repository, you can use the `runNixOSTest` function from
-@@ -110,6 +114,8 @@ pkgs.testers.runNixOSTest {
- 
- `runNixOSTest` returns a derivation that runs the test.
- 
-+Out-of-tree tests evaluate with a set of defaults that balances the principle of least surprise in the general case, but has a few differences from in-tree NixOS tests. See [Testing within NixOS](#sec-call-nixos-test-in-nixos).
-+
- ## Test machines {#ssec-nixos-test-machines}
- 
- A NixOS test usually consists of one or more test machines. Each machine is either a
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 647f548ba3d3..86c05598be91 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -105,6 +105,34 @@ let
-       ];
-     };
- 
-+  /**
-+    The test framework as exposed through its [other entrypoints] has defaults
-+    that are most suitable for external usage.
-+
-+    This module adjusts it for the particular, important use case of
-+    NixOS *as packaged in the nixpkgs repo*.
-+
-+    [other entrypoints]: https://nixos.org/manual/nixos/stable/#sec-calling-nixos-tests
-+  */
-+  localTestOverrides =
-+    { lib, ... }:
-+    {
-+      _class = "nixosTest";
-+      # for error messages, pseudo-url in no particular format
-+      _file = "nixpkgs/nixos/tests/all-tests.nix#localTestOverrides";
-+      imports = [
-+        ./read-only-pkgs.nix
-+      ];
-+      extraBaseModules = {
-+        _file = "nixpkgs/nixos/tests/all-tests.nix#localTestOverrides-extraBaseModules";
-+        # tag(no-nix-by-default): we exclude nix from the tests *here* to keep a
-+        #   small reverse closure for nix package updates among other things.
-+        #   Out-of-tree usages get nix by default as usual.
-+        #   See https://nixos.org/manual/nixos/unstable/#sec-call-nixos-test-outside-nixos
-+        config.nix.enable = lib.mkDefault false;
-+      };
-+    };
-+
-   inherit
-     (rec {
-       doRunTest =
-@@ -112,7 +140,7 @@ let
-         ((import ../lib/testing-python.nix { inherit system pkgs; }).evalTest {
-           imports = [
-             arg
--            ./read-only-pkgs.nix
-+            localTestOverrides
-           ];
-         }).config.result;
-       findTests =
+Why an error instead of inheriting the setting?
+Containers do not and should not inherit a parent setting like this.
+If a container declares requiring too much, that's the mistake.
+If the host does not support a container's declared environment, that's
+a host problem.
+If the container inherits the setting from the parent, the container's
+configuration is not respected.
+
+Example of the error message:
+nodes.machine.containers.web-noip requires a Nix daemon but the host does not provided it, as option nodes.machine.nix.daemon.enable is disabled
+---
+ nixos/modules/virtualisation/nixos-containers.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+index ea904528caec..b76bc8267df6 100644
+--- a/nixos/modules/virtualisation/nixos-containers.nix
++++ b/nixos/modules/virtualisation/nixos-containers.nix
+@@ -1,6 +1,7 @@
+ {
+   config,
+   lib,
++  options,
+   pkgs,
+   utils,
+   ...
+@@ -201,8 +202,12 @@ let
+       --notify-ready=yes \
+       --kill-signal=SIGRTMIN+3 \
+       --bind-ro=/nix/store:/nix/store$NIX_BIND_OPT \
+-      --bind-ro=/nix/var/nix/db:/nix/var/nix/db$NIX_BIND_OPT \
+-      --bind-ro=/nix/var/nix/daemon-socket:/nix/var/nix/daemon-socket$NIX_BIND_OPT \
++      ${optionalString config.nix.enable "--bind-ro=/nix/var/nix/db:/nix/var/nix/db$NIX_BIND_OPT"} \
++      ${
++        optionalString (
++          config.nix.enable && config.nix.daemon.enable
++        ) "--bind-ro=/nix/var/nix/daemon-socket:/nix/var/nix/daemon-socket$NIX_BIND_OPT"
++      } \
+       --bind="/nix/var/nix/profiles/per-container/$INSTANCE:/nix/var/nix/profiles$NIX_BIND_OPT" \
+       --bind="/nix/var/nix/gcroots/per-container/$INSTANCE:/nix/var/nix/gcroots$NIX_BIND_OPT" \
+       ${optionalString (!cfg.ephemeral) "--link-journal=try-guest"} \
+@@ -994,7 +999,10 @@ in
+           mapper =
+             name: cfg:
+             optional (cfg.networkNamespace != null && (cfg.privateNetwork || cfg.interfaces != [ ]))
+-              "containers.${name}.networkNamespace is mutally exclusive to containers.${name}.privateNetwork and containers.${name}.interfaces.";
++              "containers.${name}.networkNamespace is mutally exclusive to containers.${name}.privateNetwork and containers.${name}.interfaces."
++            ++
++              optional (cfg.config.nix.enable && cfg.config.nix.daemon.enable && !config.nix.daemon.enable)
++                "${options.containers}.${strings.escapeNixIdentifier name} requires a Nix daemon but the host does not provided it, as option ${options.nix.daemon.enable} is disabled";
+         in
+         mkMerge (mapAttrsToList mapper config.containers);
+     }
