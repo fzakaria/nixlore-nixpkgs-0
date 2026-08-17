@@ -1,10 +1,12 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs.pkgs.project-nix-store: init at 0.11.0
-Date: Mon, 17 Aug 2026 23:27:31 +0000
-Message-ID: <553752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs.pkgs.project-nix-store: init at 0.11.0
+Date: Mon, 17 Aug 2026 23:27:32 +0000
+Message-ID: <553752.patch.d0cf177a5be5@nixpkgs.nixlore.dev>
+In-Reply-To: <553752@nixpkgs.nixlore.dev>
+References: <553752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553752/commits/d0cf177a5be5df6bdd84996025c8b466aa88d8b5
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,54 +14,74 @@ Content-Transfer-Encoding: 8bit
 
 Project backend for Nix-like store
 
-- [NonGNU ELPA homepage](https://elpa.nongnu.org/nongnu/project-nix-store.html)
-- [git repo](https://github.com/jian-lin/project-nix-store)
-```
-This package is a `project.el' backend for Nix-like store.  Each store
-path, if it is a directory, is a project root.  See `project-root' for
-store path definition.
-
-At the time of writing, this package also supports Guix store.
-
-This package eases operations on store files with the help of project
-interfaces described in Info node `Projects'.  For example, while
-visiting a file under a store path, use `project-find-file' to quickly
-visit another file under the same store path.
-```
-I am the author of this package.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- https://elpa.nongnu.org/nongnu/project-nix-store.html
+- https://github.com/jian-lin/project-nix-store
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553752
-base-commit: ab2c1b9ed105fea891a6b914c445071fd9df822d
+ .../elisp-packages/nongnu-devel-generated.nix | 21 +++++++++++++++++++
+ .../emacs/elisp-packages/nongnu-generated.nix | 21 +++++++++++++++++++
+ 2 files changed, 42 insertions(+)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-generated.nix
+index 161f4cefb541..3e53070c5b05 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-generated.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-generated.nix
+@@ -4684,6 +4684,27 @@
+       };
+     }
+   ) { };
++  project-nix-store = callPackage (
++    {
++      elpaBuild,
++      fetchurl,
++      lib,
++    }:
++    elpaBuild {
++      pname = "project-nix-store";
++      ename = "project-nix-store";
++      version = "0.11.0.0.20260907.0";
++      src = fetchurl {
++        url = "https://elpa.nongnu.org/nongnu-devel/project-nix-store-0.11.0.0.20260907.0.tar";
++        sha256 = "05mzkzwb45s5ls7b6jac7pnp9q6icrhi3cngkqd70rskphn8vfyb";
++      };
++      packageRequires = [ ];
++      meta = {
++        homepage = "https://elpa.nongnu.org/nongnu-devel/project-nix-store.html";
++        license = lib.licenses.free;
++      };
++    }
++  ) { };
+   projectile = callPackage (
+     {
+       compat,
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
+index 0c643b8a9591..7ade72c6c784 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
+@@ -4708,6 +4708,27 @@
+       };
+     }
+   ) { };
++  project-nix-store = callPackage (
++    {
++      elpaBuild,
++      fetchurl,
++      lib,
++    }:
++    elpaBuild {
++      pname = "project-nix-store";
++      ename = "project-nix-store";
++      version = "0.11.0";
++      src = fetchurl {
++        url = "https://elpa.nongnu.org/nongnu/project-nix-store-0.11.0.tar";
++        sha256 = "1f3xsmxfppg5z23pkl1wids359ivhsqlzs6p4s3vaaclxrwrq6kf";
++      };
++      packageRequires = [ ];
++      meta = {
++        homepage = "https://elpa.nongnu.org/nongnu/project-nix-store.html";
++        license = lib.licenses.free;
++      };
++    }
++  ) { };
+   projectile = callPackage (
+     {
+       compat,
