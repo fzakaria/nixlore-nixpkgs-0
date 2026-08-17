@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomacs: 3.23.1 -> 3.23.3
-Date: Mon, 17 Aug 2026 22:10:26 +0000
-Message-ID: <544538.merged.1787004626@nixpkgs.nixlore.dev>
-In-Reply-To: <544538@nixpkgs.nixlore.dev>
-References: <544538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hexpatch: 1.12.6 -> 1.13.0
+Date: Mon, 17 Aug 2026 22:13:34 +0000
+Message-ID: <544302.merged.1787004814@nixpkgs.nixlore.dev>
+In-Reply-To: <544302@nixpkgs.nixlore.dev>
+References: <544302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544302
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e883764fc7be445cb002bccfc266239c412334f0.
+Merged into master as 90d8e669e3474307af9cf728590dc22b5ced164d.
