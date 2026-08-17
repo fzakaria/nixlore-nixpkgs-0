@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gonzo: 0.3.0 -> 0.4.3
-Date: Mon, 17 Aug 2026 21:38:37 +0000
-Message-ID: <542327.merged.1787002717@nixpkgs.nixlore.dev>
-In-Reply-To: <542327@nixpkgs.nixlore.dev>
-References: <542327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarp: 3.12.2 -> 4.0.0
+Date: Mon, 17 Aug 2026 21:41:53 +0000
+Message-ID: <542192.merged.1787002913@nixpkgs.nixlore.dev>
+In-Reply-To: <542192@nixpkgs.nixlore.dev>
+References: <542192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542192
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ddb3bc51f477af50ed5b9ffa3618b4c0b775f1c3.
+Merged into master as df7910b39dca135507751a695525b480eb490812.
