@@ -1,30 +1,27 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "willshuttleworth" <willshuttleworth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omp: init at 18.1.17
-Date: Mon, 17 Aug 2026 17:20:44 +0000
-Message-ID: <552262.rc3797491913@nixpkgs.nixlore.dev>
-In-Reply-To: <552262.rc3797262409@nixpkgs.nixlore.dev>
-References: <552262@nixpkgs.nixlore.dev> <552262.rc3797262409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bulletty: 0.2.2 -> 0.3.0
+Date: Mon, 17 Aug 2026 17:22:39 +0000
+Message-ID: <552508.rc3797501565@nixpkgs.nixlore.dev>
+In-Reply-To: <552508.rc3797449420@nixpkgs.nixlore.dev>
+References: <552508@nixpkgs.nixlore.dev> <552508.rc3797449420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552262#discussion_r3797491913
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552508#discussion_r3797501565
+X-GitHub-Login: willshuttleworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/oh/oh-my-pi/package.nix b/pkgs/by-name/oh/oh-my-pi/package.nix
-> @@ -0,0 +1,240 @@
+> diff --git a/pkgs/by-name/bu/bulletty/package.nix b/pkgs/by-name/bu/bulletty/package.nix
+> @@ -10,27 +11,40 @@
 > [...]
 > +
-> +      mkdir -p $out
-> +      find . -type d -name node_modules -exec cp -R --parents {} $out \;
-> +
-> +      runHook postInstall
-> +    '';
-> +
-> +    dontFixup = true;
+> +  # Upstream test binds a localhost TCP listener
+> +  __darwinAllowLocalNetworking = true;
+> +  sandboxProfile = ''
+> +    (allow mach-lookup
+> +     (global-name "com.apple.FSEvents")
+> +     (com.apple.SystemConfiguration.configd)
+> +  '';
 
-```suggestion
-    # Prevents breaking symlinks in node_modules
-    dontFixup = true;
-```
+oops, thanks for reviewing. I just applied the fix.
