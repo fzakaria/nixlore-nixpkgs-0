@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termius: 9.39.0 -> 9.43.1
-Date: Mon, 17 Aug 2026 18:59:10 +0000
-Message-ID: <538152.merged.1786993150@nixpkgs.nixlore.dev>
-In-Reply-To: <538152@nixpkgs.nixlore.dev>
-References: <538152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] millennium: init at 3.6.2
+Date: Mon, 17 Aug 2026 19:32:56 +0000
+Message-ID: <538226.rc3798235695@nixpkgs.nixlore.dev>
+In-Reply-To: <538226.rc3795870678@nixpkgs.nixlore.dev>
+References: <538226@nixpkgs.nixlore.dev> <538226.rc3795870678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538152
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538226#discussion_r3798235695
+X-GitHub-Login: DrymarchonShaun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72b81d00ff6607ddba3fd9b346cdf11d73e5df02.
+> diff --git a/pkgs/by-name/mi/millennium/package.nix b/pkgs/by-name/mi/millennium/package.nix
+> @@ -0,0 +1,178 @@
+> [...]
+> +
+> +    buildPhase = ''
+> +      bun install --frozen-lockfile
+> +    '';
+> +
+> +    installPhase = ''
+> +      mkdir -p $out/src
+> +      cp -a . "$out/src/typescript"
+
+Yes, there is, I'll fix it. The bun2nix stuff isn't in nixpkgs yet, unfortunately.
