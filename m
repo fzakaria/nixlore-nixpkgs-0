@@ -1,17 +1,17 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Ioquake3: fix riscv cross-compiation
-Date: Mon, 17 Aug 2026 17:17:55 +0000
-Message-ID: <550737.r4952973349@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2026 17:18:45 +0000
+Message-ID: <550737.c5318118973@nixpkgs.nixlore.dev>
 In-Reply-To: <550737@nixpkgs.nixlore.dev>
 References: <550737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550737#pullrequestreview-4952973349
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550737#issuecomment-5318118973
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: dwt <dwt@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7415
