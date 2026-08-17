@@ -1,43 +1,51 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "SamirTalwar" <SamirTalwar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] luaPackages.tree-sitter-teal: 0.0.35-1 -> 0.0.37-1
-Date: Mon, 17 Aug 2026 21:24:28 +0000
-Message-ID: <553718.patch.6fcee1d5fcfa@nixpkgs.nixlore.dev>
-In-Reply-To: <553718@nixpkgs.nixlore.dev>
-References: <553718@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phanpy: init at 2026.08.08.e6a2887
+Date: Mon, 17 Aug 2026 21:30:30 +0000
+Message-ID: <553720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553718/commits/6fcee1d5fcfade19938ad547eab6c04872162aa1
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553720
+X-GitHub-Login: SamirTalwar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Adds the package [Phanpy](https://github.com/cheeaun/phanpy) at version [2026.08.08.e6a2887](https://github.com/cheeaun/phanpy/releases/tag/2026.08.08.e6a2887).
 
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 33c4893e2a6c..6385c6eb3e01 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -6658,15 +6658,15 @@ final: prev: {
-     }:
-     buildLuarocksPackage {
-       pname = "tree-sitter-teal";
--      version = "0.0.35-1";
-+      version = "0.0.37-1";
-       knownRockspec =
-         (fetchurl {
--          url = "mirror://luarocks/tree-sitter-teal-0.0.35-1.rockspec";
--          sha256 = "06g2i3y3gmyz17v9gxwswa9db544nyhd5mx4zq3lihrshbbf6r10";
-+          url = "mirror://luarocks/tree-sitter-teal-0.0.37-1.rockspec";
-+          sha256 = "16v1r92w8zisgizys99ir2wkvwmf4fcpddznxg3fyxbqr67hyy5c";
-         }).outPath;
-       src = fetchzip {
--        url = "https://github.com/euclidianAce/tree-sitter-teal/archive/05d276e737055e6f77a21335b7573c9d3c091e2f.zip";
--        sha256 = "1g1zk47a8jcwac0j60mlfv56mhlhbf6f77vjkx4vsfbrryprcfi4";
-+        url = "https://github.com/euclidianAce/tree-sitter-teal/archive/ac6b42ffb23d5d52b582c02508dd3524ac0ba3df.zip";
-+        sha256 = "15dnrvw4xp7gv9b7x825svrnaxjr40bv8crdl5v7xj0np9lrkwzj";
-       };
- 
-       disabled = luaOlder "5.1";
+Phanpy is "a minimalistic opinionated Mastodon web client".
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553720
+base-commit: 0d4f4bfefa7a56c841505d91a01245a3968df92a
