@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxcd-operator-mcp: 0.52.0 -> 0.58.0
-Date: Mon, 17 Aug 2026 19:47:51 +0000
-Message-ID: <541120.merged.1786996071@nixpkgs.nixlore.dev>
-In-Reply-To: <541120@nixpkgs.nixlore.dev>
-References: <541120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] transgui: 5.18.0-unstable-2026-02-24 -> 5.18.0-unstable-2026-08-09
+Date: Mon, 17 Aug 2026 19:50:22 +0000
+Message-ID: <541228.c5319495492@nixpkgs.nixlore.dev>
+In-Reply-To: <541228@nixpkgs.nixlore.dev>
+References: <541228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541228#issuecomment-5319495492
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6539d50bc5e6843301985d02ad0be71d898e2bc8.
+Doesn't build, closing.
