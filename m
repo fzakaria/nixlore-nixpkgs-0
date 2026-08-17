@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] simplescreenrecorder: 0.4.4-unstable-2026-05-23 -> 0.4.4-unstable-2026-08-15
-Date: Mon, 17 Aug 2026 19:58:13 +0000
-Message-ID: <552875.merged.1786996693@nixpkgs.nixlore.dev>
-In-Reply-To: <552875@nixpkgs.nixlore.dev>
-References: <552875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jfrog-cli: 2.118.0 -> 2.120.0
+Date: Mon, 17 Aug 2026 20:35:05 +0000
+Message-ID: <553044.r4954353724@nixpkgs.nixlore.dev>
+In-Reply-To: <553044@nixpkgs.nixlore.dev>
+References: <553044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552875
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553044#pullrequestreview-4954353724
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63dbb673ddee60116a521a909bd3f5426e6b3223.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
