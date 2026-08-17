@@ -1,23 +1,15 @@
 From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mdbook-rss-feed: tell the difference with the full package
-Date: Mon, 17 Aug 2026 23:35:27 +0000
-Message-ID: <553380.rc3799553174@nixpkgs.nixlore.dev>
-In-Reply-To: <553380.patch.36a95019eda5@nixpkgs.nixlore.dev>
-References: <553380@nixpkgs.nixlore.dev> <553380.patch.36a95019eda5@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2026 23:35:46 +0000
+Message-ID: <553380.r4955425863@nixpkgs.nixlore.dev>
+In-Reply-To: <553380@nixpkgs.nixlore.dev>
+References: <553380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553380#discussion_r3799553174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553380#pullrequestreview-4955425863
 X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/md/mdbook-rss-feed-full/package.nix b/pkgs/by-name/md/mdbook-rss-feed-full/package.nix
-> @@ -0,0 +1,9 @@
-> +{
-> +  mdbook-rss-feed,
-> +  ...
-
-No `...` please. This allows for checking incorrectly passed overrides.
-
-If someone is trying to do `mdbook-rss-feed-full.override { withAtom = false; }`, with a `...` it would just be silently ignored
+Changes requested.
