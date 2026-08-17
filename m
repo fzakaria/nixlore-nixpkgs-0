@@ -1,17 +1,24 @@
-From: "pseudocc" <pseudocc@users.noreply.github.com>
+From: "pmyjavec" <pmyjavec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] intel-npu-driver: 1.28.0 -> 1.35.0
-Date: Mon, 17 Aug 2026 03:20:33 +0000
-Message-ID: <553510.c5311387214@nixpkgs.nixlore.dev>
-In-Reply-To: <553510@nixpkgs.nixlore.dev>
-References: <553510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terragrunt: 1.1.2 -> 1.1.3
+Date: Mon, 17 Aug 2026 03:21:38 +0000
+Message-ID: <553512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553510#issuecomment-5311387214
-X-GitHub-Login: pseudocc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553512
+X-GitHub-Login: pmyjavec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think these commits should be merged into master.
+## Summary
+- Bump terragrunt from 1.1.2 to 1.1.3
 
-Sorry, I was confused in #549075, I thought that `staging-nixos` would somehow merge back to `master`.
+https://github.com/gruntwork-io/terragrunt/releases/tag/v1.1.3
+
+## Test plan
+- [x] `nix build .#terragrunt` succeeds
+- [x] `terragrunt --version` reports `v1.1.3`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553512
+base-commit: c5122232519df97ff79bb28d6836de4fe22edbb7
