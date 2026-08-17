@@ -1,12 +1,12 @@
 From: "kubukoz" <kubukoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] mill: 1.1.7 -> 1.1.8, rework update script
-Date: Mon, 17 Aug 2026 19:16:53 +0000
-Message-ID: <552787.r4953802945@nixpkgs.nixlore.dev>
-In-Reply-To: <552787@nixpkgs.nixlore.dev>
-References: <552787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] sbt: 1.12.13 -> 2.0.6, move to by-name, misc fixes
+Date: Mon, 17 Aug 2026 19:17:38 +0000
+Message-ID: <552788.r4953808220@nixpkgs.nixlore.dev>
+In-Reply-To: <552788@nixpkgs.nixlore.dev>
+References: <552788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552787#pullrequestreview-4953802945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552788#pullrequestreview-4953808220
 X-GitHub-Login: kubukoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
