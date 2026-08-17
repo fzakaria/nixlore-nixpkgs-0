@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.resend: 2.35.0 -> 2.36.0
-Date: Mon, 17 Aug 2026 20:59:16 +0000
-Message-ID: <553325.r4954520065@nixpkgs.nixlore.dev>
-In-Reply-To: <553325@nixpkgs.nixlore.dev>
-References: <553325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zensical: 0.0.53 -> 0.0.55
+Date: Mon, 17 Aug 2026 20:59:33 +0000
+Message-ID: <553361.merged.1787000373@nixpkgs.nixlore.dev>
+In-Reply-To: <553361@nixpkgs.nixlore.dev>
+References: <553361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553325#pullrequestreview-4954520065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553361
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 98ac524892cf214c1845b47e21df44a1c1c775d0.
