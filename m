@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brave, brave-origin: 1.93.129 -> 1.93.136
-Date: Mon, 17 Aug 2026 00:34:42 +0000
-Message-ID: <552835.merged.1786926882@nixpkgs.nixlore.dev>
-In-Reply-To: <552835@nixpkgs.nixlore.dev>
-References: <552835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] harmonist: fix src hash, modernize
+Date: Mon, 17 Aug 2026 00:36:14 +0000
+Message-ID: <552868.r4947725391@nixpkgs.nixlore.dev>
+In-Reply-To: <552868@nixpkgs.nixlore.dev>
+References: <552868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552835
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552868#pullrequestreview-4947725391
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2a6f2e39c6ccdc749f54e2aa8b53d8a90dd0293.
+Changes requested.
+
+same hash twice!
