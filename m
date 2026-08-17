@@ -1,31 +1,15 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-7_0: 7.0.39 -> 7.0.40
-Date: Mon, 17 Aug 2026 01:17:40 +0000
-Message-ID: <553489.c5310734280@nixpkgs.nixlore.dev>
-In-Reply-To: <553489@nixpkgs.nixlore.dev>
-References: <553489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.unidata-blocks: 0.0.25 -> 0.0.26
+Date: Mon, 17 Aug 2026 01:18:40 +0000
+Message-ID: <553125.merged.1786929520@nixpkgs.nixlore.dev>
+In-Reply-To: <553125@nixpkgs.nixlore.dev>
+References: <553125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553489#issuecomment-5310734280
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553125
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 553489 --additional-package nixosTests.mongodb`
-Commit: `d6e761a9557061da749b62192da8f077511857f6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.mongodb
-
-  :white_check_mark: 1 package built:
-
-- mongodb (mongodb-7_0)
+Merged into master as 6c3e2964df5d3c9b1c9ff33e4be10a90139a2070.
