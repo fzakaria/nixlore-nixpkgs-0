@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-pubsub: 2.39.0 -> 2.39.1
-Date: Mon, 17 Aug 2026 13:05:20 +0000
-Message-ID: <550978.merged.1786971920@nixpkgs.nixlore.dev>
-In-Reply-To: <550978@nixpkgs.nixlore.dev>
-References: <550978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] qt6: fix cross for most modules
+Date: Mon, 17 Aug 2026 13:17:31 +0000
+Message-ID: <550761.c5316581727@nixpkgs.nixlore.dev>
+In-Reply-To: <550761@nixpkgs.nixlore.dev>
+References: <550761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550978
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550761#issuecomment-5316581727
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb98ba9736365498630a89962e4f81345871f049.
+@doronbehar FYI, I'll be getting back to this at some point, but I distracted myself by the low-level `strictDeps` / `structuredAttrs` stuff and I'd like to get that (mostly) handled first.
