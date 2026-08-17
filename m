@@ -1,27 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libiconv: enable strictDeps, enable structuredAttrs, modernize
-Date: Mon, 17 Aug 2026 20:10:12 +0000
-Message-ID: <551472.rc3798462830@nixpkgs.nixlore.dev>
-In-Reply-To: <551472.rc3796262592@nixpkgs.nixlore.dev>
-References: <551472@nixpkgs.nixlore.dev> <551472.rc3796262592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flame: init at 2.4.0, add NixOS module
+Date: Mon, 17 Aug 2026 20:31:07 +0000
+Message-ID: <551448.rc3798590359@nixpkgs.nixlore.dev>
+In-Reply-To: <551448.rc3797215281@nixpkgs.nixlore.dev>
+References: <551448@nixpkgs.nixlore.dev> <551448.rc3797215281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551472#discussion_r3798462830
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551448#discussion_r3798590359
+X-GitHub-Login: DerGrumpf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libiconv/default.nix b/pkgs/development/libraries/libiconv/default.nix
-> @@ -10,13 +10,13 @@
+> diff --git a/nixos/modules/services/web-apps/flame.nix b/nixos/modules/services/web-apps/flame.nix
+> @@ -0,0 +1,577 @@
 > [...]
-> +stdenv.mkDerivation (finalAttrs: {
->    pname = "libiconv";
->    version = "1.19";
->  
->    src = fetchurl {
-> -    url = "mirror://gnu/libiconv/${pname}-${version}.tar.gz";
-> -    sha256 = "sha256-iN2WqMBGTsoUT8eRrmDNMc2O54Mh5nOX4l/AlcShmqY=";
-> +    url = "mirror://gnu/libiconv/libiconf-${finalAttrs.version}.tar.gz";
+> +        type = lib.types.bool;
+> +        default = true;
+> +        description = "Whether newly added apps are pinned by default.";
+> +      };
+> +
+> +      pinCategoriesByDefault = lib.mkOption {
+> +        type = lib.types.bool;
+> +        default = true;
 
-Hah, I made a completely different error: the top-level `libiconv` attribute is not always this package, I needed to build `libiconvReal` for that. Verified CA hashes again; this PR should still be okay.
+I personally don't like freeform options, since it requires the other end of the line to have documentation in place, which isn't the case for flame at all and keeps the module selfcontained against the upstream software.
