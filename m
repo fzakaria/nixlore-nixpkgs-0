@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gildas: 20260601_a -> 20260801_a
-Date: Mon, 17 Aug 2026 09:00:49 +0000
-Message-ID: <550568.merged.1786957249@nixpkgs.nixlore.dev>
-In-Reply-To: <550568@nixpkgs.nixlore.dev>
-References: <550568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] eilmeldung: init at 1.7.2
+Date: Mon, 17 Aug 2026 11:47:41 +0000
+Message-ID: <550571.closed.1786967261@nixpkgs.nixlore.dev>
+In-Reply-To: <550571@nixpkgs.nixlore.dev>
+References: <550571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550568
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550571
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7cfa2d12cdc411cb66386156f528cb4b081d089.
+Closed without merging.
