@@ -1,13 +1,13 @@
-From: "jkachmar" <jkachmar@users.noreply.github.com>
+From: "tuxy" <tuxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] honeycomb-refinery: 3.2.2 -> 3.3.0
-Date: Mon, 17 Aug 2026 01:50:38 +0000
-Message-ID: <553488.c5310891092@nixpkgs.nixlore.dev>
-In-Reply-To: <553488@nixpkgs.nixlore.dev>
-References: <553488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2026-08-06 -> 0-unstable-2026-08-13
+Date: Mon, 17 Aug 2026 01:52:08 +0000
+Message-ID: <553217.c5310898015@nixpkgs.nixlore.dev>
+In-Reply-To: <553217@nixpkgs.nixlore.dev>
+References: <553217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553488#issuecomment-5310891092
-X-GitHub-Login: jkachmar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553217#issuecomment-5310898015
+X-GitHub-Login: tuxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
