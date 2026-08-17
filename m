@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.sumologic_sumologic: 3.2.10 -> 3.3.0
-Date: Mon, 17 Aug 2026 22:53:54 +0000
-Message-ID: <553733.merged.1787007234@nixpkgs.nixlore.dev>
-In-Reply-To: <553733@nixpkgs.nixlore.dev>
-References: <553733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-mobile2: 0.22.4 -> 0.22.5
+Date: Mon, 17 Aug 2026 22:54:31 +0000
+Message-ID: <553702.merged.1787007271@nixpkgs.nixlore.dev>
+In-Reply-To: <553702@nixpkgs.nixlore.dev>
+References: <553702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553733
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553702
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9125527de6e26d7e3b940e10c1693b5f0375c4fa.
+Merged into master as 39f41e6a0e32a358baffeb4a8e500b2ae23adf57.
