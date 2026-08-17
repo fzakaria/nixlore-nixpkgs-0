@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meld: 3.23.1 -> 3.24.0
+Subject: Re: [PATCH 0/1] iprange: 2.0.0 -> 2.1.1
 Date: Mon, 17 Aug 2026 07:08:15 +0000
-Message-ID: <533583.merged.1786950495@nixpkgs.nixlore.dev>
-In-Reply-To: <533583@nixpkgs.nixlore.dev>
-References: <533583@nixpkgs.nixlore.dev>
+Message-ID: <533628.merged.1786950495@nixpkgs.nixlore.dev>
+In-Reply-To: <533628@nixpkgs.nixlore.dev>
+References: <533628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533628
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28fd0f70d8f47104cef585d54df1c6f30f8920cf.
+Merged into master as 7c31e9c04249bb656c838b212113491b552f07c1.
