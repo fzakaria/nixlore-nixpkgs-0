@@ -1,49 +1,15 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/57] nixos/top-level: drop legacy systemBuilderArgs.perl
-Date: Mon, 17 Aug 2026 11:25:09 +0000
-Message-ID: <553626.patch.bade7e638e4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/57] Merge master into staging-nixos
+Date: Mon, 17 Aug 2026 11:25:10 +0000
+Message-ID: <553626.patch.45c445ba2b06@nixpkgs.nixlore.dev>
 In-Reply-To: <553626@nixpkgs.nixlore.dev>
 References: <553626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553626/commits/bade7e638e4c740fdece3d74387806f81c34d11c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553626/commits/45c445ba2b06440e36f294f8850a80bc5ecafbf5
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it possible to build a system without Perl at all.
-
-The actual original consumer of this perl environment was
-`nixos/modules/system/activation/switch-to-configuration.pl`, which was
-deleted in c59d4343f9b113d85bcab2be9fe5a122711bd597, (replaced by Rust
-switch-to-configuration-ng). That commit did not touch `top-level.nix`
-or `activatable-system.nix`, so this Perl environment was left behind
-even though its original (and, as far as I could trace, only) in-tree
-consumer was gone.
-
-Any out-of-tree/third-party activation script that happens to read this
-`perl` variable will break but can be easily fixed by simply
-reintroducing the deleted assignment. Nixpkgs doesn't have any such
-consumers so it seems.
----
- nixos/modules/system/activation/top-level.nix | 6 ------
- 1 file changed, 6 deletions(-)
-
-diff --git a/nixos/modules/system/activation/top-level.nix b/nixos/modules/system/activation/top-level.nix
-index 7ada1c4ae29f..d13cde4eb098 100644
---- a/nixos/modules/system/activation/top-level.nix
-+++ b/nixos/modules/system/activation/top-level.nix
-@@ -354,12 +354,6 @@ in
-       # but some other script might still depend on them, although unlikely.
-       installBootLoader = config.system.build.installBootLoader;
-       distroId = config.system.nixos.distroId;
--      perl = pkgs.perl.withPackages (
--        p: with p; [
--          ConfigIniFiles
--          FileSlurp
--        ]
--      );
-       # End if legacy environment variables
- 
-       preSwitchCheck = lib.mkIf (
+[nixlore: commit 45c445ba2b06440e36f294f8850a80bc5ecafbf5 is a merge and has no patch of its own.]
