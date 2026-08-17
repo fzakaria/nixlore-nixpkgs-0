@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport staging-26.05] nixVersions.nix_2_35: init at 2.35.2
-Date: Mon, 17 Aug 2026 09:23:41 +0000
-Message-ID: <553577.closed.1786958621@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2026 09:23:43 +0000
+Message-ID: <553577.reopened.1786958623@nixpkgs.nixlore.dev>
 In-Reply-To: <553577@nixpkgs.nixlore.dev>
 References: <553577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
