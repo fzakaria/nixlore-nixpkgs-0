@@ -1,49 +1,47 @@
-From: "KangaZero" <KangaZero@users.noreply.github.com>
+From: "KangaZero" <samuelyongw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dua: 2.41.1 -> 2.42.1
-Date: Mon, 17 Aug 2026 05:38:16 +0000
-Message-ID: <553530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dua: 2.41.1 -> 2.42.1
+Date: Mon, 17 Aug 2026 05:38:17 +0000
+Message-ID: <553530.patch.ed8def4845c5@nixpkgs.nixlore.dev>
+In-Reply-To: <553530@nixpkgs.nixlore.dev>
+References: <553530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553530/commits/ed8def4845c5a0fa0a5f4ee76b6ef2cdc052e0e4
 X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am sure the bot would eventually bump up the version, but I also wanted to bump it up.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553530
-base-commit: d00a1f3c72f0a5b028e6de327e806de466a181a5
+ pkgs/by-name/du/dua/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/du/dua/package.nix b/pkgs/by-name/du/dua/package.nix
+index bf6c6bc765fa..f481529c4f01 100644
+--- a/pkgs/by-name/du/dua/package.nix
++++ b/pkgs/by-name/du/dua/package.nix
+@@ -10,13 +10,13 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "dua";
+-  version = "2.41.1";
++  version = "2.42.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Byron";
+     repo = "dua-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-OQeBwkvrKa7DMMH152Lr3fucsM/AcXAdy09zKEPfxtY=";
++    hash = "sha256-OZmASDrnQxDnDDpensv+Ltgtc6IclLaZ5baZDy4kQxE=";
+     # Remove unicode file names which leads to different checksums on HFS+
+     # vs. other filesystems because of unicode normalisation.
+     postFetch = ''
+@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     '';
+   };
+ 
+-  cargoHash = "sha256-p/w5J7GY3JwwS6o6p1sik4mrdT3J2a3ahRtbR5W4VQ4=";
++  cargoHash = "sha256-1FItTPqrBty9PpiKw5riGNP89DdrLHgXC+aBXbD+3Wc=";
+ 
+   checkFlags = [
+     # Skip interactive tests
