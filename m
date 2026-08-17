@@ -1,19 +1,17 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tootik: 0.24.0 -> 0.24.1
-Date: Mon, 17 Aug 2026 20:09:36 +0000
-Message-ID: <553679.r4954176379@nixpkgs.nixlore.dev>
-In-Reply-To: <553679@nixpkgs.nixlore.dev>
-References: <553679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chafa: enable strictDeps, enable structuredAttrs, modernize
+Date: Mon, 17 Aug 2026 20:15:57 +0000
+Message-ID: <553658.rc3798497153@nixpkgs.nixlore.dev>
+In-Reply-To: <553658.rc3797802756@nixpkgs.nixlore.dev>
+References: <553658@nixpkgs.nixlore.dev> <553658.rc3797802756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553679#pullrequestreview-4954176379
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553658#discussion_r3798497153
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ch/chafa/package.nix b/pkgs/by-name/ch/chafa/package.nix
 
-Approved automatically on behalf of @sikmir (688044) following the successful run of `nixpkgs-review` ([Logs](https://github.com/sikmir/nixpkgs-review-gha/actions/runs/32063590490/attempts/1))
-
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+Done. I don't like that position though, imo it makes more sense for `strictDeps` to be placed somewhere near the inputs because it interacts with those, and `__structuredAttrs` somewhere out of the way because it's often not very relevant for simple packages and should not be among the first things you see when you look at the package.
