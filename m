@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ReStranger" <ReStranger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.developer-disk-image: 0.2.0 -> 0.3.0
-Date: Mon, 17 Aug 2026 17:21:01 +0000
-Message-ID: <553369.merged.1786987261@nixpkgs.nixlore.dev>
-In-Reply-To: <553369@nixpkgs.nixlore.dev>
-References: <553369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6ct: add kdeSupport patch
+Date: Mon, 17 Aug 2026 17:22:00 +0000
+Message-ID: <553358.c5318141614@nixpkgs.nixlore.dev>
+In-Reply-To: <553358@nixpkgs.nixlore.dev>
+References: <553358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553369
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553358#issuecomment-5318141614
+X-GitHub-Login: ReStranger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee3814aa3d08b4114c6e15332e9fe148d75956d7.
+> Shouldn't we use the upstream MR here? https://www.opencode.net/trialuser/qt6ct/-/merge_requests/9
+
+The author of this patch and the author of PR are the same person :D so there is no difference in the code
