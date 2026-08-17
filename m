@@ -1,66 +1,50 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu_full: fix build
-Date: Mon, 17 Aug 2026 23:18:07 +0000
-Message-ID: <553748.patch.3bc12698a915@nixpkgs.nixlore.dev>
-In-Reply-To: <553748@nixpkgs.nixlore.dev>
-References: <553748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.05] sing-box: 1.13.18 -> 1.13.19
+Date: Mon, 17 Aug 2026 23:18:17 +0000
+Message-ID: <553749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553748/commits/3bc12698a9156d2f1aa1e7ab67845fdb7cf6c265
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553749
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qe/qemu/package.nix | 8 --------
- pkgs/top-level/all-packages.nix  | 3 ---
- 2 files changed, 11 deletions(-)
+(cherry picked from commit 41c9a5a4a1a4fe0e819638fcc0801726227e9d14)
+#553632
 
-diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
-index fa09731c3b04..7eb7facb578e 100644
---- a/pkgs/by-name/qe/qemu/package.nix
-+++ b/pkgs/by-name/qe/qemu/package.nix
-@@ -70,9 +70,6 @@
-   xen,
-   cephSupport ? false,
-   ceph,
--  glusterfsSupport ? false,
--  glusterfs,
--  libuuid,
-   openGLSupport ? sdlSupport,
-   libgbm,
-   libepoxy,
-@@ -236,10 +233,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ lib.optionals xenSupport [ xen ]
-   ++ lib.optionals cephSupport [ ceph ]
--  ++ lib.optionals glusterfsSupport [
--    glusterfs
--    libuuid
--  ]
-   ++ lib.optionals openGLSupport [
-     libgbm
-     libepoxy
-@@ -342,7 +335,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional gtkSupport "--enable-gtk"
-   ++ lib.optional xenSupport "--enable-xen"
-   ++ lib.optional cephSupport "--enable-rbd"
--  ++ lib.optional glusterfsSupport "--enable-glusterfs"
-   ++ lib.optional openGLSupport "--enable-opengl"
-   ++ lib.optional virglSupport "--enable-virglrenderer"
-   ++ lib.optional tpmSupport "--enable-tpm"
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fdb1c7cc9db5..766ccbda8611 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7895,9 +7895,6 @@ with pkgs;
-     qemu.override {
-       smbdSupport = lib.meta.availableOn stdenv.hostPlatform samba;
-       cephSupport = lib.meta.availableOn stdenv.hostPlatform ceph;
--      glusterfsSupport =
--        lib.meta.availableOn stdenv.hostPlatform glusterfs
--        && lib.meta.availableOn stdenv.hostPlatform libuuid;
-     }
-   );
- 
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553749
+base-commit: 0c88fcce6c0d9bcbab989b3f261094f35e495bfa
