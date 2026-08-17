@@ -1,17 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs31: 31.0.91 -> 31.1-rc1
-Date: Mon, 17 Aug 2026 22:07:58 +0000
-Message-ID: <553685.c5320827663@nixpkgs.nixlore.dev>
-In-Reply-To: <553685@nixpkgs.nixlore.dev>
-References: <553685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerva: 1.64.3 -> 1.69.0
+Date: Mon, 17 Aug 2026 22:12:58 +0000
+Message-ID: <553681.merged.1787004778@nixpkgs.nixlore.dev>
+In-Reply-To: <553681@nixpkgs.nixlore.dev>
+References: <553681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553685#issuecomment-5320827663
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553681
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @panchoh!
-
-Could you run the `withPackages`, such as `emacs31.tests.withPackages`?  Since you have ticked "Tested basic functionality of all binary files", presumably you already have Emacs 31 built locally.
+Merged into master as 546ad6510f486d2a90517cbac19f58bcc0b02bf4.
