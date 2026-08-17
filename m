@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sql-proxy: 2.24.1 -> 2.25.2
-Date: Mon, 17 Aug 2026 20:44:15 +0000
-Message-ID: <553068.merged.1786999455@nixpkgs.nixlore.dev>
-In-Reply-To: <553068@nixpkgs.nixlore.dev>
-References: <553068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nak: 0.20.2 -> 0.20.3
+Date: Mon, 17 Aug 2026 20:44:35 +0000
+Message-ID: <553072.merged.1786999475@nixpkgs.nixlore.dev>
+In-Reply-To: <553072@nixpkgs.nixlore.dev>
+References: <553072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553072
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fcf7df51789b65500dbc4c47e2d36e89fc5d47d1.
+Merged into master as 8e87b9543fabaf55f88558c3edf4ad74672472ea.
