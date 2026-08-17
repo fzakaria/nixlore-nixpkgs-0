@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: cleanup
-Date: Mon, 17 Aug 2026 00:43:03 +0000
-Message-ID: <551800.c5310568030@nixpkgs.nixlore.dev>
-In-Reply-To: <551800@nixpkgs.nixlore.dev>
-References: <551800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slang-server: init at 0.2.10
+Date: Mon, 17 Aug 2026 02:24:59 +0000
+Message-ID: <551676.c5311072353@nixpkgs.nixlore.dev>
+In-Reply-To: <551676@nixpkgs.nixlore.dev>
+References: <551676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551800#issuecomment-5310568030
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551676#issuecomment-5311072353
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #553484
+@GaetanLepage thanks for merging. Also thanks for the nix + neovim work
