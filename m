@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-whatsapp: 26.07 -> 26.08
-Date: Mon, 17 Aug 2026 20:56:21 +0000
-Message-ID: <553439.merged.1787000181@nixpkgs.nixlore.dev>
-In-Reply-To: <553439@nixpkgs.nixlore.dev>
-References: <553439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coroot-node-agent: 1.35.5 -> 1.35.8
+Date: Mon, 17 Aug 2026 20:56:26 +0000
+Message-ID: <553396.r4954500774@nixpkgs.nixlore.dev>
+In-Reply-To: <553396@nixpkgs.nixlore.dev>
+References: <553396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553396#pullrequestreview-4954500774
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65283a78c3e938dd77dde893acb2e75bb5095e5b.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
