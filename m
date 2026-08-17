@@ -1,38 +1,48 @@
-From: "Atlas Yu" <pseudoc@163.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/57] nixos-generate-config: update Intel NPU PCI IDs
-Date: Mon, 17 Aug 2026 11:24:50 +0000
-Message-ID: <553626.patch.e890d0032f07@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/57] ruff: 0.16.2 -> 0.16.3
+Date: Mon, 17 Aug 2026 11:24:51 +0000
+Message-ID: <553626.patch.f0157fb6f68b@nixpkgs.nixlore.dev>
 In-Reply-To: <553626@nixpkgs.nixlore.dev>
 References: <553626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553626/commits/e890d0032f07097fb38d6a2c6ca684d2ed7e60d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553626/commits/f0157fb6f68b626c1b80ed80f537f4c55af020a3
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sync the Intel NPU match list with Linux v7.1 so hardware configuration
-generation enables the NPU module for Nova Lake devices.
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.16.3
+Diff: https://github.com/astral-sh/ruff/compare/0.16.2...0.16.3
 ---
- nixos/modules/installer/tools/nixos-generate-config.pl | 6 +++---
+ pkgs/by-name/ru/ruff/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/installer/tools/nixos-generate-config.pl b/nixos/modules/installer/tools/nixos-generate-config.pl
-index 96d0d68e5c93..c441c717019e 100644
---- a/nixos/modules/installer/tools/nixos-generate-config.pl
-+++ b/nixos/modules/installer/tools/nixos-generate-config.pl
-@@ -206,10 +206,10 @@ sub pciCheck {
-          $device eq "0x4222" || $device eq "0x4227");
+diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
+index aadc0b5e4e15..0f9d8fcc26f4 100644
+--- a/pkgs/by-name/ru/ruff/package.nix
++++ b/pkgs/by-name/ru/ruff/package.nix
+@@ -16,7 +16,7 @@
  
-     # Intel NPU driver
--    # list taken from linux(v6.18): drivers/accel/ivpu/ivpu_drv.h
-+    # list taken from linux(v7.1): drivers/accel/ivpu/ivpu_drv.h
-     if ($vendor eq "0x8086" &&
--        ($device eq "0xfd3e" || $device eq "0x7d1d" || $device eq "0xad1d" ||
--         $device eq "0x643e" || $device eq "0xb03e"))
-+        ($device eq "0x7d1d" || $device eq "0xad1d" || $device eq "0x643e" ||
-+         $device eq "0xb03e" || $device eq "0xfd3e" || $device eq "0xd71d"))
-     {
-         push @attrs, "hardware.cpu.intel.npu.enable = true;";
-     }
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ruff";
+-  version = "0.16.2";
++  version = "0.16.3";
+ 
+   __structuredAttrs = true;
+ 
+@@ -24,12 +24,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "astral-sh";
+     repo = "ruff";
+     tag = finalAttrs.version;
+-    hash = "sha256-V0sIIHt8o39q5sr9PisC/a4t34UW8CYan+zXlI575Cs=";
++    hash = "sha256-BTCsdcZA1XTQbisx1fE9VGwgDNX2ltMzP0yGHocvitA=";
+   };
+ 
+   cargoBuildFlags = [ "--package=ruff" ];
+ 
+-  cargoHash = "sha256-eM+MdAxx6UqvFSTnUmCk7Nx1MuprrYrv/64Jy90nE0c=";
++  cargoHash = "sha256-2IclEFpxoWq1eSyKSsANuSOqnRDHx8UPNXhCPhsJKM8=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
