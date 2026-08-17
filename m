@@ -1,51 +1,60 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mattermost-desktop: apply patchelf to the bundled koffi binary
-Date: Mon, 17 Aug 2026 16:41:47 +0000
-Message-ID: <553674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mattermost-desktop: apply patchelf to the bundled koffi binary
+Date: Mon, 17 Aug 2026 16:41:48 +0000
+Message-ID: <553674.patch.8fc684a5709d@nixpkgs.nixlore.dev>
+In-Reply-To: <553674@nixpkgs.nixlore.dev>
+References: <553674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553674/commits/8fc684a5709d85d072051485f26c12077b344f8d
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use autoPatchelfHook to patch [koffi](https://www.npmjs.com/package/koffi) module that uses a pre-built binary.
-
-Fixes the issue reported at https://github.com/NixOS/nixpkgs/pull/552245#issuecomment-5313115848
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553674
-base-commit: cf3fde45310cd7c9daa57e602d9b7c9487721c83
+ pkgs/by-name/ma/mattermost-desktop/package.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ma/mattermost-desktop/package.nix b/pkgs/by-name/ma/mattermost-desktop/package.nix
+index 054c708a449e..deda2318d039 100644
+--- a/pkgs/by-name/ma/mattermost-desktop/package.nix
++++ b/pkgs/by-name/ma/mattermost-desktop/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   buildNpmPackage,
+   electron_43,
++  autoPatchelfHook,
+   makeWrapper,
+   testers,
+   mattermost-desktop,
+@@ -29,7 +30,17 @@ buildNpmPackage rec {
+   npmBuildScript = "build-prod";
+   makeCacheWritable = true;
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [
++    makeWrapper
++    # The package uses a pre-built binary Node.js module.
++    autoPatchelfHook
++  ];
++
++  autoPatchelfIgnoreMissingDeps = [ "libc.musl-x86_64.so.1" ];
++
++  buildInputs = [
++    stdenv.cc.cc
++  ];
+ 
+   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+ 
+@@ -103,6 +114,10 @@ buildNpmPackage rec {
+     platforms = electron.meta.platforms;
+     # https://github.com/NixOS/nixpkgs/issues/430763
+     broken = stdenv.hostPlatform.isDarwin;
++    sourceProvenance = with lib.sourceTypes; [
++      fromSource
++      binaryNativeCode
++    ];
+     maintainers = with lib.maintainers; [
+       joko
+       liff
