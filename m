@@ -1,42 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] docker-compose: 5.4.0 -> 5.5.0
-Date: Mon, 17 Aug 2026 16:10:53 +0000
-Message-ID: <553666.patch.7f6bb5ed1d61@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] docker-compose: cleanup
+Date: Mon, 17 Aug 2026 16:10:54 +0000
+Message-ID: <553666.patch.4ca016a0f95b@nixpkgs.nixlore.dev>
 In-Reply-To: <553666@nixpkgs.nixlore.dev>
 References: <553666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553666/commits/7f6bb5ed1d619a7af433d06949caa330f1700f47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553666/commits/4ca016a0f95b4a59a07d7a52c180ebf902da32be
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/docker/compose.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../applications/virtualization/docker/compose.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/applications/virtualization/docker/compose.nix b/pkgs/applications/virtualization/docker/compose.nix
-index bd3751b5d19d..c4920c840048 100644
+index c4920c840048..2b0f3d80176d 100644
 --- a/pkgs/applications/virtualization/docker/compose.nix
 +++ b/pkgs/applications/virtualization/docker/compose.nix
-@@ -6,16 +6,16 @@
+@@ -3,15 +3,17 @@
+   buildGoModule,
+   fetchFromGitHub,
+   versionCheckHook,
++  nix-update-script,
  }:
- buildGoModule rec {
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
    pname = "docker-compose";
--  version = "5.4.0";
-+  version = "5.5.0";
+   version = "5.5.0";
++  __structuredAttrs = true;
  
    src = fetchFromGitHub {
      owner = "docker";
      repo = "compose";
-     tag = "v${version}";
--    hash = "sha256-BLApJ1RWI2nUM3EDFLWBPwIbT+wUUCqxCRjc7QlkFd4=";
-+    hash = "sha256-EUPf76jj4Wc287zZNiDzSljAnwl8adSkUAz8JJaT1es=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-EUPf76jj4Wc287zZNiDzSljAnwl8adSkUAz8JJaT1es=";
    };
  
--  vendorHash = "sha256-NCHNe+aLNsJNtKdgQxyL6cMuu9XxA5ycleHf9gToEks=";
-+  vendorHash = "sha256-3Jlc/0g/IjH7hhnx70PgZ76Dl8nPzv9M2Gee3TXOGCg=";
+@@ -24,9 +26,8 @@ buildGoModule rec {
+   '';
  
-   nativeInstallCheckInputs = [ versionCheckHook ];
+   ldflags = [
+-    "-X github.com/docker/compose/v5/internal.Version=${version}"
++    "-X github.com/docker/compose/v5/internal.Version=${finalAttrs.version}"
+     "-s"
+-    "-w"
+   ];
  
+   doCheck = false;
+@@ -40,11 +41,14 @@ buildGoModule rec {
+     runHook postInstall
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Docker CLI plugin to define and run multi-container applications with Docker";
+     mainProgram = "docker-compose";
+     homepage = "https://github.com/docker/compose";
++    changelog = "https://github.com/docker/compose/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ airone01 ];
+   };
+-}
++})
