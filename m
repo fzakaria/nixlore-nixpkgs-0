@@ -1,44 +1,30 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n-m3u8dl-re: 0.5.1-beta -> 0.6.0-beta
-Date: Mon, 17 Aug 2026 07:35:32 +0000
-Message-ID: <553555.c5313170913@nixpkgs.nixlore.dev>
-In-Reply-To: <553555@nixpkgs.nixlore.dev>
-References: <553555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] m1n1: 1.6.0 -> 1.6.1
+Date: Mon, 17 Aug 2026 07:37:58 +0000
+Message-ID: <553230.c5313193415@nixpkgs.nixlore.dev>
+In-Reply-To: <553230@nixpkgs.nixlore.dev>
+References: <553230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553555#issuecomment-5313170913
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553230#issuecomment-5313193415
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@sempiternal-aurora wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: sempiternal-aurora is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sempiternal-aurora is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 553555`
-Commit: [`56ee17ff2b7ad1a01a4a124e1027ba10463fab8e`](https://github.com/NixOS/nixpkgs/commit/56ee17ff2b7ad1a01a4a124e1027ba10463fab8e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/56ee17ff2b7ad1a01a4a124e1027ba10463fab8e..pull/553555/head))
-Merge: [`f0ff5e76e6482690531e39023eddc017f67895b0`](https://github.com/NixOS/nixpkgs/commit/f0ff5e76e6482690531e39023eddc017f67895b0)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/32006124965/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- n-m3u8dl-re
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- n-m3u8dl-re
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- n-m3u8dl-re
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
