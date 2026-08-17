@@ -1,60 +1,24 @@
-From: "K900" <me@0upti.me>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "xorg-server: re-enable strictflexarrays1 on darwin"
-Date: Mon, 17 Aug 2026 16:29:50 +0000
-Message-ID: <553671.patch.b4b2820068f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert #543662: xorg-server: re-enable strictflexarrays1 on darwin
+Date: Mon, 17 Aug 2026 16:30:16 +0000
+Message-ID: <553671.r4952653803@nixpkgs.nixlore.dev>
 In-Reply-To: <553671@nixpkgs.nixlore.dev>
 References: <553671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553671/commits/b4b2820068f7c311bbca3303f553b0add95d2a49
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553671#pullrequestreview-4952653803
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xo/xorg-server/package.nix | 3 +++
- pkgs/by-name/xt/xtrans/package.nix      | 9 ---------
- 2 files changed, 3 insertions(+), 9 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/xo/xorg-server/package.nix b/pkgs/by-name/xo/xorg-server/package.nix
-index 3cfd2b124c1a..63d1bd16f1bd 100644
---- a/pkgs/by-name/xo/xorg-server/package.nix
-+++ b/pkgs/by-name/xo/xorg-server/package.nix
-@@ -176,6 +176,9 @@ stdenv.mkDerivation (finalAttrs: {
-       --subst-var-by XQUARTZ_APP "$out/Applications/XQuartz.app"
-   '';
- 
-+  # avoid linux rebuilds
-+  ${if stdenv.hostPlatform.isDarwin then "hardeningDisable" else null} = [ "strictflexarrays1" ];
-+
-   # default X install symlinks this to Xorg, we want XQuartz
-   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-     ln -sf $out/bin/Xquartz $out/bin/X
-diff --git a/pkgs/by-name/xt/xtrans/package.nix b/pkgs/by-name/xt/xtrans/package.nix
-index 5f6a4b9b7eaa..f5b69cdf854d 100644
---- a/pkgs/by-name/xt/xtrans/package.nix
-+++ b/pkgs/by-name/xt/xtrans/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   stdenv,
-   fetchurl,
--  fetchpatch,
-   pkg-config,
-   writeScript,
-   testers,
-@@ -16,14 +15,6 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-+q/qFmvyRRoXPZ1ZM1KUDsZAQUXF0dpcITQjzk01npI=";
-   };
- 
--  patches = [
--    # fix darwin crashes with fortify when using launchctl socket activation
--    (fetchpatch {
--      url = "https://gitlab.freedesktop.org/xorg/lib/libxtrans/-/commit/79f6b0bfe2170496e8c37626043d009f4cd3f1e1.patch";
--      hash = "sha256-Y8QY1yAiOI/rSNi71/Qhsn6UEql556/pS2av7+vmGQA=";
--    })
--  ];
--
-   strictDeps = true;
- 
-   nativeBuildInputs = [ pkg-config ];
+The PR's base branch is set to `master`, but 1 commits from the `staging-nixos` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `staging-nixos` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging-nixos HEAD)
+  git rebase --onto 3365511f023d35bdc8b913a5642b4b8f4d681c90 7ada45a6066a985d4cde353bfc02f0d552a6b26d
+  git push --force-with-lease
+  ```
