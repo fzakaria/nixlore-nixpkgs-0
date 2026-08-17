@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mplhep: 1.3.2 -> 1.3.3
-Date: Mon, 17 Aug 2026 20:29:33 +0000
-Message-ID: <553192.r4954315774@nixpkgs.nixlore.dev>
-In-Reply-To: <553192@nixpkgs.nixlore.dev>
-References: <553192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ansible-compat: 26.6.0 -> 26.8.0
+Date: Mon, 17 Aug 2026 20:30:32 +0000
+Message-ID: <553202.r4954322492@nixpkgs.nixlore.dev>
+In-Reply-To: <553202@nixpkgs.nixlore.dev>
+References: <553202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553192#pullrequestreview-4954315774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553202#pullrequestreview-4954322492
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
