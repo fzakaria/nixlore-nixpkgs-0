@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cdncheck: 1.2.48 -> 1.2.49
-Date: Mon, 17 Aug 2026 07:23:11 +0000
-Message-ID: <553556.c5313064470@nixpkgs.nixlore.dev>
-In-Reply-To: <553556@nixpkgs.nixlore.dev>
-References: <553556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyfaup-rs: 0.4.16 -> 0.4.17
+Date: Mon, 17 Aug 2026 07:23:58 +0000
+Message-ID: <553557.c5313071252@nixpkgs.nixlore.dev>
+In-Reply-To: <553557@nixpkgs.nixlore.dev>
+References: <553557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553556#issuecomment-5313064470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553557#issuecomment-5313071252
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,20 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 553556`
-Commit: `24e555c463337228b4d934e2e5edb23909def899`
+Command: `nixpkgs-review pr 553557`
+Commit: `0cef67f229aef674d9e61fdd50ea9904f40befdf`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 9 packages built:
 
-- cdncheck
+- lacus
+- python313Packages.lacuscore
+- python313Packages.playwrightcapture
+- python313Packages.pyfaup-rs
+- python313Packages.pymisp
+- python314Packages.lacuscore
+- python314Packages.playwrightcapture
+- python314Packages.pyfaup-rs
+- python314Packages.pymisp
