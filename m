@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chafa: enable strictDeps, enable structuredAttrs, modernize
-Date: Mon, 17 Aug 2026 20:21:13 +0000
-Message-ID: <553658.rc3798529203@nixpkgs.nixlore.dev>
-In-Reply-To: <553658.rc3797802756@nixpkgs.nixlore.dev>
-References: <553658@nixpkgs.nixlore.dev> <553658.rc3797802756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tootik: 0.24.0 -> 0.24.1
+Date: Mon, 17 Aug 2026 20:21:24 +0000
+Message-ID: <553679.merged.1786998084@nixpkgs.nixlore.dev>
+In-Reply-To: <553679@nixpkgs.nixlore.dev>
+References: <553679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553658#discussion_r3798529203
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553679
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chafa/package.nix b/pkgs/by-name/ch/chafa/package.nix
-
-Yes, that's a good point.
-I've seen them quite consistently been put at the top, so I went along with that and started pattern-matching on it.
-Very subjective I grant it.
+Merged into master as 75d8169b085f1fb3ad60dae80507e8cfa6ad3208.
