@@ -1,111 +1,85 @@
 From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] grav_2: init at 2.0.24
-Date: Mon, 17 Aug 2026 17:22:15 +0000
-Message-ID: <553677.patch.799bb93ac4ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] grav: mark as vulnerable and recommend grav_2
+Date: Mon, 17 Aug 2026 17:22:16 +0000
+Message-ID: <553677.patch.ae29f8f7eb8f@nixpkgs.nixlore.dev>
 In-Reply-To: <553677@nixpkgs.nixlore.dev>
 References: <553677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553677/commits/799bb93ac4ab9917714c964b2cb0ab4050ce3e46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553677/commits/ae29f8f7eb8f3548b618797216dd156ab5ffbd43
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gr/grav_2/01-nix.patch | 36 +++++++++++++++++++++++++
- pkgs/by-name/gr/grav_2/package.nix  | 42 +++++++++++++++++++++++++++++
- 2 files changed, 78 insertions(+)
- create mode 100644 pkgs/by-name/gr/grav_2/01-nix.patch
- create mode 100644 pkgs/by-name/gr/grav_2/package.nix
+ nixos/tests/all-tests.nix        |  1 -
+ pkgs/by-name/gr/grav/package.nix | 25 ++++++++++++++++++++-----
+ 2 files changed, 20 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/gr/grav_2/01-nix.patch b/pkgs/by-name/gr/grav_2/01-nix.patch
-new file mode 100644
-index 000000000000..31d38e1ba3d4
---- /dev/null
-+++ b/pkgs/by-name/gr/grav_2/01-nix.patch
-@@ -0,0 +1,36 @@
-+diff -Nurp grav-src/system/src/Grav/Common/Cache.php grav-src-nixos/system/src/Grav/Common/Cache.php
-+--- grav-src/system/src/Grav/Common/Cache.php	1970-01-01 01:00:01.000000000 +0100
-++++ grav-src-nixos/system/src/Grav/Common/Cache.php	2024-11-22 15:46:47.481175690 +0100
-+@@ -517,7 +517,7 @@ class Cache extends Getters
-+ 
-+         $output[] = '';
-+ 
-+-        if (($remove === 'all' || $remove === 'standard') && file_exists($user_config)) {
-++        if (($remove === 'all' || $remove === 'standard') && file_exists($user_config) && is_writable($user_config)) {
-+             touch($user_config);
-+ 
-+             $output[] = '<red>Touched: </red>' . $user_config;
-+@@ -544,7 +544,7 @@ class Cache extends Getters
-+     {
-+         $user_config = USER_DIR . 'config/system.yaml';
-+ 
-+-        if (file_exists($user_config)) {
-++        if (file_exists($user_config) && is_writable($user_config)) {
-+             touch($user_config);
-+         }
-+ 
-+diff -Nurp grav-src/system/src/Grav/Console/Gpm/SelfupgradeCommand.php grav-src-nixos/system/src/Grav/Console/Gpm/SelfupgradeCommand.php
-+--- grav-src/system/src/Grav/Console/Gpm/SelfupgradeCommand.php	1970-01-01 01:00:01.000000000 +0100
-++++ grav-src-nixos/system/src/Grav/Console/Gpm/SelfupgradeCommand.php	2024-11-22 16:05:13.752536788 +0100
-+@@ -94,6 +94,11 @@ class SelfupgradeCommand extends GpmComm
-+         $input = $this->getInput();
-+         $io = $this->getIO();
-+ 
-++        # Adopted from Arch package.
-++        $io->error('Grav cannot be upgraded this way as it has been installed with a distribution package.');
-++        $io->writeln('Use Nix to upgrade.');
-++        return 1;
-++
-+         if (!class_exists(ZipArchive::class)) {
-+             $io->title('GPM Self Upgrade');
-+             $io->error('php-zip extension needs to be enabled!');
-diff --git a/pkgs/by-name/gr/grav_2/package.nix b/pkgs/by-name/gr/grav_2/package.nix
-new file mode 100644
-index 000000000000..920031b1081d
---- /dev/null
-+++ b/pkgs/by-name/gr/grav_2/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  stdenvNoCC,
-+  lib,
-+  fetchzip,
-+}:
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index e7276e362108..dcc398ed4064 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -783,7 +783,6 @@ in
+   grafana = handleTest ./grafana { };
+   grafana-to-ntfy = runTest ./grafana-to-ntfy.nix;
+   graphite = runTest ./graphite.nix;
+-  grav = runTest ./web-apps/grav.nix;
+   graylog = runTest ./graylog.nix;
+   greetd-no-shadow = runTest ./greetd-no-shadow.nix;
+   grocy = runTest ./grocy.nix;
+diff --git a/pkgs/by-name/gr/grav/package.nix b/pkgs/by-name/gr/grav/package.nix
+index f8e2888e4cc2..0e437d3fc35d 100644
+--- a/pkgs/by-name/gr/grav/package.nix
++++ b/pkgs/by-name/gr/grav/package.nix
+@@ -2,7 +2,6 @@
+   stdenvNoCC,
+   lib,
+   fetchzip,
+-  nixosTests,
+ }:
+ 
+ let
+@@ -12,6 +11,10 @@ stdenvNoCC.mkDerivation {
+   pname = "grav";
+   inherit version;
+ 
++  # This is the final version in the version 1 series. If any patch release
++  # occurs, it should be manually updated.
++  #
++  # nixpkgs-update: no auto update
+   src = fetchzip {
+     url = "https://github.com/getgrav/grav/releases/download/${version}/grav-admin-v${version}.zip";
+     hash = "sha256-6cQotHwIwWFR5phFQI9r79jpd+iYA1HpFBbYIzEVBsc=";
+@@ -30,14 +33,26 @@ stdenvNoCC.mkDerivation {
+     runHook postInstall
+   '';
+ 
+-  passthru.tests = {
+-    grav = nixosTests.grav;
+-  };
+-
+   meta = {
+     description = "Fast, simple, and flexible, file-based web platform";
+     homepage = "https://getgrav.com";
+     maintainers = with lib.maintainers; [ rycee ];
+     license = lib.licenses.mit;
++    knownVulnerabilities = [
++      ''
++        Grav 1 contains a number of known vulnerabilities, please upgrade to Grav 2.
++        This can be done by following the migration instructions[1].
 +
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "grav";
-+  version = "2.0.24";
++        Note, unfortunately using the automatic migration plugin does not work
++        since it cannot write to the Nix store.
 +
-+  __structuredAttrs = true;
-+  strictDeps = true;
++        If you use the NixOS module, then add
 +
-+  src =
-+    let
-+      v = finalAttrs.version;
-+    in
-+    fetchzip {
-+      url = "https://github.com/getgrav/grav/releases/download/${v}/grav-admin-v${v}.zip";
-+      hash = "sha256-Plow++quy9/77wVr/Thz6QcFAn+rIJercbUdhKDe0Qs=";
-+    };
++          service.grav.package = pkgs.grav_2;
 +
-+  patches = [
-+    # Disables functionality that attempts to edit files in Nix store. Also adds
-+    # a block of the self-upgrade command.
-+    ./01-nix.patch
-+  ];
++        to your configuration to use Grav 2 after you have migrated your site.
 +
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/
-+    cp -R . $out/
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Fast, simple, and flexible, file-based web platform";
-+    homepage = "https://getgrav.com";
-+    maintainers = with lib.maintainers; [ rycee ];
-+    license = lib.licenses.mit;
-+  };
-+})
++        [1]: https://learn.getgrav.org/20/migration/manual-migration.''
++    ];
+   };
+ }
