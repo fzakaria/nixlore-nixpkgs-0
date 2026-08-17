@@ -1,19 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs/config: remove types.uniq from nixpkgs config options
-Date: Mon, 17 Aug 2026 07:58:11 +0000
-Message-ID: <551224.r4949526533@nixpkgs.nixlore.dev>
-In-Reply-To: <551224@nixpkgs.nixlore.dev>
-References: <551224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] tcl*: enable strictDeps and structuredAttrs, modernize
+Date: Mon, 17 Aug 2026 11:37:41 +0000
+Message-ID: <551143.c5315523079@nixpkgs.nixlore.dev>
+In-Reply-To: <551143@nixpkgs.nixlore.dev>
+References: <551143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551224#pullrequestreview-4949526533
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551143#issuecomment-5315523079
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Rebased to include https://github.com/NixOS/nixpkgs/pull/552708 , so the commits explicitly adding `__structuredAttrs = true;` to the setup hooks have been dropped.
 
-Not sure why they ever where uniq, but seems fine to remove it.
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+I'm going to run a new `nixpkgs-review` - @fgaz are you okay with this being merged (if no new issues turn up) or do you want me to change / check some additional things?
