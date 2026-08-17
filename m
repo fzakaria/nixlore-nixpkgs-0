@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal-ui-server: 2.53.1 -> 2.53.3
-Date: Mon, 17 Aug 2026 18:38:44 +0000
-Message-ID: <553197.merged.1786991924@nixpkgs.nixlore.dev>
-In-Reply-To: <553197@nixpkgs.nixlore.dev>
-References: <553197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vencord: 1.15.0 -> 1.15.1
+Date: Mon, 17 Aug 2026 18:42:37 +0000
+Message-ID: <553447.merged.1786992157@nixpkgs.nixlore.dev>
+In-Reply-To: <553447@nixpkgs.nixlore.dev>
+References: <553447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553197
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553447
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d0aa157257c7174c9ed9960633abfccde5deb83.
+Merged into release-26.05 as 07dc729e1f3b27382ab17bc2839c28602a54d245.
