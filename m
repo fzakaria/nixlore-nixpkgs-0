@@ -1,34 +1,15 @@
-From: "epicrazzmatazz" <epicrazzmatazz@gmail.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/suricata: add new dnp3 rules to default blacklist
-Date: Mon, 17 Aug 2026 18:33:47 +0000
-Message-ID: <553682.patch.b9862f42712b@nixpkgs.nixlore.dev>
-In-Reply-To: <553682@nixpkgs.nixlore.dev>
-References: <553682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad{,-vpn}: 2026.3 -> 2026.4
+Date: Mon, 17 Aug 2026 18:40:13 +0000
+Message-ID: <553630.merged.1786992013@nixpkgs.nixlore.dev>
+In-Reply-To: <553630@nixpkgs.nixlore.dev>
+References: <553630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553682/commits/b9862f42712bf05961faa6fba8c0397a8d585029
-X-GitHub-Login: epicrazzmatazz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553630
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream added new rules for dnp3, causing the daemon to fail on rule
-evaluation again.
----
- nixos/modules/services/networking/suricata/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/nixos/modules/services/networking/suricata/default.nix b/nixos/modules/services/networking/suricata/default.nix
-index 2e17655fc1e8..4b3613690b36 100644
---- a/nixos/modules/services/networking/suricata/default.nix
-+++ b/nixos/modules/services/networking/suricata/default.nix
-@@ -144,6 +144,9 @@ in
-         "2270002"
-         "2270003"
-         "2270004"
-+        "2270005"
-+        "2270006"
-+        "2270007"
-       ];
-       description = ''
-         List of rules that should be disabled.
+Merged into master as bb88ec041688d00a3536db499924007229b869d2.
