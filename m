@@ -1,16 +1,15 @@
-From: "Vagahbond" <Vagahbond@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/services.ente Configure virtual host for albums instead of alias
-Date: Mon, 17 Aug 2026 22:32:40 +0000
-Message-ID: <545460.c5321026293@nixpkgs.nixlore.dev>
-In-Reply-To: <545460@nixpkgs.nixlore.dev>
-References: <545460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sngrep: 1.8.3 -> 1.8.4
+Date: Mon, 17 Aug 2026 22:33:29 +0000
+Message-ID: <545253.merged.1787006009@nixpkgs.nixlore.dev>
+In-Reply-To: <545253@nixpkgs.nixlore.dev>
+References: <545253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545460#issuecomment-5321026293
-X-GitHub-Login: Vagahbond
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545253
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the time it took, I have been busy. 
-Do I have to do anything else for my PR to be accepted?
+Merged into master as 8868253ce50bf83e9433da14fa9f55e89268676d.
