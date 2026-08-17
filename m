@@ -1,15 +1,17 @@
-From: "willshuttleworth" <willshuttleworth@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bulletty: 0.2.2 -> 0.3.0
-Date: Mon, 17 Aug 2026 20:01:19 +0000
-Message-ID: <552508.c5319604570@nixpkgs.nixlore.dev>
-In-Reply-To: <552508@nixpkgs.nixlore.dev>
-References: <552508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lenovo-legion: 0.0.20-unstable-2026-05-12 -> 0.0.21-unstable-2026-08-07
+Date: Mon, 17 Aug 2026 20:21:34 +0000
+Message-ID: <552092.r4954259641@nixpkgs.nixlore.dev>
+In-Reply-To: <552092@nixpkgs.nixlore.dev>
+References: <552092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552508#issuecomment-5319604570
-X-GitHub-Login: willshuttleworth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552092#pullrequestreview-4954259641
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem, thanks for all your help with the darwin issues!
+Approved.
+
+Reviewed-by: i-am-logger <i-am-logger@users.noreply.github.com>
