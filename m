@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dlib: 20.0 -> 20.0.1
-Date: Mon, 17 Aug 2026 12:46:39 +0000
-Message-ID: <504852.closed.1786970799@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2026 12:46:43 +0000
+Message-ID: <504852.reopened.1786970803@nixpkgs.nixlore.dev>
 In-Reply-To: <504852@nixpkgs.nixlore.dev>
 References: <504852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
