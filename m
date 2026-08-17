@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] xmp: 4.3.0 -> 4.3.1
-Date: Mon, 17 Aug 2026 21:05:57 +0000
-Message-ID: <547606.closed.1787000757@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2026 21:05:59 +0000
+Message-ID: <547606.reopened.1787000759@nixpkgs.nixlore.dev>
 In-Reply-To: <547606@nixpkgs.nixlore.dev>
 References: <547606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
