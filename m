@@ -1,26 +1,51 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] badkeys: fix tests
-Date: Mon, 17 Aug 2026 11:06:36 +0000
-Message-ID: <553608.rc3795809441@nixpkgs.nixlore.dev>
-In-Reply-To: <553608.rc3795757167@nixpkgs.nixlore.dev>
-References: <553608@nixpkgs.nixlore.dev> <553608.rc3795757167@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2026 11:07:30 +0000
+Message-ID: <553608.c5315234327@nixpkgs.nixlore.dev>
+In-Reply-To: <553608@nixpkgs.nixlore.dev>
+References: <553608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553608#discussion_r3795809441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553608#issuecomment-5315234327
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/badkeys/package.nix b/pkgs/by-name/ba/badkeys/package.nix
-> @@ -18,6 +18,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
->      hash = "sha256-i6wKe3djZL2tHjq3UrC+edU6Gz8EYSXSUry61BaI0v4=";
->    };
->  
-> +  patches = [
-> +    # TODO: remove on version > 0.0.19
-> +    ./0001-Adapt-tests-for-rsainvalid-check-for-latest-Python-c.patch
-> +    ./0002-Add-test-for-Diffie-Hellman-DH-key.patch
-> +  ];
+## `nixpkgs-review` result for [#553608](https://github.com/NixOS/nixpkgs/pull/553608)
 
-There was (https://github.com/badkeys/badkeys/commit/c39c4fd2b23c25ff63da32c5d5c7f5feac0539ff), but it's not relevant to the fix, so I didn't include it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 553608`
+Commit: [`a1c346f98fb967673501eaee2bf2433d47dc92b0`](https://github.com/NixOS/nixpkgs/commit/a1c346f98fb967673501eaee2bf2433d47dc92b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a1c346f98fb967673501eaee2bf2433d47dc92b0..pull/553608/head))
+Merge: [`3a126179b8aa1a88b929f3af849a47e4607515c0`](https://github.com/NixOS/nixpkgs/commit/3a126179b8aa1a88b929f3af849a47e4607515c0)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/32022392145
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- badkeys
+- badkeys.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- badkeys
+- badkeys.dist
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- badkeys
+- badkeys.dist
