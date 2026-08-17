@@ -1,43 +1,43 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] zenoh: 1.9.0 -> 1.10.0
-Date: Mon, 17 Aug 2026 13:12:53 +0000
-Message-ID: <553427.r4951958783@nixpkgs.nixlore.dev>
-In-Reply-To: <553427@nixpkgs.nixlore.dev>
-References: <553427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] vscode-extensions.ocamlpro.superbol: init at 1.0.0
+Date: Mon, 17 Aug 2026 13:16:44 +0000
+Message-ID: <553241.rc3796674930@nixpkgs.nixlore.dev>
+In-Reply-To: <553241.rc3796341325@nixpkgs.nixlore.dev>
+References: <553241@nixpkgs.nixlore.dev> <553241.rc3796341325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553427#pullrequestreview-4951958783
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553241#discussion_r3796674930
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/ocaml-modules/autofonce/default.nix b/pkgs/development/ocaml-modules/autofonce/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +  ez_cmdliner,
+> +  ansiterminal,
+> +  crunch,
+> +  toml,
+> +}:
+> +
+> +let
+> +  packages = [
 
-Thanks !
+Yeah, I had the idea to do that, just wasn't sure I can with both proper formatting and without rebuilding everything in ocamlPackages. Main problem was a single in the installPhase got rather long, e.g.:
+```nix
+        installPhase =
+          args.installPhase or ''
+            runHook preInstall
+            dune install --prefix $out --libdir $OCAMLFIND_DESTDIR ${lib.concatStringsSep " " dunePackages} \
+             ${
+               if lib.versionAtLeast Dune.version "2.9" then
+                 "--docdir $out/share/doc --mandir $out/share/man"
+               else
+                 ""
+             }
+            runHook postInstall
+          '';
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 553427`
-Commit: `85fadcc22b0d65da3305351ee13b8bc0d1c0cfee`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- python313Packages.zenoh
-- python314Packages.zenoh
-- zenoh
-- zenoh-backend-filesystem
-- zenoh-backend-influxdb
-- zenoh-backend-rocksdb
-- zenoh-c
-- zenoh-cpp
-- zenoh-plugin-dds
-- zenoh-plugin-mqtt
-- zenoh-plugin-webserver
-
-Reviewed-by: nim65s <nim65s@users.noreply.github.com>
+```
+If you're happy with that I can quickly add it!
