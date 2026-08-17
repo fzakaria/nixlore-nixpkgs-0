@@ -1,17 +1,36 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.unidata-blocks: 0.0.25 -> 0.0.26
-Date: Mon, 17 Aug 2026 01:13:17 +0000
-Message-ID: <553125.r4947818199@nixpkgs.nixlore.dev>
-In-Reply-To: <553125@nixpkgs.nixlore.dev>
-References: <553125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests: filter out nspawn tests on darwin
+Date: Mon, 17 Aug 2026 01:15:55 +0000
+Message-ID: <553474.c5310725976@nixpkgs.nixlore.dev>
+In-Reply-To: <553474@nixpkgs.nixlore.dev>
+References: <553474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553125#pullrequestreview-4947818199
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553474#issuecomment-5310725976
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+OK it's not exactly zero rebuilds but AFAIU those are expected:
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+```
+jq '.rebuildsByKernel, .rebuildsByPlatform' changed-paths.json
+{
+  "darwin": [],
+  "linux": [
+    "nixos-install-tools",
+    "tests.nixos-functions.nixos-test"
+  ]
+}
+{
+  "aarch64-linux": [
+    "nixos-install-tools",
+    "tests.nixos-functions.nixos-test"
+  ],
+  "x86_64-linux": [
+    "nixos-install-tools",
+    "tests.nixos-functions.nixos-test"
+  ]
+}
+```
