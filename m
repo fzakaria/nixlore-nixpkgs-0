@@ -1,19 +1,15 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "aaravrav" <aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttop: 1.6.1 -> 1.6.2
-Date: Mon, 17 Aug 2026 05:05:55 +0000
-Message-ID: <553458.r4948597596@nixpkgs.nixlore.dev>
-In-Reply-To: <553458@nixpkgs.nixlore.dev>
-References: <553458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] euphonica: 0.99.5-beta -> 0.99.6-beta
+Date: Mon, 17 Aug 2026 05:06:40 +0000
+Message-ID: <553465.c5312077728@nixpkgs.nixlore.dev>
+In-Reply-To: <553465@nixpkgs.nixlore.dev>
+References: <553465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553458#pullrequestreview-4948597596
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553465#issuecomment-5312077728
+X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically on behalf of @sikmir (688044) following the successful run of `nixpkgs-review` ([Logs](https://github.com/sikmir/nixpkgs-review-gha/actions/runs/31996489855/attempts/1))
-
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
