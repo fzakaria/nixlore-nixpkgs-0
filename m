@@ -1,27 +1,37 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] vimPlugins: update on 2026-08-17
-Date: Mon, 17 Aug 2026 21:52:43 +0000
-Message-ID: <553716.rc3799087436@nixpkgs.nixlore.dev>
-In-Reply-To: <553716.rc3799009255@nixpkgs.nixlore.dev>
-References: <553716@nixpkgs.nixlore.dev> <553716.rc3799009255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyscf: support aarch64-linux
+Date: Mon, 17 Aug 2026 21:52:58 +0000
+Message-ID: <553667.c5320694800@nixpkgs.nixlore.dev>
+In-Reply-To: <553667@nixpkgs.nixlore.dev>
+References: <553667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553716#discussion_r3799087436
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553667#issuecomment-5320694800
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/non-generated/bitbake/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/bitbake/default.nix
-> @@ -0,0 +1,24 @@
-> [...]
-> +vimUtils.buildVimPlugin {
-> +  pname = "bitbake";
-> +  version = "6.0.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "openembedded";
-> +    repo = "bitbake";
-> +    tag = "yocto-6.0.2";
+## :x: `nixpkgs-review` result
 
-Updated anyways
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 553667`
+Commit: [`d3169039e469bf5651ea84de03fd7d8a98e9fd65`](https://github.com/NixOS/nixpkgs/commit/d3169039e469bf5651ea84de03fd7d8a98e9fd65) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d3169039e469bf5651ea84de03fd7d8a98e9fd65..pull/553667/head))
+Merge: [`d276e249ff8aac2bded85ea87633d5e86c2b52b1`](https://github.com/NixOS/nixpkgs/commit/d276e249ff8aac2bded85ea87633d5e86c2b52b1)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/32066659091/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+
+  :x: 4 packages failed to build:
+
+- python313Packages.pyscf
+- python313Packages.simple-dftd3
+- python314Packages.pyscf
+- python314Packages.simple-dftd3
