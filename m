@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "saadndm" <saadndm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] badness: init at 0.16.0
-Date: Mon, 17 Aug 2026 16:42:03 +0000
-Message-ID: <545385.merged.1786984923@nixpkgs.nixlore.dev>
-In-Reply-To: <545385@nixpkgs.nixlore.dev>
-References: <545385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oneclient: init at 2.9.0
+Date: Mon, 17 Aug 2026 22:09:56 +0000
+Message-ID: <545530.rc3799175012@nixpkgs.nixlore.dev>
+In-Reply-To: <545530.rc3789519228@nixpkgs.nixlore.dev>
+References: <545530@nixpkgs.nixlore.dev> <545530.rc3789519228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545385
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545530#discussion_r3799175012
+X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12979a25cc50ad3cffffe62b0fa314883478c5ac.
+> diff --git a/pkgs/by-name/on/oneclient/package.nix b/pkgs/by-name/on/oneclient/package.nix
+> @@ -0,0 +1,265 @@
+> [...]
+> +    hash = "sha256-6F6hqxFQN8VfjeD20iyNF3e2Pzri4iBYQrjcDkfgFhA=";
+> +  };
+> +
+> +  cargoHash = "sha256-Bn3i3+kbAmJctJGcm9hhNCqBnEuVheOEggUhJdIomz0=";
+> +
+> +  env = {
+> +    # See pkgs/by-name/ne/neovide/package.nix
+> +    SKIA_SOURCE_DIR =
+
+Thanks for the review, but OneClient and Neovide use different skia versions so I don't think we should do that, https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/go/gopher64/package.nix also duplicates it
