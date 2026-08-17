@@ -1,17 +1,15 @@
-From: "ReStranger" <ReStranger@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6ct: add kdeSupport patch
-Date: Mon, 17 Aug 2026 17:22:00 +0000
-Message-ID: <553358.c5318141614@nixpkgs.nixlore.dev>
-In-Reply-To: <553358@nixpkgs.nixlore.dev>
-References: <553358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.huawei-lte-api: 1.11.0 -> 2.0.1
+Date: Mon, 17 Aug 2026 17:23:08 +0000
+Message-ID: <553365.merged.1786987388@nixpkgs.nixlore.dev>
+In-Reply-To: <553365@nixpkgs.nixlore.dev>
+References: <553365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553358#issuecomment-5318141614
-X-GitHub-Login: ReStranger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553365
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shouldn't we use the upstream MR here? https://www.opencode.net/trialuser/qt6ct/-/merge_requests/9
-
-The author of this patch and the author of PR are the same person :D so there is no difference in the code
+Merged into master as ea74d418d519a6574fe0497ec9a1cbd197db207d.
