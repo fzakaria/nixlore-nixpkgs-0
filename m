@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lf: 41 -> 42
-Date: Sun, 16 Aug 2026 16:32:10 +0000
-Message-ID: <547669.merged.1786897930@nixpkgs.nixlore.dev>
-In-Reply-To: <547669@nixpkgs.nixlore.dev>
-References: <547669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitlab: 19.0.4 -> 19.2.2
+Date: Mon, 17 Aug 2026 08:39:11 +0000
+Message-ID: <547674.r4949817114@nixpkgs.nixlore.dev>
+In-Reply-To: <547674@nixpkgs.nixlore.dev>
+References: <547674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547669
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547674#pullrequestreview-4949817114
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22d1d4eed384f0d32d0dc16d74fbae36bd96502d.
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
