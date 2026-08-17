@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qpsolvers: 4.12.0 -> 4.13.0
-Date: Mon, 17 Aug 2026 21:15:04 +0000
-Message-ID: <545798.merged.1787001304@nixpkgs.nixlore.dev>
-In-Reply-To: <545798@nixpkgs.nixlore.dev>
-References: <545798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bomly: 0.18.0 -> 0.21.1
+Date: Mon, 17 Aug 2026 22:36:33 +0000
+Message-ID: <545769.closed.1787006193@nixpkgs.nixlore.dev>
+In-Reply-To: <545769@nixpkgs.nixlore.dev>
+References: <545769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545798
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545769
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 493c3e07ebe69cafafca5e197302d15991db7a01.
+Closed without merging.
