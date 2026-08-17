@@ -1,49 +1,54 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] octavePackages.symbolic: 3.2.1 -> 3.2.2
-Date: Mon, 17 Aug 2026 00:25:06 +0000
-Message-ID: <553477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] octavePackages.symbolic: Add packages required for test environment
+Date: Mon, 17 Aug 2026 00:25:07 +0000
+Message-ID: <553477.patch.8683ddd5d2c0@nixpkgs.nixlore.dev>
+In-Reply-To: <553477@nixpkgs.nixlore.dev>
+References: <553477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553477/commits/8683ddd5d2c061dee56eb984ae08a21a7f6abb7b
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds packages required for running `octavePackages.symbolic`'s unit tests inside of Nix. Also pulls in r-ryantm's update from #481764.
+gnuplot is used in plot-generating unit tests.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Some of the tests call makeinfo. If makeinfo is missing, warnings are
+printed. Add texinfo so those warnings are gone.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553477
-base-commit: b1959fd79cf0629d2bfe8af7c20a456df3d193ef
+ .../octave-modules/symbolic/default.nix            | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/development/octave-modules/symbolic/default.nix b/pkgs/development/octave-modules/symbolic/default.nix
+index 541f7ed7d71e..b2dcc583c88e 100644
+--- a/pkgs/development/octave-modules/symbolic/default.nix
++++ b/pkgs/development/octave-modules/symbolic/default.nix
+@@ -4,6 +4,10 @@
+   fetchFromGitHub,
+   # Octave's Python (Python 3)
+   python,
++  gnuplot,
++  writableTmpDirAsHomeHook,
++  makeFontsConf,
++  texinfo,
+ }:
+ 
+ let
+@@ -26,6 +30,16 @@ buildOctavePackage rec {
+ 
+   propagatedBuildInputs = [ pythonEnv ];
+ 
++  nativeOctavePkgTestInputs = [
++    gnuplot
++    writableTmpDirAsHomeHook
++    texinfo
++  ];
++
++  octavePkgTestEnv.FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
++
++  __structuredAttrs = true;
++
+   meta = {
+     homepage = "https://gnu-octave.github.io/packages/symbolic/";
+     license = lib.licenses.gpl3Plus;
