@@ -1,23 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Re-enable MODULE_DECOMPRESS and fix out-of-tree module packages
-Date: Mon, 17 Aug 2026 11:19:27 +0000
-Message-ID: <549751.rc3795883086@nixpkgs.nixlore.dev>
-In-Reply-To: <549751.rc3791855189@nixpkgs.nixlore.dev>
-References: <549751@nixpkgs.nixlore.dev> <549751.rc3791855189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vpkedit: 4.4.2 -> 5.0.0-beta.4
+Date: Mon, 17 Aug 2026 16:20:14 +0000
+Message-ID: <549738.rc3797171369@nixpkgs.nixlore.dev>
+In-Reply-To: <549738.patch.0e0187b7784b@nixpkgs.nixlore.dev>
+References: <549738@nixpkgs.nixlore.dev> <549738.patch.0e0187b7784b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549751#discussion_r3795883086
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549738#discussion_r3797171369
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chipsec/package.nix b/pkgs/by-name/ch/chipsec/package.nix
-> @@ -59,7 +59,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
->    # Allow the kernel module to be loaded manually
->    + lib.optionalString withDriver ''
->      pushd $out/${python3.pkgs.python.sitePackages}/chipsec/helper/linux/
-> -      xz -k chipsec.ko
-> +      xz --check=crc32 --lzma2=dict=1MiB -k chipsec.ko
+> diff --git a/pkgs/by-name/vp/vpkedit/package.nix b/pkgs/by-name/vp/vpkedit/package.nix
+> @@ -1,142 +1,208 @@
+> [...]
+> +  # * https://github.com/craftablescience/VPKEdit/issues/304#issuecomment-4076336179
+>    postInstall = ''
+> -    mkdir -p $out/lib/vpkedit/i18n
+> -    mv *.qm $out/lib/vpkedit/i18n
+> -    substituteInPlace $out/share/applications/vpkedit.desktop \
+> -      --replace-fail "/opt/vpkedit/vpkedit" "vpkedit"
+> +    mv $out/bin/vpkedit $out/bin/VPKEdit
+> +    install -Dm755 ${./wrapper} $out/bin/vpkedit
 
-@alyssais @ma27 thoughts?
+Why not use wrapProgram?
