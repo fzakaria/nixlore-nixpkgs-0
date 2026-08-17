@@ -1,19 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glaze: disable SSL support by default, drop stale interop option
-Date: Sun, 16 Aug 2026 16:18:56 +0000
-Message-ID: <542366.r4946623690@nixpkgs.nixlore.dev>
-In-Reply-To: <542366@nixpkgs.nixlore.dev>
-References: <542366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprland: use packaged udis86, udis86: update
+Date: Mon, 17 Aug 2026 08:05:29 +0000
+Message-ID: <542362.r4949575454@nixpkgs.nixlore.dev>
+In-Reply-To: <542362@nixpkgs.nixlore.dev>
+References: <542362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542366#pullrequestreview-4946623690
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542362#pullrequestreview-4949575454
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good to me
-
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
