@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.39 -> 0.3.40
-Date: Mon, 17 Aug 2026 07:22:36 +0000
-Message-ID: <553554.c5313059584@nixpkgs.nixlore.dev>
-In-Reply-To: <553554@nixpkgs.nixlore.dev>
-References: <553554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just-lsp: 0.6.1 -> 0.6.2
+Date: Mon, 17 Aug 2026 07:22:37 +0000
+Message-ID: <553548.c5313059712@nixpkgs.nixlore.dev>
+In-Reply-To: <553548@nixpkgs.nixlore.dev>
+References: <553548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553554#issuecomment-5313059584
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553548#issuecomment-5313059712
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 553554`
-Commit: `dd046b689ee6c7d80bcef023dd9129ff866a252c`
+Command: `nixpkgs-review pr 553548`
+Commit: `42290aa088bd1a3a12d9af3634ed17e5601125fb`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.pyexploitdb
-- python314Packages.pyexploitdb
+- just-lsp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- just-lsp
