@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "DavSanchez" <DavSanchez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cudnn-frontend: 1.25.0 -> 1.27.0
-Date: Sun, 16 Aug 2026 20:22:49 +0000
-Message-ID: <541338.closed.1786911769@nixpkgs.nixlore.dev>
-In-Reply-To: <541338@nixpkgs.nixlore.dev>
-References: <541338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infrastructure-agent: 1.77.0 -> 1.78.1
+Date: Mon, 17 Aug 2026 08:50:59 +0000
+Message-ID: <541343.r4949905069@nixpkgs.nixlore.dev>
+In-Reply-To: <541343@nixpkgs.nixlore.dev>
+References: <541343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541338
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541343#pullrequestreview-4949905069
+X-GitHub-Login: DavSanchez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Builds and runs on `aarch64-darwin`
+
+Reviewed-by: DavSanchez <DavSanchez@users.noreply.github.com>
