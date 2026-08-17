@@ -1,8 +1,8 @@
 From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] zip: fix command injection and buffer overflow
-Date: Mon, 17 Aug 2026 19:25:36 +0000
-Message-ID: <553629.closed.1786994736@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2026 19:25:39 +0000
+Message-ID: <553629.reopened.1786994739@nixpkgs.nixlore.dev>
 In-Reply-To: <553629@nixpkgs.nixlore.dev>
 References: <553629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
