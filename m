@@ -1,15 +1,17 @@
-From: "Djedouas" <Djedouas@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qgis: 4.0.3 -> 4.2.1
-Date: Mon, 17 Aug 2026 14:23:15 +0000
-Message-ID: <548812.c5317032214@nixpkgs.nixlore.dev>
-In-Reply-To: <548812@nixpkgs.nixlore.dev>
-References: <548812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] angie: refactor
+Date: Mon, 17 Aug 2026 17:10:51 +0000
+Message-ID: <548875.r4952930125@nixpkgs.nixlore.dev>
+In-Reply-To: <548875@nixpkgs.nixlore.dev>
+References: <548875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548812#issuecomment-5317032214
-X-GitHub-Login: Djedouas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548875#pullrequestreview-4952930125
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, is there something blocking here?
+Approved.
+
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
