@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbomit: init at 0.2.1
-Date: Mon, 17 Aug 2026 23:40:51 +0000
-Message-ID: <553751.c5321535728@nixpkgs.nixlore.dev>
-In-Reply-To: <553751@nixpkgs.nixlore.dev>
-References: <553751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.options: add `mkEnabledOption`
+Date: Mon, 17 Aug 2026 23:40:52 +0000
+Message-ID: <553735.c5321535789@nixpkgs.nixlore.dev>
+In-Reply-To: <553735@nixpkgs.nixlore.dev>
+References: <553735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553751#issuecomment-5321535728
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553735#issuecomment-5321535789
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 553751`
-Commit: `1ac6b0a104da9e40947ccbe05d337dfce40b9007`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sbomit
+It seems like the motivation for all of this is just to keep people from forgetting the `example = false;` when updating the default, yeah? I think both the simplest and the most comprehensible way to do that would be to abstract out the update with `lib.defaultToTrue (lib.mkEnableOption "name")`. No `mkToggleOption`.
