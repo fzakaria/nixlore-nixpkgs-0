@@ -1,47 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] honeycomb-refinery: 3.2.2 -> 3.3.0
-Date: Mon, 17 Aug 2026 01:02:04 +0000
-Message-ID: <553488.patch.ddb50d23e764@nixpkgs.nixlore.dev>
-In-Reply-To: <553488@nixpkgs.nixlore.dev>
-References: <553488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mongodb-7_0: 7.0.39 -> 7.0.40
+Date: Mon, 17 Aug 2026 01:08:47 +0000
+Message-ID: <553489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553488/commits/ddb50d23e7642e1f25b909ad8a6ac328278817ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553489
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/honeycomb-refinery/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://www.mongodb.com/docs/manual/release-notes/7.0-changelog/#7040-changelog
 
-diff --git a/pkgs/by-name/ho/honeycomb-refinery/package.nix b/pkgs/by-name/ho/honeycomb-refinery/package.nix
-index 53ef518056c8..8753d448d7b6 100644
---- a/pkgs/by-name/ho/honeycomb-refinery/package.nix
-+++ b/pkgs/by-name/ho/honeycomb-refinery/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "honeycomb-refinery";
--  version = "3.2.2";
-+  version = "3.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "honeycombio";
-     repo = "refinery";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-slINvCsw4s5I9s9LaTXuR/5Rvv1K1qzqNiatwr6p4FM=";
-+    hash = "sha256-fip02kKy+LLySFVBI/cKMEZdQRus+4dXBUfm0yGlBlc=";
-   };
- 
-   env.NO_REDIS_TEST = true;
-@@ -37,7 +37,7 @@ buildGoModule (finalAttrs: {
-     "-X main.BuildID=${finalAttrs.version}"
-   ];
- 
--  vendorHash = "sha256-DxqVKGox3NbRwvkGrW29MbsE4KKK0/Og8uH5hgtgPMo=";
-+  vendorHash = "sha256-5TWPbtmY3f8Wpvs5GblNOmTwFxEeL7dKKWvA6jGClhs=";
- 
-   doCheck = true;
- 
+Fixes: CVE-2026-18688
+Fixes: CVE-2026-18690
+Fixes: CVE-2026-18691
+Fixes: CVE-2026-18693
+Fixes: CVE-2026-18694
+Fixes: CVE-2026-18695
+Fixes: CVE-2026-18696
+Fixes: CVE-2026-18697
+Fixes: CVE-2026-18698
+Fixes: CVE-2026-18699
+Fixes: CVE-2026-18700
+Fixes: CVE-2026-18701
+Fixes: CVE-2026-18702
+Fixes: CVE-2026-18705
+Fixes: CVE-2026-18708
+Fixes: CVE-2026-18709
+Fixes: CVE-2026-18712
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553489
+base-commit: fe324442103b18733a188b2bbc8115bb6a52decb
