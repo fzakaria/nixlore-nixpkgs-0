@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ups: run killpower driver as root
-Date: Mon, 17 Aug 2026 21:12:28 +0000
-Message-ID: <552701.c5320303769@nixpkgs.nixlore.dev>
-In-Reply-To: <552701@nixpkgs.nixlore.dev>
-References: <552701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keepingyouawake: init at 1.6.8
+Date: Mon, 17 Aug 2026 22:44:59 +0000
+Message-ID: <552849.c5321115261@nixpkgs.nixlore.dev>
+In-Reply-To: <552849@nixpkgs.nixlore.dev>
+References: <552849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552701#issuecomment-5320303769
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552849#issuecomment-5321115261
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #553713
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7419
