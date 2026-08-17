@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutter: apply patch to fix HDR with 50.4
-Date: Sun, 16 Aug 2026 23:04:36 +0000
-Message-ID: <552942.merged.1786921476@nixpkgs.nixlore.dev>
-In-Reply-To: <552942@nixpkgs.nixlore.dev>
-References: <552942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave, brave-origin: 1.93.129 -> 1.93.136
+Date: Mon, 17 Aug 2026 00:34:42 +0000
+Message-ID: <552835.merged.1786926882@nixpkgs.nixlore.dev>
+In-Reply-To: <552835@nixpkgs.nixlore.dev>
+References: <552835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552942
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552835
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c7c7caad282dfd12f82482add248a9988c9d653.
+Merged into master as e2a6f2e39c6ccdc749f54e2aa8b53d8a90dd0293.
