@@ -1,15 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flclash: drop
-Date: Mon, 17 Aug 2026 16:52:55 +0000
-Message-ID: <553620.c5317910573@nixpkgs.nixlore.dev>
-In-Reply-To: <553620@nixpkgs.nixlore.dev>
-References: <553620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixpkgs-hammering: 0-unstable-2026-07-20 -> 0-unstable-2026-08-10
+Date: Mon, 17 Aug 2026 16:53:09 +0000
+Message-ID: <553569.c5317912799@nixpkgs.nixlore.dev>
+In-Reply-To: <553569@nixpkgs.nixlore.dev>
+References: <553569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553620#issuecomment-5317910573
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553569#issuecomment-5317912799
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You *are* the maintainer, but it seems somewhat well-maintained (compared to most packages, at least) and has 49k stars on Github.  We really don't need more orphaned packages and no one else seems to want to maintain it, so it really is your judgement call.
+@NixOS/nixpkgs-merge-bot merge
