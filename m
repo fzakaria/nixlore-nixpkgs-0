@@ -1,17 +1,44 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just-lsp: 0.6.1 -> 0.6.2
-Date: Mon, 17 Aug 2026 07:22:50 +0000
-Message-ID: <553548.r4949293868@nixpkgs.nixlore.dev>
-In-Reply-To: <553548@nixpkgs.nixlore.dev>
-References: <553548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n-m3u8dl-re: 0.5.1-beta -> 0.6.0-beta
+Date: Mon, 17 Aug 2026 07:23:18 +0000
+Message-ID: <553555.c5313065509@nixpkgs.nixlore.dev>
+In-Reply-To: <553555@nixpkgs.nixlore.dev>
+References: <553555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553548#pullrequestreview-4949293868
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553555#issuecomment-5313065509
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 553555`
+Commit: [`56ee17ff2b7ad1a01a4a124e1027ba10463fab8e`](https://github.com/NixOS/nixpkgs/commit/56ee17ff2b7ad1a01a4a124e1027ba10463fab8e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/56ee17ff2b7ad1a01a4a124e1027ba10463fab8e..pull/553555/head))
+Merge: [`f0ff5e76e6482690531e39023eddc017f67895b0`](https://github.com/NixOS/nixpkgs/commit/f0ff5e76e6482690531e39023eddc017f67895b0)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/32005164033/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- n-m3u8dl-re
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- n-m3u8dl-re
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- n-m3u8dl-re
