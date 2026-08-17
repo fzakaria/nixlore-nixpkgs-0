@@ -1,17 +1,15 @@
-From: "Squawkykaka" <Squawkykaka@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] es-de: init at 3.4.1
-Date: Mon, 17 Aug 2026 00:40:05 +0000
-Message-ID: <552778.r4947733078@nixpkgs.nixlore.dev>
-In-Reply-To: <552778@nixpkgs.nixlore.dev>
-References: <552778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitify: 7.2.0 -> 7.3.3
+Date: Mon, 17 Aug 2026 00:46:03 +0000
+Message-ID: <552893.c5310581676@nixpkgs.nixlore.dev>
+In-Reply-To: <552893@nixpkgs.nixlore.dev>
+References: <552893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552778#pullrequestreview-4947733078
-X-GitHub-Login: Squawkykaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552893#issuecomment-5310581676
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Squawkykaka <Squawkykaka@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
