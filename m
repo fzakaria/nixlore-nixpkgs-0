@@ -1,15 +1,15 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost-desktop: apply patchelf to the bundled koffi binary
-Date: Mon, 17 Aug 2026 17:13:58 +0000
-Message-ID: <553674.c5318087055@nixpkgs.nixlore.dev>
-In-Reply-To: <553674@nixpkgs.nixlore.dev>
-References: <553674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad{,-vpn}: 2026.3 -> 2026.4
+Date: Mon, 17 Aug 2026 17:14:14 +0000
+Message-ID: <553630.c5318088788@nixpkgs.nixlore.dev>
+In-Reply-To: <553630@nixpkgs.nixlore.dev>
+References: <553630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553674#issuecomment-5318087055
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553630#issuecomment-5318088788
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the CI failure is due to GitHub’s current service degradation.
+If you mean the nixpkgs-review for this PR, I saw that electron-unwrapped hasn't been cached on master, and given that my machine takes 22h to build it, I decided against running a nixpkgs-review for the two packages that this PR changes.
