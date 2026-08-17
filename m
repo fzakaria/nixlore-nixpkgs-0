@@ -1,27 +1,23 @@
 From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] openroad: 26Q2 -> 26Q3
-Date: Mon, 17 Aug 2026 19:31:14 +0000
-Message-ID: <551828.rc3798225680@nixpkgs.nixlore.dev>
-In-Reply-To: <551828.rc3779691900@nixpkgs.nixlore.dev>
-References: <551828@nixpkgs.nixlore.dev> <551828.rc3779691900@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2026 19:31:26 +0000
+Message-ID: <551828.rc3798226916@nixpkgs.nixlore.dev>
+In-Reply-To: <551828.rc3779692790@nixpkgs.nixlore.dev>
+References: <551828@nixpkgs.nixlore.dev> <551828.rc3779692790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551828#discussion_r3798225680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551828#discussion_r3798226916
 X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/op/openroad/package.nix b/pkgs/by-name/op/openroad/package.nix
-> @@ -104,32 +105,37 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    })
-> +    # Note: the from_chars feature-test patch (OpenSTA commit a5921d1ca) and
-> +    # the sprintf -> snprintf Logger::error patch (OpenROAD PR #10127) that
-> +    # used to live here are both already resolved upstream as of 26Q3: the
-> +    # from_chars feature-test guard is already present in the vendored
-> +    # OpenSTA source (patch fails as "already applied"), and error() was
-> +    # independently rewritten to use fmt::format instead of a raw sprintf
-> +    # buffer (patch fails on changed context) -- both dropped.
+> @@ -43,14 +44,14 @@
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "openroad";
+> -  version = "26Q2";
+> +  version = "26Q3";
 
 Done.
