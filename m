@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-vandelay: 1.0.7 -> 1.0.8
-Date: Mon, 17 Aug 2026 04:03:32 +0000
-Message-ID: <553480.merged.1786939412@nixpkgs.nixlore.dev>
-In-Reply-To: <553480@nixpkgs.nixlore.dev>
-References: <553480@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_CloudCompare_2.13.2_=E2=86=92_master?=
+Date: Mon, 17 Aug 2026 04:04:07 +0000
+Message-ID: <553490.c5311628894@nixpkgs.nixlore.dev>
+In-Reply-To: <553490@nixpkgs.nixlore.dev>
+References: <553490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553480
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553490#issuecomment-5311628894
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 04d450400222458626b695a40f254046df6b5421.
+> Another idea though, maybe a fetchpatch up to a commit that solves big issues with current releases? Would be a big patch so might slow down build. What do you think?
+
+The size of a patch has no effect on the build time in nix; any change is a full CloudCompare rebuild. So I'd rather use the proper upstream beta version without patching around in it.
