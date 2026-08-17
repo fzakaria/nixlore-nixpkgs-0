@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] mago: 1.29.0 -> 1.43.0
-Date: Sun, 16 Aug 2026 17:06:21 +0000
-Message-ID: <543054.closed.1786899981@nixpkgs.nixlore.dev>
-In-Reply-To: <543054@nixpkgs.nixlore.dev>
-References: <543054@nixpkgs.nixlore.dev>
+Subject: Re: stdenv: replaceStdenv nixpkgs config option broken
+Date: Mon, 17 Aug 2026 01:43:02 +0000
+Message-ID: <542759.closed.1786930982@nixpkgs.nixlore.dev>
+In-Reply-To: <542759@nixpkgs.nixlore.dev>
+References: <542759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543054
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542759
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
