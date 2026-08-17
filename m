@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.fnllm: fix build
-Date: Mon, 17 Aug 2026 18:45:25 +0000
-Message-ID: <553599.merged.1786992325@nixpkgs.nixlore.dev>
-In-Reply-To: <553599@nixpkgs.nixlore.dev>
-References: <553599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ffuf: 2.1.0 -> 2.2.1
+Date: Mon, 17 Aug 2026 18:46:54 +0000
+Message-ID: <553610.merged.1786992414@nixpkgs.nixlore.dev>
+In-Reply-To: <553610@nixpkgs.nixlore.dev>
+References: <553610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553610
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d38c40b5e5617a89d823cb99fcd8e114b0dcc9a8.
+Merged into release-26.05 as a14a60c92d918be2fc6f82ecb863b99c3275b7d9.
