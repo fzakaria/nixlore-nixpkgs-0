@@ -1,44 +1,24 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sing-box: 1.13.18 -> 1.13.19
-Date: Mon, 17 Aug 2026 11:59:23 +0000
-Message-ID: <553632.patch.41c9a5a4a1a4@nixpkgs.nixlore.dev>
-In-Reply-To: <553632@nixpkgs.nixlore.dev>
-References: <553632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] openbsd: fix eval on riscv64-linux
+Date: Mon, 17 Aug 2026 12:02:30 +0000
+Message-ID: <553633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553632/commits/41c9a5a4a1a4fe0e819638fcc0801726227e9d14
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553633
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sing-box/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #551100.
 
-diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
-index 8f54ec128649..3ebd169d3c9a 100644
---- a/pkgs/by-name/si/sing-box/package.nix
-+++ b/pkgs/by-name/si/sing-box/package.nix
-@@ -19,7 +19,7 @@ assert lib.assertMsg (
- buildGoModule (finalAttrs: {
-   pname = "sing-box";
-   # NOTE: also update cronet-go
--  version = "1.13.18";
-+  version = "1.13.19";
- 
-   __structuredAttrs = true;
- 
-@@ -28,10 +28,10 @@ buildGoModule (finalAttrs: {
-     owner = "SagerNet";
-     repo = "sing-box";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OsztNxrONCkyE0kxJFB0Ni61FW9cRJLAcpNia5WWhNo=";
-+    hash = "sha256-gXl4fW7iwWylxFBdipU2fKM4yYtfPjI/Hv/19XxkuXA=";
-   };
- 
--  vendorHash = "sha256-70cAuzVZY1F++xjoS+ZbWno7Y4uzi7FHIc2RFXFhMw0=";
-+  vendorHash = "sha256-nNFqDOvM8bwCRNG399dU24XO+mmal+YAE7EoPghUaZo=";
- 
-   tags = [
-     "with_gvisor"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553633
+base-commit: 5c11f83f0eb1e25f1e13645dd8e5735f72d5fd25
