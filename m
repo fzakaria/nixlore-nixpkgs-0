@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] eilmeldung: init at 1.7.2
-Date: Mon, 17 Aug 2026 11:47:41 +0000
-Message-ID: <550571.closed.1786967261@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2026 11:47:46 +0000
+Message-ID: <550571.reopened.1786967266@nixpkgs.nixlore.dev>
 In-Reply-To: <550571@nixpkgs.nixlore.dev>
 References: <550571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
