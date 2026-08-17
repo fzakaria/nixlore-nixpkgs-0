@@ -1,39 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Charlie Graven" <charlie@graven.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.hashicorp_google-beta: 7.43.0 -> 7.44.0
-Date: Mon, 17 Aug 2026 09:24:07 +0000
-Message-ID: <553582.patch.930fedb948cf@nixpkgs.nixlore.dev>
-In-Reply-To: <553582@nixpkgs.nixlore.dev>
-References: <553582@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ab-av1: add ffmpeg wrapper
+Date: Mon, 17 Aug 2026 09:24:08 +0000
+Message-ID: <553581.patch.174257bf708a@nixpkgs.nixlore.dev>
+In-Reply-To: <553581@nixpkgs.nixlore.dev>
+References: <553581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553582/commits/930fedb948cfad5535c7a2c7130d384176e92421
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553581/commits/174257bf708a67ad600fa1b1dce142554ceb7427
+X-GitHub-Login: chgrv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ab-av1 runs ffmpeg directly, assuming it is in PATH. This ensures ffmpeg
+with libvmaf, libsvtav1, and libopus support is available in PATH using
+a wrapper.
 ---
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ab/ab-av1/package.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 67cff4de69e6..6aa3cd53c772 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -589,13 +589,13 @@
-     "vendorHash": "sha256-gy+Tn9L2NYRYnmYGcb2jqTTXJDzMqHtm2EgSQZunbjg="
-   },
-   "hashicorp_google-beta": {
--    "hash": "sha256-Intcf0AMcQVC1CGbMNS7NGKN9bFTSOkB36YsI3YbvAU=",
-+    "hash": "sha256-WjgVh6LHcNmTT6Fg2FWmtMacCokaNuZTI9ZEcMoD7uo=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/google-beta",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-google-beta",
--    "rev": "v7.43.0",
-+    "rev": "v7.44.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-yRnTA1f1Mtj0/9SPM7VFNq3dm28913ocrWKSB40OEIA="
-+    "vendorHash": "sha256-THdl1+LJkr9qyj5MmZtv8sZZtDvq0Z1JOt+9Fp/9NkI="
-   },
-   "hashicorp_helm": {
-     "hash": "sha256-Dw6khnp0pronRKbBv2gx8ygtVvRV9uQIHCXj2BblZ6k=",
+diff --git a/pkgs/by-name/ab/ab-av1/package.nix b/pkgs/by-name/ab/ab-av1/package.nix
+index b9bb37c24765..6a521b5dad25 100644
+--- a/pkgs/by-name/ab/ab-av1/package.nix
++++ b/pkgs/by-name/ab/ab-av1/package.nix
+@@ -4,6 +4,8 @@
+   fetchFromGitHub,
+   installShellFiles,
+   stdenv,
++  ffmpeg-headless,
++  makeWrapper,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -19,9 +21,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-XOXzWawdeGO5oqNlBOx0ZzMpdVTVidfak6AcfiZLFKY=";
+ 
+-  nativeBuildInputs = [ installShellFiles ];
++  nativeBuildInputs = [
++    installShellFiles
++    makeWrapper
++  ];
+ 
+   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    wrapProgram $out/bin/ab-av1 \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          (ffmpeg-headless.override {
++            withSvtav1 = true;
++            withVmaf = true;
++            withOpus = true;
++          })
++        ]
++      }
++
+     installShellCompletion --cmd ab-av1 \
+       --bash <($out/bin/ab-av1 print-completions bash) \
+       --fish <($out/bin/ab-av1 print-completions fish) \
