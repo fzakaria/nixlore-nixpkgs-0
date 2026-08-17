@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildkite-cli: 3.42.0 -> 3.54.2
-Date: Sun, 16 Aug 2026 12:52:43 +0000
-Message-ID: <526294.merged.1786884763@nixpkgs.nixlore.dev>
-In-Reply-To: <526294@nixpkgs.nixlore.dev>
-References: <526294@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Migrate from fuse (2.x) to fuse3 (3.x)
+Date: Mon, 17 Aug 2026 00:05:45 +0000
+Message-ID: <526161.c5310376942@nixpkgs.nixlore.dev>
+In-Reply-To: <526161@nixpkgs.nixlore.dev>
+References: <526161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526294
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526161#issuecomment-5310376942
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71403ec02fce6c397dd384e94f7b9e33584e8b8a.
+"sbcl-cl-fuse", doesn't even seem to exist?
+https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+sbcl-cl-fuse&type=code
