@@ -1,27 +1,23 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] fishPlugins.pure: 4.15.0 -> 4.18.0
-Date: Mon, 17 Aug 2026 18:30:33 +0000
-Message-ID: <553178.c5318642929@nixpkgs.nixlore.dev>
-In-Reply-To: <553178@nixpkgs.nixlore.dev>
-References: <553178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mutter: apply patch to fix HDR with 50.4
+Date: Mon, 17 Aug 2026 18:30:48 +0000
+Message-ID: <553545.r4953451470@nixpkgs.nixlore.dev>
+In-Reply-To: <553545@nixpkgs.nixlore.dev>
+References: <553545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553178#issuecomment-5318642929
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553545#pullrequestreview-4953451470
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Change should be acceptable for the release
+- Verified that all of `mutter` and `nixosTests.gnome{,-extensions}` build on `x86_64-linux`
+- Tested on a fresh GNOME install in a VM (`x86_64-linux`), didn't notice any obvious issues
 
-Command: `nixpkgs-review pr 553178`
-Commit: `4dd4283c3c9156b2230272f35d747547e2f9090e`
+cc @theCapypara for HDR testing
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fishPlugins.pure
+Reviewed-by: thunze <thunze@users.noreply.github.com>
