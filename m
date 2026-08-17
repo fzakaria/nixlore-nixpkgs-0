@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] homepage-dashboard: 1.13.2 -> 2.0.0
-Date: Mon, 17 Aug 2026 10:09:03 +0000
-Message-ID: <553596.patch.9fb2d7bbd26a@nixpkgs.nixlore.dev>
-In-Reply-To: <553596@nixpkgs.nixlore.dev>
-References: <553596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jackett: 0.24.2335 -> 0.24.2406
+Date: Mon, 17 Aug 2026 10:09:17 +0000
+Message-ID: <553584.c5314684211@nixpkgs.nixlore.dev>
+In-Reply-To: <553584@nixpkgs.nixlore.dev>
+References: <553584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553596/commits/9fb2d7bbd26a616a9bb69ae5fd1a2b5aee43f815
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553584#issuecomment-5314684211
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/homepage-dashboard/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ho/homepage-dashboard/package.nix b/pkgs/by-name/ho/homepage-dashboard/package.nix
-index b958398961f6..c4e5bb656783 100644
---- a/pkgs/by-name/ho/homepage-dashboard/package.nix
-+++ b/pkgs/by-name/ho/homepage-dashboard/package.nix
-@@ -31,13 +31,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "homepage-dashboard";
--  version = "1.13.2";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "gethomepage";
-     repo = "homepage";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-d6NNtaThDfVErGx7fFdqLdjx4UZXMN6CZUBpMZFZYhQ=";
-+    hash = "sha256-VBrLAfAWFyvuIM54+V0YXUc77WQxRpMQ4kiC/d0BrJ4=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-jAcAbi++Wbyi07YdPuIhDAeNT4fJVAIxp51boD30x3k=";
-+    hash = "sha256-kv468v/5H1alTmFntl05cfgDz9zc2Tg5OMDrEXOUK/o=";
-   };
- 
-   nativeBuildInputs = [
+@NixOS/nixpkgs-merge-bot merge
