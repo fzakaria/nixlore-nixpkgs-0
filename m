@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] luaPackages.lrexlib-gnu: 2.9.3-1 -> 2.9.4-1
-Date: Mon, 17 Aug 2026 21:24:20 +0000
-Message-ID: <553718.patch.7da3199de589@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] luaPackages.lrexlib-oniguruma: 2.9.3-1 -> 2.9.4-1
+Date: Mon, 17 Aug 2026 21:24:21 +0000
+Message-ID: <553718.patch.dc2bfd775bfd@nixpkgs.nixlore.dev>
 In-Reply-To: <553718@nixpkgs.nixlore.dev>
 References: <553718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553718/commits/7da3199de5890d0e83930e9ab89d47e1663dbc06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553718/commits/dc2bfd775bfdd97b1c9dd616b3fab6c897ce9c9e
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,21 +17,21 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 9b8b623be5f1..c4ed0bfccfa8 100644
+index c4ed0bfccfa8..0b8c94a53a54 100644
 --- a/pkgs/development/lua-modules/generated-packages.nix
 +++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -1887,17 +1887,17 @@ final: prev: {
+@@ -1926,17 +1926,17 @@ final: prev: {
      }:
      buildLuarocksPackage {
-       pname = "lrexlib-gnu";
+       pname = "lrexlib-oniguruma";
 -      version = "2.9.3-1";
 +      version = "2.9.4-1";
        knownRockspec =
          (fetchurl {
--          url = "mirror://luarocks/lrexlib-gnu-2.9.3-1.rockspec";
--          sha256 = "1wn69qi1qfd3d13zrgw6xq7dwqks6kwj7s398kbgacq79ibv6js3";
-+          url = "mirror://luarocks/lrexlib-gnu-2.9.4-1.rockspec";
-+          sha256 = "0dwr8hdisfd9sapnqqwqwyl6817qh9q18y7zvmfsw8wsff59r10q";
+-          url = "mirror://luarocks/lrexlib-oniguruma-2.9.3-1.rockspec";
+-          sha256 = "0zgpfnb7l018kh16xn836gwydhy0hpqzjchlbk0jhnjlzcvynidm";
++          url = "mirror://luarocks/lrexlib-oniguruma-2.9.4-1.rockspec";
++          sha256 = "1f8ng10hw7pz9fgv3kh9a64gz6xrsmgh30ks5b2m8nzfvpf3m7q9";
          }).outPath;
        src = fetchFromGitHub {
          owner = "rrthomas";
