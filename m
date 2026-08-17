@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/containers: fix IPv4-mapped addresses
-Date: Sun, 16 Aug 2026 22:30:46 +0000
-Message-ID: <536638.merged.1786919446@nixpkgs.nixlore.dev>
-In-Reply-To: <536638@nixpkgs.nixlore.dev>
-References: <536638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite_modern_cpp: init at 3.2-unstable-2023-12-03
+Date: Mon, 17 Aug 2026 09:53:56 +0000
+Message-ID: <537032.c5314529193@nixpkgs.nixlore.dev>
+In-Reply-To: <537032@nixpkgs.nixlore.dev>
+References: <537032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536638
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537032#issuecomment-5314529193
+X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21e032ff95225fb81164a2b2b696c5f6841fcb62.
+Thanks @applePrincess & @SuperSandro2000!
