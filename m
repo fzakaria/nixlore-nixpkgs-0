@@ -1,38 +1,26 @@
-From: "Shogo Takata" <shogo-takata@st.go.tuat.ac.jp>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] super-productivity: fix build on Darwin
-Date: Mon, 17 Aug 2026 02:00:04 +0000
-Message-ID: <553497.patch.3d83c66e6de8@nixpkgs.nixlore.dev>
-In-Reply-To: <553497@nixpkgs.nixlore.dev>
-References: <553497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/papra: init
+Date: Mon, 17 Aug 2026 02:06:56 +0000
+Message-ID: <553492.rc3793424116@nixpkgs.nixlore.dev>
+In-Reply-To: <553492.patch.784b5bbf71f1@nixpkgs.nixlore.dev>
+References: <553492@nixpkgs.nixlore.dev> <553492.patch.784b5bbf71f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553497/commits/3d83c66e6de83ab24aea32c1850f8c751d69894e
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553492#discussion_r3793424116
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable the beforePack hook which regenerates the macOS icon using
-/usr/bin/iconutil, as host tools are unavailable in the Nix sandbox.
-Use the complete, checked-in build/icon.icns instead.
----
- pkgs/by-name/su/super-productivity/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/nixos/tests/papra.nix b/nixos/tests/papra.nix
+> @@ -0,0 +1,76 @@
+> +{ lib, ... }:
+> +{
+> +  name = "papra";
+> +  meta.maintainers = with lib.maintainers; [ h7x4 ];
+> +
+> +  nodes.machine = {
 
-diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
-index 2c5b414374af..87a1cc853ff5 100644
---- a/pkgs/by-name/su/super-productivity/package.nix
-+++ b/pkgs/by-name/su/super-productivity/package.nix
-@@ -112,6 +112,12 @@ buildNpmPackage rec {
-     # not our app directory, so it would search the wrong location.
-     substituteInPlace electron/idle-time-handler.ts \
-       --replace-fail "path.dirname(process.execPath)" "path.dirname(app.getAppPath())"
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    # build/icon.icns is checked in and already contains all ten macOS icon
-+    # representations. Avoid regenerating it with sandbox-unavailable iconutil.
-+    substituteInPlace electron-builder.yaml \
-+      --replace-fail "beforePack: ./tools/beforePack.js" ""
-   '';
- 
-   buildPhase = ''
+perhaps we can take advantage of? https://github.com/NixOS/nixpkgs/pull/478109
+
+may be as simple as https://github.com/NixOS/nixpkgs/pull/535092
