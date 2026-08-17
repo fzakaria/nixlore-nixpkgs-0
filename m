@@ -1,24 +1,29 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux_7_2: init at 7.2
-Date: Mon, 17 Aug 2026 10:59:03 +0000
-Message-ID: <553583.rc3795765553@nixpkgs.nixlore.dev>
-In-Reply-To: <553583.patch.5c6681a09d4c@nixpkgs.nixlore.dev>
-References: <553583@nixpkgs.nixlore.dev> <553583.patch.5c6681a09d4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyrympro: 0.0.9 -> 0.0.10
+Date: Mon, 17 Aug 2026 11:03:27 +0000
+Message-ID: <553606.c5315196553@nixpkgs.nixlore.dev>
+In-Reply-To: <553606@nixpkgs.nixlore.dev>
+References: <553606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553583#discussion_r3795765553
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553606#issuecomment-5315196553
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
-> @@ -366,6 +366,10 @@ in
->            "hid_corsair"
->  
->          ]
-> +        ++ optionals (versionAtLeast kernel.version "7.2") [
-> +          # xhci-pci defers AMD 800-series chipset controllers to this driver.
-> +          "xhci_pci_prom21"
+## `nixpkgs-review` result
 
-Seems sensible to add this, I found it because my keyboard wasn't working on initrd.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553606`
+Commit: `1859c896be2cac4a43546451834824d44d55b192`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.pyrympro
+- python314Packages.pyrympro
+- tests.home-assistant-components.rympro
