@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zlib: use default configure script on windows
-Date: Mon, 17 Aug 2026 09:59:14 +0000
-Message-ID: <428871.rc3795413623@nixpkgs.nixlore.dev>
+Date: Mon, 17 Aug 2026 22:11:10 +0000
+Message-ID: <428871.rc3799180824@nixpkgs.nixlore.dev>
 In-Reply-To: <428871.rc3774288899@nixpkgs.nixlore.dev>
 References: <428871@nixpkgs.nixlore.dev> <428871.rc3774288899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428871#discussion_r3795413623
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/428871#discussion_r3799180824
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,28 +20,10 @@ Content-Transfer-Encoding: 8bit
 > -    // lib.optionalAttrs (stdenv.hostPlatform.linker == "lld") {
 > +    // lib.optionalAttrs (stdenv.hostPlatform.linker == "lld" && !stdenv.hostPlatform.isWindows) {
 
-What I'm saying is, that if Windows' platform linker is `lld`, and it is Nixpkgs' provided `lld`, and it works without `NIX_LDFLAGS` set to `--undefined-version`, then it means maybe this is a dead code path that no one needs and can be removed entirely. I just checked, and taking `master` branch's `zlib` and applying:
+I double checked and Darwin uses `cctools` rather than `lld` for its linker in our packages. So that's why you're not seeing the removal trigger a rebuild there.
 
-```diff
-diff --git i/pkgs/development/libraries/zlib/default.nix w/pkgs/development/libraries/zlib/default.nix
-index d1ade7177909..c8713006221c 100644
---- i/pkgs/development/libraries/zlib/default.nix
-+++ w/pkgs/development/libraries/zlib/default.nix
-@@ -115,12 +115,6 @@ stdenv.mkDerivation (finalAttrs: {
-       NIX_CFLAGS_COMPILE = toString (
-         [ "-static-libgcc" ] ++ lib.optional stdenv.hostPlatform.isCygwin "-DHAVE_UNISTD_H"
-       );
--    }
--    // lib.optionalAttrs (stdenv.hostPlatform.linker == "lld") {
--      # lld 16 enables --no-undefined-version by default
--      # This makes configure think it can't build dynamic libraries
--      # this may be removed when a version is packaged with https://github.com/madler/zlib/issues/960 fixed
--      NIX_LDFLAGS = "--undefined-version";
-     };
- 
-   # We don't strip on static cross-compilation because of reports that native
-```
+As for the other systems listed in the PR, I don't have access to them. All of my Linux machines are `gcc` based, and I don't have GNU, Solaris, or BSD systems around to test a build. And, honestly, it doesn't seem right to stretch the blast radius of this change the build and behavior on those other platforms. Yes, removing the unconditional MinGW-only flags below are going to trigger a rebuild. But the resulting binaries will be the same as that flag only appears in the Windows-only makefile that this PR is replacing.
 
-Doesn't affect `nix build -Lf. zlib --argstr system aarch64-darwin` at all (it builds instantly, meaning Nixpkgs' darwin linker is not `lld`).
+Asking me to expand the affect of this PR to actually change the behavior of linking on systems I can't access and which we can't even easily identify is more than I want to be responsible for. It changes this from an "enable MinGW" change to a bigger one and risks getting this change caught up in a reversion if someone wants to roll it back due to a bug cropping up elsewhere.
 
-We need to verify this `--undefined-version` flag is still needed for at least one system, before we put more excluding conditions there like what you added.
+I would be happy to collaborate on a different PR later that is targeted at checking if this flag is entirely necessary now. But this isn't really the proper venue for hitting everything that might use `lld`.
