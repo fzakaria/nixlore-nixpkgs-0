@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jack-kelly" <jack-kelly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] healthchecks: django compress before collectstatic
-Date: Mon, 17 Aug 2026 18:44:52 +0000
-Message-ID: <552823.merged.1786992292@nixpkgs.nixlore.dev>
-In-Reply-To: <552823@nixpkgs.nixlore.dev>
-References: <552823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ups: run killpower driver as root
+Date: Mon, 17 Aug 2026 18:49:51 +0000
+Message-ID: <552701.c5318830314@nixpkgs.nixlore.dev>
+In-Reply-To: <552701@nixpkgs.nixlore.dev>
+References: <552701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552823
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552701#issuecomment-5318830314
+X-GitHub-Login: jack-kelly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee23f4ae6a9df1b12506b57418ac31ab2691deae.
+Do we need to re-run those 3 failed checks?
