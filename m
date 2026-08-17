@@ -1,45 +1,34 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/57] xtrans: fix darwin fortify crash in xorg-server
-Date: Mon, 17 Aug 2026 11:24:29 +0000
-Message-ID: <553626.patch.55e07b59cb88@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/57] xorg-server: enable strictflexarrays1 on darwin
+Date: Mon, 17 Aug 2026 11:24:30 +0000
+Message-ID: <553626.patch.10fb16bd8607@nixpkgs.nixlore.dev>
 In-Reply-To: <553626@nixpkgs.nixlore.dev>
 References: <553626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553626/commits/55e07b59cb888a4e4eb395a9773761de84bb275f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553626/commits/10fb16bd8607faf0f0ec9d29204b15e69abf9a5d
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+xtrans is now patched to avoid the darwin xquartz crash that required
+this hardening rule disabled on darwin.
 ---
- pkgs/by-name/xt/xtrans/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/xo/xorg-server/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/by-name/xt/xtrans/package.nix b/pkgs/by-name/xt/xtrans/package.nix
-index f5b69cdf854d..5f6a4b9b7eaa 100644
---- a/pkgs/by-name/xt/xtrans/package.nix
-+++ b/pkgs/by-name/xt/xtrans/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   pkg-config,
-   writeScript,
-   testers,
-@@ -15,6 +16,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-+q/qFmvyRRoXPZ1ZM1KUDsZAQUXF0dpcITQjzk01npI=";
-   };
+diff --git a/pkgs/by-name/xo/xorg-server/package.nix b/pkgs/by-name/xo/xorg-server/package.nix
+index 63d1bd16f1bd..3cfd2b124c1a 100644
+--- a/pkgs/by-name/xo/xorg-server/package.nix
++++ b/pkgs/by-name/xo/xorg-server/package.nix
+@@ -176,9 +176,6 @@ stdenv.mkDerivation (finalAttrs: {
+       --subst-var-by XQUARTZ_APP "$out/Applications/XQuartz.app"
+   '';
  
-+  patches = [
-+    # fix darwin crashes with fortify when using launchctl socket activation
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/xorg/lib/libxtrans/-/commit/79f6b0bfe2170496e8c37626043d009f4cd3f1e1.patch";
-+      hash = "sha256-Y8QY1yAiOI/rSNi71/Qhsn6UEql556/pS2av7+vmGQA=";
-+    })
-+  ];
-+
-   strictDeps = true;
- 
-   nativeBuildInputs = [ pkg-config ];
+-  # avoid linux rebuilds
+-  ${if stdenv.hostPlatform.isDarwin then "hardeningDisable" else null} = [ "strictflexarrays1" ];
+-
+   # default X install symlinks this to Xorg, we want XQuartz
+   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     ln -sf $out/bin/Xquartz $out/bin/X
