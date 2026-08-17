@@ -1,27 +1,15 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/qemu-vm: 9p -> virtiofs
-Date: Mon, 17 Aug 2026 07:48:24 +0000
-Message-ID: <552774.rc3794622607@nixpkgs.nixlore.dev>
-In-Reply-To: <552774.patch.de829fca8c2e@nixpkgs.nixlore.dev>
-References: <552774@nixpkgs.nixlore.dev> <552774.patch.de829fca8c2e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_aroccPackages.latest-unwrapped:_0-unstable-2025?= =?utf-8?q?-11-09_->_0-unstable-2=E2=80=A6?=
+Date: Mon, 17 Aug 2026 08:08:35 +0000
+Message-ID: <552779.merged.1786954115@nixpkgs.nixlore.dev>
+In-Reply-To: <552779@nixpkgs.nixlore.dev>
+References: <552779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552774#discussion_r3794622607
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552779
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -424,6 +434,14 @@ in
-> [...]
-> +      "virtualisation"
-> +      "msize"
-> +    ] "9p was replaced with virtiofs and thus this option is obsolete.")
-> +    (mkRemovedOptionModule [
-> +      "virtualisation"
-> +      "nixStore9pCache"
-> +    ] "9p was replaced with virtiofs and thus this option is obsolete.")
->    ];
-
-We also need to issue a warning for virtualisation.diskImage.securityModel
+Merged into staging as 591eb2ed5b046ff22618e3f38cc550b6aba1df2e.
