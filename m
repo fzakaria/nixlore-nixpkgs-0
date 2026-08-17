@@ -1,15 +1,15 @@
-From: "colepearson27" <colepearson27@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.kanjize: init at 1.6.1
-Date: Mon, 17 Aug 2026 12:33:03 +0000
-Message-ID: <543902.c5316081180@nixpkgs.nixlore.dev>
-In-Reply-To: <543902@nixpkgs.nixlore.dev>
-References: <543902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xorg-server: re-enable strictflexarrays1 on darwin
+Date: Mon, 17 Aug 2026 15:34:12 +0000
+Message-ID: <543662.c5317360149@nixpkgs.nixlore.dev>
+In-Reply-To: <543662@nixpkgs.nixlore.dev>
+References: <543662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543902#issuecomment-5316081180
-X-GitHub-Login: colepearson27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543662#issuecomment-5317360149
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eljamm Thank you for your help. I will look into nix-init.
+This is now a mass rebuild and should not have gone into staging-nixos. Please resubmit against staging proper. Reverting.
