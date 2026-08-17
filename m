@@ -1,45 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] palemoon-bin: 34.3.2 -> 34.3.2.1
-Date: Mon, 17 Aug 2026 20:05:08 +0000
-Message-ID: <553700.patch.2a27d4027eb2@nixpkgs.nixlore.dev>
-In-Reply-To: <553700@nixpkgs.nixlore.dev>
-References: <553700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tootik: 0.24.0 -> 0.24.1
+Date: Mon, 17 Aug 2026 20:09:35 +0000
+Message-ID: <553679.c5319687928@nixpkgs.nixlore.dev>
+In-Reply-To: <553679@nixpkgs.nixlore.dev>
+References: <553679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553700/commits/2a27d4027eb2d926cb6d9ef6096b0123b48f9829
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553679#issuecomment-5319687928
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/palemoon-bin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/palemoon-bin/package.nix b/pkgs/by-name/pa/palemoon-bin/package.nix
-index 74a1c54ca8c3..181ba7f2bc08 100644
---- a/pkgs/by-name/pa/palemoon-bin/package.nix
-+++ b/pkgs/by-name/pa/palemoon-bin/package.nix
-@@ -22,7 +22,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "palemoon-bin";
--  version = "34.3.2";
-+  version = "34.3.2.1";
- 
-   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
- 
-@@ -171,11 +171,11 @@ stdenv.mkDerivation (finalAttrs: {
-       {
-         gtk3 = fetchzip {
-           urls = urlRegionVariants "gtk3";
--          hash = "sha256-zTkIluGSnbpPJGkVGiXKYBGBrOVbbEnarmlW4zKC+cQ=";
-+          hash = "sha256-IjD3En6qNMeUWe4sX5eb2Y76pMlWDv/NOuQr3uKluiE=";
-         };
-         gtk2 = fetchzip {
-           urls = urlRegionVariants "gtk2";
--          hash = "sha256-xZDD9cMsgy8NZQnbCzQyCxOnU5S7BPW2NBDfyUmh3EQ=";
-+          hash = "sha256-o0vsOw1yxWURckqoq2rb9Acl6IyYenunEuy7Trb8VmM=";
-         };
-       };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 553679`
+Commit: [`eefa02d658c35ee77afb3aa55283c145becb9354`](https://github.com/NixOS/nixpkgs/commit/eefa02d658c35ee77afb3aa55283c145becb9354) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eefa02d658c35ee77afb3aa55283c145becb9354..pull/553679/head))
+Merge: [`75c4226a545161a961b393842f126dd38573e6ca`](https://github.com/NixOS/nixpkgs/commit/75c4226a545161a961b393842f126dd38573e6ca)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/32063590490/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- tootik
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- tootik
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- tootik
