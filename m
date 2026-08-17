@@ -1,17 +1,19 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyinfra: 3.9.2 -> 3.10.0, add pyinfra-testing
-Date: Mon, 17 Aug 2026 09:01:35 +0000
-Message-ID: <549338.rc3795046945@nixpkgs.nixlore.dev>
-In-Reply-To: <549338.rc3792286228@nixpkgs.nixlore.dev>
-References: <549338@nixpkgs.nixlore.dev> <549338.rc3792286228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-task: 3.48.0 -> 3.52.0
+Date: Mon, 17 Aug 2026 09:35:07 +0000
+Message-ID: <549166.r4950257448@nixpkgs.nixlore.dev>
+In-Reply-To: <549166@nixpkgs.nixlore.dev>
+References: <549166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549338#discussion_r3795046945
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549166#pullrequestreview-4950257448
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyinfra/default.nix b/pkgs/development/python-modules/pyinfra/default.nix
+Changes requested.
 
-Sorry for the unclear comment! But appreciate your hard work getting this in shape to be merged 💪
+PR only touches go-mockery now, seems like a rebase gone wrong.
+
+Also please use lowercase commit messages & please tick off "Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs." and "Follows the automation/AI policy." if true
