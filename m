@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gswatcher: 1.7.5 -> 1.8.0
-Date: Mon, 17 Aug 2026 07:06:55 +0000
-Message-ID: <533488.merged.1786950415@nixpkgs.nixlore.dev>
-In-Reply-To: <533488@nixpkgs.nixlore.dev>
-References: <533488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/github-runners: GitHub App authentication and multi-org runners
+Date: Tue, 18 Aug 2026 02:40:41 +0000
+Message-ID: <533377.c5322820801@nixpkgs.nixlore.dev>
+In-Reply-To: <533377@nixpkgs.nixlore.dev>
+References: <533377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533488
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533377#issuecomment-5322820801
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c51f1a26e6351ef3d2c2cc7315316a6c77ab8377.
+Code seems fine and shouldn't need much maintainance since those auth mechanism are also internet standards. Also has been in use for quite some time in srvos and even been part of a code audit at some point.
