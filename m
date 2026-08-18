@@ -1,76 +1,104 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] python3Packages.hatch-tryton: init at 0.1.1
-Date: Tue, 18 Aug 2026 19:12:33 +0000
-Message-ID: <554025.patch.13cdba908557@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python3Packages.aiobotocore: 3.1.1 -> 3.9.1
+Date: Tue, 18 Aug 2026 19:12:34 +0000
+Message-ID: <554025.patch.fa5b4973b9cd@nixpkgs.nixlore.dev>
 In-Reply-To: <554025@nixpkgs.nixlore.dev>
 References: <554025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/13cdba90855767a146abc0973d6354c932c73fc2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/fa5b4973b9cd1f82388ac7d90e7c988e02fc306d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hatchling plugin for Tryton
-
-https://pypi.org/project/hatch-tryton
+Changelog: https://github.com/aio-libs/aiobotocore/blob/3.9.1/CHANGES.rst
 ---
- .../python-modules/hatch-tryton/default.nix   | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/hatch-tryton/default.nix
+ .../python-modules/aiobotocore/default.nix    | 42 +++++++++++--------
+ 1 file changed, 25 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hatch-tryton/default.nix b/pkgs/development/python-modules/hatch-tryton/default.nix
-new file mode 100644
-index 000000000000..30301055fd67
---- /dev/null
-+++ b/pkgs/development/python-modules/hatch-tryton/default.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
+diff --git a/pkgs/development/python-modules/aiobotocore/default.nix b/pkgs/development/python-modules/aiobotocore/default.nix
+index dc1d07992c2e..4e5a08530b4e 100644
+--- a/pkgs/development/python-modules/aiobotocore/default.nix
++++ b/pkgs/development/python-modules/aiobotocore/default.nix
+@@ -1,37 +1,41 @@
+ {
+   lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+   aiohttp,
+   aioitertools,
+-  botocore,
+-  python-dateutil,
+-  jmespath,
+-  multidict,
+-  urllib3,
+-  wrapt,
+   anyio,
+-  dill,
+-  moto,
+-  time-machine,
+-  werkzeug,
+   awscli,
+   boto3,
++  botocore,
 +  buildPythonPackage,
-+  fetchPypi,
++  dill,
++  fetchFromGitHub,
++  hatch-fancy-pypi-readme,
 +  hatchling,
-+  nix-update-script,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "hatch-tryton";
-+  version = "0.1.1";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    pname = "hatch_tryton";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-0NccQKXyC811K+90Pn1xPBUASQ/zzAripwnv9jnpA0U=";
-+  };
-+
-+  build-system = [ hatchling ];
-+
-+  buildInputs = [ hatchling ];
-+
-+  pythonImportsCheck = [ "hatch_tryton" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Hatchling plugin for Tryton";
-+    homepage = "https://pypi.org/project/hatch-tryton";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4ab363dfe115..2a6bcaa58c91 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7579,6 +7579,8 @@ self: super: with self; {
+   httpx,
+-  setuptools,
++  jmespath,
++  moto,
++  multidict,
++  pytest-mock,
+   pytestCheckHook,
++  python-dateutil,
++  time-machine,
++  tiny-proxy,
++  trustme,
++  urllib3,
++  werkzeug,
++  wrapt,
+ }:
  
-   hatch-sphinx = callPackage ../development/python-modules/hatch-sphinx { };
+ buildPythonPackage rec {
+   pname = "aiobotocore";
+-  version = "3.1.1";
++  version = "3.9.1";
+   pyproject = true;
  
-+  hatch-tryton = callPackage ../development/python-modules/hatch-tryton { };
-+
-   hatch-vcs = callPackage ../development/python-modules/hatch-vcs { };
+   src = fetchFromGitHub {
+     owner = "aio-libs";
+     repo = "aiobotocore";
+     tag = version;
+-    hash = "sha256-/Yf2rt/5FH1WiD2VV2hEksM1XleEl4YRBqGQI4GVa8Q=";
++    hash = "sha256-VlQS47FmjFHq3Q2VGa4nGPPnG7qhFgEVxovhCuh7rxI=";
+   };
  
-   hatchling = callPackage ../development/python-modules/hatchling { };
+   # Relax version constraints: aiobotocore works with newer botocore versions
+@@ -39,7 +43,8 @@ buildPythonPackage rec {
+   pythonRelaxDeps = [ "botocore" ];
+ 
+   build-system = [
+-    setuptools
++    hatch-fancy-pypi-readme
++    hatchling
+   ];
+ 
+   dependencies = [
+@@ -63,9 +68,12 @@ buildPythonPackage rec {
+     anyio
+     dill
+     moto
++    pytest-mock
++    pytestCheckHook
+     time-machine
++    tiny-proxy
++    trustme
+     werkzeug
+-    pytestCheckHook
+   ]
+   ++ moto.optional-dependencies.server;
+ 
