@@ -1,31 +1,35 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 19.2.2 -> 19.2.4
+Subject: [PATCH 01/12] haskellPackages.*: drop nomeata as maintainer
 Date: Tue, 18 Aug 2026 08:31:40 +0000
-Message-ID: <553831.c5325655773@nixpkgs.nixlore.dev>
-In-Reply-To: <553831@nixpkgs.nixlore.dev>
-References: <553831@nixpkgs.nixlore.dev>
+Message-ID: <553837.patch.2c5eb8563139@nixpkgs.nixlore.dev>
+In-Reply-To: <553837@nixpkgs.nixlore.dev>
+References: <553837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553831#issuecomment-5325655773
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553837/commits/2c5eb856313965457ed5ba8cfc325ea46640caec
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 553831`
-Commit: `11f010c29c43bbe0b59bfe0174776e0607a22ded`
-
+No reaction to pings in haskell related PRs for a long time.
 ---
-### `x86_64-linux`
+ .../haskell-modules/configuration-hackage2nix/main.yaml      | 5 -----
+ 1 file changed, 5 deletions(-)
 
-  :white_check_mark: 5 packages built:
-
-- gitaly
-- gitlab
-- gitlab-ee
-- gitlab-pages
-- gitlab-workhorse
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index abb053f3af4a..24cb73c665d3 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -385,11 +385,6 @@ package-maintainers:
+     - agda2hs
+     - irc-client
+     - shake
+-  nomeata:
+-    - cabal-plan-bounds
+-    - lhs2tex
+-    - rec-def
+-    - tasty-expected-failure
+   peti:
+     - cabal2spec
+     - funcmp
