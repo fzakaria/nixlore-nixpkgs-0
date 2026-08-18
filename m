@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.libvalkey: 4.0.1 -> 4.1.0
-Date: Tue, 18 Aug 2026 18:58:10 +0000
-Message-ID: <553371.closed.1787079490@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 18:58:11 +0000
+Message-ID: <553371.reopened.1787079491@nixpkgs.nixlore.dev>
 In-Reply-To: <553371@nixpkgs.nixlore.dev>
 References: <553371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
