@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-petname: 3.1.0 -> 3.2.0
-Date: Tue, 18 Aug 2026 22:22:22 +0000
-Message-ID: <553816.c5334794755@nixpkgs.nixlore.dev>
-In-Reply-To: <553816@nixpkgs.nixlore.dev>
-References: <553816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kafka-python: 3.0.10 -> 3.0.11
+Date: Tue, 18 Aug 2026 22:22:37 +0000
+Message-ID: <553844.merged.1787091757@nixpkgs.nixlore.dev>
+In-Reply-To: <553844@nixpkgs.nixlore.dev>
+References: <553844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553816#issuecomment-5334794755
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553844
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #554090
+Merged into master as 1ecdc799fddccae328020e6f294c7e8119b51b8d.
