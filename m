@@ -1,103 +1,42 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python3Packages.typer: 0.25.1 -> 0.27.1 (#556212)
-Date: Tue, 18 Aug 2026 19:11:23 +0000
-Message-ID: <554025.patch.ba3da27562f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python3Packages.optimum: 2.1.0 -> 2.3.0
+Date: Tue, 18 Aug 2026 19:11:24 +0000
+Message-ID: <554025.patch.4f0c683197b4@nixpkgs.nixlore.dev>
 In-Reply-To: <554025@nixpkgs.nixlore.dev>
 References: <554025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/ba3da27562f246f4dbf532a3b85bc8b1a9874be3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/4f0c683197b4453fa1997672cc0b04502ce8d557
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fastapi/typer/compare/0.25.1...0.27.1
+Diff: https://github.com/huggingface/optimum/compare/v2.1.0...v2.3.0
 
-Changelog: https://github.com/tiangolo/typer/releases/tag/0.27.1
+Changelog: https://github.com/huggingface/optimum/releases/tag/v2.3.0
 ---
- .../python-modules/typer/default.nix          | 37 +++++++------------
- 1 file changed, 14 insertions(+), 23 deletions(-)
+ pkgs/development/python-modules/optimum/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/typer/default.nix b/pkgs/development/python-modules/typer/default.nix
-index 18af7de6c8ea..cc37b9885cfc 100644
---- a/pkgs/development/python-modules/typer/default.nix
-+++ b/pkgs/development/python-modules/typer/default.nix
-@@ -9,9 +9,6 @@
- 
-   # dependencies
-   annotated-doc,
--  click,
--
--  # optional-dependencies
-   rich,
-   shellingham,
- 
-@@ -24,21 +21,29 @@
+diff --git a/pkgs/development/python-modules/optimum/default.nix b/pkgs/development/python-modules/optimum/default.nix
+index 8a884f4dfef4..fcb417a251af 100644
+--- a/pkgs/development/python-modules/optimum/default.nix
++++ b/pkgs/development/python-modules/optimum/default.nix
+@@ -20,14 +20,14 @@
  
  buildPythonPackage rec {
-   pname = "typer";
--  version = "0.25.1";
-+  version = "0.27.1";
+   pname = "optimum";
+-  version = "2.1.0";
++  version = "2.3.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "fastapi";
-     repo = "typer";
-     tag = version;
--    hash = "sha256-HIvXseuR7zUXFuTWzntDfHhAp8BcFjxo35gn0i4+03w=";
-+    hash = "sha256-6I7MxBmSu8kX+eYO5fJSRJgN+UzfR1scIkm6pBfUb5k=";
+     owner = "huggingface";
+     repo = "optimum";
+     tag = "v${version}";
+-    hash = "sha256-nA73afFr9wqJWmobBw5hOIjRvQ6I8QvVZoRJnYnXzUc=";
++    hash = "sha256-NBMo0oTKRVkYZMJ0lfDiLiehMjvlthrQbmFHfX8fFJY=";
    };
  
-   postPatch = ''
-     for f in $(find tests -type f -print); do
-       # replace `sys.executable -m coverage run` with `sys.executable`
-       sed -z -i 's/"-m",\n\?\s*"coverage",\n\?\s*"run",//g' "$f"
-+      sed -i 's/-m coverage run//g' "$f"
-     done
-+    # These are already included in the PYTHONPATH.
-+    # Overriding PYTHONPATH breaks the tests when executed by Nix
-+    # ("No module named 'typer'" error) because it's used to find `typer` too.
-+    substituteInPlace tests/test_tutorial/test_subcommands/test_tutorial001.py \
-+      --replace-fail 'env["PYTHONPATH"] = ":".join(list(tutorial001_py310.__path__))' ""
-+    substituteInPlace tests/test_tutorial/test_subcommands/test_tutorial003.py \
-+      --replace-fail 'env["PYTHONPATH"] = ":".join(list(tutorial003_py310.__path__))' ""
-   '';
- 
-   env.TIANGOLO_BUILD_PACKAGE = "typer";
-@@ -47,7 +52,6 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     annotated-doc
--    click
-     rich
-     shellingham
-   ];
-@@ -61,23 +65,10 @@ buildPythonPackage rec {
-     procps
-   ];
- 
--  disabledTestPaths = [
--    # Test CLI commands
--    "tests/test_tutorial/"
--  ];
--
--  disabledTests = [
--    "test_scripts"
--    # Likely related to https://github.com/sarugaku/shellingham/issues/35
--    # fails also on Linux
--    "test_show_completion"
--    "test_install_completion"
--    # AssertionError
--    "test_typo_suggestion_disabled"
--  ]
--  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
--    "test_install_completion"
--  ];
-+  preCheck = ''
-+    # Fix "No module named 'tests'" error in tests/test_types_file.py::test_binary_stderr
-+    export PYTHONPATH="$PWD:$PYTHONPATH"
-+  '';
- 
-   pythonImportsCheck = [ "typer" ];
- 
+   build-system = [ setuptools ];
