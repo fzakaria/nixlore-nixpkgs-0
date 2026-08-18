@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dhwisema" <dhwisema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seadrive-gui: 3.0.23 -> 3.0.24
-Date: Tue, 18 Aug 2026 20:23:01 +0000
-Message-ID: <548505.merged.1787084581@nixpkgs.nixlore.dev>
-In-Reply-To: <548505@nixpkgs.nixlore.dev>
-References: <548505@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libfprint-2-tod1-goodix
+Date: Tue, 18 Aug 2026 22:35:28 +0000
+Message-ID: <548503.c5334930742@nixpkgs.nixlore.dev>
+In-Reply-To: <548503@nixpkgs.nixlore.dev>
+References: <548503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548505
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548503#issuecomment-5334930742
+X-GitHub-Login: dhwisema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df92fdfc17dbde6ca7bdca8e61cbc5dd489f3eb8.
+It looks like the launchpad servers are back up. I was able to rebuild today a few minutes ago.
