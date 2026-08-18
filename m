@@ -1,15 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olympus-unwrapped: 26.08.04.01 -> 26.07.27.01
-Date: Tue, 18 Aug 2026 01:28:13 +0000
-Message-ID: <553771.c5322293669@nixpkgs.nixlore.dev>
-In-Reply-To: <553771@nixpkgs.nixlore.dev>
-References: <553771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: 5.8.4 -> 5.8.6
+Date: Tue, 18 Aug 2026 01:30:44 +0000
+Message-ID: <553617.c5322309084@nixpkgs.nixlore.dev>
+In-Reply-To: <553617@nixpkgs.nixlore.dev>
+References: <553617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553771#issuecomment-5322293669
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553617#issuecomment-5322309084
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Probably not, but stable is on 5.8.2, so we still need to backport the last update.
