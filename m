@@ -1,15 +1,15 @@
-From: "mishushakov" <mishushakov@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.e2b: 1.5.1 -> 2.35.0, python3Packages.e2b-code-interpreter: 1.5.1 -> 2.9.0
-Date: Tue, 18 Aug 2026 09:04:09 +0000
-Message-ID: <546306.c5326004393@nixpkgs.nixlore.dev>
-In-Reply-To: <546306@nixpkgs.nixlore.dev>
-References: <546306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scryer: init at 0.17.2
+Date: Tue, 18 Aug 2026 18:48:52 +0000
+Message-ID: <546327.c5332596456@nixpkgs.nixlore.dev>
+In-Reply-To: <546327@nixpkgs.nixlore.dev>
+References: <546327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546306#issuecomment-5326004393
-X-GitHub-Login: mishushakov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546327#issuecomment-5332596456
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I agree that it also weird that a bot is answering using _my account_. I believe it is the default Claude / Conductor setting, will probably have override it to tell me what it wants to reply instead so I can figure out.
+Somehow the checkPhase newer completes in my CI https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/32166315195/job/95806676345
