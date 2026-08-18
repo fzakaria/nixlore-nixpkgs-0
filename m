@@ -1,15 +1,17 @@
-From: "ngaro" <ngaro@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: VirtualBox-GuestAdditions: Graphical NixOS installation fails
-Date: Tue, 18 Aug 2026 16:00:09 +0000
-Message-ID: <553961.c5330779643@nixpkgs.nixlore.dev>
-In-Reply-To: <553961@nixpkgs.nixlore.dev>
-References: <553961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curlMinimal: disable some optional dependencies
+Date: Tue, 18 Aug 2026 16:02:10 +0000
+Message-ID: <553976.r4963153534@nixpkgs.nixlore.dev>
+In-Reply-To: <553976@nixpkgs.nixlore.dev>
+References: <553976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553961#issuecomment-5330779643
-X-GitHub-Login: ngaro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553976#pullrequestreview-4963153534
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tried installating **25.11** with `nixos-graphical-25.11.12484.b6018f87da91-x86_64-linux.iso` on exactly the same vm with exactly the same settings in the installer. This works flawless. So i am now pretty sure the problem is not on my side but on something that changed between 25.11 and 26.05 (or the newer guestadditions package)
+The PR's base branch is set to `master`, but this PR causes 55682 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
