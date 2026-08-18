@@ -1,23 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: more discoverability for plugin type option
-Date: Tue, 18 Aug 2026 02:21:38 +0000
-Message-ID: <552442.rc3800440279@nixpkgs.nixlore.dev>
-In-Reply-To: <552442.rc3799840956@nixpkgs.nixlore.dev>
-References: <552442@nixpkgs.nixlore.dev> <552442.rc3799840956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vellum: init at 0.6.0, nixos/vellum: init module
+Date: Tue, 18 Aug 2026 06:04:42 +0000
+Message-ID: <552415.c5324276933@nixpkgs.nixlore.dev>
+In-Reply-To: <552415@nixpkgs.nixlore.dev>
+References: <552415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552442#discussion_r3800440279
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552415#issuecomment-5324276933
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/plugin-submodule.nix b/pkgs/applications/editors/neovim/plugin-submodule.nix
-> @@ -22,7 +22,7 @@ let
->        options = {
->          config = mkOption {
->            type = types.nullOr types.lines;
-> -          description = "viml configuration associated with this plugin.";
-> +          description = "viml or lua configuration associated with this plugin.";
-
-Yeah, that's a nice tweak.
+rebased on master (rip ofborg [*])
