@@ -1,15 +1,15 @@
-From: "xorlaw" <xorlaw@users.noreply.github.com>
+From: "rszyma" <rszyma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS live USB fails to boot entirely
-Date: Mon, 17 Aug 2026 22:54:26 +0000
-Message-ID: <549999.c5321186239@nixpkgs.nixlore.dev>
-In-Reply-To: <549999@nixpkgs.nixlore.dev>
-References: <549999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauon: use libayatana-appindicator and expose it at runtime
+Date: Tue, 18 Aug 2026 02:12:24 +0000
+Message-ID: <549863.c5322583238@nixpkgs.nixlore.dev>
+In-Reply-To: <549863@nixpkgs.nixlore.dev>
+References: <549863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549999#issuecomment-5321186239
-X-GitHub-Login: xorlaw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549863#issuecomment-5322583238
+X-GitHub-Login: rszyma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will try it when I am back at my computer.
+hi, can this please be merged? it's been broken for 2 weeks now.
