@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gajim: 2.4.7.1 -> 2.5.0
-Date: Tue, 18 Aug 2026 09:26:40 +0000
-Message-ID: <542331.c5326251392@nixpkgs.nixlore.dev>
-In-Reply-To: <542331@nixpkgs.nixlore.dev>
-References: <542331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mango-lsp: init at 0.1.0
+Date: Tue, 18 Aug 2026 10:37:01 +0000
+Message-ID: <542187.closed.1787049421@nixpkgs.nixlore.dev>
+In-Reply-To: <542187@nixpkgs.nixlore.dev>
+References: <542187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542331#issuecomment-5326251392
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542187
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #553848
+Closed without merging.
