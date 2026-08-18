@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] knot-dns: 3.5.6 -> 3.5.7
-Date: Tue, 18 Aug 2026 14:50:10 +0000
-Message-ID: <553957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] knot-dns: 3.5.6 -> 3.5.7
+Date: Tue, 18 Aug 2026 14:50:11 +0000
+Message-ID: <553957.patch.2f37b74cd606@nixpkgs.nixlore.dev>
+In-Reply-To: <553957@nixpkgs.nixlore.dev>
+References: <553957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553957/commits/2f37b74cd606891ab3eef781ef3029c59d27ce9f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #553852.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://gitlab.nic.cz/knot/knot-dns/-/releases/v3.5.7
+(cherry picked from commit 03683e716915c83cc7535c4f5615d2219736683c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553957
-base-commit: c89e97400f5dbd5f4265b48f06b6c5026be88ff8
+ pkgs/by-name/kn/knot-dns/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/kn/knot-dns/package.nix b/pkgs/by-name/kn/knot-dns/package.nix
+index 221f97d8de89..637860fb10a4 100644
+--- a/pkgs/by-name/kn/knot-dns/package.nix
++++ b/pkgs/by-name/kn/knot-dns/package.nix
+@@ -34,11 +34,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "knot-dns";
+-  version = "3.5.6";
++  version = "3.5.7";
+ 
+   src = fetchurl {
+     url = "https://knot-dns.nic.cz/release/knot-${finalAttrs.version}.tar.xz";
+-    sha256 = "8e2dde44c97f8a63ec5e6c11db26099acd5341286af5b6be900b62ccade68898";
++    sha256 = "0e363e9160895e2b83d02b0a7488c3a566b605b92edac85d03be3ebce94b8214";
+   };
+ 
+   outputs = [
