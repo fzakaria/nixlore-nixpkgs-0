@@ -1,248 +1,199 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] ci/github-script/check-target-branch: add policy tests
-Date: Tue, 18 Aug 2026 02:51:39 +0000
-Message-ID: <553786.patch.e1aa8c4d16e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] ci/github-script/check-target-branch: simplify policy decisions
+Date: Tue, 18 Aug 2026 02:51:40 +0000
+Message-ID: <553786.patch.403d5922cf67@nixpkgs.nixlore.dev>
 In-Reply-To: <553786@nixpkgs.nixlore.dev>
 References: <553786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553786/commits/e1aa8c4d16e92029f39c3f92998f49cdf7be95cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553786/commits/403d5922cf67fece1f3470ac773c930f839e12ca
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests reflect status quo. They establish baseline for later policy
-changes. Some test cases are obvious bugs (e.g. mass rebuild checks are
-skipped on staging-nixos), others may also be questionable.
+This commit hopefully improves readability: encapsulates some
+intermediary decisions in variable, plus adopts early return decision
+tree.
 
 Assisted-by: Codex gpt-5.6-sol medium
 ---
- .../check-target-branch-policy.test.ts        | 203 ++++++++++++++++++
- ci/github-script/package.json                 |   3 +-
- 2 files changed, 205 insertions(+), 1 deletion(-)
- create mode 100644 ci/github-script/check-target-branch-policy.test.ts
+ .../check-target-branch-policy.ts             | 44 ++++++------
+ ci/github-script/check-target-branch.ts       | 71 +++++++------------
+ 2 files changed, 49 insertions(+), 66 deletions(-)
 
-diff --git a/ci/github-script/check-target-branch-policy.test.ts b/ci/github-script/check-target-branch-policy.test.ts
-new file mode 100644
-index 000000000000..7329fc3f6d3a
---- /dev/null
-+++ b/ci/github-script/check-target-branch-policy.test.ts
-@@ -0,0 +1,203 @@
-+const assert = require('node:assert/strict')
-+const test = require('node:test')
-+const { decideTargetBranchReview } = require('./check-target-branch-policy.ts')
+diff --git a/ci/github-script/check-target-branch-policy.ts b/ci/github-script/check-target-branch-policy.ts
+index 57334a74cfbd..7ef8865903e3 100644
+--- a/ci/github-script/check-target-branch-policy.ts
++++ b/ci/github-script/check-target-branch-policy.ts
+@@ -19,10 +19,14 @@ type TargetBranchReviewDecision =
+ function getTargetBranchPolicy({ base, head }: { base: string; head: string }) {
+   const baseClassification = classify(base)
+   const headClassification = classify(head)
++  const isPrimaryBase = baseClassification.type.includes('primary')
++  const shouldSkipDevelopmentMerge =
++    headClassification.type.includes('development')
+ 
+   return {
+-    shouldSkipDevelopmentMerge: headClassification.type.includes('development'),
+-    shouldCheckMassRebuild: baseClassification.type.includes('primary'),
++    shouldSkipDevelopmentMerge,
++    shouldCheckMassRebuild: !shouldSkipDevelopmentMerge && isPrimaryBase,
++    shouldCheckNixosRebuild: !shouldSkipDevelopmentMerge && isPrimaryBase,
+   }
+ }
+ 
+@@ -34,34 +38,34 @@ function decideTargetBranchReview({
+   isExemptKernelUpdate,
+   isExemptHomeAssistantUpdate,
+ }: TargetBranchPolicyFacts): TargetBranchReviewDecision {
+-  const baseClassification = classify(base)
+-  const headClassification = classify(head)
++  const {
++    shouldSkipDevelopmentMerge,
++    shouldCheckMassRebuild,
++    shouldCheckNixosRebuild,
++  } = getTargetBranchPolicy({ base, head })
++  const isMassRebuild =
++    maxRebuildCount >= 1000 &&
++    !isExemptKernelUpdate &&
++    !isExemptHomeAssistantUpdate
+ 
+-  if (headClassification.type.includes('development')) {
+-    return 'skip-development-merge'
++  if (shouldCheckMassRebuild && isMassRebuild) {
++    return 'mass-rebuild'
+   }
+ 
+-  if (!baseClassification.type.includes('primary')) {
+-    return 'dismiss'
++  if (shouldCheckNixosRebuild && rebuildsAllTests && !isExemptKernelUpdate) {
++    return 'nixos-rebuild'
+   }
+ 
+-  if (
+-    maxRebuildCount >= 1000 &&
+-    !isExemptHomeAssistantUpdate &&
+-    !isExemptKernelUpdate
+-  ) {
+-    return 'mass-rebuild'
+-  } else if (rebuildsAllTests && !isExemptKernelUpdate) {
+-    return 'nixos-rebuild'
+-  } else if (
++  const isPossibleMassRebuild =
+     maxRebuildCount >= 500 &&
++    !isMassRebuild &&
+     !isExemptKernelUpdate &&
+     !isExemptHomeAssistantUpdate
+-  ) {
++  if (shouldCheckMassRebuild && isPossibleMassRebuild) {
+     return 'possible-mass-rebuild'
+-  } else {
+-    return 'dismiss'
+   }
 +
-+type DecisionFacts = {
-+  base: string
-+  head: string
-+  maxRebuildCount: number
-+  rebuildsAllTests: boolean
-+  isExemptKernelUpdate: boolean
-+  isExemptHomeAssistantUpdate: boolean
-+}
++  return shouldSkipDevelopmentMerge ? 'skip-development-merge' : 'dismiss'
+ }
+ 
+ module.exports = { decideTargetBranchReview, getTargetBranchPolicy }
+diff --git a/ci/github-script/check-target-branch.ts b/ci/github-script/check-target-branch.ts
+index bede591c4613..4b190df67033 100644
+--- a/ci/github-script/check-target-branch.ts
++++ b/ci/github-script/check-target-branch.ts
+@@ -156,41 +156,7 @@ async function checkTargetBranch({
+   ).data
+   const base = prInfo.base.ref
+   const head = prInfo.head.ref
+-  const { shouldSkipDevelopmentMerge, shouldCheckMassRebuild } =
+-    getTargetBranchPolicy({ base, head })
+-
+-  // Don't run on, e.g., staging-nixos to master merges.
+-  if (shouldSkipDevelopmentMerge) {
+-    core.info(
+-      `Skipping checkTargetBranch: PR is from a development branch (${head})`,
+-    )
+-
+-    await dismissReviews({
+-      github,
+-      context,
+-      core,
+-      dry,
+-      reviewKey,
+-    })
+-
+-    return
+-  }
+-  // Don't run on PRs against staging branches, wip branches, haskell-updates, etc.
+-  if (!shouldCheckMassRebuild) {
+-    core.info(
+-      `Skipping checkTargetBranch: PR is against a non-primary base branch (${base})`,
+-    )
+-
+-    await dismissReviews({
+-      github,
+-      context,
+-      core,
+-      dry,
+-      reviewKey,
+-    })
+-
+-    return
+-  }
++  const { shouldCheckMassRebuild } = getTargetBranchPolicy({ base, head })
+ 
+   const maxRebuildCount = Math.max(
+     ...Object.values(changed.rebuildCountByKernel),
+@@ -202,7 +168,7 @@ async function checkTargetBranch({
+   // https://github.com/NixOS/nixpkgs/pull/521157
+   // These should go to master and release-xx.xx when backported
+   let isExemptKernelUpdate = false
+-  if (prInfo.changed_files === 1) {
++  if (shouldCheckMassRebuild && prInfo.changed_files === 1) {
+     const changedFiles = (
+       await github.rest.pulls.listFiles({
+         ...context.repo,
+@@ -248,21 +214,34 @@ async function checkTargetBranch({
+ 
+   if (decision === 'mass-rebuild') {
+     await postMassRebuildReview(reviewFacts)
+-  } else if (decision === 'nixos-rebuild') {
++    return
++  }
 +
-+type Decision =
-+  | 'mass-rebuild'
-+  | 'nixos-rebuild'
-+  | 'possible-mass-rebuild'
-+  | 'skip-development-merge'
-+  | 'dismiss'
++  if (decision === 'nixos-rebuild') {
+     await postNixosRebuildReview(reviewFacts)
+-  } else if (decision === 'possible-mass-rebuild') {
++    return
++  }
 +
-+const defaults: DecisionFacts = {
-+  base: 'master',
-+  head: 'topic-branch',
-+  maxRebuildCount: 0,
-+  rebuildsAllTests: false,
-+  isExemptKernelUpdate: false,
-+  isExemptHomeAssistantUpdate: false,
-+}
++  if (decision === 'possible-mass-rebuild') {
+     await postPossibleMassRebuildReview(reviewFacts)
++    return
++  }
 +
-+const cases: Array<{
-+  name: string
-+  facts: Partial<DecisionFacts>
-+  expected: Decision
-+}> = [
-+  {
-+    name: 'allows fewer than 500 rebuilds on master',
-+    facts: { maxRebuildCount: 499 },
-+    expected: 'dismiss',
-+  },
-+  {
-+    name: 'flags 500 rebuilds on master as a possible mass rebuild',
-+    facts: { maxRebuildCount: 500 },
-+    expected: 'possible-mass-rebuild',
-+  },
-+  {
-+    name: 'flags 999 rebuilds on master as a possible mass rebuild',
-+    facts: { maxRebuildCount: 999 },
-+    expected: 'possible-mass-rebuild',
-+  },
-+  {
-+    name: 'flags 1000 rebuilds on master as a mass rebuild',
-+    facts: { maxRebuildCount: 1000 },
-+    expected: 'mass-rebuild',
-+  },
-+  {
-+    name: 'does not check mass rebuilds on staging-nixos',
-+    facts: { base: 'staging-nixos', maxRebuildCount: 24_000 },
-+    expected: 'dismiss',
-+  },
-+  {
-+    name: 'does not check mass rebuilds on a release staging-nixos branch',
-+    facts: { base: 'staging-nixos-26.05', maxRebuildCount: 1000 },
-+    expected: 'dismiss',
-+  },
-+  {
-+    name: 'allows mass rebuilds on staging',
-+    facts: { base: 'staging', maxRebuildCount: 1000 },
-+    expected: 'dismiss',
-+  },
-+  {
-+    name: 'flags a mass rebuild on a release branch',
-+    facts: { base: 'release-26.05', maxRebuildCount: 1000 },
-+    expected: 'mass-rebuild',
-+  },
-+  {
-+    name: 'flags NixOS test rebuilds on master',
-+    facts: { rebuildsAllTests: true },
-+    expected: 'nixos-rebuild',
-+  },
-+  {
-+    name: 'flags NixOS test rebuilds on a release branch',
-+    facts: { base: 'release-26.05', rebuildsAllTests: true },
-+    expected: 'nixos-rebuild',
-+  },
-+  {
-+    name: 'allows NixOS test rebuilds on staging-nixos',
-+    facts: { base: 'staging-nixos', rebuildsAllTests: true },
-+    expected: 'dismiss',
-+  },
-+  {
-+    name: 'does not flag a possible mass rebuild when staging-nixos rebuilds all NixOS tests',
-+    facts: {
-+      base: 'staging-nixos',
-+      maxRebuildCount: 500,
-+      rebuildsAllTests: true,
-+    },
-+    expected: 'dismiss',
-+  },
-+  {
-+    name: 'does not check possible mass rebuilds on staging-nixos',
-+    facts: { base: 'staging-nixos', maxRebuildCount: 500 },
-+    expected: 'dismiss',
-+  },
-+  {
-+    name: 'skips staging into master',
-+    facts: {
-+      head: 'staging',
-+      maxRebuildCount: 24_000,
-+    },
-+    expected: 'skip-development-merge',
-+  },
-+  {
-+    name: 'skips staging-nixos into master',
-+    facts: {
-+      head: 'staging-nixos',
-+      maxRebuildCount: 24_000,
-+    },
-+    expected: 'skip-development-merge',
-+  },
-+  {
-+    name: 'skips master into staging-nixos',
-+    facts: {
-+      base: 'staging-nixos',
-+      head: 'master',
-+      maxRebuildCount: 24_000,
-+    },
-+    expected: 'skip-development-merge',
-+  },
-+  {
-+    name: 'skips staging into staging-nixos',
-+    facts: {
-+      base: 'staging-nixos',
-+      head: 'staging',
-+      maxRebuildCount: 24_000,
-+    },
-+    expected: 'skip-development-merge',
-+  },
-+  {
-+    name: 'skips release staging-nixos into its release branch',
-+    facts: {
-+      base: 'release-26.05',
-+      head: 'staging-nixos-26.05',
-+      maxRebuildCount: 24_000,
-+    },
-+    expected: 'skip-development-merge',
-+  },
-+  {
-+    name: 'skips a release branch into its staging-nixos branch',
-+    facts: {
-+      base: 'staging-nixos-26.05',
-+      head: 'release-26.05',
-+      maxRebuildCount: 24_000,
-+    },
-+    expected: 'skip-development-merge',
-+  },
-+  {
-+    name: 'skips release staging into its staging-nixos branch',
-+    facts: {
-+      base: 'staging-nixos-26.05',
-+      head: 'staging-26.05',
-+      maxRebuildCount: 24_000,
-+    },
-+    expected: 'skip-development-merge',
-+  },
-+  {
-+    name: 'kernel exemption suppresses a possible mass rebuild',
-+    facts: { maxRebuildCount: 999, isExemptKernelUpdate: true },
-+    expected: 'dismiss',
-+  },
-+  {
-+    name: 'kernel exemption suppresses a definite mass rebuild',
-+    facts: { maxRebuildCount: 1000, isExemptKernelUpdate: true },
-+    expected: 'dismiss',
-+  },
-+  {
-+    name: 'kernel exemption suppresses a NixOS test rebuild',
-+    facts: { rebuildsAllTests: true, isExemptKernelUpdate: true },
-+    expected: 'dismiss',
-+  },
-+  {
-+    name: 'Home Assistant exemption suppresses a mass rebuild',
-+    facts: {
-+      maxRebuildCount: 1500,
-+      isExemptHomeAssistantUpdate: true,
-+    },
-+    expected: 'dismiss',
-+  },
-+  {
-+    name: 'Home Assistant exemption does not suppress a NixOS test rebuild',
-+    facts: {
-+      maxRebuildCount: 1500,
-+      rebuildsAllTests: true,
-+      isExemptHomeAssistantUpdate: true,
-+    },
-+    expected: 'nixos-rebuild',
-+  },
-+]
++  if (decision === 'skip-development-merge') {
++    core.info(
++      `Skipping checkTargetBranch: PR merges the development branch ${head} into ${base}`,
++    )
+   } else {
+     core.info('checkTargetBranch: this PR is against an appropriate branch.')
+-
+-    await dismissReviews({
+-      github,
+-      context,
+-      core,
+-      dry,
+-      reviewKey,
+-    })
+   }
 +
-+for (const { name, facts, expected } of cases) {
-+  test(name, () => {
-+    assert.equal(decideTargetBranchReview({ ...defaults, ...facts }), expected)
++  await dismissReviews({
++    github,
++    context,
++    core,
++    dry,
++    reviewKey,
 +  })
-+}
-diff --git a/ci/github-script/package.json b/ci/github-script/package.json
-index e495941ca4cc..84555f8dc372 100644
---- a/ci/github-script/package.json
-+++ b/ci/github-script/package.json
-@@ -2,7 +2,8 @@
-   "private": true,
-   "scripts": {
-     "typecheck": "tsc --build",
--    "test": "npm run typecheck"
-+    "testsuite": "node --test",
-+    "test": "npm run typecheck && npm run testsuite"
-   },
-   "//": [
-     "Keep `@actions/core` and `@actions/github` in sync with",
+ }
+ 
+ module.exports = checkTargetBranch
