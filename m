@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] [staging] perlPackages: bulk security updates
-Date: Tue, 18 Aug 2026 14:59:36 +0000
-Message-ID: <551221.c5330017028@nixpkgs.nixlore.dev>
-In-Reply-To: <551221@nixpkgs.nixlore.dev>
-References: <551221@nixpkgs.nixlore.dev>
+Subject: Re: linphone: Creates Broken Desktop Entry
+Date: Tue, 18 Aug 2026 15:07:05 +0000
+Message-ID: <551204.c5330110651@nixpkgs.nixlore.dev>
+In-Reply-To: <551204@nixpkgs.nixlore.dev>
+References: <551204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551221#issuecomment-5330017028
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551204#issuecomment-5330110651
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-x86_64-linux comparison will appear at https://hydra.nixos.org/eval/1828232?compare=1828228 after Hydra chews through the work.
+> Changing this line to:
+> 
+> ```
+> Exec=/run/current-system/sw/bin/linphone %u
+> ```
+> 
+> Makes the `.desktop` work.
+
+* A side note, but we avoid hardcoding paths when possible in desktop files: https://github.com/NixOS/nixpkgs/issues/308324. Of course if we're removing it then that no longer applies.
