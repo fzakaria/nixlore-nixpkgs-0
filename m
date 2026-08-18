@@ -1,68 +1,130 @@
-From: "Abhishek Kumar" <abhi.kr.2100@gmail.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] icat: init at 0.5
-Date: Tue, 18 Aug 2026 07:58:30 +0000
-Message-ID: <553835.patch.56cda5d65ee8@nixpkgs.nixlore.dev>
-In-Reply-To: <553835@nixpkgs.nixlore.dev>
-References: <553835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] luaPackages: update on 2026-08-17
+Date: Tue, 18 Aug 2026 08:00:23 +0000
+Message-ID: <553718.c5325317624@nixpkgs.nixlore.dev>
+In-Reply-To: <553718@nixpkgs.nixlore.dev>
+References: <553718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553835/commits/56cda5d65ee851bd796f5fdf8a5d079203486623
-X-GitHub-Login: abhi-kr-2100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553718#issuecomment-5325317624
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ic/icat/package.nix | 43 ++++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/ic/icat/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ic/icat/package.nix b/pkgs/by-name/ic/icat/package.nix
-new file mode 100644
-index 000000000000..ef7c5e8ba5da
---- /dev/null
-+++ b/pkgs/by-name/ic/icat/package.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  imlib2,
-+  libx11,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "icat";
-+  version = "0.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "atextor";
-+    repo = "icat";
-+    rev = "5d04cc2f14f81016b522865bc764f042db22ee81";
-+    hash = "sha256-aiLPVdKSppT/PWPW0Ue475WG61pBLh8OtLuk2/UU3nM=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  buildInputs = [
-+    imlib2
-+    libx11
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    cp icat $out/bin
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Outputs images in 256-color capable terminals";
-+    homepage = "https://github.com/atextor/icat";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ abhi-kr-2100 ];
-+    mainProgram = "icat";
-+    platforms = lib.platforms.linux;
-+  };
-+}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553718`
+Commit: `6fcee1d5fcfade19938ad547eab6c04872162aa1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 104 packages built:
+
+- lua51Packages.etlua
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- lua51Packages.kulala-nvim
+- lua51Packages.lrexlib-gnu
+- lua51Packages.lrexlib-oniguruma
+- lua51Packages.lrexlib-pcre2
+- lua51Packages.lrexlib-posix
+- lua51Packages.lsqlite3
+- lua51Packages.lua-resty-jwt
+- lua51Packages.lua-resty-openidc
+- lua51Packages.lua-resty-openssl
+- lua51Packages.lua-resty-session
+- lua51Packages.moonscript
+- lua51Packages.telescope-manix
+- lua51Packages.telescope-nvim
+- lua51Packages.tree-sitter-teal
+- luaPackages.etlua (lua52Packages.etlua)
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- luaPackages.kulala-nvim (lua52Packages.kulala-nvim)
+- luaPackages.lrexlib-gnu (lua52Packages.lrexlib-gnu)
+- luaPackages.lrexlib-oniguruma (lua52Packages.lrexlib-oniguruma)
+- luaPackages.lrexlib-pcre2 (lua52Packages.lrexlib-pcre2)
+- luaPackages.lrexlib-posix (lua52Packages.lrexlib-posix)
+- luaPackages.lsqlite3 (lua52Packages.lsqlite3)
+- luaPackages.lua-resty-jwt (lua52Packages.lua-resty-jwt)
+- luaPackages.lua-resty-openidc (lua52Packages.lua-resty-openidc)
+- luaPackages.lua-resty-openssl (lua52Packages.lua-resty-openssl)
+- luaPackages.lua-resty-session (lua52Packages.lua-resty-session)
+- luaPackages.moonscript (lua52Packages.moonscript)
+- luaPackages.tree-sitter-teal (lua52Packages.tree-sitter-teal)
+- lua53Packages.etlua
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua53Packages.kulala-nvim
+- lua53Packages.lrexlib-gnu
+- lua53Packages.lrexlib-oniguruma
+- lua53Packages.lrexlib-pcre2
+- lua53Packages.lrexlib-posix
+- lua53Packages.lsqlite3
+- lua53Packages.lua-resty-jwt
+- lua53Packages.lua-resty-openidc
+- lua53Packages.lua-resty-openssl
+- lua53Packages.lua-resty-session
+- lua53Packages.moonscript
+- lua53Packages.tree-sitter-teal
+- lua54Packages.etlua
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- lua54Packages.kulala-nvim
+- lua54Packages.lrexlib-gnu
+- lua54Packages.lrexlib-oniguruma
+- lua54Packages.lrexlib-pcre2
+- lua54Packages.lrexlib-posix
+- lua54Packages.lsqlite3
+- lua54Packages.lua-resty-jwt
+- lua54Packages.lua-resty-openidc
+- lua54Packages.lua-resty-openssl
+- lua54Packages.lua-resty-session
+- lua54Packages.moonscript
+- lua54Packages.tree-sitter-teal
+- lua55Packages.fzf-lua
+- lua55Packages.grug-far-nvim
+- lua55Packages.kulala-nvim
+- lua55Packages.lrexlib-gnu
+- lua55Packages.lrexlib-oniguruma
+- lua55Packages.lrexlib-pcre2
+- lua55Packages.lrexlib-posix
+- lua55Packages.lsqlite3
+- lua55Packages.lua-resty-jwt
+- lua55Packages.lua-resty-openidc
+- lua55Packages.lua-resty-openssl
+- lua55Packages.lua-resty-session
+- lua55Packages.moonscript
+- lua55Packages.tree-sitter-teal
+- luajitPackages.etlua
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- luajitPackages.kulala-nvim
+- luajitPackages.lrexlib-oniguruma
+- luajitPackages.lrexlib-pcre2
+- luajitPackages.lrexlib-posix
+- luajitPackages.lsqlite3
+- luajitPackages.lua-resty-jwt
+- luajitPackages.lua-resty-openidc
+- luajitPackages.lua-resty-openssl
+- luajitPackages.lua-resty-session
+- luajitPackages.moonscript
+- luajitPackages.telescope-manix
+- luajitPackages.telescope-nvim
+- luajitPackages.tree-sitter-teal
+- mpvScripts.mpv-webm
+- mudlet
+- olympus
+- olympus-unwrapped
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.kulala-nvim
+- vimPlugins.sg-nvim
+- vimPlugins.telescope-manix
+- vimPlugins.telescope-nvim
+- vimPlugins.vectorcode-nvim
