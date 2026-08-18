@@ -1,15 +1,27 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mangobar: init at 0.2.0
-Date: Tue, 18 Aug 2026 10:39:07 +0000
-Message-ID: <551921.closed.1787049547@nixpkgs.nixlore.dev>
-In-Reply-To: <551921@nixpkgs.nixlore.dev>
-References: <551921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokuwiki: 2026-07-14a -> 2026-07-14b
+Date: Tue, 18 Aug 2026 11:17:31 +0000
+Message-ID: <551701.c5327401279@nixpkgs.nixlore.dev>
+In-Reply-To: <551701@nixpkgs.nixlore.dev>
+References: <551701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551921
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551701#issuecomment-5327401279
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551701 --package nixosTests.dokuwiki`
+Commit: `7cf6318212ee4178a53e3af3035597752391a92f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.dokuwiki
