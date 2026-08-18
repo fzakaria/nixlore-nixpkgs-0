@@ -1,30 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: fix build on Darwin
-Date: Tue, 18 Aug 2026 16:21:37 +0000
-Message-ID: <553497.c5331043941@nixpkgs.nixlore.dev>
-In-Reply-To: <553497@nixpkgs.nixlore.dev>
-References: <553497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6ct: add kdeSupport patch
+Date: Tue, 18 Aug 2026 16:22:18 +0000
+Message-ID: <553358.c5331052159@nixpkgs.nixlore.dev>
+In-Reply-To: <553358@nixpkgs.nixlore.dev>
+References: <553358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553497#issuecomment-5331043941
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553358#issuecomment-5331052159
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tebriel wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: tebriel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: tebriel is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+Ideally we would fetch the patches instead of adding them in-tree. I saw that the author of the upstream MR also has a shenanigans branch that might include the other patches as well?
