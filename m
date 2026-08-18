@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rsync: 3.4.4 -> 3.5.0
-Date: Tue, 18 Aug 2026 21:27:55 +0000
-Message-ID: <552582.rc3808059064@nixpkgs.nixlore.dev>
-In-Reply-To: <552582.patch.1d337c342efb@nixpkgs.nixlore.dev>
-References: <552582@nixpkgs.nixlore.dev> <552582.patch.1d337c342efb@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 21:46:36 +0000
+Message-ID: <552582.rc3808165809@nixpkgs.nixlore.dev>
+In-Reply-To: <552582.rc3808059064@nixpkgs.nixlore.dev>
+References: <552582@nixpkgs.nixlore.dev> <552582.rc3808059064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552582#discussion_r3808059064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552582#discussion_r3808165809
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          "partial-protected-regular-retry-linux"
 > +        ]
 
-is this bit tested? My assumption is that checkPhase is not enabled in cross
+`pkgsCross.aarch64-multiplatform.rsync` passes on my end without this
