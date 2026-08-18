@@ -1,30 +1,27 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rsync: 3.4.4 -> 3.5.0
-Date: Tue, 18 Aug 2026 21:25:53 +0000
-Message-ID: <552582.c5334260515@nixpkgs.nixlore.dev>
-In-Reply-To: <552582@nixpkgs.nixlore.dev>
-References: <552582@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 21:27:55 +0000
+Message-ID: <552582.rc3808059064@nixpkgs.nixlore.dev>
+In-Reply-To: <552582.patch.1d337c342efb@nixpkgs.nixlore.dev>
+References: <552582@nixpkgs.nixlore.dev> <552582.patch.1d337c342efb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552582#issuecomment-5334260515
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552582#discussion_r3808059064
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/rs/rsync/package.nix b/pkgs/by-name/rs/rsync/package.nix
+> @@ -105,13 +108,34 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +        ]
+> +        # This test assumes that every Linux libc provides glibc malloc stats.
+> +        ++ lib.optional stdenv.hostPlatform.isMusl "misc-coverage"
+> +        # These require a native compiler and dynamic interposition.
+> +        ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+> +          "link-dest-symlink-enotsup"
+> +          "partial-protected-regular-retry-linux"
+> +        ]
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 552582 --checkout commit --package rsync --package pkgsStatic.rsync --package pkgsCross.aarch64-multiplatform.rsync --package rrsync`
-Commit: `1d337c342efb05cf5b20e664372c71e62c485125`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- pkgsCross.aarch64-multiplatform.rsync
-- pkgsStatic.rsync
-- rrsync
-- rsync
+is this bit tested? My assumption is that checkPhase is not enabled in cross
