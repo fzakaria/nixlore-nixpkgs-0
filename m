@@ -1,49 +1,43 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "w191923" <eymeric.dechelette@worldline.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mautrix-meta: 26.05 -> 26.07
-Date: Tue, 18 Aug 2026 04:12:37 +0000
-Message-ID: <553795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mautrix-meta: 26.05 -> 26.05.1
+Date: Tue, 18 Aug 2026 04:12:38 +0000
+Message-ID: <553795.patch.de7dcd4a1d3b@nixpkgs.nixlore.dev>
+In-Reply-To: <553795@nixpkgs.nixlore.dev>
+References: <553795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553795/commits/de7dcd4a1d3bc61ee7360ae2e38e27dc1e6935ff
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-backport : #542590
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit e5049aed76965a7075526f6e2a6dd94f5e59daa0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553795
-base-commit: e884fd96b77557353f2f82a3828a0a6e5f394c74
+ pkgs/by-name/ma/mautrix-meta/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mautrix-meta/package.nix b/pkgs/by-name/ma/mautrix-meta/package.nix
+index 5a7ce245476b..ff27c5175948 100644
+--- a/pkgs/by-name/ma/mautrix-meta/package.nix
++++ b/pkgs/by-name/ma/mautrix-meta/package.nix
+@@ -15,8 +15,8 @@
+ 
+ buildGoModule rec {
+   pname = "mautrix-meta";
+-  version = "26.05";
+-  tag = "v0.2605.0";
++  version = "26.05.1";
++  tag = "v0.2605.1";
+ 
+   subPackages = [
+     "cmd/mautrix-meta"
+@@ -27,7 +27,7 @@ buildGoModule rec {
+     owner = "mautrix";
+     repo = "meta";
+     inherit tag;
+-    hash = "sha256-zpolDtwGulDTiojJPnkj9O0D5b4rgPYQX6A28rvuvM0=";
++    hash = "sha256-Lc4DfZ1lznbTIKWi3SMbdOAefCoa9unUvvQlsP6ZdRo=";
+   };
+ 
+   buildInputs = lib.optional (!withGoolm) olm;
