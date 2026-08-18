@@ -1,15 +1,49 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] python3Packages.{cryptodatahub,cryptolyzer,cryptoparser}: 1.2.1 -> 1.5.0
+Subject: [PATCH 073/100] python3Packages.aiopulse: migrate to finalAttrs
 Date: Tue, 18 Aug 2026 19:12:28 +0000
-Message-ID: <554022.merged.1787080348@nixpkgs.nixlore.dev>
-In-Reply-To: <554022@nixpkgs.nixlore.dev>
-References: <554022@nixpkgs.nixlore.dev>
+Message-ID: <554025.patch.55414a08d72d@nixpkgs.nixlore.dev>
+In-Reply-To: <554025@nixpkgs.nixlore.dev>
+References: <554025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554022
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/55414a08d72da3bd6da202fbb0087dea4c62ff73
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e0f04dbf2aee8cfebb3f62560d46d50cf3db1ba2.
+---
+ pkgs/development/python-modules/aiopulse/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiopulse/default.nix b/pkgs/development/python-modules/aiopulse/default.nix
+index 012a8401a14d..e12ee2cd2ee0 100644
+--- a/pkgs/development/python-modules/aiopulse/default.nix
++++ b/pkgs/development/python-modules/aiopulse/default.nix
+@@ -8,13 +8,13 @@
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "aiopulse";
+   version = "0.5.3";
+   pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-acUcJM5ghUKezpYTncDADQTZa6NMyteG6Yu7GFPbuLs=";
+   };
+ 
+@@ -38,8 +38,8 @@ buildPythonPackage rec {
+       binary protocol to issues commands to the Pulse Hub.
+     '';
+     homepage = "https://github.com/atmurray/aiopulse";
+-    changelog = "https://github.com/atmurray/aiopulse/releases/tag/v${version}";
++    changelog = "https://github.com/atmurray/aiopulse/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
