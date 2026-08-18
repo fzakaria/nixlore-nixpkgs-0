@@ -1,47 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apko: 1.2.35 -> 1.2.37
-Date: Tue, 18 Aug 2026 18:30:51 +0000
-Message-ID: <554011.patch.298f219e634e@nixpkgs.nixlore.dev>
-In-Reply-To: <554011@nixpkgs.nixlore.dev>
-References: <554011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beamPackages: splice the package set
+Date: Tue, 18 Aug 2026 18:33:50 +0000
+Message-ID: <554005.c5332435319@nixpkgs.nixlore.dev>
+In-Reply-To: <554005@nixpkgs.nixlore.dev>
+References: <554005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554011/commits/298f219e634e6a0cab6ea3111f8d4233094ef99b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554005#issuecomment-5332435319
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apko/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ap/apko/package.nix b/pkgs/by-name/ap/apko/package.nix
-index a1269cb68133..c26e911d855f 100644
---- a/pkgs/by-name/ap/apko/package.nix
-+++ b/pkgs/by-name/ap/apko/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "apko";
--  version = "1.2.35";
-+  version = "1.2.37";
- 
-   src = fetchFromGitHub {
-     owner = "chainguard-dev";
-     repo = "apko";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-A2rzKNIhcfsFFMU0My6Ak++T1D5WGBrdK4SW1XQoCyw=";
-+    hash = "sha256-sdupa5t+YrTiPsqb1fLz/OuaNVGZ2+gSHobcV8YhVbk=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
-       find "$out" -name .git -print0 | xargs -0 rm -rf
-     '';
-   };
--  vendorHash = "sha256-sPLqpe7oKN30igq4OQAIh13vohuhnDoijCM0q3nHIZ0=";
-+  vendorHash = "sha256-l0vecLj11UA2WLiZ2hbNOFDOu3StjMCBND/fEk5ewSI=";
- 
-   excludedPackages = [
-     "internal/gen-jsonschema"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554005`
+Commit: `ce9e5ca6a63a89657f376f8640976725a9542d91`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- beam27Packages.ex_doc
+- beam27Packages.livebook
+- beam28Packages.ex_doc
+- beam28Packages.livebook
+- beam29Packages.ex_doc
+- beam29Packages.livebook
+- beamMinimal27Packages.ex_doc
+- beamMinimal27Packages.livebook
+- beamMinimal28Packages.ex_doc
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal29Packages.ex_doc
+- beamMinimal29Packages.livebook
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- beam27Packages.ex_doc
+- beam27Packages.livebook
+- beam28Packages.ex_doc
+- beam28Packages.livebook
+- beam29Packages.ex_doc
+- beam29Packages.livebook
+- beamMinimal27Packages.ex_doc
+- beamMinimal27Packages.livebook
+- beamMinimal28Packages.ex_doc
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal29Packages.ex_doc
+- beamMinimal29Packages.livebook
+- nixpkgs-manual
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 13 packages built:
+
+- beam27Packages.ex_doc
+- beam27Packages.livebook
+- beam28Packages.ex_doc
+- beam28Packages.livebook
+- beam29Packages.ex_doc
+- beam29Packages.livebook
+- beamMinimal27Packages.ex_doc
+- beamMinimal27Packages.livebook
+- beamMinimal28Packages.ex_doc
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal29Packages.ex_doc
+- beamMinimal29Packages.livebook
+- nixpkgs-manual
