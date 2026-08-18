@@ -1,67 +1,52 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.j2lint: 1.2.0 -> 1.3.0
-Date: Tue, 18 Aug 2026 19:12:10 +0000
-Message-ID: <554025.patch.5f03283c92e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.j2lint: migrate to finalAttrs
+Date: Tue, 18 Aug 2026 19:12:11 +0000
+Message-ID: <554025.patch.f8f12653ad58@nixpkgs.nixlore.dev>
 In-Reply-To: <554025@nixpkgs.nixlore.dev>
 References: <554025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/5f03283c92e20bebbf962deb03d8d8e6f0543c38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/f8f12653ad581c27061476eab23bfa51002bc6c1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/aristanetworks/j2lint/releases/tag/v1.3.0
 ---
- pkgs/development/python-modules/j2lint/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/j2lint/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/j2lint/default.nix b/pkgs/development/python-modules/j2lint/default.nix
-index 00c0f0a57b91..e8bdbb3d4d2a 100644
+index e8bdbb3d4d2a..adfb546308c7 100644
 --- a/pkgs/development/python-modules/j2lint/default.nix
 +++ b/pkgs/development/python-modules/j2lint/default.nix
-@@ -3,7 +3,6 @@
-   fetchFromGitHub,
-   jinja2,
-   lib,
--  nix-update-script,
-   pytest-cov-stub,
-   pytestCheckHook,
-   rich,
-@@ -16,6 +15,7 @@ buildPythonPackage rec {
+@@ -11,7 +11,7 @@
+   versionCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "j2lint";
    version = "1.3.0";
    pyproject = true;
-+
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "aristanetworks";
      repo = "j2lint";
-@@ -24,6 +24,7 @@ buildPythonPackage rec {
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-aT25Yq5GkQpZBgVNjYdV/afyqFanJkmqkDGMz2Yf+Ps=";
    };
  
-   build-system = [ setuptools ];
-+
-   dependencies = [
-     jinja2
-     rich
-@@ -34,14 +35,17 @@ buildPythonPackage rec {
-     pytest-cov-stub
-     pytestCheckHook
-     versionCheckHook
-+    typing-extensions
-   ];
- 
--  passthru.updateScript = nix-update-script { };
-+  pythonImportsCheck = [ "j2lint" ];
- 
+@@ -43,9 +43,9 @@ buildPythonPackage rec {
    meta = {
--    homepage = "https://github.com/aristanetworks/j2lint";
      description = "Jinja2 Linter CLI";
-+    homepage = "https://github.com/aristanetworks/j2lint";
-+    changelog = "https://github.com/aristanetworks/j2lint/releases/tag/v${version}";
+     homepage = "https://github.com/aristanetworks/j2lint";
+-    changelog = "https://github.com/aristanetworks/j2lint/releases/tag/v${version}";
++    changelog = "https://github.com/aristanetworks/j2lint/releases/tag/v${finalAttrs.version}";
      license = lib.licenses.mit;
      maintainers = with lib.maintainers; [ polyfloyd ];
-+    mainProgram = "j2lint";
+     mainProgram = "j2lint";
    };
- }
+-}
++})
