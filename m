@@ -1,44 +1,63 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "lark-cli: 1.0.58 -> 1.0.83"
-Date: Tue, 18 Aug 2026 15:36:52 +0000
-Message-ID: <553971.patch.5027fba3b5f0@nixpkgs.nixlore.dev>
-In-Reply-To: <553971@nixpkgs.nixlore.dev>
-References: <553971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.niapy: 2.6.1 -> 2.7.1
+Date: Tue, 18 Aug 2026 15:37:00 +0000
+Message-ID: <553737.c5330494949@nixpkgs.nixlore.dev>
+In-Reply-To: <553737@nixpkgs.nixlore.dev>
+References: <553737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553971/commits/5027fba3b5f0905e9e9141bb36aa7e7bf4d5a1f3
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553737#issuecomment-5330494949
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lark-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/la/lark-cli/package.nix b/pkgs/by-name/la/lark-cli/package.nix
-index 37300392dacf..e485d848a2e1 100644
---- a/pkgs/by-name/la/lark-cli/package.nix
-+++ b/pkgs/by-name/la/lark-cli/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "lark-cli";
--  version = "1.0.83";
-+  version = "1.0.58";
- 
-   __structuredAttrs = true;
- 
-@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
-     owner = "larksuite";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TFZiYaZvSfvnczmaFaVPNYEAPW5eueUanPqlkrhubGs=";
-+    hash = "sha256-MqaxcmzX/79vM2EI8wD4ZAFsUfqWvPAovlpmuDP1IWU=";
-   };
- 
--  vendorHash = "sha256-VoLp1fCDMi/90swzURF7An1WzFB2ywYyXObYwrN5B0o=";
-+  vendorHash = "sha256-M0/Y62Y+M/P1B/YIDjX5bEyB/GKihCWQakTWVd7zvBg=";
- 
-   subPackages = [ "." ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553737`
+Commit: `169a414a74fca7304e99cbf2067446be8a330fc7`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.niaarm
+- python314Packages.niaarm
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.niaaml
+- python313Packages.niaclass
+- python313Packages.nianet
+- python313Packages.niapy
+- python314Packages.niaaml
+- python314Packages.niaclass
+- python314Packages.nianet
+- python314Packages.niapy
+
+---
+
+python313Packages.niaarm
+<pre>no configure script, doing nothing
+Running phase: buildPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;buildPhase&quot; }
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+* Building wheel...
+Successfully built niaarm-0.3.14-py3-none-any.whl
+Finished creating a wheel...
+/build/source/dist /build/source
+Unpacking to: unpacked/niaarm-0.3.14...OK
+Repacking wheel as ./niaarm-0.3.14-py3-none-any.whl...OK
+/build/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for niaarm-0.3.14-py3-none-any.whl
+  - pandas&lt;3.0.0,&gt;=2.1.1 not satisfied by version 3.0.4</pre>
