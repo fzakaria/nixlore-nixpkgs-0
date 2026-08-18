@@ -1,80 +1,103 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python3Packages.narwhals: 2.23.0 -> 2.25.0
-Date: Tue, 18 Aug 2026 19:11:22 +0000
-Message-ID: <554025.patch.753d7ea79e99@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python3Packages.typer: 0.25.1 -> 0.27.1 (#556212)
+Date: Tue, 18 Aug 2026 19:11:23 +0000
+Message-ID: <554025.patch.ba3da27562f2@nixpkgs.nixlore.dev>
 In-Reply-To: <554025@nixpkgs.nixlore.dev>
 References: <554025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/753d7ea79e99d4fdfcba4b6dc8c7382dca7e40f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/ba3da27562f246f4dbf532a3b85bc8b1a9874be3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/narwhals-dev/narwhals/releases/tag/v2.25.0
----
- .../python-modules/narwhals/default.nix       | 21 ++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+Diff: https://github.com/fastapi/typer/compare/0.25.1...0.27.1
 
-diff --git a/pkgs/development/python-modules/narwhals/default.nix b/pkgs/development/python-modules/narwhals/default.nix
-index 7e2aa326772b..35096f7f9bea 100644
---- a/pkgs/development/python-modules/narwhals/default.nix
-+++ b/pkgs/development/python-modules/narwhals/default.nix
-@@ -21,18 +21,23 @@
-   sqlframe,
- }:
+Changelog: https://github.com/tiangolo/typer/releases/tag/0.27.1
+---
+ .../python-modules/typer/default.nix          | 37 +++++++------------
+ 1 file changed, 14 insertions(+), 23 deletions(-)
+
+diff --git a/pkgs/development/python-modules/typer/default.nix b/pkgs/development/python-modules/typer/default.nix
+index 18af7de6c8ea..cc37b9885cfc 100644
+--- a/pkgs/development/python-modules/typer/default.nix
++++ b/pkgs/development/python-modules/typer/default.nix
+@@ -9,9 +9,6 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "narwhals";
--  version = "2.23.0";
-+  version = "2.25.0";
+   # dependencies
+   annotated-doc,
+-  click,
+-
+-  # optional-dependencies
+   rich,
+   shellingham,
+ 
+@@ -24,21 +21,29 @@
+ 
+ buildPythonPackage rec {
+   pname = "typer";
+-  version = "0.25.1";
++  version = "0.27.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "narwhals-dev";
-     repo = "narwhals";
--    tag = "v${version}";
--    hash = "sha256-fT3v7T2S7cmv0tX60kjRBrUq+89TG2/Ar9Qh9O4LP8U=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-zw45xT54D8LeaJRyMxWhFGUBzSmDmLTzpISk2zPSbLY=";
+     owner = "fastapi";
+     repo = "typer";
+     tag = version;
+-    hash = "sha256-HIvXseuR7zUXFuTWzntDfHhAp8BcFjxo35gn0i4+03w=";
++    hash = "sha256-6I7MxBmSu8kX+eYO5fJSRJgN+UzfR1scIkm6pBfUb5k=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "uv_build>=0.11.0,<0.13.0" "uv_build"
-+  '';
-+
-   build-system = [ uv-build ];
+   postPatch = ''
+     for f in $(find tests -type f -print); do
+       # replace `sys.executable -m coverage run` with `sys.executable`
+       sed -z -i 's/"-m",\n\?\s*"coverage",\n\?\s*"run",//g' "$f"
++      sed -i 's/-m coverage run//g' "$f"
+     done
++    # These are already included in the PYTHONPATH.
++    # Overriding PYTHONPATH breaks the tests when executed by Nix
++    # ("No module named 'typer'" error) because it's used to find `typer` too.
++    substituteInPlace tests/test_tutorial/test_subcommands/test_tutorial001.py \
++      --replace-fail 'env["PYTHONPATH"] = ":".join(list(tutorial001_py310.__path__))' ""
++    substituteInPlace tests/test_tutorial/test_subcommands/test_tutorial003.py \
++      --replace-fail 'env["PYTHONPATH"] = ":".join(list(tutorial003_py310.__path__))' ""
+   '';
  
-   optional-dependencies = {
-@@ -59,7 +64,7 @@ buildPythonPackage rec {
-     pytest-xdist
-     pytestCheckHook
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
+   env.TIANGOLO_BUILD_PACKAGE = "typer";
+@@ -47,7 +52,6 @@ buildPythonPackage rec {
  
-   pythonImportsCheck = [ "narwhals" ];
- 
-@@ -91,6 +96,8 @@ buildPythonPackage rec {
-     "test_over_quantile"
-     "test_quantile_expr"
-     "test_join_duplicate_column_names"
-+    # PySpark does not yet fully support pandas >= 3.0.0
-+    "test_backend_version[pyspark[connect]]"
+   dependencies = [
+     annotated-doc
+-    click
+     rich
+     shellingham
+   ];
+@@ -61,23 +65,10 @@ buildPythonPackage rec {
+     procps
    ];
  
-   disabledTestPaths = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [
-@@ -105,8 +112,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Lightweight and extensible compatibility layer between dataframe libraries";
-     homepage = "https://github.com/narwhals-dev/narwhals";
--    changelog = "https://github.com/narwhals-dev/narwhals/releases/tag/${src.tag}";
-+    changelog = "https://github.com/narwhals-dev/narwhals/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+-  disabledTestPaths = [
+-    # Test CLI commands
+-    "tests/test_tutorial/"
+-  ];
+-
+-  disabledTests = [
+-    "test_scripts"
+-    # Likely related to https://github.com/sarugaku/shellingham/issues/35
+-    # fails also on Linux
+-    "test_show_completion"
+-    "test_install_completion"
+-    # AssertionError
+-    "test_typo_suggestion_disabled"
+-  ]
+-  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+-    "test_install_completion"
+-  ];
++  preCheck = ''
++    # Fix "No module named 'tests'" error in tests/test_types_file.py::test_binary_stderr
++    export PYTHONPATH="$PWD:$PYTHONPATH"
++  '';
+ 
+   pythonImportsCheck = [ "typer" ];
+ 
