@@ -1,8 +1,8 @@
 From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go-csp-collector: 0.0.22 -> 0.0.23
-Date: Tue, 18 Aug 2026 12:01:57 +0000
-Message-ID: <553880.closed.1787054517@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 12:02:01 +0000
+Message-ID: <553880.reopened.1787054521@nixpkgs.nixlore.dev>
 In-Reply-To: <553880@nixpkgs.nixlore.dev>
 References: <553880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
