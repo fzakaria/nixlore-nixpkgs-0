@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] yazi: wrap ya with runtime dependencies
-Date: Tue, 18 Aug 2026 15:07:46 +0000
-Message-ID: <553962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yazi: wrap ya with runtime dependencies
+Date: Tue, 18 Aug 2026 15:07:47 +0000
+Message-ID: <553962.patch.6f52645fc195@nixpkgs.nixlore.dev>
+In-Reply-To: <553962@nixpkgs.nixlore.dev>
+References: <553962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553962/commits/6f52645fc1959b810218ac0bea319a8f126b3808
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #553954.
+`ya env` resolves dependency executables through PATH. Wrap `ya` with
+the same runtime path as `yazi` so packaged optional and extra
+dependencies are visible.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e7b8d7a48aa8301ce8c1169e260bb46b521ad0d6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553962
-base-commit: c89e97400f5dbd5f4265b48f06b6c5026be88ff8
+ pkgs/by-name/ya/yazi/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ya/yazi/package.nix b/pkgs/by-name/ya/yazi/package.nix
+index 6ba4bc2bc2f7..a124ddcb6032 100644
+--- a/pkgs/by-name/ya/yazi/package.nix
++++ b/pkgs/by-name/ya/yazi/package.nix
+@@ -111,7 +111,8 @@ runCommand yazi-unwrapped.name
+   ''
+     mkdir -p "$out/bin"
+     ln -s "${yazi-unwrapped}/share" "$out/share"
+-    ln -s ${lib.getExe' yazi-unwrapped "ya"} "$out/bin/ya"
++    makeWrapper ${lib.getExe' yazi-unwrapped "ya"} "$out/bin/ya" \
++      --prefix PATH : ${lib.makeBinPath runtimePaths}
+     makeWrapper ${lib.getExe' yazi-unwrapped "yazi"} "$out/bin/yazi" \
+       --prefix PATH : ${lib.makeBinPath runtimePaths} \
+       ${lib.optionalString (configHome != null) "--set YAZI_CONFIG_HOME ${configHome}"}
