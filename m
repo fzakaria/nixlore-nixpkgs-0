@@ -1,19 +1,17 @@
-From: "0x61nas" <0x61nas@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabiew: 0.14.1 -> 0.14.2
-Date: Tue, 18 Aug 2026 12:24:51 +0000
-Message-ID: <553797.r4960942498@nixpkgs.nixlore.dev>
-In-Reply-To: <553797@nixpkgs.nixlore.dev>
-References: <553797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vega-cli: 6.3.0 -> 6.4.0
+Date: Tue, 18 Aug 2026 12:25:34 +0000
+Message-ID: <553859.r4960948727@nixpkgs.nixlore.dev>
+In-Reply-To: <553859@nixpkgs.nixlore.dev>
+References: <553859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553797#pullrequestreview-4960942498
-X-GitHub-Login: 0x61nas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553859#pullrequestreview-4960948727
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: 0x61nas <0x61nas@users.noreply.github.com>
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
