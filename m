@@ -1,15 +1,27 @@
-From: "zevisert" <zevisert@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poetryPlugins.poetry-plugin-migrate: 0.1.1 -> 0.2.1
-Date: Tue, 18 Aug 2026 15:46:23 +0000
-Message-ID: <553813.c5330609772@nixpkgs.nixlore.dev>
-In-Reply-To: <553813@nixpkgs.nixlore.dev>
-References: <553813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml-solo5: init at 1.3.3
+Date: Tue, 18 Aug 2026 15:46:52 +0000
+Message-ID: <553960.rc3805672460@nixpkgs.nixlore.dev>
+In-Reply-To: <553960.patch.58751d0f35c4@nixpkgs.nixlore.dev>
+References: <553960@nixpkgs.nixlore.dev> <553960.patch.58751d0f35c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553813#issuecomment-5330609772
-X-GitHub-Login: zevisert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553960#discussion_r3805672460
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Supercedes #552058. I converted `rec` to `finalAttrs` there, but that's alright to skip for now I guess.
+> diff --git a/pkgs/development/ocaml-modules/ocaml-solo5/default.nix b/pkgs/development/ocaml-modules/ocaml-solo5/default.nix
+> @@ -0,0 +1,147 @@
+> [...]
+> +        inherit (finalAttrs.finalPackage) version src;
+> +        sourceRoot = "${finalAttrs.finalPackage.src.name}/example";
+> +
+> +        __structuredAttrs = true;
+> +
+> +        nativeBuildInputs = [
+> +          finalAttrs.finalPackage
+> +          solo5
+
+Is it worth adding this to `propagatedNativeBuildInputs`? Or wrapping the ocaml binary in some way so that it can always access solo5?
