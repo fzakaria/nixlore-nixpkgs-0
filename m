@@ -1,31 +1,24 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] workflows/check: check github-script types
-Date: Tue, 18 Aug 2026 22:22:12 +0000
-Message-ID: <554075.rc3808440223@nixpkgs.nixlore.dev>
-In-Reply-To: <554075.patch.e27ea4e33d8d@nixpkgs.nixlore.dev>
-References: <554075@nixpkgs.nixlore.dev> <554075.patch.e27ea4e33d8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] rust-petname: 3.1.0 -> 3.2.0
+Date: Tue, 18 Aug 2026 22:22:20 +0000
+Message-ID: <554090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554075#discussion_r3808440223
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554090
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
-> @@ -134,6 +134,35 @@ jobs:
-> [...]
-> +      - name: Install dependencies to trusted/
-> +        run: |
-> +          npm ci --package-lock-only=false
-> +          echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
-> +        working-directory: nixpkgs/trusted/ci/github-script
-> +
-> +      - name: Link trusted/ dependencies to untrusted/
-> +        run: ln -s "$PWD/trusted/ci/github-script/node_modules" untrusted/ci/github-script/node_modules
+Bot-based backport to `release-26.05`, triggered by a label in #553816.
 
-> use absolute path?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Yeah, `ln -s` doesn't resolve target paths. If you create a symlink with a relative target, you can move that link around and it'll resolve differently depending on where you put it.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-In this case, if you wanted a relative path you'd need `ln -s ../../../trusted/ci/github-script`
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554090
+base-commit: 6390f89a0eabe311d7ad97448a82439d23119f87
