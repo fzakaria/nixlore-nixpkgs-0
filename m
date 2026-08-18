@@ -1,84 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python3Packages.pandas-datareader: 0.10.0 -> 0.11.1
-Date: Tue, 18 Aug 2026 19:11:25 +0000
-Message-ID: <554025.patch.7805d285c62e@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.param: 2.3.2 -> 2.4.1
+Date: Tue, 18 Aug 2026 19:11:26 +0000
+Message-ID: <554025.patch.8324ddab7ff0@nixpkgs.nixlore.dev>
 In-Reply-To: <554025@nixpkgs.nixlore.dev>
 References: <554025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/7805d285c62e8cdbff84df1919d9480919441a66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/8324ddab7ff0cbfb90cd654149ea6033e46ff169
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/pydata/pandas-datareader/releases/tag/v0.11.1
----
- .../pandas-datareader/default.nix             | 29 ++++++++++++-------
- 1 file changed, 19 insertions(+), 10 deletions(-)
+Diff: https://github.com/holoviz/param/compare/v2.3.2...v2.4.1
 
-diff --git a/pkgs/development/python-modules/pandas-datareader/default.nix b/pkgs/development/python-modules/pandas-datareader/default.nix
-index 33f8d11f4f21..fab285f6b8a8 100644
---- a/pkgs/development/python-modules/pandas-datareader/default.nix
-+++ b/pkgs/development/python-modules/pandas-datareader/default.nix
-@@ -1,27 +1,34 @@
- {
-   lib,
-   buildPythonPackage,
--  pythonAtLeast,
-   fetchPypi,
--  setuptools,
--  pandas,
-   lxml,
-+  pandas,
-   requests,
-+  setuptools-scm,
-+  setuptools,
- }:
+Changelog: https://github.com/holoviz/param/releases/tag/v2.4.1
+---
+ pkgs/development/python-modules/param/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/param/default.nix b/pkgs/development/python-modules/param/default.nix
+index 6dc055369465..2c7ed86bf3f9 100644
+--- a/pkgs/development/python-modules/param/default.nix
++++ b/pkgs/development/python-modules/param/default.nix
+@@ -16,14 +16,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pandas-datareader";
-   version = "0.11.1";
+ buildPythonPackage rec {
+   pname = "param";
+-  version = "2.3.2";
++  version = "2.4.1";
    pyproject = true;
  
--  disabled = pythonAtLeast "3.12";
--
-   src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-4erbbSzKpLeodqHIG2/wMH+noItW93mYYqUCB8LmWgU=";
-+    pname = "pandas_datareader";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-4erbbSzKpLeodqHIG2/wMH+noItW93mYYqUCB8LmWgU=";
+   src = fetchFromGitHub {
+     owner = "holoviz";
+     repo = "param";
+     tag = "v${version}";
+-    hash = "sha256-BqZ4HbYVdmgyOacwzmSia7GinMqz3k6pLyElbST3NTY=";
++    hash = "sha256-7TbxpGDkDJqG7Ssoo96hemBWAq/iymzjrm7KO7+OXPU=";
    };
  
--  build-system = [ setuptools ];
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools_scm>=8,<9" "setuptools_scm"
-+  '';
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
-   dependencies = [
-     pandas
-@@ -31,13 +38,15 @@ buildPythonPackage rec {
- 
-   # Tests are trying to load data over the network
-   doCheck = false;
-+
-   pythonImportsCheck = [ "pandas_datareader" ];
- 
-   meta = {
-     description = "Up to date remote data access for pandas, works for multiple versions of pandas";
-     homepage = "https://github.com/pydata/pandas-datareader";
-+    changelog = "https://github.com/pydata/pandas-datareader/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ evax ];
-     platforms = lib.platforms.unix;
-   };
--}
-+})
+   build-system = [
