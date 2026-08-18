@@ -1,17 +1,22 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-petname: 3.1.0 -> 3.2.0
-Date: Tue, 18 Aug 2026 21:45:16 +0000
-Message-ID: <553816.r4966044829@nixpkgs.nixlore.dev>
-In-Reply-To: <553816@nixpkgs.nixlore.dev>
-References: <553816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ci: Flag mass rebuilds on staging-nixos
+Date: Tue, 18 Aug 2026 21:45:25 +0000
+Message-ID: <553786.rc3808159340@nixpkgs.nixlore.dev>
+In-Reply-To: <553786.rc3804761946@nixpkgs.nixlore.dev>
+References: <553786@nixpkgs.nixlore.dev> <553786.rc3804761946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553816#pullrequestreview-4966044829
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553786#discussion_r3808159340
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.github/workflows/test.yml b/.github/workflows/test.yml
+> @@ -92,6 +102,27 @@ jobs:
+>                'pkgs/top-level/release-supported-systems.json',
+>              ].includes(file))) core.setOutput('pr', true)
+>  
+> +  github-script-tests:
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Oops, I had forgotten... #554075
