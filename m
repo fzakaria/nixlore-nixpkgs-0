@@ -1,106 +1,52 @@
-From: "jim-ww" <jim.w2610@proton.me>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kage: init at 0.7.0
-Date: Tue, 18 Aug 2026 21:45:18 +0000
-Message-ID: <554077.patch.370f01f6734c@nixpkgs.nixlore.dev>
-In-Reply-To: <554077@nixpkgs.nixlore.dev>
-References: <554077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 151.0.7922.137 -> 151.0.7922.169
+Date: Tue, 18 Aug 2026 21:45:55 +0000
+Message-ID: <554069.c5334447881@nixpkgs.nixlore.dev>
+In-Reply-To: <554069@nixpkgs.nixlore.dev>
+References: <554069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554077/commits/370f01f6734c1aa1d3946b3c439dfd124e46323c
-X-GitHub-Login: jim-ww
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554069#issuecomment-5334447881
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Sonnet 5)
----
- pkgs/by-name/ka/kage/package.nix | 80 ++++++++++++++++++++++++++++++++
- 1 file changed, 80 insertions(+)
- create mode 100644 pkgs/by-name/ka/kage/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ka/kage/package.nix b/pkgs/by-name/ka/kage/package.nix
-new file mode 100644
-index 000000000000..7d0df5e164b8
---- /dev/null
-+++ b/pkgs/by-name/ka/kage/package.nix
-@@ -0,0 +1,80 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  pkg-config,
-+  makeWrapper,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+  alsa-lib,
-+  libnotify,
-+  wl-clipboard,
-+  xclip,
-+  wf-recorder,
-+  mpv,
-+}:
-+
-+let
-+  desktopItem = makeDesktopItem {
-+    name = "kage";
-+    desktopName = "Kage";
-+    comment = "TUI XMPP client";
-+    exec = "kage";
-+    terminal = true;
-+    categories = [
-+      "Network"
-+      "Chat"
-+      "InstantMessaging"
-+    ];
-+  };
-+in
-+buildGoModule (finalAttrs: {
-+  pname = "kage";
-+  version = "0.7.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "jim-ww";
-+    repo = "kage";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-e8F0PaaSuRY8X6TjCwshfLT1QuuITr5UhiZadSbPU4o=";
-+  };
-+
-+  vendorHash = "sha256-YACS2POFyXwhdWchf8AjPSxjGJcX3hP3ewykcvkCqqY=";
-+
-+  __structuredAttrs = true;
-+
-+  env.CGO_ENABLED = 1;
-+
-+  ldflags = [ "-X github.com/jim-ww/kage/version.Version=${finalAttrs.version}" ];
-+
-+  doCheck = false;
-+
-+  buildInputs = [ alsa-lib ];
-+  nativeBuildInputs = [
-+    makeWrapper
-+    pkg-config
-+    copyDesktopItems
-+  ];
-+
-+  desktopItems = [ desktopItem ];
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/kage --prefix PATH : ${
-+      lib.makeBinPath [
-+        libnotify
-+        wl-clipboard
-+        xclip
-+        wf-recorder
-+        mpv
-+      ]
-+    }
-+  '';
-+
-+  meta = {
-+    description = "Terminal XMPP client with E2E encryption and voice calls";
-+    homepage = "https://github.com/jim-ww/kage";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = [ lib.maintainers.jim-ww ];
-+    mainProgram = "kage";
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554069`
+Commit: `70468eb43340a5269d6800bf72105b80459304af`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
