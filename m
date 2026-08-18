@@ -1,41 +1,81 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.opensfm: 0.5.1-unstable-2026-07-13 -> 0.5.1-unstable-2026-08-17
-Date: Tue, 18 Aug 2026 18:18:45 +0000
-Message-ID: <554006.patch.3bcbdbed0ff2@nixpkgs.nixlore.dev>
-In-Reply-To: <554006@nixpkgs.nixlore.dev>
-References: <554006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] knot-dns: 3.5.6 -> 3.5.7
+Date: Tue, 18 Aug 2026 18:19:53 +0000
+Message-ID: <553957.c5332291748@nixpkgs.nixlore.dev>
+In-Reply-To: <553957@nixpkgs.nixlore.dev>
+References: <553957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554006/commits/3bcbdbed0ff27b004cac5288dd7a2b9e25de721d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553957#issuecomment-5332291748
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/opensfm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/opensfm/default.nix b/pkgs/development/python-modules/opensfm/default.nix
-index ce6e1ae10513..f369ea5339a2 100644
---- a/pkgs/development/python-modules/opensfm/default.nix
-+++ b/pkgs/development/python-modules/opensfm/default.nix
-@@ -53,15 +53,15 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "opensfm";
--  version = "0.5.1-unstable-2026-07-13";
-+  version = "0.5.1-unstable-2026-08-17";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "mapillary";
-     repo = "OpenSfM";
--    rev = "238744cdf3b5d50149c50d136a87f7fea25ad5cd";
--    hash = "sha256-3T9wjuuN5AjM/MtSo3xGoHJcvXOI8Keyxcqv7BQavlw=";
-+    rev = "36034bb0939fced472b6173d93a4d9bddb570fc0";
-+    hash = "sha256-Au8rf2gmm7abpFmYZ9zBBmVMfMZE+k3K2ngDZ2g8ojY=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 553957`
+Commit: [`2f37b74cd606891ab3eef781ef3029c59d27ce9f`](https://github.com/NixOS/nixpkgs/commit/2f37b74cd606891ab3eef781ef3029c59d27ce9f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2f37b74cd606891ab3eef781ef3029c59d27ce9f..pull/553957/head))
+Merge: [`12b3a1f9dbd272517475b54f19b2016494132416`](https://github.com/NixOS/nixpkgs/commit/12b3a1f9dbd272517475b54f19b2016494132416)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/32166901376/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- knot-dns
+- knot-resolver-manager_6
+- knot-resolver_5
+- knot-resolver_6
+- prometheus-knot-exporter
+- python313Packages.libknot
+- python314Packages.libknot
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- knot-dns
+- knot-resolver-manager_6
+- knot-resolver_5
+- knot-resolver_6
+- prometheus-knot-exporter
+- python313Packages.libknot
+- python314Packages.libknot
+
+---
+### `x86_64-darwin` (sandbox = false)
+
+  :x: 3 packages failed to build:
+
+- knot-resolver-manager_6
+- knot-resolver_5
+- knot-resolver_6
+
+  :white_check_mark: 4 packages built:
+
+- knot-dns
+- prometheus-knot-exporter
+- python313Packages.libknot
+- python314Packages.libknot
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :x: 3 packages failed to build:
+
+- knot-resolver-manager_6
+- knot-resolver_5
+- knot-resolver_6
+
+  :white_check_mark: 4 packages built:
+
+- knot-dns
+- prometheus-knot-exporter
+- python313Packages.libknot
+- python314Packages.libknot
