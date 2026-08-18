@@ -1,17 +1,15 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miasma: init at 0.4.3
-Date: Tue, 18 Aug 2026 17:21:51 +0000
-Message-ID: <504917.r4963865007@nixpkgs.nixlore.dev>
-In-Reply-To: <504917@nixpkgs.nixlore.dev>
-References: <504917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dlib: 20.0 -> 20.0.1
+Date: Tue, 18 Aug 2026 18:47:55 +0000
+Message-ID: <504852.closed.1787078875@nixpkgs.nixlore.dev>
+In-Reply-To: <504852@nixpkgs.nixlore.dev>
+References: <504852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504917#pullrequestreview-4963865007
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504852
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>
+Closed without merging.
