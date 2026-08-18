@@ -1,59 +1,57 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.Imager: 1.031 -> 1.034
-Date: Tue, 18 Aug 2026 14:23:17 +0000
-Message-ID: <553944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.Imager: 1.031 -> 1.034
+Date: Tue, 18 Aug 2026 14:23:18 +0000
+Message-ID: <553944.patch.9f6a05bb9150@nixpkgs.nixlore.dev>
+In-Reply-To: <553944@nixpkgs.nixlore.dev>
+References: <553944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553944/commits/9f6a05bb915019109f3ed3204fd24cf68629bc5e
 X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates Imager to 1.034 to fix CVE-2026-13705, CVE-2026-14454 and CVE-2026-19082, and carries two post-release upstream EXIF bounds-check fixes required on 32-bit systems.
+https://metacpan.org/release/TONYC/Imager-1.034/source/Changes
 
-Changelog: https://metacpan.org/release/TONYC/Imager-1.034/source/Changes
-
-Addresses #539174
-
-Addresses #539897
-
-Addresses #551119
+The release fixes CVE-2026-13705, CVE-2026-14454 and CVE-2026-19082.
+Backport two post-release 32-bit EXIF bounds-check fixes as well.
 
 Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553944
-base-commit: 63b17eeeb510b57b5c77cbf32760e27407704970
+ pkgs/top-level/perl-packages.nix | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 218e9132628f..dbdfb2f9a9b0 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -17200,11 +17200,26 @@ with self;
+ 
+   Imager = buildPerlPackage rec {
+     pname = "Imager";
+-    version = "1.031";
++    version = "1.034";
+     src = fetchurl {
+       url = "mirror://cpan/authors/id/T/TO/TONYC/Imager-${version}.tar.gz";
+-      hash = "sha256-kL59G9/F7bfxfPgreeamYUxbAuv+Mm67b2afzaeRNAE=";
++      hash = "sha256-hrWizXGna4QJJJFSGl1WI4Qo8sN1AYMsmVxaMxJg+AM=";
+     };
++    # Remove when updating to the first release containing both fixes.
++    patches = [
++      (fetchpatch2 {
++        name = "fix-32-bit-exif-ifd-offset-checks.patch";
++        url = "https://github.com/tonycoz/imager/commit/48ba8ac0749f89466b6e6681fb88cbdb51086ebd.patch?full_index=1";
++        includes = [ "imexif.c" ];
++        hash = "sha256-rpUeTsgSkCdzJsy3Ny0rU+KNL6xkSosfkDqzFb813Wo=";
++      })
++      (fetchpatch2 {
++        name = "fix-32-bit-exif-limit-checks.patch";
++        url = "https://github.com/tonycoz/imager/commit/6f1fd003a8e48c7e6e58b7019a04cc71bbfec2c3.patch?full_index=1";
++        includes = [ "imexif.c" ];
++        hash = "sha256-Ct7T/JHuxAIAjjuzoUhdAPlp0qPYKRQQqejsrcGXPko=";
++      })
++    ];
+     buildInputs = [
+       pkgs.freetype
+       pkgs.fontconfig
