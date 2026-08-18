@@ -1,12 +1,12 @@
 From: "PadowYT2" <PadowYT2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pterodactyl-panel: init at 1.15.1, pterodactyl-wings: init at 1.13.3, nixos/pterodactyl-{panel, wings}: init
-Date: Tue, 18 Aug 2026 17:53:55 +0000
-Message-ID: <456521.rc3806578228@nixpkgs.nixlore.dev>
-In-Reply-To: <456521.rc3806088158@nixpkgs.nixlore.dev>
-References: <456521@nixpkgs.nixlore.dev> <456521.rc3806088158@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 17:56:43 +0000
+Message-ID: <456521.rc3806597034@nixpkgs.nixlore.dev>
+In-Reply-To: <456521.rc3806111041@nixpkgs.nixlore.dev>
+References: <456521@nixpkgs.nixlore.dev> <456521.rc3806111041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456521#discussion_r3806578228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456521#discussion_r3806597034
 X-GitHub-Login: PadowYT2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,31 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/misc/pterodactyl-wings.nix b/nixos/modules/services/misc/pterodactyl-wings.nix
 > @@ -0,0 +1,427 @@
 > [...]
-> +      }
-> +      {
-> +        assertion = cfg.token != null || cfg.tokenFile != null;
-> +        message = "must set either services.pterodactyl.wings.token or services.pterodactyl.wings.tokenFile";
-> +      }
-> +    ];
+> +      description = "Group to run Wings as";
+> +    };
 > +
-> +    virtualisation.docker.enable = true;
+> +    openFirewall = lib.mkOption {
+> +      type = lib.types.bool;
+> +      default = false;
+> +      description = "Whether to open the Wings API and SFTP ports in the firewall";
+> +    };
 
-It is very unreliable, undocumented and has flaws. Like the CPU, RAM count is off the charts by being either way to low or insanely high.
+Do you mean this?
+
+```suggestion
+    openFirewall = {
+      api = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        description = "Whether to open the Wings API and SFTP ports in the firewall";
+      };
+      
+      sftp = lib.mkOption {
+        type = lib.types.bool;
+        default = false;
+        description = "Whether to open the Wings API and SFTP ports in the firewall";
+      };
+   };
+```
+
+I'd feel like this is kinda useless, if users need a custom setup, they can rather open the port manually via `networking.allowedTCPPorts`
