@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eww: 0.6.0-unstable-2026-07-05 -> 0.6.0-unstable-2026-07-17
-Date: Tue, 18 Aug 2026 07:23:42 +0000
-Message-ID: <553825.patch.2ac1c4ec0b20@nixpkgs.nixlore.dev>
-In-Reply-To: <553825@nixpkgs.nixlore.dev>
-References: <553825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mkdocs-simple-blog: fix build & modernise
+Date: Tue, 18 Aug 2026 07:24:14 +0000
+Message-ID: <553750.c5324961579@nixpkgs.nixlore.dev>
+In-Reply-To: <553750@nixpkgs.nixlore.dev>
+References: <553750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553825/commits/2ac1c4ec0b20310415e76d71e72a1f390a3bfb2a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553750#issuecomment-5324961579
+X-GitHub-Login: chocoblocko9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ew/eww/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> looks like there's a new tag with the correct version. maybe bump to use it? https://github.com/FernandoCelmer/mkdocs-simple-blog/releases/tag/v0.4.3
 
-diff --git a/pkgs/by-name/ew/eww/package.nix b/pkgs/by-name/ew/eww/package.nix
-index 3b60609fb638..6c618177c6f3 100644
---- a/pkgs/by-name/ew/eww/package.nix
-+++ b/pkgs/by-name/ew/eww/package.nix
-@@ -15,13 +15,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "eww";
--  version = "0.6.0-unstable-2026-07-05";
-+  version = "0.6.0-unstable-2026-07-17";
- 
-   src = fetchFromGitHub {
-     owner = "elkowar";
-     repo = "eww";
--    rev = "4ded06345553e4c2bcf8179fc7438e53c5e54d89";
--    hash = "sha256-fnI8XgBowMxs/j9FGf+pQI2U8YjN8pTRqkVmFm8PBHE=";
-+    rev = "48f5aa8b379adf29da0b0bb9ca04164f65d8bdaa";
-+    hash = "sha256-qctOkZtSvJPx3Gv/BaZE6oZ6qSl7/VGWuUkIVfp3IOw=";
-   };
- 
-   cargoHash = "sha256-Kf99eojqXvdbZ3eRS8GBgyLYNpZKJGIJtsOsvhhSVDk=";
+I'll bump while I'm at it, but it doesn't have the correct version 😅 It says 0.4.4 in the pyproject.toml, while master currently has 0.4.3. So not sure how that works
