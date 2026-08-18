@@ -1,17 +1,38 @@
-From: "Br1ght0ne" <Br1ght0ne@users.noreply.github.com>
+From: "fillon" <fillon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zennotes-desktop: 2.28.2 -> 2.29.0
-Date: Tue, 18 Aug 2026 02:11:00 +0000
-Message-ID: <553705.r4956427596@nixpkgs.nixlore.dev>
-In-Reply-To: <553705@nixpkgs.nixlore.dev>
-References: <553705@nixpkgs.nixlore.dev>
+Subject: marktext: incorrect homepage - url redirects to scam websites
+Date: Tue, 18 Aug 2026 02:13:34 +0000
+Message-ID: <553779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553705#pullrequestreview-4956427596
-X-GitHub-Login: Br1ght0ne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553779
+X-GitHub-Login: fillon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi,
 
-Reviewed-by: Br1ght0ne <Br1ght0ne@users.noreply.github.com>
+The correct homepage from the github repo is:
+
+`https://marktext.me/`
+
+```
+meta = {
+    description = "Simple and elegant markdown editor, available for Linux, macOS and Windows";
+    homepage = "https://www.marktext.cc";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [
+      nh2
+      eduarrrd
+      bot-wxt1221
+    ];
+    badPlatforms = [
+      "aarch64-darwin"
+    ];
+    platforms = lib.platforms.unix;
+    mainProgram = "marktext";
+  };
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/553779
