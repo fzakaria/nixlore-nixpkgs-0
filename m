@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AntoninLoubiere" <AntoninLoubiere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nushellPlugins.desktop_notifications: 0.114.1 -> 0.115.0
-Date: Tue, 18 Aug 2026 10:29:27 +0000
-Message-ID: <553868.patch.551d0ec6b200@nixpkgs.nixlore.dev>
-In-Reply-To: <553868@nixpkgs.nixlore.dev>
-References: <553868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/0] mediawiki: fix postgres external database dbAddr host
+Date: Tue, 18 Aug 2026 10:31:45 +0000
+Message-ID: <553869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553868/commits/551d0ec6b2008b7af301ec2486b78b90a1030b0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553869
+X-GitHub-Login: AntoninLoubiere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../nu/nushell/plugins/desktop_notifications/package.nix    | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fixes #448766. 
 
-diff --git a/pkgs/by-name/nu/nushell/plugins/desktop_notifications/package.nix b/pkgs/by-name/nu/nushell/plugins/desktop_notifications/package.nix
-index 76cc59030954..fb355f91d78b 100644
---- a/pkgs/by-name/nu/nushell/plugins/desktop_notifications/package.nix
-+++ b/pkgs/by-name/nu/nushell/plugins/desktop_notifications/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "nu_plugin_desktop_notifications";
--  version = "0.114.1";
-+  version = "0.115.0";
- 
-   src = fetchFromGitHub {
-     owner = "FMotalleb";
-     repo = "nu_plugin_desktop_notifications";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/41DHPv9UKHUY551UppiauEiwoB0qQnkSrl6pHytwLs=";
-+    hash = "sha256-6J6CNc5NDBk5PgIbjUHjgzUXZuLX3Ws/FKtXjyxoqHo=";
-   };
- 
--  cargoHash = "sha256-csBlo1Gly1LbvMxfmydmLlzhQh7ul2haLr7IAq/GlbI=";
-+  cargoHash = "sha256-yQqUm3pQn4U+9U37c/XajZIvosbbraMJTujhdFi6xRI=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+When using Mediawiki service with Postgresql, [$wgDBport](https://www.mediawiki.org/wiki/Manual:$wgDBport) is used instead of appending it to [$wgDBserver](https://www.mediawiki.org/wiki/Manual:$wgDBserver). I fixed the logic.
+
+## Things done
+
+This patch is deployed on our Mediawiki instance.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553869
+base-commit: 7c032cadb979c52ccf06f059271602b4efecd1d1
