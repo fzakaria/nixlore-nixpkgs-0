@@ -1,13 +1,13 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_yaziPlugins.vcs-files:_0-unstable-2026-07-26_?= =?utf-8?q?=E2=86=92_0-unstable-2026-08-17?=
-Date: Tue, 18 Aug 2026 02:19:02 +0000
-Message-ID: <553717.c5322641178@nixpkgs.nixlore.dev>
-In-Reply-To: <553717@nixpkgs.nixlore.dev>
-References: <553717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glaze: 8.0.0 -> 8.1.0
+Date: Tue, 18 Aug 2026 02:21:19 +0000
+Message-ID: <553775.c5322659940@nixpkgs.nixlore.dev>
+In-Reply-To: <553775@nixpkgs.nixlore.dev>
+References: <553775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553717#issuecomment-5322641178
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553775#issuecomment-5322659940
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
