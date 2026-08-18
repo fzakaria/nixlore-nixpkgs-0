@@ -1,30 +1,44 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/23] graphinder: add pkg-resources-backport
-Date: Tue, 18 Aug 2026 15:18:10 +0000
-Message-ID: <553966.patch.efe61282c548@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/23] kube-hunter: add pkg-resources-backport
+Date: Tue, 18 Aug 2026 15:18:11 +0000
+Message-ID: <553966.patch.e36498be947c@nixpkgs.nixlore.dev>
 In-Reply-To: <553966@nixpkgs.nixlore.dev>
 References: <553966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553966/commits/efe61282c548b472cf81047e5e81232d15911be7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553966/commits/e36498be947cc2299d2e619a69571e471d2d28a7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gr/graphinder/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/ku/kube-hunter/package.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/gr/graphinder/package.nix b/pkgs/by-name/gr/graphinder/package.nix
-index f9ff1d017540..a7330c22ffb9 100644
---- a/pkgs/by-name/gr/graphinder/package.nix
-+++ b/pkgs/by-name/gr/graphinder/package.nix
-@@ -21,6 +21,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+diff --git a/pkgs/by-name/ku/kube-hunter/package.nix b/pkgs/by-name/ku/kube-hunter/package.nix
+index 147bea011958..19ca83ab93af 100644
+--- a/pkgs/by-name/ku/kube-hunter/package.nix
++++ b/pkgs/by-name/ku/kube-hunter/package.nix
+@@ -21,15 +21,16 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   build-system = with python3.pkgs; [ setuptools-scm ];
+ 
    dependencies = with python3.pkgs; [
-     aiohttp
-     beautifulsoup4
++    kubernetes
+     netaddr
+     netifaces
+-    requests
+-    prettytable
+-    urllib3
+-    ruamel-yaml
+     packaging
 +    pkg-resources-backport
-     requests
-     setuptools
+     pluggy
+-    kubernetes
++    prettytable
++    requests
++    ruamel-yaml
++    urllib3
    ];
+ 
+   nativeCheckInputs = with python3.pkgs; [
