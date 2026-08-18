@@ -1,19 +1,37 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: diffoscope: fails with KeyError when radare2 is in PATH
-Date: Tue, 18 Aug 2026 06:05:27 +0000
-Message-ID: <553088.c5324282382@nixpkgs.nixlore.dev>
-In-Reply-To: <553088@nixpkgs.nixlore.dev>
-References: <553088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leviculum: 0.8.0 -> 0.8.1
+Date: Tue, 18 Aug 2026 06:08:19 +0000
+Message-ID: <553521.c5324304224@nixpkgs.nixlore.dev>
+In-Reply-To: <553521@nixpkgs.nixlore.dev>
+References: <553521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553088#issuecomment-5324282382
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553521#issuecomment-5324304224
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems to be an upstream bug in diffoscope caused by this https://github.com/radareorg/radare2/issues/21201
+## :white_check_mark: `nixpkgs-review` result
 
-the decompiler automatically enables if r2 is found in path, and it [uses the offset key as a property]( https://salsa.debian.org/reproducible-builds/diffoscope/-/blob/master/diffoscope/comparators/decompile.py?ref_type=heads#L244). i've signed up on salsa.debian.org to open an issue but the account needs to be manually approved and i'm not sure how long that'll take (it says a few days).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
 
-maybe one of the maintainers already has an account?
+Command: `nixpkgs-review pr 553521`
+Commit: [`53eda4336afbcf4e014e6ba90d17995c906088f4`](https://github.com/NixOS/nixpkgs/commit/53eda4336afbcf4e014e6ba90d17995c906088f4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/53eda4336afbcf4e014e6ba90d17995c906088f4..pull/553521/head))
+Merge: [`01a53365b161529afb00839005950be0bf95607a`](https://github.com/NixOS/nixpkgs/commit/01a53365b161529afb00839005950be0bf95607a)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/32104961153/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- leviculum
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- leviculum
