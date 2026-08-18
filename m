@@ -1,42 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tldx: 1.5.0 -> 1.6.0
-Date: Tue, 18 Aug 2026 22:58:20 +0000
-Message-ID: <554103.patch.2d46c484ec10@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tldx: modernize
+Date: Tue, 18 Aug 2026 22:58:21 +0000
+Message-ID: <554103.patch.836109ca046e@nixpkgs.nixlore.dev>
 In-Reply-To: <554103@nixpkgs.nixlore.dev>
 References: <554103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554103/commits/2d46c484ec10db8a1d7f762f4fd92cb627b017a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554103/commits/836109ca046e58906beed05ed7d5487b0b11f07b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tl/tldx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/tl/tldx/package.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/tl/tldx/package.nix b/pkgs/by-name/tl/tldx/package.nix
-index 4073cb0c9fdd..998860c6b84a 100644
+index 998860c6b84a..0ce040ff215f 100644
 --- a/pkgs/by-name/tl/tldx/package.nix
 +++ b/pkgs/by-name/tl/tldx/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tldx";
--  version = "1.5.0";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "brandonyoungdev";
-     repo = "tldx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3eVVN5PP3MxMSlZK+cASw7twgUZryMdTNOuseoynSZI=";
-+    hash = "sha256-vQgEfbUsWM+UN7jEMfAy/ufjq9lA9xRiLdeZSWGmF6c=";
-   };
- 
--  vendorHash = "sha256-ApR/XDuOpXiZuyJWEsMbrwYn81Rq9XAYh38fbPoh7rM=";
-+  vendorHash = "sha256-HLajM4Ary2GT+R9Pv7LVGwXKl4mxWvyPdCE4exzg+a4=";
+@@ -21,23 +21,21 @@ buildGoModule (finalAttrs: {
  
    ldflags = [
      "-s"
+-    "-w"
+-    "-X github.com/brandonyoungdev/tldx/cmd.Version=${finalAttrs.version}"
++    "-X=github.com/brandonyoungdev/tldx/cmd.Version=${finalAttrs.version}"
+   ];
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+-  nativeInstallCheckInputs = [
+-    versionCheckHook
+-  ];
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
+   doInstallCheck = true;
+ 
+   meta = {
+-    license = lib.licenses.asl20;
+-    mainProgram = "tldx";
+     description = "Domain availability research tool";
+     homepage = "https://github.com/brandonyoungdev/tldx";
+-    changelog = "https://github.com/brandonyoungdev/tldx/blob/main/CHANGELOG.md";
++    changelog = "https://github.com/brandonyoungdev/tldx/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ sylonin ];
++    mainProgram = "tldx";
+   };
+ })
