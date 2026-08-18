@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rainfrog: 0.4.3 -> 0.4.4
-Date: Tue, 18 Aug 2026 22:01:28 +0000
-Message-ID: <553841.r4966169095@nixpkgs.nixlore.dev>
-In-Reply-To: <553841@nixpkgs.nixlore.dev>
-References: <553841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kafka-python: 3.0.10 -> 3.0.11
+Date: Tue, 18 Aug 2026 22:01:47 +0000
+Message-ID: <553844.r4966171936@nixpkgs.nixlore.dev>
+In-Reply-To: <553844@nixpkgs.nixlore.dev>
+References: <553844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553841#pullrequestreview-4966169095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553844#pullrequestreview-4966171936
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
