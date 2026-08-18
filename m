@@ -1,109 +1,87 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ChaosAttractor" <lostattractor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] v2raya: 2.2.7.5 -> 2.4.25
-Date: Tue, 18 Aug 2026 08:54:35 +0000
-Message-ID: <553840.patch.e3c88c6457b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] v2raya: remove obsolete v2ray dependency
+Date: Tue, 18 Aug 2026 08:54:36 +0000
+Message-ID: <553840.patch.dadfd02b67e6@nixpkgs.nixlore.dev>
 In-Reply-To: <553840@nixpkgs.nixlore.dev>
 References: <553840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553840/commits/e3c88c6457b51b0969193a9a0ba331629c32a98f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553840/commits/dadfd02b67e6cfceb0ff2e30140be72e8ca86994
 X-GitHub-Login: LostAttractor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenCode (OpenAI GPT-5.6-sol-fast)
-Assisted-by: OpenCode (OpenAI GPT-6 Astra Fast)
 ---
- pkgs/by-name/v2/v2raya/package.nix | 40 +++++++++++++++++++++++++-----
- 1 file changed, 34 insertions(+), 6 deletions(-)
+ nixos/modules/services/networking/v2raya.nix | 14 ++++++++------
+ pkgs/by-name/v2/v2raya/package.nix           |  8 +-------
+ 2 files changed, 9 insertions(+), 13 deletions(-)
 
+diff --git a/nixos/modules/services/networking/v2raya.nix b/nixos/modules/services/networking/v2raya.nix
+index acc0a38b049f..9ffebdabef4d 100644
+--- a/nixos/modules/services/networking/v2raya.nix
++++ b/nixos/modules/services/networking/v2raya.nix
+@@ -12,20 +12,22 @@ let
+ in
+ 
+ {
++  imports = [
++    (mkRemovedOptionModule [ "services" "v2raya" "cliPackage" ] ''
++      v2rayA now exclusively uses its bundled v2raya_core binary.
++    '')
++  ];
++
+   options = {
+     services.v2raya = {
+       enable = options.mkEnableOption "the v2rayA service";
+ 
+       package = options.mkPackageOption pkgs "v2raya" { };
+-      cliPackage = options.mkPackageOption pkgs "v2ray" {
+-        example = "pkgs.xray";
+-        extraDescription = "This is the package used for overriding the value of the `v2ray` attribute in the package set by `services.v2raya.package`.";
+-      };
+     };
+   };
+ 
+   config = mkIf config.services.v2raya.enable {
+-    environment.systemPackages = [ (cfg.package.override { v2ray = cfg.cliPackage; }) ];
++    environment.systemPackages = [ cfg.package ];
+ 
+     systemd.services.v2raya =
+       let
+@@ -50,7 +52,7 @@ in
+ 
+         serviceConfig = {
+           User = "root";
+-          ExecStart = "${getExe (cfg.package.override { v2ray = cfg.cliPackage; })} --log-disable-timestamp";
++          ExecStart = "${getExe cfg.package} --log-disable-timestamp";
+           Environment = [ "V2RAYA_LOG_FILE=/var/log/v2raya/v2raya.log" ];
+           LimitNPROC = 500;
+           LimitNOFILE = 1000000;
 diff --git a/pkgs/by-name/v2/v2raya/package.nix b/pkgs/by-name/v2/v2raya/package.nix
-index facfd2dff1c1..d2d5d5878cee 100644
+index d2d5d5878cee..dc6950501e33 100644
 --- a/pkgs/by-name/v2/v2raya/package.nix
 +++ b/pkgs/by-name/v2/v2raya/package.nix
-@@ -18,13 +18,13 @@
- }:
- let
-   pname = "v2raya";
--  version = "2.2.7.5";
-+  version = "2.4.25";
+@@ -11,7 +11,6 @@
+   nodejs,
  
-   src = fetchFromGitHub {
-     owner = "v2rayA";
-     repo = "v2rayA";
-     tag = "v${version}";
--    hash = "sha256-aa/Eb+fZQ1hwm6H7wb7mr0b4tCu12Mhy14OXNjZUJ0Y=";
-+    hash = "sha256-n/traD1xAFBnhaff5Cu+dKIHvYvPB++gONBEXm9MoqY=";
-     postFetch = "sed -i -e 's/npmmirror/yarnpkg/g' $out/gui/yarn.lock";
-   };
- 
-@@ -35,7 +35,7 @@ let
- 
-     offlineCache = fetchYarnDeps {
-       yarnLock = "${src}/gui/yarn.lock";
--      hash = "sha256-g+hI9n+nfXAcuEpjvDDaHg/DfjtNusOaw3S6kC1QDn4=";
-+      hash = "sha256-cKmRKBaUpSeEJJ9GtaSjF+S74dSHt4lUwIYmTl1uPNw=";
-     };
- 
-     env.OUTPUT_DIR = placeholder "out";
-@@ -55,13 +55,34 @@ let
-     ];
-   };
- 
-+  core = buildGoModule {
-+    pname = "v2raya-core";
-+    inherit version src;
-+
-+    sourceRoot = "${src.name}/core";
-+
-+    vendorHash = "sha256-p7KKcpFw+NcPZulm9AE/0eZXoC0g2Dsb+4VpbujHnHU=";
-+
-+    ldflags = [
-+      "-s"
-+      "-w"
-+      "-X main.Version=${version}"
-+    ];
-+
-+    subPackages = [ "./main" ];
-+
-+    postInstall = ''
-+      mv $out/bin/main $out/bin/v2raya_core
-+    '';
-+  };
-+
- in
- buildGoModule {
-   inherit pname version src;
- 
-   sourceRoot = "${src.name}/service";
- 
--  vendorHash = "sha256-uiURsB1V4IB77YKLu5gdaqw9Fuja6fC5adWYDE3OE+Q=";
-+  vendorHash = "sha256-SmD73GK+BjN3fa++Vki2HklY5MwiMnv5cCrUoT9y6XY=";
- 
-   ldflags = [
-     "-s"
-@@ -84,14 +105,21 @@ buildGoModule {
+   makeWrapper,
+-  v2ray,
+   v2ray-geoip,
+   v2ray-domain-list-community,
+   nix-update-script,
+@@ -105,12 +104,7 @@ buildGoModule {
        --replace-fail 'Icon=/usr/share/icons/hicolor/512x512/apps/v2raya.png' 'Icon=v2raya'
  
      wrapProgram $out/bin/v2rayA \
--      --prefix PATH ":" "${lib.makeBinPath [ v2ray ]}" \
-+      --prefix PATH ":" "${
-+        lib.makeBinPath [
-+          core
-+          v2ray
-+        ]
-+      }" \
+-      --prefix PATH ":" "${
+-        lib.makeBinPath [
+-          core
+-          v2ray
+-        ]
+-      }" \
++      --prefix PATH ":" "${lib.makeBinPath [ core ]}" \
        --prefix XDG_DATA_DIRS ":" ${assetsDir}/share
    '';
  
-   passthru = {
--    inherit web;
-+    inherit core web;
-     updateScript = nix-update-script {
-       extraArgs = [
-+        "--subpackage"
-+        "core"
-         "--subpackage"
-         "web"
-       ];
