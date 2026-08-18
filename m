@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leetgo: 1.4.17 -> 1.4.18
-Date: Tue, 18 Aug 2026 22:14:36 +0000
-Message-ID: <553905.merged.1787091276@nixpkgs.nixlore.dev>
-In-Reply-To: <553905@nixpkgs.nixlore.dev>
-References: <553905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkbrr: 1.24.1 -> 1.25.0
+Date: Tue, 18 Aug 2026 22:17:44 +0000
+Message-ID: <553911.merged.1787091464@nixpkgs.nixlore.dev>
+In-Reply-To: <553911@nixpkgs.nixlore.dev>
+References: <553911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553911
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83087dbe637a70a3d999916fca438b07d29e819d.
+Merged into master as ec7699394d41cc077c480ab4593a6a92ebb36e12.
