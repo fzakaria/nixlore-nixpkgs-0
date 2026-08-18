@@ -1,27 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cocom: 1.2.0 -> 2.1.0
-Date: Tue, 18 Aug 2026 20:52:10 +0000
-Message-ID: <553846.c5333919845@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 20:54:18 +0000
+Message-ID: <553846.r4965673604@nixpkgs.nixlore.dev>
 In-Reply-To: <553846@nixpkgs.nixlore.dev>
 References: <553846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553846#issuecomment-5333919845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553846#pullrequestreview-4965673604
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 553846`
-Commit: `6dd24acfd2c232dc89a517c3f357095e57f8075f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cocom
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
