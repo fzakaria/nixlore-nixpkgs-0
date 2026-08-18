@@ -1,51 +1,38 @@
-From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
+From: "Conor" <conorboyle07@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vowpal-wabbit: 9.11.2 -> 9.11.9, fix build, modernise
-Date: Tue, 18 Aug 2026 19:09:35 +0000
-Message-ID: <554024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vowpal-wabbit: fix build
+Date: Tue, 18 Aug 2026 19:09:36 +0000
+Message-ID: <554024.patch.1da998d76805@nixpkgs.nixlore.dev>
+In-Reply-To: <554024@nixpkgs.nixlore.dev>
+References: <554024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554024/commits/1da998d76805e2820f8212d6e95598b6e5b11496
 X-GitHub-Login: chocoblocko9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes vowpal-wabbit by including fmt as a dep, not even sure how this wasn't needed before :D Also did some housekeeping
-
-ZHF: https://github.com/NixOS/nixpkgs/issues/584347
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554024
-base-commit: 445ec11df672f4e0194d33f729434b5ad87e42b0
+ pkgs/by-name/vo/vowpal-wabbit/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/vo/vowpal-wabbit/package.nix b/pkgs/by-name/vo/vowpal-wabbit/package.nix
+index 3d7b47f1606f..8083986d2e27 100644
+--- a/pkgs/by-name/vo/vowpal-wabbit/package.nix
++++ b/pkgs/by-name/vo/vowpal-wabbit/package.nix
+@@ -5,6 +5,7 @@
+   cmake,
+   boost,
+   eigen,
++  fmt_11,
+   gtest,
+   help2man,
+   rapidjson,
+@@ -41,6 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    fmt_11
+     boost
+     eigen
+     rapidjson
