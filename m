@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uncalled-for: 0.3.2 -> 0.4.0
-Date: Tue, 18 Aug 2026 13:54:23 +0000
-Message-ID: <553456.merged.1787061263@nixpkgs.nixlore.dev>
-In-Reply-To: <553456@nixpkgs.nixlore.dev>
-References: <553456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.blackfire: 2026.7.1 -> 2026.8.2
+Date: Tue, 18 Aug 2026 14:22:39 +0000
+Message-ID: <553225.c5329537644@nixpkgs.nixlore.dev>
+In-Reply-To: <553225@nixpkgs.nixlore.dev>
+References: <553225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553456
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553225#issuecomment-5329537644
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4cb6db18e03204946ea4a9e17facc7f217dd1f2.
+Successfully created backport PR for `release-26.05`:
+- #553943
