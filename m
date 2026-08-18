@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geoipupdate: 7.1.1 -> 8.0.0
-Date: Mon, 17 Aug 2026 19:41:06 +0000
-Message-ID: <540506.merged.1786995666@nixpkgs.nixlore.dev>
-In-Reply-To: <540506@nixpkgs.nixlore.dev>
-References: <540506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cryptodatahub: 1.2.1 -> 1.5.0
+Date: Tue, 18 Aug 2026 17:50:52 +0000
+Message-ID: <540358.closed.1787075452@nixpkgs.nixlore.dev>
+In-Reply-To: <540358@nixpkgs.nixlore.dev>
+References: <540358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540506
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540358
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b28c29d4e87623d7dca91f10e338ebecfbbce08.
+Closed without merging.
