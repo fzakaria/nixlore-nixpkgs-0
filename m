@@ -1,56 +1,55 @@
 From: "Stefan Haan" <stefan@kikeriki.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.nbxmpp: 7.2.0 -> 7.3.0
-Date: Tue, 18 Aug 2026 09:26:39 +0000
-Message-ID: <553848.patch.ce8384071824@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gajim: 2.4.7.1 -> 2.5.0
+Date: Tue, 18 Aug 2026 09:26:40 +0000
+Message-ID: <553848.patch.b1969da45f55@nixpkgs.nixlore.dev>
 In-Reply-To: <553848@nixpkgs.nixlore.dev>
 References: <553848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553848/commits/ce8384071824ea8afb1122d18f725ba6c4cd26f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553848/commits/b1969da45f555a60e4804ccf2e18d049fab5c5f9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7f51f22af421adfbf2e3455285792e84ca512008)
+(cherry picked from commit 3bb9258551869b50e077a50cc67e7bc7944ee16a)
 ---
- pkgs/development/python-modules/nbxmpp/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ .../networking/instant-messengers/gajim/default.nix    | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nbxmpp/default.nix b/pkgs/development/python-modules/nbxmpp/default.nix
-index ae9ed1ea77a8..0914bf671345 100644
---- a/pkgs/development/python-modules/nbxmpp/default.nix
-+++ b/pkgs/development/python-modules/nbxmpp/default.nix
-@@ -14,17 +14,17 @@
-   setuptools,
- }:
+diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
+index 528010186535..65191bc267b3 100644
+--- a/pkgs/applications/networking/instant-messengers/gajim/default.nix
++++ b/pkgs/applications/networking/instant-messengers/gajim/default.nix
+@@ -42,14 +42,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "nbxmpp";
--  version = "7.2.0";
-+  version = "7.3.0";
-   pyproject = true;
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "gajim";
+-  version = "2.4.7.1";
++  version = "2.5.0";
  
    src = fetchFromGitLab {
      domain = "dev.gajim.org";
      owner = "gajim";
-     repo = "python-nbxmpp";
--    tag = version;
--    hash = "sha256-OtJzCcaqcy2a46iNRcpknORgdTbzMtILocs5c6Akzrc=";
+     repo = "gajim";
+-    tag = "${finalAttrs.version}+win";
+-    hash = "sha256-/X2Xp1ZnPLTZc1Hf4Kp6R/+mezU6qoUhaT9OskYlnOY=";
 +    tag = finalAttrs.version;
-+    hash = "sha256-UsWCZ5g7LJImqc32kBfyLaGrT3DKsl8/muWUbPufmXs=";
++    hash = "sha256-3/HQNizXLjeQpCdEK14LMflyNUKF1BI8eli3BGxiH40=";
    };
  
-   nativeBuildInputs = [
-@@ -50,8 +50,9 @@ buildPythonPackage rec {
- 
-   meta = {
-     homepage = "https://dev.gajim.org/gajim/python-nbxmpp";
-+    changelog = "https://dev.gajim.org/gajim/python-nbxmpp/-/blob/${finalAttrs.src.tag}/ChangeLog";
-     description = "Non-blocking Jabber/XMPP module";
-     license = lib.licenses.gpl3Plus;
-     maintainers = [ ];
-   };
--}
-+})
+   pyproject = true;
+@@ -59,11 +59,11 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     adwaita-icon-theme
+     gtksourceview5
+     glib-networking
++    gstreamer
++    gst-plugins-base
+   ]
+   ++ lib.optionals enableJingle [
+     farstream
+-    gstreamer
+-    gst-plugins-base
+     gst-libav
+     gst-plugins-good
+     libnice
