@@ -1,37 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpu-screen-recorder: 5.13.9 -> 6.0.1
-Date: Tue, 18 Aug 2026 22:45:37 +0000
-Message-ID: <554100.patch.6bfa989b9d17@nixpkgs.nixlore.dev>
-In-Reply-To: <554100@nixpkgs.nixlore.dev>
-References: <554100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rust-petname: 3.1.0 -> 3.2.0
+Date: Tue, 18 Aug 2026 22:49:47 +0000
+Message-ID: <554090.c5335092545@nixpkgs.nixlore.dev>
+In-Reply-To: <554090@nixpkgs.nixlore.dev>
+References: <554090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554100/commits/6bfa989b9d17d05637ad6744f40fa634685a2b20
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554090#issuecomment-5335092545
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpu-screen-recorder/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gp/gpu-screen-recorder/package.nix b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-index dbe4c11d69b6..a044051cb01b 100644
---- a/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-+++ b/pkgs/by-name/gp/gpu-screen-recorder/package.nix
-@@ -28,12 +28,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gpu-screen-recorder";
--  version = "5.13.9";
-+  version = "6.0.1";
- 
-   src = fetchgit {
-     url = "https://repo.dec05eba.com/gpu-screen-recorder";
-     tag = finalAttrs.version;
--    hash = "sha256-rGjS21eY2XfcdRwmKE2hJO1+FIXAmmBJ4y2oKgSwoRM=";
-+    hash = "sha256-mq+I90JaVsYZgPFLHRO/Qebv5p3XQZ6VaNbvHJBfXbQ=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 554090`
+Commit: [`9c876cff4b3b851c73e0cc8329d2334e5a6d2092`](https://github.com/NixOS/nixpkgs/commit/9c876cff4b3b851c73e0cc8329d2334e5a6d2092) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9c876cff4b3b851c73e0cc8329d2334e5a6d2092..pull/554090/head))
+Merge: [`123d018f51f33e504e960104112becc5675d7328`](https://github.com/NixOS/nixpkgs/commit/123d018f51f33e504e960104112becc5675d7328)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/32193880331/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- rust-petname
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- rust-petname
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- rust-petname
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- rust-petname
