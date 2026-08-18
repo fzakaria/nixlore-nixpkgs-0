@@ -1,15 +1,32 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2026.70.0 -> 2026.72.0
-Date: Tue, 18 Aug 2026 20:48:14 +0000
-Message-ID: <553802.merged.1787086094@nixpkgs.nixlore.dev>
-In-Reply-To: <553802@nixpkgs.nixlore.dev>
-References: <553802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.timescaledb-apache: 2.29.1 -> 2.29.2
+Date: Tue, 18 Aug 2026 20:48:24 +0000
+Message-ID: <553937.c5333882289@nixpkgs.nixlore.dev>
+In-Reply-To: <553937@nixpkgs.nixlore.dev>
+References: <553937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553802
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553937#issuecomment-5333882289
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4992ebfde520a22bb71594c57252efb555a6ee8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553937`
+Commit: `54cb65cdb9c52e04f1a2fae879922de7603aa599`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql16Packages.timescaledb
+- postgresql16Packages.timescaledb-apache
+- postgresql17Packages.timescaledb
+- postgresql17Packages.timescaledb-apache
+- postgresqlPackages.timescaledb (postgresql18Packages.timescaledb)
+- postgresqlPackages.timescaledb-apache (postgresql18Packages.timescaledb-apache)
