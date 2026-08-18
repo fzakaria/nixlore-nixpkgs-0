@@ -1,54 +1,57 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.whirlpool-sixth-sense: 1.3.1 -> 1.4.0
-Date: Tue, 18 Aug 2026 22:02:18 +0000
-Message-ID: <554083.patch.4c0a76275d36@nixpkgs.nixlore.dev>
-In-Reply-To: <554083@nixpkgs.nixlore.dev>
-References: <554083@nixpkgs.nixlore.dev>
+Subject: github/actions/checkout: cannot run on `ubuntu-slim`
+Date: Tue, 18 Aug 2026 22:07:40 +0000
+Message-ID: <554084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554083/commits/4c0a76275d366238fa52126a1bc0d8cfb0c93584
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554084
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/abmantis/whirlpool-sixth-sense/releases/tag/1.4.0
----
- .../python-modules/whirlpool-sixth-sense/default.nix       | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix b/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-index 6e84f889b87b..d4d8b5c96b45 100644
---- a/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-+++ b/pkgs/development/python-modules/whirlpool-sixth-sense/default.nix
-@@ -7,6 +7,7 @@
-   async-timeout,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  pyprojectVersionPatchHook,
-   pytest-asyncio,
-   pytest-mock,
-   pytestCheckHook,
-@@ -16,18 +17,20 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "whirlpool-sixth-sense";
--  version = "1.3.1";
-+  version = "1.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "abmantis";
-     repo = "whirlpool-sixth-sense";
-     tag = finalAttrs.version;
--    hash = "sha256-zqdgZw3PAZ0tONwkdR5jgZNvSc8IiGj0Zr855ewsPpI=";
-+    hash = "sha256-2AF48T/yl5jKlvb8sSwiiAEDi2WSrDHB7bs+AbNt6A8=";
-   };
- 
-   build-system = [ setuptools ];
- 
-+  nativeBuildInputs = [ pyprojectVersionPatchHook ];
-+
-   dependencies = [
-     aioconsole
-     aiohttp
+- Unstable (26.11)
+
+### Describe the bug
+
+When attempting to use `./.github/actions/checkout` on an `ubuntu-slim` container, the tempfs mount fails.
+
+I suspect this is because `ubuntu-slim` is a lightweight container with fewer features available than the full-VM runners like `ubuntu-24.04-arm` or `ubuntu-latest`.
+
+See:
+- https://github.blog/changelog/2025-10-28-1-vcpu-linux-runner-now-available-in-github-actions-in-public-preview/
+- https://docs.github.com/en/actions/reference/runners/github-hosted-runners
+- https://github.com/actions/runner-images/blob/main/images/ubuntu-slim/ubuntu-slim-Readme.md
+
+Discovered in https://github.com/NixOS/nixpkgs/pull/554075#discussion_r3808183126
+
+### Expected behaviour
+
+Should detect "slim" environment and skip tempfs mount, or find an alternative way to mount tempfs.
+
+If the environment cannot be detected, should fallback gracefully with a `try`..`catch`.
+
+### Notify maintainers
+
+@NixOS/nixpkgs-ci 
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/554084
