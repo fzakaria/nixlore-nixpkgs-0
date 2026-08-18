@@ -1,12 +1,12 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] haskellPackages.*: drop cdepillabout as maintainer from most packages
-Date: Tue, 18 Aug 2026 08:31:45 +0000
-Message-ID: <553837.patch.55bbb3b7c929@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] tamarin-prover: drop thoughtpolice as maintainer
+Date: Tue, 18 Aug 2026 08:31:46 +0000
+Message-ID: <553837.patch.b29c6b8f9cdd@nixpkgs.nixlore.dev>
 In-Reply-To: <553837@nixpkgs.nixlore.dev>
 References: <553837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553837/commits/55bbb3b7c929a5aa68734eb3333d4b0c568cf28e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553837/commits/b29c6b8f9cddd6ef505a162877fdbdf5668c1022
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,35 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 No reaction to pings in haskell related PRs for a long time.
 ---
- .../haskell-modules/configuration-hackage2nix/main.yaml      | 5 -----
- pkgs/test/haskell/upstreamStackHpackVersion/default.nix      | 1 -
- 2 files changed, 6 deletions(-)
+ pkgs/by-name/ta/tamarin-prover/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 2415e04bb43b..f991371c939c 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -198,11 +198,6 @@ package-maintainers:
-     - arch-web
-     - uusi
-   cdepillabout:
--    - cloudy
--    - password
--    - password-instances
--    - pretty-simple
--    - stack
-     - termonad
-   centromere:
-     - nfc
-diff --git a/pkgs/test/haskell/upstreamStackHpackVersion/default.nix b/pkgs/test/haskell/upstreamStackHpackVersion/default.nix
-index 7787b32c17f3..f8db684bb27e 100644
---- a/pkgs/test/haskell/upstreamStackHpackVersion/default.nix
-+++ b/pkgs/test/haskell/upstreamStackHpackVersion/default.nix
-@@ -149,7 +149,6 @@ stdenv.mkDerivation {
+diff --git a/pkgs/by-name/ta/tamarin-prover/package.nix b/pkgs/by-name/ta/tamarin-prover/package.nix
+index f9fc7fbbb31d..a1b46a8bd22a 100644
+--- a/pkgs/by-name/ta/tamarin-prover/package.nix
++++ b/pkgs/by-name/ta/tamarin-prover/package.nix
+@@ -35,7 +35,7 @@ let
+     license = lib.licenses.gpl3;
+     homepage = "https://tamarin-prover.github.io";
+     description = "Security protocol verification in the symbolic model";
+-    maintainers = [ lib.maintainers.thoughtpolice ];
++    maintainers = [ ];
+     hydraPlatforms = lib.platforms.linux; # maude is broken on darwin
+   };
  
-   meta = {
-     description = "Test that the stack in Nixpkgs uses the same version of Hpack as the upstream stack release";
--    maintainers = with lib.maintainers; [ cdepillabout ];
- 
-     # This derivation internally runs a statically-linked version of stack from
-     # upstream.  This statically-linked version of stack is only available for
