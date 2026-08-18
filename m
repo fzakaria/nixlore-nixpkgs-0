@@ -1,86 +1,75 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] python3Packages.kernels-data: init at 0.16.1
-Date: Tue, 18 Aug 2026 19:12:14 +0000
-Message-ID: <554025.patch.80c64626e64d@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3Packages.kernels: 0.11.7 -> 0.16.1
+Date: Tue, 18 Aug 2026 19:12:15 +0000
+Message-ID: <554025.patch.0d20d3e86485@nixpkgs.nixlore.dev>
 In-Reply-To: <554025@nixpkgs.nixlore.dev>
 References: <554025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/80c64626e64d4eaaff11730b54e899587cffc1bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/0d20d3e86485fe2f10db49c59546c6387685099f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kernels data structures
-
-https://pypi.org/project/kernels-data
+Changelog: https://github.com/huggingface/kernels/releases/tag/v0.16.1
 ---
- .../python-modules/kernels-data/default.nix   | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/kernels-data/default.nix
+ .../python-modules/kernels/default.nix        | 25 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/kernels-data/default.nix b/pkgs/development/python-modules/kernels-data/default.nix
-new file mode 100644
-index 000000000000..bb036f86ed34
---- /dev/null
-+++ b/pkgs/development/python-modules/kernels-data/default.nix
-@@ -0,0 +1,44 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  cargo,
-+  rustPlatform,
-+  rustc,
-+  nix-update-script,
-+}:
+diff --git a/pkgs/development/python-modules/kernels/default.nix b/pkgs/development/python-modules/kernels/default.nix
+index bfd5b9d4db61..2305e094719b 100644
+--- a/pkgs/development/python-modules/kernels/default.nix
++++ b/pkgs/development/python-modules/kernels/default.nix
+@@ -3,26 +3,33 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   huggingface-hub,
++  kernels-data,
+   setuptools,
++  sigstore,
++  tomlkit,
+ }:
+-buildPythonPackage rec {
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "kernels-data";
+   pname = "kernels";
+-  version = "0.11.7";
 +  version = "0.16.1";
-+  pyproject = true;
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = "kernels";
+-    tag = "v${version}";
+-    hash = "sha256-OUOCC7ViRWqRZIUpK31ItWsNc0F87dBpAg/Lql1LWp4=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-mrPGykU07PwelebEitr0HDZemZ8WzBhMflBBirQnzAQ=";
+   };
+ 
+-  build-system = [
+-    setuptools
+-  ];
++  sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pname}";
 +
-+  src = fetchPypi {
-+    pname = "kernels_data";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-fcgEpfXyuJA6LwfZb2yMQopTnV2ibH+R6Wh6OOGbPxI=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-ItMTFRgAk+hthmOsNVIlBIQReiY5ZMviR1Zp8pzL2QA=";
-+  };
-+
-+  build-system = [
-+    cargo
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+    rustc
-+  ];
-+
-+  pythonImportsCheck = [ "kernels_data" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Kernels data structures";
-+    homepage = "https://pypi.org/project/kernels-data";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
++  build-system = [ setuptools ];
+ 
+   dependencies = [
+     huggingface-hub
++    kernels-data
++    sigstore
++    tomlkit
+   ];
+ 
+   # Tests require pervasive internet access
+@@ -33,8 +40,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Load compute kernels from the Huggingface Hub";
+     homepage = "https://github.com/huggingface/kernels";
+-    changelog = "https://github.com/huggingface/kernels/releases/tag/${src.tag}";
++    changelog = "https://github.com/huggingface/kernels/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ osbm ];
+   };
+-}
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 709aa0732758..4ab363dfe115 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9184,6 +9184,8 @@ self: super: with self; {
- 
-   kernels = callPackage ../development/python-modules/kernels { };
- 
-+  kernels-data = callPackage ../development/python-modules/kernels-data { };
-+
-   kestra = callPackage ../development/python-modules/kestra { };
- 
-   keyboard = callPackage ../development/python-modules/keyboard { };
