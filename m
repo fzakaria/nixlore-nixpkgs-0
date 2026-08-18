@@ -1,17 +1,27 @@
-From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mkdocs-simple-blog: fix build & modernise
-Date: Tue, 18 Aug 2026 16:41:12 +0000
-Message-ID: <553750.c5331260697@nixpkgs.nixlore.dev>
-In-Reply-To: <553750@nixpkgs.nixlore.dev>
-References: <553750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml-solo5: init at 1.3.3
+Date: Tue, 18 Aug 2026 16:41:36 +0000
+Message-ID: <553960.rc3806089593@nixpkgs.nixlore.dev>
+In-Reply-To: <553960.patch.58751d0f35c4@nixpkgs.nixlore.dev>
+References: <553960@nixpkgs.nixlore.dev> <553960.patch.58751d0f35c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553750#issuecomment-5331260697
-X-GitHub-Login: chocoblocko9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553960#discussion_r3806089593
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah.. LOL thats one way to put it
+> diff --git a/pkgs/development/ocaml-modules/ocaml-solo5/default.nix b/pkgs/development/ocaml-modules/ocaml-solo5/default.nix
+> @@ -0,0 +1,142 @@
+> [...]
+> +      doCheck = true;
+> +      checkPhase = ''
+> +        runHook preCheck
+> +        dune runtest
+> +        runHook postCheck
+> +      '';
+> +
+> +      installPhase = ''
 
-bumped the version there, let me know if you want the commits squashed or any more changes
+What about running the built result in the nix build?
