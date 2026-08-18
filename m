@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2026-08-05 -> 2.0.0-unstable-2026-08-17
-Date: Tue, 18 Aug 2026 21:45:34 +0000
-Message-ID: <553820.r4966046494@nixpkgs.nixlore.dev>
-In-Reply-To: <553820@nixpkgs.nixlore.dev>
-References: <553820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pack: 0.40.8 -> 0.40.9
+Date: Tue, 18 Aug 2026 21:46:10 +0000
+Message-ID: <553834.r4966049998@nixpkgs.nixlore.dev>
+In-Reply-To: <553834@nixpkgs.nixlore.dev>
+References: <553834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553820#pullrequestreview-4966046494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553834#pullrequestreview-4966049998
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
