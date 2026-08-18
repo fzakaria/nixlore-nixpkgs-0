@@ -1,34 +1,66 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python3Packages.rebulk: relax uv_build
-Date: Tue, 18 Aug 2026 19:12:31 +0000
-Message-ID: <554025.patch.6be1f2644496@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python3Packages.readability-lxml: 0.8.4.1 -> 0.9
+Date: Tue, 18 Aug 2026 19:12:32 +0000
+Message-ID: <554025.patch.a988fed0046d@nixpkgs.nixlore.dev>
 In-Reply-To: <554025@nixpkgs.nixlore.dev>
 References: <554025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/6be1f26444967c36a555f513861b800cde83debf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/a988fed0046dab8973c15cd74bc650da2da74642
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/buriy/python-readability/releases/tag/0.9
 ---
- pkgs/development/python-modules/rebulk/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../python-modules/readability-lxml/default.nix    | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rebulk/default.nix b/pkgs/development/python-modules/rebulk/default.nix
-index 2658c31c952d..9bb070eda827 100644
---- a/pkgs/development/python-modules/rebulk/default.nix
-+++ b/pkgs/development/python-modules/rebulk/default.nix
-@@ -17,6 +17,11 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-1t8MjIluFgCHxpgfN3DtUT7Jc6n0BmueSwYU6wi6DOE=";
+diff --git a/pkgs/development/python-modules/readability-lxml/default.nix b/pkgs/development/python-modules/readability-lxml/default.nix
+index 30453064016a..1b8a376ffc01 100644
+--- a/pkgs/development/python-modules/readability-lxml/default.nix
++++ b/pkgs/development/python-modules/readability-lxml/default.nix
+@@ -13,23 +13,24 @@
+ 
+ buildPythonPackage rec {
+   pname = "readability-lxml";
+-  version = "0.8.4.1";
++  version = "0.9";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "buriy";
+     repo = "python-readability";
+-    rev = "${version}";
+-    hash = "sha256-tL0OnvCrbrpBvcy+6RJ+u/BDdra+MnVT51DSAeYxJbc=";
++    tag = "${version}";
++    hash = "sha256-N7f4PYwuTP5MSRw3xXm3lopZfKe6UHkSOJbUMeL5VBU=";
    };
  
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "uv_build>=0.11,<0.12" "uv_build"
-+  '';
-+
-   build-system = [ uv-build ];
+-  build-system = [ poetry-core ];
+-
+   pythonRelaxDeps = [
+     "chardet"
++    "cssselect"
+     "lxml"
+   ];
  
-   dependencies = [ regex ];
++  build-system = [ poetry-core ];
++
+   dependencies = [
+     chardet
+     cssselect
+@@ -42,9 +43,12 @@ buildPythonPackage rec {
+     timeout-decorator
+   ];
+ 
++  pythonImportsCheck = [ "readability" ];
++
+   meta = {
+     description = "Fast python port of arc90's readability tool";
+     homepage = "https://github.com/buriy/python-readability";
++    changelog = "https://github.com/buriy/python-readability/releases/tag/${version}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ siraben ];
+   };
