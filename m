@@ -1,27 +1,27 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] vscode-extensions.ocamlpro.superbol: init at 1.0.0
-Date: Tue, 18 Aug 2026 16:00:05 +0000
-Message-ID: <553241.rc3805781524@nixpkgs.nixlore.dev>
-In-Reply-To: <553241.rc3805705096@nixpkgs.nixlore.dev>
-References: <553241@nixpkgs.nixlore.dev> <553241.rc3805705096@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 16:00:15 +0000
+Message-ID: <553241.rc3805782951@nixpkgs.nixlore.dev>
+In-Reply-To: <553241.rc3805623814@nixpkgs.nixlore.dev>
+References: <553241@nixpkgs.nixlore.dev> <553241.rc3805623814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553241#discussion_r3805781524
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553241#discussion_r3805782951
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/autofonce/default.nix b/pkgs/development/ocaml-modules/autofonce/default.nix
-> @@ -0,0 +1,65 @@
+> diff --git a/pkgs/applications/editors/vscode/extensions/ocamlpro.superbol/default.nix b/pkgs/applications/editors/vscode/extensions/ocamlpro.superbol/default.nix
+> @@ -0,0 +1,104 @@
 > [...]
-> +    "autofonce_patch"
-> +    "autofonce_config"
-> +    "autofonce_misc"
-> +    "ez_win32"
-> +    "ez_call"
-> +  ];
 > +
-> +  doCheck = true;
+> +    buildPhase = ''
+> +      runHook preBuild
+> +
+> +      # Taken from the steps of `make compile` in the upstream repo
+> +      make build-release DUNE=dune LINKING_MODE=static
+> +      ln -s ${ocamlPackages.superbol-studio-oss}/bin/superbol-free _dist
+> +      npx vsce package --no-git-tag-version	--no-update-package-json \
 
-For buildDunePackage, I believe so
+Cool. Good to know. Perhaps you could use node_modules/.bin instead. The shims go there.
