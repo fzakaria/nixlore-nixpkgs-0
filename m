@@ -1,48 +1,24 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.griffecli: inherit version and src from griffelib
-Date: Tue, 18 Aug 2026 14:21:57 +0000
-Message-ID: <553942.patch.881390f49723@nixpkgs.nixlore.dev>
-In-Reply-To: <553942@nixpkgs.nixlore.dev>
-References: <553942@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] phpExtensions.blackfire: 2026.7.1 -> 2026.8.2
+Date: Tue, 18 Aug 2026 14:22:38 +0000
+Message-ID: <553943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553942/commits/881390f49723921b4ac6ac1de19dd0982a3d4068
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553943
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/griffecli/default.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #553225.
 
-diff --git a/pkgs/development/python-modules/griffecli/default.nix b/pkgs/development/python-modules/griffecli/default.nix
-index 56f5913fc4f1..6231806108e6 100644
---- a/pkgs/development/python-modules/griffecli/default.nix
-+++ b/pkgs/development/python-modules/griffecli/default.nix
-@@ -2,7 +2,7 @@
-   lib,
-   buildPythonPackage,
-   colorama,
--  fetchFromGitHub,
-+  griffe,
-   griffelib,
-   hatchling,
-   pdm-backend,
-@@ -11,15 +11,9 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "griffecli";
--  version = "2.2.0";
-   pyproject = true;
- 
--  src = fetchFromGitHub {
--    owner = "mkdocstrings";
--    repo = "griffe";
--    tag = finalAttrs.version;
--    hash = "sha256-RiQRc83o0gZ2jjBjUvmwFQY1Q/kAyF4u2ajBPXrkhzM=";
--  };
-+  inherit (griffe) version src;
- 
-   sourceRoot = "${finalAttrs.src.name}/packages/griffecli";
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553943
+base-commit: 6105dcb67efe0e111c16b551b3d3b77bf865d1bb
