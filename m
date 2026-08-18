@@ -1,38 +1,48 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rift-wm: add updateScript, 0.4.3 -> 0.5.3
-Date: Tue, 18 Aug 2026 14:43:59 +0000
-Message-ID: <553940.c5329819909@nixpkgs.nixlore.dev>
-In-Reply-To: <553940@nixpkgs.nixlore.dev>
-References: <553940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] msr-tools: 1.3-unstable-2022-08-05 -> msr-tools-1.3
+Date: Tue, 18 Aug 2026 14:44:01 +0000
+Message-ID: <553952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553940#issuecomment-5329819909
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553952
+X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+## Things done
 
-Command: `nixpkgs-review pr 553940`
-Commit: [`7408a8d2ab32f929be9130b0716cc3f8337cb44c`](https://github.com/NixOS/nixpkgs/commit/7408a8d2ab32f929be9130b0716cc3f8337cb44c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7408a8d2ab32f929be9130b0716cc3f8337cb44c..pull/553940/head))
-Merge: [`82355cb994bcd68f3636ee4ca4423ddae35dcd71`](https://github.com/NixOS/nixpkgs/commit/82355cb994bcd68f3636ee4ca4423ddae35dcd71)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Triggered by @Eveeifyeve (88671402)
-Logs: https://github.com/Eveeifyeve/nixpkgs-review-gha/actions/runs/32148668181/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- rift-wm
+GitHub: https://github.com/NixOS/nixpkgs/pull/553952
+base-commit: 44f6df83474ade0cf2d74ee2552402cd302f009b
