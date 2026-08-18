@@ -1,59 +1,51 @@
-From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zipperposition: migrate to dunePackages
-Date: Tue, 18 Aug 2026 14:38:47 +0000
-Message-ID: <553950.patch.62ac3adbe3ea@nixpkgs.nixlore.dev>
-In-Reply-To: <553950@nixpkgs.nixlore.dev>
-References: <553950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.mirage-bootvar: init at 1.0.1
+Date: Tue, 18 Aug 2026 14:39:02 +0000
+Message-ID: <553889.c5329746955@nixpkgs.nixlore.dev>
+In-Reply-To: <553889@nixpkgs.nixlore.dev>
+References: <553889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553950/commits/62ac3adbe3ea80c52848fe3ae1d891bde5d2a912
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553889#issuecomment-5329746955
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zi/zipperposition/package.nix | 23 ++++++----------------
- 1 file changed, 6 insertions(+), 17 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zi/zipperposition/package.nix b/pkgs/by-name/zi/zipperposition/package.nix
-index 7096bead775e..7d34ff216122 100644
---- a/pkgs/by-name/zi/zipperposition/package.nix
-+++ b/pkgs/by-name/zi/zipperposition/package.nix
-@@ -29,17 +29,12 @@ ocamlPackages.buildDunePackage {
-     oseq
-   ];
- 
--  buildPhase = ''
--    runHook preBuild
--    dune build -p logtk,libzipperposition,zipperposition,zipperposition-tools ''${enableParallelBuilding:+-j $NIX_BUILD_CORES}
--    runHook postBuild
--  '';
--
--  installPhase = ''
--    runHook preInstall
--    dune install --prefix $out --libdir $OCAMLFIND_DESTDIR logtk libzipperposition zipperposition zipperposition-tools
--    runHook postInstall
--  '';
-+  dunePackages = [
-+    "logtk"
-+    "libzipperposition"
-+    "zipperposition"
-+    "zipperposition-tools"
-+  ];
- 
-   doCheck = true;
- 
-@@ -49,12 +44,6 @@ ocamlPackages.buildDunePackage {
-     qcheck-alcotest
-   ];
- 
--  checkPhase = ''
--    runHook preCheck
--    dune runtest -p logtk,libzipperposition,zipperposition,zipperposition-tools ''${enableParallelBuilding:+-j $NIX_BUILD_CORES}
--    runHook postCheck
--  '';
--
-   meta = {
-     description = "Superposition prover for full first order logic";
-     homepage = "https://github.com/sneeuwballen/zipperposition";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 553889`
+Commit: [`5c8ba696a3e8aaa2a2868a81494bbd1a26eccf32`](https://github.com/NixOS/nixpkgs/commit/5c8ba696a3e8aaa2a2868a81494bbd1a26eccf32) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5c8ba696a3e8aaa2a2868a81494bbd1a26eccf32..pull/553889/head))
+Merge: [`ce3e342c3e06d25e9287208da82fae7438582313`](https://github.com/NixOS/nixpkgs/commit/ce3e342c3e06d25e9287208da82fae7438582313)
+
+Triggered by @stepbrobd (81826728)
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/32149158256/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
+
+- ocamlPackages.mirage-bootvar
+- ocamlPackages.mirage-logs
+- ocamlPackages_latest.mirage-bootvar
+- ocamlPackages_latest.mirage-logs
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- ocamlPackages.mirage-bootvar
+- ocamlPackages.mirage-logs
+- ocamlPackages_latest.mirage-bootvar
+- ocamlPackages_latest.mirage-logs
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 4 packages built:
+
+- ocamlPackages.mirage-bootvar
+- ocamlPackages.mirage-logs
+- ocamlPackages_latest.mirage-bootvar
+- ocamlPackages_latest.mirage-logs
