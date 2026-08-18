@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncmpc: 0.52 -> 0.54
-Date: Mon, 17 Aug 2026 22:14:14 +0000
-Message-ID: <544206.merged.1787004854@nixpkgs.nixlore.dev>
-In-Reply-To: <544206@nixpkgs.nixlore.dev>
-References: <544206@nixpkgs.nixlore.dev>
+Subject: Re: PyMdown Extensions: Regression in pymdownx.snippets reintroduces sibling-prefix path traversal bypass despite restrict_base_path
+Date: Tue, 18 Aug 2026 09:05:59 +0000
+Message-ID: <544177.closed.1787043959@nixpkgs.nixlore.dev>
+In-Reply-To: <544177@nixpkgs.nixlore.dev>
+References: <544177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544206
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544177
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6ec0e433451be68fb4eb1a0d79aababbfcbfdf0.
+Closed.
