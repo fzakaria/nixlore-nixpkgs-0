@@ -1,45 +1,24 @@
-From: "corngood-bot" <corngood-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naps2: set target framework to net10.0
-Date: Tue, 18 Aug 2026 19:08:04 +0000
-Message-ID: <554019.c5332801716@nixpkgs.nixlore.dev>
-In-Reply-To: <554019@nixpkgs.nixlore.dev>
-References: <554019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] python3Packages.pydantic-settings: 2.12.0 -> 2.14.2
+Date: Tue, 18 Aug 2026 19:08:06 +0000
+Message-ID: <554023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554019#issuecomment-5332801716
-X-GitHub-Login: corngood-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554023
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `staging-26.05`, triggered by a label in #548921.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 554019`
-Commit: [`3dbecd42476a630c1574f3e0013a7e0b7c92aa0d`](https://github.com/NixOS/nixpkgs/commit/3dbecd42476a630c1574f3e0013a7e0b7c92aa0d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3dbecd42476a630c1574f3e0013a7e0b7c92aa0d..pull/554019/head))
-Merge: [`0bb5e9c107c9c784e51a4c376768772d9226bbe5`](https://github.com/NixOS/nixpkgs/commit/0bb5e9c107c9c784e51a4c376768772d9226bbe5)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/32173920881/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- naps2
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- naps2
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/554023
+base-commit: aaa81848e1d4efec85a1fcbb1c9ad3686e22ac25
