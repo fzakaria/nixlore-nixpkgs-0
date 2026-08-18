@@ -1,8 +1,8 @@
 From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ocamlPackages.buildDunePackage: allow multiple dune packages
-Date: Tue, 18 Aug 2026 15:51:13 +0000
-Message-ID: <553950.closed.1787068273@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 15:51:23 +0000
+Message-ID: <553950.reopened.1787068283@nixpkgs.nixlore.dev>
 In-Reply-To: <553950@nixpkgs.nixlore.dev>
 References: <553950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
