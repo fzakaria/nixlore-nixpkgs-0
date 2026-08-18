@@ -1,41 +1,50 @@
-From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] zip: fix command injection
-Date: Tue, 18 Aug 2026 05:51:33 +0000
-Message-ID: <553807.patch.04c2dcfc2170@nixpkgs.nixlore.dev>
-In-Reply-To: <553807@nixpkgs.nixlore.dev>
-References: <553807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.233 -> 2.1.234
+Date: Tue, 18 Aug 2026 05:51:41 +0000
+Message-ID: <553805.c5324181731@nixpkgs.nixlore.dev>
+In-Reply-To: <553805@nixpkgs.nixlore.dev>
+References: <553805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553807/commits/04c2dcfc21709e61d1740ac06cc04f3ea5ff2bde
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553805#issuecomment-5324181731
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no CVE assigned yet. See:
-https://security-tracker.debian.org/tracker/TEMP-1143866-6DBA82
+## :white_check_mark: `nixpkgs-review` result
 
-(cherry picked from commit dd9b9f6c0b6d8f4b0a9de973958689169dd57c70)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 553805`
+Commit: [`27c147e8a048cf9e3472d49491272e8e83888757`](https://github.com/NixOS/nixpkgs/commit/27c147e8a048cf9e3472d49491272e8e83888757) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/27c147e8a048cf9e3472d49491272e8e83888757..pull/553805/head))
+Merge: [`4bf078a55774cd1d004ac9c80d68c6a07d9b79cf`](https://github.com/NixOS/nixpkgs/commit/4bf078a55774cd1d004ac9c80d68c6a07d9b79cf)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/32104151973/attempts/1
+
 ---
- pkgs/by-name/zi/zip/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/zi/zip/package.nix b/pkgs/by-name/zi/zip/package.nix
-index 22b7bab6170a..e67be89c2a9b 100644
---- a/pkgs/by-name/zi/zip/package.nix
-+++ b/pkgs/by-name/zi/zip/package.nix
-@@ -88,6 +88,14 @@ stdenv.mkDerivation (finalAttrs: {
-       patch = "buffer-overflow-cve-2018-13410.patch";
-       hash = "sha256-Hgy0yrBuSX2XWN1PNASQbjiXfyzSScwHQ+o0fv6Sgs4=";
-     })
-+    # Command injection in zip -T for specially crafted file
-+    # names. See: https://seclists.org/oss-sec/2026/q3/494
-+    (fetchDebianPatch {
-+      inherit (finalAttrs) pname version;
-+      debianRevision = "16";
-+      patch = "fix-command-injection.patch";
-+      hash = "sha256-cfE98l98KkPfDS5KT/DB2bqFNPTbHBKyJ7W2+iKgaGI=";
-+    })
-   ]
-   ++ lib.optionals (enableNLS && !stdenv.hostPlatform.isCygwin) [ ./natspec-gentoo.patch.bz2 ];
- 
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
