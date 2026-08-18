@@ -1,38 +1,52 @@
-From: "lukas-sgx" <lukas.soigneux@epitech.eu>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] owl-lisp: 0.2.2 -> 0.2.1
-Date: Tue, 18 Aug 2026 15:18:12 +0000
-Message-ID: <553967.patch.9114b36af9fa@nixpkgs.nixlore.dev>
-In-Reply-To: <553967@nixpkgs.nixlore.dev>
-References: <553967@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/23] python3Packages.liccheck: migrate to finalAttrs
+Date: Tue, 18 Aug 2026 15:18:13 +0000
+Message-ID: <553966.patch.bb5ea38fba8a@nixpkgs.nixlore.dev>
+In-Reply-To: <553966@nixpkgs.nixlore.dev>
+References: <553966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553967/commits/9114b36af9fa33b34053ffdf603c8d02879dfa3f
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553966/commits/bb5ea38fba8a9c04247fa1102832019dc5c5e4af
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ow/owl-lisp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/liccheck/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ow/owl-lisp/package.nix b/pkgs/by-name/ow/owl-lisp/package.nix
-index 92b3245ab1b8..074d44706c20 100644
---- a/pkgs/by-name/ow/owl-lisp/package.nix
-+++ b/pkgs/by-name/ow/owl-lisp/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/development/python-modules/liccheck/default.nix b/pkgs/development/python-modules/liccheck/default.nix
+index fdf025b3038f..54e23a9a22d0 100644
+--- a/pkgs/development/python-modules/liccheck/default.nix
++++ b/pkgs/development/python-modules/liccheck/default.nix
+@@ -13,7 +13,7 @@
+   toml,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "owl-lisp";
--  version = "0.2.2";
-+  version = "0.2.1";
- 
-   src = fetchFromGitLab {
-     owner = "owl-lisp";
-     repo = "owl";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-GfvOkYLo8fgAvGuUa59hDy+sWJSwyntwqMO8TAK/lUo=";
-+    hash = "sha256-TQOj3DYmzFT4ClZ/sBAOs5XJWRgGTaVQjH+8JotSb1A=";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "liccheck";
+   version = "0.9.3";
+   pyproject = true;
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "dhatim";
+     repo = "python-license-check";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-ohq3ZsbZcyqhwmvaVF/+mo7lNde5gjbz8pwhzHi3SPY=";
    };
  
-   nativeBuildInputs = [
+@@ -46,9 +46,9 @@ buildPythonPackage rec {
+   meta = {
+     description = "Check python packages from requirement.txt and report issues";
+     homepage = "https://github.com/dhatim/python-license-check";
+-    changelog = "https://github.com/dhatim/python-license-check/releases/tag/${src.tag}";
++    changelog = "https://github.com/dhatim/python-license-check/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "liccheck";
+   };
+-}
++})
