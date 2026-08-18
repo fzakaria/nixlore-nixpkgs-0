@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] yazi: wrap ya with runtime dependencies
-Date: Tue, 18 Aug 2026 16:03:19 +0000
-Message-ID: <553962.merged.1787068999@nixpkgs.nixlore.dev>
-In-Reply-To: <553962@nixpkgs.nixlore.dev>
-References: <553962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.buildDunePackage: allow multiple dune packages
+Date: Tue, 18 Aug 2026 16:07:39 +0000
+Message-ID: <553950.merged.1787069259@nixpkgs.nixlore.dev>
+In-Reply-To: <553950@nixpkgs.nixlore.dev>
+References: <553950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553962
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553950
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 6e51ed5b9a34c90b7e616370bedd787744f55013.
+Merged into master as b6c2725f1208c66437095d28c5b84e6a173d9e3c.
