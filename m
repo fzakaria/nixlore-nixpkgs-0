@@ -1,40 +1,19 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.ha-mcp: Make available as application and package
-Date: Tue, 18 Aug 2026 17:46:36 +0000
-Message-ID: <553924.c5331944596@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 17:46:37 +0000
+Message-ID: <553924.r4964091881@nixpkgs.nixlore.dev>
 In-Reply-To: <553924@nixpkgs.nixlore.dev>
 References: <553924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553924#issuecomment-5331944596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553924#pullrequestreview-4964091881
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+Approved automatically on behalf of @JamieMagee (1358764) following the successful run of `nixpkgs-review` ([Logs](https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/32167175229/attempts/1))
 
-Command: `nixpkgs-review pr 553924`
-Commit: [`a7e8a016ca932c5165fb893d8c3567fb5b914ee9`](https://github.com/NixOS/nixpkgs/commit/a7e8a016ca932c5165fb893d8c3567fb5b914ee9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a7e8a016ca932c5165fb893d8c3567fb5b914ee9..pull/553924/head))
-Merge: [`df41a73ab7557a6351aa8fa343e0efb9d46948f5`](https://github.com/NixOS/nixpkgs/commit/df41a73ab7557a6351aa8fa343e0efb9d46948f5)
-
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/32167175229/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- ha-mcp
-- python313Packages.ha-mcp
-- python314Packages.ha-mcp
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- ha-mcp
-- python313Packages.ha-mcp
-- python314Packages.ha-mcp
+Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
