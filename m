@@ -1,49 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.google-air-quality-api: migrate to pyprojectVersionPatchHook
-Date: Tue, 18 Aug 2026 19:11:40 +0000
-Message-ID: <554025.patch.53bec670d473@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] smpmgr: add click
+Date: Tue, 18 Aug 2026 19:11:41 +0000
+Message-ID: <554025.patch.ebcbc2778b99@nixpkgs.nixlore.dev>
 In-Reply-To: <554025@nixpkgs.nixlore.dev>
 References: <554025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/53bec670d4733e77b11433b62961c03d79b678dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/ebcbc2778b9976240017e7db3d40f3d003628ac0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-air-quality-api/default.nix     | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/by-name/sm/smpmgr/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/google-air-quality-api/default.nix b/pkgs/development/python-modules/google-air-quality-api/default.nix
-index ad8c192ab24b..fb137d552b54 100644
---- a/pkgs/development/python-modules/google-air-quality-api/default.nix
-+++ b/pkgs/development/python-modules/google-air-quality-api/default.nix
-@@ -7,6 +7,7 @@
-   mashumaro,
-   poetry-core,
-   poetry-dynamic-versioning,
-+  pyprojectVersionPatchHook,
-   pytest-aiohttp,
-   pytest-asyncio,
-   pytest-cov-stub,
-@@ -27,16 +28,13 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-hgdK7Rrw/iELRE+vSuwsRUzLDT8qE2Dhxqd4bAgxays=";
-   };
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
--  '';
--
-   build-system = [
-     poetry-core
-     poetry-dynamic-versioning
-   ];
- 
-+  nativeBuildInputs = [ pyprojectVersionPatchHook ];
-+
-   dependencies = [
-     aiohttp
-     mashumaro
+diff --git a/pkgs/by-name/sm/smpmgr/package.nix b/pkgs/by-name/sm/smpmgr/package.nix
+index c1db7ee8c0d9..5d1506b9789d 100644
+--- a/pkgs/by-name/sm/smpmgr/package.nix
++++ b/pkgs/by-name/sm/smpmgr/package.nix
+@@ -30,6 +30,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   dependencies =
+     with python3Packages;
+     [
++      click
+       readchar
+       smpclient
+       typer
