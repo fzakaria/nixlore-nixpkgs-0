@@ -1,55 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] olivetin-3k: 3000.18.1 -> 3000.19.0
-Date: Tue, 18 Aug 2026 13:01:57 +0000
-Message-ID: <553916.patch.c3201ad09c89@nixpkgs.nixlore.dev>
-In-Reply-To: <553916@nixpkgs.nixlore.dev>
-References: <553916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [26.05] opencloud: 7.2.0 -> 7.2.3, opencloud.web: 7.2.0 -> 7.1.4
+Date: Tue, 18 Aug 2026 13:03:15 +0000
+Message-ID: <553618.c5328545958@nixpkgs.nixlore.dev>
+In-Reply-To: <553618@nixpkgs.nixlore.dev>
+References: <553618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553916/commits/c3201ad09c891d36bf5e5fed992a0908b09ed235
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553618#issuecomment-5328545958
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/olivetin/3k.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ol/olivetin/3k.nix b/pkgs/by-name/ol/olivetin/3k.nix
-index 008be82216ca..66908a87dcdf 100644
---- a/pkgs/by-name/ol/olivetin/3k.nix
-+++ b/pkgs/by-name/ol/olivetin/3k.nix
-@@ -16,13 +16,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "olivetin";
--  version = "3000.18.1";
-+  version = "3000.19.0";
- 
-   src = fetchFromGitHub {
-     owner = "OliveTin";
-     repo = "OliveTin";
-     tag = finalAttrs.version;
--    hash = "sha256-74G/klFYD2dXBnTI6Pe1qArM3ZGFralsmGZJ2HlNN24=";
-+    hash = "sha256-Uz0D5e20Zn7LXZo1g1dL08fJIY4EwTLQAbIrHo+ndQA=";
-   };
- 
-   modRoot = "service";
-@@ -75,14 +75,14 @@ buildGoModule (finalAttrs: {
-     '';
- 
-     outputHashMode = "recursive";
--    outputHash = "sha256-+U6WTWVVZI5QBAquhpNwbJQDp5GlDNL9T0xYEssF0TM=";
-+    outputHash = "sha256-2a541ZT4JbrmuZ/mxBwgBGeUw2nQbv3GN31P0oGo0LU=";
-   };
- 
-   webui = buildNpmPackage {
-     pname = "olivetin-webui";
-     inherit (finalAttrs) version src;
- 
--    npmDepsHash = "sha256-uXbUAREi9jyKqLwrA5bNDpnJ41QUbwYrk9PJDhTqV7U=";
-+    npmDepsHash = "sha256-lXadtme9uFBnbV6aoCkCgC30OW8C3uoce0TGs1EpxKA=";
- 
-     sourceRoot = "${finalAttrs.src.name}/frontend";
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 553618`
+Commit: [`4d893bd8ffdfacc438e053e936e2f8426ca81cc5`](https://github.com/NixOS/nixpkgs/commit/4d893bd8ffdfacc438e053e936e2f8426ca81cc5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4d893bd8ffdfacc438e053e936e2f8426ca81cc5..pull/553618/head))
+Merge: [`63aaa821cb8b8b6d86516eec99b1cebf9a49a404`](https://github.com/NixOS/nixpkgs/commit/63aaa821cb8b8b6d86516eec99b1cebf9a49a404)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/32137014798/attempts/1
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- opencloud
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- opencloud
