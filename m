@@ -1,31 +1,27 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pgschema: removed commented code
-Date: Tue, 18 Aug 2026 23:50:05 +0000
-Message-ID: <554117.patch.1f48af598978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pgschema: init at 1.12.3
+Date: Tue, 18 Aug 2026 23:55:12 +0000
+Message-ID: <554117.c5335728795@nixpkgs.nixlore.dev>
 In-Reply-To: <554117@nixpkgs.nixlore.dev>
 References: <554117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554117/commits/1f48af598978461513703805175face70df8822f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554117#issuecomment-5335728795
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pgschema/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pg/pgschema/package.nix b/pkgs/by-name/pg/pgschema/package.nix
-index 6d826859b09f..397d3bb6a2c7 100644
---- a/pkgs/by-name/pg/pgschema/package.nix
-+++ b/pkgs/by-name/pg/pgschema/package.nix
-@@ -29,8 +29,6 @@ buildGoModule (finalAttrs: {
-     "-w"
-     "-X"
-     "github.com/pgplex/pgschema/cmd.GitCommit=${finalAttrs.src.rev}"
--    # "-X"
--    # "github.com/pgplex/pgschema/cmd.BuildDate=${buildDate}"
-     "-X"
-     "github.com/pgplex/pgschema/internal/postgres.binariesPath=${postgresql}"
-   ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554117`
+Commit: `7dc3643a32b03cc0a75606959f1751d00fb0cc7c`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pgschema
