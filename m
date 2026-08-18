@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] knot-dns: 3.5.6 -> 3.5.7
-Date: Tue, 18 Aug 2026 18:50:42 +0000
-Message-ID: <553957.merged.1787079042@nixpkgs.nixlore.dev>
-In-Reply-To: <553957@nixpkgs.nixlore.dev>
-References: <553957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-libpinyin: fix build with opencc 1.4.0
+Date: Tue, 18 Aug 2026 18:51:29 +0000
+Message-ID: <553817.merged.1787079089@nixpkgs.nixlore.dev>
+In-Reply-To: <553817@nixpkgs.nixlore.dev>
+References: <553817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553817
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as b6d443a27e9fecc9be10f2f6bfe5e463f0613dbe.
+Merged into master as 82ba07b7469d4a52796aa6843cfc06d1b195b9be.
