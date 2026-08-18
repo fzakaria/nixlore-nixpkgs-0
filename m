@@ -1,65 +1,46 @@
-From: "belamu" <belamu@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_censor_0.7.1_=E2=86=92_0.10.1?=
-Date: Tue, 18 Aug 2026 15:40:46 +0000
-Message-ID: <553973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] owl-lisp: 0.2.2 -> 0.2.1
+Date: Tue, 18 Aug 2026 15:40:58 +0000
+Message-ID: <553967.c5330543710@nixpkgs.nixlore.dev>
+In-Reply-To: <553967@nixpkgs.nixlore.dev>
+References: <553967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553973
-X-GitHub-Login: belamu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553967#issuecomment-5330543710
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :x: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
 
-### Package name
+Command: `nixpkgs-review pr 553967`
+Commit: [`9114b36af9fa33b34053ffdf603c8d02879dfa3f`](https://github.com/NixOS/nixpkgs/commit/9114b36af9fa33b34053ffdf603c8d02879dfa3f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9114b36af9fa33b34053ffdf603c8d02879dfa3f..pull/553967/head))
+Merge: [`a92d765fde5a1923934b6f51a4052dca92da1915`](https://github.com/NixOS/nixpkgs/commit/a92d765fde5a1923934b6f51a4052dca92da1915)
 
-censor
-
-### Upstream version
-
-0.10.1
-
-### Nixpkgs version
-
-0.7.1
-
-### Changelog
-
-https://codeberg.org/censor/Censor/releases
-
-### Additional context
-
-The current version 0.7.1 throws error during save:
-
-```
-AttributeError: 'Window' object has no attribute 'document_saved_once'
-```
-
-### Notify maintainers
-
-@onny 
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/32155425785/attempts/1
 
 ---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- owl-lisp
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/553973
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- owl-lisp
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- owl-lisp
