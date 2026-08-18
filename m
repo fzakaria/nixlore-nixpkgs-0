@@ -1,49 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python3Packages.aiopulse: migrate to finalAttrs
-Date: Tue, 18 Aug 2026 19:12:28 +0000
-Message-ID: <554025.patch.55414a08d72d@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.croniter: relax packaging
+Date: Tue, 18 Aug 2026 19:12:29 +0000
+Message-ID: <554025.patch.06f2b3ed82e9@nixpkgs.nixlore.dev>
 In-Reply-To: <554025@nixpkgs.nixlore.dev>
 References: <554025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/55414a08d72da3bd6da202fbb0087dea4c62ff73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/06f2b3ed82e9eaf3e804aab3570e8ccff23dcd74
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiopulse/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/croniter/default.nix           | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiopulse/default.nix b/pkgs/development/python-modules/aiopulse/default.nix
-index 012a8401a14d..e12ee2cd2ee0 100644
---- a/pkgs/development/python-modules/aiopulse/default.nix
-+++ b/pkgs/development/python-modules/aiopulse/default.nix
-@@ -8,13 +8,13 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "aiopulse";
-   version = "0.5.3";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-acUcJM5ghUKezpYTncDADQTZa6NMyteG6Yu7GFPbuLs=";
+diff --git a/pkgs/development/python-modules/croniter/default.nix b/pkgs/development/python-modules/croniter/default.nix
+index f6c96015ca32..cf8b3ff002b0 100644
+--- a/pkgs/development/python-modules/croniter/default.nix
++++ b/pkgs/development/python-modules/croniter/default.nix
+@@ -26,6 +26,12 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-Ff6fHFBOBQmrf8OLPNuhHjRqyPuS1sStd5hWh4oI0cI=";
    };
  
-@@ -38,8 +38,8 @@ buildPythonPackage rec {
-       binary protocol to issues commands to the Pulse Hub.
-     '';
-     homepage = "https://github.com/atmurray/aiopulse";
--    changelog = "https://github.com/atmurray/aiopulse/releases/tag/v${version}";
-+    changelog = "https://github.com/atmurray/aiopulse/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "hatchling==1.30.1" "hatchling>=1.30.1" \
++      --replace-fail "packaging==26.2" "packaging"
++  '';
++
+   build-system = [
+     hatchling
+     packaging
+@@ -40,18 +46,13 @@ buildPythonPackage (finalAttrs: {
+     tzlocal
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "hatchling==1.30.1" "hatchling>=1.30.1"
+-  '';
+-
+-  pythonImportsCheck = [ "croniter" ];
+-
+   nativeInstallCheckInputs = [
+     versionCheckHook
+     which
+   ];
+ 
++  pythonImportsCheck = [ "croniter" ];
++
+   versionCheckProgramArg = "${placeholder "out"}/${python.sitePackages}";
+ 
+   preInstallCheck = ''
