@@ -1,94 +1,72 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3Packages.pyacaia-async: replaced by aioacaia
-Date: Tue, 18 Aug 2026 19:11:37 +0000
-Message-ID: <554025.patch.a6a08767ffbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3Packages.pybids: 0.21.0 -> 0.22.0
+Date: Tue, 18 Aug 2026 19:11:38 +0000
+Message-ID: <554025.patch.0e8ea6b73dea@nixpkgs.nixlore.dev>
 In-Reply-To: <554025@nixpkgs.nixlore.dev>
 References: <554025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/a6a08767ffbc7c852cf7a64f20fffafae26e7c8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/0e8ea6b73dea7cba010b92dfbb04cd03ef431649
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/bids-standard/pybids/blob/0.22.0/CHANGELOG.rst
 ---
- .../python-modules/pyacaia-async/default.nix  | 42 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 44 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pyacaia-async/default.nix
+ .../python-modules/pybids/default.nix         | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyacaia-async/default.nix b/pkgs/development/python-modules/pyacaia-async/default.nix
-deleted file mode 100644
-index 5a8ebba752df..000000000000
---- a/pkgs/development/python-modules/pyacaia-async/default.nix
-+++ /dev/null
-@@ -1,42 +0,0 @@
--{
--  lib,
--  bleak,
--  buildPythonPackage,
--  fetchPypi,
--  setuptools,
--  wheel,
--}:
--
+diff --git a/pkgs/development/python-modules/pybids/default.nix b/pkgs/development/python-modules/pybids/default.nix
+index 6adaa0bc65fc..d50efb0e6617 100644
+--- a/pkgs/development/python-modules/pybids/default.nix
++++ b/pkgs/development/python-modules/pybids/default.nix
+@@ -18,21 +18,21 @@
+   versioneer,
+ }:
+ 
 -buildPythonPackage rec {
--  pname = "pyacaia-async";
--  version = "0.1.2";
--  pyproject = true;
--
--  src = fetchPypi {
--    pname = "pyacaia_async";
--    inherit version;
--    hash = "sha256-RwiASn6mD6BhZByoHVqaCH7koVhN5wQorG2l51wFAcI=";
--  };
--
--  nativeBuildInputs = [
--    setuptools
--    wheel
--  ];
--
--  propagatedBuildInputs = [ bleak ];
--
--  # Module has no tests in PyPI releases
--  doCheck = false;
--
--  pythonImportsCheck = [ "pyacaia_async" ];
--
--  meta = {
--    description = "Module to interact with Acaia scales";
--    homepage = "https://github.com/zweckj/pyacaia_async";
--    license = with lib.licenses; [
--      gpl3Only
--      mit
--    ];
--    maintainers = with lib.maintainers; [ fab ];
--  };
++buildPythonPackage (finalAttrs: {
+   pname = "pybids";
+-  version = "0.21.0";
++  version = "0.22.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bids-standard";
+     repo = "pybids";
+-    tag = version;
+-    hash = "sha256-yCfEE142OQCfgKVJB2lw1Rweax1gakHPoD91SUtZpUs=";
++    tag = finalAttrs.version;
++    hash = "sha256-hbisFgi8Cs0BnTkytrBDPMIHO5sy2O3oJSB0FvOD9GY=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
++      --replace-fail 'dynamic = ["version"]' 'version = "${finalAttrs.version}"'
+   '';
+ 
+   pythonRelaxDeps = [
+@@ -72,14 +72,19 @@ buildPythonPackage rec {
+     # Regression associated with formulaic >= 0.6.0
+     # (see https://github.com/bids-standard/pybids/issues/1000)
+     "test_split"
++    #  ValueError: Failed to load BIDS schema...
++    "test_schema_version_parameter"
++    "test_entity_parsing_version_differences"
++    "test_motion_datatype_evolution"
++    "test_schema_version_metadata_differences"
+   ];
+ 
+   meta = {
+     description = "Python tools for querying and manipulating BIDS datasets";
+     homepage = "https://github.com/bids-standard/pybids";
+-    changelog = "https://github.com/bids-standard/pybids/blob/${version}/CHANGELOG.rst";
++    changelog = "https://github.com/bids-standard/pybids/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ wegank ];
+     mainProgram = "pybids";
+   };
 -}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 31524010dae4..5bc12cd50c06 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -527,6 +527,7 @@ mapAliases {
-   py-multiaddr = multiaddr; # added 2026-06-27
-   py-scrypt = scrypt; # added 2025-08-07
-   py_stringmatching = throw "'py_stringmatching' has been renamed to/replaced by 'py-stringmatching'"; # Converted to throw 2025-10-29
-+  pyacaia-async = throw "'pyacaia-async' has been renamed to/replaced by 'aioacaia'"; # added 2026-08-26
-   pybind11-protobuf = throw "'pybind11-protobuf' was only used by or-tools, and with some overrides, so vendored in there until it's used in other places."; # Converted to throw 2025-11-06
-   pycategories = throw "'pycategories' has been removed as it was broken and unmaintained"; # added 2025-11-08
-   PyChromecast = throw "'PyChromecast' has been renamed to/replaced by 'pychromecast'"; # Converted to throw 2025-10-29
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 88d62c222123..709aa0732758 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14440,8 +14440,6 @@ self: super: with self; {
-     }
-   );
- 
--  pyacaia-async = callPackage ../development/python-modules/pyacaia-async { };
--
-   pyacoustid = callPackage ../development/python-modules/pyacoustid { };
- 
-   pyadjoint-ad = callPackage ../development/python-modules/pyadjoint-ad { };
++})
