@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] rust-petname: 3.1.0 -> 3.2.0
-Date: Tue, 18 Aug 2026 22:22:20 +0000
-Message-ID: <554090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rust-petname: 3.1.0 -> 3.2.0
+Date: Tue, 18 Aug 2026 22:22:21 +0000
+Message-ID: <554090.patch.9c876cff4b3b@nixpkgs.nixlore.dev>
+In-Reply-To: <554090@nixpkgs.nixlore.dev>
+References: <554090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554090/commits/9c876cff4b3b851c73e0cc8329d2334e5a6d2092
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #553816.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f096e0020854f52f35dca7e778a1e0e94e951c63)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554090
-base-commit: 6390f89a0eabe311d7ad97448a82439d23119f87
+ pkgs/by-name/ru/rust-petname/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rust-petname/package.nix b/pkgs/by-name/ru/rust-petname/package.nix
+index 11491fa6e44c..bcd828a198f3 100644
+--- a/pkgs/by-name/ru/rust-petname/package.nix
++++ b/pkgs/by-name/ru/rust-petname/package.nix
+@@ -8,15 +8,15 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rust-petname";
+-  version = "3.1.0";
++  version = "3.2.0";
+ 
+   src = fetchCrate {
+     inherit (finalAttrs) version;
+     crateName = "petname";
+-    hash = "sha256-p5sGxGYzvc1b8Ch8MBwluMVFyu2Z8IIqhJzt68o90HQ=";
++    hash = "sha256-5uPOgb89boLelqgbnLR9ojT5iouN0Znrujs69X/9mnE=";
+   };
+ 
+-  cargoHash = "sha256-7+LATYCokoh27sZkIWZ5eW4n1HZSB5fDvQKBeyObCgE=";
++  cargoHash = "sha256-Cs0vigT5dbBmqZ0DTwjnxkrQnsmqqA7cLPLYwZzlnH4=";
+ 
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
