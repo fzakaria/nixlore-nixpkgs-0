@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "frogamic" <frogamic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cypress: 14.5.4 -> 15.19.0
-Date: Sat, 15 Aug 2026 22:02:10 +0000
-Message-ID: <437895.merged.1786831330@nixpkgs.nixlore.dev>
-In-Reply-To: <437895@nixpkgs.nixlore.dev>
-References: <437895@nixpkgs.nixlore.dev>
+Subject: Re: lm_sensors: Configuration in /etc/sensors.d ignored
+Date: Tue, 18 Aug 2026 14:23:35 +0000
+Message-ID: <437830.c5329549650@nixpkgs.nixlore.dev>
+In-Reply-To: <437830@nixpkgs.nixlore.dev>
+References: <437830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/437895
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/437830#issuecomment-5329549650
+X-GitHub-Login: frogamic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63355c6adf3e05c533506b34c2b9ed7ce25a4b86.
+Just stumbled upon this issue myself, and saw some discussions here: https://discourse.nixos.org/t/lm-sensor-config-in-25-05/64586
