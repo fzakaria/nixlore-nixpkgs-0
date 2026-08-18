@@ -1,17 +1,15 @@
-From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mkdocs-simple-blog: fix build & modernise
-Date: Tue, 18 Aug 2026 07:24:14 +0000
-Message-ID: <553750.c5324961579@nixpkgs.nixlore.dev>
-In-Reply-To: <553750@nixpkgs.nixlore.dev>
-References: <553750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] victoriametrics: 1.149.0 -> 1.150.0
+Date: Tue, 18 Aug 2026 07:28:29 +0000
+Message-ID: <553823.merged.1787038109@nixpkgs.nixlore.dev>
+In-Reply-To: <553823@nixpkgs.nixlore.dev>
+References: <553823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553750#issuecomment-5324961579
-X-GitHub-Login: chocoblocko9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553823
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> looks like there's a new tag with the correct version. maybe bump to use it? https://github.com/FernandoCelmer/mkdocs-simple-blog/releases/tag/v0.4.3
-
-I'll bump while I'm at it, but it doesn't have the correct version 😅 It says 0.4.4 in the pyproject.toml, while master currently has 0.4.3. So not sure how that works
+Merged into release-26.05 as 29d87be2ee9a2bd7a68a6c3b2d24d4c29652b729.
