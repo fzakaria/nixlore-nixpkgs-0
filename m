@@ -1,37 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.deepl: 1.27.0 -> 1.32.0
-Date: Tue, 18 Aug 2026 21:51:04 +0000
-Message-ID: <554079.patch.7d7b79fbf66e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.deepl: migrate to finalAttrs
+Date: Tue, 18 Aug 2026 21:51:05 +0000
+Message-ID: <554079.patch.503909f84c0a@nixpkgs.nixlore.dev>
 In-Reply-To: <554079@nixpkgs.nixlore.dev>
 References: <554079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554079/commits/7d7b79fbf66ea2dcfe57ff5b8315822ac69164b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554079/commits/503909f84c0a3c819ed87f69ca49bb9ba1a7386e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/deepl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/deepl/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/deepl/default.nix b/pkgs/development/python-modules/deepl/default.nix
-index 70d40da21693..16026f7b4f87 100644
+index 16026f7b4f87..533546030407 100644
 --- a/pkgs/development/python-modules/deepl/default.nix
 +++ b/pkgs/development/python-modules/deepl/default.nix
-@@ -9,12 +9,12 @@
+@@ -7,19 +7,19 @@
+   keyring,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "deepl";
--  version = "1.27.0";
-+  version = "1.32.0";
+   version = "1.32.0";
    pyproject = true;
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-jYOlPZWP+pY4j17NZCWp2dkxFEwWwFx6hOzrmhRUu5I=";
-+    hash = "sha256-MBa/hvH1Prbl/ttFh0bGv2V5qEC1fFSi7XAbA0S8eeE=";
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-MBa/hvH1Prbl/ttFh0bGv2V5qEC1fFSi7XAbA0S8eeE=";
    };
  
-   nativeBuildInputs = [ poetry-core ];
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     requests
+     keyring
+   ];
+@@ -33,8 +33,8 @@ buildPythonPackage rec {
+     description = "Language translation API that allows other computer programs to send texts and documents to DeepL's servers and receive high-quality translations";
+     mainProgram = "deepl";
+     homepage = "https://github.com/DeepLcom/deepl-python";
+-    changelog = "https://github.com/DeepLcom/deepl-python/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/DeepLcom/deepl-python/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ MaskedBelgian ];
+   };
+-}
++})
