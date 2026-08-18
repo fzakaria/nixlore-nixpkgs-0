@@ -1,15 +1,15 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencc: 1.3.0 -> 1.4.1
-Date: Tue, 18 Aug 2026 06:46:15 +0000
-Message-ID: <553503.c5324613847@nixpkgs.nixlore.dev>
-In-Reply-To: <553503@nixpkgs.nixlore.dev>
-References: <553503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.generic-builder: select matching Haddock when cross documentation is enabled
+Date: Tue, 18 Aug 2026 07:15:28 +0000
+Message-ID: <553415.c5324878118@nixpkgs.nixlore.dev>
+In-Reply-To: <553415@nixpkgs.nixlore.dev>
+References: <553415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553503#issuecomment-5324613847
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553415#issuecomment-5324878118
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened https://github.com/NixOS/nixpkgs/pull/553817
+Could provide an easy-to-test expression that I can see fail before this PR and pass afterwards?
