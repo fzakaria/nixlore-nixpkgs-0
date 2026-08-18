@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moonfire-nvr: 0.7.31 -> 0.7.32
-Date: Tue, 18 Aug 2026 20:44:45 +0000
-Message-ID: <554060.patch.0cbe0526d633@nixpkgs.nixlore.dev>
-In-Reply-To: <554060@nixpkgs.nixlore.dev>
-References: <554060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] palemoon-bin: 34.3.2 -> 34.3.2.1
+Date: Tue, 18 Aug 2026 20:51:10 +0000
+Message-ID: <554061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554060/commits/0cbe0526d633a19e1833514f285741341a64554c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554061
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moonfire-nvr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #553700.
 
-diff --git a/pkgs/by-name/mo/moonfire-nvr/package.nix b/pkgs/by-name/mo/moonfire-nvr/package.nix
-index 7c8bbc2cbf8d..4f4687f119b2 100644
---- a/pkgs/by-name/mo/moonfire-nvr/package.nix
-+++ b/pkgs/by-name/mo/moonfire-nvr/package.nix
-@@ -14,18 +14,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "moonfire-nvr";
--  version = "0.7.31";
-+  version = "0.7.32";
- 
-   src = fetchFromGitHub {
-     owner = "scottlamb";
-     repo = "moonfire-nvr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QgsaiWcXeU4y7z9mcqUAl4mQ/M4p38yRjOB/4MKlpVA=";
-+    hash = "sha256-TPyH7kbI09qkwT1Y6vJussYRSpUH12rLWK+ruXrI/Ts=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/server";
- 
--  cargoHash = "sha256-TDFe5pD+8eSwvw0h9GLM+JfODlSBU1CO8fw4FVjy8xk=";
-+  cargoHash = "sha256-4/jit53vE2D8BMulFEChv+KRImKzjvIczmZgP90KZRI=";
- 
-   env.VERSION = "v${finalAttrs.version}";
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554061
+base-commit: a0236668d096b9fea0f60470e6ade8ccd12c9bb5
