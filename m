@@ -1,30 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ngaro" <ngaro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] yazi: wrap ya with runtime dependencies
-Date: Tue, 18 Aug 2026 15:58:05 +0000
-Message-ID: <553962.c5330755306@nixpkgs.nixlore.dev>
-In-Reply-To: <553962@nixpkgs.nixlore.dev>
-References: <553962@nixpkgs.nixlore.dev>
+Subject: Re: VirtualBox-GuestAdditions: Graphical NixOS installation fails
+Date: Tue, 18 Aug 2026 16:00:09 +0000
+Message-ID: <553961.c5330779643@nixpkgs.nixlore.dev>
+In-Reply-To: <553961@nixpkgs.nixlore.dev>
+References: <553961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553962#issuecomment-5330755306
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553961#issuecomment-5330779643
+X-GitHub-Login: ngaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eljamm wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: eljamm is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+I just tried installating **25.11** with `nixos-graphical-25.11.12484.b6018f87da91-x86_64-linux.iso` on exactly the same vm with exactly the same settings in the installer. This works flawless. So i am now pretty sure the problem is not on my side but on something that changed between 25.11 and 26.05 (or the newer guestadditions package)
