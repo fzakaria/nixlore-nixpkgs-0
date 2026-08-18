@@ -1,12 +1,12 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] haskellPackages.*: drop poscat as maintainer
-Date: Tue, 18 Aug 2026 08:31:44 +0000
-Message-ID: <553837.patch.b04bb80014b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] haskellPackages.*: drop cdepillabout as maintainer from most packages
+Date: Tue, 18 Aug 2026 08:31:45 +0000
+Message-ID: <553837.patch.55bbb3b7c929@nixpkgs.nixlore.dev>
 In-Reply-To: <553837@nixpkgs.nixlore.dev>
 References: <553837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553837/commits/b04bb80014b1804f1fd676e951f37b79810f06b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553837/commits/55bbb3b7c929a5aa68734eb3333d4b0c568cf28e
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 No reaction to pings in haskell related PRs for a long time.
 ---
- .../haskell-modules/configuration-hackage2nix/main.yaml         | 2 --
- 1 file changed, 2 deletions(-)
+ .../haskell-modules/configuration-hackage2nix/main.yaml      | 5 -----
+ pkgs/test/haskell/upstreamStackHpackVersion/default.nix      | 1 -
+ 2 files changed, 6 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 452a9511ba83..2415e04bb43b 100644
+index 2415e04bb43b..f991371c939c 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -353,8 +353,6 @@ package-maintainers:
-     - xmonad-contrib
-   phijor:
-     - cornelis
--  poscat:
--    - hinit
-   psibi:
-     - path-pieces
-     - persistent
+@@ -198,11 +198,6 @@ package-maintainers:
+     - arch-web
+     - uusi
+   cdepillabout:
+-    - cloudy
+-    - password
+-    - password-instances
+-    - pretty-simple
+-    - stack
+     - termonad
+   centromere:
+     - nfc
+diff --git a/pkgs/test/haskell/upstreamStackHpackVersion/default.nix b/pkgs/test/haskell/upstreamStackHpackVersion/default.nix
+index 7787b32c17f3..f8db684bb27e 100644
+--- a/pkgs/test/haskell/upstreamStackHpackVersion/default.nix
++++ b/pkgs/test/haskell/upstreamStackHpackVersion/default.nix
+@@ -149,7 +149,6 @@ stdenv.mkDerivation {
+ 
+   meta = {
+     description = "Test that the stack in Nixpkgs uses the same version of Hpack as the upstream stack release";
+-    maintainers = with lib.maintainers; [ cdepillabout ];
+ 
+     # This derivation internally runs a statically-linked version of stack from
+     # upstream.  This statically-linked version of stack is only available for
