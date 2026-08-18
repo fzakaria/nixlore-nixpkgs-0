@@ -1,15 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "albertlarsan68" <albertlarsan68@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/p2pool: init module
-Date: Tue, 11 Aug 2026 13:47:17 +0000
-Message-ID: <427723.merged.1786456037@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 06:23:19 +0000
+Message-ID: <427723.c5324424216@nixpkgs.nixlore.dev>
 In-Reply-To: <427723@nixpkgs.nixlore.dev>
 References: <427723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427723
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/427723#issuecomment-5324424216
+X-GitHub-Login: albertlarsan68
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a49f88b3577fe6df87fee7427a48d88cb0d9dac.
+> We can throw escapeShellArgs on in the future and put a breaking change warning once p2pool can read from env or a config file or something
+
+There is a (badly documented) config file since a few releases ago.
