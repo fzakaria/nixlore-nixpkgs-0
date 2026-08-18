@@ -1,24 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victoriametrics: 1.149.0 -> 1.150.0
-Date: Tue, 18 Aug 2026 07:11:35 +0000
-Message-ID: <553709.c5324838902@nixpkgs.nixlore.dev>
-In-Reply-To: <553709@nixpkgs.nixlore.dev>
-References: <553709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] badkeys: fix tests
+Date: Tue, 18 Aug 2026 07:14:00 +0000
+Message-ID: <553608.rc3801823166@nixpkgs.nixlore.dev>
+In-Reply-To: <553608.rc3801476682@nixpkgs.nixlore.dev>
+References: <553608@nixpkgs.nixlore.dev> <553608.rc3801476682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553709#issuecomment-5324838902
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553608#discussion_r3801823166
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/ba/badkeys/package.nix b/pkgs/by-name/ba/badkeys/package.nix
+> @@ -18,6 +19,20 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>      hash = "sha256-i6wKe3djZL2tHjq3UrC+edU6Gz8EYSXSUry61BaI0v4=";
+>    };
+>  
+> +  patches = [
+> +    # TODO: remove on version > 0.0.19
+> +    (fetchpatch {
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-553709-to-release-26.05 origin/release-26.05
-cd .worktree/backport-553709-to-release-26.05
-git switch --create backport-553709-to-release-26.05
-git cherry-pick -x e18e3524912c1a97088aa4c649f9325e2eb401fb
-```
+Looks like `fetchpatch2` has the issue which requires specifying `?full_index=1` for github patches, but `fetchpatch` works fine without it as it removes the `index 0000...aaaaa` lines.
+
+Also looks like `full_index=1` doesn't always work for all github patch endpoints, https://github.com/NixOS/nixpkgs/pull/510147#issuecomment-4249551275
+
+So I guess `fetchpatch2` is not an improvement in the strictest sense, we could still use `fetchpatch`. I didn't realise this before thanks for pointing to the above.
+
+For this pr I think we can live with `fetchpatch2`+`full_index`.
