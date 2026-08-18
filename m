@@ -1,59 +1,77 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/23] python3Packages.validate-pyproject: init at 0.25
-Date: Tue, 18 Aug 2026 15:18:06 +0000
-Message-ID: <553966.patch.8ce4f9d935f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/23] python3Packages.ini2toml: init at 0.16
+Date: Tue, 18 Aug 2026 15:18:07 +0000
+Message-ID: <553966.patch.cff559dd7d86@nixpkgs.nixlore.dev>
 In-Reply-To: <553966@nixpkgs.nixlore.dev>
 References: <553966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553966/commits/8ce4f9d935f1312282c7ccd1a95bf9179d149a50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553966/commits/cff559dd7d86e5a1451ba3b1eedf678b743ea2bb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Validation library for simple check on pyproject.toml
+Automatically conversion of .ini/.cfg files to TOML equivalents
 
-https://github.com/abravalheri/validate-pyproject
+https://github.com/abravalheri/ini2toml
 ---
- .../validate-pyproject/default.nix            | 96 +++++++++++++++++++
- 1 file changed, 96 insertions(+)
- create mode 100644 pkgs/development/python-modules/validate-pyproject/default.nix
+ pkgs/by-name/cw/cwltool/package.nix           |   1 +
+ .../python-modules/ini2toml/default.nix       | 104 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 3 files changed, 107 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ini2toml/default.nix
 
-diff --git a/pkgs/development/python-modules/validate-pyproject/default.nix b/pkgs/development/python-modules/validate-pyproject/default.nix
+diff --git a/pkgs/by-name/cw/cwltool/package.nix b/pkgs/by-name/cw/cwltool/package.nix
+index e8fe0e113510..b15df0425b57 100644
+--- a/pkgs/by-name/cw/cwltool/package.nix
++++ b/pkgs/by-name/cw/cwltool/package.nix
+@@ -57,6 +57,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   ];
+ 
+   nativeCheckInputs = with python3Packages; [
++    distutils
+     mock
+     nodejs
+     pytest-mock
+diff --git a/pkgs/development/python-modules/ini2toml/default.nix b/pkgs/development/python-modules/ini2toml/default.nix
 new file mode 100644
-index 000000000000..a5974a508db5
+index 000000000000..eb2bcfae6ac5
 --- /dev/null
-+++ b/pkgs/development/python-modules/validate-pyproject/default.nix
-@@ -0,0 +1,96 @@
++++ b/pkgs/development/python-modules/ini2toml/default.nix
+@@ -0,0 +1,104 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fastjsonschema,
++  configupdater,
++  distutils,
 +  fetchFromGitHub,
 +  nix-update-script,
 +  packaging,
 +  pytest-cov-stub,
++  pytest-randomly,
++  pytest-xdist,
 +  pytestCheckHook,
 +  setuptools-scm,
 +  setuptools,
++  tomli-w,
 +  tomli,
-+  trove-classifiers,
-+  validate-pyproject-schema-store,
++  tomlkit,
++  validate-pyproject,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "validate-pyproject";
-+  version = "0.25";
++  pname = "ini2toml";
++  version = "0.16";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "abravalheri";
-+    repo = "validate-pyproject";
++    repo = "ini2toml";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-byxghU2x8at4tAAOzIzlnnsMbvzer//0R0DNiIE4Dpk=";
++    hash = "sha256-Z3Lnq0O6FeG0n/YwPbCVrMQOJYTDuNN4UO1WBGJkb9k=";
 +  };
 +
 +  build-system = [
@@ -61,64 +79,81 @@ index 000000000000..a5974a508db5
 +    setuptools-scm
 +  ];
 +
-+  dependencies = [ fastjsonschema ];
++  dependencies = [
++    distutils
++    packaging
++    setuptools
++  ];
 +
 +  optional-dependencies = {
 +    all = [
-+      packaging
-+      tomli
-+      trove-classifiers
++      configupdater
++      tomli-w
++      tomlkit
 +    ];
-+    store = [ validate-pyproject-schema-store ];
++    full = [
++      configupdater
++      tomlkit
++    ];
++    lite = [ tomli-w ];
 +  };
 +
 +  nativeCheckInputs = [
 +    pytest-cov-stub
++    pytest-randomly
++    pytest-xdist
 +    pytestCheckHook
++    setuptools
++    tomli
++    validate-pyproject
 +  ]
 +  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
 +
-+  pythonImportsCheck = [ "validate_pyproject" ];
++  pythonImportsCheck = [ "ini2toml" ];
 +
 +  disabledTests =
 +    let
 +      examples = [
-+        "cibuildwheel/default.toml"
-+        "cibuildwheel/overrides.toml"
-+        "pdm/pyproject.toml"
-+        "poetry/poetry-inline-table.toml"
-+        "poetry/poetry-author-no-email.toml"
-+        "poetry/poetry-readme-files.toml"
-+        "poetry/poetry-sample-project.toml"
-+        "poetry/poetry-complete.toml"
-+        "poetry/poetry-capital-in-author-email.toml"
-+        "ruff/modern.toml"
-+        "store/example.toml"
++        "tests/examples/setuptools_docs/setup.cfg-tests/examples/setuptools_docs/pyproject.toml"
++        "tests/examples/flask/setup.cfg-tests/examples/flask/pyproject.toml"
++        "tests/examples/django/setup.cfg-tests/examples/django/pyproject.toml"
++        "tests/examples/setuptools_scm/setup.cfg-tests/examples/setuptools_scm/pyproject.toml"
++        "tests/examples/pluggy/setup.cfg-tests/examples/pluggy/pyproject.toml"
++        "tests/examples/virtualenv/setup.cfg-tests/examples/virtualenv/pyproject.toml"
++        "tests/examples/pyscaffold/setup.cfg-tests/examples/pyscaffold/pyproject.toml"
++        "tests/examples/plumbum/setup.cfg-tests/examples/plumbum/pyproject.toml"
++        "tests/examples/pandas/setup.cfg-tests/examples/pandas/pyproject.toml"
 +      ];
 +    in
 +    [
-+      # Tests require network access
-+      "test_cache_open_url"
-+      "test_invalid_examples_api"
-+      "test_invalid_examples_cli"
-+      "TestClassifiers::test_downloaded"
-+      "test_list_from_entry_points"
++      "test_handle_license"
++      "test_handle_license_and_files"
 +    ]
 +    ++ lib.concatMap (example: [
 +      "test_examples_api[${example}]"
 +      "test_examples_cli[${example}]"
-+      "test_examples_api[${example}-api_pre_compile]"
-+      "test_examples_api[${example}-cli_pre_compile]"
-+    ]) examples
-+    ++ [ "test_downloaded" ];
++    ]) examples;
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Validation library for simple check on pyproject.toml";
-+    homepage = "https://github.com/abravalheri/validate-pyproject";
-+    changelog = "https://github.com/abravalheri/validate-pyproject/blob/${finalAttrs.src.rev}/CHANGELOG.rst";
++    description = "Automatically conversion of .ini/.cfg files to TOML equivalents";
++    homepage = "https://github.com/abravalheri/ini2toml";
++    changelog = "https://github.com/abravalheri/ini2toml/blob/${finalAttrs.src.rev}/CHANGELOG.rst";
 +    license = lib.licenses.mpl20;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d60509d4b235..06b5b5ad41ac 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8308,6 +8308,8 @@ self: super: with self; {
+ 
+   ingredient-parser-nlp = callPackage ../development/python-modules/ingredient-parser-nlp { };
+ 
++  ini2toml = callPackage ../development/python-modules/ini2toml { };
++
+   iniconfig = callPackage ../development/python-modules/iniconfig { };
+ 
+   inifile = callPackage ../development/python-modules/inifile { };
