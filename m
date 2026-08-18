@@ -1,15 +1,15 @@
-From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] umple: 1.37.0 -> 1.37.1, tweak update script
-Date: Tue, 18 Aug 2026 18:02:44 +0000
-Message-ID: <553747.reopened.1787076164@nixpkgs.nixlore.dev>
-In-Reply-To: <553747@nixpkgs.nixlore.dev>
-References: <553747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ueberzug: 18.3.1 -> 18.3.2
+Date: Tue, 18 Aug 2026 18:03:30 +0000
+Message-ID: <553790.merged.1787076210@nixpkgs.nixlore.dev>
+In-Reply-To: <553790@nixpkgs.nixlore.dev>
+References: <553790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553747
-X-GitHub-Login: MysteryBlokHed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553790
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 63d38b847ac1532aeed28739bdd55c4c34b05227.
