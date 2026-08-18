@@ -1,17 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml-solo5: init at 1.3.3
-Date: Tue, 18 Aug 2026 15:32:21 +0000
-Message-ID: <553960.c5330430861@nixpkgs.nixlore.dev>
-In-Reply-To: <553960@nixpkgs.nixlore.dev>
-References: <553960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2026-08-12 -> 2026-08-18
+Date: Tue, 18 Aug 2026 15:36:37 +0000
+Message-ID: <553931.c5330490273@nixpkgs.nixlore.dev>
+In-Reply-To: <553931@nixpkgs.nixlore.dev>
+References: <553931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553960#issuecomment-5330430861
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553931#issuecomment-5330490273
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not really required, just that it shows up in our project board who's working on the specific PRs. https://github.com/orgs/NixOS/projects/117/views/1
+## `nixpkgs-review` result
 
-But if it's troublesome for some reason. We can stop using it.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553931`
+Commit: `6175b157323ddb64b25de14fe1eda4e39d913ec6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- exploitdb
