@@ -1,83 +1,113 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "s9gf4ult" <s9gf4ult@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.nixfmt: drop
-Date: Tue, 18 Aug 2026 19:53:59 +0000
-Message-ID: <554040.patch.bc0e51248fa2@nixpkgs.nixlore.dev>
-In-Reply-To: <554040@nixpkgs.nixlore.dev>
-References: <554040@nixpkgs.nixlore.dev>
+Subject: Build failure: linux_7_2.ddcci-driver
+Date: Tue, 18 Aug 2026 19:54:51 +0000
+Message-ID: <554041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554040/commits/bc0e51248fa2810a50264805bcfee8a726735732
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554041
+X-GitHub-Login: s9gf4ult
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nixfmt is no longer released to Hackage; the package there is the
-unmaintained "Nixfmt Classic" which is being dropped in Nixpkgs 26.11.
----
- pkgs/development/haskell-modules/configuration-common.nix   | 6 +++++-
- .../haskell-modules/configuration-hackage2nix/main.yaml     | 6 ++++++
- pkgs/development/haskell-modules/hackage-packages.nix       | 1 +
- pkgs/top-level/aliases.nix                                  | 2 +-
- 4 files changed, 13 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index b6a4f399ac37..b7b7246d4fe5 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -720,8 +720,12 @@ with haskellLib;
-   }) super.shell-conduit;
- 
-   # No maintenance planned until eventual removal
-+  # Throw added 2026-08-19
-   # https://github.com/NixOS/nixfmt/issues/340#issuecomment-3315920564
--  nixfmt = doJailbreak super.nixfmt;
-+  nixfmt =
-+    lib.throwIf pkgs.config.allowAliases
-+      "haskell.packages.*.nixfmt has been removed as it is deprecated and unmaintained. Consider using top-level nixfmt instead."
-+      (doJailbreak super.nixfmt);
- 
-   # Too strict upper bounds on turtle and text
-   # https://github.com/awakesecurity/nix-deploy/issues/35
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index f40d8cc15fa2..4eaeabbce0da 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -856,6 +856,12 @@ dont-distribute-packages:
-   # Depends on shine, which is a ghcjs project.
-   - shine-varying
- 
-+  # these packages are deprecated or unmaintained upstream
-+  # TODO: fully exclude. See:
-+  # - https://github.com/NixOS/cabal2nix/pull/667
-+  # - https://github.com/NixOS/nixpkgs/pull/441204
-+  - nixfmt # 2026-08-18 maintained versions are not released on hackage
-+
-   # these packages depend on software with an unfree license
-   - accelerate-bignum
-   - accelerate-blas
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 120c196d9c26..4b9b98f4df0a 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -496548,6 +496548,7 @@ self: {
-       ];
-       description = "An opinionated formatter for Nix";
-       license = lib.licenses.mpl20;
-+      hydraPlatforms = lib.platforms.none;
-       mainProgram = "nixfmt";
-     }
-   ) { };
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 09db28ca2503..49af66ebfbd9 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1784,7 +1784,7 @@ mapAliases {
-   nix-plugin-pijul = throw "nix-plugin-pijul has been removed due to being discontinued"; # Added 2025-05-18
-   nix_2_3 = throw "'nix_2_3' has been removed, because it was unmaintained and insecure."; # Converted to throw 2025-07-24
-   nixbang = throw "'nixbang' has been removed because it was unmaintained upstream. Use nix-shell shebang instead'"; # Added 2026-07-02
--  nixfmt-classic = throw "nixfmt-classic has been removed as it is deprecated and unmaintained." haskellPackages.nixfmt.bin; # Converted to throw 2026-07-01
-+  nixfmt-classic = throw "nixfmt-classic has been removed as it is deprecated and unmaintained."; # Converted to throw 2026-07-01
-   nixfmt-rfc-style = warnAlias "nixfmt-rfc-style is now the same as pkgs.nixfmt which should be used instead." nixfmt; # Added 2025-07-14
-   nixForLinking = throw "nixForLinking has been removed, use `nixVersions.nixComponents_<version>` instead"; # Added 2025-08-14
-   nixnote2 = throw "'nixnote2' has been removed as upstream has been unmaintained since 2017"; # Added 2026-04-26
+- Unstable (26.11)
+
+### Steps to reproduce
+
+nix build '.#linuxKernel.packages.linux_7_2.ddcci-driver'
+at` the cacac5ac351a010599d9f9d106acfed25a8e4c77
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/342512016
+
+### Relevant log output
+```console
+make[1]: Entering directory '/build/source/ddcci'
+make -C "/nix/store/azf5l25z6shjav7w7d3mkdba4wzgknl2-linux-7.2-dev/lib/modules/7.2.0/build" M=/build/source/ddcci modules
+make[2]: Entering directory '/nix/store/azf5l25z6shjav7w7d3mkdba4wzgknl2-linux-7.2-dev/lib/modules/7.2.0/build'
+make[3]: Entering directory '/build/source/ddcci'
+  CC [M]  ddcci.o
+ddcci.c: In function 'ddcci_attr_prot_show':
+ddcci.c:768:17: error: implicit declaration of function 'strncpy' [-Wimplicit-function-declaration]
+  768 |                 strncpy(buf, device->prot, PAGE_SIZE);
+      |                 ^~~~~~~
+ddcci.c:29:1: note: include '<string.h>' or provide a declaration of 'strncpy'
+   28 | #include <linux/ddcci.h>
+  +++ |+#include <string.h>
+   29 |
+ddcci.c:768:17: warning: incompatible implicit declaration of built-in function 'strncpy' [-Wbuiltin-declaration-mismatch]
+  768 |                 strncpy(buf, device->prot, PAGE_SIZE);
+      |                 ^~~~~~~
+ddcci.c:768:17: note: include '<string.h>' or provide a declaration of 'strncpy'
+ddcci.c: In function 'ddcci_attr_type_show':
+ddcci.c:790:17: warning: incompatible implicit declaration of built-in function 'strncpy' [-Wbuiltin-declaration-mismatch]
+  790 |                 strncpy(buf, device->type, PAGE_SIZE);
+      |                 ^~~~~~~
+ddcci.c:790:17: note: include '<string.h>' or provide a declaration of 'strncpy'
+ddcci.c: In function 'ddcci_attr_model_show':
+ddcci.c:812:17: warning: incompatible implicit declaration of built-in function 'strncpy' [-Wbuiltin-declaration-mismatch]
+  812 |                 strncpy(buf, device->model, PAGE_SIZE);
+      |                 ^~~~~~~
+ddcci.c:812:17: note: include '<string.h>' or provide a declaration of 'strncpy'
+ddcci.c: In function 'ddcci_attr_vendor_show':
+ddcci.c:834:17: warning: incompatible implicit declaration of built-in function 'strncpy' [-Wbuiltin-declaration-mismatch]
+  834 |                 strncpy(buf, device->vendor, PAGE_SIZE);
+      |                 ^~~~~~~
+ddcci.c:834:17: note: include '<string.h>' or provide a declaration of 'strncpy'
+ddcci.c: In function 'ddcci_attr_module_show':
+ddcci.c:856:17: warning: incompatible implicit declaration of built-in function 'strncpy' [-Wbuiltin-declaration-mismatch]
+  856 |                 strncpy(buf, device->module, PAGE_SIZE);
+      |                 ^~~~~~~
+ddcci.c:856:17: note: include '<string.h>' or provide a declaration of 'strncpy'
+make[5]: *** [/nix/store/azf5l25z6shjav7w7d3mkdba4wzgknl2-linux-7.2-dev/lib/modules/7.2.0/source/scripts/Makefile.build:289: ddcci.o] Error 1
+make[4]: *** [/nix/store/azf5l25z6shjav7w7d3mkdba4wzgknl2-linux-7.2-dev/lib/modules/7.2.0/source/Makefile:2187: .] Error 2
+make[3]: *** [/nix/store/azf5l25z6shjav7w7d3mkdba4wzgknl2-linux-7.2-dev/lib/modules/7.2.0/source/Makefile:248: __sub-make] Error 2
+make[3]: Leaving directory '/build/source/ddcci'
+make[2]: *** [/nix/store/azf5l25z6shjav7w7d3mkdba4wzgknl2-linux-7.2-dev/lib/modules/7.2.0/source/Makefile:248: __sub-make] Error 2
+make[2]: Leaving directory '/nix/store/azf5l25z6shjav7w7d3mkdba4wzgknl2-linux-7.2-dev/lib/modules/7.2.0/build'
+make[1]: *** [Makefile:38: ddcci.ko] Error 2
+```
+### Additional context
+
+Needed for `ddccontrol`
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.1.8, NixOS, 26.11 (Zokor), 26.11.20260816.e5bdc4a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `/nix/store/rd49sb5is1wap50ifnlm5amjpabwbdk1-source`
+
+### Notify maintainers
+
+@kiike
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/554041
