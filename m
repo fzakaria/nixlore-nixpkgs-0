@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicle-explorer: 0-unstable-2026-07-29 -> 0-unstable-2026-08-12
-Date: Tue, 18 Aug 2026 00:57:19 +0000
-Message-ID: <553766.patch.700d2bcd6d15@nixpkgs.nixlore.dev>
-In-Reply-To: <553766@nixpkgs.nixlore.dev>
-References: <553766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Firefox: 153.0.4 -> 154.0; 153.0esr -> 153.1.0esr; 140.13.0esr -> 140.14.0esr
+Date: Tue, 18 Aug 2026 01:03:09 +0000
+Message-ID: <553655.merged.1787014989@nixpkgs.nixlore.dev>
+In-Reply-To: <553655@nixpkgs.nixlore.dev>
+References: <553655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553766/commits/700d2bcd6d1553f4fd68366755e05b751a6e256d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553655
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/radicle-explorer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
-index a76c36db997e..623f5935fc2b 100644
---- a/pkgs/by-name/ra/radicle-explorer/package.nix
-+++ b/pkgs/by-name/ra/radicle-explorer/package.nix
-@@ -23,13 +23,13 @@ in
- 
- buildNpmPackage (finalAttrs: {
-   pname = "radicle-explorer";
--  version = "0-unstable-2026-07-29";
-+  version = "0-unstable-2026-08-12";
- 
-   src = fetchFromRadicle {
-     seed = "seed.radicle.dev";
-     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
--    rev = "427cece9850944d30f0d49ccd016f98dacd77d75";
--    hash = "sha256-FC78GCaC8IcBtXDRotYcaw040cggGWnrI2lgnWLwU68=";
-+    rev = "ab514fe0d477c7cf7e0d5f24b63e302e755f98cf";
-+    hash = "sha256-PGnOVKj1R5fWGeDJJJW0U0qdTBV5SHoY/VLtzFPg/Tw=";
-   };
- 
-   npmDepsHash = "sha256-L/JOhI7KVXNDGHzk8RVNNcd8hHL+I7YKVg8sZyRSBtA=";
+Merged into master as c04ff4da115f316741483a112c3d39dab87f0722.
