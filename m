@@ -1,43 +1,64 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/27] cosmic-files: 1.5.0 -> 1.6.0
-Date: Tue, 18 Aug 2026 22:43:37 +0000
-Message-ID: <554099.patch.d00c17ff75d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/27] cosmic-greeter: 1.5.0 -> 1.6.0
+Date: Tue, 18 Aug 2026 22:43:38 +0000
+Message-ID: <554099.patch.1a253b84b65d@nixpkgs.nixlore.dev>
 In-Reply-To: <554099@nixpkgs.nixlore.dev>
 References: <554099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554099/commits/d00c17ff75d6b68a5f2af49d7ea68bbe98347ac2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554099/commits/1a253b84b65d9069e3c727d943ed335249b1fcf5
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-files/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cosmic-greeter/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
-index 4aaf6deeef87..91d3040cb169 100644
---- a/pkgs/by-name/co/cosmic-files/package.nix
-+++ b/pkgs/by-name/co/cosmic-files/package.nix
-@@ -12,17 +12,17 @@
+diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
+index 3a9fc5c9b495..99986981b179 100644
+--- a/pkgs/by-name/co/cosmic-greeter/package.nix
++++ b/pkgs/by-name/co/cosmic-greeter/package.nix
+@@ -7,6 +7,7 @@
+   cmake,
+   just,
+   cosmic-randr,
++  dav1d,
+   libinput,
+   linux-pam,
+   udev,
+@@ -19,14 +20,14 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-files";
+   pname = "cosmic-greeter";
 -  version = "1.5.0";
 +  version = "1.6.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-files";
+     repo = "cosmic-greeter";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-LxD0k0B6Z1k92QFsOumH476Y5vnu5E9lFvEVWivilHo=";
-+    hash = "sha256-Zp8Lx/MV06Di/QZAhGymwpCubjWjdzpFwP/vlBgu1tQ=";
+-    hash = "sha256-QQfV8M/Bh5zEgzcMUcUmO1eP/PoZzFPYZEO/4n1d/lU=";
++    hash = "sha256-hDVdl2+7NVLA+YxO2HToni57IEr0i4OGTsYDc3YGTuw=";
    };
  
--  cargoHash = "sha256-mtES/yfTa2JhwVU8hm7FBo/ypr3ZTjLMbCUfYWUQ3gs=";
-+  cargoHash = "sha256-FDMgpFFT3JUPBcKVLHavg9hT6psW922oEx+wuUM13l4=";
+   postPatch = ''
+@@ -34,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     substituteInPlace src/greeter.rs --replace-fail '/usr/bin/orca' '${lib.getExe orca}'
+   '';
  
-   separateDebugInfo = true;
-   __structuredAttrs = true;
+-  cargoHash = "sha256-5A+7sgZqJcXjK51i5thAm9LK1SrW9ly8NHyf3IZfWQA=";
++  cargoHash = "sha256-vHR9go8/iVUT7oBV8h+mmBvhi2oSKNBKtV0uoDOr6go=";
+ 
+   cargoBuildFlags = [ "--all" ];
+ 
+@@ -52,6 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   buildInputs = [
+     cosmic-randr
++    dav1d
+     libinput
+     linux-pam
+     udev
