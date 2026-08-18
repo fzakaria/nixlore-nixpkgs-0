@@ -1,24 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Stefan Haan" <stefan@kikeriki.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] gajim: 2.4.7.1 -> 2.5.0
-Date: Tue, 18 Aug 2026 09:26:38 +0000
-Message-ID: <553848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.nbxmpp: 7.2.0 -> 7.3.0
+Date: Tue, 18 Aug 2026 09:26:39 +0000
+Message-ID: <553848.patch.ce8384071824@nixpkgs.nixlore.dev>
+In-Reply-To: <553848@nixpkgs.nixlore.dev>
+References: <553848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553848/commits/ce8384071824ea8afb1122d18f725ba6c4cd26f3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #542331.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7f51f22af421adfbf2e3455285792e84ca512008)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553848
-base-commit: c69ae8fb8faeb3472fd11234ba55a70ac3601f9b
+ pkgs/development/python-modules/nbxmpp/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nbxmpp/default.nix b/pkgs/development/python-modules/nbxmpp/default.nix
+index ae9ed1ea77a8..0914bf671345 100644
+--- a/pkgs/development/python-modules/nbxmpp/default.nix
++++ b/pkgs/development/python-modules/nbxmpp/default.nix
+@@ -14,17 +14,17 @@
+   setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "nbxmpp";
+-  version = "7.2.0";
++  version = "7.3.0";
+   pyproject = true;
+ 
+   src = fetchFromGitLab {
+     domain = "dev.gajim.org";
+     owner = "gajim";
+     repo = "python-nbxmpp";
+-    tag = version;
+-    hash = "sha256-OtJzCcaqcy2a46iNRcpknORgdTbzMtILocs5c6Akzrc=";
++    tag = finalAttrs.version;
++    hash = "sha256-UsWCZ5g7LJImqc32kBfyLaGrT3DKsl8/muWUbPufmXs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -50,8 +50,9 @@ buildPythonPackage rec {
+ 
+   meta = {
+     homepage = "https://dev.gajim.org/gajim/python-nbxmpp";
++    changelog = "https://dev.gajim.org/gajim/python-nbxmpp/-/blob/${finalAttrs.src.tag}/ChangeLog";
+     description = "Non-blocking Jabber/XMPP module";
+     license = lib.licenses.gpl3Plus;
+     maintainers = [ ];
+   };
+-}
++})
