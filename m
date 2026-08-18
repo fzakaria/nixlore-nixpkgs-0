@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thbemme" <thbemme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.uiprotect: 15.14.2 -> 15.14.3
-Date: Tue, 18 Aug 2026 11:56:17 +0000
-Message-ID: <553894.patch.cfe668cb34a0@nixpkgs.nixlore.dev>
-In-Reply-To: <553894@nixpkgs.nixlore.dev>
-References: <553894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librewolf-unwrapped: 153.0.4-1 -> 154.0-2
+Date: Tue, 18 Aug 2026 11:57:01 +0000
+Message-ID: <553838.c5327823462@nixpkgs.nixlore.dev>
+In-Reply-To: <553838@nixpkgs.nixlore.dev>
+References: <553838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553894/commits/cfe668cb34a0de564161ccb75acd01cb241676c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553838#issuecomment-5327823462
+X-GitHub-Login: thbemme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uiprotect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
-index 712c4d6440f9..de1078b05a47 100644
---- a/pkgs/development/python-modules/uiprotect/default.nix
-+++ b/pkgs/development/python-modules/uiprotect/default.nix
-@@ -39,14 +39,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "uiprotect";
--  version = "15.14.2";
-+  version = "15.14.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "uilibs";
-     repo = "uiprotect";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9OhlCehyCscJR5MjZPyQEVDas4z1608Ph9ktktfeJbQ=";
-+    hash = "sha256-QWgZsgeMmfi1hRqFeWyKyexPJhYeFOOyJHkhChcYqRU=";
-   };
- 
-   build-system = [ poetry-core ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553838`
+Commit: `adb136cf572069307ca8ea800eec776f43c76b97`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- librewolf-unwrapped
+
+https://github.com/user-attachments/assets/6b15cfd7-6852-46ae-b0f4-5c3ce824c545
