@@ -1,77 +1,58 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] python3Packages.devpi-server: 6.19.2 -> 6.20.3
-Date: Tue, 18 Aug 2026 19:12:39 +0000
-Message-ID: <554025.patch.cbffac11626b@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] memtree: 0-unstable-2025-06-10 -> 0.1.0-unstable-2025-06-10
+Date: Tue, 18 Aug 2026 19:12:40 +0000
+Message-ID: <554025.patch.32ab6c12cb0a@nixpkgs.nixlore.dev>
 In-Reply-To: <554025@nixpkgs.nixlore.dev>
 References: <554025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/cbffac11626b7d798937e2b2eb4441eb2a614243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/32ab6c12cb0a643efa662c0b712c018a31b043e9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/devpi/devpi/blob/server-6.20.3/server/CHANGELOG
 ---
- pkgs/by-name/de/devpi-server/unwrapped.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/by-name/me/memtree/package.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/de/devpi-server/unwrapped.nix b/pkgs/by-name/de/devpi-server/unwrapped.nix
-index a2dff27c8159..3d3186e74711 100644
---- a/pkgs/by-name/de/devpi-server/unwrapped.nix
-+++ b/pkgs/by-name/de/devpi-server/unwrapped.nix
-@@ -57,11 +57,9 @@ buildPythonPackage (finalAttrs: {
-       --replace-fail '"setuptools_changelog_shortener",' ""
-   '';
+diff --git a/pkgs/by-name/me/memtree/package.nix b/pkgs/by-name/me/memtree/package.nix
+index d504eb29970e..e2a6728e4c48 100644
+--- a/pkgs/by-name/me/memtree/package.nix
++++ b/pkgs/by-name/me/memtree/package.nix
+@@ -5,9 +5,9 @@
+   python3Packages,
+ }:
  
--  sourceRoot = "${finalAttrs.src.name}/server";
-+  pythonRelaxDeps = [ "cryptography" ];
+-python3Packages.buildPythonApplication {
++python3Packages.buildPythonApplication rec {
+   pname = "memtree";
+-  version = "0-unstable-2025-06-10";
++  version = "0.1.0-unstable-2025-06-10";
+   pyproject = true;
  
--  build-system = [
--    setuptools_80
+   src = fetchFromGitHub {
+@@ -20,13 +20,9 @@ python3Packages.buildPythonApplication {
+     postFetch = "rm -r $out/.* $out/flake.* $out/bors.toml";
+   };
+ 
+-  build-system = with python3Packages; [
+-    poetry-core
 -  ];
-+  sourceRoot = "${finalAttrs.src.name}/server";
++  build-system = with python3Packages; [ poetry-core ];
  
-   dependencies = [
-     aiohttp
-@@ -102,26 +100,28 @@ buildPythonPackage (finalAttrs: {
-     export PATH=$PATH:$out/bin
-     export HOME=$TMPDIR
-   '';
-+
-   pytestFlags = [
-     "-rfsxX"
-   ];
-+
-   enabledTestPaths = [
-     "./test_devpi_server"
-   ];
-+
-   disabledTestPaths = [
-     "test_devpi_server/test_nginx_replica.py"
-     "test_devpi_server/test_streaming_nginx.py"
-     "test_devpi_server/test_streaming_replica_nginx.py"
-   ];
-+
-   disabledTests = [
-     "test_fetch_later_deleted" # incompatible with newer pytest
-   ];
- 
-   __darwinAllowLocalNetworking = true;
- 
--  pythonImportsCheck = [
--    "devpi_server"
+-  dependencies = with python3Packages; [
+-    rich
 -  ];
-+  pythonImportsCheck = [ "devpi_server" ];
++  dependencies = with python3Packages; [ rich ];
  
-   passthru.tests = {
-     devpi-server = nixosTests.devpi-server;
-@@ -137,7 +137,6 @@ buildPythonPackage (finalAttrs: {
+   nativeCheckInputs = with python3Packages; [
+     hypothesis
+@@ -34,6 +30,7 @@ python3Packages.buildPythonApplication {
+   ];
  
-   meta = {
-     homepage = "http://doc.devpi.net";
--    description = "Github-style pypi index server and packaging meta tool";
-     changelog = "https://github.com/devpi/devpi/blob/${finalAttrs.src.tag}/server/CHANGELOG";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [
+   pytestFlags = [ "-v" ];
++
+   pythonImportsCheck = [ "memtree" ];
+ 
+   passthru.updateScript = nix-update-script {
