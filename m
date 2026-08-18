@@ -1,17 +1,30 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discordchatexporter-desktop: fix build for darwin + simpler
-Date: Tue, 18 Aug 2026 13:35:48 +0000
-Message-ID: <553777.c5328946150@nixpkgs.nixlore.dev>
-In-Reply-To: <553777@nixpkgs.nixlore.dev>
-References: <553777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spruce: 1.35.15 -> 1.35.17
+Date: Tue, 18 Aug 2026 13:35:51 +0000
+Message-ID: <553893.c5328946700@nixpkgs.nixlore.dev>
+In-Reply-To: <553893@nixpkgs.nixlore.dev>
+References: <553893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553777#issuecomment-5328946150
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553893#issuecomment-5328946700
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds and launches on linux.
+@rissson wants to merge this PR.
 
-Please squash all commits into one, except the commit where you add yourself as the maintainer. So two commits.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: rissson is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rissson is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
