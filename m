@@ -1,22 +1,17 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "loikg" <loikg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk2: set meta.problems
-Date: Thu, 13 Aug 2026 23:42:23 +0000
-Message-ID: <523738.rc3779921202@nixpkgs.nixlore.dev>
-In-Reply-To: <523738.rc3779806128@nixpkgs.nixlore.dev>
-References: <523738@nixpkgs.nixlore.dev> <523738.rc3779806128@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_nixos/opencloud:_6.2_=E2=86=92_7.0_silently_breaks_existing?= =?utf-8?q?_installs_(missing_sharing.service=5Faccount_in_opencloud.yaml)?=
+Date: Tue, 18 Aug 2026 00:38:16 +0000
+Message-ID: <523669.c5321970932@nixpkgs.nixlore.dev>
+In-Reply-To: <523669@nixpkgs.nixlore.dev>
+References: <523669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523738#discussion_r3779921202
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/523669#issuecomment-5321970932
+X-GitHub-Login: loikg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gt/gtk2/package.nix b/pkgs/by-name/gt/gtk2/package.nix
-> @@ -162,6 +162,10 @@ stdenv.mkDerivation (finalAttrs: {
->        proprietary software with GTK without any license fees or royalties.
->      '';
->      changelog = "https://gitlab.gnome.org/GNOME/gtk/-/raw/${finalAttrs.version}/NEWS";
-> +    problems.removal.message = ''
+Thank you so much @sun617 this helped me solve the issue after upgrading.
 
-i've left some thoughts on this at https://github.com/NixOS/nixpkgs/issues/523712#issuecomment-5287631053 detailing why working with this technical restriction is not actually viable for gtk 2 (which is imo actually one of the most compelling use cases for this new system)
+I just want to bring up a correction based on my testing and upstream PR linked above, if you go with the environment variable route the variable name for the service account id is `SHARING_SERVICE_ACCOUNT` not `SHARING_SERVICE_ACCOUNT_ID`.
