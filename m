@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bilibili: 1.17.9-2 -> 1.18.0-1
-Date: Tue, 18 Aug 2026 19:57:52 +0000
-Message-ID: <549162.merged.1787083072@nixpkgs.nixlore.dev>
-In-Reply-To: <549162@nixpkgs.nixlore.dev>
-References: <549162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-dnscollector: 2.4.0 -> 3.0.0
+Date: Tue, 18 Aug 2026 20:20:56 +0000
+Message-ID: <549551.c5333601412@nixpkgs.nixlore.dev>
+In-Reply-To: <549551@nixpkgs.nixlore.dev>
+References: <549551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549551#issuecomment-5333601412
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4de2693e2ea5da8c9a56869f6f4f776691a16cae.
+Uh, what's the difference between this package and dns-collector?
