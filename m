@@ -1,13 +1,13 @@
-From: "usovalx" <usovalx@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] udp514-journal: new package and module - forwarding remote logs to journal.
-Date: Mon, 17 Aug 2026 19:31:28 +0000
-Message-ID: <461073.rc3798227150@nixpkgs.nixlore.dev>
-In-Reply-To: <461073.rc3790800213@nixpkgs.nixlore.dev>
-References: <461073@nixpkgs.nixlore.dev> <461073.rc3790800213@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 00:36:09 +0000
+Message-ID: <461073.rc3799969457@nixpkgs.nixlore.dev>
+In-Reply-To: <461073.patch.f1935fe4c975@nixpkgs.nixlore.dev>
+References: <461073@nixpkgs.nixlore.dev> <461073.patch.f1935fe4c975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461073#discussion_r3798227150
-X-GitHub-Login: usovalx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461073#discussion_r3799969457
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/tests/udp514-journal.nix b/nixos/tests/udp514-journal.nix
 > @@ -0,0 +1,26 @@
 > [...]
-> +    start_all()
+> +  pkgs,
+> +  ...
+> +}:
+> +{
+> +  name = "udp514-journal";
+> +  meta.maintainers = with lib.maintainers; [ usovalx ];
 > +
-> +    machine.wait_for_unit("udp514-journal.service");
-> +
-> +    # send a test log entry via UDP, RFC 5424 format
-> +    machine.execute('echo "<34>1 2026-08-01T00:24:15.123+01:00 router01 - testing" | nc -w1 -u localhost 514')
-> +
-> +    machine.wait_until_succeeds('journalctl -u udp514-journal --grep "router01 - testing"', timeout = datetime.timedelta(seconds=30))
+> +  nodes.machine = {
 
-If anything, can bump the timeout a bit, but probably best to keep it.
+systemd nspawn based tests are quite a bit quicker :)
+
+```suggestion
+  containers.machine = {
+```
