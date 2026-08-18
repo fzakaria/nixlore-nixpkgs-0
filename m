@@ -1,30 +1,24 @@
-From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnucobol: enable __structuredAttrs
+Subject: [PATCH 0/1] [Backport release-26.05] olivetin-3k: 3000.18.1 -> 3000.19.0
 Date: Tue, 18 Aug 2026 15:54:24 +0000
-Message-ID: <553979.patch.7d32cab9b4e9@nixpkgs.nixlore.dev>
-In-Reply-To: <553979@nixpkgs.nixlore.dev>
-References: <553979@nixpkgs.nixlore.dev>
+Message-ID: <553980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553979/commits/7d32cab9b4e9ece9070e901c3cae97681330a718
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553980
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnucobol/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.05`, triggered by a label in #553916.
 
-diff --git a/pkgs/by-name/gn/gnucobol/package.nix b/pkgs/by-name/gn/gnucobol/package.nix
-index 70931643a432..2e422c7e571b 100644
---- a/pkgs/by-name/gn/gnucobol/package.nix
-+++ b/pkgs/by-name/gn/gnucobol/package.nix
-@@ -32,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "gnucobol";
-   version = "3.2";
- 
-+  __structuredAttrs = true;
-   strictDeps = true;
- 
-   src = fetchurl {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553980
+base-commit: c89e97400f5dbd5f4265b48f06b6c5026be88ff8
