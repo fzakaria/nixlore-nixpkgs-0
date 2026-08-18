@@ -1,58 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/23] python3Packages.execnb: 0.1.18 -> 0.3.2
-Date: Tue, 18 Aug 2026 15:18:25 +0000
-Message-ID: <553966.patch.deee13b52320@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/23] python3Packages.fastcore: 1.14.5 -> 2.2.13
+Date: Tue, 18 Aug 2026 15:18:26 +0000
+Message-ID: <553966.patch.b76ec2e131cc@nixpkgs.nixlore.dev>
 In-Reply-To: <553966@nixpkgs.nixlore.dev>
 References: <553966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553966/commits/deee13b52320cbd7e4827923cc083411d4b57870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553966/commits/b76ec2e131cce173268a4f6e21b44b7e54da42d2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/fastai/execnb/releases/tag/0.3.2
----
- pkgs/development/python-modules/execnb/default.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+Diff: https://github.com/fastai/fastcore/compare/1.14.5...2.2.13
 
-diff --git a/pkgs/development/python-modules/execnb/default.nix b/pkgs/development/python-modules/execnb/default.nix
-index ed6b860bd16f..56bfdfd766df 100644
---- a/pkgs/development/python-modules/execnb/default.nix
-+++ b/pkgs/development/python-modules/execnb/default.nix
-@@ -8,16 +8,18 @@
-   traitlets,
- }:
+Changelog: https://github.com/fastai/fastcore/blob/2.2.13/CHANGELOG.md
+---
+ pkgs/development/python-modules/fastcore/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fastcore/default.nix b/pkgs/development/python-modules/fastcore/default.nix
+index 85488d928388..139a978f3130 100644
+--- a/pkgs/development/python-modules/fastcore/default.nix
++++ b/pkgs/development/python-modules/fastcore/default.nix
+@@ -8,14 +8,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "execnb";
--  version = "0.1.18";
-+  version = "0.3.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "fastcore";
+-  version = "1.14.5";
++  version = "2.2.13";
    pyproject = true;
  
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-VM2WsdFICc7trCjfupL5wW0UFTzRW5RPfWs6jYpCSDM=";
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-cj0By2OIwRKtDroUJGN8EFrS++2Vx4m6/3IWB4+uQdo=";
+   src = fetchFromGitHub {
+     owner = "fastai";
+     repo = "fastcore";
+     tag = finalAttrs.version;
+-    hash = "sha256-lWCUVgu/4Udv3r5BPbBoyn+VyMJYWLWvlcPP89pcC+w=";
++    hash = "sha256-m+LCtC80uBAPv2LYhYcMFkI7ZJ6y32BinoiABpmKykM=";
    };
  
-+  pythonRelaxDeps = [ "fastcore" ];
-+
    build-system = [ setuptools ];
- 
-   dependencies = [
-@@ -34,9 +36,9 @@ buildPythonPackage rec {
-   meta = {
-     description = "Execute a jupyter notebook, fast, without needing jupyter";
-     homepage = "https://github.com/fastai/execnb";
--    changelog = "https://github.com/fastai/execnb/releases/tag/${version}";
-+    changelog = "https://github.com/fastai/execnb/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ rxiao ];
-     mainProgram = "exec_nb";
-   };
--}
-+})
