@@ -1,49 +1,55 @@
-From: "DerTimonius" <DerTimonius@users.noreply.github.com>
+From: "Timon Jurschitsch" <timon.jurschitsch@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tabularis: 0.18.0 -> 0.20.0
-Date: Tue, 18 Aug 2026 15:41:50 +0000
-Message-ID: <553974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tabularis: 0.18.0 -> 0.20.0
+Date: Tue, 18 Aug 2026 15:41:51 +0000
+Message-ID: <553974.patch.0609a6bcc09c@nixpkgs.nixlore.dev>
+In-Reply-To: <553974@nixpkgs.nixlore.dev>
+References: <553974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553974/commits/0609a6bcc09cde4516454db0758e0d94739e7c92
 X-GitHub-Login: DerTimonius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates the `tabularis` package from `0.18.0` to `0.20.0`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553974
-base-commit: c15db32a7086e285a846f238a2ea374cfdf2abb2
+ pkgs/by-name/ta/tabularis/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ta/tabularis/package.nix b/pkgs/by-name/ta/tabularis/package.nix
+index 039dd8d8a83f..1cf457556900 100644
+--- a/pkgs/by-name/ta/tabularis/package.nix
++++ b/pkgs/by-name/ta/tabularis/package.nix
+@@ -19,14 +19,14 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "tabularis";
+-  version = "0.18.0";
++  version = "0.20.0";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "TabularisDB";
+     repo = "tabularis";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Z+cvIKa5Ly81PmE8A4X6umKObe+ConLRIumNOk1iNrE=";
++    hash = "sha256-Q03i0EhhRPOQYkb27MwIzcGH1uA4npcD3OJbTHQG0hw=";
+   };
+ 
+   strictDeps = true;
+@@ -34,13 +34,13 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoRoot = "src-tauri";
+   buildAndTestSubdir = finalAttrs.cargoRoot;
+ 
+-  cargoHash = "sha256-kVhKEnqNNEF1IaXFATE2XiSPebb7v6PDd2x9evktOJI=";
++  cargoHash = "sha256-7UMmX8dPAYtWM8dG150RKCTdpUpVqlUaEiqio7K7ZIg=";
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 3;
+-    hash = "sha256-SZNu6RjRpc3o5Dzz+Xh2ZwGnRcxwqI8cJ3rAJ6969/4=";
++    hash = "sha256-pvocyG5wDCqpokUcYp3yoiOMK+Cbg2xKlYj0W1CtPME=";
+   };
+ 
+   postPatch = ''
