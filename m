@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metee: 6.2.3 -> 6.2.5
-Date: Sun, 16 Aug 2026 21:42:36 +0000
-Message-ID: <530980.merged.1786916556@nixpkgs.nixlore.dev>
-In-Reply-To: <530980@nixpkgs.nixlore.dev>
-References: <530980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclipses.eclipse-platform: 4.39 -> 4.40
+Date: Tue, 18 Aug 2026 12:40:33 +0000
+Message-ID: <530565.c5328291903@nixpkgs.nixlore.dev>
+In-Reply-To: <530565@nixpkgs.nixlore.dev>
+References: <530565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530980
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530565#issuecomment-5328291903
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff61bf4d8a62b4405a545a74b026c79865ead567.
+Finally got some time to test, and this is working fine for me.
