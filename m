@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] svelte-check: 4.7.5 -> 4.7.6
-Date: Tue, 18 Aug 2026 16:18:29 +0000
-Message-ID: <553984.patch.570b27074366@nixpkgs.nixlore.dev>
-In-Reply-To: <553984@nixpkgs.nixlore.dev>
-References: <553984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.smartthings-local: 0.1.6 -> 0.1.8
+Date: Tue, 18 Aug 2026 16:20:55 +0000
+Message-ID: <553822.c5331035030@nixpkgs.nixlore.dev>
+In-Reply-To: <553822@nixpkgs.nixlore.dev>
+References: <553822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553984/commits/570b2707436687964cc36ac8a562f2dd563adab2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553822#issuecomment-5331035030
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/svelte-check/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/by-name/sv/svelte-check/package.nix b/pkgs/by-name/sv/svelte-check/package.nix
-index 61ec233d4fb5..74b8de3644d4 100644
---- a/pkgs/by-name/sv/svelte-check/package.nix
-+++ b/pkgs/by-name/sv/svelte-check/package.nix
-@@ -14,13 +14,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "svelte-check";
--  version = "4.7.5";
-+  version = "4.7.6";
- 
-   src = fetchFromGitHub {
-     owner = "sveltejs";
-     repo = "language-tools";
-     tag = "svelte-check@${finalAttrs.version}";
--    hash = "sha256-9fpWKLmuH9TZAyARYgBxQYlx6qz36fU3HueKAGR0H6E=";
-+    hash = "sha256-FYM4pceGgYLDWhdoTCk2dLkcxhamkxBd2nBEtReEGAo=";
-   };
- 
-   pnpmWorkspaces = [ "svelte-check..." ];
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-553822-to-release-26.05 origin/release-26.05
+cd .worktree/backport-553822-to-release-26.05
+git switch --create backport-553822-to-release-26.05
+git cherry-pick -x 5c2646f1ab2808265fd94e3be5070b93429e6bc2
+```
