@@ -1,21 +1,17 @@
 From: "DeeKahy" <DeeKahy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcs3: use GitHub releases to find package updates
-Date: Tue, 18 Aug 2026 11:21:12 +0000
-Message-ID: <553021.r4960410408@nixpkgs.nixlore.dev>
-In-Reply-To: <553021@nixpkgs.nixlore.dev>
-References: <553021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxer-canary-bin: init at 2026.1113.44516
+Date: Tue, 18 Aug 2026 11:37:55 +0000
+Message-ID: <552820.c5327606397@nixpkgs.nixlore.dev>
+In-Reply-To: <552820@nixpkgs.nixlore.dev>
+References: <552820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553021#pullrequestreview-4960410408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552820#issuecomment-5327606397
 X-GitHub-Login: DeeKahy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @DeeKahy I've just tested the aarch64-Linux appimage, it works using appimage-run. If you add it to this pull request I'll be happy to test it
 
-nit: `Closes #503308` is a no-op, @wegank already closed it as superseded by #552981.
-
-Otherwise LGTM. rpcs3's tags include `vcpkg-v1.0` and `v0.0002` but its releases are clean.
-
-Reviewed-by: DeeKahy <DeeKahy@users.noreply.github.com>
+Nice, thanks for checking. Pushed aarch64-linux now, feel free to test whenever you find time to do so.
