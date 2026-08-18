@@ -1,45 +1,31 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.mkdocs-simple-blog: fix build & modernise
-Date: Tue, 18 Aug 2026 16:47:22 +0000
-Message-ID: <553750.c5331325146@nixpkgs.nixlore.dev>
-In-Reply-To: <553750@nixpkgs.nixlore.dev>
-References: <553750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml-solo5: init at 1.3.3
+Date: Tue, 18 Aug 2026 16:47:55 +0000
+Message-ID: <553960.rc3806132148@nixpkgs.nixlore.dev>
+In-Reply-To: <553960.rc3806070328@nixpkgs.nixlore.dev>
+References: <553960@nixpkgs.nixlore.dev> <553960.rc3806070328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553750#issuecomment-5331325146
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553960#discussion_r3806132148
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/development/ocaml-modules/ocaml-solo5/default.nix b/pkgs/development/ocaml-modules/ocaml-solo5/default.nix
+> @@ -0,0 +1,142 @@
+> [...]
+> +
+> +      __structuredAttrs = true;
+> +
+> +      nativeBuildInputs = [ finalAttrs.finalPackage ];
+> +
+> +      buildInputs = [ fmt ];
+> +
+> +      env.MODE = "spt";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+kvm is also needed at build time?
 
-Command: `nixpkgs-review pr 553750`
-Commit: [`211114f099c01c577293362460c8bdb77af702a1`](https://github.com/NixOS/nixpkgs/commit/211114f099c01c577293362460c8bdb77af702a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/211114f099c01c577293362460c8bdb77af702a1..pull/553750/head))
-Merge: [`b24928f544603b3746500b1c9c9a28c900c6d6ac`](https://github.com/NixOS/nixpkgs/commit/b24928f544603b3746500b1c9c9a28c900c6d6ac)
+Is kvm not available in the nix build?  We can already run NixOS tests in the nix build, so it should be possible to make it available in the nix build, I guess.
 
-Triggered by @chocoblocko9 (91826251)
-Logs: https://github.com/chocoblocko9/nixpkgs-review-gha/actions/runs/32161849678/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- python313Packages.mkdocs-simple-blog
-- python314Packages.mkdocs-simple-blog
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- python313Packages.mkdocs-simple-blog
-- python314Packages.mkdocs-simple-blog
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- python313Packages.mkdocs-simple-blog
-- python314Packages.mkdocs-simple-blog
+So in principle we should be able to also *run* the hvt target in nix build.
