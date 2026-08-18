@@ -1,78 +1,42 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pdd: typo for completion
-Date: Tue, 18 Aug 2026 09:37:47 +0000
-Message-ID: <553853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monocle: 1.3.0 -> 1.5.0
+Date: Tue, 18 Aug 2026 09:47:06 +0000
+Message-ID: <553851.c5326474266@nixpkgs.nixlore.dev>
+In-Reply-To: <553851@nixpkgs.nixlore.dev>
+References: <553851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553853
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553851#issuecomment-5326474266
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
 
-### Describe the bug
+Command: `nixpkgs-review pr 553851`
+Commit: [`8f3ea26e1e5421c4fa3cf2ab91639a25c464309a`](https://github.com/NixOS/nixpkgs/commit/8f3ea26e1e5421c4fa3cf2ab91639a25c464309a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8f3ea26e1e5421c4fa3cf2ab91639a25c464309a..pull/553851/head))
+Merge: [`c70928ee768f8bb2bedd90a59b7455c16b36cb21`](https://github.com/NixOS/nixpkgs/commit/c70928ee768f8bb2bedd90a59b7455c16b36cb21)
 
-https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/pd/pdd/package.nix#L24
-
-```sh
-    mkdir -p $out/share/bash-completion/compilations
-```
-
-compilations should be completions.
-
-### Steps to reproduce
-
-/
-
-### Expected behaviour
-
-/
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-/
-
-### Notify maintainers
-
-@TomaSajt
-@jarun
+Triggered by @stepbrobd (81826728)
+Logs: https://github.com/stepbrobd/nixpkgs-review-gha/actions/runs/32122312207/attempts/1
 
 ---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- monocle
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/553853
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- monocle
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- monocle
