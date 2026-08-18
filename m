@@ -1,37 +1,78 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] knot-dns: 3.5.6 -> 3.5.7
-Date: Tue, 18 Aug 2026 09:34:38 +0000
-Message-ID: <553852.patch.03683e716915@nixpkgs.nixlore.dev>
-In-Reply-To: <553852@nixpkgs.nixlore.dev>
-References: <553852@nixpkgs.nixlore.dev>
+Subject: pdd: typo for completion
+Date: Tue, 18 Aug 2026 09:37:47 +0000
+Message-ID: <553853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553852/commits/03683e716915c83cc7535c4f5615d2219736683c
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553853
+X-GitHub-Login: Freed-Wu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.nic.cz/knot/knot-dns/-/releases/v3.5.7
----
- pkgs/by-name/kn/knot-dns/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/kn/knot-dns/package.nix b/pkgs/by-name/kn/knot-dns/package.nix
-index 221f97d8de89..637860fb10a4 100644
---- a/pkgs/by-name/kn/knot-dns/package.nix
-+++ b/pkgs/by-name/kn/knot-dns/package.nix
-@@ -34,11 +34,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "knot-dns";
--  version = "3.5.6";
-+  version = "3.5.7";
- 
-   src = fetchurl {
-     url = "https://knot-dns.nic.cz/release/knot-${finalAttrs.version}.tar.xz";
--    sha256 = "8e2dde44c97f8a63ec5e6c11db26099acd5341286af5b6be900b62ccade68898";
-+    sha256 = "0e363e9160895e2b83d02b0a7488c3a566b605b92edac85d03be3ebce94b8214";
-   };
- 
-   outputs = [
+- Unstable (26.11)
+
+### Describe the bug
+
+https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/pd/pdd/package.nix#L24
+
+```sh
+    mkdir -p $out/share/bash-completion/compilations
+```
+
+compilations should be completions.
+
+### Steps to reproduce
+
+/
+
+### Expected behaviour
+
+/
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+/
+
+### Notify maintainers
+
+@TomaSajt
+@jarun
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/553853
