@@ -1,24 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] workflows/check: check github-script types
-Date: Tue, 18 Aug 2026 22:34:25 +0000
-Message-ID: <554095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ci/github-script: add *.tsbuildinfo to gitignore
+Date: Tue, 18 Aug 2026 22:34:26 +0000
+Message-ID: <554095.patch.31a761940e5c@nixpkgs.nixlore.dev>
+In-Reply-To: <554095@nixpkgs.nixlore.dev>
+References: <554095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554095/commits/31a761940e5c4099aa164338c782303dd9cf78bd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #554075.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7b972175ebbd87501e1debd57366994890f24bc1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554095
-base-commit: 6390f89a0eabe311d7ad97448a82439d23119f87
+ ci/github-script/.gitignore | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/ci/github-script/.gitignore b/ci/github-script/.gitignore
+index 33a8fb974c64..2478b4b692e2 100644
+--- a/ci/github-script/.gitignore
++++ b/ci/github-script/.gitignore
+@@ -2,3 +2,4 @@ comparison
+ comparison.zip
+ node_modules
+ step-summary.md
++*.tsbuildinfo
