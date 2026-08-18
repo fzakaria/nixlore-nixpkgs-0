@@ -1,42 +1,28 @@
-From: "benthecarman" <benthecarman@live.com>
+From: "benthecarman" <benthecarman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lnd: 0.21.1-beta -> 0.21.2-beta
-Date: Tue, 18 Aug 2026 20:23:23 +0000
-Message-ID: <554048.patch.7ec30731fdbd@nixpkgs.nixlore.dev>
-In-Reply-To: <554048@nixpkgs.nixlore.dev>
-References: <554048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lightning-loop: 0.33.2-beta -> 0.34.0-beta
+Date: Tue, 18 Aug 2026 20:25:06 +0000
+Message-ID: <554049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554048/commits/7ec30731fdbde8ed0ddb87c43b2e017c05eb8c49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554049
 X-GitHub-Login: benthecarman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ln/lnd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Updates Lightning Loop to the latest stable release.
 
-diff --git a/pkgs/by-name/ln/lnd/package.nix b/pkgs/by-name/ln/lnd/package.nix
-index 8a1c6e54808c..e975e1d11aff 100644
---- a/pkgs/by-name/ln/lnd/package.nix
-+++ b/pkgs/by-name/ln/lnd/package.nix
-@@ -23,16 +23,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "lnd";
--  version = "0.21.1-beta";
-+  version = "0.21.2-beta";
- 
-   src = fetchFromGitHub {
-     owner = "lightningnetwork";
-     repo = "lnd";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-LOP5vyffwxzXRI16Jgfjb+JykHcNWrGApM27frYUoPw=";
-+    hash = "sha256-8HSKntW0cLkJi4You8gJgXaUoQoevl2zY+mji3fprJI=";
-   };
- 
--  vendorHash = "sha256-7fssqutcagEv6JKxwaAp9g3TtxHnQ34Kyln4DIhxjSQ=";
-+  vendorHash = "sha256-YdrgmzTbxrsW/smmxFBiHQ1jB+cxNgNxPAsrPPS61AU=";
- 
-   subPackages = [
-     "cmd/lncli"
+Release notes: https://github.com/lightninglabs/loop/releases/tag/v0.34.0-beta
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+- [x] Built `loop` and `loopd`
+- [x] Ran the package check phase
+- [x] Verified both binaries report `0.34.0-beta`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554049
+base-commit: e2696ae5f1fa317765a1836eef8d73da0acbdd26
