@@ -1,30 +1,45 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python3Packages.qasync: disable failing tests
-Date: Tue, 18 Aug 2026 19:12:49 +0000
-Message-ID: <554025.patch.4eb694f368b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python3Packages.rocksdict: fix maturinBuildFlags
+Date: Tue, 18 Aug 2026 19:12:50 +0000
+Message-ID: <554025.patch.74a8917dfb88@nixpkgs.nixlore.dev>
 In-Reply-To: <554025@nixpkgs.nixlore.dev>
 References: <554025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/4eb694f368b2c9dcd4c96e0e6965a4e1b0e60c5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/74a8917dfb888c5ac44af3025d8dcdbff50e3531
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/qasync/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../development/python-modules/rocksdict/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qasync/default.nix b/pkgs/development/python-modules/qasync/default.nix
-index a434cb959674..f1253c5cbf6e 100644
---- a/pkgs/development/python-modules/qasync/default.nix
-+++ b/pkgs/development/python-modules/qasync/default.nix
-@@ -49,6 +49,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Allows coroutines to be used in PyQt/PySide applications by providing an implementation of the PEP 3156 event-loop";
-     homepage = "https://github.com/CabbageDevelopment/qasync";
-+    changelog = "https://github.com/CabbageDevelopment/qasync/releases/tag/v${version}";
-     license = lib.licenses.bsd2;
-     maintainers = [ ];
-   };
+diff --git a/pkgs/development/python-modules/rocksdict/default.nix b/pkgs/development/python-modules/rocksdict/default.nix
+index e235785e3b85..894930838754 100644
+--- a/pkgs/development/python-modules/rocksdict/default.nix
++++ b/pkgs/development/python-modules/rocksdict/default.nix
+@@ -46,17 +46,15 @@ buildPythonPackage (finalAttrs: {
+     # Disable all default features to get rid of "lto"
+     "--no-default-features"
+     # Manually re-enable bindgen-runtime
+-    "--features bindgen-runtime"
++    "--features"
++    "bindgen-runtime"
+   ];
+ 
+   pythonImportsCheck = [ "rocksdict" ];
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
+-  enabledTestPaths = [
+-    "test"
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  enabledTestPaths = [ "test" ];
+ 
+   # Trace/BPT Trap 5 calling `pytest` on darwin.
+   doCheck = !stdenv.hostPlatform.isDarwin;
