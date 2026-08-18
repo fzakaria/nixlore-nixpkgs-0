@@ -1,15 +1,36 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] sgdboop: 1.3.2 -> 1.4.3
-Date: Tue, 18 Aug 2026 11:06:25 +0000
-Message-ID: <553877.reopened.1787051185@nixpkgs.nixlore.dev>
-In-Reply-To: <553877@nixpkgs.nixlore.dev>
-References: <553877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushellPlugins.hcl: 0.114.1 -> 0.115.0
+Date: Tue, 18 Aug 2026 11:07:04 +0000
+Message-ID: <553867.c5327298101@nixpkgs.nixlore.dev>
+In-Reply-To: <553867@nixpkgs.nixlore.dev>
+References: <553867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553867#issuecomment-5327298101
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@Yethal wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Yethal is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: Yethal is a maintainer of all touched packages on the master branch.
+
+> [!TIP]
+> Maintainers eligible to merge are:
+> - JoaquinTrinanes
+> - ryan4yin
+> - JohnTitor
+
+:x: Pull Request could not be merged (#305350)
