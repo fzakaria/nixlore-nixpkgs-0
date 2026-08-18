@@ -1,15 +1,15 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fakechroot: 2.20.1 -> master/2.20.1
-Date: Tue, 18 Aug 2026 21:08:14 +0000
-Message-ID: <553959.closed.1787087294@nixpkgs.nixlore.dev>
-In-Reply-To: <553959@nixpkgs.nixlore.dev>
-References: <553959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] matrix-hookshot: 7.3.2 -> 7.4.0
+Date: Tue, 18 Aug 2026 21:12:03 +0000
+Message-ID: <553726.merged.1787087523@nixpkgs.nixlore.dev>
+In-Reply-To: <553726@nixpkgs.nixlore.dev>
+References: <553726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553959
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553726
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-26.05 as 3cca71393e3758f4c2fb8be791c65c38a84221ef.
