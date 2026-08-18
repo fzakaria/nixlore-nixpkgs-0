@@ -1,15 +1,24 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtdeclarative: backport QTBUG-147153 InternalClass crash fix
-Date: Tue, 18 Aug 2026 09:25:09 +0000
-Message-ID: <553839.c5326235415@nixpkgs.nixlore.dev>
-In-Reply-To: <553839@nixpkgs.nixlore.dev>
-References: <553839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] gajim: 2.4.7.1 -> 2.5.0
+Date: Tue, 18 Aug 2026 09:26:38 +0000
+Message-ID: <553848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553839#issuecomment-5326235415
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553848
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to merge this because we are about to start a staging cycle, but PLEASE next time you find a bug (and anyone else reading this) have some respect for people and don't make them read two screens of barely coherent claudese to figure out "backport from 6.11.2, fixes crashing in noctalia".
+Bot-based backport to `release-26.05`, triggered by a label in #542331.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553848
+base-commit: c69ae8fb8faeb3472fd11234ba55a70ac3601f9b
