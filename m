@@ -1,25 +1,30 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trilium: declare as unfree because of CKEditor premium features
-Date: Tue, 18 Aug 2026 15:00:00 +0000
-Message-ID: <553729.rc3805280645@nixpkgs.nixlore.dev>
-In-Reply-To: <553729.rc3801454075@nixpkgs.nixlore.dev>
-References: <553729@nixpkgs.nixlore.dev> <553729.rc3801454075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi: wrap ya with runtime dependencies
+Date: Tue, 18 Aug 2026 15:00:55 +0000
+Message-ID: <553954.c5330033594@nixpkgs.nixlore.dev>
+In-Reply-To: <553954@nixpkgs.nixlore.dev>
+References: <553954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553729#discussion_r3805280645
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553954#issuecomment-5330033594
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tr/trilium-desktop/package.nix b/pkgs/by-name/tr/trilium-desktop/package.nix
-> @@ -41,7 +41,10 @@ let
->    meta = {
->      description = "Hierarchical note taking application with focus on building large personal knowledge bases";
->      homepage = "https://triliumnotes.org/";
-> -    license = lib.licenses.agpl3Plus;
-> +    license = with lib.licenses; [
-> +      agpl3Plus # trilium code
-> +      unfree # ckeditor5-premium-features dependency, which is part of the prebuilt binary
+@eljamm wants to merge this PR.
 
-@eclairevoyant , that release is planned for tomorrow or the day after.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: eljamm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eljamm is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
