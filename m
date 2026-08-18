@@ -1,49 +1,65 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluesky-pds: 0.4.5009 -> 0.4.5027
-Date: Tue, 18 Aug 2026 15:51:38 +0000
-Message-ID: <553977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluesky-pds: 0.4.5009 -> 0.4.5027
+Date: Tue, 18 Aug 2026 15:51:39 +0000
+Message-ID: <553977.patch.3e2abb1c6243@nixpkgs.nixlore.dev>
+In-Reply-To: <553977@nixpkgs.nixlore.dev>
+References: <553977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553977/commits/3e2abb1c6243f1ee90f582e33bb80e54763e6599
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/bluesky-social/pds/compare/v0.4.5009...v0.4.5027
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553977
-base-commit: f6df26fa79041f0854e162b9d5f8efe5fdc02b7e
+ pkgs/by-name/bl/bluesky-pds/package.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/bl/bluesky-pds/package.nix b/pkgs/by-name/bl/bluesky-pds/package.nix
+index c9db0432d2d5..9850aa42dfed 100644
+--- a/pkgs/by-name/bl/bluesky-pds/package.nix
++++ b/pkgs/by-name/bl/bluesky-pds/package.nix
+@@ -28,25 +28,17 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pds";
+-  version = "0.4.5009";
++  version = "0.4.5027";
+ 
+   src = fetchFromGitHub {
+     owner = "bluesky-social";
+     repo = "pds";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-3IEbVn7ThiVL7E2fXMHzsRSLT7Tm1eiX8bPQ88rJCvs=";
++    hash = "sha256-XHHVeowq0SYLyhascy0380swKBvfX5vJDvwR2BJGnnY=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/service";
+ 
+-  patchFlags = [ "-p2" ];
+-  patches = [
+-    (fetchpatch2 {
+-      url = "https://github.com/bluesky-social/pds/commit/f8de5f08900c42023b01a4d10995556f16d05145.patch?full_index=1";
+-      hash = "sha256-E0mWvLWQ4lFjkFgqtmMIESpNH7PSAB/QpSqxIwsj6Q8=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     makeBinaryWrapper
+     nodejs
+@@ -69,12 +61,10 @@ stdenv.mkDerivation (finalAttrs: {
+       version
+       src
+       sourceRoot
+-      patchFlags
+-      patches
+       ;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-BTSMmGhLpQ6KrI7/XfinRwe8ap7btIrPa55f6HB63M8=";
++    hash = "sha256-T0yqfY6b+Kfti5cIWH++QFh3cII9znBcf6kkZCwLSZg=";
+   };
+ 
+   buildPhase = ''
