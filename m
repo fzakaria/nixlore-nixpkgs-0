@@ -1,15 +1,15 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Proton VPN: update Linux and Darwin packages
-Date: Tue, 18 Aug 2026 13:55:18 +0000
-Message-ID: <551532.c5329194534@nixpkgs.nixlore.dev>
-In-Reply-To: <551532@nixpkgs.nixlore.dev>
-References: <551532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] [staging] perlPackages: bulk security updates
+Date: Tue, 18 Aug 2026 14:49:44 +0000
+Message-ID: <551221.c5329891608@nixpkgs.nixlore.dev>
+In-Reply-To: <551221@nixpkgs.nixlore.dev>
+References: <551221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551532#issuecomment-5329194534
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551221#issuecomment-5329891608
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will check this out again in the coming days and I will let you know.
+Uh, I'm sorry about the `staging..master` commits.  I'll make them disappear from the GitHub UI later.
