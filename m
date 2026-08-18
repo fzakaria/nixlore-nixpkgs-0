@@ -1,54 +1,86 @@
-From: "AhmedAmrNabil" <AhmedAmrNabil@users.noreply.github.com>
+From: "AhmedAmrNabil" <ahmedamr24680@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] liborigin: init at 3.0.4
-Date: Tue, 18 Aug 2026 20:34:04 +0000
-Message-ID: <554055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] liborigin: init at 3.0.4
+Date: Tue, 18 Aug 2026 20:34:05 +0000
+Message-ID: <554055.patch.1b389db19928@nixpkgs.nixlore.dev>
+In-Reply-To: <554055@nixpkgs.nixlore.dev>
+References: <554055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554055/commits/1b389db19928ff0a26366ceabdd1281c1ddbec3d
 X-GitHub-Login: AhmedAmrNabil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the `laborigin` library (Library for reading OriginLab project files).
-
-This package is a dependency of KDE Labplot and is being packaged as part of the work to bring Labplot into nixpkgs / NGI Forge.
-
-Homepage: https://sourceforge.net/projects/liborigin
-
-This work is done as part of Summer of Nix 2026.
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554055
-base-commit: 2efe0c93385951709aec129291dc651e12cd137a
+ .../liborigin/001-fix-pkg-config-file.patch   | 14 +++++++
+ pkgs/by-name/li/liborigin/package.nix         | 38 +++++++++++++++++++
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/li/liborigin/001-fix-pkg-config-file.patch
+ create mode 100644 pkgs/by-name/li/liborigin/package.nix
+
+diff --git a/pkgs/by-name/li/liborigin/001-fix-pkg-config-file.patch b/pkgs/by-name/li/liborigin/001-fix-pkg-config-file.patch
+new file mode 100644
+index 000000000000..76f658f3752d
+--- /dev/null
++++ b/pkgs/by-name/li/liborigin/001-fix-pkg-config-file.patch
+@@ -0,0 +1,14 @@
++diff --git a/liborigin.pc.in b/liborigin.pc.in
++index 80cd898..69d6b8f 100644
++--- a/liborigin.pc.in
+++++ b/liborigin.pc.in
++@@ -1,7 +1,7 @@
++ prefix=@CMAKE_INSTALL_PREFIX@
++ exec_prefix=${prefix}
++-libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
++-includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
+++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
+++includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
++ 
++ Name: liborigin
++ Description: Library for reading OriginLab files
+\ No newline at end of file
+diff --git a/pkgs/by-name/li/liborigin/package.nix b/pkgs/by-name/li/liborigin/package.nix
+new file mode 100644
+index 000000000000..bf0e1c3fd5fd
+--- /dev/null
++++ b/pkgs/by-name/li/liborigin/package.nix
+@@ -0,0 +1,38 @@
++{
++  stdenv,
++  fetchurl,
++  cmake,
++  lib,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "liborigin";
++  version = "3.0.4";
++
++  src = fetchurl {
++    url = "https://sourceforge.net/projects/liborigin/files/liborigin/3.0/liborigin-${finalAttrs.version}.tar.gz";
++    hash = "sha256-sb819y45iSrTUb7Uo+ckrubPpnMoHeoseMzrkEKnTlc=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  patches = [
++    ./001-fix-pkg-config-file.patch
++  ];
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  meta = {
++    description = "Library for reading OriginLab OPJ project files";
++    homepage = "https://sourceforge.net/projects/liborigin";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [
++      AhmedAmr
++    ];
++    teams = with lib.teams; [ ngi ];
++    platforms = lib.platforms.all;
++    sourceProvenance = [ lib.sourceTypes.fromSource ];
++  };
++})
