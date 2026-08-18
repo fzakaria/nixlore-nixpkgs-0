@@ -1,49 +1,67 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gfan: modernize, 0.7->0.8beta
-Date: Tue, 18 Aug 2026 23:19:23 +0000
-Message-ID: <554108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gfan: modernize
+Date: Tue, 18 Aug 2026 23:19:24 +0000
+Message-ID: <554108.patch.ed334515dd5b@nixpkgs.nixlore.dev>
+In-Reply-To: <554108@nixpkgs.nixlore.dev>
+References: <554108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554108/commits/ed334515dd5b78f17cd4a02b418a78eb2e77add6
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Macaulay2 v1.26.11, which will release in November, will require some functionality from this latest build of Gfan.  I had an email exchange with the author (of Gfan), who told me that he's not sure there v0.8 will release before November, so this is a precaution against that not happening in time.  As far as I can tell, it's totally backward-compatible, so I don't see any issue arising from this upgrade.  The Clang patch is distilled from [Macaulay2 \#4643](https://github.com/Macaulay2/M2/pull/4643)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554108
-base-commit: d2dbdf997c7e0e3b16da918e83b9eaddaa468890
+ pkgs/by-name/gf/gfan/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/gf/gfan/package.nix b/pkgs/by-name/gf/gfan/package.nix
+index e01e3d8d5b7c..4e9cbda1c691 100644
+--- a/pkgs/by-name/gf/gfan/package.nix
++++ b/pkgs/by-name/gf/gfan/package.nix
+@@ -11,9 +11,12 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "gfan";
+   version = "0.7";
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   src = fetchurl {
+     url = "https://home.math.au.dk/jensen/software/gfan/gfan${finalAttrs.version}.tar.gz";
+-    sha256 = "sha256-q4M3V+Hk1KmGYvSqaROUAT6poib2QWuPhWU1bW/MmJ4=";
++    hash = "sha256-q4M3V+Hk1KmGYvSqaROUAT6poib2QWuPhWU1bW/MmJ4=";
+   };
+ 
+   patches = [
+@@ -28,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (fetchpatch {
+       name = "clang-fix-miscompilation.patch";
+       url = "https://raw.githubusercontent.com/sagemath/sage/eea1f59394a5066e9acd8ae39a90302820914ee3/build/pkgs/gfan/patches/nodel.patch";
+-      sha256 = "sha256-RrncSgFyrBIk/Bwe3accxiJ2rpOSJKQ84cV/uBvQsDc=";
++      hash = "sha256-RrncSgFyrBIk/Bwe3accxiJ2rpOSJKQ84cV/uBvQsDc=";
+     })
+   ]
+   ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
+@@ -64,8 +67,10 @@ stdenv.mkDerivation (finalAttrs: {
+   # The test runner still exits successfully when there are failed tests, so check
+   # stdout to see if anything failed.
+   checkPhase = ''
++    runHook preCheck
+     make check | tee "$TMPDIR/test.log"
+     ! grep -q "Failed tests:" "$TMPDIR/test.log"
++    runHook postCheck
+   '';
+ 
+   meta = {
+@@ -73,8 +78,8 @@ stdenv.mkDerivation (finalAttrs: {
+     license =
+       with lib.licenses;
+       OR [
+-        gpl2
+-        gpl3
++        gpl2Only
++        gpl3Only
+       ];
+     maintainers = [ lib.maintainers.raskin ];
+     platforms = lib.platforms.unix;
