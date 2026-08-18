@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] python3Packages.crypto{datahub,parser,lyzer}: 1.1.0 -> 1.2.1
-Date: Tue, 18 Aug 2026 07:39:31 +0000
-Message-ID: <553828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.cryptodatahub: 1.1.0 -> 1.2.1
+Date: Tue, 18 Aug 2026 07:39:32 +0000
+Message-ID: <553828.patch.344d0820d88e@nixpkgs.nixlore.dev>
+In-Reply-To: <553828@nixpkgs.nixlore.dev>
+References: <553828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553828/commits/344d0820d88ef7531ccb298936e83a7b1f19cdbf
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #532213.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2dc5868ed98ba5ddac598ad57f5a1f3f0e60b38f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/553828
-base-commit: 29d87be2ee9a2bd7a68a6c3b2d24d4c29652b729
+ pkgs/development/python-modules/cryptodatahub/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cryptodatahub/default.nix b/pkgs/development/python-modules/cryptodatahub/default.nix
+index a07509e65f98..f1b83ac239f4 100644
+--- a/pkgs/development/python-modules/cryptodatahub/default.nix
++++ b/pkgs/development/python-modules/cryptodatahub/default.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "cryptodatahub";
+-  version = "1.1.0";
++  version = "1.2.1";
+   pyproject = true;
+ 
+   src = fetchFromGitLab {
+     owner = "coroner";
+     repo = "cryptodatahub";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Tz2VbWS5/sGjRsOKR7eWpWAJVNv1QMSjkepI7fVZq6w=";
++    hash = "sha256-Zu8E3k6jHFK+IIHWOalmdv/mPGhT7JjgjFkGiLxA4iI=";
+   };
+ 
+   build-system = [
