@@ -1,15 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "thbemme" <thbemme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] dump_syms: 2.3.8 -> 2.3.9
-Date: Tue, 18 Aug 2026 13:09:15 +0000
-Message-ID: <553653.merged.1787058555@nixpkgs.nixlore.dev>
-In-Reply-To: <553653@nixpkgs.nixlore.dev>
-References: <553653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librewolf-unwrapped: 153.0.4-1 -> 154.0-2
+Date: Tue, 18 Aug 2026 13:10:33 +0000
+Message-ID: <553838.c5328635213@nixpkgs.nixlore.dev>
+In-Reply-To: <553838@nixpkgs.nixlore.dev>
+References: <553838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553653
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553838#issuecomment-5328635213
+X-GitHub-Login: thbemme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e35daa58ea5febcd669ea89b1c22fd36920844bc.
+Should we switch to fetchFromForgejo in `src.nix` as Librewolf source code is now hosted on [librewolf.dev](https://librewolf.dev/librewolf/source)?
+
+ie:
+```nix
+  source = fetchFromForgejo (
+    src.source
+    // {
+      domain = "librewolf.dev";
+      owner = "librewolf";
+      repo = "source";
+      fetchSubmodules = true;
+    }
+  );
+```
