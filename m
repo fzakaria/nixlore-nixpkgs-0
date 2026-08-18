@@ -1,39 +1,39 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/27] cosmic-applets: 1.5.0 -> 1.6.0
-Date: Tue, 18 Aug 2026 22:43:32 +0000
-Message-ID: <554099.patch.3e3f06a6b71b@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/27] cosmic-app-library: 1.5.0 -> 1.6.0
+Date: Tue, 18 Aug 2026 22:43:33 +0000
+Message-ID: <554099.patch.0df562b87691@nixpkgs.nixlore.dev>
 In-Reply-To: <554099@nixpkgs.nixlore.dev>
 References: <554099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554099/commits/3e3f06a6b71bda1be49d1e40977abbf904439b1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554099/commits/0df562b8769199859b816bb14bdfd1f5d70b56a1
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-applets/package.nix | 4 ++--
+ pkgs/by-name/co/cosmic-app-library/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-applets/package.nix b/pkgs/by-name/co/cosmic-applets/package.nix
-index 4351f33a6ff7..87c1015de263 100644
---- a/pkgs/by-name/co/cosmic-applets/package.nix
-+++ b/pkgs/by-name/co/cosmic-applets/package.nix
-@@ -20,14 +20,14 @@
+diff --git a/pkgs/by-name/co/cosmic-app-library/package.nix b/pkgs/by-name/co/cosmic-app-library/package.nix
+index 37fd626f8662..0426313c4af3 100644
+--- a/pkgs/by-name/co/cosmic-app-library/package.nix
++++ b/pkgs/by-name/co/cosmic-app-library/package.nix
+@@ -11,14 +11,14 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-applets";
+   pname = "cosmic-app-library";
 -  version = "1.5.0";
 +  version = "1.6.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
      owner = "pop-os";
-     repo = "cosmic-applets";
+     repo = "cosmic-app-library";
      tag = "epoch-${finalAttrs.version}";
--    hash = "sha256-yZ9mm/FviohT5PhpNDjOxrJcf2Fjn4goTB9zkfgHRek=";
-+    hash = "sha256-sy+fX6hqwkuU0HlcyObxDds+jhmP68RfmrDC5PW6VpA=";
+-    hash = "sha256-MW/p9ufEofcKr350KDZLqXxpxgFrISSPgH6cFqT7TOI=";
++    hash = "sha256-9Swwvo1yny2PWK9n6NqH8tC/lOYplhNJXiENrhl+++U=";
    };
  
-   cargoHash = "sha256-xgpsIynrVcN62IQ++ABZqqbP0ak86eQYTc1SCSxy2l4=";
+   cargoHash = "sha256-Lq1Gs1/dcIxfWM4jNIH2qGu94HCC+JKxFdUTb/MDHzg=";
