@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] deezer-desktop: 7.1.230 -> 7.1.300
-Date: Tue, 18 Aug 2026 22:35:06 +0000
-Message-ID: <554097@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deezer-desktop: 7.1.230 -> 7.1.300
+Date: Tue, 18 Aug 2026 22:35:07 +0000
+Message-ID: <554097.patch.84f2a0e506d4@nixpkgs.nixlore.dev>
+In-Reply-To: <554097@nixpkgs.nixlore.dev>
+References: <554097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554097/commits/84f2a0e506d4d2265a229c698e1d18c893c65aa4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #553896.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 346fbb535d54beda8d6bdca89c65bf785273c04d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554097
-base-commit: 6390f89a0eabe311d7ad97448a82439d23119f87
+ pkgs/by-name/de/deezer-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/de/deezer-desktop/package.nix b/pkgs/by-name/de/deezer-desktop/package.nix
+index 8ae67c4a07b7..748f1fc59a79 100644
+--- a/pkgs/by-name/de/deezer-desktop/package.nix
++++ b/pkgs/by-name/de/deezer-desktop/package.nix
+@@ -8,15 +8,15 @@
+ }:
+ 
+ let
+-  version = "7.1.230";
++  version = "7.1.300";
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://github.com/aunetx/deezer-linux/releases/download/v${version}/deezer-desktop-${version}-x64.tar.xz";
+-      hash = "sha256-OP5ceyGQQFRgW1GZPElxdjkYikNVMkvomkXCr9dD67Y=";
++      hash = "sha256-6vS0jh8eaiZTMYbC/gvaTVGy/VuH1pfhRkbwzg/LJ2k=";
+     };
+     aarch64-linux = fetchurl {
+       url = "https://github.com/aunetx/deezer-linux/releases/download/v${version}/deezer-desktop-${version}-arm64.tar.xz";
+-      hash = "sha256-IiUZgMHdhkU0B5uDLARHpcCUxlsZ4+rj5sAKJXZpcBw=";
++      hash = "sha256-KNs7rk1LCFhaKhgsw87WrKIMHTvP4mESZPuBgc002+Y=";
+     };
+   };
+ 
