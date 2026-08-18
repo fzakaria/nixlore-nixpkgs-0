@@ -1,15 +1,27 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] haskellPackages.*: drop some inactive maintainers
-Date: Tue, 18 Aug 2026 16:53:47 +0000
-Message-ID: <553837.c5331388126@nixpkgs.nixlore.dev>
-In-Reply-To: <553837@nixpkgs.nixlore.dev>
-References: <553837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml-solo5: init at 1.3.3
+Date: Tue, 18 Aug 2026 16:54:37 +0000
+Message-ID: <553960.rc3806177022@nixpkgs.nixlore.dev>
+In-Reply-To: <553960.rc3806089593@nixpkgs.nixlore.dev>
+References: <553960@nixpkgs.nixlore.dev> <553960.rc3806089593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553837#issuecomment-5331388126
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553960#discussion_r3806177022
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's fine to remove me from the list of active maintainers. I usually don't pay much attention to large extensive threads (such as the branch merge PRs).
+> diff --git a/pkgs/development/ocaml-modules/ocaml-solo5/default.nix b/pkgs/development/ocaml-modules/ocaml-solo5/default.nix
+> @@ -0,0 +1,142 @@
+> [...]
+> +      doCheck = true;
+> +      checkPhase = ''
+> +        runHook preCheck
+> +        dune runtest
+> +        runHook postCheck
+> +      '';
+> +
+> +      installPhase = ''
+
+~~the unikernel is already executed in `dune runtest` so not needed~~ need to specify alias
