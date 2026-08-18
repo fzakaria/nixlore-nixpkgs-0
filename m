@@ -1,15 +1,24 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] python3Packages.crypto{datahub,parser,lyzer}: 1.1.0 -> 1.2.1
-Date: Tue, 18 Aug 2026 07:48:52 +0000
-Message-ID: <553828.c5325204325@nixpkgs.nixlore.dev>
-In-Reply-To: <553828@nixpkgs.nixlore.dev>
-References: <553828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] badkeys: 0.0.18 -> 0.0.19
+Date: Tue, 18 Aug 2026 07:51:23 +0000
+Message-ID: <553833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553828#issuecomment-5325204325
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553833
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-26.05`, triggered by a label in #545875.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553833
+base-commit: 29d87be2ee9a2bd7a68a6c3b2d24d4c29652b729
