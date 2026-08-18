@@ -1,40 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.genai-prices: 0.1.1 -> 0.1.3
-Date: Tue, 18 Aug 2026 12:32:10 +0000
-Message-ID: <553903.patch.b1f1795b93f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pydantic-graph: 2.27.0 -> 2.31.1
+Date: Tue, 18 Aug 2026 12:32:11 +0000
+Message-ID: <553903.patch.dd9e7c3ffd6b@nixpkgs.nixlore.dev>
 In-Reply-To: <553903@nixpkgs.nixlore.dev>
 References: <553903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553903/commits/b1f1795b93f946a0081a60f17fe2a3e85b145e03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553903/commits/dd9e7c3ffd6b456bf0e6790a20038c1be1a3c11a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pydantic/genai-prices/compare/v0.1.1...v0.1.3
+Diff: https://github.com/pydantic/pydantic-ai/compare/v2.27.0...v2.31.1
+
+Changelog: https://github.com/pydantic/pydantic-ai/releases/tag/v2.31.1
 ---
- pkgs/development/python-modules/genai-prices/default.nix | 4 ++--
+ pkgs/development/python-modules/pydantic-graph/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/genai-prices/default.nix b/pkgs/development/python-modules/genai-prices/default.nix
-index 11ce67ede9e3..100535ed84f8 100644
---- a/pkgs/development/python-modules/genai-prices/default.nix
-+++ b/pkgs/development/python-modules/genai-prices/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/pydantic-graph/default.nix b/pkgs/development/python-modules/pydantic-graph/default.nix
+index e4ed517a2250..86b783960c69 100644
+--- a/pkgs/development/python-modules/pydantic-graph/default.nix
++++ b/pkgs/development/python-modules/pydantic-graph/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "genai-prices";
--  version = "0.1.1";
-+  version = "0.1.3";
+   pname = "pydantic-graph";
+-  version = "2.27.0";
++  version = "2.31.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "pydantic";
-     repo = "genai-prices";
+     repo = "pydantic-ai";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-X7WWTm/kRaSUgNzbR1DhfJaujF+tS7ye4VFM/Vy/MH0=";
-+    hash = "sha256-9fXJ+ZcQ7v2EjRx5LQVNsOSK32T4h0cAp4dKTTDRlpo=";
+-    hash = "sha256-9T1y3PARJVPdfVHaAVz1ApPIyCjijxYgvqM/enbgVaU=";
++    hash = "sha256-9kAUDDstOJP+s/eRZ6DtS7tZ16zIz7yxDpNJtAYiEmw=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/packages/python";
+   sourceRoot = "${finalAttrs.src.name}/pydantic_graph";
