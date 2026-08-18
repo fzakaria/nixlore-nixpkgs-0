@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-client-cli: 1.24.7 -> 1.24.8
-Date: Tue, 18 Aug 2026 21:57:32 +0000
-Message-ID: <554015.r4966132082@nixpkgs.nixlore.dev>
-In-Reply-To: <554015@nixpkgs.nixlore.dev>
-References: <554015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurea: 1.6.1 -> 1.7.0
+Date: Tue, 18 Aug 2026 21:58:34 +0000
+Message-ID: <553981.r4966141870@nixpkgs.nixlore.dev>
+In-Reply-To: <553981@nixpkgs.nixlore.dev>
+References: <553981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554015#pullrequestreview-4966132082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553981#pullrequestreview-4966141870
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
