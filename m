@@ -1,37 +1,53 @@
 From: "wrvsrx" <wrvsrx@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lark-cli: version metaData fetch derivation name
-Date: Tue, 18 Aug 2026 16:16:15 +0000
-Message-ID: <553983.patch.f52b70ac962b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lark-cli: 1.0.58 -> 1.0.88
+Date: Tue, 18 Aug 2026 16:16:16 +0000
+Message-ID: <553983.patch.1965d04b6001@nixpkgs.nixlore.dev>
 In-Reply-To: <553983@nixpkgs.nixlore.dev>
 References: <553983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553983/commits/f52b70ac962bb020408e77ac905843f93c9a8c8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553983/commits/1965d04b6001512b639b9ab1652d3b80cba6b4bb
 X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inherit the package version into the metaData fetchurl call so the fixed-output derivation name changes on every release.
-
-Previously the derivation name was always meta_data.json, so after a version bump Nix would keep reusing the old cached store path (same name plus same stale hash) and silently build against the old meta_data.json even if the upstream content had changed.
-
-With the version in the name, a release whose meta_data.json content changed but whose hash was not updated now fails the fetchurl hash check loudly instead of quietly using the stale metadata.
 ---
- pkgs/by-name/la/lark-cli/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/la/lark-cli/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/la/lark-cli/package.nix b/pkgs/by-name/la/lark-cli/package.nix
-index f857827a96f1..6abd1b6077f2 100644
+index 6abd1b6077f2..109899b80d1f 100644
 --- a/pkgs/by-name/la/lark-cli/package.nix
 +++ b/pkgs/by-name/la/lark-cli/package.nix
-@@ -26,7 +26,8 @@ buildGoModule (finalAttrs: {
+@@ -10,7 +10,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "lark-cli";
+-  version = "1.0.58";
++  version = "1.0.88";
+ 
+   __structuredAttrs = true;
+ 
+@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
+     owner = "larksuite";
+     repo = "cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MqaxcmzX/79vM2EI8wD4ZAFsUfqWvPAovlpmuDP1IWU=";
++    hash = "sha256-MRaFOq+0+ieNPG23ncYot/kp5hyWER7bX95I+trLHbw=";
+   };
+ 
+-  vendorHash = "sha256-M0/Y62Y+M/P1B/YIDjX5bEyB/GKihCWQakTWVd7zvBg=";
++  vendorHash = "sha256-WClES7ilNmQ0018Qf13tNHouE/SIwh99MaewZ7VGQ2E=";
+ 
    subPackages = [ "." ];
  
-   metaData = fetchurl {
--    name = "meta_data.json";
-+    pname = "meta_data.json";
-+    inherit (finalAttrs) version;
+@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
+     pname = "meta_data.json";
+     inherit (finalAttrs) version;
      url = "https://open.feishu.cn/api/tools/open/api_definition?protocol=meta&client_version=v${finalAttrs.version}";
-     hash = "sha256-ihPrq/VzFIBnlrKxE2762NpQZzBRk7ylM3Mvg0iJfCE=";
+-    hash = "sha256-ihPrq/VzFIBnlrKxE2762NpQZzBRk7ylM3Mvg0iJfCE=";
++    hash = "sha256-JEt2n3mcTNMuZf81c9VyoruABrgXVz5u6SxHg+lTWDI=";
      postFetch = ''
+       ${lib.getExe jq} -S ".data" "$out" > normalized
+       mv normalized "$out"
