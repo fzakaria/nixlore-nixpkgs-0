@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rsyslog: fix imjournal invalidation reopen busy-loop
-Date: Tue, 18 Aug 2026 12:37:01 +0000
-Message-ID: <553864.c5328253164@nixpkgs.nixlore.dev>
-In-Reply-To: <553864@nixpkgs.nixlore.dev>
-References: <553864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kmscon: remove dash usage
+Date: Tue, 18 Aug 2026 12:37:02 +0000
+Message-ID: <553900.r4961048475@nixpkgs.nixlore.dev>
+In-Reply-To: <553900@nixpkgs.nixlore.dev>
+References: <553900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553864#issuecomment-5328253164
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553900#pullrequestreview-4961048475
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #553906
+Approved.
+
+Reviewed-by: ccicnce113424 <ccicnce113424@users.noreply.github.com>
