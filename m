@@ -1,15 +1,15 @@
 From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] iocaine: 2.5.1 -> 3.5.1; nixos/iocaine: init module
-Date: Sun, 16 Aug 2026 22:28:04 +0000
-Message-ID: <527821.c5309988998@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 06:03:51 +0000
+Message-ID: <527821.c5324270771@nixpkgs.nixlore.dev>
 In-Reply-To: <527821@nixpkgs.nixlore.dev>
 References: <527821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527821#issuecomment-5309988998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527821#issuecomment-5324270771
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-reworded the first commit to remove the `iocaine_2` mention
+rebased on master
