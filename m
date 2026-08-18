@@ -1,15 +1,15 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mango: 0.16.0 -> 0.16.1, maintainer: drop yvnth and add samiser
-Date: Tue, 18 Aug 2026 10:23:52 +0000
-Message-ID: <553644.c5326865638@nixpkgs.nixlore.dev>
-In-Reply-To: <553644@nixpkgs.nixlore.dev>
-References: <553644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.m2crypto: 0.48.0 -> 0.49.0
+Date: Tue, 18 Aug 2026 10:24:06 +0000
+Message-ID: <553819.merged.1787048646@nixpkgs.nixlore.dev>
+In-Reply-To: <553819@nixpkgs.nixlore.dev>
+References: <553819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553644#issuecomment-5326865638
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553819
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes but i forgot that this version bump already existed lol, i can add myself as a maintainer in a separate pr
+Merged into master as f8829f2fd4906b34154a62a563188430871a5ba7.
