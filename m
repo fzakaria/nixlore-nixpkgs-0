@@ -1,8 +1,8 @@
 From: "raducu427" <raducu427@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] sweet plasma style theme for kde
-Date: Tue, 18 Aug 2026 21:56:37 +0000
-Message-ID: <554080.closed.1787090197@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 21:57:12 +0000
+Message-ID: <554080.reopened.1787090232@nixpkgs.nixlore.dev>
 In-Reply-To: <554080@nixpkgs.nixlore.dev>
 References: <554080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
