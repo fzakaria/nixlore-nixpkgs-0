@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "prescientmoon" <prescientmoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite: 0-unstable-2026-07-18 -> 0-unstable-2026-08-16
-Date: Mon, 17 Aug 2026 23:35:55 +0000
-Message-ID: <547190.merged.1787009755@nixpkgs.nixlore.dev>
-In-Reply-To: <547190@nixpkgs.nixlore.dev>
-References: <547190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] (Draft) NixOS vars
+Date: Tue, 18 Aug 2026 15:23:16 +0000
+Message-ID: <547171.rc3805477158@nixpkgs.nixlore.dev>
+In-Reply-To: <547171.rc3785282802@nixpkgs.nixlore.dev>
+References: <547171@nixpkgs.nixlore.dev> <547171.rc3785282802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547190
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#discussion_r3805477158
+X-GitHub-Login: prescientmoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d056c4caf9581067447a9674534592ee5d758f49.
+> diff --git a/nixos/modules/security/vars.nix b/nixos/modules/security/vars.nix
+> @@ -0,0 +1,342 @@
+> [...]
+> +
+> +        deploy = lib.mkOption {
+> +          description = ''
+> +            Whether the file should be deployed to the target machine. Disable
+> +            this if the generated file is only used as an input to other
+> +            generators.
+> +
+> +            This option is not currently used by the CLI.
+
+That comment was outdated! Thanks for pointing it out.
