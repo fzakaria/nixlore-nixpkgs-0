@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] mediawiki: fix postgres external database dbAddr host
-Date: Tue, 18 Aug 2026 10:33:33 +0000
-Message-ID: <553869.closed.1787049213@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 10:33:34 +0000
+Message-ID: <553869.reopened.1787049214@nixpkgs.nixlore.dev>
 In-Reply-To: <553869@nixpkgs.nixlore.dev>
 References: <553869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
