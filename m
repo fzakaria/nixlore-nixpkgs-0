@@ -1,17 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lark-cli: 1.0.58 -> 1.0.88, build API registry from the official release binary
-Date: Tue, 18 Aug 2026 19:01:20 +0000
-Message-ID: <554000.c5332731241@nixpkgs.nixlore.dev>
-In-Reply-To: <554000@nixpkgs.nixlore.dev>
-References: <554000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gst_all_1.gst-libav: refactor mesonFlags and remove empty -dev output
+Date: Tue, 18 Aug 2026 19:03:08 +0000
+Message-ID: <553947.r4964758383@nixpkgs.nixlore.dev>
+In-Reply-To: <553947@nixpkgs.nixlore.dev>
+References: <553947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554000#issuecomment-5332731241
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553947#pullrequestreview-4964758383
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks like a crime, but I guess there's no other way if we want to keep auto updates...
+Approved.
 
-In the meantime, please read and comply with the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
