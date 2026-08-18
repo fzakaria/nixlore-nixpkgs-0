@@ -1,48 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/23] python3Packages.webargs: migrate to finalAttrs
-Date: Tue, 18 Aug 2026 15:18:17 +0000
-Message-ID: <553966.patch.d00f9b13e14e@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/23] python3Packages.python-velbus: add pkg-resources-backport
+Date: Tue, 18 Aug 2026 15:18:18 +0000
+Message-ID: <553966.patch.c5f6789c391f@nixpkgs.nixlore.dev>
 In-Reply-To: <553966@nixpkgs.nixlore.dev>
 References: <553966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553966/commits/d00f9b13e14e5b5123e9cacd6e7867f321f9fd24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553966/commits/c5f6789c391f56dffad2e54b724607128a54e152
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/webargs/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/python-velbus/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/webargs/default.nix b/pkgs/development/python-modules/webargs/default.nix
-index f4e6020d3b7d..ba24448c9689 100644
---- a/pkgs/development/python-modules/webargs/default.nix
-+++ b/pkgs/development/python-modules/webargs/default.nix
-@@ -19,13 +19,13 @@
-   webtest,
+diff --git a/pkgs/development/python-modules/python-velbus/default.nix b/pkgs/development/python-modules/python-velbus/default.nix
+index caa685329825..f4bb66ba4115 100644
+--- a/pkgs/development/python-modules/python-velbus/default.nix
++++ b/pkgs/development/python-modules/python-velbus/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  pkg-resources-backport,
+   pyserial,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "webargs";
-   version = "8.7.1";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-eZv5A5x2wj/Y3BlREHp1qeVhIDwV1q6PicHkbiNGNsE=";
+@@ -15,7 +16,10 @@ buildPythonPackage rec {
+     hash = "sha256-3eDfXPMO167QI/umLBjlHTBV67XQ8QYkg4EzfrRTw6M=";
    };
  
-@@ -61,7 +61,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Declarative parsing and validation of HTTP request objects, with built-in support for popular web frameworks";
-     homepage = "https://github.com/marshmallow-code/webargs";
-+    changelog = "https://github.com/marshmallow-code/webargs/blob/${finalAttrs.version}/CHANGELOG.rst";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ cript0nauta ];
-   };
--}
-+})
+-  propagatedBuildInputs = [ pyserial ];
++  propagatedBuildInputs = [
++    pkg-resources-backport
++    pyserial
++  ];
+ 
+   # Project has not tests
+   doCheck = false;
