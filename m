@@ -1,20 +1,30 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.options: add `mkEnabledOption`
-Date: Tue, 18 Aug 2026 17:13:16 +0000
-Message-ID: <553735.c5331596151@nixpkgs.nixlore.dev>
-In-Reply-To: <553735@nixpkgs.nixlore.dev>
-References: <553735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atheme: 7.2.12-unstable-2026-07-30 -> 7.2.12-unstable-2026-08-18
+Date: Tue, 18 Aug 2026 17:13:20 +0000
+Message-ID: <553860.c5331596829@nixpkgs.nixlore.dev>
+In-Reply-To: <553860@nixpkgs.nixlore.dev>
+References: <553860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553735#issuecomment-5331596151
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553860#issuecomment-5331596829
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `default` is the main concern, not `example`.
+@leo60228 wants to merge this PR.
 
-Yeah I just don't see a problem with `// { default = true; }` then. Consider my :-1: more concrete then.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: leo60228 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: leo60228 is a maintainer of all touched packages on the master branch.
 
-
-Not to mention I agree that even `mkEnableOption` already has issues, like lack of type-checking and the silent description pre-/suf-fix around the arg that is quite error-prone.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
