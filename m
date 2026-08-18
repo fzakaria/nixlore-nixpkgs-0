@@ -1,33 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discordchatexporter-desktop: fix build for darwin + simpler
-Date: Tue, 18 Aug 2026 06:08:07 +0000
-Message-ID: <553777.rc3801460044@nixpkgs.nixlore.dev>
-In-Reply-To: <553777.patch.692bec9edf33@nixpkgs.nixlore.dev>
-References: <553777@nixpkgs.nixlore.dev> <553777.patch.692bec9edf33@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: 1.39.1 -> 1.39.2
+Date: Tue, 18 Aug 2026 06:09:41 +0000
+Message-ID: <553809.r4957767224@nixpkgs.nixlore.dev>
+In-Reply-To: <553809@nixpkgs.nixlore.dev>
+References: <553809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553777#discussion_r3801460044
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553809#pullrequestreview-4957767224
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/discordchatexporter-desktop/package.nix b/pkgs/by-name/di/discordchatexporter-desktop/package.nix
-> @@ -23,13 +37,68 @@ buildDotnetModule (finalAttrs: {
-> [...]
->  
-> -  postFixup = ''
-> -    ln -s $out/bin/DiscordChatExporter $out/bin/discordchatexporter
-> +  executables = [ "DiscordChatExporter" ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace DiscordChatExporter.Gui/Services/SettingsService.cs \
-> +      --replace-fail 'AppContext.BaseDirectory' 'Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "discordchatexporter")'
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-This is the error I see when building on Linux.
-
-```
-       > substituteStream() in derivation discordchatexporter-desktop-2.47.3: ERROR: pattern AppContext.BaseDirectory doesn't match anything in fil
-e 'DiscordChatExporter.Gui/Services/SettingsService.cs'
-
-```
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
