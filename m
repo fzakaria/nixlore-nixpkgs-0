@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nettle_4: init at 4.0
-Date: Tue, 18 Aug 2026 14:50:32 +0000
-Message-ID: <525975.closed.1787064632@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 14:50:33 +0000
+Message-ID: <525975.reopened.1787064633@nixpkgs.nixlore.dev>
 In-Reply-To: <525975@nixpkgs.nixlore.dev>
 References: <525975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
