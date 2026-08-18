@@ -1,17 +1,24 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pigeons: init 0.2.1
-Date: Tue, 18 Aug 2026 07:14:18 +0000
-Message-ID: <553734.r4958273809@nixpkgs.nixlore.dev>
-In-Reply-To: <553734@nixpkgs.nixlore.dev>
-References: <553734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] victoriametrics: 1.149.0 -> 1.150.0
+Date: Tue, 18 Aug 2026 07:17:44 +0000
+Message-ID: <553823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553734#pullrequestreview-4958273809
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553823
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #553709.
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553823
+base-commit: b06aae4f7c4eb1f00989af44572796305fb8002c
