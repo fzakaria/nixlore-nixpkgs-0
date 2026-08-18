@@ -1,42 +1,67 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.jaconv: 0.4.1 -> 0.5.0
-Date: Tue, 18 Aug 2026 19:12:09 +0000
-Message-ID: <554025.patch.3da5766637a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python3Packages.j2lint: 1.2.0 -> 1.3.0
+Date: Tue, 18 Aug 2026 19:12:10 +0000
+Message-ID: <554025.patch.5f03283c92e2@nixpkgs.nixlore.dev>
 In-Reply-To: <554025@nixpkgs.nixlore.dev>
 References: <554025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/3da5766637a0c1627034bda90cd9fb17342dd6a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/5f03283c92e20bebbf962deb03d8d8e6f0543c38
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ikegami-yukino/jaconv/compare/v0.4.1...v0.5.0
-
-Changelog: https://github.com/ikegami-yukino/jaconv/blob/v0.5.0/CHANGES.rst
+Changelog: https://github.com/aristanetworks/j2lint/releases/tag/v1.3.0
 ---
- pkgs/development/python-modules/jaconv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/j2lint/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jaconv/default.nix b/pkgs/development/python-modules/jaconv/default.nix
-index f461f81bcc56..22878eaf594d 100644
---- a/pkgs/development/python-modules/jaconv/default.nix
-+++ b/pkgs/development/python-modules/jaconv/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "jaconv";
--  version = "0.4.1";
-+  version = "0.5.0";
+diff --git a/pkgs/development/python-modules/j2lint/default.nix b/pkgs/development/python-modules/j2lint/default.nix
+index 00c0f0a57b91..e8bdbb3d4d2a 100644
+--- a/pkgs/development/python-modules/j2lint/default.nix
++++ b/pkgs/development/python-modules/j2lint/default.nix
+@@ -3,7 +3,6 @@
+   fetchFromGitHub,
+   jinja2,
+   lib,
+-  nix-update-script,
+   pytest-cov-stub,
+   pytestCheckHook,
+   rich,
+@@ -16,6 +15,7 @@ buildPythonPackage rec {
+   pname = "j2lint";
+   version = "1.3.0";
    pyproject = true;
- 
++
    src = fetchFromGitHub {
-     owner = "ikegami-yukino";
-     repo = "jaconv";
-     tag = "v${version}";
--    hash = "sha256-43sziwJ/SDdpLHJyGXyI5nXEofbos2W+NV7DlOpWWa8=";
-+    hash = "sha256-W8vQsMcpsozPdYGFXZyka/8f9XXF3r+yR7qHkNZOhVI=";
+     owner = "aristanetworks";
+     repo = "j2lint";
+@@ -24,6 +24,7 @@ buildPythonPackage rec {
    };
  
    build-system = [ setuptools ];
++
+   dependencies = [
+     jinja2
+     rich
+@@ -34,14 +35,17 @@ buildPythonPackage rec {
+     pytest-cov-stub
+     pytestCheckHook
+     versionCheckHook
++    typing-extensions
+   ];
+ 
+-  passthru.updateScript = nix-update-script { };
++  pythonImportsCheck = [ "j2lint" ];
+ 
+   meta = {
+-    homepage = "https://github.com/aristanetworks/j2lint";
+     description = "Jinja2 Linter CLI";
++    homepage = "https://github.com/aristanetworks/j2lint";
++    changelog = "https://github.com/aristanetworks/j2lint/releases/tag/v${version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ polyfloyd ];
++    mainProgram = "j2lint";
+   };
+ }
