@@ -1,27 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rsync: 3.4.4 -> 3.5.0
-Date: Tue, 18 Aug 2026 21:46:36 +0000
-Message-ID: <552582.rc3808165809@nixpkgs.nixlore.dev>
-In-Reply-To: <552582.rc3808059064@nixpkgs.nixlore.dev>
-References: <552582@nixpkgs.nixlore.dev> <552582.rc3808059064@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 22:13:22 +0000
+Message-ID: <552582.c5334708870@nixpkgs.nixlore.dev>
+In-Reply-To: <552582@nixpkgs.nixlore.dev>
+References: <552582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552582#discussion_r3808165809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552582#issuecomment-5334708870
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rs/rsync/package.nix b/pkgs/by-name/rs/rsync/package.nix
-> @@ -105,13 +108,34 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +        ]
-> +        # This test assumes that every Linux libc provides glibc malloc stats.
-> +        ++ lib.optional stdenv.hostPlatform.isMusl "misc-coverage"
-> +        # These require a native compiler and dynamic interposition.
-> +        ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-> +          "link-dest-symlink-enotsup"
-> +          "partial-protected-regular-retry-linux"
-> +        ]
-
-`pkgsCross.aarch64-multiplatform.rsync` passes on my end without this
+_(btw, I'm going out of coverage for a few days, don't consider my inactivity blocking)_
