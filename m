@@ -1,43 +1,24 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-graphics-compiler: 2.38.2 -> 2.40.13
+Subject: [PATCH 0/4] [Backport staging-26.05] zip: fix command injection and buffer overflow
 Date: Tue, 18 Aug 2026 05:51:29 +0000
-Message-ID: <553708.c5324180405@nixpkgs.nixlore.dev>
-In-Reply-To: <553708@nixpkgs.nixlore.dev>
-References: <553708@nixpkgs.nixlore.dev>
+Message-ID: <553807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553708#issuecomment-5324180405
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553807
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Bot-based backport to `staging-26.05`, triggered by a label in #553629.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 553708`
-Commit: [`65e994d1d380995e98066c58098612d1930861bc`](https://github.com/NixOS/nixpkgs/commit/65e994d1d380995e98066c58098612d1930861bc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/65e994d1d380995e98066c58098612d1930861bc..pull/553708/head))
-Merge: [`eb99d56e8dca71fce7a5ee31f221635b255365d4`](https://github.com/NixOS/nixpkgs/commit/eb99d56e8dca71fce7a5ee31f221635b255365d4)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/32087020190/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- generic-sycl-components
-- intel-compute-runtime
-- intel-graphics-compiler
-- intel-llvm
-- intelLlvmStdenv
-- oneMath
-- onedpl
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- intel-graphics-compiler
+GitHub: https://github.com/NixOS/nixpkgs/pull/553807
+base-commit: 20390b6095ceec70c7a090dfcda7553203f7aab1
