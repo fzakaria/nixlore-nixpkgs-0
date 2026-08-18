@@ -1,38 +1,40 @@
 From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] zip: fix buffer overflow
-Date: Tue, 18 Aug 2026 05:51:32 +0000
-Message-ID: <553807.patch.6f65e77cdbba@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] zip: fix command injection
+Date: Tue, 18 Aug 2026 05:51:33 +0000
+Message-ID: <553807.patch.04c2dcfc2170@nixpkgs.nixlore.dev>
 In-Reply-To: <553807@nixpkgs.nixlore.dev>
 References: <553807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553807/commits/6f65e77cdbba1a1368f25a9283dcc410ed0d5d1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553807/commits/04c2dcfc21709e61d1740ac06cc04f3ea5ff2bde
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2018-13410
-(cherry picked from commit d06149fb16148dd0945a04045ee545cd7dc37f42)
+There is no CVE assigned yet. See:
+https://security-tracker.debian.org/tracker/TEMP-1143866-6DBA82
+
+(cherry picked from commit dd9b9f6c0b6d8f4b0a9de973958689169dd57c70)
 ---
  pkgs/by-name/zi/zip/package.nix | 8 ++++++++
  1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/by-name/zi/zip/package.nix b/pkgs/by-name/zi/zip/package.nix
-index 5a103ecef2ed..22b7bab6170a 100644
+index 22b7bab6170a..e67be89c2a9b 100644
 --- a/pkgs/by-name/zi/zip/package.nix
 +++ b/pkgs/by-name/zi/zip/package.nix
-@@ -80,6 +80,14 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/app-arch/zip/files/zip-3.0-zipnote-freeze.patch?id=d37d095fc7a2a9e4a8e904a7bf0f597fe99df85a";
-       hash = "sha256-EVr7YS3IytnCRjAYUlkg05GA/kaAY9NRFG7uDt0QLAY=";
+@@ -88,6 +88,14 @@ stdenv.mkDerivation (finalAttrs: {
+       patch = "buffer-overflow-cve-2018-13410.patch";
+       hash = "sha256-Hgy0yrBuSX2XWN1PNASQbjiXfyzSScwHQ+o0fv6Sgs4=";
      })
-+    # Fix buffer overflow (CVE-2018-13410).
-+    # See: https://seclists.org/fulldisclosure/2018/Jul/24
++    # Command injection in zip -T for specially crafted file
++    # names. See: https://seclists.org/oss-sec/2026/q3/494
 +    (fetchDebianPatch {
 +      inherit (finalAttrs) pname version;
 +      debianRevision = "16";
-+      patch = "buffer-overflow-cve-2018-13410.patch";
-+      hash = "sha256-Hgy0yrBuSX2XWN1PNASQbjiXfyzSScwHQ+o0fv6Sgs4=";
++      patch = "fix-command-injection.patch";
++      hash = "sha256-cfE98l98KkPfDS5KT/DB2bqFNPTbHBKyJ7W2+iKgaGI=";
 +    })
    ]
    ++ lib.optionals (enableNLS && !stdenv.hostPlatform.isCygwin) [ ./natspec-gentoo.patch.bz2 ];
