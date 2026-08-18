@@ -1,37 +1,36 @@
 From: "Allen Du" <spg2500@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages.hasktorch: jailbreak
-Date: Tue, 18 Aug 2026 21:37:30 +0000
-Message-ID: <554074.patch.895aa19bba68@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages.ghc-typelits-extra: disable testing
+Date: Tue, 18 Aug 2026 21:37:31 +0000
+Message-ID: <554074.patch.039e7d4321a6@nixpkgs.nixlore.dev>
 In-Reply-To: <554074@nixpkgs.nixlore.dev>
 References: <554074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554074/commits/895aa19bba68e0df0e4a3ed35646348a50e97164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554074/commits/039e7d4321a61a30567f071de51c607715a21109
 X-GitHub-Login: Ai-Ya-Ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-loosen bounds on doctest 0.25 -> 0.26. upstream changes merged
+tasty tests self-reference built typelits-extra package as a GHC module,
+which doesn't work in Nix
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/haskell-modules/configuration-nix.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 06c5be7a1fce..1ce9932a070d 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1925,6 +1925,13 @@ with haskellLib;
-   # TODO: when (likely in 25.x) Stackage bumps random to 1.3, unpin
-   ihaskell-dataframe = doJailbreak super.ihaskell-dataframe;
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index d34e419335c3..e9719c02d712 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -1023,6 +1023,11 @@ builtins.intersectAttrs super {
+   # https://github.com/plow-technologies/servant-streaming/issues/12
+   servant-streaming-server = dontCheck super.servant-streaming-server;
  
-+  # 2026-08-18: too strict bounds on doctest <0.25
-+  # https://github.com/hasktorch/hasktorch/pull/801
-+  hasktorch = lib.pipe super.hasktorch [
-+    (warnAfterVersion "0.2.2.0")
-+    doJailbreak
-+  ];
++  # testsuite (namely Tasty tests) uses built package as a GHC plugin
++  # which does not work on Nix
++  # since the path hasn't been established yet
++  ghc-typelits-extra = dontCheck super.ghc-typelits-extra;
 +
-   # Too strict version bounds on base
-   # https://github.com/gibiansky/IHaskell/issues/1217
-   ihaskell-display = doJailbreak super.ihaskell-display;
+   reanimate = overrideCabal (drv: {
+     buildTools = (drv.buildTools or [ ]) ++ [
+       # needed for testsuite
