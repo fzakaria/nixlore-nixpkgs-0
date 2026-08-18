@@ -1,42 +1,27 @@
-From: "mornepousse" <mornepousse@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failures: many packages src attribute is a 404
-Date: Fri, 14 Aug 2026 11:56:22 +0000
-Message-ID: <471645.c5293007331@nixpkgs.nixlore.dev>
-In-Reply-To: <471645@nixpkgs.nixlore.dev>
-References: <471645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Switch Prometheus to RFC42
+Date: Tue, 18 Aug 2026 05:45:13 +0000
+Message-ID: <471743.rc3801343498@nixpkgs.nixlore.dev>
+In-Reply-To: <471743.patch.a54eaa129136@nixpkgs.nixlore.dev>
+References: <471743@nixpkgs.nixlore.dev> <471743.patch.a54eaa129136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/471645#issuecomment-5293007331
-X-GitHub-Login: mornepousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/471743#discussion_r3801343498
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I went through the 56 still-unchecked entries against master (8f07226, 2026-08-14).
-About a third of them are no longer actionable.
+> diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+> @@ -5,1732 +5,119 @@
+> [...]
+> +          nativeBuildInputs = [ cfg.package.cli ];
+> +        }
+> +        ''
+> +          ln -s ${file} $out
+> +          promtool check config ${lib.optionalString (cfg.checkConfig == "syntax-only") "--syntax-only"} $out
+> +        ''
+> +    else
+> +      file;
 
-**Source fetches again — these can be ticked off (12):**
-
-`algol68g` · `attemptoClex` · `deskreen` · `grav` · `lato` · `mop` ·
-`opencascade-occt` · `openra_2019` · `rsibreak` · `rtl-sdr-osmocom` ·
-`simple64-netplay-server` · `sleek-todo`
-
-**Removed from nixpkgs entirely, so the entry is moot (7):**
-
-`cider` · `clipgrab` · `heptabase` · `ndjbdns` · `paper-gtk-theme` · `q2pro` ·
-`tewi-font`
-
-**Still 404 (31):** the rest of the unchecked list.
-
-Method: evaluated `src.urls` for each attribute on current master, expanded the
-`mirror://` schemes, and did a `HEAD` (falling back to a ranged `GET`). Worth
-knowing where that is unreliable — I excluded six entries rather than guess:
-
-- `paratype-pt-mono`, `paratype-pt-sans`, `paratype-pt-serif` resolve to a
-  `.git` URL, which answers 200 regardless of whether the fetch works.
-- `whisparr` and `xlockmore` reject `HEAD` and `GET` from curl (405/406), so
-  no conclusion either way.
-- `silverfort-client` has no plain URL in its `src`.
-
-Note `opencascade-occt` is among the fixed ones — it was blocking the five
-kicad attributes mentioned in the original list.
+Instead of a wrapper, maybe it can be moved to `system.checks`?
