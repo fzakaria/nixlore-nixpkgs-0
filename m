@@ -1,15 +1,17 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mango-lsp: init at 0.1.0
-Date: Tue, 18 Aug 2026 10:37:01 +0000
-Message-ID: <542187.closed.1787049421@nixpkgs.nixlore.dev>
-In-Reply-To: <542187@nixpkgs.nixlore.dev>
-References: <542187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bicgl: fix version scheme
+Date: Tue, 18 Aug 2026 16:25:25 +0000
+Message-ID: <542408.r4963372480@nixpkgs.nixlore.dev>
+In-Reply-To: <542408@nixpkgs.nixlore.dev>
+References: <542408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542187
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542408#pullrequestreview-4963372480
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
