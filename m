@@ -1,31 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "hauskens" <hauskens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] fetchFromTangled: init
-Date: Tue, 18 Aug 2026 13:19:39 +0000
-Message-ID: <551110.rc3804407418@nixpkgs.nixlore.dev>
-In-Reply-To: <551110.patch.585f28f4dd72@nixpkgs.nixlore.dev>
-References: <551110@nixpkgs.nixlore.dev> <551110.patch.585f28f4dd72@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: move to pkgs/by-name
+Date: Tue, 18 Aug 2026 13:20:24 +0000
+Message-ID: <551194.c5328752382@nixpkgs.nixlore.dev>
+In-Reply-To: <551194@nixpkgs.nixlore.dev>
+References: <551194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551110#discussion_r3804407418
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551194#issuecomment-5328752382
+X-GitHub-Login: hauskens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchtangled/default.nix b/pkgs/build-support/fetchtangled/default.nix
-> @@ -0,0 +1,159 @@
-> [...]
-> +            };
-> +          }
-> +        else
-> +          let
-> +            revWithTag = finalAttrs.rev;
-> +          in
-> +          {
-> +            url = "${baseUrl}/archive/${revWithTag}";
+## `nixpkgs-review` result
 
-Tested
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-* https://tangled.org/did:plc:jj6ajj6duxnlthwtnob4qyuv/archive/main.tar.gz
-* https://tangled.org/did:plc:jj6ajj6duxnlthwtnob4qyuv/archive/v0.6.6.tar.gz
-* https://tangled.org/did:plc:jj6ajj6duxnlthwtnob4qyuv/archive/refs/tags/v0.6.6.tar.gz
+Command: `nixpkgs-review pr 551194`
+Commit: `9409436a4f5af23cd5f6679a34d0955fc4f0ad8a`
