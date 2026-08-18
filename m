@@ -1,27 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] routersploit: fix build
+Subject: Re: [PATCH 0/1] python3Packages.tomlrt: 2.2.1 -> 2.2.3
 Date: Tue, 18 Aug 2026 21:59:14 +0000
-Message-ID: <553721.c5334568434@nixpkgs.nixlore.dev>
-In-Reply-To: <553721@nixpkgs.nixlore.dev>
-References: <553721@nixpkgs.nixlore.dev>
+Message-ID: <553772.merged.1787090354@nixpkgs.nixlore.dev>
+In-Reply-To: <553772@nixpkgs.nixlore.dev>
+References: <553772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553721#issuecomment-5334568434
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553772
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 553721`
-Commit: `a5b6f697f1fce90035a3cc895e2c9397ff4dfabb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- routersploit
+Merged into master as 84e54acbf5211bb6d7ee36c8e56668c740474096.
