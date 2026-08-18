@@ -1,20 +1,21 @@
-From: "hauskens" <hauskens@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infisical: move to pkgs/by-name
-Date: Tue, 18 Aug 2026 13:20:24 +0000
-Message-ID: <551194.c5328752382@nixpkgs.nixlore.dev>
-In-Reply-To: <551194@nixpkgs.nixlore.dev>
-References: <551194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fetchFromTangled: init
+Date: Tue, 18 Aug 2026 13:22:22 +0000
+Message-ID: <551110.r4961361452@nixpkgs.nixlore.dev>
+In-Reply-To: <551110@nixpkgs.nixlore.dev>
+References: <551110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551194#issuecomment-5328752382
-X-GitHub-Login: hauskens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551110#pullrequestreview-4961361452
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 551194`
-Commit: `9409436a4f5af23cd5f6679a34d0955fc4f0ad8a`
+diff w.r.t. `fetchgithub/default.nix`:
+```shell
+delta \
+	<(curl https://raw.githubusercontent.com/isabelroses/nixpkgs/fetchtangled/pkgs/build-support/fetchgithub/default.nix) \
+	<(curl https://raw.githubusercontent.com/isabelroses/nixpkgs/fetchtangled/pkgs/build-support/fetchtangled/default.nix)
+```
+diff result: https://gist.github.com/pbsds/8d895bdb7ae006603565447e32fafe16
