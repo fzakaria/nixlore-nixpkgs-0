@@ -1,22 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci: Flag mass rebuilds on staging-nixos
-Date: Tue, 18 Aug 2026 21:45:25 +0000
-Message-ID: <553786.rc3808159340@nixpkgs.nixlore.dev>
-In-Reply-To: <553786.rc3804761946@nixpkgs.nixlore.dev>
-References: <553786@nixpkgs.nixlore.dev> <553786.rc3804761946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2026-08-05 -> 2.0.0-unstable-2026-08-17
+Date: Tue, 18 Aug 2026 21:45:34 +0000
+Message-ID: <553820.r4966046494@nixpkgs.nixlore.dev>
+In-Reply-To: <553820@nixpkgs.nixlore.dev>
+References: <553820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553786#discussion_r3808159340
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553820#pullrequestreview-4966046494
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/test.yml b/.github/workflows/test.yml
-> @@ -92,6 +102,27 @@ jobs:
->                'pkgs/top-level/release-supported-systems.json',
->              ].includes(file))) core.setOutput('pr', true)
->  
-> +  github-script-tests:
+Approved.
 
-Oops, I had forgotten... #554075
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
