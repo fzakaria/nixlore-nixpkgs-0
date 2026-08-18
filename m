@@ -1,46 +1,60 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.typer-config: 1.4.3 -> 1.5.1
-Date: Tue, 18 Aug 2026 19:11:48 +0000
-Message-ID: <554025.patch.0ce49acdb4b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.typer-config: migrate to finalAttrs
+Date: Tue, 18 Aug 2026 19:11:49 +0000
+Message-ID: <554025.patch.28823ed957aa@nixpkgs.nixlore.dev>
 In-Reply-To: <554025@nixpkgs.nixlore.dev>
 References: <554025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/0ce49acdb4b7c2d9841b59b22a2dfe2d588de67a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/28823ed957aa257f23c158c5a759ab28deca7721
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/maxb2/typer-config/blob/1.5.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/typer-config/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/typer-config/default.nix            | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/typer-config/default.nix b/pkgs/development/python-modules/typer-config/default.nix
-index b3447e2bfc9d..6b51c17cf31e 100644
+index 6b51c17cf31e..3542e715fa5d 100644
 --- a/pkgs/development/python-modules/typer-config/default.nix
 +++ b/pkgs/development/python-modules/typer-config/default.nix
-@@ -14,19 +14,19 @@
+@@ -12,7 +12,7 @@
+   uv-build,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "typer-config";
--  version = "1.4.3";
-+  version = "1.5.1";
+   version = "1.5.1";
    pyproject = true;
- 
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "maxb2";
      repo = "typer-config";
-     tag = version;
--    hash = "sha256-pR32E6zdlfNpzIS4u/WOCxuqrnjDWZYiroUu92RBHVM=";
-+    hash = "sha256-gWe4Eo4WyjpQ3ZHzp1sIIo0L/EfnZMwR6EKfPtYSKuY=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-gWe4Eo4WyjpQ3ZHzp1sIIo0L/EfnZMwR6EKfPtYSKuY=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "uv_build>=0.7.19,<0.8.0" "uv_build"
-+      --replace-fail "uv_build>=0.7.19,<0.11.0" "uv_build"
-   '';
+@@ -49,7 +49,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+     schema
+   ]
+-  ++ lib.flatten (builtins.attrValues optional-dependencies);
++  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
  
-   build-system = [ uv-build ];
+   pythonImportsCheck = [ "typer_config" ];
+ 
+@@ -61,8 +61,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Utilities for working with configuration files in typer CLIs";
+     homepage = "https://github.com/maxb2/typer-config";
+-    changelog = "https://github.com/maxb2/typer-config/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/maxb2/typer-config/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
