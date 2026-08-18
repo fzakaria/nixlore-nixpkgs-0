@@ -1,17 +1,24 @@
-From: "dyegoaurelio" <dyegoaurelio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixfmt-{rfc-style,classic}: simplify removal/rename aliases
-Date: Tue, 18 Aug 2026 18:24:17 +0000
-Message-ID: <554007.r4964422214@nixpkgs.nixlore.dev>
-In-Reply-To: <554007@nixpkgs.nixlore.dev>
-References: <554007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] bluesky-pds: 0.4.5009 -> 0.4.5027
+Date: Tue, 18 Aug 2026 18:24:26 +0000
+Message-ID: <554008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554007#pullrequestreview-4964422214
-X-GitHub-Login: dyegoaurelio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554008
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #553977.
 
-Reviewed-by: dyegoaurelio <dyegoaurelio@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554008
+base-commit: 10f7ad7467d42a06f7a7f80f62c596b73b5d14cd
