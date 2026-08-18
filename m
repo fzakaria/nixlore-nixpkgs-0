@@ -1,15 +1,19 @@
-From: "LostAttractor" <LostAttractor@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2raya: 2.2.7.5 -> 2.5.16
-Date: Tue, 18 Aug 2026 08:55:48 +0000
-Message-ID: <553491.c5325914439@nixpkgs.nixlore.dev>
-In-Reply-To: <553491@nixpkgs.nixlore.dev>
-References: <553491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mutter: apply patch to fix HDR with 50.4
+Date: Tue, 18 Aug 2026 10:35:34 +0000
+Message-ID: <553545.r4960040807@nixpkgs.nixlore.dev>
+In-Reply-To: <553545@nixpkgs.nixlore.dev>
+References: <553545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553491#issuecomment-5325914439
-X-GitHub-Login: LostAttractor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553545#pullrequestreview-4960040807
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated in #553840
+Approved.
+
+Confirmed that HDR's saturation settings work properly for me with this applied on nixos-26.05.
+
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
