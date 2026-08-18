@@ -1,49 +1,74 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/systemd-boot: implement boot.loader.systemd-boot.relaxEspChecks
-Date: Tue, 18 Aug 2026 19:31:42 +0000
-Message-ID: <554031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/systemd-boot: implement boot.loader.systemd-boot.relaxEspChecks
+Date: Tue, 18 Aug 2026 19:31:43 +0000
+Message-ID: <554031.patch.a7f633a385e2@nixpkgs.nixlore.dev>
+In-Reply-To: <554031@nixpkgs.nixlore.dev>
+References: <554031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554031/commits/a7f633a385e2d6add3551d0a6db57effebc9ab12
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-I have needed this option when experimenting with weirder systems, where partition GUIDs are not set appropriately, or the filesystem is not vfat.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554031
-base-commit: cacac5ac351a010599d9f9d106acfed25a8e4c77
+ .../loader/systemd-boot/systemd-boot-builder.py   |  4 ++++
+ .../boot/loader/systemd-boot/systemd-boot.nix     | 15 +++++++++++++++
+ 2 files changed, 19 insertions(+)
+
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+index 3e917a7cf48f..e788ca541871 100644
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+@@ -31,6 +31,7 @@ DISTRO_NAME = "@distroName@"
+ NIX = "@nix@"
+ SYSTEMD = "@systemd@"
+ CONFIGURATION_LIMIT = int("@configurationLimit@")
++SYSTEMD_RELAX_ESP_CHECKS = "@relaxEspChecks@"
+ REBOOT_FOR_BITLOCKER = bool("@rebootForBitlocker@")
+ CAN_TOUCH_EFI_VARIABLES = "@canTouchEfiVariables@" == "1"
+ GRACEFUL = "@graceful@" == "1"
+@@ -502,6 +503,9 @@ def install_bootloader(args: argparse.Namespace) -> None:
+         bootctl_flags.append("--graceful")
+ 
+     if os.getenv("NIXOS_INSTALL_BOOTLOADER") == "1":
++
++        os.environ["SYSTEMD_RELAX_ESP_CHECKS"] = SYSTEMD_RELAX_ESP_CHECKS
++
+         # bootctl uses fopen() with modes "wxe" and fails if the file exists.
+         LOADER_CONF.unlink(missing_ok=True)
+ 
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+index 31590bb1101b..9de769efa9b9 100644
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+@@ -56,6 +56,7 @@ let
+       inherit (cfg)
+         consoleMode
+         graceful
++        relaxEspChecks
+         editor
+         rebootForBitlocker
+         ;
+@@ -418,6 +419,20 @@ in
+       '';
+     };
+ 
++    relaxEspChecks = mkOption {
++      default = false;
++
++      type = types.bool;
++
++      description = ''
++        Invoke `bootctl install` with the `SYSTEMD_RELAX_ESP_CHECKS` variable
++        set to 1.
++
++        This can be useful when your ESP is trying to use a filesystem other
++        than vfat, or when the partition has the incorrect partition type GUID.
++      '';
++    };
++
+     bootCounting = {
+       enable = mkEnableOption ''
+         [Automatic Boot Assessment](https://systemd.io/AUTOMATIC_BOOT_ASSESSMENT/).
