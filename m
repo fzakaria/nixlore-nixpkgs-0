@@ -1,27 +1,15 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.ocaml-solo5: init at 1.3.3
-Date: Tue, 18 Aug 2026 16:41:36 +0000
-Message-ID: <553960.rc3806089593@nixpkgs.nixlore.dev>
-In-Reply-To: <553960.patch.58751d0f35c4@nixpkgs.nixlore.dev>
-References: <553960@nixpkgs.nixlore.dev> <553960.patch.58751d0f35c4@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 16:42:58 +0000
+Message-ID: <553960.r4963487061@nixpkgs.nixlore.dev>
+In-Reply-To: <553960@nixpkgs.nixlore.dev>
+References: <553960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553960#discussion_r3806089593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553960#pullrequestreview-4963487061
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ocaml-solo5/default.nix b/pkgs/development/ocaml-modules/ocaml-solo5/default.nix
-> @@ -0,0 +1,142 @@
-> [...]
-> +      doCheck = true;
-> +      checkPhase = ''
-> +        runHook preCheck
-> +        dune runtest
-> +        runHook postCheck
-> +      '';
-> +
-> +      installPhase = ''
-
-What about running the built result in the nix build?
+Just a few quick review :)
