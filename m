@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] routersploit: fix build
-Date: Tue, 18 Aug 2026 21:13:38 +0000
-Message-ID: <553721.r4965823368@nixpkgs.nixlore.dev>
-In-Reply-To: <553721@nixpkgs.nixlore.dev>
-References: <553721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbao: 2.6.1 -> 2.6.2
+Date: Tue, 18 Aug 2026 21:16:33 +0000
+Message-ID: <553993.r4965846840@nixpkgs.nixlore.dev>
+In-Reply-To: <553993@nixpkgs.nixlore.dev>
+References: <553993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553721#pullrequestreview-4965823368
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553993#pullrequestreview-4965846840
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: brianmay <brianmay@users.noreply.github.com>
