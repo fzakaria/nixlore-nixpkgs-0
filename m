@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zapzap: 7.4 -> 7.4.2
-Date: Tue, 18 Aug 2026 18:58:27 +0000
-Message-ID: <554020.patch.7ba211b16258@nixpkgs.nixlore.dev>
-In-Reply-To: <554020@nixpkgs.nixlore.dev>
-References: <554020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reflection: init at 0.4
+Date: Tue, 18 Aug 2026 18:58:46 +0000
+Message-ID: <553858.c5332704299@nixpkgs.nixlore.dev>
+In-Reply-To: <553858@nixpkgs.nixlore.dev>
+References: <553858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554020/commits/7ba211b16258dc0ea98a0e6d93f1cbba14d5dddb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553858#issuecomment-5332704299
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/za/zapzap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/za/zapzap/package.nix b/pkgs/by-name/za/zapzap/package.nix
-index 78ed6e67013c..54e6601baebe 100644
---- a/pkgs/by-name/za/zapzap/package.nix
-+++ b/pkgs/by-name/za/zapzap/package.nix
-@@ -25,14 +25,14 @@ let
- in
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "zapzap";
--  version = "7.4";
-+  version = "7.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "rafatosta";
-     repo = "zapzap";
-     tag = finalAttrs.version;
--    hash = "sha256-ERxMgNz5g9ozp/0CrHBMQnaaQi+OOG2AppCgNNpiMQg=";
-+    hash = "sha256-8qyMUNFngWJtbyUOB6tRhXvUnZDq/yaLgM6OWdiuzxw=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 553858`
+Commit: [`f0da025ffbd8aa8538413df5747daabfd2d515fa`](https://github.com/NixOS/nixpkgs/commit/f0da025ffbd8aa8538413df5747daabfd2d515fa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f0da025ffbd8aa8538413df5747daabfd2d515fa..pull/553858/head))
+Merge: [`d4c5a20be58bf1e9078867a38bef29e83e592e21`](https://github.com/NixOS/nixpkgs/commit/d4c5a20be58bf1e9078867a38bef29e83e592e21)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/32173064006/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- reflection
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- reflection
