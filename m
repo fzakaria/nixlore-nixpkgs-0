@@ -1,178 +1,49 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] ci/github-script/check-target-branch: extract policy decision
-Date: Tue, 18 Aug 2026 02:51:37 +0000
-Message-ID: <553786.patch.3d17eabf1a6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] ci/github-script: add npm scripts
+Date: Tue, 18 Aug 2026 02:51:38 +0000
+Message-ID: <553786.patch.198d0cd4732c@nixpkgs.nixlore.dev>
 In-Reply-To: <553786@nixpkgs.nixlore.dev>
 References: <553786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553786/commits/3d17eabf1a6a9177f78e305677d86ac4efa5c6b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553786/commits/198d0cd4732c71bdf6baa76cbc9f4d9701fd6926
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is in preparation to test the extracted pure function in the next
-commit.
-
-Assisted-by: Codex gpt-5.6-sol medium
+Allows running `npm run typecheck` or `npm test`.
 ---
- .../check-target-branch-policy.ts             | 67 +++++++++++++++++++
- ci/github-script/check-target-branch.ts       | 36 +++++-----
- 2 files changed, 87 insertions(+), 16 deletions(-)
- create mode 100644 ci/github-script/check-target-branch-policy.ts
+ .github/workflows/check.yml   | 4 ++--
+ ci/github-script/package.json | 4 ++++
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/ci/github-script/check-target-branch-policy.ts b/ci/github-script/check-target-branch-policy.ts
-new file mode 100644
-index 000000000000..57334a74cfbd
---- /dev/null
-+++ b/ci/github-script/check-target-branch-policy.ts
-@@ -0,0 +1,67 @@
-+const { classify } = require('../supportedBranches.js')
-+
-+type TargetBranchPolicyFacts = {
-+  base: string
-+  head: string
-+  maxRebuildCount: number
-+  rebuildsAllTests: boolean
-+  isExemptKernelUpdate: boolean
-+  isExemptHomeAssistantUpdate: boolean
-+}
-+
-+type TargetBranchReviewDecision =
-+  | 'mass-rebuild'
-+  | 'nixos-rebuild'
-+  | 'possible-mass-rebuild'
-+  | 'skip-development-merge'
-+  | 'dismiss'
-+
-+function getTargetBranchPolicy({ base, head }: { base: string; head: string }) {
-+  const baseClassification = classify(base)
-+  const headClassification = classify(head)
-+
-+  return {
-+    shouldSkipDevelopmentMerge: headClassification.type.includes('development'),
-+    shouldCheckMassRebuild: baseClassification.type.includes('primary'),
-+  }
-+}
-+
-+function decideTargetBranchReview({
-+  base,
-+  head,
-+  maxRebuildCount,
-+  rebuildsAllTests,
-+  isExemptKernelUpdate,
-+  isExemptHomeAssistantUpdate,
-+}: TargetBranchPolicyFacts): TargetBranchReviewDecision {
-+  const baseClassification = classify(base)
-+  const headClassification = classify(head)
-+
-+  if (headClassification.type.includes('development')) {
-+    return 'skip-development-merge'
-+  }
-+
-+  if (!baseClassification.type.includes('primary')) {
-+    return 'dismiss'
-+  }
-+
-+  if (
-+    maxRebuildCount >= 1000 &&
-+    !isExemptHomeAssistantUpdate &&
-+    !isExemptKernelUpdate
-+  ) {
-+    return 'mass-rebuild'
-+  } else if (rebuildsAllTests && !isExemptKernelUpdate) {
-+    return 'nixos-rebuild'
-+  } else if (
-+    maxRebuildCount >= 500 &&
-+    !isExemptKernelUpdate &&
-+    !isExemptHomeAssistantUpdate
-+  ) {
-+    return 'possible-mass-rebuild'
-+  } else {
-+    return 'dismiss'
-+  }
-+}
-+
-+module.exports = { decideTargetBranchReview, getTargetBranchPolicy }
-diff --git a/ci/github-script/check-target-branch.ts b/ci/github-script/check-target-branch.ts
-index 0562cd09c183..bede591c4613 100644
---- a/ci/github-script/check-target-branch.ts
-+++ b/ci/github-script/check-target-branch.ts
-@@ -6,9 +6,13 @@ import type { GitHub } from '@actions/github/lib/utils'
- // They do seem quite similar, but this needs to run after eval,
- // and prepare.js obviously doesn't.
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index 8a8412701554..7ee2d0c158b7 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -159,8 +159,8 @@ jobs:
+         run: ln -s "$PWD/trusted/ci/github-script/node_modules" untrusted/ci/github-script/node_modules
+         working-directory: nixpkgs
  
--const { classify, split } = require('../supportedBranches.js')
-+const { split } = require('../supportedBranches.js')
- const { readFile } = require('node:fs/promises')
- const { postReview, dismissReviews } = require('./reviews.js')
-+const {
-+  decideTargetBranchReview,
-+  getTargetBranchPolicy,
-+} = require('./check-target-branch-policy.ts')
+-      - name: Type-check ci/github-script
+-        run: tsc --build
++      - name: Check ci/github-script
++        run: npm test
+         working-directory: nixpkgs/untrusted/ci/github-script
  
- const reviewKey = 'check-target-branch'
- 
-@@ -152,11 +156,11 @@ async function checkTargetBranch({
-   ).data
-   const base = prInfo.base.ref
-   const head = prInfo.head.ref
--  const baseClassification = classify(base)
--  const headClassification = classify(head)
-+  const { shouldSkipDevelopmentMerge, shouldCheckMassRebuild } =
-+    getTargetBranchPolicy({ base, head })
- 
-   // Don't run on, e.g., staging-nixos to master merges.
--  if (headClassification.type.includes('development')) {
-+  if (shouldSkipDevelopmentMerge) {
-     core.info(
-       `Skipping checkTargetBranch: PR is from a development branch (${head})`,
-     )
-@@ -172,7 +176,7 @@ async function checkTargetBranch({
-     return
-   }
-   // Don't run on PRs against staging branches, wip branches, haskell-updates, etc.
--  if (!baseClassification.type.includes('primary')) {
-+  if (!shouldCheckMassRebuild) {
-     core.info(
-       `Skipping checkTargetBranch: PR is against a non-primary base branch (${base})`,
-     )
-@@ -214,6 +218,14 @@ async function checkTargetBranch({
-   // https://github.com/NixOS/nixpkgs/pull/483194#issuecomment-3793393218
-   const isExemptHomeAssistantUpdate =
-     maxRebuildCount <= 1500 && head === 'wip-home-assistant'
-+  const decision = decideTargetBranchReview({
-+    base,
-+    head,
-+    maxRebuildCount,
-+    rebuildsAllTests,
-+    isExemptKernelUpdate,
-+    isExemptHomeAssistantUpdate,
-+  })
- 
-   core.info(
-     [
-@@ -234,19 +246,11 @@ async function checkTargetBranch({
-     maxRebuildCount,
-   }
- 
--  if (
--    maxRebuildCount >= 1000 &&
--    !isExemptHomeAssistantUpdate &&
--    !isExemptKernelUpdate
--  ) {
-+  if (decision === 'mass-rebuild') {
-     await postMassRebuildReview(reviewFacts)
--  } else if (rebuildsAllTests && !isExemptKernelUpdate) {
-+  } else if (decision === 'nixos-rebuild') {
-     await postNixosRebuildReview(reviewFacts)
--  } else if (
--    maxRebuildCount >= 500 &&
--    !isExemptKernelUpdate &&
--    !isExemptHomeAssistantUpdate
--  ) {
-+  } else if (decision === 'possible-mass-rebuild') {
-     await postPossibleMassRebuildReview(reviewFacts)
-   } else {
-     core.info('checkTargetBranch: this PR is against an appropriate branch.')
+   owners:
+diff --git a/ci/github-script/package.json b/ci/github-script/package.json
+index bba0431f80e2..e495941ca4cc 100644
+--- a/ci/github-script/package.json
++++ b/ci/github-script/package.json
+@@ -1,5 +1,9 @@
+ {
+   "private": true,
++  "scripts": {
++    "typecheck": "tsc --build",
++    "test": "npm run typecheck"
++  },
+   "//": [
+     "Keep `@actions/core` and `@actions/github` in sync with",
+     "https://github.com/actions/github-script/blob/main/package.json."
