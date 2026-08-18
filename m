@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atheme: 7.2.12-unstable-2026-07-30 -> 7.2.12-unstable-2026-08-18
-Date: Tue, 18 Aug 2026 10:05:16 +0000
-Message-ID: <553860.patch.a0586252f2ba@nixpkgs.nixlore.dev>
-In-Reply-To: <553860@nixpkgs.nixlore.dev>
-References: <553860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202608171 -> 0.1.202608181
+Date: Tue, 18 Aug 2026 10:07:00 +0000
+Message-ID: <553857.c5326680789@nixpkgs.nixlore.dev>
+In-Reply-To: <553857@nixpkgs.nixlore.dev>
+References: <553857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553860/commits/a0586252f2ba6830cc70da43e9b91d63636a976f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553857#issuecomment-5326680789
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/atheme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/at/atheme/package.nix b/pkgs/by-name/at/atheme/package.nix
-index 885b40f9423b..3dfa23fe249b 100644
---- a/pkgs/by-name/at/atheme/package.nix
-+++ b/pkgs/by-name/at/atheme/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "atheme";
--  version = "7.2.12-unstable-2026-07-30";
-+  version = "7.2.12-unstable-2026-08-18";
- 
-   src = fetchFromGitHub {
-     owner = "atheme";
-     repo = "atheme";
--    rev = "bb8b8733b4ab04375b33269fab0d29677eed0922";
--    hash = "sha256-emjAsCPl+4/6JDwO4Cd1kDg9deaKonROQpeVHDVim8Y=";
-+    rev = "88de242f4755394746444c7bd28da15127d976d2";
-+    hash = "sha256-fX86+8I96FiysiCNJNCFK682GM0T5UJHpA7FjqKNbnE=";
-     # for modules and pinned libmowgli
-     fetchSubmodules = true;
-     # configure checks for git tree
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553857`
+Commit: `d69d112e25bd787ba97b77977da6844fc7c08903`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- prowler
+- python313Packages.iamdata
+- python313Packages.py-iam-expand
+- python314Packages.iamdata
+- python314Packages.py-iam-expand
