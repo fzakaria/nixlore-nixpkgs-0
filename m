@@ -1,13 +1,13 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] aurral: init at 2.8.0
-Date: Tue, 18 Aug 2026 06:18:23 +0000
-Message-ID: <552984.rc3801512408@nixpkgs.nixlore.dev>
-In-Reply-To: <552984.patch.fc2a29cb6a5d@nixpkgs.nixlore.dev>
-References: <552984@nixpkgs.nixlore.dev> <552984.patch.fc2a29cb6a5d@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 06:55:14 +0000
+Message-ID: <552984.rc3801715947@nixpkgs.nixlore.dev>
+In-Reply-To: <552984.rc3801512408@nixpkgs.nixlore.dev>
+References: <552984@nixpkgs.nixlore.dev> <552984.rc3801512408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552984#discussion_r3801512408
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552984#discussion_r3801715947
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      directories = lib.mkOption {
 > +        type = lib.types.listOf lib.types.path;
 
-This shouyld make it a little bit more flexible.
+If this is in order to allow for use of prefixes in the `BindPaths` directive, I think the description should be expanded to reveal this as more than an implementation detail. Maybe point to `{man}\`systemd.exec(5)\`` and add an `example` as well.
 
-```suggestion
-        type = lib.types.listOf (lib.types.either lib.types.path lib.types.str);
-```
+Probably doesn't need to be `either`-ed with `path` since the entire nix store is passed into the chroot environment.
