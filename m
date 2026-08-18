@@ -1,89 +1,124 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/23] python3Packages.validate-pyproject-schema-store: init at 2026.08.15
-Date: Tue, 18 Aug 2026 15:18:05 +0000
-Message-ID: <553966.patch.bac399d25440@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/23] python3Packages.validate-pyproject: init at 0.25
+Date: Tue, 18 Aug 2026 15:18:06 +0000
+Message-ID: <553966.patch.8ce4f9d935f1@nixpkgs.nixlore.dev>
 In-Reply-To: <553966@nixpkgs.nixlore.dev>
 References: <553966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553966/commits/bac399d25440b3ef22d11834bd9c5247c971f58d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553966/commits/8ce4f9d935f1312282c7ccd1a95bf9179d149a50
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Daily automatic mirror of SchemaStore for validate-pyproject
+Validation library for simple check on pyproject.toml
 
-https://github.com/henryiii/validate-pyproject-schema-store
+https://github.com/abravalheri/validate-pyproject
 ---
- .../default.nix                               | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  6 +++
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/validate-pyproject-schema-store/default.nix
+ .../validate-pyproject/default.nix            | 96 +++++++++++++++++++
+ 1 file changed, 96 insertions(+)
+ create mode 100644 pkgs/development/python-modules/validate-pyproject/default.nix
 
-diff --git a/pkgs/development/python-modules/validate-pyproject-schema-store/default.nix b/pkgs/development/python-modules/validate-pyproject-schema-store/default.nix
+diff --git a/pkgs/development/python-modules/validate-pyproject/default.nix b/pkgs/development/python-modules/validate-pyproject/default.nix
 new file mode 100644
-index 000000000000..bad3807fb0fc
+index 000000000000..a5974a508db5
 --- /dev/null
-+++ b/pkgs/development/python-modules/validate-pyproject-schema-store/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/validate-pyproject/default.nix
+@@ -0,0 +1,96 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fastjsonschema,
 +  fetchFromGitHub,
-+  hatchling,
 +  nix-update-script,
++  packaging,
++  pytest-cov-stub,
 +  pytestCheckHook,
++  setuptools-scm,
++  setuptools,
++  tomli,
++  trove-classifiers,
++  validate-pyproject-schema-store,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "validate-pyproject-schema-store";
-+  version = "2026.08.15";
++  pname = "validate-pyproject";
++  version = "0.25";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "henryiii";
-+    repo = "validate-pyproject-schema-store";
-+    tag = finalAttrs.version;
-+    hash = "sha256-iiBTEMP+vhvOQFS500LhBuf2epEahqN+jHheHUR5kCA=";
++    owner = "abravalheri";
++    repo = "validate-pyproject";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-byxghU2x8at4tAAOzIzlnnsMbvzer//0R0DNiIE4Dpk=";
 +  };
 +
-+  build-system = [ hatchling ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
 +
 +  dependencies = [ fastjsonschema ];
 +
-+  # Circular dependency with validate-pyproject
-+  doCheck = false;
++  optional-dependencies = {
++    all = [
++      packaging
++      tomli
++      trove-classifiers
++    ];
++    store = [ validate-pyproject-schema-store ];
++  };
 +
-+  pythonImportsCheck = [ "validate_pyproject_schema_store" ];
++  nativeCheckInputs = [
++    pytest-cov-stub
++    pytestCheckHook
++  ]
++  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
++
++  pythonImportsCheck = [ "validate_pyproject" ];
++
++  disabledTests =
++    let
++      examples = [
++        "cibuildwheel/default.toml"
++        "cibuildwheel/overrides.toml"
++        "pdm/pyproject.toml"
++        "poetry/poetry-inline-table.toml"
++        "poetry/poetry-author-no-email.toml"
++        "poetry/poetry-readme-files.toml"
++        "poetry/poetry-sample-project.toml"
++        "poetry/poetry-complete.toml"
++        "poetry/poetry-capital-in-author-email.toml"
++        "ruff/modern.toml"
++        "store/example.toml"
++      ];
++    in
++    [
++      # Tests require network access
++      "test_cache_open_url"
++      "test_invalid_examples_api"
++      "test_invalid_examples_cli"
++      "TestClassifiers::test_downloaded"
++      "test_list_from_entry_points"
++    ]
++    ++ lib.concatMap (example: [
++      "test_examples_api[${example}]"
++      "test_examples_cli[${example}]"
++      "test_examples_api[${example}-api_pre_compile]"
++      "test_examples_api[${example}-cli_pre_compile]"
++    ]) examples
++    ++ [ "test_downloaded" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Daily automatic mirror of SchemaStore for validate-pyproject";
-+    homepage = "https://github.com/henryiii/validate-pyproject-schema-store";
-+    changelog = "https://github.com/henryiii/validate-pyproject-schema-store/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
++    description = "Validation library for simple check on pyproject.toml";
++    homepage = "https://github.com/abravalheri/validate-pyproject";
++    changelog = "https://github.com/abravalheri/validate-pyproject/blob/${finalAttrs.src.rev}/CHANGELOG.rst";
++    license = lib.licenses.mpl20;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1f64756574ea..d60509d4b235 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -22058,6 +22058,12 @@ self: super: with self; {
- 
-   validate-email = callPackage ../development/python-modules/validate-email { };
- 
-+  validate-pyproject = callPackage ../development/python-modules/validate-pyproject { };
-+
-+  validate-pyproject-schema-store =
-+    callPackage ../development/python-modules/validate-pyproject-schema-store
-+      { };
-+
-   validator-collection = callPackage ../development/python-modules/validator-collection { };
- 
-   validators = callPackage ../development/python-modules/validators { };
