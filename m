@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gitpython: don't propagate gitMinimal
-Date: Tue, 18 Aug 2026 19:07:29 +0000
-Message-ID: <549279.merged.1787080049@nixpkgs.nixlore.dev>
-In-Reply-To: <549279@nixpkgs.nixlore.dev>
-References: <549279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bilibili: 1.17.9-2 -> 1.18.0-1
+Date: Tue, 18 Aug 2026 19:57:52 +0000
+Message-ID: <549162.merged.1787083072@nixpkgs.nixlore.dev>
+In-Reply-To: <549162@nixpkgs.nixlore.dev>
+References: <549162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549279
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549162
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as ebc38fa7957b87d3682cc4b394fb126c94bfeaf9.
+Merged into master as 4de2693e2ea5da8c9a56869f6f4f776691a16cae.
