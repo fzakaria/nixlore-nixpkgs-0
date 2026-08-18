@@ -1,27 +1,27 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] vscode-extensions.ocamlpro.superbol: init at 1.0.0
-Date: Tue, 18 Aug 2026 15:51:43 +0000
-Message-ID: <553241.rc3805711218@nixpkgs.nixlore.dev>
-In-Reply-To: <553241.patch.1c4e6851bfe8@nixpkgs.nixlore.dev>
-References: <553241@nixpkgs.nixlore.dev> <553241.patch.1c4e6851bfe8@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 15:53:32 +0000
+Message-ID: <553241.rc3805726933@nixpkgs.nixlore.dev>
+In-Reply-To: <553241.patch.88de0c3bf459@nixpkgs.nixlore.dev>
+References: <553241@nixpkgs.nixlore.dev> <553241.patch.88de0c3bf459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553241#discussion_r3805711218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553241#discussion_r3805726933
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/autofonce/default.nix b/pkgs/development/ocaml-modules/autofonce/default.nix
-> @@ -0,0 +1,65 @@
+> diff --git a/pkgs/development/ocaml-modules/goblint-cil/default.nix b/pkgs/development/ocaml-modules/goblint-cil/default.nix
+> @@ -0,0 +1,63 @@
 > [...]
-> +    "autofonce_config"
-> +    "autofonce_misc"
-> +    "ez_win32"
-> +    "ez_call"
-> +  ];
+> +    owner = "goblint";
+> +    repo = "cil";
+> +    tag = finalAttrs.version;
+> +    hash = "sha256-nfu8LqTNyx/pkTlAHSay8q3KSYQ+asNAnnZjPUhkNwg=";
+> +  };
 > +
-> +  doCheck = true;
-> +
+> +  postPatch = ''
+> +    patchShebangs bin
 
-passthru.updateScript?
+Isn't there a hook for that?
