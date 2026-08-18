@@ -1,42 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python3Packages.typepy: 1.3.4 -> 2.0.0
-Date: Tue, 18 Aug 2026 19:12:19 +0000
-Message-ID: <554025.patch.9a8f4407e179@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python3Packages.pytablewriter: relax typepy
+Date: Tue, 18 Aug 2026 19:12:20 +0000
+Message-ID: <554025.patch.a3745d35e1c9@nixpkgs.nixlore.dev>
 In-Reply-To: <554025@nixpkgs.nixlore.dev>
 References: <554025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/9a8f4407e17950f48fadb41c22c4cbaf7f22fef4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025/commits/a3745d35e1c923e15b1bc86ddb50cb7acc655387
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/thombashi/typepy/compare/v1.3.4...v2.0.0
-
-Changelog: https://github.com/thombashi/typepy/releases/tag/v2.0.0
 ---
- pkgs/development/python-modules/typepy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pytablewriter/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/typepy/default.nix b/pkgs/development/python-modules/typepy/default.nix
-index 740e6c19d4a5..76eb69da483a 100644
---- a/pkgs/development/python-modules/typepy/default.nix
-+++ b/pkgs/development/python-modules/typepy/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "typepy";
--  version = "1.3.4";
-+  version = "2.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "thombashi";
-     repo = "typepy";
-     tag = "v${version}";
--    hash = "sha256-lgwXoEtv2nBRKiWQH5bDrAIfikKN3cOqcHLEdnSAMpc=";
-+    hash = "sha256-QzfzAWQjKQBIVkgH+dPVVhlk717R71DiOhXZyfooJus=";
+diff --git a/pkgs/development/python-modules/pytablewriter/default.nix b/pkgs/development/python-modules/pytablewriter/default.nix
+index b85622c3e8de..b2a510836451 100644
+--- a/pkgs/development/python-modules/pytablewriter/default.nix
++++ b/pkgs/development/python-modules/pytablewriter/default.nix
+@@ -33,6 +33,8 @@ buildPythonPackage rec {
+     hash = "sha256-YuuSMKTSG3oybvA6TDWNnGg4EiDAw2tRlM0S9mBQlkc=";
    };
  
++  pythonRelaxDeps = [ "typepy" ];
++
    build-system = [ setuptools-scm ];
+ 
+   dependencies = [
