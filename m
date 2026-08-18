@@ -1,41 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-search-tv: 2.2.8 -> 2.2.9
-Date: Tue, 18 Aug 2026 06:40:43 +0000
-Message-ID: <553769.c5324566973@nixpkgs.nixlore.dev>
-In-Reply-To: <553769@nixpkgs.nixlore.dev>
-References: <553769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folia-major: 0.6.15 -> 0.6.19
+Date: Tue, 18 Aug 2026 06:41:46 +0000
+Message-ID: <553756.c5324575773@nixpkgs.nixlore.dev>
+In-Reply-To: <553756@nixpkgs.nixlore.dev>
+References: <553756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553769#issuecomment-5324566973
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553756#issuecomment-5324575773
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@chillcicada wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chillcicada is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 553769`
-Commit: `5036dc112738f8b5af518c5a7af4098a2ec81417`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nix-search-tv
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nix-search-tv
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- nix-search-tv
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
