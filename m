@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pigeons: init 0.2.1
-Date: Tue, 18 Aug 2026 07:19:49 +0000
-Message-ID: <553734.merged.1787037589@nixpkgs.nixlore.dev>
-In-Reply-To: <553734@nixpkgs.nixlore.dev>
-References: <553734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mango: 0.16.0 -> 0.16.1, maintainer: drop yvnth and add samiser
+Date: Tue, 18 Aug 2026 07:21:16 +0000
+Message-ID: <553644.r4958326030@nixpkgs.nixlore.dev>
+In-Reply-To: <553644@nixpkgs.nixlore.dev>
+References: <553644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553734
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553644#pullrequestreview-4958326030
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78217402f14b72cc3b05dfdc2527f44c03226cab.
+Approved.
+
+Reviewed-by: samiser <samiser@users.noreply.github.com>
