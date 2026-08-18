@@ -1,27 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.cmdliner-stdlib: init at 1.0.1
-Date: Tue, 18 Aug 2026 13:34:18 +0000
-Message-ID: <553886.rc3804532138@nixpkgs.nixlore.dev>
-In-Reply-To: <553886.patch.dafb1126315d@nixpkgs.nixlore.dev>
-References: <553886@nixpkgs.nixlore.dev> <553886.patch.dafb1126315d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] discordchatexporter-desktop: fix build for darwin + simpler
+Date: Tue, 18 Aug 2026 13:35:48 +0000
+Message-ID: <553777.c5328946150@nixpkgs.nixlore.dev>
+In-Reply-To: <553777@nixpkgs.nixlore.dev>
+References: <553777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553886#discussion_r3804532138
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553777#issuecomment-5328946150
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/cmdliner-stdlib/default.nix b/pkgs/development/ocaml-modules/cmdliner-stdlib/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  cmdliner,
-> +}:
-> +
-> +buildDunePackage (finalAttrs: {
-> +  pname = "cmdliner-stdlib";
-> +  version = "1.0.1";
-> +
-> +  minimalOCamlVersion = "4.08";
+Builds and launches on linux.
 
-This line is not needed.
+Please squash all commits into one, except the commit where you add yourself as the maintainer. So two commits.
