@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komga: 1.25.0 -> 1.26.1
-Date: Tue, 18 Aug 2026 21:15:36 +0000
-Message-ID: <551035.merged.1787087736@nixpkgs.nixlore.dev>
-In-Reply-To: <551035@nixpkgs.nixlore.dev>
-References: <551035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sanic: 25.12.0 -> 25.12.1
+Date: Tue, 18 Aug 2026 21:17:19 +0000
+Message-ID: <550682.merged.1787087839@nixpkgs.nixlore.dev>
+In-Reply-To: <550682@nixpkgs.nixlore.dev>
+References: <550682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551035
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550682
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44f90ba2c919504d3979cb4798037587971c88fc.
+Merged into master as a8d1b9bae7fd826bbb0c8f5d9922d3d4a75c64fd.
