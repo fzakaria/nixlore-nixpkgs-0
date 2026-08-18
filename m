@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.tomlkit: 0.15.0 -> 0.15.1
-Date: Tue, 18 Aug 2026 18:59:34 +0000
-Message-ID: <547205.closed.1787079574@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 18:59:36 +0000
+Message-ID: <547205.reopened.1787079576@nixpkgs.nixlore.dev>
 In-Reply-To: <547205@nixpkgs.nixlore.dev>
 References: <547205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
