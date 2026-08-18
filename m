@@ -1,15 +1,15 @@
-From: "DeeKahy" <DeeKahy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluxer-canary-bin: init at 2026.1113.44516
-Date: Tue, 18 Aug 2026 11:59:33 +0000
-Message-ID: <552820.c5327848828@nixpkgs.nixlore.dev>
-In-Reply-To: <552820@nixpkgs.nixlore.dev>
-References: <552820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: use GitHub releases to find package updates
+Date: Tue, 18 Aug 2026 12:00:31 +0000
+Message-ID: <553021.merged.1787054431@nixpkgs.nixlore.dev>
+In-Reply-To: <553021@nixpkgs.nixlore.dev>
+References: <553021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552820#issuecomment-5327848828
-X-GitHub-Login: DeeKahy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553021
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for testing! Would you mind leaving that as a review rather than a comment?
+Merged into master as 5a24b18b846fafa69eef48c9f3a5c77520f53f63.
