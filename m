@@ -1,49 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.charliermarsh.ruff: 2026.70.0 -> 2026.72.0
-Date: Tue, 18 Aug 2026 05:15:17 +0000
-Message-ID: <553802.patch.10291cfc1067@nixpkgs.nixlore.dev>
-In-Reply-To: <553802@nixpkgs.nixlore.dev>
-References: <553802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.options: add `mkEnabledOption`
+Date: Tue, 18 Aug 2026 05:17:13 +0000
+Message-ID: <553735.c5323939744@nixpkgs.nixlore.dev>
+In-Reply-To: <553735@nixpkgs.nixlore.dev>
+References: <553735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553802/commits/10291cfc106703d6f8bc8691bc07ae2c362d046a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553735#issuecomment-5323939744
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/charliermarsh.ruff/default.nix      | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I always thought `example` for a bool option was nonsensical. Bools have only two values!
 
-diff --git a/pkgs/applications/editors/vscode/extensions/charliermarsh.ruff/default.nix b/pkgs/applications/editors/vscode/extensions/charliermarsh.ruff/default.nix
-index e7c6aca7b3a0..a1366073aa9a 100644
---- a/pkgs/applications/editors/vscode/extensions/charliermarsh.ruff/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/charliermarsh.ruff/default.nix
-@@ -12,22 +12,22 @@ vscode-utils.buildVscodeMarketplaceExtension {
-       sources = {
-         "x86_64-linux" = {
-           arch = "linux-x64";
--          hash = "sha256-zhSKFFdelhhPY3rSxeruisZ8wmjWhwYEOTZsb7cQTcc=";
-+          hash = "sha256-brdR9U8LQ0UKTjKez5navXFNO14XBzVw2a+F7/GQP28=";
-         };
-         "aarch64-linux" = {
-           arch = "linux-arm64";
--          hash = "sha256-nbFTZbPU2Wyvb4GkzUYaTR3ATe4YKCq9veJswQcBnaM=";
-+          hash = "sha256-SOxQMrTizhJKc7I6w64XY1BNqsPkWBZK69L6+GU6YXo=";
-         };
-         "aarch64-darwin" = {
-           arch = "darwin-arm64";
--          hash = "sha256-t37saVaooaAScnaSqhpO4+wD43nbVAx8FluT1ukkHm8=";
-+          hash = "sha256-rAYGc/1g8NFAmsEEvVI9SoXP3+4xVjzd3sdQeSkXT/w=";
-         };
-       };
-     in
-     {
-       name = "ruff";
-       publisher = "charliermarsh";
--      version = "2026.70.0";
-+      version = "2026.72.0";
-     }
-     // sources.${stdenvNoCC.hostPlatform.system}
-       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
+I don't see a concrete benefit to this PR, and the naming is atrocious/error-prone.
