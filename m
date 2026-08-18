@@ -1,35 +1,19 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codex-acp: fix eval on unsupported systems
-Date: Tue, 18 Aug 2026 02:56:30 +0000
-Message-ID: <553787.patch.5f6485cac4cf@nixpkgs.nixlore.dev>
-In-Reply-To: <553787@nixpkgs.nixlore.dev>
-References: <553787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] pocket-id: 2.12.0 -> 2.13.0
+Date: Tue, 18 Aug 2026 02:58:42 +0000
+Message-ID: <553741.r4956759233@nixpkgs.nixlore.dev>
+In-Reply-To: <553741@nixpkgs.nixlore.dev>
+References: <553741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553787/commits/5f6485cac4cfadc7787de6a7c1d9c2f8bd7f65b5
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553741#pullrequestreview-4956759233
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codex-acp/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/co/codex-acp/package.nix b/pkgs/by-name/co/codex-acp/package.nix
-index 0a04f00ee907..3d622c372f75 100644
---- a/pkgs/by-name/co/codex-acp/package.nix
-+++ b/pkgs/by-name/co/codex-acp/package.nix
-@@ -69,7 +69,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/zed-industries/codex-acp";
-     changelog = "https://github.com/zed-industries/codex-acp/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.asl20;
--    platforms = lib.platforms.unix;
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+      "aarch64-darwin"
-+    ];
-     sourceProvenance = with lib.sourceTypes; [ fromSource ];
-     mainProgram = "codex-acp";
-   };
+LGTM.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
