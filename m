@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2026-08-05 -> 2.0.0-unstable-2026-08-17
+Subject: Re: [PATCH 0/5] python3Packages.mypy-boto3-*: updates
 Date: Tue, 18 Aug 2026 21:52:25 +0000
-Message-ID: <553820.merged.1787089945@nixpkgs.nixlore.dev>
-In-Reply-To: <553820@nixpkgs.nixlore.dev>
-References: <553820@nixpkgs.nixlore.dev>
+Message-ID: <553862.merged.1787089945@nixpkgs.nixlore.dev>
+In-Reply-To: <553862@nixpkgs.nixlore.dev>
+References: <553862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553820
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553862
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1ab230050956f04f8cecf659f6bde5ae2d4377b.
+Merged into master as 4e508c07febb74e148767812e0994850eaf8f82f.
