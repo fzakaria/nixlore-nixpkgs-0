@@ -1,12 +1,12 @@
 From: "prescientmoon" <prescientmoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] (Draft) NixOS vars
-Date: Tue, 18 Aug 2026 15:23:16 +0000
-Message-ID: <547171.rc3805477158@nixpkgs.nixlore.dev>
-In-Reply-To: <547171.rc3785282802@nixpkgs.nixlore.dev>
-References: <547171@nixpkgs.nixlore.dev> <547171.rc3785282802@nixpkgs.nixlore.dev>
+Date: Tue, 18 Aug 2026 15:24:58 +0000
+Message-ID: <547171.rc3805491251@nixpkgs.nixlore.dev>
+In-Reply-To: <547171.rc3785289251@nixpkgs.nixlore.dev>
+References: <547171@nixpkgs.nixlore.dev> <547171.rc3785289251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#discussion_r3805477158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#discussion_r3805491251
 X-GitHub-Login: prescientmoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,16 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,342 @@
 > [...]
 > +
-> +        deploy = lib.mkOption {
-> +          description = ''
-> +            Whether the file should be deployed to the target machine. Disable
-> +            this if the generated file is only used as an input to other
-> +            generators.
-> +
 > +            This option is not currently used by the CLI.
+> +          '';
+> +          type = lib.types.bool;
+> +          default = true;
+> +        };
+> +
+> +        secret = lib.mkOption {
 
-That comment was outdated! Thanks for pointing it out.
+I ended up removing that flag. We discussed this a few meetups ago, but I forgot to actually make the change. Thanks for pointing it out!
+
+The idea is that if generator `A` has a "public" file, the user can simply write a generator `B` that depends on `A`, with a script that simply copies said file over. The `B` generator can then use a plain-text backend, thus effectively making said file public.
+
+This is a bit more tedious, although we decided to go with it for the sake of simplicity (doing otherwise would require threading the public/private flag to pretty much every backend script, etc).
