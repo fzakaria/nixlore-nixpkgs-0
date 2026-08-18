@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libevdev: 1.13.6 -> 1.14.0
-Date: Tue, 18 Aug 2026 12:27:20 +0000
-Message-ID: <553901.patch.301dabb2bd9b@nixpkgs.nixlore.dev>
-In-Reply-To: <553901@nixpkgs.nixlore.dev>
-References: <553901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [26.05] opencloud: 7.2.0 -> 7.2.3, opencloud.web: 7.2.0 -> 7.1.4
+Date: Tue, 18 Aug 2026 12:28:21 +0000
+Message-ID: <553618.c5328159771@nixpkgs.nixlore.dev>
+In-Reply-To: <553618@nixpkgs.nixlore.dev>
+References: <553618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553901/commits/301dabb2bd9bdb291eb90850f2c74c42830eb8c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553618#issuecomment-5328159771
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libevdev/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libevdev/package.nix b/pkgs/by-name/li/libevdev/package.nix
-index d2d0e082eba3..9efc1401a52c 100644
---- a/pkgs/by-name/li/libevdev/package.nix
-+++ b/pkgs/by-name/li/libevdev/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libevdev";
--  version = "1.13.6";
-+  version = "1.14.0";
- 
-   src = fetchurl {
-     url = "https://www.freedesktop.org/software/libevdev/libevdev-${finalAttrs.version}.tar.xz";
--    hash = "sha256-c/IV7MvYIz9BRzesBryiaH5nxEuX0tdXYJGqlxhVERA=";
-+    hash = "sha256-WglmxxEGSGZZg4SLrWlsesumFKIWDShl1TU5cQEAczI=";
-   };
- 
-   nativeBuildInputs = [
+It probably requires local networking which is not allowed with the sandbox per default.
