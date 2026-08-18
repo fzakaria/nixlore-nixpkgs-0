@@ -1,19 +1,27 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "Yonnix" <Yonnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] [staging] perlPackages: bulk security updates
-Date: Tue, 18 Aug 2026 09:15:49 +0000
-Message-ID: <551221.r4959382822@nixpkgs.nixlore.dev>
-In-Reply-To: <551221@nixpkgs.nixlore.dev>
-References: <551221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] photogimp: init at 3.1
+Date: Tue, 18 Aug 2026 09:41:16 +0000
+Message-ID: <551111.rc3802883507@nixpkgs.nixlore.dev>
+In-Reply-To: <551111.rc3769084011@nixpkgs.nixlore.dev>
+References: <551111@nixpkgs.nixlore.dev> <551111.rc3769084011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551221#pullrequestreview-4959382822
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551111#discussion_r3802883507
+X-GitHub-Login: Yonnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ph/photogimp/package.nix b/pkgs/by-name/ph/photogimp/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  gimp,
+> +  makeWrapper,
+> +  copyDesktopItems,
+> +  makeDesktopItem,
+> +}:
+> +stdenv.mkDerivation (finalAttrs: {
 
-lgtm, and tested the rebuilds on linux-aarch64
-
-Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
+Thank you i did not know that this existed
