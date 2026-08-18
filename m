@@ -1,12 +1,12 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] tamarin-prover: drop thoughtpolice as maintainer
-Date: Tue, 18 Aug 2026 08:31:46 +0000
-Message-ID: <553837.patch.b29c6b8f9cdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] haskellPackages.*: drop Anton-Latukha as maintainer
+Date: Tue, 18 Aug 2026 08:31:47 +0000
+Message-ID: <553837.patch.8f7c86887d5e@nixpkgs.nixlore.dev>
 In-Reply-To: <553837@nixpkgs.nixlore.dev>
 References: <553837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553837/commits/b29c6b8f9cddd6ef505a162877fdbdf5668c1022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553837/commits/8f7c86887d5e81f072c3caf45e0a2efb41ed4b01
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 No reaction to pings in haskell related PRs for a long time.
 ---
- pkgs/by-name/ta/tamarin-prover/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../haskell-modules/configuration-hackage2nix/main.yaml       | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/by-name/ta/tamarin-prover/package.nix b/pkgs/by-name/ta/tamarin-prover/package.nix
-index f9fc7fbbb31d..a1b46a8bd22a 100644
---- a/pkgs/by-name/ta/tamarin-prover/package.nix
-+++ b/pkgs/by-name/ta/tamarin-prover/package.nix
-@@ -35,7 +35,7 @@ let
-     license = lib.licenses.gpl3;
-     homepage = "https://tamarin-prover.github.io";
-     description = "Security protocol verification in the symbolic model";
--    maintainers = [ lib.maintainers.thoughtpolice ];
-+    maintainers = [ ];
-     hydraPlatforms = lib.platforms.linux; # maude is broken on darwin
-   };
- 
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index f991371c939c..20325dcdbb60 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -172,10 +172,6 @@ package-maintainers:
+     - universe
+     - universe-some
+     - warp
+-  Anton-Latukha:
+-    - hnix
+-    - hnix-store-core
+-    - hnix-store-remote
+   artem:
+     - BNFC-meta
+     - alex-meta
