@@ -1,19 +1,25 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "eliandoran" <eliandoran@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ntirpc: 14.1 -> 15.0
-Date: Tue, 18 Aug 2026 14:59:54 +0000
-Message-ID: <553928.r4962529542@nixpkgs.nixlore.dev>
-In-Reply-To: <553928@nixpkgs.nixlore.dev>
-References: <553928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trilium: declare as unfree because of CKEditor premium features
+Date: Tue, 18 Aug 2026 15:00:00 +0000
+Message-ID: <553729.rc3805280645@nixpkgs.nixlore.dev>
+In-Reply-To: <553729.rc3801454075@nixpkgs.nixlore.dev>
+References: <553729@nixpkgs.nixlore.dev> <553729.rc3801454075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553928#pullrequestreview-4962529542
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553729#discussion_r3805280645
+X-GitHub-Login: eliandoran
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/tr/trilium-desktop/package.nix b/pkgs/by-name/tr/trilium-desktop/package.nix
+> @@ -41,7 +41,10 @@ let
+>    meta = {
+>      description = "Hierarchical note taking application with focus on building large personal knowledge bases";
+>      homepage = "https://triliumnotes.org/";
+> -    license = lib.licenses.agpl3Plus;
+> +    license = with lib.licenses; [
+> +      agpl3Plus # trilium code
+> +      unfree # ckeditor5-premium-features dependency, which is part of the prebuilt binary
 
-Doublet of https://github.com/NixOS/nixpkgs/pull/553910
-
-Also ntirpc should be updated together with nfs-ganesha, which is the main consumer.
+@eclairevoyant , that release is planned for tomorrow or the day after.
