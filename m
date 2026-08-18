@@ -1,15 +1,15 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaak: 2025.6.1 -> 2026.8.1
-Date: Tue, 18 Aug 2026 20:15:31 +0000
-Message-ID: <548416.c5333545448@nixpkgs.nixlore.dev>
-In-Reply-To: <548416@nixpkgs.nixlore.dev>
-References: <548416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seadrive-gui: 3.0.23 -> 3.0.24
+Date: Tue, 18 Aug 2026 20:23:01 +0000
+Message-ID: <548505.merged.1787084581@nixpkgs.nixlore.dev>
+In-Reply-To: <548505@nixpkgs.nixlore.dev>
+References: <548505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548416#issuecomment-5333545448
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548505
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In version 2026.6.0, the package-lock.json file has been fixed. There is no need for a patch. Can you update it?
+Merged into master as df92fdfc17dbde6ca7bdca8e61cbc5dd489f3eb8.
