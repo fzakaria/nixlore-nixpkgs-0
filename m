@@ -1,57 +1,15 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "spk" <spk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.Imager: 1.031 -> 1.034
-Date: Tue, 18 Aug 2026 14:23:18 +0000
-Message-ID: <553944.patch.9f6a05bb9150@nixpkgs.nixlore.dev>
-In-Reply-To: <553944@nixpkgs.nixlore.dev>
-References: <553944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] phpExtensions.blackfire: 2026.7.1 -> 2026.8.2
+Date: Tue, 18 Aug 2026 14:24:36 +0000
+Message-ID: <553943.c5329562348@nixpkgs.nixlore.dev>
+In-Reply-To: <553943@nixpkgs.nixlore.dev>
+References: <553943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553944/commits/9f6a05bb915019109f3ed3204fd24cf68629bc5e
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553943#issuecomment-5329562348
+X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://metacpan.org/release/TONYC/Imager-1.034/source/Changes
-
-The release fixes CVE-2026-13705, CVE-2026-14454 and CVE-2026-19082.
-Backport two post-release 32-bit EXIF bounds-check fixes as well.
-
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
----
- pkgs/top-level/perl-packages.nix | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 218e9132628f..dbdfb2f9a9b0 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -17200,11 +17200,26 @@ with self;
- 
-   Imager = buildPerlPackage rec {
-     pname = "Imager";
--    version = "1.031";
-+    version = "1.034";
-     src = fetchurl {
-       url = "mirror://cpan/authors/id/T/TO/TONYC/Imager-${version}.tar.gz";
--      hash = "sha256-kL59G9/F7bfxfPgreeamYUxbAuv+Mm67b2afzaeRNAE=";
-+      hash = "sha256-hrWizXGna4QJJJFSGl1WI4Qo8sN1AYMsmVxaMxJg+AM=";
-     };
-+    # Remove when updating to the first release containing both fixes.
-+    patches = [
-+      (fetchpatch2 {
-+        name = "fix-32-bit-exif-ifd-offset-checks.patch";
-+        url = "https://github.com/tonycoz/imager/commit/48ba8ac0749f89466b6e6681fb88cbdb51086ebd.patch?full_index=1";
-+        includes = [ "imexif.c" ];
-+        hash = "sha256-rpUeTsgSkCdzJsy3Ny0rU+KNL6xkSosfkDqzFb813Wo=";
-+      })
-+      (fetchpatch2 {
-+        name = "fix-32-bit-exif-limit-checks.patch";
-+        url = "https://github.com/tonycoz/imager/commit/6f1fd003a8e48c7e6e58b7019a04cc71bbfec2c3.patch?full_index=1";
-+        includes = [ "imexif.c" ];
-+        hash = "sha256-Ct7T/JHuxAIAjjuzoUhdAPlp0qPYKRQQqejsrcGXPko=";
-+      })
-+    ];
-     buildInputs = [
-       pkgs.freetype
-       pkgs.fontconfig
+@NixOS/nixpkgs-merge-bot merge
