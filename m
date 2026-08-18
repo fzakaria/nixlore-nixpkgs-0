@@ -1,13 +1,13 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pgschema: init at 1.12.3
-Date: Tue, 18 Aug 2026 23:55:12 +0000
-Message-ID: <554117.c5335728795@nixpkgs.nixlore.dev>
-In-Reply-To: <554117@nixpkgs.nixlore.dev>
-References: <554117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: add version check test
+Date: Tue, 18 Aug 2026 23:57:16 +0000
+Message-ID: <554105.c5335741878@nixpkgs.nixlore.dev>
+In-Reply-To: <554105@nixpkgs.nixlore.dev>
+References: <554105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554117#issuecomment-5335728795
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554105#issuecomment-5335741878
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 554117`
-Commit: `7dc3643a32b03cc0a75606959f1751d00fb0cc7c`
+Command: `nixpkgs-review pr 554105 --additional-package google-chrome.passthru.tests`
+Commit: `fa76684a475b3b72aa7cd673f3a94809cfe0e43b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- google-chrome.passthru.tests.version
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- google-chrome.passthru.tests.version
 
 ---
 ### `aarch64-darwin`
 
   :white_check_mark: 1 package built:
 
-- pgschema
+- google-chrome.passthru.tests.version
