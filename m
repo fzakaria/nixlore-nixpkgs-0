@@ -1,33 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.azure-mgmt-recoveryservicesbackup: 10.0.0 -> 11.0.0
-Date: Tue, 18 Aug 2026 15:31:19 +0000
-Message-ID: <553855.c5330417809@nixpkgs.nixlore.dev>
-In-Reply-To: <553855@nixpkgs.nixlore.dev>
-References: <553855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocaml-solo5: init at 1.3.3
+Date: Tue, 18 Aug 2026 15:32:21 +0000
+Message-ID: <553960.c5330430861@nixpkgs.nixlore.dev>
+In-Reply-To: <553960@nixpkgs.nixlore.dev>
+References: <553960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553855#issuecomment-5330417809
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553960#issuecomment-5330430861
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+It's not really required, just that it shows up in our project board who's working on the specific PRs. https://github.com/orgs/NixOS/projects/117/views/1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 553855`
-Commit: `a413a881874fbdd5b30a2ba6a579e2a539248498`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- aks-mcp-server
-- azure-cli
-- azure-mcp
-- prowler
-- python313Packages.azure-mgmt-recoveryservicesbackup
-- python314Packages.azure-mgmt-recoveryservicesbackup
-- vscode-extensions.ms-azuretools.vscode-bicep
+But if it's troublesome for some reason. We can stop using it.
