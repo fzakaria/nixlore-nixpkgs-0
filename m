@@ -1,17 +1,19 @@
-From: "codec0w" <codec0w@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ergochat: 2.17.0 -> 2.19.1
-Date: Tue, 18 Aug 2026 05:22:08 +0000
-Message-ID: <553229.c5323974138@nixpkgs.nixlore.dev>
-In-Reply-To: <553229@nixpkgs.nixlore.dev>
-References: <553229@nixpkgs.nixlore.dev>
+Subject: Re: diffoscope: fails with KeyError when radare2 is in PATH
+Date: Tue, 18 Aug 2026 06:05:27 +0000
+Message-ID: <553088.c5324282382@nixpkgs.nixlore.dev>
+In-Reply-To: <553088@nixpkgs.nixlore.dev>
+References: <553088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553229#issuecomment-5323974138
-X-GitHub-Login: codec0w
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553088#issuecomment-5324282382
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Might be a nitpick: maybe you can use fetchpatch to fetch from upstream, considering the patch is merged?
+seems to be an upstream bug in diffoscope caused by this https://github.com/radareorg/radare2/issues/21201
 
-The patch doesn't apply against the stable version.
+the decompiler automatically enables if r2 is found in path, and it [uses the offset key as a property]( https://salsa.debian.org/reproducible-builds/diffoscope/-/blob/master/diffoscope/comparators/decompile.py?ref_type=heads#L244). i've signed up on salsa.debian.org to open an issue but the account needs to be manually approved and i'm not sure how long that'll take (it says a few days).
+
+maybe one of the maintainers already has an account?
