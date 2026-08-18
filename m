@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.backports-zstd: 1.6.0 -> 1.7.0
-Date: Tue, 18 Aug 2026 18:58:19 +0000
-Message-ID: <553363.reopened.1787079499@nixpkgs.nixlore.dev>
-In-Reply-To: <553363@nixpkgs.nixlore.dev>
-References: <553363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libvalkey: 4.0.1 -> 4.1.0
+Date: Tue, 18 Aug 2026 19:07:05 +0000
+Message-ID: <553371.merged.1787080025@nixpkgs.nixlore.dev>
+In-Reply-To: <553371@nixpkgs.nixlore.dev>
+References: <553371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553363
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553371
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into python-updates as ef0f2bf210e3a2df8a0612aecac36bf99d257c26.
