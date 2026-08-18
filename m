@@ -1,33 +1,51 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml-solo5: init at 1.3.3
-Date: Tue, 18 Aug 2026 15:54:16 +0000
-Message-ID: <553960.rc3805733415@nixpkgs.nixlore.dev>
-In-Reply-To: <553960.rc3805687657@nixpkgs.nixlore.dev>
-References: <553960@nixpkgs.nixlore.dev> <553960.rc3805687657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] multiple-outputs.sh: Fix propagatedBuildOutputs and structuredAttrs
+Date: Tue, 18 Aug 2026 15:54:22 +0000
+Message-ID: <553979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553960#discussion_r3805733415
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553979
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ocaml-solo5/default.nix b/pkgs/development/ocaml-modules/ocaml-solo5/default.nix
-> @@ -0,0 +1,147 @@
-> [...]
-> +    '';
-> +
-> +    passthru = {
-> +      inherit target;
-> +
-> +      tests.example = buildDunePackage {
-> +        pname = "ocaml-solo5-example";
-> +        inherit (finalAttrs.finalPackage) version src;
+Fixes the propagated build inputs variable so that it will be properly read and used regardless of whether `__structuredAttrs` is set. Also sets it on `gnucobol` so that it can be tested. I intend to test it by building `gnucobol`.
 
-final attrs refer to the fixedpoint attrset values not the actual derivation
+Closes: #323126
 
-see https://github.com/NixOS/nixpkgs/blob/c15db32a7086e285a846f238a2ea374cfdf2abb2/pkgs/README.md?plain=1#L789
+## Things done
 
-edit: my bad, misunderstood the question, im doing this to make sure override results gets passed into the example source/version
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-edit again: your right lmao should just be finalAttrs
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/553979
+base-commit: 6d0a1ae720adc82ffbd844ecdc1cd1f90086e13c
