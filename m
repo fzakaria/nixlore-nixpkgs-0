@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "mrdev023" <mrdev023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.strawberry-graphql: 0.319.0 -> 0.324.0
-Date: Tue, 18 Aug 2026 17:46:54 +0000
-Message-ID: <541316.r4964094096@nixpkgs.nixlore.dev>
-In-Reply-To: <541316@nixpkgs.nixlore.dev>
-References: <541316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-exporters/fail2ban: correctly concatenate arguments
+Date: Tue, 18 Aug 2026 19:41:02 +0000
+Message-ID: <541075.c5333164420@nixpkgs.nixlore.dev>
+In-Reply-To: <541075@nixpkgs.nixlore.dev>
+References: <541075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541316#pullrequestreview-4964094096
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541075#issuecomment-5333164420
+X-GitHub-Login: mrdev023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+@bartoostveen Need test ? or just need to wait review ?
