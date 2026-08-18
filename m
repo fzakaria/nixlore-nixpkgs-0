@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.smartthings-local: 0.1.6 -> 0.1.8
-Date: Tue, 18 Aug 2026 07:03:08 +0000
-Message-ID: <553822.patch.5c2646f1ab28@nixpkgs.nixlore.dev>
-In-Reply-To: <553822@nixpkgs.nixlore.dev>
-References: <553822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-agent-acp: 0.66.0 -> 0.69.0
+Date: Tue, 18 Aug 2026 07:05:27 +0000
+Message-ID: <553821.c5324782132@nixpkgs.nixlore.dev>
+In-Reply-To: <553821@nixpkgs.nixlore.dev>
+References: <553821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553822/commits/5c2646f1ab2808265fd94e3be5070b93429e6bc2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553821#issuecomment-5324782132
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/smartthings-local/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@amadejkastelic wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/smartthings-local/default.nix b/pkgs/development/python-modules/smartthings-local/default.nix
-index a9a947fd208d..67cf08b8c985 100644
---- a/pkgs/development/python-modules/smartthings-local/default.nix
-+++ b/pkgs/development/python-modules/smartthings-local/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "smartthings-local";
--  version = "0.1.6";
-+  version = "0.1.8";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -21,7 +21,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "QuiteYellow";
-     repo = "SmartThings-Local";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4p+N7m17XhINyUFkgzdq8QEFk9GsNw8logc0XP4bIP0=";
-+    hash = "sha256-gTHcMz3wA877DMgXyv9VatD2O7iNJ/rpkgli327njjY=";
-   };
- 
-   build-system = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: amadejkastelic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: amadejkastelic is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
