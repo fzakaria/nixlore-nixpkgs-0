@@ -1,15 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "usovalx" <usovalx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: haskell.packages.ghc984.haskell-language-server
-Date: Tue, 18 Aug 2026 08:24:02 +0000
-Message-ID: <461522.c5325574211@nixpkgs.nixlore.dev>
-In-Reply-To: <461522@nixpkgs.nixlore.dev>
-References: <461522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] udp514-journal: new package and module - forwarding remote logs to journal.
+Date: Tue, 18 Aug 2026 22:07:41 +0000
+Message-ID: <461073.c5334652349@nixpkgs.nixlore.dev>
+In-Reply-To: <461073@nixpkgs.nixlore.dev>
+References: <461073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461522#issuecomment-5325574211
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461073#issuecomment-5334652349
+X-GitHub-Login: usovalx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My impression is that this should be fixed? https://hydra.nixos.org/build/342360049
+Hi @h7x4 - what is the path to have it merged?
