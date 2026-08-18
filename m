@@ -1,44 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] passless: 0.15.1 -> 0.17.0
-Date: Tue, 18 Aug 2026 21:49:39 +0000
-Message-ID: <554078.patch.f400a4a36337@nixpkgs.nixlore.dev>
-In-Reply-To: <554078@nixpkgs.nixlore.dev>
-References: <554078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] workflows/check: check github-script types
+Date: Tue, 18 Aug 2026 21:49:50 +0000
+Message-ID: <554075.rc3808183126@nixpkgs.nixlore.dev>
+In-Reply-To: <554075.patch.e27ea4e33d8d@nixpkgs.nixlore.dev>
+References: <554075@nixpkgs.nixlore.dev> <554075.patch.e27ea4e33d8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554078/commits/f400a4a363373d076673d1f86409361c34222f95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554075#discussion_r3808183126
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/passless/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+> @@ -134,6 +134,31 @@ jobs:
+> [...]
+> +          persist-credentials: false
+> +          sparse-checkout: .github/actions
+> +
+> +      - name: Checkout merge and target commits
+> +        uses: ./.github/actions/checkout
+> +        with:
+> +          merged-as-untrusted-at: ${{ inputs.mergedSha }}
+> +          target-as-trusted-at: ${{ inputs.targetSha }}
 
-diff --git a/pkgs/by-name/pa/passless/package.nix b/pkgs/by-name/pa/passless/package.nix
-index 2b09feffc7fa..4abd60aac6ef 100644
---- a/pkgs/by-name/pa/passless/package.nix
-+++ b/pkgs/by-name/pa/passless/package.nix
-@@ -10,7 +10,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "passless";
--  version = "0.15.1";
-+  version = "0.17.0";
- 
-   __structuredAttrs = true;
- 
-@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "pando85";
-     repo = "passless";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Af8Ab4CD6raaAPs7K7zQlxJ2BW5LNLsP3efqG9dUcKM=";
-+    hash = "sha256-5axlo670ust9QQsayahbAe5iPEEG+WUaDZlDtWpA5FA=";
-   };
- 
--  cargoHash = "sha256-M5H/jodA5hoBKCvJaUoZd/YwSxPkq7sIFqrLCY4EyaU=";
-+  cargoHash = "sha256-bt08Gd1eAk/vT18XcTCEBz8vV9jNZ3Nu8cx1vKQfv8k=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Doesn't make sense to me why this: https://github.com/NixOS/nixpkgs/blob/ac501f4aeb84db5510d8a5fbe1fa9d41ac55eb29/.github/actions/checkout/action.yml#L99-L105
+
+is failing to mount the tempfs: https://github.com/NixOS/nixpkgs/actions/runs/32188774698/job/95880051089?pr=554075#step:3:159
