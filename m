@@ -1,27 +1,21 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "DeeKahy" <DeeKahy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aurral: init at 2.8.0
-Date: Tue, 18 Aug 2026 09:53:42 +0000
-Message-ID: <552984.rc3802971676@nixpkgs.nixlore.dev>
-In-Reply-To: <552984.rc3802882081@nixpkgs.nixlore.dev>
-References: <552984@nixpkgs.nixlore.dev> <552984.rc3802882081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpcs3: use GitHub releases to find package updates
+Date: Tue, 18 Aug 2026 11:21:12 +0000
+Message-ID: <553021.r4960410408@nixpkgs.nixlore.dev>
+In-Reply-To: <553021@nixpkgs.nixlore.dev>
+References: <553021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552984#discussion_r3802971676
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553021#pullrequestreview-4960410408
+X-GitHub-Login: DeeKahy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/aurral.nix b/nixos/modules/services/misc/aurral.nix
-> @@ -0,0 +1,170 @@
-> [...]
-> +        RootDirectory = "/run/aurral";
-> +        WorkingDirectory = "/var/lib/aurral";
-> +        ReadWritePaths = "";
-> +        ProtectSystem = "strict";
-> +        BindPaths = [
-> +          "/var/lib/aurral"
-> +        ]
-> +        ++ cfg.directories;
+Approved.
 
-Ah, this should probably have a `systemd-tmpfiles` rule to accompany it, or alternatively be prefixed with a `-`. Or else, the service will fail to start if the directory does not already exist
+nit: `Closes #503308` is a no-op, @wegank already closed it as superseded by #552981.
+
+Otherwise LGTM. rpcs3's tags include `vcpkg-v1.0` and `v0.0002` but its releases are clean.
+
+Reviewed-by: DeeKahy <DeeKahy@users.noreply.github.com>
