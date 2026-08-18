@@ -1,49 +1,37 @@
-From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
+From: "Allen Du" <spg2500@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] haskellPackages.hasktorch: jailbreak
-Date: Tue, 18 Aug 2026 21:37:29 +0000
-Message-ID: <554074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] haskellPackages.hasktorch: jailbreak
+Date: Tue, 18 Aug 2026 21:37:30 +0000
+Message-ID: <554074.patch.895aa19bba68@nixpkgs.nixlore.dev>
+In-Reply-To: <554074@nixpkgs.nixlore.dev>
+References: <554074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554074/commits/895aa19bba68e0df0e4a3ed35646348a50e97164
 X-GitHub-Login: Ai-Ya-Ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-loosen bounds on `doctest`, upper bound `0.25 -> 0.26`. upstream PR already merged
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+loosen bounds on doctest 0.25 -> 0.26. upstream changes merged
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554074
-base-commit: 0e4dda44be85c8af967dbc8c91865251f99acc7c
+ pkgs/development/haskell-modules/configuration-common.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 06c5be7a1fce..1ce9932a070d 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1925,6 +1925,13 @@ with haskellLib;
+   # TODO: when (likely in 25.x) Stackage bumps random to 1.3, unpin
+   ihaskell-dataframe = doJailbreak super.ihaskell-dataframe;
+ 
++  # 2026-08-18: too strict bounds on doctest <0.25
++  # https://github.com/hasktorch/hasktorch/pull/801
++  hasktorch = lib.pipe super.hasktorch [
++    (warnAfterVersion "0.2.2.0")
++    doJailbreak
++  ];
++
+   # Too strict version bounds on base
+   # https://github.com/gibiansky/IHaskell/issues/1217
+   ihaskell-display = doJailbreak super.ihaskell-display;
