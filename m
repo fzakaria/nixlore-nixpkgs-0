@@ -1,47 +1,47 @@
-From: "Matt Pasquini" <matt.pasquini@coupa.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] percona-toolkit: Bump to 3.7.1
-Date: Wed, 19 Aug 2026 14:10:02 +0000
-Message-ID: <554316.patch.5e087228e295@nixpkgs.nixlore.dev>
-In-Reply-To: <554316@nixpkgs.nixlore.dev>
-References: <554316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ssdeep: add pkg-resources-backport
+Date: Wed, 19 Aug 2026 14:10:50 +0000
+Message-ID: <554317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554316/commits/5e087228e29533e4bd155e90c19f5d0ac32acd5b
-X-GitHub-Login: mrpasquini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554317
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/perl-modules/Percona-Toolkit/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/perl-modules/Percona-Toolkit/default.nix b/pkgs/development/perl-modules/Percona-Toolkit/default.nix
-index e49485ceb83c..d4288ec0b9b0 100644
---- a/pkgs/development/perl-modules/Percona-Toolkit/default.nix
-+++ b/pkgs/development/perl-modules/Percona-Toolkit/default.nix
-@@ -12,13 +12,13 @@
- }:
- 
- let
--  version = "3.7.0";
-+  version = "3.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "percona";
-     repo = "percona-toolkit";
-     rev = "v${version}";
--    sha256 = "sha256-NpLUHIdGnuNJmSYBYErU7yzFkxKRFQVWJHJqJ2q4U5E=";
-+    sha256 = "sha256-bdEc+vaWxEN5jzd1bcScBj1QV7Oz7Xn3XWeW6TvkE/E=";
- 
-     # needed for build script
-     leaveDotGit = true;
-@@ -29,7 +29,7 @@ let
-       pname = "Percona-Toolkit go-bindings";
-       inherit src version;
- 
--      vendorHash = "sha256-HAaoVYK6av085zSG0ZRpbmUgEA2UEt7CGWF/834e+z4=";
-+      vendorHash = "sha256-+MToOAyY8UiNKWSMR4Mhw5foJPBoturoxWhX84tjfro=";
-     }).goModules;
- in
- buildPerlPackage {
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554317
+base-commit: 89b26de90d41a922fd0e331baba38bd0c75bb65d
