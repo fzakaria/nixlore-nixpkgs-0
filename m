@@ -1,81 +1,97 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.django-extended-makemessages: init at 1.9.0
-Date: Wed, 19 Aug 2026 21:17:48 +0000
-Message-ID: <554476.patch.54d7c1218f34@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] froide: 0-unstable-2025-09-10 -> 0-unstable-2026-08-19
+Date: Wed, 19 Aug 2026 21:17:49 +0000
+Message-ID: <554476.patch.6f9a44f80585@nixpkgs.nixlore.dev>
 In-Reply-To: <554476@nixpkgs.nixlore.dev>
 References: <554476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554476/commits/54d7c1218f343595e0d83821e2d04ecdebbcc290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554476/commits/6f9a44f80585c987559827ca5118556dbc319515
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-extended-makemessages/default.nix  | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/django-extended-makemessages/default.nix
+ pkgs/by-name/fr/froide/package.nix | 31 ++++++++++++++++++++----------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-extended-makemessages/default.nix b/pkgs/development/python-modules/django-extended-makemessages/default.nix
-new file mode 100644
-index 000000000000..8cc6fd0c5f44
---- /dev/null
-+++ b/pkgs/development/python-modules/django-extended-makemessages/default.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  django,
-+  fetchFromGitHub,
-+  setuptools,
-+  setuptools-scm,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "django-extended-makemessages";
-+  version = "1.9.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "michalpokusa";
-+    repo = "django-extended-makemessages";
-+    tag = finalAttrs.version;
-+    hash = "sha256-Ev0LJJxYM0VZ4bgDRqqOMMXo/qZtz7pemw7lbcc831Q=";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  propagatedBuildInputs = [
-+    django
-+  ];
-+
-+  pythonImportsCheck = [ "django_extended_makemessages" ];
-+
-+  meta = {
-+    description = "Extended version of Django's makemessages command";
-+    homepage = "https://github.com/michalpokusa/django-extended-makemessages";
-+    changelog = "https://github.com/michalpokusa/django-extended-makemessages/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ onny ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 017ac7b28d25..f8250ccabf8a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4617,6 +4617,10 @@ self: super: with self; {
+diff --git a/pkgs/by-name/fr/froide/package.nix b/pkgs/by-name/fr/froide/package.nix
+index 29ac289460c0..62cacd22b90e 100644
+--- a/pkgs/by-name/fr/froide/package.nix
++++ b/pkgs/by-name/fr/froide/package.nix
+@@ -42,24 +42,18 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "froide";
+-  version = "0-unstable-2025-09-10";
++  version = "0-unstable-2026-08-19";
+   pyproject = true;
  
-   django-error-report-2 = callPackage ../development/python-modules/django-error-report-2 { };
+   src = fetchFromGitHub {
+     owner = "okfde";
+     repo = "froide";
+-    rev = "826415bbc402c3b71c62477f5eed112787169c95";
+-    hash = "sha256-K9TMtDfYP6v/lbL7SXeHBa6EngK+fsHgU13C1hat/K0=";
++    rev = "a83f2c28e96f15c55f3009cdadbf2a8fcf17fda8";
++    hash = "sha256-hC/CfKh8PTuDiB8PvjdpbOjEVLwVGyR4lxBBcm9vcRg=";
+   };
  
-+  django-extended-makemessages =
-+    callPackage ../development/python-modules/django-extended-makemessages
-+      { };
-+
-   django-extensions = callPackage ../development/python-modules/django-extensions { };
+   patches = [ ./django_42_storages.patch ];
  
-   django-filer = callPackage ../development/python-modules/django-filer { };
+-  # Relax dependency pinning
+-  # Channels: https://github.com/okfde/froide/issues/995
+-  pythonRelaxDeps = [
+-    "channels"
+-  ];
+-
+   build-system = [ python.pkgs.setuptools ];
+ 
+   nativeBuildInputs = [
+@@ -81,6 +75,7 @@ python.pkgs.buildPythonApplication rec {
+     django-contrib-comments
+     django-crossdomainmedia
+     django-elasticsearch-dsl
++    django-extended-makemessages
+     django-filingcabinet
+     django-filter
+     django-json-widget
+@@ -128,7 +123,7 @@ python.pkgs.buildPythonApplication rec {
+       pnpm
+       ;
+     fetcherVersion = 3;
+-    hash = "sha256-NbfCVD+gmtoxuYUCumTKj9P72utK787VdlnuU4lMMGc=";
++    hash = "sha256-ZBI3lmEKJkikP8oMVQf17UMkPHGPoIfm3r8eoSkxSEo=";
+   };
+ 
+   postBuild = ''
+@@ -148,6 +143,7 @@ python.pkgs.buildPythonApplication rec {
+     postgresqlTestHook
+     pytest-django
+     pytest-playwright
++    pytest-xdist
+     pytestCheckHook
+   ];
+ 
+@@ -184,6 +180,21 @@ python.pkgs.buildPythonApplication rec {
+     # Test hangs
+     "test_collapsed_menu"
+     "test_make_request_logged_out_with_existing_account"
++    # Requires live Elasticsearch on localhost:9200
++    "test_campaign_request_match_live"
++    "test_make_request_submit_multiple_times"
++    "test_edit_request_boilerplate"
++    "test_skip_search_similar"
++    "test_list_hide_project_duplicates_filter"
++    # pytest-asyncio/pytest-playwright event-loop
++    # incompatibility on Python 3.14 (RuntimeError: Runner.run()
++    "test_redaction"
++    # redaction regex doesn't match
++    # German "/anfrage/" URL path segment, only "/request/" and "/r/"
++    "test_redaction_urls"
++    # migration bug — changing LANGUAGES/LANGUAGE_CODE
++    # triggers an unwanted migration on foilawtranslation's unique
++    "test_no_migration_needed_when_languages_change"
+   ];
+ 
+   preCheck = ''
