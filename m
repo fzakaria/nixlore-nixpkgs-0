@@ -1,77 +1,62 @@
-From: "0k4r1m" <318737393+0k4r1m@users.noreply.github.com>
+From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] rmw: 0.9.5 -> 0.10.0
+Subject: [PATCH 1/1] mistral-vibe: 2.24.0 -> 2.24.2
 Date: Wed, 19 Aug 2026 20:58:18 +0000
-Message-ID: <554468.patch.b9a2d0b78306@nixpkgs.nixlore.dev>
-In-Reply-To: <554468@nixpkgs.nixlore.dev>
-References: <554468@nixpkgs.nixlore.dev>
+Message-ID: <554469.patch.62bfc0a7535b@nixpkgs.nixlore.dev>
+In-Reply-To: <554469@nixpkgs.nixlore.dev>
+References: <554469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554468/commits/b9a2d0b783068266a3d9ba6ede1a791b06033819
-X-GitHub-Login: 0k4r1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554469/commits/62bfc0a7535b7941dcdc342f818b87d1da9cad20
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rm/rmw/package.nix | 23 ++++++++++++++++-------
- 1 file changed, 16 insertions(+), 7 deletions(-)
+Diff:
+https://github.com/mistralai/mistral-vibe/compare/v2.24.0...v2.24.3
 
-diff --git a/pkgs/by-name/rm/rmw/package.nix b/pkgs/by-name/rm/rmw/package.nix
-index 157049da2044..bfce0d40ee10 100644
---- a/pkgs/by-name/rm/rmw/package.nix
-+++ b/pkgs/by-name/rm/rmw/package.nix
-@@ -8,17 +8,22 @@
-   canfigger,
-   ncurses,
-   gettext,
-+  glib,
-+  linuxHeaders,
- }:
+Changelog: https://github.com/mistralai/mistral-vibe/releases/tag/v2.24.3
+---
+ pkgs/by-name/mi/mistral-vibe/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
+index 988a1650a925..94eb706994e1 100644
+--- a/pkgs/by-name/mi/mistral-vibe/package.nix
++++ b/pkgs/by-name/mi/mistral-vibe/package.nix
+@@ -13,7 +13,7 @@
  
-+let
-+  version = "0.10.0";
-+in
- stdenv.mkDerivation (finalAttrs: {
-+  inherit version;
-   pname = "rmw";
--  version = "0.9.5";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "mistral-vibe";
+-  version = "2.24.0";
++  version = "2.24.3";
+   pyproject = true;
+   __structuredAttrs = true;
  
-   src = fetchFromGitHub {
-     owner = "theimpossibleastronaut";
-     repo = "rmw";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-JWNLSilZjmcAKfNe4ydVjYkcxKxf6Wby0GTV7lvFnW4=";
-+    tag = "v${version}";
-+    hash = "sha256-NT6P0/pPYyAlno+w0DZoZUepm8cbwlc3+Ety15CKV+g=";
-     fetchSubmodules = true;
+@@ -21,7 +21,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "mistralai";
+     repo = "mistral-vibe";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Ux5W+9mtvAdlINQfr58Fft4OtpqjoYQrQe3XZwhvovc=";
++    hash = "sha256-gDQl5UjSOyXg3l9yD1CXhfrSbUWUDYoquVvc2K4nv14=";
    };
  
-@@ -26,20 +31,24 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-     meson
-     ninja
--  ];
-+  ]
-+  ++ lib.optional stdenv.hostPlatform.isLinux linuxHeaders;
+   build-system = with python3Packages; [
+@@ -104,6 +104,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       rich
+       rpds-py
+       sentry-sdk
++      setproctitle
+       six
+       smmap
+       sounddevice
+@@ -151,7 +152,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   disabledTests = [
+     # vibe is spawned in a sub-process and fails to import `mcp`
+     # ModuleNotFoundError: No module named 'mcp'
+-    "TestMCPConnectionPoolIntegration"
++    "test_aclose_terminates_real_subprocess"
++    "test_persists_real_subprocess_state_across_calls"
  
-   buildInputs = [
-     canfigger
-     ncurses
-+    glib
-   ]
-   ++ lib.optional stdenv.hostPlatform.isDarwin gettext;
- 
-   meta = {
--    description = "Trashcan/ recycle bin utility for the command line";
-+    description = "trashcan/recycle bin utility for the command line";
-     homepage = "https://github.com/theimpossibleastronaut/rmw";
--    changelog = "https://github.com/theimpossibleastronaut/rmw/blob/${finalAttrs.src.rev}/ChangeLog";
-+    changelog = "https://github.com/theimpossibleastronaut/rmw/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl3Only;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [
-+      _0k4r1m
-+    ];
-     mainProgram = "rmw";
-   };
- })
+     # AssertionError: assert '32:2617357:1782120467963161870:7' != '32:2617357:1782120467963161870:7'
+     "test_changes_when_file_changes"
