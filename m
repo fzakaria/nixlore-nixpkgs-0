@@ -1,74 +1,59 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] django-filingcabinet: modernize package
-Date: Wed, 19 Aug 2026 21:17:46 +0000
-Message-ID: <554476.patch.e6d1301b56d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.wagtail: pin django-treebeard to a known working version
+Date: Wed, 19 Aug 2026 21:17:47 +0000
+Message-ID: <554476.patch.f037f91adf7c@nixpkgs.nixlore.dev>
 In-Reply-To: <554476@nixpkgs.nixlore.dev>
 References: <554476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554476/commits/e6d1301b56d16c53285668759647d91d2d99a417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554476/commits/f037f91adf7cca22b5caa168c7672963ae8eb3b4
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../django-filingcabinet/default.nix           | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ .../python-modules/wagtail/default.nix           | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-filingcabinet/default.nix b/pkgs/development/python-modules/django-filingcabinet/default.nix
-index ca9179bc62d7..adec72b02708 100644
---- a/pkgs/development/python-modules/django-filingcabinet/default.nix
-+++ b/pkgs/development/python-modules/django-filingcabinet/default.nix
-@@ -31,18 +31,19 @@
-   playwright-driver,
-   fetchPnpmDeps,
-   pnpmConfigHook,
--  pnpm_10,
-+  pnpm_11,
-   nodejs,
-   markdown,
-   nh3,
+diff --git a/pkgs/development/python-modules/wagtail/default.nix b/pkgs/development/python-modules/wagtail/default.nix
+index 04ba2a6c9823..c6271edf5edb 100644
+--- a/pkgs/development/python-modules/wagtail/default.nix
++++ b/pkgs/development/python-modules/wagtail/default.nix
+@@ -35,6 +35,15 @@
+   callPackage,
  }:
- let
--  pnpm = pnpm_10;
-+  pnpm = pnpm_11;
- in
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "django-filingcabinet";
-   version = "0.17-unstable-2026-05-07";
-   pyproject = true;
-+  __structuredAttrs = true;
  
-   src = fetchFromGitHub {
-     owner = "okfde";
-@@ -98,14 +99,13 @@ buildPythonPackage rec {
-   };
++let
++  # updating django-treebeard regularly requires changes in code
++  django-treebeard' = django-treebeard.overridePythonAttrs (old: {
++    version = "5.3.1";
++    src = old.src.override {
++      hash = "sha256-s2s/cN1daeST9YxvjwJSH4mbT/gg5/J3n4F6g+S15Rc=";
++    };
++  });
++in
+ buildPythonPackage (finalAttrs: {
+   pname = "wagtail";
+   version = "7.4.2";
+@@ -67,11 +76,6 @@ buildPythonPackage (finalAttrs: {
+     setuptools
+   ];
  
-   pnpmDeps = fetchPnpmDeps {
--    inherit
-+    inherit (finalAttrs)
-       pname
-       version
-       src
--      pnpm
-       ;
--    fetcherVersion = 3;
--    hash = "sha256-p+RpEDVbdYmeSD4bB0oUMrTpsVDGYkqME13awnoTNd0=";
-+    fetcherVersion = 4;
-+    hash = "sha256-7MZIp4OD+h0G77U0GT7vblQ4fX53sg6xHE2fjie/90U=";
-   };
- 
-   postBuild = ''
-@@ -150,8 +150,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Django app that manages documents with pages, annotations and collections";
-     homepage = "https://github.com/okfde/django-filingcabinet";
--    changelog = "https://github.com/feincms/django-cabinet/blob/${version}/CHANGELOG.rst";
-+    changelog = "https://github.com/feincms/django-cabinet/blob/${finalAttrs.version}/CHANGELOG.rst";
-     license = lib.licenses.mit;
-     maintainers = [ lib.maintainers.onny ];
-   };
--}
-+})
+-  pythonRelaxDeps = [
+-    "django-tasks"
+-    "modelsearch"
+-  ];
+-
+   dependencies = [
+     anyascii
+     beautifulsoup4
+@@ -80,7 +84,7 @@ buildPythonPackage (finalAttrs: {
+     django-modelcluster
+     django-taggit
+     django-tasks
+-    django-treebeard
++    django-treebeard'
+     djangorestframework
+     draftjs-exporter
+     laces
