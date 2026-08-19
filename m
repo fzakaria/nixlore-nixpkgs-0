@@ -1,15 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "ShevRuslan1" <ShevRuslan1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tempo: 3.0.2 -> 3.0.3
-Date: Wed, 19 Aug 2026 20:37:22 +0000
-Message-ID: <554327.c5347708678@nixpkgs.nixlore.dev>
-In-Reply-To: <554327@nixpkgs.nixlore.dev>
-References: <554327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] refract: init at 1.3.4
+Date: Wed, 19 Aug 2026 20:37:25 +0000
+Message-ID: <554450.reopened.1787171845@nixpkgs.nixlore.dev>
+In-Reply-To: <554450@nixpkgs.nixlore.dev>
+References: <554450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554327#issuecomment-5347708678
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554450
+X-GitHub-Login: ShevRuslan1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Reopened.
