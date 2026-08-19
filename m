@@ -1,21 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] incus-spawn: update for git-remote-isx needs to ignore same hash
-Date: Wed, 19 Aug 2026 10:20:51 +0000
-Message-ID: <551065.c5340743906@nixpkgs.nixlore.dev>
-In-Reply-To: <551065@nixpkgs.nixlore.dev>
-References: <551065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: 26.2.1.2, 25.8.5.2 -> 26.2.5.2
+Date: Wed, 19 Aug 2026 11:08:27 +0000
+Message-ID: <551328.r4971431578@nixpkgs.nixlore.dev>
+In-Reply-To: <551328@nixpkgs.nixlore.dev>
+References: <551328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551065#issuecomment-5340743906
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551328#pullrequestreview-4971431578
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @thunze do you want me to add the PR template back?
+> @NixOS/nixos-release-managers is what I am doing with release notes (and, ideally, with aliases) reasonable?
 
-Feel free to add it back. It's most useful for reviewers looking at your PR for the first time.
-
-> Btw, a couple of pending checks have been waiting for almost a week, is that normal?
-
-Yes, that's normal for OfBorg. OfBorg has limited capacity and a waiting OfBorg job does not block merging a PR.
+Looking good from my side 👍
