@@ -1,15 +1,29 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.options: add `mkEnabledOption`
-Date: Wed, 19 Aug 2026 08:49:46 +0000
-Message-ID: <553735.c5339746474@nixpkgs.nixlore.dev>
-In-Reply-To: <553735@nixpkgs.nixlore.dev>
-References: <553735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reflection: init at 0.4
+Date: Wed, 19 Aug 2026 08:53:01 +0000
+Message-ID: <553858.rc3811491747@nixpkgs.nixlore.dev>
+In-Reply-To: <553858.rc3811203810@nixpkgs.nixlore.dev>
+References: <553858@nixpkgs.nixlore.dev> <553858.rc3811203810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553735#issuecomment-5339746474
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553858#discussion_r3811491747
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not particularly in favor of this. I think `mkPackageOption` and `mkEnableOption` are valuable but these special option functions should be very few indeed. If I had defined `mkEnableOption` today I would probably have made it have a signature closer to `mkEnableOption = name: { default ? false }: …` but I don't think it is worth changing now.
+> diff --git a/pkgs/by-name/re/reflection/package.nix b/pkgs/by-name/re/reflection/package.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +    gtksourceview5
+> +    libadwaita
+> +    libspelling
+> +    openssl
+> +    pango
+> +    sqlite
+> +  ];
+> +
+
+From what I understand packages don't need to have one, by default r-ryantm will try to update the packages.
+
+Because there is a directive (comment) to disable auto updates for a package.
