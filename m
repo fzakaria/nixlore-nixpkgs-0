@@ -1,32 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse: 26.7.3.19-stable -> 26.7.4.58-stable
-Date: Wed, 19 Aug 2026 12:44:57 +0000
-Message-ID: <554297.patch.1d94508f0b52@nixpkgs.nixlore.dev>
-In-Reply-To: <554297@nixpkgs.nixlore.dev>
-References: <554297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-server-filesystem: 2026.7.4 -> 2026.8.18
+Date: Wed, 19 Aug 2026 12:45:27 +0000
+Message-ID: <554214.c5342284478@nixpkgs.nixlore.dev>
+In-Reply-To: <554214@nixpkgs.nixlore.dev>
+References: <554214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554297/commits/1d94508f0b527cbfec872a580f6101ae7e2eaaa7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554214#issuecomment-5342284478
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clickhouse/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clickhouse/package.nix b/pkgs/by-name/cl/clickhouse/package.nix
-index 48dcfad383ca..faf4ff0315c8 100644
---- a/pkgs/by-name/cl/clickhouse/package.nix
-+++ b/pkgs/by-name/cl/clickhouse/package.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
--  version = "26.7.3.19-stable";
--  rev = "c3c4a420478c7e8fbbde863bba1b0dc4ae0eec6b";
--  hash = "sha256-kPQhcObSNl967MQF2OrMf0+QH4cjXOixRZQ/aajRCVc=";
-+  version = "26.7.4.58-stable";
-+  rev = "9c16c358cd74722a52dc3e1f8e3f1d40135cfb05";
-+  hash = "sha256-i8j9snTo5IwsxnoYb42Ao8arxSq01CwvNmFqojTgYKk=";
-   lts = false;
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 554214`
+Commit: [`ca2ebc6f1cecc14dd2a6e43109a88f67aa939df5`](https://github.com/NixOS/nixpkgs/commit/ca2ebc6f1cecc14dd2a6e43109a88f67aa939df5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ca2ebc6f1cecc14dd2a6e43109a88f67aa939df5..pull/554214/head))
+Merge: [`5b819e1503c4c7773f05739d5148f44967baf32a`](https://github.com/NixOS/nixpkgs/commit/5b819e1503c4c7773f05739d5148f44967baf32a)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/32253696055/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mcp-server-filesystem
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mcp-server-filesystem
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mcp-server-filesystem
