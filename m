@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ocaml_sqlite3: 5.4.1 -> 5.4.2
-Date: Wed, 19 Aug 2026 16:03:56 +0000
-Message-ID: <554352.patch.0920b6caf366@nixpkgs.nixlore.dev>
-In-Reply-To: <554352@nixpkgs.nixlore.dev>
-References: <554352@nixpkgs.nixlore.dev>
+Subject: Re: nixos/account-utils: Error message displayed on login
+Date: Wed, 19 Aug 2026 16:04:55 +0000
+Message-ID: <554085.c5344744077@nixpkgs.nixlore.dev>
+In-Reply-To: <554085@nixpkgs.nixlore.dev>
+References: <554085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554352/commits/0920b6caf366c97e7f1cc83dad4bc86ffa9764c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554085#issuecomment-5344744077
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/sqlite3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I am confused, i can't reproduce this when adjusting our systemd-homed test to use account-utils:
+```diff
+diff --git a/nixos/tests/systemd-homed.nix b/nixos/tests/systemd-homed.nix
+index f0a45f21d591..1fd5ddab6256 100644
+--- a/nixos/tests/systemd-homed.nix
++++ b/nixos/tests/systemd-homed.nix
+@@ -15,6 +15,7 @@ in
+           homed.enable = true;
+           openssh.enable = true;
+         };
++        security.account-utils.enable = true;
+ 
+         # Prevent nixbld users from showing up as regular users, required for
+         # first boot prompt
+@@ -31,6 +32,7 @@ in
+           homed.enable = true;
+           userdbd.silenceHighSystemUsers = true;
+         };
++        security.account-utils.enable = true;
+ 
+         # Regular user, should prevent first boot prompt
+         users.users.test-normal-user = {
+```
 
-diff --git a/pkgs/development/ocaml-modules/sqlite3/default.nix b/pkgs/development/ocaml-modules/sqlite3/default.nix
-index f6f368de6b82..3ba7a2b2215b 100644
---- a/pkgs/development/ocaml-modules/sqlite3/default.nix
-+++ b/pkgs/development/ocaml-modules/sqlite3/default.nix
-@@ -9,13 +9,13 @@
- 
- buildDunePackage rec {
-   pname = "sqlite3";
--  version = "5.4.1";
-+  version = "5.4.2";
-   duneVersion = "3";
-   minimalOCamlVersion = "4.12";
- 
-   src = fetchurl {
-     url = "https://github.com/mmottl/sqlite3-ocaml/releases/download/${version}/sqlite3-${version}.tbz";
--    hash = "sha256-cp7Bk/sZkrsaK85nNq28gqpb20XUHIy3FfhNVmOiYTU=";
-+    hash = "sha256-MvaPB49L6u1R68J5/vRhRSBf2Yz2x5/pVSGGAfICYhw=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Do you have a reproducer?
