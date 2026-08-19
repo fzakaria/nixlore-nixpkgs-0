@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemdgenie: 0.99.0-unstable-2026-07-27 -> 0.99.0-unstable-2026-11-03
-Date: Wed, 19 Aug 2026 21:23:11 +0000
-Message-ID: <554477.patch.1136c7672e42@nixpkgs.nixlore.dev>
-In-Reply-To: <554477@nixpkgs.nixlore.dev>
-References: <554477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _4ti2: fix cross-compiles and parallel builds
+Date: Wed, 19 Aug 2026 21:23:18 +0000
+Message-ID: <554385.rc3816822002@nixpkgs.nixlore.dev>
+In-Reply-To: <554385.patch.e7207d878e12@nixpkgs.nixlore.dev>
+References: <554385@nixpkgs.nixlore.dev> <554385.patch.e7207d878e12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554477/commits/1136c7672e429b4424c8a57ccaca42428e2d8b84
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554385#discussion_r3816822002
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/systemdgenie/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/_4/_4ti2/package.nix b/pkgs/by-name/_4/_4ti2/package.nix
+> @@ -37,7 +42,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      gmp
+>    ];
+>  
+> -  enableParallelBuilding = true;
+> +  preBuild = ''
+> +    buildFlagsArray+=("-j $NIX_BUILD_CORES")
+> +  '';
 
-diff --git a/pkgs/by-name/sy/systemdgenie/package.nix b/pkgs/by-name/sy/systemdgenie/package.nix
-index 7db76624565f..8991c5dfbd50 100644
---- a/pkgs/by-name/sy/systemdgenie/package.nix
-+++ b/pkgs/by-name/sy/systemdgenie/package.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation {
-   pname = "systemdgenie";
--  version = "0.99.0-unstable-2026-07-27";
-+  version = "0.99.0-unstable-2026-11-03";
- 
-   src = fetchFromGitLab {
-     domain = "invent.kde.org";
-     repo = "SystemdGenie";
-     owner = "system";
--    rev = "4373b42ce49950cb0c1e541e0068c20c7a6fcd7d";
--    hash = "sha256-Ly8g2pkl24C8NE49A4Vy7KQT4ayy56FYiMRI8ahfx4c=";
-+    rev = "125257e01ba36c46f71247a525fb3a62ebc2e27f";
-+    hash = "sha256-2KwQzpVbzLgEvp2IJ4ACqMVjR7eRCj5XFtlFdICB0Nk=";
-   };
- 
-   strictDeps = true;
+```suggestion
+  enableParallelBuilding = true;
+  enableParallelInstalling = false;
+```
