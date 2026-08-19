@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] coturn: 4.16.0 -> 4.17.2
-Date: Wed, 19 Aug 2026 10:14:04 +0000
-Message-ID: <554240.patch.1fef386dd7ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] seadrive-gui: 3.0.23 -> 3.0.24
+Date: Wed, 19 Aug 2026 10:14:05 +0000
+Message-ID: <554240.patch.f5d4c1eef3b7@nixpkgs.nixlore.dev>
 In-Reply-To: <554240@nixpkgs.nixlore.dev>
 References: <554240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/1fef386dd7adfc9d14e02b1bfeb2a6db1143b16f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/f5d4c1eef3b70345c1bb917e49199c33c847e2bf
 X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/coturn/package.nix | 4 ++--
+ pkgs/by-name/se/seadrive-gui/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/coturn/package.nix b/pkgs/by-name/co/coturn/package.nix
-index 36db18645ce9..7aefcb4c0f12 100644
---- a/pkgs/by-name/co/coturn/package.nix
-+++ b/pkgs/by-name/co/coturn/package.nix
-@@ -13,13 +13,13 @@
+diff --git a/pkgs/by-name/se/seadrive-gui/package.nix b/pkgs/by-name/se/seadrive-gui/package.nix
+index b6b3374394c2..49174e621fc0 100644
+--- a/pkgs/by-name/se/seadrive-gui/package.nix
++++ b/pkgs/by-name/se/seadrive-gui/package.nix
+@@ -16,13 +16,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "coturn";
--  version = "4.16.0";
-+  version = "4.17.2";
+   pname = "seadrive-gui";
+-  version = "3.0.23";
++  version = "3.0.24";
  
    src = fetchFromGitHub {
-     owner = "coturn";
-     repo = "coturn";
-     tag = finalAttrs.version;
--    hash = "sha256-XQeS81QImTQXeC60PKNPGAvlM39AsVLOGn+H72i9Kb8=";
-+    hash = "sha256-YbAa3sRYqnREVcI//vIFedScXuvxAhKlej/MnFxgm5c=";
+     owner = "haiwen";
+     repo = "seadrive-gui";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-FnZ96NkS31xC5iImZToz6lRjpJ0ui4UbrTGyA9ij7y8=";
++    hash = "sha256-Oz1eervLKIE4dUVtFnIIsokZYIt8RYLBj6sesqoPDHo=";
    };
  
-   nativeBuildInputs = [
+   # Fix cmake modernization warning.
