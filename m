@@ -1,38 +1,15 @@
-From: "lukas-sgx" <lukas.soigneux@epitech.eu>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdf-cli: 2.0 -> .2.0
-Date: Wed, 19 Aug 2026 11:38:10 +0000
-Message-ID: <554258.patch.39b40777355d@nixpkgs.nixlore.dev>
-In-Reply-To: <554258@nixpkgs.nixlore.dev>
-References: <554258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/atuin: fix documentation link
+Date: Wed, 19 Aug 2026 11:39:25 +0000
+Message-ID: <554171.c5341600047@nixpkgs.nixlore.dev>
+In-Reply-To: <554171@nixpkgs.nixlore.dev>
+References: <554171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554258/commits/39b40777355d809576c2dff5e7f30abadcfdff6c
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554171#issuecomment-5341600047
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pd/pdf-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pd/pdf-cli/package.nix b/pkgs/by-name/pd/pdf-cli/package.nix
-index 85fc0e7dc6ce..dfbd564899b0 100644
---- a/pkgs/by-name/pd/pdf-cli/package.nix
-+++ b/pkgs/by-name/pd/pdf-cli/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pdf-cli";
--  version = "2.0";
-+  version = ".2.0";
- 
-   src = fetchFromGitHub {
-     owner = "Yujonpradhananga";
-     repo = "pdf-cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-TvfSauT9UWjQjkzQtepEVyxm/LaiCANmxMtVmjiw8kI=";
-+    hash = "sha256-DIHLwHXV3C3WcA5C+01da0a4Eb7KCpJjGb2fVxdQSVg=";
-   };
- 
-   vendorHash = "sha256-LCIv135ywuq494hZbrKdbqkGPSsSlSkVQ9hCE8i7www=";
+I think we could disable the doc sandbox to allow importing the version but since they only seem to keep 3 minor versions, I am not sure if that would be an improvement.
