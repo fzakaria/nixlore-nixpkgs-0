@@ -1,17 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.curl-cffi: skip failing tests
-Date: Wed, 19 Aug 2026 19:44:06 +0000
-Message-ID: <554405.r4976105840@nixpkgs.nixlore.dev>
-In-Reply-To: <554405@nixpkgs.nixlore.dev>
-References: <554405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/testing: skip `systemd-machine-id-commit` on nspawn containers
+Date: Wed, 19 Aug 2026 19:44:57 +0000
+Message-ID: <554436.r4976112227@nixpkgs.nixlore.dev>
+In-Reply-To: <554436@nixpkgs.nixlore.dev>
+References: <554436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554405#pullrequestreview-4976105840
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554436#pullrequestreview-4976112227
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
