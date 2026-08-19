@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] go-swagger: 0.35.3 -> 0.36.4
-Date: Wed, 19 Aug 2026 10:14:24 +0000
-Message-ID: <554240.patch.02cc7452ebaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] gnmic: 0.46.0 -> 0.47.0
+Date: Wed, 19 Aug 2026 10:14:25 +0000
+Message-ID: <554240.patch.5c6992841b2b@nixpkgs.nixlore.dev>
 In-Reply-To: <554240@nixpkgs.nixlore.dev>
 References: <554240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/02cc7452ebaaf351cf92dc80eab586aa8e231218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/5c6992841b2b700251b99db11f7e4a2d5fcd0ad9
 X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/go-swagger/package.nix | 6 +++---
+ pkgs/by-name/gn/gnmic/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/go/go-swagger/package.nix b/pkgs/by-name/go/go-swagger/package.nix
-index f387a123da1e..6ceaaba76fa6 100644
---- a/pkgs/by-name/go/go-swagger/package.nix
-+++ b/pkgs/by-name/go/go-swagger/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/gn/gnmic/package.nix b/pkgs/by-name/gn/gnmic/package.nix
+index 7a6b12202fc7..aec8fb3e903f 100644
+--- a/pkgs/by-name/gn/gnmic/package.nix
++++ b/pkgs/by-name/gn/gnmic/package.nix
+@@ -9,16 +9,16 @@
  
  buildGoModule (finalAttrs: {
-   pname = "go-swagger";
--  version = "0.35.3";
-+  version = "0.36.4";
+   pname = "gnmic";
+-  version = "0.46.0";
++  version = "0.47.0";
  
    src = fetchFromGitHub {
-     owner = "go-swagger";
-     repo = "go-swagger";
+     owner = "openconfig";
+     repo = "gnmic";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-N3w4m6xwoyN4fylQ1U8quVUqdK4dbQ5WkkjX7V9wMpg=";
-+    hash = "sha256-0ZZeyHE3zxX85w7V6/3W0gZ+9C9SMs0AtpSnA3iAvZ8=";
+-    hash = "sha256-Yl88tIhFuApduc0t++B4y7Hap7//CznNPAx9+9k+dSY=";
++    hash = "sha256-uJ0pJQHzoXlCuGkmpqcbrAOkDIK5SmiWcwAojuT2F0s=";
    };
  
--  vendorHash = "sha256-Jr5gw/5xCY7QHVawjGe33UQT63SEb8Tano4fDW7oBHk=";
-+  vendorHash = "sha256-XkYKYSqSDA9kqqRXjzPQxEf9nxFF3yxLmI/AC/0HXFY=";
+-  vendorHash = "sha256-QyLl9h8DIB6o6zQrWDMAj9on3kyDdp4v6utuB7uWCl8=";
++  vendorHash = "sha256-ahfY96953hbBJfVCoJTFTCgBLBVM6/4ZZj3xi8RuR78=";
  
-   doCheck = false;
- 
+   ldflags = [
+     "-s"
