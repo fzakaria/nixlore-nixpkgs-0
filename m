@@ -1,19 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpxsee: 16.11 -> 16.12
-Date: Wed, 19 Aug 2026 13:56:15 +0000
-Message-ID: <554174.r4972921818@nixpkgs.nixlore.dev>
-In-Reply-To: <554174@nixpkgs.nixlore.dev>
-References: <554174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] upsun: 5.10.8 -> 5.11.0
+Date: Wed, 19 Aug 2026 13:56:35 +0000
+Message-ID: <554312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554174#pullrequestreview-4972921818
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554312
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #554067.
 
-Approved automatically on behalf of @sikmir (688044) following the successful run of `nixpkgs-review` ([Logs](https://github.com/sikmir/nixpkgs-review-gha/actions/runs/32259989931/attempts/1))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554312
+base-commit: ee3132cea5c2a76873cb5fc0d20b7e66a432d22f
