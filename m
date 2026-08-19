@@ -1,15 +1,19 @@
-From: "Wulfsta" <Wulfsta@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gerbolyze: 3.2.0 -> 3.3.0
-Date: Sun, 16 Aug 2026 17:18:31 +0000
-Message-ID: <516298.c5308661537@nixpkgs.nixlore.dev>
-In-Reply-To: <516298@nixpkgs.nixlore.dev>
-References: <516298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/modemmanager: new systemd-networkd integration
+Date: Wed, 19 Aug 2026 14:41:16 +0000
+Message-ID: <516073.r4973383146@nixpkgs.nixlore.dev>
+In-Reply-To: <516073@nixpkgs.nixlore.dev>
+References: <516073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516298#issuecomment-5308661537
-X-GitHub-Login: Wulfsta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516073#pullrequestreview-4973383146
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ll take a look when I have time and see what the current situation with gerbolyze and gerbonara is. Sometimes they just need simple fixes.
+Approved.
+
+lgtm
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>
