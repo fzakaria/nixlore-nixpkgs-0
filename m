@@ -1,15 +1,19 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/account-utils: Error message displayed on login
-Date: Wed, 19 Aug 2026 15:29:33 +0000
-Message-ID: <554085.c5344316817@nixpkgs.nixlore.dev>
-In-Reply-To: <554085@nixpkgs.nixlore.dev>
-References: <554085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yalexs-ble: 4.0.0 -> 4.0.5
+Date: Wed, 19 Aug 2026 15:30:18 +0000
+Message-ID: <554336.r4973877022@nixpkgs.nixlore.dev>
+In-Reply-To: <554336@nixpkgs.nixlore.dev>
+References: <554336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554085#issuecomment-5344316817
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554336#pullrequestreview-4973877022
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It could be that pwaccessd is using the systemd_homed nss module, which is synthesizing a `struct passwd` from the UserDB JSON, but isn’t synthesizing the shadow struct.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
