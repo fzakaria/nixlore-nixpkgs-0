@@ -1,39 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "TheToddLuci0" <TheToddLuci0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/account-utils: Error message displayed on login
-Date: Wed, 19 Aug 2026 16:04:55 +0000
-Message-ID: <554085.c5344744077@nixpkgs.nixlore.dev>
-In-Reply-To: <554085@nixpkgs.nixlore.dev>
-References: <554085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keeper-gui: init at 18.6.6
+Date: Wed, 19 Aug 2026 16:06:56 +0000
+Message-ID: <554345.c5344768989@nixpkgs.nixlore.dev>
+In-Reply-To: <554345@nixpkgs.nixlore.dev>
+References: <554345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554085#issuecomment-5344744077
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554345#issuecomment-5344768989
+X-GitHub-Login: TheToddLuci0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am confused, i can't reproduce this when adjusting our systemd-homed test to use account-utils:
-```diff
-diff --git a/nixos/tests/systemd-homed.nix b/nixos/tests/systemd-homed.nix
-index f0a45f21d591..1fd5ddab6256 100644
---- a/nixos/tests/systemd-homed.nix
-+++ b/nixos/tests/systemd-homed.nix
-@@ -15,6 +15,7 @@ in
-           homed.enable = true;
-           openssh.enable = true;
-         };
-+        security.account-utils.enable = true;
- 
-         # Prevent nixbld users from showing up as regular users, required for
-         # first boot prompt
-@@ -31,6 +32,7 @@ in
-           homed.enable = true;
-           userdbd.silenceHighSystemUsers = true;
-         };
-+        security.account-utils.enable = true;
- 
-         # Regular user, should prevent first boot prompt
-         users.users.test-normal-user = {
-```
+## `nixpkgs-review` result
 
-Do you have a reproducer?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554345`
+Commit: `bdfad409ae09e17280e10566121a5d59576a5eac`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- keeper-gui
