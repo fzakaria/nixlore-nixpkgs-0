@@ -1,117 +1,61 @@
-From: "E26D48B308C7C1C39CD3C3E686B35D9789EBE4A5" <thetoddluci0@pm.me>
+From: "choppadrain" <choppadrain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] keeper-gui: init at 18.6.6
-Date: Wed, 19 Aug 2026 15:43:51 +0000
-Message-ID: <554345.patch.1ef11574c439@nixpkgs.nixlore.dev>
-In-Reply-To: <554345@nixpkgs.nixlore.dev>
-References: <554345@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_orion-browser_149_=E2=86=92_151?=
+Date: Wed, 19 Aug 2026 15:44:59 +0000
+Message-ID: <554346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554345/commits/1ef11574c43942da58cdc554c9a52b6bd53910a2
-X-GitHub-Login: TheToddLuci0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554346
+X-GitHub-Login: choppadrain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/keeper-gui/package.nix | 76 ++++++++++++++++++++++++++
- pkgs/by-name/ke/keeper-gui/update.sh   |  8 +++
- 2 files changed, 84 insertions(+)
- create mode 100644 pkgs/by-name/ke/keeper-gui/package.nix
- create mode 100755 pkgs/by-name/ke/keeper-gui/update.sh
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ke/keeper-gui/package.nix b/pkgs/by-name/ke/keeper-gui/package.nix
-new file mode 100644
-index 000000000000..a71eaae09ed9
---- /dev/null
-+++ b/pkgs/by-name/ke/keeper-gui/package.nix
-@@ -0,0 +1,76 @@
-+{
-+  stdenv,
-+  fetchzip,
-+  lib,
-+  dpkg,
-+  autoPatchelfHook,
-+  libsecret,
-+  nss,
-+  gtk3,
-+  alsa-lib,
-+  pcsclite,
-+  libgbm,
-+  libnotify,
-+  libdrm,
-+  gvfs,
-+}:
-+let
-+  pname = "keeper-gui";
-+  version = "18.6.6";
-+in
-+stdenv.mkDerivation rec {
-+  inherit pname version;
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  # Only .deb and .rpm are provided (no .zip or .tgz/tar.gz). We use the deb here.
-+  src = fetchzip {
-+    url = "https://www.keepersecurity.com/desktop_electron/Linux/repo/deb/keeperpasswordmanager_${version}_amd64.deb";
-+    hash = "sha256-AVPLvaIpYkyGnW6Yyrkavs45RsnPEllj+bTr5HJI8F0=";
-+    nativeBuildInputs = [ dpkg ];
-+  };
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+  ];
-+
-+  buildInputs = [
-+    libsecret
-+    gtk3
-+    nss
-+    libgbm
-+    alsa-lib
-+    pcsclite
-+    libnotify
-+    libdrm
-+    gvfs
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    cp -R usr/share usr/lib $out/
-+    # fix the path in the desktop file
-+    substituteInPlace \
-+      $out/share/applications/keeperpasswordmanager.desktop \
-+      --replace /lib/ $out/lib/
-+    ln -s $out/lib/keeperpasswordmanager/keeperpasswordmanager  $out/bin/keeperpasswordmanager
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Password manager with enteprise features";
-+    # Yoinked from the .deb
-+    longDescription = "Keeper is the world's #1 most downloaded password keeper and secure digital vault for protecting and managing your passwords and other secret information. Millions of people use Keeper to protect their most sensitive and private information.";
-+    homepage = "https://www.keepersecurity.com/";
-+    platforms = platforms.linux;
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [
-+      TheToddLuci0
-+    ];
-+    mainProgram = "keeperpasswordmanager";
-+    sourceProvenance = [ sourceTypes.binaryNativeCode ];
-+    downloadPage = "https://www.keepersecurity.com/download.html";
-+  };
-+
-+}
-diff --git a/pkgs/by-name/ke/keeper-gui/update.sh b/pkgs/by-name/ke/keeper-gui/update.sh
-new file mode 100755
-index 000000000000..9912eef72c5c
---- /dev/null
-+++ b/pkgs/by-name/ke/keeper-gui/update.sh
-@@ -0,0 +1,8 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p jq curl common-updater-scripts
-+
-+set -eu -o pipefail
-+
-+# Yes, I know the extension is .txt, but it's json. Take it up with keeper.
-+version=$(curl -s "https://download.keepersecurity.com/desktop_electron/desktop_electron_version.txt" | jq '.version' -r )
-+update-source-version keeper-gui "$version"
+- Unstable (26.11)
+
+### Package name
+
+orion-browser
+
+### Upstream version
+
+151
+
+### Nixpkgs version
+
+149
+
+### Changelog
+
+https://orionbrowser.com/updates/orion-release-notes.html
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@pradyuman 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/554346
