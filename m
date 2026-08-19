@@ -1,31 +1,19 @@
-From: "lukas-sgx" <lukas.soigneux@epitech.eu>
+From: "shard77" <shard77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wheelwizard: 2.4.11 -> 2.4.11
-Date: Wed, 19 Aug 2026 12:25:19 +0000
-Message-ID: <554283.patch.3e1fa0657153@nixpkgs.nixlore.dev>
-In-Reply-To: <554283@nixpkgs.nixlore.dev>
-References: <554283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bytecode-viewer: 2.12 -> 2.13.2
+Date: Wed, 19 Aug 2026 12:27:04 +0000
+Message-ID: <554263.r4972052721@nixpkgs.nixlore.dev>
+In-Reply-To: <554263@nixpkgs.nixlore.dev>
+References: <554263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554283/commits/3e1fa065715381c818d08a042e0638bf156bd0e7
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554263#pullrequestreview-4972052721
+X-GitHub-Login: shard77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/wheelwizard/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/wh/wheelwizard/package.nix b/pkgs/by-name/wh/wheelwizard/package.nix
-index a2717a9130b4..641e27f4befa 100644
---- a/pkgs/by-name/wh/wheelwizard/package.nix
-+++ b/pkgs/by-name/wh/wheelwizard/package.nix
-@@ -19,7 +19,7 @@ buildDotnetModule (finalAttrs: {
-     owner = "TeamWheelWizard";
-     repo = "WheelWizard";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8Dex2PDgwnxKguf0jtC1T0+jm7bA7jDfvspwkiqJgUg";
-+    hash = "sha256-8Dex2PDgwnxKguf0jtC1T0+jm7bA7jDfvspwkiqJgUg=";
-   };
-   postPatch = ''
-     rm .config/dotnet-tools.json
+LGTM
+
+Reviewed-by: shard77 <shard77@users.noreply.github.com>
