@@ -1,27 +1,17 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minimal-bootstrap: Ensure packages are not newer than top-level packages
-Date: Wed, 19 Aug 2026 14:37:44 +0000
-Message-ID: <553684.rc3813962080@nixpkgs.nixlore.dev>
-In-Reply-To: <553684.rc3806976466@nixpkgs.nixlore.dev>
-References: <553684@nixpkgs.nixlore.dev> <553684.rc3806976466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usage: 4.0.0 -> 5.1.0
+Date: Wed, 19 Aug 2026 14:45:40 +0000
+Message-ID: <554001.r4973427990@nixpkgs.nixlore.dev>
+In-Reply-To: <554001@nixpkgs.nixlore.dev>
+References: <554001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553684#discussion_r3813962080
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554001#pullrequestreview-4973427990
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
-> @@ -20,11 +20,11 @@
-> [...]
->    pname = "binutils-static";
-> -  version = "2.47";
-> +  version = "2.46";
->  
->    src = fetchurl {
-> -    url = "mirror://gnu/binutils/binutils-${version}.tar.xz";
-> -    hash = "sha256-FUqyO2AHDo8nATwil38RKUJdZ9HorNbhMBDmF4EeTP8=";
-> +    url = "mirror://gnu/binutils/binutils-with-gold-${version}.tar.xz";
+Approved.
 
-Revised!
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
