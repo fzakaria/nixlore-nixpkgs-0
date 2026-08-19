@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.flask-security: 5.8.1 -> 5.8.2
-Date: Wed, 19 Aug 2026 19:03:34 +0000
-Message-ID: <554413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.probatio: 0.11.0 -> 0.11.1
+Date: Wed, 19 Aug 2026 19:03:35 +0000
+Message-ID: <554412.patch.f245cd71609b@nixpkgs.nixlore.dev>
+In-Reply-To: <554412@nixpkgs.nixlore.dev>
+References: <554412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554413
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554412/commits/f245cd71609b19debdb4319542014a4879f699ca
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #554387.
+Diff: https://github.com/frenck/probatio/compare/v0.11.0...v0.11.1
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/frenck/probatio/releases/tag/v0.11.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554413
-base-commit: bf9fc09252ed35549d9fac591e339102b8f509bb
+ pkgs/development/python-modules/probatio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/probatio/default.nix b/pkgs/development/python-modules/probatio/default.nix
+index e81ce3e63565..348c0fa4cbe3 100644
+--- a/pkgs/development/python-modules/probatio/default.nix
++++ b/pkgs/development/python-modules/probatio/default.nix
+@@ -18,7 +18,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "probatio";
+-  version = "0.11.0";
++  version = "0.11.1";
+   pyproject = true;
+ 
+   __structuredAttrs = true;
+@@ -27,7 +27,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "frenck";
+     repo = "probatio";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-II9E6t0SoIMgfRbuYyLSHmgjH19x0By185/kZaELEzI=";
++    hash = "sha256-vYo6q/Rvy31iBC4n+d1mYrhKpBP/03ojthzB1PdvBEs=";
+   };
+ 
+   build-system = [ hatchling ];
