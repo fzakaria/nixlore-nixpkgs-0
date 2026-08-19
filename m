@@ -1,15 +1,27 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/kubernetes: use lib.cli.toCommandLineShell for ExecStart
-Date: Wed, 19 Aug 2026 08:59:23 +0000
-Message-ID: <546028.c5339873724@nixpkgs.nixlore.dev>
-In-Reply-To: <546028@nixpkgs.nixlore.dev>
-References: <546028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maia3: init at 0.1.0-unstable-2026-05-25
+Date: Wed, 19 Aug 2026 14:33:04 +0000
+Message-ID: <545823.rc3813923699@nixpkgs.nixlore.dev>
+In-Reply-To: <545823.rc3797048801@nixpkgs.nixlore.dev>
+References: <545823@nixpkgs.nixlore.dev> <545823.rc3797048801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546028#issuecomment-5339873724
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545823#discussion_r3813923699
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc. @NixOS/kubernetes
+> diff --git a/pkgs/development/python-modules/maia3/default.nix b/pkgs/development/python-modules/maia3/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    rev = "1e13597c42d4858b7cfd7cfdae01e297263364b2";
+> +    hash = "sha256-gDgZTetHVB+KVKNJvAdcgjfvUBNwvWbDra1D8gQDvw8=";
+> +  };
+> +
+> +  __structuredAttrs = true;
+> +
+> +  pythonRemoveDeps = [
+> +    "python-chess" # named "chess" in nixpkgs
+
+Just rename the dependency in the pyproject.toml
