@@ -1,29 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] rosec: init at 0.0.28
-Date: Wed, 19 Aug 2026 16:37:14 +0000
-Message-ID: <519494.rc3814910240@nixpkgs.nixlore.dev>
-In-Reply-To: <519494.patch.b13a2fd7bc88@nixpkgs.nixlore.dev>
-References: <519494@nixpkgs.nixlore.dev> <519494.patch.b13a2fd7bc88@nixpkgs.nixlore.dev>
+Date: Wed, 19 Aug 2026 16:37:33 +0000
+Message-ID: <519494.rc3814912454@nixpkgs.nixlore.dev>
+In-Reply-To: <519494.patch.afbf4a3cee66@nixpkgs.nixlore.dev>
+References: <519494@nixpkgs.nixlore.dev> <519494.patch.afbf4a3cee66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519494#discussion_r3814910240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519494#discussion_r3814912454
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rosec-bitwarden-pm/package.nix b/pkgs/by-name/ro/rosec-bitwarden-pm/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  nix-update-script,
-> +}:
-> +rustPlatform.buildRustPackage (finalAttrs: rec {
-> +  pname = "rosec-bitwarden-pm";
-> +
-> +  inherit (rosec) src version;
-> +
-> +  sourceRoot = "${src.name}/${pname}";
+> diff --git a/nixos/tests/rosec.nix b/nixos/tests/rosec.nix
+> @@ -0,0 +1,101 @@
+> +{ pkgs, lib, ... }:
+> +let
+> +  rosec-config = pkgs.writeText "rosec-config.toml" ''
 
-```suggestion
-  sourceRoot = "${src.name}/rosec-bitwarden-pm";
-```
+Should the module contain a settings option instead?
