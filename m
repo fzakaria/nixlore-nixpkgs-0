@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ory: 1.3.1 -> 1.3.3
-Date: Wed, 19 Aug 2026 20:40:10 +0000
-Message-ID: <554466.patch.147fc31dd604@nixpkgs.nixlore.dev>
-In-Reply-To: <554466@nixpkgs.nixlore.dev>
-References: <554466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tempo: 3.0.2 -> 3.0.3
+Date: Wed, 19 Aug 2026 20:41:02 +0000
+Message-ID: <554327.c5347744571@nixpkgs.nixlore.dev>
+In-Reply-To: <554327@nixpkgs.nixlore.dev>
+References: <554327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554466/commits/147fc31dd60479b3880da01401c43971f0a79925
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554327#issuecomment-5347744571
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/or/ory/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@kashw2 wants to merge this PR.
 
-diff --git a/pkgs/by-name/or/ory/package.nix b/pkgs/by-name/or/ory/package.nix
-index c2822b87fd1d..8d7837069c20 100644
---- a/pkgs/by-name/or/ory/package.nix
-+++ b/pkgs/by-name/or/ory/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ory";
--  version = "1.3.1";
-+  version = "1.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "ory";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MhqUg0rQigCfvbFEGrm+mBsO8ARDCxQztzK+05/4cvc=";
-+    hash = "sha256-+Q+5HYb+Bi/mc9rt44FsxPojaiee7P1VbQYFq9QFI34=";
-   };
- 
-   nativeBuildInputs = [
-@@ -34,7 +34,7 @@ buildGoModule (finalAttrs: {
-     "sqlite"
-   ];
- 
--  vendorHash = "sha256-CbiFE/kq0w8lFJKlJt3e/ONv3ucLYHec6dWoqAJ3yuk=";
-+  vendorHash = "sha256-LeCZqTABbYEU4l0XOEgXXkkgIlLB0OjLw763sEbXaQM=";
-   postInstall = ''
-     mv $out/bin/cli $out/bin/ory
-   ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kashw2 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
