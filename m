@@ -1,17 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.generic-builder: select matching Haddock when cross documentation is enabled
-Date: Wed, 19 Aug 2026 06:31:20 +0000
-Message-ID: <553415.c5338414196@nixpkgs.nixlore.dev>
-In-Reply-To: <553415@nixpkgs.nixlore.dev>
-References: <553415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastp: 1.1.0 -> 1.3.6
+Date: Wed, 19 Aug 2026 06:31:31 +0000
+Message-ID: <553524.c5338415810@nixpkgs.nixlore.dev>
+In-Reply-To: <553524@nixpkgs.nixlore.dev>
+References: <553524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553415#issuecomment-5338414196
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553524#issuecomment-5338415810
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I will create a small wasm bindist consumer repro that can be run against the PR parent and head.
-
-https://github.com/ners/nix-wasm/blob/main/flake.nix might help as a reference
+This is great, may as well enable `strictDeps = true;` too.
