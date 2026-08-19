@@ -1,27 +1,19 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hoogleWithPackages: use structuredAttrs instead of passAsFile
-Date: Wed, 19 Aug 2026 14:25:39 +0000
-Message-ID: <554323.c5343523323@nixpkgs.nixlore.dev>
-In-Reply-To: <554323@nixpkgs.nixlore.dev>
-References: <554323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: use requires instead of requisite for syncthing-init
+Date: Wed, 19 Aug 2026 14:26:27 +0000
+Message-ID: <554217.r4973234100@nixpkgs.nixlore.dev>
+In-Reply-To: <554217@nixpkgs.nixlore.dev>
+References: <554217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554323#issuecomment-5343523323
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554217#pullrequestreview-4973234100
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Makes sense to me, though I'll let @Seudonym a few days to reply too.
 
-Command: `nixpkgs-review pr 554323 --package nixosTests.hoogle`
-Commit: `ad3b035943008b461294c62f4beb4855cff6be0b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.hoogle
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
