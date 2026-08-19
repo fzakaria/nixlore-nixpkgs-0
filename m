@@ -1,13 +1,13 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quba: 1.5.0 -> 1.5.1
-Date: Wed, 19 Aug 2026 13:50:27 +0000
-Message-ID: <554150.c5343083341@nixpkgs.nixlore.dev>
-In-Reply-To: <554150@nixpkgs.nixlore.dev>
-References: <554150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.234 -> 2.1.235
+Date: Wed, 19 Aug 2026 13:50:58 +0000
+Message-ID: <554192.c5343089491@nixpkgs.nixlore.dev>
+In-Reply-To: <554192@nixpkgs.nixlore.dev>
+References: <554192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554150#issuecomment-5343083341
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554192#issuecomment-5343089491
+X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 554150`
-Commit: `c49523d8f49e3f58fb5cc18f001941080ec6c99a`
+Command: `nixpkgs-review pr 554192`
+Commit: `5e58a87011f13929cd32f6666338256e860a73dd`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- quba
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
