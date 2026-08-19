@@ -1,17 +1,15 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "7karni" <7karni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] sweet plasma style theme for kde
-Date: Wed, 19 Aug 2026 21:44:21 +0000
-Message-ID: <554080.r4977001677@nixpkgs.nixlore.dev>
-In-Reply-To: <554080@nixpkgs.nixlore.dev>
-References: <554080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runme: 3.17.3 -> 3.17.4
+Date: Wed, 19 Aug 2026 21:44:25 +0000
+Message-ID: <554428.c5348363929@nixpkgs.nixlore.dev>
+In-Reply-To: <554428@nixpkgs.nixlore.dev>
+References: <554428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554080#pullrequestreview-4977001677
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554428#issuecomment-5348363929
+X-GitHub-Login: 7karni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please, squash you commits, follow commit & PR naming convention, and make sure to follow the AI/automation policy.
+@NixOS/nixpkgs-merge-bot merge
