@@ -1,66 +1,46 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "poe84it" <poe84it@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-runner: fix reproducible builds
-Date: Wed, 19 Aug 2026 18:04:31 +0000
-Message-ID: <554392.patch.fee9e9f9aa74@nixpkgs.nixlore.dev>
-In-Reply-To: <554392@nixpkgs.nixlore.dev>
-References: <554392@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxKernel.packages.linux_7_2.nvidia_x11
+Date: Wed, 19 Aug 2026 18:07:33 +0000
+Message-ID: <554125.c5346123812@nixpkgs.nixlore.dev>
+In-Reply-To: <554125@nixpkgs.nixlore.dev>
+References: <554125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554392/commits/fee9e9f9aa74a7cfe081de5120750306572f9f30
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554125#issuecomment-5346123812
+X-GitHub-Login: poe84it
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: GitHub Copilot CLI (GPT-5.6 Sol)
----
- pkgs/by-name/gi/github-runner/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
++1 I have reproduced the exact same error
 
-diff --git a/pkgs/by-name/gi/github-runner/package.nix b/pkgs/by-name/gi/github-runner/package.nix
-index 93a08346f5c5..4596ade938b5 100644
---- a/pkgs/by-name/gi/github-runner/package.nix
-+++ b/pkgs/by-name/gi/github-runner/package.nix
-@@ -39,10 +39,10 @@ buildDotnetModule (finalAttrs: {
-     owner = "actions";
-     repo = "runner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wzPGtNdKszDT8VMgL13xUUp+IhP8UzpXVHkR0T2Ns1A=";
-+    hash = "sha256-QbenIEfOvISgXXlsalZa51y0m8ZG5uc/MpLnddpxXLo=";
-     leaveDotGit = true;
-     postFetch = ''
--      git -C $out rev-parse --short HEAD > $out/.git-revision
-+      git -C $out rev-parse HEAD > $out/.git-revision
-       rm -rf $out/.git
-     '';
-   };
-@@ -65,8 +65,8 @@ buildDotnetModule (finalAttrs: {
-     mkdir -p $TMPDIR/bin
-     cat > $TMPDIR/bin/git <<EOF
-     #!${runtimeShell}
--    if [ \$# -eq 1 ] && [ "\$1" = "rev-parse" ]; then
--      echo $(cat $TMPDIR/src/.git-revision)
-+    if [ \$# -eq 2 ] && [ "\$1" = "rev-parse" ] && [ "\$2" = "HEAD" ]; then
-+      cat $TMPDIR/src/.git-revision
-       exit 0
-     fi
-     exec ${buildPackages.git}/bin/git "\$@"
-@@ -109,6 +109,9 @@ buildDotnetModule (finalAttrs: {
-   };
- 
-   postConfigure = ''
-+    # Avoid deriving assembly metadata from the nondeterministic temporary Git commit.
-+    export SourceRevisionId="$(cat .git-revision)"
-+
-     # Generate src/Runner.Sdk/BuildConstants.cs
-     dotnet msbuild \
-       -t:GenerateConstant \
-@@ -343,7 +346,7 @@ buildDotnetModule (finalAttrs: {
-     fi
- 
-     commit=$($out/bin/Runner.Listener --commit)
--    if [[ "$commit" != "$(git rev-parse HEAD)" ]]; then
-+    if [[ "$commit" != "$(cat .git-revision)" ]]; then
-       printf 'Unexpected commit %s' "$commit"
-       exit 1
-     fi
+As mentioned by @Kiskae, importing the driver from unstable is a solution.
+
+But the `kernelPackages.nvidiaPackages.mkDriver` is in `config.boot`:
+
+``` diff
+- hardware.nvidia.package = config.kernelPackages.nvidiaPackages.mkDriver {
++ hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
+    version = "610.57.04";
+    sha256_64bit = "sha256-suk1xmuDuwDAyFe8jg7g/VLekoa0DJzB7sKafOfrEW0=";
+    sha256_aarch64 = "sha256-QCefrMBCmpOwuOyXv1k5Gj0iB2CYlPgnG3JToUw/j54=";
+    openSha256 = "sha256-rQHOOOY4KL92Ww3KDwh+j4eGU7oNAH8LutZC5wmFnPo=";
+    settingsSha256 = "sha256-ZEMo8I8Zc2Tq6RVDNYpAH+f094dUaZiBqO+5f6lIjRI=";
+    persistencedSha256 = "sha256-aXmD2VY1RLlgAnlHhOUMWzvMyhI6JTClcFLm4imF/mA=";
+};
+```
+
+---
+
+Other than the "new_feature" one, also the "producion" one works.
+
+``` nix
+hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.mkDriver {
+    version = "595.91.07";
+    sha256_64bit = "sha256-yiPIjdJLB6GRZE4eEc+3vN11NzBXSa9A+YABiwleYxM=";
+    sha256_aarch64 = "sha256-fqkN7ONFXtTeXyu2mQxorrk362Epxq3bz88hhKYQzwQ=";
+    openSha256 = "sha256-OB8Epd+qn/WywxsPiFpxEOAzlJqb6I1SyRoV3a8l71k=";
+    settingsSha256 = "sha256-QzT8Cw1luuZGP9DUje3HN/0ngiayqHURj+bqPsxlJ5w=";
+    persistencedSha256 = "sha256-3JQBaNmkwxvCXv9q8aHKas6VZM/JjLsuilC2t7ET0u0=";
+}
+```
