@@ -1,15 +1,27 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PyMdown Extensions: Regression in pymdownx.snippets reintroduces sibling-prefix path traversal bypass despite restrict_base_path
-Date: Tue, 18 Aug 2026 09:05:59 +0000
-Message-ID: <544177.closed.1787043959@nixpkgs.nixlore.dev>
-In-Reply-To: <544177@nixpkgs.nixlore.dev>
-References: <544177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/moonshine: init
+Date: Wed, 19 Aug 2026 22:56:05 +0000
+Message-ID: <544393.rc3817345336@nixpkgs.nixlore.dev>
+In-Reply-To: <544393.patch.26523b4c828f@nixpkgs.nixlore.dev>
+References: <544393@nixpkgs.nixlore.dev> <544393.patch.26523b4c828f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544177
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544393#discussion_r3817345336
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/networking/moonshine.nix b/nixos/modules/services/networking/moonshine.nix
+> @@ -0,0 +1,180 @@
+> [...]
+> +              command = [ "''${lib.getExe config.programs.steam.package}" "steam://open/bigpicture" ];
+> +            }
+> +          ];
+> +          application_scanner = [
+> +            {
+> +              type = "steam";
+> +              library = "$HOME/.local/share/Steam";
+> +              command = [ pkgs.steam "-bigpicture" "steam://rungameid/{game_id}" ];
+
+You are sure about using config.programs.steam.package and pkgs.steam here?
