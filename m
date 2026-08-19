@@ -1,84 +1,99 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.potentials: 0.4.1 -> 0.4.2
-Date: Wed, 19 Aug 2026 22:56:06 +0000
-Message-ID: <554506.patch.34258d0cc8a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.atomman: 1.5.2 -> 1.5.3
+Date: Wed, 19 Aug 2026 22:56:07 +0000
+Message-ID: <554506.patch.5f5eba0c47a0@nixpkgs.nixlore.dev>
 In-Reply-To: <554506@nixpkgs.nixlore.dev>
 References: <554506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554506/commits/34258d0cc8a81342931b9afe38f2572f3f49f58a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554506/commits/5f5eba0c47a04c2a51accd35e55011125e808cc9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/usnistgov/potentials/releases/tag/v0.4.2
+Changelog: https://github.com/usnistgov/atomman/releases/tag/v1.5.3
 ---
- .../python-modules/potentials/default.nix     | 26 ++++++++-----------
- 1 file changed, 11 insertions(+), 15 deletions(-)
+ .../python-modules/atomman/default.nix        | 31 ++++++++++---------
+ 1 file changed, 16 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/potentials/default.nix b/pkgs/development/python-modules/potentials/default.nix
-index 7eb053c7bd36..fc083ac7f6e6 100644
---- a/pkgs/development/python-modules/potentials/default.nix
-+++ b/pkgs/development/python-modules/potentials/default.nix
-@@ -1,16 +1,11 @@
+diff --git a/pkgs/development/python-modules/atomman/default.nix b/pkgs/development/python-modules/atomman/default.nix
+index 412eb22f84c8..16b2dde6ad3e 100644
+--- a/pkgs/development/python-modules/atomman/default.nix
++++ b/pkgs/development/python-modules/atomman/default.nix
+@@ -1,42 +1,42 @@
  {
    lib,
--  buildPythonPackage,
--  fetchPypi,
+   buildPythonPackage,
 -  fetchFromGitHub,
 -
 -  # build-system
+   cython,
+-  numpy,
 -  setuptools,
 -
 -  # dependencies
-   bibtexparser,
-+  buildPythonPackage,
-   cdcs,
    datamodeldict,
 +  fetchFromGitHub,
-+  fetchPypi,
-   habanero,
-   ipywidgets,
-   lxml,
-@@ -20,23 +15,24 @@
+   matplotlib,
+   numericalunits,
++  numpy,
+   pandas,
++  phonopy,
+   potentials,
++  pytestCheckHook,
    requests,
    scipy,
-   unidecode,
-+  uv-build,
++  setuptools,
+   toolz,
++  writableTmpDirAsHomeHook,
    xmltodict,
-   yabadaba,
+-
+-  # tests
+-  phonopy,
+-  pytestCheckHook,
+-
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "potentials";
--  version = "0.4.1";
-+  version = "0.4.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "atomman";
+-  version = "1.5.2";
++  version = "1.5.3";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "usnistgov";
-     repo = "potentials";
--    tag = "v${version}";
--    hash = "sha256-R6LGRmi6xeNp81qylXBAVdL62/SN87TvuyRqueQD6DA=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-GGEpxp0ww8Ridiol5xqAYA6zXUFnOGiMvka49nlJHEU=";
+     repo = "atomman";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UmvMYVM1YmLvSaVLzWHdxYpRU+Z3z65cy7mfmDZfDG0=";
++    hash = "sha256-9QDc4V1q179WupJEWYHyP8qs1afoB9OojjkGL1QlS5M=";
    };
  
--  build-system = [ setuptools ];
-+  build-system = [ uv-build ];
++  postPatch = ''
++    # Upstream limits setuptools to top-level atomman only
++    substituteInPlace pyproject.toml \
++      --replace-fail "packages = ['atomman']" "packages = {find = {include = [\"atomman*\"]}}"
++  '';
++
+   build-system = [
+     cython
+     numpy
+@@ -69,6 +69,7 @@ buildPythonPackage (finalAttrs: {
+   nativeCheckInputs = [
+     phonopy
+     pytestCheckHook
++    writableTmpDirAsHomeHook
+   ];
  
-   dependencies = [
-     bibtexparser
-@@ -63,8 +59,8 @@ buildPythonPackage rec {
+   disabledTests = [
+@@ -79,9 +80,9 @@ buildPythonPackage (finalAttrs: {
+   pythonImportsCheck = [ "atomman" ];
+ 
    meta = {
-     description = "Python API database tools for accessing the NIST Interatomic Potentials Repository";
-     homepage = "https://github.com/usnistgov/potentials";
--    changelog = "https://github.com/usnistgov/potentials/releases/tag/v${version}";
-+    changelog = "https://github.com/usnistgov/potentials/releases/tag/v${finalAttrs.version}";
+-    changelog = "https://github.com/usnistgov/atomman/blob/${finalAttrs.src.tag}/UPDATES.rst";
+     description = "Atomistic Manipulation Toolkit";
+     homepage = "https://github.com/usnistgov/atomman/";
++    changelog = "https://github.com/usnistgov/atomman/blob/${finalAttrs.src.tag}/UPDATES.rst";
      license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
+     maintainers = [ ];
    };
--}
-+})
