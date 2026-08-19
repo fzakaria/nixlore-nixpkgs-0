@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] drawterm: 0-unstable-2026-07-18 -> 0-unstable-2026-08-15
-Date: Wed, 19 Aug 2026 10:13:21 +0000
-Message-ID: <554240.patch.def598f2dfd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] nixos/users-groups: set default user description definitions with mkDefault
+Date: Wed, 19 Aug 2026 10:13:22 +0000
+Message-ID: <554240.patch.0b512ea2619b@nixpkgs.nixlore.dev>
 In-Reply-To: <554240@nixpkgs.nixlore.dev>
 References: <554240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/def598f2dfd6b4ecc8cb88c3dd5076f9049fb1cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/0b512ea2619b579ebbb7732005bd72dd1ff0345c
 X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/drawterm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The GECOS fields we set as the default for `nobody` and `root` are quite arbitrary, and it stands to reason that users may wish to alter them without resorting to `mkForce`.
 
-diff --git a/pkgs/by-name/dr/drawterm/package.nix b/pkgs/by-name/dr/drawterm/package.nix
-index 41305ef3a9e1..3564df4cee60 100644
---- a/pkgs/by-name/dr/drawterm/package.nix
-+++ b/pkgs/by-name/dr/drawterm/package.nix
-@@ -24,13 +24,13 @@ let
- in
- stdenv.mkDerivation {
-   pname = "drawterm";
--  version = "0-unstable-2026-07-18";
-+  version = "0-unstable-2026-08-15";
- 
-   src = fetchFrom9Front {
-     owner = "plan9front";
-     repo = "drawterm";
--    rev = "4c336be61aa3d844ec2fdaa317f1d77d30eb876f";
--    hash = "sha256-KFjLVyEEFSnYeKifp1YnoxWPlySSLicnhC703T0zmxA=";
-+    rev = "45ab4d2ce7fd2443ad7264bd0ce14bf294d8b9e6";
-+    hash = "sha256-orsBajeHXW/ANpdemE1HzQaa602B4mpGrVt3QdbqCR0=";
-   };
- 
-   enableParallelBuilding = true;
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+---
+ nixos/modules/config/users-groups.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+index c92872d26775..50e36dd0ebdd 100644
+--- a/nixos/modules/config/users-groups.nix
++++ b/nixos/modules/config/users-groups.nix
+@@ -842,7 +842,7 @@ in
+       users.users = {
+         root = {
+           uid = ids.uids.root;
+-          description = "System administrator";
++          description = mkDefault "System administrator";
+           home = "/root";
+           shell = mkDefault cfg.defaultUserShell;
+           group = "root";
+@@ -850,7 +850,7 @@ in
+         nobody = {
+           uid = ids.uids.nobody;
+           isSystemUser = true;
+-          description = "Unprivileged account (don't use!)";
++          description = mkDefault "Unprivileged account (don't use!)";
+           group = "nogroup";
+         };
+       };
