@@ -1,15 +1,27 @@
 From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lookapp: init at 0.6.13
-Date: Wed, 19 Aug 2026 21:35:10 +0000
-Message-ID: <554287.r4976932470@nixpkgs.nixlore.dev>
-In-Reply-To: <554287@nixpkgs.nixlore.dev>
-References: <554287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] volatility3: use license from `lib.licenses`
+Date: Wed, 19 Aug 2026 21:37:20 +0000
+Message-ID: <554235.rc3816905170@nixpkgs.nixlore.dev>
+In-Reply-To: <554235.patch.b32cfa5efb59@nixpkgs.nixlore.dev>
+References: <554235@nixpkgs.nixlore.dev> <554235.patch.b32cfa5efb59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554287#pullrequestreview-4976932470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554235#discussion_r3816905170
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/vo/volatility3/package.nix b/pkgs/by-name/vo/volatility3/package.nix
+> @@ -54,11 +54,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+> [...]
+>      homepage = "https://www.volatilityfoundation.org/";
+>      changelog = "https://github.com/volatilityfoundation/volatility3/releases/tag/${finalAttrs.src.tag}";
+> -    license = {
+> -      # Volatility Software License 1.0
+> -      free = false;
+> -      url = "https://www.volatilityfoundation.org/license/vsl-v1.0";
+> -    };
+> +    license = lib.licenses.vol-sl;
+
+This once seems to have `free = true;`
