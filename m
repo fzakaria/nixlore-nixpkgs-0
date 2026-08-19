@@ -1,42 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.switchbot-api: 2.12.0 -> 2.13.0
-Date: Wed, 19 Aug 2026 06:48:25 +0000
-Message-ID: <554199.patch.e79d605159ac@nixpkgs.nixlore.dev>
-In-Reply-To: <554199@nixpkgs.nixlore.dev>
-References: <554199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.publicsuffixlist: 1.0.2.20260815 -> 1.0.2.20260819
+Date: Wed, 19 Aug 2026 06:49:54 +0000
+Message-ID: <554194.c5338568062@nixpkgs.nixlore.dev>
+In-Reply-To: <554194@nixpkgs.nixlore.dev>
+References: <554194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554199/commits/e79d605159ace113f60d81c845e20fb7bfc60071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554194#issuecomment-5338568062
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/SeraphicCorp/py-switchbot-api/compare/v2.12.0...v2.13.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/SeraphicCorp/py-switchbot-api/releases/tag/v2.13.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554194`
+Commit: `2e4fe046b1b03ca76377e1a46cd1df30c4e9ffcd`
+
 ---
- pkgs/development/python-modules/switchbot-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/switchbot-api/default.nix b/pkgs/development/python-modules/switchbot-api/default.nix
-index deeab9eb65f6..d3a94c648460 100644
---- a/pkgs/development/python-modules/switchbot-api/default.nix
-+++ b/pkgs/development/python-modules/switchbot-api/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "switchbot-api";
--  version = "2.12.0";
-+  version = "2.13.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "SeraphicCorp";
-     repo = "py-switchbot-api";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mvGWuj+YpAqMg8dpICMwkY73vVwrvF6Klld2h2q1Mig=";
-+    hash = "sha256-30HJKoTcWY3W/eLp0A5+Gx4JJMHuURKcXfSYNFPRsu4=";
-   };
- 
-   build-system = [ poetry-core ];
+  :white_check_mark: 9 packages built:
+
+- parsedmarc
+- pretalx
+- python313Packages.checkdmarc
+- python313Packages.parsedmarc
+- python313Packages.publicsuffixlist
+- python314Packages.checkdmarc
+- python314Packages.parsedmarc
+- python314Packages.publicsuffixlist
+- trustymail
