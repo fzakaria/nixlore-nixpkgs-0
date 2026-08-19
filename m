@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diylc: 5.11.0 -> 6.2.0
-Date: Sat, 15 Aug 2026 23:49:30 +0000
-Message-ID: <503883.merged.1786837770@nixpkgs.nixlore.dev>
-In-Reply-To: <503883@nixpkgs.nixlore.dev>
-References: <503883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] utils: init genSecretsReplacement
+Date: Wed, 19 Aug 2026 21:17:13 +0000
+Message-ID: <503858.c5348104205@nixpkgs.nixlore.dev>
+In-Reply-To: <503858@nixpkgs.nixlore.dev>
+References: <503858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503883
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503858#issuecomment-5348104205
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c42451e318c946ff6ffa7f2be8919b076630c549.
+I really would like to merge this. How can I help move this forward? There are some work I could upstream from my SelfHostBlocks project but it's blocked by not having this function. (There are always ways around it, I could copy this function in other places, but I don't think there's a good reason for doing this).
