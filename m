@@ -1,19 +1,15 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eilmeldung: remove unnecessary env variable outside of env
-Date: Wed, 19 Aug 2026 19:47:44 +0000
-Message-ID: <554438.r4976132970@nixpkgs.nixlore.dev>
-In-Reply-To: <554438@nixpkgs.nixlore.dev>
-References: <554438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] nixos/gnome: add glycin-thumbnailer and gst-thumbnailers
+Date: Wed, 19 Aug 2026 19:48:07 +0000
+Message-ID: <554380.c5347193430@nixpkgs.nixlore.dev>
+In-Reply-To: <554380@nixpkgs.nixlore.dev>
+References: <554380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554438#pullrequestreview-4976132970
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554380#issuecomment-5347193430
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Good catch
-
-Reviewed-by: tomasriveral <tomasriveral@users.noreply.github.com>
+Thanks!
