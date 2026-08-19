@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustical: 0.14.1 -> 0.15.0
-Date: Wed, 19 Aug 2026 17:40:03 +0000
-Message-ID: <550993.merged.1787161203@nixpkgs.nixlore.dev>
-In-Reply-To: <550993@nixpkgs.nixlore.dev>
-References: <550993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: enable building debug information, remove unnecessary default service environment variables
+Date: Wed, 19 Aug 2026 23:05:25 +0000
+Message-ID: <550960.r4893681359@nixpkgs.nixlore.dev>
+In-Reply-To: <550960@nixpkgs.nixlore.dev>
+References: <550960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550993
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550960#pullrequestreview-4893681359
+X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d738ddad87a50373fe5562883b27541df386f654.
+Approved.
+
+Reviewed-by: PassiveLemon <PassiveLemon@users.noreply.github.com>
