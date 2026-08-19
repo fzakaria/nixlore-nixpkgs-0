@@ -1,203 +1,49 @@
-From: "Rachala Raj" <rachalaraj@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-copilot-app: init at 1.1.11
-Date: Wed, 19 Aug 2026 19:31:33 +0000
-Message-ID: <554431.patch.b362b947e57c@nixpkgs.nixlore.dev>
-In-Reply-To: <554431@nixpkgs.nixlore.dev>
-References: <554431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.147.0 -> 0.148.0
+Date: Wed, 19 Aug 2026 19:32:15 +0000
+Message-ID: <554225.c5347034008@nixpkgs.nixlore.dev>
+In-Reply-To: <554225@nixpkgs.nixlore.dev>
+References: <554225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554431/commits/b362b947e57cedea23bd82a85dc8d7f5adf8564e
-X-GitHub-Login: rachalaraj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554225#issuecomment-5347034008
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/gi/github-copilot-app/package.nix | 134 ++++++++++++++++++
- pkgs/by-name/gi/github-copilot-app/update.sh  |  36 +++++
- 2 files changed, 170 insertions(+)
- create mode 100644 pkgs/by-name/gi/github-copilot-app/package.nix
- create mode 100755 pkgs/by-name/gi/github-copilot-app/update.sh
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/github-copilot-app/package.nix b/pkgs/by-name/gi/github-copilot-app/package.nix
-new file mode 100644
-index 000000000000..0b92c409bc76
---- /dev/null
-+++ b/pkgs/by-name/gi/github-copilot-app/package.nix
-@@ -0,0 +1,134 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  dpkg,
-+  undmg,
-+  autoPatchelfHook,
-+  wrapGAppsHook3,
-+  alsa-lib,
-+  gtk3,
-+  pango,
-+  harfbuzz,
-+  gdk-pixbuf,
-+  cairo,
-+  glib,
-+  dbus,
-+  webkitgtk_4_1,
-+  atk,
-+  libsoup_3,
-+  openssl_3,
-+  libayatana-appindicator,
-+}:
-+
-+let
-+  pname = "github-copilot-app";
-+  version = "1.1.11";
-+
-+  sources = {
-+    x86_64-linux = fetchurl {
-+      url = "https://github.com/github/app/releases/download/v${version}/GitHub-Copilot-linux-x64.deb";
-+      hash = "sha256-BmHuJg4fIsPp52LZ9F+9esvSNsAd9bjF4GEtfzgG7Dg=";
-+    };
-+    aarch64-linux = fetchurl {
-+      url = "https://github.com/github/app/releases/download/v${version}/GitHub-Copilot-linux-arm64.deb";
-+      hash = "sha256-AHUvg7aur4/eCo1Ewne7QWpEFsoZG7FcHPcxtbcOnyY=";
-+    };
-+    aarch64-darwin = fetchurl {
-+      url = "https://github.com/github/app/releases/download/v${version}/GitHub-Copilot-darwin-arm64.dmg";
-+      hash = "sha256-gXJp65Kf/D4m+G3BSUDJwPkdM1dx8C+vTveCUtWkUX8=";
-+    };
-+  };
-+
-+  src =
-+    sources.${stdenv.hostPlatform.system}
-+      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+in
-+stdenv.mkDerivation {
-+  inherit pname version src;
-+
-+  nativeBuildInputs =
-+    lib.optionals stdenv.hostPlatform.isLinux [
-+      dpkg
-+      autoPatchelfHook
-+      wrapGAppsHook3
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      undmg
-+    ];
-+
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    alsa-lib
-+    gtk3
-+    pango
-+    harfbuzz
-+    gdk-pixbuf
-+    cairo
-+    glib
-+    dbus
-+    webkitgtk_4_1
-+    atk
-+    libsoup_3
-+    openssl_3
-+    libayatana-appindicator
-+    stdenv.cc.cc.lib
-+  ];
-+
-+  runtimeDependencies = lib.optionals stdenv.hostPlatform.isLinux [
-+    libayatana-appindicator
-+  ];
-+
-+  dontStrip = true;
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  unpackCmd = if stdenv.hostPlatform.isDarwin then "undmg $curSrc" else "dpkg-deb -x $curSrc .";
-+  sourceRoot = ".";
-+
-+  installPhase = ''
-+    runHook preInstall
-+  ''
-+  + (
-+    if stdenv.hostPlatform.isDarwin then
-+      ''
-+        mkdir -p $out/Applications
-+        cp -r *.app $out/Applications/
-+
-+        mkdir -p $out/bin
-+        ln -s "$out/Applications/"*.app/Contents/MacOS/* $out/bin/github-copilot-app
-+      ''
-+    else
-+      ''
-+        mkdir -p $out/bin $out/share $out/lib
-+
-+        cp -r usr/share/* $out/share/
-+        cp -r usr/lib/* $out/lib/
-+
-+        # Rename the main executable from github to github-copilot-app to avoid conflicts
-+        mv usr/bin/github $out/bin/github-copilot-app
-+        cp usr/bin/git-credential-copilot $out/bin/
-+
-+        # Update desktop file to use the new executable name
-+        substituteInPlace $out/share/applications/*.desktop \
-+          --replace-fail "Exec=github" "Exec=github-copilot-app"
-+      ''
-+  )
-+  + ''
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    inherit sources;
-+    updateScript = ./update.sh;
-+  };
-+
-+  meta = {
-+    description = "Agent-native desktop experience for GitHub repositories";
-+    homepage = "https://github.com/github/app";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ rachalaraj ];
-+    mainProgram = "github-copilot-app";
-+    platforms = lib.attrNames sources;
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+  };
-+}
-diff --git a/pkgs/by-name/gi/github-copilot-app/update.sh b/pkgs/by-name/gi/github-copilot-app/update.sh
-new file mode 100755
-index 000000000000..1ddb6a2af094
---- /dev/null
-+++ b/pkgs/by-name/gi/github-copilot-app/update.sh
-@@ -0,0 +1,36 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p curl jq perl nix
-+set -euo pipefail
-+
-+ROOT="$(dirname "$(readlink -f "$0")")"
-+PACKAGE_NIX="$ROOT/package.nix"
-+
-+latest_tag=$(curl -s ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/github/app/releases/latest" | jq -r .tag_name)
-+latest_version=${latest_tag#v}
-+
-+current_version=$(grep -oP 'version = "\K[^"]+' "$PACKAGE_NIX")
-+
-+if [[ "$current_version" == "$latest_version" ]]; then
-+    echo "Already up-to-date: $latest_version"
-+    exit 0
-+fi
-+
-+sed -i "s/version = \"$current_version\"/version = \"$latest_version\"/" "$PACKAGE_NIX"
-+
-+for arch in x86_64-linux aarch64-linux aarch64-darwin; do
-+  case $arch in
-+    x86_64-linux)
-+      url="https://github.com/github/app/releases/download/v${latest_version}/GitHub-Copilot-linux-x64.deb"
-+      ;;
-+    aarch64-linux)
-+      url="https://github.com/github/app/releases/download/v${latest_version}/GitHub-Copilot-linux-arm64.deb"
-+      ;;
-+    aarch64-darwin)
-+      url="https://github.com/github/app/releases/download/v${latest_version}/GitHub-Copilot-darwin-arm64.dmg"
-+      ;;
-+  esac
-+
-+  raw_hash=$(nix-prefetch-url "$url")
-+  new_hash=$(nix-hash --to-sri --type sha256 "$raw_hash")
-+  perl -0777 -pi -e "s|($arch = fetchurl \\{\\s*url = \"[^\"]+\";\\s*hash = \")[^\"]+(\";)|\${1}${new_hash}\${2}|g" "$PACKAGE_NIX"
-+done
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 554225`
+Commit: [`002ef8a017d174496062661f44be4d4441126616`](https://github.com/NixOS/nixpkgs/commit/002ef8a017d174496062661f44be4d4441126616) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/002ef8a017d174496062661f44be4d4441126616..pull/554225/head))
+Merge: [`e9455dad9a12193fc42fbe027c91f434d32004b0`](https://github.com/NixOS/nixpkgs/commit/e9455dad9a12193fc42fbe027c91f434d32004b0)
+
+Triggered by @delafthi (50531499)
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/32286303863/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- codex
+- t3code
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- codex
+- t3code
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- codex
+- t3code
