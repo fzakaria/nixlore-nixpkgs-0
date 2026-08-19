@@ -1,30 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] komga: 1.26.1 -> 1.26.3
-Date: Wed, 19 Aug 2026 17:22:40 +0000
-Message-ID: <554158.c5345628818@nixpkgs.nixlore.dev>
-In-Reply-To: <554158@nixpkgs.nixlore.dev>
-References: <554158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frizbee: init at 0.1.11
+Date: Wed, 19 Aug 2026 17:22:50 +0000
+Message-ID: <554379.c5345630559@nixpkgs.nixlore.dev>
+In-Reply-To: <554379@nixpkgs.nixlore.dev>
+References: <554379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554158#issuecomment-5345628818
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554379#issuecomment-5345630559
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tebriel wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: tebriel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: tebriel is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 554379`
+Commit: [`1a185c86f3129d72ee553d106405d92482492bf8`](https://github.com/NixOS/nixpkgs/commit/1a185c86f3129d72ee553d106405d92482492bf8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1a185c86f3129d72ee553d106405d92482492bf8..pull/554379/head))
+Merge: [`257afd5a9e7903e664f1fa388dfb6a0eeceb946d`](https://github.com/NixOS/nixpkgs/commit/257afd5a9e7903e664f1fa388dfb6a0eeceb946d)
+
+Triggered by @06kellyjac (9866621)
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/32280726639/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- frizbee
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- frizbee
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- frizbee
