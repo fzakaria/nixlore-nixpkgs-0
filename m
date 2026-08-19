@@ -1,51 +1,47 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bluesky-pds: fix better_sqlite3 crash
-Date: Wed, 19 Aug 2026 09:05:29 +0000
-Message-ID: <554232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bluesky-pds: fix better_sqlite3 crash
+Date: Wed, 19 Aug 2026 09:05:30 +0000
+Message-ID: <554232.patch.740cd992db76@nixpkgs.nixlore.dev>
+In-Reply-To: <554232@nixpkgs.nixlore.dev>
+References: <554232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554232/commits/740cd992db764905081c63ac2c272f71ded08c45
 X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-downgrade to nodejs 22 for the time being until they fix the node::ObjectWrap stuff
-
-closes https://github.com/NixOS/nixpkgs/issues/554101
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+downgrade to nodejs 22 for the time being until they fix the
+node::ObjectWrap stuff
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554232
-base-commit: 8370ad265916837230e1989737d203efcb739eb5
+ pkgs/by-name/bl/bluesky-pds/package.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/bl/bluesky-pds/package.nix b/pkgs/by-name/bl/bluesky-pds/package.nix
+index 9850aa42dfed..0a244f06a7a4 100644
+--- a/pkgs/by-name/bl/bluesky-pds/package.nix
++++ b/pkgs/by-name/bl/bluesky-pds/package.nix
+@@ -8,19 +8,18 @@
+   fetchPnpmDeps,
+   pnpmConfigHook,
+   fetchFromGitHub,
+-  nodejs_24,
++  nodejs_22, # TODO: move back to 24
+   vips,
+   pkg-config,
+   nixosTests,
+   lib,
+   nix-update-script,
+   cctools,
+-  fetchpatch2,
+ }:
+ 
+ let
+-  # upstream bluesky-social/atproto uses nodejs 22+
+-  nodejs = nodejs_24;
++  # upstream bluesky-social/pds uses nodejs 22+ (aims for LTS)
++  nodejs = nodejs_22;
+   nodeSources = srcOnly nodejs;
+   pythonEnv = python3.withPackages (p: [ p.setuptools ]);
+   pnpm = pnpm_10;
