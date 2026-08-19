@@ -1,11 +1,11 @@
-From: "la122" <la122@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: androidenv.emulateApp: doesn't work for platformVersion 37
-Date: Wed, 19 Aug 2026 10:54:21 +0000
-Message-ID: <554250@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_openterface-qt_0.3.18_=E2=86=92_0.5.27?=
+Date: Wed, 19 Aug 2026 10:56:55 +0000
+Message-ID: <554251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554250
-X-GitHub-Login: la122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554251
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -14,79 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 - Stable (26.05)
 
-### Describe the bug
+### Package name
 
-Can't get emulateApp to work for platformVersion 37.
+openterface-qt
 
-### Steps to reproduce
+### Upstream version
 
-1. Create a file like `emulator.nix` with
-```nix
-{
-  pkgs ? import <nixpkgs> {
-    config = {
-      android_sdk.accept_license = true;
-      allowUnfree = true;
-    };
-  },
-}:
-pkgs.androidenv.emulateApp {
-  name = "emulator";
-  platformVersion = "37.0"; # "37" doesn't even fetch an image
-  abiVersion = "x86_64";
-  systemImageType = "google_apis";
-}
-```
-2. Build and run it with `nix-build emulator.nix && ./result/bin/run-test-emulator`
+0.5.27
 
-### Expected behaviour
+### Nixpkgs version
 
-Emulator supposed to start.
-It works for platformVersion 36.
+0.3.18
 
-### Screenshots
+### Changelog
 
-_No response_
+https://github.com/TechxArtisanStudio/Openterface_QT/releases/tag/0.5.27
 
-### Relevant log output
-```console
-Error: Package path is not valid. Valid system image paths are:
-system-images;android-37.0;google_apis_ps16k;x86_64
-null
-```
 ### Additional context
 
-We can workaround it by changing the path in `run-test-emulator` to the one in the error log
-```diff
-# Create a virtual android device
-- yes "" | /nix/store/c49wdfdjasnq0hzql9gssi4zqnmzfsba-androidsdk/bin/avdmanager create avd --force -n device -k "system-images;android-37.0;google_apis;x86_64" -p $ANDROID_AVD_HOME/device.avd $NIX_ANDROID_AVD_FLAGS
-+ yes "" | /nix/store/c49wdfdjasnq0hzql9gssi4zqnmzfsba-androidsdk/bin/avdmanager create avd --force -n device -k "system-images;android-37.0;google_apis_ps16k;x86_64" -p $ANDROID_AVD_HOME/device.avd $NIX_ANDROID_AVD_FLAGS
-```
-Setting `systemImageType = "google_apis_ps16k"` wouldn't fetch it, however
-Omitting systemImageType doesn't fetch anything.
-So we still have to fetch it with `systemImageType = "google_apis"`.
+Many versions have been released since the last update in Nixpkgs. The software has changed somewhat significantly (new dependencies like ffmpeg added, etc.), making the build process more complex.
 
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.1.8, NixOS, 26.05 (Yarara), 26.05.7813.0dd31db7e6db`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - nixpkgs: `/nix/store/pcm4d4ckdzjmnn468fq5dn9cb7qh62lj-nixos-26.05/nixos`
+The project now has a [Nix flake](https://github.com/TechxArtisanStudio/Openterface_QT/blob/main/flake.nix) which may prove helpful in updating the in-tree derivation.
 
 ### Notify maintainers
 
-@numinit @JohnRTitor
+@wlcx 
 
 ---
 
 **Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
+
 ### I assert that this issue is relevant for Nixpkgs
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 - [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
 
@@ -98,4 +60,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/554250
+GitHub: https://github.com/NixOS/nixpkgs/issues/554251
