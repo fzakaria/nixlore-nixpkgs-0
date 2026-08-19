@@ -1,42 +1,74 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3Packages.django-filingcabinet: 0.17-unstable-2025-08-14 -> 0.17-unstable-2026-05-07
-Date: Wed, 19 Aug 2026 21:17:45 +0000
-Message-ID: <554476.patch.5860aea7dda5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] django-filingcabinet: modernize package
+Date: Wed, 19 Aug 2026 21:17:46 +0000
+Message-ID: <554476.patch.e6d1301b56d1@nixpkgs.nixlore.dev>
 In-Reply-To: <554476@nixpkgs.nixlore.dev>
 References: <554476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554476/commits/5860aea7dda55102cea91e86bd8e56361f63d7b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554476/commits/e6d1301b56d16c53285668759647d91d2d99a417
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-filingcabinet/default.nix         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../django-filingcabinet/default.nix           | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/python-modules/django-filingcabinet/default.nix b/pkgs/development/python-modules/django-filingcabinet/default.nix
-index c98095bd08a1..ca9179bc62d7 100644
+index ca9179bc62d7..adec72b02708 100644
 --- a/pkgs/development/python-modules/django-filingcabinet/default.nix
 +++ b/pkgs/development/python-modules/django-filingcabinet/default.nix
-@@ -41,7 +41,7 @@ let
+@@ -31,18 +31,19 @@
+   playwright-driver,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+-  pnpm_10,
++  pnpm_11,
+   nodejs,
+   markdown,
+   nh3,
+ }:
+ let
+-  pnpm = pnpm_10;
++  pnpm = pnpm_11;
  in
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "django-filingcabinet";
--  version = "0.17-unstable-2025-08-14";
-+  version = "0.17-unstable-2026-05-07";
+   version = "0.17-unstable-2026-05-07";
    pyproject = true;
++  __structuredAttrs = true;
  
    src = fetchFromGitHub {
-@@ -49,8 +49,8 @@ buildPythonPackage rec {
-     repo = "django-filingcabinet";
-     # No release tagged yet on GitHub
-     # https://github.com/okfde/django-filingcabinet/issues/69
--    rev = "e1713921d6d14e0abc8b81315545d7fb6f08c39f";
--    hash = "sha256-R/JNI+PZb0H09ZoYCGV3nbAowkf/YlKia4xkgAgqoNM=";
-+    rev = "53fe999d9c984bed84bf0e76aca5d0dab9d2954b";
-+    hash = "sha256-RIl3x6UrcS9IIlnKanI+XIjPPJeBDPsrlMdMDEREEbg=";
+     owner = "okfde";
+@@ -98,14 +99,13 @@ buildPythonPackage rec {
    };
  
-   postPatch = ''
+   pnpmDeps = fetchPnpmDeps {
+-    inherit
++    inherit (finalAttrs)
+       pname
+       version
+       src
+-      pnpm
+       ;
+-    fetcherVersion = 3;
+-    hash = "sha256-p+RpEDVbdYmeSD4bB0oUMrTpsVDGYkqME13awnoTNd0=";
++    fetcherVersion = 4;
++    hash = "sha256-7MZIp4OD+h0G77U0GT7vblQ4fX53sg6xHE2fjie/90U=";
+   };
+ 
+   postBuild = ''
+@@ -150,8 +150,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Django app that manages documents with pages, annotations and collections";
+     homepage = "https://github.com/okfde/django-filingcabinet";
+-    changelog = "https://github.com/feincms/django-cabinet/blob/${version}/CHANGELOG.rst";
++    changelog = "https://github.com/feincms/django-cabinet/blob/${finalAttrs.version}/CHANGELOG.rst";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.onny ];
+   };
+-}
++})
