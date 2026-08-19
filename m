@@ -1,50 +1,41 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] python3Packages.unearth: unbreak with patch from upstream
-Date: Wed, 19 Aug 2026 00:02:34 +0000
-Message-ID: <554120.patch.dc8f66a2ba04@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] python3Packages.unearth: fix CVE-2026-73030
+Date: Wed, 19 Aug 2026 00:02:35 +0000
+Message-ID: <554120.patch.360007500cf3@nixpkgs.nixlore.dev>
 In-Reply-To: <554120@nixpkgs.nixlore.dev>
 References: <554120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554120/commits/dc8f66a2ba0472f73667e00b5091dc17ba0e4444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554120/commits/360007500cf322ea43cf4fbf50247058d8dfcb10
 X-GitHub-Login: isolatedwebappdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://hydra.nixos.org/build/329669767
+Apply upstream path normalization and symlink target validation to prevent tar archives from writing outside the extraction directory.
 
-(cherry picked from commit 605519e2ea16977ed2d1799596d74d2cfb788fe5)
+https://redirect.github.com/frostming/unearth/commit/6c78164e7bfa28b8b3d6f247b87e560692e3c8ba
+
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+(cherry picked from commit a34877a5d64ecf457971af72c6dd5f5858320eee)
 ---
- pkgs/development/python-modules/unearth/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/development/python-modules/unearth/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/development/python-modules/unearth/default.nix b/pkgs/development/python-modules/unearth/default.nix
-index 8ff4f4590a36..a2f6ab05c389 100644
+index a2f6ab05c389..bfced8e1259f 100644
 --- a/pkgs/development/python-modules/unearth/default.nix
 +++ b/pkgs/development/python-modules/unearth/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  fetchpatch,
-   packaging,
-   pdm-backend,
-   httpx,
-@@ -23,6 +24,16 @@ buildPythonPackage rec {
-     hash = "sha256-HlPX9S9G3V+HXnf/HFWxJHfiFaCS5LZsl2SnffSptSA=";
-   };
- 
-+  patches = [
-+    # https://github.com/frostming/unearth/pull/176
+@@ -32,6 +32,12 @@ buildPythonPackage rec {
+       hash = "sha256-t/Ubv9qC1Fvh4JsnfVgOZO/O7ZpCGHugBUt9qAjnH8c=";
+       excludes = [ "pdm.lock" ];
+     })
++    # Remove when updating to the first release containing this fix.
 +    (fetchpatch {
-+      name = "fix-packaging-26.0-changes.patch";
-+      url = "https://github.com/frostming/unearth/commit/69ece0800edeefb1daf035bb0ee348e17a4393fd.patch";
-+      hash = "sha256-t/Ubv9qC1Fvh4JsnfVgOZO/O7ZpCGHugBUt9qAjnH8c=";
-+      excludes = [ "pdm.lock" ];
++      name = "CVE-2026-73030.patch";
++      url = "https://github.com/frostming/unearth/commit/6c78164e7bfa28b8b3d6f247b87e560692e3c8ba.patch";
++      hash = "sha256-OEf4YnpNhZcIWaFMSXQP0SA7kRV9FqKIpnkLbUrQj+4=";
 +    })
-+  ];
-+
-   build-system = [ pdm-backend ];
+   ];
  
-   dependencies = [
+   build-system = [ pdm-backend ];
