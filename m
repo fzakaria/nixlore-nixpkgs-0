@@ -1,27 +1,27 @@
 From: "ToBinio" <ToBinio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cargo-features-manager: 0.11.0 -> 0.12.0
-Date: Wed, 19 Aug 2026 07:34:38 +0000
-Message-ID: <545586.rc3810952216@nixpkgs.nixlore.dev>
-In-Reply-To: <545586.rc3770576984@nixpkgs.nixlore.dev>
-References: <545586@nixpkgs.nixlore.dev> <545586.rc3770576984@nixpkgs.nixlore.dev>
+Date: Wed, 19 Aug 2026 07:43:31 +0000
+Message-ID: <545586.c5339051375@nixpkgs.nixlore.dev>
+In-Reply-To: <545586@nixpkgs.nixlore.dev>
+References: <545586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545586#discussion_r3810952216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545586#issuecomment-5339051375
 X-GitHub-Login: ToBinio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-features-manager/package.nix b/pkgs/by-name/ca/cargo-features-manager/package.nix
-> @@ -1,25 +1,24 @@
-> [...]
->  
-> -  src = fetchFromGitHub {
-> -    owner = "ToBinio";
-> -    repo = "cargo-features-manager";
-> -    rev = "v${finalAttrs.version}";
-> -    hash = "sha256-ay6nhRmGRBURisfr7qnnWCKn8JCnFh9x0TJ7vK2p4PU=";
-> +  src = fetchgit {
-> +    url = "https://tangled.org/tobinio.dev/cargo-features-manager";
+## `nixpkgs-review` result
 
-Thanks a lot for getting `fetchFromTangled` merged!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 545586`
+Commit: `3e8c407bf3e071f85a255c8b9324bb0601d72da2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cargo-features-manager
