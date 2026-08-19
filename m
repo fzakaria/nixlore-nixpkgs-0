@@ -1,32 +1,17 @@
-From: "Jiatao Liang" <jtliang24@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obsidian: add startupWMClass to desktop item
-Date: Wed, 19 Aug 2026 20:54:40 +0000
-Message-ID: <554467.patch.065a2e86ec56@nixpkgs.nixlore.dev>
-In-Reply-To: <554467@nixpkgs.nixlore.dev>
-References: <554467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.probatio: 0.11.0 -> 0.11.1
+Date: Wed, 19 Aug 2026 20:55:57 +0000
+Message-ID: <554412.r4976667237@nixpkgs.nixlore.dev>
+In-Reply-To: <554412@nixpkgs.nixlore.dev>
+References: <554412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554467/commits/065a2e86ec563a3c865c2f6db5f8235d4f44b469
-X-GitHub-Login: jtliang24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554412#pullrequestreview-4976667237
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-allows the application launcher to properly associate windows with the
-launch icon correctly
----
- pkgs/by-name/ob/obsidian/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/ob/obsidian/package.nix b/pkgs/by-name/ob/obsidian/package.nix
-index 844af6d69a7c..6c2ed2aa02ed 100644
---- a/pkgs/by-name/ob/obsidian/package.nix
-+++ b/pkgs/by-name/ob/obsidian/package.nix
-@@ -65,6 +65,7 @@ let
-   desktopItem = makeDesktopItem {
-     name = "obsidian";
-     desktopName = "Obsidian";
-+    startupWMClass = "md.Obsidian";
-     comment = "Knowledge base";
-     icon = "obsidian";
-     exec = "obsidian %u";
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
