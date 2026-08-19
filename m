@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "parthiv-krishna" <parthiv-krishna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapzap: 7.4 -> 7.4.2
-Date: Wed, 19 Aug 2026 00:25:29 +0000
-Message-ID: <554020.merged.1787099129@nixpkgs.nixlore.dev>
-In-Reply-To: <554020@nixpkgs.nixlore.dev>
-References: <554020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homepage-dashboard: 1.13.2 -> 2.0.0
+Date: Wed, 19 Aug 2026 00:25:53 +0000
+Message-ID: <553596.c5335955401@nixpkgs.nixlore.dev>
+In-Reply-To: <553596@nixpkgs.nixlore.dev>
+References: <553596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554020
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553596#issuecomment-5335955401
+X-GitHub-Login: parthiv-krishna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be2c4b1e649869865a9727d68166fb786503577c.
+@ofborg test homepage-dashboard
