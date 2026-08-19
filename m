@@ -1,37 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.heudiconv: 1.4.0 -> 1.5.0
-Date: Wed, 19 Aug 2026 18:19:36 +0000
-Message-ID: <554396.patch.702240912563@nixpkgs.nixlore.dev>
-In-Reply-To: <554396@nixpkgs.nixlore.dev>
-References: <554396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _4ti2: fix cross-compiles and parallel builds
+Date: Wed, 19 Aug 2026 18:20:13 +0000
+Message-ID: <554385.rc3815628089@nixpkgs.nixlore.dev>
+In-Reply-To: <554385.patch.e7207d878e12@nixpkgs.nixlore.dev>
+References: <554385@nixpkgs.nixlore.dev> <554385.patch.e7207d878e12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554396/commits/7022409125636af13cc767a3319c3eab58548a72
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554385#discussion_r3815628089
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/heudiconv/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/_4/_4ti2/package.nix b/pkgs/by-name/_4/_4ti2/package.nix
+> @@ -37,7 +42,11 @@ stdenv.mkDerivation (finalAttrs: {
+>      gmp
+>    ];
+>  
+> -  enableParallelBuilding = true;
+> +  preBuild = ''
 
-diff --git a/pkgs/development/python-modules/heudiconv/default.nix b/pkgs/development/python-modules/heudiconv/default.nix
-index e5dafc6c213b..0547e9cecfe3 100644
---- a/pkgs/development/python-modules/heudiconv/default.nix
-+++ b/pkgs/development/python-modules/heudiconv/default.nix
-@@ -19,12 +19,12 @@
- 
- buildPythonPackage rec {
-   pname = "heudiconv";
--  version = "1.4.0";
-+  version = "1.5.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-xjPfKwYG2gh/USaMKyrdtHgmefjEZHgx9SUg93htVVU=";
-+    hash = "sha256-N3W6lkUwb7ejZwyIrvvZBBOuuypchIaEYx6XQhmvSwc=";
-   };
- 
-   postPatch = ''
+Isn't enableParallelBuilding exactly doing this?
