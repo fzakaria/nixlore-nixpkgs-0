@@ -1,44 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codex: 0.147.0 -> 0.148.0
-Date: Wed, 19 Aug 2026 08:36:10 +0000
-Message-ID: <554225.patch.002ef8a017d1@nixpkgs.nixlore.dev>
-In-Reply-To: <554225@nixpkgs.nixlore.dev>
-References: <554225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: 4.3.20 -> 4.3.34
+Date: Wed, 19 Aug 2026 08:37:51 +0000
+Message-ID: <554178.c5339626966@nixpkgs.nixlore.dev>
+In-Reply-To: <554178@nixpkgs.nixlore.dev>
+References: <554178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554225/commits/002ef8a017d174496062661f44be4d4441126616
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554178#issuecomment-5339626966
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/codex/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@zh4ngx wants to merge this PR.
 
-diff --git a/pkgs/by-name/co/codex/package.nix b/pkgs/by-name/co/codex/package.nix
-index 9bdff9870722..f99ff934d194 100644
---- a/pkgs/by-name/co/codex/package.nix
-+++ b/pkgs/by-name/co/codex/package.nix
-@@ -29,18 +29,18 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "codex";
--  version = "0.147.0";
-+  version = "0.148.0";
- 
-   src = fetchFromGitHub {
-     owner = "openai";
-     repo = "codex";
-     tag = "rust-v${finalAttrs.version}";
--    hash = "sha256-NKeOxp9vLcx7tpghqhpS3ocPqUDP2PircNwkJNpHBPo=";
-+    hash = "sha256-Au61OzWJgYoQFHjV6LHCXTVfwN5AF3+MjdN5FLYhLYI=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/codex-rs";
- 
--  cargoHash = "sha256-MJuM2QLxvL+r/Gw8QXLjtsLS25QGVCqcqU5GJssSoQ4=";
-+  cargoHash = "sha256-MswemCvyG7uju6QrGKsZoD4S1GUhB8fP38o0R0mPa2M=";
- 
-   __structuredAttrs = true;
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: zh4ngx is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: zh4ngx is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
