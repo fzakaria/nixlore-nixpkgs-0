@@ -1,15 +1,27 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] bulwark: init at 1.9.0, nixos/bulwark: init, nixos/tests/bulwark: add bulwark test
-Date: Wed, 19 Aug 2026 09:26:41 +0000
-Message-ID: <504200.c5340173227@nixpkgs.nixlore.dev>
-In-Reply-To: <504200@nixpkgs.nixlore.dev>
-References: <504200@nixpkgs.nixlore.dev>
+Date: Wed, 19 Aug 2026 09:41:46 +0000
+Message-ID: <504200.rc3811840129@nixpkgs.nixlore.dev>
+In-Reply-To: <504200.patch.93db3aca12af@nixpkgs.nixlore.dev>
+References: <504200@nixpkgs.nixlore.dev> <504200.patch.93db3aca12af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504200#issuecomment-5340173227
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504200#discussion_r3811840129
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I already changed it locally but started to work on the plugins, I'll push the version change
+> diff --git a/nixos/modules/services/web-apps/bulwark.nix b/nixos/modules/services/web-apps/bulwark.nix
+> @@ -0,0 +1,809 @@
+> [...]
+> +        ];
+> +      };
+> +
+> +      environment = {
+> +        ADMIN_CONFIG_DIR = toString (
+> +          pkgs.linkFarm "bulwark-admin-config-dir" (
+> +            {
+> +              "config.json" = format.generate "config.json" (
+
+Freeform settings could be used here, then drop some of the options from the documentation
