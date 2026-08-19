@@ -1,31 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cethien" <cethien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] javaPackages.compiler.openjdk8: 8u502-b07 -> 8u504-b01
-Date: Wed, 19 Aug 2026 07:39:01 +0000
-Message-ID: <554213.patch.1450625dba07@nixpkgs.nixlore.dev>
-In-Reply-To: <554213@nixpkgs.nixlore.dev>
-References: <554213@nixpkgs.nixlore.dev>
+Subject: Re: pokemmo-installer: broken / outdated
+Date: Wed, 19 Aug 2026 07:39:05 +0000
+Message-ID: <554057.c5339008172@nixpkgs.nixlore.dev>
+In-Reply-To: <554057@nixpkgs.nixlore.dev>
+References: <554057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554213/commits/1450625dba070e990a4ffa9f83ec5292007e10b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554057#issuecomment-5339008172
+X-GitHub-Login: cethien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk/8/source.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+~the upsteam package has no forks, quick search havent yield anything useful, closest i could find is an [unofficial AppImage i havent tested yet](https://github.com/pkgforge-dev/PokeMMO-AppImage)~
 
-diff --git a/pkgs/development/compilers/openjdk/8/source.json b/pkgs/development/compilers/openjdk/8/source.json
-index 894732a60e1f..c6e10c13600d 100644
---- a/pkgs/development/compilers/openjdk/8/source.json
-+++ b/pkgs/development/compilers/openjdk/8/source.json
-@@ -1,6 +1,6 @@
- {
--  "hash": "sha256-7sbEwNSd0SNdsfWREU6EIk+/9UMlZfWYEv+UQ6iJ3VI=",
-+  "hash": "sha256-c0x+4FW1BqpvoMKfkhsea8xBIoRPc7NJuzDk5pcJnd0=",
-   "owner": "openjdk",
-   "repo": "jdk8u",
--  "rev": "refs/tags/jdk8u502-b07"
-+  "rev": "refs/tags/jdk8u504-b01"
- }
+~[latest commit on the flatpak](https://github.com/flathub/com.pokemmo.PokeMMO/commit/47921177a5c95ad197fa11e2dc8c99740e0f2e9e) explains kinda why the old installer method doesnt work, its a native app now (propably java AOT compilation), my guess is the old package just did the minecraft-launcher way and kicked off a jar download and launch it. means need a complete rework~
+
+~outside of flatpak [you can download the binary from their site](https://pokemmo.com/en/downloads/linux/) tho there is propably a rolling release model - thats obove my expertise in nix packaging.~
+
+~the binary itself wont run on nix out of the box~:
+
+```log
+$ ./PokeMMO
+Could not start dynamically linked executable: ./PokeMMO
+NixOS cannot run dynamically linked executables intended for generic
+linux environments out of the box. For more information, see:
+https://nix.dev/permalink/stub-ld
+
+$ file PokeMMO
+PokeMMO: ELF 64-bit LSB pie executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, BuildID[sha1]=688d1b040f1c15341f266faa9f014584e46ce080, for GNU/Linux 3.2.0, stripped
+```
+
+---
+
+https://github.com/PokeMMO/pokemmo-launcher
+
+seems like the official launcher, tho was kinda buried in github search. would need to test tho if that works
