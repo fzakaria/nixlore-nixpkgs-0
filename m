@@ -1,10 +1,12 @@
-From: "shelvacu" <shelvacu@users.noreply.github.com>
+From: "Shelvacu" <git@shelvacu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radicale: skip inconsistent tests
-Date: Wed, 19 Aug 2026 23:50:59 +0000
-Message-ID: <554524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radicale: skip inconsistent tests
+Date: Wed, 19 Aug 2026 23:51:00 +0000
+Message-ID: <554524.patch.a90d871addce@nixpkgs.nixlore.dev>
+In-Reply-To: <554524@nixpkgs.nixlore.dev>
+References: <554524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554524/commits/a90d871addce798799708761057a93feaad67a21
 X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,40 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 See for example https://github.com/Kozea/Radicale/blob/e2ce45c5daca9578f1851b08b4938e39b7afd832/radicale/tests/test_base.py#L951
 
-These will *usually* succeed, but if the drives are slow enough they sometimes fail.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests]. - `nixosTests.radicale`
-  - [x] [Package tests] at `passthru.tests`. - same as above
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+These will *usually* succeed, but if the drives are slow enough they
+sometimes fail.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554524
-base-commit: 1bd21ad207711671959e15655d4a4987f7eb4041
+ pkgs/by-name/ra/radicale/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/ra/radicale/package.nix b/pkgs/by-name/ra/radicale/package.nix
+index 77cb57c9d802..ceb845363b49 100644
+--- a/pkgs/by-name/ra/radicale/package.nix
++++ b/pkgs/by-name/ra/radicale/package.nix
+@@ -41,6 +41,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     waitress
+   ];
+ 
++  # skip tests which try to measure how long something takes; makes the build fail sometimes
++  disabledTests = [ "delay" ];
++
+   passthru.tests = {
+     inherit (nixosTests) radicale;
+   };
