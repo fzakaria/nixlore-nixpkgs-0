@@ -1,19 +1,22 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] trailbase: init at 0.32.2
-Date: Wed, 19 Aug 2026 15:10:00 +0000
-Message-ID: <552737.r4973674021@nixpkgs.nixlore.dev>
-In-Reply-To: <552737@nixpkgs.nixlore.dev>
-References: <552737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scion-apps: unstable-2025-03-12 -> 0.6.0-unstable-2026-06-04
+Date: Wed, 19 Aug 2026 17:39:06 +0000
+Message-ID: <552735.rc3815333472@nixpkgs.nixlore.dev>
+In-Reply-To: <552735.patch.65c1a92497e2@nixpkgs.nixlore.dev>
+References: <552735@nixpkgs.nixlore.dev> <552735.patch.65c1a92497e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552737#pullrequestreview-4973674021
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552735#discussion_r3815333472
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sc/scion-apps/package.nix b/pkgs/by-name/sc/scion-apps/package.nix
+> @@ -57,6 +53,8 @@ buildGoModule {
+>      "-w"
 
-Looks good, great that the test is simpler with the trailbase sdk helping.
+```suggestion
+```
 
-Reviewed-by: sempiternal-aurora <sempiternal-aurora@users.noreply.github.com>
+see https://github.com/NixOS/nixpkgs/issues/346380
