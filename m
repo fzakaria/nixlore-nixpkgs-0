@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [Backport staging-nixos-26.05] Kernel updates for 2026-08-19
-Date: Wed, 19 Aug 2026 19:06:10 +0000
-Message-ID: <554414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] linux_7_1: 7.1.8 -> 7.1.9
+Date: Wed, 19 Aug 2026 19:06:11 +0000
+Message-ID: <554414.patch.55b843cae8e9@nixpkgs.nixlore.dev>
+In-Reply-To: <554414@nixpkgs.nixlore.dev>
+References: <554414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554414/commits/55b843cae8e920eda6b82f3be0db92657b7d9a5a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-nixos-26.05`, triggered by a label in #554397.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 40e92c93fcbfd78a433b73c08232e433ed45d2e5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554414
-base-commit: 0ab5084b2a45de6f045acb0a2624e6ef5c915c5f
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 934c89870e83..a47c03a92d82 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -35,8 +35,8 @@
+         "lts": true
+     },
+     "7.1": {
+-        "version": "7.1.8",
+-        "hash": "sha256:0j9c88akklsdhivrlx7i0ccgzxcwcgp1zc6dzi65p79796sdq0gz",
++        "version": "7.1.9",
++        "hash": "sha256:1c3jq2y2isas3hi8dla4qs0wl6z6p9shjaqgk1987cwp72pa8w9j",
+         "lts": false
+     },
+     "7.2": {
