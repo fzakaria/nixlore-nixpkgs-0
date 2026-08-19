@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "eiskasten" <eiskasten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] haskellPackages.*: drop some inactive maintainers
-Date: Wed, 19 Aug 2026 06:47:31 +0000
-Message-ID: <553837.c5338546693@nixpkgs.nixlore.dev>
-In-Reply-To: <553837@nixpkgs.nixlore.dev>
-References: <553837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/acme: Add renewal fail config option
+Date: Wed, 19 Aug 2026 06:49:08 +0000
+Message-ID: <553704.c5338561442@nixpkgs.nixlore.dev>
+In-Reply-To: <553704@nixpkgs.nixlore.dev>
+References: <553704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553837#issuecomment-5338546693
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553704#issuecomment-5338561442
+X-GitHub-Login: eiskasten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Apologies, I have been terribly inactive. I don't mind being removed for now. I intend to pick up the slack on my own & my co-maintained packages shortly. (Or, if this PR stays open for a few days, I might have resolved my packages by then.)
+I maintain a whole infrastructure of hosts deployed and destroyed on more than a daily basis. When my step-ca is deployed (and also hosts which rely on it) dns is not in place yet, making this relevant for me to speed up processes dependent on the certs.
 
-@raehik I have no intent to punish anyone - your intent to keep maintaining is enough for me. Dropped the commit.
+since it relies on systemd to configure the interval, i also do not see why it should be dependent on the client implemention.
