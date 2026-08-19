@@ -1,27 +1,15 @@
-From: "andrewzah" <andrewzah@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rekor-tiles: init at 2.4.2
-Date: Tue, 18 Aug 2026 05:16:48 +0000
-Message-ID: <537816.rc3801223495@nixpkgs.nixlore.dev>
-In-Reply-To: <537816.rc3751868723@nixpkgs.nixlore.dev>
-References: <537816@nixpkgs.nixlore.dev> <537816.rc3751868723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gcc: 15 -> 16
+Date: Wed, 19 Aug 2026 01:50:03 +0000
+Message-ID: <537781.c5336525664@nixpkgs.nixlore.dev>
+In-Reply-To: <537781@nixpkgs.nixlore.dev>
+References: <537781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537816#discussion_r3801223495
-X-GitHub-Login: andrewzah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537781#issuecomment-5336525664
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/rekor-tiles/package.nix b/pkgs/by-name/re/rekor-tiles/package.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +    "-s"
-> +    "-w"
-> +    "-X sigs.k8s.io/release-utils/version.gitVersion=v${finalAttrs.version}"
-> +    "-X sigs.k8s.io/release-utils/version.gitTreeState=clean"
-> +  ];
-> +
-> +  # workaround for subPackages + __structuredAttrs:
-> +  # see https://github.com/NixOS/nixpkgs/issues/519801
-
-Works now, thanks.
+@Ericson2314 seems like recent changes to gcc ng have caused eval to fail here, since it now uses `default-gcc-version` to select the package set in `all-packages.nix` (https://github.com/NixOS/nixpkgs/blob/2a5f5131b7d1be71ec7c8adf9deb07dbe7b0166d/pkgs/top-level/all-packages.nix#L3221). how do you want to handle this here? do you want to init `gccNGPackages_16` on master while keeping `gccNGPackages_15` around, switch from 15 to 16 in this pr, or switch back away from matching `default-gcc-version`?
