@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] pik: 1.0.0 -> 1.0.1
-Date: Wed, 19 Aug 2026 10:14:13 +0000
-Message-ID: <554240.patch.071d2068da43@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] flannel: 0.28.8 -> 0.28.9
+Date: Wed, 19 Aug 2026 10:14:14 +0000
+Message-ID: <554240.patch.d6c8bdf98ef8@nixpkgs.nixlore.dev>
 In-Reply-To: <554240@nixpkgs.nixlore.dev>
 References: <554240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/071d2068da43ab86be495cd8a0f04cd7e1cc3761
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/d6c8bdf98ef8e3ce80f78f60dce9326788faae98
 X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pi/pik/package.nix | 6 +++---
+ pkgs/by-name/fl/flannel/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pi/pik/package.nix b/pkgs/by-name/pi/pik/package.nix
-index 37c8b07f1ec0..f37b8d21b971 100644
---- a/pkgs/by-name/pi/pik/package.nix
-+++ b/pkgs/by-name/pi/pik/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/by-name/fl/flannel/package.nix b/pkgs/by-name/fl/flannel/package.nix
+index bd403fd05aeb..05cb5a71f0ef 100644
+--- a/pkgs/by-name/fl/flannel/package.nix
++++ b/pkgs/by-name/fl/flannel/package.nix
+@@ -7,16 +7,16 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pik";
--  version = "1.0.0";
-+  version = "1.0.1";
+ buildGoModule rec {
+   pname = "flannel";
+-  version = "0.28.8";
++  version = "0.28.9";
+   rev = "v${version}";
+ 
+-  vendorHash = "sha256-qBRsqeW7FxyefQoJZ44FgPMUD20y7izWlXgwb6xJT5s=";
++  vendorHash = "sha256-ck24fYMbt4CzQ4HydMK8f9O7D0mFcVY+iINevYFuVaM=";
  
    src = fetchFromGitHub {
-     owner = "jacek-kurlit";
-     repo = "pik";
-     rev = finalAttrs.version;
--    hash = "sha256-YachIoJeMDJPBvmucALRvyhIwFpMqatesKn3mdrGguE=";
-+    hash = "sha256-t9qrN6R+4jbwpIBXaUvGgnemZtSqDltly6Aspcd/sr8=";
+     inherit rev;
+     owner = "flannel-io";
+     repo = "flannel";
+-    sha256 = "sha256-f1ZMf45lQ9lRYLu6mlyDrcFl7VG6E2dG9UoqP9bOI4U=";
++    sha256 = "sha256-Im/8JB/IfwT3Ne7mSsXH71tEGf53MhSzNLw0pevLjn8=";
    };
  
--  cargoHash = "sha256-gHx6G3MUbv/JCbFGdAUm2ep11d0ksVLlEbSBCtXm7ls=";
-+  cargoHash = "sha256-SMoejcJW0Fk/j7+64VZSIwdBEwyK7plVesnOK2C6dio=";
- 
-   passthru.tests.version = testers.testVersion { package = pik; };
- 
+   ldflags = [ "-X github.com/flannel-io/flannel/pkg/version.Version=${rev}" ];
