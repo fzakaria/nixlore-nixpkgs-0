@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] upower: 1.91.2 -> 1.91.3
-Date: Wed, 19 Aug 2026 19:34:34 +0000
-Message-ID: <553313.c5347057652@nixpkgs.nixlore.dev>
-In-Reply-To: <553313@nixpkgs.nixlore.dev>
-References: <553313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove timokau from sage team
+Date: Wed, 19 Aug 2026 19:36:30 +0000
+Message-ID: <553425.c5347077626@nixpkgs.nixlore.dev>
+In-Reply-To: <553425@nixpkgs.nixlore.dev>
+References: <553425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553313#issuecomment-5347057652
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553425#issuecomment-5347077626
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Thanks a lot @collares :)
