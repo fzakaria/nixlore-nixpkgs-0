@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] teamtype: 0.9.1 -> 0.9.2
-Date: Wed, 19 Aug 2026 07:16:53 +0000
-Message-ID: <553936.rc3810846020@nixpkgs.nixlore.dev>
-In-Reply-To: <553936.rc3810482133@nixpkgs.nixlore.dev>
-References: <553936@nixpkgs.nixlore.dev> <553936.rc3810482133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: 1.255.0 -> 1.256.0
+Date: Wed, 19 Aug 2026 07:17:24 +0000
+Message-ID: <553799.merged.1787123844@nixpkgs.nixlore.dev>
+In-Reply-To: <553799@nixpkgs.nixlore.dev>
+References: <553799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553936#discussion_r3810846020
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553799
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/teamtype/package.nix b/pkgs/by-name/te/teamtype/package.nix
-
-I'll open a followup pr, if you prefer reverting back to what the original pr by dogfood with the e2e tests disabled.
+Merged into master as 24ff21a9c7eb8273c22a97b11714ec3545511d82.
