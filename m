@@ -1,56 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KangaZero" <KangaZero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.idea: 2026.2.0.1 -> 2026.2.2
-Date: Wed, 19 Aug 2026 03:41:24 +0000
-Message-ID: <554170.patch.ba2ab2180a49@nixpkgs.nixlore.dev>
-In-Reply-To: <554170@nixpkgs.nixlore.dev>
-References: <554170@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/atuin: fix documentation link
+Date: Wed, 19 Aug 2026 03:51:08 +0000
+Message-ID: <554171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554170/commits/ba2ab2180a49bbd72034a2f40a77d507fc62a630
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554171
+X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/editors/jetbrains/ides/idea.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+The atuin docs now require the version in the URL else it will redirect to its 404 page. Pinned the version tied to actual package version or "latest" to show the correct version of the docs
 
-diff --git a/pkgs/applications/editors/jetbrains/ides/idea.nix b/pkgs/applications/editors/jetbrains/ides/idea.nix
-index 208b9171cdf5..e05763ecf08e 100644
---- a/pkgs/applications/editors/jetbrains/ides/idea.nix
-+++ b/pkgs/applications/editors/jetbrains/ides/idea.nix
-@@ -17,16 +17,16 @@ let
-   # update-script-start: urls
-   urls = {
-     x86_64-linux = {
--      url = "https://download.jetbrains.com/idea/ideaIU-2026.2.0.1.tar.gz";
--      hash = "sha256-kU4x4xtOEoXVOM8/rlswCvCLz/NrwpisYgBQS74S8YA=";
-+      url = "https://download.jetbrains.com/idea/ideaIU-2026.2.2.tar.gz";
-+      hash = "sha256-8cxTKaet86s72IhnRBA/fTvPHKEuaZdi7Nm//lczX4s=";
-     };
-     aarch64-linux = {
--      url = "https://download.jetbrains.com/idea/ideaIU-2026.2.0.1-aarch64.tar.gz";
--      hash = "sha256-HkRhBq1vh1iRjshmX+D9cT1iSRZk/NEz6YkTwWhKl0g=";
-+      url = "https://download.jetbrains.com/idea/ideaIU-2026.2.2-aarch64.tar.gz";
-+      hash = "sha256-BLq6b7EDSuv7+G6LVRhsgYuT27vhMQEpdXGP9/cHQPU=";
-     };
-     aarch64-darwin = {
--      url = "https://download.jetbrains.com/idea/ideaIU-2026.2.0.1-aarch64.dmg";
--      hash = "sha256-vN2wVaM5V9H5Xnrjv9MIKT0PgSJQqrk5kWQWOqEYOZ8=";
-+      url = "https://download.jetbrains.com/idea/ideaIU-2026.2.2-aarch64.dmg";
-+      hash = "sha256-9KRfRRAIyGzk6TQtWTH9ichVP506tugBLadTPp/lwkk=";
-     };
-   };
-   # update-script-end: urls
-@@ -41,8 +41,8 @@ jetbrains.mkJetBrainsProduct {
-   productShort = "IDEA";
- 
-   # update-script-start: version
--  version = "2026.2.0.1";
--  buildNumber = "262.8665.337";
-+  version = "2026.2.2";
-+  buildNumber = "262.10315.125";
-   # update-script-end: version
- 
-   src = fetchurl (urls.${system} or (throw "Unsupported system: ${system}"));
+Since dynamically importing over the version from pkgs.atuin.version is not possible for NixOS manual (build fails) I have just hardcoded to use the latest version of the docs. It aligns for now in unstable, but will of course no longer be aligned with current atuin nixpkg once upstream updates. But the atuin nixpkg does regularly get updated so it should be fine.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554171
+base-commit: 2dd07aee34b708b17b1d1466b144dfea87b4745c
