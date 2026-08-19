@@ -1,40 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] tarlz: 0.29 -> 0.30
-Date: Wed, 19 Aug 2026 10:13:53 +0000
-Message-ID: <554240.patch.b313fb87452e@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] pgf3: 3.1.11a -> 3.1.12
+Date: Wed, 19 Aug 2026 10:13:54 +0000
+Message-ID: <554240.patch.48954e4f11b6@nixpkgs.nixlore.dev>
 In-Reply-To: <554240@nixpkgs.nixlore.dev>
 References: <554240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/b313fb87452ec2e06cddfb75a57653c32e58a484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/48954e4f11b66c07b4b2441bd41c783305dc1cb1
 X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/tarlz/package.nix | 4 ++--
+ pkgs/by-name/pg/pgf3/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ta/tarlz/package.nix b/pkgs/by-name/ta/tarlz/package.nix
-index 7a57e5ad6226..67b3380df2d7 100644
---- a/pkgs/by-name/ta/tarlz/package.nix
-+++ b/pkgs/by-name/ta/tarlz/package.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/by-name/pg/pgf3/package.nix b/pkgs/by-name/pg/pgf3/package.nix
+index 7f9a96a1ab60..38de0cec4edf 100644
+--- a/pkgs/by-name/pg/pgf3/package.nix
++++ b/pkgs/by-name/pg/pgf3/package.nix
+@@ -6,13 +6,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tarlz";
--  version = "0.29";
-+  version = "0.30";
-   outputs = [
-     "out"
-     "man"
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "pgf";
+-  version = "3.1.11a";
++  version = "3.1.12";
  
-   src = fetchurl {
-     url = "mirror://savannah/lzip/tarlz/tarlz-${finalAttrs.version}.tar.lz";
--    sha256 = "sha256-fhJ/HhsbYspuNBf94y864EgbpYhvVqhVOiFbGdgcbBk=";
-+    sha256 = "sha256-xjOTGUE/N/xLFVsbqKWGQKf+42SYsJXTttPBPZx/KGw=";
+   src = fetchFromGitHub {
+     owner = "pgf-tikz";
+     repo = "pgf";
+     tag = finalAttrs.version;
+-    hash = "sha256-+OxQ7sf5qh9hiVdCapJOUUwxDNsbvCXZEupN52wqldE=";
++    hash = "sha256-rn1C/KlFA3zjKa7wQpSUE0Bg407rNxbk+d4C0bf9EVc=";
    };
  
-   enableParallelBuilding = true;
+   dontConfigure = true;
