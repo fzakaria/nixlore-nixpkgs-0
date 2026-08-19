@@ -1,77 +1,15 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] COSMIC stable 1.6.0
-Date: Wed, 19 Aug 2026 10:19:51 +0000
-Message-ID: <554099.c5340733709@nixpkgs.nixlore.dev>
-In-Reply-To: <554099@nixpkgs.nixlore.dev>
-References: <554099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rustywind: 0.26.0 -> 0.27.0
+Date: Wed, 19 Aug 2026 10:20:09 +0000
+Message-ID: <554239.merged.1787134809@nixpkgs.nixlore.dev>
+In-Reply-To: <554239@nixpkgs.nixlore.dev>
+References: <554239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554099#issuecomment-5340733709
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554239
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 554099 --extra-nixpkgs-config '{ allowBroken = true; allowUnfree = true; }' --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic --additional-package nixosTests.cosmic-autologin-noxwayland --additional-package nixosTests.cosmic-autologin`
-Commit: `f0b486692b7281f7db2e4b4150e6511d04598d77`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 tests built:
-
-- nixosTests.cosmic
-- nixosTests.cosmic-autologin
-- nixosTests.cosmic-autologin-noxwayland
-- nixosTests.cosmic-noxwayland
-
-  :white_check_mark: 44 packages built:
-
-- cosmic-app-library
-- cosmic-applets
-- cosmic-bg
-- cosmic-comp
-- cosmic-design-demo
-- cosmic-edit
-- cosmic-ext-applet-caffeine
-- cosmic-ext-applet-external-monitor-brightness
-- cosmic-ext-applet-minimon
-- cosmic-ext-applet-privacy-indicator
-- cosmic-ext-applet-sysinfo
-- cosmic-ext-applet-weather
-- cosmic-ext-calculator
-- cosmic-ext-tweaks
-- cosmic-files
-- cosmic-greeter
-- cosmic-icons
-- cosmic-idle
-- cosmic-initial-setup
-- cosmic-launcher
-- cosmic-monitor
-- cosmic-notifications
-- cosmic-osd
-- cosmic-panel
-- cosmic-player
-- cosmic-randr
-- cosmic-reader
-- cosmic-screenshot
-- cosmic-session
-- cosmic-settings
-- cosmic-settings-daemon
-- cosmic-sound-theme
-- cosmic-store
-- cosmic-term
-- cosmic-wallpapers
-- cosmic-workspaces-epoch
-- examine
-- forecast
-- libcosmicAppHook
-- miro
-- oboete
-- quick-webapps
-- tasks
-- xdg-desktop-portal-cosmic
+Merged into release-26.05 as ee3132cea5c2a76873cb5fc0d20b7e66a432d22f.
