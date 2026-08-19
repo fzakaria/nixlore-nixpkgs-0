@@ -1,13 +1,13 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] proton-ge-bin: GE-Proton11-3 -> GE-Proton11-5, add support for aarch64-linux
-Date: Wed, 19 Aug 2026 13:03:35 +0000
-Message-ID: <551916.rc3813187679@nixpkgs.nixlore.dev>
+Date: Wed, 19 Aug 2026 13:22:46 +0000
+Message-ID: <551916.rc3813339418@nixpkgs.nixlore.dev>
 In-Reply-To: <551916.rc3812942927@nixpkgs.nixlore.dev>
 References: <551916@nixpkgs.nixlore.dev> <551916.rc3812942927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551916#discussion_r3813187679
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551916#discussion_r3813339418
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -        --replace-fail "${finalAttrs.version}" "${steamDisplayName}"
 > +        --replace-fail "$toolName" "${steamDisplayName}"
 
-I like this idea, the only downside I can think of is current users who override `steamDisplayName` will need to update their `override` to `overrideAttrs`, but this is trivial.
+As far as I remember, package inputs aren't considered a stable interface in nixpkgs, so that should be okay. Optionally we could still accept the input but throw if it is set and inform users of the new interface.
