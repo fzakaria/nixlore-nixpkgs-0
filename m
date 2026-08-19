@@ -1,45 +1,50 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] palemoon-bin: 34.3.2 -> 34.3.2.1
-Date: Wed, 19 Aug 2026 10:14:22 +0000
-Message-ID: <554240.patch.3b66e653fc5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] sonarqube-cli: 1.4.0.3748 -> 1.5.0.4158
+Date: Wed, 19 Aug 2026 10:14:23 +0000
+Message-ID: <554240.patch.d22255f0fbf1@nixpkgs.nixlore.dev>
 In-Reply-To: <554240@nixpkgs.nixlore.dev>
 References: <554240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/3b66e653fc5bfe54b8d341d209d022f2da481abe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/d22255f0fbf1e0257720ba83adb32262cf48b25e
 X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/palemoon-bin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/so/sonarqube-cli/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/pa/palemoon-bin/package.nix b/pkgs/by-name/pa/palemoon-bin/package.nix
-index 74a1c54ca8c3..181ba7f2bc08 100644
---- a/pkgs/by-name/pa/palemoon-bin/package.nix
-+++ b/pkgs/by-name/pa/palemoon-bin/package.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/by-name/so/sonarqube-cli/package.nix b/pkgs/by-name/so/sonarqube-cli/package.nix
+index 379fd2ca2267..4921665c860a 100644
+--- a/pkgs/by-name/so/sonarqube-cli/package.nix
++++ b/pkgs/by-name/so/sonarqube-cli/package.nix
+@@ -9,7 +9,7 @@ stdenv.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "palemoon-bin";
--  version = "34.3.2";
-+  version = "34.3.2.1";
+   pname = "sonarqube-cli";
+-  version = "1.4.0.3748";
++  version = "1.5.0.4158";
  
-   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
- 
-@@ -171,11 +171,11 @@ stdenv.mkDerivation (finalAttrs: {
-       {
-         gtk3 = fetchzip {
-           urls = urlRegionVariants "gtk3";
--          hash = "sha256-zTkIluGSnbpPJGkVGiXKYBGBrOVbbEnarmlW4zKC+cQ=";
-+          hash = "sha256-IjD3En6qNMeUWe4sX5eb2Y76pMlWDv/NOuQr3uKluiE=";
-         };
-         gtk2 = fetchzip {
-           urls = urlRegionVariants "gtk2";
--          hash = "sha256-xZDD9cMsgy8NZQnbCzQyCxOnU5S7BPW2NBDfyUmh3EQ=";
-+          hash = "sha256-o0vsOw1yxWURckqoq2rb9Acl6IyYenunEuy7Trb8VmM=";
-         };
+   src =
+     let
+@@ -18,15 +18,15 @@ stdenv.mkDerivation (finalAttrs: {
+     {
+       x86_64-linux = fetchurl {
+         url = "${baseUrl}/linux/sonarqube-cli-${finalAttrs.version}-linux-x86-64.bin";
+-        hash = "sha256-pXQlyPPS6rG65mKPxTLxkYCwIu/UeigNPrcY4awJ04I=";
++        hash = "sha256-29TuICV/cwEK1/iiwlUjcwOe42EK8lJBbm8T9/+RVGA=";
        };
- 
+       aarch64-linux = fetchurl {
+         url = "${baseUrl}/linux/sonarqube-cli-${finalAttrs.version}-linux-arm64.bin";
+-        hash = "sha256-OvYvzWX6yks7tKO6rivJy7Qn8lsYnl9uB2DH1ZtkGFo=";
++        hash = "sha256-WWAY7AP2KCWI5r3laQRiWkq9DGXD5Nw+Bans0oOBxkQ=";
+       };
+       aarch64-darwin = fetchurl {
+         url = "${baseUrl}/macos/sonarqube-cli-${finalAttrs.version}-macos-arm64.bin";
+-        hash = "sha256-KiPLvQTJcgT4RWEDL0zyPwSgV9mPOcJ4gFiT+uVIVPY=";
++        hash = "sha256-GB32aiW2yrakQo94L+J54BN0CIwfMkD9lG97kdNUV+Y=";
+       };
+     }
+     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
