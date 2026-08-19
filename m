@@ -1,36 +1,22 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.curl-cffi: skip failing tests
-Date: Wed, 19 Aug 2026 18:55:13 +0000
-Message-ID: <554405.patch.76f3d156ecb1@nixpkgs.nixlore.dev>
-In-Reply-To: <554405@nixpkgs.nixlore.dev>
-References: <554405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] nixos/gnome: add glycin-thumbnailer and gst-thumbnailers
+Date: Wed, 19 Aug 2026 18:56:15 +0000
+Message-ID: <554380.r4975722445@nixpkgs.nixlore.dev>
+In-Reply-To: <554380@nixpkgs.nixlore.dev>
+References: <554380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554405/commits/76f3d156ecb1ead4a21d06fd27506a468bcbaafa
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554380#pullrequestreview-4975722445
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/curl-cffi/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/curl-cffi/default.nix b/pkgs/development/python-modules/curl-cffi/default.nix
-index 1d328148d6e7..90f0574cd578 100644
---- a/pkgs/development/python-modules/curl-cffi/default.nix
-+++ b/pkgs/development/python-modules/curl-cffi/default.nix
-@@ -91,6 +91,13 @@ buildPythonPackage rec {
-     "tests/unittest/test_websockets.py::on_message"
-     "tests/unittest/test_websockets.py::test_on_data_callback"
-     "tests/unittest/test_websockets.py::test_hello_twice_async"
-+
-+    # Fails on newer versions of http3
-+    # remove once 0.16.0 is merged
-+    "tests/unittest/test_async_session.py::test_verify"
-+    "tests/unittest/test_curl.py::test_verify"
-+    "tests/unittest/test_requests.py::test_verify"
-+    "tests/unittest/test_requests.py::test_delete_cookies"
-   ];
- 
-   disabledTests = [
+- Change should be acceptable for the release
+- Verified that all of `glycin-thumbnailer{,.passthru.tests}` and `nixosTests.gnome` build on `x86_64-linux`
+- Verified basic functionality of the `glycin-thumbnailer` binary on `x86_64-linux`
+- Tested thumbnailing in Nautilus in an `x86_64-linux` GNOME VM for both an HEIF image and an MP4 video. (Both formats are unsupported by the thumbnailers shipped with the default GNOME config before the changes in this PR.)
+
+Reviewed-by: thunze <thunze@users.noreply.github.com>
