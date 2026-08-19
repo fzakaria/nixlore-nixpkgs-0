@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tomlkit: 0.15.0 -> 0.15.1
-Date: Tue, 18 Aug 2026 19:06:46 +0000
-Message-ID: <547205.merged.1787080006@nixpkgs.nixlore.dev>
-In-Reply-To: <547205@nixpkgs.nixlore.dev>
-References: <547205@nixpkgs.nixlore.dev>
+Subject: Re: FreeBSD 15.1 port: gnulib `posix_spawn_file_actions_addchdir` conflict and bootstrap libc++ incompatibility
+Date: Wed, 19 Aug 2026 02:15:16 +0000
+Message-ID: <547080.c5336690143@nixpkgs.nixlore.dev>
+In-Reply-To: <547080@nixpkgs.nixlore.dev>
+References: <547080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547205
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547080#issuecomment-5336690143
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as 52a58e6465f0294032ff7b24833531243c8198e1.
+I ran across this while just idly scrolling the nixpkgs issue tracker... me or @artemist should look into this at some point soon.
