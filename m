@@ -1,31 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crewai: 1.15.15 -> 1.15.16
-Date: Wed, 19 Aug 2026 19:34:54 +0000
-Message-ID: <554434.patch.243dc5372cef@nixpkgs.nixlore.dev>
-In-Reply-To: <554434@nixpkgs.nixlore.dev>
-References: <554434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: keep streaming a container journal that is slow to appear
+Date: Wed, 19 Aug 2026 19:35:27 +0000
+Message-ID: <554430.r4976041742@nixpkgs.nixlore.dev>
+In-Reply-To: <554430@nixpkgs.nixlore.dev>
+References: <554430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554434/commits/243dc5372cefd949f8e7bbfa57341609228255f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554430#pullrequestreview-4976041742
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/crewai/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/development/python-modules/crewai/default.nix b/pkgs/development/python-modules/crewai/default.nix
-index 7dca7f23ab34..c921e5a1db5f 100644
---- a/pkgs/development/python-modules/crewai/default.nix
-+++ b/pkgs/development/python-modules/crewai/default.nix
-@@ -59,7 +59,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "crewai";
--  version = "1.15.15";
-+  version = "1.15.16";
-   pyproject = true;
-   __structuredAttrs = true;
- 
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
