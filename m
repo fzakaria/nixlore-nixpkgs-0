@@ -1,15 +1,23 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_censor_0.7.1_=E2=86=92_0.10.1?=
-Date: Wed, 19 Aug 2026 13:35:53 +0000
-Message-ID: <553973.c5342907423@nixpkgs.nixlore.dev>
-In-Reply-To: <553973@nixpkgs.nixlore.dev>
-References: <553973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.nixfmt: drop
+Date: Wed, 19 Aug 2026 13:36:39 +0000
+Message-ID: <554040.rc3813455295@nixpkgs.nixlore.dev>
+In-Reply-To: <554040.rc3811745091@nixpkgs.nixlore.dev>
+References: <554040@nixpkgs.nixlore.dev> <554040.rc3811745091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553973#issuecomment-5342907423
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554040#discussion_r3813455295
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please give it a try https://github.com/NixOS/nixpkgs/pull/554308
+> diff --git a/maintainers/scripts/haskell/regenerate-hackage-packages.sh b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
+> @@ -102,7 +102,7 @@ run_hackage2nix
+>  
+>  fi
+>  
+> -nixfmt pkgs/development/haskell-modules/hackage-packages.nix
+> +nix-shell --run 'treefmt pkgs/development/haskell-modules/hackage-packages.nix'
+
+(dropped as this PR isn't the place to have the debate, but I'd still appreciate further elaboration)
