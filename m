@@ -1,15 +1,27 @@
-From: "7karni" <7karni@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runme: 3.17.3 -> 3.17.4
-Date: Wed, 19 Aug 2026 21:44:37 +0000
-Message-ID: <554428.c5348365605@nixpkgs.nixlore.dev>
-In-Reply-To: <554428@nixpkgs.nixlore.dev>
-References: <554428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kage: init at 0.7.0
+Date: Wed, 19 Aug 2026 21:45:14 +0000
+Message-ID: <554077.rc3816948200@nixpkgs.nixlore.dev>
+In-Reply-To: <554077.patch.370f01f6734c@nixpkgs.nixlore.dev>
+References: <554077@nixpkgs.nixlore.dev> <554077.patch.370f01f6734c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554428#issuecomment-5348365605
-X-GitHub-Login: 7karni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554077#discussion_r3816948200
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Lgtm
+> diff --git a/pkgs/by-name/ka/kage/package.nix b/pkgs/by-name/ka/kage/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    makeWrapper
+> +    pkg-config
+> +  ];
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/share/applications
+> +    cp ${desktopItem}/share/applications/*.desktop $out/share/applications/
+
+wouldn't `copyDesktopItems` work here?
