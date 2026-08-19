@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.72 -> 0.0.73
-Date: Wed, 19 Aug 2026 11:20:10 +0000
-Message-ID: <554226.merged.1787138410@nixpkgs.nixlore.dev>
-In-Reply-To: <554226@nixpkgs.nixlore.dev>
-References: <554226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysmart: patch to support chardet v6
+Date: Wed, 19 Aug 2026 11:20:20 +0000
+Message-ID: <554203.r4971530658@nixpkgs.nixlore.dev>
+In-Reply-To: <554203@nixpkgs.nixlore.dev>
+References: <554203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554226
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554203#pullrequestreview-4971530658
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 4c8666d8cbfbc54884f470367de5ddff106d311a.
+Approved.
+
+Reviewed-by: nyanloutre <nyanloutre@users.noreply.github.com>
