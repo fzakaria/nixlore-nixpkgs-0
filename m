@@ -1,64 +1,48 @@
-From: "Lukas Wurzinger" <lukas@wrz.one>
+From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hiraeth: drop
-Date: Wed, 19 Aug 2026 19:58:36 +0000
-Message-ID: <554445.patch.3ae880a37843@nixpkgs.nixlore.dev>
-In-Reply-To: <554445@nixpkgs.nixlore.dev>
-References: <554445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] upscayl-ncnn: 20240601-103425 -> 20251207-174704
+Date: Wed, 19 Aug 2026 20:00:25 +0000
+Message-ID: <554446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554445/commits/3ae880a37843e98f2d3c43f33afe77f964ab545c
-X-GitHub-Login: lukaswrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554446
+X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hi/hiraeth/package.nix | 26 --------------------------
- pkgs/top-level/aliases.nix          |  1 +
- 2 files changed, 1 insertion(+), 26 deletions(-)
- delete mode 100644 pkgs/by-name/hi/hiraeth/package.nix
 
-diff --git a/pkgs/by-name/hi/hiraeth/package.nix b/pkgs/by-name/hi/hiraeth/package.nix
-deleted file mode 100644
-index 15db36dae618..000000000000
---- a/pkgs/by-name/hi/hiraeth/package.nix
-+++ /dev/null
-@@ -1,26 +0,0 @@
--{
--  lib,
--  buildGoModule,
--  fetchFromGitHub,
--}:
--buildGoModule (finalAttrs: {
--  pname = "hiraeth";
--  version = "1.1.1";
--
--  src = fetchFromGitHub {
--    owner = "lukaswrz";
--    repo = "hiraeth";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-GPDGwrYVy9utp5u4iyf0PqIAlI/izcwAsj4yFStYmTE=";
--  };
--
--  vendorHash = "sha256-bp9xDB7tplHEBR1Z+Ouks2ZwcktAhaZ/zSSPcu7LWr8=";
--
--  meta = {
--    description = "Share files with an expiration date";
--    homepage = "https://github.com/lukaswrz/hiraeth";
--    license = lib.licenses.agpl3Plus;
--    maintainers = [ lib.maintainers.lukaswrz ];
--    mainProgram = "hiraeth";
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 61d9138a0591..ded01e021964 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1111,6 +1111,7 @@ mapAliases {
-   hiddify-app = throw "hiddify-app has been removed, since it is unmaintained"; # Added 2025-08-20
-   himitsu-firefox = throw "himitsu-firefox has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-11
-   hiPrio = warnAlias "'hiPrio' has been removed from pkgs, use `lib.hiPrio` instead" lib.hiPrio; # Added 2025-10-30
-+  hiraeth = throw "hiraeth has been removed due to being unmaintained upstream";
-   hobbes = throw "hobbes has been removed, as it does not build with supported LLVM versions"; # Added 2025-08-20
-   hop = throw "'hop' has been removed due to lack of maintenance"; # Added 2025-11-08
-   hors = throw "'hors' has been removed due to being unmaintained upstream"; # Added 2026-05-04
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554446
+base-commit: e9afdfcef34d8c159ef13af757aa65500761b604
