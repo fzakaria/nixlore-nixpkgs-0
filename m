@@ -1,43 +1,65 @@
-From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
+From: "isabel" <isabel@isabelroses.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] nixos/users-groups: set default user description definitions with mkDefault
-Date: Wed, 19 Aug 2026 10:13:22 +0000
-Message-ID: <554240.patch.0b512ea2619b@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] bluesky-pds: 0.4.5009 -> 0.4.5027
+Date: Wed, 19 Aug 2026 10:13:23 +0000
+Message-ID: <554240.patch.979bbba4176a@nixpkgs.nixlore.dev>
 In-Reply-To: <554240@nixpkgs.nixlore.dev>
 References: <554240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/0b512ea2619b579ebbb7732005bd72dd1ff0345c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/979bbba4176a5e7ab71da1852fa5e3c9df960b0e
 X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GECOS fields we set as the default for `nobody` and `root` are quite arbitrary, and it stands to reason that users may wish to alter them without resorting to `mkForce`.
-
-Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
+Diff: https://github.com/bluesky-social/pds/compare/v0.4.5009...v0.4.5027
 ---
- nixos/modules/config/users-groups.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/bl/bluesky-pds/package.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
-index c92872d26775..50e36dd0ebdd 100644
---- a/nixos/modules/config/users-groups.nix
-+++ b/nixos/modules/config/users-groups.nix
-@@ -842,7 +842,7 @@ in
-       users.users = {
-         root = {
-           uid = ids.uids.root;
--          description = "System administrator";
-+          description = mkDefault "System administrator";
-           home = "/root";
-           shell = mkDefault cfg.defaultUserShell;
-           group = "root";
-@@ -850,7 +850,7 @@ in
-         nobody = {
-           uid = ids.uids.nobody;
-           isSystemUser = true;
--          description = "Unprivileged account (don't use!)";
-+          description = mkDefault "Unprivileged account (don't use!)";
-           group = "nogroup";
-         };
-       };
+diff --git a/pkgs/by-name/bl/bluesky-pds/package.nix b/pkgs/by-name/bl/bluesky-pds/package.nix
+index c9db0432d2d5..9850aa42dfed 100644
+--- a/pkgs/by-name/bl/bluesky-pds/package.nix
++++ b/pkgs/by-name/bl/bluesky-pds/package.nix
+@@ -28,25 +28,17 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pds";
+-  version = "0.4.5009";
++  version = "0.4.5027";
+ 
+   src = fetchFromGitHub {
+     owner = "bluesky-social";
+     repo = "pds";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-3IEbVn7ThiVL7E2fXMHzsRSLT7Tm1eiX8bPQ88rJCvs=";
++    hash = "sha256-XHHVeowq0SYLyhascy0380swKBvfX5vJDvwR2BJGnnY=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/service";
+ 
+-  patchFlags = [ "-p2" ];
+-  patches = [
+-    (fetchpatch2 {
+-      url = "https://github.com/bluesky-social/pds/commit/f8de5f08900c42023b01a4d10995556f16d05145.patch?full_index=1";
+-      hash = "sha256-E0mWvLWQ4lFjkFgqtmMIESpNH7PSAB/QpSqxIwsj6Q8=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     makeBinaryWrapper
+     nodejs
+@@ -69,12 +61,10 @@ stdenv.mkDerivation (finalAttrs: {
+       version
+       src
+       sourceRoot
+-      patchFlags
+-      patches
+       ;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-BTSMmGhLpQ6KrI7/XfinRwe8ap7btIrPa55f6HB63M8=";
++    hash = "sha256-T0yqfY6b+Kfti5cIWH++QFh3cII9znBcf6kkZCwLSZg=";
+   };
+ 
+   buildPhase = ''
