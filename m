@@ -1,38 +1,90 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stress-ng: 0.21.04 -> 0.22.00
-Date: Wed, 19 Aug 2026 13:12:55 +0000
-Message-ID: <554304.patch.918f8c730f56@nixpkgs.nixlore.dev>
-In-Reply-To: <554304@nixpkgs.nixlore.dev>
-References: <554304@nixpkgs.nixlore.dev>
+Subject: Unreproducible Package: nix-tree
+Date: Wed, 19 Aug 2026 13:15:08 +0000
+Message-ID: <554305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554304/commits/918f8c730f56def0f8ccc967646d79b99e3ffebf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554305
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stress-ng/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs Revision
 
-diff --git a/pkgs/by-name/st/stress-ng/package.nix b/pkgs/by-name/st/stress-ng/package.nix
-index 247b9bfddc00..07eec97e6b2d 100644
---- a/pkgs/by-name/st/stress-ng/package.nix
-+++ b/pkgs/by-name/st/stress-ng/package.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "stress-ng";
--  version = "0.21.04";
-+  version = "0.22.00";
- 
-   src = fetchFromGitHub {
-     owner = "ColinIanKing";
-     repo = "stress-ng";
-     tag = "V${finalAttrs.version}";
--    hash = "sha256-v+IGPJZL54E0rSQLfj3tOHPdGTruK+v+IT+a2I2uriA=";
-+    hash = "sha256-A0I/kU7pmr2ppoHl+4JN2ayuShFyWN5cv/ZZmZy6Hts=";
-   };
- 
-   postPatch = ''
+afe3d8ac4395617bdcdac9f188ac8717a062e014
+
+### Introduction
+
+Building **nix-tree** multiple times does not yield bit-by-bit identical
+results, complicating the detection of Continuous Integration (CI) breaches. For
+more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
+
+Fixing bit-by-bit reproducibility also has additional advantages, such as
+avoiding hard-to-reproduce bugs, making content-addressed storage more effective
+and reducing rebuilds in such systems.
+
+### Steps to reproduce
+
+### 1. Build the package
+
+This step will build the package. Specific arguments are passed to the command
+to keep the build artifacts so we can compare them in case of differences.
+
+Execute the following command:
+```
+nix-build '<nixpkgs>' -A nix-tree && nix-build '<nixpkgs>' -A nix-tree --check --keep-failed
+```
+Or using the new command line style:
+```
+nix build nixpkgs#nix-tree && nix build nixpkgs#nix-tree --rebuild --keep-failed
+```
+### 2. Compare the build artifacts
+
+If the previous command completes successfully, no differences were found and
+there's nothing to do, builds are reproducible.
+If it terminates with the error message `error: derivation '<X>' may not be
+deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
+the discrepancies between the two build outputs. You may need to add the
+`--exclude-directory-metadata recursive` option to ignore files and directories
+metadata (*e.g. timestamp*) differences.
+```
+nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
+```
+### 3. Examine the build log
+
+To examine the build log, use:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A nix-tree)
+```
+Or with the new command line style:
+```
+nix log $(nix path-info --derivation nixpkgs#nix-tree)
+```
+### Diffoscope log
+```console
+
+```
+### Notify maintainers
+
+@utdemir
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/554305
