@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opencode: bun segfaults in wsl2
-Date: Wed, 19 Aug 2026 18:23:11 +0000
-Message-ID: <520383.c5346293019@nixpkgs.nixlore.dev>
-In-Reply-To: <520383@nixpkgs.nixlore.dev>
-References: <520383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-proxy: init at 0.1.4
+Date: Wed, 19 Aug 2026 18:25:53 +0000
+Message-ID: <520318.merged.1787163953@nixpkgs.nixlore.dev>
+In-Reply-To: <520318@nixpkgs.nixlore.dev>
+References: <520318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520383#issuecomment-5346293019
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520318
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AVX2 issues should be fixed with #547108. Could you test it on the master branch and let me know if it works?
+Merged into master as 7b808bb714f116740d949e09ab8e3ff56dd135e2.
