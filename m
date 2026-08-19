@@ -1,17 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: add riscv64-linux support
-Date: Wed, 19 Aug 2026 18:27:40 +0000
-Message-ID: <553781.r4975482307@nixpkgs.nixlore.dev>
-In-Reply-To: <553781@nixpkgs.nixlore.dev>
-References: <553781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] minimal-bootstrap: Ensure packages are not newer than top-level packages
+Date: Wed, 19 Aug 2026 18:39:02 +0000
+Message-ID: <553684.r4975571680@nixpkgs.nixlore.dev>
+In-Reply-To: <553684@nixpkgs.nixlore.dev>
+References: <553684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553781#pullrequestreview-4975482307
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553684#pullrequestreview-4975571680
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: delafthi <delafthi@users.noreply.github.com>
+Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
