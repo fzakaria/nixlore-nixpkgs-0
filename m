@@ -1,23 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Gskartwii" <Gskartwii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci: Flag mass rebuilds on staging-nixos
-Date: Wed, 19 Aug 2026 14:37:42 +0000
-Message-ID: <553786.rc3813961746@nixpkgs.nixlore.dev>
-In-Reply-To: <553786.r4973046341@nixpkgs.nixlore.dev>
-References: <553786@nixpkgs.nixlore.dev> <553786.r4973046341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] minimal-bootstrap: Ensure packages are not newer than top-level packages
+Date: Wed, 19 Aug 2026 14:37:44 +0000
+Message-ID: <553684.rc3813962080@nixpkgs.nixlore.dev>
+In-Reply-To: <553684.rc3806976466@nixpkgs.nixlore.dev>
+References: <553684@nixpkgs.nixlore.dev> <553684.rc3806976466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553786#discussion_r3813961746
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553684#discussion_r3813962080
+X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/supportedBranches.js b/ci/supportedBranches.js
-> @@ -9,7 +9,7 @@ const typeConfig = {
->    release: ['development', 'primary'],
->    staging: ['development', 'secondary'],
->    'staging-next': ['development', 'secondary'],
-> -  'staging-nixos': ['development', 'secondary'],
-> +  'staging-nixos': ['development', 'secondary', 'staging-nixos'],
+> diff --git a/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/binutils/static.nix
+> @@ -20,11 +20,11 @@
+> [...]
+>    pname = "binutils-static";
+> -  version = "2.47";
+> +  version = "2.46";
+>  
+>    src = fetchurl {
+> -    url = "mirror://gnu/binutils/binutils-${version}.tar.xz";
+> -    hash = "sha256-FUqyO2AHDo8nATwil38RKUJdZ9HorNbhMBDmF4EeTP8=";
+> +    url = "mirror://gnu/binutils/binutils-with-gold-${version}.tar.xz";
 
-Same
+Revised!
