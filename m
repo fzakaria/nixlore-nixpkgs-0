@@ -1,49 +1,33 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] systemd: fix some tests
-Date: Wed, 19 Aug 2026 19:25:25 +0000
-Message-ID: <554425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] systemd: remove container tests from passthru.nixosTests
+Date: Wed, 19 Aug 2026 19:25:26 +0000
+Message-ID: <554425.patch.2e4be0b447f6@nixpkgs.nixlore.dev>
+In-Reply-To: <554425@nixpkgs.nixlore.dev>
+References: <554425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554425/commits/2e4be0b447f654add5a00de767b54a50e5e119da
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the commit messages for more details
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+The container tests need a specific Nix config that is not trivial to
+enable and most importantly not enabled by default. Thus this test
+doesn't belong in the standard test suite that we use as a merge gate.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554425
-base-commit: c9a41ae1ab4463a45936eadbcadba0ae7125c541
+ pkgs/os-specific/linux/systemd/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index bb4013321646..6a24d4bdc385 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -828,7 +828,6 @@ stdenv.mkDerivation (finalAttrs: {
+           systemd-networkd-bridge
+           systemd-networkd-dhcpserver
+           systemd-networkd-dhcpserver-static-leases
+-          systemd-networkd-ipv6-prefix-delegation
+           systemd-networkd-vrf
+           systemd-no-tainted
+           systemd-nspawn
