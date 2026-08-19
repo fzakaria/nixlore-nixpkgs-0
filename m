@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podofo: 1.1.1 -> 1.1.2
-Date: Wed, 19 Aug 2026 13:41:32 +0000
-Message-ID: <554309.patch.5b919250e268@nixpkgs.nixlore.dev>
-In-Reply-To: <554309@nixpkgs.nixlore.dev>
-References: <554309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncdu: 2.11.0 -> 2.11.1
+Date: Wed, 19 Aug 2026 13:42:02 +0000
+Message-ID: <554306.merged.1787146922@nixpkgs.nixlore.dev>
+In-Reply-To: <554306@nixpkgs.nixlore.dev>
+References: <554306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554309/commits/5b919250e26893c04358b57644998b022714ad34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554306
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/podofo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/po/podofo/package.nix b/pkgs/by-name/po/podofo/package.nix
-index b0bcfa976dfc..3e5caf92912f 100644
---- a/pkgs/by-name/po/podofo/package.nix
-+++ b/pkgs/by-name/po/podofo/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "podofo";
--  version = "1.1.1";
-+  version = "1.1.2";
- 
-   src = fetchFromGitHub {
-     owner = "podofo";
-     repo = "podofo";
-     rev = finalAttrs.version;
--    hash = "sha256-y+3nOynd0xJRF14XA1oK2smL6irCfaFrJ8rvxJS6b8M=";
-+    hash = "sha256-DnFmqbGpeACwpib+my1Np4USBA6SBmG6QWmscOSqN5k=";
-   };
- 
-   outputs = [
+Merged into master as dcaa61da231232b8043216054a97ad70dcc952c3.
