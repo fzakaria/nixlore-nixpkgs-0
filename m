@@ -1,32 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.nixfmt: drop
-Date: Wed, 19 Aug 2026 12:37:45 +0000
-Message-ID: <554040.rc3812988679@nixpkgs.nixlore.dev>
-In-Reply-To: <554040.rc3811745091@nixpkgs.nixlore.dev>
-References: <554040@nixpkgs.nixlore.dev> <554040.rc3811745091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] curl-impersonate: adopt, switch to maintained fork and update 1.5.6 -> 2.1.0
+Date: Wed, 19 Aug 2026 12:41:57 +0000
+Message-ID: <554045.rc3813018620@nixpkgs.nixlore.dev>
+In-Reply-To: <554045.rc3808778671@nixpkgs.nixlore.dev>
+References: <554045@nixpkgs.nixlore.dev> <554045.rc3808778671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554040#discussion_r3812988679
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554045#discussion_r3813018620
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/scripts/haskell/regenerate-hackage-packages.sh b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
-> @@ -102,7 +102,7 @@ run_hackage2nix
->  
->  fi
->  
-> -nixfmt pkgs/development/haskell-modules/hackage-packages.nix
-> +nix-shell --run 'treefmt pkgs/development/haskell-modules/hackage-packages.nix'
+> diff --git a/pkgs/by-name/cu/curl-impersonate/package.nix b/pkgs/by-name/cu/curl-impersonate/package.nix
+> @@ -55,162 +38,109 @@ stdenv.mkDerivation rec {
+> [...]
+> +          'if(APPLE AND USE_LIBIDN2)
+> +        set(_curl_exe_linker_flags "''${CMAKE_EXE_LINKER_FLAGS} -liconv")
+> +        set(_curl_shared_linker_flags "''${CMAKE_SHARED_LINKER_FLAGS} -liconv")
+> +        list(APPEND _curl_platform_flags "-DCMAKE_EXE_LINKER_FLAGS=''${_curl_exe_linker_flags}")
+> +        list(APPEND _curl_platform_flags "-DCMAKE_SHARED_LINKER_FLAGS=''${_curl_shared_linker_flags}")
+> +      endif()
+> +      if(CMAKE_SYSTEM_NAME STREQUAL "Linux")'
+>      '';
 
-Could you elaborate a bit more?
-
-- The CI team and formatting team have consistently advised _not_ running `nixfmt` directly:
-  - it may be an out-of-sync version vs what's used in CI
-  - additional formatters (like nixf-diagnise) may also be relevant
-  - Therefore, it's best to run the actual treefmt config
-- `nixfmt` is not pulled in as a script dependency (it's missing from the `nix-shell` shebang at the top)
-  - Therefore, I cannot run the maintainers script without separately entering a shell with `nixfmt` available.
-  - A quick way to tell if you've declared all dependencies is to add `--pure` to your `nix-shell` shebang.
-    (I believe `getopt` is also undeclared, but I happened to have that installed on my system)
+If you look at `libvirt` expression, you'll see that even Nix substitutions don't always stop people from using patches! (I don't think it is worth it in that case, though)
