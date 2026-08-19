@@ -1,13 +1,13 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] netbox_4_6: init at 4.6.8
-Date: Wed, 19 Aug 2026 15:53:27 +0000
-Message-ID: <530025.rc3814570713@nixpkgs.nixlore.dev>
+Date: Wed, 19 Aug 2026 17:27:04 +0000
+Message-ID: <530025.rc3815253435@nixpkgs.nixlore.dev>
 In-Reply-To: <530025.rc3812955225@nixpkgs.nixlore.dev>
 References: <530025@nixpkgs.nixlore.dev> <530025.rc3812955225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025#discussion_r3814570713
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025#discussion_r3815253435
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "netbox-plugin-prometheus-sd";
 > +  version = "1.3.0";
 
-I wonder why this didn't get picked up by @r-ryantm 1.3.x did: https://github.com/NixOS/nixpkgs/pull/522232
+https://nixpkgs-update-logs.nix-community.org/netboxPlugins.netbox-plugin-prometheus-sd/2026-08-17.log
+
+```
+@nix { "action": "setPhase", "phase": "patchPhase" }
+substituteStream() in derivation python3.14-netbox-plugin-prometheus-sd-2.0.0: ERROR: pattern from\ extras.plugins\ import\ PluginConfig doesn't match anything in file 'netbox_prometheus_sd/__init__.py'
