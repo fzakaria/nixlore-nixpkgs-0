@@ -1,13 +1,13 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] froide: 0-unstable-2025-09-10 -> 0-unstable-2026-08-19
-Date: Wed, 19 Aug 2026 22:31:51 +0000
-Message-ID: <554476.c5348786863@nixpkgs.nixlore.dev>
-In-Reply-To: <554476@nixpkgs.nixlore.dev>
-References: <554476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.datamodeldict: 0.9.9 -> 0.9.10
+Date: Wed, 19 Aug 2026 22:32:51 +0000
+Message-ID: <554498.c5348794706@nixpkgs.nixlore.dev>
+In-Reply-To: <554498@nixpkgs.nixlore.dev>
+References: <554498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554476#issuecomment-5348786863
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554498#issuecomment-5348794706
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,29 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 554476`
-Commit: `6bdc4407ddd42c36fa8185a586fd41b8883b2af6`
+Command: `nixpkgs-review pr 554498`
+Commit: `6c66755876532d655b29da6f40fc2ed901f4baa7`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 18 packages built:
+  :white_check_mark: 8 packages built:
 
-- froide
-- froide-govplan
-- lasuite-docs
-- python313Packages.django-cms
-- python313Packages.django-extended-makemessages
-- python313Packages.django-filingcabinet
-- python313Packages.django-treebeard
-- python313Packages.djangocms-alias
-- python313Packages.djangocms-text-ckeditor
-- python313Packages.wagtail-localize
-- python314Packages.django-cms
-- python314Packages.django-extended-makemessages
-- python314Packages.django-filingcabinet
-- python314Packages.django-treebeard
-- python314Packages.djangocms-alias
-- python314Packages.djangocms-text-ckeditor
-- python314Packages.wagtail-localize
-- tandoor-recipes
+- python313Packages.atomman
+- python313Packages.datamodeldict
+- python313Packages.potentials
+- python313Packages.yabadaba
+- python314Packages.atomman
+- python314Packages.datamodeldict
+- python314Packages.potentials
+- python314Packages.yabadaba
