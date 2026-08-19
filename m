@@ -1,52 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] python3Packages.liccheck: migrate to finalAttrs
-Date: Wed, 19 Aug 2026 10:14:53 +0000
-Message-ID: <554240.patch.fc0ac18effce@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] python3Packages.nats-python: add pkg-resources-backport
+Date: Wed, 19 Aug 2026 10:14:54 +0000
+Message-ID: <554240.patch.c20741d64a5c@nixpkgs.nixlore.dev>
 In-Reply-To: <554240@nixpkgs.nixlore.dev>
 References: <554240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/fc0ac18effce06d0ef1c0a6331f62afa515c968f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/c20741d64a5c6afe416f7f154e8b19c6312aed91
 X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/liccheck/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/nats-python/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/liccheck/default.nix b/pkgs/development/python-modules/liccheck/default.nix
-index fdf025b3038f..54e23a9a22d0 100644
---- a/pkgs/development/python-modules/liccheck/default.nix
-+++ b/pkgs/development/python-modules/liccheck/default.nix
-@@ -13,7 +13,7 @@
-   toml,
+diff --git a/pkgs/development/python-modules/nats-python/default.nix b/pkgs/development/python-modules/nats-python/default.nix
+index 8c9342ad17f0..0c1745aa4b39 100644
+--- a/pkgs/development/python-modules/nats-python/default.nix
++++ b/pkgs/development/python-modules/nats-python/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   fetchpatch,
++  pkg-resources-backport,
+   poetry-core,
+   setuptools,
  }:
+@@ -30,7 +31,10 @@ buildPythonPackage rec {
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "liccheck";
-   version = "0.9.3";
-   pyproject = true;
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "dhatim";
-     repo = "python-license-check";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-ohq3ZsbZcyqhwmvaVF/+mo7lNde5gjbz8pwhzHi3SPY=";
-   };
+   build-system = [ poetry-core ];
  
-@@ -46,9 +46,9 @@ buildPythonPackage rec {
-   meta = {
-     description = "Check python packages from requirement.txt and report issues";
-     homepage = "https://github.com/dhatim/python-license-check";
--    changelog = "https://github.com/dhatim/python-license-check/releases/tag/${src.tag}";
-+    changelog = "https://github.com/dhatim/python-license-check/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "liccheck";
-   };
--}
-+})
+-  dependencies = [ setuptools ];
++  dependencies = [
++    pkg-resources-backport
++    setuptools
++  ];
+ 
+   # Tests require a running NATS server
+   doCheck = false;
