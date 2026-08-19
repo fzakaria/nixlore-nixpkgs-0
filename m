@@ -1,17 +1,15 @@
 From: "aljazerzen" <aljazerzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zensical: 0.0.55 -> 0.0.56
-Date: Wed, 19 Aug 2026 10:38:41 +0000
-Message-ID: <554146.r4971204928@nixpkgs.nixlore.dev>
+Date: Wed, 19 Aug 2026 10:38:54 +0000
+Message-ID: <554146.c5340958763@nixpkgs.nixlore.dev>
 In-Reply-To: <554146@nixpkgs.nixlore.dev>
 References: <554146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554146#pullrequestreview-4971204928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554146#issuecomment-5340958763
 X-GitHub-Login: aljazerzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aljazerzen <aljazerzen@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
