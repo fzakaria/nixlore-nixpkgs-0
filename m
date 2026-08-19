@@ -1,66 +1,107 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] python3Packages.cirq: modernize
-Date: Wed, 19 Aug 2026 16:09:03 +0000
-Message-ID: <554353.patch.2698c470b008@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] python3Packages.cirq-core: modernize
+Date: Wed, 19 Aug 2026 16:09:04 +0000
+Message-ID: <554353.patch.d39f07a405ca@nixpkgs.nixlore.dev>
 In-Reply-To: <554353@nixpkgs.nixlore.dev>
 References: <554353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554353/commits/2698c470b00835f41078b02526e787bb031889c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554353/commits/d39f07a405ca9945e0e46b4717990385dd777e5c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cirq/default.nix            | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ .../python-modules/cirq-core/default.nix      | 47 ++++++++-----------
+ 1 file changed, 19 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cirq/default.nix b/pkgs/development/python-modules/cirq/default.nix
-index f5cd8c4eafe7..270b6883cda8 100644
---- a/pkgs/development/python-modules/cirq/default.nix
-+++ b/pkgs/development/python-modules/cirq/default.nix
-@@ -1,22 +1,17 @@
+diff --git a/pkgs/development/python-modules/cirq-core/default.nix b/pkgs/development/python-modules/cirq-core/default.nix
+index 41adf3d10328..4521c2e26bec 100644
+--- a/pkgs/development/python-modules/cirq-core/default.nix
++++ b/pkgs/development/python-modules/cirq-core/default.nix
+@@ -1,42 +1,35 @@
  {
-   buildPythonPackage,
+   lib,
+   stdenv,
+-  buildPythonPackage,
+-  fetchFromGitHub,
 -
 -  # build-system
 -  setuptools,
 -
 -  # dependencies
-   cirq-aqt,
-   cirq-core,
-   cirq-google,
-   cirq-ionq,
-   cirq-pasqal,
-   cirq-web,
+   attrs,
++  autoray ? null,
++  buildPythonPackage,
+   duet,
++  fetchFromGitHub,
++  freezegun,
+   matplotlib,
+   networkx,
+   numpy,
+-  pandas,
+-  requests,
+-  scipy,
+-  sortedcontainers,
+-  sympy,
+-  tqdm,
+-  typing-extensions,
+-  autoray ? null,
+   opt-einsum,
++  pandas,
+   ply,
+   pylatex ? null,
+   pyquil ? null,
+-  quimb ? null,
 -
 -  # tests
-+  pytest-benchmark,
+-  freezegun,
+   pytest-asyncio,
+   pytest-benchmark,
    pytestCheckHook,
+-
++  quimb ? null,
++  requests,
++  scipy,
 +  setuptools,
++  sortedcontainers,
++  sympy,
++  tqdm,
++  typing-extensions,
+   withContribRequires ? false,
  }:
  
--buildPythonPackage {
+-buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "cirq";
+   pname = "cirq-core";
+   version = "1.7.0";
    pyproject = true;
-   inherit (cirq-core) version src meta;
-@@ -33,7 +28,10 @@ buildPythonPackage {
-   ];
+@@ -44,11 +37,11 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "quantumlib";
+     repo = "cirq";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-OAyBYzMEFyVMlxN5UjrKk1x2rSayLyAIAC5h96JeqK0=";
+   };
  
-   # pythonImportsCheck = [ "cirq" "cirq.Circuit" ];  # cirq's importlib hook doesn't work here
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytest-benchmark
-+    pytestCheckHook
-+  ];
+-  sourceRoot = "${src.name}/${pname}";
++  sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pname}";
  
-   # Don't run submodule or development tool tests
-   disabledTestPaths = [
-@@ -45,4 +43,4 @@ buildPythonPackage {
-     "cirq-web"
-     "dev_tools"
-   ];
+   pythonRelaxDeps = [ "matplotlib" ];
+ 
+@@ -107,10 +100,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Framework for creating, editing, and invoking Noisy Intermediate Scale Quantum (NISQ) circuits";
+     homepage = "https://github.com/quantumlib/cirq";
+-    changelog = "https://github.com/quantumlib/Cirq/releases/tag/${src.tag}";
++    changelog = "https://github.com/quantumlib/Cirq/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [
+-      fab
+-    ];
++    maintainers = with lib.maintainers; [ fab ];
+   };
 -}
 +})
