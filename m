@@ -1,19 +1,15 @@
-From: "tuxflo" <tuxflo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mongodb-compass: Not able to run since latest update
-Date: Wed, 19 Aug 2026 22:12:21 +0000
-Message-ID: <554488.c5348630942@nixpkgs.nixlore.dev>
-In-Reply-To: <554488@nixpkgs.nixlore.dev>
-References: <554488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.karton-classifier: 2.1.0 -> 2.2.0
+Date: Wed, 19 Aug 2026 22:14:10 +0000
+Message-ID: <554407.merged.1787177650@nixpkgs.nixlore.dev>
+In-Reply-To: <554407@nixpkgs.nixlore.dev>
+References: <554407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554488#issuecomment-5348630942
-X-GitHub-Login: tuxflo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554407
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just did a test with the unstable version:
-```
-nix run --impure "github:nixos/nixpkgs/nixpkgs-unstable#mongodb-compass"
-```
-and this is working too. So only the current version in 26.05 is broken.
+Merged into master as ec7431bbeab6273ba1f390ee29350d56045521f2.
