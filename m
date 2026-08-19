@@ -1,42 +1,49 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] omnictl: 1.9.3 -> 1.10.0
-Date: Wed, 19 Aug 2026 10:14:18 +0000
-Message-ID: <554240.patch.e4b1d66449c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] vscode-extensions.charliermarsh.ruff: 2026.70.0 -> 2026.72.0
+Date: Wed, 19 Aug 2026 10:14:19 +0000
+Message-ID: <554240.patch.e9ee9b0d745d@nixpkgs.nixlore.dev>
 In-Reply-To: <554240@nixpkgs.nixlore.dev>
 References: <554240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/e4b1d66449c18250ce399b825d437c26efe08dd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/e9ee9b0d745d7fa5407508d4240059aee4944495
 X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/om/omnictl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../vscode/extensions/charliermarsh.ruff/default.nix      | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/om/omnictl/package.nix b/pkgs/by-name/om/omnictl/package.nix
-index da3b862662c8..194789fbd9b8 100644
---- a/pkgs/by-name/om/omnictl/package.nix
-+++ b/pkgs/by-name/om/omnictl/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "omnictl";
--  version = "1.9.3";
-+  version = "1.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "siderolabs";
-     repo = "omni";
-     rev = "v${version}";
--    hash = "sha256-QsofwACYmvbP9Q4hSJWk+l0D+gw0yxFDZcqFNfP2vio=";
-+    hash = "sha256-9hzNQfAGVZlMxLg5n2zFmCqeYJmss2PxpSV+KIgX29g=";
-   };
- 
--  vendorHash = "sha256-Qx/pAHAcNyVoyfi1kvdtcioiAxPPR90wTmy5Gsg736E=";
-+  vendorHash = "sha256-3a0Sqlmsl0FlvKl9vm13qpwFdj1mjOgMKkqjt1d+XIY=";
- 
-   ldflags = [
-     "-s"
+diff --git a/pkgs/applications/editors/vscode/extensions/charliermarsh.ruff/default.nix b/pkgs/applications/editors/vscode/extensions/charliermarsh.ruff/default.nix
+index e7c6aca7b3a0..a1366073aa9a 100644
+--- a/pkgs/applications/editors/vscode/extensions/charliermarsh.ruff/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/charliermarsh.ruff/default.nix
+@@ -12,22 +12,22 @@ vscode-utils.buildVscodeMarketplaceExtension {
+       sources = {
+         "x86_64-linux" = {
+           arch = "linux-x64";
+-          hash = "sha256-zhSKFFdelhhPY3rSxeruisZ8wmjWhwYEOTZsb7cQTcc=";
++          hash = "sha256-brdR9U8LQ0UKTjKez5navXFNO14XBzVw2a+F7/GQP28=";
+         };
+         "aarch64-linux" = {
+           arch = "linux-arm64";
+-          hash = "sha256-nbFTZbPU2Wyvb4GkzUYaTR3ATe4YKCq9veJswQcBnaM=";
++          hash = "sha256-SOxQMrTizhJKc7I6w64XY1BNqsPkWBZK69L6+GU6YXo=";
+         };
+         "aarch64-darwin" = {
+           arch = "darwin-arm64";
+-          hash = "sha256-t37saVaooaAScnaSqhpO4+wD43nbVAx8FluT1ukkHm8=";
++          hash = "sha256-rAYGc/1g8NFAmsEEvVI9SoXP3+4xVjzd3sdQeSkXT/w=";
+         };
+       };
+     in
+     {
+       name = "ruff";
+       publisher = "charliermarsh";
+-      version = "2026.70.0";
++      version = "2026.72.0";
+     }
+     // sources.${stdenvNoCC.hostPlatform.system}
+       or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
