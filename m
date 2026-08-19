@@ -1,12 +1,12 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] haskellPackages.nixfmt: drop
-Date: Wed, 19 Aug 2026 12:33:14 +0000
-Message-ID: <554040.rc3812957236@nixpkgs.nixlore.dev>
-In-Reply-To: <554040.rc3811740137@nixpkgs.nixlore.dev>
-References: <554040@nixpkgs.nixlore.dev> <554040.rc3811740137@nixpkgs.nixlore.dev>
+Date: Wed, 19 Aug 2026 12:33:41 +0000
+Message-ID: <554040.rc3812960343@nixpkgs.nixlore.dev>
+In-Reply-To: <554040.rc3811751698@nixpkgs.nixlore.dev>
+References: <554040@nixpkgs.nixlore.dev> <554040.rc3811751698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554040#discussion_r3812957236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554040#discussion_r3812960343
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,6 +18,5 @@ Content-Transfer-Encoding: 8bit
 >        }
 >      )
 > +  // {
-> +    nixfmt = throw "haskell.packages.*.nixfmt has been removed as it is deprecated and unmaintained. Consider using nixfmt instead."; # Added 2026-08-18
 
-You can also write the top level one or whatever, it just reads odd to suggest that nixfmt has been removed and nixfmt should be used instead.
+Good.
