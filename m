@@ -1,15 +1,28 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] curl-impersonate: adopt, switch to maintained fork and update 1.5.6 -> 2.1.0
-Date: Wed, 19 Aug 2026 21:49:44 +0000
-Message-ID: <554045.c5348412587@nixpkgs.nixlore.dev>
-In-Reply-To: <554045@nixpkgs.nixlore.dev>
-References: <554045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vlc: init module
+Date: Wed, 19 Aug 2026 21:50:16 +0000
+Message-ID: <554009.rc3816976016@nixpkgs.nixlore.dev>
+In-Reply-To: <554009.patch.99f8b143d688@nixpkgs.nixlore.dev>
+References: <554009@nixpkgs.nixlore.dev> <554009.patch.99f8b143d688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554045#issuecomment-5348412587
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554009#discussion_r3816976016
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't need staging for <500 rebuilds.
+> diff --git a/nixos/modules/programs/vlc.nix b/nixos/modules/programs/vlc.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    };
+> +  };
+> +  config =
+> +    let
+> +      cfg = config.programs.vlc;
+> +    in
+> +    {
+> +      assertions = [ ];
+
+```suggestion
+```
