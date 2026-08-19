@@ -1,49 +1,42 @@
-From: "KangaZero" <KangaZero@users.noreply.github.com>
+From: "KangaZero" <samuelyongw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-feature-combinations: 0.4.3 -> 0.5.0
-Date: Wed, 19 Aug 2026 03:06:03 +0000
-Message-ID: <554160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-feature-combinations: 0.4.3 -> 0.5.0
+Date: Wed, 19 Aug 2026 03:06:04 +0000
+Message-ID: <554160.patch.2a1e7670015c@nixpkgs.nixlore.dev>
+In-Reply-To: <554160@nixpkgs.nixlore.dev>
+References: <554160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554160/commits/2a1e7670015c436426ad6c8683aa975d1528f011
 X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump `cargo-feature-combinations` from 0.4.3 to 0.5.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554160
-base-commit: 711536793fdee9a3f55ed67dd93cb12ac855a010
+ pkgs/by-name/ca/cargo-feature-combinations/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cargo-feature-combinations/package.nix b/pkgs/by-name/ca/cargo-feature-combinations/package.nix
+index 1b68debc5517..37553ecd7b4b 100644
+--- a/pkgs/by-name/ca/cargo-feature-combinations/package.nix
++++ b/pkgs/by-name/ca/cargo-feature-combinations/package.nix
+@@ -9,16 +9,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   pname = "cargo-feature-combinations";
+-  version = "0.4.3";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "romnn";
+     repo = "cargo-feature-combinations";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UvKEXWBT2W4wsjlKUTeyF2A8NIqLnfpjQRKJpCqszp8=";
++    hash = "sha256-0rAo6zH/SRe2cV2H2koYJ0Pe0Y8pqVFIhCl3CzS8wnA=";
+   };
+ 
+-  cargoHash = "sha256-wDd7910GjQwSPk44HwF9LhqNlgUwAEC9D2J0essIT1o=";
++  cargoHash = "sha256-Ihy1qRrZPmBIi9yDHS+wNxx2CATxtaIbxSuRz94RGUE=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 
