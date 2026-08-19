@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-meta: 26.06 -> 26.07
-Date: Tue, 18 Aug 2026 04:08:02 +0000
-Message-ID: <542590.c5323475911@nixpkgs.nixlore.dev>
-In-Reply-To: <542590@nixpkgs.nixlore.dev>
-References: <542590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] web-researcher-mcp: init at 1.49.0
+Date: Wed, 19 Aug 2026 03:52:08 +0000
+Message-ID: <542615.c5337304981@nixpkgs.nixlore.dev>
+In-Reply-To: <542615@nixpkgs.nixlore.dev>
+References: <542615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542590#issuecomment-5323475911
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542615#issuecomment-5337304981
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, they say that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point that can't be confidently said. For this reason I will close this PR for the time being.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-542590-to-release-26.05 origin/release-26.05
-cd .worktree/backport-542590-to-release-26.05
-git switch --create backport-542590-to-release-26.05
-git cherry-pick -x c9347500b2ff6ebeb265a8fa0fb781da684b817d
-```
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? Alternatively, I see you control the upstream repository. Perhaps including a `flake.nix` file could work well? The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
+
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
