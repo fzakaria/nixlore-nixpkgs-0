@@ -1,47 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.ssdeep: add pkg-resources-backport
-Date: Wed, 19 Aug 2026 14:10:50 +0000
-Message-ID: <554317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.ssdeep: add pkg-resources-backport
+Date: Wed, 19 Aug 2026 14:10:51 +0000
+Message-ID: <554317.patch.552fc1d41b28@nixpkgs.nixlore.dev>
+In-Reply-To: <554317@nixpkgs.nixlore.dev>
+References: <554317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554317/commits/552fc1d41b2830e10e2cd23571b5006536cfe8f6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554317
-base-commit: 89b26de90d41a922fd0e331baba38bd0c75bb65d
+ pkgs/development/python-modules/ssdeep/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/ssdeep/default.nix b/pkgs/development/python-modules/ssdeep/default.nix
+index 6890c339e553..523292855ea1 100644
+--- a/pkgs/development/python-modules/ssdeep/default.nix
++++ b/pkgs/development/python-modules/ssdeep/default.nix
+@@ -4,6 +4,7 @@
+   cffi,
+   fetchFromGitHub,
+   pytestCheckHook,
++  pkg-resources-backport,
+   setuptools,
+   six,
+   ssdeep,
+@@ -29,6 +30,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   dependencies = [
+     cffi
++    pkg-resources-backport
+     six
+   ];
+ 
