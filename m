@@ -1,58 +1,44 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] google-chrome: 151.0.7922.137 -> 151.0.7922.169
-Date: Wed, 19 Aug 2026 10:14:42 +0000
-Message-ID: <554240.patch.0f689f84484f@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] lux-cli: 0.40.5 -> 0.41.1
+Date: Wed, 19 Aug 2026 10:14:43 +0000
+Message-ID: <554240.patch.15977c9f25cd@nixpkgs.nixlore.dev>
 In-Reply-To: <554240@nixpkgs.nixlore.dev>
 References: <554240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/0f689f84484fd97526051242893eeaba7bef35ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/15977c9f25cd797b285252e04a2c651864b472a3
 X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://chromereleases.googleblog.com/2026/08/stable-channel-update-for-desktop_0826575033.html
 ---
- pkgs/by-name/go/google-chrome/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/lu/lux-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 36d9088b2269..247a3590dcba 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -179,7 +179,7 @@ let
+diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
+index b151cdefc6d4..4a5644efe85a 100644
+--- a/pkgs/by-name/lu/lux-cli/package.nix
++++ b/pkgs/by-name/lu/lux-cli/package.nix
+@@ -19,18 +19,18 @@
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lux-cli";
  
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "151.0.7922.137";
-+    version = "151.0.7922.169";
+-  version = "0.40.5";
++  version = "0.41.1";
  
-     src =
-       let
-@@ -194,8 +194,8 @@ let
-         url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_${debArch}.deb";
-         hash =
-           {
--            amd64 = "sha256-5tq/BEz5zQJ5z+hu+kMWgsGL/AbQYznOBVqqh66HFyc=";
--            arm64 = "sha256-0Omn4kXbMG80PWYw5NSs14JcUysN91wG0iWMgyFoD6E=";
-+            amd64 = "sha256-ZXJHgxBVPLJf3LS6L7VFm0csLHZfX2jpg31JZOiofx4=";
-+            arm64 = "sha256-NpDBP9/1QDQmQyw0is+d4InfN4Jd9UDYZ5eBLiViRe0=";
-           }
-           .${debArch};
-       };
-@@ -300,11 +300,11 @@ let
+   src = fetchFromGitHub {
+     owner = "lumen-oss";
+     repo = "lux";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-QBhXHj+8SnqouWxLi0MmoRnDfcznuh80lL1+ly8nGmI=";
++    hash = "sha256-FcJUZw4FnLOznaYd8TAdrPAcJs91tCv7bHDO38wqDRk=";
+   };
  
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "151.0.7922.138";
-+    version = "151.0.7922.170";
+   buildAndTestSubdir = "lux-cli";
  
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/guybfazgqqaxifu4eaufmhd2i4_151.0.7922.138/GoogleChrome-151.0.7922.138.dmg";
--      hash = "sha256-9iXev++hJo/uFY/UnR1NRijIdVy6ARAyiDt4rLUFdvU=";
-+      url = "http://dl.google.com/release2/chrome/oobj5s6xs5tixuplghhpfgmuym_151.0.7922.170/GoogleChrome-151.0.7922.170.dmg";
-+      hash = "sha256-tSsFGs9BmlnzMAoavP+EoPwnf7N0mo/ys1X5JZWpIaY=";
-     };
+-  cargoHash = "sha256-1R/rENLCUYn3d41cg6M2drdMjxrprI89i0wKA2j+QbY=";
++  cargoHash = "sha256-/8MzwM23u3NxbcDGat595dgBky687dO/K863xKSPitY=";
  
-     dontPatch = true;
+   nativeInstallCheckInputs = [
+     versionCheckHook
