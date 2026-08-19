@@ -1,21 +1,45 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "corngood-bot" <corngood-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci: Flag mass rebuilds on staging-nixos
-Date: Wed, 19 Aug 2026 14:55:24 +0000
-Message-ID: <553786.r4973046341@nixpkgs.nixlore.dev>
-In-Reply-To: <553786@nixpkgs.nixlore.dev>
-References: <553786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naps2: set target framework to net10.0
+Date: Wed, 19 Aug 2026 14:59:50 +0000
+Message-ID: <554019.c5343948621@nixpkgs.nixlore.dev>
+In-Reply-To: <554019@nixpkgs.nixlore.dev>
+References: <554019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553786#pullrequestreview-4973046341
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554019#issuecomment-5343948621
+X-GitHub-Login: corngood-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've read through the diff commit by commit, although I skimmed over some of the details. The high level changes seem good, and I'm very excited to see the foundation of a test suite being added to ci/github-script.
+## :white_check_mark: `nixpkgs-review` result
 
-I have a couple suggestions for the new npm `scripts` and how we run them from CI, iterating on the earlier feedback.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
 
-I'm also uncomfortable considering `'staging-nixos'` as a "type" alongside `'primary'`, `'secondary'`, `'channel'`. To me, it doesn't fit into that set and makes more sense as a "branch".
+Command: `nixpkgs-review pr 554019`
+Commit: [`94bbaa0888e871fa1f1ca387e759a115a88a3681`](https://github.com/NixOS/nixpkgs/commit/94bbaa0888e871fa1f1ca387e759a115a88a3681) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/94bbaa0888e871fa1f1ca387e759a115a88a3681..pull/554019/head))
+Merge: [`8114c6b4322542017a490e9a4d1f4c6223145558`](https://github.com/NixOS/nixpkgs/commit/8114c6b4322542017a490e9a4d1f4c6223145558)
 
-I'd like to either read over the diff again with fresh eyes, or get a second opinion before merging, due to the aforementioned skim-reading.
+Logs: https://github.com/corngood/nixpkgs-review-gha/actions/runs/32266887350/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- naps2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- naps2
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
