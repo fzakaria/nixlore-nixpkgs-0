@@ -1,42 +1,43 @@
-From: "kowanietz" <kowanietz@users.noreply.github.com>
+From: "ben" <b.kowanietz@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uv: 0.12.3 -> 0.12.5
-Date: Wed, 19 Aug 2026 20:38:19 +0000
-Message-ID: <554464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uv: 0.12.3 -> 0.12.5
+Date: Wed, 19 Aug 2026 20:38:20 +0000
+Message-ID: <554464.patch.3981de61b7cc@nixpkgs.nixlore.dev>
+In-Reply-To: <554464@nixpkgs.nixlore.dev>
+References: <554464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554464/commits/3981de61b7cc970c6a381d489b9d6a06e345705a
 X-GitHub-Login: kowanietz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/astral-sh/uv/blob/0.12.5/CHANGELOG.md
-
-`nixpkgs-review` on `aarch64-darwin` built 27 packages successfully
-
-`anki`, `ki`, and `mnemosyne` also fail on master due to `qtwebengine` build failures. `mistral-vibe` fails in unrleated upstream tests
-
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] NixOS tests in `nixos/tests`.
-  - [ ] Package tests at `passthru.tests`.
-  - [ ] Tests in `lib/tests` or `pkgs/test` for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR.
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
-- [x] Follows the automation/AI policy.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554464
-base-commit: 566b4440dbf06352ed5504a51aa9db035a0bb9dd
+ pkgs/by-name/uv/uv/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
+index dd7838f672f3..f20f97de030f 100644
+--- a/pkgs/by-name/uv/uv/package.nix
++++ b/pkgs/by-name/uv/uv/package.nix
+@@ -18,17 +18,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "uv";
+-  version = "0.12.3";
++  version = "0.12.5";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "uv";
+     tag = finalAttrs.version;
+-    hash = "sha256-GSJEd1l4+8aaC8lDp6RzTf7p4z50v9QkjkYawmSRMMs=";
++    hash = "sha256-tKdqciPQnteeTqkXtWY8mliWUDv5gMdU8x0UPadQZlQ=";
+   };
+ 
+-  cargoHash = "sha256-nMcF38b9ESk8bPldcLQG1e+Nxcs7ETnpkm0p1JkTxN4=";
++  cargoHash = "sha256-27NzA/YXYbcGO6ehXP9OgvgLJQG/YP/I+eeflLmzxRQ=";
+ 
+   buildInputs = [
+     rust-jemalloc-sys
