@@ -1,77 +1,15 @@
-From: "cethien" <cethien@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pokemmo-installer: broken / outdated
-Date: Wed, 19 Aug 2026 08:50:52 +0000
-Message-ID: <554057.c5339760953@nixpkgs.nixlore.dev>
-In-Reply-To: <554057@nixpkgs.nixlore.dev>
-References: <554057@nixpkgs.nixlore.dev>
+Subject: Re: bluesky-pds: Regular crashes from better_sqlite3
+Date: Wed, 19 Aug 2026 08:52:14 +0000
+Message-ID: <554101.c5339780360@nixpkgs.nixlore.dev>
+In-Reply-To: <554101@nixpkgs.nixlore.dev>
+References: <554101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554057#issuecomment-5339760953
-X-GitHub-Login: cethien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554101#issuecomment-5339780360
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update on the launcher:
-
-managed to create a working gradle package:
-
-```nix
-{
-  lib,
-  stdenv,
-  fetchFromGitHub,
-  gradle,
-  makeWrapper,
-  openjdk25,
-  gtk3,
-  glib,
-}:
-stdenv.mkDerivation (finalAttrs: {
-  pname = "pokemmo-launcher";
-  version = "4.0f";
-
-  src = fetchFromGitHub {
-    owner = "PokeMMO";
-    repo = "pokemmo-launcher";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-35QgL9J72fNek8UopVbFIZpJDqR7ogjGcKYic/NiSQU=";
-  };
-
-  nativeBuildInputs = [
-    gradle
-    makeWrapper
-    openjdk25
-  ];
-
-  buildInputs = [
-    gtk3
-    glib
-  ];
-
-  mitmCache = gradle.fetchDeps {
-    pkg = finalAttrs.finalPackage;
-    data = ./deps.json;
-  };
-
-  gradleFlags = [
-    "-Porg.gradle.java.installations.auto-download=false"
-  ];
-
-  gradleBuildTask = "jarAWT";
-
-  installPhase = ''
-    runHook preInstall
-    mkdir -p $out/share/pokemmo $out/bin
-
-    cp build/libs/launcher-awt.jar $out/share/pokemmo/
-
-    makeWrapper ${openjdk25}/bin/java $out/bin/pokemmo \
-      --add-flags "-jar $out/share/pokemmo/launcher-awt.jar" \
-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}"
-    runHook postInstall
-  '';
-})
-```
-
-issue is, the launcher seems to just run a gtk window and downloads some assets + the binary which he tries to launch, which causes the error with the dynamically linked binarys
+This was caused from the update to nodejs 24.19.0. node has a potential fix up at https://github.com/nodejs/node/pull/65042. i got sent [this stack trace](https://tangled.org/strings/did:plc:3sk3ef72ac36w44kvr3ki5q7/3mta5hgkfz622) about 3 days ago. upstream is using nodejs_24 for the runtime but maybe we could compile bettersqlite3 with nodejs_22 or something
