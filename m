@@ -1,27 +1,17 @@
-From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oneclient: init at 2.9.0
-Date: Tue, 18 Aug 2026 19:37:41 +0000
-Message-ID: <545530.rc3807329209@nixpkgs.nixlore.dev>
-In-Reply-To: <545530.rc3789519228@nixpkgs.nixlore.dev>
-References: <545530@nixpkgs.nixlore.dev> <545530.rc3789519228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pumpkin: init at 0-unstable-2026-07-25; nixos/pumpkin: init module
+Date: Wed, 19 Aug 2026 09:43:13 +0000
+Message-ID: <545183.c5340346587@nixpkgs.nixlore.dev>
+In-Reply-To: <545183@nixpkgs.nixlore.dev>
+References: <545183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545530#discussion_r3807329209
-X-GitHub-Login: jackrosenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545183#issuecomment-5340346587
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/on/oneclient/package.nix b/pkgs/by-name/on/oneclient/package.nix
-> @@ -0,0 +1,265 @@
-> [...]
-> +    hash = "sha256-6F6hqxFQN8VfjeD20iyNF3e2Pzri4iBYQrjcDkfgFhA=";
-> +  };
-> +
-> +  cargoHash = "sha256-Bn3i3+kbAmJctJGcm9hhNCqBnEuVheOEggUhJdIomz0=";
-> +
-> +  env = {
-> +    # See pkgs/by-name/ne/neovide/package.nix
-> +    SKIA_SOURCE_DIR =
+Since they've explicitly closed the PR and they're busy with other stuff right now can we drop the patch and we'll just stick with the pre-script templating again. :cry: 
 
-Oh rip, disregard then :)
+If you can use the `replace-secret` helper that'd be best.
