@@ -1,19 +1,19 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.234 -> 2.1.235
-Date: Wed, 19 Aug 2026 10:03:12 +0000
-Message-ID: <554192.r4970914405@nixpkgs.nixlore.dev>
-In-Reply-To: <554192@nixpkgs.nixlore.dev>
-References: <554192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] peppercarrot-fonts: make use of compound licenses instead of deprecated spdx licenses
+Date: Wed, 19 Aug 2026 10:04:26 +0000
+Message-ID: <554218.r4970923968@nixpkgs.nixlore.dev>
+In-Reply-To: <554218@nixpkgs.nixlore.dev>
+References: <554218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554192#pullrequestreview-4970914405
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554218#pullrequestreview-4970923968
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically on behalf of @sheeeng (305414) following the successful run of `nixpkgs-review` ([Logs](https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/32224295388/attempts/1))
+nice, thanks !
 
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+Reviewed-by: nim65s <nim65s@users.noreply.github.com>
