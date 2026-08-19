@@ -1,66 +1,48 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gfan: modernize, 0.7->0.8beta
-Date: Wed, 19 Aug 2026 03:09:44 +0000
-Message-ID: <554108.c5337026361@nixpkgs.nixlore.dev>
-In-Reply-To: <554108@nixpkgs.nixlore.dev>
-References: <554108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] harbor-cli: modernize
+Date: Wed, 19 Aug 2026 03:10:12 +0000
+Message-ID: <554161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554108#issuecomment-5337026361
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554161
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+## Things done
 
-Command: `nixpkgs-review pr 554108`
-Commit: [`4aa71f2adf345d2d899a8ea7c3dc1f64e8187bef`](https://github.com/NixOS/nixpkgs/commit/4aa71f2adf345d2d899a8ea7c3dc1f64e8187bef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4aa71f2adf345d2d899a8ea7c3dc1f64e8187bef..pull/554108/head))
-Merge: [`dd974e9f0fa61697f3c36cd6cfa52c292acbccca`](https://github.com/NixOS/nixpkgs/commit/dd974e9f0fa61697f3c36cd6cfa52c292acbccca)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @coolcuber (35880825)
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/32196696537/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-:x: 2 packages failed to build:
-
-- sage
-- sageWithDoc
-:white_check_mark: 4 packages built:
-
-- gfan
-- macaulay2
-- polymake
-- singular
-
----
-### `aarch64-linux`
-:x: 3 packages failed to build:
-
-- macaulay2
-- sage
-- sageWithDoc
-:white_check_mark: 3 packages built:
-
-- gfan
-- polymake
-- singular
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 2 packages failed to build:
-
-- sage
-- sageWithDoc
-:white_check_mark: 3 packages built:
-
-- gfan
-- macaulay2
-- singular
+GitHub: https://github.com/NixOS/nixpkgs/pull/554161
+base-commit: 711536793fdee9a3f55ed67dd93cb12ac855a010
