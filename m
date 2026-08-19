@@ -1,27 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "utdemir" <utdemir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] froide: 0-unstable-2025-09-10 -> 0-unstable-2026-08-19
-Date: Wed, 19 Aug 2026 22:35:33 +0000
-Message-ID: <554476.c5348814868@nixpkgs.nixlore.dev>
-In-Reply-To: <554476@nixpkgs.nixlore.dev>
-References: <554476@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: nix-tree
+Date: Wed, 19 Aug 2026 22:36:38 +0000
+Message-ID: <554305.c5348822968@nixpkgs.nixlore.dev>
+In-Reply-To: <554305@nixpkgs.nixlore.dev>
+References: <554305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554476#issuecomment-5348814868
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554305#issuecomment-5348822968
+X-GitHub-Login: utdemir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 554476 --package nixosTests.tandoor-recipes`
-Commit: `94f26dfad310e487597904fe1b911d484d2d93a0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.tandoor-recipes
+`nix-tree` author/maintainer here. Apologies that I don't have much to contribute - I would have suspected `nix-tree` to be as reproducible as any other Haskell executable in nixpkgs. If the issue is specific to something `nix-tree` does rather than the nixpkgs Haskell ecosystem - I'd be happy to have a look if you can point me to what's wrong.
