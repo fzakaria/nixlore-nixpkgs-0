@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keycloak: 26.7.1 -> 26.7.2
-Date: Wed, 19 Aug 2026 07:50:07 +0000
-Message-ID: <554215.patch.8200e362ff5d@nixpkgs.nixlore.dev>
-In-Reply-To: <554215@nixpkgs.nixlore.dev>
-References: <554215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] glibc: 2.42-67 -> 2.42-84, fixes CVE-2026-6368 & CVE-2026-6791
+Date: Wed, 19 Aug 2026 07:58:32 +0000
+Message-ID: <554216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554215/commits/8200e362ff5d9894e06c230bd51d8fd11b694c9d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554216
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ke/keycloak/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #553328.
 
-diff --git a/pkgs/by-name/ke/keycloak/package.nix b/pkgs/by-name/ke/keycloak/package.nix
-index 11480a1ebe93..2dc77cb1703c 100644
---- a/pkgs/by-name/ke/keycloak/package.nix
-+++ b/pkgs/by-name/ke/keycloak/package.nix
-@@ -24,11 +24,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "keycloak";
--  version = "26.7.1";
-+  version = "26.7.2";
- 
-   src = fetchzip {
-     url = "https://github.com/keycloak/keycloak/releases/download/${finalAttrs.version}/keycloak-${finalAttrs.version}.zip";
--    hash = "sha256-YkjFJcD2G132mUm4HmyHriAK+b+3UCUeLilEMeKBZho=";
-+    hash = "sha256-D4Hj4OHX8veFjIDbvbQN0E7C2oHVpbD2U4TV1Z8fZ8Y=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554216
+base-commit: 78f5c3f65dded0aa69898fe19220289d98c35310
