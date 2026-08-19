@@ -1,29 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.monty: 2025.3.3 -> 2026.7.16
-Date: Wed, 19 Aug 2026 07:19:15 +0000
-Message-ID: <554003.rc3810859793@nixpkgs.nixlore.dev>
-In-Reply-To: <554003.patch.5966a2c06bc9@nixpkgs.nixlore.dev>
-References: <554003@nixpkgs.nixlore.dev> <554003.patch.5966a2c06bc9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teamtype: 0.9.1 -> 0.9.2
+Date: Wed, 19 Aug 2026 07:28:51 +0000
+Message-ID: <553936.c5338907950@nixpkgs.nixlore.dev>
+In-Reply-To: <553936@nixpkgs.nixlore.dev>
+References: <553936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554003#discussion_r3810859793
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553936#issuecomment-5338907950
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/monty/default.nix b/pkgs/development/python-modules/monty/default.nix
-> @@ -110,9 +109,12 @@ buildPythonPackage rec {
-> [...]
->      license = lib.licenses.mit;
-> -    maintainers = with lib.maintainers; [ psyanticy ];
-> +    maintainers = with lib.maintainers; [
-> +      psyanticy
-> +      berquist
-> +    ];
->    };
->  }
-
-```suggestion
-})
-```
+> https://github.com/NixOS/nixpkgs/actions/runs/32162070044/job/95794863506#step:6:40
+> Warning: PR #553936: User alerque cannot be requested for review because they don't exist or are not a repository collaborator, ignoring. They probably missed the automated invite to the maintainers team (see <https://github.com/NixOS/nixpkgs/issues/234293>).
