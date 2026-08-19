@@ -1,15 +1,24 @@
-From: "staticdev" <staticdev@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] navidromePlugins: refactor to add buildNavidromeRustPlugin; lyrics-plugin: init at 8.1.0
-Date: Wed, 19 Aug 2026 07:14:30 +0000
-Message-ID: <541813.c5338778957@nixpkgs.nixlore.dev>
-In-Reply-To: <541813@nixpkgs.nixlore.dev>
-References: <541813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ligolo-ng: 0.8.3 -> 0.9.1
+Date: Wed, 19 Aug 2026 09:44:13 +0000
+Message-ID: <541694.r4970744092@nixpkgs.nixlore.dev>
+In-Reply-To: <541694@nixpkgs.nixlore.dev>
+References: <541694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541813#issuecomment-5338778957
-X-GitHub-Login: staticdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541694#pullrequestreview-4970744092
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tebriel for that I would suggest removing those 4 reviewers assigned and trying to add 4 new [nixpkgs commiters](https://github.com/NixOS/nixpkgs-committers/tree/main/members), if possible someone already involved into plugins or navidrome in the past.
+Approved.
+
+The package builds successfully and is fully functional.
+
+The reason the test is failing is that the upstream go cross-compilation is broken.
+But this doesnt constitute a problem, as we only use the cross-compiled binaries to copy them to a windows machine, which can be done otherwise
+
+LGTM!
+
+Reviewed-by: Letgamer <Letgamer@users.noreply.github.com>
