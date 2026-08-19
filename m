@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ta-lib: 0.4.0 -> 0.6.4, python3Packages.ta-lib: init at 0.6.8
-Date: Fri, 14 Aug 2026 20:10:34 +0000
-Message-ID: <488412.closed.1786738234@nixpkgs.nixlore.dev>
-In-Reply-To: <488412@nixpkgs.nixlore.dev>
-References: <488412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.id: 1.5.0 -> 1.6.1
+Date: Wed, 19 Aug 2026 21:44:44 +0000
+Message-ID: <488438.c5348366685@nixpkgs.nixlore.dev>
+In-Reply-To: <488438@nixpkgs.nixlore.dev>
+References: <488438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488412
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488438#issuecomment-5348366685
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Part of #554025
