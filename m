@@ -1,39 +1,45 @@
 From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] luaPackages.lua-resty-core: 0.1.32 -> 0.1.34rc3
-Date: Wed, 19 Aug 2026 16:27:39 +0000
-Message-ID: <554357.patch.69a5f0cfd1f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nginxModules.lua: add update hint
+Date: Wed, 19 Aug 2026 16:27:40 +0000
+Message-ID: <554357.patch.1087b54144e4@nixpkgs.nixlore.dev>
 In-Reply-To: <554357@nixpkgs.nixlore.dev>
 References: <554357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554357/commits/69a5f0cfd1f92578d7e3d9257724902cfe19e49e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554357/commits/1087b54144e44af34cd681c8c5aa917a94887609
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This version is the one compatible with nginxModules.lua v0.10.31.
-There is no non-rc for 0.1.33 and 0.1.34, even though 0.1.35rc1 is already created
 ---
- pkgs/top-level/lua-packages.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/servers/http/nginx/modules/lua/package.nix | 2 ++
+ pkgs/top-level/lua-packages.nix                 | 2 ++
+ 2 files changed, 4 insertions(+)
 
+diff --git a/pkgs/servers/http/nginx/modules/lua/package.nix b/pkgs/servers/http/nginx/modules/lua/package.nix
+index f8f45586e4ab..fbfbc70a7416 100644
+--- a/pkgs/servers/http/nginx/modules/lua/package.nix
++++ b/pkgs/servers/http/nginx/modules/lua/package.nix
+@@ -7,6 +7,8 @@
+ 
+ mkNginxPlugin (finalAttrs: {
+   pname = "lua";
++  # The version needs to fit to lua-resty-core.
++  # Adapt both.
+   version = "0.10.31";
+ 
+   src = fetchFromGitHub {
 diff --git a/pkgs/top-level/lua-packages.nix b/pkgs/top-level/lua-packages.nix
-index 873e872640ab..18c083addd28 100644
+index 18c083addd28..44464049bb85 100644
 --- a/pkgs/top-level/lua-packages.nix
 +++ b/pkgs/top-level/lua-packages.nix
-@@ -165,13 +165,12 @@ rec {
+@@ -165,6 +165,8 @@ rec {
      { fetchFromGitHub }:
      buildLuaPackage rec {
        pname = "lua-resty-core";
--      version = "0.1.32";
++      # The version needs to fit to nginxModules.lua
++      version = "0.1.34rc3";
  
        src = fetchFromGitHub {
          owner = "openresty";
-         repo = "lua-resty-core";
-         rev = "v${version}";
--        sha256 = "sha256-ba/ahIl8BDfyXIbaN6zVCh3UwY6JbAqqZEpXktOfeYo=";
-+        sha256 = "sha256-+rtbaHEqKSvaba+zZwRUnUsdu3Jndi8OVGUtFC55Fts=";
-       };
- 
-       propagatedBuildInputs = [ lua-resty-lrucache ];
