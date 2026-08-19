@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlantis: 0.46.0 -> 0.47.0
-Date: Wed, 19 Aug 2026 17:22:31 +0000
-Message-ID: <554136.c5345627096@nixpkgs.nixlore.dev>
-In-Reply-To: <554136@nixpkgs.nixlore.dev>
-References: <554136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] komga: 1.26.1 -> 1.26.3
+Date: Wed, 19 Aug 2026 17:22:40 +0000
+Message-ID: <554158.c5345628818@nixpkgs.nixlore.dev>
+In-Reply-To: <554158@nixpkgs.nixlore.dev>
+References: <554158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554136#issuecomment-5345627096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554158#issuecomment-5345628818
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
