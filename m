@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] nixos/gnome: add glycin-thumbnailer and gst-thumbnailers
-Date: Wed, 19 Aug 2026 17:16:46 +0000
-Message-ID: <554380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shelfmark: 1.3.9 -> 1.3.11, fix deps
+Date: Wed, 19 Aug 2026 17:16:47 +0000
+Message-ID: <554363.c5345566457@nixpkgs.nixlore.dev>
+In-Reply-To: <554363@nixpkgs.nixlore.dev>
+References: <554363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554380
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554363#issuecomment-5345566457
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #535931.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/554380
-base-commit: bf9fc09252ed35549d9fac591e339102b8f509bb
+Did a little bit of testing on my personal instance, also needs `h2` for http2 support in httpx
