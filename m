@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpxsee: 16.11 -> 16.12
+Subject: Re: [PATCH 0/1] python3Packages.pyenphase: 3.2.1 -> 3.2.2
 Date: Wed, 19 Aug 2026 14:03:17 +0000
-Message-ID: <554174.merged.1787148197@nixpkgs.nixlore.dev>
-In-Reply-To: <554174@nixpkgs.nixlore.dev>
-References: <554174@nixpkgs.nixlore.dev>
+Message-ID: <554310.merged.1787148197@nixpkgs.nixlore.dev>
+In-Reply-To: <554310@nixpkgs.nixlore.dev>
+References: <554310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554174
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554310
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b87cdd3ed38aedab9b6db7d4f37cee4bdaccb48b.
+Merged into master as 90522fcca0b373812350bffec75d2f9178ec5172.
