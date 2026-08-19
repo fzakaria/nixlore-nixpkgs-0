@@ -1,59 +1,81 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.wagtail: pin django-treebeard to a known working version
-Date: Wed, 19 Aug 2026 21:17:47 +0000
-Message-ID: <554476.patch.f037f91adf7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3Packages.django-extended-makemessages: init at 1.9.0
+Date: Wed, 19 Aug 2026 21:17:48 +0000
+Message-ID: <554476.patch.54d7c1218f34@nixpkgs.nixlore.dev>
 In-Reply-To: <554476@nixpkgs.nixlore.dev>
 References: <554476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554476/commits/f037f91adf7cca22b5caa168c7672963ae8eb3b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554476/commits/54d7c1218f343595e0d83821e2d04ecdebbcc290
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/wagtail/default.nix           | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+ .../django-extended-makemessages/default.nix  | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-extended-makemessages/default.nix
 
-diff --git a/pkgs/development/python-modules/wagtail/default.nix b/pkgs/development/python-modules/wagtail/default.nix
-index 04ba2a6c9823..c6271edf5edb 100644
---- a/pkgs/development/python-modules/wagtail/default.nix
-+++ b/pkgs/development/python-modules/wagtail/default.nix
-@@ -35,6 +35,15 @@
-   callPackage,
- }:
+diff --git a/pkgs/development/python-modules/django-extended-makemessages/default.nix b/pkgs/development/python-modules/django-extended-makemessages/default.nix
+new file mode 100644
+index 000000000000..8cc6fd0c5f44
+--- /dev/null
++++ b/pkgs/development/python-modules/django-extended-makemessages/default.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildPythonPackage,
++  django,
++  fetchFromGitHub,
++  setuptools,
++  setuptools-scm,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "django-extended-makemessages";
++  version = "1.9.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "michalpokusa";
++    repo = "django-extended-makemessages";
++    tag = finalAttrs.version;
++    hash = "sha256-Ev0LJJxYM0VZ4bgDRqqOMMXo/qZtz7pemw7lbcc831Q=";
++  };
++
++  nativeBuildInputs = [
++    setuptools
++    setuptools-scm
++  ];
++
++  propagatedBuildInputs = [
++    django
++  ];
++
++  pythonImportsCheck = [ "django_extended_makemessages" ];
++
++  meta = {
++    description = "Extended version of Django's makemessages command";
++    homepage = "https://github.com/michalpokusa/django-extended-makemessages";
++    changelog = "https://github.com/michalpokusa/django-extended-makemessages/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ onny ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 017ac7b28d25..f8250ccabf8a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4617,6 +4617,10 @@ self: super: with self; {
  
-+let
-+  # updating django-treebeard regularly requires changes in code
-+  django-treebeard' = django-treebeard.overridePythonAttrs (old: {
-+    version = "5.3.1";
-+    src = old.src.override {
-+      hash = "sha256-s2s/cN1daeST9YxvjwJSH4mbT/gg5/J3n4F6g+S15Rc=";
-+    };
-+  });
-+in
- buildPythonPackage (finalAttrs: {
-   pname = "wagtail";
-   version = "7.4.2";
-@@ -67,11 +76,6 @@ buildPythonPackage (finalAttrs: {
-     setuptools
-   ];
+   django-error-report-2 = callPackage ../development/python-modules/django-error-report-2 { };
  
--  pythonRelaxDeps = [
--    "django-tasks"
--    "modelsearch"
--  ];
--
-   dependencies = [
-     anyascii
-     beautifulsoup4
-@@ -80,7 +84,7 @@ buildPythonPackage (finalAttrs: {
-     django-modelcluster
-     django-taggit
-     django-tasks
--    django-treebeard
-+    django-treebeard'
-     djangorestframework
-     draftjs-exporter
-     laces
++  django-extended-makemessages =
++    callPackage ../development/python-modules/django-extended-makemessages
++      { };
++
+   django-extensions = callPackage ../development/python-modules/django-extensions { };
+ 
+   django-filer = callPackage ../development/python-modules/django-filer { };
