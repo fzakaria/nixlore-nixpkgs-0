@@ -1,27 +1,51 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/account-utils: Error message displayed on login
-Date: Wed, 19 Aug 2026 19:55:48 +0000
-Message-ID: <554085.c5347270337@nixpkgs.nixlore.dev>
-In-Reply-To: <554085@nixpkgs.nixlore.dev>
-References: <554085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yb.ybPivHarnessTests: move env variables into env
+Date: Wed, 19 Aug 2026 19:57:46 +0000
+Message-ID: <554444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554085#issuecomment-5347270337
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554444
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After a lot of testing, it's triggered by GNOME Keyring's PAM module:
+Sneakily hidden, but I just noticed :)
 
-```nix
-{
-  services.homed.enable = true;
-  services.nscd.enable = true;
-  security.account-utils.enable = true;
-  security.pam.services.login.enableGnomeKeyring = true;
-  nix.settings.experimental-features = [ "auto-allocate-uids" ];
-  nix.settings.auto-allocate-uids = true;
-  system.stateVersion = "26.11";
-}
-```
+Running `nix-build -A yb.tests.integration` doesn't trigger any rebuilds.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554444
+base-commit: e9afdfcef34d8c159ef13af757aa65500761b604
