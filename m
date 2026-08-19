@@ -2,56 +2,32 @@ From: "copilot-pull-request-reviewer" <copilot-pull-request-reviewer@users.norep
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lookapp: init at 0.6.13
 Date: Wed, 19 Aug 2026 12:41:07 +0000
-Message-ID: <554287.r4972168518@nixpkgs.nixlore.dev>
-In-Reply-To: <554287@nixpkgs.nixlore.dev>
-References: <554287@nixpkgs.nixlore.dev>
+Message-ID: <554287.rc3813011266@nixpkgs.nixlore.dev>
+In-Reply-To: <554287.patch.31dba176c82d@nixpkgs.nixlore.dev>
+References: <554287@nixpkgs.nixlore.dev> <554287.patch.31dba176c82d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554287#pullrequestreview-4972168518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554287#discussion_r3813011266
 X-GitHub-Login: copilot-pull-request-reviewer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Pull request overview
+> diff --git a/pkgs/by-name/lo/lookapp/package.nix b/pkgs/by-name/lo/lookapp/package.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +    wrapGAppsHook3
+> +  ];
+> +
+> +  buildInputs = [
+> +    webkitgtk_4_1
+> +    gtk3
+> +    libsoup_3
+> +    glib
 
-This PR adds the `lookapp` package (Look desktop launcher) to Nixpkgs at version 0.6.11 and registers a new maintainer entry for the package.
+`webkitgtk_4_1` is built against GTK4 (see `pkgs/development/libraries/webkitgtk/default.nix:19`), but this derivation pulls in GTK3 and uses `wrapGAppsHook3`. That adds an unnecessary GTK3 dependency to the closure and is inconsistent with other Tauri/WebKitGTK 4.1 packages which use `wrapGAppsHook4` (e.g. `pkgs/top-level/all-packages.nix:888-895`, `pkgs/by-name/ca/cargo-tauri/test-app.nix:14-16`).
 
-**Changes:**
-- Added a new `rustPlatform.buildRustPackage` derivation for `lookapp` 0.6.11 (Tauri/WebKitGTK-based).
-- Added a `postInstall` step to install a `.desktop` entry and icons.
-- Added `Teamofeyy` to `maintainers/maintainer-list.nix` and set as maintainer for the new package.
+Consider switching to `wrapGAppsHook4` and removing the explicit `gtk3` dependency (or replacing it with `gtk4` if something truly needs a direct GTK input).
 
-### Reviewed changes
-
-Copilot reviewed 2 out of 2 changed files in this pull request and generated 1 comment.
-
-| File | Description |
-| ---- | ----------- |
-| pkgs/by-name/lo/lookapp/package.nix | New Nix derivation for building and installing Look 0.6.11, including desktop integration. |
-| maintainers/maintainer-list.nix | Adds the new maintainer entry referenced by the package metadata. |
-
-Suppressed comments (2)
-**pkgs/by-name/lo/lookapp/package.nix:82**
-* The here-doc is indented, so the terminating `EOF` won’t be recognized by the shell (it must start at column 0). This will break the build, and it also causes leading spaces in the .desktop contents.
-
-Unindent the here-doc body and terminator (common pattern in Nixpkgs: indent the `cat` line, but keep the here-doc content/terminator unindented).
-```
-    cat > $out/share/applications/lookapp.desktop <<'EOF'
-    [Desktop Entry]
-    Name=Look
-    Comment=Keyboard-first desktop launcher
-    Exec=lookapp
-```
-**pkgs/by-name/lo/lookapp/package.nix:59**
-* `libappindicator-gtk3` is now an alias for `libappindicator` (see `pkgs/top-level/aliases.nix:1282`). New packages should depend on `libappindicator` directly to avoid relying on alias names and to keep inputs consistent.
-
-That means updating both the function argument and the `buildInputs` entry.
-```
-    dbus
-    openssl
-    libappindicator-gtk3
-  ];
-```
----
-
-💡 Add a `code-review` agent skill </NixOS/nixpkgs/new/master?filename=.github/skills/code-review/SKILL.md> or configure MCP servers for context-aware, tailored reviews. Learn more in the docs. <https://docs.github.com/en/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review#mcp-servers-and-agent-skills>
+This issue also appears in the following locations of the same file:
+- line 56
+- line 78
