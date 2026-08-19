@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] context7-mcp: 4.0.0 -> 4.0.2
-Date: Wed, 19 Aug 2026 14:09:58 +0000
-Message-ID: <553920.merged.1787148598@nixpkgs.nixlore.dev>
-In-Reply-To: <553920@nixpkgs.nixlore.dev>
-References: <553920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyscf: support aarch64-linux
+Date: Wed, 19 Aug 2026 14:14:27 +0000
+Message-ID: <553667.rc3813766486@nixpkgs.nixlore.dev>
+In-Reply-To: <553667@nixpkgs.nixlore.dev>
+References: <553667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553920
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553667#discussion_r3813766486
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89b26de90d41a922fd0e331baba38bd0c75bb65d.
+> diff --git a/pkgs/by-name/cl/claude-agent-acp/package.nix b/pkgs/by-name/cl/claude-agent-acp/package.nix
+
+Please remove this unrelated commit
