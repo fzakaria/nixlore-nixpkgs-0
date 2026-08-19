@@ -1,34 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-26.05]_openafs:_1.8.16_?= =?utf-8?q?=E2=86=92_1.8.16.1,_patch_for_Linux_kernel_7.2?=
-Date: Wed, 19 Aug 2026 23:29:49 +0000
-Message-ID: <554500.c5349244450@nixpkgs.nixlore.dev>
-In-Reply-To: <554500@nixpkgs.nixlore.dev>
-References: <554500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.yabadaba: 0.3.2 -> 0.4.0, python3Packages.potentials: 0.4.1 -> 0.4.2
+Date: Wed, 19 Aug 2026 23:33:12 +0000
+Message-ID: <554506.merged.1787182392@nixpkgs.nixlore.dev>
+In-Reply-To: <554506@nixpkgs.nixlore.dev>
+References: <554506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554500#issuecomment-5349244450
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554506
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@andersk wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: andersk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: andersk is a maintainer of all touched packages on the release-26.05 branch.
-
-> [!TIP]
-> Maintainers eligible to merge are:
-> - spacefrogg
-
-:x: Pull Request could not be merged (#305350)
+Merged into master as 69132605beafc805e41f9d111621664fab0492fd.
