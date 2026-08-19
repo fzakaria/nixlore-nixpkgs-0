@@ -1,35 +1,47 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/syncthing: use requires instead of requisite for syncthing-init
-Date: Wed, 19 Aug 2026 08:02:52 +0000
-Message-ID: <554217.patch.00031e20b1cd@nixpkgs.nixlore.dev>
-In-Reply-To: <554217@nixpkgs.nixlore.dev>
-References: <554217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] peppercarrot-fonts: make use of compound licenses instead of deprecated spdx licenses
+Date: Wed, 19 Aug 2026 08:08:20 +0000
+Message-ID: <554218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554217/commits/00031e20b1cd9ea6da5864f8db4095c85530fc3c
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554218
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requisite= races during nixos-rebuild switch, syncthing-init can be
-started before syncthing.service and then fails with result 'dependency'.
-Requires= pulls syncthing.service into the same transaction, so
-After= can order the jobs correctly.
----
- nixos/modules/services/networking/syncthing.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index 413ac1795bf2..fc990106ddd0 100644
---- a/nixos/modules/services/networking/syncthing.nix
-+++ b/nixos/modules/services/networking/syncthing.nix
-@@ -1049,7 +1049,7 @@ in
-       };
-       syncthing-init = lib.mkIf (cleanedConfig != { }) {
-         description = "Syncthing configuration updater";
--        requisite = [ "syncthing.service" ];
-+        requires = [ "syncthing.service" ];
-         after = [ "syncthing.service" ];
-         wantedBy = [ "multi-user.target" ];
- 
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554218
+base-commit: 0fd0f1eb711a04738f639e8ddbeef0cbb183a3a6
