@@ -2,14 +2,14 @@ From: "ZhaolunYin" <ZhaolunYin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] minesweeper-tui: init at 0.1.0
 Date: Wed, 19 Aug 2026 15:32:50 +0000
-Message-ID: <554299.c5344356472@nixpkgs.nixlore.dev>
+Message-ID: <554299.closed.1787153570@nixpkgs.nixlore.dev>
 In-Reply-To: <554299@nixpkgs.nixlore.dev>
 References: <554299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554299#issuecomment-5344356472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554299
 X-GitHub-Login: ZhaolunYin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ill close it
+Closed without merging.
