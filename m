@@ -1,51 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.yalexs: migrate to finalAttrs
-Date: Wed, 19 Aug 2026 16:58:15 +0000
-Message-ID: <554372.patch.8cee548cc6b4@nixpkgs.nixlore.dev>
-In-Reply-To: <554372@nixpkgs.nixlore.dev>
-References: <554372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python314Packages.dlib: fix build after dlib 20.0.1 bump
+Date: Wed, 19 Aug 2026 16:58:29 +0000
+Message-ID: <554373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554372/commits/8cee548cc6b497ed258be4cd407aec3e55a6afd9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554373
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yalexs/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/yalexs/default.nix b/pkgs/development/python-modules/yalexs/default.nix
-index 7d8b47244656..51d0ededda18 100644
---- a/pkgs/development/python-modules/yalexs/default.nix
-+++ b/pkgs/development/python-modules/yalexs/default.nix
-@@ -21,7 +21,7 @@
-   typing-extensions,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "yalexs";
-   version = "9.2.10";
-   pyproject = true;
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "bdraco";
-     repo = "yalexs";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-EKqHPzNtEh2CplWjMPI8ZAMPnD2/3uEBNKoMyKBiGbU=";
-   };
- 
-@@ -70,8 +70,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python API for Yale Access (formerly August) Smart Lock and Doorbell";
-     homepage = "https://github.com/bdraco/yalexs";
--    changelog = "https://github.com/bdraco/yalexs/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/bdraco/yalexs/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554373
+base-commit: e7ab892fbf7ab051249214c4bcc8188a6ffe212a
