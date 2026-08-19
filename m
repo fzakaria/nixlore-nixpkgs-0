@@ -1,17 +1,25 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "wtf9880" <wtf9880@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/k3s,rke2: clean up manifests via linkFarm on config changes
-Date: Mon, 17 Aug 2026 10:28:10 +0000
-Message-ID: <520433.c5314868398@nixpkgs.nixlore.dev>
-In-Reply-To: <520433@nixpkgs.nixlore.dev>
-References: <520433@nixpkgs.nixlore.dev>
+Subject: Re: opencode: bun segfaults in wsl2
+Date: Wed, 19 Aug 2026 07:40:30 +0000
+Message-ID: <520383.c5339022819@nixpkgs.nixlore.dev>
+In-Reply-To: <520383@nixpkgs.nixlore.dev>
+References: <520383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520433#issuecomment-5314868398
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520383#issuecomment-5339022819
+X-GitHub-Login: wtf9880
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased.
+> Has anyone had this issue in Linux and Darwin here?
 
-Recently I opened 2 more PRs diagonally related to this one: https://github.com/NixOS/nixpkgs/pull/552325 and https://github.com/NixOS/nixpkgs/pull/552640. All of these aim to make deployment more decalrative and solve similar issues.
+I have this problem is latest NixOS on unstable branch, the problem is my CPU does not support AVX and AVX2 which `bun` requires
+```bash
+$ nix run nixpkgs#bun
+Illegal instruction        (core dumped) nix run nixpkgs#bun
+```
+
+> ETA: bun is not a runtime dependency of opencode, but if I try it, I also get a failure.
+
+although bun is not runtime dependency but i think it opencode is bundling bun somehow so when bundled bun is not baseline version(means it does not run without AVX2) opencode will fail too
