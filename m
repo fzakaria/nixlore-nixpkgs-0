@@ -1,15 +1,15 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] limine: 12.5.2 -> 12.6.0
-Date: Wed, 19 Aug 2026 20:21:16 +0000
-Message-ID: <553956.c5347546872@nixpkgs.nixlore.dev>
-In-Reply-To: <553956@nixpkgs.nixlore.dev>
-References: <553956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] graalvm-ce: bump versions and fix hash generator
+Date: Wed, 19 Aug 2026 20:22:39 +0000
+Message-ID: <553693.c5347560498@nixpkgs.nixlore.dev>
+In-Reply-To: <553693@nixpkgs.nixlore.dev>
+References: <553693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553956#issuecomment-5347546872
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553693#issuecomment-5347560498
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: this introduces user-facing breaking changes. Upstream decided to break semver, do we do that too or are we not backporting this once merged?
+I'm a committer -- just want someone from the team to give it a once over too so I'm not flying solo.
