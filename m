@@ -1,65 +1,15 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "isolatedwebappdev" <isolatedwebappdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] nixosTests.miniflux: Revert "remove apparmor"
-Date: Wed, 19 Aug 2026 00:02:28 +0000
-Message-ID: <554120.patch.7c3b7ae19c2d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_022/100]_[Backport_release-26.05]_wordpress=5F7=5F0:_7.0?= =?utf-8?q?.2_->_7.0.3,_wordpress=5F6=5F9=E2=80=A6?=
+Date: Wed, 19 Aug 2026 00:02:29 +0000
+Message-ID: <554120.patch.3b092843f28e@nixpkgs.nixlore.dev>
 In-Reply-To: <554120@nixpkgs.nixlore.dev>
 References: <554120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554120/commits/7c3b7ae19c2d1af381c73dde766367aa8632aac5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554120/commits/3b092843f28e56527c3c6505e06115e715304f5a
 X-GitHub-Login: isolatedwebappdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 533498ea0a3814ad7efbf1f5a1f299a33866faaa.
-
-(cherry picked from commit 266cedd5f19392886e533966d885f84144157b6e)
----
- nixos/tests/miniflux.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/nixos/tests/miniflux.nix b/nixos/tests/miniflux.nix
-index 3bdf4480e7e2..549dd4966439 100644
---- a/nixos/tests/miniflux.nix
-+++ b/nixos/tests/miniflux.nix
-@@ -29,6 +29,7 @@ in
-     default =
-       { ... }:
-       {
-+        security.apparmor.enable = true;
-         services.miniflux = {
-           enable = true;
-           inherit adminCredentialsFile;
-@@ -38,6 +39,7 @@ in
-     withoutSudo =
-       { ... }:
-       {
-+        security.apparmor.enable = true;
-         services.miniflux = {
-           enable = true;
-           inherit adminCredentialsFile;
-@@ -48,6 +50,7 @@ in
-     customized =
-       { ... }:
-       {
-+        security.apparmor.enable = true;
-         services.miniflux = {
-           enable = true;
-           config = {
-@@ -82,6 +85,7 @@ in
-     externalDb =
-       { ... }:
-       {
-+        security.apparmor.enable = true;
-         services.miniflux = {
-           enable = true;
-           createDatabaseLocally = false;
-@@ -105,6 +109,7 @@ in
-       machine.succeed(
-           f"curl 'http://localhost:{port}/v1/me' -u '{user}' -H Content-Type:application/json | grep '\"is_admin\":true'"
-       )
-+      machine.fail('journalctl -b --no-pager --grep "^audit: .*apparmor=\\"DENIED\\""')
- 
-     default.start()
-     withoutSudo.start()
+[nixlore: commit 3b092843f28e56527c3c6505e06115e715304f5a is a merge and has no patch of its own.]
