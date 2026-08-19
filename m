@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r17x" <r17x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sarin: init at 1.4.0
-Date: Wed, 19 Aug 2026 14:46:29 +0000
-Message-ID: <546108.closed.1787150789@nixpkgs.nixlore.dev>
-In-Reply-To: <546108@nixpkgs.nixlore.dev>
-References: <546108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luvus: init at 0.11.0
+Date: Wed, 19 Aug 2026 15:18:59 +0000
+Message-ID: <546545.r4973762395@nixpkgs.nixlore.dev>
+In-Reply-To: <546545@nixpkgs.nixlore.dev>
+References: <546545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546108
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546545#pullrequestreview-4973762395
+X-GitHub-Login: r17x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: r17x <r17x@users.noreply.github.com>
