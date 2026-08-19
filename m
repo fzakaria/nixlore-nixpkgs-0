@@ -1,47 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcp-server-filesystem: 2026.7.4 -> 2026.8.18
-Date: Wed, 19 Aug 2026 07:39:24 +0000
-Message-ID: <554214.patch.ca2ebc6f1cec@nixpkgs.nixlore.dev>
-In-Reply-To: <554214@nixpkgs.nixlore.dev>
-References: <554214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fresh-editor: 0.4.6 -> 0.4.10
+Date: Wed, 19 Aug 2026 07:46:25 +0000
+Message-ID: <554205.c5339078021@nixpkgs.nixlore.dev>
+In-Reply-To: <554205@nixpkgs.nixlore.dev>
+References: <554205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554214/commits/ca2ebc6f1cecc14dd2a6e43109a88f67aa939df5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554205#issuecomment-5339078021
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mc/mcp-server-filesystem/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mc/mcp-server-filesystem/package.nix b/pkgs/by-name/mc/mcp-server-filesystem/package.nix
-index c8c0cfa81c1b..97f7e5cdc20b 100644
---- a/pkgs/by-name/mc/mcp-server-filesystem/package.nix
-+++ b/pkgs/by-name/mc/mcp-server-filesystem/package.nix
-@@ -7,13 +7,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "mcp-server-filesystem";
--  version = "2026.7.4";
-+  version = "2026.8.18";
- 
-   src = fetchFromGitHub {
-     owner = "modelcontextprotocol";
-     repo = "servers";
-     tag = finalAttrs.version;
--    hash = "sha256-rBdJoTC1wOEMbAAeSccFqaHL7lacf2SFfxZ/pp2Lx90=";
-+    hash = "sha256-tRx/ZCyHnDP3BmK/xOgVKtjlKCyKUfIll8y1sSDgzV8=";
-   };
- 
-   nativeBuildInputs = [
-@@ -22,7 +22,7 @@ buildNpmPackage (finalAttrs: {
- 
-   dontNpmPrune = true;
-   npmWorkspace = "src/filesystem";
--  npmDepsHash = "sha256-KhlTXcS+VDSPGnEus9fA0xhIxfTGwX1Cr5hbxFvdc2k=";
-+  npmDepsHash = "sha256-psy1XH4DuZu2+tkHpe/bQw3R7uNr8nF5u/AFKoxJeTg=";
- 
-   # TODO: revisit this when https://github.com/NixOS/nixpkgs/pull/333759 has landed
-   postInstall = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 554205`
+Commit: [`9429319718a55cef0e590d6c76ce0f69ac059a07`](https://github.com/NixOS/nixpkgs/commit/9429319718a55cef0e590d6c76ce0f69ac059a07) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9429319718a55cef0e590d6c76ce0f69ac059a07..pull/554205/head))
+Merge: [`dfdc1cc9430b8b84337903f2bd65cf1c862d12e9`](https://github.com/NixOS/nixpkgs/commit/dfdc1cc9430b8b84337903f2bd65cf1c862d12e9)
+
+Triggered by @chillcicada (116548943)
+Logs: https://github.com/chillcicada/nixpkgs-review-gha/actions/runs/32227458902/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
+  ' \
+  /nix/store/dwg3mlaq70gd2lgw0hvd4701zwdb0k3q-fresh-0.4.9
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
+  ' \
+  /nix/store/daii7lp345kgdvivxjgjn5mzlx0qka8w-fresh-0.4.9
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://chillcicada.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    chillcicada.cachix.org-1:nW+OhwrpD0z5oGcBFt/aLEtzN94XcJBm81/cAHsEwVU=
+  ' \
+  /nix/store/nnn0594wynyr22vzfyvpw5cam7hx9i5c-fresh-0.4.9
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- fresh-editor
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- fresh-editor
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- fresh-editor
