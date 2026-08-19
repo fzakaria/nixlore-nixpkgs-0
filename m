@@ -1,43 +1,96 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustywind: 0.26.0 -> 0.27.0
-Date: Wed, 19 Aug 2026 09:43:12 +0000
-Message-ID: <554239.patch.9af450939042@nixpkgs.nixlore.dev>
-In-Reply-To: <554239@nixpkgs.nixlore.dev>
-References: <554239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: 9.20.26 -> 9.20.29
+Date: Wed, 19 Aug 2026 09:49:28 +0000
+Message-ID: <554229.c5340420959@nixpkgs.nixlore.dev>
+In-Reply-To: <554229@nixpkgs.nixlore.dev>
+References: <554229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554239/commits/9af4509390427b56ca7d11fa1be44399923a6343
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554229#issuecomment-5340420959
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit df5e746cee9861410d9ef088c985508b496e0ca4)
----
- pkgs/by-name/ru/rustywind/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rustywind/package.nix b/pkgs/by-name/ru/rustywind/package.nix
-index 5eec1a568907..767162a54185 100644
---- a/pkgs/by-name/ru/rustywind/package.nix
-+++ b/pkgs/by-name/ru/rustywind/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustywind";
--  version = "0.26.0";
-+  version = "0.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "avencera";
-     repo = "rustywind";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uxgp8cwOswrhDLtx5ZAxsdy96/+UjYhzNKwvt0DBmhk=";
-+    hash = "sha256-VlmJJ9movoMumCChINLikz1HJ+KjMvZiTiBhrSCEAdk=";
-   };
- 
--  cargoHash = "sha256-W5dPMSkihxWryLEpQhqt9IpiwyAYSsIgQLbwjnXVjEk=";
-+  cargoHash = "sha256-DAozCVsUBUp6TsbmtfZnU3G73OZE4qtDqtJzpv3fvp4=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554229 --additional-package bind.tests`
+Commit: `ac690928d22017a6b0a7c28a6ceeb4b0fa6d11bd`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.simple-container
+- nixosTests.simple-vm
+
+  :white_check_mark: 61 packages built:
+
+- acme-sh
+- asn
+- autofs5
+- bash-snippets
+- bind (bind.tests.withCheck, dnsutils, host)
+- bind.tests.bind
+- bind.tests.kubernetes-dns-multi-node
+- bind.tests.kubernetes-dns-single-node
+- bind.tests.prometheus-exporter
+- cinnamon
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- cinnamon-session
+- dig
+- dwm-status
+- freeipa
+- hw-probe
+- hypnotix
+- inxi
+- lbd
+- librenms
+- monitoring-plugins
+- nagiosPlugins.check_ssl_cert
+- nagiosPlugins.check_wmi_plus
+- nemo
+- nemo-fileroller
+- nemo-preview
+- nemo-python
+- nemo-seahorse
+- nemo-with-extensions
+- nsdiff (perl5Packages.nsdiff, perlPackages.nsdiff)
+- pihole
+- pihole-web
+- pix
+- python313Packages.pydig
+- python313Packages.python-xapp
+- python313Packages.sss
+- python314Packages.pydig
+- python314Packages.python-xapp
+- python314Packages.sss
+- sssd
+- sticky
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
+- testssl
+- themechanger
+- timeshift
+- timeshift-minimal
+- timeshift-unwrapped
+- twa
+- warpinator
+- wsl-vpnkit
+- xapp
+- xapp-thumbnailers
+- xdg-desktop-portal-xapp
+- xed-editor
+- xfce4-settings
+- xreader
+- xviewer
