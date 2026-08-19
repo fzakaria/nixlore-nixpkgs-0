@@ -1,15 +1,15 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlauncher: 3.4.41.1 -> 3.4.41.2
-Date: Wed, 19 Aug 2026 18:40:49 +0000
-Message-ID: <554393.c5346487184@nixpkgs.nixlore.dev>
-In-Reply-To: <554393@nixpkgs.nixlore.dev>
-References: <554393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqruff: 0.39.0 -> 0.40.0
+Date: Wed, 19 Aug 2026 18:43:51 +0000
+Message-ID: <554227.merged.1787165031@nixpkgs.nixlore.dev>
+In-Reply-To: <554227@nixpkgs.nixlore.dev>
+References: <554227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554393#issuecomment-5346487184
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554227
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 7120bd3fed2cb496f708551011ff56d3a5d38b5b.
