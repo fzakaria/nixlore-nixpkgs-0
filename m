@@ -1,17 +1,15 @@
-From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/traefik: update and revamp module
-Date: Wed, 19 Aug 2026 22:27:55 +0000
-Message-ID: <553100.c5348755976@nixpkgs.nixlore.dev>
-In-Reply-To: <553100@nixpkgs.nixlore.dev>
-References: <553100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jmol: 16.4.15 -> 16.4.17
+Date: Wed, 19 Aug 2026 22:29:36 +0000
+Message-ID: <553173.merged.1787178576@nixpkgs.nixlore.dev>
+In-Reply-To: <553173@nixpkgs.nixlore.dev>
+References: <553173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553100#issuecomment-5348755976
-X-GitHub-Login: TheRealGramdalf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553173
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I didn't forget you, just didn't have time to answer yet! Thank you very much for the detailed answer.
-
-All good! Are you able to comment on the empty attribute set question?
+Merged into master as f855b88675f8cceb1908f2d8c982c538d214843f.
