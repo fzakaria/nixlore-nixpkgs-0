@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] circleci-cli: add stig as maintainer
-Date: Wed, 19 Aug 2026 21:10:04 +0000
-Message-ID: <554360.merged.1787173804@nixpkgs.nixlore.dev>
-In-Reply-To: <554360@nixpkgs.nixlore.dev>
-References: <554360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 1.15.0 -> 1.16.1
+Date: Wed, 19 Aug 2026 21:10:18 +0000
+Message-ID: <554370.r4976773225@nixpkgs.nixlore.dev>
+In-Reply-To: <554370@nixpkgs.nixlore.dev>
+References: <554370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554360
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554370#pullrequestreview-4976773225
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53fe9723d8ae9f9edbd1e0b7a03db192d589de82.
+Approved.
+
+Reviewed-by: niklaskorz <niklaskorz@users.noreply.github.com>
