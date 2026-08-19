@@ -1,43 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.probatio: 0.11.0 -> 0.11.1
+Subject: [PATCH 1/1] python3Packages.flask-security: 5.8.1 -> 5.8.2
 Date: Wed, 19 Aug 2026 19:03:35 +0000
-Message-ID: <554412.patch.f245cd71609b@nixpkgs.nixlore.dev>
-In-Reply-To: <554412@nixpkgs.nixlore.dev>
-References: <554412@nixpkgs.nixlore.dev>
+Message-ID: <554413.patch.e4a91ff9db76@nixpkgs.nixlore.dev>
+In-Reply-To: <554413@nixpkgs.nixlore.dev>
+References: <554413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554412/commits/f245cd71609b19debdb4319542014a4879f699ca
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554413/commits/e4a91ff9db76d008b6c3e79b15abbcc56932f3d2
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/frenck/probatio/compare/v0.11.0...v0.11.1
-
-Changelog: https://github.com/frenck/probatio/releases/tag/v0.11.1
+(cherry picked from commit 36706461e6575ca239659c9f782f207f53386a6c)
 ---
- pkgs/development/python-modules/probatio/default.nix | 4 ++--
+ pkgs/development/python-modules/flask-security/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/probatio/default.nix b/pkgs/development/python-modules/probatio/default.nix
-index e81ce3e63565..348c0fa4cbe3 100644
---- a/pkgs/development/python-modules/probatio/default.nix
-+++ b/pkgs/development/python-modules/probatio/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/flask-security/default.nix b/pkgs/development/python-modules/flask-security/default.nix
+index d715cd322f53..70f7f543996c 100644
+--- a/pkgs/development/python-modules/flask-security/default.nix
++++ b/pkgs/development/python-modules/flask-security/default.nix
+@@ -51,14 +51,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "probatio";
--  version = "0.11.0";
-+  version = "0.11.1";
+ buildPythonPackage rec {
+   pname = "flask-security";
+-  version = "5.8.1";
++  version = "5.8.2";
    pyproject = true;
  
-   __structuredAttrs = true;
-@@ -27,7 +27,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "frenck";
-     repo = "probatio";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-II9E6t0SoIMgfRbuYyLSHmgjH19x0By185/kZaELEzI=";
-+    hash = "sha256-vYo6q/Rvy31iBC4n+d1mYrhKpBP/03ojthzB1PdvBEs=";
+   src = fetchFromGitHub {
+     owner = "pallets-eco";
+     repo = "flask-security";
+     tag = version;
+-    hash = "sha256-xNWgLIk/AB5beZQX7jzh8uQ9o0Gq+W5rgowBS215pk4=";
++    hash = "sha256-WRhQqSSlPKqY/NxqPCG3izYy782vCq6JGRzReL8Qwqw=";
    };
  
-   build-system = [ hatchling ];
+   build-system = [ flit-core ];
