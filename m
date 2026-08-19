@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-expand: 1.0.124 -> 1.0.126
-Date: Wed, 19 Aug 2026 06:06:26 +0000
-Message-ID: <554177.merged.1787119586@nixpkgs.nixlore.dev>
-In-Reply-To: <554177@nixpkgs.nixlore.dev>
-References: <554177@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sage
+Date: Wed, 19 Aug 2026 06:16:09 +0000
+Message-ID: <554119.c5338294623@nixpkgs.nixlore.dev>
+In-Reply-To: <554119@nixpkgs.nixlore.dev>
+References: <554119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554177
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554119#issuecomment-5338294623
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 109e6db2523559b0188fa391c32a05972fb599e5.
+I don't have a darwin machine to test it out, but it builds on `x86_64-linux`.
+
+Let's reopen.
