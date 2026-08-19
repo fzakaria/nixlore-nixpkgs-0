@@ -1,47 +1,31 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] yt-dlp: 2026.07.04 -> 2026.08.19
-Date: Wed, 19 Aug 2026 21:54:45 +0000
-Message-ID: <554482.patch.cc83ff3525f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.soundcloud-v2: relax deps for curl-cffi
+Date: Wed, 19 Aug 2026 21:54:46 +0000
+Message-ID: <554482.patch.c8979daa0e61@nixpkgs.nixlore.dev>
 In-Reply-To: <554482@nixpkgs.nixlore.dev>
 References: <554482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554482/commits/cc83ff3525f0af9d0b9099a4103745453648a39f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554482/commits/c8979daa0e6106feacf297e75128ee7bd630fc0c
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/yt/yt-dlp/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/soundcloud-v2/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-index 5149d2a1ad29..8cf8ed9fc831 100644
---- a/pkgs/by-name/yt/yt-dlp/package.nix
-+++ b/pkgs/by-name/yt/yt-dlp/package.nix
-@@ -32,14 +32,14 @@ python3Packages.buildPythonApplication rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2026.07.04";
-+  version = "2026.08.19";
-   pyproject = true;
+diff --git a/pkgs/development/python-modules/soundcloud-v2/default.nix b/pkgs/development/python-modules/soundcloud-v2/default.nix
+index 9f0b7fdf3076..c35e1751c4c0 100644
+--- a/pkgs/development/python-modules/soundcloud-v2/default.nix
++++ b/pkgs/development/python-modules/soundcloud-v2/default.nix
+@@ -33,6 +33,8 @@ buildPythonPackage (finalAttrs: {
  
-   src = fetchFromGitHub {
-     owner = "yt-dlp";
-     repo = "yt-dlp";
-     tag = version;
--    hash = "sha256-+oHcVylLXFJTRR6jXF6IXvgntXJz0tRdtnwTruRPkoc=";
-+    hash = "sha256-BM5ZeGTmHq+1xH6G/zsuCtjLgYgfRA11ya0zIHK5p4g=";
-   };
+   pythonImportsCheck = [ "soundcloud" ];
  
-   postPatch = ''
-@@ -87,7 +87,6 @@ python3Packages.buildPythonApplication rec {
-     ];
-     curl-cffi = [ python3Packages.curl-cffi ];
-     secretstorage = with python3Packages; [
--      cffi
-       secretstorage
-     ];
-   };
++  pythonRelaxDeps = [ "curl_cffi" ];
++
+   meta = {
+     description = "Python wrapper for the v2 SoundCloud API";
+     homepage = "https://github.com/7x11x13/soundcloud.py";
