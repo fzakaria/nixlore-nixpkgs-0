@@ -1,17 +1,16 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] teamtype: 0.9.1 -> 0.9.2
-Date: Wed, 19 Aug 2026 08:14:27 +0000
-Message-ID: <554176.r4969936553@nixpkgs.nixlore.dev>
-In-Reply-To: <554176@nixpkgs.nixlore.dev>
-References: <554176@nixpkgs.nixlore.dev>
+Subject: harnonia: Can't override priority in the settings of the cache because of this.
+Date: Wed, 19 Aug 2026 08:23:39 +0000
+Message-ID: <554222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554176#pullrequestreview-4969936553
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554222
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/NixOS/nixpkgs/blob/0ae2bc1419c3f345984c2629e72e7a631820fa4d/nixos/modules/services/networking/harmonia.nix#L116
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/554222
