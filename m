@@ -1,92 +1,34 @@
-From: "Brian May" <brian@linuxpenguins.xyz>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tesla_auth: init at 0.15.0
-Date: Wed, 19 Aug 2026 23:29:47 +0000
-Message-ID: <554518.patch.239e2312f55e@nixpkgs.nixlore.dev>
-In-Reply-To: <554518@nixpkgs.nixlore.dev>
-References: <554518@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_[Backport_release-26.05]_openafs:_1.8.16_?= =?utf-8?q?=E2=86=92_1.8.16.1,_patch_for_Linux_kernel_7.2?=
+Date: Wed, 19 Aug 2026 23:29:49 +0000
+Message-ID: <554500.c5349244450@nixpkgs.nixlore.dev>
+In-Reply-To: <554500@nixpkgs.nixlore.dev>
+References: <554500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554518/commits/239e2312f55e5290f0ad03e4d7fce993a1cff7ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554500#issuecomment-5349244450
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3125aa9f72f0bf65cbb2c61d0f0a1809ec43e455)
----
- pkgs/by-name/te/tesla_auth/package.nix | 66 ++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
- create mode 100644 pkgs/by-name/te/tesla_auth/package.nix
+@andersk wants to merge this PR.
 
-diff --git a/pkgs/by-name/te/tesla_auth/package.nix b/pkgs/by-name/te/tesla_auth/package.nix
-new file mode 100644
-index 000000000000..71f6d745c842
---- /dev/null
-+++ b/pkgs/by-name/te/tesla_auth/package.nix
-@@ -0,0 +1,66 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  pkg-config,
-+  wrapGAppsHook3,
-+  webkitgtk_4_1,
-+  xdotool,
-+  gtk3,
-+  cairo,
-+  pango,
-+  gdk-pixbuf,
-+  glib,
-+  libsoup_3,
-+  openssl,
-+  glib-networking,
-+  nss,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "tesla_auth";
-+  version = "0.15.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "adriankumpf";
-+    repo = "tesla_auth";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-nidbHxvvvmL0PAh+nNLlYBYM5riGdt4pL4w4UxdEdV0=";
-+  };
-+
-+  cargoHash = "sha256-TkqxzB6ufCFbibVCFM4dI2ZNQpGneNNR7j73YTgI+hE=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs = [
-+    webkitgtk_4_1
-+    xdotool
-+    gtk3
-+    cairo
-+    pango
-+    gdk-pixbuf
-+    glib
-+    libsoup_3
-+    openssl
-+    glib-networking
-+    nss
-+  ];
-+
-+  env.STATIC_VCRUNTIME_NO_BUILD = "1";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Securely generate API tokens for third-party access to your Tesla";
-+    homepage = "https://github.com/adriankumpf/tesla_auth";
-+    license = lib.licenses.mit;
-+    mainProgram = "tesla_auth";
-+    maintainers = with lib.maintainers; [ brianmay ];
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: andersk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: andersk is a maintainer of all touched packages on the release-26.05 branch.
+
+> [!TIP]
+> Maintainers eligible to merge are:
+> - spacefrogg
+
+:x: Pull Request could not be merged (#305350)
