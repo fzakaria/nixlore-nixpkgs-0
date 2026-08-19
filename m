@@ -1,53 +1,66 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] python3Packages.typedunits: migrate to finalAttrs
-Date: Wed, 19 Aug 2026 16:09:02 +0000
-Message-ID: <554353.patch.fc4955a243db@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python3Packages.cirq: modernize
+Date: Wed, 19 Aug 2026 16:09:03 +0000
+Message-ID: <554353.patch.2698c470b008@nixpkgs.nixlore.dev>
 In-Reply-To: <554353@nixpkgs.nixlore.dev>
 References: <554353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554353/commits/fc4955a243db735a838149aef3fa74739e60e4a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554353/commits/2698c470b00835f41078b02526e787bb031889c9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/typedunits/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/cirq/default.nix            | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/typedunits/default.nix b/pkgs/development/python-modules/typedunits/default.nix
-index fb45bb27166c..0b1fc4f478e4 100644
---- a/pkgs/development/python-modules/typedunits/default.nix
-+++ b/pkgs/development/python-modules/typedunits/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/cirq/default.nix b/pkgs/development/python-modules/cirq/default.nix
+index f5cd8c4eafe7..270b6883cda8 100644
+--- a/pkgs/development/python-modules/cirq/default.nix
++++ b/pkgs/development/python-modules/cirq/default.nix
+@@ -1,22 +1,17 @@
+ {
+   buildPythonPackage,
+-
+-  # build-system
+-  setuptools,
+-
+-  # dependencies
+   cirq-aqt,
+   cirq-core,
+   cirq-google,
+   cirq-ionq,
+   cirq-pasqal,
+   cirq-web,
+-
+-  # tests
++  pytest-benchmark,
    pytestCheckHook,
++  setuptools,
  }:
  
--buildPythonPackage rec {
+-buildPythonPackage {
 +buildPythonPackage (finalAttrs: {
-   pname = "typedunits";
-   version = "0.0.2";
+   pname = "cirq";
    pyproject = true;
-@@ -20,13 +20,13 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "quantumlib";
-     repo = "TypedUnits";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-dADN9zBwspfDPdgce5EKEclI1qLcqc0N09RGsiPrJ0c=";
-   };
+   inherit (cirq-core) version src meta;
+@@ -33,7 +28,10 @@ buildPythonPackage {
+   ];
  
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace-fail "version=__version__," 'version="${version}",'
-+      --replace-fail "version=__version__," 'version="${finalAttrs.version}",'
-   '';
+   # pythonImportsCheck = [ "cirq" "cirq.Circuit" ];  # cirq's importlib hook doesn't work here
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytest-benchmark
++    pytestCheckHook
++  ];
  
-   build-system = [
-@@ -70,4 +70,4 @@ buildPythonPackage rec {
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ sarahec ];
-   };
+   # Don't run submodule or development tool tests
+   disabledTestPaths = [
+@@ -45,4 +43,4 @@ buildPythonPackage {
+     "cirq-web"
+     "dev_tools"
+   ];
 -}
 +})
