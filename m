@@ -1,23 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] _4ti2: fix cross-compiles and parallel builds
-Date: Wed, 19 Aug 2026 18:20:13 +0000
-Message-ID: <554385.rc3815628089@nixpkgs.nixlore.dev>
-In-Reply-To: <554385.patch.e7207d878e12@nixpkgs.nixlore.dev>
-References: <554385@nixpkgs.nixlore.dev> <554385.patch.e7207d878e12@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ha-mcp: 8.2.0 -> 8.3.0
+Date: Wed, 19 Aug 2026 18:20:29 +0000
+Message-ID: <554292.merged.1787163629@nixpkgs.nixlore.dev>
+In-Reply-To: <554292@nixpkgs.nixlore.dev>
+References: <554292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554385#discussion_r3815628089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554292
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/_4/_4ti2/package.nix b/pkgs/by-name/_4/_4ti2/package.nix
-> @@ -37,7 +42,11 @@ stdenv.mkDerivation (finalAttrs: {
->      gmp
->    ];
->  
-> -  enableParallelBuilding = true;
-> +  preBuild = ''
-
-Isn't enableParallelBuilding exactly doing this?
+Merged into master as 27eafc61cc5c1bd873608dce2267083694e93692.
