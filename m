@@ -1,15 +1,17 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ironwail: 0.8.1 -> 0.8.2
-Date: Wed, 19 Aug 2026 19:48:45 +0000
-Message-ID: <554435.merged.1787168925@nixpkgs.nixlore.dev>
-In-Reply-To: <554435@nixpkgs.nixlore.dev>
-References: <554435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminal-space-program: 0.38.0 -> 0.38.1
+Date: Wed, 19 Aug 2026 19:50:24 +0000
+Message-ID: <554426.r4976153056@nixpkgs.nixlore.dev>
+In-Reply-To: <554426@nixpkgs.nixlore.dev>
+References: <554426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554435
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554426#pullrequestreview-4976153056
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 4931d460f64c8dd95491ede2965117b650ee3ec0.
+Approved.
+
+Reviewed-by: tomasriveral <tomasriveral@users.noreply.github.com>
