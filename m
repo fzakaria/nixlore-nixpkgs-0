@@ -1,49 +1,61 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wlr-utils: 1.6.0 -> 1.7.0
-Date: Wed, 19 Aug 2026 12:35:25 +0000
-Message-ID: <554289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wlr-utils: 1.6.0 -> 1.7.0
+Date: Wed, 19 Aug 2026 12:35:26 +0000
+Message-ID: <554289.patch.212197b1ff9c@nixpkgs.nixlore.dev>
+In-Reply-To: <554289@nixpkgs.nixlore.dev>
+References: <554289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554289/commits/212197b1ff9c5fa052c986c1b633629edecfabaa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/sjourdois/wlr-utils/blob/v1.7.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554289
-base-commit: 98aedd6c34efb3329225a1f42c86dd38cca00ef5
+ pkgs/by-name/wl/wlr-utils/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/wl/wlr-utils/package.nix b/pkgs/by-name/wl/wlr-utils/package.nix
+index fbd519746e21..285b5481d346 100644
+--- a/pkgs/by-name/wl/wlr-utils/package.nix
++++ b/pkgs/by-name/wl/wlr-utils/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   pkg-config,
+   libGL,
+-  ffmpeg_8,
++  ffmpeg,
+   leptonica,
+   libgbm,
+   libxkbcommon,
+@@ -16,16 +16,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "wlr-utils";
+-  version = "1.6.0";
++  version = "1.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sjourdois";
+     repo = "wlr-utils";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-2saQkOldMibdioW0Qma6N01VA+dT8+q3fQrPeld6Efw=";
++    hash = "sha256-ag+5EWrh1GwOhtOAW/cIz9KboX5fGW8ZWvdjpiJn7Sg=";
+   };
+ 
+-  cargoHash = "sha256-N/ovlRjg8DcbQUzLT5XPvxmnd0DbEH2uaecTIOyA3pQ=";
++  cargoHash = "sha256-50Wohd1JKGtAOa8o9lg78UHouNjOoqraLJYEA/B99rA=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -33,7 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    ffmpeg_8
++    ffmpeg
+     leptonica
+     libgbm
+     libxkbcommon
