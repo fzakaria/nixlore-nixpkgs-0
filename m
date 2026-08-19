@@ -1,15 +1,24 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whoami: 1.11.0 -> 1.12.0
-Date: Wed, 19 Aug 2026 14:14:27 +0000
-Message-ID: <554286.merged.1787148867@nixpkgs.nixlore.dev>
-In-Reply-To: <554286@nixpkgs.nixlore.dev>
-References: <554286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] whoami: 1.11.0 -> 1.12.0
+Date: Wed, 19 Aug 2026 14:14:47 +0000
+Message-ID: <554320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554286
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554320
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d700dc27a008122016ce999fd55eec9e7f39dca.
+Bot-based backport to `release-26.05`, triggered by a label in #554286.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554320
+base-commit: 137042becab9b616fdaa4a8cc2710aff24458fbd
