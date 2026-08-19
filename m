@@ -1,39 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] kin-openapi: 0.146.0 -> 0.147.0
-Date: Wed, 19 Aug 2026 10:13:50 +0000
-Message-ID: <554240.patch.57097f902343@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] coc-clangd: 0-unstable-2026-07-01 -> 0-unstable-2026-08-01
+Date: Wed, 19 Aug 2026 10:13:51 +0000
+Message-ID: <554240.patch.1624c6c46d5d@nixpkgs.nixlore.dev>
 In-Reply-To: <554240@nixpkgs.nixlore.dev>
 References: <554240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/57097f9023430936a58cf868a8a1e453d1e36c33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/1624c6c46d5d91720af2b71209279d2bf35926cc
 X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ki/kin-openapi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/co/coc-clangd/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ki/kin-openapi/package.nix b/pkgs/by-name/ki/kin-openapi/package.nix
-index bc5a4182a5e4..052690355638 100644
---- a/pkgs/by-name/ki/kin-openapi/package.nix
-+++ b/pkgs/by-name/ki/kin-openapi/package.nix
-@@ -5,14 +5,14 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "kin-openapi";
--  version = "0.146.0";
-+  version = "0.147.0";
-   vendorHash = "sha256-uprdzJnaxd1UyEdZFFPvmo2Xu/QXJdheC1eqkyKY9Zc=";
+diff --git a/pkgs/by-name/co/coc-clangd/package.nix b/pkgs/by-name/co/coc-clangd/package.nix
+index 6d44722e145c..c6a842f19344 100644
+--- a/pkgs/by-name/co/coc-clangd/package.nix
++++ b/pkgs/by-name/co/coc-clangd/package.nix
+@@ -7,16 +7,16 @@
+ 
+ buildNpmPackage {
+   pname = "coc-clangd";
+-  version = "0-unstable-2026-07-01";
++  version = "0-unstable-2026-08-01";
  
    src = fetchFromGitHub {
-     owner = "getkin";
-     repo = "kin-openapi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RvZc0NYp7fj486Ayhk3frowPNAoWxuoMPMmUY3rXNlA=";
-+    hash = "sha256-kf+p+UgqM3JonbtX54WRtKpYp9hHT7Cq+Uux1J7x8f0=";
+     owner = "clangd";
+     repo = "coc-clangd";
+-    rev = "d745e149736451664ab448d08f3e9f83ec3cc70d";
+-    hash = "sha256-juqZg1zsmQYdokvH83InUP1YpS8oybPhglapMas5z0A=";
++    rev = "e48dbb1bdba7f66e7b7497b7196051cf08510087";
++    hash = "sha256-0nRxdFi21cQDXGAgKEvj4/s+XQgEfCJyScbs7POhBQU=";
    };
  
-   checkFlags =
+-  npmDepsHash = "sha256-OgNHgDSAqINNmskwhrWNh+TiHGRE4Y9SCFc0+RTs+CI=";
++  npmDepsHash = "sha256-yDHhrBXe+87ZQsaMyfe3G3XOdz53u/JbiIjypDbSzLo=";
+ 
+   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+ 
