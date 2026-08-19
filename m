@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbeans: 30 -> 31
-Date: Wed, 19 Aug 2026 20:47:15 +0000
-Message-ID: <554423.merged.1787172435@nixpkgs.nixlore.dev>
-In-Reply-To: <554423@nixpkgs.nixlore.dev>
-References: <554423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onesixtyone: 0.3.4-unstable-2025-08-30 -> 0.3.4
+Date: Wed, 19 Aug 2026 20:47:33 +0000
+Message-ID: <554455.closed.1787172453@nixpkgs.nixlore.dev>
+In-Reply-To: <554455@nixpkgs.nixlore.dev>
+References: <554455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554423
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554455
+X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18287f35240367a8f2bd1eea49009132ff52b451.
+Closed without merging.
