@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] poetryPlugins.poetry-plugin-migrate: 0.1.1 -> 0.2.1
-Date: Wed, 19 Aug 2026 10:13:18 +0000
-Message-ID: <554240.patch.25309c5721f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] nixosTests.taskchampion-sync-server: fix since DynamicUser
+Date: Wed, 19 Aug 2026 10:13:19 +0000
+Message-ID: <554240.patch.7261c081a267@nixpkgs.nixlore.dev>
 In-Reply-To: <554240@nixpkgs.nixlore.dev>
 References: <554240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/25309c5721f14a9ace5b88a6eb36aaca771394ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/7261c081a2670511edeb65ff57e65172c5109a21
 X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Needed since 95fc26d18a19207b20acfee182db120efc36d1d3 (#494338)
 ---
- pkgs/by-name/po/poetry/plugins/poetry-plugin-migrate.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/taskchampion-sync-server.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/po/poetry/plugins/poetry-plugin-migrate.nix b/pkgs/by-name/po/poetry/plugins/poetry-plugin-migrate.nix
-index 9939eb145d4a..3db202a2239c 100644
---- a/pkgs/by-name/po/poetry/plugins/poetry-plugin-migrate.nix
-+++ b/pkgs/by-name/po/poetry/plugins/poetry-plugin-migrate.nix
-@@ -9,14 +9,14 @@
- }:
- buildPythonPackage rec {
-   pname = "poetry-plugin-migrate";
--  version = "0.1.1";
-+  version = "0.2.1";
-   pyproject = true;
+diff --git a/nixos/tests/taskchampion-sync-server.nix b/nixos/tests/taskchampion-sync-server.nix
+index 489b28a12a2b..8e73fe4ea12a 100644
+--- a/nixos/tests/taskchampion-sync-server.nix
++++ b/nixos/tests/taskchampion-sync-server.nix
+@@ -42,6 +42,13 @@
  
-   src = fetchFromGitHub {
-     owner = "zyf722";
-     repo = "poetry-plugin-migrate";
-     tag = version;
--    hash = "sha256-78H4/vHp8W7h6v6OWUdx9pX4142YiNGUFZXHoxxXw1M=";
-+    hash = "sha256-ly3ydaYgQl4GEb2Iq8tefe/+0uuA9fsBdqedp971XL4=";
-   };
- 
-   build-system = [
+       # Useful for debugging
+       client.copy_from_machine("/root/.task", "client")
+-      server.copy_from_machine("${cfg.dataDir}", "server")
++      server.copy_from_machine(
++          # Ever since DynamicUser defaults to true[1], dataDir is a symlink
++          # into /var/lib/private, and symlink resolving is needed.
++          #
++          # [1]: https://github.com/NixOS/nixpkgs/commit/95fc26d18a19207b20acfee182db120efc36d1d3
++          server.succeed("readlink -f ${cfg.dataDir}").strip(),
++          "server",
++      )
+     '';
+ }
