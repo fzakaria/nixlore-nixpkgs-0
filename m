@@ -1,13 +1,13 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zig: fix build with `pkgsLLVM`
-Date: Wed, 19 Aug 2026 23:24:39 +0000
-Message-ID: <552872.rc3817470827@nixpkgs.nixlore.dev>
+Date: Wed, 19 Aug 2026 23:25:39 +0000
+Message-ID: <552872.rc3817474838@nixpkgs.nixlore.dev>
 In-Reply-To: <552872.rc3817069626@nixpkgs.nixlore.dev>
 References: <552872@nixpkgs.nixlore.dev> <552872.rc3817069626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552872#discussion_r3817470827
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552872#discussion_r3817474838
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    # use Zig's CMake logic to find the target libraries
 > +    (lib.cmakeBool "ZIG_USE_LLVM_CONFIG" (stdenv.buildPlatform == stdenv.hostPlatform))
 
-So new input arg then?
+No
