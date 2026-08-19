@@ -1,17 +1,30 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis: 8.8.1 -> 8.10.1
-Date: Wed, 19 Aug 2026 14:17:10 +0000
-Message-ID: <549488.c5343416316@nixpkgs.nixlore.dev>
-In-Reply-To: <549488@nixpkgs.nixlore.dev>
-References: <549488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastgit: 0.0.6 -> 0.1.1
+Date: Wed, 19 Aug 2026 15:33:15 +0000
+Message-ID: <549087.c5344361426@nixpkgs.nixlore.dev>
+In-Reply-To: <549087@nixpkgs.nixlore.dev>
+References: <549087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549488#issuecomment-5343416316
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549087#issuecomment-5344361426
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [redis/redis#15585](https://github.com/redis/redis/pull/15585) is merged, should we wait for the next release and bump this pr or just pull in the patch for now?
+## `nixpkgs-review` result
 
-The patch will only be included in the next release which could take a while so I just picked it for now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549087`
+Commit: `70fcadaaf56c65738a66110fd2079c4cb2349eff`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.fastgit
+- python313Packages.nbdev
+- python314Packages.fastgit
+- python314Packages.nbdev
