@@ -1,15 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.curl-cffi: skip failing tests
-Date: Wed, 19 Aug 2026 23:42:19 +0000
-Message-ID: <554405.c5349338112@nixpkgs.nixlore.dev>
-In-Reply-To: <554405@nixpkgs.nixlore.dev>
-References: <554405@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: nix-tree
+Date: Wed, 19 Aug 2026 23:42:30 +0000
+Message-ID: <554305.c5349339937@nixpkgs.nixlore.dev>
+In-Reply-To: <554305@nixpkgs.nixlore.dev>
+References: <554305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554405#issuecomment-5349338112
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554305#issuecomment-5349339937
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900 LGTM here. Could you merge?
+ok with `justStaticExecutables` it is actually reproducible with ghc912, so i think this should just be punted to when that becoming default gets merged
+
+https://github.com/NixOS/nixpkgs/pull/521260
