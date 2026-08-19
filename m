@@ -1,48 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nyakase" <nyakase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] code-cursor: 3.15.6 -> 3.16.29
-Date: Wed, 19 Aug 2026 06:36:24 +0000
-Message-ID: <554198.patch.31740a5e58d5@nixpkgs.nixlore.dev>
-In-Reply-To: <554198@nixpkgs.nixlore.dev>
-References: <554198@nixpkgs.nixlore.dev>
+Subject: Re: bluesky-pds: Regular crashes from better_sqlite3
+Date: Wed, 19 Aug 2026 06:37:42 +0000
+Message-ID: <554101.c5338464817@nixpkgs.nixlore.dev>
+In-Reply-To: <554101@nixpkgs.nixlore.dev>
+References: <554101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554198/commits/31740a5e58d5fbfa11d1b3932a58d34f054c2726
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554101#issuecomment-5338464817
+X-GitHub-Login: nyakase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/code-cursor/sources.json | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+> Google gemini suggests this is due to a version mismatch in the `node` version `better_sqlite.node` was built with.
 
-diff --git a/pkgs/by-name/co/code-cursor/sources.json b/pkgs/by-name/co/code-cursor/sources.json
-index d73f65848d69..e2f933623e54 100644
---- a/pkgs/by-name/co/code-cursor/sources.json
-+++ b/pkgs/by-name/co/code-cursor/sources.json
-@@ -1,18 +1,18 @@
- {
--  "version": "3.15.6",
-+  "version": "3.16.29",
-   "vscodeVersion": "1.128.0",
-   "sources": {
-     "x86_64-linux": {
--      "url": "https://downloads.cursor.com/production/a1f686545fd0ce8917bbd2449f733551a9bce420/linux/x64/Cursor-3.15.6-x86_64.AppImage",
--      "hash": "sha256-DPwLMxdktKV3UlDk8as2UTPAJlpscRBxcUPWixKtxTQ="
-+      "url": "https://downloads.cursor.com/production/6246455961129c32969845e00aa25d87ae926ec9/linux/x64/Cursor-3.16.29-x86_64.AppImage",
-+      "hash": "sha256-I7qQxcbNBDiWPyh0WUEOwVfRVT8IjtVYsErZfr+NH6U="
-     },
-     "aarch64-linux": {
--      "url": "https://downloads.cursor.com/production/a1f686545fd0ce8917bbd2449f733551a9bce420/linux/arm64/Cursor-3.15.6-aarch64.AppImage",
--      "hash": "sha256-XXkl0VsH0LJZArtYPfiMUZPViwfXS8GIOn0kLjA/Zic="
-+      "url": "https://downloads.cursor.com/production/6246455961129c32969845e00aa25d87ae926ec9/linux/arm64/Cursor-3.16.29-aarch64.AppImage",
-+      "hash": "sha256-uRtoZCqHGPnpIxHRP2CkNsp45W6rUWNS2ZvZ3BvzIWI="
-     },
-     "aarch64-darwin": {
--      "url": "https://downloads.cursor.com/production/a1f686545fd0ce8917bbd2449f733551a9bce420/darwin/arm64/Cursor-darwin-arm64.dmg",
--      "hash": "sha256-3q70/5DiNcf0wKo7fEvYnkccgnqVRYbaKqzg70S7QKg="
-+      "url": "https://downloads.cursor.com/production/6246455961129c32969845e00aa25d87ae926ec9/darwin/arm64/Cursor-darwin-arm64.dmg",
-+      "hash": "sha256-izLrxUwVp0UihiqFZHhBnd5NXuDLvr+818EEat/K7og="
-     }
-   }
- }
+For me these crashes stopped when I swapped to Node 22 like so:
+
+```nix
+services.bluesky-pds.package = pkgs.bluesky-pds.override { nodejs_24 = pkgs.nodejs_22; };
+```
+
+I haven't taken the time to look into the root cause either, but after doing this my PDS has been up for three days, before it would explode every few minutes. You could try it as a workaround as well.
