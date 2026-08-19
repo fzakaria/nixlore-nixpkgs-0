@@ -1,39 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python3Packages.sanic: 25.12.0 -> 25.12.1
-Date: Wed, 19 Aug 2026 10:14:41 +0000
-Message-ID: <554240.patch.dce503760ade@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] google-chrome: 151.0.7922.137 -> 151.0.7922.169
+Date: Wed, 19 Aug 2026 10:14:42 +0000
+Message-ID: <554240.patch.0f689f84484f@nixpkgs.nixlore.dev>
 In-Reply-To: <554240@nixpkgs.nixlore.dev>
 References: <554240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/dce503760adedf00f00f4e2211ab5fe14ac04587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/0f689f84484fd97526051242893eeaba7bef35ca
 X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://chromereleases.googleblog.com/2026/08/stable-channel-update-for-desktop_0826575033.html
 ---
- pkgs/development/python-modules/sanic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/go/google-chrome/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
-index daa420fb67f0..339b9e3d8f72 100644
---- a/pkgs/development/python-modules/sanic/default.nix
-+++ b/pkgs/development/python-modules/sanic/default.nix
-@@ -26,14 +26,14 @@
+diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+index 36d9088b2269..247a3590dcba 100644
+--- a/pkgs/by-name/go/google-chrome/package.nix
++++ b/pkgs/by-name/go/google-chrome/package.nix
+@@ -179,7 +179,7 @@ let
  
- buildPythonPackage rec {
-   pname = "sanic";
--  version = "25.12.0";
-+  version = "25.12.1";
-   pyproject = true;
+   linux = stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit pname meta passthru;
+-    version = "151.0.7922.137";
++    version = "151.0.7922.169";
  
-   src = fetchFromGitHub {
-     owner = "sanic-org";
-     repo = "sanic";
-     tag = "v${version}";
--    hash = "sha256-ygMTULkavd/5Mqxn/iS1TC29hfFcF6q3/kT8S7V1Xdo=";
-+    hash = "sha256-0P5UyLi9W5maoR1EpRxfhysckDWpjgmqndgxsVHm47c=";
-   };
+     src =
+       let
+@@ -194,8 +194,8 @@ let
+         url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_${debArch}.deb";
+         hash =
+           {
+-            amd64 = "sha256-5tq/BEz5zQJ5z+hu+kMWgsGL/AbQYznOBVqqh66HFyc=";
+-            arm64 = "sha256-0Omn4kXbMG80PWYw5NSs14JcUysN91wG0iWMgyFoD6E=";
++            amd64 = "sha256-ZXJHgxBVPLJf3LS6L7VFm0csLHZfX2jpg31JZOiofx4=";
++            arm64 = "sha256-NpDBP9/1QDQmQyw0is+d4InfN4Jd9UDYZ5eBLiViRe0=";
+           }
+           .${debArch};
+       };
+@@ -300,11 +300,11 @@ let
  
-   # test compat for testing with pytest-asyncio
+   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit pname meta passthru;
+-    version = "151.0.7922.138";
++    version = "151.0.7922.170";
+ 
+     src = fetchurl {
+-      url = "http://dl.google.com/release2/chrome/guybfazgqqaxifu4eaufmhd2i4_151.0.7922.138/GoogleChrome-151.0.7922.138.dmg";
+-      hash = "sha256-9iXev++hJo/uFY/UnR1NRijIdVy6ARAyiDt4rLUFdvU=";
++      url = "http://dl.google.com/release2/chrome/oobj5s6xs5tixuplghhpfgmuym_151.0.7922.170/GoogleChrome-151.0.7922.170.dmg";
++      hash = "sha256-tSsFGs9BmlnzMAoavP+EoPwnf7N0mo/ys1X5JZWpIaY=";
+     };
+ 
+     dontPatch = true;
