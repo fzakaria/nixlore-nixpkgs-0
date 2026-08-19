@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gnureadline: 8.2.13 -> 8.3.3
-Date: Fri, 14 Aug 2026 18:21:12 +0000
-Message-ID: <478836.closed.1786731672@nixpkgs.nixlore.dev>
-In-Reply-To: <478836@nixpkgs.nixlore.dev>
-References: <478836@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dmd
+Date: Wed, 19 Aug 2026 14:24:22 +0000
+Message-ID: <479037.closed.1787149462@nixpkgs.nixlore.dev>
+In-Reply-To: <479037@nixpkgs.nixlore.dev>
+References: <479037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/478836
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479037
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
