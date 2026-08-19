@@ -1,15 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "moonpiedumplings" <moonpiedumplings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iwe: 0.1.3 -> 0.19.1
-Date: Sun, 16 Aug 2026 21:05:39 +0000
-Message-ID: <521795.merged.1786914339@nixpkgs.nixlore.dev>
-In-Reply-To: <521795@nixpkgs.nixlore.dev>
-References: <521795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quarto: fix #256074
+Date: Wed, 19 Aug 2026 05:12:27 +0000
+Message-ID: <521713.c5337813674@nixpkgs.nixlore.dev>
+In-Reply-To: <521713@nixpkgs.nixlore.dev>
+References: <521713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521795
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521713#issuecomment-5337813674
+X-GitHub-Login: moonpiedumplings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e70ff92dcf039e5c23ccee3953226543c787fa7e.
+Okay it looks like a fix for the original vscode issue was implemented, but the pandoc version mismatch is still an issue so I will create a new pull request for that one. Closing this one.
+
+https://github.com/NixOS/nixpkgs/pull/549623
