@@ -1,15 +1,18 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "w-lfchen" <w-lfchen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sublime4-dev: 4206 -> 4207
-Date: Wed, 19 Aug 2026 21:23:48 +0000
-Message-ID: <554311.merged.1787174628@nixpkgs.nixlore.dev>
-In-Reply-To: <554311@nixpkgs.nixlore.dev>
-References: <554311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obsidian: add startupWMClass to desktop item
+Date: Wed, 19 Aug 2026 21:24:07 +0000
+Message-ID: <554467.r4976877640@nixpkgs.nixlore.dev>
+In-Reply-To: <554467@nixpkgs.nixlore.dev>
+References: <554467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554311
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554467#pullrequestreview-4976877640
+X-GitHub-Login: w-lfchen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccd4d61540fd6129f635f974bf7dc1aa670e0977.
+Changes requested.
+
+how did you determine the wm class?
+as far as i can tell, it should just be `obsidian`
