@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lprobe: 0.1.9 -> 0.2.0
-Date: Wed, 19 Aug 2026 16:48:17 +0000
-Message-ID: <554368.patch.6bdb504ce1e8@nixpkgs.nixlore.dev>
-In-Reply-To: <554368@nixpkgs.nixlore.dev>
-References: <554368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rs-reticulum: 1.1.0 -> 1.2.0
+Date: Wed, 19 Aug 2026 16:48:46 +0000
+Message-ID: <554301.c5345246383@nixpkgs.nixlore.dev>
+In-Reply-To: <554301@nixpkgs.nixlore.dev>
+References: <554301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554368/commits/6bdb504ce1e8677aa4b98f8bbf28853d6a517ec4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554301#issuecomment-5345246383
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lp/lprobe/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lp/lprobe/package.nix b/pkgs/by-name/lp/lprobe/package.nix
-index 56c63b8dde02..043b3fa94f0d 100644
---- a/pkgs/by-name/lp/lprobe/package.nix
-+++ b/pkgs/by-name/lp/lprobe/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "lprobe";
--  version = "0.1.9";
-+  version = "0.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "fivexl";
-     repo = "lprobe";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eR4WJD0Wa1+erwrmZBfH3wD1iSjH9s33nxaO+6bwMGE=";
-+    hash = "sha256-JDZgjtXfWte4+rTNv4o7pKc4SnqLZkmh3NvEd5X4yGM=";
-   };
- 
--  vendorHash = "sha256-kA4vXOOaQicjaoQeQest1NPAXXK4hmMXz2uFo4QGWO8=";
-+  vendorHash = "sha256-r5qKJ3Pd99yyBf4Eugz21UXO8IamutomdEy3aCor+sI=";
- 
-   buildInputs = [
-     libpcap
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 554301`
+Commit: [`14b687156d3b9040891b166d607b16752bfde428`](https://github.com/NixOS/nixpkgs/commit/14b687156d3b9040891b166d607b16752bfde428) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/14b687156d3b9040891b166d607b16752bfde428..pull/554301/head))
+Merge: [`bb63b532c356af52b9ebe223dccd76305c20c4a2`](https://github.com/NixOS/nixpkgs/commit/bb63b532c356af52b9ebe223dccd76305c20c4a2)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/32276058659/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- rs-lxmf
+
+  :white_check_mark: 1 package built:
+
+- rs-reticulum
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- rs-lxmf
+
+  :white_check_mark: 1 package built:
+
+- rs-reticulum
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- rs-lxmf
+
+  :white_check_mark: 1 package built:
+
+- rs-reticulum
