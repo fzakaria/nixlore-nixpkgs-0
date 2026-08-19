@@ -1,15 +1,15 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onesixtyone: 0.3.4-unstable-2025-08-30 -> 0.3.4
-Date: Wed, 19 Aug 2026 20:47:33 +0000
-Message-ID: <554455.closed.1787172453@nixpkgs.nixlore.dev>
-In-Reply-To: <554455@nixpkgs.nixlore.dev>
-References: <554455@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: drop ffmpeg_4
+Date: Wed, 19 Aug 2026 20:48:25 +0000
+Message-ID: <554358.c5347818119@nixpkgs.nixlore.dev>
+In-Reply-To: <554358@nixpkgs.nixlore.dev>
+References: <554358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554455
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554358#issuecomment-5347818119
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+As for mediastreamer2, my gut instinct is that we'll have to vendor ffmpeg_4 as a sub package of `linphonePackages` then. Afaik mediastreamer2 uses it for call recording and video conferences, so it's pretty much integral.
