@@ -1,17 +1,27 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "Granddave" <Granddave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pokemmo-installer: broken / outdated
-Date: Wed, 19 Aug 2026 16:37:04 +0000
-Message-ID: <554057.c5345124294@nixpkgs.nixlore.dev>
-In-Reply-To: <554057@nixpkgs.nixlore.dev>
-References: <554057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keeper-gui: init at 18.6.6
+Date: Wed, 19 Aug 2026 16:37:25 +0000
+Message-ID: <554345.rc3814911545@nixpkgs.nixlore.dev>
+In-Reply-To: <554345.patch.1ef11574c439@nixpkgs.nixlore.dev>
+References: <554345@nixpkgs.nixlore.dev> <554345.patch.1ef11574c439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554057#issuecomment-5345124294
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554345#discussion_r3814911545
+X-GitHub-Login: Granddave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah looking into it more, I think we're going to have to use `buildFHSEnv`.
+> diff --git a/pkgs/by-name/ke/keeper-gui/package.nix b/pkgs/by-name/ke/keeper-gui/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  pcsclite,
+> +  libgbm,
+> +  libnotify,
+> +  libdrm,
+> +  gvfs,
+> +}:
+> +let
+> +  pname = "keeperpasswordmanager";
 
-I was hoping a jar file would just be embedded in the ELF file that we could extract with `unzip ./main/bin/linux/x64/PokeMMO` or run directly with `java ./main/bin/linux/x64/PokeMMO`, but it looks like that's not the case.
+I think this should match the package directory, i.e. `keeper-gui`?
