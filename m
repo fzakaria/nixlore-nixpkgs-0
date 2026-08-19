@@ -1,27 +1,15 @@
-From: "BenRaz123" <BenRaz123@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware.printers: add ensureClasses option
-Date: Wed, 19 Aug 2026 03:12:23 +0000
-Message-ID: <524127.rc3809766616@nixpkgs.nixlore.dev>
-In-Reply-To: <524127.rc3790750739@nixpkgs.nixlore.dev>
-References: <524127@nixpkgs.nixlore.dev> <524127.rc3790750739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] context-mode: init at 1.0.143
+Date: Wed, 19 Aug 2026 14:50:07 +0000
+Message-ID: <524065.merged.1787151007@nixpkgs.nixlore.dev>
+In-Reply-To: <524065@nixpkgs.nixlore.dev>
+References: <524065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524127#discussion_r3809766616
-X-GitHub-Login: BenRaz123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524065
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/printers.nix b/nixos/modules/hardware/printers.nix
-> @@ -53,6 +127,72 @@ in
-> [...]
-> +          not delete any classes that have been removed from the list. In order
-> +          to list classes you can use {command}`lpstat -c`. It will list any
-> +          classes without members as having a member titled `unknown`. Print
-> +          jobs to empty classes will silently fail. In order to remove a class,
-> +          run {command}`lpadmin -x <class name>`. Classes can still be added
-> +          manually. For more on classes see
-> +          <https://www.cups.org/doc/admin.html#CLASSES>, or {command}`man
-> +          lpadmin`.
-
-Fixed.
+Merged into master as 0c9e60f9bc39929018583143e4ab36c84ea2e29d.
