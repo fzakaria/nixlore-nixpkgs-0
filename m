@@ -1,22 +1,24 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk=5F6=5F0:_2.52.5_=E2=86=92_2.52.6?=
-Date: Wed, 19 Aug 2026 17:09:30 +0000
-Message-ID: <554338.r4974807087@nixpkgs.nixlore.dev>
-In-Reply-To: <554338@nixpkgs.nixlore.dev>
-References: <554338@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] element-{web,desktop}: 1.12.24 -> 1.12.26
+Date: Wed, 19 Aug 2026 17:09:32 +0000
+Message-ID: <554375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554338#pullrequestreview-4974807087
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554375
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #554191.
 
-- Diff LGTM
-- Verified that all of `webkitgtk_{6_0,4_1}` build on `x86_64-linux`
-- Verified that `epiphany` (revdep of `webkitgtk_6_0`) and `devhelp` (revdep of `webkitgtk_4_1`) build on `x86_64-linux`
-- Verified basic functionality of `epiphany` and `devhelp` on `x86_64-linux`
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554375
+base-commit: 1d79e9bec03de888a4069ba7614f6535b9af2b48
