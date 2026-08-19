@@ -1,19 +1,15 @@
-From: "AdrielVelazquez" <AdrielVelazquez@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_antigravity-cli_1.1.13_=E2=86=92_1.1.15?=
-Date: Wed, 19 Aug 2026 12:47:28 +0000
-Message-ID: <554293.c5342308500@nixpkgs.nixlore.dev>
-In-Reply-To: <554293@nixpkgs.nixlore.dev>
-References: <554293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-server-memory: 2026.7.4 -> 2026.8.18
+Date: Wed, 19 Aug 2026 12:47:55 +0000
+Message-ID: <554212.merged.1787143675@nixpkgs.nixlore.dev>
+In-Reply-To: <554212@nixpkgs.nixlore.dev>
+References: <554212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554293#issuecomment-5342308500
-X-GitHub-Login: AdrielVelazquez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554212
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have auto upgrades setup for Antigravity: Example PR
-
-Ryan will get to it eventually 
-
-https://github.com/NixOS/nixpkgs/pull/546139
+Merged into master as 38b22c6c3fe9e984a2d37ad764b801a1e7a925d0.
