@@ -1,17 +1,19 @@
-From: "salva09" <salva09@users.noreply.github.com>
+From: "mayl" <mayl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] COSMIC stable 1.6.0
-Date: Wed, 19 Aug 2026 13:21:23 +0000
-Message-ID: <554099.r4972565622@nixpkgs.nixlore.dev>
-In-Reply-To: <554099@nixpkgs.nixlore.dev>
-References: <554099@nixpkgs.nixlore.dev>
+Subject: Re: sd-card.nix: `systemd.services.expand-root-partition.script` might fail
+Date: Wed, 19 Aug 2026 13:23:57 +0000
+Message-ID: <554294.c5342761962@nixpkgs.nixlore.dev>
+In-Reply-To: <554294@nixpkgs.nixlore.dev>
+References: <554294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554099#pullrequestreview-4972565622
-X-GitHub-Login: salva09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554294#issuecomment-5342761962
+X-GitHub-Login: mayl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is frustrating.  I wish I still had the system that gave me problems with the old MAJ:MIN way to see if this works in that case.  The issue I had that promoted my PR was a little different.  "MIN" would usually, but not always corresponded to the partition number that should expand.  Is there any chance that would happen here?
 
-Reviewed-by: salva09 <salva09@users.noreply.github.com>
+There still seems like there must be _some_ race condition since eventually PARTN gives the right answer, just not with udev apparently...
+
+Sorry my PR messed this up for you...
