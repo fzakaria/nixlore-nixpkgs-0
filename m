@@ -1,33 +1,28 @@
-From: "Leon Klingele" <git@leonklingele.de>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] go_latest: 1.26 -> 1.27
-Date: Wed, 19 Aug 2026 17:00:11 +0000
-Message-ID: <554374.patch.a3117e433158@nixpkgs.nixlore.dev>
-In-Reply-To: <554374@nixpkgs.nixlore.dev>
-References: <554374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.12.24 -> 1.12.26
+Date: Wed, 19 Aug 2026 17:03:01 +0000
+Message-ID: <554191.c5345417025@nixpkgs.nixlore.dev>
+In-Reply-To: <554191@nixpkgs.nixlore.dev>
+References: <554191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554374/commits/a3117e4331589e8b12949f78276a009d92c5b3e6
-X-GitHub-Login: leonklingele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554191#issuecomment-5345417025
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 27adc7d04487..b3004334b474 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6871,8 +6871,8 @@ with pkgs;
-   go = go_1_26;
-   buildGoModule = buildGo126Module;
- 
--  go_latest = go_1_26;
--  buildGoLatestModule = buildGo126Module;
-+  go_latest = go_1_27;
-+  buildGoLatestModule = buildGo127Module;
- 
-   go_1_25 = callPackage ../development/compilers/go/1.25.nix { };
-   buildGo125Module = callPackage ../build-support/go/module.nix {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554191`
+Commit: `21f5dea20822510bf6fad06764b17d25366d798a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- element-desktop
+- element-web (element-web-unwrapped)
