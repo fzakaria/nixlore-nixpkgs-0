@@ -1,29 +1,15 @@
-From: "Kira Bruneau" <kira.bruneau@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pokemmo-installer: mark as broken
-Date: Wed, 19 Aug 2026 18:30:07 +0000
-Message-ID: <554399.patch.d4e532448e45@nixpkgs.nixlore.dev>
-In-Reply-To: <554399@nixpkgs.nixlore.dev>
-References: <554399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-posh: 30.6.4 -> 30.6.5
+Date: Wed, 19 Aug 2026 18:30:08 +0000
+Message-ID: <554364.merged.1787164208@nixpkgs.nixlore.dev>
+In-Reply-To: <554364@nixpkgs.nixlore.dev>
+References: <554364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554399/commits/d4e532448e45582212d5d311d49786d8313cf050
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554364
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/pokemmo-installer/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/po/pokemmo-installer/package.nix b/pkgs/by-name/po/pokemmo-installer/package.nix
-index 3a57de350668..d34ce9595d4f 100644
---- a/pkgs/by-name/po/pokemmo-installer/package.nix
-+++ b/pkgs/by-name/po/pokemmo-installer/package.nix
-@@ -69,5 +69,6 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [ kira-bruneau ];
-     platforms = lib.platforms.linux;
-     mainProgram = "pokemmo-installer";
-+    broken = true;
-   };
- })
+Merged into master as 23ee717ddbc3a162c80d3fd5506f5a7f30516c97.
