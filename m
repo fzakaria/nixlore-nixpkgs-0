@@ -1,30 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbeans: 30 -> 31
-Date: Wed, 19 Aug 2026 20:41:57 +0000
-Message-ID: <554423.c5347753726@nixpkgs.nixlore.dev>
-In-Reply-To: <554423@nixpkgs.nixlore.dev>
-References: <554423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karlyriceditor: bump ffmpeg_4 -> ffmpeg_7-headless
+Date: Wed, 19 Aug 2026 20:43:46 +0000
+Message-ID: <554462.c5347772130@nixpkgs.nixlore.dev>
+In-Reply-To: <554462@nixpkgs.nixlore.dev>
+References: <554462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554423#issuecomment-5347753726
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554462#issuecomment-5347772130
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kashw2 wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kashw2 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 554462`
+Commit: [`61ff863b730af28538b8d8b2f4de7a4a2218e10c`](https://github.com/NixOS/nixpkgs/commit/61ff863b730af28538b8d8b2f4de7a4a2218e10c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/61ff863b730af28538b8d8b2f4de7a4a2218e10c..pull/554462/head))
+Merge: [`019ad9c0b8cd55adcc56b9814caebb39ad74f32f`](https://github.com/NixOS/nixpkgs/commit/019ad9c0b8cd55adcc56b9814caebb39ad74f32f)
+
+Triggered by @Letgamer (62446107)
+Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/32299744500/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- karlyriceditor
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- karlyriceditor
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
