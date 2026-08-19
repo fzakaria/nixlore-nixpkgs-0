@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] directx-shader-compiler: 1.10.2605.24 -> 1.10.2605.37
-Date: Wed, 19 Aug 2026 10:13:09 +0000
-Message-ID: <551875.merged.1787134389@nixpkgs.nixlore.dev>
-In-Reply-To: <551875@nixpkgs.nixlore.dev>
-References: <551875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] gst_all_1.gst-plugins-bad: refactor mesonFlags and add support for additional plugins
+Date: Wed, 19 Aug 2026 11:56:54 +0000
+Message-ID: <551844.rc3812716119@nixpkgs.nixlore.dev>
+In-Reply-To: <551844.rc3806824313@nixpkgs.nixlore.dev>
+References: <551844@nixpkgs.nixlore.dev> <551844.rc3806824313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551875
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551844#discussion_r3812716119
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e4e3b738daa24d07b36e4018e4b1e35ebae15e0.
+> diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+> @@ -112,8 +112,30 @@
+> [...]
+> +  shaderc,
+> +  libxkbcommon,
+> +  # disabled by default for now to reduce closure size
+> +  onnxSupport ? false && lib.meta.availableOn stdenv.hostPlatform onnxruntime,
+> +  onnxruntime,
+> +  # build additional plugins that are rarely used
+> +  # transitional flag until we move to a gst-plugins-rs style plugin selection system
+> +  enableAdditionalPlugins ? false,
+
+done
