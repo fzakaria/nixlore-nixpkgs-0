@@ -1,24 +1,37 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] signal-export: 3.8.3 -> 3.9.1
-Date: Wed, 19 Aug 2026 00:02:20 +0000
-Message-ID: <554120.r4967189457@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python311: 3.11.15 -> 3.11.16
+Date: Wed, 19 Aug 2026 00:02:21 +0000
+Message-ID: <554120.patch.7e8abe3eb489@nixpkgs.nixlore.dev>
 In-Reply-To: <554120@nixpkgs.nixlore.dev>
 References: <554120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554120#pullrequestreview-4967189457
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554120/commits/7e8abe3eb489cc5f69b410c37c38652561485994
+X-GitHub-Login: isolatedwebappdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+https://docs.python.org/release/3.11.16/whatsnew/changelog.html
+(cherry picked from commit 937cdf10634cb59d21698638e7bc510ad529273c)
+---
+ pkgs/development/interpreters/python/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-The PR's base branch is set to `master`, but 7984 commits from the `release-26.05` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `release-26.05` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `master` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/release-26.05 HEAD)
-  git rebase --onto e6d53f7285670deed92664195e695e9a1f212331 c69ae8fb8faeb3472fd11234ba55a70ac3601f9b
-  git push --force-with-lease
-  ```
+diff --git a/pkgs/development/interpreters/python/default.nix b/pkgs/development/interpreters/python/default.nix
+index ea04b0c60bd1..b377eaf6d1f1 100644
+--- a/pkgs/development/interpreters/python/default.nix
++++ b/pkgs/development/interpreters/python/default.nix
+@@ -47,10 +47,10 @@
+       sourceVersion = {
+         major = "3";
+         minor = "11";
+-        patch = "15";
++        patch = "16";
+         suffix = "";
+       };
+-      hash = "sha256-JyF53dmi5BoPyOQuM9+9ygs3EapavzctPy1RVD0JtiU=";
++      hash = "sha256-kbzev93iOaADrpNzin/OD5Iw/uXEvCuG9uboxvmKq+g=";
+       inherit passthruFun;
+     };
+ 
