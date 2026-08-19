@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildkite-cli: 3.54.2 -> 3.56.0
-Date: Wed, 19 Aug 2026 22:57:27 +0000
-Message-ID: <554507.patch.daca5b2edf89@nixpkgs.nixlore.dev>
-In-Reply-To: <554507@nixpkgs.nixlore.dev>
-References: <554507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flycast: 2.6 -> 2.7
+Date: Wed, 19 Aug 2026 22:58:33 +0000
+Message-ID: <554383.c5349010022@nixpkgs.nixlore.dev>
+In-Reply-To: <554383@nixpkgs.nixlore.dev>
+References: <554383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554507/commits/daca5b2edf89050479429c54a51879982f559095
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554383#issuecomment-5349010022
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buildkite-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@tallesCoelho wants to merge this PR.
 
-diff --git a/pkgs/by-name/bu/buildkite-cli/package.nix b/pkgs/by-name/bu/buildkite-cli/package.nix
-index d9e28154027f..b9886e234403 100644
---- a/pkgs/by-name/bu/buildkite-cli/package.nix
-+++ b/pkgs/by-name/bu/buildkite-cli/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "buildkite-cli";
--  version = "3.54.2";
-+  version = "3.56.0";
- 
-   src = fetchFromGitHub {
-     owner = "buildkite";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VnahUKqJiGjnvBeTY+6CTZidGyH1betUyWQGVXl7reI=";
-+    hash = "sha256-0uweV02iKO0YExDTgmBRSSusOEixeNH6J45u6H+r2Ws=";
-   };
- 
--  vendorHash = "sha256-ttEJqnImFRq7n03eGssx+oyhtVJ6xVst1yaZ2fhXgkc=";
-+  vendorHash = "sha256-wALIpmkjlnFT1Z99YrT1DfXCkG2C9ThOfX/LuJMsr7Y=";
- 
-   ldflags = [
-     "-s"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tallesCoelho is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tallesCoelho is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
