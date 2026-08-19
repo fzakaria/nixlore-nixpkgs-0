@@ -1,39 +1,47 @@
-From: "Jack Rosenberg" <github@jackr.eu>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] fosrl-pangolin: pin nodejs to fix coredump
-Date: Wed, 19 Aug 2026 00:02:26 +0000
-Message-ID: <554120.patch.9b44e49d0de6@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] nixos/miniflux: fix AppArmor profile
+Date: Wed, 19 Aug 2026 00:02:27 +0000
+Message-ID: <554120.patch.8920474c9e3a@nixpkgs.nixlore.dev>
 In-Reply-To: <554120@nixpkgs.nixlore.dev>
 References: <554120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554120/commits/9b44e49d0de68bd2017cfafa72880e3844387a5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554120/commits/8920474c9e3a765b7ffebc842881f7d392f45c71
 X-GitHub-Login: isolatedwebappdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d2c280eeeb0409bad4ad2f12b9e835195c48276b)
+(cherry picked from commit 72f451bd01d7804715ee124152ac7e9bfb174b7e)
 ---
- pkgs/by-name/fo/fosrl-pangolin/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/modules/services/web-apps/miniflux.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fo/fosrl-pangolin/package.nix b/pkgs/by-name/fo/fosrl-pangolin/package.nix
-index cd7d05205f09..7f73cd3d3690 100644
---- a/pkgs/by-name/fo/fosrl-pangolin/package.nix
-+++ b/pkgs/by-name/fo/fosrl-pangolin/package.nix
-@@ -9,6 +9,7 @@
-   edition ? "oss",
-   environmentVariables ? { },
-   nixosTests,
-+  nodejs_22,
- }:
+diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
+index 2130427813f5..412426a217f0 100644
+--- a/nixos/modules/services/web-apps/miniflux.nix
++++ b/nixos/modules/services/web-apps/miniflux.nix
+@@ -214,7 +214,13 @@ in
+       abi <abi/4.0>,
+       include <tunables/global>
  
- assert lib.assertOneOf "databaseType" databaseType [
-@@ -47,6 +48,7 @@ buildNpmPackage (finalAttrs: {
-     hash = "sha256-LR4UO2xrTLKmemDVsJWtEQoV2bDy6U2ahxTtA+SDymI=";
-   };
- 
-+  nodejs = nodejs_22;
-   npmDepsFetcherVersion = 2;
-   npmDepsHash = "sha256-EBectG1zNdUb30SlhAzy9rCwF/mYHAV4HZTRbk2CbDY=";
- 
+-      profile ${cfg.package}/bin/miniflux {
++      # Flag `attach_disconnected` is necessary
++      # because the PostgreSQL socket path appears
++      # as a "disconnected" path: `run/postgresql/.s.PGSQL.XXXX`,
++      # without the trailing slash, which AppArmor can't resolve.
++      # The flag prepends a `/`, which isn't recommended,
++      # but there aren't any alternative currently.
++      profile ${cfg.package}/bin/miniflux flags=(attach_disconnected) {
+         include <abstractions/base>
+         include <abstractions/nameservice>
+         include <abstractions/ssl_certs>
+@@ -222,6 +228,8 @@ in
+         include "${pkgs.apparmorRulesFromClosure { name = "miniflux"; } cfg.package}"
+         ${cfg.package}/bin/miniflux r,
+         /run/miniflux/** rw,
++        /run/postgresql/.s.PGSQL.* rw,
++        /run/credentials/** r,
+         include if exists <local/bin.miniflux>
+       }
+     '';
