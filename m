@@ -1,17 +1,27 @@
-From: "BenChand" <BenChand@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kbld: 0.47.3 -> 0.49.1
-Date: Wed, 19 Aug 2026 22:33:18 +0000
-Message-ID: <554493.r4977315776@nixpkgs.nixlore.dev>
-In-Reply-To: <554493@nixpkgs.nixlore.dev>
-References: <554493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] froide: 0-unstable-2025-09-10 -> 0-unstable-2026-08-19
+Date: Wed, 19 Aug 2026 22:33:49 +0000
+Message-ID: <554476.c5348802330@nixpkgs.nixlore.dev>
+In-Reply-To: <554476@nixpkgs.nixlore.dev>
+References: <554476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554493#pullrequestreview-4977315776
-X-GitHub-Login: BenChand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554476#issuecomment-5348802330
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: BenChand <BenChand@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554476 --package nixosTests.froide-govplan`
+Commit: `94f26dfad310e487597904fe1b911d484d2d93a0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.froide-govplan
