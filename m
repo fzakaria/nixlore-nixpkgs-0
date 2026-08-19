@@ -1,17 +1,15 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysmart: patch to support chardet v6
-Date: Wed, 19 Aug 2026 07:17:09 +0000
-Message-ID: <554203.r4969398851@nixpkgs.nixlore.dev>
-In-Reply-To: <554203@nixpkgs.nixlore.dev>
-References: <554203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upsun: 5.10.8 -> 5.11.0
+Date: Wed, 19 Aug 2026 07:19:15 +0000
+Message-ID: <554067.merged.1787123955@nixpkgs.nixlore.dev>
+In-Reply-To: <554067@nixpkgs.nixlore.dev>
+References: <554067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554203#pullrequestreview-4969398851
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554067
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nyanloutre <nyanloutre@users.noreply.github.com>
+Merged into master as 5987146ff1aa9a709903f827691c660161725ccd.
