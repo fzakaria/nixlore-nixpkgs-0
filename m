@@ -1,1396 +1,297 @@
 From: "Skye Soss" <skye@soss.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hyphanet: rename from freenet
-Date: Wed, 19 Aug 2026 22:18:04 +0000
-Message-ID: <554495.patch.cb50ea9246e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/hyphanet: rename from freenet
+Date: Wed, 19 Aug 2026 22:18:05 +0000
+Message-ID: <554495.patch.ed67a1e3aaaa@nixpkgs.nixlore.dev>
 In-Reply-To: <554495@nixpkgs.nixlore.dev>
 References: <554495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554495/commits/cb50ea9246e4075bd7eab484b46e69559318d4b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554495/commits/ed67a1e3aaaa0a03b7e8a3dcf56dcab7ecc518fa
 X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream Freenet has rebranded to Hyphanet, see
-https://www.hyphanet.org/freenet-renamed-to-hyphanet.html
+Renames the `services.freenet` module to `services.hyphanet`. The
+`freenet` user, group and data directory are renamed to `hyphanet`
+starting with 26.11. The uid and gid are now dynamically allocated with
+systemd-sysusers.
 ---
- pkgs/by-name/fr/freenet/deps.json        | 531 -----------------------
- pkgs/by-name/fr/freenet/freenetWrapper   |  22 -
- pkgs/by-name/fr/freenet/package.nix      | 104 -----
- pkgs/by-name/hy/hyphanet/deps.json       | 531 +++++++++++++++++++++++
- pkgs/by-name/hy/hyphanet/hyphanetWrapper |  22 +
- pkgs/by-name/hy/hyphanet/package.nix     | 106 +++++
- pkgs/top-level/aliases.nix               |   1 +
- 7 files changed, 660 insertions(+), 657 deletions(-)
- delete mode 100644 pkgs/by-name/fr/freenet/deps.json
- delete mode 100755 pkgs/by-name/fr/freenet/freenetWrapper
- delete mode 100644 pkgs/by-name/fr/freenet/package.nix
- create mode 100644 pkgs/by-name/hy/hyphanet/deps.json
- create mode 100755 pkgs/by-name/hy/hyphanet/hyphanetWrapper
- create mode 100644 pkgs/by-name/hy/hyphanet/package.nix
+ doc/release-notes/rl-2611.section.md          |  4 ++
+ nixos/modules/misc/ids.nix                    |  4 +-
+ nixos/modules/module-list.nix                 |  2 +-
+ nixos/modules/services/networking/freenet.nix | 51 -----------------
+ .../modules/services/networking/hyphanet.nix  | 56 +++++++++++++++++++
+ nixos/tests/all-tests.nix                     |  2 +-
+ nixos/tests/freenet.nix                       | 21 -------
+ nixos/tests/hyphanet.nix                      | 21 +++++++
+ pkgs/top-level/aliases.nix                    |  2 +-
+ 9 files changed, 86 insertions(+), 77 deletions(-)
+ delete mode 100644 nixos/modules/services/networking/freenet.nix
+ create mode 100644 nixos/modules/services/networking/hyphanet.nix
+ delete mode 100644 nixos/tests/freenet.nix
+ create mode 100644 nixos/tests/hyphanet.nix
 
-diff --git a/pkgs/by-name/fr/freenet/deps.json b/pkgs/by-name/fr/freenet/deps.json
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 3098d694bb6b..96c37faa764c 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -172,6 +172,10 @@
+ 
+ - netbox plugins have been moved from the python3Packages to the netboxPlugins package set.
+ 
++- The `services.freenet` module has been renamed to `services.hyphanet`.
++  For more information, [see the project's website](https://www.hyphanet.org/freenet-renamed-to-hyphanet.html).
++  The `freenet` user, group and `/var/lib/freenet` data directory are renamed to `hyphanet` on systems with `system.stateVersion` at `26.11` or newer.
++
+ ## Other Notable Changes {#sec-nixpkgs-release-26.11-notable-changes}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+index a80947a02063..d216d7ad8e6d 100644
+--- a/nixos/modules/misc/ids.nix
++++ b/nixos/modules/misc/ids.nix
+@@ -124,7 +124,7 @@ in
+       datadog = 76;
+       lighttpd = 77;
+       lightdm = 78;
+-      freenet = 79;
++      # hyphanet = 79; # was freenet; dynamically allocated as of 2026-09-02
+       ircd = 80;
+       bacula = 81;
+       #almir = 82; # removed 2018-03-25, the almir package was removed in 30291227f2411abaca097773eedb49b8f259e297 during 2017-08
+@@ -466,7 +466,7 @@ in
+       datadog = 76;
+       lighttpd = 77;
+       lightdm = 78;
+-      freenet = 79;
++      # hyphanet = 79; # was freenet; dynamically allocated as of 2026-09-02
+       ircd = 80;
+       bacula = 81;
+       #almir = 82; # removed 2018-03-25, the almir package was removed in 30291227f2411abaca097773eedb49b8f259e297 during 2017-08
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 6ac0a1b5d255..d42b8e17e88a 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1242,7 +1242,6 @@
+   ./services/networking/firezone/relay.nix
+   ./services/networking/firezone/server.nix
+   ./services/networking/flannel.nix
+-  ./services/networking/freenet.nix
+   ./services/networking/freeradius.nix
+   ./services/networking/frp.nix
+   ./services/networking/frr.nix
+@@ -1271,6 +1270,7 @@
+   ./services/networking/htpdate.nix
+   ./services/networking/https-dns-proxy.nix
+   ./services/networking/hylafax/default.nix
++  ./services/networking/hyphanet.nix
+   ./services/networking/i2p.nix
+   ./services/networking/i2pd.nix
+   ./services/networking/icecream/daemon.nix
+diff --git a/nixos/modules/services/networking/freenet.nix b/nixos/modules/services/networking/freenet.nix
 deleted file mode 100644
-index 482956823504..000000000000
---- a/pkgs/by-name/fr/freenet/deps.json
+index c95eb5d271af..000000000000
+--- a/nixos/modules/services/networking/freenet.nix
 +++ /dev/null
-@@ -1,531 +0,0 @@
+@@ -1,51 +0,0 @@
 -{
-- "!comment": "This is a nixpkgs Gradle dependency lockfile. For more details, refer to the Gradle section in the nixpkgs manual.",
-- "!version": 1,
-- "https:/": {
--  "mvn.freenetproject.org/org/freenetproject#freenet-ext/29": {
--   "jar": "sha256-MvKz1r7t9UE36i+aPr72dmbXafCWawjNF/19tZuk158="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools#common/22.7.2": {
--   "jar": "sha256-6ttGKrkD+J2cPRFUxxHwRni3mSHGgmjTQYuba/NEMk4=",
--   "pom": "sha256-8zhO5T3Z3fYzOUMDUs3/+WY225ZP0mzxaNvVOt8fSQg="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools#dvlib/22.7.2": {
--   "jar": "sha256-/a4X4WbglSc1P37HGgt/PZPMBhxkf8p73ZZjJjO7Z+s=",
--   "pom": "sha256-Q1HWW5dIC0kjSGhulIFI7Hp/AOVXbZjC9DHPIBxDSpw="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools#sdk-common/22.7.2": {
--   "jar": "sha256-l/7SZpQEdLQTNBcmSalIWvV6Qqmsmrcm2S27X6SjPpU=",
--   "pom": "sha256-Ln4pJV6PBhvVs706Vj7/nqu2xqmLSIHwlpzklOkrhD4="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools#sdklib/22.7.2": {
--   "jar": "sha256-qFsaBA/dxaWEWjBuaOK4qx/+LFMS4buyoosTvxOE7RU=",
--   "pom": "sha256-mGlFT4xtSEwnyYC4eIETnMx/7/Q+7g+MGkhtsbXUPSM="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/build#builder-model/0.9.2": {
--   "jar": "sha256-Utfe2Ho/LgcOOyj3IdFPXtik4s6cVFlT2C3cp0XQ/pU=",
--   "pom": "sha256-8F2KJ7WoFcgydCbzj7DeW6zpgmAAtE4iR+vTxtcnw28="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/build#builder-test-api/0.9.2": {
--   "jar": "sha256-+i52Ho1fu3bUsVJVeE2nx89qaGW03e1IDXpCxvjqbgo=",
--   "pom": "sha256-c2xEI3eXn7+LDkxMnGSI6Gg7In6VIXekA6LH+4SB2Fg="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/build#builder/0.9.2": {
--   "jar": "sha256-Vbz5bMADnI7bU9GRVeq+1NfgGgkbZv6zrbb/acJ59Bk=",
--   "pom": "sha256-UaLeg+swvMwBEbTd3mkxvswC5HwpuqNgm9ErCm7kvvg="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/build#gradle/0.9.2": {
--   "jar": "sha256-gX/QEcuyw4yF/39EWHwTsUCoRUrfk3/Do/KKZggULII=",
--   "pom": "sha256-DCk9CiNuuQYLtf32UJGE98BPy2xFGXbKkS0LysbBt7Y="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/build#manifest-merger/22.7.2": {
--   "jar": "sha256-KUCCoJLJeibyMtC+EhCamQj7pI/dOfdkWTI2nONiD5Q=",
--   "pom": "sha256-yTWvDWMw7Lk41paAn7mIG5hMz07owjDEUP8nqVNIFv0="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/build/builder-model/0.9.2/builder-model-0.9.2.jar": {
--   "asc": "sha256-mvzW7dRcRrToD9jWhsDp1nwq2XVTZeOUx5/CYFLukfQ="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/build/builder-model/0.9.2/builder-model-0.9.2.pom": {
--   "asc": "sha256-n958l8bKaQ1Qx2r+bcAlndat8CwvZbZiNe+cxPi2MMQ="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/build/builder-test-api/0.9.2/builder-test-api-0.9.2.jar": {
--   "asc": "sha256-6v/kcHV6Usj90eieQgOgMl2b3q1LS1i6KJQItY/o2cg="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/build/builder-test-api/0.9.2/builder-test-api-0.9.2.pom": {
--   "asc": "sha256-Crh44ObdpB0SJ+h9M7pWIE/bYK4l5rrx0fak28HgSNI="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/build/builder/0.9.2/builder-0.9.2.jar": {
--   "asc": "sha256-ztAiK1VbDcSvFZ0j9rXrFVNf33Rhzrm8wzn5gPGvfzk="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/build/builder/0.9.2/builder-0.9.2.pom": {
--   "asc": "sha256-syEEuQm2v5Z8NNGANlh/myoZfi4OaIjjk4Al3x5ljYw="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/build/gradle/0.9.2/gradle-0.9.2.jar": {
--   "asc": "sha256-qyO5UMul04CKVrdOCBB+ouP1H03GgG9GFYI0dksRNHo="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/build/gradle/0.9.2/gradle-0.9.2.pom": {
--   "asc": "sha256-IgxhubDsggD6cinAXDC2WgyKq0rQpE7mQHSnTdkhKNE="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/build/gradle/maven-metadata": {
--   "xml": {
--    "groupId": "com.android.tools.build",
--    "lastUpdated": "20170306221012",
--    "release": "2.3.0"
--   }
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/build/manifest-merger/22.7.2/manifest-merger-22.7.2.jar": {
--   "asc": "sha256-l7sOFoQMAzDBHZmJAI4oAcEMEj8IZDkULMZpj4+RkEE="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/build/manifest-merger/22.7.2/manifest-merger-22.7.2.pom": {
--   "asc": "sha256-jHFCoJT3Vklk1CHcU5htftAxjHayTF3PQp0/BAhI2BA="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/common/22.7.2/common-22.7.2.jar": {
--   "asc": "sha256-n/wISK1w475HWWyAVpyFf0vfrZk+SuDoJPnab+1N2kE="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/common/22.7.2/common-22.7.2.pom": {
--   "asc": "sha256-TFNSXpxIshBScNQNWSba6QOuxtEQai2OdOBohuCgKzI="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/ddms#ddmlib/22.7.2": {
--   "jar": "sha256-NZ5F7s1IkUbifaIimc7nOzYL1Ox/wCfb2zXKys5BOfk=",
--   "pom": "sha256-YrMjYBcQ4UiBuJ/LDEJ/DfnNbewtmiY+F17jMt8iMXY="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/ddms/ddmlib/22.7.2/ddmlib-22.7.2.jar": {
--   "asc": "sha256-vSgCnTMlLGziMsAKCJKTne+asEEe8K8R+poeHCmL+hI="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/ddms/ddmlib/22.7.2/ddmlib-22.7.2.pom": {
--   "asc": "sha256-FnOAxy4OttUH0A1K72JWeH+siIglSW68ArW9oQhdJIc="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/dvlib/22.7.2/dvlib-22.7.2.jar": {
--   "asc": "sha256-WgfgmfP4gV9Y3me/FSkYjHmm5QXHO2P1GqFTNsVXGJM="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/dvlib/22.7.2/dvlib-22.7.2.pom": {
--   "asc": "sha256-PIx3iCiWEA/GYUfT0L+Y+lhfa98ssDWLSjWl1qF5okA="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/external/lombok#lombok-ast/0.2.2": {
--   "jar": "sha256-Ww2J1DBMXGFGDkijsPMTf3EitDOBuLtQWr9HzF/bmoE=",
--   "pom": "sha256-iuaeannJXNEvRP80ak/B1wrnLTlkqnk3cTbGPIv0074="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/external/lombok/lombok-ast/0.2.2/lombok-ast-0.2.2.jar": {
--   "asc": "sha256-ubvH9/JIm1E4JxKsA2I8gmKSgedhyQrehjbtKvkvXuk="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/external/lombok/lombok-ast/0.2.2/lombok-ast-0.2.2.pom": {
--   "asc": "sha256-h86LTl/gH52T3cqAVBNuNX6F4EgX2y2aXWGQ3ie0R1o="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/layoutlib#layoutlib-api/22.7.2": {
--   "jar": "sha256-X/eOSXu1N9Hi9toYoVGvyQZ7Cj6Q6KQvHJldOxd0kSw=",
--   "pom": "sha256-dyDIj0DkMDb+tWMd2uEnO8XSwURDnqGK3/p0J3LzHnM="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/layoutlib/layoutlib-api/22.7.2/layoutlib-api-22.7.2.jar": {
--   "asc": "sha256-3tXQc62IfKonpENS1sEbBJap0hhdcUSqWbkpvu/vyFs="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/layoutlib/layoutlib-api/22.7.2/layoutlib-api-22.7.2.pom": {
--   "asc": "sha256-C09wcRuPuH4qsmXkncBSeO0Z2GZxKPOQQvJDQwfMBZ4="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/lint#lint-api/22.7.2": {
--   "jar": "sha256-1faoCgpY1ycOFmiZGr+akAkteBBqy1qDRGddCv71Tv4=",
--   "pom": "sha256-gs32TSJflZ0SMJzK4k21b17zmJzn27TrE/oEW01RaQM="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/lint#lint-checks/22.7.2": {
--   "jar": "sha256-Hrp9wZ3RAhpR3BkT5obPwe4yrP3e26H3NZf2X6ghXzM=",
--   "pom": "sha256-5/n3/kXskHm5S/kCh6xSbyGQ6/vJyU3LJsGhsG2+uM8="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/lint#lint/22.7.2": {
--   "jar": "sha256-vyzGoCzhz2/wdqBBo6GC8G8chqZfU/vR69VK/cxqjrg=",
--   "pom": "sha256-PPoEnyzLSe5u7n55c5WjqGrpizxkIIINKEb+B6bqKlc="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/lint/lint-api/22.7.2/lint-api-22.7.2.jar": {
--   "asc": "sha256-YH4XVrtDVk9Gey/I60RSUWWu0QtFFSCZpg6O5h87CIw="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/lint/lint-api/22.7.2/lint-api-22.7.2.pom": {
--   "asc": "sha256-5UjETgtrLCNiMvg+uWqet4FnrvoLiQq3wITS6oGX13o="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/lint/lint-checks/22.7.2/lint-checks-22.7.2.jar": {
--   "asc": "sha256-P0Kq4YSaRD91xQCOWv7WO6Ae7Kv0DQpf0icYXPEkssU="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/lint/lint-checks/22.7.2/lint-checks-22.7.2.pom": {
--   "asc": "sha256-uR2CLmzh+m7mAA5SDvS5eeGlIveZmzpLpfDsW1CHIps="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/lint/lint/22.7.2/lint-22.7.2.jar": {
--   "asc": "sha256-k1lNA9bAtAVz6GA00rkJusVIoUiNn+J+hXvUch7SYyQ="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/lint/lint/22.7.2/lint-22.7.2.pom": {
--   "asc": "sha256-Q16Lx4njfrT0vUR4/oCA6AZ9XjBOV2F7YW0HxTEBu/s="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/sdk-common/22.7.2/sdk-common-22.7.2.jar": {
--   "asc": "sha256-F7wcwNMx92sutxXHVpsI8vkvHiXngBvbpwbF5teMCr4="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/sdk-common/22.7.2/sdk-common-22.7.2.pom": {
--   "asc": "sha256-HAG4PLQozpyFKT1Z4RWJbkqCcLdqKIX1jMzq7xEdVYs="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/sdklib/22.7.2/sdklib-22.7.2.jar": {
--   "asc": "sha256-y7XVQ5ikgdTJx/9DxBCcFFBLefGH8eUEXM8i6xNj6Dc="
--  },
--  "repo.maven.apache.org/maven2/com/android/tools/sdklib/22.7.2/sdklib-22.7.2.pom": {
--   "asc": "sha256-LdpmibFMCP7bk1qQd7r7pdSfSEVX1fItSq/A3XYohvs="
--  },
--  "repo.maven.apache.org/maven2/com/google/guava#guava-parent/15.0": {
--   "pom": "sha256-9RllyaeD1msuchhUmHcfYJsJcQik/g9xfPwzCBWV2js="
--  },
--  "repo.maven.apache.org/maven2/com/google/guava#guava/15.0": {
--   "jar": "sha256-ejRXV3DuvGClR2YW42dqbLbyl1x4xBXipgFKxyS6V4M=",
--   "pom": "sha256-lxBXG7i0qZL0X/gKSOL+Ws7cdD6/iD1M/cuSBgIruFs="
--  },
--  "repo.maven.apache.org/maven2/com/google/guava/guava-parent/15.0/guava-parent-15.0.pom": {
--   "asc": "sha256-GTlOaEPTfDFHy1xkMncIK2RKh3V0ltThkNvZ/iTKQPw="
--  },
--  "repo.maven.apache.org/maven2/com/google/guava/guava/15.0/guava-15.0.jar": {
--   "asc": "sha256-O+b5j21kF4SwFWVKdhyosCbDa8YDmyir0I3dFePvdoU="
--  },
--  "repo.maven.apache.org/maven2/com/google/guava/guava/15.0/guava-15.0.pom": {
--   "asc": "sha256-6UQa9fz5vuf/GA+ByIcpViliI9pUc8+rjRzHVJL/iCw="
--  },
--  "repo.maven.apache.org/maven2/com/squareup#javawriter/2.2.1": {
--   "jar": "sha256-HIIW3l9u2UaerpQhAybEt/5hFmvlAnaOkCd5xqe6vOo=",
--   "pom": "sha256-XNmnCSuBlmCSc4cBpL28LkoDm/r8E6NcfKCYEc+7MPA="
--  },
--  "repo.maven.apache.org/maven2/com/squareup/javawriter/2.2.1/javawriter-2.2.1.jar": {
--   "asc": "sha256-3Yy6yNGFQ/RrvC9/hh9/Sng320M+zSdgydw2D0IICO0="
--  },
--  "repo.maven.apache.org/maven2/com/squareup/javawriter/2.2.1/javawriter-2.2.1.pom": {
--   "asc": "sha256-NPDWZzyuLZPDZkxtM3X4fNkrcOgBlA25Ur4bQLv7QAg="
--  },
--  "repo.maven.apache.org/maven2/commons-codec#commons-codec/1.4": {
--   "jar": "sha256-aqQjTHTzoQNXUaJYIlRYZ8jDcnElpkK24ElmXRhjYxs=",
--   "pom": "sha256-9fMAaUIboBPna+znYEB9zIACJGHclVXcvXX9sG2aQI8="
--  },
--  "repo.maven.apache.org/maven2/commons-codec/commons-codec/1.4/commons-codec-1.4.jar": {
--   "asc": "sha256-nnSvNrWBCQnQHrEmCToDzejnbXJImQrPe+ffRPCgipw="
--  },
--  "repo.maven.apache.org/maven2/commons-codec/commons-codec/1.4/commons-codec-1.4.pom": {
--   "asc": "sha256-4YgQcyQZ5ziWdGwzeWxMn/oOM2UdYLrhq5wUtjjKJPc="
--  },
--  "repo.maven.apache.org/maven2/commons-logging#commons-logging/1.1.1": {
--   "jar": "sha256-zm+RPK0fDbOq1wGG1lxbx//Mmpnj/o4LE3MSgZ98Ni8=",
--   "pom": "sha256-0PLhbQVOi7l63ZyiZSXrI0b2koCfzSooeH2ozrPDXug="
--  },
--  "repo.maven.apache.org/maven2/commons-logging/commons-logging/1.1.1/commons-logging-1.1.1.jar": {
--   "asc": "sha256-wY7phz0hNTOPi8YInSBZ+DH75wcqsAYvq6svJABO8BY="
--  },
--  "repo.maven.apache.org/maven2/commons-logging/commons-logging/1.1.1/commons-logging-1.1.1.pom": {
--   "asc": "sha256-5O+8adBtGElIn97Mi2kMVHXSJlNDj0C1uc2txt/HcJs="
--  },
--  "repo.maven.apache.org/maven2/io/pebbletemplates#pebble-project/3.1.5": {
--   "pom": "sha256-TSnFtsOFqJp3c0S4sPjcKe/j+q06e5f4faJfAnOnOJM="
--  },
--  "repo.maven.apache.org/maven2/io/pebbletemplates#pebble/3.1.5": {
--   "jar": "sha256-0lOm3eWeE4aYqqruVGRh0vH2yL0qo47N00ffF8+Q1vA=",
--   "pom": "sha256-kGnsr9XZc4ey9mNXp1X5Ghv4kZC0yHZ6zyCJDlFAuzc="
--  },
--  "repo.maven.apache.org/maven2/io/pebbletemplates/pebble-project/3.1.5/pebble-project-3.1.5.pom": {
--   "asc": "sha256-xVWh8tfwv8bCI1PiVOOgDx3O/fpvFTTdScy5Zw2Q/To="
--  },
--  "repo.maven.apache.org/maven2/io/pebbletemplates/pebble/3.1.5/pebble-3.1.5.jar": {
--   "asc": "sha256-cFF8mZganRCeN3NneTDN1q23v7gpiaQmqF1xB+gDf1Y="
--  },
--  "repo.maven.apache.org/maven2/io/pebbletemplates/pebble/3.1.5/pebble-3.1.5.pom": {
--   "asc": "sha256-qzOpaSYC/oOoJLkeqRdWDoFp1tMNERW/eZM7y2yJ90M="
--  },
--  "repo.maven.apache.org/maven2/junit#junit/4.13.2": {
--   "jar": "sha256-jklbY0Rp1k+4rPo0laBly6zIoP/1XOHjEAe+TBbcV9M=",
--   "pom": "sha256-Vptpd+5GA8llwcRsMFj6bpaSkbAWDraWTdCSzYnq3ZQ="
--  },
--  "repo.maven.apache.org/maven2/junit/junit/4.13.2/junit-4.13.2.jar": {
--   "asc": "sha256-qFOPh/WLb1S3ps7/0BJisILDiWIrCIbFIIeN4e+56rk="
--  },
--  "repo.maven.apache.org/maven2/junit/junit/4.13.2/junit-4.13.2.pom": {
--   "asc": "sha256-gIzTYDjanf/1IzpX45EvG3BKlDTnp02va57XpLBi9d0="
--  },
--  "repo.maven.apache.org/maven2/kxml2#kxml2/2.3.0": {
--   "pom": "sha256-CVvyT0be2d4LZsqdZx3PVPj2FbqVFQsaMTw0dcVf1qU="
--  },
--  "repo.maven.apache.org/maven2/net/java/dev/jna#jna-platform/4.5.2": {
--   "jar": "sha256-8dAMFn2JIcbiPGJu+fHDrgvkc8lcaP+gErx65VqH4tY=",
--   "pom": "sha256-+mLh78vRkHG+SzftEFPa3AymCICzmA9Yq9SX8qnxPQU="
--  },
--  "repo.maven.apache.org/maven2/net/java/dev/jna#jna/4.5.2": {
--   "jar": "sha256-DI63rPZyYWVteQBRkd66ujtr9d1gpDc1okVCk4Hb7P8=",
--   "pom": "sha256-nfQrTM73BF1uT7ZLg3bdCS3XTZc3zGSVx2mO7MvTxE8="
--  },
--  "repo.maven.apache.org/maven2/net/java/dev/jna/jna-platform/4.5.2/jna-platform-4.5.2.jar": {
--   "asc": "sha256-mCY0PWlQJMB6IzgJ1xaO/nJZJZC0PDYDYwIjLKzaTcg="
--  },
--  "repo.maven.apache.org/maven2/net/java/dev/jna/jna-platform/4.5.2/jna-platform-4.5.2.pom": {
--   "asc": "sha256-Jpde2ET9nK96bRMGPKRXJD8naBJCRtNLZS5/J1f8AVc="
--  },
--  "repo.maven.apache.org/maven2/net/java/dev/jna/jna/4.5.2/jna-4.5.2.jar": {
--   "asc": "sha256-9KXn9EXk1JJdLNAxXt23tC4ZvAc8YyQcPUtAhmPRy30="
--  },
--  "repo.maven.apache.org/maven2/net/java/dev/jna/jna/4.5.2/jna-4.5.2.pom": {
--   "asc": "sha256-EgEfn4uqaMa1yS1oAC6BYwnERayRmBUfNiN0vAMGAqI="
--  },
--  "repo.maven.apache.org/maven2/net/sf/kxml#kxml2/2.3.0": {
--   "jar": "sha256-8mTdn3mh/eEM5ezFMiHv8kvkyTMcgwt9UvLwintjPeI=",
--   "pom": "sha256-Mc5gb06VGJNimbsNJ8l4+mHhhf0d58mHT+lZpT40poU="
--  },
--  "repo.maven.apache.org/maven2/net/sf/proguard#proguard-base/4.10": {
--   "jar": "sha256-pCU0cXeR5+2oMDYTNzWP4siLCRmAEfnu0epVkfNUTyQ=",
--   "pom": "sha256-iYTsEfuzfC9fj1aDRT2mLVtGYU8VxVBxJUH9isYqnWs="
--  },
--  "repo.maven.apache.org/maven2/net/sf/proguard#proguard-gradle/4.10": {
--   "jar": "sha256-ijb/GXYIYcPPWijb4aadk+aEfi5aadg5PQhkQv8R0Ms=",
--   "pom": "sha256-kZNouji8XuG6t3YYOqf2HKBaDg1syDbiOhByk59mK5E="
--  },
--  "repo.maven.apache.org/maven2/net/sf/proguard#proguard-parent/4.10": {
--   "pom": "sha256-31W088lOxk4iyZFZ/VmWktA9VNdaFRMXMqovUDOeLGM="
--  },
--  "repo.maven.apache.org/maven2/net/sf/proguard/proguard-base/4.10/proguard-base-4.10.jar": {
--   "asc": "sha256-TL4/Aaaoj77RknIIiDFg34ZvkkmI92HUjA38kfABdc0="
--  },
--  "repo.maven.apache.org/maven2/net/sf/proguard/proguard-base/4.10/proguard-base-4.10.pom": {
--   "asc": "sha256-KzDBhyCZaQn/l1lk5J1qSUDpC2l96x3lUkv6HiiPu0k="
--  },
--  "repo.maven.apache.org/maven2/net/sf/proguard/proguard-gradle/4.10/proguard-gradle-4.10.jar": {
--   "asc": "sha256-nsPmzDnUqRzyKzVolwnP+R8YgVDziMqZaR82RolwmK0="
--  },
--  "repo.maven.apache.org/maven2/net/sf/proguard/proguard-gradle/4.10/proguard-gradle-4.10.pom": {
--   "asc": "sha256-xLysB82xpC/dbOBFGqBK0sa6vitiUpSKmGAN7wbidX8="
--  },
--  "repo.maven.apache.org/maven2/net/sf/proguard/proguard-parent/4.10/proguard-parent-4.10.pom": {
--   "asc": "sha256-QyzAPExvQl0zxiS6j2eZJxPoiAA3RAl4X8FM3OD4+GI="
--  },
--  "repo.maven.apache.org/maven2/org/apache#apache/4": {
--   "pom": "sha256-npMjomuo6yOU7+8MltMbcN9XCAhjDcFHyrHnNUHMUZQ="
--  },
--  "repo.maven.apache.org/maven2/org/apache/apache/4/apache-4.pom": {
--   "asc": "sha256-aAalIBTrcoWtABbZ1280b5N7+qINywPWWTtR2Gw9pak="
--  },
--  "repo.maven.apache.org/maven2/org/apache/commons#commons-compress/1.0": {
--   "jar": "sha256-CehOeXeMoboVtzNll6MhRX/CJb1dQfe0aTXSeSL8KnQ=",
--   "pom": "sha256-O4swzTU6QIV7IEMRzGQVBLATSET8lhOMIkMlniAo/5E="
--  },
--  "repo.maven.apache.org/maven2/org/apache/commons#commons-parent/11": {
--   "pom": "sha256-ueAwbzk0YBBbij+lEFJQxSkbHvqpmVSs4OwceDEJoCo="
--  },
--  "repo.maven.apache.org/maven2/org/apache/commons#commons-parent/5": {
--   "pom": "sha256-i9YywAvfgKfeNsIrYPEkUsFH2Oyi8A151maZ6+faoCo="
--  },
--  "repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.0/commons-compress-1.0.jar": {
--   "asc": "sha256-IEO1Qm7Y1AdNkfT99t+8mqQ7KwPoLSEBlc8Ups3nUyY="
--  },
--  "repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.0/commons-compress-1.0.pom": {
--   "asc": "sha256-tuFXfC5uycG29GlxwmhjY65JuNabajDXHLJbGdAQjlE="
--  },
--  "repo.maven.apache.org/maven2/org/apache/commons/commons-parent/11/commons-parent-11.pom": {
--   "asc": "sha256-hgEzyW2ItIA1+P6i6cHRWr3bILkS2ynh/pyNFS4/OLM="
--  },
--  "repo.maven.apache.org/maven2/org/apache/commons/commons-parent/5/commons-parent-5.pom": {
--   "asc": "sha256-6ZA2PdnME62+KkCoEMHjJMBZRWLlGefwiMyaMJLIiLQ="
--  },
--  "repo.maven.apache.org/maven2/org/apache/httpcomponents#httpclient/4.1.1": {
--   "jar": "sha256-6uUm0Ipmeb9soTjUWgAFsgum7EpAJ4i+gQlwcTyOR1E=",
--   "pom": "sha256-rboX2TSKl9TOBfKCZ5cP2BlcYaVssG1eDdFfr/YP4qc="
--  },
--  "repo.maven.apache.org/maven2/org/apache/httpcomponents#httpcomponents-client/4.1": {
--   "pom": "sha256-UhW2SHmMbI2bnN42QtO/taTMiUt8hBEAQ1Ln3l0RmCc="
--  },
--  "repo.maven.apache.org/maven2/org/apache/httpcomponents#httpcomponents-client/4.1.1": {
--   "pom": "sha256-R1KE5emVUm1+dxUTSgdBLOctWYUEY0I4P13kGIoCKlM="
--  },
--  "repo.maven.apache.org/maven2/org/apache/httpcomponents#httpcomponents-core/4.1": {
--   "pom": "sha256-T3l//Zw9FW3g2+wf0eY+n9hYSpPHBDV2VT38twb2TeQ="
--  },
--  "repo.maven.apache.org/maven2/org/apache/httpcomponents#httpcore/4.1": {
--   "jar": "sha256-POON5R9OJGaMbRhAV6jQhUH56BXS0xnQ9GLwgwkrKc8=",
--   "pom": "sha256-T8hq+jjpyfqwmcz0XCvHQ9RT5qsiJJCr/oZxl1w8cyc="
--  },
--  "repo.maven.apache.org/maven2/org/apache/httpcomponents#httpmime/4.1": {
--   "jar": "sha256-MWKVZhSOikdoiuQ7Qgq8Ps14PtFbM768AIJL8kybFao=",
--   "pom": "sha256-2zzZW+wQAWBeFlPyhD6FQucS+iu2cv2cjBrOhsV2c9E="
--  },
--  "repo.maven.apache.org/maven2/org/apache/httpcomponents#project/4.1.1": {
--   "pom": "sha256-IbtNRN/1TjOjfBGvaYWacUICrgCWmqtUU+unJ2aI+Ow="
--  },
--  "repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient/4.1.1/httpclient-4.1.1.jar": {
--   "asc": "sha256-IBjcWIUV/O4A7rHpXO+Jd64Lm+d4W7xYU+Nv00kCXeg="
--  },
--  "repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient/4.1.1/httpclient-4.1.1.pom": {
--   "asc": "sha256-YezBIVduwFwXabNCrrZn7oEFO1tLJ5ztz+RJHqGWjLE="
--  },
--  "repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcomponents-client/4.1.1/httpcomponents-client-4.1.1.pom": {
--   "asc": "sha256-bKJv92oBSHgdXHI884xvZ22L38qboC1BKWO08HUrz0Y="
--  },
--  "repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcomponents-client/4.1/httpcomponents-client-4.1.pom": {
--   "asc": "sha256-EutH7JPGE7OMO4mOsWpAIw9j9shsWd+obgCKe+Vx2KU="
--  },
--  "repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcomponents-core/4.1/httpcomponents-core-4.1.pom": {
--   "asc": "sha256-dXFGZMsRHYLkjBv4QBH8mr1U5xm1fytTKAb2KFE2FEY="
--  },
--  "repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.1/httpcore-4.1.jar": {
--   "asc": "sha256-xqZuKzF6klaO0bD8bXE5tyiWkO1Hpe9387qt/AJcs54="
--  },
--  "repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.1/httpcore-4.1.pom": {
--   "asc": "sha256-ovZWk6l1FQsg0C65j4H3srHRuqGYZ1QWLE72AsmnPPk="
--  },
--  "repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.1/httpmime-4.1.jar": {
--   "asc": "sha256-QJ5DghXtPl2nissIn4G6sZHdPngQHL7iCn7H7BxM5Yw="
--  },
--  "repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.1/httpmime-4.1.pom": {
--   "asc": "sha256-tWXRxOIKfwDlekZQPv6Dsyo82VgiFRwpoPA9c7xxqFA="
--  },
--  "repo.maven.apache.org/maven2/org/apache/httpcomponents/project/4.1.1/project-4.1.1.pom": {
--   "asc": "sha256-RC9FuVR7UWWSIVwOci4aF3BPeHZAaAP4hSyXhU1ahFY="
--  },
--  "repo.maven.apache.org/maven2/org/bouncycastle#bcpkix-jdk15on/1.48": {
--   "jar": "sha256-U0czNrTlqtd5aKGLFsVNFc28Q/Plehh4eZ7faUHQujc=",
--   "pom": "sha256-v3z/mqxILUKuuKFVHQDrZ81DbsjNThJuyKHgnITdIX0="
--  },
--  "repo.maven.apache.org/maven2/org/bouncycastle#bcprov-jdk15on/1.48": {
--   "jar": "sha256-gEt+Ljuax3Hf07Q94WZmrGAI+GAPSPKN3JTjmhFOIog=",
--   "pom": "sha256-KRIr50qOwbT8VB49opmL62Irw4wEuovx9Vk4aReCeYI="
--  },
--  "repo.maven.apache.org/maven2/org/bouncycastle#bcprov-jdk15on/1.59": {
--   "jar": "sha256-HDHkTjMdJeRtKTs+juLQcCimfbAR50yyRDKFrtHVnIU=",
--   "pom": "sha256-QeZGb3GwjQXw0+tdhFXATl42hpxjXhFq4Nt04oAD7OU="
--  },
--  "repo.maven.apache.org/maven2/org/bouncycastle/bcpkix-jdk15on/1.48/bcpkix-jdk15on-1.48.jar": {
--   "asc": "sha256-6tXbsLOuaFcz7tQZL5gydPf5nC4ghFFt49OXSkQEZEA="
--  },
--  "repo.maven.apache.org/maven2/org/bouncycastle/bcpkix-jdk15on/1.48/bcpkix-jdk15on-1.48.pom": {
--   "asc": "sha256-bx8bIFid6sxY9CdeW+Hs97+FLy1DscS6wC9u+P63LT0="
--  },
--  "repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk15on/1.48/bcprov-jdk15on-1.48.jar": {
--   "asc": "sha256-f9qKQ9gEnRNI3dvoQpvrTFO6QEZM8hTDXNg3G5/N104="
--  },
--  "repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk15on/1.48/bcprov-jdk15on-1.48.pom": {
--   "asc": "sha256-fzInz+bfjfvS6HWuYgtz9P6KEXK0tRt+r+weNqVS/Yw="
--  },
--  "repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk15on/1.59/bcprov-jdk15on-1.59.jar": {
--   "asc": "sha256-ICEPWOGva/aukTU8MqzkEKgtMKCLlHROqYt5HOYJ5mk="
--  },
--  "repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk15on/1.59/bcprov-jdk15on-1.59.pom": {
--   "asc": "sha256-F6lDq/sfWn2DvCZzOpgvKvxByFso/1OSOHPNtCKIF78="
--  },
--  "repo.maven.apache.org/maven2/org/eclipse/jdt/core/compiler#ecj/4.2.2": {
--   "jar": "sha256-THTfiGENZzssdL9bSLYoS65C+biA8K2JqK2mn+hKDXA=",
--   "pom": "sha256-sh7YTnfE/FhyYqADSzUx+vt+WxGlMWqbjKo/47fqYj0="
--  },
--  "repo.maven.apache.org/maven2/org/eclipse/jdt/core/compiler/ecj/4.2.2/ecj-4.2.2.jar": {
--   "asc": "sha256-4EsxB+k8PkrYaQC659GD+f17mBEi6FQqihlswUFZGjg="
--  },
--  "repo.maven.apache.org/maven2/org/eclipse/jdt/core/compiler/ecj/4.2.2/ecj-4.2.2.pom": {
--   "asc": "sha256-tnaW/JMy9jqxXze2MoL0xsIQL/K6fiiyBA6EfrsCUfc="
--  },
--  "repo.maven.apache.org/maven2/org/hamcrest#hamcrest-core/1.3": {
--   "jar": "sha256-Zv3vkelzk0jfeglqo4SlaF9Oh1WEzOiThqekclHE2Ok=",
--   "pom": "sha256-/eOGp5BRc6GxA95quCBydYS1DQ4yKC4nl3h8IKZP+pM="
--  },
--  "repo.maven.apache.org/maven2/org/hamcrest#hamcrest-parent/1.3": {
--   "pom": "sha256-bVNflO+2Y722gsnyelAzU5RogAlkK6epZ3UEvBvkEps="
--  },
--  "repo.maven.apache.org/maven2/org/hamcrest#hamcrest/3.0": {
--   "jar": "sha256-XWa2pKaAdVy27XyxBPp4Ne9kRmdYb/Bzet65d8Oezbw=",
--   "module": "sha256-mhBVNzjTWME+a69Zeb8sGlSQ7uScLcas8xcPzKCSDd4=",
--   "pom": "sha256-SgSmgTO/MkYfR7ilPI7p30zi9JoNrZeUvOhxe+5brDE="
--  },
--  "repo.maven.apache.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar": {
--   "asc": "sha256-YNmOD50t5Jur372FbCQ67ZeNG0jNA/+j3Y+8SGmGGXc="
--  },
--  "repo.maven.apache.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.pom": {
--   "asc": "sha256-l6OtfH63FxpqJBn5YBbgEATt+c7SkwBtlz8QhThi7kM="
--  },
--  "repo.maven.apache.org/maven2/org/hamcrest/hamcrest-parent/1.3/hamcrest-parent-1.3.pom": {
--   "asc": "sha256-0Iq1QfQtuRW9U8CAaXL08S6msdH/wJeUYMQ6H5ql0aY="
--  },
--  "repo.maven.apache.org/maven2/org/hamcrest/hamcrest/3.0/hamcrest-3.0.jar": {
--   "asc": "sha256-RneFTdkbhb4gYFeggKnn7GGxx9bwh1oPKhaV+rOSPiw="
--  },
--  "repo.maven.apache.org/maven2/org/hamcrest/hamcrest/3.0/hamcrest-3.0.module": {
--   "asc": "sha256-/J6pffAL2DCSbrZPuO6qDMktPg9RjMZutKGFyEU7aTI="
--  },
--  "repo.maven.apache.org/maven2/org/mockito#mockito-core/1.9.5": {
--   "jar": "sha256-+XSDuglEufoTOqKWOHZN2+rbUew9vAIHTFj6LK7NB/o=",
--   "pom": "sha256-9DIR3AoX/PzVBDCr1bx0e2/SOu9FaWgrZc8rrw8gcnw="
--  },
--  "repo.maven.apache.org/maven2/org/mockito/mockito-core/1.9.5/mockito-core-1.9.5.jar": {
--   "asc": "sha256-eIfgc49Zw5Oqx+vVeB66zTNKoBvixcE6KDkf7Aav6Lo="
--  },
--  "repo.maven.apache.org/maven2/org/mockito/mockito-core/1.9.5/mockito-core-1.9.5.pom": {
--   "asc": "sha256-rfCK39qLfToRTlvgFQpZnFMEYMCZqDtcFd1KvNjpwbo="
--  },
--  "repo.maven.apache.org/maven2/org/objenesis#objenesis/1.0": {
--   "jar": "sha256-xWlLVdklJ0eTgvJUGZs8ax2HgPZSrWHpylmRmIf0kag=",
--   "pom": "sha256-JInYiwSZ9V5173Xw8lBUV8cSxc+oR8maRvjes+fqPOs="
--  },
--  "repo.maven.apache.org/maven2/org/objenesis/objenesis/1.0/objenesis-1.0.jar": {
--   "asc": "sha256-3mmf2B0Qzgs7ymDdqIa2Viw3V+DZa/nhNlnbG5+Jctw="
--  },
--  "repo.maven.apache.org/maven2/org/objenesis/objenesis/1.0/objenesis-1.0.pom": {
--   "asc": "sha256-qcTqne8ZjjbFkMP5t/2gwG0i/dVrTD+SjTHY0Wn7IqA="
--  },
--  "repo.maven.apache.org/maven2/org/ow2#ow2/1.3": {
--   "pom": "sha256-USFcZ9LAaNi30vb4D1E3KgmAdd7MxEjUvde5h7qDKPs="
--  },
--  "repo.maven.apache.org/maven2/org/ow2/asm#asm-analysis/4.0": {
--   "jar": "sha256-3VOXq69XIxBJrLEBxFHlmKlHpd0YKYMneVNc/cK68U4=",
--   "pom": "sha256-7U8zeG58CrtuaOYcK047V7WLFOqu/ewxtwkCXja3/Hg="
--  },
--  "repo.maven.apache.org/maven2/org/ow2/asm#asm-parent/4.0": {
--   "pom": "sha256-QFr+Cu5AfJEcXkqoCpSdtVOS8XleE8oCrnKdFV30rBg="
--  },
--  "repo.maven.apache.org/maven2/org/ow2/asm#asm-tree/4.0": {
--   "jar": "sha256-2LAWoiBbLhQdtCbAQdKubQ1ButBQBioqUXWiWdNkF9o=",
--   "pom": "sha256-eskVIWBDQDSQMyuS1unIoqd5QIyy1kgdqdOjXtGKLvw="
--  },
--  "repo.maven.apache.org/maven2/org/ow2/asm#asm/4.0": {
--   "jar": "sha256-+y3ekCCke7AkxD2d4KlOc6vveTvwjwE1TMl8stLiqVc=",
--   "pom": "sha256-5jzvroWeRrEtOd1Yh3oZ+JN0pM6xvLE2Fz+nbUfXhtc="
--  },
--  "repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/4.0/asm-analysis-4.0.jar": {
--   "asc": "sha256-3a/+snWLUZFPxcIcazh0kRrFMkBveZi4KH96bF7wzfI="
--  },
--  "repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/4.0/asm-analysis-4.0.pom": {
--   "asc": "sha256-qq5cOCS/6PDbcjQEO/oiw/vBd9uOr+KUYikDHuHyzCk="
--  },
--  "repo.maven.apache.org/maven2/org/ow2/asm/asm-parent/4.0/asm-parent-4.0.pom": {
--   "asc": "sha256-eonTcSxLVAyUxUyG6KXF04wV9IO1MoHzL7hpcKE9i6E="
--  },
--  "repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/4.0/asm-tree-4.0.jar": {
--   "asc": "sha256-LZuPDX8KrSvgD7DfnRyoENbfW8oGMqiazi3MtugqBTA="
--  },
--  "repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/4.0/asm-tree-4.0.pom": {
--   "asc": "sha256-pZUFC8L/8axy7jgRmvHo0E5/X9wWWLpjh43D6X3p4Sg="
--  },
--  "repo.maven.apache.org/maven2/org/ow2/asm/asm/4.0/asm-4.0.jar": {
--   "asc": "sha256-6k6hHuOMwtShQlN69KEfZe6t1U84URL8qA9zpF2EQC4="
--  },
--  "repo.maven.apache.org/maven2/org/ow2/asm/asm/4.0/asm-4.0.pom": {
--   "asc": "sha256-Chrj2eVc9d/X29xW6MDTXx9jyiT/FA8BnHMOONKFGFw="
--  },
--  "repo.maven.apache.org/maven2/org/ow2/ow2/1.3/ow2-1.3.pom": {
--   "asc": "sha256-EKqTTnapQPgeFNBNoK+2aBGNwuHZZMHbwpEutEQO7ZE="
--  },
--  "repo.maven.apache.org/maven2/org/slf4j#slf4j-api/1.7.25": {
--   "jar": "sha256-GMSgCV1cHaa4F1kudnuyPSndL1YK1033X/OWHb3iW3k=",
--   "pom": "sha256-fNnXoLXZPf1GGhSIkbQ1Cc9AOpx/n7SQYNNVTfHIHh4="
--  },
--  "repo.maven.apache.org/maven2/org/slf4j#slf4j-parent/1.7.25": {
--   "pom": "sha256-GPXFISDbA26I1hNviDnIMtB0vdqVx1bG9CkknS21SsY="
--  },
--  "repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.jar": {
--   "asc": "sha256-BKW7pnBF865e25U5DhApCyET6bbeguvQzwxwcHbPCeI="
--  },
--  "repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.pom": {
--   "asc": "sha256-aZiuTbgrIvslBuWIqOBhSJKQhuk2sGcbXeKuR04sqws="
--  },
--  "repo.maven.apache.org/maven2/org/slf4j/slf4j-parent/1.7.25/slf4j-parent-1.7.25.pom": {
--   "asc": "sha256-BwwQsg8JhBbRGGrCjXUJdZtHcIjBm332csOEmX92IeU="
--  },
--  "repo.maven.apache.org/maven2/org/sonatype/oss#oss-parent/7": {
--   "pom": "sha256-tR+IZ8kranIkmVV/w6H96ne9+e9XRyL+kM5DailVlFQ="
--  },
--  "repo.maven.apache.org/maven2/org/unbescape#unbescape/1.1.6.RELEASE": {
--   "jar": "sha256-WXz4fVsaTzhbnRzsl0t7SDq7PuhfxbP4tir45L7JXCw=",
--   "pom": "sha256-AgOVYrsyfVQcDwUHZ+kYmPo4l0eSZojMITvRG8dRJ9E="
--  },
--  "repo.maven.apache.org/maven2/org/unbescape/unbescape/1.1.6.RELEASE/unbescape-1.1.6.RELEASE.jar": {
--   "asc": "sha256-qz5rvOGRW+6t/VyP982ODE4t6IBemafD8LBYvd7tVRU="
--  },
--  "repo.maven.apache.org/maven2/org/unbescape/unbescape/1.1.6.RELEASE/unbescape-1.1.6.RELEASE.pom": {
--   "asc": "sha256-WnZ7/qjsZQszhpIN2ZZ0ceoGqs1M7P78Y+aKREUuE5k="
--  }
-- }
--}
-diff --git a/pkgs/by-name/fr/freenet/freenetWrapper b/pkgs/by-name/fr/freenet/freenetWrapper
-deleted file mode 100755
-index d0e130599076..000000000000
---- a/pkgs/by-name/fr/freenet/freenetWrapper
-+++ /dev/null
-@@ -1,22 +0,0 @@
--#! @bash@/bin/bash
--set -eo pipefail
--PATH=@coreutils@/bin:$PATH
--export CLASSPATH=@CLASSPATH@
--
--export FREENET_HOME="$HOME/.local/share/freenet"
--if [ -n "$XDG_DATA_HOME" ] ; then
--  FREENET_HOME="$XDG_DATA_HOME/freenet"
--fi
--
--mkdir -p -- $FREENET_HOME
--
--cp -u -- @seednodes@/seednodes.fref $FREENET_HOME/seednodes.fref
--chmod u+rw -- $FREENET_HOME/seednodes.fref
--
--cd -- $FREENET_HOME
--# The `--add-opens` lines are needed to get the WebOfTrust plugin to work.
--exec @jre@/bin/java -Xmx1024M \
--  --add-opens java.base/java.lang=ALL-UNNAMED \
--  --add-opens java.base/java.nio=ALL-UNNAMED \
--  --add-opens java.base/sun.nio.ch=ALL-UNNAMED \
--  freenet.node.NodeStarter "$@"
-diff --git a/pkgs/by-name/fr/freenet/package.nix b/pkgs/by-name/fr/freenet/package.nix
-deleted file mode 100644
-index d51ce7d74df9..000000000000
---- a/pkgs/by-name/fr/freenet/package.nix
-+++ /dev/null
-@@ -1,104 +0,0 @@
--{
+-  config,
 -  lib,
--  stdenv,
--  fetchurl,
--  fetchFromGitHub,
--  jdk_headless,
--  jre,
--  gradle_8,
--  bash,
--  coreutils,
--  replaceVars,
--  nixosTests,
--  writeText,
+-  pkgs,
+-  ...
 -}:
 -
 -let
--  gradle = gradle_8;
--  jdk = jdk_headless;
--
--  freenet_ext = fetchurl {
--    url = "https://github.com/hyphanet/fred/releases/download/build01495/freenet-ext.jar";
--    hash = "sha256-MvKz1r7t9UE36i+aPr72dmbXafCWawjNF/19tZuk158=";
--  };
--
--  seednodes = fetchFromGitHub {
--    name = "freenet-seednodes";
--    owner = "hyphanet";
--    repo = "seedrefs";
--    rev = "b34dbc4d021c58c4a108214a71a9e1ab986c4e14";
--    hash = "sha256-c04gKNPZtiIdmKmPJ71iXIEXzOoBMw32I2rAsN1+a8Q=";
--    postFetch = ''
--      cat $out/* > $out/seednodes.fref
--    '';
--  };
--
+-  cfg = config.services.freenet;
+-  varDir = "/var/lib/freenet";
 -in
--stdenv.mkDerivation rec {
--  pname = "freenet";
--  version = "01506";
+-{
+-  options = {
+-    services.freenet = {
+-      enable = lib.mkEnableOption "Freenet daemon";
 -
--  src = fetchFromGitHub {
--    owner = "hyphanet";
--    repo = "fred";
--    tag = "build${version}";
--    hash = "sha256-MmI/e/Sh4WeSSw2//xpmJtF5/oC9+eauXnTMLuojb2A=";
+-      nice = lib.mkOption {
+-        type = lib.types.ints.between (-20) 19;
+-        default = 10;
+-        description = "Set the nice level for the Freenet daemon";
+-      };
+-    };
 -  };
 -
--  nativeBuildInputs = [
--    gradle
--    jdk
--  ];
+-  config = lib.mkIf cfg.enable {
+-    systemd.services.freenet = {
+-      description = "Freenet daemon";
+-      after = [ "network.target" ];
+-      wantedBy = [ "multi-user.target" ];
+-      serviceConfig = {
+-        ExecStart = lib.getExe pkgs.freenet;
+-        User = "freenet";
+-        UMask = "0007";
+-        WorkingDirectory = varDir;
+-        Nice = cfg.nice;
+-      };
+-    };
 -
--  wrapper = replaceVars ./freenetWrapper {
--    inherit
--      bash
--      coreutils
--      jre
--      seednodes
--      ;
--    # replaced in installPhase
--    CLASSPATH = null;
+-    users.users.freenet = {
+-      group = "freenet";
+-      description = "Freenet daemon user";
+-      home = varDir;
+-      createHome = true;
+-      uid = config.ids.uids.freenet;
+-    };
+-
+-    users.groups.freenet.gid = config.ids.gids.freenet;
 -  };
 -
--  mitmCache = gradle.fetchDeps {
--    inherit pname;
--    data = ./deps.json;
--  };
--
--  # using reproducible archives breaks the build
--  gradleInitScript = writeText "empty-init-script.gradle" "";
--
--  gradleFlags = [ "-Dorg.gradle.java.home=${jdk}" ];
--
--  gradleBuildTask = "jar";
--
--  installPhase = ''
--    runHook preInstall
--
--    install -Dm644 build/libs/freenet.jar $out/share/freenet/freenet.jar
--    ln -s ${freenet_ext} $out/share/freenet/freenet-ext.jar
--    mkdir -p $out/bin
--    install -Dm755 ${wrapper} $out/bin/freenet
--    export CLASSPATH="$(find ${mitmCache} -name "*.jar"| sort | grep -v bcprov-jdk15on-1.48.jar|tr $'\n' :):$out/share/freenet/freenet-ext.jar:$out/share/freenet/freenet.jar"
--    substituteInPlace $out/bin/freenet \
--      --subst-var-by CLASSPATH "$CLASSPATH"
--
--    runHook postInstall
--  '';
--
--  passthru.tests = {
--    inherit (nixosTests) freenet;
--  };
--
--  meta = {
--    description = "Decentralised and censorship-resistant network";
--    homepage = "https://freenetproject.org/";
--    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
--    license = lib.licenses.gpl2Plus;
--    maintainers = with lib.maintainers; [ nagy ];
--    platforms = with lib.platforms; linux;
--    changelog = "https://github.com/hyphanet/fred/blob/build${version}/NEWS.md";
--    mainProgram = "freenet";
--  };
+-  meta.maintainers = with lib.maintainers; [ nagy ];
 -}
-diff --git a/pkgs/by-name/hy/hyphanet/deps.json b/pkgs/by-name/hy/hyphanet/deps.json
+diff --git a/nixos/modules/services/networking/hyphanet.nix b/nixos/modules/services/networking/hyphanet.nix
 new file mode 100644
-index 000000000000..482956823504
+index 000000000000..5ba93439c1a1
 --- /dev/null
-+++ b/pkgs/by-name/hy/hyphanet/deps.json
-@@ -0,0 +1,531 @@
++++ b/nixos/modules/services/networking/hyphanet.nix
+@@ -0,0 +1,56 @@
 +{
-+ "!comment": "This is a nixpkgs Gradle dependency lockfile. For more details, refer to the Gradle section in the nixpkgs manual.",
-+ "!version": 1,
-+ "https:/": {
-+  "mvn.freenetproject.org/org/freenetproject#freenet-ext/29": {
-+   "jar": "sha256-MvKz1r7t9UE36i+aPr72dmbXafCWawjNF/19tZuk158="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools#common/22.7.2": {
-+   "jar": "sha256-6ttGKrkD+J2cPRFUxxHwRni3mSHGgmjTQYuba/NEMk4=",
-+   "pom": "sha256-8zhO5T3Z3fYzOUMDUs3/+WY225ZP0mzxaNvVOt8fSQg="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools#dvlib/22.7.2": {
-+   "jar": "sha256-/a4X4WbglSc1P37HGgt/PZPMBhxkf8p73ZZjJjO7Z+s=",
-+   "pom": "sha256-Q1HWW5dIC0kjSGhulIFI7Hp/AOVXbZjC9DHPIBxDSpw="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools#sdk-common/22.7.2": {
-+   "jar": "sha256-l/7SZpQEdLQTNBcmSalIWvV6Qqmsmrcm2S27X6SjPpU=",
-+   "pom": "sha256-Ln4pJV6PBhvVs706Vj7/nqu2xqmLSIHwlpzklOkrhD4="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools#sdklib/22.7.2": {
-+   "jar": "sha256-qFsaBA/dxaWEWjBuaOK4qx/+LFMS4buyoosTvxOE7RU=",
-+   "pom": "sha256-mGlFT4xtSEwnyYC4eIETnMx/7/Q+7g+MGkhtsbXUPSM="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/build#builder-model/0.9.2": {
-+   "jar": "sha256-Utfe2Ho/LgcOOyj3IdFPXtik4s6cVFlT2C3cp0XQ/pU=",
-+   "pom": "sha256-8F2KJ7WoFcgydCbzj7DeW6zpgmAAtE4iR+vTxtcnw28="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/build#builder-test-api/0.9.2": {
-+   "jar": "sha256-+i52Ho1fu3bUsVJVeE2nx89qaGW03e1IDXpCxvjqbgo=",
-+   "pom": "sha256-c2xEI3eXn7+LDkxMnGSI6Gg7In6VIXekA6LH+4SB2Fg="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/build#builder/0.9.2": {
-+   "jar": "sha256-Vbz5bMADnI7bU9GRVeq+1NfgGgkbZv6zrbb/acJ59Bk=",
-+   "pom": "sha256-UaLeg+swvMwBEbTd3mkxvswC5HwpuqNgm9ErCm7kvvg="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/build#gradle/0.9.2": {
-+   "jar": "sha256-gX/QEcuyw4yF/39EWHwTsUCoRUrfk3/Do/KKZggULII=",
-+   "pom": "sha256-DCk9CiNuuQYLtf32UJGE98BPy2xFGXbKkS0LysbBt7Y="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/build#manifest-merger/22.7.2": {
-+   "jar": "sha256-KUCCoJLJeibyMtC+EhCamQj7pI/dOfdkWTI2nONiD5Q=",
-+   "pom": "sha256-yTWvDWMw7Lk41paAn7mIG5hMz07owjDEUP8nqVNIFv0="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/build/builder-model/0.9.2/builder-model-0.9.2.jar": {
-+   "asc": "sha256-mvzW7dRcRrToD9jWhsDp1nwq2XVTZeOUx5/CYFLukfQ="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/build/builder-model/0.9.2/builder-model-0.9.2.pom": {
-+   "asc": "sha256-n958l8bKaQ1Qx2r+bcAlndat8CwvZbZiNe+cxPi2MMQ="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/build/builder-test-api/0.9.2/builder-test-api-0.9.2.jar": {
-+   "asc": "sha256-6v/kcHV6Usj90eieQgOgMl2b3q1LS1i6KJQItY/o2cg="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/build/builder-test-api/0.9.2/builder-test-api-0.9.2.pom": {
-+   "asc": "sha256-Crh44ObdpB0SJ+h9M7pWIE/bYK4l5rrx0fak28HgSNI="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/build/builder/0.9.2/builder-0.9.2.jar": {
-+   "asc": "sha256-ztAiK1VbDcSvFZ0j9rXrFVNf33Rhzrm8wzn5gPGvfzk="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/build/builder/0.9.2/builder-0.9.2.pom": {
-+   "asc": "sha256-syEEuQm2v5Z8NNGANlh/myoZfi4OaIjjk4Al3x5ljYw="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/build/gradle/0.9.2/gradle-0.9.2.jar": {
-+   "asc": "sha256-qyO5UMul04CKVrdOCBB+ouP1H03GgG9GFYI0dksRNHo="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/build/gradle/0.9.2/gradle-0.9.2.pom": {
-+   "asc": "sha256-IgxhubDsggD6cinAXDC2WgyKq0rQpE7mQHSnTdkhKNE="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/build/gradle/maven-metadata": {
-+   "xml": {
-+    "groupId": "com.android.tools.build",
-+    "lastUpdated": "20170306221012",
-+    "release": "2.3.0"
-+   }
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/build/manifest-merger/22.7.2/manifest-merger-22.7.2.jar": {
-+   "asc": "sha256-l7sOFoQMAzDBHZmJAI4oAcEMEj8IZDkULMZpj4+RkEE="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/build/manifest-merger/22.7.2/manifest-merger-22.7.2.pom": {
-+   "asc": "sha256-jHFCoJT3Vklk1CHcU5htftAxjHayTF3PQp0/BAhI2BA="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/common/22.7.2/common-22.7.2.jar": {
-+   "asc": "sha256-n/wISK1w475HWWyAVpyFf0vfrZk+SuDoJPnab+1N2kE="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/common/22.7.2/common-22.7.2.pom": {
-+   "asc": "sha256-TFNSXpxIshBScNQNWSba6QOuxtEQai2OdOBohuCgKzI="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/ddms#ddmlib/22.7.2": {
-+   "jar": "sha256-NZ5F7s1IkUbifaIimc7nOzYL1Ox/wCfb2zXKys5BOfk=",
-+   "pom": "sha256-YrMjYBcQ4UiBuJ/LDEJ/DfnNbewtmiY+F17jMt8iMXY="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/ddms/ddmlib/22.7.2/ddmlib-22.7.2.jar": {
-+   "asc": "sha256-vSgCnTMlLGziMsAKCJKTne+asEEe8K8R+poeHCmL+hI="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/ddms/ddmlib/22.7.2/ddmlib-22.7.2.pom": {
-+   "asc": "sha256-FnOAxy4OttUH0A1K72JWeH+siIglSW68ArW9oQhdJIc="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/dvlib/22.7.2/dvlib-22.7.2.jar": {
-+   "asc": "sha256-WgfgmfP4gV9Y3me/FSkYjHmm5QXHO2P1GqFTNsVXGJM="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/dvlib/22.7.2/dvlib-22.7.2.pom": {
-+   "asc": "sha256-PIx3iCiWEA/GYUfT0L+Y+lhfa98ssDWLSjWl1qF5okA="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/external/lombok#lombok-ast/0.2.2": {
-+   "jar": "sha256-Ww2J1DBMXGFGDkijsPMTf3EitDOBuLtQWr9HzF/bmoE=",
-+   "pom": "sha256-iuaeannJXNEvRP80ak/B1wrnLTlkqnk3cTbGPIv0074="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/external/lombok/lombok-ast/0.2.2/lombok-ast-0.2.2.jar": {
-+   "asc": "sha256-ubvH9/JIm1E4JxKsA2I8gmKSgedhyQrehjbtKvkvXuk="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/external/lombok/lombok-ast/0.2.2/lombok-ast-0.2.2.pom": {
-+   "asc": "sha256-h86LTl/gH52T3cqAVBNuNX6F4EgX2y2aXWGQ3ie0R1o="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/layoutlib#layoutlib-api/22.7.2": {
-+   "jar": "sha256-X/eOSXu1N9Hi9toYoVGvyQZ7Cj6Q6KQvHJldOxd0kSw=",
-+   "pom": "sha256-dyDIj0DkMDb+tWMd2uEnO8XSwURDnqGK3/p0J3LzHnM="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/layoutlib/layoutlib-api/22.7.2/layoutlib-api-22.7.2.jar": {
-+   "asc": "sha256-3tXQc62IfKonpENS1sEbBJap0hhdcUSqWbkpvu/vyFs="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/layoutlib/layoutlib-api/22.7.2/layoutlib-api-22.7.2.pom": {
-+   "asc": "sha256-C09wcRuPuH4qsmXkncBSeO0Z2GZxKPOQQvJDQwfMBZ4="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/lint#lint-api/22.7.2": {
-+   "jar": "sha256-1faoCgpY1ycOFmiZGr+akAkteBBqy1qDRGddCv71Tv4=",
-+   "pom": "sha256-gs32TSJflZ0SMJzK4k21b17zmJzn27TrE/oEW01RaQM="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/lint#lint-checks/22.7.2": {
-+   "jar": "sha256-Hrp9wZ3RAhpR3BkT5obPwe4yrP3e26H3NZf2X6ghXzM=",
-+   "pom": "sha256-5/n3/kXskHm5S/kCh6xSbyGQ6/vJyU3LJsGhsG2+uM8="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/lint#lint/22.7.2": {
-+   "jar": "sha256-vyzGoCzhz2/wdqBBo6GC8G8chqZfU/vR69VK/cxqjrg=",
-+   "pom": "sha256-PPoEnyzLSe5u7n55c5WjqGrpizxkIIINKEb+B6bqKlc="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/lint/lint-api/22.7.2/lint-api-22.7.2.jar": {
-+   "asc": "sha256-YH4XVrtDVk9Gey/I60RSUWWu0QtFFSCZpg6O5h87CIw="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/lint/lint-api/22.7.2/lint-api-22.7.2.pom": {
-+   "asc": "sha256-5UjETgtrLCNiMvg+uWqet4FnrvoLiQq3wITS6oGX13o="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/lint/lint-checks/22.7.2/lint-checks-22.7.2.jar": {
-+   "asc": "sha256-P0Kq4YSaRD91xQCOWv7WO6Ae7Kv0DQpf0icYXPEkssU="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/lint/lint-checks/22.7.2/lint-checks-22.7.2.pom": {
-+   "asc": "sha256-uR2CLmzh+m7mAA5SDvS5eeGlIveZmzpLpfDsW1CHIps="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/lint/lint/22.7.2/lint-22.7.2.jar": {
-+   "asc": "sha256-k1lNA9bAtAVz6GA00rkJusVIoUiNn+J+hXvUch7SYyQ="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/lint/lint/22.7.2/lint-22.7.2.pom": {
-+   "asc": "sha256-Q16Lx4njfrT0vUR4/oCA6AZ9XjBOV2F7YW0HxTEBu/s="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/sdk-common/22.7.2/sdk-common-22.7.2.jar": {
-+   "asc": "sha256-F7wcwNMx92sutxXHVpsI8vkvHiXngBvbpwbF5teMCr4="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/sdk-common/22.7.2/sdk-common-22.7.2.pom": {
-+   "asc": "sha256-HAG4PLQozpyFKT1Z4RWJbkqCcLdqKIX1jMzq7xEdVYs="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/sdklib/22.7.2/sdklib-22.7.2.jar": {
-+   "asc": "sha256-y7XVQ5ikgdTJx/9DxBCcFFBLefGH8eUEXM8i6xNj6Dc="
-+  },
-+  "repo.maven.apache.org/maven2/com/android/tools/sdklib/22.7.2/sdklib-22.7.2.pom": {
-+   "asc": "sha256-LdpmibFMCP7bk1qQd7r7pdSfSEVX1fItSq/A3XYohvs="
-+  },
-+  "repo.maven.apache.org/maven2/com/google/guava#guava-parent/15.0": {
-+   "pom": "sha256-9RllyaeD1msuchhUmHcfYJsJcQik/g9xfPwzCBWV2js="
-+  },
-+  "repo.maven.apache.org/maven2/com/google/guava#guava/15.0": {
-+   "jar": "sha256-ejRXV3DuvGClR2YW42dqbLbyl1x4xBXipgFKxyS6V4M=",
-+   "pom": "sha256-lxBXG7i0qZL0X/gKSOL+Ws7cdD6/iD1M/cuSBgIruFs="
-+  },
-+  "repo.maven.apache.org/maven2/com/google/guava/guava-parent/15.0/guava-parent-15.0.pom": {
-+   "asc": "sha256-GTlOaEPTfDFHy1xkMncIK2RKh3V0ltThkNvZ/iTKQPw="
-+  },
-+  "repo.maven.apache.org/maven2/com/google/guava/guava/15.0/guava-15.0.jar": {
-+   "asc": "sha256-O+b5j21kF4SwFWVKdhyosCbDa8YDmyir0I3dFePvdoU="
-+  },
-+  "repo.maven.apache.org/maven2/com/google/guava/guava/15.0/guava-15.0.pom": {
-+   "asc": "sha256-6UQa9fz5vuf/GA+ByIcpViliI9pUc8+rjRzHVJL/iCw="
-+  },
-+  "repo.maven.apache.org/maven2/com/squareup#javawriter/2.2.1": {
-+   "jar": "sha256-HIIW3l9u2UaerpQhAybEt/5hFmvlAnaOkCd5xqe6vOo=",
-+   "pom": "sha256-XNmnCSuBlmCSc4cBpL28LkoDm/r8E6NcfKCYEc+7MPA="
-+  },
-+  "repo.maven.apache.org/maven2/com/squareup/javawriter/2.2.1/javawriter-2.2.1.jar": {
-+   "asc": "sha256-3Yy6yNGFQ/RrvC9/hh9/Sng320M+zSdgydw2D0IICO0="
-+  },
-+  "repo.maven.apache.org/maven2/com/squareup/javawriter/2.2.1/javawriter-2.2.1.pom": {
-+   "asc": "sha256-NPDWZzyuLZPDZkxtM3X4fNkrcOgBlA25Ur4bQLv7QAg="
-+  },
-+  "repo.maven.apache.org/maven2/commons-codec#commons-codec/1.4": {
-+   "jar": "sha256-aqQjTHTzoQNXUaJYIlRYZ8jDcnElpkK24ElmXRhjYxs=",
-+   "pom": "sha256-9fMAaUIboBPna+znYEB9zIACJGHclVXcvXX9sG2aQI8="
-+  },
-+  "repo.maven.apache.org/maven2/commons-codec/commons-codec/1.4/commons-codec-1.4.jar": {
-+   "asc": "sha256-nnSvNrWBCQnQHrEmCToDzejnbXJImQrPe+ffRPCgipw="
-+  },
-+  "repo.maven.apache.org/maven2/commons-codec/commons-codec/1.4/commons-codec-1.4.pom": {
-+   "asc": "sha256-4YgQcyQZ5ziWdGwzeWxMn/oOM2UdYLrhq5wUtjjKJPc="
-+  },
-+  "repo.maven.apache.org/maven2/commons-logging#commons-logging/1.1.1": {
-+   "jar": "sha256-zm+RPK0fDbOq1wGG1lxbx//Mmpnj/o4LE3MSgZ98Ni8=",
-+   "pom": "sha256-0PLhbQVOi7l63ZyiZSXrI0b2koCfzSooeH2ozrPDXug="
-+  },
-+  "repo.maven.apache.org/maven2/commons-logging/commons-logging/1.1.1/commons-logging-1.1.1.jar": {
-+   "asc": "sha256-wY7phz0hNTOPi8YInSBZ+DH75wcqsAYvq6svJABO8BY="
-+  },
-+  "repo.maven.apache.org/maven2/commons-logging/commons-logging/1.1.1/commons-logging-1.1.1.pom": {
-+   "asc": "sha256-5O+8adBtGElIn97Mi2kMVHXSJlNDj0C1uc2txt/HcJs="
-+  },
-+  "repo.maven.apache.org/maven2/io/pebbletemplates#pebble-project/3.1.5": {
-+   "pom": "sha256-TSnFtsOFqJp3c0S4sPjcKe/j+q06e5f4faJfAnOnOJM="
-+  },
-+  "repo.maven.apache.org/maven2/io/pebbletemplates#pebble/3.1.5": {
-+   "jar": "sha256-0lOm3eWeE4aYqqruVGRh0vH2yL0qo47N00ffF8+Q1vA=",
-+   "pom": "sha256-kGnsr9XZc4ey9mNXp1X5Ghv4kZC0yHZ6zyCJDlFAuzc="
-+  },
-+  "repo.maven.apache.org/maven2/io/pebbletemplates/pebble-project/3.1.5/pebble-project-3.1.5.pom": {
-+   "asc": "sha256-xVWh8tfwv8bCI1PiVOOgDx3O/fpvFTTdScy5Zw2Q/To="
-+  },
-+  "repo.maven.apache.org/maven2/io/pebbletemplates/pebble/3.1.5/pebble-3.1.5.jar": {
-+   "asc": "sha256-cFF8mZganRCeN3NneTDN1q23v7gpiaQmqF1xB+gDf1Y="
-+  },
-+  "repo.maven.apache.org/maven2/io/pebbletemplates/pebble/3.1.5/pebble-3.1.5.pom": {
-+   "asc": "sha256-qzOpaSYC/oOoJLkeqRdWDoFp1tMNERW/eZM7y2yJ90M="
-+  },
-+  "repo.maven.apache.org/maven2/junit#junit/4.13.2": {
-+   "jar": "sha256-jklbY0Rp1k+4rPo0laBly6zIoP/1XOHjEAe+TBbcV9M=",
-+   "pom": "sha256-Vptpd+5GA8llwcRsMFj6bpaSkbAWDraWTdCSzYnq3ZQ="
-+  },
-+  "repo.maven.apache.org/maven2/junit/junit/4.13.2/junit-4.13.2.jar": {
-+   "asc": "sha256-qFOPh/WLb1S3ps7/0BJisILDiWIrCIbFIIeN4e+56rk="
-+  },
-+  "repo.maven.apache.org/maven2/junit/junit/4.13.2/junit-4.13.2.pom": {
-+   "asc": "sha256-gIzTYDjanf/1IzpX45EvG3BKlDTnp02va57XpLBi9d0="
-+  },
-+  "repo.maven.apache.org/maven2/kxml2#kxml2/2.3.0": {
-+   "pom": "sha256-CVvyT0be2d4LZsqdZx3PVPj2FbqVFQsaMTw0dcVf1qU="
-+  },
-+  "repo.maven.apache.org/maven2/net/java/dev/jna#jna-platform/4.5.2": {
-+   "jar": "sha256-8dAMFn2JIcbiPGJu+fHDrgvkc8lcaP+gErx65VqH4tY=",
-+   "pom": "sha256-+mLh78vRkHG+SzftEFPa3AymCICzmA9Yq9SX8qnxPQU="
-+  },
-+  "repo.maven.apache.org/maven2/net/java/dev/jna#jna/4.5.2": {
-+   "jar": "sha256-DI63rPZyYWVteQBRkd66ujtr9d1gpDc1okVCk4Hb7P8=",
-+   "pom": "sha256-nfQrTM73BF1uT7ZLg3bdCS3XTZc3zGSVx2mO7MvTxE8="
-+  },
-+  "repo.maven.apache.org/maven2/net/java/dev/jna/jna-platform/4.5.2/jna-platform-4.5.2.jar": {
-+   "asc": "sha256-mCY0PWlQJMB6IzgJ1xaO/nJZJZC0PDYDYwIjLKzaTcg="
-+  },
-+  "repo.maven.apache.org/maven2/net/java/dev/jna/jna-platform/4.5.2/jna-platform-4.5.2.pom": {
-+   "asc": "sha256-Jpde2ET9nK96bRMGPKRXJD8naBJCRtNLZS5/J1f8AVc="
-+  },
-+  "repo.maven.apache.org/maven2/net/java/dev/jna/jna/4.5.2/jna-4.5.2.jar": {
-+   "asc": "sha256-9KXn9EXk1JJdLNAxXt23tC4ZvAc8YyQcPUtAhmPRy30="
-+  },
-+  "repo.maven.apache.org/maven2/net/java/dev/jna/jna/4.5.2/jna-4.5.2.pom": {
-+   "asc": "sha256-EgEfn4uqaMa1yS1oAC6BYwnERayRmBUfNiN0vAMGAqI="
-+  },
-+  "repo.maven.apache.org/maven2/net/sf/kxml#kxml2/2.3.0": {
-+   "jar": "sha256-8mTdn3mh/eEM5ezFMiHv8kvkyTMcgwt9UvLwintjPeI=",
-+   "pom": "sha256-Mc5gb06VGJNimbsNJ8l4+mHhhf0d58mHT+lZpT40poU="
-+  },
-+  "repo.maven.apache.org/maven2/net/sf/proguard#proguard-base/4.10": {
-+   "jar": "sha256-pCU0cXeR5+2oMDYTNzWP4siLCRmAEfnu0epVkfNUTyQ=",
-+   "pom": "sha256-iYTsEfuzfC9fj1aDRT2mLVtGYU8VxVBxJUH9isYqnWs="
-+  },
-+  "repo.maven.apache.org/maven2/net/sf/proguard#proguard-gradle/4.10": {
-+   "jar": "sha256-ijb/GXYIYcPPWijb4aadk+aEfi5aadg5PQhkQv8R0Ms=",
-+   "pom": "sha256-kZNouji8XuG6t3YYOqf2HKBaDg1syDbiOhByk59mK5E="
-+  },
-+  "repo.maven.apache.org/maven2/net/sf/proguard#proguard-parent/4.10": {
-+   "pom": "sha256-31W088lOxk4iyZFZ/VmWktA9VNdaFRMXMqovUDOeLGM="
-+  },
-+  "repo.maven.apache.org/maven2/net/sf/proguard/proguard-base/4.10/proguard-base-4.10.jar": {
-+   "asc": "sha256-TL4/Aaaoj77RknIIiDFg34ZvkkmI92HUjA38kfABdc0="
-+  },
-+  "repo.maven.apache.org/maven2/net/sf/proguard/proguard-base/4.10/proguard-base-4.10.pom": {
-+   "asc": "sha256-KzDBhyCZaQn/l1lk5J1qSUDpC2l96x3lUkv6HiiPu0k="
-+  },
-+  "repo.maven.apache.org/maven2/net/sf/proguard/proguard-gradle/4.10/proguard-gradle-4.10.jar": {
-+   "asc": "sha256-nsPmzDnUqRzyKzVolwnP+R8YgVDziMqZaR82RolwmK0="
-+  },
-+  "repo.maven.apache.org/maven2/net/sf/proguard/proguard-gradle/4.10/proguard-gradle-4.10.pom": {
-+   "asc": "sha256-xLysB82xpC/dbOBFGqBK0sa6vitiUpSKmGAN7wbidX8="
-+  },
-+  "repo.maven.apache.org/maven2/net/sf/proguard/proguard-parent/4.10/proguard-parent-4.10.pom": {
-+   "asc": "sha256-QyzAPExvQl0zxiS6j2eZJxPoiAA3RAl4X8FM3OD4+GI="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache#apache/4": {
-+   "pom": "sha256-npMjomuo6yOU7+8MltMbcN9XCAhjDcFHyrHnNUHMUZQ="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/apache/4/apache-4.pom": {
-+   "asc": "sha256-aAalIBTrcoWtABbZ1280b5N7+qINywPWWTtR2Gw9pak="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/commons#commons-compress/1.0": {
-+   "jar": "sha256-CehOeXeMoboVtzNll6MhRX/CJb1dQfe0aTXSeSL8KnQ=",
-+   "pom": "sha256-O4swzTU6QIV7IEMRzGQVBLATSET8lhOMIkMlniAo/5E="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/commons#commons-parent/11": {
-+   "pom": "sha256-ueAwbzk0YBBbij+lEFJQxSkbHvqpmVSs4OwceDEJoCo="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/commons#commons-parent/5": {
-+   "pom": "sha256-i9YywAvfgKfeNsIrYPEkUsFH2Oyi8A151maZ6+faoCo="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.0/commons-compress-1.0.jar": {
-+   "asc": "sha256-IEO1Qm7Y1AdNkfT99t+8mqQ7KwPoLSEBlc8Ups3nUyY="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/commons/commons-compress/1.0/commons-compress-1.0.pom": {
-+   "asc": "sha256-tuFXfC5uycG29GlxwmhjY65JuNabajDXHLJbGdAQjlE="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/commons/commons-parent/11/commons-parent-11.pom": {
-+   "asc": "sha256-hgEzyW2ItIA1+P6i6cHRWr3bILkS2ynh/pyNFS4/OLM="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/commons/commons-parent/5/commons-parent-5.pom": {
-+   "asc": "sha256-6ZA2PdnME62+KkCoEMHjJMBZRWLlGefwiMyaMJLIiLQ="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/httpcomponents#httpclient/4.1.1": {
-+   "jar": "sha256-6uUm0Ipmeb9soTjUWgAFsgum7EpAJ4i+gQlwcTyOR1E=",
-+   "pom": "sha256-rboX2TSKl9TOBfKCZ5cP2BlcYaVssG1eDdFfr/YP4qc="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/httpcomponents#httpcomponents-client/4.1": {
-+   "pom": "sha256-UhW2SHmMbI2bnN42QtO/taTMiUt8hBEAQ1Ln3l0RmCc="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/httpcomponents#httpcomponents-client/4.1.1": {
-+   "pom": "sha256-R1KE5emVUm1+dxUTSgdBLOctWYUEY0I4P13kGIoCKlM="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/httpcomponents#httpcomponents-core/4.1": {
-+   "pom": "sha256-T3l//Zw9FW3g2+wf0eY+n9hYSpPHBDV2VT38twb2TeQ="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/httpcomponents#httpcore/4.1": {
-+   "jar": "sha256-POON5R9OJGaMbRhAV6jQhUH56BXS0xnQ9GLwgwkrKc8=",
-+   "pom": "sha256-T8hq+jjpyfqwmcz0XCvHQ9RT5qsiJJCr/oZxl1w8cyc="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/httpcomponents#httpmime/4.1": {
-+   "jar": "sha256-MWKVZhSOikdoiuQ7Qgq8Ps14PtFbM768AIJL8kybFao=",
-+   "pom": "sha256-2zzZW+wQAWBeFlPyhD6FQucS+iu2cv2cjBrOhsV2c9E="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/httpcomponents#project/4.1.1": {
-+   "pom": "sha256-IbtNRN/1TjOjfBGvaYWacUICrgCWmqtUU+unJ2aI+Ow="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient/4.1.1/httpclient-4.1.1.jar": {
-+   "asc": "sha256-IBjcWIUV/O4A7rHpXO+Jd64Lm+d4W7xYU+Nv00kCXeg="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/httpcomponents/httpclient/4.1.1/httpclient-4.1.1.pom": {
-+   "asc": "sha256-YezBIVduwFwXabNCrrZn7oEFO1tLJ5ztz+RJHqGWjLE="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcomponents-client/4.1.1/httpcomponents-client-4.1.1.pom": {
-+   "asc": "sha256-bKJv92oBSHgdXHI884xvZ22L38qboC1BKWO08HUrz0Y="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcomponents-client/4.1/httpcomponents-client-4.1.pom": {
-+   "asc": "sha256-EutH7JPGE7OMO4mOsWpAIw9j9shsWd+obgCKe+Vx2KU="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcomponents-core/4.1/httpcomponents-core-4.1.pom": {
-+   "asc": "sha256-dXFGZMsRHYLkjBv4QBH8mr1U5xm1fytTKAb2KFE2FEY="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.1/httpcore-4.1.jar": {
-+   "asc": "sha256-xqZuKzF6klaO0bD8bXE5tyiWkO1Hpe9387qt/AJcs54="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/httpcomponents/httpcore/4.1/httpcore-4.1.pom": {
-+   "asc": "sha256-ovZWk6l1FQsg0C65j4H3srHRuqGYZ1QWLE72AsmnPPk="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.1/httpmime-4.1.jar": {
-+   "asc": "sha256-QJ5DghXtPl2nissIn4G6sZHdPngQHL7iCn7H7BxM5Yw="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.1/httpmime-4.1.pom": {
-+   "asc": "sha256-tWXRxOIKfwDlekZQPv6Dsyo82VgiFRwpoPA9c7xxqFA="
-+  },
-+  "repo.maven.apache.org/maven2/org/apache/httpcomponents/project/4.1.1/project-4.1.1.pom": {
-+   "asc": "sha256-RC9FuVR7UWWSIVwOci4aF3BPeHZAaAP4hSyXhU1ahFY="
-+  },
-+  "repo.maven.apache.org/maven2/org/bouncycastle#bcpkix-jdk15on/1.48": {
-+   "jar": "sha256-U0czNrTlqtd5aKGLFsVNFc28Q/Plehh4eZ7faUHQujc=",
-+   "pom": "sha256-v3z/mqxILUKuuKFVHQDrZ81DbsjNThJuyKHgnITdIX0="
-+  },
-+  "repo.maven.apache.org/maven2/org/bouncycastle#bcprov-jdk15on/1.48": {
-+   "jar": "sha256-gEt+Ljuax3Hf07Q94WZmrGAI+GAPSPKN3JTjmhFOIog=",
-+   "pom": "sha256-KRIr50qOwbT8VB49opmL62Irw4wEuovx9Vk4aReCeYI="
-+  },
-+  "repo.maven.apache.org/maven2/org/bouncycastle#bcprov-jdk15on/1.59": {
-+   "jar": "sha256-HDHkTjMdJeRtKTs+juLQcCimfbAR50yyRDKFrtHVnIU=",
-+   "pom": "sha256-QeZGb3GwjQXw0+tdhFXATl42hpxjXhFq4Nt04oAD7OU="
-+  },
-+  "repo.maven.apache.org/maven2/org/bouncycastle/bcpkix-jdk15on/1.48/bcpkix-jdk15on-1.48.jar": {
-+   "asc": "sha256-6tXbsLOuaFcz7tQZL5gydPf5nC4ghFFt49OXSkQEZEA="
-+  },
-+  "repo.maven.apache.org/maven2/org/bouncycastle/bcpkix-jdk15on/1.48/bcpkix-jdk15on-1.48.pom": {
-+   "asc": "sha256-bx8bIFid6sxY9CdeW+Hs97+FLy1DscS6wC9u+P63LT0="
-+  },
-+  "repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk15on/1.48/bcprov-jdk15on-1.48.jar": {
-+   "asc": "sha256-f9qKQ9gEnRNI3dvoQpvrTFO6QEZM8hTDXNg3G5/N104="
-+  },
-+  "repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk15on/1.48/bcprov-jdk15on-1.48.pom": {
-+   "asc": "sha256-fzInz+bfjfvS6HWuYgtz9P6KEXK0tRt+r+weNqVS/Yw="
-+  },
-+  "repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk15on/1.59/bcprov-jdk15on-1.59.jar": {
-+   "asc": "sha256-ICEPWOGva/aukTU8MqzkEKgtMKCLlHROqYt5HOYJ5mk="
-+  },
-+  "repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk15on/1.59/bcprov-jdk15on-1.59.pom": {
-+   "asc": "sha256-F6lDq/sfWn2DvCZzOpgvKvxByFso/1OSOHPNtCKIF78="
-+  },
-+  "repo.maven.apache.org/maven2/org/eclipse/jdt/core/compiler#ecj/4.2.2": {
-+   "jar": "sha256-THTfiGENZzssdL9bSLYoS65C+biA8K2JqK2mn+hKDXA=",
-+   "pom": "sha256-sh7YTnfE/FhyYqADSzUx+vt+WxGlMWqbjKo/47fqYj0="
-+  },
-+  "repo.maven.apache.org/maven2/org/eclipse/jdt/core/compiler/ecj/4.2.2/ecj-4.2.2.jar": {
-+   "asc": "sha256-4EsxB+k8PkrYaQC659GD+f17mBEi6FQqihlswUFZGjg="
-+  },
-+  "repo.maven.apache.org/maven2/org/eclipse/jdt/core/compiler/ecj/4.2.2/ecj-4.2.2.pom": {
-+   "asc": "sha256-tnaW/JMy9jqxXze2MoL0xsIQL/K6fiiyBA6EfrsCUfc="
-+  },
-+  "repo.maven.apache.org/maven2/org/hamcrest#hamcrest-core/1.3": {
-+   "jar": "sha256-Zv3vkelzk0jfeglqo4SlaF9Oh1WEzOiThqekclHE2Ok=",
-+   "pom": "sha256-/eOGp5BRc6GxA95quCBydYS1DQ4yKC4nl3h8IKZP+pM="
-+  },
-+  "repo.maven.apache.org/maven2/org/hamcrest#hamcrest-parent/1.3": {
-+   "pom": "sha256-bVNflO+2Y722gsnyelAzU5RogAlkK6epZ3UEvBvkEps="
-+  },
-+  "repo.maven.apache.org/maven2/org/hamcrest#hamcrest/3.0": {
-+   "jar": "sha256-XWa2pKaAdVy27XyxBPp4Ne9kRmdYb/Bzet65d8Oezbw=",
-+   "module": "sha256-mhBVNzjTWME+a69Zeb8sGlSQ7uScLcas8xcPzKCSDd4=",
-+   "pom": "sha256-SgSmgTO/MkYfR7ilPI7p30zi9JoNrZeUvOhxe+5brDE="
-+  },
-+  "repo.maven.apache.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.jar": {
-+   "asc": "sha256-YNmOD50t5Jur372FbCQ67ZeNG0jNA/+j3Y+8SGmGGXc="
-+  },
-+  "repo.maven.apache.org/maven2/org/hamcrest/hamcrest-core/1.3/hamcrest-core-1.3.pom": {
-+   "asc": "sha256-l6OtfH63FxpqJBn5YBbgEATt+c7SkwBtlz8QhThi7kM="
-+  },
-+  "repo.maven.apache.org/maven2/org/hamcrest/hamcrest-parent/1.3/hamcrest-parent-1.3.pom": {
-+   "asc": "sha256-0Iq1QfQtuRW9U8CAaXL08S6msdH/wJeUYMQ6H5ql0aY="
-+  },
-+  "repo.maven.apache.org/maven2/org/hamcrest/hamcrest/3.0/hamcrest-3.0.jar": {
-+   "asc": "sha256-RneFTdkbhb4gYFeggKnn7GGxx9bwh1oPKhaV+rOSPiw="
-+  },
-+  "repo.maven.apache.org/maven2/org/hamcrest/hamcrest/3.0/hamcrest-3.0.module": {
-+   "asc": "sha256-/J6pffAL2DCSbrZPuO6qDMktPg9RjMZutKGFyEU7aTI="
-+  },
-+  "repo.maven.apache.org/maven2/org/mockito#mockito-core/1.9.5": {
-+   "jar": "sha256-+XSDuglEufoTOqKWOHZN2+rbUew9vAIHTFj6LK7NB/o=",
-+   "pom": "sha256-9DIR3AoX/PzVBDCr1bx0e2/SOu9FaWgrZc8rrw8gcnw="
-+  },
-+  "repo.maven.apache.org/maven2/org/mockito/mockito-core/1.9.5/mockito-core-1.9.5.jar": {
-+   "asc": "sha256-eIfgc49Zw5Oqx+vVeB66zTNKoBvixcE6KDkf7Aav6Lo="
-+  },
-+  "repo.maven.apache.org/maven2/org/mockito/mockito-core/1.9.5/mockito-core-1.9.5.pom": {
-+   "asc": "sha256-rfCK39qLfToRTlvgFQpZnFMEYMCZqDtcFd1KvNjpwbo="
-+  },
-+  "repo.maven.apache.org/maven2/org/objenesis#objenesis/1.0": {
-+   "jar": "sha256-xWlLVdklJ0eTgvJUGZs8ax2HgPZSrWHpylmRmIf0kag=",
-+   "pom": "sha256-JInYiwSZ9V5173Xw8lBUV8cSxc+oR8maRvjes+fqPOs="
-+  },
-+  "repo.maven.apache.org/maven2/org/objenesis/objenesis/1.0/objenesis-1.0.jar": {
-+   "asc": "sha256-3mmf2B0Qzgs7ymDdqIa2Viw3V+DZa/nhNlnbG5+Jctw="
-+  },
-+  "repo.maven.apache.org/maven2/org/objenesis/objenesis/1.0/objenesis-1.0.pom": {
-+   "asc": "sha256-qcTqne8ZjjbFkMP5t/2gwG0i/dVrTD+SjTHY0Wn7IqA="
-+  },
-+  "repo.maven.apache.org/maven2/org/ow2#ow2/1.3": {
-+   "pom": "sha256-USFcZ9LAaNi30vb4D1E3KgmAdd7MxEjUvde5h7qDKPs="
-+  },
-+  "repo.maven.apache.org/maven2/org/ow2/asm#asm-analysis/4.0": {
-+   "jar": "sha256-3VOXq69XIxBJrLEBxFHlmKlHpd0YKYMneVNc/cK68U4=",
-+   "pom": "sha256-7U8zeG58CrtuaOYcK047V7WLFOqu/ewxtwkCXja3/Hg="
-+  },
-+  "repo.maven.apache.org/maven2/org/ow2/asm#asm-parent/4.0": {
-+   "pom": "sha256-QFr+Cu5AfJEcXkqoCpSdtVOS8XleE8oCrnKdFV30rBg="
-+  },
-+  "repo.maven.apache.org/maven2/org/ow2/asm#asm-tree/4.0": {
-+   "jar": "sha256-2LAWoiBbLhQdtCbAQdKubQ1ButBQBioqUXWiWdNkF9o=",
-+   "pom": "sha256-eskVIWBDQDSQMyuS1unIoqd5QIyy1kgdqdOjXtGKLvw="
-+  },
-+  "repo.maven.apache.org/maven2/org/ow2/asm#asm/4.0": {
-+   "jar": "sha256-+y3ekCCke7AkxD2d4KlOc6vveTvwjwE1TMl8stLiqVc=",
-+   "pom": "sha256-5jzvroWeRrEtOd1Yh3oZ+JN0pM6xvLE2Fz+nbUfXhtc="
-+  },
-+  "repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/4.0/asm-analysis-4.0.jar": {
-+   "asc": "sha256-3a/+snWLUZFPxcIcazh0kRrFMkBveZi4KH96bF7wzfI="
-+  },
-+  "repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/4.0/asm-analysis-4.0.pom": {
-+   "asc": "sha256-qq5cOCS/6PDbcjQEO/oiw/vBd9uOr+KUYikDHuHyzCk="
-+  },
-+  "repo.maven.apache.org/maven2/org/ow2/asm/asm-parent/4.0/asm-parent-4.0.pom": {
-+   "asc": "sha256-eonTcSxLVAyUxUyG6KXF04wV9IO1MoHzL7hpcKE9i6E="
-+  },
-+  "repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/4.0/asm-tree-4.0.jar": {
-+   "asc": "sha256-LZuPDX8KrSvgD7DfnRyoENbfW8oGMqiazi3MtugqBTA="
-+  },
-+  "repo.maven.apache.org/maven2/org/ow2/asm/asm-tree/4.0/asm-tree-4.0.pom": {
-+   "asc": "sha256-pZUFC8L/8axy7jgRmvHo0E5/X9wWWLpjh43D6X3p4Sg="
-+  },
-+  "repo.maven.apache.org/maven2/org/ow2/asm/asm/4.0/asm-4.0.jar": {
-+   "asc": "sha256-6k6hHuOMwtShQlN69KEfZe6t1U84URL8qA9zpF2EQC4="
-+  },
-+  "repo.maven.apache.org/maven2/org/ow2/asm/asm/4.0/asm-4.0.pom": {
-+   "asc": "sha256-Chrj2eVc9d/X29xW6MDTXx9jyiT/FA8BnHMOONKFGFw="
-+  },
-+  "repo.maven.apache.org/maven2/org/ow2/ow2/1.3/ow2-1.3.pom": {
-+   "asc": "sha256-EKqTTnapQPgeFNBNoK+2aBGNwuHZZMHbwpEutEQO7ZE="
-+  },
-+  "repo.maven.apache.org/maven2/org/slf4j#slf4j-api/1.7.25": {
-+   "jar": "sha256-GMSgCV1cHaa4F1kudnuyPSndL1YK1033X/OWHb3iW3k=",
-+   "pom": "sha256-fNnXoLXZPf1GGhSIkbQ1Cc9AOpx/n7SQYNNVTfHIHh4="
-+  },
-+  "repo.maven.apache.org/maven2/org/slf4j#slf4j-parent/1.7.25": {
-+   "pom": "sha256-GPXFISDbA26I1hNviDnIMtB0vdqVx1bG9CkknS21SsY="
-+  },
-+  "repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.jar": {
-+   "asc": "sha256-BKW7pnBF865e25U5DhApCyET6bbeguvQzwxwcHbPCeI="
-+  },
-+  "repo.maven.apache.org/maven2/org/slf4j/slf4j-api/1.7.25/slf4j-api-1.7.25.pom": {
-+   "asc": "sha256-aZiuTbgrIvslBuWIqOBhSJKQhuk2sGcbXeKuR04sqws="
-+  },
-+  "repo.maven.apache.org/maven2/org/slf4j/slf4j-parent/1.7.25/slf4j-parent-1.7.25.pom": {
-+   "asc": "sha256-BwwQsg8JhBbRGGrCjXUJdZtHcIjBm332csOEmX92IeU="
-+  },
-+  "repo.maven.apache.org/maven2/org/sonatype/oss#oss-parent/7": {
-+   "pom": "sha256-tR+IZ8kranIkmVV/w6H96ne9+e9XRyL+kM5DailVlFQ="
-+  },
-+  "repo.maven.apache.org/maven2/org/unbescape#unbescape/1.1.6.RELEASE": {
-+   "jar": "sha256-WXz4fVsaTzhbnRzsl0t7SDq7PuhfxbP4tir45L7JXCw=",
-+   "pom": "sha256-AgOVYrsyfVQcDwUHZ+kYmPo4l0eSZojMITvRG8dRJ9E="
-+  },
-+  "repo.maven.apache.org/maven2/org/unbescape/unbescape/1.1.6.RELEASE/unbescape-1.1.6.RELEASE.jar": {
-+   "asc": "sha256-qz5rvOGRW+6t/VyP982ODE4t6IBemafD8LBYvd7tVRU="
-+  },
-+  "repo.maven.apache.org/maven2/org/unbescape/unbescape/1.1.6.RELEASE/unbescape-1.1.6.RELEASE.pom": {
-+   "asc": "sha256-WnZ7/qjsZQszhpIN2ZZ0ceoGqs1M7P78Y+aKREUuE5k="
-+  }
-+ }
-+}
-diff --git a/pkgs/by-name/hy/hyphanet/hyphanetWrapper b/pkgs/by-name/hy/hyphanet/hyphanetWrapper
-new file mode 100755
-index 000000000000..d0e130599076
---- /dev/null
-+++ b/pkgs/by-name/hy/hyphanet/hyphanetWrapper
-@@ -0,0 +1,22 @@
-+#! @bash@/bin/bash
-+set -eo pipefail
-+PATH=@coreutils@/bin:$PATH
-+export CLASSPATH=@CLASSPATH@
-+
-+export FREENET_HOME="$HOME/.local/share/freenet"
-+if [ -n "$XDG_DATA_HOME" ] ; then
-+  FREENET_HOME="$XDG_DATA_HOME/freenet"
-+fi
-+
-+mkdir -p -- $FREENET_HOME
-+
-+cp -u -- @seednodes@/seednodes.fref $FREENET_HOME/seednodes.fref
-+chmod u+rw -- $FREENET_HOME/seednodes.fref
-+
-+cd -- $FREENET_HOME
-+# The `--add-opens` lines are needed to get the WebOfTrust plugin to work.
-+exec @jre@/bin/java -Xmx1024M \
-+  --add-opens java.base/java.lang=ALL-UNNAMED \
-+  --add-opens java.base/java.nio=ALL-UNNAMED \
-+  --add-opens java.base/sun.nio.ch=ALL-UNNAMED \
-+  freenet.node.NodeStarter "$@"
-diff --git a/pkgs/by-name/hy/hyphanet/package.nix b/pkgs/by-name/hy/hyphanet/package.nix
-new file mode 100644
-index 000000000000..4e05bb32cd3e
---- /dev/null
-+++ b/pkgs/by-name/hy/hyphanet/package.nix
-@@ -0,0 +1,106 @@
-+{
++  config,
 +  lib,
-+  stdenv,
-+  fetchurl,
-+  fetchFromGitHub,
-+  jdk_headless,
-+  jre,
-+  gradle_8,
-+  bash,
-+  coreutils,
-+  replaceVars,
-+  nixosTests,
-+  writeText,
++  pkgs,
++  ...
 +}:
 +
 +let
-+  version = "1506";
-+  gradle = gradle_8;
-+  jdk = jdk_headless;
-+
-+  freenet_ext = fetchurl {
-+    url = "https://github.com/hyphanet/fred/releases/download/build01495/freenet-ext.jar";
-+    hash = "sha256-MvKz1r7t9UE36i+aPr72dmbXafCWawjNF/19tZuk158=";
-+  };
-+
-+  seednodes = fetchFromGitHub {
-+    name = "hyphanet-seednodes";
-+    owner = "hyphanet";
-+    repo = "seedrefs";
-+    rev = "b34dbc4d021c58c4a108214a71a9e1ab986c4e14";
-+    hash = "sha256-c04gKNPZtiIdmKmPJ71iXIEXzOoBMw32I2rAsN1+a8Q=";
-+    postFetch = ''
-+      cat $out/* > $out/seednodes.fref
-+    '';
-+  };
++  cfg = config.services.hyphanet;
++  useNewNames = lib.versionAtLeast config.system.stateVersion "26.11";
++  userName = if useNewNames then "hyphanet" else "freenet";
++  varDir = "/var/lib/${userName}";
 +in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "hyphanet";
-+  version = "0.7.5.${version}";
-+  strictDeps = true;
-+  __structuredAttrs = true;
++{
++  options = {
++    services.hyphanet = {
++      enable = lib.mkEnableOption "Hyphanet daemon";
 +
-+  src = fetchFromGitHub {
-+    owner = "hyphanet";
-+    repo = "fred";
-+    tag = "build0${version}";
-+    hash = "sha256-MmI/e/Sh4WeSSw2//xpmJtF5/oC9+eauXnTMLuojb2A=";
++      nice = lib.mkOption {
++        type = lib.types.ints.between (-20) 19;
++        default = 10;
++        description = "Set the nice level for the Hyphanet daemon";
++      };
++    };
 +  };
 +
-+  nativeBuildInputs = [
-+    gradle
-+    jdk
++  imports = [
++    (lib.mkRenamedOptionModule [ "services" "freenet" ] [ "services" "hyphanet" ])
 +  ];
 +
-+  wrapper = replaceVars ./hyphanetWrapper {
-+    inherit
-+      bash
-+      coreutils
-+      jre
-+      seednodes
-+      ;
-+    # replaced in installPhase
-+    CLASSPATH = null;
++  config = lib.mkIf cfg.enable {
++    systemd.services.hyphanet = {
++      description = "Hyphanet daemon";
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        ExecStart = lib.getExe pkgs.hyphanet;
++        User = userName;
++        UMask = "0007";
++        WorkingDirectory = varDir;
++        Nice = cfg.nice;
++      };
++    };
++
++    users.users.${userName} = {
++      group = userName;
++      description = "Hyphanet daemon user";
++      home = varDir;
++      createHome = true;
++    };
++
++    users.groups.${userName} = { };
 +  };
 +
-+  mitmCache = gradle.fetchDeps {
-+    inherit (finalAttrs) pname;
-+    data = ./deps.json;
-+  };
++  meta.maintainers = with lib.maintainers; [ nagy ];
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 4839cb6ec95c..d0dfd50e23ee 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -657,7 +657,6 @@ in
+     inherit runTest;
+     forgejoPackage = pkgs.forgejo-lts;
+   };
+-  freenet = runTest ./freenet.nix;
+   freescout = import ./freescout {
+     inherit runTest;
+   };
+@@ -825,6 +824,7 @@ in
+   hound = runTest ./hound.nix;
+   hub = runTest ./git/hub.nix;
+   hydra = runTest ./hydra;
++  hyphanet = runTest ./hyphanet.nix;
+   i18n = runTest ./i18n.nix;
+   i2pd = runTest ./i2pd.nix;
+   i3wm = runTest ./i3wm.nix;
+diff --git a/nixos/tests/freenet.nix b/nixos/tests/freenet.nix
+deleted file mode 100644
+index d57b55401267..000000000000
+--- a/nixos/tests/freenet.nix
++++ /dev/null
+@@ -1,21 +0,0 @@
+-{ lib, ... }:
+-
+-{
+-  name = "freenet";
+-  meta = {
+-    maintainers = with lib.maintainers; [ nagy ];
+-  };
+-
+-  nodes = {
+-    machine = {
+-      services.freenet.enable = true;
+-    };
+-  };
+-
+-  testScript = ''
+-    machine.wait_for_unit("freenet.service")
+-    machine.wait_for_open_port(8888)
+-    machine.wait_until_succeeds("curl -sfL http://localhost:8888/ | grep Freenet")
+-    machine.succeed("systemctl stop freenet")
+-  '';
+-}
+diff --git a/nixos/tests/hyphanet.nix b/nixos/tests/hyphanet.nix
+new file mode 100644
+index 000000000000..a61b82bbf168
+--- /dev/null
++++ b/nixos/tests/hyphanet.nix
+@@ -0,0 +1,21 @@
++{ lib, ... }:
 +
-+  # using reproducible archives breaks the build
-+  gradleInitScript = writeText "empty-init-script.gradle" "";
-+
-+  gradleFlags = [ "-Dorg.gradle.java.home=${jdk}" ];
-+
-+  gradleBuildTask = "jar";
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm644 build/libs/freenet.jar $out/share/freenet/freenet.jar
-+    ln -s ${freenet_ext} $out/share/freenet/freenet-ext.jar
-+    mkdir -p $out/bin
-+    install -Dm755 ${finalAttrs.wrapper} $out/bin/freenet
-+    export CLASSPATH="$(find ${finalAttrs.mitmCache} -name "*.jar"| sort | grep -v bcprov-jdk15on-1.48.jar|tr $'\n' :):$out/share/freenet/freenet-ext.jar:$out/share/freenet/freenet.jar"
-+    substituteInPlace $out/bin/freenet \
-+      --subst-var-by CLASSPATH "$CLASSPATH"
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.tests = {
-+    inherit (nixosTests) hyphanet;
-+  };
-+
++{
++  name = "hyphanet";
 +  meta = {
-+    description = "Decentralised and censorship-resistant network";
-+    homepage = "https://www.hyphanet.org/";
-+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+    license = lib.licenses.gpl2Plus;
 +    maintainers = with lib.maintainers; [ nagy ];
-+    platforms = with lib.platforms; linux;
-+    changelog = "https://github.com/hyphanet/fred/blob/build${version}/NEWS.md";
-+    mainProgram = "freenet";
 +  };
-+})
++
++  nodes = {
++    machine = {
++      services.hyphanet.enable = true;
++    };
++  };
++
++  testScript = ''
++    machine.wait_for_unit("hyphanet.service")
++    machine.wait_for_open_port(8888)
++    machine.wait_until_succeeds("curl -sfL http://localhost:8888/ | grep Freenet")
++    machine.succeed("systemctl stop hyphanet")
++  '';
++}
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 93259ca12a60..b3c0a6821bd8 100644
+index b3c0a6821bd8..b808d47cd3e4 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -914,6 +914,7 @@ mapAliases {
+@@ -914,7 +914,7 @@ mapAliases {
    freecad-qt6 = freecad; # Added 2025-06-14
    freecad-wayland = freecad; # Added 2025-06-14
    freeimage = throw "freeimage was removed due to numerous vulnerabilities"; # Added 2025-10-23
-+  freenet = lib.warnOnInstantiate "freenet has been renamed to hyphanet" hyphanet; # Added 2026-08-19
+-  freenet = lib.warnOnInstantiate "freenet has been renamed to hyphanet" hyphanet; # Added 2026-08-19
++  freenet = warnAlias "freenet has been renamed to hyphanet" hyphanet; # Added 2026-08-19
    freerdp3 = throw "'freerdp3' has been renamed to/replaced by 'freerdp'"; # Converted to throw 2025-10-27
    freerdpUnstable = throw "'freerdpUnstable' has been renamed to/replaced by 'freerdp'"; # Converted to throw 2025-10-27
    frozen-bubble = throw "'frozen-bubble' has been removed because it is broken and unmaintained"; # Added 2026-05-17
