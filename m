@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim: more discoverability for plugin type option
-Date: Wed, 19 Aug 2026 21:03:42 +0000
-Message-ID: <552442.merged.1787173422@nixpkgs.nixlore.dev>
-In-Reply-To: <552442@nixpkgs.nixlore.dev>
-References: <552442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nss_latest: 3.126 -> 3.127
+Date: Wed, 19 Aug 2026 22:25:17 +0000
+Message-ID: <552406.c5348735426@nixpkgs.nixlore.dev>
+In-Reply-To: <552406@nixpkgs.nixlore.dev>
+References: <552406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552442
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552406#issuecomment-5348735426
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d930d7c263acfbd800df116dc9b76f44aa0e8d4.
+Backported in #554491.
