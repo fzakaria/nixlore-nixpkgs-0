@@ -1,49 +1,105 @@
-From: "WOnder93" <WOnder93@users.noreply.github.com>
+From: =?utf-8?q?Ondrej_Mosn=C3=A1=C4=8Dek?= <omosnacek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] testing-farm: init at 0.0.40
-Date: Wed, 19 Aug 2026 10:44:09 +0000
-Message-ID: <554248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] testing-farm: init at 0.0.40
+Date: Wed, 19 Aug 2026 10:44:10 +0000
+Message-ID: <554248.patch.305b93f4c2d5@nixpkgs.nixlore.dev>
+In-Reply-To: <554248@nixpkgs.nixlore.dev>
+References: <554248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554248/commits/305b93f4c2d5c902b00c8017634f792087d5479c
 X-GitHub-Login: WOnder93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the CLI for Testing Farm - a testing service provided by Red Hat both for its own and open-source projects.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Add the CLI for Testing Farm - a testing service provided by Red Hat
+both for its own and open-source projects.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554248
-base-commit: 19899058bc82af7d37f8c2d455fee655fefad1bc
+ pkgs/by-name/te/testing-farm/package.nix | 78 ++++++++++++++++++++++++
+ 1 file changed, 78 insertions(+)
+ create mode 100644 pkgs/by-name/te/testing-farm/package.nix
+
+diff --git a/pkgs/by-name/te/testing-farm/package.nix b/pkgs/by-name/te/testing-farm/package.nix
+new file mode 100644
+index 000000000000..37234fca3f47
+--- /dev/null
++++ b/pkgs/by-name/te/testing-farm/package.nix
+@@ -0,0 +1,78 @@
++{
++  lib,
++  python3Packages,
++  fetchFromGitLab,
++  installShellFiles,
++  nix-update-script,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "testing-farm";
++  version = "0.0.40";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitLab {
++    owner = "testing-farm";
++    repo = "cli";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-8oHy0oSwHHhQ3hitmz06/gEUY3L2K8fUuLUVxcy+Q2Y=";
++  };
++
++  build-system = [
++    python3Packages.poetry-core
++    python3Packages.poetry-dynamic-versioning
++  ];
++
++  dependencies = with python3Packages; [
++    click
++    colorama
++    cryptography
++    dynaconf
++    keyring
++    pendulum
++    python-dotenv
++    requests
++    rich
++    ruamel-yaml
++    shellingham
++    typer
++  ];
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
++
++  # Generate shell completion scripts with typer
++  postInstall = ''
++    gen_completion() {
++      local shell="$1"
++      ${python3Packages.python.interpreter} -c "
++        import typer.completion
++        print(typer.completion.get_completion_script(
++          prog_name='testing-farm',
++          complete_var='_TESTING_FARM_COMPLETE',
++          shell='$shell'))
++      "
++    }
++
++    installShellCompletion --cmd testing-farm \
++      --bash <(gen_completion bash) \
++      --fish <(gen_completion fish) \
++      --zsh <(gen_completion zsh)
++  '';
++
++  pythonImportsCheck = [
++    "tft.cli"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Testing Farm's CLI tool";
++    homepage = "https://testing-farm.io/";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ WOnder93 ];
++    mainProgram = "testing-farm";
++  };
++})
