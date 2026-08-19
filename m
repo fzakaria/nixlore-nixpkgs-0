@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "elliotberman" <elliotberman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] supercollider: 3.13.1 -> 3.14.0
-Date: Fri, 14 Aug 2026 13:23:09 +0000
-Message-ID: <434444.closed.1786713789@nixpkgs.nixlore.dev>
-In-Reply-To: <434444@nixpkgs.nixlore.dev>
-References: <434444@nixpkgs.nixlore.dev>
+Subject: Re: cudaPackages: setting NIX_DEBUG breaks RUNPATH of resulting binaries
+Date: Wed, 19 Aug 2026 21:49:26 +0000
+Message-ID: <434096.closed.1787176166@nixpkgs.nixlore.dev>
+In-Reply-To: <434096@nixpkgs.nixlore.dev>
+References: <434096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434444
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434096
+X-GitHub-Login: elliotberman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
