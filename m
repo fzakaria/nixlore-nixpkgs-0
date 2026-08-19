@@ -1,24 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] pg_exporter: 1.4.0 -> 1.4.1
-Date: Wed, 19 Aug 2026 17:33:53 +0000
-Message-ID: <554386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pg_exporter: 1.4.0 -> 1.4.1
+Date: Wed, 19 Aug 2026 17:33:54 +0000
+Message-ID: <554386.patch.40b6ca87276e@nixpkgs.nixlore.dev>
+In-Reply-To: <554386@nixpkgs.nixlore.dev>
+References: <554386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554386/commits/40b6ca87276e4b3e003daf79014924c67f0c2128
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #551480.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ce3b2e128dcca911d332e4df8bf0db66156e1bb4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554386
-base-commit: bf9fc09252ed35549d9fac591e339102b8f509bb
+ pkgs/by-name/pg/pg_exporter/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/pg/pg_exporter/package.nix b/pkgs/by-name/pg/pg_exporter/package.nix
+index 87ec8e64f0c4..acd9cc746343 100644
+--- a/pkgs/by-name/pg/pg_exporter/package.nix
++++ b/pkgs/by-name/pg/pg_exporter/package.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  stdenv,
+   buildGoModule,
+   fetchFromGitHub,
+   nix-update-script,
+@@ -8,14 +7,14 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "pg_exporter";
+-  version = "1.4.0";
++  version = "1.4.1";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pgsty";
+     repo = "pg_exporter";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HDXs4yUeFmdITQATIxg6uRXHlgmA6yy1hA9Zasvk/zs=";
++    hash = "sha256-ZQWbDpKv7H2VMu49dsYmEoFYun3oHPccwFr4L4JoLYA=";
+   };
+ 
+   vendorHash = "sha256-XYgRwYKar/sqMCSnJ865FsM55mCVanbXrZ6aTf6Ksvc=";
+@@ -24,6 +23,7 @@ buildGoModule (finalAttrs: {
+ 
+   ldflags = [ "-s" ];
+ 
++  doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+   passthru.updateScript = nix-update-script { };
