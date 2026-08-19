@@ -1,41 +1,35 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nginxModules.lua: add nixosTests.nginx-lua to passthru.tests
-Date: Wed, 19 Aug 2026 16:27:41 +0000
-Message-ID: <554357.patch.5899011f4f04@nixpkgs.nixlore.dev>
-In-Reply-To: <554357@nixpkgs.nixlore.dev>
-References: <554357@nixpkgs.nixlore.dev>
+Subject: Tracking: drop ffmpeg_4
+Date: Wed, 19 Aug 2026 16:28:40 +0000
+Message-ID: <554358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554357/commits/5899011f4f04d85b2e28d3eb3ed3b9bda98ab2e3
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554358
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/nginx/modules/lua/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Let's remove the dedicated ffmpeg_4 dependency and migrate users to the currently maintained FFmpeg package. This reduces the number of parallel FFmpeg versions we need to track and maintain, while avoiding a legacy-specific dependency where newer FFmpeg compatibility is available.
 
-diff --git a/pkgs/servers/http/nginx/modules/lua/package.nix b/pkgs/servers/http/nginx/modules/lua/package.nix
-index fbfbc70a7416..aa191c8f85b5 100644
---- a/pkgs/servers/http/nginx/modules/lua/package.nix
-+++ b/pkgs/servers/http/nginx/modules/lua/package.nix
-@@ -3,6 +3,7 @@
-   lib,
-   luajit_openresty,
-   mkNginxPlugin,
-+  nixosTests,
- }:
- 
- mkNginxPlugin (finalAttrs: {
-@@ -27,6 +28,10 @@ mkNginxPlugin (finalAttrs: {
- 
-   allowMemoryWriteExecute = true;
- 
-+  passthru.tests = {
-+    inherit (nixosTests) nginx-lua;
-+  };
-+
-   meta = {
-     description = "Embed the Power of Lua";
-     homepage = "https://github.com/openresty/lua-nginx-module";
+### Action items
+
+- [x] `szurubooru` maintainers: [  ] - https://github.com/NixOS/nixpkgs/pull/554949
+- [X] `ndi` maintainers: [ @LostAttractor ] - https://github.com/NixOS/nixpkgs/pull/558084
+- [X] `magicq` maintainers: [ @Panakotta00 ] - https://github.com/NixOS/nixpkgs/pull/572437
+- [x] `karlyriceditor` maintainers: [ @DPDmancul ] - #554462
+- [ ] `friction-graphics` maintainers: [ @socksy ]
+- [ ] `linphonePackages.mediastreamer2` maintainers: [ @jluttine @Naxdy ]
+
+1. **friction**
+We can update this one to ffmpeg_6 as soon as v1.1.0 is released:
+https://github.com/friction2d/friction/issues/704#issuecomment-4631236895
+
+2. **mediastreamer2**
+It does not look good:
+https://github.com/BelledonneCommunications/linphone-sdk/blob/master/mediastreamer2/cmake/FindFFMpeg.cmake#L59
+But there is some sort of vendored fallback, maybe we could use that.
+Or we could set the CMake flag to disable ffmpeg support, but it probably is needed
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/554358
