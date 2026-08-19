@@ -1,40 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] loco: 0.16.3 -> 1.0.0
-Date: Wed, 19 Aug 2026 10:13:52 +0000
-Message-ID: <554240.patch.6c05d19df6a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] tarlz: 0.29 -> 0.30
+Date: Wed, 19 Aug 2026 10:13:53 +0000
+Message-ID: <554240.patch.b313fb87452e@nixpkgs.nixlore.dev>
 In-Reply-To: <554240@nixpkgs.nixlore.dev>
 References: <554240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/6c05d19df6a8d09121d3915f457adf80c2112192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/b313fb87452ec2e06cddfb75a57653c32e58a484
 X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lo/loco/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ta/tarlz/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/lo/loco/package.nix b/pkgs/by-name/lo/loco/package.nix
-index 0c2f26e70c07..c24691375445 100644
---- a/pkgs/by-name/lo/loco/package.nix
-+++ b/pkgs/by-name/lo/loco/package.nix
-@@ -6,14 +6,14 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "loco";
--  version = "0.16.3";
-+  version = "1.0.0";
+diff --git a/pkgs/by-name/ta/tarlz/package.nix b/pkgs/by-name/ta/tarlz/package.nix
+index 7a57e5ad6226..67b3380df2d7 100644
+--- a/pkgs/by-name/ta/tarlz/package.nix
++++ b/pkgs/by-name/ta/tarlz/package.nix
+@@ -10,7 +10,7 @@
  
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-DdrLABMiTutIhUHvUw29DYZIT+YHLNJjoTT5kWMeAkU=";
-+    hash = "sha256-W1V1N+zTCtX15Te7XYRQRK2X39Ji2sl0rIgn5xvQTT0=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tarlz";
+-  version = "0.29";
++  version = "0.30";
+   outputs = [
+     "out"
+     "man"
+@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://savannah/lzip/tarlz/tarlz-${finalAttrs.version}.tar.lz";
+-    sha256 = "sha256-fhJ/HhsbYspuNBf94y864EgbpYhvVqhVOiFbGdgcbBk=";
++    sha256 = "sha256-xjOTGUE/N/xLFVsbqKWGQKf+42SYsJXTttPBPZx/KGw=";
    };
  
--  cargoHash = "sha256-01IQxfeOzxOHqRovmNV3q/ZSdESWi7Gb6F7o51Rbkw4=";
-+  cargoHash = "sha256-BjMxJenYQet9BxQ/bM5Ai8WEXYcf+sWTE/A9TKmY3Hc=";
- 
-   #Skip trycmd integration tests
-   checkFlags = [ "--skip=cli_tests" ];
+   enableParallelBuilding = true;
