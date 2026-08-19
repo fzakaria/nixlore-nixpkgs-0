@@ -1,29 +1,21 @@
-From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] lib.options: add `optionToDoc`
-Date: Wed, 19 Aug 2026 13:10:26 +0000
-Message-ID: <553364.rc3813247823@nixpkgs.nixlore.dev>
-In-Reply-To: <553364.rc3792842014@nixpkgs.nixlore.dev>
-References: <553364@nixpkgs.nixlore.dev> <553364.rc3792842014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/fwupd, fwupd: move efi to and populate /run/fwupd-efi
+Date: Wed, 19 Aug 2026 13:28:02 +0000
+Message-ID: <553136.c5342811292@nixpkgs.nixlore.dev>
+In-Reply-To: <553136@nixpkgs.nixlore.dev>
+References: <553136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#discussion_r3813247823
-X-GitHub-Login: Malix-Labs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553136#issuecomment-5342811292
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/options.nix b/lib/options.nix
-> @@ -564,66 +564,100 @@ rec {
-> [...]
-> +              (renderOptionValue (opt.defaultText or opt.default or opt.type.emptyValue.value));
-> +        }
-> +    // optionalAttrs (opt ? relatedPackages && opt.relatedPackages != null) {
-> +      inherit (opt) relatedPackages;
-> +    };
-> +
-> +  # Generic traversal algebra over a module option attribute set hierarchy.
-> +  foldOptionSet =
+> I also think the tmpfiles rule is wrong, it will not update the binary. 
 
-@roberth in the above commit, I made it extensible but still public
+Yes, it will not. We should probably just use a symlink with `L+`.
 
-This would be exactly what's needed for https://github.com/Malix-Labs/Nix_Schemas-Evaluator , for example
+> if we should override the efi path in the module instead of in the package
+
+What would that look like? Setting the path is a build-time flag for fwupd, right?
