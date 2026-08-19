@@ -1,15 +1,38 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mirrorbits: 0.6.1 -> 0.6.2
-Date: Tue, 18 Aug 2026 20:49:48 +0000
-Message-ID: <550141.merged.1787086188@nixpkgs.nixlore.dev>
-In-Reply-To: <550141@nixpkgs.nixlore.dev>
-References: <550141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _cuda.lib.allowUnfreeCudaPredicate: handle compound licenses
+Date: Wed, 19 Aug 2026 05:44:59 +0000
+Message-ID: <550208.c5338038104@nixpkgs.nixlore.dev>
+In-Reply-To: <550208@nixpkgs.nixlore.dev>
+References: <550208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550141
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550208#issuecomment-5338038104
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f28a18e3581826d84af28d3e0ce53f5590fdd36.
+> > TBH: We have `config.allowlistedLicenses` to allow specific licenses, without allowing all other unfree licenses, so why does CUDA need their own allowed license implementation using `config.allowPredicate` instead of just providing a simple list for
+> 
+> `allowListedLicenses` compares attrsets, not shortNames; CUDAToolkit consists of 10s of components each of which come with a copy of the same license but e.g. a different URL, so these licenses are not going into `lib.licenses`.
+
+They don't need to be listed in `lib.licenses` to be included in `config.allowlistedLicenses` settings `config.allowlistedLicenses` to this would have the same result as your current `allowUnfreePredicate`. 
+```nix
+config.allowlistedLicenses = [ 
+  lib.licenses.nvidiaCuda
+  lib.licenses.nvidiaCudaRedist
+]
+++ lib.attrValues _cuda.lib.licenses;
+```
+
+> The PR introducing "compound" licenses really should not have changed the signature of `allowUnfreePredicate`.
+
+The signature of licenses is just any attrs or string or list of those (and you could find very wild stuff in the license field before I clean it up a bit).
+
+> What is the canonical format?
+
+There is no other than an implied looks similar to the ones in `lib.licenses`, im working on creating one, but it does not exist yet.
+
+> I know that there’s a check-meta — does it handle licenses?
+
+Yes, it handles them via `allowlistedLicenses` and `blocklistedLicenses` and also does a type check.
