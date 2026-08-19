@@ -1,40 +1,25 @@
-From: "eskytthe" <eskytthe@users.noreply.github.com>
+From: "agilesteel" <agilesteel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] rsyslog: fix imjournal invalidation reopen busy-loop
-Date: Wed, 19 Aug 2026 20:00:06 +0000
-Message-ID: <553906.r4976225756@nixpkgs.nixlore.dev>
-In-Reply-To: <553906@nixpkgs.nixlore.dev>
-References: <553906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] graalvm-ce: bump versions and fix hash generator
+Date: Wed, 19 Aug 2026 20:08:57 +0000
+Message-ID: <553693.c5347415001@nixpkgs.nixlore.dev>
+In-Reply-To: <553693@nixpkgs.nixlore.dev>
+References: <553693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553906#pullrequestreview-4976225756
-X-GitHub-Login: eskytthe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553693#issuecomment-5347415001
+X-GitHub-Login: agilesteel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Re-reviewed the new push (again AI-assisted with Claude Code, verified by hand) — everything checks out. LGTM!
 
-**nixpkgs-review result**
+- **API error handling**: `curl -fsS … || die` plus the new `gh_status` cleanly separates "tag doesn't exist" from a rate limit, and the error paths propagate correctly under `set -e`. 👍
+- **Release-train switch**: the commit message callout and the updater's "upstream may have switched release trains" warning cover both halves of the concern.
+- **Asset matching**: dying on zero *or* multiple matches is stricter than what I suggested and better — a platform can't silently drop out of `meta.platforms`, and the vm-22.3.1 case can't silently pin mismatched JDKs.
+- **Hashes**: all four `hashes.nix` files are byte-identical to the push I previously verified against upstream's published checksums, so no re-verification needed.
+- **Builds**: green across all three platforms now via nixpkgs-review.
 
-``` 
-nixpkgs-review pr 553906 --additional-package rsyslog.tests
-...
-4 packages built:
-rsyslog rsyslog-light rsyslog.tests.nixos-rsyslogd.test1 rsyslog.tests.nixos-rsyslogd.test2
-...
-[nix-shell:~/.cache/nixpkgs-review/pr-553906-2]$ results/rsyslog-x86_64-linux/bin/rsyslogd -h
-usage: rsyslogd [options]
-use "man rsyslogd" for details. To run rsyslog interactively, use "rsyslogd -n"
-to run it in debug mode use "rsyslogd -dn"
-For further information see https://www.rsyslog.com/doc/
+Skipping `.digest` is reasonable given it's absent on older builds. One thing I double-checked out of suspicion: `truffleruby/truffleruby` looks like a typo for `oracle/truffleruby`, but it's correct — the repo moved to its own org and the old path just redirects.
 
-````
-
-
-**Note**
-
-Without this patch rsyslog will continuously use about 80% of one logical CPU (seen using the top command).
-
-Patch tested on our own infrastructure ~ 200 NixOS hosts - runs well.
-
-Reviewed-by: eskytthe <eskytthe@users.noreply.github.com>
+Thanks for the thorough follow-up! I'm not on the graalvm-ce team, so this needs a committer to land — cc @ericdallo @hlolli @glittershark @bennyandresen.
