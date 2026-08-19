@@ -1,19 +1,20 @@
-From: "magicquark" <magicquark@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nct6687d: 0-unstable-2026-03-13 -> 0-unstable-2026-08-15
-Date: Wed, 19 Aug 2026 11:05:56 +0000
-Message-ID: <554047.r4971411896@nixpkgs.nixlore.dev>
-In-Reply-To: <554047@nixpkgs.nixlore.dev>
-References: <554047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: Add libnotify support
+Date: Wed, 19 Aug 2026 11:06:17 +0000
+Message-ID: <553776.rc3812396211@nixpkgs.nixlore.dev>
+In-Reply-To: <553776.patch.d346281183cb@nixpkgs.nixlore.dev>
+References: <553776@nixpkgs.nixlore.dev> <553776.patch.d346281183cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554047#pullrequestreview-4971411896
-X-GitHub-Login: magicquark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553776#discussion_r3812396211
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/jo/joplin-desktop/package.nix b/pkgs/by-name/jo/joplin-desktop/package.nix
+> @@ -74,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    buildInputs = [
 
-Changes look good, thanks.
-
-Reviewed-by: magicquark <magicquark@users.noreply.github.com>
+this should both be behind `lib.optionals stdenv.hostPlatform.isLinux` actually
