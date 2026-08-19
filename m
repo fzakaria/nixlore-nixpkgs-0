@@ -1,44 +1,44 @@
-From: "Pascal Dietrich" <cameo007@mintux.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] mdns-scanner: 0.27.5 -> 0.28.0
-Date: Wed, 19 Aug 2026 10:13:56 +0000
-Message-ID: <554240.patch.78fdc52b19a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] pipeline: 4.0.4 -> 4.1.0
+Date: Wed, 19 Aug 2026 10:13:57 +0000
+Message-ID: <554240.patch.79ae26b2bec7@nixpkgs.nixlore.dev>
 In-Reply-To: <554240@nixpkgs.nixlore.dev>
 References: <554240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/78fdc52b19a1733cb3ef4e1b0c521af72cfa5d93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/79ae26b2bec75fced2f146e127b4cc924d8d0d56
 X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/md/mdns-scanner/package.nix | 6 +++---
+ pkgs/by-name/pi/pipeline/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/md/mdns-scanner/package.nix b/pkgs/by-name/md/mdns-scanner/package.nix
-index f3274b732182..aed77d6847bf 100644
---- a/pkgs/by-name/md/mdns-scanner/package.nix
-+++ b/pkgs/by-name/md/mdns-scanner/package.nix
-@@ -7,7 +7,7 @@
+diff --git a/pkgs/by-name/pi/pipeline/package.nix b/pkgs/by-name/pi/pipeline/package.nix
+index 32e6e5e887b6..882f673d454e 100644
+--- a/pkgs/by-name/pi/pipeline/package.nix
++++ b/pkgs/by-name/pi/pipeline/package.nix
+@@ -32,18 +32,18 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mdns-scanner";
--  version = "0.27.5";
-+  version = "0.28.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pipeline";
+-  version = "4.0.4";
++  version = "4.1.0";
  
-   __structuredAttrs = true;
- 
-@@ -15,10 +15,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "CramBL";
-     repo = "mdns-scanner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hN4WJ8RL5kl5mBXsVWspoOeN3PfPlH6RkgqWVFZpWkU=";
-+    hash = "sha256-2AefYmbWHL2t6/CNwFv1T2GZT6/HUzoGUNCVqo7/Y5c=";
+   src = fetchFromGitLab {
+     owner = "schmiddi-on-mobile";
+     repo = "pipeline";
+     tag = finalAttrs.version;
+-    hash = "sha256-KVAgUAQqnpzNXpCiPZJMQEVGrz/pt8fR/JcOFBynFCs=";
++    hash = "sha256-8/UMZGXCwqUw1EL7QFnpRqtSA6D9sU1ycG+AeHNeaXw=";
    };
  
--  cargoHash = "sha256-8oAxEjJWEgZo6qzabXnQQcEI3jSsZvfsIGycNunSjGs=";
-+  cargoHash = "sha256-iMaD7xTiIyHB+K8VIojILNHLwh5NiBVPWOMwoD/C4gk=";
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src pname version;
+-    hash = "sha256-bWMTZrcdYRXsKWD3VmLcAu9J/y9LbZ6EPE8AuB87iKA=";
++    hash = "sha256-7Hod81YwKpPJ6Uk9u0zyEO75Wb8Q8xOBpiyTypefDP4=";
+   };
  
-   passthru.updateScript = nix-update-script { };
- 
+   nativeBuildInputs = [
