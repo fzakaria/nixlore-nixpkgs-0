@@ -1,28 +1,17 @@
-From: "jocelynthode" <jocelynthode@users.noreply.github.com>
+From: "M0NsTeRRR" <M0NsTeRRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-{web,desktop}: 1.12.24 -> 1.12.26
-Date: Wed, 19 Aug 2026 05:58:38 +0000
-Message-ID: <554191.c5338134289@nixpkgs.nixlore.dev>
-In-Reply-To: <554191@nixpkgs.nixlore.dev>
-References: <554191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.tombi-toml.tombi: 1.2.8 -> 1.4.1
+Date: Wed, 19 Aug 2026 06:02:39 +0000
+Message-ID: <554182.r4968886323@nixpkgs.nixlore.dev>
+In-Reply-To: <554182@nixpkgs.nixlore.dev>
+References: <554182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554191#issuecomment-5338134289
-X-GitHub-Login: jocelynthode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554182#pullrequestreview-4968886323
+X-GitHub-Login: M0NsTeRRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 554191`
-Commit: `21f5dea20822510bf6fad06764b17d25366d798a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- element-desktop
-- element-web (element-web-unwrapped)
+Reviewed-by: M0NsTeRRR <M0NsTeRRR@users.noreply.github.com>
