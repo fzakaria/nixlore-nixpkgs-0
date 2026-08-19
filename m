@@ -1,38 +1,34 @@
-From: "lukas-sgx" <lukas.soigneux@epitech.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whatsapp-electron: 1.2.9 -> 1.2.10
-Date: Wed, 19 Aug 2026 12:24:12 +0000
-Message-ID: <554282.patch.e649e6873bb1@nixpkgs.nixlore.dev>
-In-Reply-To: <554282@nixpkgs.nixlore.dev>
-References: <554282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taze: 20.0.1 -> 21.1.0
+Date: Wed, 19 Aug 2026 12:25:17 +0000
+Message-ID: <554255.c5342068453@nixpkgs.nixlore.dev>
+In-Reply-To: <554255@nixpkgs.nixlore.dev>
+References: <554255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554282/commits/e649e6873bb1c5b84b2f0578c9a38f43c10460da
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554255#issuecomment-5342068453
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wh/whatsapp-electron/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@xiaoxiangmoe wants to merge this PR.
 
-diff --git a/pkgs/by-name/wh/whatsapp-electron/package.nix b/pkgs/by-name/wh/whatsapp-electron/package.nix
-index 09227dc1dab3..da83a2083ca9 100644
---- a/pkgs/by-name/wh/whatsapp-electron/package.nix
-+++ b/pkgs/by-name/wh/whatsapp-electron/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "whatsapp";
--  version = "1.2.9";
-+  version = "1.2.10";
- 
-   src = fetchFromGitHub {
-     owner = "dagmoller";
-     repo = "whatsapp-electron";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-g7EYdPYN1KRS8JQtO0RMkoHyp/2A14YekI1MAzLFoFA=";
-+    hash = "sha256-hz3pBudNFJprEZpT53UnsQtWRoiWXco+HnVZtunor2c=";
-   };
- 
-   npmDeps = fetchNpmDeps {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged: CI has failed (#305350).
+
+> [!TIP]
+> PRs cannot be merged while CI is failing.
+> Once CI is passing, comment `@NixOS/nixpkgs-merge-bot merge` again.
