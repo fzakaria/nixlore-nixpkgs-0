@@ -1,38 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] phpExtensions.luasandbox: 4.1.3 -> 4.1.4
-Date: Wed, 19 Aug 2026 10:13:58 +0000
-Message-ID: <554240.patch.09dcef41561f@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] itd: 1.1.0 -> 1.1.1
+Date: Wed, 19 Aug 2026 10:13:59 +0000
+Message-ID: <554240.patch.a889ce2a9170@nixpkgs.nixlore.dev>
 In-Reply-To: <554240@nixpkgs.nixlore.dev>
 References: <554240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/09dcef41561f13f4346cfe9c36c7a5f820903367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/a889ce2a9170ac6da52a6b1d1a19bae305e0b986
 X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/luasandbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/it/itd/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/php-packages/luasandbox/default.nix b/pkgs/development/php-packages/luasandbox/default.nix
-index 1f6e937e5459..b1d388fe0e9d 100644
---- a/pkgs/development/php-packages/luasandbox/default.nix
-+++ b/pkgs/development/php-packages/luasandbox/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/it/itd/package.nix b/pkgs/by-name/it/itd/package.nix
+index 7c9742c8ea1e..e07027b2460b 100644
+--- a/pkgs/by-name/it/itd/package.nix
++++ b/pkgs/by-name/it/itd/package.nix
+@@ -6,7 +6,7 @@
  
- buildPecl rec {
-   pname = "luasandbox";
--  version = "4.1.3";
-+  version = "4.1.4";
+ buildGoModule (finalAttrs: {
+   pname = "itd";
+-  version = "1.1.0";
++  version = "1.1.1";
  
-   src = fetchFromGitHub {
-     owner = "wikimedia";
-     repo = "mediawiki-php-luasandbox";
-     tag = version;
--    hash = "sha256-YQ7mxrAjtpYCThy0UPHlB0bkf86qpKqXxH4XV0hB+YU=";
-+    hash = "sha256-9P+222eKSKRHkq+IydYf14k2azUJWByHX0we4IdAKkI=";
+   # https://gitea.elara.ws/Elara6331/itd/tags
+   src = fetchFromGitea {
+@@ -14,10 +14,10 @@ buildGoModule (finalAttrs: {
+     owner = "Elara6331";
+     repo = "itd";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-95/9Qy0HhrX+ORuv6g1T4/Eq1hf539lYG5fTkLeY6B0=";
++    hash = "sha256-Q7UyuokwRZJU84IdsPcSFigiMr6OWye1OnwtclNCs7k=";
    };
  
-   nativeBuildInputs = [ pkg-config ];
+-  vendorHash = "sha256-ZkAxNs4yDUFBhhmIRtzxQlEQtsa/BTuHy0g3taFcrMM=";
++  vendorHash = "sha256-EfsvgjSX3FLJe0b97DSwTkQKJ67MF8ak7DaPRrQrhcs=";
+ 
+   preBuild = ''
+     echo r${finalAttrs.version} > version.txt
