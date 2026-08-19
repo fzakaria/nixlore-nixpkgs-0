@@ -1,44 +1,51 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "leonklingele" <leonklingele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] censor: 0.10.0 -> 0.10.1
-Date: Wed, 19 Aug 2026 20:15:40 +0000
-Message-ID: <554308.c5347492715@nixpkgs.nixlore.dev>
-In-Reply-To: <554308@nixpkgs.nixlore.dev>
-References: <554308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_1_27: 1.27rc3 -> 1.27.0
+Date: Wed, 19 Aug 2026 20:18:46 +0000
+Message-ID: <554374.c5347522868@nixpkgs.nixlore.dev>
+In-Reply-To: <554374@nixpkgs.nixlore.dev>
+References: <554374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554308#issuecomment-5347492715
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554374#issuecomment-5347522868
+X-GitHub-Login: leonklingele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#554308](https://github.com/NixOS/nixpkgs/pull/554308)
+The darwin `wakapi` build/test probably flakes:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+```
+  error: Cannot build '/nix/store/sr92r0zmk9kfmhwwqz383sfhf1m9zf47-wakapi-2.17.5.drv'.
+         Reason: builder failed with exit code 1.
+         Output paths:
+           /nix/store/bkhr4145icrqwwmifbas6jxs5gqqc7pm-wakapi-2.17.5
+         Last 25 log lines:
+         > --- FAIL: TestAuthenticateMiddleware_tryGetUserByOidc_ValidToken (0.00s)
+         > panic: runtime error: invalid memory address or nil pointer dereference
+         > [signal SIGSEGV: segmentation violation code=0x2 addr=0x48 pc=0x100eaf3fc]
+         >
+         > goroutine 9 [running]:
+         > testing.tRunner.func1.2({0x101539968, 0x101659f30})
+         >       /nix/store/yc80gss7r296qnsyqcpv4vh8lyqfzgql-go-1.27.0/share/go/src/testing/testing.go:2123 +0x1a0
+         > testing.tRunner.func1()
+         >       /nix/store/yc80gss7r296qnsyqcpv4vh8lyqfzgql-go-1.27.0/share/go/src/testing/testing.go:2126 +0x2c8
+         > panic({0x101539968?, 0x101659f30?})
+         >   /nix/store/yc80gss7r296qnsyqcpv4vh8lyqfzgql-go-1.27.0/share/go/src/runtime/panic.go:859 +0x120
+         > github.com/oauth2-proxy/mockoidc.(*MockOIDC).Shutdown(...)
+         >       /nix/build/nix-5244-3363098647/source/vendor/github.com/oauth2-proxy/mockoidc/mockoidc.go:138
+         > panic({0x101539968?, 0x101659f30?})
+         >       /nix/store/yc80gss7r296qnsyqcpv4vh8lyqfzgql-go-1.27.0/share/go/src/runtime/panic.go:859 +0x120
+         > github.com/oauth2-proxy/mockoidc.(*MockOIDC).Addr(0x0?)
+         >  /nix/build/nix-5244-3363098647/source/vendor/github.com/oauth2-proxy/mockoidc/mockoidc.go:198 +0x18
+         > github.com/muety/wakapi/middlewares.TestAuthenticateMiddleware_tryGetUserByOidc_ValidToken(0x457717663b08)
+         >  /nix/build/nix-5244-3363098647/source/middlewares/authenticate_test.go:315 +0xc0
+         > testing.tRunner(0x457717663b08, 0x1015ba4d8)
+         >   /nix/store/yc80gss7r296qnsyqcpv4vh8lyqfzgql-go-1.27.0/share/go/src/testing/testing.go:2193 +0xc4
+         > created by testing.(*T).Run in goroutine 1
+         >     /nix/store/yc80gss7r296qnsyqcpv4vh8lyqfzgql-go-1.27.0/share/go/src/testing/testing.go:2258 +0x3b8
+         > FAIL  github.com/muety/wakapi/middlewares     0.046s
+         > FAIL
+         For full logs, run:
+           nix log /nix/store/sr92r0zmk9kfmhwwqz383sfhf1m9zf47-wakapi-2.17.5.drv
 
-Command: `nixpkgs-review pr 554308`
-Commit: [`f2cd2e87407167fb2c95cdee718424c2f8fa1ae6`](https://github.com/NixOS/nixpkgs/commit/f2cd2e87407167fb2c95cdee718424c2f8fa1ae6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f2cd2e87407167fb2c95cdee718424c2f8fa1ae6..pull/554308/head))
-Merge: [`6ecf32dc0c83d5f637d3018cf7d8c67a699837e2`](https://github.com/NixOS/nixpkgs/commit/6ecf32dc0c83d5f637d3018cf7d8c67a699837e2)
-
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/32296845340/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- censor
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- censor
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- censor
+```
