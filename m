@@ -1,41 +1,47 @@
-From: "olegsnc" <olegsnc@users.noreply.github.com>
+From: "Oleg Malafei" <oleg.malafei@saronic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] extBuilder bootSize param
-Date: Wed, 19 Aug 2026 18:29:05 +0000
-Message-ID: <554398@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests/ec2: quote values in udev rules
+Date: Wed, 19 Aug 2026 18:29:06 +0000
+Message-ID: <554398.patch.6d70a14f71e1@nixpkgs.nixlore.dev>
+In-Reply-To: <554398@nixpkgs.nixlore.dev>
+References: <554398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554398
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554398/commits/6d70a14f71e139c8e279d678279aa3b8168df9f6
 X-GitHub-Login: olegsnc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The non-ZFS Amazon image hardcodes 256M default for the boot partition. On EFI images the ESP holds kernels and initrds, so a few NixOS generations spanning distinct kernels overflow 256M, after which bootloader installation fails on long-lived instances.
+udevadm verify (run since the initrd-udev-rules check was added) rejects
+unquoted key/value pairs, failing the image build:
 
-This PR adds `amazonImage.bootSize` (int, MB, default 256 — the resulting image is unchanged unless the option is set), mirroring the existing `virtualisation.azureImage.bootSize`. The ZFS variant keeps its 1000 MB floor.
+  99-local.rules:1 Invalid key/value pair, ignoring.
 
-Also included:
-- `nixos/tests/ec2`: quote udev rule values.  `udevadm verify` rejects the unquoted pairs, failing the image build for both ec2 tests (separate commit, standalone fix).
-- `nixos/tests/ec2-image`: build the test image with a non-default `bootSize = 512` and assert the resulting ESP size.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
+Older udev silently ignored these rules, which also means the
+vda -> xvda symlink hack never actually applied. Quote the values so
+the rules both pass verification and take effect.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554398
-base-commit: e1d19d0d3073c0bcae2bd701480da4dd5efc0023
+ nixos/tests/ec2.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/tests/ec2.nix b/nixos/tests/ec2.nix
+index 1a84033ffed5..d2b84fef7c49 100644
+--- a/nixos/tests/ec2.nix
++++ b/nixos/tests/ec2.nix
+@@ -20,12 +20,12 @@ let
+         {
+           # Hack to make the partition resizing work in QEMU.
+           boot.initrd.services.udev.rules = ''
+-            KERNEL==vda, SYMLINK+=xvda
+-            KERNEL==vda1, SYMLINK+=xvda1
++            KERNEL=="vda", SYMLINK+="xvda"
++            KERNEL=="vda1", SYMLINK+="xvda1"
+           '';
+           services.udev.extraRules = ''
+-            KERNEL==vda, SYMLINK+=xvda
+-            KERNEL==vda1, SYMLINK+=xvda1
++            KERNEL=="vda", SYMLINK+="xvda"
++            KERNEL=="vda1", SYMLINK+="xvda1"
+           '';
+ 
+           amazonImage.format = "qcow2";
