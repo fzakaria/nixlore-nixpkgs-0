@@ -1,23 +1,47 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.generic-builder: select matching Haddock when cross documentation is enabled
-Date: Wed, 19 Aug 2026 00:56:25 +0000
-Message-ID: <553415.c5336159411@nixpkgs.nixlore.dev>
-In-Reply-To: <553415@nixpkgs.nixlore.dev>
-References: <553415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [26.05] shadps4: 0.15.0 -> 0.18.0
+Date: Wed, 19 Aug 2026 01:42:54 +0000
+Message-ID: <553525.c5336467156@nixpkgs.nixlore.dev>
+In-Reply-To: <553525@nixpkgs.nixlore.dev>
+References: <553525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553415#issuecomment-5336159411
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553525#issuecomment-5336467156
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#275609 is relevant and its behavior should remain unchanged. It disables documentation for source-built cross GHCs but this patch does not enable documentation for them. The new flag is conditional on `doHaddock` which remains `false` when `ghc.hasHaddock` is `false`.
+## :white_check_mark: `nixpkgs-review` result
 
-The wasm bindist ships a native `wasm32-wasi-haddock` executable built against the same GHC version as `wasm32-wasi-ghc`, so the bindist adapter can correctly set `hasHaddock = true`. Without `--with-haddock`, Cabal instead finds the ordinary native Haddock on `PATH` and rejects it because its internal GHC version does not match.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
 
-> Assuming this actually works, I guess that'd mean a pkgsCross.aarch64-linux or pkgsCross.ghcjs build of some haskell package and check the docs come out right?
+Command: `nixpkgs-review pr 553525`
+Commit: [`f4810a9d2c3a9e5b422f86028c363a599ccff4da`](https://github.com/NixOS/nixpkgs/commit/f4810a9d2c3a9e5b422f86028c363a599ccff4da) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f4810a9d2c3a9e5b422f86028c363a599ccff4da..pull/553525/head))
+Merge: [`8a71e541e739896ee0b8ef84a54382e5102ae05c`](https://github.com/NixOS/nixpkgs/commit/8a71e541e739896ee0b8ef84a54382e5102ae05c)
 
-Both currently have `ghc.hasHaddock = false`, so they would not be affected by this change or produce documentation.
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/32203465660/attempts/1
 
-I will create a small wasm bindist consumer repro that can be run against the PR parent and head.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- minimp3
+- shadps4
+- shadps4-qtlauncher
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- minimp3
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
