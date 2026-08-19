@@ -1,53 +1,30 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/test-driver: keep streaming a container journal that is slow to appear
-Date: Wed, 19 Aug 2026 19:30:12 +0000
-Message-ID: <554430.patch.d700b4d24f29@nixpkgs.nixlore.dev>
-In-Reply-To: <554430@nixpkgs.nixlore.dev>
-References: <554430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.flask-security: 5.8.1 -> 5.8.2
+Date: Wed, 19 Aug 2026 19:31:32 +0000
+Message-ID: <554413.c5347026931@nixpkgs.nixlore.dev>
+In-Reply-To: <554413@nixpkgs.nixlore.dev>
+References: <554413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554430/commits/d700b4d24f29c2bf973420a07109ba2f6a9524e5
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554413#issuecomment-5347026931
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Poll for nspawn containers' journal for as long as needed rather than giving up
-after ten seconds, ensuring we can still get output on slower nodes.
+## `nixpkgs-review` result
 
-Before this change, resource-constrained environments or node parallelism could
-make for a situation where it gave up before they loaded, preventing output
-for the rest of the run.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Assisted-by: Claude:claude-opus-5
+Command: `nixpkgs-review pr 554413`
+Commit: `e4a91ff9db76d008b6c3e79b15abbcc56932f3d2`
+
 ---
- .../test-driver/src/test_driver/machine/__init__.py | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+### `x86_64-linux`
 
-diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-index b215b0f02b00..ffc7c7517165 100644
---- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-+++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-@@ -1809,15 +1809,16 @@ class NspawnMachine(BaseMachine):
- 
-         # 1. Wait for the directory to actually be created by the container
-         self.log(f"Waiting for journal at {journal_path}...")
--        max_attempts = 10
-+        warn_after = 10
-         attempts = 0
--        while not journal_path.exists() and attempts < max_attempts:
-+        while not journal_path.exists():
-+            if proc.poll() is not None:
-+                self.log(f"Error: Journal directory {journal_path} never appeared.")
-+                return
-             time.sleep(1)
-             attempts += 1
--
--        if not journal_path.exists():
--            self.log(f"Error: Journal directory {journal_path} never appeared.")
--            return
-+            if attempts == warn_after:
-+                self.log(f"Still waiting for journal at {journal_path}...")
- 
-         # 2. Start the journalctl process
-         # Using a loop here handles cases where journalctl might exit unexpectedly
+  :white_check_mark: 4 packages built:
+
+- pgadmin4
+- pgadmin4-desktopmode
+- python313Packages.flask-security
+- python314Packages.flask-security
