@@ -1,17 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: remove obsolete rpcServer workaround
-Date: Wed, 19 Aug 2026 01:47:05 +0000
-Message-ID: <553057.c5336500273@nixpkgs.nixlore.dev>
-In-Reply-To: <553057@nixpkgs.nixlore.dev>
-References: <553057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.anyio: Fetch patch for test_keyboard_interrupt_does_not_resume_test timeout
+Date: Wed, 19 Aug 2026 02:13:29 +0000
+Message-ID: <553146.merged.1787105609@nixpkgs.nixlore.dev>
+In-Reply-To: <553146@nixpkgs.nixlore.dev>
+References: <553146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553057#issuecomment-5336500273
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553146
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Might be worth keeping around incase older versions will use it
-
-FWIW I don't think it's a consideration for nixpkgs that supports a single version per branch.
+Merged into python-updates as df3ff49869a649194eecd4d715f7f0927d05d6e0.
