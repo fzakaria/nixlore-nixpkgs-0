@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyenphase: 3.2.1 -> 3.2.2
-Date: Wed, 19 Aug 2026 14:03:17 +0000
-Message-ID: <554310.merged.1787148197@nixpkgs.nixlore.dev>
-In-Reply-To: <554310@nixpkgs.nixlore.dev>
-References: <554310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.164.0 -> 0.165.0
+Date: Wed, 19 Aug 2026 14:05:45 +0000
+Message-ID: <554102.r4973018589@nixpkgs.nixlore.dev>
+In-Reply-To: <554102@nixpkgs.nixlore.dev>
+References: <554102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554310
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554102#pullrequestreview-4973018589
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90522fcca0b373812350bffec75d2f9178ec5172.
+Approved.
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
