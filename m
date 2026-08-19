@@ -1,17 +1,33 @@
-From: "joaquingatica" <joaquingatica@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gulp-cli: init at 3.1.0
-Date: Wed, 19 Aug 2026 18:08:20 +0000
-Message-ID: <528117.c5346132767@nixpkgs.nixlore.dev>
-In-Reply-To: <528117@nixpkgs.nixlore.dev>
-References: <528117@nixpkgs.nixlore.dev>
+Date: Wed, 19 Aug 2026 22:21:21 +0000
+Message-ID: <528117.rc3817145708@nixpkgs.nixlore.dev>
+In-Reply-To: <528117.patch.c75173aedc75@nixpkgs.nixlore.dev>
+References: <528117@nixpkgs.nixlore.dev> <528117.patch.c75173aedc75@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528117#issuecomment-5346132767
-X-GitHub-Login: joaquingatica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528117#discussion_r3817145708
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey @joaquingatica :). All that's left is for a committer to come along and choose to push the big green button, which I'm afraid I can't help with. There are some resources in CONTRIBUTING.md you can use to request a review if you'd like.
+> diff --git a/pkgs/by-name/gu/gulp-cli/package.nix b/pkgs/by-name/gu/gulp-cli/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +    hash = "sha256-eLorGF/aZwzi+c6sabmgkqvryNtznt3mJVc/Vmfa9aE=";
+> +  };
+> +
+> +  # The published package includes a prebuilt `gulp.1` manpage that is not in
+> +  # the git source. The man entry is removed so `npm pack` does not look for it.
+> +  patchedPackageJSON = runCommand "package.json" { } ''
+> +    ${jq}/bin/jq 'del(.man) | .files |= map(select(. != "gulp.1"))' ${src}/package.json > $out
+> +  '';
 
-Thank you @GraysonTinker for the help so far and for the pointers! Per the [suggestion in CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/ee7b904c15a8a39749053d5d1005f43c53f2b0be/CONTRIBUTING.md#how-can-i-get-a-committer-to-look-at-my-pr), I've posted a reply in the NixOS Discourse in case any committer is available.
+```suggestion
+  patchedPackageJSON = runCommand "package.json" {
+    nativeBuildInputs = [ jq ];
+  } ''
+    jq 'del(.man) | .files |= map(select(. != "gulp.1"))' ${src}/package.json > $out
+  '';
+```
