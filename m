@@ -1,17 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minimal-bootstrap: Ensure packages are not newer than top-level packages
-Date: Wed, 19 Aug 2026 18:39:02 +0000
-Message-ID: <553684.r4975571680@nixpkgs.nixlore.dev>
-In-Reply-To: <553684@nixpkgs.nixlore.dev>
-References: <553684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openbao: 2.6.1 -> 2.6.2
+Date: Wed, 19 Aug 2026 18:46:27 +0000
+Message-ID: <553993.merged.1787165187@nixpkgs.nixlore.dev>
+In-Reply-To: <553993@nixpkgs.nixlore.dev>
+References: <553993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553684#pullrequestreview-4975571680
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553993
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
+Merged into master as 8f439c8520bd22fbc335c0afbc0cf020e6f7aa5d.
