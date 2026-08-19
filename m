@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] nagios: 4.5.13 -> 4.5.14
-Date: Wed, 19 Aug 2026 10:14:29 +0000
-Message-ID: <554240.patch.bc1b33b0dbf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] luau: 0.732 -> 0.734
+Date: Wed, 19 Aug 2026 10:14:30 +0000
+Message-ID: <554240.patch.825548502ef2@nixpkgs.nixlore.dev>
 In-Reply-To: <554240@nixpkgs.nixlore.dev>
 References: <554240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/bc1b33b0dbf866ab71d4868dc83ebe64c2cc6f7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554240/commits/825548502ef2646612e9b3f55a1815801e853a3e
 X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/na/nagios/package.nix | 4 ++--
+ pkgs/by-name/lu/luau/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/na/nagios/package.nix b/pkgs/by-name/na/nagios/package.nix
-index 2b4b5fc0f3c4..394d2affcac2 100644
---- a/pkgs/by-name/na/nagios/package.nix
-+++ b/pkgs/by-name/na/nagios/package.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/by-name/lu/luau/package.nix b/pkgs/by-name/lu/luau/package.nix
+index 4584f7683907..64b877aeac0f 100644
+--- a/pkgs/by-name/lu/luau/package.nix
++++ b/pkgs/by-name/lu/luau/package.nix
+@@ -9,13 +9,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "nagios";
--  version = "4.5.13";
-+  version = "4.5.14";
+   pname = "luau";
+-  version = "0.732";
++  version = "0.734";
  
    src = fetchFromGitHub {
-     owner = "NagiosEnterprises";
-     repo = "nagioscore";
-     tag = "nagios-${finalAttrs.version}";
--    hash = "sha256-6d49LhnerArXM2tTjyEe0/PU/THqxxptaSaBCKJzkiU=";
-+    hash = "sha256-hU+Q/GiT99WXL2r+7KRhypAp/Rvo2/ydEVtX6GlY7vU=";
+     owner = "luau-lang";
+     repo = "luau";
+     tag = finalAttrs.version;
+-    hash = "sha256-EyRYmH6iABKsjezOCBudv4z20zW0YRD7GpdkLcfJQoI=";
++    hash = "sha256-s3UdKdMVc7PNKZpD+ZutC/+ux3UsGW7HSDjhbagTJgM=";
    };
  
-   patches = [ ./nagios.patch ];
+   nativeBuildInputs = [ cmake ];
