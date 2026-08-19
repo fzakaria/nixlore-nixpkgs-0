@@ -1,59 +1,25 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] netbox_4_6: init at 4.6.8
-Date: Tue, 18 Aug 2026 19:21:41 +0000
-Message-ID: <530025.c5332949336@nixpkgs.nixlore.dev>
-In-Reply-To: <530025@nixpkgs.nixlore.dev>
-References: <530025@nixpkgs.nixlore.dev>
+Date: Wed, 19 Aug 2026 11:52:38 +0000
+Message-ID: <530025.rc3812689526@nixpkgs.nixlore.dev>
+In-Reply-To: <530025.r4971772153@nixpkgs.nixlore.dev>
+References: <530025@nixpkgs.nixlore.dev> <530025.r4971772153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025#issuecomment-5332949336
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025#discussion_r3812689526
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+> @@ -149,6 +149,10 @@
+>  
+>  - The deprecated `appimageTools.extractType1`, `appimageTools.extractType2`, and `appimageTools.wrapType1` aliases now emit warnings. Use `appimageTools.extract` and `appimageTools.wrapType2` instead.
+>  
+> +- NetBox was updated to `>= 4.6.7`. Have a look at the breaking changes
+> +  of the [4.6 release](https://github.com/netbox-community/netbox/releases/tag/v4.6.0),
+> +  make the required changes to your database, if needed, then upgrade by setting `services.netbox.package = pkgs.netbox_4_6;` in your configuration.
+> +
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
-
-Command: `nixpkgs-review pr 530025`
-Commit: [`07fcce2f062ed7b9f8a3d727380ac31c9deb0017`](https://github.com/NixOS/nixpkgs/commit/07fcce2f062ed7b9f8a3d727380ac31c9deb0017) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/07fcce2f062ed7b9f8a3d727380ac31c9deb0017..pull/530025/head))
-Merge: [`a84880f32371ceb71167556ef1204749b444b0c0`](https://github.com/NixOS/nixpkgs/commit/a84880f32371ceb71167556ef1204749b444b0c0)
-
-Triggered by @felbinger (26925347)
-Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/32174715238/attempts/1
-
----
-### `x86_64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 2 packages built:
-
-- netbox_4_6
-- nixpkgs-manual
-
----
-### `aarch64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-:white_check_mark: 2 packages built:
-
-- netbox_4_6
-- nixpkgs-manual
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- netbox_4_6
-:white_check_mark: 1 package built:
-
-- nixpkgs-manual
+I also got it wrong last time, but I think this message should go to the NixOS release notes, in `nixos/doc/manual/release-notes/rl-2611.section.md`.
