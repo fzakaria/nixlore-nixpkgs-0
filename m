@@ -1,55 +1,60 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mesa: Fix AV1 decoding artifacts with new amdgpu firmware
-Date: Wed, 19 Aug 2026 04:54:41 +0000
-Message-ID: <554179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa: Fix AV1 decoding artifacts with new amdgpu firmware
+Date: Wed, 19 Aug 2026 04:54:42 +0000
+Message-ID: <554179.patch.df436ab370f5@nixpkgs.nixlore.dev>
+In-Reply-To: <554179@nixpkgs.nixlore.dev>
+References: <554179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554179/commits/df436ab370f503ddd861d108520774262ac2b258
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch series fixes a quantization matrix corruption issue with hardware AV1 decoding, exposed by the linux-firmware 20260810 upgrade. Upstream merged it to main, staging/26.2, and staging/26.1.
+This patch series fixes a quantization matrix corruption issue with
+hardware AV1 decoding, exposed by the linux-firmware 20260810 upgrade.
+Upstream merged it to main, staging/26.2, and staging/26.1.
 
 https://gitlab.freedesktop.org/drm/amd/-/work_items/5615
 https://gitlab.freedesktop.org/mesa/mesa/-/work_items/16090
 https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/43787
 
-- Fixes #553701.
+Fixes #553701.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554179
-base-commit: 628d4144bed41072ec77e46e6d4c7050843647c6
+ pkgs/development/libraries/mesa/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 50094b9f3ca9..fbe7724bea99 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -7,6 +7,7 @@
+   expat,
+   fetchCrate,
+   fetchFromGitLab,
++  fetchpatch,
+   file,
+   flex,
+   glslang,
+@@ -153,6 +154,18 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [
+     ./opencl.patch
++    # radv/video: Fix AV1 decode qmatrix params
++    # https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/43787 (merged)
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/mesa/mesa/-/commit/d298e30ad819e92680c3b098c261e9642a4b1602.patch";
++      hash = "sha256-rBm4L34zNhlmq2V6qUSDaE+ZjDed3MzK7picuWBHcTA=";
++    })
++    # radeonsi/mm: Fix AV1 decode qmatrix params
++    # https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/43787 (merged)
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/mesa/mesa/-/commit/3c4d3e46d19f2f4e951f3ae059543b03592f7944.patch";
++      hash = "sha256-TmAHV+9URKd4QRVBi/PoZSoinMNlYvzKhIYHAUtgXV4=";
++    })
+   ];
+ 
+   postPatch = ''
