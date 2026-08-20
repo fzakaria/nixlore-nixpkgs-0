@@ -1,40 +1,49 @@
-From: "Adib Hanna" <adibhanna@gmail.com>
+From: "highghlow" <highghlow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zennotes-desktop: 2.33.0 -> 2.34.0
-Date: Thu, 20 Aug 2026 16:54:22 +0000
-Message-ID: <554739.patch.92efa7171bbf@nixpkgs.nixlore.dev>
-In-Reply-To: <554739@nixpkgs.nixlore.dev>
-References: <554739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] networkmanager: fix build without systemd
+Date: Thu, 20 Aug 2026 16:57:15 +0000
+Message-ID: <554740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554739/commits/92efa7171bbf8daca8ad32052f802d15f0387f74
-X-GitHub-Login: adibhanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554740
+X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zennotes-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ze/zennotes-desktop/package.nix b/pkgs/by-name/ze/zennotes-desktop/package.nix
-index 3d35a058b7d7..8a7eb3a344bb 100644
---- a/pkgs/by-name/ze/zennotes-desktop/package.nix
-+++ b/pkgs/by-name/ze/zennotes-desktop/package.nix
-@@ -13,14 +13,14 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "zennotes-desktop";
--  version = "2.33.0";
--  npmDepsHash = "sha256-uGGJHHlQ5kACktJ15K394utoy6EY61AjRVZ7LD6nSOw=";
-+  version = "2.34.0";
-+  npmDepsHash = "sha256-NVpP0BK4UowGih39ViOvD5UEFSZoHV4o4s85NrGZz2U=";
- 
-   src = fetchFromGitHub {
-     owner = "ZenNotes";
-     repo = "zennotes";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cqCGRv//h0CkDuXRN9QcLjk6IVQmknTLNbVRu5upm10=";
-+    hash = "sha256-OKNEeZf7OLTVVqcvsQ+u4ehx+JAqF1YJvHiA+3Kw4Ao=";
-   };
- 
-   npmWorkspace = "apps/desktop";
+Basically the same as #549074
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554740
+base-commit: 5ab47707815bef5fdcd144913114dcd450b45945
