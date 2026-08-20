@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: Add libnotify support
-Date: Thu, 20 Aug 2026 22:31:56 +0000
-Message-ID: <553776.merged.1787265116@nixpkgs.nixlore.dev>
-In-Reply-To: <553776@nixpkgs.nixlore.dev>
-References: <553776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: 2.33.7 -> 2.34.6
+Date: Thu, 20 Aug 2026 23:06:55 +0000
+Message-ID: <553695.merged.1787267215@nixpkgs.nixlore.dev>
+In-Reply-To: <553695@nixpkgs.nixlore.dev>
+References: <553695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553776
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553695
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c1a08ede619f890271585d30153ccd0fe9e6c5d.
+Merged into master as 8129fe3e933b712dea5ffe3b4676d1e3d8e53796.
