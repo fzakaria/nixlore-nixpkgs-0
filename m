@@ -1,27 +1,30 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clj-kondo: fix startup crash with GraalVM >= 25.1
-Date: Thu, 20 Aug 2026 16:50:51 +0000
-Message-ID: <554730.c5359008447@nixpkgs.nixlore.dev>
-In-Reply-To: <554730@nixpkgs.nixlore.dev>
-References: <554730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devin-desktop: 3.7.16 -> 3.7.25
+Date: Thu, 20 Aug 2026 16:50:56 +0000
+Message-ID: <554731.c5359009594@nixpkgs.nixlore.dev>
+In-Reply-To: <554731@nixpkgs.nixlore.dev>
+References: <554731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554730#issuecomment-5359008447
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554731#issuecomment-5359009594
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@sarahec wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: sarahec is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sarahec is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 554730`
-Commit: `e858b8e7ca5247eb02d9db843cd76e36b56e12e2`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- clj-kondo
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
