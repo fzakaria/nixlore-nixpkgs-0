@@ -1,42 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pokemmo-installer: drop, pokemmo: init at 32920
-Date: Thu, 20 Aug 2026 20:13:43 +0000
-Message-ID: <554418.c5361146571@nixpkgs.nixlore.dev>
-In-Reply-To: <554418@nixpkgs.nixlore.dev>
-References: <554418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-vibe: 2.24.0 -> 2.24.3
+Date: Thu, 20 Aug 2026 20:13:48 +0000
+Message-ID: <554469.rc3825008683@nixpkgs.nixlore.dev>
+In-Reply-To: <554469.rc3824592322@nixpkgs.nixlore.dev>
+References: <554469@nixpkgs.nixlore.dev> <554469.rc3824592322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554418#issuecomment-5361146571
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554469#discussion_r3825008683
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
+> @@ -149,9 +149,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>    versionCheckKeepEnvironment = [ "HOME" ];
+>  
+>    disabledTests = [
+> +    "test_idle_skill_fires_telemetry"
+> +    "test_separate_git_dir_linked_worktree_cannot_infer_primary_root"
+> +    "test_separate_git_dir_uses_primary_worktree_root"
+> +    "test_skill_without_args_does_not_add_extra_text"
+> +
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
-
-Command: `nixpkgs-review pr 554418`
-Commit: [`5e9b9725e2e9b6d3b662e95fbf3356b074bcf8ae`](https://github.com/NixOS/nixpkgs/commit/5e9b9725e2e9b6d3b662e95fbf3356b074bcf8ae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5e9b9725e2e9b6d3b662e95fbf3356b074bcf8ae..pull/554418/head))
-Merge: [`380a1783aeb457d89675b5546b28944f0dbd76bb`](https://github.com/NixOS/nixpkgs/commit/380a1783aeb457d89675b5546b28944f0dbd76bb)
-
-Triggered by @yzhou216 (50000936)
-Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/32412386108/attempts/1
-
-Download packages from cache:
-
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
-  ' \
-  /nix/store/86553n8007y32mdcprg15p682zkyksva-pokemmo-32920
-```
----
-### `aarch64-darwin` (sandbox = false)
-:white_check_mark: 1 package built:
-
-- pokemmo
+At least put the error message. And yes, reporting to upstream is also very useful (when it's actually a thing they can/should fix).
+If you do so, make sure to add the link to the issue in the comment.
