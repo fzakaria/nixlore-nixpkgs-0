@@ -1,15 +1,17 @@
 From: "ui-1" <ui-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] curl-impersonate: fix dylib install name on darwin
-Date: Thu, 20 Aug 2026 09:33:59 +0000
-Message-ID: <554592.c5354082470@nixpkgs.nixlore.dev>
+Date: Thu, 20 Aug 2026 09:34:04 +0000
+Message-ID: <554592.r4981219380@nixpkgs.nixlore.dev>
 In-Reply-To: <554592@nixpkgs.nixlore.dev>
 References: <554592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554592#issuecomment-5354082470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554592#pullrequestreview-4981219380
 X-GitHub-Login: ui-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-verified on macos 26. lgtm, thanks!
+Approved.
+
+Reviewed-by: ui-1 <ui-1@users.noreply.github.com>
