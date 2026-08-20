@@ -1,38 +1,55 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strace: 7.1 -> 7.2
-Date: Thu, 20 Aug 2026 20:50:02 +0000
-Message-ID: <554817.patch.0b150fe6c010@nixpkgs.nixlore.dev>
-In-Reply-To: <554817@nixpkgs.nixlore.dev>
-References: <554817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python3Packages.mypy-boto3-*: updates
+Date: Thu, 20 Aug 2026 20:51:27 +0000
+Message-ID: <554807.c5361521499@nixpkgs.nixlore.dev>
+In-Reply-To: <554807@nixpkgs.nixlore.dev>
+References: <554807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554817/commits/0b150fe6c0106db66b0275c8e9bf92af6ab1a18a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554807#issuecomment-5361521499
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/strace/strace/releases/tag/v7.2
-(cherry picked from commit 021625aa63762e2711cdafffb5392c2a2d8df298)
----
- pkgs/by-name/st/strace/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/strace/package.nix b/pkgs/by-name/st/strace/package.nix
-index 77345bd6a3ae..d4c01551bb27 100644
---- a/pkgs/by-name/st/strace/package.nix
-+++ b/pkgs/by-name/st/strace/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "strace";
--  version = "7.1";
-+  version = "7.2";
- 
-   src = fetchurl {
-     url = "https://strace.io/files/${finalAttrs.version}/strace-${finalAttrs.version}.tar.xz";
--    hash = "sha256-gXQ+zypbRBhrL1A4r9yL7aflxwrtFbT7+8xuns4kSQ8=";
-+    hash = "sha256-S95iRpJokNzugk9uasQqBnUvR9d+UJfYbjwNbUtwn+U=";
-   };
- 
-   separateDebugInfo = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554807`
+Commit: `38866d5238b0a8519f56fdb5f9fb3f8cac46a524`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 29 packages built:
+
+- aws-sam-cli
+- python313Packages.boto3-stubs
+- python313Packages.mypy-boto3-amplify
+- python313Packages.mypy-boto3-batch
+- python313Packages.mypy-boto3-cloudfront
+- python313Packages.mypy-boto3-directconnect
+- python313Packages.mypy-boto3-ec2
+- python313Packages.mypy-boto3-eks
+- python313Packages.mypy-boto3-lambda
+- python313Packages.mypy-boto3-medialive
+- python313Packages.mypy-boto3-redshift
+- python313Packages.mypy-boto3-redshift-serverless
+- python313Packages.mypy-boto3-sagemaker
+- python313Packages.mypy-boto3-sesv2
+- python313Packages.mypy-boto3-vpc-lattice
+- python314Packages.boto3-stubs
+- python314Packages.mypy-boto3-amplify
+- python314Packages.mypy-boto3-batch
+- python314Packages.mypy-boto3-cloudfront
+- python314Packages.mypy-boto3-directconnect
+- python314Packages.mypy-boto3-ec2
+- python314Packages.mypy-boto3-eks
+- python314Packages.mypy-boto3-lambda
+- python314Packages.mypy-boto3-medialive
+- python314Packages.mypy-boto3-redshift
+- python314Packages.mypy-boto3-redshift-serverless
+- python314Packages.mypy-boto3-sagemaker
+- python314Packages.mypy-boto3-sesv2
+- python314Packages.mypy-boto3-vpc-lattice
