@@ -1,50 +1,50 @@
-From: "phanirithvij" <phanirithvij2000@gmail.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pdfding: 1.12.0 -> 1.13.0
-Date: Thu, 20 Aug 2026 12:17:26 +0000
-Message-ID: <554681.patch.24f1048cc2a0@nixpkgs.nixlore.dev>
-In-Reply-To: <554681@nixpkgs.nixlore.dev>
-References: <554681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] forgejo-lts: 15.0.6 -> 15.0.7, forgejo: 16.0.2 -> 16.0.3
+Date: Thu, 20 Aug 2026 12:17:48 +0000
+Message-ID: <554682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554681/commits/24f1048cc2a0dca1d85c0a0345ff7836fefa2e69
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554682
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mrmn2/PdfDing/compare/v1.12.0...v1.13.0
-Changelog: https://github.com/mrmn2/PdfDing/releases/tag/v1.13.0
+https://codeberg.org/forgejo/forgejo/milestone/137464
+https://codeberg.org/forgejo/forgejo/milestone/137461
 
-Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
-(cherry picked from commit 0f212d0be62cb59d93dcbba54cf87b957700470d)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/pd/pdfding/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pd/pdfding/package.nix b/pkgs/by-name/pd/pdfding/package.nix
-index c2b7ad980447..cd5b20132125 100644
---- a/pkgs/by-name/pd/pdfding/package.nix
-+++ b/pkgs/by-name/pd/pdfding/package.nix
-@@ -12,12 +12,12 @@ let
- in
- python.pkgs.buildPythonPackage (finalAttrs: {
-   pname = "pdfding";
--  version = "1.12.0";
-+  version = "1.13.0";
-   src = fetchFromGitHub {
-     owner = "mrmn2";
-     repo = "PdfDing";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LcZa9BxP99lI7Hqt3seyBeFNn4oLtR31yjq3Ap/IwUE=";
-+    hash = "sha256-HMoCmPlT40o6oitUw/X582dXie/5iglpnXQs4VEbp1g=";
-   };
-   pyproject = true;
- 
-@@ -139,6 +139,7 @@ python.pkgs.buildPythonPackage (finalAttrs: {
-     "django-allauth"
-     "gunicorn"
-     "huey"
-+    "markdown"
-     "nh3"
-     "psycopg2-binary"
-     "pypdf"
+GitHub: https://github.com/NixOS/nixpkgs/pull/554682
+base-commit: ab793afae8da6c03f0b4928a0f9e2cdde84fd711
