@@ -1,17 +1,29 @@
-From: "r17x" <r17x@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luvus: init at 0.11.0
-Date: Wed, 19 Aug 2026 15:18:59 +0000
-Message-ID: <546545.r4973762395@nixpkgs.nixlore.dev>
-In-Reply-To: <546545@nixpkgs.nixlore.dev>
-References: <546545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qasync: fix build
+Date: Thu, 20 Aug 2026 05:46:03 +0000
+Message-ID: <546289.c5351883015@nixpkgs.nixlore.dev>
+In-Reply-To: <546289@nixpkgs.nixlore.dev>
+References: <546289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546545#pullrequestreview-4973762395
-X-GitHub-Login: r17x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546289#issuecomment-5351883015
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: r17x <r17x@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 546289`
+Commit: `f451d227d28672640ddd9ca96cf6a0e8dd8a74d4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- openfreebuds
+- python313Packages.qasync
+- python314Packages.qasync
