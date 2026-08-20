@@ -1,49 +1,67 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdePackages.kwin-x11: restore dependency specification
-Date: Thu, 20 Aug 2026 17:40:42 +0000
-Message-ID: <554760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdePackages.kwin-x11: restore dependency specification
+Date: Thu, 20 Aug 2026 17:40:43 +0000
+Message-ID: <554760.patch.a2c9218677d0@nixpkgs.nixlore.dev>
+In-Reply-To: <554760@nixpkgs.nixlore.dev>
+References: <554760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554760/commits/a2c9218677d081a6d0100af56fb761aebf1bfb7d
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Lost in the metadata update. Fixes #554754.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554760
-base-commit: 4646ae639dcbaafa44f26ba5d0533c6b24ef8dc3
+ pkgs/kde/generated/dependencies.json | 37 ++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+
+diff --git a/pkgs/kde/generated/dependencies.json b/pkgs/kde/generated/dependencies.json
+index 72fd74aa4cbd..ca3949f3198d 100644
+--- a/pkgs/kde/generated/dependencies.json
++++ b/pkgs/kde/generated/dependencies.json
+@@ -4372,6 +4372,43 @@
+       "wayland",
+       "wayland-protocols"
+     ],
++    "kwin-x11": [
++      "aurorae",
++      "breeze",
++      "breeze-icons",
++      "extra-cmake-modules",
++      "kcmutils",
++      "kconfig",
++      "kconfigwidgets",
++      "kcoreaddons",
++      "kcrash",
++      "kdeclarative",
++      "kdecoration",
++      "kdoctools",
++      "kglobalaccel",
++      "kglobalacceld",
++      "ki18n",
++      "kidletime",
++      "kirigami",
++      "knewstuff",
++      "knighttime",
++      "knotifications",
++      "kpackage",
++      "kscreenlocker",
++      "kservice",
++      "ksvg",
++      "kwayland",
++      "kwidgetsaddons",
++      "kwindowsystem",
++      "kxmlgui",
++      "libplasma",
++      "libqaccessibilityclient",
++      "plasma-activities",
++      "plasma-wayland-protocols",
++      "plasma-workspace",
++      "wayland",
++      "wayland-protocols"
++    ],
+     "kwin-zones": [
+       "extra-cmake-modules",
+       "kconfig",
