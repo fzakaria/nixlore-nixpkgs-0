@@ -1,51 +1,60 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "yuannan" <brandon@emergence.ltd>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] supabase-cli: 2.111.0 -> 2.122.0
-Date: Thu, 20 Aug 2026 13:14:12 +0000
-Message-ID: <554696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] supabase: 2.111.0 -> 2.122.0
+Date: Thu, 20 Aug 2026 13:14:13 +0000
+Message-ID: <554696.patch.1787b1faeb02@nixpkgs.nixlore.dev>
+In-Reply-To: <554696@nixpkgs.nixlore.dev>
+References: <554696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554696/commits/1787b1faeb0289689e24ce7e4921b06a5e288b3f
 X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updated to 2.122.0, there are new versions but they are prerelease and we will be in 3.0 soon!
-
-Also had to add a ugly hack suggested by claude to fix the completion. Not sure if this a long term solution as they seem to have changed it up stream. It should be fine for now.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554696
-base-commit: 46e29d6dc8cf8afc43773fcfb8b8d21c682fb362
+ pkgs/by-name/su/supabase-cli/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/su/supabase-cli/package.nix b/pkgs/by-name/su/supabase-cli/package.nix
+index 9cf8e6b76ef4..6a7364f2fff8 100644
+--- a/pkgs/by-name/su/supabase-cli/package.nix
++++ b/pkgs/by-name/su/supabase-cli/package.nix
+@@ -9,7 +9,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "supabase-cli";
+-  version = "2.111.0";
++  version = "2.122.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -17,13 +17,13 @@ buildGoModule (finalAttrs: {
+     owner = "supabase";
+     repo = "cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-uZXSlrzNtX7pdT4ppWKQ8rddiD6TPMTi9nBUWtUH5mM=";
++    hash = "sha256-lJZvgvoqwoWBDD0HyFR/Qmx9D2DKVHTF69YnhIUHsPQ=";
+   };
+ 
+   # Supabase is in the process of porting the CLI to TS, for now we continue with the Go cli.
+   sourceRoot = "${finalAttrs.src.name}/apps/cli-go";
+ 
+-  vendorHash = "sha256-CkDH+8SsReL8+XtCPW0M2Ohd2HJJgOLzCU0TdZhTqmI=";
++  vendorHash = "sha256-quUmyr0zzBnJeJLQH1MkPvgUP3EpfZSNo1w5/WPeN7U=";
+ 
+   ldflags = [
+     "-s"
+@@ -36,6 +36,12 @@ buildGoModule (finalAttrs: {
+ 
+   doCheck = false; # Root Go package does not have any tests.
+ 
++  postPatch = ''
++    substituteInPlace cmd/root.go \
++      --replace-fail 'rootCmd.CompletionOptions.DisableDefaultCmd = true' \
++                     'rootCmd.CompletionOptions.DisableDefaultCmd = false'
++  '';
++
+   nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
