@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] klassy: 6.5.3 -> 6.7.1
-Date: Thu, 20 Aug 2026 10:02:12 +0000
-Message-ID: <554646.patch.120dc789ebe5@nixpkgs.nixlore.dev>
-In-Reply-To: <554646@nixpkgs.nixlore.dev>
-References: <554646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 26.2.0 -> 26.2.1
+Date: Thu, 20 Aug 2026 10:03:59 +0000
+Message-ID: <554644.merged.1787220239@nixpkgs.nixlore.dev>
+In-Reply-To: <554644@nixpkgs.nixlore.dev>
+References: <554644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554646/commits/120dc789ebe5167e86d69d9f198103e44a0d74d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554644
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kl/klassy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/kl/klassy/package.nix b/pkgs/by-name/kl/klassy/package.nix
-index 68ea9fb1f78c..22d282169b1b 100644
---- a/pkgs/by-name/kl/klassy/package.nix
-+++ b/pkgs/by-name/kl/klassy/package.nix
-@@ -9,13 +9,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "klassy";
--  version = "6.5.3";
-+  version = "6.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "paulmcauley";
-     repo = "klassy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2M1SGmYSEnZ1AlsOvhrM25oQi8mz/H8df4pzyFYybN8=";
-+    hash = "sha256-5sB8vBjxJ+7/YkJDC7GvOKt35wJCGnJLOQAYH6+qmoU=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 441397ab3049e82f60d89206d64ef1331230e72c.
