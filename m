@@ -1,27 +1,58 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mistral-vibe: 2.24.0 -> 2.24.3
-Date: Thu, 20 Aug 2026 20:13:48 +0000
-Message-ID: <554469.rc3825008683@nixpkgs.nixlore.dev>
-In-Reply-To: <554469.rc3824592322@nixpkgs.nixlore.dev>
-References: <554469@nixpkgs.nixlore.dev> <554469.rc3824592322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] chromium,chromedriver: 151.0.7922.137 -> 151.0.7922.169
+Date: Thu, 20 Aug 2026 20:14:05 +0000
+Message-ID: <554525.r4986954728@nixpkgs.nixlore.dev>
+In-Reply-To: <554525@nixpkgs.nixlore.dev>
+References: <554525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554469#discussion_r3825008683
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554525#pullrequestreview-4986954728
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
-> @@ -149,9 +149,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
->    versionCheckKeepEnvironment = [ "HOME" ];
->  
->    disabledTests = [
-> +    "test_idle_skill_fires_telemetry"
-> +    "test_separate_git_dir_linked_worktree_cannot_infer_primary_root"
-> +    "test_separate_git_dir_uses_primary_worktree_root"
-> +    "test_skill_without_args_does_not_add_extra_text"
-> +
+Approved.
 
-At least put the error message. And yes, reporting to upstream is also very useful (when it's actually a thing they can/should fix).
-If you do so, make sure to add the link to the issue in the comment.
+~~~shellSession
+$ nix-build -A nixosTests.chromium
+/nix/store/pigp029m158567vsf4m0csk0smh37fyn-vm-test-run-chromium-stable
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554525`
+Commit: `6ada0c948b666b1a79ae00a98bdb255a89ea96aa`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 23 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- decktape
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- percollate
+- puppeteer-cli
+- repath-studio
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- vhs
+- wayback
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
