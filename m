@@ -1,55 +1,54 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.torchimplicit: init at 0.1.0
-Date: Thu, 20 Aug 2026 11:33:51 +0000
-Message-ID: <554670.patch.dac65fbb3194@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.indicio: init at 1.1.0
+Date: Thu, 20 Aug 2026 11:33:52 +0000
+Message-ID: <554670.patch.0ac99f2cb605@nixpkgs.nixlore.dev>
 In-Reply-To: <554670@nixpkgs.nixlore.dev>
 References: <554670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554670/commits/dac65fbb319485e68d367c32b47c96606f8891da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554670/commits/0ac99f2cb6051f6837d7c8640624349a5f5195fb
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/torchimplicit/default.nix  | 60 +++++++++++++++++++
+ .../python-modules/indicio/default.nix        | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/torchimplicit/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/indicio/default.nix
 
-diff --git a/pkgs/development/python-modules/torchimplicit/default.nix b/pkgs/development/python-modules/torchimplicit/default.nix
+diff --git a/pkgs/development/python-modules/indicio/default.nix b/pkgs/development/python-modules/indicio/default.nix
 new file mode 100644
-index 000000000000..356e58047b84
+index 000000000000..f6679d398f1b
 --- /dev/null
-+++ b/pkgs/development/python-modules/torchimplicit/default.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/development/python-modules/indicio/default.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  torchlensmaker,
++  fetchFromGitea,
 +
 +  # build-system
 +  uv-build,
-+
-+  # dependencies
-+  torch,
 +
 +  # tests
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "torchimplicit";
-+  version = "0.1.0";
++  pname = "indicio";
++  version = "1.1.0";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
-+  inherit (torchlensmaker)
-+    src
-+    ;
-+
-+  sourceRoot = "${finalAttrs.src.name}/torchimplicit";
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "victorpoughon";
++    repo = "indicio";
++    tag = finalAttrs.version;
++    hash = "sha256-F2afc+Gi1EPxJYfvcIRdiCKpqTObxtU/ae6Y7qijw9Q=";
++  };
 +
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
@@ -60,12 +59,8 @@ index 000000000000..356e58047b84
 +    uv-build
 +  ];
 +
-+  dependencies = [
-+    torch
-+  ];
-+
 +  pythonImportsCheck = [
-+    "torchimplicit"
++    "indicio"
 +  ];
 +
 +  nativeCheckInputs = [
@@ -73,27 +68,27 @@ index 000000000000..356e58047b84
 +  ];
 +
 +  meta = {
-+    description = "Implicit 2D and 3D surfaces in PyTorch";
-+
-+    inherit (torchlensmaker.meta)
-+      homepage
-+      changelog
-+      license
-+      maintainers
-+      teams
-+      ;
++    description = "Python interface to refractiveindex.info";
++    longDescription = ''
++      Indicio is a python package that provides offline access to the
++      refractiveindex.info database of optical constants.
++    '';
++    homepage = "https://codeberg.org/victorpoughon/indicio";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ eljamm ];
++    teams = with lib.teams; [ ngi ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 99f7acc44c1e..88035624401b 100644
+index 88035624401b..6a697552f067 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20866,6 +20866,8 @@ self: super: with self; {
+@@ -8286,6 +8286,8 @@ self: super: with self; {
  
-   torcheval = callPackage ../development/python-modules/torcheval { };
+   indexed-zstd = callPackage ../development/python-modules/indexed-zstd { inherit (pkgs) zstd; };
  
-+  torchimplicit = callPackage ../development/python-modules/torchimplicit { };
++  indicio = callPackage ../development/python-modules/indicio { };
 +
-   torchinfo = callPackage ../development/python-modules/torchinfo { };
+   inequality = callPackage ../development/python-modules/inequality { };
  
-   torchio = callPackage ../development/python-modules/torchio { };
+   inference-gym = callPackage ../development/python-modules/inference-gym { };
