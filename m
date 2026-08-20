@@ -1,38 +1,15 @@
-From: "matthewcroughan" <matt@croughan.sh>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] python3Packages.matplotlib: fix 64 bit -> 32 bit cross
-Date: Thu, 20 Aug 2026 07:05:53 +0000
-Message-ID: <554614.patch.dac0cee4b760@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] Merge master into staging-next
+Date: Thu, 20 Aug 2026 07:05:54 +0000
+Message-ID: <554614.patch.a5bd5f902edb@nixpkgs.nixlore.dev>
 In-Reply-To: <554614@nixpkgs.nixlore.dev>
 References: <554614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554614/commits/dac0cee4b760a8e8a02104e586fbff2021f67fe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554614/commits/a5bd5f902edb3621e6a761b22728f6ef0923674f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/matplotlib/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index eb6e218d354c..ca9677848d91 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -110,6 +110,7 @@ buildPythonPackage (finalAttrs: {
-     ffmpeg-headless
-     freetype
-     qhull
-+    pybind11
-     libraqm
-   ]
-   ++ lib.optionals enableGtk3 [
-@@ -123,7 +124,6 @@ buildPythonPackage (finalAttrs: {
-   build-system = [
-     certifi
-     numpy
--    pybind11
-     meson-python
-     setuptools-scm
-   ];
+[nixlore: commit a5bd5f902edb3621e6a761b22728f6ef0923674f is a merge and has no patch of its own.]
