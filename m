@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] convertx: fix eval on unsupported systems
-Date: Thu, 20 Aug 2026 17:26:38 +0000
-Message-ID: <554546.merged.1787246798@nixpkgs.nixlore.dev>
-In-Reply-To: <554546@nixpkgs.nixlore.dev>
-References: <554546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] still: 0.0.9 -> 0.0.10
+Date: Thu, 20 Aug 2026 17:28:34 +0000
+Message-ID: <554511.r4985588783@nixpkgs.nixlore.dev>
+In-Reply-To: <554511@nixpkgs.nixlore.dev>
+References: <554511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554546
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554511#pullrequestreview-4985588783
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d624eab4751cc06dc978d6945cd6b1801e0b60b4.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
