@@ -1,167 +1,63 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Bad3r" <github@unsigned.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.zaproxy: renamed from python-owasp-zap-v2-4
-Date: Thu, 20 Aug 2026 00:02:35 +0000
-Message-ID: <554529.patch.efd354c6450c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.pytenable: fix build with pytest 9
+Date: Thu, 20 Aug 2026 00:02:36 +0000
+Message-ID: <554529.patch.59e3b6066b04@nixpkgs.nixlore.dev>
 In-Reply-To: <554529@nixpkgs.nixlore.dev>
 References: <554529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554529/commits/efd354c6450c63f8c60d54df3691e3fed18119a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554529/commits/59e3b6066b04744eaf54c92cb66eac4d8f03b028
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-owasp-zap-v2-4/default.nix         | 46 ----------------
- .../python-modules/zaproxy/default.nix        | 52 +++++++++++++++++++
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  4 +-
- 4 files changed, 55 insertions(+), 48 deletions(-)
- delete mode 100644 pkgs/development/python-modules/python-owasp-zap-v2-4/default.nix
- create mode 100644 pkgs/development/python-modules/zaproxy/default.nix
+pytest 9.1.1 dropped the PytestRemovedIn9Warning class, so the "-Wignore::pytest.PytestRemovedIn9Warning"
+flag aborted the run before collection:
 
-diff --git a/pkgs/development/python-modules/python-owasp-zap-v2-4/default.nix b/pkgs/development/python-modules/python-owasp-zap-v2-4/default.nix
-deleted file mode 100644
-index 1efa97d2bc8e..000000000000
---- a/pkgs/development/python-modules/python-owasp-zap-v2-4/default.nix
-+++ /dev/null
-@@ -1,46 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  poetry-core,
--  pyhamcrest,
--  pytestCheckHook,
--  requests,
--  requests-mock,
--  six,
--}:
--
--buildPythonPackage (finalAttrs: {
--  pname = "python-owasp-zap-v2-4";
--  version = "0.6.0";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "zaproxy";
--    repo = "zap-api-python";
--    tag = finalAttrs.version;
--    hash = "sha256-a0F6asx8Dl1T/OqNhHukHRbq+LUqsl3im+y1k096pfE=";
--  };
--
--  build-system = [ poetry-core ];
--
--  dependencies = [
--    requests
--    six
+  AttributeError: module 'pytest' has no attribute 'PytestRemovedIn9Warning'
+
+Dropping the flag exposes what it had been hiding. Applying a mark to a fixture is no longer a warning but
+a collection error in pytest 9:
+
+  ERROR tests/sc - Failed: Marks cannot be applied to fixtures.
+
+tests/sc/conftest.py stacks @pytest.mark.filterwarnings('ignore::DeprecationWarning') under
+@pytest.fixture on security_center, admin and api_uuid. The mark never took effect there, and
+pyproject.toml already sets the equivalent "ignore::DeprecationWarning:tenable.*" filter globally, so
+removing the three decorators preserves behaviour. Upstream still pins pytest>=8,<9 and has no issue
+tracking this.
+
+Validation: nix-build -A python3Packages.pytenable (1336 passed, 14 skipped), nix-build -A audiness
+---
+ pkgs/development/python-modules/pytenable/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytenable/default.nix b/pkgs/development/python-modules/pytenable/default.nix
+index f0a576c45d60..b0a94549f3a7 100644
+--- a/pkgs/development/python-modules/pytenable/default.nix
++++ b/pkgs/development/python-modules/pytenable/default.nix
+@@ -37,6 +37,12 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-KRZbrJgIxdNAnlmP7Ww/JasoDJqJZkBkd0qXm9gfXp4=";
+   };
+ 
++  postPatch = ''
++    # pytest 9 rejects marks on fixtures, where they never had any effect
++    substituteInPlace tests/sc/conftest.py \
++      --replace-fail "@pytest.mark.filterwarnings('ignore::DeprecationWarning')" ""
++  '';
++
+   build-system = [ setuptools ];
+ 
+   dependencies = [
+@@ -65,10 +71,6 @@ buildPythonPackage (finalAttrs: {
+     responses
+   ];
+ 
+-  pytestFlags = [
+-    "-Wignore::pytest.PytestRemovedIn9Warning"
 -  ];
 -
--  nativeCheckInputs = [
--    pyhamcrest
--    pytestCheckHook
--    requests-mock
--  ];
--
--  pythonImportsCheck = [ "zapv2" ];
--
--  meta = {
--    description = "Python library to access the OWASP ZAP API";
--    homepage = "https://github.com/zaproxy/zap-api-python";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ fab ];
--  };
--})
-diff --git a/pkgs/development/python-modules/zaproxy/default.nix b/pkgs/development/python-modules/zaproxy/default.nix
-new file mode 100644
-index 000000000000..9765b308c3ee
---- /dev/null
-+++ b/pkgs/development/python-modules/zaproxy/default.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  poetry-core,
-+  pyhamcrest,
-+  pytestCheckHook,
-+  requests-mock,
-+  requests,
-+  six,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "zaproxy";
-+  version = "0.6.0";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "zaproxy";
-+    repo = "zap-api-python";
-+    tag = finalAttrs.version;
-+    hash = "sha256-a0F6asx8Dl1T/OqNhHukHRbq+LUqsl3im+y1k096pfE=";
-+  };
-+
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [
-+    requests
-+    six
-+  ];
-+
-+  nativeCheckInputs = [
-+    pyhamcrest
-+    pytestCheckHook
-+    requests-mock
-+  ];
-+
-+  pythonImportsCheck = [ "zapv2" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "ZAP Python API";
-+    homepage = "https://github.com/zaproxy/zap-api-python";
-+    changelog = "https://github.com/zaproxy/zap-api-python/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 9b182d44284c..3698fe6efc0c 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -587,6 +587,7 @@ mapAliases {
-   python-mbedtls = throw "'python-mbedtls' has been removed as it is unmaintained";
-   python-openzwave = throw "python-openzwave was removed because openzwave is no longer maintained upstream. Consider using python3Packages.zwave-js-server-python"; # Added 2026-05-14
-   python-otcextensions = otcextensions; # Added 2026-07-31
-+  python-owasp-zap-v2-4 = zaproxy; # Added 2026-08-20
-   python-qt = throw "python-qt has been removed, because hard to maintain and not required by anything"; # Added 2025-01-14
-   python-simple-hipchat = throw "'python-simple-hipchat' has been removed because it was broken and unmaintained"; # added 2025-08-26
-   python-subunit = throw "'python-subunit' has been renamed to/replaced by 'subunit'"; # Converted to throw 2025-10-29
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d4b22b24d87e..0492a6bbc13a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -17039,8 +17039,6 @@ self: super: with self; {
- 
-   python-overseerr = callPackage ../development/python-modules/python-overseerr { };
- 
--  python-owasp-zap-v2-4 = callPackage ../development/python-modules/python-owasp-zap-v2-4 { };
--
-   python-oxmsg = callPackage ../development/python-modules/python-oxmsg { };
- 
-   python-packer = callPackage ../development/python-modules/python-packer { };
-@@ -22922,6 +22920,8 @@ self: super: with self; {
- 
-   zapf = callPackage ../development/python-modules/zapf { };
- 
-+  zaproxy = callPackage ../development/python-modules/zaproxy { };
-+
-   zarr = callPackage ../development/python-modules/zarr { };
- 
-   zbar = callPackage ../development/python-modules/zbar { };
+   disabledTestPaths = [
+     # Disable tests that requires network access
+     "tests/io/"
