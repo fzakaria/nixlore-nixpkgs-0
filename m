@@ -1,40 +1,46 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_11/13]_yaziPlugins.vcs-files:_0-unstable-2026-08-17_?= =?utf-8?q?=E2=86=92_0-unstable-2026-08-18?=
-Date: Thu, 20 Aug 2026 20:19:22 +0000
-Message-ID: <554809.patch.c78059df05a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] yaziPlugins: support nested plugin sources in updater
+Date: Thu, 20 Aug 2026 20:19:23 +0000
+Message-ID: <554809.patch.5801984185b5@nixpkgs.nixlore.dev>
 In-Reply-To: <554809@nixpkgs.nixlore.dev>
 References: <554809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554809/commits/c78059df05a471369de3ffc2d1d9d7680292cac8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554809/commits/5801984185b589070bca3b7b3d86ba41f492d64a
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compare: https://github.com/yazi-rs/plugins/compare/3d25b6705fb1fb7967dfe393cf1b4a2926ebc40b...6af9bf23be808db4a86e89d2fc32d488dcafdd34
+Check repository-root and pname-based paths before rejecting a release.
 ---
- pkgs/by-name/ya/yazi/plugins/vcs-files/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ya/yazi/plugins/update.py | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/vcs-files/default.nix b/pkgs/by-name/ya/yazi/plugins/vcs-files/default.nix
-index 37eda6c672d9..3b2534d59454 100644
---- a/pkgs/by-name/ya/yazi/plugins/vcs-files/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/vcs-files/default.nix
-@@ -5,13 +5,13 @@
- }:
- mkYaziPlugin {
-   pname = "vcs-files.yazi";
--  version = "0-unstable-2026-08-17";
-+  version = "0-unstable-2026-08-18";
+diff --git a/pkgs/by-name/ya/yazi/plugins/update.py b/pkgs/by-name/ya/yazi/plugins/update.py
+index c7d7b8ca57cf..27b55a4038ad 100755
+--- a/pkgs/by-name/ya/yazi/plugins/update.py
++++ b/pkgs/by-name/ya/yazi/plugins/update.py
+@@ -111,12 +111,17 @@ def fetch_plugin_content(
+     headers: dict[str, str],
+ ) -> str:
+     """Fetch the plugin's main.lua content from GitHub"""
+-    plugin_path = f"{plugin_pname}/" if owner == "yazi-rs" else ""
+-    content_data = github_get(owner, repo, f"contents/{plugin_path}main.lua", headers, {"ref": ref})
+-    if not isinstance(content_data, dict) or "content" not in content_data:
+-        raise RuntimeError(f"Could not fetch main.lua at {ref}")
++    paths = [f"{plugin_pname}/main.lua", "main.lua"] if owner == "yazi-rs" else [
++        "main.lua",
++        f"{plugin_pname}/main.lua",
++    ]
  
-   src = fetchFromGitHub {
-     owner = "yazi-rs";
-     repo = "plugins";
--    rev = "3d25b6705fb1fb7967dfe393cf1b4a2926ebc40b";
--    hash = "sha256-vEm2AO1tEHnsX93LlxBytjFFNnwpnoZd86WiVQf67BU=";
-+    rev = "6af9bf23be808db4a86e89d2fc32d488dcafdd34";
-+    hash = "sha256-LzIM/X2+/KLo/TO7XhFEBtgkzP7g5O98haOUb1wUCdU=";
-   };
+-    return base64.b64decode(content_data["content"]).decode("utf-8")
++    for path in paths:
++        content_data = github_get(owner, repo, f"contents/{path}", headers, {"ref": ref}, allow_404=True)
++        if isinstance(content_data, dict) and "content" in content_data:
++            return base64.b64decode(content_data["content"]).decode("utf-8")
++
++    raise RuntimeError(f"Could not fetch main.lua at {ref}")
  
-   meta = {
+ 
+ def check_version_compatibility(plugin_content: str, plugin_name: str, yazi_version: str) -> str:
