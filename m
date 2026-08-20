@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ceph: 20.2.2 -> 20.2.3
-Date: Thu, 20 Aug 2026 05:47:22 +0000
-Message-ID: <553832.merged.1787204842@nixpkgs.nixlore.dev>
-In-Reply-To: <553832@nixpkgs.nixlore.dev>
-References: <553832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beamPackages: splice the package set
+Date: Thu, 20 Aug 2026 06:18:27 +0000
+Message-ID: <554005.c5352176374@nixpkgs.nixlore.dev>
+In-Reply-To: <554005@nixpkgs.nixlore.dev>
+References: <554005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553832
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554005#issuecomment-5352176374
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 5880666fd9eb563038431edb35c2d0aa595884e6.
+Can you explain in a bit more detail what this does? I'm not familiar with the notion of a spliced package set.
