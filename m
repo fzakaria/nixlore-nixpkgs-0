@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nct6687d: 0-unstable-2026-03-13 -> 0-unstable-2026-08-15
-Date: Thu, 20 Aug 2026 09:54:16 +0000
-Message-ID: <553810.c5354310813@nixpkgs.nixlore.dev>
-In-Reply-To: <553810@nixpkgs.nixlore.dev>
-References: <553810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] thunderbird-latest-unwrapped: 153.0.2 -> 153.0.3
+Date: Thu, 20 Aug 2026 10:35:12 +0000
+Message-ID: <553672.merged.1787222112@nixpkgs.nixlore.dev>
+In-Reply-To: <553672@nixpkgs.nixlore.dev>
+References: <553672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553810#issuecomment-5354310813
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553672
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I missed it because there was also another PR updating the same thing that got merged.
+Merged into release-26.05 as 10f6b810f8beb5fd28140f570106fd94368e3563.
