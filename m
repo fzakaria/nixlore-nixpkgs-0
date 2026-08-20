@@ -1,23 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo-lts: 15.0.6 -> 15.0.7, forgejo: 16.0.2 -> 16.0.3
-Date: Thu, 20 Aug 2026 12:23:18 +0000
-Message-ID: <554682.c5355827919@nixpkgs.nixlore.dev>
-In-Reply-To: <554682@nixpkgs.nixlore.dev>
-References: <554682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.235 -> 2.1.237
+Date: Thu, 20 Aug 2026 12:25:08 +0000
+Message-ID: <554617.merged.1787228708@nixpkgs.nixlore.dev>
+In-Reply-To: <554617@nixpkgs.nixlore.dev>
+References: <554617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554682#issuecomment-5355827919
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554617
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tests passed:
-```
-/nix/store/p4s3925mq8dgcgbgvr3sb54kbxh9m9jr-vm-test-run-forgejo-mysql
-/nix/store/2nq51ngzvqk1chq2hlpz5l0lwdlfxhjh-vm-test-run-forgejo-postgres
-/nix/store/2avf2594zwb0bcr4yx805m4z5b34c1g9-vm-test-run-forgejo-sqlite3
-/nix/store/6c4qixqbdpxvjlmlwbh8wdcjqirnjrw5-vm-test-run-forgejo-mysql
-/nix/store/qf6rw6yf7pi4w387j2za55d5n0iyrhnn-vm-test-run-forgejo-postgres
-/nix/store/9dladdin9glbda6i9z16xczhrqyqcnbr-vm-test-run-forgejo-sqlite3
-```
+Merged into master as eb721b268b98432b5a51db370feed63c1d58619e.
