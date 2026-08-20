@@ -1,29 +1,20 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "mara004" <mara004@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] pdfium: init at 7749; pdfium-binaries: alias to pdfium; pdfium-binaries-v8: drop
-Date: Thu, 20 Aug 2026 00:58:35 +0000
-Message-ID: <513864.c5349863006@nixpkgs.nixlore.dev>
+Date: Thu, 20 Aug 2026 08:58:07 +0000
+Message-ID: <513864.c5353691113@nixpkgs.nixlore.dev>
 In-Reply-To: <513864@nixpkgs.nixlore.dev>
 References: <513864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513864#issuecomment-5349863006
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513864#issuecomment-5353691113
+X-GitHub-Login: mara004
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 thanks for the ping.
+Would seem reasonable to me to limit this to the regular (non-V8) build, unless there's already a package in nixpkgs that actually uses pdfium's JavaScript/XFA features ?
 
-I think in general we should get this in - it's not great we still carry unofficial binaries into closures of services like DocuSeal - but I need someone to work with me on the review side. I can't unilaterally force this in. Are you interested in helping with reviews here?
+The pypdfium2 wheels we build and release to PyPI only use regular pdfium builds.
+I have no intentions to release V8-enabled wheels.
 
----
-
-I was considering simplifying the package somewhat. Maybe it would help to build confidence in the package for reviewers and myself.
-
-First, there's probably no good reason to have three flavors (v8 was added mechanically to reflect the original binaries semantic split). Full is quite close to v8 and can cover for both.
-
-Second, I want to revisit how big of an impact on closure size the addition of v8 engine really is. Maybe it's acceptable to have a single flavor. That would reduce the number of conditionals added to cover all these flavors significantly.
-
-Testing wise, we should probably add some passthrus, both specific to this package as well as from consuming services like docuseal.
-
-Anything that stands out for you that we should take care of?
+Otherwise, yeah, building only the V8 flavor (if you actually need it) might also work.
