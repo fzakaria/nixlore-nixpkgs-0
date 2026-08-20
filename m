@@ -1,15 +1,15 @@
-From: "Fireye04" <Fireye04@users.noreply.github.com>
+From: "rhelmot" <rhelmot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: screen goes very dim when brightness is at 100%
-Date: Thu, 20 Aug 2026 18:57:49 +0000
-Message-ID: <551783.c5360371008@nixpkgs.nixlore.dev>
-In-Reply-To: <551783@nixpkgs.nixlore.dev>
-References: <551783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dejagnu: enable strictDeps, enable structuredAttrs
+Date: Thu, 20 Aug 2026 19:00:15 +0000
+Message-ID: <551624.merged.1787252415@nixpkgs.nixlore.dev>
+In-Reply-To: <551624@nixpkgs.nixlore.dev>
+References: <551624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551783#issuecomment-5360371008
-X-GitHub-Login: Fireye04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551624
+X-GitHub-Login: rhelmot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm 7.2 has resolved the issue :)
+Merged into staging as a14fc538eb1bd378c05f92d57ebb94c784e163a5.
