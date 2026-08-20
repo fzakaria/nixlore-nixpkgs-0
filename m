@@ -1,16 +1,15 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.curl-cffi: 0.15.0 -> 0.16.0; yt-dlp: 2026.07.04 -> 2026.08.19
-Date: Thu, 20 Aug 2026 06:16:53 +0000
-Message-ID: <554482.c5352162770@nixpkgs.nixlore.dev>
-In-Reply-To: <554482@nixpkgs.nixlore.dev>
-References: <554482@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk=5F6=5F0:_2.52.5_=E2=86=92_2.52.6?=
+Date: Thu, 20 Aug 2026 06:27:29 +0000
+Message-ID: <554338.c5352249728@nixpkgs.nixlore.dev>
+In-Reply-To: <554338@nixpkgs.nixlore.dev>
+References: <554338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554482#issuecomment-5352162770
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554338#issuecomment-5352249728
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hours after you made this PR, yt-dlp released a new stable version: https://github.com/yt-dlp/yt-dlp/releases/tag/2026.08.19
-Can you update to that instead?
+https://www.openwall.com/lists/oss-security/2026/08/19/7
