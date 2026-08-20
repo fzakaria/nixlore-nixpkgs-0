@@ -1,13 +1,13 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "cloudglides" <cloudglides@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lookout: init at 0.3.11
-Date: Thu, 20 Aug 2026 14:23:13 +0000
-Message-ID: <553214.rc3822417027@nixpkgs.nixlore.dev>
+Date: Thu, 20 Aug 2026 14:35:44 +0000
+Message-ID: <553214.rc3822522527@nixpkgs.nixlore.dev>
 In-Reply-To: <553214.rc3822327287@nixpkgs.nixlore.dev>
 References: <553214@nixpkgs.nixlore.dev> <553214.rc3822327287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553214#discussion_r3822417027
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553214#discussion_r3822522527
+X-GitHub-Login: cloudglides
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  __structuredAttrs = true;
 > +  strictDeps = true;
 
-cleaner to remove i guess.
+should be done! thanks
