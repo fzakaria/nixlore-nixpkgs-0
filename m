@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-26.05] glycin-thumbnailer: init at 2.1.1
-Date: Wed, 19 Aug 2026 16:39:00 +0000
-Message-ID: <535267.merged.1787157540@nixpkgs.nixlore.dev>
-In-Reply-To: <535267@nixpkgs.nixlore.dev>
-References: <535267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zfs: add snapshot before activation option
+Date: Thu, 20 Aug 2026 17:10:29 +0000
+Message-ID: <535406.c5359220631@nixpkgs.nixlore.dev>
+In-Reply-To: <535406@nixpkgs.nixlore.dev>
+References: <535406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535267
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535406#issuecomment-5359220631
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 1d79e9bec03de888a4069ba7614f6535b9af2b48.
+I'd probably not add this option to nixpkgs, since it seems pretty user specific, but if it's popular enough it won't hurt.
+
+If we do want to include this option though, I'd prefer it to be `boot.zfs.datasets.<name>.snapshotBeforeActivation`. This structure will let us add more dataset level settings rather than continue to assemble lists of strings at the `boot.zfs` toplevel.
