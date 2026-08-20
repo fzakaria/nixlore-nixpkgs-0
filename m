@@ -1,26 +1,47 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ceph: 20.2.3 -> 20.2.4
-Date: Thu, 20 Aug 2026 20:16:23 +0000
-Message-ID: <554686.c5361173637@nixpkgs.nixlore.dev>
-In-Reply-To: <554686@nixpkgs.nixlore.dev>
-References: <554686@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] vimPlugins: update on 2026-08-20
+Date: Thu, 20 Aug 2026 20:18:11 +0000
+Message-ID: <554808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554686#issuecomment-5361173637
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554808
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ooookay, so for everyone else upgrading a manually managed cluster:
+## Things done
 
-- OSDs actually store their secrets on the block device, meaning you'll have to [rotate that on the OSD itself too](https://github.com/ceph/ceph/blob/bae731c1d0e3e5dbe8f2da26e590cb5845bb9308/src/tools/contrib/ceph-migrate-bluestore.bash#L336)
-- lockbox secrets are also on the block device, but on the LV in the tags (`lvchange --addtag ceph.cephx_lockbox_secret=`, and `--deltag` the old one)
-- MONs can be rotated as per the upstream instructions, same for client keys
-- MDSs, MGRs, and RGWs seem to be very chill and just go with the rotation (if you don't mess up otherwise >.<)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-"oneliner" I used for my stuff
-This definitely needs adjustment to work on other people's setups because I'm doing a lot of sandboxing which means paths are kind off a lot of the time, however a lot of it should be easy to reuse. It rotates OSD and lockbox keys.
-```bash
-sudo ceph-volume lvm list --format json | jq -r '"ceph auth get client.bootstrap-osd -o /etc/ceph/ceph.client.bootstrap-osd.keyring", "btrfs subvol create /var/lib/ceph/osd", (.[][] | @sh "systemctl stop ceph-osd-\(.tags["ceph.osd_id"]).service", @sh "ceph-volume lvm activate --no-systemd \(.tags["ceph.osd_id"]) \(.tags["ceph.osd_fsid"])", @sh "ceph auth rotate osd.\(.tags["ceph.osd_id"])", @sh "ceph-bluestore-tool --dev /var/lib/ceph/osd/ceph-\(.tags["ceph.osd_id"])/block --command set-label-key --key osd_key --value \"$(sudo ceph auth get-key osd.\(.tags["ceph.osd_id"]))\"", @sh "ceph-volume lvm deactivate \(.tags["ceph.osd_id"]) \(.tags["ceph.osd_fsid"])", @sh "lvchange --deltag ceph.cephx_lockbox_secret=\(.tags["ceph.cephx_lockbox_secret"]) \(.path)", @sh "ceph auth rotate client.osd-lockbox.\(.tags["ceph.osd_fsid"])", @sh "lvchange --addtag \"ceph.cephx_lockbox_secret=$(ceph auth get-key client.osd-lockbox.\(.tags["ceph.osd_fsid"]))\" \(.path)", @sh "systemctl start ceph-osd-\(.tags["ceph.osd_id"]).service"), "btrfs subvol del /var/lib/ceph/osd", "rm /etc/ceph/ceph.client.bootstrap-osd.keyring"' | sudo sh -e
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554808
+base-commit: acc4623133f3c70eb36cad33eb64da3cc8856f10
