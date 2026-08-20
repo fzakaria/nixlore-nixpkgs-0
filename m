@@ -1,38 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "colepearson27" <colepearson27@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aocl-utils: 5.3 -> 5.3.2
+Subject: [PATCH 1/1] tmines: init at 1.0.2
 Date: Thu, 20 Aug 2026 19:31:27 +0000
-Message-ID: <554796.patch.d81a2634389d@nixpkgs.nixlore.dev>
-In-Reply-To: <554796@nixpkgs.nixlore.dev>
-References: <554796@nixpkgs.nixlore.dev>
+Message-ID: <554797.patch.d037b47602f0@nixpkgs.nixlore.dev>
+In-Reply-To: <554797@nixpkgs.nixlore.dev>
+References: <554797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554796/commits/d81a2634389d21a06335f3f3ea162f89493f169b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554797/commits/d037b47602f05cda37923fa405ff65de8cfdde11
+X-GitHub-Login: colepearson27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ao/aocl-utils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/tm/tmines/package.nix | 30 ++++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/tm/tmines/package.nix
 
-diff --git a/pkgs/by-name/ao/aocl-utils/package.nix b/pkgs/by-name/ao/aocl-utils/package.nix
-index 91c57e39d18a..cded31df5db7 100644
---- a/pkgs/by-name/ao/aocl-utils/package.nix
-+++ b/pkgs/by-name/ao/aocl-utils/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aocl-utils";
--  version = "5.3";
-+  version = "5.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "amd";
-     repo = "aocl-utils";
-     tag = finalAttrs.version;
--    hash = "sha256-+lOV83RmoF67Y04jfQeVLZS12yb1TtVhBohsPoetMWk=";
-+    hash = "sha256-VbkAhcivyDgAAo91g1UwvQZ3gRy3JFooB9YIAlUtYBc=";
-   };
- 
-   patches = [ ./pkg-config.patch ];
+diff --git a/pkgs/by-name/tm/tmines/package.nix b/pkgs/by-name/tm/tmines/package.nix
+new file mode 100644
+index 000000000000..358b26c8b0c2
+--- /dev/null
++++ b/pkgs/by-name/tm/tmines/package.nix
+@@ -0,0 +1,30 @@
++{
++  buildGoModule,
++  fetchFromGitHub,
++  lib,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "tmines";
++  version = "1.0.2";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "colepearson27";
++    repo = "tmines";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-u1cP7akKt0YQZKGHZlwsvXGgQ2TLLMnsWuRKSNY086U=";
++  };
++
++  vendorHash = "sha256-gEu57cKAPJRfzbx6tI7BycazzpgP3VIpr+B9nbZhIu8=";
++
++  meta = {
++    description = "Simple terminal based minesweeper project.";
++    homepage = "github.com/colepearson27/tmines";
++    maintainers = with lib.maintainers; [ colepearson27 ];
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++  };
++})
