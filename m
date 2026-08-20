@@ -1,51 +1,44 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.markdown-inline-graphviz-extension: use `finalAttrs` pattern
-Date: Thu, 20 Aug 2026 13:00:51 +0000
-Message-ID: <554694.patch.686ab6acee7c@nixpkgs.nixlore.dev>
-In-Reply-To: <554694@nixpkgs.nixlore.dev>
-References: <554694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vercel-fx: init at 0.0.4
+Date: Thu, 20 Aug 2026 13:01:02 +0000
+Message-ID: <554687.c5356233858@nixpkgs.nixlore.dev>
+In-Reply-To: <554687@nixpkgs.nixlore.dev>
+References: <554687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554694/commits/686ab6acee7c651ff8be41890ec2aadf84c456c8
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554687#issuecomment-5356233858
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../markdown-inline-graphviz-extension/default.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/markdown-inline-graphviz-extension/default.nix b/pkgs/development/python-modules/markdown-inline-graphviz-extension/default.nix
-index 4b27fd39df80..0cd1181cf035 100644
---- a/pkgs/development/python-modules/markdown-inline-graphviz-extension/default.nix
-+++ b/pkgs/development/python-modules/markdown-inline-graphviz-extension/default.nix
-@@ -8,7 +8,7 @@
-   markdown,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "markdown-inline-graphviz-extension";
-   version = "1.1.3";
-   pyproject = true;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "cesaremorel";
-     repo = "markdown-inline-graphviz";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-FUBRFImX5NOxyYAK7z5Bo8VKVQllTbEewEGZXtVMBQE=";
-   };
- 
-@@ -47,8 +47,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Render inline graphs with Markdown and Graphviz";
-     homepage = "https://github.com/cesaremorel/markdown-inline-graphviz/";
--    changelog = "https://github.com/cesaremorel/markdown-inline-graphviz/releases/tag/${src.tag}";
-+    changelog = "https://github.com/cesaremorel/markdown-inline-graphviz/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 554687`
+Commit: [`339ffa1bcd4acae48cfb77d5d296965c3d257cec`](https://github.com/NixOS/nixpkgs/commit/339ffa1bcd4acae48cfb77d5d296965c3d257cec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/339ffa1bcd4acae48cfb77d5d296965c3d257cec..pull/554687/head))
+Merge: [`9b2f8a806f320ab1a890f283f3d7c4ce9f37a84d`](https://github.com/NixOS/nixpkgs/commit/9b2f8a806f320ab1a890f283f3d7c4ce9f37a84d)
+
+Logs: https://github.com/amadejkastelic/nixpkgs-review-gha/actions/runs/32371194376/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vercel-fx
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vercel-fx
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- vercel-fx
