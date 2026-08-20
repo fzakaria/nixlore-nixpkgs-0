@@ -1,27 +1,15 @@
-From: "jim-ww" <jim-ww@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kage: init at 0.7.0
-Date: Thu, 20 Aug 2026 08:24:08 +0000
-Message-ID: <554077.rc3819836869@nixpkgs.nixlore.dev>
-In-Reply-To: <554077.rc3816948200@nixpkgs.nixlore.dev>
-References: <554077@nixpkgs.nixlore.dev> <554077.rc3816948200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openmm: 8.5.2 -> 8.6.0
+Date: Thu, 20 Aug 2026 08:25:08 +0000
+Message-ID: <554543.merged.1787214308@nixpkgs.nixlore.dev>
+In-Reply-To: <554543@nixpkgs.nixlore.dev>
+References: <554543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554077#discussion_r3819836869
-X-GitHub-Login: jim-ww
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554543
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kage/package.nix b/pkgs/by-name/ka/kage/package.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    makeWrapper
-> +    pkg-config
-> +  ];
-> +
-> +  postInstall = ''
-> +    mkdir -p $out/share/applications
-> +    cp ${desktopItem}/share/applications/*.desktop $out/share/applications/
-
-fixed, using `copyDesktopItems` now.
+Merged into master as e4be35a0a136b5841c4f7220d978dca2d1ad3e96.
