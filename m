@@ -1,35 +1,69 @@
 From: "Abhishek Kumar" <abhi.kr.2100@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add abhi-kr-2100
-Date: Thu, 20 Aug 2026 14:22:03 +0000
-Message-ID: <554712.patch.07f03053d814@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fx-sh: init at 0.0.16
+Date: Thu, 20 Aug 2026 14:22:04 +0000
+Message-ID: <554712.patch.6fb5ec6d6c84@nixpkgs.nixlore.dev>
 In-Reply-To: <554712@nixpkgs.nixlore.dev>
 References: <554712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554712/commits/07f03053d814a8158d2042980c9b809bb6b14c8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554712/commits/6fb5ec6d6c84c3f81b342ca010e469c9fc1722a6
 X-GitHub-Login: abhi-kr-2100
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Unix like coding agent
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 49aa07ac9d26..5638875c2bab 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -565,6 +565,12 @@
-     githubId = 15805292;
-     name = "Abdirahman Osman";
-   };
-+  abhi-kr-2100 = {
-+    email = "abhi.kr.2100@gmail.com";
-+    github = "abhi-kr-2100";
-+    githubId = 66527624;
-+    name = "Abhishek Kumar";
+https://github.com/vercel-labs/fx
+---
+ pkgs/by-name/fx/fx-sh/package.nix | 41 +++++++++++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/fx/fx-sh/package.nix
+
+diff --git a/pkgs/by-name/fx/fx-sh/package.nix b/pkgs/by-name/fx/fx-sh/package.nix
+new file mode 100644
+index 000000000000..462b7bbca24f
+--- /dev/null
++++ b/pkgs/by-name/fx/fx-sh/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  nix-update-script,
++  zig_0_17,
++}:
++
++let
++  zig = zig_0_17;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "fx-sh";
++  version = "0.0.16";
++
++  src = fetchFromGitHub {
++    owner = "vercel-labs";
++    repo = "fx";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-zAvoaadFqjLEsXQt9GyU0ziHaW6wMh2JRCR2PSB1AZU=";
 +  };
-   abhi18av = {
-     email = "abhi18av@gmail.com";
-     github = "abhi18av";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [ zig ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Unix like coding agent";
++    homepage = "https://github.com/vercel-labs/fx";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      abhi-kr-2100
++      amadejkastelic
++    ];
++    mainProgram = "fx";
++    platforms = lib.platforms.all;
++  };
++})
