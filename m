@@ -1,31 +1,40 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] zstd: enable strictDeps
-Date: Thu, 20 Aug 2026 16:37:46 +0000
-Message-ID: <554736.patch.3712ca27b309@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] zstd: enable structuredAttrs, use tag
+Date: Thu, 20 Aug 2026 16:37:47 +0000
+Message-ID: <554736.patch.f949a9706079@nixpkgs.nixlore.dev>
 In-Reply-To: <554736@nixpkgs.nixlore.dev>
 References: <554736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/3712ca27b309aae8a95c9481ca6a996d5727b6e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/f949a9706079f925e998c3f07690ea856d2d873a
 X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/zstd/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/compression/zstd/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
-index 03d06ce67bcf..07b04ddf69f1 100644
+index 07b04ddf69f1..4000a273168d 100644
 --- a/pkgs/tools/compression/zstd/default.nix
 +++ b/pkgs/tools/compression/zstd/default.nix
-@@ -45,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ cmake ] ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
-   buildInputs = lib.optional stdenv.hostPlatform.isUnix bashNonInteractive;
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "facebook";
+     repo = "zstd";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-tNFWIT9ydfozB8dWcmTMuZLCQmQudTFJIkSr0aG7S44=";
+   };
  
-+  strictDeps = true;
+@@ -146,6 +146,8 @@ stdenv.mkDerivation (finalAttrs: {
+     };
+   };
+ 
++  __structuredAttrs = true;
 +
-   patches = [
-     # This patches makes sure we do not attempt to use the MD5 implementation
-     # of the host platform when running the tests
+   meta = {
+     description = "Zstandard real-time compression algorithm";
+     longDescription = ''
