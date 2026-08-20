@@ -1,29 +1,44 @@
-From: "AhmedAmrNabil" <ahmedamr24680@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zrythm: add mainProgram to meta attributes
-Date: Thu, 20 Aug 2026 12:32:29 +0000
-Message-ID: <554684.patch.eb454563e9b3@nixpkgs.nixlore.dev>
-In-Reply-To: <554684@nixpkgs.nixlore.dev>
-References: <554684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-scq30: fix missing icons
+Date: Thu, 20 Aug 2026 12:32:56 +0000
+Message-ID: <554676.c5355931424@nixpkgs.nixlore.dev>
+In-Reply-To: <554676@nixpkgs.nixlore.dev>
+References: <554676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554684/commits/eb454563e9b310f22203e101f6f852210ca210c9
-X-GitHub-Login: AhmedAmrNabil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554676#issuecomment-5355931424
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zr/zrythm/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zr/zrythm/package.nix b/pkgs/by-name/zr/zrythm/package.nix
-index 3d0a58f5a122..eac3af69fb29 100644
---- a/pkgs/by-name/zr/zrythm/package.nix
-+++ b/pkgs/by-name/zr/zrythm/package.nix
-@@ -217,5 +217,6 @@ stdenv.mkDerivation (finalAttrs: {
-     platforms = lib.platforms.unix;
-     broken = stdenv.hostPlatform.isDarwin;
-     license = lib.licenses.agpl3Plus;
-+    mainProgram = "zrythm";
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 554676`
+Commit: [`cd15b07f7b52d02032994193a08b6e23fdb2f469`](https://github.com/NixOS/nixpkgs/commit/cd15b07f7b52d02032994193a08b6e23fdb2f469) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cd15b07f7b52d02032994193a08b6e23fdb2f469..pull/554676/head))
+Merge: [`d2ba797a9f5617294cb1a4abbc0d5d4242464fa7`](https://github.com/NixOS/nixpkgs/commit/d2ba797a9f5617294cb1a4abbc0d5d4242464fa7)
+
+Triggered by @AhmedAmrNabil (43810060)
+Logs: https://github.com/AhmedAmrNabil/nixpkgs-review-gha/actions/runs/32367330705/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- open-scq30
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- open-scq30
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
