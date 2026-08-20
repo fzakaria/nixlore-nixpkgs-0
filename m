@@ -1,19 +1,15 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "joshprk" <joshprk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig: fix build with `pkgsLLVM`
-Date: Thu, 20 Aug 2026 01:17:42 +0000
-Message-ID: <552872.c5349989687@nixpkgs.nixlore.dev>
-In-Reply-To: <552872@nixpkgs.nixlore.dev>
-References: <552872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonup-rs: 0.14.0 -> 0.15.0
+Date: Thu, 20 Aug 2026 03:01:16 +0000
+Message-ID: <552800.c5350719128@nixpkgs.nixlore.dev>
+In-Reply-To: <552800@nixpkgs.nixlore.dev>
+References: <552800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552872#issuecomment-5349989687
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552800#issuecomment-5350719128
+X-GitHub-Login: joshprk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How did you figure out that `llvm-config` is coming from `pkgs`?
-
-I'm just purely guessing. 
-
-My previous approach was also from trial and error until it builds successfully. Combined with the linker error above, I came to the conclusion that somehow the `pkgsLLVM` override has used the wrong `llvm-config`.
+@NixOS/nixpkgs-merge-bot merge
