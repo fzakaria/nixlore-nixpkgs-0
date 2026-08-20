@@ -1,44 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crc: 2.62.0 -> 2.63.0
-Date: Thu, 20 Aug 2026 21:12:47 +0000
-Message-ID: <554822.patch.450965b20d9e@nixpkgs.nixlore.dev>
-In-Reply-To: <554822@nixpkgs.nixlore.dev>
-References: <554822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 151.0.7922.169 -> 151.0.7922.173
+Date: Thu, 20 Aug 2026 21:14:08 +0000
+Message-ID: <554821.c5361740472@nixpkgs.nixlore.dev>
+In-Reply-To: <554821@nixpkgs.nixlore.dev>
+References: <554821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554822/commits/450965b20d9eceba00cb6ac6c6db6da2256effe5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554821#issuecomment-5361740472
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/crc/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/fe59ce19dce823b608932cf3feb39e29fdaa0694) · 9b8f11a4638c910374042f478beb9baa2bda53fa → 72d29f0317a5fc49b303ddd18dd54eb0043e0961
 
-diff --git a/pkgs/by-name/cr/crc/package.nix b/pkgs/by-name/cr/crc/package.nix
-index 3afe6f1bd619..38d1c5dd482c 100644
---- a/pkgs/by-name/cr/crc/package.nix
-+++ b/pkgs/by-name/cr/crc/package.nix
-@@ -8,16 +8,16 @@
- }:
- 
- let
--  openShiftVersion = "4.22.1";
--  okdVersion = "4.21.0-okd-scos.8";
-+  openShiftVersion = "4.22.7";
-+  okdVersion = "4.22.0-okd-scos.6";
-   microshiftVersion = "4.22.0";
-   writeKey = "$(MODULEPATH)/pkg/crc/segment.WriteKey=cvpHsNcmGCJqVzf6YxrSnVlwFSAZaYtp";
--  gitCommit = "70f0c9879a8812cdd6ae19c059ca5816d8de7900";
--  gitHash = "sha256-TRqKCsHHc2+dpsLJ7t9apPvaR0jf/1xQrYV9swpk3RA=";
-+  gitCommit = "3a67a3687c5e9013e09a316991f92ef419841481";
-+  gitHash = "sha256-gLDRnt0yVUe4OJU+LVpFA+7U0VnlXkmkcQVcB72ULqQ=";
- in
- buildGoModule (finalAttrs: {
-   pname = "crc";
--  version = "2.62.0";
-+  version = "2.63.0";
- 
-   src = fetchFromGitHub {
-     owner = "crc-org";
+Expand this for a reproducible command.
+```sh
+npb --base 9b8f11a4638c910374042f478beb9baa2bda53fa --head 9b8f11a4638c910374042f478beb9baa2bda53fa --patch 9b8f11a4638c910374042f478beb9baa2bda53fa...72d29f0317a5fc49b303ddd18dd54eb0043e0961 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ✅ · 2 packages
+- `google-chrome`
+- `netflix`
+
+### `aarch64-linux`
+
+✅ → ✅ · 2 packages
+- `google-chrome`
+- `netflix`
+
+### `aarch64-darwin`
+
+✅ → ✅ · 2 packages
+- `google-chrome`
+- `netflix`
