@@ -1,15 +1,31 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.curl-cffi: 0.15.0 -> 0.16.0; yt-dlp: 2026.07.04 -> 2026.08.19
-Date: Thu, 20 Aug 2026 03:25:11 +0000
-Message-ID: <554482.c5350974631@nixpkgs.nixlore.dev>
-In-Reply-To: <554482@nixpkgs.nixlore.dev>
-References: <554482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylitterbot: fix tests on Darwin
+Date: Thu, 20 Aug 2026 03:53:37 +0000
+Message-ID: <554391.c5351145189@nixpkgs.nixlore.dev>
+In-Reply-To: <554391@nixpkgs.nixlore.dev>
+References: <554391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554482#issuecomment-5350974631
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554391#issuecomment-5351145189
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok now that #554405 is merged this PR should be g2g I've removed the commented out tests and fixed the majority of the build issues I think. Gonna' kick off another run but I think just `auto-editor` and `minitube` are failing now which don't seem to be related to curl-cffi.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 554391`
+Commit: [`cd80bbf2f273148f522bb3bff05fd44060da79ef`](https://github.com/NixOS/nixpkgs/commit/cd80bbf2f273148f522bb3bff05fd44060da79ef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cd80bbf2f273148f522bb3bff05fd44060da79ef..pull/554391/head))
+Merge: [`a40248749707d8d14e24c93e9b12d38d32502691`](https://github.com/NixOS/nixpkgs/commit/a40248749707d8d14e24c93e9b12d38d32502691)
+
+Triggered by @TyceHerrman (22066434)
+Logs: https://github.com/TyceHerrman/nixpkgs-review-gha/actions/runs/32329635309/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- python313Packages.pylitterbot
+- python314Packages.pylitterbot
