@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reproxy: modernize
-Date: Thu, 20 Aug 2026 17:43:50 +0000
-Message-ID: <554720.merged.1787247830@nixpkgs.nixlore.dev>
-In-Reply-To: <554720@nixpkgs.nixlore.dev>
-References: <554720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-mongodb-exporter: 0.52.0 -> 0.53.0
+Date: Thu, 20 Aug 2026 17:44:12 +0000
+Message-ID: <554748.merged.1787247852@nixpkgs.nixlore.dev>
+In-Reply-To: <554748@nixpkgs.nixlore.dev>
+References: <554748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554720
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554748
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eec3bce8cd0c4ea9cfc3fb2c04eaa5869d02cbc5.
+Merged into master as ae049cf3c641c50f27d7f80ee5e9eab1907800a8.
