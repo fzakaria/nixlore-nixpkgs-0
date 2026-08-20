@@ -1,88 +1,97 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.onvif-python: init at 0.2.10
-Date: Thu, 20 Aug 2026 23:00:47 +0000
-Message-ID: <554848.patch.5d219d4e8389@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pwneye: init at 1.3.2
+Date: Thu, 20 Aug 2026 23:00:48 +0000
+Message-ID: <554848.patch.bc9c12f1de74@nixpkgs.nixlore.dev>
 In-Reply-To: <554848@nixpkgs.nixlore.dev>
 References: <554848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554848/commits/5d219d4e838987743aec78b674ab52acd73f180c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554848/commits/bc9c12f1de74fe264623bcd251968c6455214c20
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Library for ONVIF-compliant devices
+Tool for discovering and working with ONVIF and RTSP cameras
 
-https://github.com/nirsimetri/onvif-python
+https://github.com/Hackerest/pwneye
 ---
- .../python-modules/onvif-python/default.nix   | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/onvif-python/default.nix
+ pkgs/by-name/pw/pwneye/package.nix | 69 ++++++++++++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
+ create mode 100644 pkgs/by-name/pw/pwneye/package.nix
 
-diff --git a/pkgs/development/python-modules/onvif-python/default.nix b/pkgs/development/python-modules/onvif-python/default.nix
+diff --git a/pkgs/by-name/pw/pwneye/package.nix b/pkgs/by-name/pw/pwneye/package.nix
 new file mode 100644
-index 000000000000..93b9128ea049
+index 000000000000..e7f64617d048
 --- /dev/null
-+++ b/pkgs/development/python-modules/onvif-python/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/by-name/pw/pwneye/package.nix
+@@ -0,0 +1,69 @@
 +{
 +  lib,
-+  buildPythonPackage,
 +  fetchFromGitHub,
 +  nix-update-script,
-+  pytestCheckHook,
-+  requests,
-+  setuptools,
-+  zeep,
++  python3Packages,
++  versionCheckHook,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "onvif-python";
-+  version = "0.2.10";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "pwneye";
++  version = "1.3.2";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "nirsimetri";
-+    repo = "onvif-python";
++    owner = "Hackerest";
++    repo = "pwneye";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-0CaL9vyWIMpU5YGxooCNSMVWWIWJLucok61c3L7agQg=";
++    hash = "sha256-CF0A4o+J7KQByoWNRbl2OGh4saqKAf6jJCGgtVQ3y6o=";
 +  };
 +
-+  build-system = [ setuptools ];
++  pythonRelaxDeps = true;
 +
-+  dependencies = [
++  build-system = with python3Packages; [ setuptools ];
++
++  dependencies = with python3Packages; [
++    attrs
++    certifi
++    charset-normalizer
++    idna
++    ifaddr
++    isodate
++    lxml
++    markdown-it-py
++    mdurl
++    onvif-python
++    ping3
++    platformdirs
++    pygments
++    pyqt6
++    pytz
++    pyyaml
 +    requests
++    requests-file
++    requests-toolbelt
++    rich
++    rich-argparse
++    urllib3
 +    zeep
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  nativeInstallCheckInputs = [ versionCheckHook ];
 +
-+  pythonImportsCheck = [ "onvif" ];
++  doInstallCheck = true;
++
++  pythonImportsCheck = [ "pwneye" ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Library for ONVIF-compliant devices";
-+    homepage = "https://github.com/nirsimetri/onvif-python";
-+    changelog = "https://github.com/nirsimetri/onvif-python/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
++    description = "Tool for discovering and working with ONVIF and RTSP cameras";
++    homepage = "https://github.com/Hackerest/pwneye";
++    changelog = "https://github.com/Hackerest/pwneye/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "pwneye";
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0492a6bbc13a..c650f6909951 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12452,6 +12452,8 @@ self: super: with self; {
- 
-   onvif-parsers = callPackage ../development/python-modules/onvif-parsers { };
- 
-+  onvif-python = callPackage ../development/python-modules/onvif-python { };
-+
-   onvif-zeep = callPackage ../development/python-modules/onvif-zeep { };
- 
-   onvif-zeep-async = callPackage ../development/python-modules/onvif-zeep-async { };
