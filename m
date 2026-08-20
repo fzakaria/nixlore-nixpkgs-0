@@ -1,92 +1,236 @@
 From: "Connor Nelson" <Connor@ConnorNelson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/18] unicorn-angr: remove
-Date: Thu, 20 Aug 2026 23:03:17 +0000
-Message-ID: <554851.patch.982c814cc8ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/18] angr-management: 9.2.154 -> 10.0.4
+Date: Thu, 20 Aug 2026 23:03:18 +0000
+Message-ID: <554851.patch.d61670d2b50b@nixpkgs.nixlore.dev>
 In-Reply-To: <554851@nixpkgs.nixlore.dev>
 References: <554851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554851/commits/982c814cc8aba74dec6fa61d73a7716c417d6a67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554851/commits/d61670d2b50bda0a01b33b4fea8a597aa65bbc49
 X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Angr now uses the upstream Unicorn library.
+Update the GUI and its dependencies together with the angr stack. Fix Qt wrapping and add a headless window and launcher smoke test.
+
+https://github.com/angr/angr-management/releases/tag/v10.0.4
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- pkgs/by-name/un/unicorn-angr/package.nix | 51 ------------------------
- pkgs/top-level/aliases.nix               |  1 +
- 2 files changed, 1 insertion(+), 51 deletions(-)
- delete mode 100644 pkgs/by-name/un/unicorn-angr/package.nix
+ pkgs/by-name/an/angr-management/package.nix   | 113 ++++++++++++------
+ .../by-name/an/angr-management/tests/smoke.py |  52 ++++++++
+ 2 files changed, 128 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/by-name/an/angr-management/tests/smoke.py
 
-diff --git a/pkgs/by-name/un/unicorn-angr/package.nix b/pkgs/by-name/un/unicorn-angr/package.nix
-deleted file mode 100644
-index 061b9120ec04..000000000000
---- a/pkgs/by-name/un/unicorn-angr/package.nix
-+++ /dev/null
-@@ -1,51 +0,0 @@
--{
--  lib,
--  stdenv,
--  cmake,
--  fetchFromGitHub,
--  pkg-config,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "unicorn-angr";
--  # Version must follow what angr requires
--  version = "2.0.1.post1";
--
--  src = fetchFromGitHub {
--    owner = "unicorn-engine";
--    repo = "unicorn";
--    tag = finalAttrs.version;
--    hash = "sha256-Jz5C35rwnDz0CXcfcvWjkwScGNQO1uijF7JrtZhM7mI=";
--  };
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--  ];
--
--  env = lib.optionalAttrs stdenv.hostPlatform.isRiscV {
--    # Ensure the linker is using atomic when compiling for RISC-V, otherwise fails
--    NIX_LDFLAGS = "-latomic";
--  };
--
--  cmakeFlags = lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
--    # Some x86 tests are interrupted by signal 10
--    "-DCMAKE_CTEST_ARGUMENTS=--exclude-regex;test_x86"
--  ];
--
--  doCheck = true;
--
--  postPatch = ''
--    substituteInPlace CMakeLists.txt \
--      --replace-fail "cmake_minimum_required(VERSION 3.1)" "cmake_minimum_required(VERSION 3.10)"
--  '';
--
--  meta = {
--    description = "Lightweight multi-platform CPU emulator library";
--    homepage = "https://www.unicorn-engine.org";
--    license = lib.licenses.gpl2Only;
--    maintainers = with lib.maintainers; [ fab ];
--    platforms = lib.platforms.unix;
--    broken = stdenv.hostPlatform.isDarwin;
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index f00fe51c3537..998711b557db 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2686,6 +2686,7 @@ mapAliases {
-   ugarit-manifest-maker = throw "'ugarit-manifest-maker' has been removed because it is unmaintained"; # Added 2026-05-07
-   uhttpmock_1_0 = warnAlias "'uhttpmock_1_0' has been renamed to 'uhttpmock'" uhttpmock; # Added 2026-05-30
-   unicap = throw "'unicap' has been removed because it is unmaintained"; # Added 2025-05-17
-+  unicorn-angr = throw "'unicorn-angr' has been removed as angr now uses upstream unicorn"; # Added 2026-08-20
-   unifi-poller = throw "'unifi-poller' has been renamed to/replaced by 'unpoller'"; # Converted to throw 2025-10-27
-   unifiedpush-common-proxies = warnAlias "'unifiedpush-common-proxies' has been renamed to 'common-proxies'" common-proxies; # Added 2026-09-27
-   unixODBC = warnAlias "'unixODBC' has been renamed to 'unixodbc'" unixodbc; # Added 2026-02-12
+diff --git a/pkgs/by-name/an/angr-management/package.nix b/pkgs/by-name/an/angr-management/package.nix
+index 28037d583dfd..34082b9986f5 100644
+--- a/pkgs/by-name/an/angr-management/package.nix
++++ b/pkgs/by-name/an/angr-management/package.nix
+@@ -1,66 +1,104 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  python312,
++  fontconfig,
+   libxcb-cursor,
++  python3,
++  qt6,
++  runCommand,
+ }:
+ 
+-python312.pkgs.buildPythonApplication (finalAttrs: {
++python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "angr-management";
+-  version = "9.2.154";
++  # Keep angr-management, angr, archinfo, cle, and pyvex in sync.
++  # nixpkgs-update: no auto update
++  version = "10.0.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "angr";
+     repo = "angr-management";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZaQRXCt6u5FGApiXTToJdIXBnBLv3emo13YG5ip0lJA=";
++    hash = "sha256-jK1ctIiLHUbZZs5A9lWF2Jsl8y91LrB4RAK2NAsQSHM=";
+   };
+ 
+   pythonRelaxDeps = [
+-    "angr"
+     "binsync"
+     "qtawesome"
+   ];
++  pythonRemoveDeps = [ "PySide6-Essentials" ];
+ 
+-  buildInputs = [ libxcb-cursor ];
++  nativeBuildInputs = [ qt6.wrapQtAppsHook ];
+ 
+-  build-system = with python312.pkgs; [ setuptools ];
++  buildInputs = [
++    libxcb-cursor
++    qt6.qtbase
++    qt6.qtwayland
++  ];
++
++  build-system = with python3.pkgs; [ setuptools ];
+ 
+   dependencies =
+-    with python312.pkgs;
+-    (
+-      [
+-        # requirements from setup.cfg
+-        angr
+-        bidict
+-        binsync
+-        ipython
+-        pyqodeng-angr
+-        pyside6
+-        pyside6-qtads
+-        qtawesome
+-        qtpy
+-        requests
+-        rpyc
+-        thefuzz
+-        tomlkit
+-        # requirements from setup.cfg -- vendorized qtconsole package
+-        ipykernel
+-        jupyter-client
+-        jupyter-core
+-        packaging
+-        pygments
+-        pyzmq
+-        traitlets
+-      ]
+-      ++ angr.optional-dependencies.angrdb
+-      ++ requests.optional-dependencies.socks
+-      ++ thefuzz.optional-dependencies.speedup
+-    );
++    with python3.pkgs;
++    [
++      angr
++      bidict
++      binsync
++      cle
++      ipython
++      pyside6
++      pyside6-qtads
++      pyqodeng
++      (qtawesome.override { pyqt6 = pyside6; })
++      (qtconsole.override { pyqt6 = pyside6; })
++      qtpy
++      requests
++      rpyc
++      thefuzz
++      tomlkit
++    ]
++    ++ angr.optional-dependencies.angrdb
++    ++ requests.optional-dependencies.socks
++    ++ thefuzz.optional-dependencies.speedup;
+ 
+   pythonImportsCheck = [ "angrmanagement" ];
+ 
++  dontWrapQtApps = true;
++  preFixup = ''
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++    makeWrapperArgs+=(--set-default QT_API pyside6)
++    makeWrapperArgs+=(--set-default FONTCONFIG_FILE "${fontconfig.out}/etc/fonts/fonts.conf")
++  '';
++
++  passthru.tests.smoke =
++    runCommand "angr-management-smoke-test"
++      {
++        __structuredAttrs = true;
++        nativeBuildInputs = [
++          (python3.withPackages (_: finalAttrs.finalPackage.dependencies))
++        ];
++      }
++      ''
++        export CI=1
++        export FONTCONFIG_FILE=${fontconfig.out}/etc/fonts/fonts.conf
++        export HOME="$TMPDIR"
++        export PYTHONPATH=${finalAttrs.finalPackage}/${python3.sitePackages}
++        export QT_API=pyside6
++        export QT_QPA_PLATFORM=offscreen
++        python ${./tests/smoke.py} ${finalAttrs.version}
++
++        set +e
++        timeout 5s ${finalAttrs.finalPackage}/bin/angr-management >launcher.log 2>&1
++        launcher_status=$?
++        set -e
++        if [ "$launcher_status" -ne 124 ]; then
++          cat launcher.log
++          exit 1
++        fi
++
++        touch "$out"
++      '';
++
+   meta = {
+     description = "Graphical binary analysis tool powered by the angr binary analysis platform";
+     homepage = "https://github.com/angr/angr-management";
+@@ -71,5 +109,6 @@ python312.pkgs.buildPythonApplication (finalAttrs: {
+       scoder12
+     ];
+     mainProgram = "angr-management";
++    platforms = lib.platforms.linux;
+   };
+ })
+diff --git a/pkgs/by-name/an/angr-management/tests/smoke.py b/pkgs/by-name/an/angr-management/tests/smoke.py
+new file mode 100644
+index 000000000000..daf331edf5b1
+--- /dev/null
++++ b/pkgs/by-name/an/angr-management/tests/smoke.py
+@@ -0,0 +1,52 @@
++import sys
++from importlib.metadata import version
++
++import angr
++import angrmanagement
++import binsync
++import declib
++import pyqodeng
++import PySide6QtAds
++import qtawesome
++import qtconsole
++import qtpy
++from angrmanagement.logic import GlobalInfo
++from angrmanagement.ui.main_window import MainWindow
++from declib.api.type_parser import CTypeParser
++from PySide6 import QtCore
++from PySide6.QtWidgets import QApplication
++
++expected_version = sys.argv[1]
++
++assert version("angr") == expected_version
++assert version("angr-management") == expected_version
++assert angr.__version__ == angrmanagement.__version__ == expected_version
++assert qtpy.API_NAME == "PySide6"
++assert QtCore.qVersion()
++assert PySide6QtAds.__file__
++assert all(
++    module.__file__ for module in (binsync, declib, pyqodeng, qtawesome, qtconsole)
++)
++
++# Validate compatibility with nixpkgs' pycparser 3.
++parsed = CTypeParser().parse_type("unsigned long *")
++assert parsed.is_ptr and parsed.type == "unsigned long"
++
++app = QApplication([])
++assert app.platformName() == "offscreen"
++
++GlobalInfo.gui_thread = QtCore.QThread.currentThread()
++window = MainWindow(app=app, show=False, use_daemon=False, use_mcp=False)
++assert window.windowTitle() == "angr management"
++assert window.workspace is not None
++assert window.menuBar() is not None
++
++window.show()
++app.processEvents()
++assert window.isVisible()
++window.close()
++app.processEvents()
++assert not window.isVisible()
++app.quit()
++
++print("angr-management dependencies, PySide6/QtAds, declib, and MainWindow: OK")
