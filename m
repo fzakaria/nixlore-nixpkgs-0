@@ -1,168 +1,151 @@
 From: "Connor Nelson" <Connor@ConnorNelson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] python3Packages.pyqodeng-angr: rename to pyqodeng, update to 0.0.14
-Date: Thu, 20 Aug 2026 23:03:04 +0000
-Message-ID: <554851.patch.f89a1c4ca294@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] python3Packages.pyxdia: init at 0.1.1
+Date: Thu, 20 Aug 2026 23:03:05 +0000
+Message-ID: <554851.patch.68612385e45d@nixpkgs.nixlore.dev>
 In-Reply-To: <554851@nixpkgs.nixlore.dev>
 References: <554851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554851/commits/f89a1c4ca294716de402ec73a198377aa7b16d81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554851/commits/68612385e45db4a9b209d1b27eb70deba7a90f40
 X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow the current upstream package name and versioning. Keep an alias for the old Nix attribute.
+Add the optional PDB reader used by CLE.
 
-https://github.com/angr/pyqodeng
+https://github.com/mborgerson/xdia
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- .../python-modules/pyqodeng-angr/default.nix  | 58 -------------------
- .../python-modules/pyqodeng/default.nix       | 45 ++++++++++++++
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 +-
- 4 files changed, 47 insertions(+), 59 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pyqodeng-angr/default.nix
- create mode 100644 pkgs/development/python-modules/pyqodeng/default.nix
+ .../python-modules/pyxdia/default.nix         | 107 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 109 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyxdia/default.nix
 
-diff --git a/pkgs/development/python-modules/pyqodeng-angr/default.nix b/pkgs/development/python-modules/pyqodeng-angr/default.nix
-deleted file mode 100644
-index 9c32a3014afe..000000000000
---- a/pkgs/development/python-modules/pyqodeng-angr/default.nix
-+++ /dev/null
-@@ -1,58 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  future,
--  pygments,
--  pyside6,
--  pytestCheckHook,
--  pytest-xdist,
--  qtpy,
--  setuptools,
--}:
--
--buildPythonPackage rec {
--  pname = "pyqodeng-angr";
--  version = "2.11.0";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "angr";
--    repo = "pyqodeng";
--    tag = version;
--    hash = "sha256-mRwZaQ9jLQrLZYMpAjmgcHTBuY2agbX5XEjASjcSBhc=";
--  };
--
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace-quiet 'PySide6-Essentials' 'PySide6'
--  '';
--
--  build-system = [ setuptools ];
--
--  dependencies = [
--    pygments
--    future
--    qtpy
--    pyside6
--  ];
--
--  # Tests appear to be broken with pyside6
--  doCheck = false;
--
--  nativeCheckInputs = [
--    pytest-xdist
--    pytestCheckHook
--    pyside6
--  ];
--
--  pythonImportsCheck = [ "pyqodeng" ];
--
--  meta = {
--    description = "Angr's fork of pyQode.core, used as part of angr management";
--    homepage = "https://github.com/angr/pyqodeng";
--    changelog = "https://github.com/angr/pyqodeng/blob/${src.tag}/CHANGELOG.rst";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ scoder12 ];
--  };
--}
-diff --git a/pkgs/development/python-modules/pyqodeng/default.nix b/pkgs/development/python-modules/pyqodeng/default.nix
+diff --git a/pkgs/development/python-modules/pyxdia/default.nix b/pkgs/development/python-modules/pyxdia/default.nix
 new file mode 100644
-index 000000000000..b053872337e6
+index 000000000000..90f7a4ff81c3
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyqodeng/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/pyxdia/default.nix
+@@ -0,0 +1,107 @@
 +{
 +  lib,
++  stdenv,
++  pkgsCross,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  pygments,
-+  pyside6,
-+  qtpy,
++  fetchzip,
++  pytestCheckHook,
++  pythonOlder,
 +  setuptools,
++  blink,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "pyqodeng";
-+  version = "0.0.14";
-+  pyproject = true;
++let
++  version = "0.1.1";
 +
 +  src = fetchFromGitHub {
-+    owner = "angr";
-+    repo = "pyqodeng";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-6EayPtWUd4Mruu6KbHVL3o3PUIZPfIxHqDr77o1+wjU=";
++    owner = "mborgerson";
++    repo = "xdia";
++    tag = "v${version}";
++    hash = "sha256-9GXRg2rMQ34OWyhRisxX3zYdrT9lWZb1byFmHKWkxVU=";
 +  };
 +
-+  pythonRemoveDeps = [ "PySide6-Essentials" ];
++  xdia = fetchzip {
++    url = "https://github.com/mborgerson/xdia/releases/download/v${version}/xdia.zip";
++    hash = "sha256-lPAv279asABhGWcAhimu4QCaJcZksrzgzVvolO5vlFI=";
++    stripRoot = false;
++  };
++
++  xdialdr =
++    {
++      stdenv,
++      cmake,
++      icu,
++    }:
++    stdenv.mkDerivation {
++      pname = "xdialdr";
++      inherit version src;
++      __structuredAttrs = true;
++
++      nativeBuildInputs = [ cmake ];
++      buildInputs = [ icu ];
++
++      # pyxdia only needs the loader.
++      buildPhase = ''
++        runHook preBuild
++        cmake --build . --target xdialdr --parallel "$NIX_BUILD_CORES"
++        runHook postBuild
++      '';
++
++      installPhase = ''
++        runHook preInstall
++        install -Dm755 src/xdialdr "$out/bin/xdialdr"
++        install -Dm644 ../src/xdia-loader/xdialdr.LICENSE.txt \
++          "$out/share/licenses/xdialdr/xdialdr.LICENSE.txt"
++        runHook postInstall
++      '';
++    };
++in
++buildPythonPackage {
++  pname = "pyxdia";
++  inherit version src;
++  pyproject = true;
++  sourceRoot = "source/pyxdia";
++
++  disabled = pythonOlder "3.12";
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [
-+    pygments
-+    pyside6
-+    qtpy
-+  ];
++  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "pyqodeng" ];
++  preBuild = ''
++    mkdir -p pyxdia/bin
++    ln -s ${xdia}/{msdia140.dll,xdia.exe} pyxdia/bin/
++    ln -s ${pkgsCross.musl64.pkgsStatic.callPackage xdialdr { }}/bin/xdialdr pyxdia/bin/
++  ''
++  # xdialdr is an x86_64-linux executable; emulate it on other systems.
++  + lib.optionalString (stdenv.hostPlatform.system != "x86_64-linux") ''
++    ln -s ${lib.getExe' blink "blink"} pyxdia/bin/
++  '';
++
++  preCheck = ''
++    export PDB_TEST_FILES=$src/tests
++  '';
++
++  pythonImportsCheck = [ "pyxdia" ];
 +
 +  meta = {
-+    description = "PyQt/PySide source code editor widget used by angr-management";
-+    homepage = "https://github.com/angr/pyqodeng";
-+    changelog = "https://github.com/angr/pyqodeng/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
++    description = "Tool to extract data from PDB files";
++    homepage = "https://github.com/mborgerson/xdia";
++    changelog = "https://github.com/mborgerson/xdia/releases/tag/v${version}";
++    sourceProvenance = with lib.sourceTypes; [
++      fromSource
++      binaryNativeCode
++    ];
++    license = with lib.licenses; [
++      mit
++      lgpl21Only
++      unfreeRedistributable
++    ];
 +    maintainers = with lib.maintainers; [
 +      connornelson
-+      scoder12
++      feyorsh
 +    ];
++    broken = stdenv.hostPlatform.isDarwin;
 +  };
-+})
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index b486f8141f1b..e374d3750af9 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -578,6 +578,7 @@ mapAliases {
-   pyownet = throw "pyownet was removed because Home Assistant switched to aio-ownet"; # added 2025-10-31
-   pypcap = throw "pypcap has been removed because it is broken and unmaintained upstream."; # added 2025-06-18
-   pyqldb = throw "pyqldb has been removed, because the underlying service is reaching end of support"; # added 2025-07-30
-+  pyqodeng-angr = warnAlias "'pyqodeng-angr' has been renamed to 'pyqodeng'" pyqodeng; # Added 2026-08-20
-   pyqt3d = throw "'pyqt3d' has been removed because it was unmaintained upstream and broken"; # added 2026-10-12
-   pyqt5-stubs = throw "'pyqt5-stubs' has been removed as it was unused and depended on vulnerable qt5 webengine"; # Added 2026-01-15
-   pyqt5-webkit = throw "'pyqt5-webkit' has been removed as it depended on insecure&unmaintained qtwebkit"; # Added 2026-04-26
++}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1643dbcb19c4..6a8f34c5257d 100644
+index 6a8f34c5257d..5b6440bbd732 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15989,7 +15989,7 @@ self: super: with self; {
+@@ -17665,6 +17665,8 @@ self: super: with self; {
  
-   pypytools = callPackage ../development/python-modules/pypytools { };
+   pyxdg = callPackage ../development/python-modules/pyxdg { };
  
--  pyqodeng-angr = callPackage ../development/python-modules/pyqodeng-angr { };
-+  pyqodeng = callPackage ../development/python-modules/pyqodeng { };
++  pyxdia = callPackage ../development/python-modules/pyxdia { };
++
+   pyxeoma = callPackage ../development/python-modules/pyxeoma { };
  
-   pyqrcode = callPackage ../development/python-modules/pyqrcode { };
- 
+   pyxiaomigateway = callPackage ../development/python-modules/pyxiaomigateway { };
