@@ -1,62 +1,38 @@
-From: "M. Ian Graham" <games@miangraham.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] karakeep: fix worker crash by switching to nodejs_22
-Date: Thu, 20 Aug 2026 18:30:49 +0000
-Message-ID: <554776.patch.ad71705d2f77@nixpkgs.nixlore.dev>
-In-Reply-To: <554776@nixpkgs.nixlore.dev>
-References: <554776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] venera: drop
+Date: Thu, 20 Aug 2026 18:31:47 +0000
+Message-ID: <554718.c5360090998@nixpkgs.nixlore.dev>
+In-Reply-To: <554718@nixpkgs.nixlore.dev>
+References: <554718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554776/commits/ad71705d2f7780f52fe6e27cccefb10202e1a925
-X-GitHub-Login: miangraham
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554718#issuecomment-5360090998
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/karakeep/package.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ka/karakeep/package.nix b/pkgs/by-name/ka/karakeep/package.nix
-index a74ce6d94be0..aaa4232760fb 100644
---- a/pkgs/by-name/ka/karakeep/package.nix
-+++ b/pkgs/by-name/ka/karakeep/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   nix-update-script,
-   nixosTests,
--  nodejs,
-+  nodejs_22,
-   node-gyp,
-   gnutar,
-   inter,
-@@ -41,7 +41,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [
-     python3
--    nodejs
-+    # nodejs 22 avoids a worker crash on 24.19+ while waiting for a proper fix to https://github.com/karakeep-app/karakeep/issues/2989
-+    # should be safe to revert after seeing forward movement at https://github.com/karakeep-app/karakeep/blob/main/docker/Dockerfile#L13
-+    nodejs_22
-     node-gyp
-     pnpmConfigHook
-     pnpm_11
-@@ -67,8 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     # Based on matrix-appservice-discord
-     pushd node_modules/better-sqlite3
--    npm run build-release --offline "--nodedir=${srcOnly nodejs}"
--    find build -type f -exec ${removeReferencesTo}/bin/remove-references-to -t "${srcOnly nodejs}" {} \;
-+    npm run build-release --offline "--nodedir=${srcOnly nodejs_22}"
-+    find build -type f -exec ${removeReferencesTo}/bin/remove-references-to -t "${srcOnly nodejs_22}" {} \;
-     popd
- 
-     export CI=true
-@@ -124,7 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
-       substituteInPlace "$KARAKEEP_LIB_PATH/$HELPER_SCRIPT_NAME" \
-         --subst-var-by KARAKEEP_LIB_PATH "$KARAKEEP_LIB_PATH" \
-         --subst-var-by VERSION "${finalAttrs.version}" \
--        --subst-var-by NODEJS "${nodejs}"
-+        --subst-var-by NODEJS "${nodejs_22}"
-       chmod +x "$KARAKEEP_LIB_PATH/$HELPER_SCRIPT_NAME"
-       patchShebangs "$KARAKEEP_LIB_PATH/$HELPER_SCRIPT_NAME"
-     done
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132c5b1`](https://github.com/Defelo/nixpkgs-review-gha/commit/132c5b17c5029eb6ab400b04e28cb7e43be8b57d))
+
+Command: `nixpkgs-review pr 554718`
+Commit: [`00363857d3289940f522ca31a4ae41f224471cb5`](https://github.com/NixOS/nixpkgs/commit/00363857d3289940f522ca31a4ae41f224471cb5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/00363857d3289940f522ca31a4ae41f224471cb5..pull/554718/head))
+Merge: [`f072fe021cf981e0b2ca2a265c9e8e25579fa235`](https://github.com/NixOS/nixpkgs/commit/f072fe021cf981e0b2ca2a265c9e8e25579fa235)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/32403357392/attempts/1
+
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
