@@ -1,40 +1,31 @@
-From: "SandaruKasa" <sandarukasa@ya.ru>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] cups: add `doc` output
-Date: Thu, 20 Aug 2026 16:37:12 +0000
-Message-ID: <554736.patch.0f500547b3d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] musl-fts: enable strictDeps
+Date: Thu, 20 Aug 2026 16:37:13 +0000
+Message-ID: <554736.patch.43d5e3c1af18@nixpkgs.nixlore.dev>
 In-Reply-To: <554736@nixpkgs.nixlore.dev>
 References: <554736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/0f500547b3d5a8e544fa37346f7372648203c1fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/43d5e3c1af1857618e9e0d3359e2b8fe1e342bed
 X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-out: 10920K -> 9224K
-doc: 0K -> 1700K
 ---
- pkgs/by-name/cu/cups/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/mu/musl-fts/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/cu/cups/package.nix b/pkgs/by-name/cu/cups/package.nix
-index dd12a5dcef57..10abd55a5977 100644
---- a/pkgs/by-name/cu/cups/package.nix
-+++ b/pkgs/by-name/cu/cups/package.nix
-@@ -14,7 +14,6 @@
-   systemdLibs,
-   acl,
-   gmp,
--  darwin,
-   libusb1 ? null,
-   gnutls ? null,
-   avahi ? null,
-@@ -40,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "lib"
-     "dev"
-     "man"
-+    "doc"
+diff --git a/pkgs/by-name/mu/musl-fts/package.nix b/pkgs/by-name/mu/musl-fts/package.nix
+index 09c7cedb009b..ba9b64c3515f 100644
+--- a/pkgs/by-name/mu/musl-fts/package.nix
++++ b/pkgs/by-name/mu/musl-fts/package.nix
+@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
    ];
  
-   postPatch = ''
++  strictDeps = true;
++
+   enableParallelBuilding = true;
+ 
+   meta = {
