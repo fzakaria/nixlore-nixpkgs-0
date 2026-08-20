@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SchahinRohani" <SchahinRohani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] drupal: 11.3.13 -> 11.3.14
-Date: Thu, 20 Aug 2026 19:22:56 +0000
-Message-ID: <551318.merged.1787253776@nixpkgs.nixlore.dev>
-In-Reply-To: <551318@nixpkgs.nixlore.dev>
-References: <551318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: move to pkgs/by-name
+Date: Thu, 20 Aug 2026 20:29:54 +0000
+Message-ID: <551194.c5361307862@nixpkgs.nixlore.dev>
+In-Reply-To: <551194@nixpkgs.nixlore.dev>
+References: <551194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551318
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551194#issuecomment-5361307862
+X-GitHub-Login: SchahinRohani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 38e50039455fadf3c377a56055ca57964b8b4716.
+Happy to help! I'm still learning a lot of this myself, so please do correct me if I ever get something wrong.
+
+Also rebased onto the new Infisical version (0.43.110 -> 0.43.123), which landed on master in the meantime and caused the conflict.
