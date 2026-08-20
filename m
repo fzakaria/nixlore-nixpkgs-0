@@ -1,30 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "adibhanna" <adibhanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] better-commits: 1.24.0 -> 1.26.0
-Date: Thu, 20 Aug 2026 16:51:49 +0000
-Message-ID: <554738.c5359018877@nixpkgs.nixlore.dev>
-In-Reply-To: <554738@nixpkgs.nixlore.dev>
-References: <554738@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] zennotes-desktop: 2.31.0 -> 2.34.0
+Date: Thu, 20 Aug 2026 16:54:19 +0000
+Message-ID: <554739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554738#issuecomment-5359018877
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554739
+X-GitHub-Login: adibhanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ilarvne wants to merge this PR.
+Update zennotes-desktop 2.31.0 -> 2.34.0 (three upstream releases, 2.32.0, 2.33.0 and 2.34.0, one commit each). I am the upstream author of ZenNotes.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: ilarvne is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ilarvne is a maintainer of all touched packages on the master branch.
+2.32.0 makes wrapped Vim motions configurable between display-row and logical-line behavior, adds Ctrl+D selective cleanup to Open Buffers, and fixes server-backed custom task statuses reverting after watcher rescans or refreshes. Nothing changes in how the package builds or is wrapped; this is the version plus the two fixed-output hashes.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Hash provenance: npmDepsHash and the source hash were computed by the upstream Nix packaging workflow on a real Nix runner, then verified by building both upstream Nix packages: https://github.com/ZenNotes/zennotes/actions/runs/32394157960
+
+Changelog: https://github.com/ZenNotes/zennotes/releases/tag/v2.32.0
+
+2.33.0 followed the same day: ZenNotes Cloud sync now reports an incomplete sync honestly (a capacity rejection shows the real limit and a Review action instead of a green status), unlinking a device and deleting a cloud vault are separate confirmed actions, and the usage card counts synced files by kind. Again nothing changes in how the package builds or is wrapped; the second commit is version plus the two hashes.
+
+Hash provenance for 2.33.0: same pipeline, build-verified on a Nix runner in the upstream repo for v2.33.0: https://github.com/ZenNotes/zennotes/actions/runs/32404647138
+
+Changelog 2.33.0: https://github.com/ZenNotes/zennotes/releases/tag/v2.33.0
+
+2.34.0 fixes two `zn open` (CLI) behaviors: opening a folder from the terminal after closing every window no longer brings the previous vault window back, and Move to Trash inside a temporary folder session sends the note to the system Trash with a visible toast instead of silently doing nothing. Again nothing changes in how the package builds or is wrapped; the third commit is version plus the two hashes.
+
+Hash provenance for 2.34.0: same pipeline, build-verified on a Nix runner in the upstream repo for v2.34.0: https://github.com/ZenNotes/zennotes/actions/runs/32420632932
+
+Changelog 2.34.0: https://github.com/ZenNotes/zennotes/releases/tag/v2.34.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (the same source and dependency hashes were build-verified in upstream Nix CI)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554739
+base-commit: f6e08660f7b48c59885a6961cd22dbea93c3261f
