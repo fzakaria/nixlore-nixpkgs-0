@@ -1,15 +1,23 @@
-From: "Lykos153" <Lykos153@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yaookctl - dependency 'minio' missing
-Date: Thu, 20 Aug 2026 11:30:06 +0000
-Message-ID: <554432.c5355258407@nixpkgs.nixlore.dev>
-In-Reply-To: <554432@nixpkgs.nixlore.dev>
-References: <554432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyphanet: rename from freenet
+Date: Thu, 20 Aug 2026 11:54:44 +0000
+Message-ID: <554495.rc3821283209@nixpkgs.nixlore.dev>
+In-Reply-To: <554495.rc3817225605@nixpkgs.nixlore.dev>
+References: <554495@nixpkgs.nixlore.dev> <554495.rc3817225605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554432#issuecomment-5355258407
-X-GitHub-Login: Lykos153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554495#discussion_r3821283209
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In #554666, I bumped the version, added minio as dependency and also added a check that imports all submodules to detect new dependencies in the future. `import yaookctl.cli` or `import yaookctl.galera` would have shown the missing dependency on minio here.
+> diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
+> @@ -124,7 +124,7 @@ in
+>        datadog = 76;
+>        lighttpd = 77;
+>        lightdm = 78;
+> -      freenet = 79;
+> +      hyphanet = 79;
+
+I asked in the hyphanet IRC and there is a “upload/download from the filesystem” option which I don’t think works with DynamicUser=.
