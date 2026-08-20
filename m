@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 7.1.8 -> 7.1.9
+Subject: Re: [PATCH 0/1] kdePackages.kwin-x11: restore dependency specification
 Date: Thu, 20 Aug 2026 22:23:50 +0000
-Message-ID: <554759.merged.1787264630@nixpkgs.nixlore.dev>
-In-Reply-To: <554759@nixpkgs.nixlore.dev>
-References: <554759@nixpkgs.nixlore.dev>
+Message-ID: <554760.merged.1787264630@nixpkgs.nixlore.dev>
+In-Reply-To: <554760@nixpkgs.nixlore.dev>
+References: <554760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554759
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554760
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 019173f791595edf38805186f0ee1dba02eed579.
+Merged into master as 0152c9e488b85ecacfff1223ae22092796165084.
