@@ -1,17 +1,63 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ToRRent1812" <ToRRent1812@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_webkitgtk=5F6=5F0:_2.5?= =?utf-8?q?2.5_=E2=86=92_2.52.6?=
-Date: Thu, 20 Aug 2026 15:20:02 +0000
-Message-ID: <554612.r4984426493@nixpkgs.nixlore.dev>
-In-Reply-To: <554612@nixpkgs.nixlore.dev>
-References: <554612@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_yt-dlp_2026.07.04_=E2=86=92_2026.08.19?=
+Date: Thu, 20 Aug 2026 15:25:02 +0000
+Message-ID: <554722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554612#pullrequestreview-4984426493
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554722
+X-GitHub-Login: ToRRent1812
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+- Stable (26.05)
+
+### Package name
+
+yt-dlp
+
+### Upstream version
+
+2026.08.19
+
+### Nixpkgs version
+
+2026.07.04
+
+### Changelog
+
+https://github.com/yt-dlp/yt-dlp/releases#release-2026.08.19
+
+### Additional context
+
+youtube is borked on current version. Update is needed.
+
+Thank You in advance.
+
+### Notify maintainers
+
+@SuperSandro2000 @FlameFlag
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [ ] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/554722
