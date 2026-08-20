@@ -1,33 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.grafana-lokiexplore-app: 2.5.0 -> 2.5.1
-Date: Thu, 20 Aug 2026 23:09:17 +0000
-Message-ID: <554854.patch.c8872966eb35@nixpkgs.nixlore.dev>
-In-Reply-To: <554854@nixpkgs.nixlore.dev>
-References: <554854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] radicle-node{,-unstable}: migrate to by-name, disable flaky test, add strictDeps and structuredAttrs
+Date: Thu, 20 Aug 2026 23:10:36 +0000
+Message-ID: <554855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554854/commits/c8872966eb35838c2165dd72a90673071caeca26
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554855
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../grafana/plugins/grafana-lokiexplore-app/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request updates the packaging and update script for the `radicle-node-unstable` package, refines the build configuration for `radicle-node`, and skips an additional flaky test. The changes help streamline package maintenance and improve build reliability.
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
-index 099a1a8e1ea4..9c4646ef6f14 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "grafana-lokiexplore-app";
--  version = "2.5.0";
--  zipHash = "sha256-n+jIw5mvhXtpJlDPK7stsNhSV5y/sW382+DI7Shx4PI=";
-+  version = "2.5.1";
-+  zipHash = "sha256-EyqM+XrmRnoI80t8d2AmUuCX/eAOOek+yU0GCwOWQno=";
-   meta = {
-     description = "Browse Loki logs without the need for writing complex queries";
-     license = lib.licenses.agpl3Only;
+**Radicle node packaging and update improvements:**
+
+* Renamed the update script and updated the override filename to match the new location for `radicle-node-unstable` (`pkgs/by-name/ra/radicle-node-unstable/update-unstable.sh` now uses `pkgs/by-name/ra/radicle-node-unstable/package.nix` as the override file).
+* Removed the old `radicle-node-unstable` package reference from `all-packages.nix`, reflecting the migration to the new package structure.
+
+**Build configuration enhancements:**
+
+* Enabled `strictDeps` and `__structuredAttrs` in the `radicle-node` build to improve dependency handling and attribute structure (`pkgs/by-name/ra/radicle-node/package.nix`).
+
+**Test reliability improvements:**
+
+* Added a new test skip for `commands::patch::rad_patch_merge_unauthorized_branch` to avoid build failures from this unstable test (`pkgs/by-name/ra/radicle-node/package.nix`).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554855
+base-commit: c4f3ddae758a1261bb89f645129d5d6c17318214
