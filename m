@@ -1,13 +1,13 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "DESPsyched" <DESPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pysmart: patch to support chardet v6
-Date: Thu, 20 Aug 2026 08:56:23 +0000
-Message-ID: <554203.rc3820051742@nixpkgs.nixlore.dev>
+Date: Thu, 20 Aug 2026 08:57:50 +0000
+Message-ID: <554203.rc3820061025@nixpkgs.nixlore.dev>
 In-Reply-To: <554203.rc3816233333@nixpkgs.nixlore.dev>
 References: <554203@nixpkgs.nixlore.dev> <554203.rc3816233333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554203#discussion_r3820051742
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554203#discussion_r3820061025
+X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +      name = "chardet-v6-compat.patch";
 > +      url = "https://github.com/truenas/py-SMART/commit/5ace5d1092120ea98025414754394b54970a2050.patch";
 
-https://github.com/NixOS/nixpkgs/issues/257446
+Ah, thanks!
