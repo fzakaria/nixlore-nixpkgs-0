@@ -1,8 +1,8 @@
 From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/i2pd: fix config check for yggdrasil-only setups
-Date: Thu, 20 Aug 2026 14:38:12 +0000
-Message-ID: <554625.closed.1787236692@nixpkgs.nixlore.dev>
+Date: Thu, 20 Aug 2026 14:38:16 +0000
+Message-ID: <554625.reopened.1787236696@nixpkgs.nixlore.dev>
 In-Reply-To: <554625@nixpkgs.nixlore.dev>
 References: <554625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
