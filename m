@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kool: modernize
-Date: Thu, 20 Aug 2026 21:59:37 +0000
-Message-ID: <554576.r4987798721@nixpkgs.nixlore.dev>
-In-Reply-To: <554576@nixpkgs.nixlore.dev>
-References: <554576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] little_boxes: modernize
+Date: Thu, 20 Aug 2026 21:59:54 +0000
+Message-ID: <554571.r4987801050@nixpkgs.nixlore.dev>
+In-Reply-To: <554571@nixpkgs.nixlore.dev>
+References: <554571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554576#pullrequestreview-4987798721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554571#pullrequestreview-4987801050
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
