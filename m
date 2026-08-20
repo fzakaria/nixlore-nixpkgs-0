@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whitesur-icon-theme: 2025-12-27 -> 2026-08-11
-Date: Wed, 19 Aug 2026 23:38:44 +0000
-Message-ID: <551992.merged.1787182724@nixpkgs.nixlore.dev>
-In-Reply-To: <551992@nixpkgs.nixlore.dev>
-References: <551992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libgpg-error: enable strictDeps, enable structuredAttrs
+Date: Thu, 20 Aug 2026 09:49:24 +0000
+Message-ID: <551973.merged.1787219364@nixpkgs.nixlore.dev>
+In-Reply-To: <551973@nixpkgs.nixlore.dev>
+References: <551973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551992
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551973
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f55d4146cd30dd8f48af28ade46de0cf03af3414.
+Merged into staging as 425c4ba5326299c7a31eb174c125678e5a563dbf.
