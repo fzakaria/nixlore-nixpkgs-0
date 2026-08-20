@@ -1,23 +1,37 @@
-From: "nullcubee" <nullcubee@users.noreply.github.com>
+From: "BenRaz123" <BenRaz123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/pelican-panel: init, nixos/tests/pelican-panel: init, nixos/pelican-wings: init, pelican-panel: init at 1.0.0-rc.2, pelican-wings: init at 1.0.0-rc.1
-Date: Thu, 20 Aug 2026 11:25:34 +0000
-Message-ID: <524420.c5355215407@nixpkgs.nixlore.dev>
-In-Reply-To: <524420@nixpkgs.nixlore.dev>
-References: <524420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hardware.printers: add ensureClasses option
+Date: Thu, 20 Aug 2026 18:22:02 +0000
+Message-ID: <524127.rc3824243074@nixpkgs.nixlore.dev>
+In-Reply-To: <524127.rc3671937913@nixpkgs.nixlore.dev>
+References: <524127@nixpkgs.nixlore.dev> <524127.rc3671937913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420#issuecomment-5355215407
-X-GitHub-Login: nullcubee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524127#discussion_r3824243074
+X-GitHub-Login: BenRaz123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry for the delay, I guess I accidentally lied lol, I was reading over the documentation again, and have some more changes I wanted to make, but I went ahead and made them [on my own branch](https://github.com/nullcubee/nixpkgs/tree/nixos/pelican-module) since they were a lot more extensive/specific: https://github.com/oskardotglobal/nixpkgs/compare/nixos/pelican-module...nullcubee:nixpkgs:nixos/pelican-module
+> diff --git a/nixos/modules/hardware/printers.nix b/nixos/modules/hardware/printers.nix
+> @@ -41,7 +55,61 @@ let
+> [...]
+> +      checkPrinter =
+> +        pname:
+> +        assert lib.assertMsg (builtins.any (p: p.name == pname)
+> +          cfg.ensurePrinters
+> +        ) "printer ${pname} is not specified by config.hardware.printers.ensurePrinters";
+> +        pname;
+> +    in
+> +    map checkPrinter finalList;
 
-Feel free to edit as you see fit
+@h7x4 Ok. I fixed some issues with the assertions and rewrote a couple of lines to clean them up a little bit. Did some testing and everything seems to work now so I pushed it.
 
-EDIT: Changed a bit of the documentation around, since plugins stopped being able to be installed at all somewhere along my testing.
+The error messages right now only show the names of the undefined printers/classes, not which class referenced them. By including a list of referencing classes for each class/printer, we could potentially give the user more context in their error messages, perhaps like this:
 
-EDIT 2: Actually I might have figured out how to make plugins work inside the panel, but I might want to work on that in a separate PR anyways...?
+```
+- ptinter-1 (included in class(es): c1, c2)
+```
 
-EDIT 3: yeah idk if the plugins actually work, I'll just work on the plugins in a new PR.
+If you think that's a good idea, I can add it to the code, at the cost of either elegance or conciseness. 
+
+Edit: I'm going to develop it as a seperate commit and either scrap it or merge it into this commit
