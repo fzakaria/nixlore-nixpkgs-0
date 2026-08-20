@@ -1,17 +1,17 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/OWNERS: notify Lua team on package changes
-Date: Thu, 20 Aug 2026 18:34:10 +0000
-Message-ID: <554777.r4986148933@nixpkgs.nixlore.dev>
-In-Reply-To: <554777@nixpkgs.nixlore.dev>
-References: <554777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] venera: drop
+Date: Thu, 20 Aug 2026 18:34:34 +0000
+Message-ID: <554718.r4986151985@nixpkgs.nixlore.dev>
+In-Reply-To: <554718@nixpkgs.nixlore.dev>
+References: <554718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554777#pullrequestreview-4986148933
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554718#pullrequestreview-4986151985
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
+Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
