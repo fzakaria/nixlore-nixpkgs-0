@@ -1,46 +1,28 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infisical: 0.43.110 -> 0.43.123
-Date: Thu, 20 Aug 2026 16:26:33 +0000
-Message-ID: <554717.c5358750442@nixpkgs.nixlore.dev>
-In-Reply-To: <554717@nixpkgs.nixlore.dev>
-References: <554717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: fix startup crash with GraalVM >= 25.1
+Date: Thu, 20 Aug 2026 16:26:55 +0000
+Message-ID: <554730.rc3823420844@nixpkgs.nixlore.dev>
+In-Reply-To: <554730.patch.e858b8e7ca52@nixpkgs.nixlore.dev>
+References: <554730@nixpkgs.nixlore.dev> <554730.patch.e858b8e7ca52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554717#issuecomment-5358750442
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554730#discussion_r3823420844
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cl/clj-kondo/package.nix b/pkgs/by-name/cl/clj-kondo/package.nix
+> @@ -16,8 +17,17 @@ buildGraalvmNativeImage (finalAttrs: {
+> [...]
+> +    # startup. Register it explicitly. Remove once a release carrying
+> +    # https://github.com/clj-kondo/clj-kondo/pull/2949 is packaged.
+> +    "--features=InitAtBuildTimeFeature"
+>    ];
+>  
+> +  doInstallCheck = true;
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  versionCheckProgramArg = "--version";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
-
-Command: `nixpkgs-review pr 554717`
-Commit: [`5284f04bb0d33d148444755d99532068ec8c1645`](https://github.com/NixOS/nixpkgs/commit/5284f04bb0d33d148444755d99532068ec8c1645) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5284f04bb0d33d148444755d99532068ec8c1645..pull/554717/head))
-Merge: [`0e9ac2ca52bb2eb2714fcd211723636a1cd28c0e`](https://github.com/NixOS/nixpkgs/commit/0e9ac2ca52bb2eb2714fcd211723636a1cd28c0e)
-
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/32391568608/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- infisical
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- infisical
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- infisical
+`--version` is the default value, not really needed.
+Otherwise LGTM
