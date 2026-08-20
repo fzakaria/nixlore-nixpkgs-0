@@ -1,16 +1,15 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] refract: init at 1.3.4
-Date: Thu, 20 Aug 2026 03:06:15 +0000
-Message-ID: <554448.c5350777715@nixpkgs.nixlore.dev>
-In-Reply-To: <554448@nixpkgs.nixlore.dev>
-References: <554448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.curl-cffi: 0.15.0 -> 0.16.0; yt-dlp: 2026.07.04 -> 2026.08.19
+Date: Thu, 20 Aug 2026 03:25:11 +0000
+Message-ID: <554482.c5350974631@nixpkgs.nixlore.dev>
+In-Reply-To: <554482@nixpkgs.nixlore.dev>
+References: <554482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554448#issuecomment-5350777715
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554482#issuecomment-5350974631
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems as your git commits aren't linked to your github account, usually this isn't a problem but you might want to change it.
-Also PR review is failing due to your nix files being unformatted, try using nixfmt on them.
+ok now that #554405 is merged this PR should be g2g I've removed the commented out tests and fixed the majority of the build issues I think. Gonna' kick off another run but I think just `auto-editor` and `minitube` are failing now which don't seem to be related to curl-cffi.
