@@ -1,15 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yt-dlp: 2026.07.04 -> 2026.08.19
-Date: Thu, 20 Aug 2026 17:11:22 +0000
-Message-ID: <554611.c5359229924@nixpkgs.nixlore.dev>
-In-Reply-To: <554611@nixpkgs.nixlore.dev>
-References: <554611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plezy: 2.13.0 -> 2.16.0
+Date: Thu, 20 Aug 2026 17:11:23 +0000
+Message-ID: <554732.merged.1787245883@nixpkgs.nixlore.dev>
+In-Reply-To: <554732@nixpkgs.nixlore.dev>
+References: <554732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554611#issuecomment-5359229924
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554732
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you both for explaining!
+Merged into master as e18522ae92010fc80242c176e39e01c251c7cb86.
