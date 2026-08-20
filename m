@@ -1,48 +1,30 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wordpress: add new release, drop unmaintained version, update packages
-Date: Thu, 20 Aug 2026 13:42:45 +0000
-Message-ID: <554703.c5356716901@nixpkgs.nixlore.dev>
-In-Reply-To: <554703@nixpkgs.nixlore.dev>
-References: <554703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] par2cmdline: 0.8.1 -> 1.3.0
+Date: Thu, 20 Aug 2026 13:44:36 +0000
+Message-ID: <554674.c5356738245@nixpkgs.nixlore.dev>
+In-Reply-To: <554674@nixpkgs.nixlore.dev>
+References: <554674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554703#issuecomment-5356716901
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554674#issuecomment-5356738245
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@tallesCoelho wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tallesCoelho is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tallesCoelho is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 554703 --additional-package wordpress.tests`
-Commit: `f6f1e6c3bb17c24769713ca3d7688b4c87150667`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 22 packages built:
-
-- wordpress (wordpress_7_1)
-- wordpress.tests.wordpress
-- wordpressPackages.plugins.akismet
-- wordpressPackages.plugins.breeze
-- wordpressPackages.plugins.cookie-notice
-- wordpressPackages.plugins.gutenberg
-- wordpressPackages.plugins.jetpack
-- wordpressPackages.plugins.lightbox-photoswipe
-- wordpressPackages.plugins.login-lockdown
-- wordpressPackages.plugins.mailpoet
-- wordpressPackages.plugins.sqlite-database-integration
-- wordpressPackages.plugins.webp-converter-for-media
-- wordpressPackages.plugins.wordpress-seo
-- wordpressPackages.plugins.worker
-- wordpressPackages.plugins.wp-fastest-cache
-- wordpressPackages.plugins.wpforms-lite
-- wordpressPackages.themes.twentynineteen
-- wordpressPackages.themes.twentytwenty
-- wordpressPackages.themes.twentytwentyfour
-- wordpressPackages.themes.twentytwentyone
-- wordpressPackages.themes.twentytwentythree
-- wordpressPackages.themes.twentytwentytwo
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
