@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_webkitgtk=5F6=5F0:_2.5?= =?utf-8?q?2.5_=E2=86=92_2.52.6?=
-Date: Thu, 20 Aug 2026 15:08:14 +0000
-Message-ID: <554612.closed.1787238494@nixpkgs.nixlore.dev>
+Date: Thu, 20 Aug 2026 15:08:16 +0000
+Message-ID: <554612.reopened.1787238496@nixpkgs.nixlore.dev>
 In-Reply-To: <554612@nixpkgs.nixlore.dev>
 References: <554612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
