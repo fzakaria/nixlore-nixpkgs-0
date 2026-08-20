@@ -1,15 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eiskasten" <eiskasten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-state-metrics: 2.19.1 -> 2.20.0
-Date: Thu, 20 Aug 2026 06:53:37 +0000
-Message-ID: <553948.merged.1787208817@nixpkgs.nixlore.dev>
-In-Reply-To: <553948@nixpkgs.nixlore.dev>
-References: <553948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/acme: Add renewal fail config option
+Date: Thu, 20 Aug 2026 07:01:47 +0000
+Message-ID: <553704.rc3819319633@nixpkgs.nixlore.dev>
+In-Reply-To: <553704.rc3808245879@nixpkgs.nixlore.dev>
+References: <553704@nixpkgs.nixlore.dev> <553704.rc3808245879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553948
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553704#discussion_r3819319633
+X-GitHub-Login: eiskasten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8bfa107748a7b61732abb9d38cbdf2da85baff8d.
+> diff --git a/nixos/modules/security/acme/default.nix b/nixos/modules/security/acme/default.nix
+> @@ -1085,6 +1097,11 @@ in
+>        [ "security" "acme" "defaults" "renewInterval" ]
+>        (config: config.security.acme.renewInterval)
+>      )
+> +    (lib.mkChangedOptionModule
+> +      [ "security" "acme" "renewIntervalFailed" ]
+> +      [ "security" "acme" "defaults" "renewIntervalFailed" ]
+> +      (config: config.security.acme.renewIntervalFailed)
+> +    )
+
+i see. you are right, i removed it
