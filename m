@@ -1,27 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "vasilvestre" <vasilvestre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libreqos: init at 2.2
-Date: Thu, 20 Aug 2026 15:59:27 +0000
-Message-ID: <549846.rc3823223092@nixpkgs.nixlore.dev>
-In-Reply-To: <549846.rc3822870193@nixpkgs.nixlore.dev>
-References: <549846@nixpkgs.nixlore.dev> <549846.rc3822870193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.blackfire: 2026.7.1 -> 2026.8.1
+Date: Thu, 20 Aug 2026 17:40:14 +0000
+Message-ID: <549799.c5359540192@nixpkgs.nixlore.dev>
+In-Reply-To: <549799@nixpkgs.nixlore.dev>
+References: <549799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549846#discussion_r3823223092
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549799#issuecomment-5359540192
+X-GitHub-Login: vasilvestre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libreqos/package.nix b/pkgs/by-name/li/libreqos/package.nix
-> @@ -0,0 +1,184 @@
-> [...]
-> +  cargoBuildFlags = [
-> +    "--workspace"
-> +    "--exclude"
-> +    "lqos_rs"
-> +  ];
-> +
-> +  postPatch = ''
-> +    echo 'fn main() { println!("cargo:rustc-env=GIT_HASH=${finalAttrs.src.tag}"); }' > lqosd/build.rs
-
-nah, I mean if there are other stuff happening in build.rs later
+Superseeded
