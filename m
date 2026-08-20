@@ -1,15 +1,19 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/nvidia: Clean and fix NVIDIA module parameters example
-Date: Thu, 20 Aug 2026 09:11:24 +0000
-Message-ID: <554389.c5353839525@nixpkgs.nixlore.dev>
-In-Reply-To: <554389@nixpkgs.nixlore.dev>
-References: <554389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylitterbot: fix tests on Darwin
+Date: Thu, 20 Aug 2026 09:12:47 +0000
+Message-ID: <554391.r4981027966@nixpkgs.nixlore.dev>
+In-Reply-To: <554391@nixpkgs.nixlore.dev>
+References: <554391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554389#issuecomment-5353839525
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554391#pullrequestreview-4981027966
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, I see that you guys have reviewed this file recently, which is why I'd like to ask for a review :)
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
