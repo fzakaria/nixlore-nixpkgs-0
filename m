@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint: 2.12.2 -> 2.13.1
-Date: Thu, 20 Aug 2026 15:16:05 +0000
-Message-ID: <554561.c5357897261@nixpkgs.nixlore.dev>
-In-Reply-To: <554561@nixpkgs.nixlore.dev>
-References: <554561@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_webkitgtk=5F6=5F0:_2.5?= =?utf-8?q?2.5_=E2=86=92_2.52.6?=
+Date: Thu, 20 Aug 2026 15:17:27 +0000
+Message-ID: <554612.c5357915405@nixpkgs.nixlore.dev>
+In-Reply-To: <554612@nixpkgs.nixlore.dev>
+References: <554612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554561#issuecomment-5357897261
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554612#issuecomment-5357915405
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This technically produces a different binary from #554539 since this is built with go 1.27, which is more usual for how this package has been maintained than the ryantm PR.
-
-That is not the point. golangci-lint must be built with 1.27 to support 1.27, but due to too many internalities we cannot just track the latest version.
+Uhh what is happening here
