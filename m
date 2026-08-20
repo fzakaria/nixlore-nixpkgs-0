@@ -1,21 +1,27 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lookout: init at 0.3.11
-Date: Thu, 20 Aug 2026 14:37:07 +0000
-Message-ID: <553214.c5357393035@nixpkgs.nixlore.dev>
-In-Reply-To: <553214@nixpkgs.nixlore.dev>
-References: <553214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: fix interpreter paths in contrib scripts
+Date: Thu, 20 Aug 2026 15:43:36 +0000
+Message-ID: <553198.rc3823096386@nixpkgs.nixlore.dev>
+In-Reply-To: <553198.patch.1e8e68e5a934@nixpkgs.nixlore.dev>
+References: <553198@nixpkgs.nixlore.dev> <553198.patch.1e8e68e5a934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553214#issuecomment-5357393035
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553198#discussion_r3823096386
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looks good overall. needs a rebase before merge though:
-- keep 2 commits total:
-  - `maintainers: add cloudglides`
-  - package init commit
-  (per [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions))
+> diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
+> @@ -353,6 +353,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      ln -s $out/share/git/contrib/completion/git-prompt.sh $out/share/bash-completion/completions/
+> +  ''
+> +
+> +  + lib.optionalString perlSupport ''
+> +
+> +    substituteInPlace $out/share/git/contrib/git-jump/git-jump \
+> +      --replace-fail "perl -ne '" "${lib.getExe perlPackages.perl} -ne '" \
+> +      --replace-fail "perl -pe '" "${lib.getExe perlPackages.perl} -pe '"
 
-also take a pass through the [pr template](https://github.com/NixOS/nixpkgs/blob/master/.github/PULL_REQUEST_TEMPLATE.md)
+Seems to me like this would be better achieved by wrapping `git-jump` using `makeWrapper` to make sure `perl` is in the `PATH`.
