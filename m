@@ -1,17 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/testing: skip `systemd-machine-id-commit` on nspawn containers
-Date: Thu, 20 Aug 2026 10:11:10 +0000
-Message-ID: <554436.c5354485820@nixpkgs.nixlore.dev>
-In-Reply-To: <554436@nixpkgs.nixlore.dev>
-References: <554436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.hoogleWithPackages: use structuredAttrs instead of passAsFile
+Date: Thu, 20 Aug 2026 10:15:17 +0000
+Message-ID: <554323.merged.1787220917@nixpkgs.nixlore.dev>
+In-Reply-To: <554323@nixpkgs.nixlore.dev>
+References: <554323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554436#issuecomment-5354485820
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554323
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if we should fix this in systemd instead. I'm gonna chat with upstream.
-
-This change would break things like testing first-boot semantics
+Merged into master as 9c82e81f87057b3ab70b51980660911221534297.
