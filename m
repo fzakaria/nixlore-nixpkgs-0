@@ -1,58 +1,19 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dt: 1.3.1-unstable-2024-07-16 -> 1.3.1-unstable-2025-06-20, zig_0_13 -> zig_0_14
-Date: Thu, 20 Aug 2026 11:12:00 +0000
-Message-ID: <554664.patch.dc841405b1c3@nixpkgs.nixlore.dev>
-In-Reply-To: <554664@nixpkgs.nixlore.dev>
-References: <554664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rgrc: enable __structuredAttrs
+Date: Thu, 20 Aug 2026 11:17:35 +0000
+Message-ID: <554569.c5355138002@nixpkgs.nixlore.dev>
+In-Reply-To: <554569@nixpkgs.nixlore.dev>
+References: <554569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554664/commits/dc841405b1c3b02b95389bd0978953fdf9ca40cc
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554569#issuecomment-5355138002
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://github.com/so-dang-cool/dt/compare/0d16ca2867131e99a93a412231465cf68f2e594f...7b87e3e012439179772617814cb7d001928d6868
+> The PR title and commit message are a bit vague. Since this change specifically enables __structuredAttrs, could you update both to something more descriptive, e.g. 
+> 
+> 'rgrc: enable structuredAttrs' ?
 
-zig 0.13 will soon be removed from nixpkgs as it depends on llvm 18. dt
-needs to be updated to a newer zig version, and this has been done
-upstream, but a release has not yet been cut. accordingly, we update to
-the latest upstream commit in order to get support for zig 0.14.
----
- pkgs/by-name/dt/dt/package.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
-
-diff --git a/pkgs/by-name/dt/dt/package.nix b/pkgs/by-name/dt/dt/package.nix
-index 0e1211ca2de3..27c77c04b833 100644
---- a/pkgs/by-name/dt/dt/package.nix
-+++ b/pkgs/by-name/dt/dt/package.nix
-@@ -2,24 +2,21 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  testers,
--  zig_0_13,
-+  zig_0_14,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dt";
--  version = "1.3.1-unstable-2024-07-16";
-+  version = "1.3.1-unstable-2025-06-20";
- 
-   src = fetchFromGitHub {
-     owner = "so-dang-cool";
-     repo = "dt";
--    rev = "0d16ca2867131e99a93a412231465cf68f2e594f";
--    hash = "sha256-pfTlOMJpOPbXZaJJvOKDUyCZxFHNLRRUteJFWT9IKOU=";
-+    rev = "7b87e3e012439179772617814cb7d001928d6868";
-+    hash = "sha256-m3tpnPzgkZw7PR9+bnjbKWcvyfO91F0pucSLRJgiHhw=";
-   };
- 
--  nativeBuildInputs = [ zig_0_13 ];
--
--  passthru.tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
-+  nativeBuildInputs = [ zig_0_14 ];
- 
-   meta = {
-     homepage = "https://dt.plumbing";
+That's reasonable, but I think life is too short to worry about things like this ;). I think modernize is accurate and correct
