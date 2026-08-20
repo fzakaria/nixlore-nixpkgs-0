@@ -1,61 +1,47 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "alexneargarder" <alexneargarder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.kornia-rs: speed up tests with xdist
-Date: Thu, 20 Aug 2026 04:07:42 +0000
-Message-ID: <554581.c5351231007@nixpkgs.nixlore.dev>
-In-Reply-To: <554581@nixpkgs.nixlore.dev>
-References: <554581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bluebubbles: 1.15.7 -> 2.1.1
+Date: Thu, 20 Aug 2026 04:10:19 +0000
+Message-ID: <554585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554581#issuecomment-5351231007
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554585
+X-GitHub-Login: alexneargarder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+https://github.com/BlueBubblesApp/bluebubbles-app/releases/tag/v2.1.1%2B91
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+2.x is a rewrite of the app. It needs flutter 3.44. Bumped objectbox and the prebuilt objectbox-c to 5.3.1.
 
-Command: `nixpkgs-review pr 554581`
-Commit: [`08b9ff7e61ef8613ddd9695199a4b5e580b002e7`](https://github.com/NixOS/nixpkgs/commit/08b9ff7e61ef8613ddd9695199a4b5e580b002e7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/08b9ff7e61ef8613ddd9695199a4b5e580b002e7..pull/554581/head))
-Merge: [`652bc6187a99256cb3ff08d70986f6d32adbf234`](https://github.com/NixOS/nixpkgs/commit/652bc6187a99256cb3ff08d70986f6d32adbf234)
+The rewrite added a forked ffmpeg_kit plugin that downloads a prebuilt ffmpeg bundle at configure time, so I prefetch it and pass it in through the plugin's `FFMPEGKIT_LOCAL_DIR`. On aarch64 there is no bundle and the plugin builds without native ffmpeg, same as upstream's own aarch64 release.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/32329777288/attempts/1
+Added lgpl3Only for the ffmpeg bundle and unfree for the objectbox core blob to license. 1.15.7 already fails to eval with `allowUnfree = false` because of objectbox. Narrowed platforms to x86_64/aarch64 since that's all objectbox-c is built for.
 
----
-### `x86_64-linux`
+Tested against a real server. Settings and database migrate from 1.15.7 fine, message sync works.
 
-  :white_check_mark: 7 packages built:
+@zacharyweiss
 
-- comfyui
-- python313Packages.k-diffusion
-- python313Packages.kornia
-- python313Packages.kornia-rs
-- python314Packages.k-diffusion
-- python314Packages.kornia
-- python314Packages.kornia-rs
+## Things done
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- comfyui
-- python313Packages.k-diffusion
-- python313Packages.kornia
-- python313Packages.kornia-rs
-- python314Packages.k-diffusion
-- python314Packages.kornia
-- python314Packages.kornia-rs
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) in [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)
+  - [ ] [Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) at `passthru.tests`
+  - [ ] Tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test) for functions and "core" functionality
+- [ ] Ran [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review#usage) on this PR
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module
+  - [ ] Module update: when the change is significant
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.k-diffusion
-- python313Packages.kornia
-- python313Packages.kornia-rs
-- python314Packages.k-diffusion
-- python314Packages.kornia
-- python314Packages.kornia-rs
+GitHub: https://github.com/NixOS/nixpkgs/pull/554585
+base-commit: 34ddcf210f7d1146901e40147d0c8b43cb308cb8
