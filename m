@@ -1,42 +1,90 @@
-From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
+From: "sg-qwt" <sg-qwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ly: add update script
-Date: Thu, 20 Aug 2026 01:14:22 +0000
-Message-ID: <554553.patch.c4828a2b56d0@nixpkgs.nixlore.dev>
-In-Reply-To: <554553@nixpkgs.nixlore.dev>
-References: <554553@nixpkgs.nixlore.dev>
+Subject: babashka: support for Arena.ofShared is not active
+Date: Thu, 20 Aug 2026 01:25:50 +0000
+Message-ID: <554555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554553/commits/c4828a2b56d0e2c6b6886ab4135295e315b1b4a2
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554555
+X-GitHub-Login: sg-qwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ly/ly/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ly/ly/package.nix b/pkgs/by-name/ly/ly/package.nix
-index 6c86c7851c70..2bdb8742db27 100644
---- a/pkgs/by-name/ly/ly/package.nix
-+++ b/pkgs/by-name/ly/ly/package.nix
-@@ -9,6 +9,7 @@
-   versionCheckHook,
-   x11Support ? true,
-   zig_0_16,
-+  nix-update-script,
- }:
- let
-   zig = zig_0_16;
-@@ -54,7 +55,10 @@ stdenv.mkDerivation (finalAttrs: {
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
--  passthru.tests = { inherit (nixosTests) ly; };
-+  passthru = {
-+    tests = { inherit (nixosTests) ly; };
-+    updateScript = nix-update-script { };
-+  };
- 
-   meta = {
-     description = "TUI display manager";
+- Unstable (26.11)
+
+### Describe the bug
+
+bb repl broken in latest version due to jline, unable to ctrl-d or ctld-c, etc
+```
+> bb
+Babashka v1.13.219
+Type :repl/help for help
+user=>
+Support for Arena.ofShared is not active: enable with -H:+SharedArenaSupport
+Support for Arena.ofShared is not active: enable with -H:+SharedArenaSupport
+Support for Arena.ofShared is not active: enable with -H:+SharedArenaSupport
+Support for Arena.ofShared is not active: enable with -H:+SharedArenaSupport
+```
+
+need to update build script params to enable SharedArenaSupport:
+https://github.com/babashka/babashka/commit/89c83483744af803f8d67f124feb74328d185092
+
+
+### Steps to reproduce
+
+n/a
+
+### Expected behaviour
+
+n/a
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ n/a
+
+### Notify maintainers
+
+@bandresen
+@bhougland
+@deejayem
+@DerGuteMoritz
+@jlesquembre
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/554555
