@@ -1,27 +1,17 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sforzando: init at 1.982
-Date: Thu, 20 Aug 2026 08:43:06 +0000
-Message-ID: <553636.c5353525105@nixpkgs.nixlore.dev>
-In-Reply-To: <553636@nixpkgs.nixlore.dev>
-References: <553636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naps2: set target framework to net10.0
+Date: Thu, 20 Aug 2026 09:29:07 +0000
+Message-ID: <554019.r4981175163@nixpkgs.nixlore.dev>
+In-Reply-To: <554019@nixpkgs.nixlore.dev>
+References: <554019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553636#issuecomment-5353525105
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554019#pullrequestreview-4981175163
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 553636 --pkgs=pkgsCross.aarch64-multiplatform --package sforzando`
-Commit: `efa6169cc7f20105a31309fa893ada8dc4751409`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pkgsCross.aarch64-multiplatform.sforzando
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>
