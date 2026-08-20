@@ -1,32 +1,29 @@
 From: "landure" <landure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] voxtype: add OSD frontends, fix PATH wrapping, enable upstream features
-Date: Thu, 20 Aug 2026 06:40:31 +0000
-Message-ID: <542882.rc3819203060@nixpkgs.nixlore.dev>
-In-Reply-To: <542882.patch.4fc740f622b7@nixpkgs.nixlore.dev>
-References: <542882@nixpkgs.nixlore.dev> <542882.patch.4fc740f622b7@nixpkgs.nixlore.dev>
+Date: Thu, 20 Aug 2026 06:46:48 +0000
+Message-ID: <542882.rc3819238694@nixpkgs.nixlore.dev>
+In-Reply-To: <542882@nixpkgs.nixlore.dev>
+References: <542882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542882#discussion_r3819203060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542882#discussion_r3819238694
 X-GitHub-Login: landure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vo/voxtype/package.nix b/pkgs/by-name/vo/voxtype/package.nix
-> @@ -162,6 +175,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
->          --prefix LD_LIBRARY_PATH : "${lib.getLib onnxruntime}/lib"
->        ''}
->    ''
-> +  + lib.optionalString osdNativeSupport ''
-> +    wrapProgram $out/bin/voxtype-osd-native \
-> +      --prefix LD_LIBRARY_PATH : "${
-> +        lib.makeLibraryPath [
-> +          vulkan-loader
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -3003,8 +3003,14 @@ with pkgs;
+> [...]
+> +  voxtype-vulkan = callPackage ../by-name/vo/voxtype/package.nix {
+> +    vulkanSupport = true;
+> +    osdGtk4Support = true;
+> +  };
+> +  voxtype-onnx = callPackage ../by-name/vo/voxtype/package.nix {
+> +    onnxSupport = true;
+> +    osdGtk4Support = true;
+> +  };
 
-`vulkan-loader` should only be used if `vulkanSupport` is `true`
+what if i want `voxtype-vulkan` with `osd-native` ?
 
-```nix
- lib.makeLibraryPath ([ wayland ]  ++ lib.optional vulkanSupport vulkan-loader);
-```
-
-Thank you for your work.
+Would it be relevant to add `voxtype-vulkan-osd-native` and `voxtype-onnx-osd-native` packages ?
