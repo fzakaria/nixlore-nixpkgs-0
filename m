@@ -1,17 +1,17 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lookout: init at 0.3.11
-Date: Thu, 20 Aug 2026 19:43:52 +0000
-Message-ID: <553214.r4986719853@nixpkgs.nixlore.dev>
-In-Reply-To: <553214@nixpkgs.nixlore.dev>
-References: <553214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/traefik: update and revamp module
+Date: Thu, 20 Aug 2026 20:18:16 +0000
+Message-ID: <553100.c5361192267@nixpkgs.nixlore.dev>
+In-Reply-To: <553100@nixpkgs.nixlore.dev>
+References: <553100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553214#pullrequestreview-4986719853
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553100#issuecomment-5361192267
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7429
