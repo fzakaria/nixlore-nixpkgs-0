@@ -1,17 +1,16 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsignal-jni: move env variables into env
-Date: Thu, 20 Aug 2026 20:00:52 +0000
-Message-ID: <554442.r4986853176@nixpkgs.nixlore.dev>
-In-Reply-To: <554442@nixpkgs.nixlore.dev>
-References: <554442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_26: 1.26.6 -> 1.26.7
+Date: Thu, 20 Aug 2026 20:02:07 +0000
+Message-ID: <554369.c5361031212@nixpkgs.nixlore.dev>
+In-Reply-To: <554369@nixpkgs.nixlore.dev>
+References: <554369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554442#pullrequestreview-4986853176
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554369#issuecomment-5361031212
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: notklea <notklea@users.noreply.github.com>
+Successfully created backport PR for `staging-26.05`:
+- #554802
