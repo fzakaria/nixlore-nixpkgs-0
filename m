@@ -1,17 +1,15 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: fix interpreter paths in contrib scripts
-Date: Thu, 20 Aug 2026 15:44:33 +0000
-Message-ID: <553198.r4984674029@nixpkgs.nixlore.dev>
-In-Reply-To: <553198@nixpkgs.nixlore.dev>
-References: <553198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lookout: init at 0.3.11
+Date: Thu, 20 Aug 2026 17:35:42 +0000
+Message-ID: <553214.c5359491047@nixpkgs.nixlore.dev>
+In-Reply-To: <553214@nixpkgs.nixlore.dev>
+References: <553214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553198#pullrequestreview-4984674029
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553214#issuecomment-5359491047
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thank you for this tidying! One comment from me in addition to the one from @SandaruKasa, but this is just making things slightly more idiomatic rather than anything fundamental.
+@cloudglides look like there's a new version (0.3.11) of this package
