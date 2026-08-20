@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] publicsuffix-list: 0-unstable-2026-07-25 -> 0-unstable-2026-08-14
-Date: Thu, 20 Aug 2026 07:05:59 +0000
-Message-ID: <554614.patch.b120c4cd31be@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_058/100]_boost-build:_enable_strictDeps,_enable_structur?= =?utf-8?q?edAttrs,_modernize_(#5=E2=80=A6?=
+Date: Thu, 20 Aug 2026 07:06:00 +0000
+Message-ID: <554614.patch.b7b162fa4ba7@nixpkgs.nixlore.dev>
 In-Reply-To: <554614@nixpkgs.nixlore.dev>
 References: <554614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554614/commits/b120c4cd31beae0905cdbae44422175e0dac6f3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554614/commits/b7b162fa4ba7c4260c2ce0e344b48824eadcef48
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/publicsuffix-list/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pu/publicsuffix-list/package.nix b/pkgs/by-name/pu/publicsuffix-list/package.nix
-index d6c15745fa64..7eea2c3139bd 100644
---- a/pkgs/by-name/pu/publicsuffix-list/package.nix
-+++ b/pkgs/by-name/pu/publicsuffix-list/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "publicsuffix-list";
--  version = "0-unstable-2026-07-25";
-+  version = "0-unstable-2026-08-14";
- 
-   src = fetchFromGitHub {
-     owner = "publicsuffix";
-     repo = "list";
--    rev = "e1b8015c3b2f0f4f8c18659c2480fc1a22c07b20";
--    hash = "sha256-F+OmANpg7I4dBFL7PM3oJlhpDzfxrRTfo+50lQHdU2M=";
-+    rev = "a77cfe0674a4b05c6e2448c01f3cb2c965a1b6d8";
-+    hash = "sha256-b/8hOFxgnoGQHGfgZ3Xz8H4Gu5ssxwHOCHswX2uQHMc=";
-   };
- 
-   dontBuild = true;
+[nixlore: commit b7b162fa4ba7c4260c2ce0e344b48824eadcef48 is a merge and has no patch of its own.]
