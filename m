@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deepmerge: 2.1.0 -> 3.0
-Date: Thu, 20 Aug 2026 14:24:42 +0000
-Message-ID: <554704.merged.1787235882@nixpkgs.nixlore.dev>
-In-Reply-To: <554704@nixpkgs.nixlore.dev>
-References: <554704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pdfding: 1.12.0 -> 1.13.0
+Date: Thu, 20 Aug 2026 14:26:36 +0000
+Message-ID: <554681.merged.1787235996@nixpkgs.nixlore.dev>
+In-Reply-To: <554681@nixpkgs.nixlore.dev>
+References: <554681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554704
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554681
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5d8ac68d5ffdee5406286ee751d101548d16470.
+Merged into release-26.05 as 3a022f4ca7b6329807e9cefe16b30cc07da1940f.
