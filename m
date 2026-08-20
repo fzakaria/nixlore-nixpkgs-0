@@ -1,8 +1,8 @@
 From: "thetayloredman" <thetayloredman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dcpomatic: init at 2.19.1
-Date: Thu, 20 Aug 2026 22:12:10 +0000
-Message-ID: <554828.closed.1787263930@nixpkgs.nixlore.dev>
+Date: Thu, 20 Aug 2026 22:12:13 +0000
+Message-ID: <554828.reopened.1787263933@nixpkgs.nixlore.dev>
 In-Reply-To: <554828@nixpkgs.nixlore.dev>
 References: <554828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
