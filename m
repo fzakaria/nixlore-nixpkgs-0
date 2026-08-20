@@ -1,42 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] catch2: enable structuredAttrs, use tag/hash
-Date: Thu, 20 Aug 2026 07:05:24 +0000
-Message-ID: <554614.patch.a512cc03d660@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] eigen: enable strictDeps
+Date: Thu, 20 Aug 2026 07:05:25 +0000
+Message-ID: <554614.patch.63c29e785dc5@nixpkgs.nixlore.dev>
 In-Reply-To: <554614@nixpkgs.nixlore.dev>
 References: <554614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554614/commits/a512cc03d66083c8ea983b7c9c22381a12cb0199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554614/commits/63c29e785dc57df76a0923c0bce3223b552d3121
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/catch2/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/ei/eigen/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/ca/catch2/package.nix b/pkgs/by-name/ca/catch2/package.nix
-index 3e45188b1c63..1565a2d1ae73 100644
---- a/pkgs/by-name/ca/catch2/package.nix
-+++ b/pkgs/by-name/ca/catch2/package.nix
-@@ -12,8 +12,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "catchorg";
-     repo = "Catch2";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-XnT2ziES94Y4uzWmaxSw7nWegJFQjAqFUG8PkwK5nLU=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-XnT2ziES94Y4uzWmaxSw7nWegJFQjAqFUG8PkwK5nLU=";
-   };
+diff --git a/pkgs/by-name/ei/eigen/package.nix b/pkgs/by-name/ei/eigen/package.nix
+index c127636f24c3..811cfc4414ac 100644
+--- a/pkgs/by-name/ei/eigen/package.nix
++++ b/pkgs/by-name/ei/eigen/package.nix
+@@ -40,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
+     ctestCheckHook
+   ];
  
-   nativeBuildInputs = [ cmake ];
-@@ -22,6 +22,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cmakeFlags = [ "-H.." ];
- 
-+  __structuredAttrs = true;
++  strictDeps = true;
 +
-   meta = {
-     description = "Multi-paradigm automated test framework for C++ and Objective-C (and, maybe, C)";
-     homepage = "http://catch-lib.net";
+   cmakeFlags = [
+     (lib.cmakeBool "EIGEN_LEAVE_TEST_IN_ALL_TARGET" true) # Build tests in parallel
+   ];
