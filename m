@@ -1,15 +1,19 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "sotormd" <sotormd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-pages.services.default: init
-Date: Thu, 20 Aug 2026 12:36:40 +0000
-Message-ID: <554366.c5355971586@nixpkgs.nixlore.dev>
-In-Reply-To: <554366@nixpkgs.nixlore.dev>
-References: <554366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kloak: 0.8.9-1 -> 0.9.0-1
+Date: Thu, 20 Aug 2026 12:40:45 +0000
+Message-ID: <554513.r4982783668@nixpkgs.nixlore.dev>
+In-Reply-To: <554513@nixpkgs.nixlore.dev>
+References: <554513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554366#issuecomment-5355971586
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554513#pullrequestreview-4982783668
+X-GitHub-Login: sotormd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @bartoostveen since they use git-pages extensively as well, and probably have some opinions on this. Will look at this later.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: sotormd <sotormd@users.noreply.github.com>
