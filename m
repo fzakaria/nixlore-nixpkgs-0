@@ -1,15 +1,15 @@
-From: "jchv" <jchv@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruffle: 0.2.0-nightly-2026-04-23 -> 0.2.0-nightly-2026-05-18
-Date: Sun, 16 Aug 2026 20:10:05 +0000
-Message-ID: <518733.c5309440008@nixpkgs.nixlore.dev>
-In-Reply-To: <518733@nixpkgs.nixlore.dev>
-References: <518733@nixpkgs.nixlore.dev>
+Subject: Re: Anytype : not deploy correctly on NixOS 25.11 (no menu entry, duplicate dock with whatsapp-electron)
+Date: Thu, 20 Aug 2026 22:17:11 +0000
+Message-ID: <518769.c5362676457@nixpkgs.nixlore.dev>
+In-Reply-To: <518769@nixpkgs.nixlore.dev>
+References: <518769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/518733#issuecomment-5309440008
-X-GitHub-Login: jchv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518769#issuecomment-5362676457
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually there already is one, #543755. I have fallen a bit behind on nixpkgs notifications but I gave it a review just now.
+Still exists today on unstable.
