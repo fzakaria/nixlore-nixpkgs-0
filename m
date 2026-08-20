@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "xieve" <xieve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] normaliz: 3.11.0 -> 3.11.1
-Date: Sat, 15 Aug 2026 21:34:45 +0000
-Message-ID: <486288.merged.1786829685@nixpkgs.nixlore.dev>
-In-Reply-To: <486288@nixpkgs.nixlore.dev>
-References: <486288@nixpkgs.nixlore.dev>
+Subject: Re: nixos/networking/syncthing: syncthing doesn't write the configuration properly
+Date: Thu, 20 Aug 2026 14:44:38 +0000
+Message-ID: <486224.c5357486913@nixpkgs.nixlore.dev>
+In-Reply-To: <486224@nixpkgs.nixlore.dev>
+References: <486224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486288
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/486224#issuecomment-5357486913
+X-GitHub-Login: xieve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e1ac55fc509f2fb25296685fa7d3f29adc3f10e.
+#394405 might be related
