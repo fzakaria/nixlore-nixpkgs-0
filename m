@@ -1,40 +1,36 @@
-From: "ennnnnvy" <ennnnnvy@users.noreply.github.com>
+From: "ennnvy" <nv@m-labs.ph>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.qasync: disable failing tests with pytest9
-Date: Thu, 20 Aug 2026 04:19:56 +0000
-Message-ID: <554586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.qasync: disable failing tests with pytest9
+Date: Thu, 20 Aug 2026 04:19:57 +0000
+Message-ID: <554586.patch.f7fb6a213cef@nixpkgs.nixlore.dev>
+In-Reply-To: <554586@nixpkgs.nixlore.dev>
+References: <554586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554586/commits/f7fb6a213cefe93e38820554053a940f445a313f
 X-GitHub-Login: ennnnnvy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-
-Added `test_no_stale_reference_as_argument` and `test_no_stale_reference_as_result` to disabledTests, which fail due to a [`Pytest 9` incompatibility.](https://github.com/CabbageDevelopment/qasync/issues/178)
-
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554586
-base-commit: 8f72177498f21a9b246d493f7d732cd93860473d
+ pkgs/development/python-modules/qasync/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/qasync/default.nix b/pkgs/development/python-modules/qasync/default.nix
+index db54bb345ed2..ff991738d113 100644
+--- a/pkgs/development/python-modules/qasync/default.nix
++++ b/pkgs/development/python-modules/qasync/default.nix
+@@ -40,6 +40,13 @@ buildPythonPackage rec {
+     "tests/test_run.py"
+   ];
+ 
++  # qasync fails these tests due to a compatibility issue with Pytest 9:
++  # https://github.com/CabbageDevelopment/qasync/issues/178
++  disabledTests = [
++    "test_no_stale_reference_as_argument"
++    "test_no_stale_reference_as_result"
++  ];
++
+   meta = {
+     description = "Allows coroutines to be used in PyQt/PySide applications by providing an implementation of the PEP 3156 event-loop";
+     homepage = "https://github.com/CabbageDevelopment/qasync";
