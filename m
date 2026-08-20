@@ -1,15 +1,15 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/i2pd: fix config check for yggdrasil-only setups
-Date: Thu, 20 Aug 2026 16:35:35 +0000
-Message-ID: <554625.reopened.1787243735@nixpkgs.nixlore.dev>
-In-Reply-To: <554625@nixpkgs.nixlore.dev>
-References: <554625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clj-kondo: fix startup crash with GraalVM >= 25.1
+Date: Thu, 20 Aug 2026 16:35:40 +0000
+Message-ID: <554730.c5358848195@nixpkgs.nixlore.dev>
+In-Reply-To: <554730@nixpkgs.nixlore.dev>
+References: <554730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554625
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554730#issuecomment-5358848195
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Blah. I pushed wrong. Sorry. Will fix.
