@@ -1,57 +1,58 @@
-From: "josh" <joshzhaa@gmail.com>
+From: "blokyk" <blokyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] golangci-lint: 2.12.2 -> 2.13.0
-Date: Thu, 20 Aug 2026 01:48:57 +0000
-Message-ID: <554561.patch.f63564163d49@nixpkgs.nixlore.dev>
-In-Reply-To: <554561@nixpkgs.nixlore.dev>
-References: <554561@nixpkgs.nixlore.dev>
+Subject: lib.filesystem.packagesFromDirectoryRecursive: `callPackage` is required but unused when `newScope` is given
+Date: Thu, 20 Aug 2026 01:57:26 +0000
+Message-ID: <554562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554561/commits/f63564163d49383eaddf89f826c528802840dd7f
-X-GitHub-Login: joshzhaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554562
+X-GitHub-Login: blokyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/golangci/golangci-lint/releases/tag/v2.13.0
-Changelog: https://github.com/golangci/golangci-lint/releases/tag/v2.13.1
-Diff: https://github.com/golangci/golangci-lint/compare/v2.12.2...v2.13.1
----
- pkgs/by-name/go/golangci-lint/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+The `lib.filesystem.packagesFromDirectoryRecursive` function has the `callPackage` parameter be required, but this is misleading, since passing `newScope` will actually make it completely unused in most cases:
 
-diff --git a/pkgs/by-name/go/golangci-lint/package.nix b/pkgs/by-name/go/golangci-lint/package.nix
-index b1449652acfc..f8bb4241f2b3 100644
---- a/pkgs/by-name/go/golangci-lint/package.nix
-+++ b/pkgs/by-name/go/golangci-lint/package.nix
-@@ -4,7 +4,7 @@
-   # rather than buildGoLatestModule.
-   # This can be bumped when the release notes of golangci-lint detail support for
-   # new version of go.
--  buildGo126Module,
-+  buildGo127Module,
-   buildPackages,
-   fetchFromGitHub,
-   installShellFiles,
-@@ -12,18 +12,18 @@
-   stdenv,
- }:
- 
--buildGo126Module (finalAttrs: {
-+buildGo127Module (finalAttrs: {
-   pname = "golangci-lint";
--  version = "2.12.2";
-+  version = "2.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "golangci";
-     repo = "golangci-lint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qR7fp1x2S+EwEAcplRHTvA3jWwLr/XSiYKSZtAwkrNU=";
-+    hash = "sha256-8nWHSMAwIILfKMPfxWKMimxWt9N+kUsZEAaoAOPbRBE=";
-   };
- 
--  vendorHash = "sha256-AG5wtLwWLz55bdp1oi3cW+9O3yj1W1P7MV9zxym7Pb4=";
-+  vendorHash = "sha256-yZRqfht5rY2yyoZNtYttE57sB7EYjk71yrKw8dLYzNk=";
- 
-   subPackages = [ "cmd/golangci-lint" ];
- 
+## Steps to reproduce
+```sh
+$ tree
+.
+├── default.nix
+└── pkgs
+    ├── bar
+    │   └── package.nix
+    └── foo
+        └── package.nix
+
+```
+```nix
+# default.nix
+with import <nixpkgs> {};
+lib.packagesFromDirectoryRecursive {
+  inherit newScope;
+  callPackage = throw "nope";
+  directory = ./pkgs;
+}
+```
+## Actual behavior
+
+The above code somehow run just fine, as long as `pkgs` doesn't contain a `package.nix` file, which in most cases it doesn't (otherwise, users would probably reach for `callPackage ./pkgs/package.nix {}` instead). In reality, `lib.callPackageWith` will be used, instead of the specified `callPackage` (which makes sense, because currently the signature requires a `lib.callPackage`-like function, not a `lib.callPackageWith`-like one).
+
+## Expected behavior
+
+Either the `callPackage` specified is actually used, or a warning is printed if it goes unused. It also stops being a required argument, and instead just gets a normal error if it's required, just like the `newScope` argument already works.
+
+## Additional context
+
+It seems like somewhat of a design mistake that the parameter is `callPackage` instead of `callPackageWith`, but maybe it's an historical leftover? It looks like [a few uses of this function](https://github.com/search?q=language%3Anix+%22packagesFromDirectoryRecursive%22&type=code) already just set `callPackage` to an application of `callPackagesWith`, and it's a very easy thing to do anyway for the end-user. (Note that the previously linked code search also shows quite a few uses of `callPackage` and `newScope` being combined despite the previously shown uselessness of that!)
+
+Ideally, the above call would be something like this instead:
+```nix
+packagesFromDirectoryRecursive {
+  callPackageWith = ...;
+  directory = ./pkgs;
+}
+```
+and the `newScope` would be automatically created based on how `pkgs.newScope` works, but with the specified `callPackageWith`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/554562
