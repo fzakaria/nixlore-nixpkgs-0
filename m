@@ -1,54 +1,31 @@
-From: "Johan Herland" <johan@herland.net>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] hdrhistogram_c: fix pkgsStatic build
-Date: Thu, 20 Aug 2026 16:37:27 +0000
-Message-ID: <554736.patch.2dcf8cfd1b1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] gnugrep: enable strictDeps
+Date: Thu, 20 Aug 2026 16:37:28 +0000
+Message-ID: <554736.patch.cf9d301a12fb@nixpkgs.nixlore.dev>
 In-Reply-To: <554736@nixpkgs.nixlore.dev>
 References: <554736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/2dcf8cfd1b1d33832f9fc18b1f176a9690fcb5ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/cf9d301a12fb06ecd719980f01380467b509230c
 X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pkgsStatic uses a fully static musl toolchain (crtbeginT.o) which cannot
-link shared objects. The upstream CMakeLists uses its own
-HDR_HISTOGRAM_BUILD_SHARED option (not BUILD_SHARED_LIBS) to build both
-libraries unconditionally, causing a linker failure.
-
-Disable shared library and programs builds for static targets. Add a
-postInstall symlink libhdr_histogram.a -> libhdr_histogram_static.a so
-that the installed pkg-config file (-lhdr_histogram) resolves correctly.
-
-Fixes: https://github.com/NixOS/nixpkgs/issues/549561
-Assisted-by: Claude Sonnet 4.6 <noreply@anthropic.com>
 ---
- pkgs/by-name/hd/hdrhistogram_c/package.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/by-name/gn/gnugrep/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/hd/hdrhistogram_c/package.nix b/pkgs/by-name/hd/hdrhistogram_c/package.nix
-index 3ebcbe73e089..4c0f3a16cfeb 100644
---- a/pkgs/by-name/hd/hdrhistogram_c/package.nix
-+++ b/pkgs/by-name/hd/hdrhistogram_c/package.nix
-@@ -32,6 +32,20 @@ stdenv.mkDerivation (finalAttrs: {
-     validatePkgConfig
-   ];
+diff --git a/pkgs/by-name/gn/gnugrep/package.nix b/pkgs/by-name/gn/gnugrep/package.nix
+index 9f0ecedd8792..de2964c6b781 100644
+--- a/pkgs/by-name/gn/gnugrep/package.nix
++++ b/pkgs/by-name/gn/gnugrep/package.nix
+@@ -63,6 +63,8 @@ stdenv.mkDerivation {
+   ]
+   ++ lib.optional (!stdenv.hostPlatform.isWindows) runtimeShellPackage;
  
-+  cmakeFlags = lib.optionals stdenv.hostPlatform.isStatic [
-+    (lib.cmakeBool "HDR_HISTOGRAM_BUILD_SHARED" false)
-+    # Examples and tests depend on the shared library target; skip them in
-+    # static builds (tests still run for the regular pkgs.hdrhistogram_c build).
-+    (lib.cmakeBool "HDR_HISTOGRAM_BUILD_PROGRAMS" false)
-+  ];
++  strictDeps = true;
 +
-+  # The .pc file always references -lhdr_histogram, but in static builds only
-+  # libhdr_histogram_static.a is produced. Provide a symlink so pkg-config
-+  # consumers find the right archive.
-+  postInstall = lib.optionalString stdenv.hostPlatform.isStatic ''
-+    ln -s $out/lib/libhdr_histogram_static.a $out/lib/libhdr_histogram.a
-+  '';
-+
-   doCheck = true;
- 
-   passthru = {
+   # cygwin: FAIL: multibyte-white-space
+   # freebsd: FAIL mb-non-UTF8-performance
+   # x86_64-darwin: fails 'stack-overflow' tests on Rosetta 2 emulator
