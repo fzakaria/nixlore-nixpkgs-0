@@ -1,32 +1,15 @@
-From: "Deric-W" <Deric-W@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fail2ban: use systemd socket activation
-Date: Thu, 20 Aug 2026 20:56:51 +0000
-Message-ID: <554816.c5361573544@nixpkgs.nixlore.dev>
-In-Reply-To: <554816@nixpkgs.nixlore.dev>
-References: <554816@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python314Packages.curl-cffi
+Date: Thu, 20 Aug 2026 20:57:48 +0000
+Message-ID: <554820.c5361582647@nixpkgs.nixlore.dev>
+In-Reply-To: <554820@nixpkgs.nixlore.dev>
+References: <554820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554816#issuecomment-5361573544
-X-GitHub-Login: Deric-W
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554820#issuecomment-5361582647
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 554816`
-Commit: `c578f8084cf8c57219ec4e806d897ed9f6daa942`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- fail2ban
+Closed by #554482
