@@ -1,15 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "v3rm1n0" <v3rm1n0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.libknot: 3.5.6 -> 3.5.7; prometheus-knot-exporter: 3.5.6 -> 3.5.7
-Date: Thu, 20 Aug 2026 13:09:46 +0000
-Message-ID: <554692.merged.1787231386@nixpkgs.nixlore.dev>
-In-Reply-To: <554692@nixpkgs.nixlore.dev>
-References: <554692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stoat-desktop: 1.4.2 -> 1.5.3
+Date: Thu, 20 Aug 2026 13:13:39 +0000
+Message-ID: <554689.c5356375309@nixpkgs.nixlore.dev>
+In-Reply-To: <554689@nixpkgs.nixlore.dev>
+References: <554689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554692
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554689#issuecomment-5356375309
+X-GitHub-Login: v3rm1n0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5038294c9dbfce8cafa2bb79663f565731248ff.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554689`
+Commit: `ca12328fb9b31517cf97582045a68e954fd006f3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stoat-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stoat-desktop
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- stoat-desktop
