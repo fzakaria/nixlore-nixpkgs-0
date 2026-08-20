@@ -1,89 +1,59 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.torchlensmaker: init at 0.0.14
-Date: Thu, 20 Aug 2026 12:46:30 +0000
-Message-ID: <554670.c5356077012@nixpkgs.nixlore.dev>
-In-Reply-To: <554670@nixpkgs.nixlore.dev>
-References: <554670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: unpin clang_18
+Date: Thu, 20 Aug 2026 12:47:03 +0000
+Message-ID: <554661.c5356082781@nixpkgs.nixlore.dev>
+In-Reply-To: <554661@nixpkgs.nixlore.dev>
+References: <554661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554670#issuecomment-5356077012
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554661#issuecomment-5356082781
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#554670](https://github.com/NixOS/nixpkgs/pull/554670)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 554670`
-Commit: [`0ac99f2cb6051f6837d7c8640624349a5f5195fb`](https://github.com/NixOS/nixpkgs/commit/0ac99f2cb6051f6837d7c8640624349a5f5195fb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0ac99f2cb6051f6837d7c8640624349a5f5195fb..pull/554670/head))
-Merge: [`8f19324811f9e468464e867f6123da678e88f172`](https://github.com/NixOS/nixpkgs/commit/8f19324811f9e468464e867f6123da678e88f172)
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/32364937516
+Command: `nixpkgs-review pr 554661`
+Commit: `256bd460bcf43a3d1b680edfab84679a7789c8eb`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 16 packages built:
+  :x: 1 package failed to build:
 
-- python313Packages.indicio
-- python313Packages.indicio.dist
-- python313Packages.tlmviewer
-- python313Packages.tlmviewer.dist
-- python313Packages.torchimplicit
-- python313Packages.torchimplicit.dist
-- python313Packages.torchlensmaker
-- python313Packages.torchlensmaker.dist
-- python314Packages.indicio
-- python314Packages.indicio.dist
-- python314Packages.tlmviewer
-- python314Packages.tlmviewer.dist
-- python314Packages.torchimplicit
-- python314Packages.torchimplicit.dist
-- python314Packages.torchlensmaker
-- python314Packages.torchlensmaker.dist
+- postgresql19Packages.omnigres
+
+  :white_check_mark: 5 packages built:
+
+- postgresql14Packages.omnigres
+- postgresql15Packages.omnigres
+- postgresql16Packages.omnigres
+- postgresql17Packages.omnigres
+- postgresqlPackages.omnigres (postgresql18Packages.omnigres)
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 16 packages built:
-
-- python313Packages.indicio
-- python313Packages.indicio.dist
-- python313Packages.tlmviewer
-- python313Packages.tlmviewer.dist
-- python313Packages.torchimplicit
-- python313Packages.torchimplicit.dist
-- python313Packages.torchlensmaker
-- python313Packages.torchlensmaker.dist
-- python314Packages.indicio
-- python314Packages.indicio.dist
-- python314Packages.tlmviewer
-- python314Packages.tlmviewer.dist
-- python314Packages.torchimplicit
-- python314Packages.torchimplicit.dist
-- python314Packages.torchlensmaker
-- python314Packages.torchlensmaker.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 16 packages built:
-
-- python313Packages.indicio
-- python313Packages.indicio.dist
-- python313Packages.tlmviewer
-- python313Packages.tlmviewer.dist
-- python313Packages.torchimplicit
-- python313Packages.torchimplicit.dist
-- python313Packages.torchlensmaker
-- python313Packages.torchlensmaker.dist
-- python314Packages.indicio
-- python314Packages.indicio.dist
-- python314Packages.tlmviewer
-- python314Packages.tlmviewer.dist
-- python314Packages.torchimplicit
-- python314Packages.torchimplicit.dist
-- python314Packages.torchlensmaker
-- python314Packages.torchlensmaker.dist
+postgresql19Packages.omnigres
+<pre>[ 76%] Building C object _deps/h2o-build/CMakeFiles/libh2o-evloop.dir/lib/http2/hpack.c.o
+[ 76%] Building C object _deps/h2o-build/CMakeFiles/libh2o-evloop.dir/lib/http2/frame.c.o
+[ 76%] Building C object _deps/h2o-build/CMakeFiles/libh2o-evloop.dir/lib/http2/scheduler.c.o
+[ 76%] Building C object _deps/h2o-build/CMakeFiles/libh2o-evloop.dir/lib/http2/stream.c.o
+[ 78%] Building C object _deps/h2o-build/CMakeFiles/libh2o-evloop.dir/lib/http2/http2_debug_state.c.o
+[ 78%] Building C object _deps/h2o-build/CMakeFiles/libh2o-evloop.dir/lib/http3/frame.c.o
+[ 78%] Building C object _deps/h2o-build/CMakeFiles/libh2o-evloop.dir/lib/http3/qpack.c.o
+[ 78%] Building C object _deps/h2o-build/CMakeFiles/libh2o-evloop.dir/lib/http3/common.c.o
+[ 78%] Building C object _deps/h2o-build/CMakeFiles/libh2o-evloop.dir/lib/http3/server.c.o
+2 warnings generated.
+[ 78%] Linking C static library libh2o-evloop.a
+[ 78%] Built target libh2o-evloop
+[ 78%] Linking C executable h2o
+[ 78%] Built target h2o
+[ 78%] Linking C static library libpcre2-8.a
+[ 78%] Built target pcre2-8-static
+4 warnings generated.
+[ 78%] Linking CXX executable inja
+[ 78%] Built target inja
+make: *** [Makefile:146: all] Error 2</pre>
