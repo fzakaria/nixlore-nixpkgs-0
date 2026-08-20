@@ -1,35 +1,42 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/OWNERS: notify Lua team on package changes
-Date: Thu, 20 Aug 2026 18:32:46 +0000
-Message-ID: <554777.patch.6216d71a46ee@nixpkgs.nixlore.dev>
-In-Reply-To: <554777@nixpkgs.nixlore.dev>
-References: <554777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xsser: init at 1.9
+Date: Thu, 20 Aug 2026 18:32:59 +0000
+Message-ID: <554729.c5360103705@nixpkgs.nixlore.dev>
+In-Reply-To: <554729@nixpkgs.nixlore.dev>
+References: <554729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554777/commits/6216d71a46eec4c5bac2b1f5bd85bc951877bb84
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554729#issuecomment-5360103705
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cover Lua interpreters and the top-level package set so matching PRs
-request review from @NixOS/lua.
----
- ci/OWNERS | 3 +++
- 1 file changed, 3 insertions(+)
+## :x: `nixpkgs-review` result
 
-diff --git a/ci/OWNERS b/ci/OWNERS
-index 7f54633c4a9b..1cb0add3ef40 100644
---- a/ci/OWNERS
-+++ b/ci/OWNERS
-@@ -361,7 +361,10 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- /pkgs/applications/editors/kakoune     @philiptaron
- 
- # LuaPackages
-+/pkgs/development/interpreters/lua-5  @NixOS/lua
-+/pkgs/development/interpreters/luajit @NixOS/lua
- /pkgs/development/lua-modules         @NixOS/lua
-+/pkgs/top-level/lua-packages.nix      @NixOS/lua
- 
- # Neovim
- /pkgs/applications/editors/neovim           @NixOS/neovim
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132c5b1`](https://github.com/Defelo/nixpkgs-review-gha/commit/132c5b17c5029eb6ab400b04e28cb7e43be8b57d))
+
+Command: `nixpkgs-review pr 554729`
+Commit: [`387b0724f0e99e12e79d4eca2918127e4a29417c`](https://github.com/NixOS/nixpkgs/commit/387b0724f0e99e12e79d4eca2918127e4a29417c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/387b0724f0e99e12e79d4eca2918127e4a29417c..pull/554729/head))
+Merge: [`a4a8bbbbee39486784100b9d136ba538ca9eec40`](https://github.com/NixOS/nixpkgs/commit/a4a8bbbbee39486784100b9d136ba538ca9eec40)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/32403212194/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- xsser
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- xsser
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- xsser
