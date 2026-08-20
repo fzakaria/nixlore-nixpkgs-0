@@ -1,97 +1,17 @@
-From: "so1ve" <so1ve@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: peazip: 11.2.0 opening archives fails because res/bin/7z/7z is missing
-Date: Thu, 20 Aug 2026 07:09:55 +0000
-Message-ID: <554615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bittensor-core: 0.1.2 -> 0.1.3
+Date: Thu, 20 Aug 2026 07:14:02 +0000
+Message-ID: <554607.r4980021146@nixpkgs.nixlore.dev>
+In-Reply-To: <554607@nixpkgs.nixlore.dev>
+References: <554607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554615
-X-GitHub-Login: so1ve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554607#pullrequestreview-4980021146
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (26.11)
-
-### Describe the bug
-
-PeaZip 11.2.0 cannot open archives directly, either from a file manager or from the command line.
-
-It displays the following error:
-
-```text
-Executable not found:
-"/nix/store/...-peazip-11.2.0/lib/peazip/res/bin/7z/7z".
-
-Press OK to ignore and risk data corruption.
-Press Abort to kill the program.
-```
-
-The packaged output does not contain lib/peazip/res/bin/7z/7z or even the res/bin directory.
-
-The PeaZip wrapper does add nixpkgs' system 7z implementation to PATH, and the package patches HSYSBIN to use system compression programs. However, PeaZip still validates the application-relative res/bin/7z/7z path when an archive is opened directly.
-
-### Steps to reproduce
-
-Open any ZIP archive from a file manager
-
-### Expected behaviour
-
-should open the archive
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-PeaZip's own packaging documentation recommends providing an application-relative symlink from res/bin/7z/7z to the system 7z executable: https://github.com/peazip/PeaZip/blob/sources/peazip-sources/readme.txt
-
-A possible nixpkgs fix is to add the expected link during installation:
-
-```sh
-mkdir -p $out/lib/peazip/res/bin/7z
-ln -s ${_7z}/bin/7z $out/lib/peazip/res/bin/7z/7z
-```
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.1.8-cachyos-lto, NixOS, 26.11 (Zokor), 26.11.20260813.0e251e2`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - nixpkgs: `/nix/store/31w94yhfpllma9jnlgavjkzsfs548ijx-source`
-
-### Notify maintainers
-
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/554615
+Reviewed-by: kilyanni <kilyanni@users.noreply.github.com>
