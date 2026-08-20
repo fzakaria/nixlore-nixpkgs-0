@@ -1,51 +1,51 @@
-From: "Jack Boykin" <jtboykin.jb@gmail.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox: select ffmpeg by the libavcodec each browser prefers
-Date: Thu, 20 Aug 2026 10:27:49 +0000
-Message-ID: <554652.patch.91d722aaccbc@nixpkgs.nixlore.dev>
-In-Reply-To: <554652@nixpkgs.nixlore.dev>
-References: <554652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.hatchling: 1.31.0 -> 1.32.0
+Date: Thu, 20 Aug 2026 10:28:18 +0000
+Message-ID: <554653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554652/commits/91d722aaccbcf7c4a9b0e5c1401f4199ee5475e5
-X-GitHub-Login: jackboykin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554653
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Firefox 154 and ESR 153.1 load libavcodec.so.63, so they get ffmpeg_9.
-ESR 140.10.2 and later load libavcodec.so.62, leaving nothing on
-libavcodec 61, so ffmpeg_7 goes and ffmpeg_8 becomes the floor.
+Changelog: https://github.com/pypa/hatch/releases/tag/hatchling-v1.32.0
 
-Assisted-by: Claude Code (Claude Opus 5)
+This version changes adds tomlkit as a dependency for hatchling.  To avoid circular dependencies, this PR also changes the builds of tomlkit and poetry-core to skip their check phase, as their check phases currently indirectly require hatchling.  Add additional builds of both those packages in `passthru.tests`, so we still get the benefit of the tests but without them being part of the mainline dependency chain.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../applications/networking/browsers/firefox/wrapper.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 5976eb00cb86..f59895902aec 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -11,8 +11,8 @@
-   writeText,
- 
-   ## various stuff that can be plugged in
--  ffmpeg_7,
-   ffmpeg_8,
-+  ffmpeg_9,
-   libxxf86vm,
-   libxxf86dga,
-   libxt,
-@@ -91,9 +91,10 @@ let
-       ffmpegSupport = browser.ffmpegSupport or false;
-       # Firefox dlopens libavcodec by hardcoded soname, so each ffmpeg major needs
-       # explicit browser support; keep versioned pins here (never the ffmpeg alias)
--      # and add a tier when a release gains the next ABI. 146 added libavcodec 62
--      # (https://bugzilla.mozilla.org/show_bug.cgi?id=1962139), not uplifted to ESR 140.
--      ffmpegPackage = if lib.versionAtLeast browser.version "146" then ffmpeg_8 else ffmpeg_7;
-+      # and add a tier when a release gains the next ABI.
-+      # libavcodec 62: 146 (bug 1962139), uplifted to ESR 140.10.2 (bug 2036244).
-+      # libavcodec 63: 154 (bug 2057577), uplifted to ESR 153.1 (bug 2057577).
-+      ffmpegPackage = if lib.versionAtLeast browser.version "153.1" then ffmpeg_9 else ffmpeg_8;
-       gssSupport = browser.gssSupport or false;
-       alsaSupport = browser.alsaSupport or false;
-       pipewireSupport = browser.pipewireSupport or false;
+GitHub: https://github.com/NixOS/nixpkgs/pull/554653
+base-commit: 0dc5c0dfd4e416d22bc586e926c857cb92daac3f
