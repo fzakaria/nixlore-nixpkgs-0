@@ -1,52 +1,48 @@
 From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] rocqPackages.multinomials: use mkRocqDerivation
-Date: Thu, 20 Aug 2026 12:22:59 +0000
-Message-ID: <554683.patch.d466116ac4c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] rocqPackages.coqeal: use mkRocqDerivation
+Date: Thu, 20 Aug 2026 12:23:00 +0000
+Message-ID: <554683.patch.a5e44926733b@nixpkgs.nixlore.dev>
 In-Reply-To: <554683@nixpkgs.nixlore.dev>
 References: <554683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554683/commits/d466116ac4c270592b54dc7c648c562af8a00eb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554683/commits/a5e44926733b7603db1db043d7fb79694e5fc7a3
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/rocq-modules/multinomials/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/rocq-modules/coqeal/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/rocq-modules/multinomials/default.nix b/pkgs/development/rocq-modules/multinomials/default.nix
-index 5cf9ba36bcb4..027fbbe70652 100644
---- a/pkgs/development/rocq-modules/multinomials/default.nix
-+++ b/pkgs/development/rocq-modules/multinomials/default.nix
+diff --git a/pkgs/development/rocq-modules/coqeal/default.nix b/pkgs/development/rocq-modules/coqeal/default.nix
+index 20b8745cef9d..117d68f50304 100644
+--- a/pkgs/development/rocq-modules/coqeal/default.nix
++++ b/pkgs/development/rocq-modules/coqeal/default.nix
 @@ -1,6 +1,6 @@
  {
    coq,
 -  mkCoqDerivation,
 +  mkRocqDerivation,
    mathcomp,
-   mathcomp-finmap,
-   mathcomp-bigenough,
-@@ -8,10 +8,10 @@
-   version ? null,
-   useDune ? false,
- }@args:
--mkCoqDerivation {
-+mkRocqDerivation {
+   bignums,
+   paramcoq,
+@@ -11,7 +11,7 @@
+ }:
  
-   namePrefix = [
--    "coq"
-+    "rocq"
-     "mathcomp"
-   ];
-   pname = "multinomials";
-@@ -72,6 +72,8 @@ mkCoqDerivation {
-     "1.0".hash = "sha256:1qmbxp1h81cy3imh627pznmng0kvv37k4hrwi2faa101s6bcx55m";
-   };
+ let
+-  derivation = mkCoqDerivation {
++  derivation = mkRocqDerivation {
  
-+  useCoqifVersion = v: v != null && v != "dev" && lib.versions.isLe "2.4.0" v;
+     pname = "CoqEAL";
+ 
+@@ -59,6 +59,8 @@ let
+     release."1.0.4".hash = "sha256:1g5m26lr2lwxh6ld2gykailhay4d0ayql4bfh0aiwqpmmczmxipk";
+     release."1.0.3".hash = "sha256:0hc63ny7phzbihy8l7wxjvn3haxx8jfnhi91iw8hkq8n29i23v24";
+ 
++    useCoqifVersion = v: v != null && v != "dev" && lib.versions.isLe "2.1.2" v;
 +
-   useDuneifVersion = lib.versions.range "1.5.3" "2.2.0";
- 
-   preConfigure = ''
+     propagatedBuildInputs = [
+       mathcomp.algebra
+       bignums
