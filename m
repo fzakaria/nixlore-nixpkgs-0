@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zmre" <zmre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rspamd: 4.1.4 -> 4.1.5
-Date: Thu, 20 Aug 2026 23:19:13 +0000
-Message-ID: <554860.patch.dfb424042b91@nixpkgs.nixlore.dev>
-In-Reply-To: <554860@nixpkgs.nixlore.dev>
-References: <554860@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] herdr: 0.8.0 -> 0.8.2
+Date: Thu, 20 Aug 2026 23:20:18 +0000
+Message-ID: <554861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554860/commits/dfb424042b91c9aad86e443b64c5bad60d9742ac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554861
+X-GitHub-Login: zmre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rs/rspamd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Herdr 0.8.0 broke a lot of keystrokes in wezterm (anything with a shift is now seen as the keystroke without the shift key). 0.8.2 fixes this.
 
-diff --git a/pkgs/by-name/rs/rspamd/package.nix b/pkgs/by-name/rs/rspamd/package.nix
-index b40b13ba26c6..20429052de6b 100644
---- a/pkgs/by-name/rs/rspamd/package.nix
-+++ b/pkgs/by-name/rs/rspamd/package.nix
-@@ -46,13 +46,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rspamd";
--  version = "4.1.4";
-+  version = "4.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "rspamd";
-     repo = "rspamd";
-     tag = finalAttrs.version;
--    hash = "sha256-roDYMA8uPytPu50wAJ17zZVWl4KxJWaXO1kVVC3+t8g=";
-+    hash = "sha256-2Sazb+7dC+d/biypU8PSJJ1v3detQy07wvKaPxwT4Zk=";
-   };
- 
-   nativeBuildInputs = [
+As far as I can tell, there's no 0.8.1, but the changelog from 0.8.2 [is extensive](https://github.com/herdrdev/herdr/releases).
+
+## Things done
+
+- Update `herdr` from 0.8.0 to 0.8.2
+- Updated src and cargo hashes so it builds.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554861
+base-commit: c4f3ddae758a1261bb89f645129d5d6c17318214
