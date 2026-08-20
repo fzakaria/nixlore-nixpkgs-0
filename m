@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Teddy Ni" <3806110+tjni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] mimalloc: 3.3.2 -> 3.4.5
-Date: Thu, 20 Aug 2026 16:37:15 +0000
-Message-ID: <554736.patch.650caadf2f4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python3Packages.geoip2: allow local networking on Darwin
+Date: Thu, 20 Aug 2026 16:37:16 +0000
+Message-ID: <554736.patch.f63100b0d7e6@nixpkgs.nixlore.dev>
 In-Reply-To: <554736@nixpkgs.nixlore.dev>
 References: <554736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/650caadf2f4e65c8033e425eb8bab7fa4a9edd07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/f63100b0d7e6292550f0d53578accec0787cccaf
 X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Codex (GPT-5.5)
 ---
- pkgs/by-name/mi/mimalloc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/geoip2/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/mi/mimalloc/package.nix b/pkgs/by-name/mi/mimalloc/package.nix
-index 6f4c2362a33e..810596fdfe03 100644
---- a/pkgs/by-name/mi/mimalloc/package.nix
-+++ b/pkgs/by-name/mi/mimalloc/package.nix
-@@ -12,13 +12,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mimalloc";
--  version = "3.3.2";
-+  version = "3.4.5";
+diff --git a/pkgs/development/python-modules/geoip2/default.nix b/pkgs/development/python-modules/geoip2/default.nix
+index b90d1c34edb5..d6dd6a5e6f2a 100644
+--- a/pkgs/development/python-modules/geoip2/default.nix
++++ b/pkgs/development/python-modules/geoip2/default.nix
+@@ -50,6 +50,8 @@ buildPythonPackage rec {
  
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = "mimalloc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GZ37qQVDe9jgMb4Coe5oKvgaLTspZDlSkS5rdy1MfUU=";
-+    hash = "sha256-vNVZw2YsDkf0GcdFTNb/fXMQLQYvoc8P425LupPShpo=";
-   };
+   pythonImportsCheck = [ "geoip2" ];
  
-   doCheck = !stdenv.hostPlatform.isStatic;
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "GeoIP2 webservice client and database reader";
+     homepage = "https://github.com/maxmind/GeoIP2-python";
