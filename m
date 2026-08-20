@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] packagekit: replace systemd dependency with systemdLibs
-Date: Thu, 20 Aug 2026 00:54:57 +0000
-Message-ID: <554465.closed.1787187297@nixpkgs.nixlore.dev>
+Date: Thu, 20 Aug 2026 00:54:58 +0000
+Message-ID: <554465.reopened.1787187298@nixpkgs.nixlore.dev>
 In-Reply-To: <554465@nixpkgs.nixlore.dev>
 References: <554465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
