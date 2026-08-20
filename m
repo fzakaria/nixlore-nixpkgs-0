@@ -1,12 +1,12 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] eigen: enable strictDeps
-Date: Thu, 20 Aug 2026 07:05:25 +0000
-Message-ID: <554614.patch.63c29e785dc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] eigen: enable structuredAttrs
+Date: Thu, 20 Aug 2026 07:05:26 +0000
+Message-ID: <554614.patch.ccad2c35cc6e@nixpkgs.nixlore.dev>
 In-Reply-To: <554614@nixpkgs.nixlore.dev>
 References: <554614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554614/commits/63c29e785dc57df76a0923c0bce3223b552d3121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554614/commits/ccad2c35cc6e36eff126dbba35a4a49b9120d35a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/ei/eigen/package.nix b/pkgs/by-name/ei/eigen/package.nix
-index c127636f24c3..811cfc4414ac 100644
+index 811cfc4414ac..8b1c86f12fd8 100644
 --- a/pkgs/by-name/ei/eigen/package.nix
 +++ b/pkgs/by-name/ei/eigen/package.nix
-@@ -40,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ctestCheckHook
-   ];
+@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
+   # too many flaky tests
+   doCheck = false;
  
-+  strictDeps = true;
++  __structuredAttrs = true;
 +
-   cmakeFlags = [
-     (lib.cmakeBool "EIGEN_LEAVE_TEST_IN_ALL_TARGET" true) # Build tests in parallel
-   ];
+   meta = {
+     homepage = "https://eigen.tuxfamily.org";
+     description = "C++ template library for linear algebra: vectors, matrices, and related algorithms";
