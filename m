@@ -1,53 +1,56 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Eamon Caton" <eamon@cy2sec.comm.eng.osaka-u.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python3Packages.dbus-python: Re-enable tests
-Date: Thu, 20 Aug 2026 16:37:36 +0000
-Message-ID: <554736.patch.5418b7c27c3f@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] poppler: fix mat2 build on Darwin by backporting upstream bugfix
+Date: Thu, 20 Aug 2026 16:37:37 +0000
+Message-ID: <554736.patch.58728db89d06@nixpkgs.nixlore.dev>
 In-Reply-To: <554736@nixpkgs.nixlore.dev>
 References: <554736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/5418b7c27c3f527b7abd97cdfc76776a1939835c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/58728db89d06f35658505abb71d3b08d940cf15e
 X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was missed in f2355396eafb598a817bd8d86e45832fde18221e.
-
-`tests` option switched to `feature` type, which mapped the old `true` value to `auto`:
-  https://gitlab.freedesktop.org/dbus/dbus-python/-/commit/37c3f5a1f62bbaddbf49f28a3122bd406395d57a
-
-Additionally, a `pygobject3` dependency has been introduced, which causes the `auto`-enabled tests to be disabled when missing:
-https://gitlab.freedesktop.org/dbus/dbus-python/-/commit/1614ee768ea45ba87d9dc7ad4db2254efe51d0fd
 ---
- pkgs/development/python-modules/dbus-python/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/poppler/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/dbus-python/default.nix b/pkgs/development/python-modules/dbus-python/default.nix
-index b17a32510ba5..fc648cdf7d1d 100644
---- a/pkgs/development/python-modules/dbus-python/default.nix
-+++ b/pkgs/development/python-modules/dbus-python/default.nix
-@@ -14,6 +14,9 @@
-   # native dependencies
-   dbus,
-   dbus-glib,
-+
-+  # test dependencies
-+  pygobject3,
- }:
+diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
+index c0a00366eac2..cff1f3cbff63 100644
+--- a/pkgs/development/libraries/poppler/default.nix
++++ b/pkgs/development/libraries/poppler/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchurl,
+   fetchFromGitLab,
++  fetchpatch,
+   cairo,
+   clang-tools,
+   cmake,
+@@ -62,7 +63,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "poppler-${suffix}";
+-  version = "26.06.0"; # beware: updates often break cups-filters build, check scribus too!
++  version = "26.06.0";
  
- buildPythonPackage (finalAttrs: {
-@@ -70,8 +73,12 @@ buildPythonPackage (finalAttrs: {
-     dbus-glib
-   ];
+   outputs = [
+     "out"
+@@ -74,6 +75,16 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-TLTlo9yMte7HUciiPIuhn2H5be3AzQfSruawyOLPa6Q=";
+   };
  
-+  checkInputs = [
-+    pygobject3
++  patches = [
++    # Backports Darwin crash fix from upstream
++    # https://gitlab.freedesktop.org/poppler/poppler/-/work_items/1743
++    (fetchpatch {
++      name = "darwin-mutex-lock-crash.patch";
++      url = "https://gitlab.freedesktop.org/poppler/poppler/-/commit/08f4bca6a669f9fce75dbab743db559a86591738.patch";
++      hash = "sha256-+eWqVK/v3Ys9k2+z/dCoS2o82m039UER1StMUW4PIgM=";
++    })
 +  ];
 +
-   mesonFlags = [
--    (lib.mesonBool "tests" finalAttrs.finalPackage.doInstallCheck)
-+    (lib.mesonEnable "tests" finalAttrs.finalPackage.doInstallCheck)
-   ];
- 
-   # workaround bug in meson-python
+   nativeBuildInputs = [
+     cmake
+     ninja
