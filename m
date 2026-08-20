@@ -1,44 +1,43 @@
 From: "yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] electron-chromedriver_42: 42.7.1 -> 42.9.3
-Date: Thu, 20 Aug 2026 10:39:54 +0000
-Message-ID: <554656.patch.12bc6f355a12@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] electron_43-bin: 43.2.0 -> 43.4.1
+Date: Thu, 20 Aug 2026 10:39:55 +0000
+Message-ID: <554656.patch.dc26b5791a49@nixpkgs.nixlore.dev>
 In-Reply-To: <554656@nixpkgs.nixlore.dev>
 References: <554656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554656/commits/12bc6f355a12344649d4529a38347093a9848f0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554656/commits/dc26b5791a493724361058808d439e190f4c30e1
 X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v42.9.3
-- Diff: https://github.com/electron/electron/compare/refs/tags/v42.7.1...v42.9.3
+- Changelog: https://github.com/electron/electron/releases/tag/v43.4.1
+- Diff: https://github.com/electron/electron/compare/refs/tags/v43.2.0...v43.4.1
 ---
- .../tools/electron/chromedriver/info.json            | 12 ++++++------
+ pkgs/development/tools/electron/binary/info.json | 12 ++++++------
  1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index 8a29411783dc..f32c1e13ae85 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -31,13 +31,13 @@
-     },
-     "42": {
-         "hashes": {
--            "aarch64-darwin": "86a51e959895606faea4d49e206cb343d61542f40a5814d636221176948e1054",
--            "aarch64-linux": "46f9a12160a0ddba75746a5d8e4d508a98a1ba757cd89dfa65a618805d5abc91",
--            "armv7l-linux": "ecdbdf8fa23e71c060e9bb0acab16e7887299b9a9534e43e1ffbfc7c308f0a9a",
--            "headers": "1aidb6q7hfz0569qm8ah77dgw2zzp157ls1kbs0ylsifgvxc0zkd",
--            "x86_64-linux": "3135cb825075c02456e05d45bf463284f79065002770ad00d2046c431fda1e77"
-+            "aarch64-darwin": "68923728c4a777c64a7f4ea90f950c9859d981be341de75e8ee67265ebba28c9",
-+            "aarch64-linux": "fdd4e11784b695bd0152b0aefb1262539ac763ec684cf8a3c50bb20ebcd2b084",
-+            "armv7l-linux": "3cba937b4ccbe6d0409ed3064c1e126043e96160ac81183140eddfbb69366a07",
-+            "headers": "1hjq26ssigp2dnfgg0wspsabvgpgm0cb63m5xkji9gsm2vf35rg1",
-+            "x86_64-linux": "9abaadfe6c446613d3623ffb5de743aefba1afe4f8cb5928f293b330b0a7f2e6"
-         },
--        "version": "42.7.1"
-+        "version": "42.9.3"
+diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
+index 2e212f86fb53..788ab0cbded8 100644
+--- a/pkgs/development/tools/electron/binary/info.json
++++ b/pkgs/development/tools/electron/binary/info.json
+@@ -41,12 +41,12 @@
      },
      "43": {
          "hashes": {
+-            "aarch64-darwin": "ad4a0ae3c37ee05aa06c7e2ed0627608389790f0505a2b0d20319efbe33ffe28",
+-            "aarch64-linux": "50e1cdefbf8590e0d89b0276314a99c7b98e8eed732204c6f1a1c2a38376ed87",
+-            "armv7l-linux": "e5cf445bda3ef071bbe9f16dfbabbca61b24b528f2dcbdff227e98fb349c99e8",
+-            "headers": "0jxrbsi1ipzkq3ah7vbqd3glzd423603ii1d1i7kabirxmxra5kk",
+-            "x86_64-linux": "f77ca6ed67bbc68702b69b56ad499bca6ae090705ade7d04f0ac545e409dec68"
++            "aarch64-darwin": "fe3cac8cbfd9ba1739fac6c69166cf30848741f93cbe251d800ae6ef7cebb64b",
++            "aarch64-linux": "9e2b5cfbd387e138f06c7bb19b399bb3ee487dbb4110215df097d94e80431892",
++            "armv7l-linux": "2875860d6b7cb2e8a0142fb87f9f7be50a382a87a24bf15a0861f20ba53dc400",
++            "headers": "0q7l48q2l4srmkw67l1bhk3qbybnqamcr5z8yrsnbxk8aazqjshv",
++            "x86_64-linux": "79d4efd69f0ccf1fc11891ea5075329c7b3faddad79a08d9fb395bbd63169acf"
+         },
+-        "version": "43.2.0"
++        "version": "43.4.1"
+     }
+ }
