@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudatext: 1.235.1.0 -> 1.236.0.3
-Date: Thu, 20 Aug 2026 20:28:11 +0000
-Message-ID: <554790.r4987062548@nixpkgs.nixlore.dev>
-In-Reply-To: <554790@nixpkgs.nixlore.dev>
-References: <554790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 151.0.7922.137-1 -> 151.0.7922.169-1
+Date: Thu, 20 Aug 2026 20:30:39 +0000
+Message-ID: <554805.merged.1787257839@nixpkgs.nixlore.dev>
+In-Reply-To: <554805@nixpkgs.nixlore.dev>
+References: <554805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554790#pullrequestreview-4987062548
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554805
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Merged into master as c300c17d1f01db336b8c63d8af4f085a7fa58874.
