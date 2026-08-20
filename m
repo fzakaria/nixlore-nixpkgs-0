@@ -1,52 +1,61 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protonup-rs: modernize
-Date: Thu, 20 Aug 2026 04:05:56 +0000
-Message-ID: <554584.patch.f0d10569ceb3@nixpkgs.nixlore.dev>
-In-Reply-To: <554584@nixpkgs.nixlore.dev>
-References: <554584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python314Packages.kornia-rs: speed up tests with xdist
+Date: Thu, 20 Aug 2026 04:07:42 +0000
+Message-ID: <554581.c5351231007@nixpkgs.nixlore.dev>
+In-Reply-To: <554581@nixpkgs.nixlore.dev>
+References: <554581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554584/commits/f0d10569ceb3741adb9e4ecf5553ad3558807c8b
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554581#issuecomment-5351231007
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/pr/protonup-rs/package.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/protonup-rs/package.nix b/pkgs/by-name/pr/protonup-rs/package.nix
-index 512ce817baa1..bd22e703bb6e 100644
---- a/pkgs/by-name/pr/protonup-rs/package.nix
-+++ b/pkgs/by-name/pr/protonup-rs/package.nix
-@@ -1,19 +1,23 @@
- {
-   lib,
-   rustPlatform,
--  fetchCrate,
-+  fetchFromGitHub,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "protonup-rs";
-   version = "0.15.0";
- 
--  src = fetchCrate {
--    inherit (finalAttrs) pname version;
--    hash = "sha256-SqE3SKsiVnZUDa9ffazWi4RaIrIO9j7WanFM1HN6uW4=";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "auyer";
-+    repo = "protonup-rs";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-fEDrWc3IXRuEV8bqtU366Dw9WiQ9+YMC9ByDYeUy//s=";
-   };
- 
--  cargoHash = "sha256-l54zI1llVRjYjSKtgjAc2DXSnLS31CVhD3Q0TEKdNBA=";
-+  cargoHash = "sha256-bbt+EJfhIf95LFDzZXKsAi14RwqEy+IOGCtrsjqOUOU=";
- 
-   checkFlags = [
-     # Requires internet access
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 554581`
+Commit: [`08b9ff7e61ef8613ddd9695199a4b5e580b002e7`](https://github.com/NixOS/nixpkgs/commit/08b9ff7e61ef8613ddd9695199a4b5e580b002e7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/08b9ff7e61ef8613ddd9695199a4b5e580b002e7..pull/554581/head))
+Merge: [`652bc6187a99256cb3ff08d70986f6d32adbf234`](https://github.com/NixOS/nixpkgs/commit/652bc6187a99256cb3ff08d70986f6d32adbf234)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/32329777288/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- comfyui
+- python313Packages.k-diffusion
+- python313Packages.kornia
+- python313Packages.kornia-rs
+- python314Packages.k-diffusion
+- python314Packages.kornia
+- python314Packages.kornia-rs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- comfyui
+- python313Packages.k-diffusion
+- python313Packages.kornia
+- python313Packages.kornia-rs
+- python314Packages.k-diffusion
+- python314Packages.kornia
+- python314Packages.kornia-rs
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.k-diffusion
+- python313Packages.kornia
+- python313Packages.kornia-rs
+- python314Packages.k-diffusion
+- python314Packages.kornia
+- python314Packages.kornia-rs
