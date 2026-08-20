@@ -1,12 +1,12 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] libssh2: enable strictDeps
-Date: Thu, 20 Aug 2026 16:38:34 +0000
-Message-ID: <554736.patch.4a1d85dd398d@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] libssh2: enable structuredAttrs
+Date: Thu, 20 Aug 2026 16:38:35 +0000
+Message-ID: <554736.patch.fe2835a24f27@nixpkgs.nixlore.dev>
 In-Reply-To: <554736@nixpkgs.nixlore.dev>
 References: <554736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/4a1d85dd398d4ed5af9d39981b0f7621d305092e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/fe2835a24f27bf0eccc69230fdd4086192c34690
 X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/li/libssh2/package.nix b/pkgs/by-name/li/libssh2/package.nix
-index b7c88dfc5eb7..2f8a48adcf06 100644
+index 2f8a48adcf06..1e2299e9075e 100644
 --- a/pkgs/by-name/li/libssh2/package.nix
 +++ b/pkgs/by-name/li/libssh2/package.nix
-@@ -114,6 +114,8 @@ stdenv.mkDerivation (finalAttrs: {
-   propagatedBuildInputs = [ openssl ]; # see Libs: in libssh2.pc
-   buildInputs = [ zlib ] ++ lib.optional stdenv.hostPlatform.isMinGW windows.mingw_w64;
+@@ -126,6 +126,8 @@ stdenv.mkDerivation (finalAttrs: {
+     curl = (curl.override { scpSupport = true; }).tests.withCheck;
+   };
  
-+  strictDeps = true;
++  __structuredAttrs = true;
 +
-   passthru.tests = {
-     inherit
-       aria2
+   meta = {
+     description = "Client-side C library implementing the SSH2 protocol";
+     homepage = "https://www.libssh2.org";
