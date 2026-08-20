@@ -1,15 +1,27 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] curl-impersonate: adopt, switch to maintained fork and update 1.5.6 -> 2.1.0
-Date: Thu, 20 Aug 2026 19:22:27 +0000
-Message-ID: <554045.c5360628004@nixpkgs.nixlore.dev>
-In-Reply-To: <554045@nixpkgs.nixlore.dev>
-References: <554045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pcffont: 0.0.25 -> 0.0.33
+Date: Thu, 20 Aug 2026 19:24:00 +0000
+Message-ID: <553882.rc3824669330@nixpkgs.nixlore.dev>
+In-Reply-To: <553882.rc3823416250@nixpkgs.nixlore.dev>
+References: <553882@nixpkgs.nixlore.dev> <553882.rc3823416250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554045#issuecomment-5360628004
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553882#discussion_r3824669330
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this broke cross compilation, e.g. `nix-build -A pkgsCross.aarch64-multiplatform.curl-impersonate`
+> diff --git a/pkgs/development/python-modules/pcffont/default.nix b/pkgs/development/python-modules/pcffont/default.nix
+> @@ -6,23 +6,27 @@
+> [...]
+> -    hash = "sha256-xxTOw7Fdey5YKDY1kq3EiAjW2jNHIU3wFDKvHdPgAQc=";
+> +    hash = "sha256-inK/+oQkWfhIwhUjN3TkKvyk0AAxoliSsUzR84tLt9U=";
+>    };
+>  
+>    build-system = [ uv-build ];
+>  
+> -  dependencies = [ bdffont ];
+> +  dependencies = [
+
+Indeed they are. Moved to `checkInputs`.
