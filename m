@@ -1,15 +1,15 @@
-From: "AstroSnail" <AstroSnail@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: editres: fails to fetch widget tree
-Date: Thu, 20 Aug 2026 07:03:25 +0000
-Message-ID: <554290.c5352548678@nixpkgs.nixlore.dev>
-In-Reply-To: <554290@nixpkgs.nixlore.dev>
-References: <554290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 1.15.0 -> 1.16.1
+Date: Thu, 20 Aug 2026 07:13:51 +0000
+Message-ID: <554370.merged.1787210031@nixpkgs.nixlore.dev>
+In-Reply-To: <554370@nixpkgs.nixlore.dev>
+References: <554370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554290#issuecomment-5352548678
-X-GitHub-Login: AstroSnail
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554370
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I bisected the bug and arrived at 59d7f5577dffa8b3559d7b2c69d53081a6fe3ade (#483624).
+Merged into master as a2bf115aabe2d14fba1a78d7e2d61a0e116080e8.
