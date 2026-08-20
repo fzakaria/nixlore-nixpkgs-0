@@ -1,30 +1,39 @@
-From: "kashw2" <supra4keanu@hotmail.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] {openobserve,openobserve-ee}: add kashw2 as a maintainer
-Date: Thu, 20 Aug 2026 00:38:47 +0000
-Message-ID: <554540.patch.15fb201c8d81@nixpkgs.nixlore.dev>
-In-Reply-To: <554540@nixpkgs.nixlore.dev>
-References: <554540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicale: skip inconsistent tests
+Date: Thu, 20 Aug 2026 00:40:27 +0000
+Message-ID: <554524.c5349750029@nixpkgs.nixlore.dev>
+In-Reply-To: <554524@nixpkgs.nixlore.dev>
+References: <554524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554540/commits/15fb201c8d813776f22fa23430c96cd0846bc14f
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554524#issuecomment-5349750029
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openobserve/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/openobserve/package.nix b/pkgs/by-name/op/openobserve/package.nix
-index ed3caf139779..7fc9117fe872 100644
---- a/pkgs/by-name/op/openobserve/package.nix
-+++ b/pkgs/by-name/op/openobserve/package.nix
-@@ -31,6 +31,7 @@ let
-     mainProgram = "openobserve";
-     maintainers = with lib.maintainers; [
-       happysalada
-+      kashw2
-     ];
-   };
- in
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554524`
+Commit: `a90d871addce798799708761057a93feaad67a21`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- calendar-cli
+- errands
+- etesync-dav
+- gtg
+- open-web-calendar
+- python313Packages.caldav
+- python313Packages.caldav_2
+- python313Packages.radicale-infcloud
+- python314Packages.caldav
+- python314Packages.caldav_2
+- python314Packages.radicale-infcloud
+- radicale
+- tests.home-assistant-components.caldav
