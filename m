@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "raducu427" <raducu427@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.curl-cffi: 0.15.0 -> 0.16.0; yt-dlp: 2026.07.04 -> 2026.08.19
-Date: Thu, 20 Aug 2026 15:22:16 +0000
-Message-ID: <554482.c5357984279@nixpkgs.nixlore.dev>
-In-Reply-To: <554482@nixpkgs.nixlore.dev>
-References: <554482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] sweet plasma style theme for kde
+Date: Thu, 20 Aug 2026 15:30:58 +0000
+Message-ID: <554080.reopened.1787239858@nixpkgs.nixlore.dev>
+In-Reply-To: <554080@nixpkgs.nixlore.dev>
+References: <554080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554482#issuecomment-5357984279
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554080
+X-GitHub-Login: raducu427
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why is there a `.so` on darwin?
+Reopened.
