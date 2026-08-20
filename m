@@ -1,16 +1,15 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: drop ffmpeg_4
-Date: Thu, 20 Aug 2026 09:55:37 +0000
-Message-ID: <554358.c5354324461@nixpkgs.nixlore.dev>
-In-Reply-To: <554358@nixpkgs.nixlore.dev>
-References: <554358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eilmeldung: remove unnecessary env variable outside of env
+Date: Thu, 20 Aug 2026 09:56:10 +0000
+Message-ID: <554438.c5354330038@nixpkgs.nixlore.dev>
+In-Reply-To: <554438@nixpkgs.nixlore.dev>
+References: <554438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554358#issuecomment-5354324461
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554438#issuecomment-5354330038
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! 
-I specifically decided to ping not only the maintainers, but also people who have been involved with these packages, based on the commit history.
+Rebuilt without the env variable it indeed gives the same CA hash.
