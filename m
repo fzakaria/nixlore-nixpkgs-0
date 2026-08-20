@@ -1,24 +1,58 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] coq: fix compilation following https://github.com/rocq-prover/rocq/pull/22327
-Date: Thu, 20 Aug 2026 15:48:44 +0000
-Message-ID: <554727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coq: fix compilation following https://github.com/rocq-prover/rocq/pull/22327
+Date: Thu, 20 Aug 2026 15:48:45 +0000
+Message-ID: <554727.patch.3a69de887929@nixpkgs.nixlore.dev>
+In-Reply-To: <554727@nixpkgs.nixlore.dev>
+References: <554727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554727/commits/3a69de8879292f289c4c48b2135407141a996fee
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #554328.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 56d6b47ef0268fc4aeda2b8a0af4f0d9091dbb76)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554727
-base-commit: 3881de10332367d5c7ca87cb6b8ea42f530d6e41
+ pkgs/applications/science/logic/coq/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+index a5f7e9e861aa..29f8b7bb5d6a 100644
+--- a/pkgs/applications/science/logic/coq/default.nix
++++ b/pkgs/applications/science/logic/coq/default.nix
+@@ -286,7 +286,10 @@ let
+       + ''
+         ln -s $out/lib/coq${suffix} $OCAMLFIND_DESTDIR/coq${suffix}
+       ''
+-      + lib.optionalString (coqAtLeast "8.14") ''
++      + lib.optionalString (coqAtLeast "9.4") ''
++        ln -s $out/lib/rocqide-server $OCAMLFIND_DESTDIR/rocqide-server
++      ''
++      + lib.optionalString (coqAtLeast "8.14" && !coqAtLeast "9.4") ''
+         ln -s $out/lib/coqide-server $OCAMLFIND_DESTDIR/coqide-server
+       ''
+       + lib.optionalString buildIde ''
+@@ -315,6 +318,7 @@ let
+       mainProgram = if buildIde then "coqide" else "coqtop";
+     };
+   };
++  coqrocqide-server = if coqAtLeast "9.4" then "rocqide-server" else "coqide-server";
+ in
+ if coqAtLeast "8.21" then
+   self.overrideAttrs (o: {
+@@ -324,12 +328,12 @@ if coqAtLeast "8.21" then
+     ];
+     buildPhase = ''
+       runHook preBuild
+-      dune build -p coq-core,coqide-server${lib.optionalString buildIde ",rocqide"} -j $NIX_BUILD_CORES
++      dune build -p coq-core,${coqrocqide-server}${lib.optionalString buildIde ",rocqide"} -j $NIX_BUILD_CORES
+       runHook postBuild
+     '';
+     installPhase = ''
+       runHook preInstall
+-      dune install --prefix $out coq-core coqide-server${lib.optionalString buildIde " rocqide"}
++      dune install --prefix $out coq-core ${coqrocqide-server}${lib.optionalString buildIde " rocqide"}
+       # coq and rocq are now in different directories, which sometimes confuses coq_makefile
+       # which expects both in the same /nix/store/.../bin/ directory
+       # adding symlinks to content it
