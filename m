@@ -1,59 +1,46 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Yiyu Zhou" <yiyuzhou19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] abseil*: enable structuredAttrs
-Date: Thu, 20 Aug 2026 16:38:30 +0000
-Message-ID: <554736.patch.660684a9df8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] aroccPackages.latest-unwrapped: 0-unstable-2025-03-05 -> 0-unstable-2025-11-09
+Date: Thu, 20 Aug 2026 16:38:31 +0000
+Message-ID: <554736.patch.cd19cfcc7425@nixpkgs.nixlore.dev>
 In-Reply-To: <554736@nixpkgs.nixlore.dev>
 References: <554736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/660684a9df8c29738ff62d034b1efbbc91aa8b7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/cd19cfcc74255367dd4186def716e8e49d2aa9ed
 X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ab/abseil-cpp_202505/package.nix | 2 ++
- pkgs/by-name/ab/abseil-cpp_202508/package.nix | 2 ++
- pkgs/by-name/ab/abseil-cpp_202601/package.nix | 2 ++
- 3 files changed, 6 insertions(+)
+ pkgs/development/compilers/arocc/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ab/abseil-cpp_202505/package.nix b/pkgs/by-name/ab/abseil-cpp_202505/package.nix
-index 9dd41332758e..2485b170ce43 100644
---- a/pkgs/by-name/ab/abseil-cpp_202505/package.nix
-+++ b/pkgs/by-name/ab/abseil-cpp_202505/package.nix
-@@ -45,6 +45,8 @@ stdenv.mkDerivation (finalAttrs: {
-     };
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Open-source collection of C++ code designed to augment the C++ standard library";
-     homepage = "https://abseil.io/";
-diff --git a/pkgs/by-name/ab/abseil-cpp_202508/package.nix b/pkgs/by-name/ab/abseil-cpp_202508/package.nix
-index 4c5a7b415cfe..c15d08514b2d 100644
---- a/pkgs/by-name/ab/abseil-cpp_202508/package.nix
-+++ b/pkgs/by-name/ab/abseil-cpp_202508/package.nix
-@@ -50,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
-     };
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Open-source collection of C++ code designed to augment the C++ standard library";
-     homepage = "https://abseil.io/";
-diff --git a/pkgs/by-name/ab/abseil-cpp_202601/package.nix b/pkgs/by-name/ab/abseil-cpp_202601/package.nix
-index f71a2aedf920..15d8d2a42a22 100644
---- a/pkgs/by-name/ab/abseil-cpp_202601/package.nix
-+++ b/pkgs/by-name/ab/abseil-cpp_202601/package.nix
-@@ -39,6 +39,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [ gtest ];
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Open-source collection of C++ code designed to augment the C++ standard library";
-     homepage = "https://abseil.io/";
+diff --git a/pkgs/development/compilers/arocc/default.nix b/pkgs/development/compilers/arocc/default.nix
+index 2372e60c421d..47bb659cbde6 100644
+--- a/pkgs/development/compilers/arocc/default.nix
++++ b/pkgs/development/compilers/arocc/default.nix
+@@ -2,18 +2,18 @@
+   lib,
+   fetchFromGitHub,
+   callPackage,
+-  zig_0_14,
++  zig,
+ }:
+ let
+   versions = [
+     {
+-      zig = zig_0_14;
+-      version = "0-unstable-2025-03-05";
++      inherit zig;
++      version = "0-unstable-2025-11-09";
+       src = fetchFromGitHub {
+         owner = "Vexu";
+         repo = "arocc";
+-        rev = "8c6bab43ba351fc045a1d262d8a8da4a11215e37";
+-        hash = "sha256-J5Cj9UMwAMwH2JGby13FIKl5Qbj4N4XpSSY7zL21aoY=";
++        rev = "3fb778c201718bd82bf1f08cd46ea133c4697b76";
++        hash = "sha256-Hac+rhf7wB3KTs2OIfdcGVq2+H/81yXMl3cq//LUeRk=";
+       };
+     }
+   ];
