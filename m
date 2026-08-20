@@ -1,48 +1,61 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cpu-x: modernize
-Date: Thu, 20 Aug 2026 03:11:35 +0000
-Message-ID: <554570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cpu-x: modernize
+Date: Thu, 20 Aug 2026 03:11:36 +0000
+Message-ID: <554570.patch.ac0aa4d02d79@nixpkgs.nixlore.dev>
+In-Reply-To: <554570@nixpkgs.nixlore.dev>
+References: <554570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554570/commits/ac0aa4d02d791bfe8c026f94faa7de82cce4715f
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554570
-base-commit: 48f37109ae24a5dce9b81066c095219d34044bbd
+ pkgs/by-name/cp/cpu-x/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/cp/cpu-x/package.nix b/pkgs/by-name/cp/cpu-x/package.nix
+index 70889d8a0758..d2d0a4a051f8 100644
+--- a/pkgs/by-name/cp/cpu-x/package.nix
++++ b/pkgs/by-name/cp/cpu-x/package.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  testers,
+   stdenv,
+   fetchFromGitHub,
+   cmake,
+@@ -29,12 +28,16 @@
+   at-spi2-core,
+   libxtst,
+   gtkmm3,
++  versionCheckHook,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cpu-x";
+   version = "5.4.0";
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "TheTumultuousUnicornOfDarkness";
+     repo = "CPU-X";
+@@ -88,11 +91,8 @@ stdenv.mkDerivation (finalAttrs: {
+     )
+   '';
+ 
+-  passthru = {
+-    tests = {
+-      version = testers.testVersion { package = finalAttrs.finalPackage; };
+-    };
+-  };
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
+ 
+   meta = {
+     description = "Free software that gathers information on CPU, motherboard and more";
