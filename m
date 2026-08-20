@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rgrc: 0.6.14 -> 0.6.20
-Date: Thu, 20 Aug 2026 02:46:51 +0000
-Message-ID: <554441.merged.1787194011@nixpkgs.nixlore.dev>
-In-Reply-To: <554441@nixpkgs.nixlore.dev>
-References: <554441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] refract: init at 1.3.4
+Date: Thu, 20 Aug 2026 03:06:15 +0000
+Message-ID: <554448.c5350777715@nixpkgs.nixlore.dev>
+In-Reply-To: <554448@nixpkgs.nixlore.dev>
+References: <554448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554441
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554448#issuecomment-5350777715
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48f37109ae24a5dce9b81066c095219d34044bbd.
+Seems as your git commits aren't linked to your github account, usually this isn't a problem but you might want to change it.
+Also PR review is failing due to your nix files being unformatted, try using nixfmt on them.
