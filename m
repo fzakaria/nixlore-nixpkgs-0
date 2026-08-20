@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lookup-license: 0.1.30 -> 0.1.31
-Date: Thu, 20 Aug 2026 17:29:57 +0000
-Message-ID: <554537.merged.1787246997@nixpkgs.nixlore.dev>
-In-Reply-To: <554537@nixpkgs.nixlore.dev>
-References: <554537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastai: 2.8.7 -> 2.8.8
+Date: Thu, 20 Aug 2026 17:31:37 +0000
+Message-ID: <554548.merged.1787247097@nixpkgs.nixlore.dev>
+In-Reply-To: <554548@nixpkgs.nixlore.dev>
+References: <554548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554548
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36c2a6c4011bead7999202ff4327817932f2ab1b.
+Merged into master as c9943f0bcfcd14077fc3ce14abeea26ea74c77ff.
