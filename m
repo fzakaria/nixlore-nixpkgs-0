@@ -1,23 +1,30 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openobserve: add support for enterprise edition
-Date: Thu, 20 Aug 2026 02:34:17 +0000
-Message-ID: <554540.c5350499971@nixpkgs.nixlore.dev>
-In-Reply-To: <554540@nixpkgs.nixlore.dev>
-References: <554540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rgrc: 0.6.14 -> 0.6.20
+Date: Thu, 20 Aug 2026 02:41:53 +0000
+Message-ID: <554441.c5350550543@nixpkgs.nixlore.dev>
+In-Reply-To: <554441@nixpkgs.nixlore.dev>
+References: <554441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554540#issuecomment-5350499971
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554441#issuecomment-5350550543
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Followup to the second response since I think I misinterpreted it.
+@sedlund wants to merge this PR.
 
-I could understand part of your rationale. I however think that for the case of simplicity/EoU/OOB experience and a simple extension of an existing package, that this would be a worthy addition. 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: sedlund is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sedlund is a maintainer of all touched packages on the master branch.
 
-I can find a handful of somewhat similar packages with varying divergences in nixpkgs already that have to undertake a simple but similar process but remain packaged within nixpkgs.
-
-- [ooklaserver](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/oo/ooklaserver/package.nix) Other than a single unzip in `installPhase`
-- [ngrok](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ng/ngrok/package.nix) Small amount of unpacking but at heart just taking a binary and installing
-- [tideways-daemon](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ti/tideways-daemon/package.nix)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
