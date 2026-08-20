@@ -1,27 +1,21 @@
 From: "Lunitur" <Lunitur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/moonshine: init
-Date: Thu, 20 Aug 2026 01:22:16 +0000
-Message-ID: <544393.rc3817938974@nixpkgs.nixlore.dev>
-In-Reply-To: <544393.rc3817345336@nixpkgs.nixlore.dev>
-References: <544393@nixpkgs.nixlore.dev> <544393.rc3817345336@nixpkgs.nixlore.dev>
+Date: Thu, 20 Aug 2026 01:28:23 +0000
+Message-ID: <544393.c5350054833@nixpkgs.nixlore.dev>
+In-Reply-To: <544393@nixpkgs.nixlore.dev>
+References: <544393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544393#discussion_r3817938974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544393#issuecomment-5350054833
 X-GitHub-Login: Lunitur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/moonshine.nix b/nixos/modules/services/networking/moonshine.nix
-> @@ -0,0 +1,180 @@
-> [...]
-> +              command = [ "''${lib.getExe config.programs.steam.package}" "steam://open/bigpicture" ];
-> +            }
-> +          ];
-> +          application_scanner = [
-> +            {
-> +              type = "steam";
-> +              library = "$HOME/.local/share/Steam";
-> +              command = [ pkgs.steam "-bigpicture" "steam://rungameid/{game_id}" ];
+> I think we only have [#544393 (comment)](https://github.com/NixOS/nixpkgs/pull/544393#discussion_r3817389482) and [#544393 (comment)](https://github.com/NixOS/nixpkgs/pull/544393#discussion_r3817384696) left, then we can merge.
 
-You are right it's not needed. "steam" is enough as long as user add it to available packages which is recommended option anyway.
+About the ports, I put the ones from https://github.com/hgaiser/moonshine/blob/main/nix/module.nix#L224-L234
+
+As for the ones you suggested I don't really have any strong reasons to not add extra ports for compatibility reasons.
+
+Comparing the ports you found out these one need to be added: 27036, 45458, 48010. If you want I will add them.
