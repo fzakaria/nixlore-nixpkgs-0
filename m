@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nss_latest: 3.126 -> 3.127
-Date: Wed, 19 Aug 2026 22:25:17 +0000
-Message-ID: <552406.c5348735426@nixpkgs.nixlore.dev>
-In-Reply-To: <552406@nixpkgs.nixlore.dev>
-References: <552406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pb: 0.7.0 -> 1.0.0
+Date: Thu, 20 Aug 2026 08:42:12 +0000
+Message-ID: <552527.c5353516559@nixpkgs.nixlore.dev>
+In-Reply-To: <552527@nixpkgs.nixlore.dev>
+References: <552527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552406#issuecomment-5348735426
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552527#issuecomment-5353516559
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backported in #554491.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7426
