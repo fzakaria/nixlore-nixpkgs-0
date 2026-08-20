@@ -1,15 +1,27 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tesla_auth: init at 0.15.0
-Date: Thu, 20 Aug 2026 05:22:37 +0000
-Message-ID: <554518.c5351725340@nixpkgs.nixlore.dev>
-In-Reply-To: <554518@nixpkgs.nixlore.dev>
-References: <554518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add stefanboca; topcoat-cli: init at 0.6.2
+Date: Thu, 20 Aug 2026 05:28:17 +0000
+Message-ID: <554154.c5351763142@nixpkgs.nixlore.dev>
+In-Reply-To: <554154@nixpkgs.nixlore.dev>
+References: <554154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554518#issuecomment-5351725340
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554154#issuecomment-5351763142
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554154`
+Commit: `60904ac91e35640d57e97475a935dab565fb4742`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- topcoat-cli
