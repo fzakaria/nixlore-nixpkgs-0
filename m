@@ -1,51 +1,24 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] osmo-ggsn: 1.14.0 -> 1.15.0
-Date: Thu, 20 Aug 2026 20:01:36 +0000
-Message-ID: <554801.patch.07d1d6a089e0@nixpkgs.nixlore.dev>
-In-Reply-To: <554801@nixpkgs.nixlore.dev>
-References: <554801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] go_1_26: 1.26.6 -> 1.26.7
+Date: Thu, 20 Aug 2026 20:02:05 +0000
+Message-ID: <554802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554801/commits/07d1d6a089e008214ad59006500443485d0b803d
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554802
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osmo-ggsn/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #554369.
 
-diff --git a/pkgs/by-name/os/osmo-ggsn/package.nix b/pkgs/by-name/os/osmo-ggsn/package.nix
-index 626f691decab..5551f035003d 100644
---- a/pkgs/by-name/os/osmo-ggsn/package.nix
-+++ b/pkgs/by-name/os/osmo-ggsn/package.nix
-@@ -5,17 +5,18 @@
-   autoreconfHook,
-   pkg-config,
-   libosmocore,
-+  libosmo-netif,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "osmo-ggsn";
--  version = "1.14.0";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "osmocom";
-     repo = "osmo-ggsn";
-     rev = finalAttrs.version;
--    hash = "sha256-/t5BqZYbeQb2Aea7fSJSJ4ZY2kG/6BtqHeCfFdfo4VA=";
-+    hash = "sha256-KBD5uD5W10WGaUypWDFQIRp32AQfRpeeYEKy3TuPmWg=";
-   };
- 
-   postPatch = ''
-@@ -29,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     libosmocore
-+    libosmo-netif
-   ];
- 
-   enableParallelBuilding = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554802
+base-commit: b4e4f37a7f9dd01a86bb04606565cd154f3edfc3
