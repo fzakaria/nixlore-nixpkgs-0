@@ -1,59 +1,55 @@
-From: "Skye Soss" <skye@soss.website>
+From: "Noderyos" <Noderyos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/upki: symlink upki config file in etc
-Date: Thu, 20 Aug 2026 17:25:45 +0000
-Message-ID: <554750.patch.9ac66ddaca11@nixpkgs.nixlore.dev>
-In-Reply-To: <554750@nixpkgs.nixlore.dev>
-References: <554750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] satdump: 1.2.2 -> 2.0.0-unstable-2026-08-17
+Date: Thu, 20 Aug 2026 17:25:49 +0000
+Message-ID: <554751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554750/commits/9ac66ddaca11b720ddf49aa95995d4b822c6992b
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554751
+X-GitHub-Login: Noderyos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Providing a symlink from /etc/upki/config.toml to the nix-generated
-configuration file ensures that unprivileged users running upki can
-properly discover the system configuration.
----
- nixos/modules/programs/upki.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+For over two years, v1.x has not received any updates.
+Developers have been working on v2.0.0 since then and recommended in June 2026 that users switch to it, even though there is not yet an official release.
 
-diff --git a/nixos/modules/programs/upki.nix b/nixos/modules/programs/upki.nix
-index abbb26332ef0..9cad4913dffa 100644
---- a/nixos/modules/programs/upki.nix
-+++ b/nixos/modules/programs/upki.nix
-@@ -38,6 +38,8 @@ in
-   config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ];
- 
-+    environment.etc."upki/config.toml".source = configFile;
-+
-     services.upki.settings = {
-       cache-dir = lib.mkDefault "/var/cache/upki";
-       revocation.fetch-url = lib.mkDefault "https://upki.rustls.dev/";
-@@ -54,11 +56,14 @@ in
-       after = [ "network-online.target" ];
-       wants = [ "network-online.target" ];
- 
-+      restartTriggers = [ config.environment.etc."upki/config.toml".source ];
-+
-       serviceConfig = {
-         Type = "oneshot";
--        ExecStart = "${lib.getExe cfg.package} --config-file ${configFile} fetch";
-+        ExecStart = "${lib.getExe cfg.package} --config-file /etc/upki/config.toml fetch";
-         User = "upki";
-         Group = "upki";
-+        ConfigurationDirectory = "upki";
-         CacheDirectory = "upki";
-         CacheDirectoryMode = "0755";
-         UMask = "0022";
-@@ -94,4 +99,8 @@ in
-       };
-     };
-   };
-+
-+  meta = {
-+    maintainers = [ lib.maintainers.skyesoss ];
-+  };
- }
+Version 2.0.0 adds support for many new satellites, a new signal analysis system, as well as significant improvements in performance and support for existing ones
+
+- The detailed blog post from August 2025: [Towards 2.0.0 (Finally!?)](https://www.satdump.org/articles/2025-08-12-towards-2.0.0.htm)
+- The more concise blog post from June 2026: [First 2.0.0 Alpha Releases](https://www.satdump.org/articles/2026-02-21-releasing-alpha.2.0.0.htm)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554751
+base-commit: a718ac06264a6eb180294b577aa9067c3f69e7e8
