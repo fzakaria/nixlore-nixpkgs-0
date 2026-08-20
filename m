@@ -1,15 +1,20 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moreutils: enable structuredAttrs, use finalAttrs
-Date: Thu, 20 Aug 2026 19:18:24 +0000
-Message-ID: <552679.merged.1787253504@nixpkgs.nixlore.dev>
-In-Reply-To: <552679@nixpkgs.nixlore.dev>
-References: <552679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchurl: enable strictDeps, rework mirrorsFile
+Date: Thu, 20 Aug 2026 21:11:52 +0000
+Message-ID: <552662.r4987392647@nixpkgs.nixlore.dev>
+In-Reply-To: <552662@nixpkgs.nixlore.dev>
+References: <552662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552679
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552662#pullrequestreview-4987392647
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as af3f5597036cc0939aa87447455b24daf314b90d.
+Changes requested.
+
+Fails for me
+```
+/nix/store/ygl5kdmqphwl53abhlqic48mj4w1l4av-mirrors-list: line 2: https://mirror.ufs.ac.za/sagemath/spkg/upstream/: No such file or directory
+```
