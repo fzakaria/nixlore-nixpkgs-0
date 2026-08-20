@@ -1,15 +1,15 @@
-From: "kubukoz" <kubukoz@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] liquibase: fix license, rework update script
-Date: Thu, 20 Aug 2026 23:30:04 +0000
-Message-ID: <554516.merged.1787268604@nixpkgs.nixlore.dev>
-In-Reply-To: <554516@nixpkgs.nixlore.dev>
-References: <554516@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Pantheon 9 packaging
+Date: Thu, 20 Aug 2026 23:49:37 +0000
+Message-ID: <554381.c5363440347@nixpkgs.nixlore.dev>
+In-Reply-To: <554381@nixpkgs.nixlore.dev>
+References: <554381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554516
-X-GitHub-Login: kubukoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554381#issuecomment-5363440347
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2de246ced3e4ff69626007af985e4db720085108.
+@mweinelt Hi, sorry to ping you. Since `@davidak` is [not very active here](https://github.com/NixOS/nixpkgs-committers/commit/f2f025c86400a2870f7fe355eb52d3354d7ec5f3) these days, mind help us adding `@amz-x` to @NixOS/pantheon? (Feel free to unsubscribe this issue afterwards).
