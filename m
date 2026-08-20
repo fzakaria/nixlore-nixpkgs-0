@@ -1,204 +1,100 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.torchlensmaker: init at 0.0.14
-Date: Thu, 20 Aug 2026 11:33:49 +0000
-Message-ID: <554670.patch.8a6081a63cc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.tlmviewer: init at 0.0.14
+Date: Thu, 20 Aug 2026 11:33:50 +0000
+Message-ID: <554670.patch.bcb735637a1c@nixpkgs.nixlore.dev>
 In-Reply-To: <554670@nixpkgs.nixlore.dev>
 References: <554670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554670/commits/8a6081a63cc8be1b01ddeb28e0e8a2c7d0a9e79b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554670/commits/bcb735637a1ca3e0db559b6fd4f6d9c6200a952c
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: `DeepSeek V4 Flash Free` in fixing the Jupyter widget
 ---
- .../python-modules/torchlensmaker/default.nix | 112 ++++++++++++++++++
- .../torchlensmaker/tests/default.nix          |  15 +++
- .../torchlensmaker/tests/landscape.py         |  21 ++++
- pkgs/top-level/python-packages.nix            |   2 +
- 4 files changed, 150 insertions(+)
- create mode 100644 pkgs/development/python-modules/torchlensmaker/default.nix
- create mode 100644 pkgs/development/python-modules/torchlensmaker/tests/default.nix
- create mode 100644 pkgs/development/python-modules/torchlensmaker/tests/landscape.py
+ .../python-modules/tlmviewer/default.nix      | 61 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tlmviewer/default.nix
 
-diff --git a/pkgs/development/python-modules/torchlensmaker/default.nix b/pkgs/development/python-modules/torchlensmaker/default.nix
+diff --git a/pkgs/development/python-modules/tlmviewer/default.nix b/pkgs/development/python-modules/tlmviewer/default.nix
 new file mode 100644
-index 000000000000..0b6db3a677f5
+index 000000000000..26235d5d31fc
 --- /dev/null
-+++ b/pkgs/development/python-modules/torchlensmaker/default.nix
-@@ -0,0 +1,112 @@
++++ b/pkgs/development/python-modules/tlmviewer/default.nix
+@@ -0,0 +1,61 @@
 +{
 +  lib,
-+  fetchFromGitHub,
 +  buildPythonPackage,
++  torchlensmaker,
 +
 +  # build-system
-+  hatchling,
-+
-+  # dependencies
-+  indicio,
-+  ipython,
-+  jaxtyping,
-+  matplotlib,
-+  tlmviewer,
-+  torchimplicit,
++  uv-build,
 +
 +  # tests
-+  onnxruntime,
-+  onnxscript,
 +  pytestCheckHook,
-+
-+  # passthru
-+  callPackage,
-+  python,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "torchlensmaker";
-+  version = "0.0.14";
++  pname = "tlmviewer";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "victorpoughon";
-+    repo = "torchlensmaker";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-B9gjBo8piV9wNIDhV0YWV3nBtCgZlcMZ22KJ92Wn3lc=";
-+  };
++  inherit (torchlensmaker)
++    version
++    src
++    ;
 +
-+  sourceRoot = "${finalAttrs.src.name}/torchlensmaker";
++  sourceRoot = "${finalAttrs.src.name}/tlmviewer-python";
 +
 +  postPatch = ''
-+    # Fix Jupyter widget: unpkg serves the UMD build for the bare URL,
-+    # which has no ESM default export. Point at the ES module bundle and
-+    # defend against a missing default export.
-+    substituteInPlace src/torchlensmaker/viewer/script_template.js \
-+      --replace-fail \
-+        'https://unpkg.com/tlmviewer@''${version}' \
-+        'https://unpkg.com/tlmviewer@''${version}/dist/tlmviewer-''${version}.es.js' \
-+      --replace-fail \
-+        'const tlmviewer = module.default;' \
-+        'const tlmviewer = module.default ?? module;'
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.10.9,<0.11.0" "uv_build"
 +  '';
 +
 +  build-system = [
-+    hatchling
-+  ];
-+
-+  dependencies = [
-+    indicio
-+    ipython
-+    jaxtyping
-+    matplotlib
-+    tlmviewer
-+    torchimplicit
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "matplotlib"
++    uv-build
 +  ];
 +
 +  pythonImportsCheck = [
-+    "torchlensmaker"
++    "tlmviewer"
 +  ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    onnxruntime
-+    onnxscript
 +  ];
 +
-+  passthru = {
-+    tests = callPackage ./tests { };
-+
-+    # nix-shell -A python3Packages.torchlensmaker.pyEnv
-+    pyEnv = python.withPackages (
-+      ps: with ps; [
-+        ipython
-+        jupyter
-+        torchlensmaker
-+      ]
-+    );
-+  };
++  disabledTests = [
++    # Require connection to tlmserver (http://127.0.0.1:8765/push)
++    # TODO: package tlmserver?
++    "test_push_raises_connection_refused_when_unreachable"
++    "test_allow_fail_silences_http_error"
++    "test_allow_fail_not_set_still_raises"
++  ];
 +
 +  meta = {
-+    description = "Python library for modeling and designing optical systems";
-+    longDescription = ''
-+      Torch Lens Maker is an open-source Python library for differentiable
-+      geometric optics based on [PyTorch](https://pytorch.org/).
++    description = "3D optical scene viewer for torchlensmaker";
 +
-+      The goal of the project is to be able to design complex real-world
-+      optical systems (lenses, mirrors, etc.) using modern computer code and
-+      state-of-the art numerical optimization.
-+    '';
-+    homepage = "https://github.com/victorpoughon/torchlensmaker";
-+    changelog = "https://github.com/victorpoughon/torchlensmaker/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ eljamm ];
-+    teams = with lib.teams; [ ngi ];
++    inherit (torchlensmaker.meta)
++      homepage
++      changelog
++      license
++      maintainers
++      teams
++      ;
 +  };
 +})
-diff --git a/pkgs/development/python-modules/torchlensmaker/tests/default.nix b/pkgs/development/python-modules/torchlensmaker/tests/default.nix
-new file mode 100644
-index 000000000000..b83f2ed67ea9
---- /dev/null
-+++ b/pkgs/development/python-modules/torchlensmaker/tests/default.nix
-@@ -0,0 +1,15 @@
-+{
-+  runCommand,
-+  torchlensmaker,
-+}:
-+
-+runCommand "test-torchlensmaker"
-+  {
-+    nativeBuildInputs = [
-+      torchlensmaker.pyEnv
-+    ];
-+  }
-+  ''
-+    python ${./landscape.py}
-+    mv landscape.json $out
-+  ''
-diff --git a/pkgs/development/python-modules/torchlensmaker/tests/landscape.py b/pkgs/development/python-modules/torchlensmaker/tests/landscape.py
-new file mode 100644
-index 000000000000..14f8b3bb5695
---- /dev/null
-+++ b/pkgs/development/python-modules/torchlensmaker/tests/landscape.py
-@@ -0,0 +1,21 @@
-+import torchlensmaker as tlm
-+
-+optics = tlm.Sequential(
-+    tlm.ObjectAtInfinity(beam_diameter=10, angular_size=20),
-+    tlm.Gap(15),
-+    tlm.RefractiveSurface(
-+        tlm.SphereByCurvature(diameter=25, C=1 / -45.0), materials=("air", "BK7")
-+    ),
-+    tlm.Gap(3),
-+    tlm.RefractiveSurface(
-+        tlm.SphereByCurvature(diameter=25, C=tlm.parameter(1 / -20)),
-+        materials=("BK7", "air"),
-+    ),
-+    tlm.Gap(100),
-+    tlm.ImagePlane(50),
-+)
-+
-+tlm.simple_optimize(optics, tlm.optim.Adam(optics.parameters(), lr=5e-4), 100)
-+
-+tlm.show2d(optics, title="Landscape Lens")
-+tlm.export_json(optics, "landscape.json", dim=2, title="Landscape Lens")
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0492a6bbc13a..5b2fe8ec4607 100644
+index 5b2fe8ec4607..99f7acc44c1e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20868,6 +20868,8 @@ self: super: with self; {
+@@ -20733,6 +20733,8 @@ self: super: with self; {
  
-   torchio = callPackage ../development/python-modules/torchio { };
+   tlds = callPackage ../development/python-modules/tlds { };
  
-+  torchlensmaker = callPackage ../development/python-modules/torchlensmaker { };
++  tlmviewer = callPackage ../development/python-modules/tlmviewer { };
 +
-   torchlibrosa = callPackage ../development/python-modules/torchlibrosa { };
+   tlparse = callPackage ../development/python-modules/tlparse { };
  
-   torchmd-net = callPackage ../development/python-modules/torchmd-net { };
+   tls-client = callPackage ../development/python-modules/tls-client { };
