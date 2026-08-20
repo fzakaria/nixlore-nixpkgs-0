@@ -1,17 +1,19 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rqbit: 8.1.1 -> 9.0.0
-Date: Sun, 16 Aug 2026 15:23:40 +0000
-Message-ID: <485603.c5308166042@nixpkgs.nixlore.dev>
+Date: Thu, 20 Aug 2026 14:46:38 +0000
+Message-ID: <485603.r4984011293@nixpkgs.nixlore.dev>
 In-Reply-To: <485603@nixpkgs.nixlore.dev>
 References: <485603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485603#issuecomment-5308166042
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485603#pullrequestreview-4984011293
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice, works as intended now.
+Approved.
 
-@cafkafk I will give you some time to give your input on this PR and then go ahead and post it in the "already reviewed" forum thread at some point.
+Diff LGTM
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
