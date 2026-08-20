@@ -1,15 +1,28 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.amneziawg: 3.0.20260731-02 -> 3.1.20260812
-Date: Thu, 20 Aug 2026 09:17:48 +0000
-Message-ID: <554632.merged.1787217468@nixpkgs.nixlore.dev>
-In-Reply-To: <554632@nixpkgs.nixlore.dev>
-References: <554632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.160 -> 3.1.161
+Date: Thu, 20 Aug 2026 09:21:41 +0000
+Message-ID: <554637.c5353956108@nixpkgs.nixlore.dev>
+In-Reply-To: <554637@nixpkgs.nixlore.dev>
+References: <554637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554632
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554637#issuecomment-5353956108
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1decb3f6e7682a31e68f8ae76cf27e1089aac984.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554637`
+Commit: `496654bc3c50f3baf4f6448580ba8abe98a28185`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.tencentcloud-sdk-python
+- python314Packages.tencentcloud-sdk-python
