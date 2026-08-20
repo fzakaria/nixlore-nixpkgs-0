@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glab-tui: init at 0.8.4
-Date: Wed, 19 Aug 2026 14:37:36 +0000
-Message-ID: <547515.merged.1787150256@nixpkgs.nixlore.dev>
-In-Reply-To: <547515@nixpkgs.nixlore.dev>
-References: <547515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pywidevine: init at 1.9.0
+Date: Thu, 20 Aug 2026 17:43:57 +0000
+Message-ID: <547411.r4985725722@nixpkgs.nixlore.dev>
+In-Reply-To: <547411@nixpkgs.nixlore.dev>
+References: <547411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547411#pullrequestreview-4985725722
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 081afb503101e35ecb61e24438dcbb16b479ed16.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
