@@ -1,59 +1,49 @@
-From: "schonfinkel" <schonfinkel@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.omnigres: unpin clang_18
-Date: Thu, 20 Aug 2026 12:47:03 +0000
-Message-ID: <554661.c5356082781@nixpkgs.nixlore.dev>
-In-Reply-To: <554661@nixpkgs.nixlore.dev>
-References: <554661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vercel-fx: init at 0.0.4
+Date: Thu, 20 Aug 2026 12:47:21 +0000
+Message-ID: <554687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554661#issuecomment-5356082781
-X-GitHub-Login: schonfinkel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554687
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Adds https://fx.sh/, which is a coding agent by Vercel written in zig.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 554661`
-Commit: `256bd460bcf43a3d1b680edfab84679a7789c8eb`
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- postgresql19Packages.omnigres
-
-  :white_check_mark: 5 packages built:
-
-- postgresql14Packages.omnigres
-- postgresql15Packages.omnigres
-- postgresql16Packages.omnigres
-- postgresql17Packages.omnigres
-- postgresqlPackages.omnigres (postgresql18Packages.omnigres)
-
----
-
-postgresql19Packages.omnigres
-<pre>[ 76%] Building C object _deps/h2o-build/CMakeFiles/libh2o-evloop.dir/lib/http2/hpack.c.o
-[ 76%] Building C object _deps/h2o-build/CMakeFiles/libh2o-evloop.dir/lib/http2/frame.c.o
-[ 76%] Building C object _deps/h2o-build/CMakeFiles/libh2o-evloop.dir/lib/http2/scheduler.c.o
-[ 76%] Building C object _deps/h2o-build/CMakeFiles/libh2o-evloop.dir/lib/http2/stream.c.o
-[ 78%] Building C object _deps/h2o-build/CMakeFiles/libh2o-evloop.dir/lib/http2/http2_debug_state.c.o
-[ 78%] Building C object _deps/h2o-build/CMakeFiles/libh2o-evloop.dir/lib/http3/frame.c.o
-[ 78%] Building C object _deps/h2o-build/CMakeFiles/libh2o-evloop.dir/lib/http3/qpack.c.o
-[ 78%] Building C object _deps/h2o-build/CMakeFiles/libh2o-evloop.dir/lib/http3/common.c.o
-[ 78%] Building C object _deps/h2o-build/CMakeFiles/libh2o-evloop.dir/lib/http3/server.c.o
-2 warnings generated.
-[ 78%] Linking C static library libh2o-evloop.a
-[ 78%] Built target libh2o-evloop
-[ 78%] Linking C executable h2o
-[ 78%] Built target h2o
-[ 78%] Linking C static library libpcre2-8.a
-[ 78%] Built target pcre2-8-static
-4 warnings generated.
-[ 78%] Linking CXX executable inja
-[ 78%] Built target inja
-make: *** [Makefile:146: all] Error 2</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/554687
+base-commit: 4c6d19aa6f9a0f40c03c1c1a5dc5a3b6dd07255b
