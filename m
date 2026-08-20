@@ -1,19 +1,15 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "adrlau" <adrlau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hbkit: init at 0.5.1
-Date: Thu, 20 Aug 2026 11:32:07 +0000
-Message-ID: <550225.c5355278259@nixpkgs.nixlore.dev>
-In-Reply-To: <550225@nixpkgs.nixlore.dev>
-References: <550225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stable-diffusion-cpp-vulkan: master-820-de298c2 -> master-827-97d2990
+Date: Thu, 20 Aug 2026 13:59:46 +0000
+Message-ID: <550196.c5356919875@nixpkgs.nixlore.dev>
+In-Reply-To: <550196@nixpkgs.nixlore.dev>
+References: <550196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550225#issuecomment-5355278259
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550196#issuecomment-5356919875
+X-GitHub-Login: adrlau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Regarding ai policy, the commit message should have an 'Assisted-by: Claude:xxx' trailer. Also, and sorry not to have caught that earlier,  building from source is preferred over fetching from pypi, if possible.
-
-> Packaging it for Nix is actually what surfaced two real upstream bugs, which I fixed in 0.4.3 before opening this.
-
-Nice !
+@NixOS/nixpkgs-merge-bot merge
