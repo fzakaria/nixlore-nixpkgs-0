@@ -1,51 +1,36 @@
-From: "rachalaraj" <rachalaraj@users.noreply.github.com>
+From: "Rachala Raj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vm-curator: init at 1.4.0
-Date: Thu, 20 Aug 2026 10:41:58 +0000
-Message-ID: <554657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add mroboff
+Date: Thu, 20 Aug 2026 10:41:59 +0000
+Message-ID: <554657.patch.e25aa050d59f@nixpkgs.nixlore.dev>
+In-Reply-To: <554657@nixpkgs.nixlore.dev>
+References: <554657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554657/commits/e25aa050d59fbb2822a1cda47c7205c69ae37824
 X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[vm-curator](https://github.com/mroboff/vm-curator) is a fast and friendly TUI to build and manage QEMU/KVM virtual machines for desktop use with working 3D acceleration (para-virtualized and pass-through.)
-
-This PR supersedes #490323
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Antigravity (Gemini 3.1 Pro)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554657
-base-commit: 43daea14252c5125ff292566e1eb17ceb5e095ea
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1819970336e9..32fe958766e4 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19460,6 +19460,12 @@
+     githubId = 15896005;
+     name = "Vladyslav Burzakovskyy";
+   };
++  mroboff = {
++    email = "mark.roboff@bluecircuit.ai";
++    github = "mroboff";
++    githubId = 81203001;
++    name = "Mark Roboff";
++  };
+   mrsmoer = {
+     email = "mrsmoer@protonmail.com";
+     github = "MrSmoer";
