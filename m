@@ -1,48 +1,23 @@
-From: "Pierre Roux" <pierre.roux@onera.fr>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] rocqPackages.coqeal: use mkRocqDerivation
-Date: Thu, 20 Aug 2026 12:23:00 +0000
-Message-ID: <554683.patch.a5e44926733b@nixpkgs.nixlore.dev>
-In-Reply-To: <554683@nixpkgs.nixlore.dev>
-References: <554683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo-lts: 15.0.6 -> 15.0.7, forgejo: 16.0.2 -> 16.0.3
+Date: Thu, 20 Aug 2026 12:23:18 +0000
+Message-ID: <554682.c5355827919@nixpkgs.nixlore.dev>
+In-Reply-To: <554682@nixpkgs.nixlore.dev>
+References: <554682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554683/commits/a5e44926733b7603db1db043d7fb79694e5fc7a3
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554682#issuecomment-5355827919
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/rocq-modules/coqeal/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/rocq-modules/coqeal/default.nix b/pkgs/development/rocq-modules/coqeal/default.nix
-index 20b8745cef9d..117d68f50304 100644
---- a/pkgs/development/rocq-modules/coqeal/default.nix
-+++ b/pkgs/development/rocq-modules/coqeal/default.nix
-@@ -1,6 +1,6 @@
- {
-   coq,
--  mkCoqDerivation,
-+  mkRocqDerivation,
-   mathcomp,
-   bignums,
-   paramcoq,
-@@ -11,7 +11,7 @@
- }:
- 
- let
--  derivation = mkCoqDerivation {
-+  derivation = mkRocqDerivation {
- 
-     pname = "CoqEAL";
- 
-@@ -59,6 +59,8 @@ let
-     release."1.0.4".hash = "sha256:1g5m26lr2lwxh6ld2gykailhay4d0ayql4bfh0aiwqpmmczmxipk";
-     release."1.0.3".hash = "sha256:0hc63ny7phzbihy8l7wxjvn3haxx8jfnhi91iw8hkq8n29i23v24";
- 
-+    useCoqifVersion = v: v != null && v != "dev" && lib.versions.isLe "2.1.2" v;
-+
-     propagatedBuildInputs = [
-       mathcomp.algebra
-       bignums
+tests passed:
+```
+/nix/store/p4s3925mq8dgcgbgvr3sb54kbxh9m9jr-vm-test-run-forgejo-mysql
+/nix/store/2nq51ngzvqk1chq2hlpz5l0lwdlfxhjh-vm-test-run-forgejo-postgres
+/nix/store/2avf2594zwb0bcr4yx805m4z5b34c1g9-vm-test-run-forgejo-sqlite3
+/nix/store/6c4qixqbdpxvjlmlwbh8wdcjqirnjrw5-vm-test-run-forgejo-mysql
+/nix/store/qf6rw6yf7pi4w387j2za55d5n0iyrhnn-vm-test-run-forgejo-postgres
+/nix/store/9dladdin9glbda6i9z16xczhrqyqcnbr-vm-test-run-forgejo-sqlite3
+```
