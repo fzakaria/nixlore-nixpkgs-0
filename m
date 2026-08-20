@@ -1,39 +1,49 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.spacy: speed up test execution with pytest-xdist
-Date: Thu, 20 Aug 2026 03:50:52 +0000
-Message-ID: <554578.patch.184f9b10bed5@nixpkgs.nixlore.dev>
-In-Reply-To: <554578@nixpkgs.nixlore.dev>
-References: <554578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytorch-metric-learning: speed up tests by 2x
+Date: Thu, 20 Aug 2026 03:51:10 +0000
+Message-ID: <554579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554578/commits/184f9b10bed56a3b287c228fa0e713f4bd9c8ba6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554579
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From ~120.69s to ~45.70s
----
- pkgs/development/python-modules/spacy/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+From ~185.69s to ~98.05s
 
-diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
-index c77bc05697ba..1847d106c909 100644
---- a/pkgs/development/python-modules/spacy/default.nix
-+++ b/pkgs/development/python-modules/spacy/default.nix
-@@ -33,6 +33,7 @@
-   spacy-lookups-data,
- 
-   # tests
-+  pytest-xdist,
-   pytestCheckHook,
-   hypothesis,
-   mock,
-@@ -96,6 +97,7 @@ buildPythonPackage (finalAttrs: {
-   };
- 
-   nativeCheckInputs = [
-+    pytest-xdist
-     pytestCheckHook
-     hypothesis
-     mock
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554579
+base-commit: 34ddcf210f7d1146901e40147d0c8b43cb308cb8
