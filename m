@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crystal_1_20: init at 1.20.3
-Date: Mon, 17 Aug 2026 21:05:45 +0000
-Message-ID: <512881.reopened.1787000745@nixpkgs.nixlore.dev>
-In-Reply-To: <512881@nixpkgs.nixlore.dev>
-References: <512881@nixpkgs.nixlore.dev>
+Subject: Re: nixos/beszel: Non-existing Beszel Hub ExecStartPre command
+Date: Thu, 20 Aug 2026 18:43:50 +0000
+Message-ID: <512567.closed.1787251430@nixpkgs.nixlore.dev>
+In-Reply-To: <512567@nixpkgs.nixlore.dev>
+References: <512567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/512881
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/512567
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.
