@@ -1,15 +1,27 @@
-From: "Gambled23" <Gambled23@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nuvio-desktop: init at 0.1.39-alpha, nuvio-engine: init at 0.1.7
-Date: Wed, 19 Aug 2026 16:21:40 +0000
-Message-ID: <543092.c5344946727@nixpkgs.nixlore.dev>
-In-Reply-To: <543092@nixpkgs.nixlore.dev>
-References: <543092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latexml-oxide: init at 0.7.6
+Date: Thu, 20 Aug 2026 19:37:03 +0000
+Message-ID: <543239.rc3824755217@nixpkgs.nixlore.dev>
+In-Reply-To: <543239.rc3813673924@nixpkgs.nixlore.dev>
+References: <543239@nixpkgs.nixlore.dev> <543239.rc3813673924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543092#issuecomment-5344946727
-X-GitHub-Login: Gambled23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543239#discussion_r3824755217
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently latest version is 0.1.20-alpha
+> diff --git a/pkgs/by-name/la/latexml-oxide/package.nix b/pkgs/by-name/la/latexml-oxide/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +    inherit (finalAttrs) version;
+> +    pname = "latexml";
+> +    hash = "sha256-SoHv0/MDBUzSCH3ou2irkumG+Ma2Yi4Xn+tVbrDyqSs=";
+> +  };
+> +
+> +  cargoHash = "sha256-b3IlGoWxU1T6EitQkGDYJiY14iCPJ0i0ZrVDSXkiq0k=";
+> +
+> +  prePatch = ''
+
+makes sense!
