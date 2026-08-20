@@ -1,15 +1,15 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prime-agent: init at 0.9.8
-Date: Thu, 20 Aug 2026 20:37:28 +0000
-Message-ID: <550774.r4987097522@nixpkgs.nixlore.dev>
-In-Reply-To: <550774@nixpkgs.nixlore.dev>
-References: <550774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typst: Update typst packages from typst universe 08/09/2026
+Date: Thu, 20 Aug 2026 22:43:28 +0000
+Message-ID: <550945.merged.1787265808@nixpkgs.nixlore.dev>
+In-Reply-To: <550945@nixpkgs.nixlore.dev>
+References: <550945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550774#pullrequestreview-4987097522
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550945
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You might want to share the PR in this [Discourse thread](https://discourse.nixos.org/t/prs-ready-for-review/3032), that's how I got `npm-lockfile-fix` reviewed (although it was a very small fix which might explain why it was quick)
+Merged into master as 836e7d9b30a20060e251bcfab38c960e33c36902.
