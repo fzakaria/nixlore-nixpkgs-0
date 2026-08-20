@@ -1,55 +1,30 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lookup-license: 0.1.30 -> 0.1.31
-Date: Thu, 20 Aug 2026 07:35:18 +0000
-Message-ID: <554537.r4980187129@nixpkgs.nixlore.dev>
-In-Reply-To: <554537@nixpkgs.nixlore.dev>
-References: <554537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver-bin: 26.1.4 -> 26.1.5
+Date: Thu, 20 Aug 2026 07:38:29 +0000
+Message-ID: <554417.c5352883534@nixpkgs.nixlore.dev>
+In-Reply-To: <554417@nixpkgs.nixlore.dev>
+References: <554417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554537#pullrequestreview-4980187129
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554417#issuecomment-5352883534
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@yzx9 wants to merge this PR.
 
-## `nixpkgs-review` result for [#554537](https://github.com/NixOS/nixpkgs/pull/554537)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: yzx9 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: yzx9 is a maintainer of all touched packages on the master branch.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 554537`
-Commit: [`5c35a67f662a125c233d121edb1350e97ca83444`](https://github.com/NixOS/nixpkgs/commit/5c35a67f662a125c233d121edb1350e97ca83444) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5c35a67f662a125c233d121edb1350e97ca83444..pull/554537/head))
-Merge: [`a7af04dbc95cef7631beb761e1510de4cef00126`](https://github.com/NixOS/nixpkgs/commit/a7af04dbc95cef7631beb761e1510de4cef00126)
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/32344055121
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- lookup-license
-- lookup-license.dist
-- python313Packages.lookup-license
-- python313Packages.lookup-license.dist
-- python314Packages.lookup-license
-- python314Packages.lookup-license.dist
-- sbom-compliance-tool
-- sbom-compliance-tool.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- lookup-license
-- lookup-license.dist
-- python313Packages.lookup-license
-- python313Packages.lookup-license.dist
-- python314Packages.lookup-license
-- python314Packages.lookup-license.dist
-- sbom-compliance-tool
-- sbom-compliance-tool.dist
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
