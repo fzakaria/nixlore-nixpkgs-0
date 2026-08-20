@@ -1,89 +1,64 @@
-From: "LeonarddeR" <LeonarddeR@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/avahi-daemon: sandboxing breaks avahi's stale PID file recovery; one unclean stop makes every later start fail
-Date: Thu, 20 Aug 2026 10:17:43 +0000
-Message-ID: <554650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] doc/treewide: migrate inline includes to nav.json
+Date: Thu, 20 Aug 2026 10:22:13 +0000
+Message-ID: <554651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554650
-X-GitHub-Login: LeonarddeR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554651
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This ships a codemod. Which converts include blocks to explicit nav.json
 
-# Describe the bug
+The nav.json can be externally consumed i.e. to render docs.nixos.org.
+Each "file" is an entry in the sidebar. The sidebar structure for nixos/nixpkgs  is described seperate from its content.
+So we can keep the single page experience in one place, while building multi-page parity on docs.nixos.org.
+Once we reach partity we turn the current manual urls into redirects.
 
-The avahi-daemon unit runs with `CapabilityBoundingSet=CAP_SYS_CHROOT CAP_SETUID CAP_SETGID` since the sandboxing added in #348406. This breaks avahi's built-in recovery from a stale PID file, and the failure is permanent: after one unclean stop, every start attempt fails until someone deletes `/run/avahi-daemon/pid` by hand.
+This is a lossless conversion which preserves structure and heading ids.
+The heading levels may shift subtly, which i find acceptable.
 
-The mechanism:
+- First commit adds a script
+- The second commit executes the script
 
-1. `avahi-daemon` starts as root and drops privileges to the `avahi` user itself (the unit sets no `User=`). Its runtime directory `/run/avahi-daemon` is owned `avahi:avahi` with mode 0755. The PID file is created after the privilege drop, by the `avahi` user, which owns the directory — that works.
-2. avahi does not always remove its PID file when it stops. Any unclean exit leaves the file behind. In my case the old instance died when `dbus-broker` was reloaded during a `nixos-rebuild switch`; a crash, an OOM kill, or SIGKILL does the same. (Debian documented the PID file surviving a stop years ago: https://bugs.debian.org/876342.)
-3. On the next start, avahi finds the stale file, sees the recorded process is dead, and tries to delete the file. This cleanup runs **before** the privilege drop, as root. Root without `CAP_DAC_OVERRIDE` has no write access to a directory owned by `avahi` with mode 0755, so the `unlink()` fails with `EACCES`. libdaemon ignores the return value of `daemon_pid_file_remove()`, so nothing is logged.
-4. avahi then drops privileges and tries to create its own PID file with `O_CREAT|O_EXCL`. The stale file is still there, so this fails with `EEXIST`, and the daemon exits.
+Before this can be merged we need to fix the auto-id-headings in nixos-render-docs. Includes can tell nrd to generate reference ids and those where  excluded from the redirects checks. The nav.json has no such mechanisms yet, that's why the CI still fails.
 
-Journal of a failing start:
+We need to make sure the heading id's for reference stay the same and keep beeing excluded.
 
-```
-systemd[1]: Starting Avahi mDNS/DNS-SD Stack...
-avahi-daemon[54949]: Process 581 died: No such process; trying to remove PID file. (/run/avahi-daemon//pid)
-avahi-daemon[54949]: Found user 'avahi' (UID 999) and group 'avahi' (GID 999).
-avahi-daemon[54949]: Successfully dropped root privileges.
-avahi-daemon[54949]: open(/run/avahi-daemon//pid): File exists
-avahi-daemon[54949]: Failed to create PID file: File exists
-systemd[1]: avahi-daemon.service: Main process exited, code=exited, status=255/EXCEPTION
-systemd[1]: Failed to start Avahi mDNS/DNS-SD Stack.
-```
+## Things done
 
-The comment in the module points at avahi's own `caps.c` as the source of the capability list. That list describes the capabilities avahi keeps at **runtime**; it does not cover what the startup code needs while still root. Upstream avahi expects the pre-drop root phase to be able to delete a stale PID file.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-A knock-on failure: openresolv's avahi hook (`libexec/resolvconf/libc.d/avahi-daemon`) sends a signal to the PID from the same stale file, gets "No such process", and fails `resolvconf.service` with it, so a single stale PID file takes down two units.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-# Steps to reproduce
-
-On any NixOS system with `services.avahi.enable = true`:
-
-```
-# leave a stale PID file behind by killing avahi uncleanly
-kill -9 $(cat /run/avahi-daemon/pid)
-
-# this now fails, and keeps failing on every retry
-systemctl start avahi-daemon
-```
-
-Deleting `/run/avahi-daemon/pid` as real root (outside the unit's sandbox) and starting again succeeds, which confirms the stale file is the only blocker.
-
-# Expected behavior
-
-A start with a stale PID file present should succeed: avahi detects that the recorded process is dead and is designed to clean the file up itself. The sandbox should not silently disable that recovery path.
-
-# Possible fixes
-
-Either restores the recovery path; I have verified the second one:
-
-- Add `CAP_DAC_OVERRIDE` to `CapabilityBoundingSet`, so the pre-drop root phase can delete the stale file the way upstream avahi expects.
-- Have the unit delete the stale file before each start, outside the sandbox:
-
-  ```nix
-  systemd.services.avahi-daemon.serviceConfig.ExecStartPre =
-    "+${pkgs.coreutils}/bin/rm -f /run/avahi-daemon/pid";
-  ```
-
-  The `+` prefix runs the command with full privileges and without the namespacing, so the deletion works regardless of the capability set. Deployed and verified: the kill-then-start reproduction above now recovers cleanly.
-
-# Related
-
-- #348406 introduced the sandboxing (October 2024).
-- #539763 is a different avahi-vs-confinement failure (immutable `/etc`), same theme: avahi wants to create paths the sandbox denies.
-
-# Metadata
-
-- NixOS 26.05 (nixpkgs 597283ad8aa0, `26.05.20260724.597283a`), aarch64-linux (Raspberry Pi 5)
-- avahi 0.8, systemd 260.2
-
-# Notify maintainers
-
-@mweinelt (author of #348406)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/554650
+GitHub: https://github.com/NixOS/nixpkgs/pull/554651
+base-commit: 8889a75447b284f5a323e3066b9874535928d1cb
