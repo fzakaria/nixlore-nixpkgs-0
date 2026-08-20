@@ -1,44 +1,52 @@
-From: "foundationkitty" <45774850+foundationkitty@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ticktick: 8.0.10 -> 8.0.11
-Date: Thu, 20 Aug 2026 02:25:12 +0000
-Message-ID: <554563.patch.8f79bdaf4483@nixpkgs.nixlore.dev>
-In-Reply-To: <554563@nixpkgs.nixlore.dev>
-References: <554563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] music-assistant-desktop: add gst_all_1
+Date: Thu, 20 Aug 2026 02:26:57 +0000
+Message-ID: <554564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554563/commits/8f79bdaf4483d971e266e82c04dde551f0fec2ef
-X-GitHub-Login: foundationkitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554564
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/ticktick/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Without this change, one startup of music-assistant-desktop we get :
+```bash
+$  , music-assistant-companion
+GStreamer element appsink not found. Please install it.
+```
+## Things done
 
-diff --git a/pkgs/by-name/ti/ticktick/package.nix b/pkgs/by-name/ti/ticktick/package.nix
-index a76980ddd4c1..02c1ac8bf960 100644
---- a/pkgs/by-name/ti/ticktick/package.nix
-+++ b/pkgs/by-name/ti/ticktick/package.nix
-@@ -19,18 +19,18 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ticktick";
--  version = "8.0.10";
-+  version = "8.0.11";
- 
-   src =
-     if stdenv.hostPlatform.system == "x86_64-linux" then
-       fetchurl {
-         url = "${baseUrl}/linux/linux_deb_x64/ticktick-${finalAttrs.version}-amd64.deb";
--        hash = "sha256-5zIhLpoqZM8+RC4YBhdDyMq2aEg31O8U6Q5gD8Bo9es=";
-+        hash = "sha256-zXZF3n2lqdF8pTdR/giN8iQ3fubxnUYo4u5lwkJd2k4=";
-       }
-     else if stdenv.hostPlatform.system == "aarch64-linux" then
-       fetchurl {
-         url = "${baseUrl}/linux/linux_deb_arm64/ticktick-${finalAttrs.version}-arm64.deb";
--        hash = "sha256-R9dMGUiSXX/CRfVXoW3w2Gk1UfknfmNWoIqkhL/FRJs=";
-+        hash = "sha256-LEiomT1Xw/5KYuSGXBH1lgPzBAI1gRxC5C/jZysPqYM=";
-       }
-     else
-       throw "Unsupported system: ${stdenv.hostPlatform.system}";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554564
+base-commit: 36d9083134a2463cc4fa929111e27f92f7aec1bf
