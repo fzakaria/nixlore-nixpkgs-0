@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MysaaJava" <MysaaJava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libzim: 9.8.1 -> 9.8.2
-Date: Thu, 20 Aug 2026 22:08:53 +0000
-Message-ID: <554832.patch.24d2dcc622d4@nixpkgs.nixlore.dev>
-In-Reply-To: <554832@nixpkgs.nixlore.dev>
-References: <554832@nixpkgs.nixlore.dev>
+Subject: How to add a package for Archipelago version of sm64ex
+Date: Thu, 20 Aug 2026 22:09:29 +0000
+Message-ID: <554833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554832/commits/24d2dcc622d43d24f84ef0f2536f50bf1fce0fb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554833
+X-GitHub-Login: MysaaJava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libzim/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hello,
 
-diff --git a/pkgs/by-name/li/libzim/package.nix b/pkgs/by-name/li/libzim/package.nix
-index acaaa36ff43a..b5069a4bbc99 100644
---- a/pkgs/by-name/li/libzim/package.nix
-+++ b/pkgs/by-name/li/libzim/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libzim";
--  version = "9.8.1";
-+  version = "9.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "openzim";
-     repo = "libzim";
-     tag = finalAttrs.version;
--    hash = "sha256-XgUB3Nrz7qTinf9Xp1k+R8b+AfzpMAFlFUV6mej7TDU=";
-+    hash = "sha256-62pOuWI6l11PMoyumQzAZVd3f5vag1jtm8TSBsRi4sE=";
-   };
- 
-   nativeBuildInputs = [
+I want to add the fork of sm64ex by N00byKing that adds bindings with an [Archipelago](https://archipelago.gg) Server, with library [APCpp](https://github.com/N00byKing/APCpp). Here are the [original instructions for building it](https://archipelago.gg/tutorial/Super%20Mario%2064/setup_en)
+
+I managed to do this by copying the derivation for sm64ex. You can find a working version on [my nixpkgs fork](https://github.com/MysaaJava/nixpkgs/blob/sm64ap/pkgs/by-name/sm/sm64ap/package.nix), branch `sm64ap`.
+
+I first did it as a new package `sm64ap`, but in the end, a lot of code is duplicated between `sm64ex/package.nix` and `sm64ap/package.nix`.
+
+I see multiple ways of doing it :
+
+- Keep duplication (as it is)
+- Add an option to sm64ex packages `archipelagoBinding ? false`
+- Add an option and add a package in top-level that does a callPackage with `{archipelagoBinding = true;}`
+- Make sm64ap an overrideAttrs of sm64ex
+
+Which is better ? Once we've decided which way is better, i'll implement it and make a pr to nixpkgs.
+
+@qubitnano, you seem to be the maintainer of sm64ex, what do you think ?
+
+(And sorry, i'm quite new to nixpkgs contributions, i don't understand all the workflow, i hope asking in an issue is the right way to do, please tell me otherwise)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/554833
