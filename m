@@ -1,46 +1,40 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] yaziPlugins: support nested plugin sources in updater
-Date: Thu, 20 Aug 2026 20:19:23 +0000
-Message-ID: <554809.patch.5801984185b5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_13/13]_yaziPlugins.easyjump:_2.0.0_=E2=86=92_3.0.0?=
+Date: Thu, 20 Aug 2026 20:19:24 +0000
+Message-ID: <554809.patch.0632fa316f70@nixpkgs.nixlore.dev>
 In-Reply-To: <554809@nixpkgs.nixlore.dev>
 References: <554809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554809/commits/5801984185b589070bca3b7b3d86ba41f492d64a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554809/commits/0632fa316f70c8fc8b5a3cb4c63ffc6bd6299591
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Check repository-root and pname-based paths before rejecting a release.
+Compare: https://github.com/mikavilpas/easyjump.yazi/compare/7c4056ec691c4da9c16dc98802366782e5e012a5...62c81a4dac75780d28ada9db366f84d4f3cf6d88
 ---
- pkgs/by-name/ya/yazi/plugins/update.py | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ pkgs/by-name/ya/yazi/plugins/easyjump/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/update.py b/pkgs/by-name/ya/yazi/plugins/update.py
-index c7d7b8ca57cf..27b55a4038ad 100755
---- a/pkgs/by-name/ya/yazi/plugins/update.py
-+++ b/pkgs/by-name/ya/yazi/plugins/update.py
-@@ -111,12 +111,17 @@ def fetch_plugin_content(
-     headers: dict[str, str],
- ) -> str:
-     """Fetch the plugin's main.lua content from GitHub"""
--    plugin_path = f"{plugin_pname}/" if owner == "yazi-rs" else ""
--    content_data = github_get(owner, repo, f"contents/{plugin_path}main.lua", headers, {"ref": ref})
--    if not isinstance(content_data, dict) or "content" not in content_data:
--        raise RuntimeError(f"Could not fetch main.lua at {ref}")
-+    paths = [f"{plugin_pname}/main.lua", "main.lua"] if owner == "yazi-rs" else [
-+        "main.lua",
-+        f"{plugin_pname}/main.lua",
-+    ]
+diff --git a/pkgs/by-name/ya/yazi/plugins/easyjump/default.nix b/pkgs/by-name/ya/yazi/plugins/easyjump/default.nix
+index 02bc1d5822e6..1c7cf382aab7 100644
+--- a/pkgs/by-name/ya/yazi/plugins/easyjump/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/easyjump/default.nix
+@@ -6,13 +6,13 @@
  
--    return base64.b64decode(content_data["content"]).decode("utf-8")
-+    for path in paths:
-+        content_data = github_get(owner, repo, f"contents/{path}", headers, {"ref": ref}, allow_404=True)
-+        if isinstance(content_data, dict) and "content" in content_data:
-+            return base64.b64decode(content_data["content"]).decode("utf-8")
-+
-+    raise RuntimeError(f"Could not fetch main.lua at {ref}")
+ mkYaziPlugin {
+   pname = "easyjump.yazi";
+-  version = "2.0.0";
++  version = "3.0.0";
  
+   src = fetchFromGitHub {
+     owner = "mikavilpas";
+     repo = "easyjump.yazi";
+-    rev = "7c4056ec691c4da9c16dc98802366782e5e012a5";
+-    hash = "sha256-uJRxk7kF0qn6WSP/2WhNnQK3kvsaUJfAozOGweSXiDA=";
++    tag = "v3.0.0";
++    hash = "sha256-ecrBur2bTV805WR5JS8xx01Fn/Y6JLwuZJK8Xvl2kgc=";
+   };
  
- def check_version_compatibility(plugin_content: str, plugin_name: str, yazi_version: str) -> str:
+   sourceRoot = "source/easyjump.yazi";
