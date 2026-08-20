@@ -1,15 +1,27 @@
-From: "Yethal" <Yethal@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.hcl: 0.114.1 -> 0.115.0
-Date: Thu, 20 Aug 2026 07:52:05 +0000
-Message-ID: <553867.c5353012694@nixpkgs.nixlore.dev>
-In-Reply-To: <553867@nixpkgs.nixlore.dev>
-References: <553867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sforzando: init at 1.982
+Date: Thu, 20 Aug 2026 08:43:06 +0000
+Message-ID: <553636.c5353525105@nixpkgs.nixlore.dev>
+In-Reply-To: <553636@nixpkgs.nixlore.dev>
+References: <553636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553867#issuecomment-5353012694
-X-GitHub-Login: Yethal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553636#issuecomment-5353525105
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnTitor Why can't I merge this even though I'm a sole maintainer of this package? Also, can you merge it?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553636 --pkgs=pkgsCross.aarch64-multiplatform --package sforzando`
+Commit: `efa6169cc7f20105a31309fa893ada8dc4751409`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pkgsCross.aarch64-multiplatform.sforzando
