@@ -1,17 +1,19 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/nvidia: Clean and fix NVIDIA module parameters example
-Date: Thu, 20 Aug 2026 21:35:20 +0000
-Message-ID: <554389.r4987591204@nixpkgs.nixlore.dev>
-In-Reply-To: <554389@nixpkgs.nixlore.dev>
-References: <554389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adguardhome: preserve HTTP settings
+Date: Thu, 20 Aug 2026 21:50:28 +0000
+Message-ID: <554062.r4987719468@nixpkgs.nixlore.dev>
+In-Reply-To: <554062@nixpkgs.nixlore.dev>
+References: <554062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554389#pullrequestreview-4987591204
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554062#pullrequestreview-4987719468
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Kiskae <Kiskae@users.noreply.github.com>
+LGTM
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
