@@ -1,13 +1,13 @@
-From: "woile" <woile@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] utils: init genSecretsReplacement
-Date: Thu, 20 Aug 2026 07:20:03 +0000
-Message-ID: <503858.rc3819424282@nixpkgs.nixlore.dev>
-In-Reply-To: <503858.patch.0e36d72d043f@nixpkgs.nixlore.dev>
-References: <503858@nixpkgs.nixlore.dev> <503858.patch.0e36d72d043f@nixpkgs.nixlore.dev>
+Date: Thu, 20 Aug 2026 14:29:23 +0000
+Message-ID: <503858.rc3822470809@nixpkgs.nixlore.dev>
+In-Reply-To: <503858.rc3819424282@nixpkgs.nixlore.dev>
+References: <503858@nixpkgs.nixlore.dev> <503858.rc3819424282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503858#discussion_r3819424282
-X-GitHub-Login: woile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503858#discussion_r3822470809
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +Secrets should instead be referenced with a path string
 > +`"/path/to/a/file"` with modules providing options accepting the
 
-Sorry, maybe not that related, but I thought the recommended way in this case is to use [externalPath](https://nixos.org/manual/nixos/stable/#sec-option-types-basic). Is the other way around? Should we prefer string over `externalPath` for secrets stored in a path?
+It seems like a perfect fit!
+
+> A path that is not contained in the Nix store. Typical use cases are: secrets, password or any other external file.
