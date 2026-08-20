@@ -1,13 +1,13 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libreqos: init at 2.2
-Date: Thu, 20 Aug 2026 15:52:52 +0000
-Message-ID: <549846.rc3823169956@nixpkgs.nixlore.dev>
+Date: Thu, 20 Aug 2026 15:58:50 +0000
+Message-ID: <549846.rc3823218368@nixpkgs.nixlore.dev>
 In-Reply-To: <549846.rc3822895192@nixpkgs.nixlore.dev>
 References: <549846@nixpkgs.nixlore.dev> <549846.rc3822895192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549846#discussion_r3823169956
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549846#discussion_r3823218368
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    ${lib.getExe' pythonEnv "python3"} -m compileall -q --invalidation-mode checked-hash "$libreqosDir"
 
-should work but feels weird
-
-```
-nix-repl> (python3.withPackages (_: [ ])).meta.mainProgram
-"python3.14"
-```
+lib.getExe reads the binary from meta.mainProgram. In let you would define only the python3.withPackages part and when you use you just lib.getExe pythonEnv and that's it, Nix magic does the rest
