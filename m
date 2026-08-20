@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.distutils: use standard zlib
-Date: Tue, 18 Aug 2026 19:15:17 +0000
-Message-ID: <536823.merged.1787080517@nixpkgs.nixlore.dev>
-In-Reply-To: <536823@nixpkgs.nixlore.dev>
-References: <536823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvidia-container-toolkit: add zeusec as maintainer
+Date: Thu, 20 Aug 2026 10:44:11 +0000
+Message-ID: <536712.r4981787146@nixpkgs.nixlore.dev>
+In-Reply-To: <536712@nixpkgs.nixlore.dev>
+References: <536712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536823
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536712#pullrequestreview-4981787146
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as 72422068fdbff2fe71f2fe93c32fe77495f422c2.
+Approved.
+
+Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
