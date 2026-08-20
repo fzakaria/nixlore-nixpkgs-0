@@ -1,36 +1,17 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "fsagbuya" <fsagbuya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] orion-browser: 149 -> 151
-Date: Thu, 20 Aug 2026 05:36:52 +0000
-Message-ID: <554601.patch.218e19987602@nixpkgs.nixlore.dev>
-In-Reply-To: <554601@nixpkgs.nixlore.dev>
-References: <554601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qasync: disable failing tests with pytest9
+Date: Thu, 20 Aug 2026 05:37:49 +0000
+Message-ID: <554586.c5351826698@nixpkgs.nixlore.dev>
+In-Reply-To: <554586@nixpkgs.nixlore.dev>
+References: <554586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554601/commits/218e1998760221f551df5da730cc862ccaf7a7c1
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554586#issuecomment-5351826698
+X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/or/orion-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> duplicate of #546289
 
-diff --git a/pkgs/by-name/or/orion-browser/package.nix b/pkgs/by-name/or/orion-browser/package.nix
-index 280e11396949..0a6bf469d4c4 100644
---- a/pkgs/by-name/or/orion-browser/package.nix
-+++ b/pkgs/by-name/or/orion-browser/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "orion-browser";
--  version = "149";
-+  version = "151";
- 
-   src = fetchurl {
-     url = "https://cdn.kagi.com/updates/26_0/${finalAttrs.version}.zip";
--    hash = "sha256-C0mtGNE9Or0alFe2Gu4LkRcHMvk1RLXZ/mUo/XtWB2g=";
-+    hash = "sha256-d6Va5mwN+ulAaFbo4dIKENzQammRdfkFnqOV2zmPgQA=";
-   };
- 
-   strictDeps = true;
+I see. Is there anything blocking the merge of that PR?
