@@ -1,60 +1,51 @@
-From: "yuannan" <brandon@emergence.ltd>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supabase: 2.111.0 -> 2.122.0
-Date: Thu, 20 Aug 2026 13:14:13 +0000
-Message-ID: <554696.patch.1787b1faeb02@nixpkgs.nixlore.dev>
-In-Reply-To: <554696@nixpkgs.nixlore.dev>
-References: <554696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.markdown-inline-graphviz-extension: fix build
+Date: Thu, 20 Aug 2026 13:15:17 +0000
+Message-ID: <554694.c5356395675@nixpkgs.nixlore.dev>
+In-Reply-To: <554694@nixpkgs.nixlore.dev>
+References: <554694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554696/commits/1787b1faeb0289689e24ce7e4921b06a5e288b3f
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554694#issuecomment-5356395675
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/supabase-cli/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/su/supabase-cli/package.nix b/pkgs/by-name/su/supabase-cli/package.nix
-index 9cf8e6b76ef4..6a7364f2fff8 100644
---- a/pkgs/by-name/su/supabase-cli/package.nix
-+++ b/pkgs/by-name/su/supabase-cli/package.nix
-@@ -9,7 +9,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "supabase-cli";
--  version = "2.111.0";
-+  version = "2.122.0";
- 
-   __structuredAttrs = true;
- 
-@@ -17,13 +17,13 @@ buildGoModule (finalAttrs: {
-     owner = "supabase";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uZXSlrzNtX7pdT4ppWKQ8rddiD6TPMTi9nBUWtUH5mM=";
-+    hash = "sha256-lJZvgvoqwoWBDD0HyFR/Qmx9D2DKVHTF69YnhIUHsPQ=";
-   };
- 
-   # Supabase is in the process of porting the CLI to TS, for now we continue with the Go cli.
-   sourceRoot = "${finalAttrs.src.name}/apps/cli-go";
- 
--  vendorHash = "sha256-CkDH+8SsReL8+XtCPW0M2Ohd2HJJgOLzCU0TdZhTqmI=";
-+  vendorHash = "sha256-quUmyr0zzBnJeJLQH1MkPvgUP3EpfZSNo1w5/WPeN7U=";
- 
-   ldflags = [
-     "-s"
-@@ -36,6 +36,12 @@ buildGoModule (finalAttrs: {
- 
-   doCheck = false; # Root Go package does not have any tests.
- 
-+  postPatch = ''
-+    substituteInPlace cmd/root.go \
-+      --replace-fail 'rootCmd.CompletionOptions.DisableDefaultCmd = true' \
-+                     'rootCmd.CompletionOptions.DisableDefaultCmd = false'
-+  '';
-+
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 554694`
+Commit: [`686ab6acee7c651ff8be41890ec2aadf84c456c8`](https://github.com/NixOS/nixpkgs/commit/686ab6acee7c651ff8be41890ec2aadf84c456c8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/686ab6acee7c651ff8be41890ec2aadf84c456c8..pull/554694/head))
+Merge: [`dd7370449225f23ffe5214787f7f746a4bfef99b`](https://github.com/NixOS/nixpkgs/commit/dd7370449225f23ffe5214787f7f746a4bfef99b)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/32372678235/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.markdown-inline-graphviz-extension
+- python314Packages.markdown-inline-graphviz-extension
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.markdown-inline-graphviz-extension
+- python314Packages.markdown-inline-graphviz-extension
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.markdown-inline-graphviz-extension
+- python314Packages.markdown-inline-graphviz-extension
