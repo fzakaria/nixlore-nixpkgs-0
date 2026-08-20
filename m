@@ -1,38 +1,38 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] libosmoabis: 2.1.0 -> 2.2.0
-Date: Thu, 20 Aug 2026 20:01:27 +0000
-Message-ID: <554801.patch.2e83e0bad47e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] libosmo-sigtran: 2.2.1 -> 2.3.0
+Date: Thu, 20 Aug 2026 20:01:28 +0000
+Message-ID: <554801.patch.1b4d48225a71@nixpkgs.nixlore.dev>
 In-Reply-To: <554801@nixpkgs.nixlore.dev>
 References: <554801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554801/commits/2e83e0bad47e9bcee12008e17020f247da5f207e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554801/commits/1b4d48225a716aa79e4888c924f55691facfabee
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libosmoabis/package.nix | 4 ++--
+ pkgs/by-name/li/libosmo-sigtran/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libosmoabis/package.nix b/pkgs/by-name/li/libosmoabis/package.nix
-index 25ab6fd4d1ce..21d924699ce2 100644
---- a/pkgs/by-name/li/libosmoabis/package.nix
-+++ b/pkgs/by-name/li/libosmoabis/package.nix
+diff --git a/pkgs/by-name/li/libosmo-sigtran/package.nix b/pkgs/by-name/li/libosmo-sigtran/package.nix
+index 505de3c1bd41..c9916894af93 100644
+--- a/pkgs/by-name/li/libosmo-sigtran/package.nix
++++ b/pkgs/by-name/li/libosmo-sigtran/package.nix
 @@ -11,13 +11,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libosmoabis";
--  version = "2.1.0";
-+  version = "2.2.0";
+   pname = "libosmo-sigtran";
+-  version = "2.2.1";
++  version = "2.3.0";
  
-   src = fetchFromGitHub {
-     owner = "osmocom";
-     repo = "libosmo-abis";
+   # fetchFromGitea hangs
+   src = fetchgit {
+     url = "https://gitea.osmocom.org/osmocom/libosmo-sigtran.git";
      rev = finalAttrs.version;
--    hash = "sha256-jJD7XvwOBisN6womVSrY+V78KpFZ7WBvvh757dAS8y0=";
-+    hash = "sha256-VIUEP0fOfahGq0jCJWRiaBYd+rZRSFqjyR0i7a0Rvg0=";
+-    hash = "sha256-EBBSoSX5tImTLRP7Klhjj/YM8+4RyyJClymIXQK8DgE=";
++    hash = "sha256-RtEncgL+AVpFQ+4/j9fSVvpAuRoIOXOoqJoVIdkh/48=";
    };
  
-   configureFlags = [ "enable_dahdi=false" ];
+   configureFlags = [ "--with-systemdsystemunitdir=$out" ];
