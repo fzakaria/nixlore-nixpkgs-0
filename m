@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liferea: 1.16.12 -> 1.16.14
-Date: Thu, 20 Aug 2026 13:37:17 +0000
-Message-ID: <549985.c5356650951@nixpkgs.nixlore.dev>
-In-Reply-To: <549985@nixpkgs.nixlore.dev>
-References: <549985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libreqos: init at 2.2
+Date: Thu, 20 Aug 2026 15:14:06 +0000
+Message-ID: <549846.rc3822852174@nixpkgs.nixlore.dev>
+In-Reply-To: <549846.patch.74ea310f4fe6@nixpkgs.nixlore.dev>
+References: <549846@nixpkgs.nixlore.dev> <549846.patch.74ea310f4fe6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549985#issuecomment-5356650951
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549846#discussion_r3822852174
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/tests/libreqos.nix b/nixos/tests/libreqos.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +            Circuit ID,Circuit Name,Device ID,Device Name,Parent Node,MAC,IPv4,IPv6,Download Min Mbps,Upload Min Mbps,Download Max Mbps,Upload Max Mbps,Comment
+> +            1,Test Circuit,1,Test Device,AP_A,,100.64.0.2,,10,10,100,100,
+> +          '';
+> +        in
+> +        [
+> +          "d /var/lib/libreqos 0755 root root -"
+> +          "L+ /var/lib/libreqos/network.json - - - - ${network}"
+> +          "L+ /var/lib/libreqos/ShapedDevices.csv - - - - ${dev}"
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-549985-to-release-26.05 origin/release-26.05
-cd .worktree/backport-549985-to-release-26.05
-git switch --create backport-549985-to-release-26.05
-git cherry-pick -x dca58b1b83a0c751a113f70ce868c24524d71c65
-```
+Doesn't libreqos support that .d pattern? That would simplify things
