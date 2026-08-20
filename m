@@ -1,22 +1,50 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.generic-builder: select matching Haddock when cross documentation is enabled
-Date: Thu, 20 Aug 2026 21:21:05 +0000
-Message-ID: <553415.c5361807241@nixpkgs.nixlore.dev>
-In-Reply-To: <553415@nixpkgs.nixlore.dev>
-References: <553415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] various: switch appimageTools.wrapType2 to finalAttrs #1
+Date: Thu, 20 Aug 2026 21:22:49 +0000
+Message-ID: <553377.c5361834198@nixpkgs.nixlore.dev>
+In-Reply-To: <553377@nixpkgs.nixlore.dev>
+References: <553377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553415#issuecomment-5361807241
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553377#issuecomment-5361834198
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> https://github.com/ners/nix-wasm/blob/main/flake.nix might help as a reference
+## :white_check_mark: `nixpkgs-review` result
 
-Thank you, I wasn't aware of `nix-wasm`. I really liked that it combines both wasm-target and native `shellFor`s, allowing inputs from both to coexist in the development environment. I plan to adopt that pattern.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b004bc9`](https://github.com/Defelo/nixpkgs-review-gha/commit/b004bc9c7f298b4dab947e2dbfde5b72f426734e))
 
-I am working on integrating the `ghc-wasm-meta` bindists with nixpkgs's existing Haskell machinery. That exposed the issues addressed by this PR and #553410. There are other problems too, and I plan to create additional PRs after some more polishing.
+Command: `nixpkgs-review pr 553377`
+Commit: [`aaa09b14be56d78ce4cd5337dfbe5a4b4de80a2a`](https://github.com/NixOS/nixpkgs/commit/aaa09b14be56d78ce4cd5337dfbe5a4b4de80a2a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aaa09b14be56d78ce4cd5337dfbe5a4b4de80a2a..pull/553377/head))
+Merge: [`aa953b29c966cd7b159a291b517f1cd2a187be4d`](https://github.com/NixOS/nixpkgs/commit/aa953b29c966cd7b159a291b517f1cd2a187be4d)
 
-I updated the PR description with how to verify the commit. For reference, it fixes this error:
-> The GHC version is 9.14.1.20260731 but haddock is using GHC version 9.14.1
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/32418756627/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- betterdiscord-installer
+- bloomrpc
+- bootstrap-studio
+- cables
+- caido-desktop
+- chatzone-desktop
+- clickup
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- caido-desktop
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- caido-desktop
