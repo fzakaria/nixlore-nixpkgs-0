@@ -1,42 +1,45 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] git-pages-cli: 1.8.2 -> 1.10.1
-Date: Thu, 20 Aug 2026 18:09:59 +0000
-Message-ID: <554770@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] git-pages-cli: 1.8.2 -> 1.9.0
+Date: Thu, 20 Aug 2026 18:10:00 +0000
+Message-ID: <554770.patch.0400f8e0371b@nixpkgs.nixlore.dev>
+In-Reply-To: <554770@nixpkgs.nixlore.dev>
+References: <554770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554770/commits/0400f8e0371b4de53d962159fce23479ad239740
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport to `release-26.05`.
-
-https://github.com/NixOS/nixpkgs/pull/528754
-https://github.com/NixOS/nixpkgs/pull/534762
-https://github.com/NixOS/nixpkgs/pull/547127
-
-From https://codeberg.org/git-pages/git-pages-cli/compare/v1.8.2...v1.10.1 there are no real breaking changes. Also we have the latest server package in release-26.05 https://github.com/NixOS/nixpkgs/pull/554767, so makes sense to have the latest client as well.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 9e959ee6076a64c2d26d2df24daab010c5dec4c9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554770
-base-commit: 9155d1c540622439cec4018b6e65d0ab820fd481
+ pkgs/by-name/gi/git-pages-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gi/git-pages-cli/package.nix b/pkgs/by-name/gi/git-pages-cli/package.nix
+index 1cffae016364..a4fb358e4ea8 100644
+--- a/pkgs/by-name/gi/git-pages-cli/package.nix
++++ b/pkgs/by-name/gi/git-pages-cli/package.nix
+@@ -8,7 +8,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "git-pages-cli";
+-  version = "1.8.2";
++  version = "1.9.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -16,10 +16,10 @@ buildGoModule (finalAttrs: {
+     owner = "git-pages";
+     repo = "git-pages-cli";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-wNHwkVvC4NlQw1cx+rM6zdmYm4zTz/e5suIcapTtssY=";
++    hash = "sha256-toqL/BUj3MDAqqD+94nLyw7QwU5jsUqThQVK0hJbU8Y=";
+   };
+ 
+-  vendorHash = "sha256-lGnl1onxJ9x0UIf2uPZcZgx2qbj/43VG+UcQvqwd1uw=";
++  vendorHash = "sha256-SNLSkz38AgLfjpKaEYawBLdWznKWOz62bNzuaquk7Rs=";
+ 
+   ldflags = [
+     "-X"
