@@ -1,15 +1,15 @@
-From: "carlsverre" <carlsverre@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snouty: add work-around to hardcoded Debian cross toolchain name
-Date: Thu, 20 Aug 2026 01:37:04 +0000
-Message-ID: <540824.c5350117799@nixpkgs.nixlore.dev>
-In-Reply-To: <540824@nixpkgs.nixlore.dev>
-References: <540824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/47] tree-sitter-grammars.tree-sitter-*: init various
+Date: Thu, 20 Aug 2026 01:52:13 +0000
+Message-ID: <540679.c5350221926@nixpkgs.nixlore.dev>
+In-Reply-To: <540679@nixpkgs.nixlore.dev>
+References: <540679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540824#issuecomment-5350117799
-X-GitHub-Login: carlsverre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540679#issuecomment-5350221926
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-removed: https://github.com/antithesishq/snouty/pull/273
+I don't think we should package known broken grammars. Maybe they get never fixed upstream we just carry them for 6 months and then drop them again.
