@@ -1,18 +1,46 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ceph: 20.2.3 -> 20.2.4
-Date: Thu, 20 Aug 2026 16:23:53 +0000
-Message-ID: <554686.c5358722610@nixpkgs.nixlore.dev>
-In-Reply-To: <554686@nixpkgs.nixlore.dev>
-References: <554686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: 0.43.110 -> 0.43.123
+Date: Thu, 20 Aug 2026 16:26:33 +0000
+Message-ID: <554717.c5358750442@nixpkgs.nixlore.dev>
+In-Reply-To: <554717@nixpkgs.nixlore.dev>
+References: <554717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554686#issuecomment-5358722610
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554717#issuecomment-5358750442
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the defaults are apparently set to allow the insecure keys, so we'll have to properly set those for the tests to be perfectly fine.
-Assuming that the keys are generating with the new keytype, setting the configs to disallow the insecure keys should be enough.
+## :white_check_mark: `nixpkgs-review` result
 
-The [docs for all the new warnings](https://docs.ceph.com/en/latest/rados/operations/health-checks/index.html#auth-insecure-keys-creatable) should help, I'm still halfway through upgrading a cluster so I'm a bit occupied and can't give you a full list right away >.<
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 554717`
+Commit: [`5284f04bb0d33d148444755d99532068ec8c1645`](https://github.com/NixOS/nixpkgs/commit/5284f04bb0d33d148444755d99532068ec8c1645) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5284f04bb0d33d148444755d99532068ec8c1645..pull/554717/head))
+Merge: [`0e9ac2ca52bb2eb2714fcd211723636a1cd28c0e`](https://github.com/NixOS/nixpkgs/commit/0e9ac2ca52bb2eb2714fcd211723636a1cd28c0e)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/32391568608/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- infisical
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- infisical
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- infisical
