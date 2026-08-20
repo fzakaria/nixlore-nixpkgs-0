@@ -1,15 +1,15 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pg_exporter: 1.4.0 -> 1.4.1
-Date: Thu, 20 Aug 2026 09:10:27 +0000
-Message-ID: <554386.c5353828661@nixpkgs.nixlore.dev>
-In-Reply-To: <554386@nixpkgs.nixlore.dev>
-References: <554386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modules/nvidia: Clean and fix NVIDIA module parameters example
+Date: Thu, 20 Aug 2026 09:11:24 +0000
+Message-ID: <554389.c5353839525@nixpkgs.nixlore.dev>
+In-Reply-To: <554389@nixpkgs.nixlore.dev>
+References: <554389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554386#issuecomment-5353828661
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554389#issuecomment-5353839525
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Hello, I see that you guys have reviewed this file recently, which is why I'd like to ask for a review :)
