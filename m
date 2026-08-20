@@ -1,27 +1,19 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.jax: 0.11.0 -> 0.11.1
-Date: Thu, 20 Aug 2026 21:28:29 +0000
-Message-ID: <553714.rc3825492692@nixpkgs.nixlore.dev>
-In-Reply-To: <553714.patch.5ce441bd1b43@nixpkgs.nixlore.dev>
-References: <553714@nixpkgs.nixlore.dev> <553714.patch.5ce441bd1b43@nixpkgs.nixlore.dev>
+Date: Thu, 20 Aug 2026 21:28:40 +0000
+Message-ID: <553714.r4987534631@nixpkgs.nixlore.dev>
+In-Reply-To: <553714@nixpkgs.nixlore.dev>
+References: <553714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553714#discussion_r3825492692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553714#pullrequestreview-4987534631
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jmp/default.nix b/pkgs/development/python-modules/jmp/default.nix
-> @@ -1,31 +1,48 @@
-> [...]
-> +    jax
-> +  ];
->  
->    pythonImportsCheck = [ "jmp" ];
->  
->    nativeCheckInputs = [
-> -    jaxlib
-> +    # jaxlib
+Approved.
 
-Nit: drop this.
+LGTM.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
