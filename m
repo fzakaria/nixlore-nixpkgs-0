@@ -1,15 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Renna42" <Renna42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yt-dlp: 2026.07.04 -> 2026.08.19
-Date: Thu, 20 Aug 2026 14:49:18 +0000
-Message-ID: <554611.c5357543844@nixpkgs.nixlore.dev>
-In-Reply-To: <554611@nixpkgs.nixlore.dev>
-References: <554611@nixpkgs.nixlore.dev>
+Subject: Re: openscreen: upstream archived, package frozen at 1.4.0 with a dead homepage
+Date: Thu, 20 Aug 2026 14:50:12 +0000
+Message-ID: <554708.c5357554520@nixpkgs.nixlore.dev>
+In-Reply-To: <554708@nixpkgs.nixlore.dev>
+References: <554708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554611#issuecomment-5357543844
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554708#issuecomment-5357554520
+X-GitHub-Login: Renna42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My bad, I thought staging was for many rebuilds in general.
+Sorry but I have a little long while has no using openscreen but as my remember it could use all the features.
