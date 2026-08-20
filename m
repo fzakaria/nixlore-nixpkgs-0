@@ -1,44 +1,42 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] git-pages: 0.9.0 -> 0.9.1
-Date: Thu, 20 Aug 2026 18:04:48 +0000
-Message-ID: <554767.c5359802796@nixpkgs.nixlore.dev>
-In-Reply-To: <554767@nixpkgs.nixlore.dev>
-References: <554767@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] git-pages-cli: 1.8.2 -> 1.10.1
+Date: Thu, 20 Aug 2026 18:09:59 +0000
+Message-ID: <554770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554767#issuecomment-5359802796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554770
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Manual backport to `release-26.05`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+https://github.com/NixOS/nixpkgs/pull/528754
+https://github.com/NixOS/nixpkgs/pull/534762
+https://github.com/NixOS/nixpkgs/pull/547127
 
-Command: `nixpkgs-review pr 554767`
-Commit: [`776d40eb3336e82277fa40b2d49c7142dac75a48`](https://github.com/NixOS/nixpkgs/commit/776d40eb3336e82277fa40b2d49c7142dac75a48) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/776d40eb3336e82277fa40b2d49c7142dac75a48..pull/554767/head))
-Merge: [`6de417837501314a248e857061b2f3acd0e691e9`](https://github.com/NixOS/nixpkgs/commit/6de417837501314a248e857061b2f3acd0e691e9)
+From https://codeberg.org/git-pages/git-pages-cli/compare/v1.8.2...v1.10.1 there are no real breaking changes. Also we have the latest server package in release-26.05 https://github.com/NixOS/nixpkgs/pull/554767, so makes sense to have the latest client as well.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/32400671723/attempts/1
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- git-pages
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- git-pages
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- git-pages
+GitHub: https://github.com/NixOS/nixpkgs/pull/554770
+base-commit: 9155d1c540622439cec4018b6e65d0ab820fd481
