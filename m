@@ -1,17 +1,1426 @@
-From: "ui-1" <ui-1@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curl-impersonate: fix dylib install name on darwin
-Date: Thu, 20 Aug 2026 09:34:04 +0000
-Message-ID: <554592.r4981219380@nixpkgs.nixlore.dev>
-In-Reply-To: <554592@nixpkgs.nixlore.dev>
-References: <554592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qrcode: modernize
+Date: Thu, 20 Aug 2026 09:36:17 +0000
+Message-ID: <554588.c5354106071@nixpkgs.nixlore.dev>
+In-Reply-To: <554588@nixpkgs.nixlore.dev>
+References: <554588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554592#pullrequestreview-4981219380
-X-GitHub-Login: ui-1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554588#issuecomment-5354106071
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :x: `nixpkgs-review` result
 
-Reviewed-by: ui-1 <ui-1@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 554588`
+Commit: [`c6193f2bed0cea894f9d34b3a32e05291d98622b`](https://github.com/NixOS/nixpkgs/commit/c6193f2bed0cea894f9d34b3a32e05291d98622b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c6193f2bed0cea894f9d34b3a32e05291d98622b..pull/554588/head))
+Merge: [`d7900864d3d99d61a2b8bc4f5f68f016e18e30dd`](https://github.com/NixOS/nixpkgs/commit/d7900864d3d99d61a2b8bc4f5f68f016e18e30dd)
+
+Logs: https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/32332456458/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/pnfq30jkwpwi429q26rin46mbr0452qx-powerdns-admin-0.6.1 \
+  /nix/store/2hl5mb235gidnba9dq57slshwnzdjka9-python3.13-strawberry-graphql-django-0.86.5-dist \
+  /nix/store/jvcnv8ibgdvv8cpcml8im3mr4krg04n7-python3.14-dj-rest-auth-7.2.0-dist \
+  /nix/store/wk70ly66dg1kzf759grhn7kzs2jvrx0a-python3.13-channels-redis-4.3.0 \
+  /nix/store/s9ngvfgvi12wwhfnll4bib9lv6yxqqgz-python3.13-django-mfa3-1.1.0-dist \
+  /nix/store/di0gz0k6xmnzcdin7dn8im1hv5x5jvyd-python3.14-python-escpos-3.1 \
+  /nix/store/9n5wq9k3px901yyvp7r4kq9y6x75bgd4-python3.13-bittensor-11.0.1-dist \
+  /nix/store/rv5qrjr91hsn9ni1j8jhf054sc2zv66g-python3.14-pyhanko-0.35.2-dist \
+  /nix/store/3jb8vn75i353hak40g1zgv5v7nipxp0j-gnome-keysign-1.3.0 \
+  /nix/store/w85g928y8ywl4kz14h7jx0vgya158n43-python3.13-ocrmypdf-17.10.0 \
+  /nix/store/0a9wb2zg8mxcz1b6gxqrvcipyi4z140v-python3.14-magic-wormhole-0.24.0 \
+  /nix/store/612kmprjx4xxpj18zwcrvw4hwghrq5x1-python3.14-bittensor-11.0.1-dist \
+  /nix/store/rnflckjfzkafld3cdj68hslcszi1dm8k-python3.14-bittensor-11.0.1-dist \
+  /nix/store/ihh1w72436171qyq8y9hv6ipg6vy4gfm-git-protonmail-5.9.1 \
+  /nix/store/8zpp5z18f2mszaq0yaw169v4g1nal4y5-python3.13-fpdf2-2.8.5 \
+  /nix/store/6siz3lbl7l51dkfms19kh3hylx29h99j-python3.13-autobahn-25.12.2 \
+  /nix/store/6nglj9jlfs71g4pdpy1i6d0i4pa71sy2-python3.13-fpdf2-2.8.5-dist \
+  /nix/store/wkwgigq04qh8p08slfksd4nv9a59k7jl-python3.13-netbox-routing-0.4.3-dist \
+  /nix/store/xir4fwbbipc3idld4j09xz7z843mc5gy-pgadmin-9.14 \
+  /nix/store/gb9l5qag10gdzkw54xd6ard9xi0cc158-froide-govplan-0-unstable-2025-07-14-dist \
+  /nix/store/lirdq9p6r097xrfv3xj8wihn323slfq1-blockstream-electrs-0.4.1-unstable-2026-04-20 \
+  /nix/store/cx30vwvxpn5yvk6849zaaif2196p4sva-python3.13-bittensor-11.0.1 \
+  /nix/store/xyxc11rfkvinlz4w6zb54mf02gq0yd96-python3.14-drf-standardized-errors-0.15.0 \
+  /nix/store/n6yww7f4r3j594z78vs0vs9dsbdm8k9y-python3.14-qcodes-contrib-drivers-0.25.0-dist \
+  /nix/store/dq03mx183bsg10a9md05gg3ysmm9d3k1-python3.13-lxmf-1.1.0-dist \
+  /nix/store/wmqj32xnh9k0py5nzi3s6d7ykv0cmmsm-paperless-ngx-3.0.5-dist \
+  /nix/store/zh6lj0i7p4a4y65dg5d3gqfp0ika9g4a-pretalx-2026.2.1-dist \
+  /nix/store/l610sl0isl58ic6ipm00kkvn5b112d1z-python3.14-lxst-0.5.0 \
+  /nix/store/5gjrrg8gnjhsrzlyxgi3mrpaivvwh2gm-python3.13-magic-wormhole-transit-relay-0.5.0-dist \
+  /nix/store/10jiw0wlb2paqz58jncxd739x2ibn5rm-python3.14-magic-wormhole-0.24.0-dist \
+  /nix/store/8xx2n0i09rv5n67acxbhr3pghwwl9s8w-python3.13-channels-redis-4.3.0-dist \
+  /nix/store/s1pc061f36534j1ivw0a28xxzdm9c642-pyhanko-cli-0.4.2 \
+  /nix/store/625hkv25bvra73cc744zc91qlzbpi7yg-python3.13-netbox-reorder-rack-1.1.4 \
+  /nix/store/1fih5b0qb2l863pc7mqigljxx42pg70z-python3.13-django-two-factor-auth-1.18.1-dist \
+  /nix/store/liylcalzs9ww757qw991pnsff2pd7d8w-python3.13-reportlab-qrcode-0.1.6-dist \
+  /nix/store/3nlqmx8jxyxzda9gb533zmaa1mffmq4i-python3.14-ocrmypdf-17.10.0 \
+  /nix/store/svxzyy9misv6bc7vzimf76ry1wa6ywn8-python3.14-channels-redis-4.3.0 \
+  /nix/store/ip7dmqxv1m78mrwhmqbh0cn5078p0ww5-python3.14-hyperkitty-1.3.12-dist \
+  /nix/store/n4a8im6np91m0qwh6npkfbj0j0n6sjpd-python3.13-django-otp-1.7.0 \
+  /nix/store/k1k0sbfihaaj7b18sdcvbsdxva2lbnha-python3.14-buildbot_worker-4.3.0-dist \
+  /nix/store/i0xn0jdgs2sqykgqbqjgf4ivqdln0j8g-python3.14-netbox-secrets-3.0.2-dist \
+  /nix/store/z3kx5z02pl5rnzndy3ss894b4klwpj66-python3.13-netbox-bgp-0.19.0 \
+  /nix/store/2glmsh3qlzhkf432rphi09y25hdr3lv2-netbox-4.5.10 \
+  /nix/store/q35a5f149g9by4jxzqk3x909gknz289s-python3.14-fpdf2-2.8.5-dist \
+  /nix/store/cb8808j05230lm126lhvswbs9ky590im-python3.13-django-structlog-10.1.0 \
+  /nix/store/pcwvl5228ldkmjjalhvj8dz5qj8mqcgz-python3.14-nomadnet-1.2.8-dist \
+  /nix/store/ifs2g6k5c7q8zgywbl4jlwcr48b69ssz-python3.14-netbox-reorder-rack-1.1.4-dist \
+  /nix/store/z9w653kbyfpswnpfjrjdzxyxv7qx1fcq-freeipa-4.13.1 \
+  /nix/store/ma26s48phna2lbljacvaa8i9rbzb9gbg-python3.14-nomadnet-1.2.8 \
+  /nix/store/nijhvw1yrg4cb6hrb83yx74y30gvha4k-maigret-0.6.4 \
+  /nix/store/0wrp7j77gnblm24bjawqvm9zvjzph0q9-python3.13-magic-wormhole-mailbox-server-0.8.0 \
+  /nix/store/5fvwg3qna0vs99954y962j8jf2d0vazc-python3.14-bittensor-11.0.1 \
+  /nix/store/wg05050dh5r5w9f3krp9x8s145pi4p49-python3.14-blocksat-cli-2.5.2-dist \
+  /nix/store/firvcm0lac56yc6817v2hi75xghcj6n9-onionshare-2.6.5 \
+  /nix/store/c2hnhnx6d157liw8q7h925dzxbkc902y-python3.13-netbox-reorder-rack-1.1.4-dist \
+  /nix/store/kj1362jm65wn0zlvsj87kphizri5pacf-python3.14-buildbot_worker-4.3.0 \
+  /nix/store/qk4xnnrb2kkcv6p0ympy9cgadxq1d2kp-python3.14-django-otp-1.7.0-dist \
+  /nix/store/aiv1nvj2md1bjm7rh7vyx5h5asba23bb-python3.13-netbox-interface-synchronization-4.5.8 \
+  /nix/store/7wczgrb708qjk916p80b6yp25na2yjd6-python3.14-pdfding-1.12.0 \
+  /nix/store/pcvsykcx12czljfh1rmlp1yh30szhnyn-python3.14-netbox-config-backup-2.2.2-dist \
+  /nix/store/ilzkfq5fsx8q051iai2y1gqz0059cvwp-python3.13-nomadnet-1.2.8 \
+  /nix/store/padihplm22hnvxxnjc56iyhak56w5f7h-odoo-18.0.20260420 \
+  /nix/store/m3saq3i461r4aks325z01j5z26h9bwgc-arubaotp-seed-extractor-0-unstable-2022-12-22 \
+  /nix/store/rkdcp9jhh0j5zjjxfs83pj8kyl93pfv8-maigret-0.6.4-dist \
+  /nix/store/5b3i9mqwicn127nrc6wkncbn8jbsh1qj-pretalx-2026.2.1 \
+  /nix/store/3rrpv4wam6mznh2lpvgzmq01yhpz12m6-python3.14-netbox-routing-0.4.3-dist \
+  /nix/store/j0xfpicbbipn20kr3fxshwbya9xsg255-python3.14-django-mfa3-1.1.0 \
+  /nix/store/b38i6ximmxigyh6zbd8s92wdh5c7g4k5-electrum-4.8.1-dist \
+  /nix/store/ff4ihpcjpcl4whdxyq80bqa3ngy3i6yq-python3.14-django-structlog-10.1.0 \
+  /nix/store/f24bjcbi74h8aylx95rfpk0knih8dxa1-python3.13-netbox-qrcode-0.0.21 \
+  /nix/store/2cr19h4z14szv8zf7ihgrpvrlzzb1rnr-open-webui-0.11.0-dist \
+  /nix/store/vpym2j95x73x7afcp8lj832c29f32mic-python3.13-magic-wormhole-transit-relay-0.5.0 \
+  /nix/store/h68bj5qhywizg1b4hqnx5f7hgz3djsq8-weblate-2026.6.1-dist \
+  /nix/store/x859qnihf69ld7s7s280a81qjjmz8bha-python3.14-django-otp-webauthn-0.8.0-dist \
+  /nix/store/s02lmk28kz5y3mvgz9476dciivhkl1ix-python3.14-lxst-0.5.0-dist \
+  /nix/store/bsc650a28br75362y3x73pniprh1mmb8-python3.14-django-otp-webauthn-0.8.0 \
+  /nix/store/9b04m354m5vlafwmlkb7cxar35myfvnd-git-credential-outlook-5.9.1 \
+  /nix/store/19w8v3i6565b1qs788v29lanr1ahakdg-python3.14-django-mailman3-1.3.15-dist \
+  /nix/store/m7zcfyi1vzzjbkly9lfm6rq16gyz11kf-python3.14-drf-spectacular-0.30.0 \
+  /nix/store/ici5l4da18k0fll66c3sb3d09cs6gycf-python3.14-dj-rest-auth-7.2.0 \
+  /nix/store/lkhashj07v059amf8j50gcc0sfxm9np0-python3.13-sendspin-7.5.0-dist \
+  /nix/store/wm782h5s8radiiy0zjfb9ny2xdygm85h-python3.14-xhtml2pdf-0.2.17 \
+  /nix/store/k4ns7y5qar7p3pk6zcrgxq04dka74kd5-python3.14-netbox-security-1.4.5-dist \
+  /nix/store/lfbrkk16qddgzcay9gdrv0c4kf2bjdhi-python3.14-autobahn-25.12.2 \
+  /nix/store/svb2zy2x48r64bdh0n4xn1kaymdkbnqy-weblate-2026.6.1 \
+  /nix/store/r09g5r27h0pf9ac1wfrsfp3j9d28w1zh-python3.14-bittensor-11.0.1 \
+  /nix/store/mfd2l16fd5f9vhggmh00chmwq30hywn9-gnome-keysign-1.3.0-dist \
+  /nix/store/2dxcdn0in7q1bwh9k0c8bk5spn9z3nrb-lasuite-drive-0.19.0-dist \
+  /nix/store/d1v67d09a89x2pkgpbga86q8qka16ar1-python3.14-netbox-documents-0.8.4 \
+  /nix/store/rahx2a4mzrs7clnqsz4sgyr09bxij2i0-python3.14-drf-spectacular-0.30.0-dist \
+  /nix/store/g1a4vfyg1fr64cg6lxzq9kyxjqv3ymf4-python3.13-strawberry-graphql-django-0.86.5 \
+  /nix/store/q4885pcirfcvix12n5apz23xf7wal1hk-python3.14-qrcode-terminal-0.8-dist \
+  /nix/store/jjv6w1nm7x4iwcamrg6na9cbkzbwgi3y-python3.13-netbox-plugin-prometheus-sd-1.3.0 \
+  /nix/store/fzpdxnznn9i36amr1xv1a8vz37rsam1b-python3.14-blocksat-cli-2.5.2 \
+  /nix/store/hrp57lxc3p4ablkx9fnzx97idb1ji446-python3.14-magic-wormhole-transit-relay-0.5.0 \
+  /nix/store/m6fx57lg2fazvckbrkxzr3fpb9hm3347-python3.13-dj-rest-auth-7.2.0 \
+  /nix/store/b830vkhcl139lnwbad9598i42mpjx53b-pacu-1.7.0 \
+  /nix/store/a0v89k7b8xm1mw7w4zwi1mwfc3n9x4hh-python3.13-qrcode-terminal-0.8 \
+  /nix/store/xbq1d5j6cw59zvsld1d7xiycsh78m425-gajim-2.5.0-dist \
+  /nix/store/99kjyd5769cxyzmfa1rfgxb32j59qpd0-canaille-0.2.7-dist \
+  /nix/store/7nzx77hz2nzwqzcb9x9ijl70gmvqs6v5-python3.14-qrcode-8.2-dist \
+  /nix/store/5hfgr14lgi05w033s6pcf7423ynh9p6j-python3.14-netbox-reorder-rack-1.1.4 \
+  /nix/store/22m878q75xjsrwk4334i319ai8nwpxwm-warpinator-2.0.4 \
+  /nix/store/wzgxfrfrkxgw77bzbknpvi3abwnvw55y-python3.14-netbox-routing-0.4.3 \
+  /nix/store/ww3mf118zpy9ijzagljpx8i8yqvya1k2-glitchtip-6.2.6 \
+  /nix/store/xkpjp3qag129y105zbq56ddrlzxfkk44-reticulated-1.0.3-dist \
+  /nix/store/3kl7l7jvgrsxqnhb1r05pd464xl54knb-python3.14-django-structlog-10.1.0-dist \
+  /nix/store/gamf1v21p7c9j86x9qxz1ca35ab4nd93-python3.14-netbox-floorplan-plugin-0.9.1-dist \
+  /nix/store/z8ix9517pvhc7m8s65b06khkcs7pcs1r-paperless-ngx-3.0.5 \
+  /nix/store/7dk8a1mxz6pi6blllx8wsc7r32xbay1y-python3.14-netbox-topology-views-4.5.1 \
+  /nix/store/4cwxc9c0285vlljjrxbmm8b8zibd6km6-python3.13-qrcode-terminal-0.8-dist \
+  /nix/store/bsk90hjmq28in6xihdrz1zzwdrs0rk2z-python3.14-netbox-interface-synchronization-4.5.8 \
+  /nix/store/j5n4y2habh96bpljmazmd6hmjiiw8g0g-bili-live-tool-0.3.10-dist \
+  /nix/store/9yhrnpn74liwvmpafh0z8a7bwwrhz0dh-gajim-2.5.0 \
+  /nix/store/rzaddbl8khbzp7r90s252a5dkfin2r0l-python3.14-netbox-lifecycle-1.1.9 \
+  /nix/store/6is45dq11h52bw5by3ljyyl36m0568bx-python3.14-tandoor-recipes-2.6.13 \
+  /nix/store/a3ikm86zl0ap8ch49lj5422z8rbs0497-electrum-4.8.1 \
+  /nix/store/pyvnw9smgiijfjlxsscjwpl3rlh19s1x-python3.14-netbox-lifecycle-1.1.9-dist \
+  /nix/store/dqwyvv4zkmgmpyxbj7pxbnwnlfsvlz14-umap-3.7.3 \
+  /nix/store/757wpaw7cki5cs7h6lifyj5r7wq7x2bw-python3.14-ocrmypdf-17.10.0 \
+  /nix/store/4wkfckvm783xli1pgkxpbnd24czz5g7s-python3.13-channels-4.3.2-dist \
+  /nix/store/rhzk3zzdn29mp76hzk17cw2pki66k31g-python3.14-opensfm-0.5.1-unstable-2026-07-13-dist \
+  /nix/store/i10d16ksxkc1bmrlaghkg3iwyfzfsxq0-weblate-2026.6.1-static \
+  /nix/store/sw6b5qxinvhfzypnlhnqz7m4csa4dv66-open-webui-0.11.0 \
+  /nix/store/9rz53pav8pxlcb180xpb4fmkmmc08myw-peering-manager-1.10.4 \
+  /nix/store/z3vp5iadr4kvznv0jmigxydfwj1ylssr-umap-3.7.3-dist \
+  /nix/store/s37mk0hwffrk7apqalvhnc4np4cqq82a-python3.14-daphne-4.2.3 \
+  /nix/store/x9nbsg7nr1r959lhksg3151100ksj5pm-python3.14-netbox-napalm-plugin-0.3.4 \
+  /nix/store/95wxh97wgqibfiwb8fj42ialf4v2jd1g-python3.13-netbox-documents-0.8.4-dist \
+  /nix/store/1jc8w1ylh6d762jw73vnklxy4a6cdznz-python3.14-channels-4.3.2 \
+  /nix/store/kq1m176whqkx5qi2ydd9wgrnhrc2bqk7-python3.13-blocksat-cli-2.5.2 \
+  /nix/store/pdx86qpqbv9z4fnsmbp77r6nbyykz0kl-python3.13-daphne-4.2.3 \
+  /nix/store/8gqnaw2l1dlq24lz6lwk8nz1r9d3nb6b-python3.14-blocksat-cli-2.5.2-dist \
+  /nix/store/m21yqwrzz4g0kh72gh2rlg2m6qv0k8s0-gigalixir-1.15.0 \
+  /nix/store/havy05lqqb6fy3gcllhgmlxp74n1n49g-python3.14-ocrmypdf-17.10.0-dist \
+  /nix/store/smggcbgbi3bqhnp3qn8l4gcvpr99x1bd-python3.14-netbox-attachments-11.2.1-dist \
+  /nix/store/307kyas0g5jsdkv27vv27ihwdaj4cym5-python3.14-netbox-data-flows-1.5.2-dist \
+  /nix/store/8l4b9agv64q0jvpf2ca7bk6sxndd4s0v-python3.13-netbox-bgp-0.19.0-dist \
+  /nix/store/17v8rj4i7703lrappjpnnbrgcwgpz7cr-python3.14-netbox-napalm-plugin-0.3.4-dist \
+  /nix/store/k857ggsfipkd70slhzf6vfz6817z04m5-python3.13-magic-wormhole-0.24.0 \
+  /nix/store/z4k4dzvgnlpmhnc8989lbr8p7b97sdq2-social-engineer-toolkit-8.0.3 \
+  /nix/store/65pimdgq2qyykk6an2rwddh7wj773lda-fdroidserver-2.4.5-unstable-2026-06-11 \
+  /nix/store/55dc9kg2fx95yr88yy6256kyxj0q131r-python3.14-hyperkitty-1.3.12 \
+  /nix/store/7ddc136nwcr2g0pw91df8cwvxbzdg3fv-devtoolbox-1.3.0 \
+  /nix/store/1m9dinhwdiwdj3vi30sla0i6jmfgrrdm-python3.13-strawberry-graphql-0.319.0 \
+  /nix/store/ib91dsbimcybqmg0x9y93zrh6jijjvf5-python3.13-django-allauth-65.19.1-dist \
+  /nix/store/j34qv6gb1zqxljr4k768lh1vyizrk7s9-python3.13-lxmf-1.1.0 \
+  /nix/store/xwlwkkrdkfvwns5i15shb1dkfi4diskh-python3.14-mailman_web-0.0.9 \
+  /nix/store/wasar32d7zky9xh1jrl08sdhd8x399g3-pacu-1.7.0-dist \
+  /nix/store/40nznbnbf2w98c7k4hj3s91sbfsrpi66-authentik-2026.5.6 \
+  /nix/store/d4v6lkws25ndbamr9y6rlix2dpjs0hi0-python3.14-netbox-bgp-0.19.0-dist \
+  /nix/store/cdfjf1gb0ign5hdi1z3kj5xbmpf3x9x5-python3.14-netbox-inventory-2.5.1 \
+  /nix/store/m4hwac9ppi2b5hg8dp978skqalx9hq8v-pgadmin-9.14 \
+  /nix/store/d2nqqjcqcdrabmc406mibchz7kjrx5xw-python3.14-rns-1.4.2-dist \
+  /nix/store/bihyzmyiz8j7gahmzz6jycjsi0jfslkf-python3.14-django-allauth-65.19.1-dist \
+  /nix/store/rbz7plavm4r2wsy3skvv665vvzzfv1xh-buildbot-with-plugins-4.3.0 \
+  /nix/store/4idb0lpsgqm06mgy7cx0ws4ffbxdf7ib-python3.14-reportlab-qrcode-0.1.6-dist \
+  /nix/store/ccixkxfbpr0msksrlqvqm5w0788qxd8a-python3.13-opensfm-0.5.1-unstable-2026-07-13 \
+  /nix/store/nw77rp7cp71fbsxna19rsgw3ynjr45iq-python3.13-opensfm-0.5.1-unstable-2026-07-13-dist \
+  /nix/store/dvdbmjsqdb107hy73w3cmpdhv6f68v9r-python3.14-channels-4.3.2-dist \
+  /nix/store/pp6jb0pxs50ix4rh973p6hs52xc9i94j-python3.13-nomadnet-1.2.8-dist \
+  /nix/store/7vqgg344g7l4yqrv6lzc35s0dhvljp6q-python3.14-django-mailman3-1.3.15 \
+  /nix/store/yv968hbixis73wkw9al5mfsmyxgq2ba0-python3.13-drf-spectacular-0.30.0-dist \
+  /nix/store/xk4wngxkcah7l9zx97mmq19gw9h6n3af-git-credential-aol-5.9.1 \
+  /nix/store/v73sl52axwdfhd4610w9s66rrj0nfvym-python3.13-daphne-4.2.3-dist \
+  /nix/store/8d652497kwf30n71v4iyi1bxsap6vmnq-python3.14-channels-redis-4.3.0-dist \
+  /nix/store/cfr5nvaxf9hqgf4m4nvlkq9gj6am5ryn-python3.14-netbox-plugin-prometheus-sd-1.3.0-dist \
+  /nix/store/qrhhdv0d3hwn5wk2k874dl3cc2kj9hbs-python3.14-netbox-floorplan-plugin-0.9.1 \
+  /nix/store/9pazw3mghqzxr8mr15rab1iz8a2bfah7-python3.13-flask-security-5.8.2-dist \
+  /nix/store/dqckihqxadazwwgba4j9d7ja0b3cnbh5-pretalx-2026.2.1-static \
+  /nix/store/9jnl81830lxqznan1lw1nybsv6zx5ri3-python3.13-django-structlog-10.1.0-dist \
+  /nix/store/wbpmyf2dkmvdx2jc31rjxiaid0qw7jq4-python3.14-drf-standardized-errors-0.15.0-dist \
+  /nix/store/rvq0lwfs0y8gcl0gv00nrc77ffp2122h-python3.14-netbox-secrets-3.0.2 \
+  /nix/store/zc6i33zpir9g5kl0lgai80czay7xgbmv-paperless-asn-qr-codes-0.5.3-dist \
+  /nix/store/smyhv3xc9h3psqvsli8m4d5s50xnf20m-better-control-6.12.1 \
+  /nix/store/7msq0x3hw7fv4a2yy1rlv4d0il9r2ivq-python3.13-reportlab-qrcode-0.1.6 \
+  /nix/store/691q2w99cw1bp0ni8wzfzxj5rv5xfxn3-python3.13-django-allauth-65.19.1 \
+  /nix/store/i6c6r5ijqgm75gm5105dbd8wbmg65rrg-python3.14-strawberry-graphql-django-0.86.5 \
+  /nix/store/339bmsc0b82pl3yqxmh9fqd1pircsp8w-python3.13-django-otp-webauthn-0.8.0-dist \
+  /nix/store/n7jfdygma4r1b4z7zxcpn2gv79nafnwh-python3.14-pyhanko-0.35.2 \
+  /nix/store/v8nv3yklbc754cylzm73v2ng505ii1xy-python3.14-django-otp-1.7.0 \
+  /nix/store/hy9xwazri7jfkx5wwbj1l0nfw20d0xrm-pretix-2026.7.0 \
+  /nix/store/nwg6d99prg2mxh3z09dkkvcnp853y75b-python3.14-netbox-contract-2.4.7-dist \
+  /nix/store/14cldy7c0gxlaa55xs5a8fr15siza0dy-python3.14-strawberry-graphql-django-0.86.5-dist \
+  /nix/store/krhqyl7g0f08nqhhj8905cxdyn3cs9cs-python3.13-autobahn-25.12.2-dist \
+  /nix/store/f3frzm1lyrxcqwdb913gzzfa5pfa8v8g-python3.14-django-two-factor-auth-1.18.1 \
+  /nix/store/kci6d2dx66s2qn5wkiv6ymx58kk35175-python3.14-netbox-security-1.4.5 \
+  /nix/store/hpa936mzj8d0x8dxnjfws3viysw75nbh-python3.13-blocksat-cli-2.5.2-dist \
+  /nix/store/zdqzjyzgf11nrn0smh85lr1lm0dpfyf7-python3.14-netbox-config-backup-2.2.2 \
+  /nix/store/hjk2qvfjb5rg4xnj4fvlp1sxs3hvfjqn-python3.14-reportlab-qrcode-0.1.6 \
+  /nix/store/2rmpqz2qqrbrnghg6fcpx2s5x36hv4gj-python3.13-flask-security-5.8.2 \
+  /nix/store/if2w96v88cm5q2vdv6mfvf5m7pj1wwkc-python3.14-lxmf-1.1.0 \
+  /nix/store/6a2w8wv8ilj3vsawn88pgc1d6dxqym2l-onionshare-cli-2.6.5 \
+  /nix/store/0jlli3qvv0clpmydhs4isa908xhdjv35-python3.13-dj-rest-auth-7.2.0-dist \
+  /nix/store/hcl6wr8s15y3jjr788mg72ycynp293hs-python3.13-pyhanko-0.35.2 \
+  /nix/store/m5cks0rp0yc6xskgjbi8pzgj1fg33a6g-python3.14-rns-1.4.2 \
+  /nix/store/8ycqf0n12lq3w07qwcz4s1qi6lwpvk04-sideband-2.0.0 \
+  /nix/store/j1dppnfc70dvif8h4r0f1365675b1bdf-python3.14-magic-wormhole-0.24.0 \
+  /nix/store/cvfx7y0nljpgnn1xhss5kwa1kbx84s2j-git-credential-yahoo-5.9.1 \
+  /nix/store/p4qhdwr1ijc0q6hnfx89sbvbsyi62qas-python3.13-netbox-qrcode-0.0.21-dist \
+  /nix/store/mzbf619m86a2vv2vc30071i0rr9d8gwi-python3.13-ocrmypdf-17.10.0-dist \
+  /nix/store/bg10wg7nc55xxyxfczgw3y2dvx2prgr6-lasuite-drive-0.19.0 \
+  /nix/store/h1kj721jyf2j06wr75szq4l8hkj4bwmh-python3.13-pyhanko-0.35.2-dist \
+  /nix/store/s6llfk6cbmqazhg0jgk84gsiz7ansdkh-buildbot-4.3.0-dist \
+  /nix/store/sz7krakrrjghwcadkxpzd6a8j1j9jhlm-python3.13-drf-standardized-errors-0.15.0-dist \
+  /nix/store/zkvy503hic02pb8bc9li4zfn4vdfcnsy-froide-0-unstable-2025-09-10-dist \
+  /nix/store/vz9ri11y6b2g5cnj3v18vw58mqq3vdq6-python3.13-sendspin-7.5.0 \
+  /nix/store/gdyz8f0fnhr9g185l8gp1s61mfv3hqf0-python3.14-opensfm-0.5.1-unstable-2026-07-13 \
+  /nix/store/6z8irzqih4sxvd12fbnyszy6h8p8fc2v-python3.13-qcodes-contrib-drivers-0.25.0 \
+  /nix/store/ncz191nd7myh1650iydz35pwvjr4jq1v-python3.13-xhtml2pdf-0.2.17 \
+  /nix/store/vdg0vy6swk1cvnhx6z54mnbq4r6bn66w-buildbot-with-plugins-4.3.0 \
+  /nix/store/qzcsmqiqnzdavh0wld2xad61bb619355-python3.14-netbox-data-flows-1.5.2 \
+  /nix/store/8anjm0h5ddnr0vqrz3v0zmyrxrrd1yav-python3.14-strawberry-graphql-0.319.0 \
+  /nix/store/715j41gd3f054icch2jm7yklqr4j8rk6-python3.13-lxst-0.5.0-dist \
+  /nix/store/01869wgh0g72jk20fp8q49a09s3mqwmz-qr-backup-1.1.4 \
+  /nix/store/41xlff5hd8f0443k3cj4n71qdfbm1f8r-python3.13-netbox-documents-0.8.4 \
+  /nix/store/a5ivm7jr4xabwb65kxdms62anaw9fiqh-python3.14-qcodes-contrib-drivers-0.25.0 \
+  /nix/store/621likapzljs2iiqvqs8mjn20zqmzd8s-python3.14-strawberry-graphql-0.319.0-dist \
+  /nix/store/x8w54h2mvrn7qhd1rrpyavr3k3639rd3-python3.13-netbox-plugin-prometheus-sd-1.3.0-dist \
+  /nix/store/2989gd0lnf8xhwdmzfnl2zsq8yy6frjp-reticulated-1.0.3 \
+  /nix/store/7574ydnr6pqz680dy1m4g69cryrdp9ba-python3.14-magic-wormhole-mailbox-server-0.8.0-dist \
+  /nix/store/zlih30iaydqxgdk26kafq3jlbgf0a8mi-python3.14-sendspin-7.5.0-dist \
+  /nix/store/vnngs4m3hszl2jzqppyrpir2bglv8x8b-python3.14-python-escpos-3.1-dist \
+  /nix/store/80jn32hb22cw38kzl69lcn0wqw93bdb1-python3.14-django-two-factor-auth-1.18.1-dist \
+  /nix/store/z3j07d8pnwysj6ch2bygh6j32mg6yxjw-python3.14-magic-wormhole-transit-relay-0.5.0-dist \
+  /nix/store/wd9i2vbcy8kgkh4pfm43v38fhd8bz727-python3.14-daphne-4.2.3-dist \
+  /nix/store/62sp6f9lna5r2fpkqy75mymy5kwv5na2-paperless-asn-qr-codes-0.5.3 \
+  /nix/store/zvplnpgpaksy57747pw82s5544v7gmg1-python3.14-lxmf-1.1.0 \
+  /nix/store/a77qj9lsbckq8snnwff0k2cq3avpagy3-python3.14-lxmf-1.1.0-dist \
+  /nix/store/y9pgdaxjrpkgyh380kmh9m7nag9znfpd-onionshare-2.6.5-dist \
+  /nix/store/2b3nvn5252nq39vp16mf4wcdij7ch555-bambuddy-1.2.5.1 \
+  /nix/store/y0qwvq5c3k2cmfsjvyyl3sv6skbilg46-python3.13-magic-wormhole-mailbox-server-0.8.0-dist \
+  /nix/store/cvqmm63dxn76b5bprd3m7lamylih9vn8-onionshare-cli-2.6.5-dist \
+  /nix/store/54rdvdwjwqs8a1qfdm6hki5pp61is3yw-python3.14-netbox-bgp-0.19.0 \
+  /nix/store/apk42dsfh4z7yxsx1sk92rdwc7jynb4p-pgadmin-9.14-dist \
+  /nix/store/w1r4nvs5rlnw8i5s62qlv2yii6q16v3p-python3.14-fpdf2-2.8.5 \
+  /nix/store/2d0xs7alwvlqwzi0srgc0gfgsnsgc36z-python3.13-python-escpos-3.1 \
+  /nix/store/84aamgvy2rpsj6xap0qwsbaq4sl515iw-python3.13-django-mailman3-1.3.15 \
+  /nix/store/h59bn8ksdwdd1qs0kabx5mr2zavypsxv-python3.13-strawberry-graphql-0.319.0-dist \
+  /nix/store/15lsx0xz8xzzzak1rn2s16wiqj3vp3bs-python3.14-magic-wormhole-mailbox-server-0.8.0 \
+  /nix/store/jj93q1szvvaaw8yvqxfrn4cy5gipbrm6-bili-live-tool-0.3.10 \
+  /nix/store/f9mncmapf36c2zkl2ld56vng6qaj9fg5-canaille-0.2.7 \
+  /nix/store/mdvbf5d42vcqb86knb6lihhw18v4fnzj-python3.13-django-mailman3-1.3.15-dist \
+  /nix/store/jjrbscgaqlf2h6mav4yzx303047ch3yc-python3.14-netbox-attachments-11.2.1 \
+  /nix/store/h15bpvxlzhs6ldfvslgkmvm3qaiiwjkk-python3.14-flask-security-5.8.2-dist \
+  /nix/store/j5bxnl82laay8b33dsxymh42lqyzs1sm-python3.13-django-mfa3-1.1.0 \
+  /nix/store/3m54p19in4k18nx5ddqfp4vll7gqm56m-froide-govplan-0-unstable-2025-07-14 \
+  /nix/store/p20znidkbpl4yw0zv794792n489vlzxy-python3.14-django-allauth-65.19.1 \
+  /nix/store/pmgfy0345c51bnnb1ay4b719sn5hny1d-python3.14-netbox-topology-views-4.5.1-dist \
+  /nix/store/hzdpmr42s9yb8rc5v111dilzd8lca74i-git-msgraph-5.9.1 \
+  /nix/store/aqmp3piyp1ypgdn16pnrdypywb3fwhf7-pgadmin-9.14-dist \
+  /nix/store/ndzfnmiz9cm23ivgyzvnjgw9bzz2s4wy-lasuite-meet-1.26.0 \
+  /nix/store/hdqhprlxh2192p43x3v86ny1xq4gq6vl-python3.13-drf-standardized-errors-0.15.0 \
+  /nix/store/r8zcgqzgp8lawbprlaxrffnidmrgyfrj-python3.13-drf-spectacular-0.30.0 \
+  /nix/store/ipn51xh0qfys0rpdrbsz6jwdr110rnga-python3.14-mailman_web-0.0.9-dist \
+  /nix/store/rvhy2xljf1i4sf662i7vbd2ivwc4xvwg-python3.14-nomadnet-1.2.8-dist \
+  /nix/store/103vpwbr8mhnq6nxln10jvqy7if274la-sideband-2.0.0-dist \
+  /nix/store/kzssx5c4a46ccfg28vhr7736lkw6l5yq-fdroidserver-2.4.5-unstable-2026-06-11-dist \
+  /nix/store/25qj3lwl2vw82jf4gi828d50mmi5mifs-python3.14-xhtml2pdf-0.2.17-dist \
+  /nix/store/z69yp78y1wc7vbqfk6iwdd9aq06399ij-python3.14-pdfding-1.12.0-dist \
+  /nix/store/hkh4cvm137ipgvm4423fgcb19pfr4f36-python3.13-netbox-routing-0.4.3 \
+  /nix/store/ad81qppc8ma6k4304xznmq14irx79y60-python3.14-qrcode-8.2 \
+  /nix/store/adwm57lrhdnqpy9dikgb7q59hhk06192-python3.14-qrcode-terminal-0.8 \
+  /nix/store/m4sqs9jvr525hv1bfzqkwqbwczyhhiwm-python3.13-magic-wormhole-0.24.0-dist \
+  /nix/store/v0648r4x158ip55hrq124rna4harfihl-python3.14-netbox-documents-0.8.4-dist \
+  /nix/store/cc4bv72s8jq8xryj52mi7y0j1y767krm-posteid-seed-extractor-0-unstable-2022-02-23 \
+  /nix/store/9x42z4pwy8dwd019gslaxqgz1r6kc43q-lasuite-docs-5.4.1-dist \
+  /nix/store/s1rz3l0fj869knmx08mai7da0p7c0fgl-python3.14-nomadnet-1.2.8 \
+  /nix/store/yimqc26mii1r1mg5gsvnlzywzhjd5sn7-python3.14-blocksat-cli-2.5.2 \
+  /nix/store/6n91fj86gb2y6m4nhgb4g4nykwf8r494-python3.14-django-mfa3-1.1.0-dist \
+  /nix/store/ypijwj21qk7zkkq8dfzg6ns1xi0ywjk4-odoo-18.0.20260420-dist \
+  /nix/store/zdcfw0h5fhlrb3icwwyd7sxbmsh6x1mn-python3.14-netbox-contract-2.4.7 \
+  /nix/store/2z7wbxgwr4mx7w99gjsg0y0v6fr976dm-python3.14-netbox-inventory-2.5.1-dist \
+  /nix/store/6igy8gzg4pczsjzcxw2ig57yaqgldwi6-pyhanko-cli-0.4.2-dist \
+  /nix/store/0zpx49jp2xx48kxsib5gzmgk9vkcwvnj-lasuite-docs-5.4.1 \
+  /nix/store/b83096n0pmnlyix2ky249zih73w6qb2a-python3.14-OpenDisplay-opendisplay-2.0.2 \
+  /nix/store/96wkmjlk3yb0467v2f19cba8lqanmm8f-python3.14-postorius-1.3.13-dist \
+  /nix/store/sm7pp8adxzbffq9ja0p3bsq6k7dm0z4b-python3.14-netbox-lists-4.0.4 \
+  /nix/store/xjj24x9zwm24q2kxhvf2dhvaicv55v0a-python3.14-magic-wormhole-0.24.0-dist \
+  /nix/store/m4am3fmsi5zf1m58jc8bcqxil31fmii6-python3.14-sendspin-7.5.0 \
+  /nix/store/lgx3ad6cvym6qj03y1vjgyrcm1x0p16m-froide-0-unstable-2025-09-10 \
+  /nix/store/lgswbjdc9x4zb1nxkk0139diywl7gx39-git-credential-email-5.9.1 \
+  /nix/store/dklbivr54ywy4g3hbhi5ql9dr6rwl0y9-python3.13-netbox-interface-synchronization-4.5.8-dist \
+  /nix/store/8shq0jzmhkkvgblq9l9dmj8w0p9wnxlv-python3.13-qcodes-contrib-drivers-0.25.0-dist \
+  /nix/store/7fm3vbpgahkrz3f7jy7dfmsg5xf12xak-pretix-2026.7.0-dist \
+  /nix/store/k6hzyhn5h3d5yk3czvmj4wd3qf47jgfd-python3.14-netbox-qrcode-0.0.21-dist \
+  /nix/store/78dzpsgqwy7wpsviql1667wy2ylb0ra6-buildbot-4.3.0 \
+  /nix/store/ivkk1d507xlnwa7g3ih2y7zxcc9qkrlg-python3.14-ocrmypdf-17.10.0-dist \
+  /nix/store/pqhg8f688l5y6r2iivlvmvhcf3hnx0zb-python3.14-postorius-1.3.13 \
+  /nix/store/yd5lllcl9l4895d41ygzpddam8670azx-python3.13-channels-4.3.2 \
+  /nix/store/qg71sf10x1j1204x437zc55cq4ffymgm-python3.13-qrcode-8.2 \
+  /nix/store/h1xskaxl9hxw840h7jzsyiwwl7biajff-python3.13-qrcode-8.2-dist \
+  /nix/store/d61fqr03ip8jqgyqrlh0i0j16kpkx6ss-lasuite-meet-1.26.0-dist \
+  /nix/store/mn1yvhknd1b41mrgj6901asfawb7gii5-python3.14-netbox-lists-4.0.4-dist \
+  /nix/store/8s067pfkvll1dg91sm11sfc1z5d49dly-git-credential-gmail-5.9.1 \
+  /nix/store/0pw9fn7vh1vlgzl0wx2dm8cz882v1hvf-python3.13-lxst-0.5.0 \
+  /nix/store/his509iv3m8mxxdl8yndasq5qhfa0xs1-gigalixir-1.15.0-dist \
+  /nix/store/3zjh6a3vpyd9s35d4qnxf3p0z09zi4c2-python3.14-netbox-plugin-prometheus-sd-1.3.0 \
+  /nix/store/gpqkf4w3zn8m2lsy1n7qhqiyhbdj3y43-python3.14-flask-security-5.8.2 \
+  /nix/store/06006sriqhw3q94d12pawl4g2inqyh73-python3.14-netbox-interface-synchronization-4.5.8-dist \
+  /nix/store/r78475jq8z7zd2miy603k1c04csiw8sv-python3.14-netbox-qrcode-0.0.21 \
+  /nix/store/dc2flf4xs7841swssprdfp5ybc08wbfx-cobang-2.7.1 \
+  /nix/store/5xgvbhw69ixbrldqzlmp2rjygk25zkdf-python3.13-xhtml2pdf-0.2.17-dist \
+  /nix/store/ynm1vdl4xzwzy9bl4jabkqf8ckx5lvzk-python3.13-django-two-factor-auth-1.18.1 \
+  /nix/store/bf1ywvlxdnw9zylava7m0ghrahn58ln3-python3.14-autobahn-25.12.2-dist \
+  /nix/store/665869dw9lwg960sr6j04l8z680yr03y-python3.13-django-otp-1.7.0-dist \
+  /nix/store/bip6cdsb7fka4f46yjw0pdl2k1mqi2rx-python3.13-python-escpos-3.1-dist \
+  /nix/store/v2sy8dziz01y71lvwmnzfdsg0mf4p8l0-python3.14-lxmf-1.1.0-dist \
+  /nix/store/lfijar1sqjbxy2nms49pjb1lw2hmjjfj-python3.13-django-otp-webauthn-0.8.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/26kjqlzpdapa3qx8yfmv9crq09zw56ic-python3.14-netbox-plugin-prometheus-sd-1.3.0-dist \
+  /nix/store/2rmy8kini93bh4jmwknz0g1g79k9v6cn-open-webui-0.11.0-dist \
+  /nix/store/2ffnv1mwzpxbab1hcql9h3av1ylp9pv2-python3.14-netbox-reorder-rack-1.1.4 \
+  /nix/store/fpxw1xix4ca52kq5j9hz9z18p7y57pab-python3.14-qrcode-8.2 \
+  /nix/store/gqla1wwg1f9dw1qn7nxkx0hj10xbbf1x-python3.13-drf-standardized-errors-0.15.0 \
+  /nix/store/p4qv53zfkypmknns0gzwfiwcr78gkil7-python3.14-rns-1.4.2 \
+  /nix/store/206zl69585v02vwi4g1pl4k8bg5dqvcr-python3.14-magic-wormhole-mailbox-server-0.8.0 \
+  /nix/store/zp8jkvgqizskbsrw299jswjnzjawvmm3-python3.14-nomadnet-1.2.8 \
+  /nix/store/2lxjivdc67zsv8wfhbkgy6jg68cqs4k4-bambuddy-1.2.5.1 \
+  /nix/store/3cqmji2dmxf0ybd2p2ppzcdd7y1li5hk-qr-backup-1.1.4 \
+  /nix/store/p9d6nb0ih9jbhxby9fzkbc390yijh857-python3.13-netbox-interface-synchronization-4.5.8-dist \
+  /nix/store/k3lgrdh3cfczn408ngz6j39frm1k3qva-python3.14-netbox-interface-synchronization-4.5.8 \
+  /nix/store/bm02v7vxgxfadpm1xma3c6qcsi4dhbjb-devtoolbox-1.3.0 \
+  /nix/store/7mmkais71a8icx9arfi1pyng2g2d8vcj-python3.13-reportlab-qrcode-0.1.6 \
+  /nix/store/z6clqallfq2mjv47ymxlnmnd8qv4pk3n-python3.14-strawberry-graphql-0.319.0-dist \
+  /nix/store/sbkfc0dr8sghpbbb5jvar8a0c66z5ln9-python3.13-qcodes-contrib-drivers-0.25.0-dist \
+  /nix/store/293zihspcfjxr4p6qgq11wxhwk7hdxdg-python3.14-dj-rest-auth-7.2.0-dist \
+  /nix/store/062nq2vhsnc7b5h91wwd9qqw5jz04c5w-python3.14-drf-standardized-errors-0.15.0-dist \
+  /nix/store/246hsk5pnd9kjvnc43jpx9qcjc543jx1-python3.14-strawberry-graphql-django-0.86.5 \
+  /nix/store/xvi42kcn2wgimbhrjk8y230s2a26kkvq-python3.14-bittensor-11.0.1-dist \
+  /nix/store/iim6n7nnkyi2f8k23waagwcyispa5sy0-python3.14-netbox-topology-views-4.5.1-dist \
+  /nix/store/8y24jl8cw3nz9lwzpxl1nyygh7hrj9zf-python3.14-django-otp-1.7.0-dist \
+  /nix/store/js7zfbsjg96p74ih5w60nn1m60c8jvxa-python3.14-autobahn-25.12.2-dist \
+  /nix/store/rld8mslr0ngx4cvichbzp0adpfqkgawa-python3.13-bittensor-11.0.1 \
+  /nix/store/3b80cw52z36q7g0kqkp9mpr8mldldz9b-python3.14-blocksat-cli-2.5.2-dist \
+  /nix/store/k7glxnvj017l4v6d8pcf7rhyq50x2qxi-pretalx-2026.2.1-static \
+  /nix/store/s6nmmbfxqw4hif579ymx12f15597jqia-python3.14-django-structlog-10.1.0 \
+  /nix/store/cy1s0a14aybwc3j18hd38fp7rbb8i0y6-python3.14-netbox-routing-0.4.3-dist \
+  /nix/store/g3c7m5m3bnajj3x5wkdwwcad03npr12y-paperless-asn-qr-codes-0.5.3 \
+  /nix/store/g2dysmz353bn97s15094lkd8chp45250-python3.14-mailman_web-0.0.9 \
+  /nix/store/gl34qvr41rafs121fxr5ih871ydva1cx-maigret-0.6.4 \
+  /nix/store/aw0via7y83qym02mlcam6dfz54jrwcpl-buildbot-4.3.0 \
+  /nix/store/z6yr9j7qij4kdq5icvg1y62qbwqrv0ai-python3.14-netbox-reorder-rack-1.1.4-dist \
+  /nix/store/s0f66rqy4c5bni4d3wb8ppcyjnxw4psm-python3.14-flask-security-5.8.2 \
+  /nix/store/bdd73pkdxkgiml7ng90470h8yv1i1ib3-python3.14-sendspin-7.5.0-dist \
+  /nix/store/qq74kiiflcawpssi9qcyi50kp4gnlfw2-python3.14-netbox-secrets-3.0.2 \
+  /nix/store/wyk2gh5lzdqdrwfffp8zf3myikpqalmd-python3.14-hyperkitty-1.3.12-dist \
+  /nix/store/mmzwxfa19krb3nh2fscx8i39mhzg6q1k-gnome-keysign-1.3.0-dist \
+  /nix/store/i98mbzd7acmyy5iv1awqsy6qxvjajiv7-lasuite-docs-5.4.1 \
+  /nix/store/j8blbrmk41q45lqh20f8kfn40f0ymz7i-weblate-2026.6.1 \
+  /nix/store/lprgsf58nl58dvsp61zs2m1ykijklgmc-python3.14-drf-spectacular-0.30.0-dist \
+  /nix/store/xhh66ki28bri5z6i8nha0jbdflc41c9q-pretix-2026.7.0-dist \
+  /nix/store/zmr5ynwpnax3jc51z16ligpfm45fa8jw-weblate-2026.6.1-static \
+  /nix/store/la6mj63zb8jn0ymqjk5gp0h9zm05rfcq-inventree-1.3.5-dist \
+  /nix/store/jsiycppdmpjjy43zrjnxz10pvc68dizf-gajim-2.5.0 \
+  /nix/store/f5r1m8k3s50ns7yr8666k8cj4sfim882-python3.13-django-allauth-65.19.1 \
+  /nix/store/pblpkq962qfh772czjvza8xkjmbls2c3-lasuite-docs-5.4.1-dist \
+  /nix/store/pclh6ykv1swjf2lk8rz0sfzjf3ncq3x3-pacu-1.7.0 \
+  /nix/store/gkzrs9v3ajwbmxchz0w6xam9j91qj6bl-python3.14-ocrmypdf-17.10.0-dist \
+  /nix/store/6rwmb3ypiacr4nwiixj84i6nldvszgsw-python3.13-pyhanko-0.35.2 \
+  /nix/store/1n8jl543ch91afam6mkg1sz46s9cry7x-python3.14-netbox-topology-views-4.5.1 \
+  /nix/store/qkw39x789bjmxxhhx9c1qp5qfnpzn0pi-python3.13-bittensor-11.0.1-dist \
+  /nix/store/p5svad5kfyn5i79r4wdbbvdx7wgmwp4s-python3.14-bittensor-11.0.1 \
+  /nix/store/pla69vqm6k5qri1s6njp4ys7l6glqk6i-python3.14-nomadnet-1.2.8-dist \
+  /nix/store/q3yzp8hckpgxci6cbxdywnn8acbginy5-freeipa-4.13.1 \
+  /nix/store/fn50snlyylzy4i0a7vn58igyfrpwbi37-python3.13-netbox-bgp-0.19.0 \
+  /nix/store/mri4kxqx7bgpxp1k5g9w9jrrpbh0vvn0-python3.13-channels-4.3.2-dist \
+  /nix/store/19y5ma8ja0s6fl09k11nv2mvc5llgz0m-python3.13-magic-wormhole-transit-relay-0.5.0-dist \
+  /nix/store/fbn9an76bjvn0l77dk660wzlkfjyl58r-froide-govplan-0-unstable-2025-07-14-dist \
+  /nix/store/vs3i8g7bnjsxhpia3lqpyqy3f3kwq88h-gigalixir-1.15.0-dist \
+  /nix/store/hy23ywi0nc9r379nrhgxv2zqksi2pqmj-python3.14-django-structlog-10.1.0-dist \
+  /nix/store/df1bk52pckqsbvcx33zh358zjqgqxbvg-python3.13-django-two-factor-auth-1.18.1-dist \
+  /nix/store/zsjzsy2drhxnkm7vzw8bwyv2mnsfr8lq-onionshare-cli-2.6.5-dist \
+  /nix/store/16nqhnypzg4mw3ifwk9ymn8hfml5329w-python3.13-netbox-bgp-0.19.0-dist \
+  /nix/store/pxwgllzqwb64mz4m7v3lz9xvhmv3rm60-python3.14-dj-rest-auth-7.2.0 \
+  /nix/store/rk9pca30zidnwbg3gym4j3ykdh85ajxv-python3.13-nomadnet-1.2.8 \
+  /nix/store/31rz8a9856rjb0ilpnlw45qas5mc5pfi-python3.13-blocksat-cli-2.5.2 \
+  /nix/store/67r527bnzgjxi7cw7dhwaz1iqrk02ad0-froide-0-unstable-2025-09-10 \
+  /nix/store/hfca49n63fksk8m70n2vpq7xdh1h4rcw-python3.14-netbox-napalm-plugin-0.3.4 \
+  /nix/store/z2m22x53vcqv91dz99wjv0scii7r7chs-python3.14-bittensor-11.0.1-dist \
+  /nix/store/3pg0aa4qmbgwggwckcngccmchv37x0mg-python3.14-tandoor-recipes-2.6.13 \
+  /nix/store/7bjq7kqysbid4i7b2znadyn222jgjjf2-python3.14-pyhanko-0.35.2 \
+  /nix/store/6liczqibdqnz724ljmcplxjw6rgcmhfi-python3.13-dj-rest-auth-7.2.0 \
+  /nix/store/1gz45c58pv8bnx03jzdhx611m78f791h-python3.14-qrcode-terminal-0.8 \
+  /nix/store/zxr3p3w6cg19b9m14f2rlw74c0mjpxc6-peering-manager-1.10.4 \
+  /nix/store/qd6cqxbii3a24rx2nmwim6370i023qn5-git-credential-aol-5.9.1 \
+  /nix/store/79d4ig1hn6l9g4d3qsqwxgm39bx11nsa-python3.14-lxmf-1.1.0 \
+  /nix/store/aayi2kdjr05f0a5dvjzx13vyjgcgpxni-python3.13-flask-security-5.8.2 \
+  /nix/store/55s2k1xczkqd30wmpyr88l2brlvg8384-lasuite-drive-0.19.0 \
+  /nix/store/8a0bhkrnpx7hxgcjfvdjbiqpqgynvzdl-python3.13-python-escpos-3.1 \
+  /nix/store/dmxk5s8sp1370xzx78rqz1711w2xdbly-python3.14-netbox-contract-2.4.7 \
+  /nix/store/vviraxfbmi7yxnmp38wj1ky79z8krfiy-python3.14-magic-wormhole-transit-relay-0.5.0-dist \
+  /nix/store/kz9y8bscv58mra8nhin35g5zrq5bzq7h-python3.13-pyhanko-0.35.2-dist \
+  /nix/store/s4as2hdgq2l41rw780bv77i1jzg0zlkj-python3.14-bittensor-11.0.1 \
+  /nix/store/gdchjv9nf4bk2xkdwdlbnmsa4hjklfsz-python3.14-ocrmypdf-17.10.0-dist \
+  /nix/store/qkyf5m2w3b379iqsyyqdb2vj42f5amg6-python3.13-qrcode-8.2-dist \
+  /nix/store/pz7zgi63cxw5lrdz5swpd8h8m51jx8ry-python3.14-netbox-data-flows-1.5.2-dist \
+  /nix/store/w9gb8mdcm4kg84qn4n4hkmryapc5vx1x-python3.14-django-mailman3-1.3.15 \
+  /nix/store/k7p2xafdvih5aiyaym0ms5rs19qc6xmm-python3.14-netbox-security-1.4.5-dist \
+  /nix/store/xxb0pfcr9bp7v1i0yjkdi953qdxm5wkb-pyhanko-cli-0.4.2 \
+  /nix/store/szhf9h9nrvqyi0rrrilydfdr1v3y3qqw-python3.14-lxst-0.5.0-dist \
+  /nix/store/amf76n1r2nnhqq19yhlk0kvkl1n7r1dh-python3.14-reportlab-qrcode-0.1.6 \
+  /nix/store/v407kwrrrdl8p78cycb5ifskcz1nwylk-git-protonmail-5.9.1 \
+  /nix/store/rq8icmfafm5a1qigq0cm77my7z9cjzjx-python3.13-django-mailman3-1.3.15-dist \
+  /nix/store/7zrwknbp20q4hn5lc8q2x938iaq6hix6-python3.13-netbox-reorder-rack-1.1.4 \
+  /nix/store/q0bx8v5nmr4d8r3gb57945xc127x5fcw-froide-govplan-0-unstable-2025-07-14 \
+  /nix/store/lx2xwcjccg8yvkr0ah94g03x5lv8xnkv-python3.13-autobahn-25.12.2-dist \
+  /nix/store/s76viyh5lhnq9vknwd3frsf3sbbg4dvg-python3.13-netbox-routing-0.4.3-dist \
+  /nix/store/j8lqlqfr57wzjib82j6vlxdd0iqpl27a-python3.13-strawberry-graphql-django-0.86.5-dist \
+  /nix/store/xvzmvmvsv264kc0b9m6lbk2akah98zl3-maigret-0.6.4-dist \
+  /nix/store/7kb98h7gfhbnv7z33pq55xpdfmfdq0a2-paperless-ngx-3.0.5 \
+  /nix/store/8bw6mxq14s43aaqxazck4blzzsy70jv4-python3.14-netbox-routing-0.4.3 \
+  /nix/store/zabdplld6slbbbgcw9w9fg7r0m5gwiq9-python3.13-netbox-qrcode-0.0.21 \
+  /nix/store/3wlvy7fq4ppxkmj84lbndxcy79s33h4f-python3.14-netbox-bgp-0.19.0-dist \
+  /nix/store/gxkxs75b8a3acvvzb5mwsv81rz216dc2-python3.14-django-two-factor-auth-1.18.1-dist \
+  /nix/store/6xkz9zblhakyk50vywa4zfygrk0qlmzn-python3.14-lxmf-1.1.0 \
+  /nix/store/sdn1dkab0gg76dqxhhvfcrq4yv3j5gh8-python3.13-reportlab-qrcode-0.1.6-dist \
+  /nix/store/3rcckzlrhydwpgi7a949p9i9m4rzalvp-python3.14-buildbot_worker-4.3.0-dist \
+  /nix/store/gh9xp2nrn1v5c9jc616wp9qnr1xxbhka-python3.14-hyperkitty-1.3.12 \
+  /nix/store/w9pc3h0qancan2974c0702qskyvhq20r-python3.14-postorius-1.3.13-dist \
+  /nix/store/47i6r7ckj89m399jx0y03s7sjhfhqj31-pgadmin-9.14-dist \
+  /nix/store/4c1hwr8gwr6q4hlnrpznw17izilh85gf-python3.13-qrcode-terminal-0.8 \
+  /nix/store/pp6776mjgwpzqq4h5b41w3fcx5ym1cbl-pretix-2026.7.0 \
+  /nix/store/j6zca74qkzvwsf6kgfigjfsdh1mlbdir-python3.14-daphne-4.2.3-dist \
+  /nix/store/vp0jimkbiswcvlwqy38y488anwl8ygy9-canaille-0.2.7-dist \
+  /nix/store/zc5gril6gj89x9di3zrdv4h14b1nmvms-python3.13-magic-wormhole-mailbox-server-0.8.0 \
+  /nix/store/0izssjgm1rdk5jhv6mkwczap97kdaa8f-python3.14-channels-4.3.2 \
+  /nix/store/0mg7nbcy6b85d9lfr8ychv3mm6vrghpj-posteid-seed-extractor-0-unstable-2022-02-23 \
+  /nix/store/3alr2mbjimkp04kk5z1ladgspm7s0phy-python3.13-xhtml2pdf-0.2.17-dist \
+  /nix/store/9wgd6scjp78qzbz2bz3w77s2yqygpgj9-authentik-2026.5.6 \
+  /nix/store/8865i7dln3l9rajic64kzrqp4dcrdpvx-python3.14-magic-wormhole-0.24.0 \
+  /nix/store/csf2radjmpxkjcf4pwyryyqqncq5jbds-python3.14-rns-1.4.2-dist \
+  /nix/store/lvibb6cxnca9icd8vqpw1ip8vrgfpli2-python3.14-qrcode-8.2-dist \
+  /nix/store/wa1cqggnr92vk9sv7xgn1ps4an1yg4d3-python3.14-nomadnet-1.2.8-dist \
+  /nix/store/illzh1a1ibssq2md2g6xr8kq85rpcq7w-python3.13-netbox-documents-0.8.4 \
+  /nix/store/jnjcjr232nvx891dqv230jhmij0637x5-python3.13-magic-wormhole-transit-relay-0.5.0 \
+  /nix/store/m6bivdjwkkrk7pwl3gsjsi0dqxvcilbm-python3.13-netbox-plugin-prometheus-sd-1.3.0 \
+  /nix/store/7vwnkkqks7cwylga6jjwd87h4nlzbj1n-pretalx-2026.2.1 \
+  /nix/store/c57h1q87fcs7kna7ai4xgg98h7p4mk8m-python3.13-netbox-qrcode-0.0.21-dist \
+  /nix/store/lws5a8vbnmab9wfc06dcly77laxsih6i-python3.14-netbox-contract-2.4.7-dist \
+  /nix/store/3pkc085j97z4xvdbxy942j3km7s33azr-python3.13-sendspin-7.5.0 \
+  /nix/store/wwxh3x1qc076kmvgz79sx65n04dxczdc-python3.14-netbox-secrets-3.0.2-dist \
+  /nix/store/91mvzghfylzhlfj3fiqsa7zaqfsdz530-python3.14-OpenDisplay-opendisplay-2.0.2 \
+  /nix/store/jm4yqxn5kirdj6481a3abpz8izv6ff7s-onionshare-2.6.5 \
+  /nix/store/fazdd7lhbpnws55xxljg6wgmipq602yn-python3.14-django-mfa3-1.1.0-dist \
+  /nix/store/l4hjp7r4hsy92g5fmsxf56630w52s3gh-python3.14-mailman_web-0.0.9-dist \
+  /nix/store/fycpbwbxzfq645sd38wyfi0xn521r61d-python3.13-xhtml2pdf-0.2.17 \
+  /nix/store/kg5shhw0cs0crdrjja84pw7j5cdy5vbc-buildbot-with-plugins-4.3.0 \
+  /nix/store/w8vn2p13yxkzbcrbcym0ddl7n601jz98-froide-0-unstable-2025-09-10-dist \
+  /nix/store/cjlzvxl33as4myacjrjqiyrmm2x2xx4q-sideband-2.0.0-dist \
+  /nix/store/vmfck2rnr09fbk8h31nffrk1kar4kkmi-python3.13-strawberry-graphql-0.319.0 \
+  /nix/store/03an9g4gv8zyqrp8mzklrrp88jlyzr6f-odoo-18.0.20260420-dist \
+  /nix/store/qqb6ndykpw4j68a2m2qlb6ill79962b7-python3.14-magic-wormhole-0.24.0-dist \
+  /nix/store/ca140v1qj19b710fd27fidm9z5nrgw7p-fdroidserver-2.4.5-unstable-2026-06-11 \
+  /nix/store/kx0sp8hfgd0vpalhyg4pxkmvjywi9pvj-python3.14-nomadnet-1.2.8 \
+  /nix/store/795dc4wzrjcc655lnsj8brsy9kkq19jd-python3.14-strawberry-graphql-0.319.0 \
+  /nix/store/9mwn034p9d8b13lrzh7s891wimwcbs4s-python3.14-autobahn-25.12.2 \
+  /nix/store/qycxi8b3p127sbqkv5fd0qhyfrw4gxrq-python3.14-blocksat-cli-2.5.2 \
+  /nix/store/5xsnw46cnd834cfkkc7vnq90jq952n97-python3.14-netbox-config-backup-2.2.2-dist \
+  /nix/store/l733alikxdfjvwmx9mvznpw367sm621l-python3.13-opensfm-0.5.1-unstable-2026-07-13 \
+  /nix/store/ag8py6c6vhmz0njb3kznbqjag3xvp58w-python3.14-magic-wormhole-0.24.0-dist \
+  /nix/store/8dyg52c4gqayz422dpffrc40clily9bs-python3.13-lxst-0.5.0 \
+  /nix/store/6y8kphc32nmvhbq168n21d98l6idpvpw-python3.14-netbox-qrcode-0.0.21-dist \
+  /nix/store/x5yz7fwiyk41m7fa72ndldfl6i3wmq9s-python3.14-postorius-1.3.13 \
+  /nix/store/ardihx426d2splmm2h022jcz4hwdh5na-python3.13-lxst-0.5.0-dist \
+  /nix/store/w0g4lxljh2rcfkl6rjlgk9bcyjv3a1id-python3.13-qcodes-contrib-drivers-0.25.0 \
+  /nix/store/cw46j3mlsb5qbwxbb6r30shv24z8dicx-python3.14-django-mfa3-1.1.0 \
+  /nix/store/max4jqy3kcr5dcwqqrdnm7zzi5024f10-python3.14-netbox-qrcode-0.0.21 \
+  /nix/store/n9aiy6nk0jrr6wy0waxbfi9hz2xa32zp-python3.13-netbox-routing-0.4.3 \
+  /nix/store/jx5ffjz824ji7yvzqkbnrq3fp4fv901f-python3.14-fpdf2-2.8.5-dist \
+  /nix/store/xzzwmjik1zkdhggsgm89f97h6fh1j1h5-python3.13-drf-standardized-errors-0.15.0-dist \
+  /nix/store/bi9rfnn8vkiahga24fp6vqx64jcml183-python3.14-qcodes-contrib-drivers-0.25.0-dist \
+  /nix/store/q5jpmvfzsn9xm7hsnn0wlzch19qg5dli-cobang-2.7.1 \
+  /nix/store/5azcr4drd2rqr2pf6jgb16rgcg9qrjxv-python3.13-qrcode-8.2 \
+  /nix/store/isnkv97nlgwf52sil1cxjinf5n03gpc1-reticulated-1.0.3 \
+  /nix/store/4w2wplxsc0j05i1566mvi5xqf36mrdbx-pacu-1.7.0-dist \
+  /nix/store/fvqxjvrdjpz04pp398cqirqx7q2cj7l9-python3.13-drf-spectacular-0.30.0 \
+  /nix/store/sih6s466hidjfdplcypp7ici36xklnfm-paperless-asn-qr-codes-0.5.3-dist \
+  /nix/store/9vz58c4svdwn5fxmfflv9w348gbvf6v8-python3.13-qrcode-terminal-0.8-dist \
+  /nix/store/j3qfx310pii3m73l29cbbx5j80n3kr83-python3.13-netbox-documents-0.8.4-dist \
+  /nix/store/c8dspqfdfpbpddvjmm8c44nr1pycmdqy-python3.14-lxmf-1.1.0-dist \
+  /nix/store/b2hm1cgirln8mi2c406l0jhn7iybknmq-pgadmin-9.14 \
+  /nix/store/s76g4n0xc8w1vvmk9gavgz4zc26i1kxp-odoo-18.0.20260420 \
+  /nix/store/m2sdfacyd4pwdy5330pmawzq1ggf1vpb-python3.14-magic-wormhole-transit-relay-0.5.0 \
+  /nix/store/pan5rl9d8bj5qsp7s9411a598ydikggp-python3.13-dj-rest-auth-7.2.0-dist \
+  /nix/store/alpjvrygph8v20d5vgwc9x9rpr9gi1n1-python3.14-blocksat-cli-2.5.2-dist \
+  /nix/store/xjm7qsr0582a8l0cqd055yl1wv24q2ld-fdroidserver-2.4.5-unstable-2026-06-11-dist \
+  /nix/store/h1qp7rgsbm25sc56qc1p2sh0078v4qvm-git-credential-email-5.9.1 \
+  /nix/store/1rbrvrqmz2z98k0lqd18f4kbn4xsrms1-python3.14-netbox-floorplan-plugin-0.9.1 \
+  /nix/store/ribz6ark5lv5id5lpc956817d9cz44ps-python3.14-netbox-inventory-2.5.1-dist \
+  /nix/store/a2d36qva9yn4jjzqb2a3479zyjfy137a-python3.14-python-escpos-3.1 \
+  /nix/store/gbj0l9xv431nxc72wwfinjivxrm29iy2-python3.13-django-otp-webauthn-0.8.0 \
+  /nix/store/151ajnxpjhvqn4z9dqblwdbargmyph00-gigalixir-1.15.0 \
+  /nix/store/lyky8zc28nv7yj3i43s2pjxr9cybzng1-bili-live-tool-0.3.10 \
+  /nix/store/00lh77phsqxzs0azxbhqjxvc83ldlmbm-weblate-2026.6.1-dist \
+  /nix/store/8sad69sykjw3477x2an5rakm7cvlf5fa-python3.14-netbox-security-1.4.5 \
+  /nix/store/q9iihhc4jfycndlksygzrxk9xkrrcqbq-gnome-keysign-1.3.0 \
+  /nix/store/i8m9kcdkz0cva627d170kxdf5alz7h88-python3.14-lxmf-1.1.0-dist \
+  /nix/store/90q0z86sc17j09gcljhh3a6j87jjzmn1-python3.14-netbox-lists-4.0.4-dist \
+  /nix/store/j7pnwlj5hmff2wiwm52aakpysglzihfz-python3.14-django-otp-1.7.0 \
+  /nix/store/vvq81w2g8c3krkfgwgys4xwbqa5840g9-sideband-2.0.0 \
+  /nix/store/7waggqrnz0fz35vg5kca48gy05lcmcb1-python3.14-netbox-plugin-prometheus-sd-1.3.0 \
+  /nix/store/aisq0j8h2gqc5sbgqg1a3610qbhald1n-python3.13-blocksat-cli-2.5.2-dist \
+  /nix/store/is9wvg25rwspq45ywqq7k61g4c8r3rik-python3.14-netbox-attachments-11.2.1-dist \
+  /nix/store/mjxr5vn41w05s6fmvk77prxlsdg7wpcc-onionshare-cli-2.6.5 \
+  /nix/store/9hygjdjdn0l9jcyyqxvfy6bs3pn8i0pl-pgadmin-9.14-dist \
+  /nix/store/v788ndrvj3f9ys5lyg5zhr0wmpcypvpx-python3.14-fpdf2-2.8.5 \
+  /nix/store/am6cp68ikkayj4rzwrbj4a48w58rd6f0-python3.13-channels-4.3.2 \
+  /nix/store/whjylyhnbq5wdf5mb08b36712bxckpyz-python3.14-magic-wormhole-0.24.0 \
+  /nix/store/bc07xp6w6j2v5sj829gsd18g2ckn5v02-canaille-0.2.7 \
+  /nix/store/5vhvs6bypkp17sg7cgpbzjpwjmxkky9z-electrum-4.8.1 \
+  /nix/store/vxncqss1kinvd2b6vqgvl85a0z8r8p94-python3.14-ocrmypdf-17.10.0 \
+  /nix/store/66asxi9zva2dg121g95l3pfhqghrnj10-lasuite-meet-1.26.0 \
+  /nix/store/cnd1wy2k2gmzfn3z90mbhpbfbd8hswii-python3.13-netbox-plugin-prometheus-sd-1.3.0-dist \
+  /nix/store/5n3p5qngacdylfj00zdnyjyh1lxi2c7g-python3.14-magic-wormhole-mailbox-server-0.8.0-dist \
+  /nix/store/qqjbr742ajaklb0w8kmbrpzx4djghgj3-pyhanko-cli-0.4.2-dist \
+  /nix/store/maw1fzzybpj7hvw9vnpc3prdqbrr8565-lasuite-drive-0.19.0-dist \
+  /nix/store/09z800gxp53cwc92d2zkxzy24q9qas9w-python3.14-netbox-bgp-0.19.0 \
+  /nix/store/723c37bh36mapiphjz2mm1k6jh8glh66-warpinator-2.0.4 \
+  /nix/store/kzlqpdj68ixra6pzcrvkn99gpdy2anc7-python3.14-django-otp-webauthn-0.8.0-dist \
+  /nix/store/2cdy881qhsiq25jjlpjfkxp23dapdaly-python3.13-fpdf2-2.8.5 \
+  /nix/store/xfarj80fyxg370hih7yfam091zizdgz2-python3.13-fpdf2-2.8.5-dist \
+  /nix/store/cbhh5cszmp2k7rxxn4fqwiww8f0yd9b2-onionshare-2.6.5-dist \
+  /nix/store/79kzf4mxipdfp28l2zsv9sbja9h5avvv-better-control-6.12.1 \
+  /nix/store/4vs35wi8z6avz1kglp35gqy5hwzv1izl-gajim-2.5.0-dist \
+  /nix/store/5m1vyw1xpshhcb2lhpqna9vpb6zxpmbm-python3.14-channels-redis-4.3.0-dist \
+  /nix/store/ycv8yx2s52mcd64rbqvsf03pa9n809bn-python3.13-django-allauth-65.19.1-dist \
+  /nix/store/w29shy2m1hhrbisp76dzn7639nw2n83s-python3.13-django-structlog-10.1.0-dist \
+  /nix/store/5lpzzz48kcwrd0gjznwy48f5b7xn0454-python3.14-buildbot_worker-4.3.0 \
+  /nix/store/40hm85bj2r3nc2g27ny4aqqy1y5p79c7-buildbot-with-plugins-4.3.0 \
+  /nix/store/diankbqhz5syhazf02m6pc4l7c2sc0qb-python3.13-django-otp-1.7.0 \
+  /nix/store/d8diixzg6zszmcswn89adk5a9v7c0wh2-python3.13-daphne-4.2.3-dist \
+  /nix/store/izxv1bbazncm6spzc2py50mgpsjm9pr5-python3.14-channels-redis-4.3.0 \
+  /nix/store/6q8gwbbrl9rssxd81cc94j2f9kf7z2zz-python3.14-pdfding-1.12.0-dist \
+  /nix/store/5i57bw61xqgi94zvmjc4g9004b3mdg9g-python3.14-netbox-lifecycle-1.1.9-dist \
+  /nix/store/0q0znj9m38bnp38nhqiqr4ls820w4jph-python3.14-django-allauth-65.19.1 \
+  /nix/store/qx3ssv263a36bdllli6mhl9i8pc5c32s-python3.13-ocrmypdf-17.10.0-dist \
+  /nix/store/h17dwax6skr22ry32a9xww88qdqqsyx5-python3.14-netbox-documents-0.8.4 \
+  /nix/store/rvin3rzksdrimwrny29n34zln5wr9gq9-python3.14-opensfm-0.5.1-unstable-2026-07-13-dist \
+  /nix/store/6yszv233966i7rvwqxpn3fvrspjndkhn-git-msgraph-5.9.1 \
+  /nix/store/6n3ffkh062fwbja6cfxqvl8agcb1rpj3-social-engineer-toolkit-8.0.3 \
+  /nix/store/iysidwha44hzmisjwlls4qi3b2g04bdg-python3.13-ocrmypdf-17.10.0 \
+  /nix/store/wmad4y51lard2vqk7ymfqmic1v6ykd1l-python3.14-netbox-napalm-plugin-0.3.4-dist \
+  /nix/store/pkdxw6846qnj395mkymdlnahl7d8kqmg-python3.14-django-otp-webauthn-0.8.0 \
+  /nix/store/3hd7dac8p08d4va4x0vj4ij327hmmkcm-python3.14-django-allauth-65.19.1-dist \
+  /nix/store/706ffygqzwagx3dw25pppsi4ji4jkj9n-python3.13-magic-wormhole-0.24.0 \
+  /nix/store/v4yl7yg535cffh1fsadgyxjj4q04imxq-python3.14-strawberry-graphql-django-0.86.5-dist \
+  /nix/store/ggmwb6r9sgydq7vrsp9c4h624580w0rf-python3.14-netbox-lifecycle-1.1.9 \
+  /nix/store/n4il5l8ynnyy0sj50kl168v1nf5giikz-python3.13-lxmf-1.1.0 \
+  /nix/store/qglbf146vzy0qi2a956r02zwrx4bi705-python3.14-pdfding-1.12.0 \
+  /nix/store/gny4n2vscpfdh0mbdw0gziwqahh73lsc-pgadmin-9.14 \
+  /nix/store/bd511znzlq4b2cwy6l7ks1h51fgfzv34-python3.13-strawberry-graphql-0.319.0-dist \
+  /nix/store/s1i0bfvlpvppawk13pq8m9pds7msv48d-python3.13-django-mfa3-1.1.0 \
+  /nix/store/4pm8njahlllvf1b7xxy6nq2jrfprwvkh-python3.14-drf-spectacular-0.30.0 \
+  /nix/store/xprgg36wzmzj6rlyb4g300ck317n1gjh-git-credential-gmail-5.9.1 \
+  /nix/store/490nsrp20wb71xm30c7sh45kg6p2l9ha-inventree-1.3.5 \
+  /nix/store/2brb0730aca5y383ds2ajfm5jsd7b5sw-python3.14-netbox-attachments-11.2.1 \
+  /nix/store/grzp10s9ckw4fqzkx56czpapv83yy4ha-python3.13-nomadnet-1.2.8-dist \
+  /nix/store/6y8kfxxfbhgpnrp0dln1dh7v61j49pb8-python3.14-python-escpos-3.1-dist \
+  /nix/store/9rlc0w80is2kiz2gvisxgghiy37w9cnj-python3.13-django-mailman3-1.3.15 \
+  /nix/store/1sk6phyv1mzkq8amxrhn264f1qlbd0wp-python3.13-django-mfa3-1.1.0-dist \
+  /nix/store/7ws0d9kwh2yig4vyvr0pv1n96x4md4pz-git-credential-outlook-5.9.1 \
+  /nix/store/bs9mhqdbcmk09cysr1l6ifslfk6jijgj-electrum-4.8.1-dist \
+  /nix/store/8q93l99y9a32var5s1kpr15xfnvmbp53-python3.14-qrcode-terminal-0.8-dist \
+  /nix/store/jjnba23v09qd9i7807wkq244ivrhi202-pretalx-2026.2.1-dist \
+  /nix/store/hh5j1d742xfbfaw2fg7xgfqwclif21bm-python3.14-lxst-0.5.0 \
+  /nix/store/2r007x0cz7z91817cx1v4f2l1wbw9y4a-open-webui-0.11.0 \
+  /nix/store/js002z5cv8pv5kdfaywcfq6lf4g3rc54-python3.13-autobahn-25.12.2 \
+  /nix/store/v2f39v4hm38lrac8kh3a843iamq59aw9-python3.14-ocrmypdf-17.10.0 \
+  /nix/store/v6cqzhxa70vl1vs3fic28c8yx8wasg8n-umap-3.7.3-dist \
+  /nix/store/7y06dwymqjyb0wb10lns8cdfz40hz7gf-reticulated-1.0.3-dist \
+  /nix/store/rf2b0x0ylzxrx66s4a7dk4jvq62clm6i-python3.14-flask-security-5.8.2-dist \
+  /nix/store/43kj2kx8v6fj8vy9al53w8q12svmyk4s-python3.13-django-otp-webauthn-0.8.0-dist \
+  /nix/store/zk8sabkhzzgswrhiqaidrv5d8cj34n2s-python3.14-drf-standardized-errors-0.15.0 \
+  /nix/store/2i6a3kcgrkq0h096w8c09b8fgd35jyax-python3.14-channels-4.3.2-dist \
+  /nix/store/vwyfjp4w6pfna5az3blpfzxypjb4wlna-netbox-4.5.10 \
+  /nix/store/rf4ki88n5l67ws0dym0f7cvf3f1cn4s1-python3.14-reportlab-qrcode-0.1.6-dist \
+  /nix/store/04jvg8vp5rn9my13mfyrd0hid06adnj2-python3.13-strawberry-graphql-django-0.86.5 \
+  /nix/store/h8q3iffl7s739cj8jr50bi1lik7x3292-python3.14-django-two-factor-auth-1.18.1 \
+  /nix/store/2m5yz8y8043p814hvqjl63zqxgwrhacb-python3.14-netbox-documents-0.8.4-dist \
+  /nix/store/wph1n4iixc9rapbs7yihpramb6z1a6w5-python3.13-channels-redis-4.3.0 \
+  /nix/store/r5m9i8k1gb1anqgn3sfv4bg2z5yals1n-python3.14-pyhanko-0.35.2-dist \
+  /nix/store/g8phk390r9jrz6zinbb91k293ibyvxz6-python3.14-netbox-interface-synchronization-4.5.8-dist \
+  /nix/store/3sdl2ad9fq9rbfwzx34vfr6nas6byqiw-python3.14-blocksat-cli-2.5.2 \
+  /nix/store/18y7bblbf7rcc8sp0a24w1dr2jb8mfs3-python3.13-django-otp-1.7.0-dist \
+  /nix/store/c31l8qg509py04yyz66jw9w9yc94hd34-python3.14-netbox-data-flows-1.5.2 \
+  /nix/store/c80dwkh6z1g7990mlvjm1qs74vpnw0hr-python3.13-magic-wormhole-0.24.0-dist \
+  /nix/store/7nv4rcbz5wypi25yancd467pd776c3v9-powerdns-admin-0.6.1 \
+  /nix/store/vb1fcj29gfkvp6x4dh62s3f5ncf0q23z-python3.14-netbox-lists-4.0.4 \
+  /nix/store/a1s28873jkfyp5rc17fdxmf2j11lq0lz-python3.13-channels-redis-4.3.0-dist \
+  /nix/store/5h43ig4s8pw41s5i2sgbh4h4cpa9fk5y-lasuite-meet-1.26.0-dist \
+  /nix/store/962k901h40jh6w2j4ihwc07bh6gwjk10-python3.14-opensfm-0.5.1-unstable-2026-07-13 \
+  /nix/store/86j73pqainwgkv04f1msz1zlyih8njm5-python3.14-qcodes-contrib-drivers-0.25.0 \
+  /nix/store/3iwhgdrv4f6kh00l4kv3n84xm1rpv8ch-python3.13-django-two-factor-auth-1.18.1 \
+  /nix/store/cmgslllz2hpdbl1a0cb2rpfns4h4ndn3-buildbot-4.3.0-dist \
+  /nix/store/d0kmg6kjc8nw0s10xb4gpjxk90yiiypy-python3.13-opensfm-0.5.1-unstable-2026-07-13-dist \
+  /nix/store/39js31126g7p770z1h2dgagpysp6sp4h-arubaotp-seed-extractor-0-unstable-2022-12-22 \
+  /nix/store/bh008ay5ha2r6045h8x1pykay9bw6wp1-python3.13-drf-spectacular-0.30.0-dist \
+  /nix/store/md3rwnpsrzrmmkzmgg6g2l3hkzrqs85b-python3.14-django-mailman3-1.3.15-dist \
+  /nix/store/25mnqskn68pg0n1q3i2zdlcxy2mh8p85-python3.14-xhtml2pdf-0.2.17 \
+  /nix/store/s5djx16sjidgl3hybwyrv73q2khghh67-umap-3.7.3 \
+  /nix/store/jwh44sw9z3c6z1849j79031815rsnll6-python3.13-lxmf-1.1.0-dist \
+  /nix/store/4d421xq51ql48scsnblc4l5j6rk57kqm-python3.13-flask-security-5.8.2-dist \
+  /nix/store/xykslgaw4nk8kfqqid4fgjgs9a2dn6mw-git-credential-yahoo-5.9.1 \
+  /nix/store/pxdr7xjgk673n90h49is4rwa8h3khqfd-python3.14-netbox-config-backup-2.2.2 \
+  /nix/store/f6fgp0kidv3k7zwq9v3if1x0nn9bs4a6-python3.13-python-escpos-3.1-dist \
+  /nix/store/sj2pik8r5cnyrlx3s2yl16wgjjcbbciq-paperless-ngx-3.0.5-dist \
+  /nix/store/4z4hvarz0md4zx8aabwh4yhsnr70gnax-python3.13-magic-wormhole-mailbox-server-0.8.0-dist \
+  /nix/store/12gr68npw0ayi843d40s2d89npnzqrbr-python3.13-daphne-4.2.3 \
+  /nix/store/3fkz9zf0q8x0cjw5wrmcxf5gl2gcahbd-python3.13-netbox-reorder-rack-1.1.4-dist \
+  /nix/store/qxz36mgka8ci9gxswnnfip0pa5nz9mwi-bili-live-tool-0.3.10-dist \
+  /nix/store/sf2s22xqmvgcdrz2z8vnpk7n42cx4f0d-python3.14-sendspin-7.5.0 \
+  /nix/store/10512559x7c5xpxhg61cmr2ipq1i094g-python3.14-xhtml2pdf-0.2.17-dist \
+  /nix/store/rvi93b0m26kpa4jhcxv2sdpkp0npw4ik-python3.14-daphne-4.2.3 \
+  /nix/store/vg4c4dxzjn808wdfmmmkr2i874y0hnk6-python3.13-sendspin-7.5.0-dist \
+  /nix/store/gqzcfr3pm7l4lyhrvajlhmj0lzrfnr7h-python3.14-netbox-inventory-2.5.1 \
+  /nix/store/ysdsgi0db7w5783ax1vsadcvif0f39ql-python3.13-netbox-interface-synchronization-4.5.8 \
+  /nix/store/6yz5h2gk13qigbba5k2sffj1bb5xgl91-python3.14-netbox-floorplan-plugin-0.9.1-dist \
+  /nix/store/0zsxvarwd0ydvq3yip8fsc110b25cm13-python3.13-django-structlog-10.1.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/8573s6vsvhncwkr9h9ac4bqc4vrxb6vk-python3.14-lxmf-1.1.0-dist \
+  /nix/store/76n5hrl6bqckv4s4wxbqg8wyaxzbpm9z-python3.14-django-structlog-10.1.0-dist \
+  /nix/store/67jcqz0mgr37flk0s270apgnqsx79byc-git-credential-outlook-5.9.1 \
+  /nix/store/dc6w19lzrcbnmm7b815fbix5xjly80jl-python3.13-django-two-factor-auth-1.18.1-dist \
+  /nix/store/r5ak315hwxpr5r4lpqj32xrss9qzqlhi-python3.13-fpdf2-2.8.5-dist \
+  /nix/store/2r5qcdfzzsvi16xvi151xjkn44vcpmpf-python3.14-netbox-secrets-3.0.2 \
+  /nix/store/z0w9h0zvbrp78c20y4kcmywincb7pi7r-git-msgraph-5.9.1 \
+  /nix/store/rlzmvc8f4gi5mhbd4sazfidr6gp98k6p-python3.14-lxst-0.5.0 \
+  /nix/store/ks2ni9jpvbc7xlm0f39v67g16myiarjb-python3.14-qrcode-8.2 \
+  /nix/store/va6nx8fjpx8yagim9sqwbb8n6sq61w91-python3.14-magic-wormhole-0.24.0-dist \
+  /nix/store/m3iiliccbp46ki28pnqbs5nl40zrlpvw-git-credential-yahoo-5.9.1 \
+  /nix/store/yr0yzb6dcl4rrc3p5yjkk0b5w43x51ld-python3.14-netbox-plugin-prometheus-sd-1.3.0-dist \
+  /nix/store/d9c6ds45wgbdpl3ir1fzk4lwqb2sr066-python3.14-netbox-documents-0.8.4-dist \
+  /nix/store/vjjdk8a31sdygrz823zzzcdg2qlgjqnd-froide-govplan-0-unstable-2025-07-14 \
+  /nix/store/qzz13k8ali94rg1hfr0kvl7g1nbp6dz0-buildbot-4.3.0-dist \
+  /nix/store/d8mi1fj4yxwp8q35pw5wrmxfbhsgpw02-python3.14-autobahn-25.12.2 \
+  /nix/store/bfdj4lbglv85jxnwysbwsk67bprjmki8-python3.13-channels-4.3.2 \
+  /nix/store/55cxh90mc2lygagw3cd0cbfhhkcfv3xl-python3.14-netbox-security-1.4.5 \
+  /nix/store/qhq54iijxnvqvqiw0xhskzapw1pfivvr-python3.13-nomadnet-1.2.8 \
+  /nix/store/yjs7lj3imwqs0mnjmfcynm90ni4jp7rg-python3.13-django-otp-webauthn-0.8.0-dist \
+  /nix/store/xm5dvl5m9jsfslg3pkxa2dkyr96lxl5v-arubaotp-seed-extractor-0-unstable-2022-12-22 \
+  /nix/store/zx6cy5zva835bqp023f69fq8ipkl3kda-python3.14-daphne-4.2.3-dist \
+  /nix/store/c8xlkknzpzaaljzs5n0z8pqlm09h0ndm-python3.14-magic-wormhole-mailbox-server-0.8.0-dist \
+  /nix/store/y18jr7ychpbrrpg48134ils2f4d7y7y0-sideband-2.0.0 \
+  /nix/store/l0ya17nca51zjr1h6qms75xj0yqxfrq6-paperless-ngx-3.0.5 \
+  /nix/store/n8sfi7nc0q1fzjimw75x1h9i0bbiipg2-python3.14-reportlab-qrcode-0.1.6-dist \
+  /nix/store/rajpiif0752cwfm69c20z0d15byccx01-python3.13-strawberry-graphql-0.319.0-dist \
+  /nix/store/6m29zr8ldlplndzzap31q5vijm6rb1il-bili-live-tool-0.3.10-dist \
+  /nix/store/ymi01pynpd8kidpv7cb8r6y2nb04dgkk-onionshare-cli-2.6.5-dist \
+  /nix/store/fx2hjd2yn6hycslkb8d800zl7vavdv7h-python3.13-dj-rest-auth-7.2.0 \
+  /nix/store/lhp3iwqsg5kh2vhm8dwcrcdfy69h3v3h-python3.13-flask-security-5.8.2 \
+  /nix/store/x94q4ysxk3yyjja4sw706dxbm40vf15y-python3.14-channels-redis-4.3.0 \
+  /nix/store/ipsv843ikz0phk3ly8vq4s7dlp8zdcmg-python3.14-reportlab-qrcode-0.1.6 \
+  /nix/store/gah7yi1riyvd3qdpy7fjmxqmvpbqk7h7-python3.13-qrcode-8.2 \
+  /nix/store/k19fbj2przp61jq8mcvaa0jvrzr2jyxg-python3.14-lxst-0.5.0-dist \
+  /nix/store/bn1l1g9a4s8zwg1hf40i3r43jiz7pz2h-python3.14-blocksat-cli-2.5.2-dist \
+  /nix/store/sbphmyws2vfc3m7a1fia0vah0ki0dcgq-python3.14-nomadnet-1.2.8 \
+  /nix/store/9vm8j1x30i61rbdqdf0j4v562wxrip5q-python3.14-rns-1.4.2 \
+  /nix/store/n6xbhli2f9mzn0g35ib2g7p0gb0ir228-python3.14-channels-redis-4.3.0-dist \
+  /nix/store/fv892lqcfq28dg4kxzy4yra5bx8v9adp-python3.13-bittensor-11.0.1 \
+  /nix/store/hyzzpgpx1gxavdrlf4az1z5v1amx5pqn-reticulated-1.0.3-dist \
+  /nix/store/39547wnid5zgh00ryzr0l8hf1hzy9cam-python3.14-drf-standardized-errors-0.15.0 \
+  /nix/store/m2knk2chccv22389mnccnsdzyyj9x8s3-buildbot-4.3.0 \
+  /nix/store/906jm860ygxn81wqninv6rnxd1jrsbj9-python3.14-netbox-lists-4.0.4 \
+  /nix/store/hd80q6yx38fpp6c0da3s0hmzrj5m1inb-python3.13-magic-wormhole-mailbox-server-0.8.0 \
+  /nix/store/97nfcnsq56hz9sfnpibipx9nvwyfmkr3-python3.13-django-mfa3-1.1.0-dist \
+  /nix/store/pixzglnyfl5ml3bg2rbcm00j7qflfwcd-python3.14-qcodes-contrib-drivers-0.25.0-dist \
+  /nix/store/pj63563kx09nm38gl6a8g9b5f51n68d8-netbox-4.5.10 \
+  /nix/store/yr8da6gp4j0byv8cahxizijy94c477sr-python3.14-fpdf2-2.8.5 \
+  /nix/store/cwszvwffw925vkcx5wxwsqa9frnav7z8-python3.14-pdfding-1.12.0 \
+  /nix/store/ld5x5vy6gp1yn2h6wkdhyb9riy0dz811-git-credential-aol-5.9.1 \
+  /nix/store/fgz32766yzfwmlasmq88p004zbp31ggk-python3.13-django-structlog-10.1.0 \
+  /nix/store/hnxcmw5g07d8pkq9xsg3pn3bkr1h4gd1-python3.14-lxmf-1.1.0 \
+  /nix/store/4z7wbd4mq027gkrsihfp3c5a49sc42vi-python3.13-netbox-routing-0.4.3 \
+  /nix/store/xq6gvvx3xj77mh543vmcrmr440y9byih-python3.14-flask-security-5.8.2 \
+  /nix/store/g7sn16mvz1dhiwjjf2k3v574x2a91n25-python3.13-channels-redis-4.3.0 \
+  /nix/store/v1g0lmzrs0qq5585x2fx2xnlgni19fri-python3.14-daphne-4.2.3 \
+  /nix/store/4vssnm5yr5big02wkbsdg2mfmnwkjyiw-python3.13-netbox-documents-0.8.4 \
+  /nix/store/7ikmks79z61yw8gcnv6awlrvj7fl2fmi-python3.14-netbox-data-flows-1.5.2-dist \
+  /nix/store/d68c4dcfqgb7pvfwngxbyq6bnyf8ilvz-python3.13-magic-wormhole-transit-relay-0.5.0 \
+  /nix/store/larzx6pk2g5p5yfy58l2i10cwaswiqvj-python3.14-netbox-documents-0.8.4 \
+  /nix/store/a7m2xi98xb5yvlx60hgp9100rxw652y0-gigalixir-1.15.0 \
+  /nix/store/smmkp67fmwfi4japibg5yn22w7g9hkmv-python3.14-bittensor-11.0.1 \
+  /nix/store/7n69ydl3835d5g2a29l084jk9ca8nm8b-python3.13-django-structlog-10.1.0-dist \
+  /nix/store/dmd312n1aj7pb1ir9ncncgzsvdd57vsi-python3.14-django-otp-1.7.0-dist \
+  /nix/store/qiiicqjvdhvc20ridni8wpld38dlrb9y-python3.14-ocrmypdf-17.10.0-dist \
+  /nix/store/b17bsr1zjfvl5xysk8zppfk23pszmlpn-python3.14-lxmf-1.1.0-dist \
+  /nix/store/z94jngz0dlln3ady3imnah39z190h11r-python3.14-channels-4.3.2-dist \
+  /nix/store/fh2h7jj8d5c0qn6ngcwh1869s8i8ckhv-python3.14-bittensor-11.0.1 \
+  /nix/store/jimgvxp0pp80r57hwymf9r2mbn6ij3b2-python3.13-channels-4.3.2-dist \
+  /nix/store/pvm2brb4ildhn5svmap21yrc2axcpazr-python3.14-qrcode-terminal-0.8-dist \
+  /nix/store/ps069l196dlg8zwmc1p15jg49cyrfbrx-python3.13-django-two-factor-auth-1.18.1 \
+  /nix/store/c27sh9vl770f5wddhfxh8cxi7s1gj357-python3.14-rns-1.4.2-dist \
+  /nix/store/7s85qqssq893b7rws2jn8kjr8c7vwgrm-python3.14-magic-wormhole-transit-relay-0.5.0 \
+  /nix/store/xpnwlf8s5wqwq7yqdg7hw1kzkaibp5sb-python3.14-magic-wormhole-0.24.0-dist \
+  /nix/store/yrb3avs6b6qzcrhdr462bpi2r0aqgmdr-python3.13-ocrmypdf-17.10.0-dist \
+  /nix/store/m29saai8yidww196s6amqyh69g7f07h8-python3.13-lxst-0.5.0-dist \
+  /nix/store/ikvig1n43wxdqcnkw6rm065q9g536gki-python3.14-netbox-bgp-0.19.0 \
+  /nix/store/7abxz9a57g4dlvgmirwnyq2m74gfvww3-python3.14-ocrmypdf-17.10.0 \
+  /nix/store/6amvj4k1l0n602hyr6jmfva5fm4wrjdd-python3.14-lxmf-1.1.0 \
+  /nix/store/yf84il90xhxl9h83s26v08n3izglxfa4-python3.13-netbox-documents-0.8.4-dist \
+  /nix/store/6prljf1vq77jsbxz2ralzyhmykfpkpz9-python3.13-qcodes-contrib-drivers-0.25.0-dist \
+  /nix/store/6psxdl2l2xwxi7yak7ld3bs5psvx80ca-python3.14-ocrmypdf-17.10.0-dist \
+  /nix/store/xzwmh6dyw94gms7nlp2s3q2nibkk2mjx-powerdns-admin-0.6.1 \
+  /nix/store/y16vxkidv55qsbysvhnj767amg3raxnq-python3.14-qcodes-contrib-drivers-0.25.0 \
+  /nix/store/vfg8mjjbyfyll23h950zmpkghdcs3fwf-python3.14-python-escpos-3.1-dist \
+  /nix/store/kjj4kj5xnb00frcf87lm5rfm4xxxy54f-python3.13-blocksat-cli-2.5.2 \
+  /nix/store/x211c94bn7qyx8cldlww7vixshp5s2rb-pacu-1.7.0 \
+  /nix/store/yd8k8jj12i18kqkwqmsid18a2dbizm57-pgadmin-9.14-dist \
+  /nix/store/a0749xvp7adwi7zqjlfcj4328ing91f8-python3.13-reportlab-qrcode-0.1.6-dist \
+  /nix/store/h79h45g2596b7kxflir2rj16dhznblb0-python3.14-pdfding-1.12.0-dist \
+  /nix/store/ai927vhgnlj8wfxx9i21qpj5ixyspyv7-python3.14-django-otp-webauthn-0.8.0-dist \
+  /nix/store/zmyj46pk2rn9yf6nbh6vcmsk8icdy62g-python3.14-django-otp-webauthn-0.8.0 \
+  /nix/store/xb1ymdcms6c6qzf1ac914gzphimjhdya-python3.13-magic-wormhole-0.24.0 \
+  /nix/store/fwns0jmj1fx9xiikj58vrq7g987am8va-python3.13-strawberry-graphql-django-0.86.5 \
+  /nix/store/7cjy1l55gc56fpbcz4zmhpqwl4azbla3-python3.14-django-allauth-65.19.1 \
+  /nix/store/46f8zck1varq77hddb6wcbx1jm93h8hl-python3.14-django-structlog-10.1.0 \
+  /nix/store/pj6ibxx74a7v0h5qgnm6skyjag42ycy4-python3.13-daphne-4.2.3-dist \
+  /nix/store/fw6saivc8g0q0lp4qj87xbx0is20zxwf-python3.14-netbox-inventory-2.5.1 \
+  /nix/store/rwlby3kii6dga44bqrgbisja5x6nkkha-python3.14-nomadnet-1.2.8-dist \
+  /nix/store/h160gvg9ca8w95g53dx2fh7bz1prxpqn-froide-govplan-0-unstable-2025-07-14-dist \
+  /nix/store/fpg60dir90nz042bljk65y5zvasv01yb-python3.13-daphne-4.2.3 \
+  /nix/store/72j74w1dh2dfr5xq4i0sjw0l8970hd52-python3.14-django-two-factor-auth-1.18.1-dist \
+  /nix/store/nx7s2hkn2haddwaxzy1i4hpniw7x529q-python3.14-strawberry-graphql-0.319.0-dist \
+  /nix/store/blh5933m7pc8mbld3l63jgdr62m10ry3-sideband-2.0.0-dist \
+  /nix/store/5mjj28lja2h6921a37li51c43g6qj1ym-python3.14-netbox-lists-4.0.4-dist \
+  /nix/store/k28q7jaakkllaiqib0gy8pysm19azkc6-python3.14-flask-security-5.8.2-dist \
+  /nix/store/npaxgm8f2kllvbgdh0jm04z4kj5ywg7i-python3.14-django-mfa3-1.1.0-dist \
+  /nix/store/j3nn0kaslw6p1cv5chzbgj5y5g783mbq-python3.13-django-allauth-65.19.1-dist \
+  /nix/store/ygqiypawfjdcqyd4jhpvvai2m8fldx9c-onionshare-cli-2.6.5 \
+  /nix/store/za586q1rsik19kbv7cqiiv0y8fzkkn5k-python3.13-django-otp-1.7.0 \
+  /nix/store/fk61djd0xvsbanfrrzqa48jylr0gfj73-python3.13-ocrmypdf-17.10.0 \
+  /nix/store/ms2321gnarq6jarqfj7a1yz9ryv990i5-python3.13-python-escpos-3.1-dist \
+  /nix/store/46izfihzyzc1xn6sylqcdqhlyrcpz3ig-python3.14-qrcode-terminal-0.8 \
+  /nix/store/16h3c6a1hrn40776by3yvaz3dfax7n9f-python3.13-reportlab-qrcode-0.1.6 \
+  /nix/store/3fdj4kps1wkbsx7319frmnlhxwimf13w-python3.13-nomadnet-1.2.8-dist \
+  /nix/store/xskss28mjf8hr6hk216s4lrk8b8sv42c-python3.14-drf-spectacular-0.30.0-dist \
+  /nix/store/ib7lqw8vmwvd0m005aldpqfkdxla92r5-python3.14-drf-spectacular-0.30.0 \
+  /nix/store/zflvajlmmhryk2s6ggvbxa6ra0p4gdap-python3.14-nomadnet-1.2.8-dist \
+  /nix/store/21f5fblar4mcxpnp8zqx2gkhm45dr2xv-python3.13-drf-standardized-errors-0.15.0 \
+  /nix/store/700d2h1zpkjj8ly3j0mgy2x2b4p2v0b8-python3.14-magic-wormhole-0.24.0 \
+  /nix/store/28057c1595pxjb9ag1c9dcxq514hfzym-python3.13-netbox-reorder-rack-1.1.4-dist \
+  /nix/store/q3k2723ay8x5fwhf8ysyv99xszywxcf2-python3.13-netbox-plugin-prometheus-sd-1.3.0 \
+  /nix/store/w8jgy8dkn0h9v2gnasxvnhswz0q0g4rl-python3.13-lxmf-1.1.0-dist \
+  /nix/store/pvbi3lvh7kl18szsdzgksd8hs9scblga-python3.13-django-allauth-65.19.1 \
+  /nix/store/15bk6f9d57fpgq6n48vawvfbgkhj87f2-python3.14-strawberry-graphql-django-0.86.5-dist \
+  /nix/store/xw8vfa28xpcqcb50ixyk8k3z842yr0kx-python3.14-blocksat-cli-2.5.2 \
+  /nix/store/xllyj1wb55xc0v91ahm70z4fzbm2r0lh-pgadmin-9.14-dist \
+  /nix/store/lh22mrz1af14ll6cyl8dra5df9sfscar-python3.14-bittensor-11.0.1-dist \
+  /nix/store/jkqlj4vj221f5x93p72p9f20x1g58xq7-python3.14-netbox-plugin-prometheus-sd-1.3.0 \
+  /nix/store/vic8lk83k7m3f4i7vaia05mggd4f9hmk-python3.14-netbox-floorplan-plugin-0.9.1-dist \
+  /nix/store/27bhhhkx2z41ss6ybndcb4zk6573il04-python3.13-django-otp-1.7.0-dist \
+  /nix/store/ji7xm19ay19k9i55af8vgcaqbwlasins-python3.13-qrcode-terminal-0.8-dist \
+  /nix/store/h3r4vgnrcs3nw0q6vgx69plsn648a0nd-python3.13-channels-redis-4.3.0-dist \
+  /nix/store/58rwky9qid0j5ikrif4masbprbhanf43-python3.14-netbox-reorder-rack-1.1.4 \
+  /nix/store/pl338g94ykvgyxgbj6g32drs569g5dsq-python3.14-blocksat-cli-2.5.2 \
+  /nix/store/wxv280j7f8sxij1hrg0lgkppjq0qbbj4-python3.14-netbox-routing-0.4.3 \
+  /nix/store/h2v9qvkj06j4hfivxr39kamwvbzfgdmq-python3.14-netbox-security-1.4.5-dist \
+  /nix/store/cwmbd8jm7djvgbfafm2asipzzidkz8vp-python3.13-magic-wormhole-mailbox-server-0.8.0-dist \
+  /nix/store/r7vxpjdgxwxvkid4bs0z3znwswj3ia5x-paperless-asn-qr-codes-0.5.3-dist \
+  /nix/store/qn6ppg5qpi4w79pq9vm7b1mmw98xdl4k-python3.13-qcodes-contrib-drivers-0.25.0 \
+  /nix/store/iakax3hz4xb1z59wqd19h0hscnjbm7b1-python3.14-buildbot_worker-4.3.0-dist \
+  /nix/store/i1bjq95xgswprshlivgms4vkjab0l2rw-paperless-ngx-3.0.5-dist \
+  /nix/store/4x3bknsjxhh41xm8s3knnbilkl49jlmp-python3.13-magic-wormhole-0.24.0-dist \
+  /nix/store/5q84szy2xi477njrv47bdydkl7329f0v-python3.13-qrcode-8.2-dist \
+  /nix/store/8q776524drdnf87957pmw0rp9ml0a5pl-buildbot-with-plugins-4.3.0 \
+  /nix/store/9gfdlyp8v24yyysh9xs3kwr4rfjmkzlj-python3.13-dj-rest-auth-7.2.0-dist \
+  /nix/store/awz108z5lrfbbkc94b4pmk3q237jnxcd-python3.13-netbox-bgp-0.19.0 \
+  /nix/store/vmmdqjld2s38zh3hvjds2dvay9139bjz-python3.14-netbox-inventory-2.5.1-dist \
+  /nix/store/afz3498d6qblhp8s9l4gapxadnjqhlyr-pgadmin-9.14 \
+  /nix/store/kdcqsr3ds5ak5qsm02fcpa8msrppwp1s-python3.14-autobahn-25.12.2-dist \
+  /nix/store/4ydxr5dndaai5aasn4i319snmcqsaczz-qr-backup-1.1.4 \
+  /nix/store/42dzh1r8mw6p3pjvww68yphylwba3x3p-python3.13-qrcode-terminal-0.8 \
+  /nix/store/ank33z7czgidiyhfh5xjsah7c27w535k-python3.14-blocksat-cli-2.5.2-dist \
+  /nix/store/q90vhhn3yfl6l77d646brhq9pziiw09x-python3.14-django-two-factor-auth-1.18.1 \
+  /nix/store/c1x2yq7dmnifcl8b70371pxbzcs32527-python3.13-netbox-routing-0.4.3-dist \
+  /nix/store/ln50pknhvajx795fb74zjldlr2s8sb90-python3.13-autobahn-25.12.2-dist \
+  /nix/store/85vfaahd6jmnnal7zjn1b1bdc5gy00s8-python3.14-fpdf2-2.8.5-dist \
+  /nix/store/hw5q2daiyy7jzizn0bx6y94cd67iwghc-python3.13-fpdf2-2.8.5 \
+  /nix/store/476iqwlf19k2h743b67pv97izr6kakjr-python3.13-drf-spectacular-0.30.0 \
+  /nix/store/2h1jkaznda261bmxn888aa4x3d8ssl50-python3.13-django-mfa3-1.1.0 \
+  /nix/store/ssbpfi2mwg8gyd2cipbzxv2z6gkk21ws-gigalixir-1.15.0-dist \
+  /nix/store/jbd8z10fg50vlfkfslsv7nz5jdh41mvv-python3.13-drf-spectacular-0.30.0-dist \
+  /nix/store/m06ml8n4gaxhyqhpa0i111m5jr5jz1hx-python3.13-autobahn-25.12.2 \
+  /nix/store/4b4ky9nqp4gnfkk4y06bbc60jmf9zqdf-python3.14-nomadnet-1.2.8 \
+  /nix/store/74x45m7j8szkyafcb3k6qgdg8x9xgzgz-bili-live-tool-0.3.10 \
+  /nix/store/5lcxwk4ihkff8widx8bsypnakcvyfqsh-python3.13-lxst-0.5.0 \
+  /nix/store/m3799dbbjhxvi79rbsppjngdgwbbsghv-python3.14-channels-4.3.2 \
+  /nix/store/wy0z07pzliwy0hch3r9jqq4722n3m91x-pgadmin-9.14 \
+  /nix/store/6ilppqvnvx4rhijl7qva8spmjsg2ybj6-python3.13-flask-security-5.8.2-dist \
+  /nix/store/96pqvilcc664c9ab56c0q014al59mz7j-reticulated-1.0.3 \
+  /nix/store/vpsgg67nxy2bw48j08gcg3h3qiq03vdq-python3.14-tandoor-recipes-2.6.13 \
+  /nix/store/f95sj1k1hc9clhi56kb1qyvn673ka9zp-python3.14-bittensor-11.0.1-dist \
+  /nix/store/w8gw9223rvl375l39rijs5zz1kxkygrp-python3.14-netbox-bgp-0.19.0-dist \
+  /nix/store/3mq3yxf0zg2xja2860zq1h2xmvxl3jyb-python3.14-django-allauth-65.19.1-dist \
+  /nix/store/j8gs8bgbn5avn78cbb56xdwgh5r3ylbs-fdroidserver-2.4.5-unstable-2026-06-11 \
+  /nix/store/7g36lbvxqc969280vwf395z4vhaj1x79-python3.14-netbox-routing-0.4.3-dist \
+  /nix/store/lhf0cm1s20s8zj6b7bxywkpvd3y6fg9k-python3.14-ocrmypdf-17.10.0 \
+  /nix/store/sxqcr3zjaicm7rngbadjmc9s8xy14sxj-python3.14-strawberry-graphql-0.319.0 \
+  /nix/store/vgv60yhh8dwh93nrwziy6aaagsk6l07p-python3.14-buildbot_worker-4.3.0 \
+  /nix/store/19avp4d6rf3kx2v502j1ipymryvwfri1-python3.13-django-otp-webauthn-0.8.0 \
+  /nix/store/84zlq3x5vhyda72g6xx7s4sb68r9awf2-python3.14-django-mfa3-1.1.0 \
+  /nix/store/jybrllm4sx11px12wjl2am3n1gc5nh4p-open-webui-0.11.0 \
+  /nix/store/7hss1xs4yl9p3ikawvlqi970x3mj3alh-git-credential-gmail-5.9.1 \
+  /nix/store/bb1b9lvbhihjrbix5m6wb663qiyb3rf3-python3.13-blocksat-cli-2.5.2-dist \
+  /nix/store/awargzv99d1hx4rpfqbqplv92kg2a0ch-social-engineer-toolkit-8.0.3 \
+  /nix/store/qx9wzf75lnxlgsq98basjxwbqq8mclr7-python3.14-strawberry-graphql-django-0.86.5 \
+  /nix/store/z4zv9ps2chjzl8vzhz4404zjlf1b3bfl-python3.14-qrcode-8.2-dist \
+  /nix/store/jqsvqv3hmgfn8pcdyawn67cpyy0zmf5m-python3.13-python-escpos-3.1 \
+  /nix/store/xwax4fcvjw12dqsanfgwjqqnl2p3gdv7-python3.13-strawberry-graphql-django-0.86.5-dist \
+  /nix/store/0rzmcy8g0rjip7m7d0xgd67knpj9c5n0-python3.14-dj-rest-auth-7.2.0-dist \
+  /nix/store/ybz2h5nbkgal71yg0if33z8ahpih3dwc-open-webui-0.11.0-dist \
+  /nix/store/gazx5gqn9pl0vqkgck2nkwsq9k0m8sbd-python3.14-magic-wormhole-transit-relay-0.5.0-dist \
+  /nix/store/lga9q6rwj2xjbw0nrrr440cvsc1l9zz6-python3.14-python-escpos-3.1 \
+  /nix/store/mx4l13bqwc9f9cb9m3g1d9qmw4cmy6j8-python3.13-bittensor-11.0.1-dist \
+  /nix/store/pyrmilfbkkgyhb22lg7r0lpgm5s312b2-python3.14-netbox-secrets-3.0.2-dist \
+  /nix/store/v1imbyzc0g3ablahmvqaqd30kkw844jh-python3.14-django-otp-1.7.0 \
+  /nix/store/aqk5g4qwvn1ycpi6g2c2130jikjk34wi-python3.14-magic-wormhole-mailbox-server-0.8.0 \
+  /nix/store/83plwgb9axl7jj8p0aajxar4ypm55m4f-python3.13-drf-standardized-errors-0.15.0-dist \
+  /nix/store/nz4b5i9hylkkz68vh03f81vmp28r36fi-python3.13-lxmf-1.1.0 \
+  /nix/store/9hn6mbam53l3dzv8v2akrsvzxwd7jjqz-python3.14-netbox-lifecycle-1.1.9 \
+  /nix/store/wgzxib68xzvn94zjc99vjgxr99837wdd-python3.13-netbox-plugin-prometheus-sd-1.3.0-dist \
+  /nix/store/dz7z7a2rjpivz62j70r330b5qjh5k4zj-python3.13-netbox-bgp-0.19.0-dist \
+  /nix/store/cqnr65hv9zr8dfmaprihqq6dn8b51awx-buildbot-with-plugins-4.3.0 \
+  /nix/store/v8j3j3g8mvz2mkfda5yf1glp1x6kbbq2-python3.14-netbox-reorder-rack-1.1.4-dist \
+  /nix/store/v7g1rvqcn8r5sldli7x14yjdkd3a2pg0-python3.13-strawberry-graphql-0.319.0 \
+  /nix/store/paarf0649jn1zk8jgqlwv1778q88ng02-python3.14-dj-rest-auth-7.2.0 \
+  /nix/store/w9lsk2wz6kd3qqdbx7hnpfx7mzb9ajc0-python3.14-magic-wormhole-0.24.0 \
+  /nix/store/7qbzayypb8yd9lkvw2fsmb0n3ndm1vcp-python3.13-magic-wormhole-transit-relay-0.5.0-dist \
+  /nix/store/3s7dk8k8clg0by3ykrar0yj8rq553f98-python3.14-netbox-floorplan-plugin-0.9.1 \
+  /nix/store/gzm3klzha1n9gwk685zhrqr7kbcp476l-python3.14-drf-standardized-errors-0.15.0-dist \
+  /nix/store/2s6i5l57d7apgwwi53jblcc7lc7kixn1-fdroidserver-2.4.5-unstable-2026-06-11-dist \
+  /nix/store/d5zhvkjfkc0hx8ap3q4yxk44bvnkzs67-posteid-seed-extractor-0-unstable-2022-02-23 \
+  /nix/store/vmgyzvkhif3jyxsag99fzw1njc6v6aav-paperless-asn-qr-codes-0.5.3 \
+  /nix/store/frvq2xb58pp7irpa6g9wxl7fk2kzg963-pacu-1.7.0-dist \
+  /nix/store/0qdapfnn7qrj9k7clczgvbvkxmc9aa38-python3.14-netbox-lifecycle-1.1.9-dist \
+  /nix/store/z4ihp7rblidd8b4bqjcvxsyq1lh5fdbx-python3.13-netbox-reorder-rack-1.1.4 \
+  /nix/store/ily1cyn7wg58j91nzswbjwsvfxgz3vjf-python3.14-netbox-data-flows-1.5.2
+```
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- electron-cash
+- electrum-grs
+- electrum-ltc
+- mautrix-telegram
+- netbox_4_4
+- odoo19
+
+  :x: 9 packages failed to build:
+
+- inventree
+- lyto
+- netboxPlugins.netbox-custom-objects
+- python313Packages.borb
+- python313Packages.gdsfactory
+- python314Packages.borb
+- sasview
+- scantpaper
+- sylkserver
+
+  :white_check_mark: 167 packages built:
+
+- arubaotp-seed-extractor
+- authentik
+- bambuddy
+- better-control
+- bili-live-tool
+- blocksat-cli
+- blockstream-electrs
+- btcli
+- buildbot (buildbotPackages.buildbot)
+- buildbot-full (buildbotPackages.buildbot-full)
+- buildbot-ui (buildbotPackages.buildbot-ui)
+- buildbot-worker (buildbotPackages.buildbot-worker)
+- canaille
+- cobang
+- devtoolbox
+- electrum
+- fdroidserver
+- freeipa
+- froide
+- froide-govplan
+- gajim
+- gigalixir
+- git-credential-aol
+- git-credential-email
+- git-credential-gmail
+- git-credential-outlook
+- git-credential-yahoo
+- git-msgraph
+- git-protonmail
+- glitchtip
+- gnome-keysign
+- home-assistant-custom-components.opendisplay
+- lasuite-docs
+- lasuite-drive
+- lasuite-meet
+- lxmf
+- magic-wormhole
+- maigret
+- mailman-web (mailmanPackages.web)
+- mailmanPackages.hyperkitty
+- mailmanPackages.postorius
+- netbox (netbox_4_5)
+- netboxPlugins.netbox-attachments (python314Packages.netbox-attachments)
+- netboxPlugins.netbox-bgp (python314Packages.netbox-bgp)
+- netboxPlugins.netbox-config-backup
+- netboxPlugins.netbox-contract (python314Packages.netbox-contract)
+- netboxPlugins.netbox-data-flows
+- netboxPlugins.netbox-documents (python314Packages.netbox-documents)
+- netboxPlugins.netbox-floorplan-plugin (python314Packages.netbox-floorplan-plugin)
+- netboxPlugins.netbox-interface-synchronization (python314Packages.netbox-interface-synchronization)
+- netboxPlugins.netbox-inventory
+- netboxPlugins.netbox-lifecycle
+- netboxPlugins.netbox-lists
+- netboxPlugins.netbox-napalm-plugin (python314Packages.netbox-napalm-plugin)
+- netboxPlugins.netbox-plugin-prometheus-sd (python314Packages.netbox-plugin-prometheus-sd)
+- netboxPlugins.netbox-qrcode (python314Packages.netbox-qrcode)
+- netboxPlugins.netbox-reorder-rack (python314Packages.netbox-reorder-rack)
+- netboxPlugins.netbox-routing (python314Packages.netbox-routing)
+- netboxPlugins.netbox-secrets
+- netboxPlugins.netbox-security
+- netboxPlugins.netbox-topology-views (python314Packages.netbox-topology-views)
+- nomadnet
+- ocrmypdf
+- odoo18
+- onionshare
+- onionshare-gui
+- open-webui
+- pacu
+- paperless-asn-qr-codes
+- paperless-ngx
+- pdfding
+- peering-manager
+- pgadmin4
+- pgadmin4-desktopmode
+- posteid-seed-extractor
+- powerdns-admin
+- pretalx
+- pretix
+- pyhanko-cli
+- python313Packages.autobahn
+- python313Packages.bittensor
+- python313Packages.blocksat-cli
+- python313Packages.channels
+- python313Packages.channels-redis
+- python313Packages.daphne
+- python313Packages.dj-rest-auth
+- python313Packages.django-allauth
+- python313Packages.django-mailman3
+- python313Packages.django-mfa3
+- python313Packages.django-otp
+- python313Packages.django-otp-webauthn
+- python313Packages.django-structlog
+- python313Packages.django-two-factor-auth
+- python313Packages.drf-spectacular
+- python313Packages.drf-standardized-errors
+- python313Packages.flask-security
+- python313Packages.fpdf2
+- python313Packages.lxmf
+- python313Packages.lxst
+- python313Packages.magic-wormhole
+- python313Packages.magic-wormhole-mailbox-server
+- python313Packages.magic-wormhole-transit-relay
+- python313Packages.netbox-bgp
+- python313Packages.netbox-documents
+- python313Packages.netbox-interface-synchronization
+- python313Packages.netbox-plugin-prometheus-sd
+- python313Packages.netbox-qrcode
+- python313Packages.netbox-reorder-rack
+- python313Packages.netbox-routing
+- python313Packages.nomadnet
+- python313Packages.ocrmypdf
+- python313Packages.opensfm
+- python313Packages.pyhanko
+- python313Packages.python-escpos
+- python313Packages.qcodes-contrib-drivers
+- python313Packages.qrcode
+- python313Packages.qrcode-terminal
+- python313Packages.reportlab-qrcode
+- python313Packages.sendspin
+- python313Packages.strawberry-graphql
+- python313Packages.strawberry-graphql-django
+- python313Packages.xhtml2pdf
+- python314Packages.autobahn
+- python314Packages.bittensor
+- python314Packages.blocksat-cli
+- python314Packages.channels
+- python314Packages.channels-redis
+- python314Packages.daphne
+- python314Packages.dj-rest-auth
+- python314Packages.django-allauth
+- python314Packages.django-mailman3
+- python314Packages.django-mfa3
+- python314Packages.django-otp
+- python314Packages.django-otp-webauthn
+- python314Packages.django-structlog
+- python314Packages.django-two-factor-auth
+- python314Packages.drf-spectacular
+- python314Packages.drf-standardized-errors
+- python314Packages.flask-security
+- python314Packages.fpdf2
+- python314Packages.lxmf
+- python314Packages.lxst
+- python314Packages.magic-wormhole
+- python314Packages.magic-wormhole-mailbox-server
+- python314Packages.magic-wormhole-transit-relay
+- python314Packages.nomadnet
+- python314Packages.ocrmypdf
+- python314Packages.opensfm
+- python314Packages.pyhanko
+- python314Packages.python-escpos
+- python314Packages.qcodes-contrib-drivers
+- python314Packages.qrcode
+- python314Packages.qrcode-terminal
+- python314Packages.reportlab-qrcode
+- python314Packages.sendspin
+- python314Packages.strawberry-graphql
+- python314Packages.strawberry-graphql-django
+- python314Packages.xhtml2pdf
+- qr-backup
+- reticulated
+- rns
+- sideband
+- social-engineer-toolkit
+- tandoor-recipes
+- umap
+- warpinator
+- weblate
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- electron-cash
+- electrum-grs
+- electrum-ltc
+- mautrix-telegram
+- netbox_4_4
+- odoo19
+
+  :x: 9 packages failed to build:
+
+- glitchtip
+- lyto
+- netboxPlugins.netbox-custom-objects
+- python313Packages.borb
+- python313Packages.gdsfactory
+- python314Packages.borb
+- sasview
+- scantpaper
+- sylkserver
+
+  :white_check_mark: 166 packages built:
+
+- arubaotp-seed-extractor
+- authentik
+- bambuddy
+- better-control
+- bili-live-tool
+- blocksat-cli
+- btcli
+- buildbot (buildbotPackages.buildbot)
+- buildbot-full (buildbotPackages.buildbot-full)
+- buildbot-ui (buildbotPackages.buildbot-ui)
+- buildbot-worker (buildbotPackages.buildbot-worker)
+- canaille
+- cobang
+- devtoolbox
+- electrum
+- fdroidserver
+- freeipa
+- froide
+- froide-govplan
+- gajim
+- gigalixir
+- git-credential-aol
+- git-credential-email
+- git-credential-gmail
+- git-credential-outlook
+- git-credential-yahoo
+- git-msgraph
+- git-protonmail
+- gnome-keysign
+- home-assistant-custom-components.opendisplay
+- inventree
+- lasuite-docs
+- lasuite-drive
+- lasuite-meet
+- lxmf
+- magic-wormhole
+- maigret
+- mailman-web (mailmanPackages.web)
+- mailmanPackages.hyperkitty
+- mailmanPackages.postorius
+- netbox (netbox_4_5)
+- netboxPlugins.netbox-attachments (python314Packages.netbox-attachments)
+- netboxPlugins.netbox-bgp (python314Packages.netbox-bgp)
+- netboxPlugins.netbox-config-backup
+- netboxPlugins.netbox-contract (python314Packages.netbox-contract)
+- netboxPlugins.netbox-data-flows
+- netboxPlugins.netbox-documents (python314Packages.netbox-documents)
+- netboxPlugins.netbox-floorplan-plugin (python314Packages.netbox-floorplan-plugin)
+- netboxPlugins.netbox-interface-synchronization (python314Packages.netbox-interface-synchronization)
+- netboxPlugins.netbox-inventory
+- netboxPlugins.netbox-lifecycle
+- netboxPlugins.netbox-lists
+- netboxPlugins.netbox-napalm-plugin (python314Packages.netbox-napalm-plugin)
+- netboxPlugins.netbox-plugin-prometheus-sd (python314Packages.netbox-plugin-prometheus-sd)
+- netboxPlugins.netbox-qrcode (python314Packages.netbox-qrcode)
+- netboxPlugins.netbox-reorder-rack (python314Packages.netbox-reorder-rack)
+- netboxPlugins.netbox-routing (python314Packages.netbox-routing)
+- netboxPlugins.netbox-secrets
+- netboxPlugins.netbox-security
+- netboxPlugins.netbox-topology-views (python314Packages.netbox-topology-views)
+- nomadnet
+- ocrmypdf
+- odoo18
+- onionshare
+- onionshare-gui
+- open-webui
+- pacu
+- paperless-asn-qr-codes
+- paperless-ngx
+- pdfding
+- peering-manager
+- pgadmin4
+- pgadmin4-desktopmode
+- posteid-seed-extractor
+- powerdns-admin
+- pretalx
+- pretix
+- pyhanko-cli
+- python313Packages.autobahn
+- python313Packages.bittensor
+- python313Packages.blocksat-cli
+- python313Packages.channels
+- python313Packages.channels-redis
+- python313Packages.daphne
+- python313Packages.dj-rest-auth
+- python313Packages.django-allauth
+- python313Packages.django-mailman3
+- python313Packages.django-mfa3
+- python313Packages.django-otp
+- python313Packages.django-otp-webauthn
+- python313Packages.django-structlog
+- python313Packages.django-two-factor-auth
+- python313Packages.drf-spectacular
+- python313Packages.drf-standardized-errors
+- python313Packages.flask-security
+- python313Packages.fpdf2
+- python313Packages.lxmf
+- python313Packages.lxst
+- python313Packages.magic-wormhole
+- python313Packages.magic-wormhole-mailbox-server
+- python313Packages.magic-wormhole-transit-relay
+- python313Packages.netbox-bgp
+- python313Packages.netbox-documents
+- python313Packages.netbox-interface-synchronization
+- python313Packages.netbox-plugin-prometheus-sd
+- python313Packages.netbox-qrcode
+- python313Packages.netbox-reorder-rack
+- python313Packages.netbox-routing
+- python313Packages.nomadnet
+- python313Packages.ocrmypdf
+- python313Packages.opensfm
+- python313Packages.pyhanko
+- python313Packages.python-escpos
+- python313Packages.qcodes-contrib-drivers
+- python313Packages.qrcode
+- python313Packages.qrcode-terminal
+- python313Packages.reportlab-qrcode
+- python313Packages.sendspin
+- python313Packages.strawberry-graphql
+- python313Packages.strawberry-graphql-django
+- python313Packages.xhtml2pdf
+- python314Packages.autobahn
+- python314Packages.bittensor
+- python314Packages.blocksat-cli
+- python314Packages.channels
+- python314Packages.channels-redis
+- python314Packages.daphne
+- python314Packages.dj-rest-auth
+- python314Packages.django-allauth
+- python314Packages.django-mailman3
+- python314Packages.django-mfa3
+- python314Packages.django-otp
+- python314Packages.django-otp-webauthn
+- python314Packages.django-structlog
+- python314Packages.django-two-factor-auth
+- python314Packages.drf-spectacular
+- python314Packages.drf-standardized-errors
+- python314Packages.flask-security
+- python314Packages.fpdf2
+- python314Packages.lxmf
+- python314Packages.lxst
+- python314Packages.magic-wormhole
+- python314Packages.magic-wormhole-mailbox-server
+- python314Packages.magic-wormhole-transit-relay
+- python314Packages.nomadnet
+- python314Packages.ocrmypdf
+- python314Packages.opensfm
+- python314Packages.pyhanko
+- python314Packages.python-escpos
+- python314Packages.qcodes-contrib-drivers
+- python314Packages.qrcode
+- python314Packages.qrcode-terminal
+- python314Packages.reportlab-qrcode
+- python314Packages.sendspin
+- python314Packages.strawberry-graphql
+- python314Packages.strawberry-graphql-django
+- python314Packages.xhtml2pdf
+- qr-backup
+- reticulated
+- rns
+- sideband
+- social-engineer-toolkit
+- tandoor-recipes
+- umap
+- warpinator
+- weblate
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- electron-cash
+- electrum-grs
+- electrum-ltc
+- netbox_4_4
+
+  :x: 15 packages failed to build:
+
+- bambuddy
+- electrum
+- git-credential-email
+- git-protonmail
+- lyto
+- netboxPlugins.netbox-custom-objects
+- pyhanko-cli
+- python313Packages.borb
+- python313Packages.gdsfactory
+- python313Packages.pyhanko
+- python313Packages.xhtml2pdf
+- python314Packages.borb
+- python314Packages.pyhanko
+- python314Packages.xhtml2pdf
+- sasview
+
+  :white_check_mark: 116 packages built:
+
+- arubaotp-seed-extractor
+- bili-live-tool
+- blocksat-cli
+- btcli
+- buildbot (buildbotPackages.buildbot)
+- buildbot-full (buildbotPackages.buildbot-full)
+- buildbot-ui (buildbotPackages.buildbot-ui)
+- buildbot-worker (buildbotPackages.buildbot-worker)
+- fdroidserver
+- froide-govplan
+- gigalixir
+- git-credential-aol
+- git-credential-gmail
+- git-credential-outlook
+- git-credential-yahoo
+- git-msgraph
+- lxmf
+- magic-wormhole
+- netbox (netbox_4_5)
+- netboxPlugins.netbox-bgp (python314Packages.netbox-bgp)
+- netboxPlugins.netbox-data-flows
+- netboxPlugins.netbox-documents (python314Packages.netbox-documents)
+- netboxPlugins.netbox-floorplan-plugin (python314Packages.netbox-floorplan-plugin)
+- netboxPlugins.netbox-inventory
+- netboxPlugins.netbox-lifecycle
+- netboxPlugins.netbox-lists
+- netboxPlugins.netbox-plugin-prometheus-sd (python314Packages.netbox-plugin-prometheus-sd)
+- netboxPlugins.netbox-reorder-rack (python314Packages.netbox-reorder-rack)
+- netboxPlugins.netbox-routing (python314Packages.netbox-routing)
+- netboxPlugins.netbox-secrets
+- netboxPlugins.netbox-security
+- nomadnet
+- ocrmypdf
+- onionshare
+- open-webui
+- pacu
+- paperless-asn-qr-codes
+- paperless-ngx
+- pdfding
+- pgadmin4
+- pgadmin4-desktopmode
+- posteid-seed-extractor
+- powerdns-admin
+- python313Packages.autobahn
+- python313Packages.bittensor
+- python313Packages.blocksat-cli
+- python313Packages.channels
+- python313Packages.channels-redis
+- python313Packages.daphne
+- python313Packages.dj-rest-auth
+- python313Packages.django-allauth
+- python313Packages.django-mfa3
+- python313Packages.django-otp
+- python313Packages.django-otp-webauthn
+- python313Packages.django-structlog
+- python313Packages.django-two-factor-auth
+- python313Packages.drf-spectacular
+- python313Packages.drf-standardized-errors
+- python313Packages.flask-security
+- python313Packages.fpdf2
+- python313Packages.lxmf
+- python313Packages.lxst
+- python313Packages.magic-wormhole
+- python313Packages.magic-wormhole-mailbox-server
+- python313Packages.magic-wormhole-transit-relay
+- python313Packages.netbox-bgp
+- python313Packages.netbox-documents
+- python313Packages.netbox-plugin-prometheus-sd
+- python313Packages.netbox-reorder-rack
+- python313Packages.netbox-routing
+- python313Packages.nomadnet
+- python313Packages.ocrmypdf
+- python313Packages.python-escpos
+- python313Packages.qcodes-contrib-drivers
+- python313Packages.qrcode
+- python313Packages.qrcode-terminal
+- python313Packages.reportlab-qrcode
+- python313Packages.strawberry-graphql
+- python313Packages.strawberry-graphql-django
+- python314Packages.autobahn
+- python314Packages.bittensor
+- python314Packages.blocksat-cli
+- python314Packages.channels
+- python314Packages.channels-redis
+- python314Packages.daphne
+- python314Packages.dj-rest-auth
+- python314Packages.django-allauth
+- python314Packages.django-mfa3
+- python314Packages.django-otp
+- python314Packages.django-otp-webauthn
+- python314Packages.django-structlog
+- python314Packages.django-two-factor-auth
+- python314Packages.drf-spectacular
+- python314Packages.drf-standardized-errors
+- python314Packages.flask-security
+- python314Packages.fpdf2
+- python314Packages.lxmf
+- python314Packages.lxst
+- python314Packages.magic-wormhole
+- python314Packages.magic-wormhole-mailbox-server
+- python314Packages.magic-wormhole-transit-relay
+- python314Packages.nomadnet
+- python314Packages.ocrmypdf
+- python314Packages.python-escpos
+- python314Packages.qcodes-contrib-drivers
+- python314Packages.qrcode
+- python314Packages.qrcode-terminal
+- python314Packages.reportlab-qrcode
+- python314Packages.strawberry-graphql
+- python314Packages.strawberry-graphql-django
+- qr-backup
+- reticulated
+- rns
+- sideband
+- social-engineer-toolkit
+- tandoor-recipes
