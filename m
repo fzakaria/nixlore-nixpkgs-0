@@ -1,27 +1,15 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clj-kondo: fix startup crash with GraalVM >= 25.1
-Date: Thu, 20 Aug 2026 16:29:36 +0000
-Message-ID: <554730.rc3823439678@nixpkgs.nixlore.dev>
-In-Reply-To: <554730.rc3823420844@nixpkgs.nixlore.dev>
-References: <554730@nixpkgs.nixlore.dev> <554730.rc3823420844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: 0.43.110 -> 0.43.123
+Date: Thu, 20 Aug 2026 16:32:18 +0000
+Message-ID: <554717.merged.1787243538@nixpkgs.nixlore.dev>
+In-Reply-To: <554717@nixpkgs.nixlore.dev>
+References: <554717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554730#discussion_r3823439678
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554717
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/clj-kondo/package.nix b/pkgs/by-name/cl/clj-kondo/package.nix
-> @@ -16,8 +17,17 @@ buildGraalvmNativeImage (finalAttrs: {
-> [...]
-> +    # startup. Register it explicitly. Remove once a release carrying
-> +    # https://github.com/clj-kondo/clj-kondo/pull/2949 is packaged.
-> +    "--features=InitAtBuildTimeFeature"
->    ];
->  
-> +  doInstallCheck = true;
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +  versionCheckProgramArg = "--version";
-
-Thx. Will remove, sorry. Assuming CI passes again will merge.
+Merged into master as 81967f982ea8186b7a94d44ec7a9914aa2a5d5d7.
