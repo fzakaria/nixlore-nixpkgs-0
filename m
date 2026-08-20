@@ -1,53 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] gnused: enable structuredAttrs, use finalAttrs, hash
-Date: Thu, 20 Aug 2026 16:38:33 +0000
-Message-ID: <554736.patch.1b295254e7fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] libssh2: enable strictDeps
+Date: Thu, 20 Aug 2026 16:38:34 +0000
+Message-ID: <554736.patch.4a1d85dd398d@nixpkgs.nixlore.dev>
 In-Reply-To: <554736@nixpkgs.nixlore.dev>
 References: <554736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/1b295254e7fa980894f6dfd77f3e1136bc6e39e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/4a1d85dd398d4ed5af9d39981b0f7621d305092e
 X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/text/gnused/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/by-name/li/libssh2/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/tools/text/gnused/default.nix b/pkgs/tools/text/gnused/default.nix
-index a1e793e6eba5..ba45205c1359 100644
---- a/pkgs/tools/text/gnused/default.nix
-+++ b/pkgs/tools/text/gnused/default.nix
-@@ -6,13 +6,13 @@
-   perl,
- }:
+diff --git a/pkgs/by-name/li/libssh2/package.nix b/pkgs/by-name/li/libssh2/package.nix
+index b7c88dfc5eb7..2f8a48adcf06 100644
+--- a/pkgs/by-name/li/libssh2/package.nix
++++ b/pkgs/by-name/li/libssh2/package.nix
+@@ -114,6 +114,8 @@ stdenv.mkDerivation (finalAttrs: {
+   propagatedBuildInputs = [ openssl ]; # see Libs: in libssh2.pc
+   buildInputs = [ zlib ] ++ lib.optional stdenv.hostPlatform.isMinGW windows.mingw_w64;
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "gnused";
-   version = "4.10";
- 
-   src = fetchurl {
--    url = "mirror://gnu/sed/sed-${version}.tar.xz";
--    sha256 = "sha256-uOchgrLslqNXTimYxHt6qmTMIM4ADY6awxPMB87PKMc=";
-+    url = "mirror://gnu/sed/sed-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-uOchgrLslqNXTimYxHt6qmTMIM4ADY6awxPMB87PKMc=";
-   };
- 
-   outputs = [
-@@ -26,6 +26,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   strictDeps = true;
-+  __structuredAttrs = true;
- 
-   preConfigure = "patchShebangs ./build-aux/help2man";
- 
-@@ -53,4 +54,4 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ mic92 ];
-     mainProgram = "sed";
-   };
--}
-+})
++  strictDeps = true;
++
+   passthru.tests = {
+     inherit
+       aria2
