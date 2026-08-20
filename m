@@ -1,31 +1,22 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] gnu-config: enable structuredAttrs
-Date: Thu, 20 Aug 2026 16:37:56 +0000
-Message-ID: <554736.patch.f0ff8b974f18@nixpkgs.nixlore.dev>
-In-Reply-To: <554736@nixpkgs.nixlore.dev>
-References: <554736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reproxy: modernize
+Date: Thu, 20 Aug 2026 16:37:57 +0000
+Message-ID: <554720.rc3823500157@nixpkgs.nixlore.dev>
+In-Reply-To: <554720.patch.b7319be62613@nixpkgs.nixlore.dev>
+References: <554720@nixpkgs.nixlore.dev> <554720.patch.b7319be62613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/f0ff8b974f1895d74a48560bafca48154df79497
-X-GitHub-Login: highghlow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554720#discussion_r3823500157
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnu-config/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/re/reproxy/package.nix b/pkgs/by-name/re/reproxy/package.nix
+> @@ -22,7 +25,6 @@ buildGoModule (finalAttrs: {
+>  
+>    ldflags = [
+>      "-s"
+> -    "-w"
 
-diff --git a/pkgs/by-name/gn/gnu-config/package.nix b/pkgs/by-name/gn/gnu-config/package.nix
-index 80baba133a06..fc52ff2e9b6d 100644
---- a/pkgs/by-name/gn/gnu-config/package.nix
-+++ b/pkgs/by-name/gn/gnu-config/package.nix
-@@ -67,6 +67,8 @@ stdenv.mkDerivation {
- 
-   strictDeps = true;
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "Attempt to guess a canonical system name";
-     homepage = "https://savannah.gnu.org/projects/config";
+is it added by default?
