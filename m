@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] thunderbird-latest-unwrapped: 153.0.2 -> 153.0.3
-Date: Thu, 20 Aug 2026 10:35:12 +0000
-Message-ID: <553672.merged.1787222112@nixpkgs.nixlore.dev>
-In-Reply-To: <553672@nixpkgs.nixlore.dev>
-References: <553672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] graalvm-ce: bump versions and fix hash generator
+Date: Thu, 20 Aug 2026 11:45:44 +0000
+Message-ID: <553693.r4982282563@nixpkgs.nixlore.dev>
+In-Reply-To: <553693@nixpkgs.nixlore.dev>
+References: <553693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553672
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553693#pullrequestreview-4982282563
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 10f6b810f8beb5fd28140f570106fd94368e3563.
+Approved.
+
+I built and ran it locally on darwin, works. But I need to take myself out of the maintainers list, I'll do that in a follow up PR. I haven't been using graalvm for few years.
+
+Reviewed-by: hlolli <hlolli@users.noreply.github.com>
