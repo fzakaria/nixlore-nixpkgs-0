@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.griffelib: 2.1.0 -> 2.2.0
-Date: Thu, 20 Aug 2026 17:46:58 +0000
-Message-ID: <553942.closed.1787248018@nixpkgs.nixlore.dev>
-In-Reply-To: <553942@nixpkgs.nixlore.dev>
-References: <553942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: use append-only reporter for pnpm output
+Date: Thu, 20 Aug 2026 17:52:26 +0000
+Message-ID: <554021.c5359668923@nixpkgs.nixlore.dev>
+In-Reply-To: <554021@nixpkgs.nixlore.dev>
+References: <554021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553942
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554021#issuecomment-5359668923
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> @Scrumplex can we enforce that with the setup hook in nixpkgs?
+
+See https://github.com/NixOS/nixpkgs/pull/554756
+
+I need to test if this works across all our supported pnpm versions though!
