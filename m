@@ -1,36 +1,48 @@
-From: "Leon Klingele" <git@leonklingele.de>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] go_1_26: 1.26.5 -> 1.26.6
-Date: Thu, 20 Aug 2026 16:37:39 +0000
-Message-ID: <554736.patch.02ffb7f25aa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] rsync: enable strictDeps
+Date: Thu, 20 Aug 2026 16:37:40 +0000
+Message-ID: <554736.patch.8bb1b32b7ea4@nixpkgs.nixlore.dev>
 In-Reply-To: <554736@nixpkgs.nixlore.dev>
 References: <554736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/02ffb7f25aa3c020e17262114727ceffe27fc6e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/8bb1b32b7ea40c1de879aa155145a941ce20bc13
 X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+`nix-build -A rsync` on x86_64-linux is bit-for-bit identical
+before and after this change. same with `pkgsMusl.rsync`.
 ---
- pkgs/development/compilers/go/1.26.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/rs/rsync/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/compilers/go/1.26.nix b/pkgs/development/compilers/go/1.26.nix
-index b9c04a91729c..9f52b27211ef 100644
---- a/pkgs/development/compilers/go/1.26.nix
-+++ b/pkgs/development/compilers/go/1.26.nix
-@@ -25,11 +25,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "go";
--  version = "1.26.5";
-+  version = "1.26.6";
+diff --git a/pkgs/by-name/rs/rsync/package.nix b/pkgs/by-name/rs/rsync/package.nix
+index a39a47765b4d..7d29c5995e63 100644
+--- a/pkgs/by-name/rs/rsync/package.nix
++++ b/pkgs/by-name/rs/rsync/package.nix
+@@ -5,6 +5,7 @@
+   fetchpatch,
  
-   src = fetchurl {
-     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-SVvkvIcXasVnOS5bQRar2YRm0z17SdQedkzMaXay3EI=";
-+    hash = "sha256-oHIcVMaIkBRI13rZs+x+p8R0cwdV/4kTgukuy5P/LLE=";
-   };
+   updateAutotoolsGnuConfigScriptsHook,
++  bashNonInteractive,
+   perl,
+   python3,
+   libiconv,
+@@ -58,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
-   strictDeps = true;
+   buildInputs = [
++    bashNonInteractive
+     libiconv
+     zlib
+     popt
+@@ -109,6 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   doCheck = true;
++  strictDeps = true;
+ 
+   __darwinAllowLocalNetworking = true;
+ 
