@@ -1,51 +1,79 @@
-From: "robinheghan" <robinheghan@users.noreply.github.com>
+From: "Robin Heggelund Hansen" <git@heghan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qbs: 1.24.1 -> 3.3.1
-Date: Thu, 20 Aug 2026 06:14:07 +0000
-Message-ID: <554606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qbs: 1.24.1 -> 3.3.1
+Date: Thu, 20 Aug 2026 06:14:08 +0000
+Message-ID: <554606.patch.caa7fa5e09b7@nixpkgs.nixlore.dev>
+In-Reply-To: <554606@nixpkgs.nixlore.dev>
+References: <554606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554606/commits/caa7fa5e09b74d9bbf34c092eccbb6cca96fd027
 X-GitHub-Login: robinheghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Existing package was outdated, so I updated to latest official sources.
-
-I believe this will make it possible to build the tiled map editor on the darwin platform
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554606
-base-commit: 02fde488123c9b0cb0d5e818caad0cc91e982c6d
+ pkgs/by-name/qb/qbs/package.nix | 33 +++++++++++++++------------------
+ 1 file changed, 15 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/by-name/qb/qbs/package.nix b/pkgs/by-name/qb/qbs/package.nix
+index 761cdb8a2162..5151f71603e5 100644
+--- a/pkgs/by-name/qb/qbs/package.nix
++++ b/pkgs/by-name/qb/qbs/package.nix
+@@ -1,41 +1,38 @@
+ {
+   lib,
+   stdenv,
+-  fetchFromGitHub,
+-  libsForQt5,
++  fetchgit,
++  cmake,
++  qt6,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "qbs";
+ 
+-  version = "1.24.1";
++  version = "3.3.1";
+ 
+-  src = fetchFromGitHub {
+-    owner = "qbs";
+-    repo = "qbs";
+-    rev = "v${version}";
+-    sha256 = "sha256-nL7UZh29Oecu3RvXYg5xsin2IvPWpApleLH37sEdSAI=";
++  src = fetchgit {
++    url = "https://code.qt.io/qbs/qbs.git";
++    tag = "v${version}";
++    sha256 = "sha256-1W7+CZt1mtx8RdcZxhEhgi6+4/SPQAjic8yYXckBuJg=";
+   };
+ 
+-  nativeBuildInputs = [ libsForQt5.qmake ];
+-
+   dontWrapQtApps = true;
+ 
+-  qmakeFlags = [
+-    "QBS_INSTALL_PREFIX=$(out)"
+-    "qbs.pro"
+-  ];
++  nativeBuildInputs = [ cmake ];
+ 
+   buildInputs = [
+-    libsForQt5.qtbase
+-    libsForQt5.qtscript
++    qt6.qtbase
++    qt6.qt5compat
+   ];
+ 
+   meta = {
+     description = "Tool that helps simplify the build process for developing projects across multiple platforms";
+     homepage = "https://wiki.qt.io/Qbs";
+     license = lib.licenses.lgpl3;
+-    maintainers = [ ];
+-    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
++      robinheghan
++    ];
++    platforms = lib.platforms.unix;
+   };
+ }
