@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [trivial] python3Packages.udsoncan: enable automatic updates
-Date: Thu, 20 Aug 2026 22:20:27 +0000
-Message-ID: <554243.merged.1787264427@nixpkgs.nixlore.dev>
-In-Reply-To: <554243@nixpkgs.nixlore.dev>
-References: <554243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-id: 2.13.0 -> 2.14.0
+Date: Thu, 20 Aug 2026 23:14:25 +0000
+Message-ID: <554071.c5363206264@nixpkgs.nixlore.dev>
+In-Reply-To: <554071@nixpkgs.nixlore.dev>
+References: <554071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554243
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554071#issuecomment-5363206264
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d5bb5ae445fc45f2f892908b1b5c1fdb220d31c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554071 --package nixosTests.pocket-id`
+Commit: `b3468e23c4984ec7e97599ae7038c7175bf7418c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.pocket-id
