@@ -1,43 +1,49 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luaPackages.kulala-nvim: 6.28.0-1 -> 6.29.0-1
-Date: Thu, 20 Aug 2026 20:19:41 +0000
-Message-ID: <554810.patch.4a06ae4ee36f@nixpkgs.nixlore.dev>
-In-Reply-To: <554810@nixpkgs.nixlore.dev>
-References: <554810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atlantis: 0.47.0 -> 0.47.1
+Date: Thu, 20 Aug 2026 20:20:58 +0000
+Message-ID: <554811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554810/commits/4a06ae4ee36f46ae75225671c8b2135e8eaffdfc
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554811
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+changelog: https://github.com/runatlantis/atlantis/releases/tag/v0.47.1
 
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index f8e32d0a274f..c340134f9a8e 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -1422,15 +1422,15 @@ final: prev: {
-     }:
-     buildLuarocksPackage {
-       pname = "kulala.nvim";
--      version = "6.28.0-1";
-+      version = "6.29.0-1";
-       knownRockspec =
-         (fetchurl {
--          url = "mirror://luarocks/kulala.nvim-6.28.0-1.rockspec";
--          sha256 = "1frr6g8j32i6b76ry92hl8g29b0r2f6x6cxqddjpf026yd0lp1jd";
-+          url = "mirror://luarocks/kulala.nvim-6.29.0-1.rockspec";
-+          sha256 = "1igvjqq2qdy4cn2kpwcgwhzapfb4qfbz4np67w77mblzf2h6lqcd";
-         }).outPath;
-       src = fetchzip {
--        url = "https://github.com/mistweaverco/kulala.nvim/archive/v6.28.0.zip";
--        sha256 = "02mkgm68a08ipddyr9vgqmdf0bbx52y3i9pdsnaj5z4rbvb8zfdn";
-+        url = "https://github.com/mistweaverco/kulala.nvim/archive/v6.29.0.zip";
-+        sha256 = "0sndb8h2250x5mw9r1m5lf7i89nxkraj8v0a5g0z3b0ls6c6bqwf";
-       };
- 
-       disabled = luaOlder "5.1";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554811
+base-commit: acc4623133f3c70eb36cad33eb64da3cc8856f10
