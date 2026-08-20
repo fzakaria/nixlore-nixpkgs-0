@@ -1,19 +1,15 @@
-From: "scottstephens" <scottstephens@users.noreply.github.com>
+From: "preprocessor" <preprocessor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tpm2: register pkcs11 module with p11-kit
-Date: Thu, 20 Aug 2026 13:07:27 +0000
-Message-ID: <550647.c5356303852@nixpkgs.nixlore.dev>
-In-Reply-To: <550647@nixpkgs.nixlore.dev>
-References: <550647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: add functions to fish module
+Date: Thu, 20 Aug 2026 18:04:33 +0000
+Message-ID: <550580.c5359800052@nixpkgs.nixlore.dev>
+In-Reply-To: <550580@nixpkgs.nixlore.dev>
+References: <550580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550647#issuecomment-5356303852
-X-GitHub-Login: scottstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550580#issuecomment-5359800052
+X-GitHub-Login: preprocessor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anybody know what's going on with these queued checks/merge blockers?
-
-I'm shaky on my understanding of the CI/OfBorg setup, but it looks to me like the Darwin jobs are probably stuck, and I'm not sure there would even be substantive testing possible on Darwin.
-
-Anybody able to confirm/deny or know what to do about it?
+@SigmaSquadron ping
