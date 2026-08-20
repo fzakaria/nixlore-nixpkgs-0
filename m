@@ -1,38 +1,51 @@
 From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] osmo-sgsn: 1.13.1 -> 1.13.2
-Date: Thu, 20 Aug 2026 20:01:35 +0000
-Message-ID: <554801.patch.e86c35c019f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] osmo-ggsn: 1.14.0 -> 1.15.0
+Date: Thu, 20 Aug 2026 20:01:36 +0000
+Message-ID: <554801.patch.07d1d6a089e0@nixpkgs.nixlore.dev>
 In-Reply-To: <554801@nixpkgs.nixlore.dev>
 References: <554801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554801/commits/e86c35c019f45be5ed829ea6ca43a33ccb609042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554801/commits/07d1d6a089e008214ad59006500443485d0b803d
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/os/osmo-sgsn/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/os/osmo-ggsn/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/os/osmo-sgsn/package.nix b/pkgs/by-name/os/osmo-sgsn/package.nix
-index 0b6f6065dcf9..4ccaaf5f00ac 100644
---- a/pkgs/by-name/os/osmo-sgsn/package.nix
-+++ b/pkgs/by-name/os/osmo-sgsn/package.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/by-name/os/osmo-ggsn/package.nix b/pkgs/by-name/os/osmo-ggsn/package.nix
+index 626f691decab..5551f035003d 100644
+--- a/pkgs/by-name/os/osmo-ggsn/package.nix
++++ b/pkgs/by-name/os/osmo-ggsn/package.nix
+@@ -5,17 +5,18 @@
+   autoreconfHook,
+   pkg-config,
+   libosmocore,
++  libosmo-netif,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "osmo-sgsn";
--  version = "1.13.1";
-+  version = "1.13.2";
+   pname = "osmo-ggsn";
+-  version = "1.14.0";
++  version = "1.15.0";
  
    src = fetchFromGitHub {
      owner = "osmocom";
-     repo = "osmo-sgsn";
+     repo = "osmo-ggsn";
      rev = finalAttrs.version;
--    hash = "sha256-POitmYZNSGlnIm65VmqneDOyoN+OaB69Fk3iG7L1UXQ=";
-+    hash = "sha256-59aXtEUaXdicn+uB5N8849BfhZQgYB92hdvWwewTkq8=";
+-    hash = "sha256-/t5BqZYbeQb2Aea7fSJSJ4ZY2kG/6BtqHeCfFdfo4VA=";
++    hash = "sha256-KBD5uD5W10WGaUypWDFQIRp32AQfRpeeYEKy3TuPmWg=";
    };
  
    postPatch = ''
+@@ -29,6 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   buildInputs = [
+     libosmocore
++    libosmo-netif
+   ];
+ 
+   enableParallelBuilding = true;
