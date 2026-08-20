@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarto: fix 519484, but it will break when pandoc updates past 3.8
-Date: Thu, 20 Aug 2026 05:20:22 +0000
-Message-ID: <554473.c5351710404@nixpkgs.nixlore.dev>
-In-Reply-To: <554473@nixpkgs.nixlore.dev>
-References: <554473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] tesla_auth: init at 0.15.0
+Date: Thu, 20 Aug 2026 05:22:02 +0000
+Message-ID: <554518.r4979321962@nixpkgs.nixlore.dev>
+In-Reply-To: <554518@nixpkgs.nixlore.dev>
+References: <554518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554473#issuecomment-5351710404
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554518#pullrequestreview-4979321962
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7425
+Reviewed-by: brianmay <brianmay@users.noreply.github.com>
