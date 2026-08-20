@@ -1,58 +1,37 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] google-chrome: 151.0.7922.169 -> 151.0.7922.173
-Date: Thu, 20 Aug 2026 21:07:04 +0000
-Message-ID: <554821.patch.72d29f0317a5@nixpkgs.nixlore.dev>
-In-Reply-To: <554821@nixpkgs.nixlore.dev>
-References: <554821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pokego: init at 0.5.2
+Date: Thu, 20 Aug 2026 21:07:17 +0000
+Message-ID: <554818.c5361672427@nixpkgs.nixlore.dev>
+In-Reply-To: <554818@nixpkgs.nixlore.dev>
+References: <554818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554821/commits/72d29f0317a5fc49b303ddd18dd54eb0043e0961
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554818#issuecomment-5361672427
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release note: https://chromereleases.googleblog.com/2026/08/stable-channel-update-for-desktop_0404570826.html
----
- pkgs/by-name/go/google-chrome/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 247a3590dcba..243668efa5d4 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -179,7 +179,7 @@ let
- 
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "151.0.7922.169";
-+    version = "151.0.7922.173";
- 
-     src =
-       let
-@@ -194,8 +194,8 @@ let
-         url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_${debArch}.deb";
-         hash =
-           {
--            amd64 = "sha256-ZXJHgxBVPLJf3LS6L7VFm0csLHZfX2jpg31JZOiofx4=";
--            arm64 = "sha256-NpDBP9/1QDQmQyw0is+d4InfN4Jd9UDYZ5eBLiViRe0=";
-+            amd64 = "sha256-h45atJW4ppSYD8phvAmzfmUcztziKRxzQ00W5IomRv0=";
-+            arm64 = "sha256-rmIl2Yu9JT/wCqW3Mew8q1+t3utV905O1TDb4w88dx8=";
-           }
-           .${debArch};
-       };
-@@ -300,11 +300,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta passthru;
--    version = "151.0.7922.170";
-+    version = "151.0.7922.174";
- 
-     src = fetchurl {
--      url = "http://dl.google.com/release2/chrome/oobj5s6xs5tixuplghhpfgmuym_151.0.7922.170/GoogleChrome-151.0.7922.170.dmg";
--      hash = "sha256-tSsFGs9BmlnzMAoavP+EoPwnf7N0mo/ys1X5JZWpIaY=";
-+      url = "http://dl.google.com/release2/chrome/kfi4kfphbh3b32pyrjxv55iqfi_151.0.7922.174/GoogleChrome-151.0.7922.174.dmg";
-+      hash = "sha256-CcJ7VoCjUE8Zn5G2NMFJjKeDUBXVuF+2m/HglN8/R0Q=";
-     };
- 
-     dontPatch = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 554818`
+Commit: [`c99797ae01aef6ede257ad09bbfdfdf6a6950f41`](https://github.com/NixOS/nixpkgs/commit/c99797ae01aef6ede257ad09bbfdfdf6a6950f41) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c99797ae01aef6ede257ad09bbfdfdf6a6950f41..pull/554818/head))
+Merge: [`5c29e8bc05c8165aabefebb92083007977c728e4`](https://github.com/NixOS/nixpkgs/commit/5c29e8bc05c8165aabefebb92083007977c728e4)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/32417415966/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pokego
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pokego
