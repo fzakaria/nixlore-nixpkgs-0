@@ -1,31 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] isl_0_{20,23,24,27}: enable structuredAttrs
-Date: Thu, 20 Aug 2026 16:38:06 +0000
-Message-ID: <554736.patch.6f7586a7362c@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] attr: enable strictDeps
+Date: Thu, 20 Aug 2026 16:38:07 +0000
+Message-ID: <554736.patch.3f2deb2a6f0d@nixpkgs.nixlore.dev>
 In-Reply-To: <554736@nixpkgs.nixlore.dev>
 References: <554736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/6f7586a7362cea1147f843b9de5388875af92f17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554736/commits/3f2deb2a6f0d25973d747e4c2ff246e9d0e4a2ed
 X-GitHub-Login: highghlow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/isl/generic.nix | 2 ++
+ pkgs/development/libraries/attr/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/isl/generic.nix b/pkgs/development/libraries/isl/generic.nix
-index 8988e8faf982..232057fe03e7 100644
---- a/pkgs/development/libraries/isl/generic.nix
-+++ b/pkgs/development/libraries/isl/generic.nix
-@@ -44,6 +44,8 @@ stdenv.mkDerivation {
+diff --git a/pkgs/development/libraries/attr/default.nix b/pkgs/development/libraries/attr/default.nix
+index 10891ece56a8..f47b57212062 100644
+--- a/pkgs/development/libraries/attr/default.nix
++++ b/pkgs/development/libraries/attr/default.nix
+@@ -29,6 +29,8 @@ stdenv.mkDerivation rec {
  
-   makeFlags = lib.optional stdenv.hostPlatform.isPE "LDFLAGS=-no-undefined";
+   nativeBuildInputs = [ gettext ];
  
-+  __structuredAttrs = true;
++  strictDeps = true;
 +
-   meta = {
-     homepage = "https://libisl.sourceforge.io/";
-     license = lib.licenses.lgpl21;
+   postPatch = ''
+     for script in install-sh include/install-sh; do
+       patchShebangs $script
