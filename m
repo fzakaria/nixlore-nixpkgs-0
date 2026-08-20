@@ -1,30 +1,37 @@
-From: "David Morgan" <djm_uk@protonmail.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] babashka-unwrapped: Fix repl
-Date: Thu, 20 Aug 2026 14:54:20 +0000
-Message-ID: <554714.patch.89f628d29dac@nixpkgs.nixlore.dev>
-In-Reply-To: <554714@nixpkgs.nixlore.dev>
-References: <554714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pdfding: 1.12.0 -> 1.13.0
+Date: Thu, 20 Aug 2026 14:54:48 +0000
+Message-ID: <554681.c5357611513@nixpkgs.nixlore.dev>
+In-Reply-To: <554681@nixpkgs.nixlore.dev>
+References: <554681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554714/commits/89f628d29dac2eb43081d76a925f57d9d413d98e
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554681#issuecomment-5357611513
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/babashka-unwrapped/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ba/babashka-unwrapped/package.nix b/pkgs/by-name/ba/babashka-unwrapped/package.nix
-index 2e5045d65184..cf4e9c77f06f 100644
---- a/pkgs/by-name/ba/babashka-unwrapped/package.nix
-+++ b/pkgs/by-name/ba/babashka-unwrapped/package.nix
-@@ -19,6 +19,7 @@ buildGraalvmNativeImage (finalAttrs: {
- 
-   extraNativeImageBuildArgs = [
-     "-H:+ReportExceptionStackTraces"
-+    "-H:+SharedArenaSupport"
-     "--no-fallback"
-     "--native-image-info"
-     "--enable-preview"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 554681 -p pdfding.passthru.tests.e2e`
+Commit: [`24f1048cc2a0dca1d85c0a0345ff7836fefa2e69`](https://github.com/NixOS/nixpkgs/commit/24f1048cc2a0dca1d85c0a0345ff7836fefa2e69) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/24f1048cc2a0dca1d85c0a0345ff7836fefa2e69..pull/554681/head))
+Merge: [`2e562cb2f4faf3e16b8a0190552eda01d6328626`](https://github.com/NixOS/nixpkgs/commit/2e562cb2f4faf3e16b8a0190552eda01d6328626)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/32376813753/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdfding.passthru.tests.e2e
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- pdfding.passthru.tests.e2e
