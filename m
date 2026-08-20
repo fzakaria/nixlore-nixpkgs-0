@@ -1,67 +1,48 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonup-rs: modernize
-Date: Thu, 20 Aug 2026 04:43:17 +0000
-Message-ID: <554584.c5351461818@nixpkgs.nixlore.dev>
-In-Reply-To: <554584@nixpkgs.nixlore.dev>
-References: <554584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.woob: modernize
+Date: Thu, 20 Aug 2026 04:44:41 +0000
+Message-ID: <554591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554584#issuecomment-5351461818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554591
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+## Things done
 
-Command: `nixpkgs-review pr 554584`
-Commit: [`f0d10569ceb3741adb9e4ecf5553ad3558807c8b`](https://github.com/NixOS/nixpkgs/commit/f0d10569ceb3741adb9e4ecf5553ad3558807c8b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f0d10569ceb3741adb9e4ecf5553ad3558807c8b..pull/554584/head))
-Merge: [`836acc83b176cac06e6f42bb13f123712c8a0f6e`](https://github.com/NixOS/nixpkgs/commit/836acc83b176cac06e6f42bb13f123712c8a0f6e)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/32332457246/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/mk4zlgc4a8jncs7hfdc528zbq84pzcdj-protonup-rs-0.15.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/0m81lw18fgsb4p1ccwcx2yrl274g7lc7-protonup-rs-0.15.0
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- protonup-rs
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- protonup-rs
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/554591
+base-commit: 34ddcf210f7d1146901e40147d0c8b43cb308cb8
