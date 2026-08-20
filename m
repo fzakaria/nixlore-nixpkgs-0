@@ -1,19 +1,24 @@
-From: "omarjatoi" <omarjatoi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] miru: 0.5.0 -> 0.6.0
-Date: Thu, 20 Aug 2026 12:55:07 +0000
-Message-ID: <554659.r4982915579@nixpkgs.nixlore.dev>
-In-Reply-To: <554659@nixpkgs.nixlore.dev>
-References: <554659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] forgejo-lts: 15.0.6 -> 15.0.7, forgejo: 16.0.2 -> 16.0.3
+Date: Thu, 20 Aug 2026 12:55:08 +0000
+Message-ID: <554690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554659#pullrequestreview-4982915579
-X-GitHub-Login: omarjatoi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554690
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #554682.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: omarjatoi <omarjatoi@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554690
+base-commit: f3979f7c1bddf96e8f24adfc2cc86f49c6bfd79a
