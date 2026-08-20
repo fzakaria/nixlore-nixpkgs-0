@@ -1,63 +1,51 @@
-From: "RungChungo" <155569880+RungChungo@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bolt-launcher: Apply code review and lint
-Date: Wed, 19 Aug 2026 23:59:56 +0000
-Message-ID: <554527.patch.9803f69478c9@nixpkgs.nixlore.dev>
-In-Reply-To: <554527@nixpkgs.nixlore.dev>
-References: <554527@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hevi: 1.1.0 -> 1.1.0-unstable-2026-05-03, zig_0_13 -> zig_0_16
+Date: Thu, 20 Aug 2026 00:01:21 +0000
+Message-ID: <554528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554527/commits/9803f69478c91116ebb02b2675524e131957c55b
-X-GitHub-Login: RungChungo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554528
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Rafael Ieda <60272+iedame@users.noreply.github.com>
----
- pkgs/by-name/bo/bolt-launcher/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+diff: https://codeberg.org/arnauc/hevi/compare/v1.1.0...3c6f08ec73ac56673321f0449d4ae0a74b7674a9
 
-diff --git a/pkgs/by-name/bo/bolt-launcher/package.nix b/pkgs/by-name/bo/bolt-launcher/package.nix
-index a68b71daeb34..1322f4f4c510 100644
---- a/pkgs/by-name/bo/bolt-launcher/package.nix
-+++ b/pkgs/by-name/bo/bolt-launcher/package.nix
-@@ -25,6 +25,7 @@
-   buildFHSEnv,
-   makeDesktopItem,
-   copyDesktopItems,
-+  nix-update-script,
-   enableRS3 ? false,
- }:
- let
-@@ -111,8 +112,6 @@ in
- buildFHSEnv {
-   inherit (bolt) pname version;
- 
--  passthru.originalSrc = bolt.src;
--
-   targetPkgs =
-     pkgs:
-     [ bolt ]
-@@ -151,15 +150,19 @@ buildFHSEnv {
-     ln -s ${bolt}/share/icons/hicolor/256x256/apps/*.png $out/share/icons/hicolor/256x256/apps/
-   '';
- 
-+  passthru = {
-+    inherit (bolt) src;
-+    unwrapped = bolt;
-+    updateScript = nix-update-script { };
-+  };
-+
-   runScript = "${bolt.name}";
- 
-   meta = {
-     homepage = "https://codeberg.org/Adamcake/Bolt";
-     changelog = "https://codeberg.org/Adamcake/Bolt/releases/tag/${bolt.version}";
-     description = "Alternative launcher for RuneScape";
--    longDescription = ''
--      Bolt Launcher supports HDOS/RuneLite by default with an optional feature flag for RS3 (enableRS3).
--    '';
-+    longDescription = "Bolt Launcher supports HDOS/RuneLite by default with an optional feature flag for RS3 (enableRS3).";
-     license = lib.licenses.agpl3Plus;
-     maintainers = with lib.maintainers; [
-       nezia
+zig 0.13 will soon be removed from nixpkgs as it depends on llvm 18. hevi needs to be updated to a newer zig version, and this has been done upstream, but a release has not yet been cut. accordingly, we update to the latest upstream commit in order to get support for zig 0.16.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`. (looking at some elf binaries seems to work fine)
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554528
+base-commit: 7d35650dc20cd6ffa5633deeea2549c605c8ee7e
