@@ -1,19 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "soywod" <soywod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mesa: 26.2.0 can hard-hang Intel iGPUs (i915) with certain apps (e.g. firefox, WezTerm)
-Date: Thu, 20 Aug 2026 05:55:27 +0000
-Message-ID: <553285.c5351977989@nixpkgs.nixlore.dev>
-In-Reply-To: <553285@nixpkgs.nixlore.dev>
-References: <553285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] himalaya: 2.0.0 -> 2.1.0
+Date: Thu, 20 Aug 2026 07:13:45 +0000
+Message-ID: <553426.rc3819389795@nixpkgs.nixlore.dev>
+In-Reply-To: <553426.rc3814653295@nixpkgs.nixlore.dev>
+References: <553426@nixpkgs.nixlore.dev> <553426.rc3814653295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553285#issuecomment-5351977989
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553426#discussion_r3819389795
+X-GitHub-Login: soywod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/mesa/mesa/-/compare/mesa-26.2.0...26.2 contains
-```
-c2b3fa93ec6 nir: Set info->fs.color_is_dual_source for DUAL_SRC_BLEND var locations
-```
-which should fix the linked issue, I think.  It should be contained in 26.2.1 which got delayed upstream but should happen in about half a day.
+> diff --git a/pkgs/by-name/hi/himalaya/package.nix b/pkgs/by-name/hi/himalaya/package.nix
+> @@ -14,75 +14,73 @@
+> [...]
+>        installManPage "$out"/share/man/*
+>      ''
+>      + lib.optionalString installShellCompletions ''
+> -      installShellCompletion --cmd himalaya \
+> -        --bash "$out"/share/completions/himalaya.bash \
+> -        --fish "$out"/share/completions/himalaya.fish \
+> -        --zsh "$out"/share/completions/_himalaya
+> +      installShellCompletion --cmd ${finalAttrs.pname} \
+
+Very good point. I think using exe is the safest, I will go for it!
