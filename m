@@ -1,63 +1,71 @@
 From: "Connor Nelson" <Connor@ConnorNelson.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] python3Packages.pypcode: 3.3.3 -> 4.0.0
-Date: Thu, 20 Aug 2026 23:03:07 +0000
-Message-ID: <554851.patch.e0d41f2b03d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] python3Packages.archinfo: 9.2.154 -> 10.0.4
+Date: Thu, 20 Aug 2026 23:03:08 +0000
+Message-ID: <554851.patch.6454b1789ddc@nixpkgs.nixlore.dev>
 In-Reply-To: <554851@nixpkgs.nixlore.dev>
 References: <554851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554851/commits/e0d41f2b03d37048643422501f8e479a4cab06c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554851/commits/6454b1789ddc968ae63693596379114ccff26bd7
 X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to the version required by angr 10.
+Keep the architecture definitions in sync with angr.
 
-https://github.com/angr/pypcode/releases/tag/v4.0.0
+https://github.com/angr/archinfo/releases/tag/v10.0.4
 
 Assisted-by: OpenAI Codex (GPT-6)
 ---
- pkgs/development/python-modules/pypcode/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ .../python-modules/archinfo/default.nix        | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pypcode/default.nix b/pkgs/development/python-modules/pypcode/default.nix
-index ca01377ca14e..36895f73ace3 100644
---- a/pkgs/development/python-modules/pypcode/default.nix
-+++ b/pkgs/development/python-modules/pypcode/default.nix
-@@ -6,19 +6,22 @@
-   nanobind,
-   pytest-cov-stub,
+diff --git a/pkgs/development/python-modules/archinfo/default.nix b/pkgs/development/python-modules/archinfo/default.nix
+index 6a047838ef0b..fa90d564821c 100644
+--- a/pkgs/development/python-modules/archinfo/default.nix
++++ b/pkgs/development/python-modules/archinfo/default.nix
+@@ -1,6 +1,5 @@
+ {
+   lib,
+-  backports-strenum,
+   buildPythonPackage,
+   fetchFromGitHub,
    pytestCheckHook,
-+  pythonOlder,
+@@ -8,9 +7,11 @@
    setuptools,
  }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "pypcode";
--  version = "3.3.3";
-+  version = "4.0.0";
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "archinfo";
+-  version = "9.2.154";
++  # Keep angr-management, angr, archinfo, cle, and pyvex in sync.
++  # nixpkgs-update: no auto update
++  version = "10.0.4";
    pyproject = true;
  
-+  disabled = pythonOlder "3.12";
-+
+   disabled = pythonOlder "3.12";
+@@ -18,8 +19,8 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "angr";
-     repo = "pypcode";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-m3Ee1n6TIbcihTwz1ihpn10gC1YsSlFO17Gj0QVya2A=";
-+    hash = "sha256-OwnwgN2/MElH7SOwauS/hfVkgwAd0uMH0y00Ydkq+8I=";
+     repo = "archinfo";
+-    tag = "v${version}";
+-    hash = "sha256-Vks7Rjd8x2zeHnJPs0laH56S4b8pnR1cK82SpK+XOgE=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-9RcBo7OEU6KUtYJNz3oaDCbdafdh2HqkLBKUS4+PKF0=";
    };
  
-   build-system = [
-@@ -48,6 +51,9 @@ buildPythonPackage (finalAttrs: {
-       asl20
-       zlib
-     ];
--    maintainers = with lib.maintainers; [ feyorsh ];
+   build-system = [ setuptools ];
+@@ -32,6 +33,9 @@ buildPythonPackage rec {
+     description = "Classes with architecture-specific information";
+     homepage = "https://github.com/angr/archinfo";
+     license = lib.licenses.bsd2;
+-    maintainers = with lib.maintainers; [ fab ];
 +    maintainers = with lib.maintainers; [
 +      connornelson
-+      feyorsh
++      fab
 +    ];
    };
- })
+-}
++})
