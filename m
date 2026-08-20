@@ -1,27 +1,30 @@
-From: "raducu427" <raducu427@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] sweet plasma style theme for kde
-Date: Thu, 20 Aug 2026 13:50:57 +0000
-Message-ID: <554080.rc3822152725@nixpkgs.nixlore.dev>
-In-Reply-To: <554080.rc3816934883@nixpkgs.nixlore.dev>
-References: <554080@nixpkgs.nixlore.dev> <554080.rc3816934883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atmos: 1.225.0 -> 1.226.0
+Date: Thu, 20 Aug 2026 14:05:36 +0000
+Message-ID: <554552.c5356989950@nixpkgs.nixlore.dev>
+In-Reply-To: <554552@nixpkgs.nixlore.dev>
+References: <554552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554080#discussion_r3822152725
-X-GitHub-Login: raducu427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554552#issuecomment-5356989950
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sk/sweet-kde/package.nix b/pkgs/by-name/sk/sweet-kde/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    runHook preBuild
-> +    mkdir -p plasma/desktoptheme/Sweet
-> +    mv dialogs plasma/desktoptheme/Sweet/dialogs
-> +    mv icons plasma/desktoptheme/Sweet/icons
-> +    mv preview plasma/desktoptheme/Sweet/preview
-> +    mv widgets plasma/desktoptheme/Sweet/widgets
-> +    mv colors plasma/desktoptheme/Sweet/colors
-> +    mv metadata.desktop plasma/desktoptheme/Sweet/metadata.desktop
+@nevivurn wants to merge this PR.
 
-Yes, of course. I'll do that.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nevivurn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nevivurn is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
