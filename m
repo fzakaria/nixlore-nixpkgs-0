@@ -1,31 +1,49 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "temidaradev" <temidaradev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curl-impersonate: fix dylib install name on darwin
-Date: Thu, 20 Aug 2026 18:01:19 +0000
-Message-ID: <554592.c5359764953@nixpkgs.nixlore.dev>
-In-Reply-To: <554592@nixpkgs.nixlore.dev>
-References: <554592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kopuz: 0.14.0 -> 0.15.1
+Date: Thu, 20 Aug 2026 18:04:19 +0000
+Message-ID: <554769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554592#issuecomment-5359764953
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554769
+X-GitHub-Login: temidaradev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+updated kopuz to v0.15.1 from v0.14.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+## Things done
 
-Command: `nixpkgs-review pr 554592 -p curl-impersonate -p python3Packages.curl-cffi`
-Commit: [`d8cc4662f1aa9cecd143052250d6cd7cb4c0aa55`](https://github.com/NixOS/nixpkgs/commit/d8cc4662f1aa9cecd143052250d6cd7cb4c0aa55) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d8cc4662f1aa9cecd143052250d6cd7cb4c0aa55..pull/554592/head))
-Merge: [`45620feb8db46bbb428d841b0f6c586228c7e603`](https://github.com/NixOS/nixpkgs/commit/45620feb8db46bbb428d841b0f6c586228c7e603)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/32400060215/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- curl-impersonate
-- python3Packages.curl-cffi
+GitHub: https://github.com/NixOS/nixpkgs/pull/554769
+base-commit: 8abf18e3ad8758c9ac4b0cb1332fc98c68637f73
