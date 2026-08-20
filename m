@@ -1,15 +1,24 @@
-From: "joshprk" <joshprk@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonup-rs: modernize
-Date: Thu, 20 Aug 2026 22:23:55 +0000
-Message-ID: <554584.c5362752270@nixpkgs.nixlore.dev>
-In-Reply-To: <554584@nixpkgs.nixlore.dev>
-References: <554584@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] linuxKernel.kernels.linux_zen: 7.1.8 -> 7.1.9
+Date: Thu, 20 Aug 2026 22:24:12 +0000
+Message-ID: <554838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554584#issuecomment-5362752270
-X-GitHub-Login: joshprk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554838
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, might be out of the loop - is there recent guidance on using `fetchFromGitHub` instead of `fetchCrate`?
+Bot-based backport to `release-26.05`, triggered by a label in #554759.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554838
+base-commit: 5d92f0f1e054fcf460d10fc2c4ea4883c95b9fef
