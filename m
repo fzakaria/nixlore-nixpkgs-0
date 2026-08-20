@@ -1,49 +1,51 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-tools: 2026.1 -> 2026.2
-Date: Thu, 20 Aug 2026 15:01:59 +0000
-Message-ID: <554715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-tools: 2026.1 -> 2026.2
+Date: Thu, 20 Aug 2026 15:02:00 +0000
+Message-ID: <554715.patch.1626a2e09773@nixpkgs.nixlore.dev>
+In-Reply-To: <554715@nixpkgs.nixlore.dev>
+References: <554715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554715/commits/1626a2e097732de39347c05f2f84396ef442eaa1
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/dominikh/go-tools/compare/2026.1...2026.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/dominikh/go-tools/releases/tag/2026.2
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554715
-base-commit: 676bb8b57661ab9b36ca576e0910eff919a6a180
+ pkgs/by-name/go/go-tools/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/go/go-tools/package.nix b/pkgs/by-name/go/go-tools/package.nix
+index e6ec28e93449..43f71b50178b 100644
+--- a/pkgs/by-name/go/go-tools/package.nix
++++ b/pkgs/by-name/go/go-tools/package.nix
+@@ -6,21 +6,22 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "go-tools";
+-  version = "2026.1";
++  version = "2026.2";
+ 
+   src = fetchFromGitHub {
+     owner = "dominikh";
+     repo = "go-tools";
+-    rev = finalAttrs.version;
+-    sha256 = "sha256-cj/pHKwp7eGuOO1zhv5bFmuPHgsFytktLQmihhdYkfY=";
++    tag = finalAttrs.version;
++    sha256 = "sha256-VAiruj8dpN2LnJ8+V4YRpkht0Igl7teakqqickBxiWs=";
+   };
+ 
+-  vendorHash = "sha256-Wu8+e0r0bkztLbxekbHktoKjg6c8q7ls5APSEdO8CKs=";
++  vendorHash = "sha256-3no4wPqFG0RfSsWB0z8EYxeoZ30t+Zf7ZayzFCLEm2A=";
+ 
+   excludedPackages = [ "website" ];
+ 
+   meta = {
+     description = "Collection of tools and libraries for working with Go code, including linters and static analysis";
++    changelog = "https://github.com/dominikh/go-tools/releases/tag/${finalAttrs.src.tag}";
+     homepage = "https://staticcheck.io";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [
