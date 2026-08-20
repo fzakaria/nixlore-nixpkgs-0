@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-js-asset: 4.0.1 -> 4.0.2
-Date: Thu, 20 Aug 2026 14:23:53 +0000
-Message-ID: <554691.merged.1787235833@nixpkgs.nixlore.dev>
-In-Reply-To: <554691@nixpkgs.nixlore.dev>
-References: <554691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deepmerge: 2.1.0 -> 3.0
+Date: Thu, 20 Aug 2026 14:24:42 +0000
+Message-ID: <554704.merged.1787235882@nixpkgs.nixlore.dev>
+In-Reply-To: <554704@nixpkgs.nixlore.dev>
+References: <554704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554704
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e87af0c2de0fa5a04431b597bf9bd6fa1bfa885.
+Merged into master as a5d8ac68d5ffdee5406286ee751d101548d16470.
