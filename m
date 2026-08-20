@@ -1,218 +1,143 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "lnk3" <lnk3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] electron_{41,42,43}: updates
-Date: Thu, 20 Aug 2026 18:20:50 +0000
-Message-ID: <554656.c5359972160@nixpkgs.nixlore.dev>
-In-Reply-To: <554656@nixpkgs.nixlore.dev>
-References: <554656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Chaptarr nixos module init
+Date: Thu, 20 Aug 2026 18:22:31 +0000
+Message-ID: <554773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554656#issuecomment-5359972160
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554773
+X-GitHub-Login: lnk3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I tested it for some days, seems to work.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The package still hasn't a wiki available: https://wiki.chaptarr.com/ should be here soon enough.
+The package will be in nixpkgs after #550891
+If you want audiobook conversion you are also interested in this pr getting merged: #550892 it's for m4b-tool which you can add with the `extraPackages` option.
 
-Command: `nixpkgs-review pr 554656`
-Commit: `b38e8b1347ea286dd64305f3ec09c81b6420d878`
-
----
-### `x86_64-linux`
-
-  :x: 6 packages failed to build:
-
-- anytype
-- ddm
-- fastmail-desktop
-- session-desktop
-- silverfort-client
-- voicevox
-
-  :white_check_mark: 159 packages built:
-
-- actual-client
-- affine
-- affine-bin
-- antares
-- antimatter-dimensions
-- aonsoku
-- appium-inspector
-- awakened-poe-trade
-- bilibili
-- bitfocus-companion
-- bitwarden-desktop
-- bitwarden-directory-connector
-- blockbench
-- breaktimer
-- breitbandmessung
-- bruno
-- bs-manager
-- camunda-modeler
-- caprine
-- chatd
-- cheating-daddy
-- deezer-desktop
-- deltachat-desktop
-- dopamine
-- drawio
-- drawio-headless
-- electron (electron_41)
-- electron-bin (electron_41-bin)
-- electron-chromedriver (electron-chromedriver_41)
-- electron-chromedriver_42
-- electron-chromedriver_43
-- electron-fiddle
-- electron_42
-- electron_42-bin
-- electron_43
-- electron_43-bin
-- element-desktop
-- ente-desktop
-- equibop
-- expresslrs-configurator
-- fcast-receiver
-- feishin
-- figma-linux
-- filen-desktop
-- flaci
-- folia-major
-- folo
-- frama-c-gui
-- freetube
-- gdlauncher-carbon
-- github-desktop
-- gitify
-- gomuks-desktop
-- goofcord
-- google-chat-linux
-- graphest
-- gridtracker2
-- headlamp
-- headset
-- heroic
-- heroic-unwrapped
-- httptoolkit
-- inav-configurator
-- iptvnator
-- isabelle
-- isabelle-components.isabelle-linter
-- itch
-- ivpn-ui
-- jitsi-meet-electron
-- joplin-desktop
-- kando
-- koodo-reader
-- kopia-ui
-- kuro
-- legcord
-- losslesscut
-- lx-music-desktop
-- mailspring
-- marktext
-- mattermost-desktop
-- morgen
-- mqtt-explorer
-- mullvad-vpn
-- musicfree-desktop
-- netron
-- nix-tour
-- notion-electron
-- obsidian
-- opencode-desktop
-- openfortivpn-webview
-- openscreen
-- pandoc-drawio-filter
-- pear-desktop
-- penpot-desktop
-- picgo
-- pocket-casts
-- podman-desktop
-- pritunl-client
-- proton-pass
-- protonmail-desktop
-- pvzge
-- python313Packages.mkdocs-drawio-exporter
-- python314Packages.mkdocs-drawio-exporter
-- r2modman
-- raindrop
-- redisinsight
-- repath-studio
-- revolt-desktop
-- ride
-- rocketchat-desktop
-- rstudio
-- rstudioWrapper
-- sharedown
-- shiru
-- shogihome
-- sieve-editor-gui
-- signal-desktop
-- siyuan
-- slacky
-- slimevr
-- solidtime-desktop
-- sparkle
-- splayer
-- standardnotes
-- stoat-desktop
-- stretchly
-- super-productivity
-- sylk
-- t3code
-- teams-for-linux
-- terra-station
-- tetrio-desktop
-- thorium-reader
-- threema-desktop
-- tlaps
-- trilium-desktop
-- twinejs
-- uhk-agent
-- uhk-udev-rules
-- uivonim
-- unofficial-homestuck-collection
-- vacuum-tube
-- vesktop
-- vikunja-desktop
-- vrcx
-- waypaper-engine
-- webcord
-- webcord-vencord
-- webeep-sync
-- webtorrent_desktop
-- whatsapp-electron
-- wire-desktop
-- yandex-music
-- ytdownloader
-- ytmdesktop
-- z-library-desktop
-- zennotes-desktop
-- zepp-simulator
-- zulip
+I'm pinging the servarr maintainers: @Stunkymonkey @haylinmoore @rhoriguchi
+found with `git log --format='%ae' -- nixos/modules/services/misc/servarr/ | sort -u | parallel "grep {} maintainers/maintainer-list.nix" --after-context 1 | grep "github ="`
 
 ---
 
-session-desktop
-<pre>Progress: resolved 1254, reused 230, downloaded 0, added 0
-Progress: resolved 1254, reused 231, downloaded 0, added 0
-Progress: resolved 1254, reused 1091, downloaded 0, added 0
-Progress: resolved 1254, reused 1252, downloaded 0, added 0
-Progress: resolved 1254, reused 1253, downloaded 0, added 0
- ERR_PNPM_MISSING_TARBALL_INTEGRITY  Cannot install package &quot;@emoji-mart/data@https://github.com/session-foundation/session-emoji-mart/releases/download/v5.6.0/emoji-mart-data-v1.2.1.tgz&quot;: its lockfile entry has no &quot;integrity&quot; field, so pnpm cannot verify the downloaded tarball.
+You can use the following nixos vm to try chaptarr:
+```nix
+# nix-build '<nixpkgs/nixos>' -A vm -I nixpkgs=$(pwd) -I nixos-config=$(pwd)/test-chaptarr.nix && QEMU_NET_OPTS="hostfwd=tcp::8789-:8789" ./result/bin/run-nixos-vm -nographic
+{ pkgs, ... }:
+{
+  imports = [
+    ./nixos/modules/services/misc/servarr/chaptarr.nix
+  ];
 
-The lockfile may be corrupted or have been tampered with. Restore it from a trusted source, or delete it and re-run installation without --frozen-lockfile to regenerate.
-Progress: resolved 1254, reused 1253, downloaded 0, added 0
+  boot.loader.grub.enable = true;
+  fileSystems."/" = {
+    device = "/dev/vda";
+    fsType = "ext4";
+  };
+  users.users.root.initialPassword = "test";
+  system.stateVersion = "26.11";
+  documentation.man.enable = false;
+  environment.systemPackages = with pkgs; [
+    tcpdump
+    tmux
+    screen
+    sqlit-tui
+    tree
+    inotify-tools
+  ];
 
-ERROR: pnpm failed to install dependencies
+  services.chaptarr = {
+    enable = true;
+    openFirewall = true;
+    extraReadWritePaths = [
+      "/data/media"
+    ];
+    settings = {
+      # postgres.host = "localhost";
+      # postgres.user = "chaptarr";
+      # server = {
+      #   bindAddress = "*";
+      #   port = 1234;
+      #   sslPort = 1234;
+      #   enableSsl = true;
+      #   launchBrowser = false;
+      #   apiKey = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+      #   authenticationMethod = "None";
+      #   authenticationRequired = "Disabled";
+      #   authCookieStamp = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
+      #   oidcAuthority = "cccc";
+      #   oidcClientId = "cccc";
+      #   oidcClientSecret = "dddd";
+      #   oidcScopes = "openid profile something";
+      #   oidcAllowedEmails = "asdfasdf@asf.com";
+      #   oidcAllowedEmailDomains = "asdfasdfsd";
+      #   oidcRequireEmailVerified = false;
+      #   oidcAllowAnyVerifiedUser = true;
+      #   plexAuthUserId = "asdfasdfasklfdjask";
+      #   plexAuthUsername = "asfdasdf";
+      #   branch = "develop";
+      #   logLevel = "trace";
+      #   sslCertPath = "/hello";
+      #   sslCertPassword = "asdfa";
+      #   urlBase = "/";
+      #   instanceName = "Chaptarring";
+      #   installationId = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+      # };
+    };
+  };
 
-If you see ERR_PNPM_NO_OFFLINE_TARBALL above this, follow these to fix the issue:
-1. Set pnpmDeps.hash to &quot;&quot; (empty string)
-2. Build the derivation and wait for it to fail with a hash mismatch
-3. Copy the &#x27;got: sha256-&#x27; value back into the pnpmDeps.hash field
+  services.transmission.enable = true;
+  services.transmission.package = pkgs.transmission_4;
+  services.transmission.openFirewall = true;
+  services.transmission.openRPCPort = true;
+  services.transmission.settings.download-dir = "/data/media/downloads";
+  systemd.services.transmission = {
+    wants = [ "network-online.target" ];
+    after = [ "network-online.target" ];
+  };
 
-If you see ERR_PNPM_LOCKFILE_CONFIG_MISMATCH above this, try changing the pnpm version
-Found &#x27;pnpm&#x27; with version &#x27;10.34.5&#x27;
-</pre>
+  systemd.tmpfiles.settings."10-test-media" = {
+    "/data/media".d = {
+      user = "chaptarr";
+      group = "chaptarr";
+      mode = "0755";
+    };
+  };
+}
+```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554773
+base-commit: 910affa55b97b4a88a4e32f6159a8b4adcc3365b
