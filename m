@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-zfs-exporter: 2.4.0 -> 2.4.1
-Date: Thu, 20 Aug 2026 17:08:16 +0000
-Message-ID: <554238.r4985420233@nixpkgs.nixlore.dev>
-In-Reply-To: <554238@nixpkgs.nixlore.dev>
-References: <554238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmowgli: 2.1.3-unstable-2024-04-01 -> 2.1.3-unstable-2026-08-12
+Date: Thu, 20 Aug 2026 17:08:32 +0000
+Message-ID: <554246.r4985422439@nixpkgs.nixlore.dev>
+In-Reply-To: <554246@nixpkgs.nixlore.dev>
+References: <554246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554238#pullrequestreview-4985420233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554246#pullrequestreview-4985422439
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
