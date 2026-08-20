@@ -1,27 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsignal-jni: move env variables into env
-Date: Thu, 20 Aug 2026 22:13:47 +0000
-Message-ID: <554442.c5362637185@nixpkgs.nixlore.dev>
-In-Reply-To: <554442@nixpkgs.nixlore.dev>
-References: <554442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [trivial] python3Packages.udsoncan: enable automatic updates
+Date: Thu, 20 Aug 2026 22:14:58 +0000
+Message-ID: <554243.r4987926679@nixpkgs.nixlore.dev>
+In-Reply-To: <554243@nixpkgs.nixlore.dev>
+References: <554243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554442#issuecomment-5362637185
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554243#pullrequestreview-4987926679
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, "hidden" is maybe a bit too strong; it's not a top-level derivation but at least it's reachable through named attributes. I like it a lot more than derivations that only live in a let binding, e.g. something like
+Approved.
 
-```
-let
-  foo = mkDerivation { ... };
-in
-  bar = mkDerivation {
-    nativeBuildInputs = [ foo ];
-    ...
-  };
-```
-
-or the `signal-cli` package if `libsignal-jni` had only been referenced in the stringified way in the `installPhase`, without also being included in the `passthru`.
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
