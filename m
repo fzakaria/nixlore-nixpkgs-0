@@ -1,54 +1,44 @@
-From: "zmre" <zmre@users.noreply.github.com>
+From: "Patrick Walsh" <patrick.walsh@ironcorelabs.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] herdr: 0.8.0 -> 0.8.2
-Date: Thu, 20 Aug 2026 23:20:18 +0000
-Message-ID: <554861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] herdr: 0.8.0 -> 0.8.2
+Date: Thu, 20 Aug 2026 23:20:19 +0000
+Message-ID: <554861.patch.916377a8f81a@nixpkgs.nixlore.dev>
+In-Reply-To: <554861@nixpkgs.nixlore.dev>
+References: <554861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554861/commits/916377a8f81a1cf4834e110f8fbe2666938dbc4b
 X-GitHub-Login: zmre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Herdr 0.8.0 broke a lot of keystrokes in wezterm (anything with a shift is now seen as the keystroke without the shift key). 0.8.2 fixes this.
-
-As far as I can tell, there's no 0.8.1, but the changelog from 0.8.2 [is extensive](https://github.com/herdrdev/herdr/releases).
-
-## Things done
-
-- Update `herdr` from 0.8.0 to 0.8.2
-- Updated src and cargo hashes so it builds.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554861
-base-commit: c4f3ddae758a1261bb89f645129d5d6c17318214
+ pkgs/by-name/he/herdr/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/he/herdr/package.nix b/pkgs/by-name/he/herdr/package.nix
+index c61728d73780..b2ae8bae6a4c 100644
+--- a/pkgs/by-name/he/herdr/package.nix
++++ b/pkgs/by-name/he/herdr/package.nix
+@@ -12,7 +12,7 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "herdr";
+-  version = "0.8.0";
++  version = "0.8.2";
+ 
+   __structuredAttrs = true;
+ 
+@@ -20,10 +20,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "herdrdev";
+     repo = "herdr";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-empFQ+hrnCh2JhOzQRWSCLV0YoZC3DXW3bY6k8YuJjk=";
++    hash = "sha256-sEGIN3dLZasaHob3EHscWBCIQHflMQVchYmzgsETDk4=";
+   };
+ 
+-  cargoHash = "sha256-E1lBgpTFZwNjeALeg/atwbDFL/XQbUnvCdX7ohbAHAc=";
++  cargoHash = "sha256-4VThqPwYYEsGvaOKjBeL6XAC5bnNWB6oUMWP/uXc/UQ=";
+ 
+   zigDeps = zig_0_15.fetchDeps {
+     inherit (finalAttrs) pname version;
