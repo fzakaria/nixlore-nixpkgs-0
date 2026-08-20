@@ -1,15 +1,16 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_26: 1.26.6 -> 1.26.7
-Date: Thu, 20 Aug 2026 06:06:33 +0000
-Message-ID: <554369.merged.1787205993@nixpkgs.nixlore.dev>
-In-Reply-To: <554369@nixpkgs.nixlore.dev>
-References: <554369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.curl-cffi: 0.15.0 -> 0.16.0; yt-dlp: 2026.07.04 -> 2026.08.19
+Date: Thu, 20 Aug 2026 06:16:53 +0000
+Message-ID: <554482.c5352162770@nixpkgs.nixlore.dev>
+In-Reply-To: <554482@nixpkgs.nixlore.dev>
+References: <554482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554369
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554482#issuecomment-5352162770
+X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f076f09ab54d6aaf86a6df7dd4c125c7c3581f62.
+Hours after you made this PR, yt-dlp released a new stable version: https://github.com/yt-dlp/yt-dlp/releases/tag/2026.08.19
+Can you update to that instead?
