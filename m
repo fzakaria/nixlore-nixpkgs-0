@@ -1,15 +1,15 @@
-From: "con-f-use" <con-f-use@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/services.nginx.lua.enable: can't load resty.core
-Date: Thu, 20 Aug 2026 21:47:22 +0000
-Message-ID: <554827.c5362244460@nixpkgs.nixlore.dev>
-In-Reply-To: <554827@nixpkgs.nixlore.dev>
-References: <554827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] turbovnc: 3.3 -> 3.3.1
+Date: Thu, 20 Aug 2026 21:50:09 +0000
+Message-ID: <554741.merged.1787262609@nixpkgs.nixlore.dev>
+In-Reply-To: <554741@nixpkgs.nixlore.dev>
+References: <554741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554827#issuecomment-5362244460
-X-GitHub-Login: con-f-use
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554741
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Kranzes since you introduced the option in https://github.com/NixOS/nixpkgs/commit/eaffe290dd6711a1e35006d2fe09ad27614a2aac.
+Merged into master as 5d24cae0c7d3e7f506c345e7734ac937660b40af.
