@@ -1,35 +1,55 @@
-From: "Duncan Steele" <steeleduncan@hotmail.com>
+From: "sopyb" <sopyb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] maintainers: remove steeleduncan
-Date: Fri, 21 Aug 2026 13:09:26 +0000
-Message-ID: <555058.patch.731e1ae9144e@nixpkgs.nixlore.dev>
-In-Reply-To: <555058@nixpkgs.nixlore.dev>
-References: <555058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] emerald-legacy-launcher{,-unwrapped}: init at 1.6.1
+Date: Fri, 21 Aug 2026 13:12:07 +0000
+Message-ID: <555059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555058/commits/731e1ae9144ee7d89250368092bc5fb49db80824
-X-GitHub-Login: steeleduncan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555059
+X-GitHub-Login: sopyb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ------
- 1 file changed, 6 deletions(-)
+My best attempt at packaging the [Emerald Launcher](https://github.com/LCE-Hub/LCE-Emerald-Launcher), a launcher for Minecraft Legacy Console Edition.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 58100d013c3b..3e80d36a8f46 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -27393,12 +27393,6 @@
-     name = "Steven Allen";
-     keys = [ { fingerprint = "327B 20CE 21EA 68CF A774  8675 7C92 3221 5899 410C"; } ];
-   };
--  steeleduncan = {
--    email = "steeleduncan@hotmail.com";
--    github = "steeleduncan";
--    githubId = 866573;
--    name = "Duncan Steele";
--  };
-   steell = {
-     email = "steve@steellworks.com";
-     github = "Steell";
+I downloaded and ran all versions available in the launcher, so to my knowledge, everything works as expected.
+
+I looked into other packages to get used to the structure along with reading the docs. Packages I took inspiration from are mainly `zulip`, `heroic{,-unwrapped}`, and `mpv{,-unwrapped}`, along with the flake in the Emerald Launcher repo.
+
+I built the unwrapped version on my headless aarch64 linux VPS without issues but I couldn't test it further than that.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555059
+base-commit: 228d4ec0e294615c6ce1fe97d4b7a4bd0d4d4986
