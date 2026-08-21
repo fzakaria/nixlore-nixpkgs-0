@@ -1,27 +1,15 @@
 From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cbmc: 6.10.0 -> 6.11.0
-Date: Fri, 21 Aug 2026 11:30:55 +0000
-Message-ID: <554971.c5369280899@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2026 11:32:06 +0000
+Message-ID: <554971.c5369294428@nixpkgs.nixlore.dev>
 In-Reply-To: <554971@nixpkgs.nixlore.dev>
 References: <554971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554971#issuecomment-5369280899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554971#issuecomment-5369294428
 X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 554971`
-Commit: `1a93c4914dfa7456342983b070febce49b445041`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cbmc
+@NixOS/nixpkgs-merge-bot merge
