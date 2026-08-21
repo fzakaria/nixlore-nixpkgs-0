@@ -1,63 +1,51 @@
-From: "Krysteq" <justkrysteq@proton.me>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zennotes-desktop: 2.31.0 -> 2.35.0, electron 41 -> 42
-Date: Fri, 21 Aug 2026 19:04:30 +0000
-Message-ID: <555166.patch.fe1adbe6cf95@nixpkgs.nixlore.dev>
-In-Reply-To: <555166@nixpkgs.nixlore.dev>
-References: <555166@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] actual-client: bump electron to v42
+Date: Fri, 21 Aug 2026 19:04:49 +0000
+Message-ID: <555167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555166/commits/fe1adbe6cf953f1dc38efead4f0e79ac77bac53c
-X-GitHub-Login: justkrysteq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555167
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zennotes-desktop/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+See https://github.com/NixOS/nixpkgs/issues/555100 and https://github.com/actualbudget/actual/issues/8767
 
-diff --git a/pkgs/by-name/ze/zennotes-desktop/package.nix b/pkgs/by-name/ze/zennotes-desktop/package.nix
-index ca3a3eaa200e..b956b446b8ea 100644
---- a/pkgs/by-name/ze/zennotes-desktop/package.nix
-+++ b/pkgs/by-name/ze/zennotes-desktop/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   makeDesktopItem,
-   copyDesktopItems,
--  electron_41,
-+  electron_42,
-   makeBinaryWrapper,
-   nix-update-script,
- 
-@@ -13,14 +13,14 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "zennotes-desktop";
--  version = "2.31.0";
--  npmDepsHash = "sha256-3PvR/WcQj3Eu0qr4o+MNY+rH5SIAgLVhbHk14vzjX/Q=";
-+  version = "2.35.0";
-+  npmDepsHash = "sha256-N2boTCIA+Ca//mEVAhTeiI33GPY8NEPCBdK2xdWKl9I=";
- 
-   src = fetchFromGitHub {
-     owner = "ZenNotes";
-     repo = "zennotes";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iptW9Pplvh8hGZcEXGAm1oC1y/5NOefbjHlYrft443o=";
-+    hash = "sha256-Q65CabiBg/azmHoJWQILThtaHcTPvdquVeyrnGh1qbg=";
-   };
- 
-   npmWorkspace = "apps/desktop";
-@@ -47,11 +47,11 @@ buildNpmPackage (finalAttrs: {
-     done
- 
-     mkdir -p $out/bin
--    makeWrapper ${electron_41}/bin/electron $out/bin/zennotes-desktop \
-+    makeWrapper ${electron_42}/bin/electron $out/bin/zennotes-desktop \
-       --add-flags "$out/lib/node_modules/zennotes-monorepo/apps/desktop"
- 
-     ${lib.optionalString installCli ''
--      makeWrapper ${electron_41}/libexec/electron/electron $out/bin/zn \
-+      makeWrapper ${electron_42}/libexec/electron/electron $out/bin/zn \
-         --set ELECTRON_RUN_AS_NODE 1 \
-         --add-flags "$out/lib/node_modules/zennotes-monorepo/apps/desktop/out/main/cli.js"
-     ''}
+The app seems to work fine, did not test it thoroughly, though
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy]. No AI used
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555167
+base-commit: 2657043f2537984f79aa443d3d4175bfa333fb0d
