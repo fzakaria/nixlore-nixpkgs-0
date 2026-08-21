@@ -1,39 +1,44 @@
-From: "derekpovah" <derekpovah@users.noreply.github.com>
+From: "Derek Povah" <derek@derekpovah.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cliamp: build with same ldflags as project makefile
-Date: Fri, 21 Aug 2026 16:08:52 +0000
-Message-ID: <555123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cliamp: build with same ldflags as project makefile
+Date: Fri, 21 Aug 2026 16:08:53 +0000
+Message-ID: <555123.patch.3c20022a66f8@nixpkgs.nixlore.dev>
+In-Reply-To: <555123@nixpkgs.nixlore.dev>
+References: <555123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555123/commits/3c20022a66f801631f2b6db4e9ad3c297909d917
 X-GitHub-Login: derekpovah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds cliamp with the same ldflags the project Makefile uses.
-
-Resolves the issue where `cliamp --version` returns an error.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555123
-base-commit: 2039f9169bbe9339add61b69528e23c6421370df
+ pkgs/by-name/cl/cliamp/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/by-name/cl/cliamp/package.nix b/pkgs/by-name/cl/cliamp/package.nix
+index 25812ca0bb5f..f001ba3f80e4 100644
+--- a/pkgs/by-name/cl/cliamp/package.nix
++++ b/pkgs/by-name/cl/cliamp/package.nix
+@@ -12,6 +12,7 @@
+   ffmpeg,
+   flac,
+   yt-dlp,
++  versionCheckHook,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+@@ -27,6 +28,13 @@ buildGoModule (finalAttrs: {
+ 
+   vendorHash = "sha256-KYjP6qEINdSlcDSEMKxMwDfXzuQPAQSe4oZh+o4PrFs=";
+ 
++  ldflags = [
++    "-s"
++    "-X main.version=${finalAttrs.version}"
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
+   nativeBuildInputs = [
+     pkg-config
+     makeWrapper
