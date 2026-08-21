@@ -1,32 +1,19 @@
-From: "Antoine Cotten" <hello@acotten.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] tuigreet: enable __structuredAttrs
-Date: Fri, 21 Aug 2026 02:44:40 +0000
-Message-ID: <554907.patch.319055219d2b@nixpkgs.nixlore.dev>
-In-Reply-To: <554907@nixpkgs.nixlore.dev>
-References: <554907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] localsend: 1.17.0 -> 1.18.1
+Date: Fri, 21 Aug 2026 02:46:05 +0000
+Message-ID: <554901.rc3826886698@nixpkgs.nixlore.dev>
+In-Reply-To: <554901.patch.8c7b5459fdc4@nixpkgs.nixlore.dev>
+References: <554901@nixpkgs.nixlore.dev> <554901.patch.8c7b5459fdc4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554907/commits/319055219d2ba38d50281b45b67ebd692ee232bb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554901#discussion_r3826886698
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7041f844e23e4664b4b0218d02f6e93934c06a85)
----
- pkgs/by-name/tu/tuigreet/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/lo/localsend/package.nix b/pkgs/by-name/lo/localsend/package.nix
 
-diff --git a/pkgs/by-name/tu/tuigreet/package.nix b/pkgs/by-name/tu/tuigreet/package.nix
-index d7205525edd9..23345ce3b1b2 100644
---- a/pkgs/by-name/tu/tuigreet/package.nix
-+++ b/pkgs/by-name/tu/tuigreet/package.nix
-@@ -10,6 +10,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tuigreet";
-   version = "0.11.0";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "tuigreet";
-     repo = "tuigreet";
+The `update.sh` here does more things such as updating the `pubspec.lock.json`, but something is broken, thus blocking the [update bot](https://nix-community.github.io/nixpkgs-update/details/)
+
+Please see logs at: https://nixpkgs-update-logs.nix-community.org/localsend/2026-08-18.log
