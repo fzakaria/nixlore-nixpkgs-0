@@ -1,53 +1,30 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/containers: fixup 21e032ff9522
-Date: Fri, 21 Aug 2026 08:53:16 +0000
-Message-ID: <554983.patch.374555fd645f@nixpkgs.nixlore.dev>
-In-Reply-To: <554983@nixpkgs.nixlore.dev>
-References: <554983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] lucida-downloader: 0.8.0 -> 0.9.0
+Date: Fri, 21 Aug 2026 08:53:23 +0000
+Message-ID: <554982.c5367737557@nixpkgs.nixlore.dev>
+In-Reply-To: <554982@nixpkgs.nixlore.dev>
+References: <554982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554983/commits/374555fd645f2472b5ee3ec07081edd35c13ee51
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554982#issuecomment-5367737557
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/nixos-containers.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@jelni wants to merge this PR.
 
-diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
-index dc53276edacd..9b595b030024 100644
---- a/nixos/modules/virtualisation/nixos-containers.nix
-+++ b/nixos/modules/virtualisation/nixos-containers.nix
-@@ -526,7 +526,7 @@ let
- 
-   # Parses an IP address with an optional prefix
-   ipFromString =
--    str:
-+    str: defaultPrefix:
-     let
-       segments = lib.splitString "/" str;
-       prefix = lib.elemAt segments 1;
-@@ -534,7 +534,7 @@ let
-     in
-     {
-       address = lib.head segments;
--      prefixLength = if hasPrefix then builtins.fromJSON prefix else 32;
-+      prefixLength = if hasPrefix then builtins.fromJSON prefix else defaultPrefix;
-     };
- 
- in
-@@ -610,10 +610,10 @@ in
-                                 networking.interfaces = lib.mkIf config.privateNetwork (
-                                   lib.mkMerge [
-                                     (lib.mkIf (config.localAddress != null) {
--                                      eth0.ipv4.addresses = [ (ipFromString config.localAddress) ];
-+                                      eth0.ipv4.addresses = [ (ipFromString config.localAddress 32) ];
-                                     })
-                                     (lib.mkIf (config.localAddress6 != null) {
--                                      eth0.ipv6.addresses = [ (ipFromString config.localAddress6) ];
-+                                      eth0.ipv6.addresses = [ (ipFromString config.localAddress6 128) ];
-                                     })
-                                   ]
-                                 );
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jelni is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jelni is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
