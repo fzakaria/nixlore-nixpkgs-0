@@ -1,38 +1,81 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] containerlab: 0.78.0 -> 0.78.2
-Date: Fri, 21 Aug 2026 12:27:46 +0000
-Message-ID: <555043.patch.6f02cb73f49a@nixpkgs.nixlore.dev>
-In-Reply-To: <555043@nixpkgs.nixlore.dev>
-References: <555043@nixpkgs.nixlore.dev>
+Subject: glib: setup hook relocates GSettings schemas but never compiles them
+Date: Fri, 21 Aug 2026 12:29:32 +0000
+Message-ID: <555044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555043/commits/6f02cb73f49abbeb173f2acb30b61d24071402df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555044
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/containerlab/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Problem
 
-diff --git a/pkgs/by-name/co/containerlab/package.nix b/pkgs/by-name/co/containerlab/package.nix
-index 188ab637648e..8a7d6f33b601 100644
---- a/pkgs/by-name/co/containerlab/package.nix
-+++ b/pkgs/by-name/co/containerlab/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "containerlab";
--  version = "0.78.0";
-+  version = "0.78.2";
- 
-   src = fetchFromGitHub {
-     owner = "srl-labs";
-     repo = "containerlab";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-e2TaBoC4kzwron1FXeb78V7BkYujdjgfZ8DNBhrL6Tw=";
-+    hash = "sha256-dDIG3Hfx24H9AkzSFgwzPeNeoX89kO2RzW8iNyKyrC0=";
-   };
- 
-   vendorHash = "sha256-kRBYjxirApj91hNBz3a+NyRm8SqRTVeQQCz+JFsKY0U=";
+`glib`'s setup hook relocates a package's GSettings schemas but never compiles them:
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/gl/glib/setup-hook.sh
+
+```bash
+glibPostInstallHook() {
+    # Move gschemas in case the install flag didn't help
+    if [ -d "$prefix/share/glib-2.0/schemas" ]; then
+        mkdir -p "${!outputLib}/share/gsettings-schemas/$name/glib-2.0"
+        mv "$prefix/share/glib-2.0/schemas" "${!outputLib}/share/gsettings-schemas/$name/glib-2.0/"
+    fi
+
+    addToSearchPath GSETTINGS_SCHEMAS_PATH "${!outputLib}/share/gsettings-schemas/$name"
+}
+```
+
+Nothing else in nixpkgs compiles them either, so every package has to remember to call
+`glib-compile-schemas` itself. Currently ~45 packages do, in a `postInstall`/`preFixup`
+that is identical everywhere:
+
+```nix
+postInstall = ''
+  glib-compile-schemas $out/share/glib-2.0/schemas
+'';
+```
+
+Packages using Meson usually get it for free via `gnome.post_install()`, which is
+probably why this has gone unnoticed — it is the non-Meson packages, and the Meson ones
+that do not call `gnome.post_install()`, that silently ship uncompiled schemas.
+
+Forgetting is silent at build time and only shows up at runtime:
+
+```
+GLib-GIO-ERROR **: Settings schema 'org.example.app' is not installed
+```
+
+### Proposal
+
+Compile in the hook that already relocates the schemas, since it is the one place that
+knows the final directory:
+
+```bash
+    # Compile the schemas we just relocated, so packages do not each have to
+    # remember to do it.
+    local schemaDir="${!outputLib}/share/gsettings-schemas/$name/glib-2.0/schemas"
+    if [ -z "${dontCompileGSettingsSchemas:-}" ] && [ -d "$schemaDir" ]; then
+        if [ -n "$(find "$schemaDir" -name '*.gschema.xml' -o -name '*.gschema.override' 2>/dev/null)" ]; then
+            if command -v glib-compile-schemas > /dev/null; then
+                echo "Compiling GSettings schemas in $schemaDir"
+                glib-compile-schemas "$schemaDir"
+            else
+                echo "glib setup-hook: GSettings schemas found in $schemaDir but" \
+                     "glib-compile-schemas is not on PATH; add glib to nativeBuildInputs" >&2
+            fi
+        fi
+    fi
+```
+
+### Notes
+
+- Related: #1455 proposed the per-package schema directory back in 2014 and that half was
+  implemented — this is the compilation half that never was.
+
+cc @bobby285271 @jtojnar @nekowinston @theCapypara @thunze
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/555044
