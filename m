@@ -1,67 +1,88 @@
 From: "Philippe Loctaux" <p@philippeloctaux.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] opencloud{,-production}: nix-update-script after generic packages
-Date: Fri, 21 Aug 2026 10:22:31 +0000
-Message-ID: <555011.patch.3ba849776eb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] nixos/tests: init opencloud-production, parametrize package for opencloud
+Date: Fri, 21 Aug 2026 10:22:32 +0000
+Message-ID: <555011.patch.877d140e5525@nixpkgs.nixlore.dev>
 In-Reply-To: <555011@nixpkgs.nixlore.dev>
 References: <555011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555011/commits/3ba849776eb0f2aeb2d0b8f282e8682b28ce2b9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555011/commits/877d140e5525be7709459a6610660a4aa3869d8f
 X-GitHub-Login: deadbaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-with version regex:
-- opencloud-production: update until patch release of defined major.minor
-- opencloud: update until latest release of defined major
 ---
- pkgs/by-name/op/opencloud/generic.nix    | 7 ++++++-
- pkgs/by-name/op/opencloud/package.nix    | 4 ++++
- pkgs/by-name/op/opencloud/production.nix | 4 ++++
- 3 files changed, 14 insertions(+), 1 deletion(-)
+ nixos/tests/all-tests.nix             | 11 ++++++++++-
+ nixos/tests/opencloud.nix             | 11 +++++++++--
+ pkgs/by-name/op/opencloud/generic.nix |  2 +-
+ 3 files changed, 20 insertions(+), 4 deletions(-)
 
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 4e04d0703ac6..65cdc45271e1 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1394,7 +1394,16 @@ in
+   openarena = runTest ./openarena.nix;
+   openbao = runTest ./openbao.nix;
+   openbao-agent = runTest ./openbao-agent.nix;
+-  opencloud = runTest ./opencloud.nix;
++  opencloud = runTest {
++    imports = [ ./opencloud.nix ];
++    _module.args.opencloudPackage = pkgs.opencloud;
++    _module.args.name = "opencloud";
++  };
++  opencloud-production = runTest {
++    imports = [ ./opencloud.nix ];
++    _module.args.opencloudPackage = pkgs.opencloud-production;
++    _module.args.name = "opencloud-production";
++  };
+   openldap = runTest ./openldap.nix;
+   openresty-lua = runTest ./openresty-lua.nix;
+   opensearch = discoverTests (import ./opensearch.nix);
+diff --git a/nixos/tests/opencloud.nix b/nixos/tests/opencloud.nix
+index 25bd5295f68c..f754374d80c6 100644
+--- a/nixos/tests/opencloud.nix
++++ b/nixos/tests/opencloud.nix
+@@ -1,4 +1,10 @@
+-{ lib, pkgs, ... }:
++{
++  lib,
++  pkgs,
++  name,
++  opencloudPackage,
++  ...
++}:
+ 
+ let
+   certs = import ./common/acme/server/snakeoil-certs.nix;
+@@ -49,7 +55,7 @@ let
+ in
+ 
+ {
+-  name = "opencloud";
++  inherit name;
+ 
+   meta.maintainers = with lib.maintainers; [
+     christoph-heiss
+@@ -69,6 +75,7 @@ in
+ 
+     services.opencloud = {
+       enable = true;
++      package = opencloudPackage;
+       url = "https://${domain}:9200";
+       environment = {
+         ADMIN_PASSWORD = adminPassword;
 diff --git a/pkgs/by-name/op/opencloud/generic.nix b/pkgs/by-name/op/opencloud/generic.nix
-index e97087a1d979..4099ac3f1e65 100644
+index 4099ac3f1e65..4fb43e8a77cc 100644
 --- a/pkgs/by-name/op/opencloud/generic.nix
 +++ b/pkgs/by-name/op/opencloud/generic.nix
-@@ -226,7 +226,12 @@ buildGoModule (finalAttrs: {
+@@ -225,7 +225,7 @@ buildGoModule (finalAttrs: {
+ 
    passthru = {
      inherit web idp-web;
-     tests = { inherit (nixosTests) opencloud; }; # TODO: parametrize
--    updateScript = nix-update-script { }; # TODO: nixUpdateExtraArgs
-+    updateScript = nix-update-script {
-+      extraArgs = nixUpdateExtraArgs ++ [
-+        "--version-regex"
-+        "v(${if production then lib.versions.majorMinor else lib.versions.major version}\\.[0-9.]+)"
-+      ];
-+    };
-   };
- 
-   doInstallCheck = true;
-diff --git a/pkgs/by-name/op/opencloud/package.nix b/pkgs/by-name/op/opencloud/package.nix
-index c3668d1fdcae..340cf30ff6db 100644
---- a/pkgs/by-name/op/opencloud/package.nix
-+++ b/pkgs/by-name/op/opencloud/package.nix
-@@ -6,4 +6,8 @@ import ./generic.nix {
-   webHash = "sha256-idoR5R97k5ZfYBh7vboXzg2CdbVX5TBPrpL6s1k9qPA=";
-   webPnpmDepsHash = "sha256-h2QNq51GE8qnLsvPhDobzT/8am0jzbW6Mx6tnungY/k=";
-   idpWebPnpmDepsHash = "sha256-rj6KFrzuINVpxrrel2p2iWtJVH8Zg1jrZEIAs8S+8Qs=";
-+  nixUpdateExtraArgs = [
-+    "--override-filename"
-+    "pkgs/by-name/op/opencloud/package.nix"
-+  ];
- }
-diff --git a/pkgs/by-name/op/opencloud/production.nix b/pkgs/by-name/op/opencloud/production.nix
-index 123376bb590f..82cfab6702a5 100644
---- a/pkgs/by-name/op/opencloud/production.nix
-+++ b/pkgs/by-name/op/opencloud/production.nix
-@@ -6,4 +6,8 @@ import ./generic.nix {
-   webHash = "sha256-Wg4VGweWBiTRGDRIbe4spFQB1MEC25zXZBAIa4+YttY=";
-   webPnpmDepsHash = "sha256-YEdZ5B11I6U140qam7e1TMOacRqUeINhr/TI13ddAa0=";
-   idpWebPnpmDepsHash = "sha256-pQ01vBvC29B5oxDWtt7anI5QtFbvQFFBVamQtA2WTNo=";
-+  nixUpdateExtraArgs = [
-+    "--override-filename"
-+    "pkgs/by-name/op/opencloud/production.nix"
-+  ];
- }
+-    tests = { inherit (nixosTests) opencloud; }; # TODO: parametrize
++    tests = if production then nixosTests.opencloud-production else nixosTests.opencloud;
+     updateScript = nix-update-script {
+       extraArgs = nixUpdateExtraArgs ++ [
+         "--version-regex"
