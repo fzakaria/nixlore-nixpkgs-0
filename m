@@ -1,17 +1,19 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] vscode-extensions.ocamlpro.superbol: init at 1.0.0
-Date: Fri, 21 Aug 2026 16:19:03 +0000
-Message-ID: <553241.r4995285293@nixpkgs.nixlore.dev>
-In-Reply-To: <553241@nixpkgs.nixlore.dev>
-References: <553241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: do not ask for a host shell where there is none
+Date: Fri, 21 Aug 2026 16:33:43 +0000
+Message-ID: <553075.r4995408022@nixpkgs.nixlore.dev>
+In-Reply-To: <553075@nixpkgs.nixlore.dev>
+References: <553075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553241#pullrequestreview-4995285293
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553075#pullrequestreview-4995408022
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: lucasew <lucasew@users.noreply.github.com>
+LGTM. Will you open a follow up PR to get rid of the TODOs?
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
