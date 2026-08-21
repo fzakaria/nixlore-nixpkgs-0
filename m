@@ -1,15 +1,17 @@
-From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
+From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vercel-fx: init at 0.0.4
-Date: Fri, 21 Aug 2026 17:37:54 +0000
-Message-ID: <554687.closed.1787333874@nixpkgs.nixlore.dev>
-In-Reply-To: <554687@nixpkgs.nixlore.dev>
-References: <554687@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kdePackages.kwin-x11
+Date: Fri, 21 Aug 2026 17:39:31 +0000
+Message-ID: <554754.c5373237291@nixpkgs.nixlore.dev>
+In-Reply-To: <554754@nixpkgs.nixlore.dev>
+References: <554754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554687
-X-GitHub-Login: amadejkastelic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554754#issuecomment-5373237291
+X-GitHub-Login: ilya-fedin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> not the near future, but in some future
+
+[October 14th 2026](https://community.kde.org/Plasma/Wayland_Known_Significant_Issues) is the near future I would say.
