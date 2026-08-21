@@ -1,47 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden-cli: 2026.7.0 -> 2026.8.0
-Date: Fri, 21 Aug 2026 21:42:27 +0000
-Message-ID: <555207.patch.02ca83b0c6b7@nixpkgs.nixlore.dev>
-In-Reply-To: <555207@nixpkgs.nixlore.dev>
-References: <555207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] umbriel, xdg-desktop-portal-umbriel, nixos/umbriel: init
+Date: Fri, 21 Aug 2026 21:44:41 +0000
+Message-ID: <555208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555207/commits/02ca83b0c6b7ee67f4cb2c179dae9068ed053ffe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555208
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitwarden-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Adds umbriel(https://github.com/noctalia-dev/umbriel) along with its associated xdg desktop portal(https://github.com/noctalia-dev/xdg-desktop-portal-umbriel), and a module to set up the session with the portal.
 
-diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
-index 33aa53ccbc7e..d508ee02db98 100644
---- a/pkgs/by-name/bi/bitwarden-cli/package.nix
-+++ b/pkgs/by-name/bi/bitwarden-cli/package.nix
-@@ -14,13 +14,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "bitwarden-cli";
--  version = "2026.7.0";
-+  version = "2026.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "bitwarden";
-     repo = "clients";
-     tag = "cli-v${finalAttrs.version}";
--    hash = "sha256-8PYjRa1lhs53FCfqPBqH9712X1ek02wbkI+kW5tkepE=";
-+    hash = "sha256-Kz7vy3mt4uLGA6wGtH527P5vY55UYSZtq6e8IyNJvc4=";
-   };
- 
-   postPatch = ''
-@@ -31,7 +31,7 @@ buildNpmPackage (finalAttrs: {
-   nodejs = nodejs_22;
-   npmDepsFetcherVersion = 2;
- 
--  npmDepsHash = "sha256-WRxlvkgWboO0ukUHgjC5CrfgfwnmUfDXI4r5dx9CKww=";
-+  npmDepsHash = "sha256-5i6/TlqBhPLv00tN0sxFA/iRQ8QRyUxhCqYkhVBLz3w=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     perl
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [x] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555208
+base-commit: 3016297dcfbe46f73f8b0add912d630ed274ffd2
