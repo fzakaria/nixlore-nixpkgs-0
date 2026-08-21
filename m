@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zmre" <zmre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bisq1: 1.10.4 -> 1.10.5
-Date: Fri, 21 Aug 2026 15:24:40 +0000
-Message-ID: <555037.merged.1787325880@nixpkgs.nixlore.dev>
-In-Reply-To: <555037@nixpkgs.nixlore.dev>
-References: <555037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] herdr: 0.8.0 -> 0.8.2
+Date: Fri, 21 Aug 2026 15:27:13 +0000
+Message-ID: <554861.c5371883580@nixpkgs.nixlore.dev>
+In-Reply-To: <554861@nixpkgs.nixlore.dev>
+References: <554861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555037
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554861#issuecomment-5371883580
+X-GitHub-Login: zmre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2448bc1f3977bb9de03afbe34ed6c738e190f3cb.
+@faukah or @kevinpita can you take a look and approve? just a version bump and hash update so should be easy.
