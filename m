@@ -1,43 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] teams-for-linux: 2.15.0 -> 2.17.1
-Date: Fri, 21 Aug 2026 19:55:08 +0000
-Message-ID: <555181.patch.a48a03cf9cc4@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] teams-for-linux: Electron 41 -> 42
+Date: Fri, 21 Aug 2026 19:55:09 +0000
+Message-ID: <555181.patch.39772b903852@nixpkgs.nixlore.dev>
 In-Reply-To: <555181@nixpkgs.nixlore.dev>
 References: <555181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555181/commits/a48a03cf9cc40a0528c9028cfd8bc00b98dc2716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555181/commits/39772b903852f12e499ec67ac062aca7da55e7ac
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7954dcf569a568caef0ef1bc3e655c29f3b4f638)
+Electron 41 is being removed because it is EOL. Upstream v2.17.1 uses Electron 42.8.1: https://github.com/IsmaelMartinez/teams-for-linux/releases/tag/v2.17.1
+
+(cherry picked from commit 6d31c123d47c41b210e400e00b73c34290e76d9a)
 ---
- pkgs/by-name/te/teams-for-linux/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/te/teams-for-linux/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
-index 3d5a5e8befce..f365f924f489 100644
+index f365f924f489..2d31d5a5d09e 100644
 --- a/pkgs/by-name/te/teams-for-linux/package.nix
 +++ b/pkgs/by-name/te/teams-for-linux/package.nix
-@@ -19,16 +19,16 @@ let
+@@ -5,7 +5,7 @@
+   fetchFromGitHub,
+   alsa-utils,
+   copyDesktopItems,
+-  electron_41,
++  electron_42,
+   libicns,
+   makeDesktopItem,
+   makeWrapper,
+@@ -15,7 +15,7 @@
+ }:
+ 
+ let
+-  electron = electron_41;
++  electron = electron_42;
  in
  buildNpmPackage rec {
    pname = "teams-for-linux";
--  version = "2.15.0";
-+  version = "2.17.1";
- 
-   src = fetchFromGitHub {
-     owner = "IsmaelMartinez";
-     repo = "teams-for-linux";
-     tag = "v${version}";
--    hash = "sha256-PYRl0Q7vsx7nKz7pkoCg3f3rRIcgCAvGiALQxHEOIjE=";
-+    hash = "sha256-qI8+QqnrkGmQGweMcfyaXQnjNMf4htJAF9Gk97zL9jg=";
-   };
- 
--  npmDepsHash = "sha256-FPnkCO1zf5Ts2arOa0InC7l4esRs4AuXYlVF/OYR6AI=";
-+  npmDepsHash = "sha256-wPHap85tS3JrN4ei/HRYyzwFfVFcPkBdbY5ViEk4bwE=";
- 
-   nativeBuildInputs = [
-     makeWrapper
