@@ -1,39 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.sphinx-markdown-builder: 0.6.10 -> 0.6.11
-Date: Fri, 21 Aug 2026 07:10:20 +0000
-Message-ID: <554959.patch.13e03ae00a8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.sphinx-markdown-builder: migrate to finalAttrs
+Date: Fri, 21 Aug 2026 07:10:21 +0000
+Message-ID: <554959.patch.2e54635ad7ca@nixpkgs.nixlore.dev>
 In-Reply-To: <554959@nixpkgs.nixlore.dev>
 References: <554959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554959/commits/13e03ae00a8d673d56d1276637e9568bcd7c2c19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554959/commits/2e54635ad7cab2fc33e72aa392bae838a594e259
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sphinx-markdown-builder/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../sphinx-markdown-builder/default.nix            | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/python-modules/sphinx-markdown-builder/default.nix b/pkgs/development/python-modules/sphinx-markdown-builder/default.nix
-index 10b206c89783..fee47671a3e8 100644
+index fee47671a3e8..d7046dba7573 100644
 --- a/pkgs/development/python-modules/sphinx-markdown-builder/default.nix
 +++ b/pkgs/development/python-modules/sphinx-markdown-builder/default.nix
-@@ -19,14 +19,14 @@
+@@ -17,7 +17,7 @@
+   sphinxcontrib-httpdomain,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "sphinx-markdown-builder";
--  version = "0.6.10";
-+  version = "0.6.11";
+   version = "0.6.11";
    pyproject = true;
- 
+@@ -25,13 +25,11 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "liran-funaro";
      repo = "sphinx-markdown-builder";
-     tag = version;
--    hash = "sha256-97mlVD1MCtSw8AYyGc38auOrHU/vKH2aQJa4YIRQcBk=";
-+    hash = "sha256-PFGatmgQsoCCMjT3KoNmqmB77ZfdxE1tACV/8pGJmqg=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-PFGatmgQsoCCMjT3KoNmqmB77ZfdxE1tACV/8pGJmqg=";
    };
  
-   build-system = [
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+   dependencies = [
+     docutils
+@@ -39,9 +37,7 @@ buildPythonPackage rec {
+     tabulate
+   ];
+ 
+-  pythonImportsCheck = [
+-    "sphinx_markdown_builder"
+-  ];
++  pythonImportsCheck = [ "sphinx_markdown_builder" ];
+ 
+   nativeCheckInputs = [
+     pytestCheckHook
+@@ -56,4 +52,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ eljamm ];
+   };
+-}
++})
