@@ -1,17 +1,41 @@
-From: "Letgamer" <Letgamer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: drop ffmpeg_4
-Date: Fri, 21 Aug 2026 06:29:17 +0000
-Message-ID: <554358.c5366043010@nixpkgs.nixlore.dev>
-In-Reply-To: <554358@nixpkgs.nixlore.dev>
-References: <554358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-vibe: 2.24.0 -> 2.24.3
+Date: Fri, 21 Aug 2026 07:14:28 +0000
+Message-ID: <554469.c5366454434@nixpkgs.nixlore.dev>
+In-Reply-To: <554469@nixpkgs.nixlore.dev>
+References: <554469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554358#issuecomment-5366043010
-X-GitHub-Login: Letgamer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554469#issuecomment-5366454434
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> magicq provides a beta version that can be downloaded, maybe it uses a higher ffmpeg version
+## `nixpkgs-review` result
 
-unfortunately it doesnt :(
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554469`
+Commit: `62bfc0a7535b7941dcdc342f818b87d1da9cad20`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mistral-vibe
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mistral-vibe
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mistral-vibe
