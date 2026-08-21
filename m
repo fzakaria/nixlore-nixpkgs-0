@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.skia-pathops: add wegank as maintainer
-Date: Fri, 21 Aug 2026 21:32:25 +0000
-Message-ID: <555204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.skia-pathops: add wegank as maintainer
+Date: Fri, 21 Aug 2026 21:32:26 +0000
+Message-ID: <555204.patch.b9cee0d49bc1@nixpkgs.nixlore.dev>
+In-Reply-To: <555204@nixpkgs.nixlore.dev>
+References: <555204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555204/commits/b9cee0d49bc1d1df6a31275ff33ae5b08f3a93ad
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #554992.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7b4cb14ff81fd21ecf56d5b000e42db9240ea960)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555204
-base-commit: a3972adf78ba157abfe4685ce451f9fd79d69f28
+ pkgs/development/python-modules/skia-pathops/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/skia-pathops/default.nix b/pkgs/development/python-modules/skia-pathops/default.nix
+index 275f8814a9cb..01c5ce9cdc5b 100644
+--- a/pkgs/development/python-modules/skia-pathops/default.nix
++++ b/pkgs/development/python-modules/skia-pathops/default.nix
+@@ -72,7 +72,7 @@ buildPythonPackage rec {
+     description = "Python access to operations on paths using the Skia library";
+     homepage = "https://github.com/fonttools/skia-pathops";
+     license = lib.licenses.bsd3;
+-    maintainers = [ ];
++    maintainers = [ lib.maintainers.wegank ];
+     # "The Skia team is not endian-savvy enough to support big-endian CPUs."
+     badPlatforms = lib.platforms.bigEndian;
+     # ERROR at //gn/BUILDCONFIG.gn:87:14: Script returned non-zero exit code.
