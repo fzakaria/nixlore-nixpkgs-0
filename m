@@ -1,21 +1,17 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/scion: use new json schema and update CLI flags
-Date: Fri, 21 Aug 2026 16:24:29 +0000
-Message-ID: <555078.r4995324651@nixpkgs.nixlore.dev>
-In-Reply-To: <555078@nixpkgs.nixlore.dev>
-References: <555078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] tirith: 0.3.1 -> 0.3.3
+Date: Fri, 21 Aug 2026 16:25:07 +0000
+Message-ID: <555127.r4995330296@nixpkgs.nixlore.dev>
+In-Reply-To: <555127@nixpkgs.nixlore.dev>
+References: <555127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555078#pullrequestreview-4995324651
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555127#pullrequestreview-4995330296
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Left a nixpkgs-review running. I am not a domain expert on that but diff lgtm
-
-Edit 1: https://github.com/lucasew/nixpkgs-review-gha/actions/runs/32502655043
-
-Reviewed-by: lucasew <lucasew@users.noreply.github.com>
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
