@@ -1,31 +1,40 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] _9base: use __structuredAttrs
-Date: Fri, 21 Aug 2026 09:44:03 +0000
-Message-ID: <554997.patch.037d0c0b6a5e@nixpkgs.nixlore.dev>
-In-Reply-To: <554997@nixpkgs.nixlore.dev>
-References: <554997@nixpkgs.nixlore.dev>
+Subject: nixos/acme: `acme-order-renew-<cert>` sets `RestartSec` but no `Restart=`, so a failed order never retries
+Date: Fri, 21 Aug 2026 09:45:11 +0000
+Message-ID: <554998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554997/commits/037d0c0b6a5e76efdaa2dad769c08e213f848029
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554998
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/_9/_9base/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+`acme-order-renew-<cert>.service` [sets `RestartSec`](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/security/acme/default.nix#L474-L476) but never sets `Restart`, so the interval has nothing to schedule, leaving the self-signed fallback until the daily renew timer.
 
-diff --git a/pkgs/by-name/_9/_9base/package.nix b/pkgs/by-name/_9/_9base/package.nix
-index 286e9392c1b5..fdd517414828 100644
---- a/pkgs/by-name/_9/_9base/package.nix
-+++ b/pkgs/by-name/_9/_9base/package.nix
-@@ -13,6 +13,8 @@ stdenv.mkDerivation {
-   pname = "9base";
-   version = "6-unstable-2019-09-13";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchgit {
-     url = "https://git.suckless.org/9base";
-     rev = "63916da7bd6d73d9a405ce83fc4ca34845667cce";
+### Steps To Reproduce
+
+1. Deploy a host with `services.nginx.virtualHosts."<name>".enableACME = true;` where `<name>` does not yet resolve to the host (a first stand-up, a machine whose DNS records are published by the same automation that deploys it, or simply a typo).
+2. Let the order fail. `journalctl -u acme-order-renew-<name>` shows the self-signed message.
+3. Fix the cause -- publish the record, open port 80, whatever it was.
+4. Wait. Nothing happens.
+
+Observed on the unit:
+```
+$ systemctl cat acme-order-renew-<name>.service | grep -i restart
+RestartSec=900
+$ systemctl show acme-order-renew-<name>.service -p NRestarts -p ExecMainStatus -p Result
+NRestarts=0
+ExecMainStatus=10
+Result=exit-code
+```
+`systemctl start acme-order-renew-<name>.service` by hand issues the certificate immediately, confirming the cause had been cleared long before.
+
+### Expected behavior
+
+The order retries on the interval the module already declares, and the name picks up a real certificate once the cause clears -- rather than serving a self-signed one for up to a day.
+
+Assisted-by: Claude:claude-opus-5
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/554998
