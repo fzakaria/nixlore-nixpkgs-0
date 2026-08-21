@@ -1,15 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.36.0 -> 0.36.1
-Date: Fri, 21 Aug 2026 09:24:28 +0000
-Message-ID: <554961.merged.1787304268@nixpkgs.nixlore.dev>
-In-Reply-To: <554961@nixpkgs.nixlore.dev>
-References: <554961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angle: fix eval for exotic platforms
+Date: Fri, 21 Aug 2026 09:26:40 +0000
+Message-ID: <554834.c5368069149@nixpkgs.nixlore.dev>
+In-Reply-To: <554834@nixpkgs.nixlore.dev>
+References: <554834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554961
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554834#issuecomment-5368069149
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e171ef30c0a76585de5de5fdce452242f5f8291.
+We previously had
+
+```nix
+triplet = lib.getAttr arch {
+  "x86_64" = "x86_64-unknown-linux-gnu";
+  "aarch64" = "aarch64-unknown-linux-gnu";
+  "riscv64" = "riscv64-unknown-linux-gnu";
+};
+```
+
+On aarch64-darwin, `triplet` evaluates to `"aarch64-unknown-linux-gnu"`. In `build/config/clang/BUILD.gn`, the string exists, so `--replace-fail "_dir = \"${triplet}\"" "something else"` in `postPatch` works.
+
+(But we do not need a Linux patch to fix build on darwin, anyway.)
+
+After this PR, `triplet` becomes `"arm64-apple-darwin"`. This does not exist in `build/config/clang/BUILD.gn`, so keeping `--replace-fail` would break the build.
