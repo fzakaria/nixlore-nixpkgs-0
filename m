@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.griffecli: inherit version and src from griffelib
-Date: Fri, 21 Aug 2026 21:37:47 +0000
-Message-ID: <554764.merged.1787348267@nixpkgs.nixlore.dev>
-In-Reply-To: <554764@nixpkgs.nixlore.dev>
-References: <554764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trilium-desktop: 0.104.1 -> 0.105.0
+Date: Fri, 21 Aug 2026 21:38:16 +0000
+Message-ID: <554847.c5375682586@nixpkgs.nixlore.dev>
+In-Reply-To: <554847@nixpkgs.nixlore.dev>
+References: <554847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554764
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554847#issuecomment-5375682586
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a081a196bd42d4c8fc3fca9d88229251fa038f33.
+There is a new file in trilium-server that needs to be removed `/nix/store/[snip]-trilium-server-0.105.0/share/trilium-server/node_modules/better-sqlite3/prebuilds/linuxmusl-x64.node`
