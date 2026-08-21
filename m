@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/frigate: use isolated /dev/shm for frame buffers
-Date: Fri, 21 Aug 2026 22:19:27 +0000
-Message-ID: <555215.merged.1787350767@nixpkgs.nixlore.dev>
-In-Reply-To: <555215@nixpkgs.nixlore.dev>
-References: <555215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.django-oauth-toolkit: 3.3.0 -> 3.4.1
+Date: Fri, 21 Aug 2026 22:20:04 +0000
+Message-ID: <555105.c5375996518@nixpkgs.nixlore.dev>
+In-Reply-To: <555105@nixpkgs.nixlore.dev>
+References: <555105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555215
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555105#issuecomment-5375996518
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 7fd8dd05192e448a10d4509c41426057bbcd423d.
+I updated froide here, maybe this would help? https://github.com/NixOS/nixpkgs/pull/554476
