@@ -1,48 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prowler: 5.39.0 -> 5.39.1
-Date: Fri, 21 Aug 2026 07:20:39 +0000
-Message-ID: <554964.patch.01ea912f17dd@nixpkgs.nixlore.dev>
-In-Reply-To: <554964@nixpkgs.nixlore.dev>
-References: <554964@nixpkgs.nixlore.dev>
+Subject: program CLI flags handled from package modules
+Date: Fri, 21 Aug 2026 07:21:55 +0000
+Message-ID: <554965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554964/commits/01ea912f17ddd9f46d8695b3f4fead7b7f5b50e9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554965
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/prowler-cloud/prowler/releases/tag/5.39.1
----
- pkgs/by-name/pr/prowler/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+Handling of program's CLI flags is a concern that cross-cuts across various consuming environments (NixOS, Home Manager, nix-darwin, ...), as explored in <https://github.com/Lassulus/wrappers>, so given its package-specific nature would seem like a good fit for nixpkgs' package modules.
 
-diff --git a/pkgs/by-name/pr/prowler/package.nix b/pkgs/by-name/pr/prowler/package.nix
-index d1e4bc3aba34..62d830637df0 100644
---- a/pkgs/by-name/pr/prowler/package.nix
-+++ b/pkgs/by-name/pr/prowler/package.nix
-@@ -7,7 +7,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "prowler";
--  version = "5.39.0";
-+  version = "5.39.1";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -16,9 +16,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "prowler-cloud";
-     repo = "prowler";
-     tag = finalAttrs.version;
--    hash = "sha256-luLTaOHRjqc5FhHCwpCjUXJqqYeqWjQt21MrMKqJgyE=";
-+    hash = "sha256-iWjdcw5IY7xkow0E1AYTi/OgkS14CdVM9AOW86VPMak=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "hatchling==1.32.0" "hatchling"
-+  '';
-+
-   pythonRelaxDeps = true;
- 
-   pythonRemoveDeps = [ "kingfisher-bin" ];
+In essence, environments consuming programs will want to be able to get some `argv`, and we'd want to be able to construct those for a given program given a (somewhat idiomatic) nix module expressing their possible invocations.
+
+A likely first candidate to consume this might be modular services, which explored nix-idiomatic use of CLI flags at #546008.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/554965
