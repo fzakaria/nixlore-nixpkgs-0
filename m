@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-26.05] tuigreet: 0.9.1 -> 0.11.0, switch to GitHub org
-Date: Fri, 21 Aug 2026 08:05:40 +0000
-Message-ID: <554907.r4991126759@nixpkgs.nixlore.dev>
-In-Reply-To: <554907@nixpkgs.nixlore.dev>
-References: <554907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angle: fix eval for exotic platforms
+Date: Fri, 21 Aug 2026 08:09:34 +0000
+Message-ID: <554834.c5367164511@nixpkgs.nixlore.dev>
+In-Reply-To: <554834@nixpkgs.nixlore.dev>
+References: <554834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554907#pullrequestreview-4991126759
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554834#issuecomment-5367164511
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Ah, the original triplet on Darwin ends with Linux, so `--replace-fail` succeeds accidentally, and fixing the triplet breaks it. Switched to `--replace-warn` as `--replace-fail` is too strong here.
