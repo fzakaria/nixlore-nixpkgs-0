@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pcffont: 0.0.25 -> 0.0.33
-Date: Fri, 21 Aug 2026 04:31:15 +0000
-Message-ID: <553882.merged.1787286675@nixpkgs.nixlore.dev>
-In-Reply-To: <553882@nixpkgs.nixlore.dev>
-References: <553882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabularis: 0.18.0 -> 0.19.0
+Date: Fri, 21 Aug 2026 04:59:38 +0000
+Message-ID: <553673.closed.1787288378@nixpkgs.nixlore.dev>
+In-Reply-To: <553673@nixpkgs.nixlore.dev>
+References: <553673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553882
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553673
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16a40a67fa2b77a4e218a74064f9471bd27ce85e.
+Closed without merging.
