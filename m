@@ -1,17 +1,24 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mcp-proxy-for-aws: init at v1.8.0
-Date: Fri, 21 Aug 2026 02:25:11 +0000
-Message-ID: <542430.rc3826813218@nixpkgs.nixlore.dev>
-In-Reply-To: <542430.patch.7a909f0d41f3@nixpkgs.nixlore.dev>
-References: <542430@nixpkgs.nixlore.dev> <542430.patch.7a909f0d41f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ayu-theme-gtk: fix version scheme
+Date: Fri, 21 Aug 2026 06:40:17 +0000
+Message-ID: <542402.rc3827915003@nixpkgs.nixlore.dev>
+In-Reply-To: <542402.rc3651419491@nixpkgs.nixlore.dev>
+References: <542402@nixpkgs.nixlore.dev> <542402.rc3651419491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542430#discussion_r3826813218
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542402#discussion_r3827915003
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcp-proxy-for-aws/package.nix b/pkgs/by-name/mc/mcp-proxy-for-aws/package.nix
+> diff --git a/pkgs/by-name/ay/ayu-theme-gtk/package.nix b/pkgs/by-name/ay/ayu-theme-gtk/package.nix
+> @@ -15,7 +15,7 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "ayu-theme-gtk";
+> -  version = "unstable-2017-05-12";
+> +  version = "0-unstable-2017-05-12";
 
-This let...in seems like a pretty shallow abstraction here. since it is immediately inherited in line 13. and later only referenced through finalAttrs. so I would just inline the pname and version in the args to buildPythonApplication
+Disagreeing for a different reason. 
+Those tags come from a different project, which this one is based on.
