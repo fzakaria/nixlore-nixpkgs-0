@@ -1,12 +1,12 @@
 From: "zinzilulo" <zinzilulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] gnat{13, 14, 15, 16}, gprbuild, gprbuild-boot, gnatcoll, gpr2, alire, gnatprove: fix build on aarch64-darwin
-Date: Fri, 21 Aug 2026 16:18:01 +0000
-Message-ID: <539937.c5372419724@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2026 19:17:50 +0000
+Message-ID: <539937.c5374222772@nixpkgs.nixlore.dev>
 In-Reply-To: <539937@nixpkgs.nixlore.dev>
 References: <539937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539937#issuecomment-5372419724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539937#issuecomment-5374222772
 X-GitHub-Login: zinzilulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,44 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 539937`
-Commit: `7e0314e1abd6ebdf3b3e9c3faec0d1f11bc25acf`
+Commit: `f7c186aad0ca90e8dc43985827bab890896c5bb6`
 
 ---
-### `aarch64-linux`
+### `aarch64-darwin`
 
-  :x: 1 package failed to build:
+  :x: 2 packages failed to build:
 
+- gnat13Packages.gnatprove
 - gnat16Packages.gpr2
 
-  :white_check_mark: 64 packages built:
+  :white_check_mark: 91 packages built:
 
 - alire
-- florist
+- eepers
+- ghdl (ghdl-llvm-jit)
+- ghdl-llvm
+- gnat (gnat15, gnat15Packages.gnat, gnatPackages.gnat)
+- gnat13 (gnat13Packages.gnat)
+- gnat13Packages.gnatcoll-core
+- gnat13Packages.gnatcoll-cpp
+- gnat13Packages.gnatcoll-db2ada
+- gnat13Packages.gnatcoll-gmp
+- gnat13Packages.gnatcoll-iconv
+- gnat13Packages.gnatcoll-lzma
+- gnat13Packages.gnatcoll-omp
+- gnat13Packages.gnatcoll-postgres
+- gnat13Packages.gnatcoll-python3
+- gnat13Packages.gnatcoll-readline
+- gnat13Packages.gnatcoll-sql
+- gnat13Packages.gnatcoll-sqlite
+- gnat13Packages.gnatcoll-syslog
+- gnat13Packages.gnatcoll-xref
+- gnat13Packages.gnatcoll-zlib
+- gnat13Packages.gnatinspect
+- gnat13Packages.gprbuild
+- gnat13Packages.gprbuild-boot
+- gnat13Packages.xmlada
+- gnat14 (gnat14Packages.gnat)
 - gnat14Packages.gnatcoll-core
 - gnat14Packages.gnatcoll-cpp
 - gnat14Packages.gnatcoll-db2ada
@@ -72,6 +97,7 @@ Commit: `7e0314e1abd6ebdf3b3e9c3faec0d1f11bc25acf`
 - gprbuild (gnatPackages.gprbuild)
 - gnatPackages.gprbuild-boot (gnat15Packages.gprbuild-boot)
 - gnatPackages.xmlada (gnat15Packages.xmlada)
+- gnat16 (gnat16Packages.gnat)
 - gnat16Packages.gnatcoll-core
 - gnat16Packages.gnatcoll-cpp
 - gnat16Packages.gnatcoll-db2ada
@@ -91,28 +117,52 @@ Commit: `7e0314e1abd6ebdf3b3e9c3faec0d1f11bc25acf`
 - gnat16Packages.gprbuild
 - gnat16Packages.gprbuild-boot
 - gnat16Packages.xmlada
-- powerjoular
+- python313Packages.myhdl
+- python314Packages.myhdl
+- yosys-ghdl
 
 ---
 
+gnat13Packages.gnatprove
+<pre>   [Ada]          flow_generated_globals-phase_2-read.adb
+   [Ada]          flow_generated_globals-phase_2-traversal.adb
+   [Ada]          flow_generated_globals-phase_2-visibility.adb
+   [Ada]          spark2014vsn.adb
+   [Ada]          why-atree-properties.ads
+   [Ada]          gnat2why-expr-loops-exits.adb
+   [Ada]          gnat2why-expr-loops-inv.adb
+   [Ada]          ce_interval_sets.adb
+   [Ada]          ce_pretty_printing.adb
+   [Ada]          flow-control_flow_graph-utility.adb
+   [Ada]          flow_generated_globals-phase_1.adb
+ce_parsing.adb:894:22: warning: in instantiation at line 381 [-gnatw.a]
+ce_parsing.adb:894:22: warning: assertion will fail at run time [-gnatw.a]
+
+   compilation of ce_parsing.adb failed
+
+gprbuild: *** compilation phase failed
+make[1]: *** [Makefile:75: build] Error 4
+make[1]: Leaving directory &#x27;/nix/var/nix/builds/nix-50347-338898080/source/gnat2why&#x27;
+make: *** [Makefile:134: gnat2why] Error 2</pre>
+
 gnat16Packages.gpr2
-<pre>gpr2-build-unit_info-list.ads:92:09: error: component &quot;Ref&quot; of type &quot;Constant_Reference_Type&quot; has limited type
-gpr2-log.ads:137:09: error: completion of nonlimited type cannot be limited
-gpr2-log.ads:137:09: error: component &quot;Ref&quot; of type &quot;Constant_Reference_Type&quot; has limited type
-gpr2-log.ads:145:09: error: completion of nonlimited type cannot be limited
-gpr2-log.ads:145:09: error: component &quot;Ref&quot; of type &quot;Reference_Type&quot; has limited type
-gpr2-project-import-set.ads:95:09: error: completion of nonlimited type cannot be limited
-gpr2-project-import-set.ads:95:09: error: component &quot;Ref&quot; of type &quot;Constant_Reference_Type&quot; has limited type
-gpr2-project-attribute-set.ads:158:09: error: completion of nonlimited type cannot be limited
-gpr2-project-attribute-set.ads:158:09: error: component &quot;Ref&quot; of type &quot;Constant_Reference_Type&quot; has limited type
-gpr2-project-attribute-set.ads:167:09: error: completion of nonlimited type cannot be limited
-gpr2-project-attribute-set.ads:167:09: error: component &quot;Ref&quot; of type &quot;Reference_Type&quot; has limited type
+<pre>gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/c0h7j9y5867dcsva5zqff1jqs2aqsvlq-gnatcoll-core-25.0.0=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gnatcoll-core-25.0.0&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
+gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/c0h7j9y5867dcsva5zqff1jqs2aqsvlq-gnatcoll-core-25.0.0=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gnatcoll-core-25.0.0&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
+gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/na6wrkix3va55lgxzfm9yqmzdd8h8v9v-gmp-with-cxx-6.3.0-dev=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gmp-with-cxx-6.3.0-dev&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
+gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/na6wrkix3va55lgxzfm9yqmzdd8h8v9v-gmp-with-cxx-6.3.0-dev=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gmp-with-cxx-6.3.0-dev&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
+gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/5nm5b1vivafizgir777am954ad3grq0w-gnatcoll-iconv-25.0.0=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gnatcoll-iconv-25.0.0&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
+gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/5nm5b1vivafizgir777am954ad3grq0w-gnatcoll-iconv-25.0.0=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gnatcoll-iconv-25.0.0&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
+gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/7783lm2vxch7v4v5pmlifkp91qdqdq6d-libiconv-115.100.1-dev=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libiconv-115.100.1-dev&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
+gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/7783lm2vxch7v4v5pmlifkp91qdqdq6d-libiconv-115.100.1-dev=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libiconv-115.100.1-dev&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
+gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/rdhs8xjmdjqdylx2z04dvk2xrr9rxx5r-libresolv-96-dev=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libresolv-96-dev&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
+gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/rdhs8xjmdjqdylx2z04dvk2xrr9rxx5r-libresolv-96-dev=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libresolv-96-dev&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
+gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/ix3dk0mn56lddmm8h4lmrj004g69ivjw-libsbuf-14.1.0-dev=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libsbuf-14.1.0-dev&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
+gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/ix3dk0mn56lddmm8h4lmrj004g69ivjw-libsbuf-14.1.0-dev=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libsbuf-14.1.0-dev&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
 
    compilation of gpr2-kb-embedded.adb failed
-   compilation of gpr2-pack_internal.ads failed
-   compilation of gpr2-tree_internal-view_builder.adb failed
    compilation of gpr2-project_parser-registry.adb failed
    compilation of gpr2-project_parser-create.adb failed
+   compilation of gpr2-pack_internal.ads failed
 
 gprbuild: *** compilation phase failed
 make: *** [Makefile:177: build-lib-static] Error 4</pre>
