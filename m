@@ -1,49 +1,48 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netbird: 0.77.0 -> 0.77.1
-Date: Fri, 21 Aug 2026 20:19:50 +0000
-Message-ID: <555188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netbird: 0.77.0 -> 0.77.1
+Date: Fri, 21 Aug 2026 20:19:51 +0000
+Message-ID: <555188.patch.14a6664e9084@nixpkgs.nixlore.dev>
+In-Reply-To: <555188@nixpkgs.nixlore.dev>
+References: <555188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555188/commits/14a6664e9084cb8d99b00ab3c866d58f6ba680ff
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/netbirdio/netbird/releases/tag/v0.77.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555188
-base-commit: 75e947cebc9f1395ee26e4563d69eec9db3f79b3
+ pkgs/by-name/ne/netbird/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ne/netbird/package.nix b/pkgs/by-name/ne/netbird/package.nix
+index 1c1e366c47df..fbeff3bd71e9 100644
+--- a/pkgs/by-name/ne/netbird/package.nix
++++ b/pkgs/by-name/ne/netbird/package.nix
+@@ -73,13 +73,13 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "netbird-${componentName}";
+-  version = "0.77.0";
++  version = "0.77.1";
+ 
+   src = fetchFromGitHub {
+     owner = "netbirdio";
+     repo = "netbird";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-w72ylRblfC20X4h1E7vuycWziLfWE+cCHuIaf7czFb8=";
++    hash = "sha256-uGyo2J/3berl6yBCs+Qy0mXKMZNRM8o6gclBeiDxon8=";
+   };
+ 
+   overrideModAttrs = final: prev: {
+@@ -93,7 +93,7 @@ buildGoModule (finalAttrs: {
+   };
+ 
+   proxyVendor = true;
+-  vendorHash = "sha256-kbVBjQUZUp9VZ67Ug4VWtmp2qZw5hLtxLg8utyNCNGg=";
++  vendorHash = "sha256-IGCfMhcrZqHye83zcJuDf1Hyv7X4rKybxWOiyxGuYtY=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
