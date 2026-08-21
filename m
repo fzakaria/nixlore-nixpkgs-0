@@ -1,44 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pablodz" <pablodz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fatou: 0.6.0 -> 0.15.0
-Date: Fri, 21 Aug 2026 19:08:35 +0000
-Message-ID: <555168.patch.9bac61a75ed1@nixpkgs.nixlore.dev>
-In-Reply-To: <555168@nixpkgs.nixlore.dev>
-References: <555168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.3.13 -> 1.4.0
+Date: Fri, 21 Aug 2026 19:09:30 +0000
+Message-ID: <555163.c5374146222@nixpkgs.nixlore.dev>
+In-Reply-To: <555163@nixpkgs.nixlore.dev>
+References: <555163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555168/commits/9bac61a75ed11b6805cd056884723818d6527fa4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555163#issuecomment-5374146222
+X-GitHub-Login: pablodz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fatou/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Not following the AI disclosure policy
+> 
+> Also, please confirm whether this PR is fully automated or has been reviewed by a human before submitting
 
-diff --git a/pkgs/by-name/fa/fatou/package.nix b/pkgs/by-name/fa/fatou/package.nix
-index 9e6fd85c7b18..902c074fd7ef 100644
---- a/pkgs/by-name/fa/fatou/package.nix
-+++ b/pkgs/by-name/fa/fatou/package.nix
-@@ -9,7 +9,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fatou";
--  version = "0.6.0";
-+  version = "0.15.0";
- 
-   __structuredAttrs = true;
- 
-@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "jolars";
-     repo = "fatou";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lbMT9CQV/nEfjxfnnpRDPhWmSbyD1nESp797hkWE1iA=";
-+    hash = "sha256-bh+8+0Y5wNs39q+1gAwCjLU2N/65GPoBzCdNWmUFmaY=";
-   };
- 
--  cargoHash = "sha256-FOID5+PfNFFCCl5zG7NwZRwAg4KjuByjhtXRC5QUBW4=";
-+  cargoHash = "sha256-qf9Q607UZYR/zVBmrZ5rjqYi2sc5kQzECdsA8OS28tc=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Sorry for that, it should only be a draft, not ready to merge, my bad, I'm going to test first
