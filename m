@@ -1,76 +1,53 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usque: 3.0.1 -> 4.2.1
-Date: Fri, 21 Aug 2026 06:43:10 +0000
-Message-ID: <554941.c5366155415@nixpkgs.nixlore.dev>
-In-Reply-To: <554941@nixpkgs.nixlore.dev>
-References: <554941@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.triton-bin: 3.7.0 -> 3.7.1; python3Packages.torch-bin: 2.12.0 -> 2.12.1
+Date: Fri, 21 Aug 2026 06:44:14 +0000
+Message-ID: <554943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554941#issuecomment-5366155415
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554943
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+- **python3Packages.triton-bin: 3.7.0 -> 3.7.1** ([Changelog](https://github.com/triton-lang/triton/releases/tag/v3.7.1), [Diff](https://github.com/triton-lang/triton/compare/v3.7.0...v3.7.1))
+- **python3Packages.torch-bin: 2.12.0 -> 2.12.1** ([Changelog](https://github.com/pytorch/pytorch/releases/tag/v2.12.1), [Diff](https://github.com/pytorch/pytorch/compare/v2.12.0...v2.12.1))
+- **python3Packages.torchvision-bin: 0.27.0 -> 0.27.1** ([Changelog](https://github.com/pytorch/vision/releases/tag/v0.27.0), [Diff](https://github.com/pytorch/vision/compare/v0.27.0...v0.27.1))
 
-Command: `nixpkgs-review pr 554941`
-Commit: [`2cce29fbb1535aa9b01763130fbf6efd78248682`](https://github.com/NixOS/nixpkgs/commit/2cce29fbb1535aa9b01763130fbf6efd78248682) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2cce29fbb1535aa9b01763130fbf6efd78248682..pull/554941/head))
-Merge: [`e94d20c98a4516c818b6415a281f10434763ccc3`](https://github.com/NixOS/nixpkgs/commit/e94d20c98a4516c818b6415a281f10434763ccc3)
+cc @nixos/cuda-maintainers
 
-Logs: https://github.com/XYenon/nixpkgs-review-gha/actions/runs/32455139045/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Download packages from cache:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
-  ' \
-  /nix/store/yby6cjvzz0j63dyf3b6chvnmmywg3nws-usque-4.2.1
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
-  ' \
-  /nix/store/3j9fk8240am2c4jd2ishnx7mx7i9phd8-usque-4.2.1
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
-  ' \
-  /nix/store/d3832r3hayrqwz6wx4wzlzqli6z61906-usque-4.2.1
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- usque
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- usque
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- usque
+GitHub: https://github.com/NixOS/nixpkgs/pull/554943
+base-commit: ebe8579d31476f1b51f215d9bd8158ccd6f7e5af
