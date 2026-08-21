@@ -1,66 +1,43 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] cpupower-gui: remove postinstall script
-Date: Fri, 21 Aug 2026 11:55:22 +0000
-Message-ID: <555034.patch.849bdd89a0a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] cpupower-gui: fix runtime error
+Date: Fri, 21 Aug 2026 11:55:23 +0000
+Message-ID: <555034.patch.034dd0d85b99@nixpkgs.nixlore.dev>
 In-Reply-To: <555034@nixpkgs.nixlore.dev>
 References: <555034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555034/commits/849bdd89a0a5dd860a4085b029b03da84ff64d37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555034/commits/034dd0d85b99ff845e13d1243536ba511599b1ae
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Derivations outputs are the same before and after
 ---
- pkgs/by-name/cp/cpupower-gui/package.nix | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/by-name/cp/cpupower-gui/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/by-name/cp/cpupower-gui/package.nix b/pkgs/by-name/cp/cpupower-gui/package.nix
-index 65a32ad9288c..bb339176061d 100644
+index bb339176061d..3a380c0956f7 100644
 --- a/pkgs/by-name/cp/cpupower-gui/package.nix
 +++ b/pkgs/by-name/cp/cpupower-gui/package.nix
-@@ -4,12 +4,10 @@
+@@ -3,6 +3,7 @@
+   python3Packages,
    fetchFromGitHub,
    fetchpatch,
++  fetchpatch2,
    appstream-glib,
--  desktop-file-utils,
    gettext,
    glib,
-   gobject-introspection,
-   gtk3,
--  hicolor-icon-theme,
-   libappindicator,
-   libhandy,
-   meson,
-@@ -51,11 +49,9 @@ python3Packages.buildPythonApplication rec {
- 
-   nativeBuildInputs = [
-     appstream-glib
--    desktop-file-utils # needed for update-desktop-database
-     gettext
-     glib # needed for glib-compile-schemas
-     gobject-introspection # need for gtk namespace to be available
--    hicolor-icon-theme # needed for postinstall script
-     meson
-     ninja
-     pkg-config
-@@ -79,8 +75,15 @@ python3Packages.buildPythonApplication rec {
-     "-Dsystemddir=${placeholder "out"}/lib/systemd"
+@@ -42,6 +43,12 @@ python3Packages.buildPythonApplication rec {
+       url = "https://github.com/vagnum08/cpupower-gui/commit/22ea668aa4ecf848149ea4c150aa840a25dc6ff8.patch";
+       sha256 = "sha256-Mri7Af1Y79lt2pvZl4DQSvrqSLIJLIjzyXwMPFEbGVI=";
+     })
++    # Fixes Python 3.14 compatibility
++    (fetchpatch2 {
++      url = "https://github.com/vagnum08/cpupower-gui/commit/08b076b731a5106e9e72bf02dceb7ed96649ea98.patch";
++      includes = [ "cpupower_gui/cpupower-gui.in" ];
++      hash = "sha256-XjlnK5dOd0fBut5lARjyNuaHEzircTUHfGpwA4xjjHM=";
++    })
    ];
  
--  preConfigure = ''
--    patchShebangs build-aux/meson/postinstall.py
-+  # Drop the post-install script; NixOS updates desktop database and icon cache itself
-+  postPatch = ''
-+    substituteInPlace meson.build \
-+      --replace-fail "meson.add_install_script('build-aux/meson/postinstall.py')" ""
-+  '';
-+
-+  # glib's setup hook only relocates the schemas, it does not compile them
-+  postInstall = ''
-+    glib-compile-schemas $out/share/glib-2.0/schemas
-   '';
- 
-   dontWrapGApps = true;
+   strictDeps = true;
