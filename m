@@ -1,47 +1,47 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.zenpower: 0.2.0 -> 0.5.0-unstable-2026-01-07, switch to yet another fork
-Date: Fri, 21 Aug 2026 23:20:09 +0000
-Message-ID: <555172.c5376390130@nixpkgs.nixlore.dev>
-In-Reply-To: <555172@nixpkgs.nixlore.dev>
-References: <555172@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.caido-sdk-client: 0.2.0 -> 0.3.1, python3Packages.caido-schema-proxy: 0.57.1 -> 0.58.0
+Date: Fri, 21 Aug 2026 23:23:34 +0000
+Message-ID: <555234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555172#issuecomment-5376390130
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555234
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 555172`
-Commit: [`571f97f087966245f2a5179ef96f269844a8e6d8`](https://github.com/NixOS/nixpkgs/commit/571f97f087966245f2a5179ef96f269844a8e6d8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/571f97f087966245f2a5179ef96f269844a8e6d8..pull/555172/head))
-Merge: [`1ddb3f41df35371466a9b5a0ae19ed0cf47acd45`](https://github.com/NixOS/nixpkgs/commit/1ddb3f41df35371466a9b5a0ae19ed0cf47acd45)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/32528753364/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- linuxPackages_latest.zenpower (linuxKernel.packages.linux_7_2.zenpower)
-
-  :white_check_mark: 10 packages built:
-
-- linuxKernel.packages.linux_5_10.zenpower
-- linuxKernel.packages.linux_5_15.zenpower
-- linuxKernel.packages.linux_6_1.zenpower
-- linuxKernel.packages.linux_6_12.zenpower
-- linuxPackages.zenpower (linuxKernel.packages.linux_6_18.zenpower)
-- linuxKernel.packages.linux_6_6.zenpower
-- linuxKernel.packages.linux_7_1.zenpower
-- linuxPackages_xanmod.zenpower (linuxKernel.packages.linux_xanmod.zenpower)
-- linuxPackages_xanmod_latest.zenpower (linuxKernel.packages.linux_xanmod_latest.zenpower, linuxPackages_xanmod_stable.zenpower)
-- linuxPackages_zen.zenpower (linuxKernel.packages.linux_zen.zenpower)
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/555234
+base-commit: 1e61a01bae89778106a77d8d0d87f0ed0dce9e9b
