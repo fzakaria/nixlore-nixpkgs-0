@@ -1,29 +1,27 @@
 From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nginx: add locations.<name>.useGrpcErrorPages option
-Date: Fri, 21 Aug 2026 18:22:37 +0000
-Message-ID: <549553.rc3832660318@nixpkgs.nixlore.dev>
-In-Reply-To: <549553.rc3832001692@nixpkgs.nixlore.dev>
-References: <549553@nixpkgs.nixlore.dev> <549553.rc3832001692@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2026 18:22:39 +0000
+Message-ID: <549553.rc3832660489@nixpkgs.nixlore.dev>
+In-Reply-To: <549553.rc3832020477@nixpkgs.nixlore.dev>
+References: <549553@nixpkgs.nixlore.dev> <549553.rc3832020477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549553#discussion_r3832660318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549553#discussion_r3832660489
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/grpc-locations.conf b/nixos/modules/services/web-servers/nginx/grpc-locations.conf
-> @@ -0,0 +1,45 @@
+> diff --git a/nixos/tests/nginx-grpc-error-pages.nix b/nixos/tests/nginx-grpc-error-pages.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +  default_type application/grpc;
-> +  return 204;
-> +}
-> +location @grpc_unauthenticated {
-> +  add_header grpc-status 16;
-> +  add_header grpc-message unauthenticated;
-> +  default_type application/grpc;
-> +  return 200;
+> +    webserver.wait_for_open_port(80)
+> +
+> +    # regular HTTP requests should behave normally
+> +    webserver.succeed("curl --fail http://localhost")
+> +    assert webserver.succeed("curl -s -o /dev/null -w '%{http_code}' http://localhost/404").strip() == "404"
+> +
+> +    # a gRPC 401 becomes HTTP code 2xx, with grpc-message and grpc-status headers set.
+> +    assert webserver.succeed("curl -s -o /dev/null --fail -w '%header{grpc-status}_%header{grpc-message}' http://localhost/grpc.reflection.v1.ServerReflection").strip() == "16_unauthenticated"
 
-Looking at https://grpc.io/docs/guides/wire one more time, it seems 200 is used everywhere.
-
-I updated everything to use 200.
+thanks, updated.
