@@ -1,123 +1,85 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] terragrunt: enable tests
-Date: Fri, 21 Aug 2026 16:09:25 +0000
-Message-ID: <555124.patch.8343b8727fa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] terragrunt: provide fish completion
+Date: Fri, 21 Aug 2026 16:09:26 +0000
+Message-ID: <555124.patch.3d40725c3b06@nixpkgs.nixlore.dev>
 In-Reply-To: <555124@nixpkgs.nixlore.dev>
 References: <555124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555124/commits/8343b8727fa2a3a916ca891bfdfb889746862093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555124/commits/3d40725c3b0629fdcdfdfe951ab295dccc693add
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Other completions aren't possible for us to generate without adjusting
+upstream code.
 ---
- pkgs/by-name/te/terragrunt/package.nix | 74 +++++++++++++++++++++-----
- 1 file changed, 62 insertions(+), 12 deletions(-)
+ pkgs/by-name/te/terragrunt/package.nix | 32 ++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
 diff --git a/pkgs/by-name/te/terragrunt/package.nix b/pkgs/by-name/te/terragrunt/package.nix
-index e066e27979a3..9429b69c0759 100644
+index 9429b69c0759..d000eadba10f 100644
 --- a/pkgs/by-name/te/terragrunt/package.nix
 +++ b/pkgs/by-name/te/terragrunt/package.nix
-@@ -1,9 +1,15 @@
+@@ -1,14 +1,19 @@
  {
    lib,
-+
++  stdenv,
+ 
    buildGoModule,
    fetchFromGitHub,
+ 
++  installShellFiles,
 +
-+  gitMinimal,
-+  gitSetupHook,
-+  opentofu,
-+  writableTmpDirAsHomeHook,
+   gitMinimal,
+   gitSetupHook,
+   opentofu,
+   writableTmpDirAsHomeHook,
+ 
++  buildPackages,
 +
    versionCheckHook,
--  mockgen,
  }:
  buildGoModule (finalAttrs: {
-   pname = "terragrunt";
-@@ -19,21 +25,14 @@ buildGoModule (finalAttrs: {
-     hash = "sha256-JovTD88P/9IUX1y1AG/NhkIRRPCa0eAwJSx5qfg+4Ck=";
-   };
+@@ -29,6 +34,10 @@ buildGoModule (finalAttrs: {
  
--  nativeBuildInputs = [
--    mockgen
--  ];
--
-   proxyVendor = true;
- 
--  preBuild = ''
--    make generate-mocks
--  '';
--
    vendorHash = "sha256-eqoT9On/nGwJIbWug4RQVmibbsqbTRa5MzOoFXgGmxc=";
  
--  excludedPackages = [ "test/flake" ];
--
--  doCheck = false;
-+  excludedPackages = [
-+    # utility for identifying flakey tests
-+    "test/flake"
-+  ];
- 
-   ldflags = [
-     "-s"
-@@ -41,6 +40,57 @@ buildGoModule (finalAttrs: {
-     "-X github.com/gruntwork-io/terragrunt/internal/version.Version=v${finalAttrs.version}"
-   ];
- 
-+  nativeCheckInputs = [
-+    # required for git to resolve $HOME/.gitconfig
-+    # terragrunt's CAS feature also wants to write inside $HOME
-+    writableTmpDirAsHomeHook
-+    gitSetupHook
-+    # needs to run git mid test
-+    gitMinimal
-+    opentofu
++  nativeBuildInputs = [
++    installShellFiles
 +  ];
 +
-+  preCheck = ''
-+    # make executable so it's a valid target for `patchShebangs`
-+    chmod +x test/fixtures/feature-flags/run-all-isolated-defaults/fake-tf.sh
-+
-+    # patch scripts used in tests
-+    patchShebangs \
-+      internal/os/exec/testdata \
-+      internal/tf/testdata \
-+      internal/shell/testdata \
-+      test/fixtures/
-+
-+    # prep directory so git commands during testing will work
-+    git config --global init.defaultBranch master
-+    git init
-+    # dir needs to be part of history
-+    git add test/fixtures/config-terraform-functions
-+    git commit --quiet --message "initial commit"
-+  '';
-+
-+  checkFlags =
-+    let
-+      skippedTests = [
-+        # calls out to the internet
-+        "TestToSourceUrl"
-+        # requires cloning it's own terragrunt repo via github.com
-+        "TestCatalogWithLocalDefaultTemplate"
-+        # requires cloning https://github.com/gruntwork-io/terraform-fake-modules.git/
-+        "TestScaffoldGitModule"
-+        "TestScaffoldGitRepo"
-+        # requires cloning https://github.com/Azure/terraform-azurerm-avm-res-compute-virtualmachine.git
-+        "TestScaffold3rdPartyModule"
-+        # requires terraform
-+        "TestDependencyOutputSkipDependencyOutputsFlag"
-+        "TestCatalogGitRepoUpdate"
-+        "TestRunAllHonorsTerraformBinaryWithBothOnPath"
-+        # requires remote terraform/tofu providers
-+        "TestTerragruntFullLockfile"
-+      ];
-+    in
-+    [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
-+
+   excludedPackages = [
+     # utility for identifying flakey tests
+     "test/flake"
+@@ -94,6 +103,29 @@ buildGoModule (finalAttrs: {
    nativeInstallCheckInputs = [
      versionCheckHook
    ];
++
++  postInstall =
++    let
++      cmd = finalAttrs.meta.mainProgram;
++      exe =
++        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then
++          "$out/bin/${cmd}"
++        else
++          lib.getExe buildPackages.terragrunt;
++    in
++    ''
++      # terragrunt will only directly install completions
++      # completion install looks for expected file paths for a shell or it wont do an install
++      # provide the fish dir it looks for
++      mkdir -p ./completion/fish
++      export COMPLETION_DIR="$PWD/completion"
++
++      # go's os/user.Current which looks in /etc/passwd with no $HOME override
++      XDG_CONFIG_HOME="$COMPLETION_DIR" ${exe} --install-autocomplete
++      installShellCompletion --cmd ${cmd} \
++        --fish "$COMPLETION_DIR/fish/completions/${cmd}.fish"
++    '';
++
+   versionCheckProgramArg = "--version";
+   doInstallCheck = true;
+ 
