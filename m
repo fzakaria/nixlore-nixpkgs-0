@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] udpipe1: init at version 1.4.0
-Date: Fri, 21 Aug 2026 13:25:31 +0000
-Message-ID: <458819.c5370356245@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2026 15:08:04 +0000
+Message-ID: <458819.merged.1787324884@nixpkgs.nixlore.dev>
 In-Reply-To: <458819@nixpkgs.nixlore.dev>
 References: <458819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458819#issuecomment-5370356245
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/458819
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3255
+Merged into master as ab01518857c0164135a87c9ea7ccf1d3ce9e151d.
