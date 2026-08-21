@@ -1,51 +1,24 @@
-From: "Lemon Lam" <alemonmk@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] warpgate: 0.28.0 -> 0.28.4
-Date: Fri, 21 Aug 2026 16:00:10 +0000
-Message-ID: <555116.patch.ab373569a379@nixpkgs.nixlore.dev>
-In-Reply-To: <555116@nixpkgs.nixlore.dev>
-References: <555116@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] perlPackages.HashSharedMem: 0.005 -> 0.006
+Date: Fri, 21 Aug 2026 16:01:45 +0000
+Message-ID: <555117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555116/commits/ab373569a379d85eacdd404853673443b7da8f28
-X-GitHub-Login: alemonmk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555117
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/warpgate/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #551477.
 
-diff --git a/pkgs/by-name/wa/warpgate/package.nix b/pkgs/by-name/wa/warpgate/package.nix
-index 8672b035d5bf..b61d13c757d3 100644
---- a/pkgs/by-name/wa/warpgate/package.nix
-+++ b/pkgs/by-name/wa/warpgate/package.nix
-@@ -24,7 +24,7 @@ rustPlatform.buildRustPackage (
-         ./web-ui-package-json.patch
-       ];
- 
--      npmDepsHash = "sha256-x3N5fW7g1wyXvTcLdZBcg1Rv57o2dyqIaEyDiZK0T14=";
-+      npmDepsHash = "sha256-BfmYRfsxdJZuS/c7bGccXXYktsjQ76mjwTFKLvNsGAg=";
- 
-       nativeBuildInputs = [ openapi-generator-cli ];
- 
-@@ -39,16 +39,16 @@ rustPlatform.buildRustPackage (
-   in
-   {
-     pname = "warpgate";
--    version = "0.28.0";
-+    version = "0.28.4";
- 
-     src = fetchFromGitHub {
-       owner = "warp-tech";
-       repo = "warpgate";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-yRm8c/SZ0SvDsRkJlGNJOMtl2iOqfqxJskceQFp+zkw=";
-+      hash = "sha256-BWfkStxPi4LucoADK1YwRZaQwObPtq08eEVK9XG7vfU=";
-     };
- 
--    cargoHash = "sha256-RPARpBFnQbDKy/uXM150nf0xJqOU0Nbw2b6e0Ch61Uw=";
-+    cargoHash = "sha256-TVNOCMmL8ICtQImA39jhlfCnghvV90NlRBdSol2MGtY=";
- 
-     patches = [
-       (replaceVars ./hardcode-version.patch { inherit (finalAttrs) version; })
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555117
+base-commit: 6062ba1a1b8b6281b12533c9075a2dbeb38f7e49
