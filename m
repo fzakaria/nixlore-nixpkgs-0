@@ -1,30 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arity: 0.18.0 -> 0.19.1
-Date: Fri, 21 Aug 2026 18:41:20 +0000
-Message-ID: <555150.c5373857792@nixpkgs.nixlore.dev>
-In-Reply-To: <555150@nixpkgs.nixlore.dev>
-References: <555150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.crewai-{core,cli}: 1.15.15 -> 1.15.17
+Date: Fri, 21 Aug 2026 18:42:00 +0000
+Message-ID: <555153.c5373863920@nixpkgs.nixlore.dev>
+In-Reply-To: <555153@nixpkgs.nixlore.dev>
+References: <555153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555150#issuecomment-5373857792
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555153#issuecomment-5373863920
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jolars wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: jolars is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jolars is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 555153`
+Commit: `1c3894f6b94ffd553127286ca1dd80e06d841e47`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- crewai
+- python313Packages.crewai
+- python313Packages.crewai-cli
+- python313Packages.crewai-core
+- python314Packages.crewai
+- python314Packages.crewai-cli
+- python314Packages.crewai-core
