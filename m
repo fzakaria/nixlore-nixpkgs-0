@@ -1,49 +1,100 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport Release-26.05] teams-for-linux: 2.11.1 -> 2.17.1; Electron 41 -> 42
-Date: Fri, 21 Aug 2026 19:55:03 +0000
-Message-ID: <555181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] teams-for-linux: 2.11.1 -> 2.12.0
+Date: Fri, 21 Aug 2026 19:55:04 +0000
+Message-ID: <555181.patch.f16c9cfb7b9d@nixpkgs.nixlore.dev>
+In-Reply-To: <555181@nixpkgs.nixlore.dev>
+References: <555181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555181/commits/f16c9cfb7b9df903f28ae8cfb6f50d162763a00e
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Follow up https://github.com/NixOS/nixpkgs/pull/555121
-Related https://github.com/NixOS/nixpkgs/issues/555100
+Update teams-for-linux and generate the macOS .icns locally during Darwin builds.
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+electron-builder 26.15.3 tries to download its icon conversion toolset when only PNG icons are available. Using libicns keeps the build offline and points electron-builder at a prebuilt icon instead.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit aa7020f8b83af113d4c98f9e0c51e1a83739056c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555181
-base-commit: 4f0db8e3ebb8ada2ffa4c29739482f9648d99bd4
+ pkgs/by-name/te/teams-for-linux/package.nix | 40 +++++++++++++++------
+ 1 file changed, 29 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/te/teams-for-linux/package.nix b/pkgs/by-name/te/teams-for-linux/package.nix
+index 6533308cff6b..f090d766af06 100644
+--- a/pkgs/by-name/te/teams-for-linux/package.nix
++++ b/pkgs/by-name/te/teams-for-linux/package.nix
+@@ -6,6 +6,7 @@
+   alsa-utils,
+   copyDesktopItems,
+   electron_41,
++  libicns,
+   makeDesktopItem,
+   makeWrapper,
+   nix-update-script,
+@@ -18,22 +19,23 @@ let
+ in
+ buildNpmPackage rec {
+   pname = "teams-for-linux";
+-  version = "2.11.1";
++  version = "2.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "IsmaelMartinez";
+     repo = "teams-for-linux";
+     tag = "v${version}";
+-    hash = "sha256-XEu0x9g2mEsmY+vZtazTOzW6KNMRbrxlPck/kPNehmo=";
++    hash = "sha256-n9Ibno6NqiZ9W5KpPPZKD5/MTO8CKYdf/fXDf0cGsi4=";
+   };
+ 
+-  npmDepsHash = "sha256-urLRj7668NX7CaDWAVxAoOg+c1TmMyvf23Je+RmFwHE=";
++  npmDepsHash = "sha256-euf/6RtAO84ZtbdhglBd6gRCcg2m6a+fhthNvFzMlho=";
+ 
+   nativeBuildInputs = [
+     makeWrapper
+     versionCheckHook
+   ]
+-  ++ lib.optionals (stdenv.hostPlatform.isLinux) [ copyDesktopItems ];
++  ++ lib.optionals (stdenv.hostPlatform.isLinux) [ copyDesktopItems ]
++  ++ lib.optionals (stdenv.hostPlatform.isDarwin) [ libicns ];
+ 
+   doInstallCheck = stdenv.hostPlatform.isLinux;
+ 
+@@ -48,13 +50,29 @@ buildNpmPackage rec {
+     cp -r ${electron.dist}/. "$electron_dist"
+     chmod -R u+w "$electron_dist"
+ 
+-    npm exec electron-builder -- \
+-        --dir \
+-        -c.npmRebuild=true \
+-        -c.asarUnpack="**/*.node" \
+-        -c.electronDist="$electron_dist" \
+-        -c.electronVersion=${electron.version} \
+-        -c.mac.identity=null
++    electron_builder_args=(
++      --dir
++      -c.npmRebuild=true
++      -c.asarUnpack="**/*.node"
++      -c.electronDist="$electron_dist"
++      -c.electronVersion=${electron.version}
++      -c.mac.identity=null
++    )
++
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    png2icns build/icon.icns \
++      build/icons/16x16.png \
++      build/icons/32x32.png \
++      build/icons/128x128.png \
++      build/icons/256x256.png \
++      build/icons/512x512.png \
++      build/icons/1024x1024.png
++    electron_builder_args+=(-c.mac.icon=build/icon.icns)
++  ''
++  + ''
++
++    npm exec electron-builder -- "''${electron_builder_args[@]}"
+ 
+     runHook postBuild
+   '';
