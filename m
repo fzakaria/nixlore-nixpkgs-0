@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poke: 4.3 -> 5.0
-Date: Fri, 21 Aug 2026 05:57:53 +0000
-Message-ID: <554935.patch.9672b60ee4ef@nixpkgs.nixlore.dev>
-In-Reply-To: <554935@nixpkgs.nixlore.dev>
-References: <554935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-nixos-26.05] strace: 7.1 -> 7.2
+Date: Fri, 21 Aug 2026 05:59:51 +0000
+Message-ID: <554817.merged.1787291991@nixpkgs.nixlore.dev>
+In-Reply-To: <554817@nixpkgs.nixlore.dev>
+References: <554817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554935/commits/9672b60ee4ef1f0af13a055e1b35a24484c5e7a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554817
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/poke/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/po/poke/package.nix b/pkgs/by-name/po/poke/package.nix
-index ec0f4bb995fe..2daf1b7c131a 100644
---- a/pkgs/by-name/po/poke/package.nix
-+++ b/pkgs/by-name/po/poke/package.nix
-@@ -22,11 +22,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "poke";
--  version = "4.3";
-+  version = "5.0";
- 
-   src = fetchurl {
-     url = "mirror://gnu/poke/poke-${finalAttrs.version}.tar.gz";
--    hash = "sha256-qEy5F11Q1FpBHySB/QZiuDyzLOUXMWuInPtXCBlXk3M=";
-+    hash = "sha256-aHPVmr6CHIERuIYj6nrZ4JCJL6lcdVYmBt2IN04vW48=";
-   };
- 
-   outputs = [
+Merged into staging-nixos-26.05 as 44b4e8026b9aee70ef67ac6084a061ebe5ee5df6.
