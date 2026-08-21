@@ -1,17 +1,15 @@
-From: "ababove20-jpg" <ababove20-jpg@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naja: 0.4.0 -> 0.4.1
-Date: Sun, 09 Aug 2026 06:42:51 +0000
-Message-ID: <493571.r4890705330@nixpkgs.nixlore.dev>
-In-Reply-To: <493571@nixpkgs.nixlore.dev>
-References: <493571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tetro-tui: init at 3.6.1
+Date: Fri, 21 Aug 2026 20:25:26 +0000
+Message-ID: <493620.c5374982444@nixpkgs.nixlore.dev>
+In-Reply-To: <493620@nixpkgs.nixlore.dev>
+References: <493620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493571#pullrequestreview-4890705330
-X-GitHub-Login: ababove20-jpg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493620#issuecomment-5374982444
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ababove20-jpg <ababove20-jpg@users.noreply.github.com>
+The update bot should open a PR soon, but in the meantime you can open a new PR as it will probably take a week or so.
