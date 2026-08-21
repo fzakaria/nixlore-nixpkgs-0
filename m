@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] volatility3: use license from `lib.licenses`
-Date: Fri, 21 Aug 2026 22:49:34 +0000
-Message-ID: <554235.merged.1787352574@nixpkgs.nixlore.dev>
-In-Reply-To: <554235@nixpkgs.nixlore.dev>
-References: <554235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers: add stefanboca; topcoat-cli: init at 0.6.2
+Date: Fri, 21 Aug 2026 23:21:10 +0000
+Message-ID: <554154.r4998137686@nixpkgs.nixlore.dev>
+In-Reply-To: <554154@nixpkgs.nixlore.dev>
+References: <554154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554235
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554154#pullrequestreview-4998137686
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ce99ed9574fdb73686be7164b364641781898fb.
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
