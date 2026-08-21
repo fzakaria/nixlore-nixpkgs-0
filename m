@@ -1,39 +1,47 @@
-From: "Simonas Kazlauskas" <git@kazlauskas.me>
+From: "Curious-r" <Curious-r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/frigate: use isolated /dev/shm for frame buffers
-Date: Fri, 21 Aug 2026 18:20:28 +0000
-Message-ID: <555151.patch.403a0526e139@nixpkgs.nixlore.dev>
-In-Reply-To: <555151@nixpkgs.nixlore.dev>
-References: <555151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cc-switch: 3.16.5 -> 3.20.0
+Date: Fri, 21 Aug 2026 18:23:33 +0000
+Message-ID: <555152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555151/commits/403a0526e1396425a1b7d4d0753767c6737cfffa
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555152
+X-GitHub-Login: Curious-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Frigate will create shared memory buffers in /dev/shm and if it finds
-them already existing, it will reuse the buffers already there. It doing
-so can result in pretty hard to investigate issues if those buffers are
-not appropriate.
+## Things done
 
-This is not a problem for the official container-based workflow where
-each new container startup will create a fresh `/dev/shm`.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-ref: https://github.com/blakeblackshear/frigate/discussions/24048#discussioncomment-18109028
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/services/video/frigate.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-index 5ecb88bfb8a2..387dc965cbee 100644
---- a/nixos/modules/services/video/frigate.nix
-+++ b/nixos/modules/services/video/frigate.nix
-@@ -787,6 +787,7 @@ in
- 
-         # Caches
-         PrivateTmp = true;
-+        TemporaryFileSystem = "/dev/shm:mode=1777,nosuid,nodev";
-         CacheDirectory = [
-           "frigate"
-           # https://github.com/blakeblackshear/frigate/discussions/18129
+GitHub: https://github.com/NixOS/nixpkgs/pull/555152
+base-commit: 89b717b30424bc8d955a54e0a72bbb6cfcdd8267
