@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] afetch: added strictDeps, __structuredAttrs, and enableParallelBuilding
-Date: Fri, 21 Aug 2026 16:14:54 +0000
-Message-ID: <555004.merged.1787328894@nixpkgs.nixlore.dev>
-In-Reply-To: <555004@nixpkgs.nixlore.dev>
-References: <555004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tirith: 0.3.1 -> 0.3.3
+Date: Fri, 21 Aug 2026 16:17:56 +0000
+Message-ID: <554882.merged.1787329076@nixpkgs.nixlore.dev>
+In-Reply-To: <554882@nixpkgs.nixlore.dev>
+References: <554882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555004
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554882
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bab8ba88dea55b2647c2f0a91070a840b350fbb6.
+Merged into master as 6b752b19a4a58e4a0b9719627755b7b8154e402a.
