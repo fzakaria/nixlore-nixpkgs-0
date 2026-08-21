@@ -1,15 +1,17 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "marcelmanz" <marcelmanz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocis, pnpm_9: drop
-Date: Fri, 21 Aug 2026 06:59:38 +0000
-Message-ID: <548482.c5366312955@nixpkgs.nixlore.dev>
-In-Reply-To: <548482@nixpkgs.nixlore.dev>
-References: <548482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pi-coding-agent: pin jiti cache to a persistent directory
+Date: Fri, 21 Aug 2026 08:08:42 +0000
+Message-ID: <548202.c5367153608@nixpkgs.nixlore.dev>
+In-Reply-To: <548202@nixpkgs.nixlore.dev>
+References: <548202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548482#issuecomment-5366312955
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548202#issuecomment-5367153608
+X-GitHub-Login: marcelmanz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda for various reasons I don't want to pursue the update of ocis. I was the only active maintainer, and user afaict, no one had raised an issue about it in over a year.   I think the package should be removed (along with the nixos module) like you proposed. Should I do that in a new single commit?
+> Approved automatically following the successful run of `nixpkgs-review`.
+
+Hi! Are we waiting for something else to continue with the merge?
