@@ -1,27 +1,17 @@
-From: "Mr-Stoneman" <Mr-Stoneman@users.noreply.github.com>
+From: "miangraham" <miangraham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] Add zapp
-Date: Fri, 21 Aug 2026 20:30:31 +0000
-Message-ID: <555087.c5375049407@nixpkgs.nixlore.dev>
-In-Reply-To: <555087@nixpkgs.nixlore.dev>
-References: <555087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] karakeep: fix worker crash by switching to nodejs_22
+Date: Fri, 21 Aug 2026 20:30:47 +0000
+Message-ID: <555128.r4997201165@nixpkgs.nixlore.dev>
+In-Reply-To: <555128@nixpkgs.nixlore.dev>
+References: <555128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555087#issuecomment-5375049407
-X-GitHub-Login: Mr-Stoneman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555128#pullrequestreview-4997201165
+X-GitHub-Login: miangraham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 555087`
-Commit: `d5b3d094a1cb85210b2b8a21e287f907ede4842d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zapp
+Reviewed-by: miangraham <miangraham@users.noreply.github.com>
