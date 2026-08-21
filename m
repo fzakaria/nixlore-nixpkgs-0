@@ -1,40 +1,63 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/31] electron-source: fix build with node_openssl_path
-Date: Fri, 21 Aug 2026 14:45:28 +0000
-Message-ID: <555084.patch.bb51a4fe7377@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/31] electron-source.electron_42: 42.7.1 -> 42.9.3
+Date: Fri, 21 Aug 2026 14:45:29 +0000
+Message-ID: <555084.patch.197911fc4984@nixpkgs.nixlore.dev>
 In-Reply-To: <555084@nixpkgs.nixlore.dev>
 References: <555084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555084/commits/bb51a4fe737756f5b893437fa36e1aa8bb06da5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555084/commits/197911fc4984906369a54cb78b28939274e83b44
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-using boringssl. It has been backported to version 41 and 42.
+- Changelog: https://github.com/electron/electron/releases/tag/v42.9.3
+- Diff: https://github.com/electron/electron/compare/refs/tags/v42.7.1...v42.9.3
 
-(cherry picked from commit b48b3d94a9c430895ee2eaf4e3016c5c39b35dab)
+(cherry picked from commit 4a9d9b4cd29831e59b9af199a67d20a7a8e8409c)
 ---
- pkgs/development/tools/electron/common.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/tools/electron/info.json | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/common.nix b/pkgs/development/tools/electron/common.nix
-index 33d0ef16b06a..15b6c1d67e6f 100644
---- a/pkgs/development/tools/electron/common.nix
-+++ b/pkgs/development/tools/electron/common.nix
-@@ -231,13 +231,11 @@ in
-     v8_expose_public_symbols = true;
-     enable_linux_installer = false;
-     enable_pdf_save_to_drive = false;
-+    node_openssl_path = "//third_party/boringssl";
-   }
-   // lib.optionalAttrs (lib.versionOlder info.version "43") {
-     enterprise_cloud_content_analysis = false;
-   }
--  // lib.optionalAttrs (lib.versionAtLeast info.version "43") {
--    node_openssl_path = "//third_party/boringssl";
--  }
-   // {
- 
-     # other
+diff --git a/pkgs/development/tools/electron/info.json b/pkgs/development/tools/electron/info.json
+index 2dee37e9cecf..951f46479a6a 100644
+--- a/pkgs/development/tools/electron/info.json
++++ b/pkgs/development/tools/electron/info.json
+@@ -56,10 +56,10 @@
+             },
+             "src/electron": {
+                 "args": {
+-                    "hash": "sha256-1EUoEiND6qF+Lj+SEXvJe5zP5uLnvGEU7GRATk4h1J4=",
++                    "hash": "sha256-RGgR1Gi8EtRfuNQ86Q3y0a+ys0Um3ilmuykKtq6BHVI=",
+                     "owner": "electron",
+                     "repo": "electron",
+-                    "tag": "v42.7.1"
++                    "tag": "v42.9.3"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -409,10 +409,10 @@
+             },
+             "src/third_party/electron_node": {
+                 "args": {
+-                    "hash": "sha256-jlyRCBNU4YV5NKwsibJFcp7dRerfDlNFoCjWU1H1aqE=",
++                    "hash": "sha256-Pecc7wFTAcQmeCsXN6RGTuO1Wqyei+ChbpsJ7yBRHJI=",
+                     "owner": "nodejs",
+                     "repo": "node",
+-                    "tag": "v24.18.0"
++                    "tag": "v24.18.1"
+                 },
+                 "fetcher": "fetchFromGitHub"
+             },
+@@ -1410,8 +1410,8 @@
+             }
+         },
+         "modules": "146",
+-        "node": "24.18.0",
+-        "version": "42.7.1"
++        "node": "24.18.1",
++        "version": "42.9.3"
+     },
+     "43": {
+         "chrome": "150.0.7871.129",
