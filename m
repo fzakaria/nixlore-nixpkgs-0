@@ -1,21 +1,49 @@
-From: "kevinpita" <kevinpita@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herdr: 0.8.0 -> 0.8.2
-Date: Fri, 21 Aug 2026 15:33:50 +0000
-Message-ID: <554861.r4994920118@nixpkgs.nixlore.dev>
-In-Reply-To: <554861@nixpkgs.nixlore.dev>
-References: <554861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corteza: 2024.9.2 -> 2024.9.9
+Date: Fri, 21 Aug 2026 15:34:30 +0000
+Message-ID: <555051.c5371963153@nixpkgs.nixlore.dev>
+In-Reply-To: <555051@nixpkgs.nixlore.dev>
+References: <555051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554861#pullrequestreview-4994920118
-X-GitHub-Login: kevinpita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555051#issuecomment-5371963153
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I run my own auto-updated flake, and can vouch that this version works with just the hash bump.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Thanks for the PR!
+Command: `nixpkgs-review pr 555051 --additional-package nixosTests.corteza`
+Commit: `c4d867cb8fc6899daf99eda614a8cbf2cf337719`
 
-Reviewed-by: kevinpita <kevinpita@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.corteza
+
+  :white_check_mark: 1 package built:
+
+- corteza
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.corteza
+
+  :white_check_mark: 1 package built:
+
+- corteza
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- corteza
