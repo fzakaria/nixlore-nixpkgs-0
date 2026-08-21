@@ -1,30 +1,19 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fasmarm: init at 1.44
-Date: Fri, 21 Aug 2026 15:21:53 +0000
-Message-ID: <553383.c5371825668@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2026 15:21:54 +0000
+Message-ID: <553383.r4994816188@nixpkgs.nixlore.dev>
 In-Reply-To: <553383@nixpkgs.nixlore.dev>
 References: <553383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553383#issuecomment-5371825668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553383#pullrequestreview-4994816188
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+Approved automatically on behalf of @iamanaws (78835633) following the successful run of `nixpkgs-review` ([Logs](https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/32497036432/attempts/1))
 
-Command: `nixpkgs-review pr 553383`
-Commit: [`bcb20a837526073bde498a3b0a7710b4c4015bb6`](https://github.com/NixOS/nixpkgs/commit/bcb20a837526073bde498a3b0a7710b4c4015bb6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bcb20a837526073bde498a3b0a7710b4c4015bb6..pull/553383/head))
-Merge: [`2b52185c37e8ed90faccea80996a3c217fb64c49`](https://github.com/NixOS/nixpkgs/commit/2b52185c37e8ed90faccea80996a3c217fb64c49)
-
-Triggered by @iamanaws (78835633)
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/32497036432/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- fasmarm
+Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
