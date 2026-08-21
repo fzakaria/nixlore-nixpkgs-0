@@ -1,15 +1,17 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tirith: 0.3.1 -> 0.3.3
-Date: Fri, 21 Aug 2026 17:13:39 +0000
-Message-ID: <555127.c5372983390@nixpkgs.nixlore.dev>
-In-Reply-To: <555127@nixpkgs.nixlore.dev>
-References: <555127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryzen-smu: 0.1.7-unstable-2026-04-25 -> 0.1.7-unstable-2026-08-15
+Date: Fri, 21 Aug 2026 17:14:24 +0000
+Message-ID: <555135.r4995707243@nixpkgs.nixlore.dev>
+In-Reply-To: <555135@nixpkgs.nixlore.dev>
+References: <555135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555127#issuecomment-5372983390
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555135#pullrequestreview-4995707243
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>
