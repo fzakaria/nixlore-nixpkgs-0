@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-fast-build: 1.6.0 -> 2.0.0
-Date: Fri, 21 Aug 2026 13:53:58 +0000
-Message-ID: <555070.patch.89a2e71d8a6a@nixpkgs.nixlore.dev>
-In-Reply-To: <555070@nixpkgs.nixlore.dev>
-References: <555070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wordpressPackages: add activitypub and polls-for-activitypub
+Date: Fri, 21 Aug 2026 13:54:09 +0000
+Message-ID: <555069.c5370704499@nixpkgs.nixlore.dev>
+In-Reply-To: <555069@nixpkgs.nixlore.dev>
+References: <555069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555070/commits/89a2e71d8a6a41e072ff880f6ecedb59d8bdc253
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555069#issuecomment-5370704499
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nix-fast-build/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ni/nix-fast-build/package.nix b/pkgs/by-name/ni/nix-fast-build/package.nix
-index 3b9efeba41d8..a05da06f392d 100644
---- a/pkgs/by-name/ni/nix-fast-build/package.nix
-+++ b/pkgs/by-name/ni/nix-fast-build/package.nix
-@@ -11,14 +11,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "nix-fast-build";
--  version = "1.6.0";
-+  version = "2.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Mic92";
-     repo = "nix-fast-build";
-     tag = finalAttrs.version;
--    hash = "sha256-PMBbenLBvn/0pSFOhwPVn171Vw7kU5YmBUNDhxllZ7c=";
-+    hash = "sha256-YPcBOBKTed4ulVb337au24wCNizub+jo9AiL5zSvNdM=";
-   };
- 
-   build-system = [ python3Packages.setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 555069`
+Commit: [`360897378d56bfa70bfde6681a1728f1d107bf17`](https://github.com/NixOS/nixpkgs/commit/360897378d56bfa70bfde6681a1728f1d107bf17) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/360897378d56bfa70bfde6681a1728f1d107bf17..pull/555069/head))
+Merge: [`a99e2c93da584e1d1a3cb09c84bc5fc4a20a0b34`](https://github.com/NixOS/nixpkgs/commit/a99e2c93da584e1d1a3cb09c84bc5fc4a20a0b34)
+
+Triggered by @AhmedAmrNabil (43810060)
+Logs: https://github.com/AhmedAmrNabil/nixpkgs-review-gha/actions/runs/32488826759/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- wordpressPackages.plugins.activitypub
+- wordpressPackages.plugins.polls-for-activitypub
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- wordpressPackages.plugins.activitypub
+- wordpressPackages.plugins.polls-for-activitypub
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- wordpressPackages.plugins.activitypub
+- wordpressPackages.plugins.polls-for-activitypub
