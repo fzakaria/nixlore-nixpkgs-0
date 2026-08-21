@@ -1,97 +1,100 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "Samiser" <github@me.samiser.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] xdg-desktop-portal-umbriel: init at 0-unstable-2026-08-22
-Date: Fri, 21 Aug 2026 21:44:43 +0000
-Message-ID: <555208.patch.1a74b5d09a12@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/umbriel: init module
+Date: Fri, 21 Aug 2026 21:44:44 +0000
+Message-ID: <555208.patch.83d1706d1cb1@nixpkgs.nixlore.dev>
 In-Reply-To: <555208@nixpkgs.nixlore.dev>
 References: <555208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555208/commits/1a74b5d09a120c841f52b55f91e5b754ac19a9f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555208/commits/83d1706d1cb152af19eec9ff435f5b08bf54eb11
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../xd/xdg-desktop-portal-umbriel/package.nix | 72 +++++++++++++++++++
- 1 file changed, 72 insertions(+)
- create mode 100644 pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix
+ .../manual/release-notes/rl-2611.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ nixos/modules/programs/wayland/umbriel.nix    | 48 +++++++++++++++++++
+ 3 files changed, 51 insertions(+)
+ create mode 100644 nixos/modules/programs/wayland/umbriel.nix
 
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 5ea5ba0f18d3..f795e53a194e 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -100,6 +100,8 @@
+ 
+ - [kvrocks_exporter](https://github.com/RocksLabs/kvrocks_exporter), a Prometheus exporter for Kvrocks metrics. Available as [services.prometheus.exporters.kvrocks](#opt-services.prometheus.exporters.kvrocks.enable).
+ 
++- [Umbriel](https://docs.noctalia.dev/umbriel/), a Wayland compositor built on wlroots and SceneFX. Available as [programs.umbriel](#opt-programs.umbriel.enable).
++
+ ## Backward Incompatibilities {#sec-release-26.11-incompatibilities}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 2f989934e0e9..1beb072a3019 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -371,6 +371,7 @@
+   ./programs/wayland/pinnacle.nix
+   ./programs/wayland/river.nix
+   ./programs/wayland/sway.nix
++  ./programs/wayland/umbriel.nix
+   ./programs/wayland/uwsm.nix
+   ./programs/wayland/waybar.nix
+   ./programs/wayland/wayfire.nix
+diff --git a/nixos/modules/programs/wayland/umbriel.nix b/nixos/modules/programs/wayland/umbriel.nix
 new file mode 100644
-index 000000000000..a4b1fe2404a5
+index 000000000000..3d1662f64894
 --- /dev/null
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-umbriel/package.nix
-@@ -0,0 +1,72 @@
++++ b/nixos/modules/programs/wayland/umbriel.nix
+@@ -0,0 +1,48 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  wayland-scanner,
-+  wayland,
-+  wayland-protocols,
-+  sdbus-cpp_2,
-+  systemd,
-+  pipewire,
-+  libdrm,
-+  libgbm,
-+  cairo,
-+  tomlplusplus,
-+  nlohmann_json,
-+  gtk4,
-+  unstableGitUpdater,
++  pkgs,
++  ...
 +}:
-+stdenv.mkDerivation {
-+  pname = "xdg-desktop-portal-umbriel";
-+  version = "0-unstable-2026-08-23";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "noctalia-dev";
-+    repo = "xdg-desktop-portal-umbriel";
-+    # No tagged releases yet
-+    rev = "c8a9a223d48e6c62652f3f3cfaaa0f50aca39146";
-+    hash = "sha256-jQFZRDnoaa0EvB9b55J1eYyfwCfD9LO2bwT1NVNbUME=";
++let
++  cfg = config.programs.umbriel;
++in
++{
++  options.programs.umbriel = {
++    enable = lib.mkEnableOption "Umbriel, a Wayland compositor built on wlroots and SceneFX";
++    package = lib.mkPackageOption pkgs "umbriel" { };
++    portalPackage = lib.mkPackageOption pkgs "xdg-desktop-portal-umbriel" { };
 +  };
 +
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    wayland-scanner
++  config = lib.mkIf cfg.enable (
++    lib.mkMerge [
++      {
++        environment.systemPackages = [ cfg.package ];
++        services.displayManager.sessionPackages = [ cfg.package ];
++        systemd.packages = [ cfg.package ];
++
++        systemd.user.services.umbriel = {
++          restartIfChanged = false;
++          enableDefaultPath = false;
++        };
++
++        xdg.portal = {
++          enable = lib.mkDefault true;
++          extraPortals = [ cfg.portalPackage ];
++          configPackages = [ cfg.portalPackage ];
++        };
++      }
++
++      (import ./wayland-session.nix {
++        inherit lib pkgs;
++        enableXWayland = false;
++        enableWlrPortal = false;
++      })
++    ]
++  );
++
++  meta.maintainers = with lib.maintainers; [
++    samiser
++    pyrox0
 +  ];
-+
-+  buildInputs = [
-+    wayland
-+    wayland-protocols
-+    sdbus-cpp_2
-+    systemd
-+    pipewire
-+    libdrm
-+    libgbm
-+    cairo
-+    tomlplusplus
-+    nlohmann_json
-+    gtk4
-+  ];
-+
-+  mesonBuildType = "release";
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = {
-+    homepage = "https://github.com/noctalia-dev/xdg-desktop-portal-umbriel";
-+    description = "xdg-desktop-portal backend for the Umbriel compositor";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [
-+      pyrox0
-+      samiser
-+    ];
-+  };
 +}
