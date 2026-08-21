@@ -1,15 +1,15 @@
-From: "ibizaman" <ibizaman@users.noreply.github.com>
+From: "eccgecko" <eccgecko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: add snapshot before activation option
-Date: Thu, 20 Aug 2026 17:29:45 +0000
-Message-ID: <535406.c5359424112@nixpkgs.nixlore.dev>
-In-Reply-To: <535406@nixpkgs.nixlore.dev>
-References: <535406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
+Date: Fri, 21 Aug 2026 01:13:21 +0000
+Message-ID: <535319.c5363989559@nixpkgs.nixlore.dev>
+In-Reply-To: <535319@nixpkgs.nixlore.dev>
+References: <535319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535406#issuecomment-5359424112
-X-GitHub-Login: ibizaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#issuecomment-5363989559
+X-GitHub-Login: eccgecko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@adamcstephens that works for me. Would you be willing to merge/approve the PR if I make the change? (This question is not at all trying to blackmail you in approving but TBH I don't want to work too much on this if the answer is no anyway)
+What are the chances that this refactor will make it into 26.11? Seems like progress has kind of stalled a little?
