@@ -1,42 +1,37 @@
 From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/lib/testing: `builtins.length (lib.attrNames ...) > 0 -> != to the empty set
-Date: Fri, 21 Aug 2026 14:01:42 +0000
-Message-ID: <555074.patch.2922dea563aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/lib/testing: don't require kvm if only containers are specified
+Date: Fri, 21 Aug 2026 14:01:43 +0000
+Message-ID: <555074.patch.f4bd4ca5e66a@nixpkgs.nixlore.dev>
 In-Reply-To: <555074@nixpkgs.nixlore.dev>
 References: <555074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555074/commits/2922dea563aaaf43a034a842cf5cbedcafb175d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555074/commits/f4bd4ca5e66a7dec5ecb5ec52abd2613739a297a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 244057cf9fe516aad51a689de8519daedf49dc97)
+Allows containers to be run on systems that don't have the `kvm` feature enabled,
+like VMs that don't support nested virt.
+
+(cherry picked from commit bb3215658765d60e8086585dfbcd10038599bfdb)
 ---
- nixos/lib/testing/run.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ nixos/lib/testing/run.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
-index 0b35007f0c0b..b8a850489ffe 100644
+index b8a850489ffe..f97489f67be5 100644
 --- a/nixos/lib/testing/run.nix
 +++ b/nixos/lib/testing/run.nix
-@@ -35,8 +35,7 @@ let
-     options = {
-       devnet = mkOption {
-         type = types.bool;
--        default =
--          builtins.length (lib.attrNames containers) > 0 && builtins.length (lib.attrNames nodes) > 0;
-+        default = containers != { } && nodes != { };
-         defaultText = lib.literalMD "`true` if both VMs and containers are present.";
-         description = ''
-           This heuristic setting that assumes that the majority of tests requires VMs and containers
-@@ -52,7 +51,7 @@ let
+@@ -57,8 +57,8 @@ let
        };
-       uid-range = mkOption {
+       kvm = mkOption {
          type = types.bool;
--        default = builtins.length (lib.attrNames containers) > 0;
-+        default = containers != { };
-         defaultText = lib.literalMD "`true` if containers are present.";
-         description = "Containers use systemd-nspawn, which requires pid 0 inside of the sandbox. `uid-range` enables that.";
+-        default = isLinux;
+-        defaultText = lib.literalMD "`true` if built to run on Linux.";
++        default = isLinux && nodes != { };
++        defaultText = lib.literalMD "`true` if built to run on Linux and any virtual machines are specified.";
+         description = "Whether Linux KVM virtualization is required when running this test. Can be disabled to allow emulated execution.";
        };
+       apple-virt = mkOption {
