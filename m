@@ -1,33 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.grafana-clock-panel: 3.2.2 -> 3.2.3
-Date: Fri, 21 Aug 2026 22:56:46 +0000
-Message-ID: <555229.patch.20b42441316d@nixpkgs.nixlore.dev>
-In-Reply-To: <555229@nixpkgs.nixlore.dev>
-References: <555229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zennotes-desktop: 2.31.0 -> 2.35.0, electron 41 -> 42
+Date: Fri, 21 Aug 2026 23:01:06 +0000
+Message-ID: <555166.rc3834254295@nixpkgs.nixlore.dev>
+In-Reply-To: <555166.rc3833212706@nixpkgs.nixlore.dev>
+References: <555166@nixpkgs.nixlore.dev> <555166.rc3833212706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555229/commits/20b42441316dc33d92ee5e65db88229367060a5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555166#discussion_r3834254295
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../grafana/plugins/grafana-clock-panel/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ze/zennotes-desktop/package.nix b/pkgs/by-name/ze/zennotes-desktop/package.nix
+> @@ -13,14 +13,14 @@
+> [...]
+> +  npmDepsHash = "sha256-N2boTCIA+Ca//mEVAhTeiI33GPY8NEPCBdK2xdWKl9I=";
+>  
+>    src = fetchFromGitHub {
+>      owner = "ZenNotes";
+>      repo = "zennotes";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-iptW9Pplvh8hGZcEXGAm1oC1y/5NOefbjHlYrft443o=";
+> +    hash = "sha256-RlECHZrNTa5GkX99naX//lUD8zQmeaEQPVmGgaYJE6Y=";
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-clock-panel/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-clock-panel/default.nix
-index 0b9b3b062202..d95ccd233cff 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-clock-panel/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-clock-panel/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "grafana-clock-panel";
--  version = "3.2.2";
--  zipHash = "sha256-VjOg6qJXxhDAl8xYWD9ZZSNqSELMoREuyv+LX5xFOgM=";
-+  version = "3.2.3";
-+  zipHash = "sha256-qNX6LTg+WKjoJIWX7Mc2IRnWVpoZZsiZQzQqR2u1Q10=";
-   meta = {
-     description = "Clock panel for Grafana";
-     license = lib.licenses.mit;
+Try update with `nix-shell maintainers/scripts/update.nix --argstr package zennotes-desktop`. 
+There a log of failed build there: 
+https://github.com/ShowhyT/nixpkgs-review-gha/actions/runs/32534850081/job/96933760670#step:6:862
+And there:
+https://github.com/ShowhyT/nixpkgs-review-gha/actions/runs/32518099994
