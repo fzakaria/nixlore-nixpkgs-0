@@ -1,31 +1,30 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.skia-pathops: add wegank as maintainer
-Date: Fri, 21 Aug 2026 09:11:12 +0000
-Message-ID: <554992.patch.7b4cb14ff81f@nixpkgs.nixlore.dev>
-In-Reply-To: <554992@nixpkgs.nixlore.dev>
-References: <554992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] fosrl-pangolin: 1.21.0 -> 1.21.1
+Date: Fri, 21 Aug 2026 09:13:21 +0000
+Message-ID: <554699.c5367932875@nixpkgs.nixlore.dev>
+In-Reply-To: <554699@nixpkgs.nixlore.dev>
+References: <554699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554992/commits/7b4cb14ff81fd21ecf56d5b000e42db9240ea960
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554699#issuecomment-5367932875
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/skia-pathops/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@jackrosenberg wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/skia-pathops/default.nix b/pkgs/development/python-modules/skia-pathops/default.nix
-index 8db6aca481ec..632dcb4fa850 100644
---- a/pkgs/development/python-modules/skia-pathops/default.nix
-+++ b/pkgs/development/python-modules/skia-pathops/default.nix
-@@ -72,7 +72,7 @@ buildPythonPackage rec {
-     description = "Python access to operations on paths using the Skia library";
-     homepage = "https://github.com/fonttools/skia-pathops";
-     license = lib.licenses.bsd3;
--    maintainers = [ ];
-+    maintainers = [ lib.maintainers.wegank ];
-     # "The Skia team is not endian-savvy enough to support big-endian CPUs."
-     badPlatforms = lib.platforms.bigEndian;
-     # ERROR at //gn/BUILDCONFIG.gn:87:14: Script returned non-zero exit code.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jackrosenberg is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jackrosenberg is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
