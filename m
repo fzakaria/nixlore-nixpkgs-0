@@ -1,15 +1,17 @@
-From: "AlohaHenrySCD" <AlohaHenrySCD@users.noreply.github.com>
+From: "antoineco" <antoineco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] localsend: 1.17.0 -> 1.18.1
-Date: Fri, 21 Aug 2026 08:03:33 +0000
-Message-ID: <554901.closed.1787299413@nixpkgs.nixlore.dev>
-In-Reply-To: <554901@nixpkgs.nixlore.dev>
-References: <554901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-26.05] tuigreet: 0.9.1 -> 0.11.0, switch to GitHub org
+Date: Fri, 21 Aug 2026 08:04:09 +0000
+Message-ID: <554907.r4991113843@nixpkgs.nixlore.dev>
+In-Reply-To: <554907@nixpkgs.nixlore.dev>
+References: <554907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554901
-X-GitHub-Login: AlohaHenrySCD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554907#pullrequestreview-4991113843
+X-GitHub-Login: antoineco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: antoineco <antoineco@users.noreply.github.com>
