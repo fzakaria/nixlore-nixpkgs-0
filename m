@@ -1,19 +1,15 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/tests: support a few more running on darwin + hygiene
-Date: Fri, 21 Aug 2026 15:44:00 +0000
-Message-ID: <551799.r4995005853@nixpkgs.nixlore.dev>
-In-Reply-To: <551799@nixpkgs.nixlore.dev>
-References: <551799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] splayer-next: init at 1.0.0, drop splayer
+Date: Fri, 21 Aug 2026 16:23:40 +0000
+Message-ID: <551762.c5372475392@nixpkgs.nixlore.dev>
+In-Reply-To: <551762@nixpkgs.nixlore.dev>
+References: <551762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551799#pullrequestreview-4995005853
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551762#issuecomment-5372475392
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-not a darwin person, but the diff looks innocuous to me
-
-Reviewed-by: KiaraGrouwstra <KiaraGrouwstra@users.noreply.github.com>
+related to #555100
