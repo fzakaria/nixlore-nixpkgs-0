@@ -1,15 +1,17 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.inline-snapshot: 0.34.2 -> 0.36.0
-Date: Thu, 20 Aug 2026 06:27:55 +0000
-Message-ID: <543695.c5352253312@nixpkgs.nixlore.dev>
-In-Reply-To: <543695@nixpkgs.nixlore.dev>
-References: <543695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] doc: apply styleguide to the JavaScript languages-frameworks section
+Date: Fri, 21 Aug 2026 08:23:01 +0000
+Message-ID: <543682.c5367350166@nixpkgs.nixlore.dev>
+In-Reply-To: <543682@nixpkgs.nixlore.dev>
+References: <543682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543695#issuecomment-5352253312
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543682#issuecomment-5367350166
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 0.35.4 and addressed all review feedback. The CI failure looks to be an unrelated formatting error in `argcomplete`.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2026-08-19-documentation-team-meeting-notes/79672/1
