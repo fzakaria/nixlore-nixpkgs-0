@@ -1,27 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discord: add custome commit message to update script and update
-Date: Fri, 21 Aug 2026 14:48:14 +0000
-Message-ID: <554995.rc3831195516@nixpkgs.nixlore.dev>
-In-Reply-To: <554995.patch.fb2e88a8654c@nixpkgs.nixlore.dev>
-References: <554995@nixpkgs.nixlore.dev> <554995.patch.fb2e88a8654c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noctalia: ensure canExecute when installing shell completions
+Date: Fri, 21 Aug 2026 14:54:30 +0000
+Message-ID: <555049.merged.1787324070@nixpkgs.nixlore.dev>
+In-Reply-To: <555049@nixpkgs.nixlore.dev>
+References: <555049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554995#discussion_r3831195516
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555049
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/discord/update.py b/pkgs/applications/networking/instant-messengers/discord/update.py
-> @@ -123,10 +123,35 @@ def main():
-> [...]
->          f.write("\n")
->  
-> +    commitInfo = [{
-> +        "attrPath": "discord",
-> +        "oldVersion": old_versions["linux-stable"]["version"],
-> +        "newVersion": sources["linux-stable"]["version"],
-> +        "files": [ sources_path ],
-> +        "commitMessage": "discord: update variouse",
-
-Besides the `variouse` typo, it all LGTM
+Merged into master as c32ae8ea6e5db97a16c3e9ef9f6d5dbdc5f348cc.
