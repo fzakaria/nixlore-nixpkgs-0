@@ -1,15 +1,17 @@
-From: "rachalaraj" <rachalaraj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stelliberty: init at 2.0.23
-Date: Fri, 21 Aug 2026 17:19:59 +0000
-Message-ID: <545174.c5373045461@nixpkgs.nixlore.dev>
-In-Reply-To: <545174@nixpkgs.nixlore.dev>
-References: <545174@nixpkgs.nixlore.dev>
+Subject: Re: [modular services] User creation/specification
+Date: Fri, 21 Aug 2026 17:23:48 +0000
+Message-ID: <545287.c5373083437@nixpkgs.nixlore.dev>
+In-Reply-To: <545287@nixpkgs.nixlore.dev>
+References: <545287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545174#issuecomment-5373045461
-X-GitHub-Login: rachalaraj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545287#issuecomment-5373083437
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version [2.0.25](https://github.com/Kindness-Kismet/stelliberty/releases/tag/v2.0.25) released
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/modular-services-meeting-7-2026-08-21/79684/1
