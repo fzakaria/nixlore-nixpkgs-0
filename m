@@ -1,48 +1,31 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] _9base: use __structuredAttrs
-Date: Fri, 21 Aug 2026 09:44:02 +0000
-Message-ID: <554997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] _9base: use __structuredAttrs
+Date: Fri, 21 Aug 2026 09:44:03 +0000
+Message-ID: <554997.patch.037d0c0b6a5e@nixpkgs.nixlore.dev>
+In-Reply-To: <554997@nixpkgs.nixlore.dev>
+References: <554997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554997/commits/037d0c0b6a5e76efdaa2dad769c08e213f848029
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554997
-base-commit: 2ff9e3bd64066753b71085177ab358b46e8ef871
+ pkgs/by-name/_9/_9base/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/_9/_9base/package.nix b/pkgs/by-name/_9/_9base/package.nix
+index 286e9392c1b5..fdd517414828 100644
+--- a/pkgs/by-name/_9/_9base/package.nix
++++ b/pkgs/by-name/_9/_9base/package.nix
+@@ -13,6 +13,8 @@ stdenv.mkDerivation {
+   pname = "9base";
+   version = "6-unstable-2019-09-13";
+ 
++  __structuredAttrs = true;
++
+   src = fetchgit {
+     url = "https://git.suckless.org/9base";
+     rev = "63916da7bd6d73d9a405ce83fc4ca34845667cce";
