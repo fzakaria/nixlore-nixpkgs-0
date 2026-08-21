@@ -1,15 +1,15 @@
-From: "preprocessor" <preprocessor@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: add functions to fish module
-Date: Thu, 20 Aug 2026 18:04:33 +0000
-Message-ID: <550580.c5359800052@nixpkgs.nixlore.dev>
-In-Reply-To: <550580@nixpkgs.nixlore.dev>
-References: <550580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unixtools: set licenses
+Date: Fri, 21 Aug 2026 16:33:50 +0000
+Message-ID: <550609.c5372583623@nixpkgs.nixlore.dev>
+In-Reply-To: <550609@nixpkgs.nixlore.dev>
+References: <550609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550580#issuecomment-5359800052
-X-GitHub-Login: preprocessor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550609#issuecomment-5372583623
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SigmaSquadron ping
+Separated the license changes into seprated prs: #555130 #555126 #555120 #555119 #555109
