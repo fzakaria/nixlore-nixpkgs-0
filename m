@@ -1,13 +1,13 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beamPackages.expert: 0.1.8 -> 0.1.9
-Date: Fri, 21 Aug 2026 20:51:51 +0000
-Message-ID: <555187.c5375279728@nixpkgs.nixlore.dev>
-In-Reply-To: <555187@nixpkgs.nixlore.dev>
-References: <555187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Zotero: 9.0.6 -> 10.0.0
+Date: Fri, 21 Aug 2026 20:53:05 +0000
+Message-ID: <555190.c5375289855@nixpkgs.nixlore.dev>
+In-Reply-To: <555190@nixpkgs.nixlore.dev>
+References: <555190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555187#issuecomment-5375279728
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555190#issuecomment-5375289855
+X-GitHub-Login: thelolcoder2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,41 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 555187`
-Commit: `3e7bc0a3e6d1952b46ffdeb889866d25cad28a14`
+Command: `nixpkgs-review pr 555190`
+Commit: `8b09689f465d5be026a566649624187da88c4402`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- beam27Packages.expert
-- beam28Packages.expert
-- beam29Packages.expert
-- beamMinimal27Packages.expert
-- beamMinimal28Packages.expert
-- beamMinimal29Packages.expert
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- beam27Packages.expert
-- beam28Packages.expert
-- beam29Packages.expert
-- beamMinimal27Packages.expert
-- beamMinimal28Packages.expert
-- beamMinimal29Packages.expert
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- beam27Packages.expert
-- beam28Packages.expert
-- beam29Packages.expert
-- beamMinimal27Packages.expert
-- beamMinimal28Packages.expert
-- beamMinimal29Packages.expert
+- zotero
