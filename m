@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ultrastardx: 2026.8.0 -> 2026.8.1
-Date: Fri, 21 Aug 2026 16:20:05 +0000
-Message-ID: <555092.merged.1787329205@nixpkgs.nixlore.dev>
-In-Reply-To: <555092@nixpkgs.nixlore.dev>
-References: <555092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] karakeep: fix worker crash by switching to nodejs_22
+Date: Fri, 21 Aug 2026 16:20:13 +0000
+Message-ID: <555128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555092
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555128
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ece2d49743325ac9c29686fd1d2469d63b34eb30.
+Bot-based backport to `release-26.05`, triggered by a label in #554776.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555128
+base-commit: 6062ba1a1b8b6281b12533c9075a2dbeb38f7e49
