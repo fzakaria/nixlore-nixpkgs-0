@@ -1,15 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karakeep: fix worker crash by switching to nodejs_22
-Date: Fri, 21 Aug 2026 15:02:47 +0000
-Message-ID: <554776.merged.1787324567@nixpkgs.nixlore.dev>
-In-Reply-To: <554776@nixpkgs.nixlore.dev>
-References: <554776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zrythm: update meta attributes
+Date: Fri, 21 Aug 2026 15:03:03 +0000
+Message-ID: <554684.rc3831308473@nixpkgs.nixlore.dev>
+In-Reply-To: <554684.patch.eb454563e9b3@nixpkgs.nixlore.dev>
+References: <554684@nixpkgs.nixlore.dev> <554684.patch.eb454563e9b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554776
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554684#discussion_r3831308473
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f1b74bddaf14b5af4ce1c5af34bff1e553f6376.
+> diff --git a/pkgs/by-name/zr/zrythm/package.nix b/pkgs/by-name/zr/zrythm/package.nix
+> @@ -217,5 +217,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      platforms = lib.platforms.unix;
+>      broken = stdenv.hostPlatform.isDarwin;
+>      license = lib.licenses.agpl3Plus;
+> +    mainProgram = "zrythm";
+> +    sourceProvenance = with lib.sourceTypes; [ fromSource ];
+
+See https://github.com/NixOS/nixpkgs/blob/master/doc/stdenv/meta.chapter.md#source-provenance-sec-meta-sourceprovenance , we do not set fromSource
