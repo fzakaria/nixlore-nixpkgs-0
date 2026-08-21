@@ -1,17 +1,47 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] writeTextFile: enable strictDeps, enable structuredAttrs
-Date: Thu, 20 Aug 2026 23:46:38 +0000
-Message-ID: <553372.c5363421343@nixpkgs.nixlore.dev>
-In-Reply-To: <553372@nixpkgs.nixlore.dev>
-References: <553372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fasmarm: init at 1.44
+Date: Fri, 21 Aug 2026 04:48:54 +0000
+Message-ID: <553383.rc3827338651@nixpkgs.nixlore.dev>
+In-Reply-To: <553383.patch.50eba766e6e4@nixpkgs.nixlore.dev>
+References: <553383@nixpkgs.nixlore.dev> <553383.patch.50eba766e6e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553372#issuecomment-5363421343
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553383#discussion_r3827338651
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I asked claude-code:claude-sonnet-5 to search for derivations that touches `writeTextFile`'s `checkPhase` or `writeShellApplication`'s `preCheck` or `postCheck`, and it suggests that the only package satisfying the constraints is `canon-cups-ufr2`.
+> diff --git a/pkgs/by-name/fa/fasmarm/package.nix b/pkgs/by-name/fa/fasmarm/package.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +  version = "1.44";
+> +
+> +  src = fetchzip {
+> +    url = "https://arm.flatassembler.net/FASMARM_small.ZIP";
+> +    hash = "sha256-gy5Ypx+awJ1+TbMVEyN91Kam6H2tZ4NGVEAHmyz2V8E=";
+> +    stripRoot = false;
+> +    extension = "zip";
+> +  };
 
-From eyeball, `canon-cups-ufr2`'s `checkPhase` isn't affected by `__structuredAttrs = true`, so this PR should be alright.
+```suggestion
+let
+  fasmarmSrc = fetchzip {
+    url = "https://arm.flatassembler.net/FASMARM_small.ZIP";
+    hash = "sha256-gy5Ypx+awJ1+TbMVEyN91Kam6H2tZ4NGVEAHmyz2V8E=";
+    stripRoot = false;
+    extension = "zip";
+  };
+in
+stdenv.mkDerivation {
+  pname = "fasmarm";
+  version = "1.44";
+
+  # FASMARM is a source overlay, not a loadable add-on, so it must be built as
+  # a separate FASM-based executable.
+  src = fasm.src;
+
+  postUnpack = ''
+    cp -r ${fasmarmSrc}/. "$sourceRoot"
+  '';
+```
