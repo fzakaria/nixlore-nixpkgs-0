@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wiki-go: 1.8.12 -> 1.8.13
-Date: Fri, 21 Aug 2026 03:28:57 +0000
-Message-ID: <554910.patch.40d6e20c1560@nixpkgs.nixlore.dev>
-In-Reply-To: <554910@nixpkgs.nixlore.dev>
-References: <554910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ceph: 20.2.3 -> 20.2.4
+Date: Fri, 21 Aug 2026 03:32:15 +0000
+Message-ID: <554686.c5364858474@nixpkgs.nixlore.dev>
+In-Reply-To: <554686@nixpkgs.nixlore.dev>
+References: <554686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554910/commits/40d6e20c1560ec17f10064ce0f45c02c6e161c98
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554686#issuecomment-5364858474
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wiki-go/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://docs.ceph.com/en/tentacle/rados/operations/health-checks/#auth-insecure-client-key-type
 
-diff --git a/pkgs/by-name/wi/wiki-go/package.nix b/pkgs/by-name/wi/wiki-go/package.nix
-index 350e773d6381..a29f8be5234a 100644
---- a/pkgs/by-name/wi/wiki-go/package.nix
-+++ b/pkgs/by-name/wi/wiki-go/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "wiki-go";
--  version = "1.8.12";
-+  version = "1.8.13";
- 
-   src = fetchFromGitHub {
-     owner = "leomoon-studios";
-     repo = "wiki-go";
-     tag = "v${version}";
--    hash = "sha256-j4a3jUmT9YTrdCCGBMmnzXbPD+81/CzXfhrQA2uN+Zk=";
-+    hash = "sha256-o+sAaA48242hadFvBvE5nGxrUKdi2uQjwpGM5B/91pA=";
-   };
- 
-   vendorHash = null;
+`AUTH_INSECURE_CLIENT_KEY_TYPE`
+
+> Resolving this warning may not be immediately possible if there exists legacy clients that do not understand secure cipher types. If this applies to your situation, muting this warning is recommended.
+
+Seems like the current Linux kernel is such a "legacy client".
+
+So we cannot really write a "clean" test for the Ceph kclient with the new keys yet.
