@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gelly: 1.9.7 -> 1.10.0
-Date: Fri, 21 Aug 2026 13:25:02 +0000
-Message-ID: <553850.c5370351455@nixpkgs.nixlore.dev>
-In-Reply-To: <553850@nixpkgs.nixlore.dev>
-References: <553850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liborigin: init at 3.0.4
+Date: Fri, 21 Aug 2026 13:51:51 +0000
+Message-ID: <554055.c5370671237@nixpkgs.nixlore.dev>
+In-Reply-To: <554055@nixpkgs.nixlore.dev>
+References: <554055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553850#issuecomment-5370351455
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554055#issuecomment-5370671237
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #555063
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3257
