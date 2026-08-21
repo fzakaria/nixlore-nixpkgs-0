@@ -1,45 +1,51 @@
-From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yyjson: fix pkg-config paths
-Date: Fri, 21 Aug 2026 16:57:10 +0000
-Message-ID: <555142.patch.dd672953e2a4@nixpkgs.nixlore.dev>
-In-Reply-To: <555142@nixpkgs.nixlore.dev>
-References: <555142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] tirith: 0.3.1 -> 0.3.3
+Date: Fri, 21 Aug 2026 17:13:36 +0000
+Message-ID: <555127.c5372982873@nixpkgs.nixlore.dev>
+In-Reply-To: <555127@nixpkgs.nixlore.dev>
+References: <555127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555142/commits/dd672953e2a4f763ef555aa95d3205d3ae904311
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555127#issuecomment-5372982873
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yy/yyjson/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/yy/yyjson/package.nix b/pkgs/by-name/yy/yyjson/package.nix
-index 613b71370b29..7e53479d06c2 100644
---- a/pkgs/by-name/yy/yyjson/package.nix
-+++ b/pkgs/by-name/yy/yyjson/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch,
-   cmake,
- }:
- 
-@@ -20,6 +21,14 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-   ];
- 
-+  patches = [
-+    # https://github.com/ibireme/yyjson/pull/295
-+    (fetchpatch {
-+      url = "https://github.com/ibireme/yyjson/commit/bef00cb5fe1929944cc13dec13f0f23fa4ad568b.patch";
-+      hash = "sha256-oRFN95sgLqiwCzxvC3G4CFsD6sJtI5NeBWp4/WeaKCc=";
-+    })
-+  ];
-+
-   meta = {
-     description = "Fastest JSON library in C";
-     homepage = "https://github.com/ibireme/yyjson";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 555127`
+Commit: [`98f6f8e670c124c5872997aea73ac655dcd92389`](https://github.com/NixOS/nixpkgs/commit/98f6f8e670c124c5872997aea73ac655dcd92389) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/98f6f8e670c124c5872997aea73ac655dcd92389..pull/555127/head))
+Merge: [`e847c3a1e8b27f30a10ce263dc6c7498a1346f83`](https://github.com/NixOS/nixpkgs/commit/e847c3a1e8b27f30a10ce263dc6c7498a1346f83)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/32504600944/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tirith
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tirith
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tirith
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tirith
