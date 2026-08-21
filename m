@@ -1,42 +1,54 @@
-From: "Jhony Angulo" <leohjaf@gmail.com>
+From: "hatimthayyil" <hatimthayyil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bottom: 0.14.7 -> 0.14.8
-Date: Fri, 21 Aug 2026 01:17:21 +0000
-Message-ID: <554889.patch.d79033fb0b1d@nixpkgs.nixlore.dev>
-In-Reply-To: <554889@nixpkgs.nixlore.dev>
-References: <554889@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_SQLiteStudio_v3.4.21_=E2=86=92_Letos_v4.0.3?=
+Date: Fri, 21 Aug 2026 01:21:17 +0000
+Message-ID: <554890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554889/commits/d79033fb0b1d9d1bef3dfdfdc0f570120072b04d
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554890
+X-GitHub-Login: hatimthayyil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bottom/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/bo/bottom/package.nix b/pkgs/by-name/bo/bottom/package.nix
-index 2f55746ae16e..7eeffe0ffe2a 100644
---- a/pkgs/by-name/bo/bottom/package.nix
-+++ b/pkgs/by-name/bo/bottom/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "bottom";
--  version = "0.14.7";
-+  version = "0.14.8";
- 
-   src = fetchFromGitHub {
-     owner = "ClementTsang";
-     repo = "bottom";
-     tag = finalAttrs.version;
--    hash = "sha256-EXbj/T3wt4gph1FZ71iK0rdRZMewY3EHpOMWsCFUnc0=";
-+    hash = "sha256-gKTAIbuH0sd/aia4GXfdo0+JrJA9wjgWh6WfBb4Yj9k=";
-   };
- 
--  cargoHash = "sha256-2Erh+pgZPZEmvFAtWNPqKVkQx3/hznC82M5a36cWfZY=";
-+  cargoHash = "sha256-LgmBzV4qSrsDBIoar1EHopTtf9wz407Kpf20Ns3f2W0=";
- 
-   nativeBuildInputs = [
-     autoAddDriverRunpath
+- Unstable (26.11)
+
+### Package name
+
+sqlitestudio
+
+### Upstream version
+
+4.0.3
+
+### Nixpkgs version
+
+3.4.21
+
+### Changelog
+
+https://letos.org/news/
+
+### Additional context
+
+SQLiteStudio has been renamed to Letos.
+v4 uses Qt6.
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/554890
