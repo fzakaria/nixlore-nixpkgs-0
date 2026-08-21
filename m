@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qtdeclarative: QML disk cache still serves stale bytecode for content loaded via /run/current-system (sddm greeter)
-Date: Thu, 20 Aug 2026 16:42:23 +0000
-Message-ID: <541178.closed.1787244143@nixpkgs.nixlore.dev>
-In-Reply-To: <541178@nixpkgs.nixlore.dev>
-References: <541178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/crowdsec: allow `systemd reload`ing the service
+Date: Fri, 21 Aug 2026 13:12:21 +0000
+Message-ID: <541058.c5370221713@nixpkgs.nixlore.dev>
+In-Reply-To: <541058@nixpkgs.nixlore.dev>
+References: <541058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/541178
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541058#issuecomment-5370221713
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+ping
