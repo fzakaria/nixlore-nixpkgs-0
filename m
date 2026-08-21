@@ -1,22 +1,15 @@
-From: "sokai" <sokai@users.noreply.github.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: fail2ban: "sshd-filter" is outdated, which triggers (wrong) warning in "aggressive" mode
-Date: Fri, 21 Aug 2026 15:14:30 +0000
-Message-ID: <478454.c5371739901@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2026 16:21:01 +0000
+Message-ID: <478454.c5372449447@nixpkgs.nixlore.dev>
 In-Reply-To: <478454@nixpkgs.nixlore.dev>
 References: <478454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478454#issuecomment-5371739901
-X-GitHub-Login: sokai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478454#issuecomment-5372449447
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: because I'm on _stable 26.05_ I only have `v1.1.0` (and can't test this ATM)
-```bash
-$ fail2ban-server --version
-Fail2Ban v1.1.0
-
-$ fail2ban-client --version
-Fail2Ban v1.1.0
-```
+If it is urgend you can use the fail2ban version from nixos-unstable by setting `services.fail2ban.package`, but if you dont want to do that im fine with waiting until you have upgraded once 26.11 has been released.
