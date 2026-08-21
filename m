@@ -1,37 +1,24 @@
-From: "Winter" <winter@winter.cafe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/lib/testing: don't require kvm if only containers are specified
-Date: Fri, 21 Aug 2026 14:01:43 +0000
-Message-ID: <555074.patch.f4bd4ca5e66a@nixpkgs.nixlore.dev>
-In-Reply-To: <555074@nixpkgs.nixlore.dev>
-References: <555074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] signal-desktop: 8.21.0 -> 8.24.0
+Date: Fri, 21 Aug 2026 14:03:39 +0000
+Message-ID: <555075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555074/commits/f4bd4ca5e66a7dec5ecb5ec52abd2613739a297a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555075
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows containers to be run on systems that don't have the `kvm` feature enabled,
-like VMs that don't support nested virt.
+Bot-based backport to `release-26.05`, triggered by a label in #554794.
 
-(cherry picked from commit bb3215658765d60e8086585dfbcd10038599bfdb)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- nixos/lib/testing/run.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
-index b8a850489ffe..f97489f67be5 100644
---- a/nixos/lib/testing/run.nix
-+++ b/nixos/lib/testing/run.nix
-@@ -57,8 +57,8 @@ let
-       };
-       kvm = mkOption {
-         type = types.bool;
--        default = isLinux;
--        defaultText = lib.literalMD "`true` if built to run on Linux.";
-+        default = isLinux && nodes != { };
-+        defaultText = lib.literalMD "`true` if built to run on Linux and any virtual machines are specified.";
-         description = "Whether Linux KVM virtualization is required when running this test. Can be disabled to allow emulated execution.";
-       };
-       apple-virt = mkOption {
+GitHub: https://github.com/NixOS/nixpkgs/pull/555075
+base-commit: ea554ceebbace63e975905c61c48739a10f588b1
