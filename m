@@ -1,29 +1,27 @@
 From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libreqos: init at 2.2
-Date: Fri, 21 Aug 2026 13:14:32 +0000
-Message-ID: <549846.rc3830462014@nixpkgs.nixlore.dev>
-In-Reply-To: <549846.rc3822852174@nixpkgs.nixlore.dev>
-References: <549846@nixpkgs.nixlore.dev> <549846.rc3822852174@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2026 13:16:36 +0000
+Message-ID: <549846.rc3830475095@nixpkgs.nixlore.dev>
+In-Reply-To: <549846.rc3822895192@nixpkgs.nixlore.dev>
+References: <549846@nixpkgs.nixlore.dev> <549846.rc3822895192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549846#discussion_r3830462014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549846#discussion_r3830475095
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/libreqos.nix b/nixos/tests/libreqos.nix
-> @@ -0,0 +1,106 @@
+> diff --git a/pkgs/by-name/li/libreqos/package.nix b/pkgs/by-name/li/libreqos/package.nix
+> @@ -0,0 +1,184 @@
 > [...]
-> +            Circuit ID,Circuit Name,Device ID,Device Name,Parent Node,MAC,IPv4,IPv6,Download Min Mbps,Upload Min Mbps,Download Max Mbps,Upload Max Mbps,Comment
-> +            1,Test Circuit,1,Test Device,AP_A,,100.64.0.2,,10,10,100,100,
-> +          '';
-> +        in
-> +        [
-> +          "d /var/lib/libreqos 0755 root root -"
-> +          "L+ /var/lib/libreqos/network.json - - - - ${network}"
-> +          "L+ /var/lib/libreqos/ShapedDevices.csv - - - - ${dev}"
+> +    mv "$out"/lib/liblqos_python.so "$libreqosDir"/
+> +    ln -s "$out"/bin/* "$libreqosDir"/bin/
+> +
+> +    # web
+> +    cp -r lqosd/src/node_manager/static2 "$libreqosDir"/bin/
+> +    cp -r lqosd/src/node_manager/js_build/out/* "$libreqosDir"/bin/static2/
+> +
+> +    ${lib.getExe' pythonEnv "python3"} -m compileall -q --invalidation-mode checked-hash "$libreqosDir"
 
-no upstream python code hard code the paths and they are usually mutable runtime data where web UI rewrites them in place
-
-declaratively configure these paths are rare (but used in test)
+while this would work but i think keeping the canonicalized name is better (not only here but see line 94 in the package.nix file)
