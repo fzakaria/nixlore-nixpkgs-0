@@ -1,49 +1,84 @@
-From: "joaosreis" <joaosreis@users.noreply.github.com>
+From: =?utf-8?q?Jo=C3=A3o_Santos_Reis?= <joao.reis@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waybar-headsetcontrol: init at 0.1.5
-Date: Fri, 21 Aug 2026 09:04:13 +0000
-Message-ID: <554988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waybar-headsetcontrol: init at 0.1.5
+Date: Fri, 21 Aug 2026 09:04:14 +0000
+Message-ID: <554988.patch.b8f0046c0d34@nixpkgs.nixlore.dev>
+In-Reply-To: <554988@nixpkgs.nixlore.dev>
+References: <554988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554988/commits/b8f0046c0d34fc143d2fd5d4b856fb580058230a
 X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `waybar-headsetcontrol`, a TUI based integration of HeadsetControl features into Waybar. Shows wireless headphone battery status with colored icons and provides an interactive TUI for sidetone control for HeadsetControl-supported devices.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554988
-base-commit: bee9092a2bf1843286fea79d68f31c8289a02384
+ .../wa/waybar-headsetcontrol/package.nix      | 59 +++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/wa/waybar-headsetcontrol/package.nix
+
+diff --git a/pkgs/by-name/wa/waybar-headsetcontrol/package.nix b/pkgs/by-name/wa/waybar-headsetcontrol/package.nix
+new file mode 100644
+index 000000000000..0d313c308e95
+--- /dev/null
++++ b/pkgs/by-name/wa/waybar-headsetcontrol/package.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  headsetcontrol,
++  nix-update-script,
++  fetchpatch,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "waybar-headsetcontrol";
++  version = "0.1.5";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Henriklmao";
++    repo = "waybar-headsetcontrol";
++    tag = "v${finalAttrs.version}";
++    sha256 = "sha256-GX+/SizxFeyt3UoxKCSJgaqBl/7oD5KZAeXzP+UNX+M=";
++  };
++
++  # Next release will include Cargo.lock, so we can remove this once that happens
++  cargoPatches = [
++    (fetchpatch {
++      url = "https://github.com/Henriklmao/waybar-headsetcontrol/commit/523ebf9e440167b3206b0b36632095c1cee9810c.patch";
++      sha256 = "sha256-dXqlNW4vZLyEwzU0+hjq1ZdOzK1pTW1oAbnNZYRtyl8=";
++    })
++  ];
++
++  cargoHash = "sha256-FdRNBkjeFB3Pr72Jso99reh6pZkzIQ2DlcI7rzx9fJ4=";
++
++  patches = [
++    # update dependencies to match Cargo.lock, remove once next release is out
++    (fetchpatch {
++      url = "https://github.com/Henriklmao/waybar-headsetcontrol/commit/7e66e4bcfa0ff59cff639799751f8d5020e6b93d.patch";
++      sha256 = "sha256-j9MU6rfwHCEXUkXM9Cc9rekdxVhwea+LCudNNSZ1FQw=";
++    })
++  ];
++
++  postPatch = ''
++    # Use the nix store path for headsetcontrol instead of assuming it's in PATH
++    substituteInPlace src/main.rs \
++      --replace-fail \
++       'Command::new("headsetcontrol")' \
++       'Command::new("${headsetcontrol}/bin/headsetcontrol")'
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "A simple Rust and ratatui based integration of HeadsetControl features into Waybar";
++    homepage = "https://github.com/Henriklmao/waybar-headsetcontrol";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    mainProgram = "wb-headset";
++    maintainers = with lib.maintainers; [ joaosreis ];
++  };
++})
