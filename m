@@ -1,15 +1,17 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-scq30: fix missing icons
-Date: Fri, 21 Aug 2026 15:08:04 +0000
-Message-ID: <554676.merged.1787324884@nixpkgs.nixlore.dev>
-In-Reply-To: <554676@nixpkgs.nixlore.dev>
-References: <554676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq1: 1.10.4 -> 1.10.5
+Date: Fri, 21 Aug 2026 15:13:52 +0000
+Message-ID: <555037.r4994737799@nixpkgs.nixlore.dev>
+In-Reply-To: <555037@nixpkgs.nixlore.dev>
+References: <555037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554676
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555037#pullrequestreview-4994737799
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2cae0bc71a50e8dadbf0a31c598e5feaff8f733.
+Approved.
+
+Reviewed-by: philipmw <philipmw@users.noreply.github.com>
