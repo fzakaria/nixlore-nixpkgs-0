@@ -1,34 +1,15 @@
-From: "Lyn" <me@fugi.dev>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] joplin-desktop: only pull in libGL as buildInput on linux
-Date: Fri, 21 Aug 2026 19:39:09 +0000
-Message-ID: <555177.patch.00484a43af88@nixpkgs.nixlore.dev>
-In-Reply-To: <555177@nixpkgs.nixlore.dev>
-References: <555177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.databricks-sdk: 0.127.0 -> 0.133.0
+Date: Fri, 21 Aug 2026 19:42:42 +0000
+Message-ID: <555082.merged.1787341362@nixpkgs.nixlore.dev>
+In-Reply-To: <555082@nixpkgs.nixlore.dev>
+References: <555082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555177/commits/00484a43af88bc0bd0ddf5f2837b3a5a4e9e1e02
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555082
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jo/joplin-desktop/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/jo/joplin-desktop/package.nix b/pkgs/by-name/jo/joplin-desktop/package.nix
-index 373ff8ac9261..b003c063c6b2 100644
---- a/pkgs/by-name/jo/joplin-desktop/package.nix
-+++ b/pkgs/by-name/jo/joplin-desktop/package.nix
-@@ -71,10 +71,8 @@ stdenv.mkDerivation (finalAttrs: {
-     })
-   ];
- 
--  buildInputs = [
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-     libGL
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isLinux [
-     libnotify
-   ];
- 
+Merged into master as bde79b57330e1c09310a150e0c1af804504ae695.
