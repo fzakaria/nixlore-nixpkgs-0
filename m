@@ -1,8 +1,8 @@
 From: "Mr-Stoneman" <Mr-Stoneman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-26.05] Add zapp
-Date: Fri, 21 Aug 2026 20:38:46 +0000
-Message-ID: <555087.closed.1787344726@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2026 20:38:51 +0000
+Message-ID: <555087.reopened.1787344731@nixpkgs.nixlore.dev>
 In-Reply-To: <555087@nixpkgs.nixlore.dev>
 References: <555087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
