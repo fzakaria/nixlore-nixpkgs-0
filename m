@@ -1,17 +1,29 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grpc-gateway: 2.29.0 -> 2.30.0
-Date: Fri, 21 Aug 2026 17:34:28 +0000
-Message-ID: <549421.rc3832351614@nixpkgs.nixlore.dev>
-In-Reply-To: <549421.patch.cb1f9a57ac7c@nixpkgs.nixlore.dev>
-References: <549421@nixpkgs.nixlore.dev> <549421.patch.cb1f9a57ac7c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: add locations.<name>.useGrpcErrorPages option
+Date: Fri, 21 Aug 2026 18:22:37 +0000
+Message-ID: <549553.rc3832660318@nixpkgs.nixlore.dev>
+In-Reply-To: <549553.rc3832001692@nixpkgs.nixlore.dev>
+References: <549553@nixpkgs.nixlore.dev> <549553.rc3832001692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549421#discussion_r3832351614
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549553#discussion_r3832660318
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grpc-gateway/package.nix b/pkgs/by-name/gr/grpc-gateway/package.nix
+> diff --git a/nixos/modules/services/web-servers/nginx/grpc-locations.conf b/nixos/modules/services/web-servers/nginx/grpc-locations.conf
+> @@ -0,0 +1,45 @@
+> [...]
+> +  default_type application/grpc;
+> +  return 204;
+> +}
+> +location @grpc_unauthenticated {
+> +  add_header grpc-status 16;
+> +  add_header grpc-message unauthenticated;
+> +  default_type application/grpc;
+> +  return 200;
 
-`protoc-gen-openapiv3` was added in 2.30.0, so we may want to add a test here once they add a `--version` flag (I don't think it's implemented yet).
+Looking at https://grpc.io/docs/guides/wire one more time, it seems 200 is used everywhere.
+
+I updated everything to use 200.
