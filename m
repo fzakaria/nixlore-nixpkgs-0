@@ -1,41 +1,64 @@
-From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
+From: =?utf-8?q?Tom=C3=A1s_Rivera?= <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] redisinsight: electron_41 -> electron_43
+Subject: [PATCH 1/4] opengist: add git to path
 Date: Fri, 21 Aug 2026 16:55:27 +0000
-Message-ID: <555140.patch.56ca3b2204d4@nixpkgs.nixlore.dev>
-In-Reply-To: <555140@nixpkgs.nixlore.dev>
-References: <555140@nixpkgs.nixlore.dev>
+Message-ID: <555141.patch.f8203eedd2c5@nixpkgs.nixlore.dev>
+In-Reply-To: <555141@nixpkgs.nixlore.dev>
+References: <555141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555140/commits/56ca3b2204d41202b2514f5afd6a1dd3a75b9b03
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555141/commits/f8203eedd2c5aeacba661a0943266a32f2fd40a3
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* `electron_41` is marked as EOL, migrate pkg to use `electron_43`
-
-Related to: NixOS/nixpkgs#555100
+Opengist crashes on systems that doesn't have git installed.
 ---
- pkgs/by-name/re/redisinsight/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/op/opengist/package.nix | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/re/redisinsight/package.nix b/pkgs/by-name/re/redisinsight/package.nix
-index 106dd7f82a5a..4004cb204bb5 100644
---- a/pkgs/by-name/re/redisinsight/package.nix
-+++ b/pkgs/by-name/re/redisinsight/package.nix
-@@ -13,13 +13,13 @@
-   pkg-config,
-   yarnConfigHook,
- 
--  electron_41,
-+  electron_43,
-   libsecret,
-   sqlite,
+diff --git a/pkgs/by-name/op/opengist/package.nix b/pkgs/by-name/op/opengist/package.nix
+index 733ba7609610..828fb595ded6 100644
+--- a/pkgs/by-name/op/opengist/package.nix
++++ b/pkgs/by-name/op/opengist/package.nix
+@@ -6,8 +6,9 @@
+   fetchFromGitHub,
+   moreutils,
+   jq,
+-  git,
++  gitMinimal,
+   writableTmpDirAsHomeHook,
++  makeWrapper,
  }:
  
- let
--  electron = electron_41;
-+  electron = electron_43;
-   nodejs = nodejs-slim_24;
- in
- stdenv.mkDerivation (finalAttrs: {
+ buildGoModule (finalAttrs: {
+@@ -48,8 +49,12 @@ buildGoModule (finalAttrs: {
+     "-X github.com/thomiceli/opengist/internal/config.OpengistVersion=v${finalAttrs.version}"
+   ];
+ 
++  nativeBuildInputs = [
++    makeWrapper
++  ];
++
+   nativeCheckInputs = [
+-    git
++    gitMinimal
+     writableTmpDirAsHomeHook
+   ];
+ 
+@@ -69,6 +74,15 @@ buildGoModule (finalAttrs: {
+     cp -R ${finalAttrs.frontend}/public/assets public/
+   '';
+ 
++  postInstall = ''
++    wrapProgram $out/bin/opengist \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          gitMinimal
++        ]
++      }
++  '';
++
+   passthru = {
+     inherit (finalAttrs) frontend;
+     updateScript = ./update.sh;
