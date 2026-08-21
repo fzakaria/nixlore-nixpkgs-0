@@ -1,30 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/soju: sandbox soju
-Date: Fri, 21 Aug 2026 15:58:32 +0000
-Message-ID: <549455.rc3831729954@nixpkgs.nixlore.dev>
-In-Reply-To: <549455.patch.fbb8658a1fd2@nixpkgs.nixlore.dev>
-References: <549455@nixpkgs.nixlore.dev> <549455.patch.fbb8658a1fd2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/nginx: add locations.<name>.useGrpcErrorPages option
+Date: Fri, 21 Aug 2026 16:39:03 +0000
+Message-ID: <549553.rc3832001692@nixpkgs.nixlore.dev>
+In-Reply-To: <549553.patch.833cd50ea661@nixpkgs.nixlore.dev>
+References: <549553@nixpkgs.nixlore.dev> <549553.patch.833cd50ea661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549455#discussion_r3831729954
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549553#discussion_r3832001692
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/soju.nix b/nixos/modules/services/networking/soju.nix
-> @@ -154,6 +154,39 @@ in
+> diff --git a/nixos/modules/services/web-servers/nginx/grpc-locations.conf b/nixos/modules/services/web-servers/nginx/grpc-locations.conf
+> @@ -0,0 +1,45 @@
 > [...]
-> +          "~@mount"
-> +          "~@obsolete"
-> +          "~@privileged"
-> +          "~@raw-io"
-> +          "~@reboot"
-> +          "~@resources"
-> +          "~@swap"
-> +        ];
+> +  default_type application/grpc;
+> +  return 204;
+> +}
+> +location @grpc_unauthenticated {
+> +  add_header grpc-status 16;
+> +  add_header grpc-message unauthenticated;
+> +  default_type application/grpc;
+> +  return 200;
 
-```suggestion
-        ];
-        UMask = "0077";
-```
+Intentionally 200, not 204?
