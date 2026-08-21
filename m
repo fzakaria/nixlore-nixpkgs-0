@@ -1,47 +1,48 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.accelerate: speed up tests by using pytest-xdist
-Date: Fri, 21 Aug 2026 14:26:20 +0000
-Message-ID: <554580.c5371203221@nixpkgs.nixlore.dev>
-In-Reply-To: <554580@nixpkgs.nixlore.dev>
-References: <554580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] keycloak: 26.7.1 -> 26.7.2
+Date: Fri, 21 Aug 2026 14:27:52 +0000
+Message-ID: <554896.c5371220361@nixpkgs.nixlore.dev>
+In-Reply-To: <554896@nixpkgs.nixlore.dev>
+References: <554896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554580#issuecomment-5371203221
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554896#issuecomment-5371220361
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
 
-Command: `nixpkgs-review pr 554580 -p python313Packages.accelerate -p python314Packages.accelerate`
-Commit: [`15064da12cecbc7f0afe85cb90bf1453580839d9`](https://github.com/NixOS/nixpkgs/commit/15064da12cecbc7f0afe85cb90bf1453580839d9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/15064da12cecbc7f0afe85cb90bf1453580839d9..pull/554580/head))
-Merge: [`c655649453af32dd668d5e659ac9960ee9f20a37`](https://github.com/NixOS/nixpkgs/commit/c655649453af32dd668d5e659ac9960ee9f20a37)
+Command: `nixpkgs-review pr 554896`
+Commit: [`fa5ca9f074b1b0c05c7d5f0483cc2c26d26b4a5d`](https://github.com/NixOS/nixpkgs/commit/fa5ca9f074b1b0c05c7d5f0483cc2c26d26b4a5d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fa5ca9f074b1b0c05c7d5f0483cc2c26d26b4a5d..pull/554896/head))
+Merge: [`566a27de8fa0867a38586571b34471360c4f010a`](https://github.com/NixOS/nixpkgs/commit/566a27de8fa0867a38586571b34471360c4f010a)
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/32491535756/attempts/1
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/32491455614/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 2 packages built:
-
-- python313Packages.accelerate
-- python314Packages.accelerate
+- keycloak
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 2 packages built:
+- keycloak
 
-- python313Packages.accelerate
-- python314Packages.accelerate
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- keycloak
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
 
-  :white_check_mark: 2 packages built:
-
-- python313Packages.accelerate
-- python314Packages.accelerate
+- keycloak
