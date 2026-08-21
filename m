@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.5.14 -> 1.5.16
-Date: Fri, 21 Aug 2026 06:31:01 +0000
-Message-ID: <554930.merged.1787293861@nixpkgs.nixlore.dev>
-In-Reply-To: <554930@nixpkgs.nixlore.dev>
-References: <554930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass-cli: 2.3.1 -> 2.3.2
+Date: Fri, 21 Aug 2026 06:32:39 +0000
+Message-ID: <554798.merged.1787293959@nixpkgs.nixlore.dev>
+In-Reply-To: <554798@nixpkgs.nixlore.dev>
+References: <554798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554798
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d1f7be5b99ea2b70ab0aff9e5be6b4acabdb7c8.
+Merged into master as 2553e79ea8d634d051ba00946c79b290cfdfce36.
