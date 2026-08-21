@@ -1,51 +1,54 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <jorg@anthropic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] google-cloud-sdk: fix byte-code never being loaded
-Date: Fri, 21 Aug 2026 13:34:48 +0000
-Message-ID: <555065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-cloud-sdk: fix byte-code never being loaded
+Date: Fri, 21 Aug 2026 13:34:49 +0000
+Message-ID: <555065.patch.d8946735228e@nixpkgs.nixlore.dev>
+In-Reply-To: <555065@nixpkgs.nixlore.dev>
+References: <555065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555065/commits/d8946735228edbc9132b97d4a1c5106b34042a3a
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-postInstall compiled with -OO (*.opt-2.pyc), but the wrappers run python without -O, so python looks for plain *.pyc and recompiled ~500 modules on every invocation. `gcloud version` is ~3x faster with plain .pyc.
+postInstall compiled with -OO (*.opt-2.pyc), but the wrappers run python
+without -O, so python looks for plain *.pyc and recompiled ~500 modules
+on every invocation. `gcloud version` is ~3x faster with plain .pyc.
 
 Add an installCheck so compileall and CLOUDSDK_PYTHON_ARGS stay in sync.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555065
-base-commit: 228d4ec0e294615c6ce1fe97d4b7a4bd0d4d4986
+ pkgs/by-name/go/google-cloud-sdk/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/go/google-cloud-sdk/package.nix b/pkgs/by-name/go/google-cloud-sdk/package.nix
+index 4f33bcad4ae5..f426bb0e7643 100644
+--- a/pkgs/by-name/go/google-cloud-sdk/package.nix
++++ b/pkgs/by-name/go/google-cloud-sdk/package.nix
+@@ -155,6 +155,7 @@ stdenv.mkDerivation rec {
+ 
+   postInstall = ''
+     # create cached byte-code at build time, see https://docs.python.org/3/library/compileall.html
++    # must match the optimization level in CLOUDSDK_PYTHON_ARGS, otherwise python ignores the .pyc files
+     # the excluded files contain python 2 syntax that fails to compile with python 3
+     find $out/google-cloud-sdk -name "*.py" \
+       -not -path "*/lib/third_party/yaml/scanner.py" \
+@@ -180,7 +181,7 @@ stdenv.mkDerivation rec {
+       -not -path "*/lib/third_party/fancy_urllib/__init__.py" \
+       -not -path "*/oauth2client/_pkce.py" \
+       -not -path "*/ext-runtime/nodejs/test/runtime_test.py" \
+-      -exec ${pythonEnv}/bin/python -OO -m compileall {} +
++      -exec ${pythonEnv}/bin/python -m compileall {} +
+   '';
+ 
+   doInstallCheck = true;
+@@ -195,6 +196,9 @@ stdenv.mkDerivation rec {
+     $out/bin/gcloud kms asymmetric-sign --help > /dev/null
+     PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=upb $out/bin/gcloud kms asymmetric-sign --help > /dev/null
+     $out/bin/gsutil version | grep -w "$(cat platform/gsutil/VERSION)"
++    # byte-code must exist at the path python looks up with the wrapper's CLOUDSDK_PYTHON_ARGS
++    ${pythonEnv}/bin/python -S -B -c 'import importlib.util, os, sys; sys.exit(not os.path.exists(importlib.util.cache_from_source(sys.argv[1])))' \
++      $out/google-cloud-sdk/lib/gcloud.py
+   '';
+ 
+   # Replace all vendored copies of CA bundle with the one used by Nixpkgs.
