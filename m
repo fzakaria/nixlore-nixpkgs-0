@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python314Packages.dlib: fix build after dlib 20.0.1 bump
-Date: Fri, 21 Aug 2026 02:57:00 +0000
-Message-ID: <554373.merged.1787281020@nixpkgs.nixlore.dev>
-In-Reply-To: <554373@nixpkgs.nixlore.dev>
-References: <554373@nixpkgs.nixlore.dev>
+Subject: Re: mongodb-compass: Not able to run since latest update
+Date: Fri, 21 Aug 2026 04:22:43 +0000
+Message-ID: <554488.c5365166499@nixpkgs.nixlore.dev>
+In-Reply-To: <554488@nixpkgs.nixlore.dev>
+References: <554488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554373
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554488#issuecomment-5365166499
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ca3cedda827da77bcdcd22e8f39d48cceafb6ae.
+https://github.com/NixOS/nixpkgs/pull/554919
