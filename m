@@ -1,27 +1,17 @@
-From: "abhi-kr-2100" <abhi-kr-2100@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fx-sh: init at 0.0.16
-Date: Fri, 21 Aug 2026 20:11:48 +0000
-Message-ID: <554712.rc3833356013@nixpkgs.nixlore.dev>
-In-Reply-To: <554712.rc3832362030@nixpkgs.nixlore.dev>
-References: <554712@nixpkgs.nixlore.dev> <554712.rc3832362030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [26.05] discourse: 2026.1.4 -> 2026.7.1
+Date: Fri, 21 Aug 2026 20:13:14 +0000
+Message-ID: <554572.r4997043978@nixpkgs.nixlore.dev>
+In-Reply-To: <554572@nixpkgs.nixlore.dev>
+References: <554572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554712#discussion_r3833356013
-X-GitHub-Login: abhi-kr-2100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554572#pullrequestreview-4997043978
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fx/fx-sh/package.nix b/pkgs/by-name/fx/fx-sh/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "Unix like coding agent";
-> +    homepage = "https://github.com/vercel-labs/fx";
-> +    license = lib.licenses.asl20;
-> +    maintainers = with lib.maintainers; [ abhi-kr-2100 ];
+Approved.
 
-Done.
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
