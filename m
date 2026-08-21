@@ -1,15 +1,19 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "unode" <unode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] klipper-flash: match flashUsbSupportedBoards by prefix, not exact value
-Date: Fri, 21 Aug 2026 14:08:08 +0000
-Message-ID: <554915.merged.1787321288@nixpkgs.nixlore.dev>
-In-Reply-To: <554915@nixpkgs.nixlore.dev>
-References: <554915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/cpupower-gui, cpupower-gui: fix python 3.14 compatibility, cleanup
+Date: Fri, 21 Aug 2026 14:12:02 +0000
+Message-ID: <555034.r4994170758@nixpkgs.nixlore.dev>
+In-Reply-To: <555034@nixpkgs.nixlore.dev>
+References: <555034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554915
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555034#pullrequestreview-4994170758
+X-GitHub-Login: unode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efc83378cca7d0e77420eac61966822696920835.
+Approved.
+
+Can't test right now but after a visual inspection of the changes it looks ok.
+
+Reviewed-by: unode <unode@users.noreply.github.com>
