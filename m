@@ -1,23 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "weriomat" <weriomat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.ipykernel: 7.1.0 -> 7.3.0
-Date: Fri, 21 Aug 2026 08:18:37 +0000
-Message-ID: <553922.rc3828596516@nixpkgs.nixlore.dev>
-In-Reply-To: <553922.rc3827995938@nixpkgs.nixlore.dev>
-References: <553922@nixpkgs.nixlore.dev> <553922.rc3827995938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncstorage-rs: set updatescript if dbBackend == mysql
+Date: Fri, 21 Aug 2026 08:42:48 +0000
+Message-ID: <553897.c5367625066@nixpkgs.nixlore.dev>
+In-Reply-To: <553897@nixpkgs.nixlore.dev>
+References: <553897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553922#discussion_r3828596516
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553897#issuecomment-5367625066
+X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jupyter-client/default.nix b/pkgs/development/python-modules/jupyter-client/default.nix
-> @@ -39,8 +41,8 @@ buildPythonPackage rec {
->    meta = {
->      description = "Jupyter protocol implementation and client libraries";
->      homepage = "https://github.com/jupyter/jupyter_client";
-> -    changelog = "https://github.com/jupyter/jupyter_client/blob/v${version}/CHANGELOG.md";
-> +    changelog = "https://github.com/jupyter/jupyter_client/blob/v${finalAttrs.version}/CHANGELOG.md";
-
-Oh shoot, my bad.
+Thank you ! I did not check that :)
