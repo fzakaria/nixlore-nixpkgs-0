@@ -1,64 +1,78 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.expression: init at 5.6.0, add to litellm proxy dependency
-Date: Fri, 21 Aug 2026 11:33:13 +0000
-Message-ID: <555030@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.expression: init at 5.6.0
+Date: Fri, 21 Aug 2026 11:33:14 +0000
+Message-ID: <555030.patch.9b2f9eaca218@nixpkgs.nixlore.dev>
+In-Reply-To: <555030@nixpkgs.nixlore.dev>
+References: <555030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555030/commits/9b2f9eaca2181e992d26ffdc41f7bed141488a7c
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Since https://github.com/NixOS/nixpkgs/pull/553826, LiteLLM crashes with:
-```
-$ ./result/bin/litellm
-Traceback (most recent call last):
-  File "/nix/store/nwwwzd31hjiib28115n7ablx1x39d27i-python3.14-litellm-1.97.0/lib/python3.14/site-packages/litellm/proxy/proxy_cli.py", line 1004, in run_server
-    from .proxy_server import (
-    ...<4 lines>...
-    )
-...
-...
-...
-  File "/nix/store/nwwwzd31hjiib28115n7ablx1x39d27i-python3.14-litellm-1.97.0/lib/python3.14/site-packages/litellm/proxy/proxy_cli.py", line 1011, in run_server
-    raise ModuleNotFoundError(f"Missing dependency {e}. Run `pip install 'litellm[proxy]'`")
-ModuleNotFoundError: Missing dependency No module named 'expression'. Run `pip install 'litellm[proxy]'`
-```
-This is caused by the missing `expression` dependency. Add it.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555030
-base-commit: 7cb31a3f054a1dd83db832850f381ee9298fd34a
+ .../python-modules/expression/default.nix     | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/expression/default.nix
+
+diff --git a/pkgs/development/python-modules/expression/default.nix b/pkgs/development/python-modules/expression/default.nix
+new file mode 100644
+index 000000000000..f20aa388e2b9
+--- /dev/null
++++ b/pkgs/development/python-modules/expression/default.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  typing-extensions,
++  poetry-core,
++  pydantic,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "expression";
++  version = "5.6.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit (finalAttrs) pname version;
++    sha256 = "sha256-RU9v4Tg0cZSkPH+HjZWO/puEucx3DkYgEMelLhgFgGU=";
++  };
++
++  build-system = [ poetry-core ];
++
++  dependencies = [ typing-extensions ];
++
++  optional-dependencies = {
++    pydantic = [ pydantic ];
++  };
++
++  pythonImportsCheck = [
++    "expression"
++  ];
++
++  meta = {
++    description = "Functional programming for Python";
++    homepage = "https://github.com/dbrattli/Expression";
++    changelog = "https://github.com/dbrattli/Expression/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ happysalada ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 33c1ef2ce8ae..5d46354018cc 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5729,6 +5729,8 @@ self: super: with self; {
+ 
+   explorerscript = callPackage ../development/python-modules/explorerscript { };
+ 
++  expression = callPackage ../development/python-modules/expression { };
++
+   exrex = callPackage ../development/python-modules/exrex { };
+ 
+   extension-helpers = callPackage ../development/python-modules/extension-helpers { };
