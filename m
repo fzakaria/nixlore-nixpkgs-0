@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.linuxpy: 0.24.0 -> 0.25.0
-Date: Fri, 21 Aug 2026 23:28:25 +0000
-Message-ID: <555235.patch.2852a01ddcb1@nixpkgs.nixlore.dev>
-In-Reply-To: <555235@nixpkgs.nixlore.dev>
-References: <555235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.caido-sdk-client: 0.2.0 -> 0.3.1, python3Packages.caido-schema-proxy: 0.57.1 -> 0.58.0
+Date: Fri, 21 Aug 2026 23:29:02 +0000
+Message-ID: <555234.c5376443469@nixpkgs.nixlore.dev>
+In-Reply-To: <555234@nixpkgs.nixlore.dev>
+References: <555234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555235/commits/2852a01ddcb12c4b523355306b17893a347d1d2b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555234#issuecomment-5376443469
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/linuxpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/linuxpy/default.nix b/pkgs/development/python-modules/linuxpy/default.nix
-index e67d61ea51bc..1defd64f32ba 100644
---- a/pkgs/development/python-modules/linuxpy/default.nix
-+++ b/pkgs/development/python-modules/linuxpy/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "linuxpy";
--  version = "0.24.0";
-+  version = "0.25.0";
- 
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-K0RDTSjUklfoWaSDAmeiWqS1Gx0in5X3nQJa5/Gl0w4=";
-+    sha256 = "sha256-eyNCkbq8YXah/iOWJPjhkH/IncX3OXgJNg5Q4FMcd1I=";
-   };
- 
-   pythonImportsCheck = [ "linuxpy" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555234`
+Commit: `06feeac1b78391f06da4bdb8712c21bf894c45d9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.caido-schema-proxy
+- python313Packages.caido-sdk-client
+- python314Packages.caido-schema-proxy
+- python314Packages.caido-sdk-client
