@@ -1,19 +1,28 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk_6_0: move to pkgs/by-name
-Date: Fri, 21 Aug 2026 09:08:59 +0000
-Message-ID: <554742.r4991668114@nixpkgs.nixlore.dev>
-In-Reply-To: <554742@nixpkgs.nixlore.dev>
-References: <554742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/terraform-backend: init module
+Date: Fri, 21 Aug 2026 09:09:44 +0000
+Message-ID: <554986.c5367898540@nixpkgs.nixlore.dev>
+In-Reply-To: <554986@nixpkgs.nixlore.dev>
+References: <554986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554742#pullrequestreview-4991668114
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554986#issuecomment-5367898540
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Great idea!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
+Command: `nixpkgs-review pr 554986`
+Commit: `a9d308abc3304dee5a1a78f51860180d10868f18`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
