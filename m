@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] explain: `finalAttrs`, `__structuredAttrs`, `strictDeps`, `enableParallelBuilding`
-Date: Thu, 20 Aug 2026 21:36:59 +0000
-Message-ID: <547609.merged.1787261819@nixpkgs.nixlore.dev>
-In-Reply-To: <547609@nixpkgs.nixlore.dev>
-References: <547609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: remove GHC package database hook
+Date: Fri, 21 Aug 2026 08:23:02 +0000
+Message-ID: <547777.c5367350661@nixpkgs.nixlore.dev>
+In-Reply-To: <547777@nixpkgs.nixlore.dev>
+References: <547777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547609
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547777#issuecomment-5367350661
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b5bb97e32aba1a4ca7652a49e0f603c470e4bfa4.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/2026-08-19-documentation-team-meeting-notes/79672/1
