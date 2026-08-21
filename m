@@ -1,47 +1,92 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mk-kde-derivation: make use of `lib.licensesSpdx` instead of custome map
-Date: Fri, 21 Aug 2026 10:10:56 +0000
-Message-ID: <555007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mk-kde-derivation: make use of `lib.licensesSpdx` instead of a custom map
+Date: Fri, 21 Aug 2026 10:10:57 +0000
+Message-ID: <555007.patch.2a04ab204840@nixpkgs.nixlore.dev>
+In-Reply-To: <555007@nixpkgs.nixlore.dev>
+References: <555007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555007/commits/2a04ab204840c165ca74a8de5e6a80d83a6924da
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555007
-base-commit: 63a410de48ab4442e5bf62ee5b4ce71bdf7478b0
+ pkgs/kde/lib/mk-kde-derivation.nix | 63 ++++++++++++++----------------
+ 1 file changed, 29 insertions(+), 34 deletions(-)
+
+diff --git a/pkgs/kde/lib/mk-kde-derivation.nix b/pkgs/kde/lib/mk-kde-derivation.nix
+index 6635b6cf9dc0..389d8d46031b 100644
+--- a/pkgs/kde/lib/mk-kde-derivation.nix
++++ b/pkgs/kde/lib/mk-kde-derivation.nix
+@@ -15,40 +15,35 @@ let
+   projectInfo = lib.importJSON ../generated/projects.json;
+ 
+   licenseInfo = lib.importJSON ../generated/licenses.json;
+-  licensesBySpdxId =
+-    (lib.mapAttrs' (_: v: {
+-      name = v.spdxId or "unknown";
+-      value = v;
+-    }) lib.licenses)
+-    // {
+-      # https://community.kde.org/Policies/Licensing_Policy
+-      "LicenseRef-KDE-Accepted-GPL" = lib.licenses.gpl3Plus;
+-      "LicenseRef-KFQF-Accepted-GPL" = lib.licenses.gpl3Plus;
+-      "LicenseRef-KDE-Accepted-LGPL" = lib.licenses.lgpl3Plus;
+-
+-      # https://sjfonts.sourceforge.net/
+-      "LicenseRef-SJFonts" = lib.licenses.gpl2Plus;
+-
+-      # https://invent.kde.org/education/kiten/-/blob/master/LICENSES/LicenseRef-EDRDG.txt
+-      "LicenseRef-EDRDG" = lib.licenses.cc-by-sa-30;
+-
+-      # https://invent.kde.org/kdevelop/kdevelop/-/blob/master/LICENSES/LicenseRef-MIT-KDevelop-Ideal.txt
+-      "LicenseRef-MIT-KDevelop-Ideal" = lib.licenses.mit;
+-
+-      # FIXME: typo lol
+-      "ICS" = lib.licenses.isc;
+-      "BSD-3-Clauses" = lib.licenses.bsd3;
+-
+-      # These are only relevant to Qt commercial users
+-      "Qt-Commercial-exception-1.0" = null;
+-      "LicenseRef-Qt-Commercial" = null;
+-      "LicenseRef-Qt-Commercial-exception-1.0" = null;
+-
+-      # FIXME: ???
+-      "LicenseRef-Qt-LGPL-exception-1.0" = null;
+-      "LicenseRef-Qt-exception" = null;
+-      None = null;
+-    };
++  licensesBySpdxId = lib.licensesSpdx // {
++    # https://community.kde.org/Policies/Licensing_Policy
++    "LicenseRef-KDE-Accepted-GPL" = lib.licenses.gpl3Plus;
++    "LicenseRef-KFQF-Accepted-GPL" = lib.licenses.gpl3Plus;
++    "LicenseRef-KDE-Accepted-LGPL" = lib.licenses.lgpl3Plus;
++
++    # https://sjfonts.sourceforge.net/
++    "LicenseRef-SJFonts" = lib.licenses.gpl2Plus;
++
++    # https://invent.kde.org/education/kiten/-/blob/master/LICENSES/LicenseRef-EDRDG.txt
++    "LicenseRef-EDRDG" = lib.licenses.cc-by-sa-30;
++
++    # https://invent.kde.org/kdevelop/kdevelop/-/blob/master/LICENSES/LicenseRef-MIT-KDevelop-Ideal.txt
++    "LicenseRef-MIT-KDevelop-Ideal" = lib.licenses.mit;
++
++    # FIXME: typo lol
++    "ICS" = lib.licenses.isc;
++    "BSD-3-Clauses" = lib.licenses.bsd3;
++
++    # These are only relevant to Qt commercial users
++    "Qt-Commercial-exception-1.0" = null;
++    "LicenseRef-Qt-Commercial" = null;
++    "LicenseRef-Qt-Commercial-exception-1.0" = null;
++
++    # FIXME: ???
++    "LicenseRef-Qt-LGPL-exception-1.0" = null;
++    "LicenseRef-Qt-exception" = null;
++    None = null;
++  };
+ 
+   moveOutputsHook = makeSetupHook {
+     name = "kf6-move-outputs-hook";
