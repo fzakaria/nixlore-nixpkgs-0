@@ -1,31 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] javaPackages.compiler.openjdk21: 21.0.12+8 -> 21.0.12.1+1
-Date: Fri, 21 Aug 2026 13:22:31 +0000
-Message-ID: <555062.patch.28984d15b0d3@nixpkgs.nixlore.dev>
-In-Reply-To: <555062@nixpkgs.nixlore.dev>
-References: <555062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gelly: 1.9.7 -> 1.10.0
+Date: Fri, 21 Aug 2026 13:25:00 +0000
+Message-ID: <555063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555062/commits/28984d15b0d32840cd0cd1757a0ec0de820ba6f9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555063
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/openjdk/21/source.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #553850.
 
-diff --git a/pkgs/development/compilers/openjdk/21/source.json b/pkgs/development/compilers/openjdk/21/source.json
-index 6e896ae41dfe..c157d6a64e4a 100644
---- a/pkgs/development/compilers/openjdk/21/source.json
-+++ b/pkgs/development/compilers/openjdk/21/source.json
-@@ -1,6 +1,6 @@
- {
--  "hash": "sha256-XxD5Tn5dMwirOoESCsza1dPvcgMF795Uh8YgaGUli1g=",
-+  "hash": "sha256-vy4Q3hr3M+imeGnlZrpjG/tHFaVRelaVy4rtDAF6Z80=",
-   "owner": "openjdk",
-   "repo": "jdk21u",
--  "rev": "refs/tags/jdk-21.0.12+8"
-+  "rev": "refs/tags/jdk-21.0.12.1+1"
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555063
+base-commit: b845e7606d23cdc24c5c81945f77077acc797a3f
