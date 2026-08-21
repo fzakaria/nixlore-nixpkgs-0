@@ -1,52 +1,38 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marksman: fix build in darwin sandbox
-Date: Fri, 21 Aug 2026 02:12:49 +0000
-Message-ID: <554900.patch.e1c6a14f9b09@nixpkgs.nixlore.dev>
-In-Reply-To: <554900@nixpkgs.nixlore.dev>
-References: <554900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angle: fix eval for exotic platforms
+Date: Fri, 21 Aug 2026 02:13:29 +0000
+Message-ID: <554834.c5364361414@nixpkgs.nixlore.dev>
+In-Reply-To: <554834@nixpkgs.nixlore.dev>
+References: <554834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554900/commits/e1c6a14f9b09e7ce5276b24dd644eadfd3da05a9
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554834#issuecomment-5364361414
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IPv4 mapped IPv6 addresses are not recognized by localhost sandbox rule:
+## :x: `nixpkgs-review` result
 
-https://github.com/NixOS/nix/pull/11270#issuecomment-3936740134
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
 
-This patch forces dotnet test env to use IPv4, avoiding the problematic
-situation. This is inspired by a similar workaround for java sandbox
-from:
+Command: `nixpkgs-review pr 554834`
+Commit: [`f378f2273a6b21db42d4471ac6c735fc644eb9e6`](https://github.com/NixOS/nixpkgs/commit/f378f2273a6b21db42d4471ac6c735fc644eb9e6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f378f2273a6b21db42d4471ac6c735fc644eb9e6..pull/554834/head))
+Merge: [`4a311f74c95280e3ccdba664d98c17908439b92a`](https://github.com/NixOS/nixpkgs/commit/4a311f74c95280e3ccdba664d98c17908439b92a)
 
-https://github.com/anthropic-experimental/sandbox-runtime/blob/bcad38810efcc2b7342bbc6ec26d15b7bbbabcfb/src/sandbox/macos-sandbox-utils.ts#L1098
+Triggered by @ttrssreal (43591752)
+Logs: https://github.com/ttrssreal/nixpkgs-review-gha/actions/runs/32438391651/attempts/1
+
 ---
- pkgs/by-name/ma/marksman/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-diff --git a/pkgs/by-name/ma/marksman/package.nix b/pkgs/by-name/ma/marksman/package.nix
-index 5523d8eeacc1..a43773f7135a 100644
---- a/pkgs/by-name/ma/marksman/package.nix
-+++ b/pkgs/by-name/ma/marksman/package.nix
-@@ -4,6 +4,7 @@
-   buildDotnetModule,
-   dotnetCorePackages,
-   nix-update-script,
-+  stdenv,
-   versionCheckHook,
- }:
- 
-@@ -29,6 +30,12 @@ buildDotnetModule (finalAttrs: {
- 
-   doCheck = true;
-   testProjectFile = "Tests/Tests.fsproj";
-+  # __darwinAllowLocalNetworking is not working with IPv4-mapped IPv6.
-+  # See: https://github.com/NixOS/nix/pull/11270#issuecomment-3936740134
-+  dotnetTestFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-+    "--environment"
-+    "DOTNET_SYSTEM_NET_DISABLEIPV6=1"
-+  ];
- 
-   nugetDeps = ./deps.json;
- 
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- angle
