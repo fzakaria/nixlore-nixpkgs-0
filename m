@@ -1,17 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] szurubooru: bump ffmpeg_4-full -> ffmpeg-full
-Date: Fri, 21 Aug 2026 20:01:14 +0000
-Message-ID: <554949.c5374721123@nixpkgs.nixlore.dev>
-In-Reply-To: <554949@nixpkgs.nixlore.dev>
-References: <554949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skyscraper: 3.20.3 -> 3.20.4
+Date: Fri, 21 Aug 2026 20:02:06 +0000
+Message-ID: <554973.r4996967191@nixpkgs.nixlore.dev>
+In-Reply-To: <554973@nixpkgs.nixlore.dev>
+References: <554973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554949#issuecomment-5374721123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554973#pullrequestreview-4996967191
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We only shellout to ffmpeg
+Approved.
 
-Try if ffmpeg-headless works.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
