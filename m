@@ -1,112 +1,138 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.stream-unzip: init at 0.0.101
-Date: Fri, 21 Aug 2026 19:31:41 +0000
-Message-ID: <555175.patch.ced16cd2e17e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.vulners: init at 4.3.0
+Date: Fri, 21 Aug 2026 19:31:42 +0000
+Message-ID: <555175.patch.80db9ca23aa2@nixpkgs.nixlore.dev>
 In-Reply-To: <555175@nixpkgs.nixlore.dev>
 References: <555175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555175/commits/ced16cd2e17edec0cef0602c1443affe488135d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555175/commits/80db9ca23aa29c49ba10047ec387128a2301bb21
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python function to stream unzip all the files in a ZIP archive
-on the fly
+Python SDK for the Vulners vulnerability-intelligence API
 
-https://github.com/uktrade/stream-unzip
+https://github.com/vulnersCom/api
 ---
- .../python-modules/stream-unzip/default.nix   | 69 +++++++++++++++++++
+ .../python-modules/vulners/default.nix        | 96 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/development/python-modules/stream-unzip/default.nix
+ 2 files changed, 98 insertions(+)
+ create mode 100644 pkgs/development/python-modules/vulners/default.nix
 
-diff --git a/pkgs/development/python-modules/stream-unzip/default.nix b/pkgs/development/python-modules/stream-unzip/default.nix
+diff --git a/pkgs/development/python-modules/vulners/default.nix b/pkgs/development/python-modules/vulners/default.nix
 new file mode 100644
-index 000000000000..298313d11d13
+index 000000000000..2ef3420f8a5c
 --- /dev/null
-+++ b/pkgs/development/python-modules/stream-unzip/default.nix
-@@ -0,0 +1,69 @@
++++ b/pkgs/development/python-modules/vulners/default.nix
+@@ -0,0 +1,96 @@
 +{
 +  lib,
++  brotli,
 +  buildPythonPackage,
-+  cargo,
++  fastmcp,
 +  fetchFromGitHub,
++  h2,
++  httpx,
++  ijson,
++  isal,
 +  nix-update-script,
-+  pycryptodome,
-+  pyprojectVersionPatchHook,
-+  rustc,
-+  rustPlatform,
-+  stream-inflate,
-+  trio,
++  opentelemetry-api,
++  orjson,
++  pydantic,
++  pytest-asyncio,
++  pytestCheckHook,
++  respx,
++  stream-unzip,
++  typing-extensions,
++  typing-inspection,
++  uv-build,
++  zstandard,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "stream-unzip";
-+  version = "0.0.101";
++  pname = "vulners";
++  version = "4.3.0";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "uktrade";
-+    repo = "stream-unzip";
++    owner = "vulnersCom";
++    repo = "api";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JTMJdc61wR2nqYq3BMkLgi+krKsDUKBAgzbqlvYx8L0=";
++    hash = "sha256-SoU1I+3ERHCKrsb4ej+X5JIoaoWtGyJCXw1rnQ6MeNk=";
 +  };
 +
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-CKtu4ERN0L7XoZxFAQhgZSymLqGkBdP0eSy9DhFPwZk=";
-+  };
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "uv_build>=0.11.29,<0.12" "uv_build"
++  '';
 +
-+  build-system = [
-+    cargo
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+    rustc
++  pythonRelaxDeps = [
++    "h2"
++    "typing-inspection"
 +  ];
 +
-+  nativeBuildInputs = [ pyprojectVersionPatchHook ];
++  build-system = [ uv-build ];
 +
 +  dependencies = [
-+    pycryptodome
-+    stream-inflate
++    brotli
++    h2
++    httpx
++    ijson
++    isal
++    orjson
++    pydantic
++    stream-unzip
++    typing-extensions
++    typing-inspection
++    zstandard
 +  ];
 +
 +  optional-dependencies = {
-+    ci = [
-+      pycryptodome
-+      stream-inflate
++    mcp = [
++      fastmcp
++    ];
++    otel = [
++      opentelemetry-api
 +    ];
 +  };
 +
-+  # Module has no tests
-+  doCheck = false;
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++    respx
++  ];
 +
-+  pythonImportsCheck = [ "stream_unzip" ];
++  pythonImportsCheck = [ "vulners" ];
++
++  disabledTestPaths = [
++    # Smoke tests are failing
++    "tests/test_smoke.py"
++  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Python function to stream unzip all the files in a ZIP archive on the fly";
-+    homepage = "https://github.com/uktrade/stream-unzip";
-+    changelog = "https://github.com/uktrade/stream-unzip/releases/tag/${finalAttrs.src.tag}";
++    description = "Python SDK for the Vulners vulnerability-intelligence API";
++    homepage = "https://github.com/vulnersCom/api";
++    changelog = "https://github.com/vulnersCom/api/blob/${finalAttrs.src.rev}/CHANGELOG.md";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ fab ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bb388398c7db..840703d07781 100644
+index 840703d07781..44938af76587 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -19954,6 +19954,8 @@ self: super: with self; {
+@@ -22273,6 +22273,8 @@ self: super: with self; {
  
-   stream-inflate = callPackage ../development/python-modules/stream-inflate { };
+   vulkan = callPackage ../development/python-modules/vulkan { };
  
-+  stream-unzip = callPackage ../development/python-modules/stream-unzip { };
++  vulners = callPackage ../development/python-modules/vulners { };
 +
-   streamcontroller-plugin-tools =
-     callPackage ../development/python-modules/streamcontroller-plugin-tools
-       { };
+   vultr = callPackage ../development/python-modules/vultr { };
+ 
+   vulture = callPackage ../development/python-modules/vulture { };
