@@ -1,31 +1,42 @@
 From: "Lyn" <me@fugi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] joplin-desktop: 3.6.15 -> 3.6.16
-Date: Fri, 21 Aug 2026 19:39:07 +0000
-Message-ID: <555177.patch.8ffeacab0e52@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] joplin-desktop: unpin nodejs
+Date: Fri, 21 Aug 2026 19:39:08 +0000
+Message-ID: <555177.patch.270adf67b82d@nixpkgs.nixlore.dev>
 In-Reply-To: <555177@nixpkgs.nixlore.dev>
 References: <555177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555177/commits/8ffeacab0e52a8c4d20867cd415ecfb041156ccc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555177/commits/270adf67b82da079efd29e6ade390baa45e84401
 X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jo/joplin-desktop/release-data.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/jo/joplin-desktop/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/jo/joplin-desktop/release-data.json b/pkgs/by-name/jo/joplin-desktop/release-data.json
-index 5015e67861b0..cc2e899f0202 100644
---- a/pkgs/by-name/jo/joplin-desktop/release-data.json
-+++ b/pkgs/by-name/jo/joplin-desktop/release-data.json
-@@ -1,6 +1,6 @@
+diff --git a/pkgs/by-name/jo/joplin-desktop/package.nix b/pkgs/by-name/jo/joplin-desktop/package.nix
+index e10c21ccede3..373ff8ac9261 100644
+--- a/pkgs/by-name/jo/joplin-desktop/package.nix
++++ b/pkgs/by-name/jo/joplin-desktop/package.nix
+@@ -1,7 +1,7 @@
  {
--  "version": "3.6.15",
--  "hash": "sha256-uCF0nsHZowb9SuqBNni8/MWjGv9JyAUJs/gQprEoGjU=",
-+  "version": "3.6.16",
-+  "hash": "sha256-0W6xNcEMXIs8XsoY6NqSud9D5fEmc5GKFC8Uo6CEtec=",
-   "plugins": {
-     "io.github.jackgruber.backup": {
-       "name": "joplin-plugin-backup",
+   lib,
+   stdenv,
+-  nodejs_22,
++  nodejs,
+   makeDesktopItem,
+   copyDesktopItems,
+   makeWrapper,
+@@ -26,9 +26,7 @@
+ }:
+ 
+ let
+-  # nodejs pin should be obsolete once #522655 is in master
+-  nodejs = nodejs_22;
+-  yarn-berry = yarn-berry_4.override { inherit nodejs; };
++  yarn-berry = yarn-berry_4;
+ 
+   releaseData = lib.importJSON ./release-data.json;
+ in
