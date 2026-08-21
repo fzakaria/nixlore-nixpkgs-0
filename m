@@ -1,42 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stellar-core: 27.1.0 -> 28.0.1
-Date: Fri, 21 Aug 2026 20:02:25 +0000
-Message-ID: <555071.c5374731515@nixpkgs.nixlore.dev>
-In-Reply-To: <555071@nixpkgs.nixlore.dev>
-References: <555071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] libpqxx: Only override stdenv for GCC, not for clang
+Date: Fri, 21 Aug 2026 20:03:38 +0000
+Message-ID: <555183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555071#issuecomment-5374731515
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555183
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #552359.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 555071`
-Commit: [`5bb836f6944956150e213f482990b97d079120b0`](https://github.com/NixOS/nixpkgs/commit/5bb836f6944956150e213f482990b97d079120b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5bb836f6944956150e213f482990b97d079120b0..pull/555071/head))
-Merge: [`75fce6bc3a2b294227bb3caab76217514a7dbbed`](https://github.com/NixOS/nixpkgs/commit/75fce6bc3a2b294227bb3caab76217514a7dbbed)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @iamanaws (78835633)
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/32514175955/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- stellar-core
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- stellar-core
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- stellar-core
+GitHub: https://github.com/NixOS/nixpkgs/pull/555183
+base-commit: 4f0db8e3ebb8ada2ffa4c29739482f9648d99bd4
