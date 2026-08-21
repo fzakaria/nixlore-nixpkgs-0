@@ -1,16 +1,15 @@
-From: "antoineco" <antoineco@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-26.05] tuigreet: 0.9.1 -> 0.11.0, switch to GitHub org
-Date: Fri, 21 Aug 2026 07:53:34 +0000
-Message-ID: <554907.c5366957098@nixpkgs.nixlore.dev>
-In-Reply-To: <554907@nixpkgs.nixlore.dev>
-References: <554907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202608201 -> 0.1.202608211
+Date: Fri, 21 Aug 2026 07:55:14 +0000
+Message-ID: <554956.merged.1787298914@nixpkgs.nixlore.dev>
+In-Reply-To: <554956@nixpkgs.nixlore.dev>
+References: <554956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554907#issuecomment-5366957098
-X-GitHub-Login: antoineco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554956
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Careful there @GaetanLepage, we should not backport 0.11. **0**, rather 0.11. **1**.
-(If you are planning to follow up with another backport it's fine, I just want to mention the patch release because it matters for NixOS particularly.)
+Merged into master as 6bfb1d862f130c0d954469b29ea82c12eb8b9e84.
