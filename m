@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium,chromedriver: 151.0.7922.169 -> 151.0.7922.173
-Date: Fri, 21 Aug 2026 10:11:48 +0000
-Message-ID: <554980.c5368507482@nixpkgs.nixlore.dev>
-In-Reply-To: <554980@nixpkgs.nixlore.dev>
-References: <554980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailwindcss-language-server: 0.14.29 -> 0.16.0
+Date: Fri, 21 Aug 2026 10:12:27 +0000
+Message-ID: <554641.c5368513478@nixpkgs.nixlore.dev>
+In-Reply-To: <554641@nixpkgs.nixlore.dev>
+References: <554641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554980#issuecomment-5368507482
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554641#issuecomment-5368513478
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #555008
+Code looks good, can you run a nixpkgs review ?
