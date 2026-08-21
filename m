@@ -1,41 +1,38 @@
-From: "AlohaHenry" <aloha.henry.2018@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Revert "localsend: 1.17.0 -> 1.18.1"
+Subject: [PATCH 1/1] pappl: 1.4.11 -> 1.4.12
 Date: Fri, 21 Aug 2026 02:21:12 +0000
-Message-ID: <554901.patch.29de5a30bbbb@nixpkgs.nixlore.dev>
-In-Reply-To: <554901@nixpkgs.nixlore.dev>
-References: <554901@nixpkgs.nixlore.dev>
+Message-ID: <554902.patch.67b0f51eb52c@nixpkgs.nixlore.dev>
+In-Reply-To: <554902@nixpkgs.nixlore.dev>
+References: <554902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554901/commits/29de5a30bbbbfbca389ff81e326b642cf2812631
-X-GitHub-Login: AlohaHenrySCD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554902/commits/67b0f51eb52c405049af8b26d265a70f67c77d41
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit f14109a7b00ab61a5bb493ccd0b74ce04b3966f3.
 ---
- pkgs/by-name/lo/localsend/package.nix | 4 ++--
+ pkgs/by-name/pa/pappl/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/lo/localsend/package.nix b/pkgs/by-name/lo/localsend/package.nix
-index 906911a2210e..e7337d1034a6 100644
---- a/pkgs/by-name/lo/localsend/package.nix
-+++ b/pkgs/by-name/lo/localsend/package.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/by-name/pa/pappl/package.nix b/pkgs/by-name/pa/pappl/package.nix
+index 5213c8b7054c..679a5b618465 100644
+--- a/pkgs/by-name/pa/pappl/package.nix
++++ b/pkgs/by-name/pa/pappl/package.nix
+@@ -16,13 +16,13 @@
  
- let
-   pname = "localsend";
--  version = "1.18.1";
-+  version = "1.17.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "pappl";
+-  version = "1.4.11";
++  version = "1.4.12";
  
-   linux = flutter329.buildFlutterApplication rec {
-     inherit pname version;
-@@ -24,7 +24,7 @@ let
-       owner = "localsend";
-       repo = "localsend";
-       tag = "v${version}";
--      hash = "sha256-uxMfO39U0cC7Svf8QL4WUJJowuwmTjChrZ4VOWcgb4E=";
-+      hash = "sha256-1xMzlIcGEJ58laSM48bCKMxzHQ36eUHD5Mac0O1dnXk=";
-     };
+   src = fetchFromGitHub {
+     owner = "michaelrsweet";
+     repo = "pappl";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ai5cOyTdjIaOeLvWZBtn59dKHtaTeYZMJVdl4so1Zkc=";
++    hash = "sha256-WDMw8uWmUTk7LBZJbBxP6dZblNyTY4Ykt+Ab9CEondE=";
+   };
  
-     sourceRoot = "${src.name}/app";
+   outputs = [
