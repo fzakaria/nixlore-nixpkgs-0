@@ -1,19 +1,30 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] localsend: 1.17.0 -> 1.18.1
-Date: Fri, 21 Aug 2026 02:46:05 +0000
-Message-ID: <554901.rc3826886698@nixpkgs.nixlore.dev>
-In-Reply-To: <554901.patch.8c7b5459fdc4@nixpkgs.nixlore.dev>
-References: <554901@nixpkgs.nixlore.dev> <554901.patch.8c7b5459fdc4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dart-sass: 1.102.0 -> 1.103.0
+Date: Fri, 21 Aug 2026 02:49:48 +0000
+Message-ID: <554836.c5364591301@nixpkgs.nixlore.dev>
+In-Reply-To: <554836@nixpkgs.nixlore.dev>
+References: <554836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554901#discussion_r3826886698
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554836#issuecomment-5364591301
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/localsend/package.nix b/pkgs/by-name/lo/localsend/package.nix
+@lelgenio wants to merge this PR.
 
-The `update.sh` here does more things such as updating the `pubspec.lock.json`, but something is broken, thus blocking the [update bot](https://nix-community.github.io/nixpkgs-update/details/)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: lelgenio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: lelgenio is a maintainer of all touched packages on the master branch.
 
-Please see logs at: https://nixpkgs-update-logs.nix-community.org/localsend/2026-08-18.log
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
