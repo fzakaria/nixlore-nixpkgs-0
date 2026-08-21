@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-gadget: 0.55.0 -> 0.55.1
-Date: Fri, 21 Aug 2026 20:05:33 +0000
-Message-ID: <555129.r4996989129@nixpkgs.nixlore.dev>
-In-Reply-To: <555129@nixpkgs.nixlore.dev>
-References: <555129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.temporalio_temporalcloud: 1.6.0 -> 1.7.0
+Date: Fri, 21 Aug 2026 20:05:51 +0000
+Message-ID: <555133.r4996990984@nixpkgs.nixlore.dev>
+In-Reply-To: <555133@nixpkgs.nixlore.dev>
+References: <555133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555129#pullrequestreview-4996989129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555133#pullrequestreview-4996990984
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
