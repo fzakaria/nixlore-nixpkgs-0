@@ -1,15 +1,17 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: 4.42 -> 4.43
-Date: Fri, 21 Aug 2026 18:34:29 +0000
-Message-ID: <554984.merged.1787337269@nixpkgs.nixlore.dev>
-In-Reply-To: <554984@nixpkgs.nixlore.dev>
-References: <554984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xclim: 0.61.1 -> 0.62.0
+Date: Fri, 21 Aug 2026 18:37:51 +0000
+Message-ID: <555009.r4996325389@nixpkgs.nixlore.dev>
+In-Reply-To: <555009@nixpkgs.nixlore.dev>
+References: <555009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554984
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555009#pullrequestreview-4996325389
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecf416fb14a54bda1bfd7f7754fdf8ecb3974a53.
+Approved.
+
+Reviewed-by: daspk04 <daspk04@users.noreply.github.com>
