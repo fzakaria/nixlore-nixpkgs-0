@@ -1,44 +1,39 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resterm: 0.49.4 -> 1.2.1
-Date: Fri, 21 Aug 2026 04:17:58 +0000
-Message-ID: <551709.c5365137598@nixpkgs.nixlore.dev>
-In-Reply-To: <551709@nixpkgs.nixlore.dev>
-References: <551709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] R updates
+Date: Fri, 21 Aug 2026 04:50:45 +0000
+Message-ID: <552051.rc3827345541@nixpkgs.nixlore.dev>
+In-Reply-To: <552051.patch.35c83af8b8c4@nixpkgs.nixlore.dev>
+References: <552051@nixpkgs.nixlore.dev> <552051.patch.35c83af8b8c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551709#issuecomment-5365137598
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552051#discussion_r3827345541
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/r/R/package.nix b/pkgs/by-name/r/R/package.nix
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`19b1807`](https://github.com/Defelo/nixpkgs-review-gha/commit/19b1807a0bfb85656dc13c39f4eb28a6c5b35027))
-
-Command: `nixpkgs-review pr 551709`
-Commit: [`a3d11b3790ac74bd24112103d8b064f64d2fa936`](https://github.com/NixOS/nixpkgs/commit/a3d11b3790ac74bd24112103d8b064f64d2fa936) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a3d11b3790ac74bd24112103d8b064f64d2fa936..pull/551709/head))
-Merge: [`367cfa288358d987516d9a58af01486a310401de`](https://github.com/NixOS/nixpkgs/commit/367cfa288358d987516d9a58af01486a310401de)
-
-Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/32445872645/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- resterm
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- resterm
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- resterm
+This seems to have broken R on macs:
+```
+/nix/store/szpwxfkbnw35ayiav64w8vxipsf6viwl-bash-5.3p15/bin/bash: line 6:  2857 Trace/BPT trap: 5          R_LIBS_USER=${R_LIBS_USER_IN_R_TESTS:-NULL} LANGUAGE=en LC_ALL=C SRCDIR=. R_DEFAULT_PACKAGES= ../bin/R --vanilla < reg-tests-1e.R > reg-tests-1e.Rout.fail 2>&1
+running code in 'reg-tests-1e.R' ... FAILED
+==> reg-tests-1e.Rout.fail <==
++   top <- tktoplevel()
++   (ww <- tryCatch(tkpack.slaves(top), warning=identity))
++   if(package_version(tcltk::tclVersion()) >= "8.6")
++       stopifnot(exprs = {
++           inherits(ww, "deprecatedWarning")
++           identical(ww$new, "tkpack.child")
++       })
++   detach("package:tcltk", unload=TRUE)
++ })
+Loading required package: tcltk
+make[3]: *** [Makefile.common:118: reg-tests-1e.Rout] Error 1
+make[3]: Leaving directory '/nix/var/nix/builds/nix-build-R-4.6.1.drv-0/R-4.6.1/tests'
+make[2]: *** [Makefile.common:325: test-Reg] Error 2
+make[2]: Leaving directory '/nix/var/nix/builds/nix-build-R-4.6.1.drv-0/R-4.6.1/tests'
+make[1]: *** [Makefile.common:196: test-all-basics] Error 1
+make[1]: Leaving directory '/nix/var/nix/builds/nix-build-R-4.6.1.drv-0/R-4.6.1/tests'
+make: *** [Makefile:310: check] Error 2
+```
