@@ -1,23 +1,30 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] telegram-desktop: 7.0.2 -> 7.0.9
-Date: Fri, 21 Aug 2026 15:17:11 +0000
-Message-ID: <549936.c5371770571@nixpkgs.nixlore.dev>
-In-Reply-To: <549936@nixpkgs.nixlore.dev>
-References: <549936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] greenlight: init at 3.8.2.4; nixos/greenlight: init
+Date: Fri, 21 Aug 2026 16:32:46 +0000
+Message-ID: <550046.rc3831959479@nixpkgs.nixlore.dev>
+In-Reply-To: <550046.patch.1f735e93754e@nixpkgs.nixlore.dev>
+References: <550046@nixpkgs.nixlore.dev> <550046.patch.1f735e93754e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549936#issuecomment-5371770571
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550046#discussion_r3831959479
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
+> diff --git a/nixos/tests/greenlight.nix b/nixos/tests/greenlight.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+> +
+> +{
+> +  name = "greenlight";
+> +  meta.maintainers = with lib.maintainers; [ onny ];
 
-         > Cloning into '/nix/store/z2n0v7z7hgyd8c2ff8xbw5wkavjyykqf-source/cmake/external/glib/cppgir'...
-         > error: RPC failed; HTTP 403 curl 22 The requested URL returned error: 403
-         > fatal: expected flush after ref listing
-         > fatal: clone of 'https://gitlab.com/mnauw/cppgir.git' into submodule path '/nix/store/z2n0v7z7hgyd8c2ff8xbw5wkavjyykqf-source/cmake/external/glib/cppgir' failed
-         > Failed to clone 'external/glib/cppgir'. Retry scheduled
-
+nit: 
+```suggestion
+  meta.maintainers = [ lib.maintainers.onny ];
 ```
