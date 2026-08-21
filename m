@@ -1,27 +1,27 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] bonfire: init at 1.0.7-beta.4
-Date: Fri, 21 Aug 2026 14:26:26 +0000
-Message-ID: <550073.rc3831036832@nixpkgs.nixlore.dev>
-In-Reply-To: <550073.rc3792751114@nixpkgs.nixlore.dev>
-References: <550073@nixpkgs.nixlore.dev> <550073.rc3792751114@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2026 14:29:30 +0000
+Message-ID: <550073.rc3831060422@nixpkgs.nixlore.dev>
+In-Reply-To: <550073.patch.27c76dfbab8c@nixpkgs.nixlore.dev>
+References: <550073@nixpkgs.nixlore.dev> <550073.patch.27c76dfbab8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550073#discussion_r3831036832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550073#discussion_r3831060422
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bo/bonfire/generic.nix b/pkgs/by-name/bo/bonfire/generic.nix
-> @@ -0,0 +1,975 @@
+> diff --git a/pkgs/by-name/bo/bonfire/package.nix b/pkgs/by-name/bo/bonfire/package.nix
+> @@ -0,0 +1,81 @@
 > [...]
-> +let
-> +  # ToDo(maintenance): use erlang_28 or erlang_29 after
-> +  # https://github.com/bonfire-networks/bonfire-app/issues/2110
-> +  beamPkgs = beam.packages.erlang_27;
+> +      lib
+> +      ;
+> +  };
+> +  bonfire-app = extensions.ember;
 > +in
-> +beamPkgs.mixRelease (
-> +  let
-> +    # ToDo(maintenance): use proper `finalAttrs` once `mixRelease` supports it.
+> +(writeText "bonfire-${bonfire-app.version}" ''
+> +  This package only exists to provide a location for an `updateScript`
+> +  updating `src` just once before calling each extensions' `update.script`.
 
-This is merged, so should be reflected here.
+It seems awkward to me to create a stub package like this. Is this just because of the limitations of the by-name structure? Is this really more of a package set, and should be treated differently?
