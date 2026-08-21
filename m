@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portfolio: 0.86.1 -> 0.87.0
-Date: Fri, 21 Aug 2026 21:43:57 +0000
-Message-ID: <553402.c5375726197@nixpkgs.nixlore.dev>
-In-Reply-To: <553402@nixpkgs.nixlore.dev>
-References: <553402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests: filter out nspawn tests on darwin
+Date: Fri, 21 Aug 2026 22:45:51 +0000
+Message-ID: <553474.rc3834181696@nixpkgs.nixlore.dev>
+In-Reply-To: <553474.rc3830718118@nixpkgs.nixlore.dev>
+References: <553474@nixpkgs.nixlore.dev> <553474.rc3830718118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553402#issuecomment-5375726197
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553474#discussion_r3834181696
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/lib/testing/meta.nix b/nixos/lib/testing/meta.nix
+> @@ -71,7 +76,7 @@ in
+>              };
+>              platforms = mkOption {
+>                type = types.listOf types.raw;
+> -              default = lib.platforms.linux ++ lib.platforms.darwin;
+> +              default = lib.platforms.linux ++ lib.optionals (config.containers == { }) lib.platforms.darwin;
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3258
+Indeed. I am not sure if I should explain the conditional in natural language, but I did. Let me know.
