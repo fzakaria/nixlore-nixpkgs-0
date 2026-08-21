@@ -1,33 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.svelte.svelte-vscode: 110.3.0 -> 110.3.1
-Date: Fri, 21 Aug 2026 20:37:03 +0000
-Message-ID: <555194.patch.90100421344d@nixpkgs.nixlore.dev>
-In-Reply-To: <555194@nixpkgs.nixlore.dev>
-References: <555194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Zotero: 9.0.6 -> 10.0.0
+Date: Fri, 21 Aug 2026 20:37:29 +0000
+Message-ID: <555190.c5375141897@nixpkgs.nixlore.dev>
+In-Reply-To: <555190@nixpkgs.nixlore.dev>
+References: <555190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555194/commits/90100421344d132cc19295938ae0579b0305c281
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555190#issuecomment-5375141897
+X-GitHub-Login: thelolcoder2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 3a309a7d7819..9aa037e4d33b 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4591,8 +4591,8 @@ let
-         mktplcRef = {
-           name = "svelte-vscode";
-           publisher = "svelte";
--          version = "110.3.0";
--          hash = "sha256-vVLnjFOpOmfmkwP0Yz7zONrBgpNDFfFZ0TAAicxdZ64=";
-+          version = "110.3.1";
-+          hash = "sha256-C3lJ7MO6GTJIotBa71vQN/L6A8iWZ9viYNniT6I2DMQ=";
-         };
-         meta = {
-           changelog = "https://github.com/sveltejs/language-tools/releases";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555190`
+Commit: `fb9dbfc9b63f0c1c5ef475b6e3b89ecd63c2be79`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- zotero
+
+---
+
+zotero
+<pre>Success: [cleanup] 0 files processed [0.00ms]
+
+Error: Error: Command failed: git rev-parse HEAD
+/bin/sh: git: not found
+
+    at genericNodeError (node:internal/errors:983:15)
+    at wrappedFn (node:internal/errors:537:14)
+    at ChildProcess.exithandler (node:child_process:417:12)
+    at ChildProcess.emit (node:events:519:28)
+    at maybeClose (node:internal/child_process:1101:16)
+    at Socket.&lt;anonymous&gt; (node:internal/child_process:456:11)
+    at Socket.emit (node:events:519:28)
+    at Pipe.&lt;anonymous&gt; (node:net:347:12) {
+  code: 127,
+  killed: false,
+  signal: null,
+  cmd: &#x27;git rev-parse HEAD&#x27;,
+  stdout: &#x27;&#x27;,
+  stderr: &#x27;/bin/sh: git: not found\n&#x27;
+}</pre>
