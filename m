@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "rachalaraj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dirty-equals: fix tests, modernize
-Date: Fri, 21 Aug 2026 10:26:12 +0000
-Message-ID: <545428.c5368636358@nixpkgs.nixlore.dev>
-In-Reply-To: <545428@nixpkgs.nixlore.dev>
-References: <545428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stelliberty: init at 2.0.23
+Date: Fri, 21 Aug 2026 17:19:59 +0000
+Message-ID: <545174.c5373045461@nixpkgs.nixlore.dev>
+In-Reply-To: <545174@nixpkgs.nixlore.dev>
+References: <545174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545428#issuecomment-5368636358
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545174#issuecomment-5373045461
+X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I saw your recent low-level python package PRs that rebuilt the world and I hoped that you'd have an opinion on other load-bearing Python packages as well.
+Version [2.0.25](https://github.com/Kindness-Kismet/stelliberty/releases/tag/v2.0.25) released
