@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synology-drive-client: 4.0.3-17892 -> 4.2.0-20058
-Date: Fri, 21 Aug 2026 07:11:59 +0000
-Message-ID: <553541.merged.1787296319@nixpkgs.nixlore.dev>
-In-Reply-To: <553541@nixpkgs.nixlore.dev>
-References: <553541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simdjson: 4.6.5 -> 4.6.8
+Date: Fri, 21 Aug 2026 07:34:14 +0000
+Message-ID: <553355.c5366704945@nixpkgs.nixlore.dev>
+In-Reply-To: <553355@nixpkgs.nixlore.dev>
+References: <553355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553541
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553355#issuecomment-5366704945
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 920aecdc9362ce76de222ab19be6f19e3c8c2123.
+@chessai check the PR description, all the way at the bottom, you need to make a particular comment for the bot to merge this PR.
