@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinyxxd: fix license
-Date: Fri, 21 Aug 2026 22:15:43 +0000
-Message-ID: <555126.merged.1787350543@nixpkgs.nixlore.dev>
-In-Reply-To: <555126@nixpkgs.nixlore.dev>
-References: <555126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/frigate: use isolated /dev/shm for frame buffers
+Date: Fri, 21 Aug 2026 22:19:27 +0000
+Message-ID: <555215.merged.1787350767@nixpkgs.nixlore.dev>
+In-Reply-To: <555215@nixpkgs.nixlore.dev>
+References: <555215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555126
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555215
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e54cb676c5f517909c2bcb062b0f305240573f62.
+Merged into release-26.05 as 7fd8dd05192e448a10d4509c41426057bbcd423d.
