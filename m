@@ -1,47 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dhogenson" <dhogenson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] revive: 1.15.0 -> 1.16.0
-Date: Fri, 21 Aug 2026 18:42:06 +0000
-Message-ID: <555156.patch.63f7f9b234ef@nixpkgs.nixlore.dev>
-In-Reply-To: <555156@nixpkgs.nixlore.dev>
-References: <555156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obscura: add darwin support
+Date: Fri, 21 Aug 2026 18:42:19 +0000
+Message-ID: <555157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555156/commits/63f7f9b234effeae316efdd1f32731ec2a5ed7a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555157
+X-GitHub-Login: dhogenson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/revive/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Add aarch64-darwin support: prebuilt librusty_v8 archive hash, meta.platforms entry, and update.sh prefetch for the aarch64-apple-darwin release.
 
-diff --git a/pkgs/by-name/re/revive/package.nix b/pkgs/by-name/re/revive/package.nix
-index 0c4c652a2d2f..8f3acb2dae83 100644
---- a/pkgs/by-name/re/revive/package.nix
-+++ b/pkgs/by-name/re/revive/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "revive";
--  version = "1.15.0";
-+  version = "1.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "mgechev";
-     repo = "revive";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FA3IP8TNY911CasYI+m+qpNCvFgMcJ0jUeT1Gk8frAw=";
-+    hash = "sha256-7uYNDIhl7iyI2cko+KqGBgL24b8mjNnjt2tZP77nNmg=";
- 
-     postFetch = ''
-       # The repository currently has a 'v1' and 'V1' directory.
-@@ -24,7 +24,7 @@ buildGoModule (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-KxDWd+fd30eOttNEB6kQDxc2Lnf5Rj2zTCohjyfjMnU=";
-+  vendorHash = "sha256-2JYqTgJy97qUgwLxhtluapWArH28wd+XnJsl9iFtddk=";
- 
-   # Only build the revive package at the root.
-   subPackages = [ "." ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555157
+base-commit: bb5522fbf3c01ddb111c2f29ff0a9dce3c18da12
