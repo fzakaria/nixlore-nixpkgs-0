@@ -1,59 +1,49 @@
-From: "Yuriy Taraday" <yuriy.taraday@tweag.io>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.HashSharedMem: 0.005 -> 0.006
-Date: Fri, 21 Aug 2026 16:01:46 +0000
-Message-ID: <555117.patch.d632c0e98143@nixpkgs.nixlore.dev>
-In-Reply-To: <555117@nixpkgs.nixlore.dev>
-References: <555117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] engrampa: 1.28.3 -> 1.28.5
+Date: Fri, 21 Aug 2026 16:02:03 +0000
+Message-ID: <555118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555117/commits/d632c0e9814397efee4921c72233937e6c7fbcb8
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555118
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adapt to these changes:
+https://github.com/mate-desktop/engrampa/compare/v1.28.3...v1.28.5
 
-  * Allow building on Mac OS
+## Things done
 
-  * Move from Module::Build to ExtUtils::MakeMaker
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-  * Change authorship to Kurt Starsinic
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-(cherry picked from commit eb9041526d7e81bac2c16a8d0509b44b7daa4238)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/top-level/perl-packages.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 52a0619a0c00..bd07d4b2df97 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -15865,20 +15865,23 @@ with self;
- 
-   HashSharedMem = buildPerlModule {
-     pname = "Hash-SharedMem";
--    version = "0.005";
-+    version = "0.006";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/Z/ZE/ZEFRAM/Hash-SharedMem-0.005.tar.gz";
--      hash = "sha256-Mkd2gIYC973EStqpN4lTZUVAKakm+mEfMhyb9rlAu14=";
-+      url = "mirror://cpan/authors/id/K/KS/KSTAR/Hash-SharedMem-0.006.tar.gz";
-+      hash = "sha256-6gA2LUokkXUFYvJFHK61l0eDXZxWcthGPNlhwz7jh2E=";
-     };
-     env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isAarch64 "-mno-outline-atomics";
-     buildInputs = [ ScalarString ];
-+    # Project uses ExtUtils::MakeMaker, can use default `make` targets
-+    buildPhase = null;
-+    checkPhase = null;
-+    installPhase = null;
-     meta = {
-       description = "Efficient shared mutable hash";
-       license = with lib.licenses; [
-         artistic1
-         gpl1Plus
-       ];
--      broken = stdenv.hostPlatform.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/staging-next/perl534Packages.HashSharedMem.x86_64-darwin
-     };
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/555118
+base-commit: 1fc6af7b12b87f77272cd5872d7816a72cfa9faf
