@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Pantheon 9 packaging
-Date: Thu, 20 Aug 2026 23:49:37 +0000
-Message-ID: <554381.c5363440347@nixpkgs.nixlore.dev>
-In-Reply-To: <554381@nixpkgs.nixlore.dev>
-References: <554381@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: drop ffmpeg_4
+Date: Fri, 21 Aug 2026 00:34:15 +0000
+Message-ID: <554358.c5363742666@nixpkgs.nixlore.dev>
+In-Reply-To: <554358@nixpkgs.nixlore.dev>
+References: <554358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554381#issuecomment-5363440347
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554358#issuecomment-5363742666
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt Hi, sorry to ping you. Since `@davidak` is [not very active here](https://github.com/NixOS/nixpkgs-committers/commit/f2f025c86400a2870f7fe355eb52d3354d7ec5f3) these days, mind help us adding `@amz-x` to @NixOS/pantheon? (Feel free to unsubscribe this issue afterwards).
+magicq provides a beta version that can be downloaded, maybe it uses a higher ffmpeg version
