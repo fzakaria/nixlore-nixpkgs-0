@@ -1,15 +1,24 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mk-kde-derivation: make use of `lib.licensesSpdx` instead of custome map
-Date: Fri, 21 Aug 2026 10:23:11 +0000
-Message-ID: <555007.merged.1787307791@nixpkgs.nixlore.dev>
-In-Reply-To: <555007@nixpkgs.nixlore.dev>
-References: <555007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] ocamlPackages.buildDunePackage: allow multiple dune packages
+Date: Fri, 21 Aug 2026 10:25:58 +0000
+Message-ID: <555012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555007
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555012
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e196f98c9c4914e6204da87e13ae03fc598e74ba.
+Bot-based backport to `release-26.05`, triggered by a label in #553950.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555012
+base-commit: fdbc04773902835c530f1cc02408e1bae6a14e05
