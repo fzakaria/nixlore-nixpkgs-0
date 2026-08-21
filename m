@@ -1,15 +1,17 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: drop ffmpeg_4
-Date: Fri, 21 Aug 2026 00:34:15 +0000
-Message-ID: <554358.c5363742666@nixpkgs.nixlore.dev>
-In-Reply-To: <554358@nixpkgs.nixlore.dev>
-References: <554358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 26.7.1 -> 26.7.2
+Date: Fri, 21 Aug 2026 01:46:42 +0000
+Message-ID: <554215.r4989032788@nixpkgs.nixlore.dev>
+In-Reply-To: <554215@nixpkgs.nixlore.dev>
+References: <554215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554358#issuecomment-5363742666
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554215#pullrequestreview-4989032788
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-magicq provides a beta version that can be downloaded, maybe it uses a higher ffmpeg version
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
