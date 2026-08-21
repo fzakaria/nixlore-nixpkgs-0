@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] applyPatches: unpack and patch directly in $out
-Date: Fri, 21 Aug 2026 14:49:59 +0000
-Message-ID: <555081.closed.1787323799@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2026 14:50:01 +0000
+Message-ID: <555081.reopened.1787323801@nixpkgs.nixlore.dev>
 In-Reply-To: <555081@nixpkgs.nixlore.dev>
 References: <555081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
