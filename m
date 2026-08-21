@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyinstaller: modernize
-Date: Fri, 21 Aug 2026 13:46:06 +0000
-Message-ID: <554597.merged.1787319966@nixpkgs.nixlore.dev>
-In-Reply-To: <554597@nixpkgs.nixlore.dev>
-References: <554597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fairywren: 0-unstable-2026-07-21 -> 0-unstable-2026-08-21
+Date: Fri, 21 Aug 2026 13:47:20 +0000
+Message-ID: <554947.merged.1787320040@nixpkgs.nixlore.dev>
+In-Reply-To: <554947@nixpkgs.nixlore.dev>
+References: <554947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554597
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554947
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8af0144ee3f70395173bc136b26068e4b2b3458.
+Merged into master as d288753b9de071e1294e82ba24eccd400bdbde39.
