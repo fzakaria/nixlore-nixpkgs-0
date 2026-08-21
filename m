@@ -1,59 +1,51 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radicle-node{,-unstable}: migrate to by-name, disable flaky test, add strictDeps and structuredAttrs
-Date: Fri, 21 Aug 2026 00:22:24 +0000
-Message-ID: <554855.c5363665074@nixpkgs.nixlore.dev>
-In-Reply-To: <554855@nixpkgs.nixlore.dev>
-References: <554855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmate: Mark vulnerable
+Date: Fri, 21 Aug 2026 00:24:24 +0000
+Message-ID: <554871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554855#issuecomment-5363665074
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554871
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Mark vulnerable since it hasn't got a upstream release in a while, and there is [at least](https://github.com/tmate-io/tmate/commit/3e12f558c7b71b7135403cdd2df77d38538a695c) one CVE that is unfixed because of this, and keeping up with `unstable` versions seems a bit weird, for a active(ish) project, that has the default servers [closed](https://github.com/tmate-io/tmate/issues/322#issuecomment-3083138790).
+Mentioning https://github.com/NixOS/nixpkgs/issues/457502 since that suggests other approaches, but there was no discussion there.
+If this PR is merged, we should close https://github.com/NixOS/nixpkgs/pull/334924 since it'd rely on insecure packages.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b004bc9`](https://github.com/Defelo/nixpkgs-review-gha/commit/b004bc9c7f298b4dab947e2dbfde5b72f426734e))
+## Things done
 
-Command: `nixpkgs-review pr 554855`
-Commit: [`24e99e08919297fe5ad2fd8ab96e983d8006f9d9`](https://github.com/NixOS/nixpkgs/commit/24e99e08919297fe5ad2fd8ab96e983d8006f9d9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/24e99e08919297fe5ad2fd8ab96e983d8006f9d9..pull/554855/head))
-Merge: [`68213d22b0e570c87fa1f91a10006b44aa2e77ce`](https://github.com/NixOS/nixpkgs/commit/68213d22b0e570c87fa1f91a10006b44aa2e77ce)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/32427554387/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- radicle-ci-broker
-- radicle-desktop
-- radicle-job
-- radicle-native-ci
-- radicle-node (radicle-node-unstable)
-- radicle-tui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- radicle-ci-broker
-- radicle-desktop
-- radicle-job
-- radicle-native-ci
-- radicle-node (radicle-node-unstable)
-- radicle-tui
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 6 packages built:
-
-- radicle-ci-broker
-- radicle-desktop
-- radicle-job
-- radicle-native-ci
-- radicle-node (radicle-node-unstable)
-- radicle-tui
+GitHub: https://github.com/NixOS/nixpkgs/pull/554871
+base-commit: 6777e924014daa79454a22d3959ffe7e6824417d
