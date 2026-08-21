@@ -1,50 +1,64 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] lib.licenses: drop sudo in favor of isc
-Date: Fri, 21 Aug 2026 11:33:10 +0000
-Message-ID: <555029.patch.96e29804b9c3@nixpkgs.nixlore.dev>
-In-Reply-To: <555029@nixpkgs.nixlore.dev>
-References: <555029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.expression: init at 5.6.0, add to litellm proxy dependency
+Date: Fri, 21 Aug 2026 11:33:13 +0000
+Message-ID: <555030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555029/commits/96e29804b9c3c45481b902ca0fc8da8ab91eb755
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555030
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The license text matches `ISC` and spdx is seems to be in agreement with this https://github.com/spdx/license-list-XML/issues/3010
----
- lib/licenses/licenses.nix        | 6 ------
- pkgs/by-name/su/sudo/package.nix | 2 +-
- 2 files changed, 1 insertion(+), 7 deletions(-)
+## Things done
 
-diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
-index ae55f5f106fd..e998340efdb0 100644
---- a/lib/licenses/licenses.nix
-+++ b/lib/licenses/licenses.nix
-@@ -1481,12 +1481,6 @@ lib.mapAttrs mkLicense (
-       fullName = "MIT-STK License";
-     };
- 
--    sudo = {
--      shortName = "sudo";
--      fullName = "Sudo License (ISC-style)";
--      url = "https://www.sudo.ws/about/license/";
--    };
--
-     sustainableUse = {
-       spdxId = "SUL-1.0";
-       fullName = "Sustainable Use License";
-diff --git a/pkgs/by-name/su/sudo/package.nix b/pkgs/by-name/su/sudo/package.nix
-index 0bf75a502dbb..4bcce4ad2d05 100644
---- a/pkgs/by-name/su/sudo/package.nix
-+++ b/pkgs/by-name/su/sudo/package.nix
-@@ -109,7 +109,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license =
-       with lib.licenses;
-       AND [
--        sudo
-+        isc
-         bsdAskToEndorse
-         bsd2
-         bsd3
+Since https://github.com/NixOS/nixpkgs/pull/553826, LiteLLM crashes with:
+```
+$ ./result/bin/litellm
+Traceback (most recent call last):
+  File "/nix/store/nwwwzd31hjiib28115n7ablx1x39d27i-python3.14-litellm-1.97.0/lib/python3.14/site-packages/litellm/proxy/proxy_cli.py", line 1004, in run_server
+    from .proxy_server import (
+    ...<4 lines>...
+    )
+...
+...
+...
+  File "/nix/store/nwwwzd31hjiib28115n7ablx1x39d27i-python3.14-litellm-1.97.0/lib/python3.14/site-packages/litellm/proxy/proxy_cli.py", line 1011, in run_server
+    raise ModuleNotFoundError(f"Missing dependency {e}. Run `pip install 'litellm[proxy]'`")
+ModuleNotFoundError: Missing dependency No module named 'expression'. Run `pip install 'litellm[proxy]'`
+```
+This is caused by the missing `expression` dependency. Add it.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555030
+base-commit: 7cb31a3f054a1dd83db832850f381ee9298fd34a
