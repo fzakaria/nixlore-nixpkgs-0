@@ -1,27 +1,27 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "prescientmoon" <prescientmoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] (Draft) NixOS vars
-Date: Fri, 21 Aug 2026 13:14:27 +0000
-Message-ID: <547171.rc3830461521@nixpkgs.nixlore.dev>
-In-Reply-To: <547171.rc3821117686@nixpkgs.nixlore.dev>
-References: <547171@nixpkgs.nixlore.dev> <547171.rc3821117686@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2026 13:18:00 +0000
+Message-ID: <547171.rc3830485173@nixpkgs.nixlore.dev>
+In-Reply-To: <547171.rc3820900132@nixpkgs.nixlore.dev>
+References: <547171@nixpkgs.nixlore.dev> <547171.rc3820900132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#discussion_r3830461521
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#discussion_r3830485173
+X-GitHub-Login: prescientmoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/exec.py b/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/exec.py
-> @@ -0,0 +1,308 @@
+> diff --git a/nixos/modules/security/secrets/example/common/backend-age.nix b/nixos/modules/security/secrets/example/common/backend-age.nix
+> @@ -0,0 +1,202 @@
 > [...]
-> +        generator = config.generators[item]
+> +      type = lib.types.functionTo lib.types.pathInStore;
+> +      default = pkgs: pkgs.age;
+> +      description = "The package to use for the 'age' CLI";
+> +    };
 > +
-> +        if item in regenerate:
-> +            print(f"- '{item}' (forced)")
-> +            order.append(item)
-> +            continue
-> +
-> +        for dep in generator.dependencies:
+> +    hostDirectory = lib.mkOption {
+> +      type = lib.types.str;
+> +      default = "/var/lib/secrets-ng-ng-age/host/${config.networking.hostName}";
 
-should be taken care of in a backend instead if the cli. backends can track state in whatever way they want and they get the graph, so if they want to update on changes edges it's a decision a backend can take
+Yes, a production backend would probably have the user specify a proper path in each config or something. I feel like the behaviour above is fine for the example backends, which are only meant to showcase the API, not be ready for production use (I've since added some comments making the unsafeness explicit). Do you have any suggestion for a better example behaviour?
