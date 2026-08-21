@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/services: fix test expectations for the reload options
-Date: Fri, 21 Aug 2026 17:23:48 +0000
-Message-ID: <545732.c5373083561@nixpkgs.nixlore.dev>
-In-Reply-To: <545732@nixpkgs.nixlore.dev>
-References: <545732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maia3: init at 0.1.0-unstable-2026-05-25
+Date: Fri, 21 Aug 2026 20:01:09 +0000
+Message-ID: <545823.r4996961263@nixpkgs.nixlore.dev>
+In-Reply-To: <545823@nixpkgs.nixlore.dev>
+References: <545823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545732#issuecomment-5373083561
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545823#pullrequestreview-4996961263
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/modular-services-meeting-7-2026-08-21/79684/1
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
