@@ -1,19 +1,29 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/test-driver: honor retry deadlines and propagate OCR timeouts
-Date: Fri, 21 Aug 2026 17:43:38 +0000
-Message-ID: <551321.rc3832413097@nixpkgs.nixlore.dev>
-In-Reply-To: <551321.rc3792267958@nixpkgs.nixlore.dev>
-References: <551321@nixpkgs.nixlore.dev> <551321.rc3792267958@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2026 17:57:43 +0000
+Message-ID: <551321.rc3832502761@nixpkgs.nixlore.dev>
+In-Reply-To: <551321.rc3792191905@nixpkgs.nixlore.dev>
+References: <551321@nixpkgs.nixlore.dev> <551321.rc3792191905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551321#discussion_r3832413097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551321#discussion_r3832502761
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/nixos-test-driver/ocr.nix b/nixos/tests/nixos-test-driver/ocr.nix
-> @@ -0,0 +1,86 @@
-> +{
+> diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+> @@ -106,21 +106,28 @@ def make_command(args: list) -> str:
+> [...]
+> -
+>      Has a default timeout of 15 minutes which can be modified.
+>      The ``timeout_seconds`` argument is deprecated. Use ``timeout`` instead.
+> +
+> +    The function receives the time remaining, or None for an unbounded retry.
+> +    The timeout is checked between calls, so a call which started before the
+> +    deadline may finish after it.
+> +    A timeout less than or equal to zero makes no call.
 
-https://github.com/NixOS/nixpkgs/pull/510884
+If Python handles this just fine in any core API, we can get rid of the `max(0, ...)` guards we have everywhere though, no?
+
+Because it seems like we're protecting against a case everywhere that makes no sense to begin with.
