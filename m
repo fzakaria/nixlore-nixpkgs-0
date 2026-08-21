@@ -1,15 +1,28 @@
-From: "Ladas552" <Ladas552@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] norgolith: 0.4.0 -> 1.3.1, norgolith-mcp: init at 1.1.0, norgolith-plugin-sdk: init at 1.1.1
-Date: Fri, 21 Aug 2026 19:23:26 +0000
-Message-ID: <543045.c5374276577@nixpkgs.nixlore.dev>
-In-Reply-To: <543045@nixpkgs.nixlore.dev>
-References: <543045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinyMediaManager: init at 5.3.2
+Date: Fri, 21 Aug 2026 19:24:32 +0000
+Message-ID: <543024.rc3833056632@nixpkgs.nixlore.dev>
+In-Reply-To: <543024.patch.13c15eb6bf90@nixpkgs.nixlore.dev>
+References: <543024@nixpkgs.nixlore.dev> <543024.patch.13c15eb6bf90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543045#issuecomment-5374276577
-X-GitHub-Login: Ladas552
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543024#discussion_r3833056632
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As https://github.com/NixOS/nixpkgs/pull/543272 was merged, the latest norgolith version can be build against current master nixpkgs. So I reopened the PR to request a rereview once again. Please have a look: @SuperSandro2000
+> diff --git a/pkgs/by-name/ti/tinymediamanager/package.nix b/pkgs/by-name/ti/tinymediamanager/package.nix
+> @@ -0,0 +1,202 @@
+> [...]
+> +  zenity,
+> +  zlib,
+> +  stdenv,
+> +  xz,
+> +}:
+> +
+> +let
+> +  # Define sources for different architectures
+
+```suggestion
+```
