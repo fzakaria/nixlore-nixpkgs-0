@@ -1,17 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "dvaerum" <dvaerum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skia-pathops: add wegank as maintainer
-Date: Fri, 21 Aug 2026 09:40:10 +0000
-Message-ID: <554992.r4991967889@nixpkgs.nixlore.dev>
-In-Reply-To: <554992@nixpkgs.nixlore.dev>
-References: <554992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustnet: 1.5.0 -> 1.6.0
+Date: Fri, 21 Aug 2026 09:40:19 +0000
+Message-ID: <554867.c5368208443@nixpkgs.nixlore.dev>
+In-Reply-To: <554867@nixpkgs.nixlore.dev>
+References: <554867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554992#pullrequestreview-4991967889
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554867#issuecomment-5368208443
+X-GitHub-Login: dvaerum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554867`
+Commit: `4d11c1b83e68afcb58e0f37ac0471d760543f00f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rustnet
