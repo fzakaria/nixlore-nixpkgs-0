@@ -1,80 +1,82 @@
-From: "edrobertsrayne" <edrobertsrayne@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/prowlarr: a custom dataDir is chowned away from the DynamicUser by systemd-tmpfiles, breaking the service while it stays "active"
-Date: Fri, 21 Aug 2026 18:56:19 +0000
-Message-ID: <549165.c5374014153@nixpkgs.nixlore.dev>
-In-Reply-To: <549165@nixpkgs.nixlore.dev>
-References: <549165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: 8.8.1 -> 8.10.1
+Date: Fri, 21 Aug 2026 18:58:49 +0000
+Message-ID: <549488.c5374037410@nixpkgs.nixlore.dev>
+In-Reply-To: <549488@nixpkgs.nixlore.dev>
+References: <549488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549165#issuecomment-5374014153
-X-GitHub-Login: edrobertsrayne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549488#issuecomment-5374037410
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can confirm, I regularly face this issue as well with a non-default `dataDir` which is also not owned by `root`. It might be hard to reproduce, because I feel like it doesn't happen on every `nixos-switch`.
->
->
->
->   My logs
->
-> ```
-> Aug 21 23:29:36 Prowlarr[10385]: [2026-08-21 23:29:36.8435087] System.Data.SQLite (Log): SQLite error (14): cannot open file at line 45499 of [4d8adfb30e]
-> Aug 21 23:29:36 Prowlarr[10385]: [2026-08-21 23:29:36.8435453] System.Data.SQLite (Log): SQLite error (14): os_unix.c:45499: (13) lstat(/var/lib/private/prowlarr/prowlarr.db) -
-> Aug 21 23:29:36 Prowlarr[10385]: [2026-08-21 23:29:36.8435550] System.Data.SQLite (Log): SQLite error (14): cannot open file at line 45574 of [4d8adfb30e]
-> Aug 21 23:29:36 Prowlarr[10385]: [Error] ProwlarrErrorPipeline: [GET /api/v1/indexer]
-> Aug 21 23:29:36 Prowlarr[10385]: [v2.5.2.5491] code = CantOpen (14), message = System.Data.SQLite.SQLiteException (0x87AF03F3): unable to open database file
-> Aug 21 23:29:36 Prowlarr[10385]:    at System.Data.SQLite.SQLite3.Open(String strFilename, String vfsName, SQLiteConnectionFlags connectionFlags, SQLiteOpenFlagsEnum openFlags, Int32 maxPoolSize, Boolean usePool)
-> Aug 21 23:29:36 Prowlarr[10385]:    at System.Data.SQLite.SQLiteConnection.Open()
-> Aug 21 23:29:36 Prowlarr[10385]:    at NzbDrone.Core.Datastore.DbFactory.<>c__DisplayClass9_0.<Create>b__0() in ./NzbDrone.Core/Datastore/DbFactory.cs:line 104
-> Aug 21 23:29:36 Prowlarr[10385]:    at NzbDrone.Core.ThingiProvider.ProviderRepository`1.Query(SqlBuilder builder) in ./NzbDrone.Core/ThingiProvider/ProviderRepository.cs:line 46
-> Aug 21 23:29:36 Prowlarr[10385]:    at NzbDrone.Core.Datastore.BasicRepository`1.All() in ./NzbDrone.Core/Datastore/BasicRepository.cs:line 112
-> Aug 21 23:29:36 Prowlarr[10385]:    at NzbDrone.Core.ThingiProvider.ProviderFactory`2.All() in ./NzbDrone.Core/ThingiProvider/ProviderFactory.cs:line 39
-> Aug 21 23:29:36 Prowlarr[10385]:    at NzbDrone.Core.Indexers.IndexerFactory.All() in ./NzbDrone.Core/Indexers/IndexerFactory.cs:line 47
-> Aug 21 23:29:36 Prowlarr[10385]:    at Prowlarr.Api.V1.ProviderControllerBase`4.GetAll() in ./Prowlarr.Api.V1/ProviderControllerBase.cs:line 63
-> Aug 21 23:29:36 Prowlarr[10385]:    at lambda_method66(Closure, Object, Object[])
-> Aug 21 23:29:36 Prowlarr[10385]:    at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeActionMethodAsync()
-> Aug 21 23:29:36 Prowlarr[10385]:    at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
-> Aug 21 23:29:36 Prowlarr[10385]:    at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeNextActionFilterAsync()
-> Aug 21 23:29:36 Prowlarr[10385]: --- End of stack trace from previous location ---
-> Aug 21 23:29:36 Prowlarr[10385]:    at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Rethrow(ActionExecutedContextSealed context)
-> Aug 21 23:29:36 Prowlarr[10385]:    at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.Next(State& next, Scope& scope, Object& state, Boolean& isCompleted)
-> Aug 21 23:29:36 Prowlarr[10385]:    at Microsoft.AspNetCore.Mvc.Infrastructure.ControllerActionInvoker.InvokeInnerFilterAsync()
-> Aug 21 23:29:36 Prowlarr[10385]: --- End of stack trace from previous location ---
-> Aug 21 23:29:36 Prowlarr[10385]:    at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeFilterPipelineAsync>g__Awaited|20_0(ResourceInvoker invoker, Task lastTask, State next, Scope scope, Object state, Boolean isCompleted)
-> Aug 21 23:29:36 Prowlarr[10385]:    at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
-> Aug 21 23:29:36 Prowlarr[10385]:    at Microsoft.AspNetCore.Mvc.Infrastructure.ResourceInvoker.<InvokeAsync>g__Awaited|17_0(ResourceInvoker invoker, Task task, IDisposable scope)
-> Aug 21 23:29:36 Prowlarr[10385]:    at Prowlarr.Http.Middleware.BufferingMiddleware.InvokeAsync(HttpContext context) in ./Prowlarr.Http/Middleware/BufferingMiddleware.cs:line 27
-> Aug 21 23:29:36 Prowlarr[10385]:    at Prowlarr.Http.Middleware.IfModifiedMiddleware.InvokeAsync(HttpContext context) in ./Prowlarr.Http/Middleware/IfModifiedMiddleware.cs:line 40
-> Aug 21 23:29:36 Prowlarr[10385]:    at Prowlarr.Http.Middleware.CacheHeaderMiddleware.InvokeAsync(HttpContext context) in ./Prowlarr.Http/Middleware/CacheHeaderMiddleware.cs:line 32
-> Aug 21 23:29:36 Prowlarr[10385]:    at Prowlarr.Http.Middleware.StartingUpMiddleware.InvokeAsync(HttpContext context) in ./Prowlarr.Http/Middleware/StartingUpMiddleware.cs:line 37
-> Aug 21 23:29:36 Prowlarr[10385]:    at Prowlarr.Http.Middleware.UrlBaseMiddleware.InvokeAsync(HttpContext context) in ./Prowlarr.Http/Middleware/UrlBaseMiddleware.cs:line 28
-> Aug 21 23:29:36 Prowlarr[10385]:    at Prowlarr.Http.Middleware.VersionMiddleware.InvokeAsync(HttpContext context) in ./Prowlarr.Http/Middleware/VersionMiddleware.cs:line 28
-> Aug 21 23:29:36 Prowlarr[10385]:    at Microsoft.AspNetCore.ResponseCompression.ResponseCompressionMiddleware.InvokeCore(HttpContext context)
-> Aug 21 23:29:36 Prowlarr[10385]:    at Microsoft.AspNetCore.Authorization.AuthorizationMiddleware.Invoke(HttpContext context)
-> Aug 21 23:29:36 Prowlarr[10385]:    at Microsoft.AspNetCore.Authentication.AuthenticationMiddleware.Invoke(HttpContext context)
-> Aug 21 23:29:36 Prowlarr[10385]:    at Microsoft.AspNetCore.Diagnostics.ExceptionHandlerMiddlewareImpl.<Invoke>g__Awaited|10_0(ExceptionHandlerMiddlewareImpl middleware, HttpContext context, Task task)
-> Aug 21 23:29:37 Prowlarr[10385]: [2026-08-21 23:29:37.3685490] System.Data.SQLite (Log): SQLite error (14): cannot open file at line 45499 of [4d8adfb30e]
-> Aug 21 23:29:37 Prowlarr[10385]: [2026-08-21 23:29:37.3686214] System.Data.SQLite (Log): SQLite error (14): os_unix.c:45499: (0) lstat(/var/lib/private/prowlarr/logs.db) -
-> Aug 21 23:29:37 Prowlarr[10385]: [2026-08-21 23:29:37.3686343] System.Data.SQLite (Log): SQLite error (14): cannot open file at line 45574 of [4d8adfb30e]
-> 
-> ```
->
->
->
->
-> I'll try to drop the `root` from tmpfiles rule like @edrobertsrayne suggested:
->
-> ```nix
->     systemd.tmpfiles.settings."10-prowlarr" = lib.mkForce {
->       ${config.services.prowlarr.dataDir}.d = {
->         user = "-";
->         group = "-";
->         mode = "0700";
->       };
->     };
-> ```
->
-> Will post an update once I am sure it worked.
+## :white_check_mark: `nixpkgs-review` result
 
-Since switching away from attempting a custom dataDir I've had no issues. Beforehand every rebuild broke prowlarr.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+
+Command: `nixpkgs-review pr 549488`
+Commit: [`feade799ffbb9f99f946f694a1943ebc6a01fd14`](https://github.com/NixOS/nixpkgs/commit/feade799ffbb9f99f946f694a1943ebc6a01fd14) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/feade799ffbb9f99f946f694a1943ebc6a01fd14..pull/549488/head))
+Merge: [`a8565732df864e0190c38e3f6f604ff5d6350996`](https://github.com/NixOS/nixpkgs/commit/a8565732df864e0190c38e3f6f604ff5d6350996)
+
+Triggered by @wegank (9713184)
+Logs: https://github.com/wegank/nixpkgs-review-gha/actions/runs/32515195314/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://wegank.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    wegank.cachix.org-1:xHignps7GtkPP/gYK5LvA/6UFyz98+sgaxBSy7qK0Vs=
+  ' \
+  /nix/store/flc484891pf5169ymq3af1710mhdzzbv-redis-8.10.1 \
+  /nix/store/5n320aicq6yg8fmb4lpp6r53si5xva4l-discourse-2026.7.1 \
+  /nix/store/cw0k4syf3rbxfa7lnvvqh7mqwfykbxcq-discourse-2026.7.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://wegank.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    wegank.cachix.org-1:xHignps7GtkPP/gYK5LvA/6UFyz98+sgaxBSy7qK0Vs=
+  ' \
+  /nix/store/iagrnr55d3jd2wglk87269fz2d1q6bkv-discourse-2026.7.1 \
+  /nix/store/xq99kb7wbykfblkgbwwhiv81vi9wpgyq-redis-8.10.1 \
+  /nix/store/xkxzxj5cqhn8s9sjlzb3g8b5afak9j6b-discourse-2026.7.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://wegank.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    wegank.cachix.org-1:xHignps7GtkPP/gYK5LvA/6UFyz98+sgaxBSy7qK0Vs=
+  ' \
+  /nix/store/py7k7j7y37jqgfb7awbhq06wkyhj8bx3-redis-8.10.1
+```
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- discourse
+- discourseAllPlugins
+- redis
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- discourse
+- discourseAllPlugins
+- redis
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- redis
