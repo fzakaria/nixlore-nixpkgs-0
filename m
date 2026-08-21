@@ -1,65 +1,54 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] python3Packages.tt-flash: relax pyluwen
-Date: Fri, 21 Aug 2026 07:18:36 +0000
-Message-ID: <554963.patch.c7c777c24e2d@nixpkgs.nixlore.dev>
-In-Reply-To: <554963@nixpkgs.nixlore.dev>
-References: <554963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] szurubooru: bump ffmpeg_4-full -> ffmpeg-full
+Date: Fri, 21 Aug 2026 07:19:48 +0000
+Message-ID: <554949.c5366513172@nixpkgs.nixlore.dev>
+In-Reply-To: <554949@nixpkgs.nixlore.dev>
+References: <554949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554963/commits/c7c777c24e2d6735e5319e7ff66a1e136f6423d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554949#issuecomment-5366513172
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tt-flash/default.nix            | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/tt-flash/default.nix b/pkgs/development/python-modules/tt-flash/default.nix
-index e0b496081b13..3b44f1e2d50f 100644
---- a/pkgs/development/python-modules/tt-flash/default.nix
-+++ b/pkgs/development/python-modules/tt-flash/default.nix
-@@ -15,10 +15,12 @@
-   # tests
-   pytestCheckHook,
- }:
-+
- buildPythonPackage (finalAttrs: {
-   pname = "tt-flash";
-   version = "3.10.0";
-   pyproject = true;
-+
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-@@ -28,14 +30,14 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-wE8qDgoXiYeUbrcGY46JnPVT4neNGu3U5DTXlMuewjc=";
-   };
- 
--  build-system = [
--    setuptools
--  ];
--
-   pythonRelaxDeps = [
-     "pyyaml"
-     "tabulate"
-+    "pyluwen"
-   ];
-+
-+  build-system = [ setuptools ];
-+
-   dependencies = [
-     tabulate
-     pyyaml
-@@ -45,9 +47,7 @@ buildPythonPackage (finalAttrs: {
- 
-   pythonImportsCheck = [ "tt_flash" ];
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   meta = {
-     description = "Tenstorrent Firmware Update Utility";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 554949`
+Commit: [`fc82308184d0577bf2b2b2e6b4af6287ff5669b0`](https://github.com/NixOS/nixpkgs/commit/fc82308184d0577bf2b2b2e6b4af6287ff5669b0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc82308184d0577bf2b2b2e6b4af6287ff5669b0..pull/554949/head))
+Merge: [`6690eb54c995f481fdcf0ab4eee525f4677ab7d2`](https://github.com/NixOS/nixpkgs/commit/6690eb54c995f481fdcf0ab4eee525f4677ab7d2)
+
+Triggered by @Letgamer (62446107)
+Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/32457496614/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
+
+- szurubooru.server
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 1 package built:
+
+- szurubooru.server
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- szurubooru.server
