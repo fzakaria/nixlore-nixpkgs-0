@@ -1,27 +1,43 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] discord: add custome commit message to update script and update
-Date: Fri, 21 Aug 2026 16:20:44 +0000
-Message-ID: <554995.rc3831876980@nixpkgs.nixlore.dev>
-In-Reply-To: <554995.rc3831195516@nixpkgs.nixlore.dev>
-References: <554995@nixpkgs.nixlore.dev> <554995.rc3831195516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-rs: 0.9.1 -> 0.9.2
+Date: Fri, 21 Aug 2026 16:25:50 +0000
+Message-ID: <554985.c5372498498@nixpkgs.nixlore.dev>
+In-Reply-To: <554985@nixpkgs.nixlore.dev>
+References: <554985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554995#discussion_r3831876980
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554985#issuecomment-5372498498
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/discord/update.py b/pkgs/applications/networking/instant-messengers/discord/update.py
-> @@ -123,10 +123,35 @@ def main():
-> [...]
->          f.write("\n")
->  
-> +    commitInfo = [{
-> +        "attrPath": "discord",
-> +        "oldVersion": old_versions["linux-stable"]["version"],
-> +        "newVersion": sources["linux-stable"]["version"],
-> +        "files": [ sources_path ],
-> +        "commitMessage": "discord: update variouse",
+## `nixpkgs-review` result
 
-Fixed
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554985 --package mistral-rs.tests --package mistral-rs`
+Commit: `5bd22d912ee6974f8194271f5aa4120df1eca156`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mistral-rs
+- mistral-rs.tests.withCuda
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mistral-rs
+- mistral-rs.tests.withCuda
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mistral-rs
