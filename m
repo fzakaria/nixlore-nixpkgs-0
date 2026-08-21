@@ -1,59 +1,72 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] faac: 1.50 -> 2.1 and modernize
-Date: Fri, 21 Aug 2026 15:27:09 +0000
-Message-ID: <555094.c5371882800@nixpkgs.nixlore.dev>
-In-Reply-To: <555094@nixpkgs.nixlore.dev>
-References: <555094@nixpkgs.nixlore.dev>
+Subject: Electron 41 EOL
+Date: Fri, 21 Aug 2026 15:28:21 +0000
+Message-ID: <555100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555094#issuecomment-5371882800
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555100
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+In about 7 days, we want to remove the source-built electron 41 packaging, and mark the binary version as insecure. The following packages are still referencing it:
+The source package cleanup is tracked in #555103
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
-
-Command: `nixpkgs-review pr 555094`
-Commit: [`c557b9ed6b36492f2980fda7b0142100a81a95da`](https://github.com/NixOS/nixpkgs/commit/c557b9ed6b36492f2980fda7b0142100a81a95da) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c557b9ed6b36492f2980fda7b0142100a81a95da..pull/555094/head))
-Merge: [`41fbf69f8c8a9428c74b8592d35e1e0419d7becb`](https://github.com/NixOS/nixpkgs/commit/41fbf69f8c8a9428c74b8592d35e1e0419d7becb)
-
-Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/32497027370/attempts/1
+- [x] actual-client (@PerchunPak) #555167
+  - no backport needed
+- [x] appium-inspector (@nycodeghg) https://github.com/NixOS/nixpkgs/pull/555467
+  - [x] backport https://github.com/NixOS/nixpkgs/pull/555974
+- [x] bitwarden-desktop (@tree-sapii @amarshall) #555475
+  - [x] backport #555496
+- [x] breaktimer (@proItheus) #555462
+  - no backport needed
+- [x] breitbandmessung (@B4dM4n) #555725
+  - [x] backport #557100
+- [ ] ente-desktop (@pinpox @yuyuyureka @Br1ght0ne) #557792
+  - [ ] backport
+- [x] feishin (@BatteredBunny @onny @jlbribeiro) #556548
+  - [x] backport #557060
+- [ ] koodo-reader (@TomaSajt)
+  - [ ] backport
+- [x] httptoolkit (@TomaSajt) #558526
+  - [x] backport #560265
+- [x] iptvnator (@SUBHAM-ROY) #555320
+  - no backport needed
+- [ ] jitsi-meet-electron (@TomaSajt @novmar @ryantm @Lassulus @yayayayaka) #561096
+  - [ ] backport
+- [x] mailspring (@wrench-exile-legacy) #555732
+  - [ ] backport
+- [ ] musicfree-desktop (@UlyssesZh)
+  - [ ] backport
+- [ ] openscreen (@Renna42) #556241
+  - [ ] backport
+- [x] penpot-desktop (@ntbbloodbath) #555145
+  - [x] backport #557057
+- [x] picgo (@qrzbing) #556659
+  - [x] backport #557077
+- [ ] redisinsight (@TomaSajt @Hythera @MiniHarinn @debtquity @kybe236) #555140
+  - [ ] backport
+- [ ] rstudio (@TomaSajt)
+  - [ ] backport
+- [x] splayer (@ccicnce113424) #551762
+  - [ ] backport #555925
+- [x] super-productivity (@pineapplehunter @tebriel) #555963
+  - [x] backport #555969
+- [ ] t3code (@iamanaws @qweered) #555814
+  - [ ] backport
+- [x] teams-for-linux (@muscaln @qjoly @chvp @khaneliman @HarisDotParis) #555121
+  - [x] backport #555181
+- [x] sharedown (unmaintained) #555557
+  - [ ] backport #558034
+- [ ] solidtime-desktop (@hensoko) #555567
+  - [ ] backport
+- [x] vrcx (@ShyAssassin @ImSapphire) #555184
+  - [x] backport #555516
+- [x] ytdownloader (@Holiu618) #555148
+  - [ ] backport #558029
+- [x] zennotes-desktop (@justkrysteq @Br1ght0ne @ad030 @ShowhyT) #555166
+  - no backport needed
 
 ---
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- cinelerra
-- darkice
-
-  :white_check_mark: 2 packages built:
-
-- faac
-- freac
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- darkice
-
-  :white_check_mark: 2 packages built:
-
-- faac
-- freac
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- faac
+GitHub: https://github.com/NixOS/nixpkgs/issues/555100
