@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] go-arch-lint: 1.17.0 -> 1.18.0
-Date: Fri, 21 Aug 2026 21:34:11 +0000
-Message-ID: <555206.patch.a33ea98d1071@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] go-arch-lint: use go 1.27
+Date: Fri, 21 Aug 2026 21:34:12 +0000
+Message-ID: <555206.patch.75bf61c7c863@nixpkgs.nixlore.dev>
 In-Reply-To: <555206@nixpkgs.nixlore.dev>
 References: <555206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555206/commits/a33ea98d107100fcd4b49e5046f86f3b4d4958b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555206/commits/75bf61c7c8634804ca9aae70102bb83214b305a8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/go-arch-lint/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/go/go-arch-lint/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/go/go-arch-lint/package.nix b/pkgs/by-name/go/go-arch-lint/package.nix
-index c9ca9acf2b3f..ebf270d36a0b 100644
+index ebf270d36a0b..e1c654d14fad 100644
 --- a/pkgs/by-name/go/go-arch-lint/package.nix
 +++ b/pkgs/by-name/go/go-arch-lint/package.nix
-@@ -14,16 +14,16 @@
+@@ -4,7 +4,7 @@
+   # rather than buildGoLatestModule.
+   # This can be bumped when the release notes of go-arch-lint detail support for
+   # new version of go.
+-  buildGo125Module,
++  buildGo127Module,
+   buildPackages,
+   fetchFromGitHub,
+   installShellFiles,
+@@ -12,7 +12,7 @@
+   stdenv,
+ }:
  
- buildGo125Module (finalAttrs: {
+-buildGo125Module (finalAttrs: {
++buildGo127Module (finalAttrs: {
    pname = "go-arch-lint";
--  version = "1.17.0";
-+  version = "1.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "fe3dback";
-     repo = "go-arch-lint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-e6+1aX+pS1KHHfkY8YI+jJpx/eECuyPD0fuEPfTFREA=";
-+    hash = "sha256-Pmtp1pbRKmV6TK8oQV01OG/YPovU2Ch86EBwb7WWi4U=";
-   };
- 
--  vendorHash = "sha256-2n7OjF4gl+qq9M5EtU0nmgWwRPZ3YvmLQDAgJ8w9S1M=";
-+  vendorHash = "sha256-USP8gFDd4ii8yO/dch3OHVrDsVUy4HgRxBvnFwAbHeU=";
- 
-   nativeBuildInputs = [ installShellFiles ];
+   version = "1.18.0";
  
