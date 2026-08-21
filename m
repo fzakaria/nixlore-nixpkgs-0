@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yuriy Taraday" <yuriy.taraday@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] libpqxx: Only override stdenv for GCC, not for clang
-Date: Fri, 21 Aug 2026 20:03:38 +0000
-Message-ID: <555183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpqxx: Only override stdenv for GCC, not for clang
+Date: Fri, 21 Aug 2026 20:03:39 +0000
+Message-ID: <555183.patch.ad652ff6366a@nixpkgs.nixlore.dev>
+In-Reply-To: <555183@nixpkgs.nixlore.dev>
+References: <555183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555183/commits/ad652ff6366a839e6213616b8fcfd0f1cc525cc7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #552359.
+This makes sure that libpqxx uses the same naming conventions as
+everything else on macOS.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 130148d9088e13b5114fbeceb4d625fdb7683ca1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555183
-base-commit: 4f0db8e3ebb8ada2ffa4c29739482f9648d99bd4
+ pkgs/by-name/li/libpqxx/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/libpqxx/package.nix b/pkgs/by-name/li/libpqxx/package.nix
+index 7d35abc29f8c..c4f4d32d34e5 100644
+--- a/pkgs/by-name/li/libpqxx/package.nix
++++ b/pkgs/by-name/li/libpqxx/package.nix
+@@ -12,7 +12,7 @@
+ 
+ # Work around issue reported in https://github.com/NixOS/nixpkgs/issues/476278.
+ # Should be solved when libpqxx 8.x is released.
+-gcc14Stdenv.mkDerivation (finalAttrs: {
++(if stdenv.cc.isGNU then gcc14Stdenv else stdenv).mkDerivation (finalAttrs: {
+   pname = "libpqxx";
+   version = "7.10.7";
+ 
