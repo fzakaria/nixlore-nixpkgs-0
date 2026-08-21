@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rhousand" <rhousand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warmup-s3-archives: 1.2.2 -> 1.3.0
-Date: Fri, 21 Aug 2026 15:13:11 +0000
-Message-ID: <551774.c5371724821@nixpkgs.nixlore.dev>
-In-Reply-To: <551774@nixpkgs.nixlore.dev>
-References: <551774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-exporters/yace: init
+Date: Fri, 21 Aug 2026 15:16:51 +0000
+Message-ID: <551955.rc3831413114@nixpkgs.nixlore.dev>
+In-Reply-To: <551955.rc3815396918@nixpkgs.nixlore.dev>
+References: <551955@nixpkgs.nixlore.dev> <551955.rc3815396918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551774#issuecomment-5371724821
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551955#discussion_r3831413114
+X-GitHub-Login: rhousand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@philipmw wants to merge this PR.
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/yace.nix b/nixos/modules/services/monitoring/prometheus/exporters/yace.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +        instance role.
+> +      '';
+> +    };
+> +  };
+> +  serviceOpts = {
+> +    serviceConfig = {
+> +      EnvironmentFile = mkIf (cfg.environmentFile != null) [ cfg.environmentFile ];
+> +      ExecStart = ''
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: philipmw is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: philipmw is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Collapsed `ExecStart` to a single line — it now builds the argument list and joins it with spaces rather than using a multiline string with `\` continuations, so it no longer looks like a shell script. Thanks for the catch.
