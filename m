@@ -1,27 +1,27 @@
 From: "prescientmoon" <prescientmoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] (Draft) NixOS vars
-Date: Fri, 21 Aug 2026 13:36:40 +0000
-Message-ID: <547171.rc3830619113@nixpkgs.nixlore.dev>
-In-Reply-To: <547171.rc3820991548@nixpkgs.nixlore.dev>
-References: <547171@nixpkgs.nixlore.dev> <547171.rc3820991548@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2026 13:37:56 +0000
+Message-ID: <547171.rc3830631527@nixpkgs.nixlore.dev>
+In-Reply-To: <547171.rc3820972963@nixpkgs.nixlore.dev>
+References: <547171@nixpkgs.nixlore.dev> <547171.rc3820972963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#discussion_r3830619113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#discussion_r3830631527
 X-GitHub-Login: prescientmoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/generate.py b/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/generate.py
-> @@ -0,0 +1,153 @@
+> diff --git a/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/nix/jsonify.nix b/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/nix/jsonify.nix
+> @@ -0,0 +1,155 @@
 > [...]
-> +                        text=True,
-> +                    )
-> +            except subprocess.CalledProcessError as e:
-> +                raise SecretsError(f"Error generating '{entry}': {e.stderr}")
 > +
-> +            for file in generator.files.values():
-> +                try:
-> +                    set_secret(args, config, generator, file, out_dir / file.name)
+> +  # If the configuration has been evaluated already, simply keep it that way.
+> +  # Otherwise, evaluate it.
+> +  cfg =
+> +    if configuration._type or null == "configuration" then
+> +      configuration.config.secrets
+> +    else
+> +      (import (pkgsTarget'.path + "/nixos/lib/eval-config.nix") {
 
-`set_secret` is only meant to read from the generator's output, so writing is not an issue. One could instead read from some external path using this method, but that would be equivalent to using `--set` (once I implement the logic for that, that is), so I'm not sure that's really an issue.
+The file passed to `--file` is meant to be the configuration's entry point, which would then import all the other modules. I think this is the same as `nixos-rebuild`'s `--file`, so it shouldn't be an isuse.
