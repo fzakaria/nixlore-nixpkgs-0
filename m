@@ -1,27 +1,24 @@
-From: "dvaerum" <dvaerum@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustnet: 1.5.0 -> 1.6.0
-Date: Fri, 21 Aug 2026 09:40:19 +0000
-Message-ID: <554867.c5368208443@nixpkgs.nixlore.dev>
-In-Reply-To: <554867@nixpkgs.nixlore.dev>
-References: <554867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ffmpeg: fix loongarch64-linux build
+Date: Fri, 21 Aug 2026 09:42:58 +0000
+Message-ID: <554996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554867#issuecomment-5368208443
-X-GitHub-Login: dvaerum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554996
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #551270.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 554867`
-Commit: `4d11c1b83e68afcb58e0f37ac0471d760543f00f`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rustnet
+GitHub: https://github.com/NixOS/nixpkgs/pull/554996
+base-commit: fdbc04773902835c530f1cc02408e1bae6a14e05
