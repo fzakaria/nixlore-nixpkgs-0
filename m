@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-gadget: 0.55.0 -> 0.55.1
-Date: Fri, 21 Aug 2026 16:23:50 +0000
-Message-ID: <555129.patch.5ede064d7a3f@nixpkgs.nixlore.dev>
-In-Reply-To: <555129@nixpkgs.nixlore.dev>
-References: <555129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/scion: use new json schema and update CLI flags
+Date: Fri, 21 Aug 2026 16:24:29 +0000
+Message-ID: <555078.r4995324651@nixpkgs.nixlore.dev>
+In-Reply-To: <555078@nixpkgs.nixlore.dev>
+References: <555078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555129/commits/5ede064d7a3ff1ffd7a3ad676cfe20b59f8ce211
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555078#pullrequestreview-4995324651
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubectl-gadget/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ku/kubectl-gadget/package.nix b/pkgs/by-name/ku/kubectl-gadget/package.nix
-index 921a99d00a36..74182cc03d4c 100644
---- a/pkgs/by-name/ku/kubectl-gadget/package.nix
-+++ b/pkgs/by-name/ku/kubectl-gadget/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kubectl-gadget";
--  version = "0.55.0";
-+  version = "0.55.1";
- 
-   src = fetchFromGitHub {
-     owner = "inspektor-gadget";
-     repo = "inspektor-gadget";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eURvBwFbd+dgzeW0ukiyhrMqAvR5oHGqFPPlJkj30Bg=";
-+    hash = "sha256-trpvsOefcmajxmVTPGLDKjS7To5psgIBGcQ/XxlFeHo=";
-   };
- 
--  vendorHash = "sha256-LL3Fma9q8be3Rf354c2v8RziuKZPInG4YZqRlGGj61M=";
-+  vendorHash = "sha256-AJmtOmFV06WYtHD5e/3TuzxsRVypoIVIiTxgesNtCKk=";
- 
-   env.CGO_ENABLED = 0;
- 
+Left a nixpkgs-review running. I am not a domain expert on that but diff lgtm
+
+Edit 1: https://github.com/lucasew/nixpkgs-review-gha/actions/runs/32502655043
+
+Reviewed-by: lucasew <lucasew@users.noreply.github.com>
