@@ -1,19 +1,17 @@
-From: "jamesward" <jamesward@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kirocrew: init at 0.11.2
-Date: Fri, 21 Aug 2026 21:30:55 +0000
-Message-ID: <553381.r4997596997@nixpkgs.nixlore.dev>
-In-Reply-To: <553381@nixpkgs.nixlore.dev>
-References: <553381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.86.1 -> 0.87.0
+Date: Fri, 21 Aug 2026 21:43:57 +0000
+Message-ID: <553402.c5375726197@nixpkgs.nixlore.dev>
+In-Reply-To: <553402@nixpkgs.nixlore.dev>
+References: <553402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553381#pullrequestreview-4997596997
-X-GitHub-Login: jamesward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553402#issuecomment-5375726197
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-works great for me!
-
-Reviewed-by: jamesward <jamesward@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3258
