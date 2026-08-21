@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "c-x-berger" <c-x-berger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-tools: 2026.1 -> 2026.2
-Date: Fri, 21 Aug 2026 02:57:49 +0000
-Message-ID: <554715.merged.1787281069@nixpkgs.nixlore.dev>
-In-Reply-To: <554715@nixpkgs.nixlore.dev>
-References: <554715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [Backport release-26.05] tuigreet: 0.9.1 -> 0.11.0, switch to GitHub org
+Date: Fri, 21 Aug 2026 02:59:16 +0000
+Message-ID: <554907.c5364651265@nixpkgs.nixlore.dev>
+In-Reply-To: <554907@nixpkgs.nixlore.dev>
+References: <554907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554715
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554907#issuecomment-5364651265
+X-GitHub-Login: c-x-berger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dbe54e1b03649dda22a39a430da147f0c0ac30e9.
+I think you also need to backport b910f531faae777cdcd63af3b7395612fa91b0db for the maintainer information?
