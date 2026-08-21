@@ -1,15 +1,15 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] capacities: 1.65.13 -> 1.68.2
-Date: Wed, 19 Aug 2026 19:47:15 +0000
-Message-ID: <538246.c5347184692@nixpkgs.nixlore.dev>
-In-Reply-To: <538246@nixpkgs.nixlore.dev>
-References: <538246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/lib/testing: don't require kvm if only containers are specified
+Date: Fri, 21 Aug 2026 14:01:10 +0000
+Message-ID: <538271.merged.1787320870@nixpkgs.nixlore.dev>
+In-Reply-To: <538271@nixpkgs.nixlore.dev>
+References: <538271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538246#issuecomment-5347184692
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538271
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds done! thank you for the suggestion :)
+Merged into staging-nixos as 800dbaea4e84d1a286796c73ecc950abf649df08.
