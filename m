@@ -1,27 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/papra: Improve module definition; Harden systemd service
-Date: Fri, 21 Aug 2026 18:04:17 +0000
-Message-ID: <550771.rc3832545025@nixpkgs.nixlore.dev>
-In-Reply-To: <550771.patch.993da1330864@nixpkgs.nixlore.dev>
-References: <550771@nixpkgs.nixlore.dev> <550771.patch.993da1330864@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_joplin-desktop_3.6.15_=E2=86=92_3.7.0+?=
+Date: Fri, 21 Aug 2026 19:43:37 +0000
+Message-ID: <551039.c5374520923@nixpkgs.nixlore.dev>
+In-Reply-To: <551039@nixpkgs.nixlore.dev>
+References: <551039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550771#discussion_r3832545025
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551039#issuecomment-5374520923
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/papra.nix b/nixos/modules/services/web-apps/papra.nix
-> @@ -8,14 +8,27 @@ let
-> [...]
-> -    DATABASE_URL = "file:/var/lib/papra/db.sqlite";
-> -    DOCUMENT_STORAGE_FILESYSTEM_ROOT = "/var/lib/papra/local-documents";
-> -  };
-> +
-> +  writablePaths = lib.unique [
-> +    cfg.environment.DOCUMENT_STORAGE_FILESYSTEM_ROOT
-> +    cfg.environment.INGESTION_FOLDER_ROOT_PATH
-> +  ];
-
-This probably doesn't need to be a let binding, code will be easier to read if you move it down where it's used. Less scrolling up and down.
+Joplin v3.6.16 was released, which should resolve this. #555177
