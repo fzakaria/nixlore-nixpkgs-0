@@ -1,32 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/cpupower-gui, cpupower-gui: fix python 3.14 compatibility, cleanup
-Date: Fri, 21 Aug 2026 12:05:17 +0000
-Message-ID: <555034.c5369582738@nixpkgs.nixlore.dev>
-In-Reply-To: <555034@nixpkgs.nixlore.dev>
-References: <555034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kyverno: 1.18.2 -> 1.19.0
+Date: Fri, 21 Aug 2026 12:07:52 +0000
+Message-ID: <554771.merged.1787314072@nixpkgs.nixlore.dev>
+In-Reply-To: <554771@nixpkgs.nixlore.dev>
+References: <554771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555034#issuecomment-5369582738
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554771
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 555034`
-Commit: `4fa0e5005b82a86aaefef0ab215c560414aebfda`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- cpupower-gui
+Merged into master as 9466874b77e2632069febaced0b748e0f260fc3a.
