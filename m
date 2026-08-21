@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zapp: 1.0.1 -> 1.0.2
-Date: Fri, 21 Aug 2026 14:58:30 +0000
-Message-ID: <540293.c5371563445@nixpkgs.nixlore.dev>
-In-Reply-To: <540293@nixpkgs.nixlore.dev>
-References: <540293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/headscale: deprecate `settings.ephemeral_node_inactivity_timeout`
+Date: Fri, 21 Aug 2026 21:44:52 +0000
+Message-ID: <540175.c5375733719@nixpkgs.nixlore.dev>
+In-Reply-To: <540175@nixpkgs.nixlore.dev>
+References: <540175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540293#issuecomment-5371563445
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540175#issuecomment-5375733719
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-540293-to-release-26.05 origin/release-26.05
-cd .worktree/backport-540293-to-release-26.05
-git switch --create backport-540293-to-release-26.05
-git cherry-pick -x 3a3dac378e1b136ad35cf1dbb11473798b8bbd4b
-```
+closing since completed as part of #544239
