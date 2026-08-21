@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitrokey-trng-rs232-firmware: 1.0.0 -> 1.1.0
-Date: Sat, 15 Aug 2026 13:27:32 +0000
-Message-ID: <457793.merged.1786800452@nixpkgs.nixlore.dev>
-In-Reply-To: <457793@nixpkgs.nixlore.dev>
-References: <457793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkd: explicitly set IPv6AcceptRA=yes on networking.useDHCP = true
+Date: Fri, 21 Aug 2026 15:56:49 +0000
+Message-ID: <457644.c5372203961@nixpkgs.nixlore.dev>
+In-Reply-To: <457644@nixpkgs.nixlore.dev>
+References: <457644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457793
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/457644#issuecomment-5372203961
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b65f383f563a617bd5b8a4344b93cb4ab175217b.
+That's fair. Filed a bugreport upstream.
