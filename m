@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Antoine Cotten" <hello@acotten.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [Backport release-26.05] tuigreet: 0.9.1 -> 0.11.0, switch to GitHub org
-Date: Fri, 21 Aug 2026 02:44:35 +0000
-Message-ID: <554907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainers: add antoineco
+Date: Fri, 21 Aug 2026 02:44:36 +0000
+Message-ID: <554907.patch.7cc3160de15d@nixpkgs.nixlore.dev>
+In-Reply-To: <554907@nixpkgs.nixlore.dev>
+References: <554907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554907/commits/7cc3160de15da3df672ad4cbc738b7d6904ed0c1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #548163.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b910f531faae777cdcd63af3b7395612fa91b0db)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554907
-base-commit: faccb699d43d486c27c2060fdcfddf008e633e21
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ccb50ef99e53..146d852c2f24 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1958,6 +1958,12 @@
+     githubId = 14838767;
+     name = "Jacopo Scannella";
+   };
++  antoineco = {
++    email = "hello@acotten.com";
++    github = "antoineco";
++    githubId = 3299086;
++    name = "Antoine Cotten";
++  };
+   anton-4 = {
+     name = "Anton";
+     github = "Anton-4";
