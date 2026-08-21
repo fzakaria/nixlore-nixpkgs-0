@@ -1,15 +1,16 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotify-qt: 4.0.3 -> 4.0.4
-Date: Sun, 16 Aug 2026 14:40:43 +0000
-Message-ID: <515524.merged.1786891243@nixpkgs.nixlore.dev>
-In-Reply-To: <515524@nixpkgs.nixlore.dev>
-References: <515524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add zapp
+Date: Fri, 21 Aug 2026 14:58:19 +0000
+Message-ID: <515143.c5371561636@nixpkgs.nixlore.dev>
+In-Reply-To: <515143@nixpkgs.nixlore.dev>
+References: <515143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515524
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515143#issuecomment-5371561636
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7969e3a80f6bafe43a8e2f047ce57b9614ea59d.
+Successfully created backport PR for `release-26.05`:
+- #555087
