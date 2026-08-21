@@ -1,22 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/frigate: use isolated /dev/shm for frame buffers
-Date: Fri, 21 Aug 2026 19:13:09 +0000
-Message-ID: <555151.rc3832989191@nixpkgs.nixlore.dev>
-In-Reply-To: <555151.patch.403a0526e139@nixpkgs.nixlore.dev>
-References: <555151@nixpkgs.nixlore.dev> <555151.patch.403a0526e139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: Electron 41 -> 42
+Date: Fri, 21 Aug 2026 19:16:38 +0000
+Message-ID: <555121.c5374211855@nixpkgs.nixlore.dev>
+In-Reply-To: <555121@nixpkgs.nixlore.dev>
+References: <555121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555151#discussion_r3832989191
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555121#issuecomment-5374211855
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-> @@ -787,6 +787,7 @@ in
->  
->          # Caches
->          PrivateTmp = true;
-> +        TemporaryFileSystem = "/dev/shm:mode=1777,nosuid,nodev";
+@chvp wants to merge this PR.
 
-What is your reasoning for the mode and the flags?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chvp is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chvp is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
