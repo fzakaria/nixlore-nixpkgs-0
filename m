@@ -1,16 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xload: 1.2.1 -> 1.2.2
-Date: Fri, 21 Aug 2026 21:12:57 +0000
-Message-ID: <554932.c5375474564@nixpkgs.nixlore.dev>
-In-Reply-To: <554932@nixpkgs.nixlore.dev>
-References: <554932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atomgit-cli: 0.7.1 -> 0.7.2
+Date: Fri, 21 Aug 2026 21:15:09 +0000
+Message-ID: <554628.merged.1787346909@nixpkgs.nixlore.dev>
+In-Reply-To: <554628@nixpkgs.nixlore.dev>
+References: <554628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554932#issuecomment-5375474564
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554628
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-eh it works ig?
-https://github.com/user-attachments/assets/69425362-738c-4e45-9c94-a0c8b26a452b
+Merged into master as 4869abeeabe60c63ef053874e88637cfeccce48b.
