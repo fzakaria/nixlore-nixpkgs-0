@@ -1,73 +1,53 @@
-From: "Yuqi Huang" <62862318+h-yuqi@users.noreply.github.com>
+From: "CarsonF" <CarsonF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] plangothic: init at 2.9.5795
-Date: Fri, 21 Aug 2026 03:40:18 +0000
-Message-ID: <554912.patch.b80728d6256a@nixpkgs.nixlore.dev>
-In-Reply-To: <554912@nixpkgs.nixlore.dev>
-References: <554912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] klipper-flash: fix getConfigField across multi-line configs
+Date: Fri, 21 Aug 2026 03:45:18 +0000
+Message-ID: <554913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554912/commits/b80728d6256ad6f2633b581f3a62912f18dc6a5c
-X-GitHub-Login: h-yuqi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554913
+X-GitHub-Login: CarsonF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plangothic/package.nix | 48 ++++++++++++++++++++++++++
- 1 file changed, 48 insertions(+)
- create mode 100644 pkgs/by-name/pl/plangothic/package.nix
+#533030 changed `getConfigField`'s regex to stop it matching commented-out lines, but in doing so broke checking across multiple lines.
 
-diff --git a/pkgs/by-name/pl/plangothic/package.nix b/pkgs/by-name/pl/plangothic/package.nix
-new file mode 100644
-index 000000000000..35a455eff68e
---- /dev/null
-+++ b/pkgs/by-name/pl/plangothic/package.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchzip,
-+  installFonts,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "plangothic";
-+  version = "2.9.5795";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+  dontBuild = true;
-+
-+  src = fetchzip {
-+    url = "https://github.com/Fitzgerald-Porthmouth-Koenigsegg/Plangothic_Project/releases/download/V${finalAttrs.version}/Plangothic-Static-V${finalAttrs.version}.zip";
-+    hash = "sha256-jZHiCkhEKnfcW4iIp1RWwX/a8nMnUI7hxQXJS0Bgv8o=";
-+    stripRoot = false;
-+  };
-+
-+  nativeBuildInputs = [
-+    installFonts
-+  ];
-+
-+  # The Static archive also contains the equivalent TTC collection.
-+  # Install only the standalone P1 and P2 TTF files.
-+  dontInstallFonts = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    installFont ttf "$out/share/fonts/truetype"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "CJK Unified Ideographs extension font based on Source Han Sans";
-+    homepage = "https://github.com/Fitzgerald-Porthmouth-Koenigsegg/Plangothic_Project";
-+    changelog = "https://github.com/Fitzgerald-Porthmouth-Koenigsegg/Plangothic_Project/releases/tag/V${finalAttrs.version}";
-+    license = lib.licenses.ofl;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [
-+      h-yuqi
-+    ];
-+  };
-+})
+`builtins.match` requires the whole string to match, and `[^#\r\n]*` can never cross a newline, so the field can only be found if it sits on line 1 of the file.
+
+Fix by regexing each line independently.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/554913
+base-commit: bee9092a2bf1843286fea79d68f31c8289a02384
