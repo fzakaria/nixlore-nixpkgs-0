@@ -1,18 +1,19 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "NectoT" <NectoT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] logseq_2: init at 2.0.2
-Date: Thu, 20 Aug 2026 13:46:46 +0000
-Message-ID: <516682.c5356763473@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2026 22:12:02 +0000
+Message-ID: <516682.c5375939602@nixpkgs.nixlore.dev>
 In-Reply-To: <516682@nixpkgs.nixlore.dev>
 References: <516682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516682#issuecomment-5356763473
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516682#issuecomment-5375939602
+X-GitHub-Login: NectoT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another thing: what do you guys think, should the old `logseq` name point to `logseq_2`, `logseq-og` or neither.
-By neither I mean that if you try to use `logseq` it will give you an error saying that you need to choose between explicitly using `logseq-og` and `logseq_2`.
+> To the people, who are subscribed to this PR, have you had any issues with the logseq_2 package? Please also share if you have had no issues.
 
-If we ever backport this (which might not happen, honestly), I'll keep the stable branch's `logseq` pointing to `logseq-og`.
+I was using the AppImage version, but this prompted me to finally check the PR package. I copied the two files for `logseq_2` and built the package without issues on x86_64 linux, using the unstable channel.
+
+So far everything works without issues, although I don't use Logseq too heavily..
