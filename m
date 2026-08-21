@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] kdePackages: Gear 26.04.3 -> 26.08
-Date: Thu, 20 Aug 2026 09:51:28 +0000
-Message-ID: <548209.merged.1787219488@nixpkgs.nixlore.dev>
-In-Reply-To: <548209@nixpkgs.nixlore.dev>
-References: <548209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tuigreet: 0.9.1 -> 0.11.0, switch to GitHub org
+Date: Fri, 21 Aug 2026 02:44:25 +0000
+Message-ID: <548163.c5364556726@nixpkgs.nixlore.dev>
+In-Reply-To: <548163@nixpkgs.nixlore.dev>
+References: <548163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548209
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548163#issuecomment-5364556726
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7db79d72bda94cc057262c8d32c2c6dec57eaaa.
+Backport requested by @c-x-berger:boiler.social on Matrix.
