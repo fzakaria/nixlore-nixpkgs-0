@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-lambda: zig_0_13 -> zig
-Date: Fri, 21 Aug 2026 05:05:00 +0000
-Message-ID: <554695.c5365433061@nixpkgs.nixlore.dev>
-In-Reply-To: <554695@nixpkgs.nixlore.dev>
-References: <554695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] changie: 1.25.2 -> 1.26.0
+Date: Fri, 21 Aug 2026 05:05:02 +0000
+Message-ID: <554842.c5365433267@nixpkgs.nixlore.dev>
+In-Reply-To: <554842@nixpkgs.nixlore.dev>
+References: <554842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554695#issuecomment-5365433061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554842#issuecomment-5365433267
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
 - :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
