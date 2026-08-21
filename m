@@ -1,27 +1,51 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "adamgrav" <adamgrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/scion: use new json schema and update CLI flags
-Date: Fri, 21 Aug 2026 16:43:05 +0000
-Message-ID: <555078.c5372675148@nixpkgs.nixlore.dev>
-In-Reply-To: <555078@nixpkgs.nixlore.dev>
-References: <555078@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] opencode{,-desktop}: 1.18.18 -> 1.18.21
+Date: Fri, 21 Aug 2026 16:43:36 +0000
+Message-ID: <555132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555078#issuecomment-5372675148
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555132
+X-GitHub-Login: adamgrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://github.com/anomalyco/opencode/releases/tag/v1.18.21
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff: https://github.com/anomalyco/opencode/compare/v1.18.18...v1.18.21
 
-Command: `nixpkgs-review pr 555078 --package nixosTests.scion-freestanding-deployment`
-Commit: `a63d445212c64c86e189aec622a8a3b85e4c8adf`
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.scion-freestanding-deployment
+GitHub: https://github.com/NixOS/nixpkgs/pull/555132
+base-commit: 0cf8b6497437bfcd1a788b6e3de1b5b154b6725b
