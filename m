@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] music-assistant-desktop: add gst_all_1
-Date: Fri, 21 Aug 2026 03:00:21 +0000
-Message-ID: <554564.merged.1787281221@nixpkgs.nixlore.dev>
-In-Reply-To: <554564@nixpkgs.nixlore.dev>
-References: <554564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyxel: 2.9.8 -> 2.9.9
+Date: Fri, 21 Aug 2026 03:03:19 +0000
+Message-ID: <554668.r4989355251@nixpkgs.nixlore.dev>
+In-Reply-To: <554668@nixpkgs.nixlore.dev>
+References: <554668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554564
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554668#pullrequestreview-4989355251
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48ff2bf32338a58056cca6ae6780db4aeed58900.
+Approved.
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
