@@ -1,43 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "CarsonF" <CarsonF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gelly: 1.9.7 -> 1.10.0
-Date: Fri, 21 Aug 2026 13:25:01 +0000
-Message-ID: <555063.patch.1ef5021ddb2a@nixpkgs.nixlore.dev>
-In-Reply-To: <555063@nixpkgs.nixlore.dev>
-References: <555063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] klipper-flash: derive -s/--start for stm32 boards
+Date: Fri, 21 Aug 2026 13:28:30 +0000
+Message-ID: <555064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555063/commits/1ef5021ddb2a33db276684c1c0ea151e9977231e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555064
+X-GitHub-Login: CarsonF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 420df93f6e78e07b6cf2837ca55a6c0d72e541d9)
----
- pkgs/by-name/ge/gelly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Depends on #554913
 
-diff --git a/pkgs/by-name/ge/gelly/package.nix b/pkgs/by-name/ge/gelly/package.nix
-index 1366478800f7..a3b816dff9d5 100644
---- a/pkgs/by-name/ge/gelly/package.nix
-+++ b/pkgs/by-name/ge/gelly/package.nix
-@@ -19,16 +19,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "gelly";
--  version = "1.9.7";
-+  version = "1.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "Fingel";
-     repo = "gelly";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KPU16kQUmM+TOOzw8JXFjlchhFHQy9Zt7brky9YW/fE=";
-+    hash = "sha256-YpSES6qf9W7oj2LIQcI48N2SxMbVRumQ2zxsnYgMdlg=";
-   };
- 
--  cargoHash = "sha256-CUbQp1E+snaIuduXmEXErOoOELFXmEm3Td1y5Mou+UA=";
-+  cargoHash = "sha256-AHcdJF8Um7gUMF1g0ZVooyoCRGEX+tXvEmPOn6BIuMw=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Passes `CONFIG_FLASH_APPLICATION_ADDRESS` to `flash_usb.py --start {address}`.
+Same as Klipper's stm32 Makefile does.
+
+Without this callers have always had to manually pass in script calls
+```
+klipper-flash-$mcu --start {address}
+```
+FWIW: atsamd boards need start address as well, but it is derived differently, and I do not have that hardware to verify against.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555064
+base-commit: 7de5da7def3b8266b6ecaa83b158392fdf0ac63d
