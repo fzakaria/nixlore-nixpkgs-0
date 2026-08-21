@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 19.2.4 -> 19.3.0
-Date: Fri, 21 Aug 2026 07:50:53 +0000
-Message-ID: <554647.c5366920598@nixpkgs.nixlore.dev>
-In-Reply-To: <554647@nixpkgs.nixlore.dev>
-References: <554647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.agentic-threat-hunting-framework: 0.18.0 -> 0.19.0
+Date: Fri, 21 Aug 2026 07:51:56 +0000
+Message-ID: <554952.merged.1787298716@nixpkgs.nixlore.dev>
+In-Reply-To: <554952@nixpkgs.nixlore.dev>
+References: <554952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554647#issuecomment-5366920598
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554952
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-554647-to-release-26.05 origin/release-26.05
-cd .worktree/backport-554647-to-release-26.05
-git switch --create backport-554647-to-release-26.05
-git cherry-pick -x ea0fc1d424794352a99998c9fe2772d711a834f5
-```
+Merged into master as e869531a3d934ddd4fa59d7ccc28e725deaeffb0.
