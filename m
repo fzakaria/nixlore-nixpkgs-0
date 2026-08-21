@@ -1,22 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fail2ban: use systemd socket activation
-Date: Fri, 21 Aug 2026 19:42:54 +0000
-Message-ID: <554816.rc3833173420@nixpkgs.nixlore.dev>
-In-Reply-To: <554816.patch.a7750865cbbf@nixpkgs.nixlore.dev>
-References: <554816@nixpkgs.nixlore.dev> <554816.patch.a7750865cbbf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zhong-hong-hvac: 1.0.18 -> 1.0.19
+Date: Fri, 21 Aug 2026 19:45:08 +0000
+Message-ID: <555019.merged.1787341508@nixpkgs.nixlore.dev>
+In-Reply-To: <555019@nixpkgs.nixlore.dev>
+References: <555019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554816#discussion_r3833173420
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555019
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-> @@ -417,6 +413,7 @@ in
->          ProtectControlGroups = true;
->        };
->      };
-> +    systemd.sockets.fail2ban.wantedBy = [ "fail2ban.service" ];
-
-Maybe this could be started at `sockets.target` instead?
+Merged into master as a90f8c1ddebb79a629aae6264b5ba2288ff4e1c3.
