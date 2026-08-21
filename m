@@ -1,15 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailmap: add github noreply email to ethancedwards8 entry
-Date: Fri, 21 Aug 2026 15:45:55 +0000
-Message-ID: <553531.merged.1787327155@nixpkgs.nixlore.dev>
-In-Reply-To: <553531@nixpkgs.nixlore.dev>
-References: <553531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] writeTextFile: enable strictDeps, enable structuredAttrs
+Date: Fri, 21 Aug 2026 15:51:58 +0000
+Message-ID: <553372.c5372152238@nixpkgs.nixlore.dev>
+In-Reply-To: <553372@nixpkgs.nixlore.dev>
+References: <553372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553531
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553372#issuecomment-5372152238
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d62edfecd05b6bab57417b4fabd611347fd99fa.
+Let's get the tests built before merging.
+
+Hope we could get `testers.trivial-builders` build if it won't take too long.
+
+Rebasing this feature branch onto `$(git merge-base <remote master> <remote staging>)` might help.
