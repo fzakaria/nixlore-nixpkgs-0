@@ -1,15 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "alexarice" <alexarice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogh: 366 -> 367
-Date: Fri, 21 Aug 2026 08:32:52 +0000
-Message-ID: <554547.c5367492276@nixpkgs.nixlore.dev>
-In-Reply-To: <554547@nixpkgs.nixlore.dev>
-References: <554547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evtest-qt: 0.2.0-unstable-2023-09-13 -> 0.3.0
+Date: Fri, 21 Aug 2026 08:40:27 +0000
+Message-ID: <554551.rc3828751030@nixpkgs.nixlore.dev>
+In-Reply-To: <554551.patch.94fed52e1884@nixpkgs.nixlore.dev>
+References: <554551@nixpkgs.nixlore.dev> <554551.patch.94fed52e1884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554547#issuecomment-5367492276
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554551#discussion_r3828751030
+X-GitHub-Login: alexarice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/ev/evtest-qt/package.nix b/pkgs/by-name/ev/evtest-qt/package.nix
+
+Lets remove this if we're pinning a version
