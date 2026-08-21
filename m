@@ -1,15 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "71rd" <71rd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] email: fix version, modernize
-Date: Fri, 21 Aug 2026 06:29:00 +0000
-Message-ID: <547249.r4990314738@nixpkgs.nixlore.dev>
-In-Reply-To: <547249@nixpkgs.nixlore.dev>
-References: <547249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos.acme: fix option descriptions
+Date: Fri, 21 Aug 2026 10:42:22 +0000
+Message-ID: <547175.closed.1787308942@nixpkgs.nixlore.dev>
+In-Reply-To: <547175@nixpkgs.nixlore.dev>
+References: <547175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547249#pullrequestreview-4990314738
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547175
+X-GitHub-Login: 71rd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closed without merging.
