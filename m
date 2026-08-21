@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpqxx: Only override stdenv for GCC, not for clang
-Date: Fri, 21 Aug 2026 07:11:23 +0000
-Message-ID: <552359.merged.1787296283@nixpkgs.nixlore.dev>
-In-Reply-To: <552359@nixpkgs.nixlore.dev>
-References: <552359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vellum: init at 0.6.0, nixos/vellum: init module
+Date: Fri, 21 Aug 2026 17:18:49 +0000
+Message-ID: <552415.c5373034286@nixpkgs.nixlore.dev>
+In-Reply-To: <552415@nixpkgs.nixlore.dev>
+References: <552415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552359
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552415#issuecomment-5373034286
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6230be5427ed1ae9c9fcf9dbd27885790209fe74.
+updated to 0.6.0 and rebased on master
