@@ -1,16 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "TureBentzin" <TureBentzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/test-driver: make `get_tty_text` handle CP437 chars correctly
-Date: Fri, 21 Aug 2026 18:04:46 +0000
-Message-ID: <551804.c5373487375@nixpkgs.nixlore.dev>
-In-Reply-To: <551804@nixpkgs.nixlore.dev>
-References: <551804@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_glab:_1.111.0_=E2=86=92_1.114.0?=
+Date: Fri, 21 Aug 2026 18:32:12 +0000
+Message-ID: <552039.r4996283762@nixpkgs.nixlore.dev>
+In-Reply-To: <552039@nixpkgs.nixlore.dev>
+References: <552039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551804#issuecomment-5373487375
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552039#pullrequestreview-4996283762
+X-GitHub-Login: TureBentzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you maybe share a reproducer that triggered this?
-For one, I'd be curious and I'm wondering if this warrants a regression test.
+Approved.
+
+Thanks
+
+Reviewed-by: TureBentzin <TureBentzin@users.noreply.github.com>
