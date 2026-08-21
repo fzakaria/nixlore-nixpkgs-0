@@ -1,17 +1,15 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] localsend: 1.17.0 -> 1.18.1
-Date: Fri, 21 Aug 2026 02:57:26 +0000
-Message-ID: <554901.r4989270341@nixpkgs.nixlore.dev>
-In-Reply-To: <554901@nixpkgs.nixlore.dev>
-References: <554901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-tools: 2026.1 -> 2026.2
+Date: Fri, 21 Aug 2026 02:57:49 +0000
+Message-ID: <554715.merged.1787281069@nixpkgs.nixlore.dev>
+In-Reply-To: <554715@nixpkgs.nixlore.dev>
+References: <554715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554901#pullrequestreview-4989270341
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554715
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @AlohaHenrySCD for taking care of the update, as-is it is incomplete.
-
-How to run the update script is documented [here](https://github.com/NixOS/nixpkgs/blob/a77731fd53197b90863ac5aaed62263e4f61490d/pkgs/README.md#how-are-update-scripts-executed)
+Merged into master as dbe54e1b03649dda22a39a430da147f0c0ac30e9.
