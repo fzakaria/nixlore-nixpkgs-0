@@ -1,15 +1,15 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iocaine: 2.5.1 -> 3.5.1; nixos/iocaine: init module
-Date: Fri, 21 Aug 2026 20:46:10 +0000
-Message-ID: <527821.c5375230117@nixpkgs.nixlore.dev>
-In-Reply-To: <527821@nixpkgs.nixlore.dev>
-References: <527821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] zellijPlugins: init
+Date: Fri, 21 Aug 2026 21:27:15 +0000
+Message-ID: <528039.closed.1787347635@nixpkgs.nixlore.dev>
+In-Reply-To: <528039@nixpkgs.nixlore.dev>
+References: <528039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527821#issuecomment-5375230117
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528039
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased on master
+Closed without merging.
