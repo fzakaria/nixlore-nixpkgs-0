@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tirith: 0.3.1 -> 0.3.3
-Date: Fri, 21 Aug 2026 16:18:28 +0000
-Message-ID: <554882.c5372424282@nixpkgs.nixlore.dev>
-In-Reply-To: <554882@nixpkgs.nixlore.dev>
-References: <554882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: modernize
+Date: Fri, 21 Aug 2026 16:18:29 +0000
+Message-ID: <554875.closed.1787329109@nixpkgs.nixlore.dev>
+In-Reply-To: <554875@nixpkgs.nixlore.dev>
+References: <554875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554882#issuecomment-5372424282
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554875
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #555127
+Closed without merging.
