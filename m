@@ -1,51 +1,42 @@
-From: "KangaZero" <KangaZero@users.noreply.github.com>
+From: "KangaZero" <samuelyongw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bugstalker: 0.4.1 -> 0.4.7
-Date: Fri, 21 Aug 2026 09:08:09 +0000
-Message-ID: <554990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bugstalker: 0.4.1 -> 0.4.7
+Date: Fri, 21 Aug 2026 09:08:10 +0000
+Message-ID: <554990.patch.812d6b8f346b@nixpkgs.nixlore.dev>
+In-Reply-To: <554990@nixpkgs.nixlore.dev>
+References: <554990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554990/commits/812d6b8f346b3ddb108bb5168bac28b884c89d5c
 X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump `bugstalker` from 0.4.1 to 0.4.7
-
-It was a simple nix run nixpkgs#nix-update for this package and testing the binary
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554990
-base-commit: c864145011af16fb2009d0d73f8074484d5a9f18
+ pkgs/by-name/bu/bugstalker/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bu/bugstalker/package.nix b/pkgs/by-name/bu/bugstalker/package.nix
+index 7491b48744e2..5d9496553bdf 100644
+--- a/pkgs/by-name/bu/bugstalker/package.nix
++++ b/pkgs/by-name/bu/bugstalker/package.nix
+@@ -7,16 +7,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "bugstalker";
+-  version = "0.4.1";
++  version = "0.4.7";
+ 
+   src = fetchFromGitHub {
+     owner = "godzie44";
+     repo = "BugStalker";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-9l6IVQBjZkpSS28ai/d27JUPBWj2Q17RVhsFrrI45TM=";
++    hash = "sha256-AAeSvy/rvyylPH2jTVBGN95QIc6gumREQYuruhRo2ZI=";
+   };
+ 
+-  cargoHash = "sha256-+VvKWY9CqUUkDKzG2nLG9ibkE6xwP3StTzlovBZH8O8=";
++  cargoHash = "sha256-GGi5hnrK5WpvnXHNckpsBch/SJ4lDvH7peSlrCdk218=";
+ 
+   # Tests require rustup.
+   doCheck = false;
