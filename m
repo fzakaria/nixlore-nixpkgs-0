@@ -1,29 +1,31 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] corteza: 2024.9.2 -> 2024.9.9
+Subject: [PATCH 0/2] nixos/gtk-icon-cache: enable for any graphical desktop
 Date: Fri, 21 Aug 2026 12:48:40 +0000
-Message-ID: <555051@nixpkgs.nixlore.dev>
+Message-ID: <555052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555051
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555052
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://docs.cortezaproject.org/corteza-docs/2024.9/changelog/index.html#_2024_9_9
-Also includes a patch for #519391, which afaics isn't patched in the latest upstream.
+The default was keyed on services.xserver.enable, which was described as a temporary approximation when the module landed in #48116:
 
-Closes: https://github.com/ngi-nix/projects/issues/2233
-Closes: #519391
+  Right, _for now_ I pushed the approximation via `xserver.enable`.
+  Wayland probably works on NixOS.
 
+services.graphical-desktop is the option that discussion asked for, and Wayland sessions already set it via programs/wayland/wayland-session.nix. Key the icon cache off it instead, so sway, hyprland, niri and friends -- and GNOME on Wayland without services.xserver.enable -- get icon theme caches too. Headless systems are unaffected.
+
+Assisted-by: claude-code with claude-opus-5[1m]-high
 ## Things done
 
 - Built on platform:
   - [ ] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
@@ -49,5 +51,5 @@ Closes: #519391
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555051
-base-commit: b7074c11340e75a5c15c1d7ddeae24dc33541c16
+GitHub: https://github.com/NixOS/nixpkgs/pull/555052
+base-commit: 9466874b77e2632069febaced0b748e0f260fc3a
