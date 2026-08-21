@@ -1,73 +1,42 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] librechat: 0.8.6 -> 0.8.7
-Date: Fri, 21 Aug 2026 17:16:03 +0000
-Message-ID: <555143.patch.cbf5c7866dbc@nixpkgs.nixlore.dev>
-In-Reply-To: <555143@nixpkgs.nixlore.dev>
-References: <555143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkanscenegraph: 1.1.15 -> 1.1.16
+Date: Fri, 21 Aug 2026 17:20:48 +0000
+Message-ID: <555137.c5373053061@nixpkgs.nixlore.dev>
+In-Reply-To: <555137@nixpkgs.nixlore.dev>
+References: <555137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555143/commits/cbf5c7866dbc6ee5a200b5cc940dee843c38d806
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555137#issuecomment-5373053061
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.librechat.ai/changelog/v0.8.7
----
- pkgs/by-name/li/librechat/package.nix | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/librechat/package.nix b/pkgs/by-name/li/librechat/package.nix
-index 45b334359418..fc875724100e 100644
---- a/pkgs/by-name/li/librechat/package.nix
-+++ b/pkgs/by-name/li/librechat/package.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildNpmPackage,
-   fetchFromGitHub,
--  nodejs_22,
-   pkg-config,
-   node-gyp,
-   vips,
-@@ -12,13 +11,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "librechat";
--  version = "0.8.6";
-+  version = "0.8.7";
- 
-   src = fetchFromGitHub {
-     owner = "danny-avila";
-     repo = "LibreChat";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cWgjsLN7NnJNJ1hYPo0h3lh+W4wi9qqttevNfNrYdXg=";
-+    hash = "sha256-egnmkYpQS/AshMmXP5C8qhwA+7TPZYnu0ct552HFjGg=";
-   };
- 
-   patches = [
-@@ -35,10 +34,7 @@ buildNpmPackage (finalAttrs: {
-   ];
- 
-   npmDepsFetcherVersion = 2;
--  npmDepsHash = "sha256-Y+oC9eigwzL8jei5Hs4YOf32oFgULPmHrSDApxPKh+0=";
--
--  # npm dependency install fails with nodejs_24: https://github.com/NixOS/nixpkgs/issues/474535
--  nodejs = nodejs_22;
-+  npmDepsHash = "sha256-U2DzvfzKCmAYLFG0FbFcng5goj1mYCjTpJuQ36fVNuA=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -61,7 +57,12 @@ buildNpmPackage (finalAttrs: {
- 
-   # npmConfigHook only patches the root node_modules
-   postConfigure = ''
--    patchShebangs client/node_modules
-+    patchShebangs $(find "$PWD" -type d -name node_modules -prune ! -path "$PWD/node_modules" -print)
-+  '';
-+
-+  preInstall = ''
-+    # not sure why this is something npm pack tries to keep
-+    rm -rf ./packages/data-schemas/node_modules/winston-transport/.nyc_output
-   '';
- 
-   # For reasons beyond my understanding, the api and client directory disappears after the build finishes.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 555137`
+Commit: [`96e2435e0553c8a94cd70a65992ee38ee2b51e32`](https://github.com/NixOS/nixpkgs/commit/96e2435e0553c8a94cd70a65992ee38ee2b51e32) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/96e2435e0553c8a94cd70a65992ee38ee2b51e32..pull/555137/head))
+Merge: [`0f9e88034907a19d1e86d74ee877ccebac2fea01`](https://github.com/NixOS/nixpkgs/commit/0f9e88034907a19d1e86d74ee877ccebac2fea01)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/32506654282/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- vulkanscenegraph
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- vulkanscenegraph
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- vulkanscenegraph
