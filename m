@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tirith: 0.3.1 -> 0.3.3
-Date: Fri, 21 Aug 2026 01:00:09 +0000
-Message-ID: <554882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tirith: 0.3.1 -> 0.3.3
+Date: Fri, 21 Aug 2026 01:00:10 +0000
+Message-ID: <554882.patch.09398a04c2f4@nixpkgs.nixlore.dev>
+In-Reply-To: <554882@nixpkgs.nixlore.dev>
+References: <554882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554882/commits/09398a04c2f4d57814a94c8a6eb7414d123bf0c5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,49 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/sheeki03/tirith/compare/v0.3.1...v0.3.3
 
 Changelog: https://github.com/sheeki03/tirith/blob/v0.3.3/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554882
-base-commit: ab01518857c0164135a87c9ea7ccf1d3ce9e151d
+ pkgs/by-name/ti/tirith/package.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ti/tirith/package.nix b/pkgs/by-name/ti/tirith/package.nix
+index 3f9bd107e3fa..3cdb6e678b53 100644
+--- a/pkgs/by-name/ti/tirith/package.nix
++++ b/pkgs/by-name/ti/tirith/package.nix
+@@ -8,15 +8,15 @@
+ }:
+ rustPlatform.buildRustPackage (final: {
+   pname = "tirith";
+-  version = "0.3.1";
++  version = "0.3.3";
+   src = fetchFromGitHub {
+     owner = "sheeki03";
+     repo = "tirith";
+     tag = "v${final.version}";
+-    hash = "sha256-RdStW5ubqypdmFqNk9DHtUp5jHnZdXiWW/lAlSaBb3c=";
++    hash = "sha256-kU/HeCW4QNS1Ica69YZkdSgL3gsbDOJVGTyINZOnHUQ=";
+   };
+ 
+-  cargoHash = "sha256-/V2vv02x0zSsJCcJMSttG9eekRZMK7KTk6m2VYePFa8=";
++  cargoHash = "sha256-r13gquMmfJhR5N8Vu3/R+3SWUyVWyJFE6fiJbqbE5n4=";
+ 
+   cargoBuildFlags = [
+     "-p"
+@@ -30,8 +30,18 @@ rustPlatform.buildRustPackage (final: {
+ 
+   checkFlags = [
+     # requires a fully functional shell environment, generating init scripts needs a patch under nix to work at build time
++    "--skip=bash_capability_cache_steers_default_mode"
++    "--skip=bash_enter_degradation_is_visible_not_silent"
++    "--skip=cli::clipboard::tests::copy_path_does_not_consult_sidecar"
++    "--skip=clipboard_watch_exits_when_stdout_pipe_closed"
+     "--skip=init_bash_output"
++    "--skip=init_prompt_status_emits_marker_wrapped_snippet_zsh"
++    "--skip=init_prompt_status_is_idempotent_when_run_twice"
++    "--skip=init_prompt_status_supports_bash_and_fish_and_powershell"
++    "--skip=init_without_prompt_status_does_not_emit_snippet"
+     "--skip=init_zsh_output"
++    # fails with: no such file or directory
++    "--skip=cli::checkpoint::tests::restore_checkpoint_nonzero_on_partial_failure"
+   ];
+ 
+   nativeBuildInputs = lib.optionals (stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
