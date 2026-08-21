@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signalbackup-tools: 20260718 -> 20260820
-Date: Fri, 21 Aug 2026 19:21:00 +0000
-Message-ID: <554906.merged.1787340060@nixpkgs.nixlore.dev>
-In-Reply-To: <554906@nixpkgs.nixlore.dev>
-References: <554906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vue-language-server: 3.3.9 -> 3.3.10
+Date: Fri, 21 Aug 2026 19:21:38 +0000
+Message-ID: <554893.r4996644661@nixpkgs.nixlore.dev>
+In-Reply-To: <554893@nixpkgs.nixlore.dev>
+References: <554893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554906
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554893#pullrequestreview-4996644661
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 757abdd712fe4ee68f761fdfa3630b2e4d72b062.
+Approved.
+
+Reviewed-by: yvnth <yvnth@users.noreply.github.com>
