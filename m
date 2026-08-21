@@ -1,29 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "hubbydenny" <hubbydenny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.prefect: 3.7.0 -> 3.8.3
-Date: Fri, 21 Aug 2026 11:01:39 +0000
-Message-ID: <555018.c5369002981@nixpkgs.nixlore.dev>
-In-Reply-To: <555018@nixpkgs.nixlore.dev>
-References: <555018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] s-ecosystem: init at 1.0.0
+Date: Fri, 21 Aug 2026 11:06:52 +0000
+Message-ID: <555022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555018#issuecomment-5369002981
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555022
+X-GitHub-Login: hubbydenny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## New package: s-ecosystem 1.0.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**s-ecosystem** — shell utilities suite:
+- **sfetch**: system fetch with 20 distro logos, side-by-side layout, auto-detection
+- **scat**: file concatenation utility
+- **sls**: simple ls utility
 
-Command: `nixpkgs-review pr 555018`
-Commit: `c48666242eb41ca78385fc5d07f4f60ea227a6e9`
+Homepage: https://github.com/hubbydenny/S-ecosystem
+License: GPL-3.0-or-later
+
+> Note: `hash` needs to be updated with real hash after source tarball is verified.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- prefect
-- python313Packages.prefect
-- python314Packages.prefect
+GitHub: https://github.com/NixOS/nixpkgs/pull/555022
+base-commit: 4c19d3d072831b4cd3c421be7aa8b870e9731669
