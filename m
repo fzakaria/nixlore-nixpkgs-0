@@ -1,122 +1,102 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.resemble-perth: init at 1.0.1-unstable-2025-12-22
-Date: Fri, 21 Aug 2026 02:33:06 +0000
-Message-ID: <554903.patch.520c4c83d8a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.s3tokenizer: init at 0.3.0
+Date: Fri, 21 Aug 2026 02:33:07 +0000
+Message-ID: <554903.patch.257ceeab2427@nixpkgs.nixlore.dev>
 In-Reply-To: <554903@nixpkgs.nixlore.dev>
 References: <554903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554903/commits/520c4c83d8a3a85fb47f34159105dcda1d3e38ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554903/commits/257ceeab24274d496b88b11d2cd27b29c9232adf
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/resemble-perth/default.nix | 83 +++++++++++++++++++
+ .../python-modules/s3tokenizer/default.nix    | 63 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 85 insertions(+)
- create mode 100644 pkgs/development/python-modules/resemble-perth/default.nix
+ 2 files changed, 65 insertions(+)
+ create mode 100644 pkgs/development/python-modules/s3tokenizer/default.nix
 
-diff --git a/pkgs/development/python-modules/resemble-perth/default.nix b/pkgs/development/python-modules/resemble-perth/default.nix
+diff --git a/pkgs/development/python-modules/s3tokenizer/default.nix b/pkgs/development/python-modules/s3tokenizer/default.nix
 new file mode 100644
-index 000000000000..4cd681f25157
+index 000000000000..74e6c8c0f84f
 --- /dev/null
-+++ b/pkgs/development/python-modules/resemble-perth/default.nix
-@@ -0,0 +1,83 @@
++++ b/pkgs/development/python-modules/s3tokenizer/default.nix
+@@ -0,0 +1,63 @@
 +{
 +  lib,
 +  buildPythonPackage,
++  einops,
 +  fetchFromGitHub,
-+  librosa,
-+  matplotlib,
 +  numpy,
-+  pydub,
-+  pytestCheckHook,
-+  pyyaml,
-+  soundfile,
++  onnx,
++  setuptools,
 +  torch,
 +  torchaudio,
-+  uv-build,
++  tqdm,
 +}:
 +
-+buildPythonPackage {
-+  pname = "resemble-perth";
-+  version = "1.0.1-unstable-2025-12-22";
++buildPythonPackage (finalAttrs: {
++  pname = "s3tokenizer";
++  version = "0.3.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "resemble-ai";
-+    repo = "Perth";
-+    rev = "ce86c49d029f42272c1902eccb675556b9ed2330";
-+    hash = "sha256-sVsuzdguQyWYHl1QgpkbqpQIlwM4GTRNcfudkt7ajb0=";
++    owner = "xingchensong";
++    repo = "S3Tokenizer";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-iwOghxMhIS1b+esweiVNj3a0Y1eIxxATuBSqFzN/t3A=";
 +  };
 +
++  # Do not go over slow modelscope mirror
++  postPatch = ''
++    substituteInPlace s3tokenizer/__init__.py \
++      --replace-fail "https://www.modelscope.cn/models/iic/cosyvoice-300m/" "https://huggingface.co/FunAudioLLM/CosyVoice-300M/" \
++      --replace-fail "https://www.modelscope.cn/models/iic/CosyVoice2-0.5B/" "https://huggingface.co/FunAudioLLM/CosyVoice2-0.5B/" \
++      --replace-fail "https://www.modelscope.cn/models/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/" "https://huggingface.co/FunAudioLLM/Fun-CosyVoice3-0.5B-2512/"
++  '';
++
 +  build-system = [
-+    uv-build
++    setuptools
 +  ];
 +
-+  # see https://github.com/resemble-ai/Perth/pull/15
 +  pythonRemoveDeps = [
-+    "bitstring"
-+    "bitstring"
-+    "matplotlib"
-+    "matplotlib"
-+    "pandas"
-+    "pandas"
-+    "pillow"
-+    "praat-parselmouth"
-+    "pyloudnorm"
-+    "pyloudnorm"
-+    "pyrubberband"
-+    "pywavelets"
-+    "scikit-learn"
-+    "sox"
-+    "tabulate"
-+    "tensorboard"
-+    "tqdm"
++    "pre-commit"
 +  ];
 +
 +  dependencies = [
-+    librosa
++    einops
 +    numpy
-+    pydub
-+    pyyaml
-+    soundfile
++    onnx
 +    torch
 +    torchaudio
++    tqdm
 +  ];
 +
-+  preInstallCheck = ''
-+    export NUMBA_CACHE_DIR=$TMPDIR
-+  '';
++  # requires downloading 4 model snapshots each ~500MB
++  doCheck = false;
 +
-+  pythonImportsCheck = [ "perth" ];
-+
-+  nativeCheckInputs = [
-+    matplotlib
-+    pytestCheckHook
-+  ];
-+
-+  pytestFlags = [ "./tests" ];
++  pythonImportsCheck = [ "s3tokenizer" ];
 +
 +  meta = {
-+    description = "Audio Watermarking and Detection Library";
-+    homepage = "https://github.com/resemble-ai/Perth";
-+    license = lib.licenses.mit;
++    description = "Reverse Engineering of Supervised Semantic Speech Tokenizer (S3Tokenizer) proposed in CosyVoice";
++    homepage = "https://github.com/xingchensong/S3Tokenizer";
++    changelog = "https://github.com/xingchensong/S3Tokenizer/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ SuperSandro2000 ];
 +  };
-+}
++})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 294293ceb57e..39f9705e5994 100644
+index 39f9705e5994..9a96b630b1a0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -18007,6 +18007,8 @@ self: super: with self; {
+@@ -18388,6 +18388,8 @@ self: super: with self; {
  
-   resampy = callPackage ../development/python-modules/resampy { };
+   s3fs = callPackage ../development/python-modules/s3fs { };
  
-+  resemble-perth = callPackage ../development/python-modules/resemble-perth { };
++  s3tokenizer = callPackage ../development/python-modules/s3tokenizer { };
 +
-   resend = callPackage ../development/python-modules/resend { };
+   s3transfer = callPackage ../development/python-modules/s3transfer { };
  
-   resize-right = callPackage ../development/python-modules/resize-right { };
+   sabctools = callPackage ../development/python-modules/sabctools { };
