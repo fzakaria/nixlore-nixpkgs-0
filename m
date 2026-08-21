@@ -1,17 +1,17 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docbook-xsl-*: enable strictDeps, enable structuredAttrs, modernize
-Date: Fri, 21 Aug 2026 21:48:22 +0000
-Message-ID: <551621.r4997691036@nixpkgs.nixlore.dev>
-In-Reply-To: <551621@nixpkgs.nixlore.dev>
-References: <551621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pybase64: 1.4.3 -> 1.5.0
+Date: Fri, 21 Aug 2026 22:57:08 +0000
+Message-ID: <552053.r4998012475@nixpkgs.nixlore.dev>
+In-Reply-To: <552053@nixpkgs.nixlore.dev>
+References: <552053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551621#pullrequestreview-4997691036
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552053#pullrequestreview-4998012475
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
