@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-nixos-26.05] nixos/lib/testing: don't require kvm if only containers are specified
-Date: Fri, 21 Aug 2026 14:01:41 +0000
-Message-ID: <555074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/lib/testing: `builtins.length (lib.attrNames ...) > 0 -> != to the empty set
+Date: Fri, 21 Aug 2026 14:01:42 +0000
+Message-ID: <555074.patch.2922dea563aa@nixpkgs.nixlore.dev>
+In-Reply-To: <555074@nixpkgs.nixlore.dev>
+References: <555074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555074/commits/2922dea563aaaf43a034a842cf5cbedcafb175d1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-nixos-26.05`, triggered by a label in #538271.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 244057cf9fe516aad51a689de8519daedf49dc97)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555074
-base-commit: 44b4e8026b9aee70ef67ac6084a061ebe5ee5df6
+ nixos/lib/testing/run.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
+index 0b35007f0c0b..b8a850489ffe 100644
+--- a/nixos/lib/testing/run.nix
++++ b/nixos/lib/testing/run.nix
+@@ -35,8 +35,7 @@ let
+     options = {
+       devnet = mkOption {
+         type = types.bool;
+-        default =
+-          builtins.length (lib.attrNames containers) > 0 && builtins.length (lib.attrNames nodes) > 0;
++        default = containers != { } && nodes != { };
+         defaultText = lib.literalMD "`true` if both VMs and containers are present.";
+         description = ''
+           This heuristic setting that assumes that the majority of tests requires VMs and containers
+@@ -52,7 +51,7 @@ let
+       };
+       uid-range = mkOption {
+         type = types.bool;
+-        default = builtins.length (lib.attrNames containers) > 0;
++        default = containers != { };
+         defaultText = lib.literalMD "`true` if containers are present.";
+         description = "Containers use systemd-nspawn, which requires pid 0 inside of the sandbox. `uid-range` enables that.";
+       };
