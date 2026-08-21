@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/facter: type mismatch when parsing driver_modules
-Date: Thu, 13 Aug 2026 06:57:29 +0000
-Message-ID: <468710.closed.1786604249@nixpkgs.nixlore.dev>
-In-Reply-To: <468710@nixpkgs.nixlore.dev>
-References: <468710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliproxyapi: init at 6.5.54
+Date: Fri, 21 Aug 2026 12:35:11 +0000
+Message-ID: <468983.c5369865862@nixpkgs.nixlore.dev>
+In-Reply-To: <468983@nixpkgs.nixlore.dev>
+References: <468983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468710
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468983#issuecomment-5369865862
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Replaced by https://github.com/NixOS/nixpkgs/pull/532540
