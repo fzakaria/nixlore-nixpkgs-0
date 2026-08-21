@@ -1,31 +1,29 @@
 From: "prescientmoon" <prescientmoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] (Draft) NixOS vars
-Date: Fri, 21 Aug 2026 13:25:12 +0000
-Message-ID: <547171.rc3830533601@nixpkgs.nixlore.dev>
-In-Reply-To: <547171.rc3821173828@nixpkgs.nixlore.dev>
-References: <547171@nixpkgs.nixlore.dev> <547171.rc3821173828@nixpkgs.nixlore.dev>
+Date: Fri, 21 Aug 2026 13:27:54 +0000
+Message-ID: <547171.rc3830551513@nixpkgs.nixlore.dev>
+In-Reply-To: <547171.rc3821143332@nixpkgs.nixlore.dev>
+References: <547171@nixpkgs.nixlore.dev> <547171.rc3821143332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#discussion_r3830533601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#discussion_r3830551513
 X-GitHub-Login: prescientmoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/exec.py b/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/exec.py
-> @@ -0,0 +1,308 @@
+> diff --git a/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/generate.py b/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/generate.py
+> @@ -0,0 +1,153 @@
 > [...]
-> +
-> +def run_prompt(config: SecretsConfig, prompt: SecretsPrompt, out: Path):
-> +    backend = config.promptBackends[prompt.backend]
-> +    binary = build_binary(backend.script)
-> +    try:
-> +        env = os.environ.copy()
-> +        env["out"] = out
-> +        command = [binary, prompt.type, prompt.label]
+> +                            binary,
+> +                        ],
+> +                        capture_output=not args.verbose,
+> +                        check=True,
+> +                        text=True,
+> +                    )
+> +            except subprocess.CalledProcessError as e:
+> +                raise SecretsError(f"Error generating '{entry}': {e.stderr}")
 
-Fair point. I think giving `prompt.name` as an argument is a good idea.
+Yes, this is a known issue we discussed in the meetings before even starting the implementation. We decided there's not much we can do about it without introducing a lot of complexity. 
 
-We've since changed it so prompts are scoped per-generator, so we could perhaps also pass the generator name as an argument, making non-interactive use even easier.
-
-The plan is for a non-interactive prompt backend to be added as an example, and for the existing test (and future tests) to use that instead, so this is definitely something I'm going to do.
+If you have any clean solutions (i.e. some additional hooks the backends should be provided for this), then something could be worked out.
