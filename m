@@ -1,32 +1,30 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.asyncpraw: enable structuredAttrs
-Date: Fri, 21 Aug 2026 01:50:49 +0000
-Message-ID: <554895.patch.1c8898ddf786@nixpkgs.nixlore.dev>
-In-Reply-To: <554895@nixpkgs.nixlore.dev>
-References: <554895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] automatic-timezoned: 2.0.153 -> 2.0.156
+Date: Fri, 21 Aug 2026 01:51:45 +0000
+Message-ID: <554887.c5364221297@nixpkgs.nixlore.dev>
+In-Reply-To: <554887@nixpkgs.nixlore.dev>
+References: <554887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554895/commits/1c8898ddf786b677418807a21e10f0b828169b79
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554887#issuecomment-5364221297
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/development/python-modules/asyncpraw/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@maxbrunet wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/asyncpraw/default.nix b/pkgs/development/python-modules/asyncpraw/default.nix
-index 3debc38a4415..b38d8d397589 100644
---- a/pkgs/development/python-modules/asyncpraw/default.nix
-+++ b/pkgs/development/python-modules/asyncpraw/default.nix
-@@ -20,6 +20,8 @@ buildPythonPackage (finalAttrs: {
-   version = "8.0.2";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "praw-dev";
-     repo = "asyncpraw";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: maxbrunet is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: maxbrunet is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
