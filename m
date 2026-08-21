@@ -1,27 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] greenlight: init at 3.8.2.4; nixos/greenlight: init
-Date: Fri, 21 Aug 2026 01:39:20 +0000
-Message-ID: <550046.rc3826646646@nixpkgs.nixlore.dev>
-In-Reply-To: <550046.rc3736541254@nixpkgs.nixlore.dev>
-References: <550046@nixpkgs.nixlore.dev> <550046.rc3736541254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vqgan-jax: drop
+Date: Fri, 21 Aug 2026 06:32:22 +0000
+Message-ID: <550012.c5366067662@nixpkgs.nixlore.dev>
+In-Reply-To: <550012@nixpkgs.nixlore.dev>
+References: <550012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550046#discussion_r3826646646
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550012#issuecomment-5366067662
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/greenlight.nix b/nixos/modules/services/web-apps/greenlight.nix
-> @@ -0,0 +1,316 @@
-> [...]
-> +        # FIXME this is not an offical variable
-> +        SECRET_KEY_BASE_FILE = cfg.secrets.keyBaseFile;
-> +        LD_PRELOAD = "${pkgs.jemalloc}/lib/libjemalloc.so";
-> +      }
-> +    ];
-> +
-> +    systemd.tmpfiles.rules = [
-> +      "L+ /run/greenlight - - - - ${cfg.stateDir}"
-
-test wont succeed without it, not sure why
+Needs a rebase otherwise looks good.
