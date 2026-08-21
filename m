@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stackit-cli: 0.70.0 -> 0.71.0
-Date: Fri, 21 Aug 2026 11:00:34 +0000
-Message-ID: <555021.patch.1a8f6888c85b@nixpkgs.nixlore.dev>
-In-Reply-To: <555021@nixpkgs.nixlore.dev>
-References: <555021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.prefect: 3.7.0 -> 3.8.3
+Date: Fri, 21 Aug 2026 11:01:39 +0000
+Message-ID: <555018.c5369002981@nixpkgs.nixlore.dev>
+In-Reply-To: <555018@nixpkgs.nixlore.dev>
+References: <555018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555021/commits/1a8f6888c85b90fc521fd1dc1c3b64b933b055f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555018#issuecomment-5369002981
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stackit-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stackit-cli/package.nix b/pkgs/by-name/st/stackit-cli/package.nix
-index 404724e61f69..dc9f8ef54d2b 100644
---- a/pkgs/by-name/st/stackit-cli/package.nix
-+++ b/pkgs/by-name/st/stackit-cli/package.nix
-@@ -12,16 +12,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "stackit-cli";
--  version = "0.70.0";
-+  version = "0.71.0";
- 
-   src = fetchFromGitHub {
-     owner = "stackitcloud";
-     repo = "stackit-cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-jKOJPpmELJBkljVetIJkd5cZ2FMz687FEUCwV2ZVFjA=";
-+    hash = "sha256-eFFa55BJwnRRnQT7zNFwRH1gBvrukY0VCMOjfJvg+58=";
-   };
- 
--  vendorHash = "sha256-ptS1n1Z74q6NnFiOqDrBZLjjfNdpaZuZiggXKg5hRO4=";
-+  vendorHash = "sha256-ObWX+itioQNGQonFFRqVKaVpatq638DNMa3KkoLyBqc=";
- 
-   subPackages = [ "." ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555018`
+Commit: `c48666242eb41ca78385fc5d07f4f60ea227a6e9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- prefect
+- python313Packages.prefect
+- python314Packages.prefect
