@@ -1,19 +1,24 @@
-From: "ttrssreal" <ttrssreal@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angle: fix eval for exotic platforms
-Date: Fri, 21 Aug 2026 10:11:41 +0000
-Message-ID: <554834.r4992240571@nixpkgs.nixlore.dev>
-In-Reply-To: <554834@nixpkgs.nixlore.dev>
-References: <554834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] chromium,chromedriver: 151.0.7922.169 -> 151.0.7922.173
+Date: Fri, 21 Aug 2026 10:11:45 +0000
+Message-ID: <555008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554834#pullrequestreview-4992240571
-X-GitHub-Login: ttrssreal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555008
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #554980.
 
-Thanks!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: ttrssreal <ttrssreal@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555008
+base-commit: fdbc04773902835c530f1cc02408e1bae6a14e05
