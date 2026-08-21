@@ -1,96 +1,24 @@
-From: "eveeifyeve" <kbkk7250@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] WIP: lib.services: init `process.runtimeDirectory`
-Date: Fri, 21 Aug 2026 18:27:52 +0000
-Message-ID: <555154.patch.2c155e851a8d@nixpkgs.nixlore.dev>
-In-Reply-To: <555154@nixpkgs.nixlore.dev>
-References: <555154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] perlPackages.Test2Harness: not broken on Darwin anymore
+Date: Fri, 21 Aug 2026 18:29:50 +0000
+Message-ID: <555155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555154/commits/2c155e851a8d362e7b476463320624d4cd5b28e2
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555155
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/services/service.nix | 60 ++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 60 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #551478.
 
-diff --git a/lib/services/service.nix b/lib/services/service.nix
-index 20d74e1793b2..55071fbcfa39 100644
---- a/lib/services/service.nix
-+++ b/lib/services/service.nix
-@@ -37,6 +37,62 @@ let
-       def // { value = lib.mkOrder unadornedFlagPriority def.value.content; }
-     else
-       def;
-+
-+  directoryType = types.nullOr (types.submodule {
-+    options = {
-+      path = mkOption {
-+        type = types.str;
-+        description = "Relative underlying service manager runtime directory path.";
-+      };
-+
-+      # NOTE: probably want to be aware of https://github.com/NixOS/nixpkgs/issues/545287
-+      user = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = "The user that owns this directory.";
-+      };
-+      group = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = "The group that owns this directory";
-+      };
-+
-+      createOnStartup = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = "Creates the directory on process startup.";
-+      };
-+
-+      removeOnShutdown = mkOption {
-+        type = types.bool;
-+        default = false;
-+        description = "Removes the directory upon process shutdown.";
-+      };
-+
-+      cleanupInterval = mkOption {
-+        type = types.nullOr (
-+          types.submodule {
-+            options = lib.genAttrs [
-+              "secconds"
-+              "minutes"
-+              "hours"
-+              "days"
-+              "weeks"
-+            ] (
-+                name:
-+                mkOption {
-+                  type = types.int;
-+                  default = 0;
-+                  description = "Cleanup interval in ${name}.";
-+                }
-+              );
-+          }
-+        );
-+        default = null;
-+        description = "How often to clean up the directory when process is running. Set to null to disable.";
-+      };
-+    };
-+  });
- in
- {
-   # https://nixos.org/manual/nixos/unstable/#modular-services
-@@ -188,6 +244,10 @@ in
-           Command used for reloading in the underlying service manager to reload.
-         '';
-       };
-+
-+      runtimeDirectory = mkOption {
-+        type = directoryType
-+      };
-     };
- 
-     notificationProtocol = mkOption {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555155
+base-commit: a66621e59aa61831b8fa335226912e981b01e580
