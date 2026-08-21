@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.django-oauth-toolkit: 3.3.0 -> 3.4.1
-Date: Fri, 21 Aug 2026 15:34:05 +0000
-Message-ID: <555105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.django-oauth-toolkit: 3.3.0 -> 3.4.1
+Date: Fri, 21 Aug 2026 15:34:06 +0000
+Message-ID: <555105.patch.319a74d09f06@nixpkgs.nixlore.dev>
+In-Reply-To: <555105@nixpkgs.nixlore.dev>
+References: <555105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555105/commits/319a74d09f0617f8c68f367ecdd8969c01b74b7c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,69 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/jazzband/django-oauth-toolkit/compare/3.3.0...3.4.1
 
 Changelog: https://github.com/jazzband/django-oauth-toolkit/blob/3.4.1/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555105
-base-commit: de505876dae44bbb3fc84dece60ba087b01b3b6f
+ .../django-oauth-toolkit/default.nix              | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-oauth-toolkit/default.nix b/pkgs/development/python-modules/django-oauth-toolkit/default.nix
+index 15a1b066e5e2..51ad16e5c39b 100644
+--- a/pkgs/development/python-modules/django-oauth-toolkit/default.nix
++++ b/pkgs/development/python-modules/django-oauth-toolkit/default.nix
+@@ -7,27 +7,30 @@
+   # propagates
+   django,
+   jwcrypto,
+-  requests,
+   oauthlib,
++  requests,
++  urllib3,
+ 
+   # tests
++  django-ninja,
+   djangorestframework,
+   pytest-cov-stub,
+   pytest-django,
+   pytest-mock,
++  pytest-xdist,
+   pytestCheckHook,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "django-oauth-toolkit";
+-  version = "3.3.0";
++  version = "3.4.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jazzband";
+     repo = "django-oauth-toolkit";
+     tag = finalAttrs.version;
+-    hash = "sha256-eRQzAFUvSgoDiP7LW/+hMrNxHuXVxY+wc/E3VU/zeXo=";
++    hash = "sha256-UsnfGOyVk5w0grG6cTgMmfo+HyrZtsER338YobLyk08=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -37,20 +40,20 @@ buildPythonPackage (finalAttrs: {
+     jwcrypto
+     oauthlib
+     requests
++    urllib3
+   ];
+ 
+   preCheck = ''
+     export DJANGO_SETTINGS_MODULE=tests.settings
+   '';
+ 
+-  # xdist is disabled right now because it can cause race conditions on high core machines
+-  # https://github.com/jazzband/django-oauth-toolkit/issues/1300
+   nativeCheckInputs = [
++    django-ninja
+     djangorestframework
+     pytest-cov-stub
+     pytest-django
+-    # pytest-xdist
+     pytest-mock
++    pytest-xdist
+     pytestCheckHook
+   ];
+ 
