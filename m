@@ -1,71 +1,49 @@
-From: "Simonas Kazlauskas" <git@kazlauskas.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/crowdsec: always attempt to restart these services
-Date: Fri, 21 Aug 2026 13:35:26 +0000
-Message-ID: <555066.patch.21cca471ff47@nixpkgs.nixlore.dev>
-In-Reply-To: <555066@nixpkgs.nixlore.dev>
-References: <555066@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] matrix-synapse: 1.158.0 -> 1.159.0, fix test
+Date: Fri, 21 Aug 2026 13:35:57 +0000
+Message-ID: <555067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555066/commits/21cca471ff476804615e1a34702717a564b70ae8
-X-GitHub-Login: nagisa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555067
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The crowdsec services can be security critical and at the same time they
-can readily fail to start whenever the networking is flaky with errors
-such as
+ChangeLog: https://github.com/element-hq/synapse/blob/release-v1.159/CHANGES.md
 
-```
-crowdsec-setup[79009]: Error: cscli hub update: failed to update hub:
-  failed http request for https://cdn-hub.crowdsec.net/crowdsecurity/master/.index.json: ...
-```
+## Things done
 
-which can easily happen during boot or system activation (despite the
-wait for network service dependency.) Similarly the firewall bouncer
-then fails to find the main crowdsec service and fails as well.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Restarts have been setup with some backoff, so that early on the
-restarts are attempted more frequently thus reducing the exposure
-duration, but decaying down to 2 minutes between restarts to avoid
-extensive resource use if the issues take a long time to resolve.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-I chose to set `Restart=always` due to security focused nature of the
-service (I personally want it running no matter what code the service
-happens to exit with.)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../modules/services/security/crowdsec-firewall-bouncer.nix  | 4 ++++
- nixos/modules/services/security/crowdsec.nix                 | 5 ++++-
- 2 files changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/security/crowdsec-firewall-bouncer.nix b/nixos/modules/services/security/crowdsec-firewall-bouncer.nix
-index ef18582a86e9..8f10e9d9ef1f 100644
---- a/nixos/modules/services/security/crowdsec-firewall-bouncer.nix
-+++ b/nixos/modules/services/security/crowdsec-firewall-bouncer.nix
-@@ -349,6 +349,10 @@ in
-               DynamicUser = true;
-               RuntimeDirectory = runtime-dir-name;
- 
-+              Restart = "always";
-+              RestartSec = 1;
-+              RestartSteps = 20;
-+              RestartMaxDelaySec = 120;
-               LockPersonality = true;
-               PrivateDevices = true;
-               ProcSubset = "pid";
-diff --git a/nixos/modules/services/security/crowdsec.nix b/nixos/modules/services/security/crowdsec.nix
-index 78d861604dad..9adc2da4d1ab 100644
---- a/nixos/modules/services/security/crowdsec.nix
-+++ b/nixos/modules/services/security/crowdsec.nix
-@@ -770,7 +770,10 @@ in
-             User = cfg.user;
-             Group = cfg.group;
-             Type = "notify";
--            RestartSec = 60;
-+            Restart = "always";
-+            RestartSec = 1;
-+            RestartSteps = 20;
-+            RestartMaxDelaySec = 120;
-             LimitNOFILE = 65536;
-             NoNewPrivileges = true;
-             LockPersonality = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/555067
+base-commit: c32ae8ea6e5db97a16c3e9ef9f6d5dbdc5f348cc
