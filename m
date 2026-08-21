@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-technove: 2.1.2 -> 2.1.3
-Date: Fri, 21 Aug 2026 15:47:45 +0000
-Message-ID: <555111.patch.395f547c68a4@nixpkgs.nixlore.dev>
-In-Reply-To: <555111@nixpkgs.nixlore.dev>
-References: <555111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.skia-pathops: adjust patches
+Date: Fri, 21 Aug 2026 15:50:48 +0000
+Message-ID: <555112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555111/commits/395f547c68a46a38c680429ea60f8d8ecc6e250a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555112
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-technove/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR adds patches for loongarch64-linux and removes patches for x86_64-darwin. Further cleanups (such as making the patch unconditional) will be done in a subsequent PR against staging.
 
-diff --git a/pkgs/development/python-modules/python-technove/default.nix b/pkgs/development/python-modules/python-technove/default.nix
-index 14d6c1fbe62d..0f68ab83a6b7 100644
---- a/pkgs/development/python-modules/python-technove/default.nix
-+++ b/pkgs/development/python-modules/python-technove/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "python-technove";
--  version = "2.1.2";
-+  version = "2.1.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Moustachauve";
-     repo = "pytechnove";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Hbwrfib+ugjpYnVCuZZfbr+9eBeLN4q7WE5G2xGD0nk=";
-+    hash = "sha256-8POreYBoGBKBsN+4EA7wenj90hKgqgFi1sfMp3S4/7Q=";
-   };
- 
-   build-system = [ poetry-core ];
+## Things done
+
+- Built on platform:
+  - [x] loongarch64-linux
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555112
+base-commit: 6a1cea1af08304599caf7991cac2041cc5b03b31
