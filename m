@@ -1,27 +1,27 @@
-From: "prescientmoon" <prescientmoon@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] (Draft) NixOS vars
-Date: Fri, 21 Aug 2026 13:45:46 +0000
-Message-ID: <547171.rc3830699142@nixpkgs.nixlore.dev>
-In-Reply-To: <547171.rc3821198541@nixpkgs.nixlore.dev>
-References: <547171@nixpkgs.nixlore.dev> <547171.rc3821198541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] email: fix version, modernize
+Date: Fri, 21 Aug 2026 13:47:51 +0000
+Message-ID: <547249.rc3830716569@nixpkgs.nixlore.dev>
+In-Reply-To: <547249.rc3827827861@nixpkgs.nixlore.dev>
+References: <547249@nixpkgs.nixlore.dev> <547249.rc3827827861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#discussion_r3830699142
-X-GitHub-Login: prescientmoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547249#discussion_r3830716569
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/generate.py b/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/generate.py
-> @@ -0,0 +1,153 @@
+> diff --git a/pkgs/by-name/em/email/package.nix b/pkgs/by-name/em/email/package.nix
+> @@ -6,37 +6,28 @@
 > [...]
-> +                            config,
-> +                            dep,
-> +                            file,
-> +                            in_dir / dep_name / file.name,
-> +                        )
-> +                    except subprocess.CalledProcessError as e:
-> +                        raise SecretsError(
-> +                            f"Error getting '{entry}/{file.name}': {e.stderr}"
+> -  eMailSrc = fetchFromGitHub {
+> -    owner = "deanproxy";
+> -    repo = "eMail";
+> -    rev = "7d23c8f508a52bd8809e2af4290417829b6bb5ae";
+> -    sha256 = "1cxxzhm36civ6vjdgrk7mfmlzkih44kdii6l2xgy4r434s8rzcpn";
+> -  };
+> +stdenv.mkDerivation {
+> +  pname = "email-git";
 
-Thanks
+Does it matter that there's a Haskell package with the same `pname`?
