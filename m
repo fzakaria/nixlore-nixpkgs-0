@@ -1,43 +1,51 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "justkrysteq" <justkrysteq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-compute-runtime: 26.27.39122.11 -> 26.31.39395.13
-Date: Fri, 21 Aug 2026 19:02:31 +0000
-Message-ID: <555115.c5374073861@nixpkgs.nixlore.dev>
-In-Reply-To: <555115@nixpkgs.nixlore.dev>
-References: <555115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zennotes-desktop: 2.31.0 -> 2.35.0, electron 41 -> 42
+Date: Fri, 21 Aug 2026 19:04:29 +0000
+Message-ID: <555166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555115#issuecomment-5374073861
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555166
+X-GitHub-Login: justkrysteq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Update to v2.35.0, changelog: https://github.com/ZenNotes/zennotes/releases/tag/v2.35.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+Update Electron to 42, because 41 is being removed because it is EOL, see #555100 
 
-Command: `nixpkgs-review pr 555115`
-Commit: [`6fb2ce33cef4402e4e1a93ba7812d3a56e4120bd`](https://github.com/NixOS/nixpkgs/commit/6fb2ce33cef4402e4e1a93ba7812d3a56e4120bd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6fb2ce33cef4402e4e1a93ba7812d3a56e4120bd..pull/555115/head))
-Merge: [`cfecb39655bea0faa3357f9d78888cc4630b7cf4`](https://github.com/NixOS/nixpkgs/commit/cfecb39655bea0faa3357f9d78888cc4630b7cf4)
+Note: upstream uses electron 41.2.1, but I've built and tested the package and everything seems to work fine. I would like input on this from the upstream author @adibhanna if possible.
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/32500609571/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- generic-sycl-components
-- intel-compute-runtime
-- intel-llvm
-- intelLlvmStdenv
-- oneMath
-- onedpl
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/555166
+base-commit: a41b27f577ab6d240d3aae7593d853ad2d380512
