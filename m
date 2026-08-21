@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] ffmpeg: fix loongarch64-linux build
-Date: Fri, 21 Aug 2026 09:42:58 +0000
-Message-ID: <554996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg: fix loongarch64-linux build
+Date: Fri, 21 Aug 2026 09:42:59 +0000
+Message-ID: <554996.patch.d2a3c3fd4014@nixpkgs.nixlore.dev>
+In-Reply-To: <554996@nixpkgs.nixlore.dev>
+References: <554996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554996/commits/d2a3c3fd40140155181f663969e8c721c33f2b71
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #551270.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 98e164f1593492287a2b33317bf1a5d6f72771e5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/554996
-base-commit: fdbc04773902835c530f1cc02408e1bae6a14e05
+ pkgs/development/libraries/ffmpeg/generic.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+index 91eff80b0b17..b7fc47c572f9 100644
+--- a/pkgs/development/libraries/ffmpeg/generic.nix
++++ b/pkgs/development/libraries/ffmpeg/generic.nix
+@@ -453,6 +453,15 @@ stdenv.mkDerivation (
+       ++ optionals (lib.versionAtLeast version "5.1") [
+         ./nvccflags-cpp14.patch
+       ]
++      ++ optionals (lib.versionAtLeast version "8.1.2" && stdenv.hostPlatform.isLoongArch64) [
++        # https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/23825 (merged, but not backported to 8.1.x or 9.0.x)
++        # As git.ffmpeg.org deploys Anubis, we cannot fetch this patch reliably from there.
++        # So instead, we fetch it from Debian.
++        (fetchpatch2 {
++          url = "https://salsa.debian.org/multimedia-team/ffmpeg/-/raw/d52aea25bc9123bfaf61f7a7e5a0d9da01c8788d/debian/patches/0001-swscale-loongarch-fix-buffer-underflow-in-yuv2plane1.patch";
++          hash = "sha256-QRkb7z4Btyd9ZgV/1hh6Fb87IhkygFgVDqQdloXKL6Q=";
++        })
++      ]
+       ++ optionals (lib.versionAtLeast version "7.0" && lib.versionOlder version "7.1.4") [
+         (fetchpatch2 {
+           name = "unbreak-hardcoded-tables.patch";
