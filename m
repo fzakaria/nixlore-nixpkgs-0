@@ -1,27 +1,20 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] email: fix version, modernize
-Date: Fri, 21 Aug 2026 14:14:06 +0000
-Message-ID: <547249.rc3830932396@nixpkgs.nixlore.dev>
-In-Reply-To: <547249.rc3827827861@nixpkgs.nixlore.dev>
-References: <547249@nixpkgs.nixlore.dev> <547249.rc3827827861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jagex-launcher: init at 0.1.8
+Date: Fri, 21 Aug 2026 14:59:02 +0000
+Message-ID: <547255.c5371569167@nixpkgs.nixlore.dev>
+In-Reply-To: <547255@nixpkgs.nixlore.dev>
+References: <547255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547249#discussion_r3830932396
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547255#issuecomment-5371569167
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/em/email/package.nix b/pkgs/by-name/em/email/package.nix
-> @@ -6,37 +6,28 @@
-> [...]
-> -  eMailSrc = fetchFromGitHub {
-> -    owner = "deanproxy";
-> -    repo = "eMail";
-> -    rev = "7d23c8f508a52bd8809e2af4290417829b6bb5ae";
-> -    sha256 = "1cxxzhm36civ6vjdgrk7mfmlzkih44kdii6l2xgy4r434s8rzcpn";
-> -  };
-> +stdenv.mkDerivation {
-> +  pname = "email-git";
+@Orbsa I gave it a quick test earlier, but RuneLite failed to launch. Is it trying to download its own AppImage at runtime?
+(`~/.local/share/Jagex Launcher/games/runelite/RuneLite.AppImage`)
 
-Nope, the same `pname` can appear multiple times.
+Also, we probably need to disable the launcher's self-updater, otherwise logins will break as soon as an upstream update is released.
+
+(0.1.6 is latest available)
