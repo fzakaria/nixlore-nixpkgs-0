@@ -1,15 +1,15 @@
-From: "iliana" <iliana@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bluesky-pds: Regular crashes from better_sqlite3
-Date: Fri, 21 Aug 2026 20:42:22 +0000
-Message-ID: <554101.c5375192051@nixpkgs.nixlore.dev>
-In-Reply-To: <554101@nixpkgs.nixlore.dev>
-References: <554101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] luaPackages.lua-resty-core: 0.1.32 -> 0.1.34rc3 (fix nixosTests.nginx-lua)
+Date: Fri, 21 Aug 2026 20:47:56 +0000
+Message-ID: <554357.merged.1787345276@nixpkgs.nixlore.dev>
+In-Reply-To: <554357@nixpkgs.nixlore.dev>
+References: <554357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554101#issuecomment-5375192051
-X-GitHub-Login: iliana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554357
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also hit this in a test on 26.05; should #554232 be backported?
+Merged into master as 0f7322b464c22f7d2f95048054fb722281bfb0fc.
