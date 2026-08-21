@@ -1,49 +1,141 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] umbriel, xdg-desktop-portal-umbriel, nixos/umbriel: init
-Date: Fri, 21 Aug 2026 21:44:41 +0000
-Message-ID: <555208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] umbriel: init at 0-unstable-2026-08-22
+Date: Fri, 21 Aug 2026 21:44:42 +0000
+Message-ID: <555208.patch.d162ddfb1d06@nixpkgs.nixlore.dev>
+In-Reply-To: <555208@nixpkgs.nixlore.dev>
+References: <555208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555208/commits/d162ddfb1d0677556466c09b9243132a3786c6c7
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds umbriel(https://github.com/noctalia-dev/umbriel) along with its associated xdg desktop portal(https://github.com/noctalia-dev/xdg-desktop-portal-umbriel), and a module to set up the session with the portal.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555208
-base-commit: 3016297dcfbe46f73f8b0add912d630ed274ffd2
+ pkgs/by-name/um/umbriel/package.nix | 116 ++++++++++++++++++++++++++++
+ 1 file changed, 116 insertions(+)
+ create mode 100644 pkgs/by-name/um/umbriel/package.nix
+
+diff --git a/pkgs/by-name/um/umbriel/package.nix b/pkgs/by-name/um/umbriel/package.nix
+new file mode 100644
+index 000000000000..a3ed1b57eb24
+--- /dev/null
++++ b/pkgs/by-name/um/umbriel/package.nix
+@@ -0,0 +1,116 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  wayland-scanner,
++  wayland,
++  wayland-protocols,
++  wlroots_0_20,
++  libxkbcommon,
++  libinput,
++  pixman,
++  cairo,
++  pango,
++  libGL,
++  libdrm,
++  libgbm,
++  libxcb,
++  libxcb-wm,
++  lcms2,
++  jemalloc,
++  tomlplusplus,
++  nlohmann_json,
++  xwayland-satellite,
++  makeBinaryWrapper,
++  versionCheckHook,
++  unstableGitUpdater,
++}:
++stdenv.mkDerivation {
++  pname = "umbriel";
++  version = "0-unstable-2026-08-23";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "noctalia-dev";
++    repo = "umbriel";
++    # No tagged releases yet
++    rev = "8650637f6fdb3cb78022a4560f5f34861439dbad";
++    fetchSubmodules = true;
++    hash = "sha256-WSTWPuF6KkSaO+zudERJCuga4BQzIH/RJdpvpkLVH4Q=";
++  };
++
++  nativeBuildInputs = [
++    makeBinaryWrapper
++    meson
++    ninja
++    pkg-config
++    wayland-scanner
++  ];
++
++  buildInputs = [
++    wayland
++    wayland-protocols
++    wayland-scanner
++    wlroots_0_20
++    libxkbcommon
++    libinput
++    pixman
++    tomlplusplus
++    libGL
++    nlohmann_json
++    libdrm
++    libgbm
++    libxcb
++    libxcb-wm
++    lcms2
++    jemalloc
++    cairo
++    pango
++  ];
++
++  mesonBuildType = "release";
++
++  mesonInstallFlags = [ "--skip-subprojects" ];
++
++  postInstall = ''
++    if [ -f "$out/share/wayland-sessions/umbriel.desktop" ]; then
++      substituteInPlace "$out/share/wayland-sessions/umbriel.desktop" \
++        --replace-fail 'Exec=start-umbriel' "Exec=$out/bin/start-umbriel"
++    fi
++    wrapProgram $out/bin/umbriel \
++      --prefix PATH : ${lib.makeBinPath [ xwayland-satellite ]}
++  '';
++
++  doCheck = true;
++
++  # Set up to version check below, but currently it's untagged so the version doesn't match.
++  # On first release, set this to true make the version check run.
++  doInstallCheck = false;
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = "--version";
++
++  passthru = {
++    providedSessions = [ "umbriel" ];
++    updateScript = unstableGitUpdater { };
++  };
++
++  meta = {
++    description = "Wayland compositor built on wlroots and SceneFX";
++    homepage = "https://docs.noctalia.dev/umbriel/";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    mainProgram = "umbriel";
++    maintainers = with lib.maintainers; [
++      pyrox0
++      samiser
++    ];
++  };
++}
