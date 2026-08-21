@@ -1,19 +1,22 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] yaziPlugins: update on 2026-08-20
-Date: Fri, 21 Aug 2026 03:58:09 +0000
-Message-ID: <554809.r4989550814@nixpkgs.nixlore.dev>
-In-Reply-To: <554809@nixpkgs.nixlore.dev>
-References: <554809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 8.21.0 -> 8.24.0
+Date: Fri, 21 Aug 2026 03:58:26 +0000
+Message-ID: <554794.c5365011684@nixpkgs.nixlore.dev>
+In-Reply-To: <554794@nixpkgs.nixlore.dev>
+References: <554794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554809#pullrequestreview-4989550814
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554794#issuecomment-5365011684
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yeah, it is a common problem, it seems related to pnpm11, it does more stuff / is heavier, I have been building pnpmDeps separately or changing config/params to build locally. CI seems to build just fine, they have more power.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: XYenon <XYenon@users.noreply.github.com>
+To build locally sometimes I do
+```nix
+prePnpmInstall = ''
+  pnpm config set fetch-timeout 1800000
+'';
+```
