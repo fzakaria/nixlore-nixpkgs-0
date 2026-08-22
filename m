@@ -1,49 +1,49 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atlantis: 0.44.0 -> 0.47.1
-Date: Sat, 22 Aug 2026 17:30:30 +0000
-Message-ID: <555457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atlantis: 0.44.0 -> 0.47.1
+Date: Sat, 22 Aug 2026 17:30:31 +0000
+Message-ID: <555457.patch.c6ff3b6b9090@nixpkgs.nixlore.dev>
+In-Reply-To: <555457@nixpkgs.nixlore.dev>
+References: <555457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555457/commits/c6ff3b6b9090f84c878b76c6b92953c2cc490f68
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/runatlantis/atlantis/releases/tag/v0.47.1 (cherry picked from commit 6195b57d6a3af4e604862f6428d98467cadc8011)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+changelog: https://github.com/runatlantis/atlantis/releases/tag/v0.47.1
+(cherry picked from commit 6195b57d6a3af4e604862f6428d98467cadc8011)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555457
-base-commit: d3c5030c1ba35e02efd7a77ff3350c052eec8cb5
+ pkgs/by-name/at/atlantis/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/at/atlantis/package.nix b/pkgs/by-name/at/atlantis/package.nix
+index d7cbb985ef41..eb599a7e5a92 100644
+--- a/pkgs/by-name/at/atlantis/package.nix
++++ b/pkgs/by-name/at/atlantis/package.nix
+@@ -7,13 +7,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "atlantis";
+-  version = "0.44.0";
++  version = "0.47.1";
+ 
+   src = fetchFromGitHub {
+     owner = "runatlantis";
+     repo = "atlantis";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZHd/RSzFXbcZ7324Bbgtx681zwdHi5xYgqVlTR4glHY=";
++    hash = "sha256-GNHu6nZijSd+kluqWTYrmUZubGmicXQdzChXnJbXCyw=";
+   };
+ 
+   ldflags = [
+@@ -21,7 +21,7 @@ buildGoModule (finalAttrs: {
+     "-X=main.date=1970-01-01T00:00:00Z"
+   ];
+ 
+-  vendorHash = "sha256-hxgujZGbcEelOpoy7eCnbrypXraN7aPe8Ox81kkg3gs=";
++  vendorHash = "sha256-TmKoUcX4nbrJtSpuzI7uTEzcpRo3K3xM8QjyjogklO0=";
+ 
+   subPackages = [ "." ];
+ 
