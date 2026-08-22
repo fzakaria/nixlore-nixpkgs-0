@@ -1,74 +1,22 @@
-From: =?utf-8?q?Tom=C3=A1s_Rivera?= <tomas.riveral@icloud.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chroncal: init at 0.7.12
-Date: Sat, 22 Aug 2026 10:10:25 +0000
-Message-ID: <555349.patch.3ae1af9506ba@nixpkgs.nixlore.dev>
-In-Reply-To: <555349@nixpkgs.nixlore.dev>
-References: <555349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] amf-headers: 1.5.0 -> 1.5.2
+Date: Sat, 22 Aug 2026 10:10:39 +0000
+Message-ID: <555345.r4999914767@nixpkgs.nixlore.dev>
+In-Reply-To: <555345@nixpkgs.nixlore.dev>
+References: <555345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555349/commits/3ae1af9506ba9d612a75a1c5f3981516a7277978
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555345#pullrequestreview-4999914767
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chroncal/package.nix | 49 ++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/ch/chroncal/package.nix
-
-diff --git a/pkgs/by-name/ch/chroncal/package.nix b/pkgs/by-name/ch/chroncal/package.nix
-new file mode 100644
-index 000000000000..0c0faf57a21d
---- /dev/null
-+++ b/pkgs/by-name/ch/chroncal/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  versionCheckHook,
-+  writableTmpDirAsHomeHook,
-+  stdenv,
-+}:
-+buildGoModule (finalAttrs: {
-+  pname = "chroncal";
-+  version = "0.7.12";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "DouglasdeMoura";
-+    repo = "chroncal";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-N3VHM5b06UNKBMGEi3txlm/XY+sq3ic+nCEAzugz+zs=";
-+  };
-+
-+  vendorHash = "sha256-kkorYX/WY/IHCAZExfkUVBxb8wl9kae8CWd+WVD9Q8k=";
-+
-+  nativeBuildInputs = [
-+    writableTmpDirAsHomeHook # multiple tests need a writable $HOME for the database
-+  ];
-+
-+  ldflags = [
-+    "-X main.version=${finalAttrs.version}"
-+  ];
-+
-+  doCheck = stdenv.hostPlatform.isLinux; # some tests need local networking and some doesn't use correctly writableTmpDirAsHomeHook
-+
-+  doInstallCheck = true;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Terminal-first calendar, todo, and journal manager with iCalendar support and CalDAV sync";
-+    homepage = "https://github.com/DouglasdeMoura/chroncal";
-+    changelog = "https://github.com/DouglasdeMoura/chroncal/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ tomasrivera ];
-+    mainProgram = "chroncal";
-+  };
-+})
+The PR's base branch is set to `staging-26.05`, but 8 commits from the `release-26.05` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `release-26.05` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-26.05` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-26.05 HEAD) $(git merge-base upstream/release-26.05 HEAD)
+  git rebase --onto 7fd8dd05192e448a10d4509c41426057bbcd423d 6e8f89dec8899f59f3fd66a105f4110132c024db
+  git push --force-with-lease
+  ```
