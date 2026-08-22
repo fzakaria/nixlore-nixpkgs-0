@@ -1,12 +1,12 @@
 From: "zinzilulo" <zinzilulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] gnat{13, 14, 15, 16}, gprbuild, gprbuild-boot, gnatcoll, gpr2, alire, gnatprove: fix build on aarch64-darwin
-Date: Sat, 22 Aug 2026 12:59:53 +0000
-Message-ID: <539937.rc3836084992@nixpkgs.nixlore.dev>
+Date: Sat, 22 Aug 2026 13:36:01 +0000
+Message-ID: <539937.rc3836146124@nixpkgs.nixlore.dev>
 In-Reply-To: <539937.rc3835930141@nixpkgs.nixlore.dev>
 References: <539937@nixpkgs.nixlore.dev> <539937.rc3835930141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539937#discussion_r3836084992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539937#discussion_r3836146124
 X-GitHub-Login: zinzilulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,15 @@ Content-Transfer-Encoding: 8bit
 > -in
 > +  gprconfig_kb = stdenv.mkDerivation (finalAttrs: {
 
-> Uhhh, would you be able to install that in the postPatch phase of the `applyPatches` derivation?
+```nix
+  applyPatches = lib.extendMkDerivation {
+        # ...
+        # unconditionally disable phases that are we don't want
+        phases = [
+          "unpackPhase"
+          "patchPhase"
+          "installPhase"
+        ];
+```
 
-I see. Will change that.
+Since postPatchPhase is disabled by applyPatches, should I override installPhase instead?
