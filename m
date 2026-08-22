@@ -1,38 +1,45 @@
 From: "phaer" <phaer@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] signal-export: 3.9.0 -> 3.9.2
-Date: Sat, 22 Aug 2026 07:27:31 +0000
-Message-ID: <555311.patch.da49bec53ed7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] signal-export: enable tests
+Date: Sat, 22 Aug 2026 07:27:32 +0000
+Message-ID: <555311.patch.7a10920939c4@nixpkgs.nixlore.dev>
 In-Reply-To: <555311@nixpkgs.nixlore.dev>
 References: <555311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555311/commits/da49bec53ed760b6035f8a5b01c74bb2953bc62d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555311/commits/7a10920939c4b75a673fa02b2256a9822948ea99
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/signal-export/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/si/signal-export/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/by-name/si/signal-export/package.nix b/pkgs/by-name/si/signal-export/package.nix
-index 7d212d3d71d9..721106fa5f67 100644
+index 721106fa5f67..0108672da84a 100644
 --- a/pkgs/by-name/si/signal-export/package.nix
 +++ b/pkgs/by-name/si/signal-export/package.nix
-@@ -7,13 +7,13 @@
+@@ -3,6 +3,7 @@
+   python3,
+   fetchPypi,
+   nix-update-script,
++  writableTmpDirAsHomeHook,
+ }:
  
  python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "signal-export";
--  version = "3.9.0";
-+  version = "3.9.2";
-   pyproject = true;
+@@ -30,6 +31,14 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     sqlcipher3-wheels
+   ];
  
-   src = fetchPypi {
-     inherit (finalAttrs) version;
-     pname = "signal_export";
--    hash = "sha256-iJfbeY1xVWsg95TpZqauTyy9uywWp6jZAdMlZaPDDmQ=";
-+    hash = "sha256-ZAQ/qGpNzlpvFMIxKCDhtm5sez0tATY+l+jvXWaNbIc=";
-   };
++  nativeCheckInputs = [
++    python3.pkgs.pytestCheckHook
++    # tests/test_overwrite.py asserts that Path.home() exists
++    writableTmpDirAsHomeHook
++  ];
++
++  pythonImportsCheck = [ "sigexport" ];
++
+   passthru.updateScript = nix-update-script { };
  
-   build-system = with python3.pkgs; [
+   meta = {
