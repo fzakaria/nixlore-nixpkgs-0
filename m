@@ -1,12 +1,12 @@
 From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/murmur: PrivatePIDs
-Date: Sat, 22 Aug 2026 00:06:36 +0000
-Message-ID: <555242.patch.a1ec3ab9c957@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/murmur: Encapsulate process in a dedicated root
+Date: Sat, 22 Aug 2026 00:06:37 +0000
+Message-ID: <555242.patch.b196c05e51a3@nixpkgs.nixlore.dev>
 In-Reply-To: <555242@nixpkgs.nixlore.dev>
 References: <555242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555242/commits/a1ec3ab9c9570b3ef9a0ece84ce875d4f32174ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555242/commits/b196c05e51a386270cad9d29b015126e9d1fc856
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,18 +14,48 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
- nixos/modules/services/networking/murmur.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/services/networking/murmur.nix | 18 +++++++++++++++++-
+ 1 file changed, 17 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/networking/murmur.nix b/nixos/modules/services/networking/murmur.nix
-index c4988576c234..b48b4c1b6095 100644
+index b48b4c1b6095..cb85b5e853f0 100644
 --- a/nixos/modules/services/networking/murmur.nix
 +++ b/nixos/modules/services/networking/murmur.nix
-@@ -380,6 +380,7 @@ in
-         NoNewPrivileges = true;
-         PrivateDevices = true;
-         PrivateMounts = true;
-+        PrivatePIDs = true;
-         PrivateTmp = true;
-         PrivateUsers = true;
-         ProcSubset = "pid";
+@@ -366,13 +366,28 @@ in
+         Restart = "always";
+         LogsDirectory = lib.mkIf cfg.logToFile "murmur";
+         LogsDirectoryMode = "0750";
+-        RuntimeDirectory = "murmur";
++        RuntimeDirectory = [
++          "murmur"
++          "murmur/rootdir"
++          "murmur/files"
++        ];
+         RuntimeDirectoryMode = "0700";
+         User = cfg.user;
+         Group = cfg.group;
+ 
+         # service hardening
+         AmbientCapabilities = "CAP_NET_BIND_SERVICE";
++        BindPaths = [
++          cfg.stateDir
++          "/run/murmur/files:/run/murmur"
++        ]
++        ++ lib.optional cfg.logToFile "/var/log/murmur";
++        BindReadOnlyPaths = [
++          builtins.storeDir
++          "${config.security.pki.caBundle}:/etc/ssl/certs/ca-certificates.crt"
++          "/etc/resolv.conf"
++        ]
++        ++ lib.optional (cfg.tls.useACMEHost != null) "${acmeHostDir}";
+         CapabilityBoundingSet = "CAP_NET_BIND_SERVICE";
+         LockPersonality = true;
+         MemoryDenyWriteExecute = true;
+@@ -403,6 +418,7 @@ in
+         RestrictNamespaces = true;
+         RestrictSUIDSGID = true;
+         RestrictRealtime = true;
++        RootDirectory = "/run/murmur/rootdir";
+         SocketBindAllow = [
+           "${toString cfg.port}"
+         ];
