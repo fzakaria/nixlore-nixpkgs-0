@@ -1,35 +1,45 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.huaweicloudsdk: update script permission
-Date: Sat, 22 Aug 2026 08:47:40 +0000
-Message-ID: <555332.patch.6cb1c4a7210d@nixpkgs.nixlore.dev>
-In-Reply-To: <555332@nixpkgs.nixlore.dev>
-References: <555332@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ftxui:_6.1.9_=E2=86=92_7.0.3,_json-tui:_1.4.1_?= =?utf-8?q?=E2=86=92_1.4.2?=
+Date: Sat, 22 Aug 2026 08:50:06 +0000
+Message-ID: <555330.c5379404282@nixpkgs.nixlore.dev>
+In-Reply-To: <555330@nixpkgs.nixlore.dev>
+References: <555330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555332/commits/6cb1c4a7210d339fa04f4d211eb6aa001722187d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555330#issuecomment-5379404282
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/huaweicloudsdk/update.sh | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
- mode change 100644 => 100755 pkgs/development/python-modules/huaweicloudsdk/update.sh
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/huaweicloudsdk/update.sh b/pkgs/development/python-modules/huaweicloudsdk/update.sh
-old mode 100644
-new mode 100755
-index 6c53e5068dc4..a0620fbbd534
---- a/pkgs/development/python-modules/huaweicloudsdk/update.sh
-+++ b/pkgs/development/python-modules/huaweicloudsdk/update.sh
-@@ -44,7 +44,8 @@ mapfile -t services < <(
-   find "$repo_root" -maxdepth 1 -mindepth 1 -type d -name 'huaweicloud-sdk-*' \
-     -printf '%f\n' \
-   | sed 's/^huaweicloud-sdk-//' \
--  | sort
-+  | sort \
-+  | grep -vE '^(all|codecheck|core)$'
- )
- 
- if [ "${#services[@]}" -eq 0 ]; then
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 555330`
+Commit: [`704d99515e28764a2a28c5b3bcbe86139ef8adcc`](https://github.com/NixOS/nixpkgs/commit/704d99515e28764a2a28c5b3bcbe86139ef8adcc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/704d99515e28764a2a28c5b3bcbe86139ef8adcc..pull/555330/head))
+Merge: [`d979141cb0009740157d4cbc2dda65ba797a6eb3`](https://github.com/NixOS/nixpkgs/commit/d979141cb0009740157d4cbc2dda65ba797a6eb3)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/32563118001/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- ftxui
+- json-tui
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- ftxui
+- json-tui
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- ftxui
+- json-tui
