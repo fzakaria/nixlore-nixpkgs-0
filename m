@@ -1,10 +1,12 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "PhiliPdB" <phlpdbrn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rapidraw: 1.6.1 -> 1.6.2
-Date: Sat, 22 Aug 2026 13:26:48 +0000
-Message-ID: <555399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rapidraw: 1.6.1 -> 1.6.2
+Date: Sat, 22 Aug 2026 13:26:49 +0000
+Message-ID: <555399.patch.4686889793c5@nixpkgs.nixlore.dev>
+In-Reply-To: <555399@nixpkgs.nixlore.dev>
+References: <555399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555399/commits/4686889793c5e270eb35c60a3d688f5d91efac96
 X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,67 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/CyberTimon/RapidRAW/releases/tag/v1.6.2
 Diff: https://github.com/CyberTimon/RapidRAW/compare/v1.6.1...v1.6.2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555399
-base-commit: 784bf0430e3c9a41d1a551c5c726f07c2be01468
+ pkgs/by-name/ra/rapidraw/package.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ra/rapidraw/package.nix b/pkgs/by-name/ra/rapidraw/package.nix
+index a66e04af2b31..f364626768a2 100644
+--- a/pkgs/by-name/ra/rapidraw/package.nix
++++ b/pkgs/by-name/ra/rapidraw/package.nix
+@@ -33,6 +33,7 @@
+   dbus,
+   gvfs,
+   libheif,
++  libgphoto2,
+   glib-networking,
+   nodejs_24,
+   npmHooks,
+@@ -43,16 +44,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rapidraw";
+-  version = "1.6.1";
++  version = "1.6.2";
+ 
+   src = fetchFromGitHub {
+     owner = "CyberTimon";
+     repo = "RapidRAW";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+sV8XRK+rBVKB6AdoGuz7q6bYtz8HwnVZghK3JjGFes=";
++    hash = "sha256-5jMjXTdBeukxk7e+ls7CdjIqmY14nZ9LlUj71fjvbrg=";
+   };
+ 
+-  cargoHash = "sha256-QItJQ7POtH+SRr5pyLJAWD4wx+fRpx1JI/KK6KIgNT8=";
++  cargoHash = "sha256-iWff7FCWrhhbS0UntseJTCRtLr6ElB8wQWoV0ZndaOA=";
+ 
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+@@ -66,6 +67,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     nodejs_24
+     npmHooks.npmConfigHook
+     cargo-tauri.hook
++    rustPlatform.bindgenHook
+     writableTmpDirAsHomeHook
+   ];
+ 
+@@ -96,6 +98,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     libheif
+     onnxruntime
+     wrapGAppsHook4
++    libgphoto2
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [
+     webkitgtk_4_1
+@@ -119,6 +122,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail 'if !is_valid' 'if false'
+   '';
+ 
++  tauriBuildFlags = [
++    "--features"
++    "tethering"
++  ];
++
+   dontWrapGApps = true;
+ 
+   env = {
