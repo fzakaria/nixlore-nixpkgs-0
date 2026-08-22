@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dataform: 3.0.64 -> 3.0.65
-Date: Sat, 22 Aug 2026 09:19:32 +0000
-Message-ID: <555329.merged.1787390372@nixpkgs.nixlore.dev>
-In-Reply-To: <555329@nixpkgs.nixlore.dev>
-References: <555329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.skia-pathops: adjust patches
+Date: Sat, 22 Aug 2026 09:20:18 +0000
+Message-ID: <555112.c5379518007@nixpkgs.nixlore.dev>
+In-Reply-To: <555112@nixpkgs.nixlore.dev>
+References: <555112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555329
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555112#issuecomment-5379518007
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 624208505b733d4bc704b968004a82af32d45c3b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555112 --package python3Packages.skia-pathops`
+Commit: `71ad6db3548e7c3d3f4bd671cf0a423856500e90`
+
+---
+### `loongarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python3Packages.skia-pathops
