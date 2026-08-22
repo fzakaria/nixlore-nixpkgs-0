@@ -1,15 +1,16 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/crab-hole: Add `openFirewall` option to `services.crab-hole`
-Date: Fri, 21 Aug 2026 15:29:24 +0000
-Message-ID: <545002.merged.1787326164@nixpkgs.nixlore.dev>
-In-Reply-To: <545002@nixpkgs.nixlore.dev>
-References: <545002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powershell: 7.6.3 -> 7.6.4
+Date: Sat, 22 Aug 2026 22:46:50 +0000
+Message-ID: <545012.c5382999735@nixpkgs.nixlore.dev>
+In-Reply-To: <545012@nixpkgs.nixlore.dev>
+References: <545012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545002
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545012#issuecomment-5382999735
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as deffda9d63b04c01b286ef7b3bdc32010ac793c7.
+Successfully created backport PR for `release-26.05`:
+- #555530
