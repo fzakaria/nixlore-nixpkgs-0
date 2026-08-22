@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.accelerate: speed up tests by using pytest-xdist
-Date: Sat, 22 Aug 2026 19:41:24 +0000
-Message-ID: <554580.c5382246846@nixpkgs.nixlore.dev>
-In-Reply-To: <554580@nixpkgs.nixlore.dev>
-References: <554580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.6.8 -> 4.7.2
+Date: Sat, 22 Aug 2026 19:42:04 +0000
+Message-ID: <554800.c5382249587@nixpkgs.nixlore.dev>
+In-Reply-To: <554800@nixpkgs.nixlore.dev>
+References: <554800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554580#issuecomment-5382246846
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554800#issuecomment-5382249587
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, good try, but it looks flaky unfortunately :/
+I think we want to change the lockfile to the old lock format as the linked yarn-berry PR is pretty stale.
