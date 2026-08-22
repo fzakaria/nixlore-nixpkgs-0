@@ -1,32 +1,24 @@
-From: "klea" <klea@iwnp.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ioq3-scion: Fix invalid unstable version scheme
-Date: Sat, 22 Aug 2026 09:54:19 +0000
-Message-ID: <555343.patch.531f0dc2429d@nixpkgs.nixlore.dev>
-In-Reply-To: <555343@nixpkgs.nixlore.dev>
-References: <555343@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pythonPackages.prefect: 3.7.0 -> 3.8.3
+Date: Sat, 22 Aug 2026 09:54:25 +0000
+Message-ID: <555344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555343/commits/531f0dc2429d932c963a5d3c1d207363a4f96fe7
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555344
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Per https://github.com/NixOS/nixpkgs/issues/541820
----
- pkgs/by-name/io/ioq3-scion/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #555018.
 
-diff --git a/pkgs/by-name/io/ioq3-scion/package.nix b/pkgs/by-name/io/ioq3-scion/package.nix
-index c5e07544da3d..c400c479b4ae 100644
---- a/pkgs/by-name/io/ioq3-scion/package.nix
-+++ b/pkgs/by-name/io/ioq3-scion/package.nix
-@@ -7,7 +7,7 @@
- }:
- ioquake3.overrideAttrs (old: {
-   pname = "ioq3-scion";
--  version = "unstable-2024-12-14";
-+  version = "0-unstable-2024-12-14";
-   buildInputs = old.buildInputs ++ [
-     pan-bindings
-     libsodium
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555344
+base-commit: 6e8f89dec8899f59f3fd66a105f4110132c024db
