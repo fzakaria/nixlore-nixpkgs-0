@@ -1,49 +1,30 @@
-From: "ern775" <eren.demir2479090@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dopamine: 3.0.7 -> 3.0.9
-Date: Sat, 22 Aug 2026 12:42:26 +0000
-Message-ID: <555384.patch.fa7c6b824be9@nixpkgs.nixlore.dev>
-In-Reply-To: <555384@nixpkgs.nixlore.dev>
-References: <555384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simpleBuildTool: 2.0.6 -> 2.0.7
+Date: Sat, 22 Aug 2026 12:43:28 +0000
+Message-ID: <555381.c5380480371@nixpkgs.nixlore.dev>
+In-Reply-To: <555381@nixpkgs.nixlore.dev>
+References: <555381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555384/commits/fa7c6b824be98ba2436d943a8aeab39deae26968
-X-GitHub-Login: ern775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555381#issuecomment-5380480371
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dopamine/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@agilesteel wants to merge this PR.
 
-diff --git a/pkgs/by-name/do/dopamine/package.nix b/pkgs/by-name/do/dopamine/package.nix
-index 9a1eecaf52e4..1f1a8bbe5aa5 100644
---- a/pkgs/by-name/do/dopamine/package.nix
-+++ b/pkgs/by-name/do/dopamine/package.nix
-@@ -10,7 +10,7 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "dopamine";
--  version = "3.0.7";
-+  version = "3.0.9";
- 
-   # needed to upgrade better-sqlite3 in npmConfigHook
-   src = applyPatches {
-@@ -18,7 +18,7 @@ buildNpmPackage (finalAttrs: {
-       owner = "digimezzo";
-       repo = "dopamine";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-zYuf5BIQaxTqHBXWX1PLghGR5WmwtnSxTYrNosVFebc=";
-+      hash = "sha256-2I/xGuBFGtSCKWaM5J574tk1c1yxgCo1fnJr/uGPq2c=";
-     };
-     patches = [
-       # register-scheme contains install scripts, but has no lockfile
-@@ -32,7 +32,7 @@ buildNpmPackage (finalAttrs: {
-     ];
-   };
- 
--  npmDepsHash = "sha256-m5y8TmOUAUf2IE87b73hFe2vj/uRAqFGgfuy3vkUX/s=";
-+  npmDepsHash = "sha256-LaHqS36bMN/kkb6+3GpmTOTAEaEMH3yy04jM3OfR+1k=";
- 
-   nativeBuildInputs = [
-     (python3.withPackages (ps: with ps; [ distutils ]))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: agilesteel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: agilesteel is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
