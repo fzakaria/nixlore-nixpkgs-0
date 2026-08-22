@@ -1,47 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "3w36zj6" <3w36zj6@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] writeTextFile: enable strictDeps, enable structuredAttrs
-Date: Sat, 22 Aug 2026 09:19:39 +0000
-Message-ID: <553372.c5379515548@nixpkgs.nixlore.dev>
-In-Reply-To: <553372@nixpkgs.nixlore.dev>
-References: <553372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shiroa: init at 0.3.0
+Date: Sat, 22 Aug 2026 09:33:09 +0000
+Message-ID: <553373.rc3835721856@nixpkgs.nixlore.dev>
+In-Reply-To: <553373.rc3798226448@nixpkgs.nixlore.dev>
+References: <553373@nixpkgs.nixlore.dev> <553373.rc3798226448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553372#issuecomment-5379515548
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553373#discussion_r3835721856
+X-GitHub-Login: 3w36zj6
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sh/shiroa/package.nix b/pkgs/by-name/sh/shiroa/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +      cc0
+> +      cc-by-40
+> +      gfl
+> +      mit
+> +      mpl20
+> +      ofl
+> +      ufl
+> +    ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 553372 --package tests.trivial-builders`
-Commit: `6369fb0333cb1faa07e71b89a3738b7b6c985bce`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 21 packages built:
-
-- tests.trivial-builders.concat
-- tests.trivial-builders.linkFarm
-- tests.trivial-builders.overriding
-- tests.trivial-builders.references
-- tests.trivial-builders.requireFile
-- tests.trivial-builders.symlinkJoin.symlinkJoin
-- tests.trivial-builders.symlinkJoin.symlinkJoin-fails-on-file
-- tests.trivial-builders.symlinkJoin.symlinkJoin-fails-on-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
-- tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs
-- tests.trivial-builders.writeCBin
-- tests.trivial-builders.writeClosure-union
-- tests.trivial-builders.writeScriptBin
-- tests.trivial-builders.writeShellApplication
-- tests.trivial-builders.writeShellScript
-- tests.trivial-builders.writeShellScriptBin
-- tests.trivial-builders.writeStringReferencesToFile
-- tests.trivial-builders.writeTextFile.different-exe-name
-- tests.trivial-builders.writeTextFile.weird-name
+Thanks for confirming. The assets and theme files are embedded in the shiroa binary and distributed as part of the same package, so I've kept the per-component license list. To make the licensing of some less obvious bundled components explicit, I added the missing BSD 3-Clause and Bitstream Vera entries and included the relevant license and notice files under `$out/share/licenses/shiroa`.
