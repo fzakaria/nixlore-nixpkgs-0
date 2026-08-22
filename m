@@ -1,53 +1,40 @@
-From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
+From: "Felix Stupp" <felix.stupp@banananet.work>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nix: declare .settings.experimental-features
-Date: Sat, 22 Aug 2026 18:27:01 +0000
-Message-ID: <555468@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nix: declare .settings.experimental-features
+Date: Sat, 22 Aug 2026 18:27:02 +0000
+Message-ID: <555468.patch.50383adbd00d@nixpkgs.nixlore.dev>
+In-Reply-To: <555468@nixpkgs.nixlore.dev>
+References: <555468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555468/commits/50383adbd00d78b20e7cae3a44042e1b67796a68
 X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Proposed to increase documentation for the experimental-options setting on NixOS Search.
-
-Tested that option declaration does break nothing by
-- evaluating minimal ISO: `nix-instantiate nixos/release.nix -A iso_minimal`
-- running an installer test: `nix build .#nixosTests.installer.simple`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux (`nixosTests.installer.simple`)
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+for documentation and for ensured mergeability
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555468
-base-commit: 0d712516181ba399a4eab6481d8e4179425d30b5
+ nixos/modules/config/nix.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
+index 671d0f7865e1..db9e70bb9c3f 100644
+--- a/nixos/modules/config/nix.nix
++++ b/nixos/modules/config/nix.nix
+@@ -252,6 +252,16 @@ in
+               '';
+             };
+ 
++            experimental-features = mkOption {
++              type = with types; listOf str;
++              default = [ ];
++              example = [ "ca-derivations" ];
++              description = ''
++                List of experimental features to enable in Nix.
++                See <https://nixos.org/manual/nix/stable/development/experimental-features> for available features.
++              '';
++            };
++
+             sandbox = mkOption {
+               type = types.either types.bool (types.enum [ "relaxed" ]);
+               default = true;
