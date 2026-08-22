@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] matrix-synapse: 1.158.0 -> 1.159.0, fix test
-Date: Sat, 22 Aug 2026 14:48:49 +0000
-Message-ID: <555211.merged.1787410129@nixpkgs.nixlore.dev>
-In-Reply-To: <555211@nixpkgs.nixlore.dev>
-References: <555211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kustomize-lint: modernize
+Date: Sat, 22 Aug 2026 14:49:18 +0000
+Message-ID: <555296.merged.1787410158@nixpkgs.nixlore.dev>
+In-Reply-To: <555296@nixpkgs.nixlore.dev>
+References: <555296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555211
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555296
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 367122bd768ddb2d53de0bfb06f43acdd2886600.
+Merged into master as 694a5b6553c16fd6c1cbd8ca90a15f7769408ed8.
