@@ -1,27 +1,29 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcpomatic: init at 2.19.1
-Date: Sat, 22 Aug 2026 01:10:11 +0000
-Message-ID: <554828.c5376972681@nixpkgs.nixlore.dev>
-In-Reply-To: <554828@nixpkgs.nixlore.dev>
-References: <554828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libtfr: 2.1.10 -> 2.2.0
+Date: Sat, 22 Aug 2026 01:26:29 +0000
+Message-ID: <554806.c5377066795@nixpkgs.nixlore.dev>
+In-Reply-To: <554806@nixpkgs.nixlore.dev>
+References: <554806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554828#issuecomment-5376972681
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554806#issuecomment-5377066795
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@RossSmyth wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: RossSmyth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-Command: `nixpkgs-review pr 554828`
-Commit: `e51b4a6b8d686cfd56723b7ba43ace703e6510f2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dcpomatic
+:x: Pull Request could not be merged (#305350)
