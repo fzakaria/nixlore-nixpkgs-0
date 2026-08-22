@@ -1,73 +1,49 @@
-From: =?utf-8?q?Tom=C3=A1s_Rivera?= <tomas.riveral@icloud.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hifiscan: drop
-Date: Sat, 22 Aug 2026 10:24:27 +0000
-Message-ID: <555352.patch.b7346b2df032@nixpkgs.nixlore.dev>
-In-Reply-To: <555352@nixpkgs.nixlore.dev>
-References: <555352@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gpupad: 3.4.1 -> 4.7.0
+Date: Sat, 22 Aug 2026 10:24:47 +0000
+Message-ID: <555353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555352/commits/b7346b2df032a96f242fd7079dcb32725b40c892
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555353
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hi/hifiscan/package.nix | 35 ----------------------------
- pkgs/top-level/aliases.nix           |  1 +
- 2 files changed, 1 insertion(+), 35 deletions(-)
- delete mode 100644 pkgs/by-name/hi/hifiscan/package.nix
+Resolves; #554813
 
-diff --git a/pkgs/by-name/hi/hifiscan/package.nix b/pkgs/by-name/hi/hifiscan/package.nix
-deleted file mode 100644
-index 41b7637f5cf0..000000000000
---- a/pkgs/by-name/hi/hifiscan/package.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
--{
--  lib,
--  python3Packages,
--  fetchPypi,
--}:
--let
--  pname = "hifiscan";
--  version = "1.5.2";
--  hash = "sha256-8eystqjNdDP2X9beogRcsa+Wqu50uMHZv59jdc5GjUc=";
--in
--python3Packages.buildPythonApplication {
--  format = "setuptools";
--  inherit pname version;
--
--  pythonPath = with python3Packages; [
--    eventkit
--    numpy
--    sounddevice
--    pyqt6
--    pyqt6-sip
--    pyqtgraph
--  ];
--
--  src = fetchPypi {
--    inherit pname version hash;
--  };
--
--  meta = {
--    homepage = "https://github.com/erdewit/HiFiScan";
--    description = "Optimize the audio quality of your loudspeakers";
--    license = lib.licenses.bsd2;
--    maintainers = with lib.maintainers; [ cab404 ];
--    mainProgram = "hifiscan";
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 07de2ecd21b7..878f2c0e8a87 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1107,6 +1107,7 @@ mapAliases {
-   hiawatha = throw "hiawatha has been removed, since it is no longer actively supported upstream, nor well maintained in nixpkgs"; # Added 2025-09-10
-   hibernate = throw "hibernate has been removed due to lack of maintenance"; # Added 2025-09-10
-   hiddify-app = throw "hiddify-app has been removed, since it is unmaintained"; # Added 2025-08-20
-+  hifiscan = throw "'hifiscan' has been removed due to being archived upstream."; # Added 2026-08-22
-   himitsu-firefox = throw "himitsu-firefox has been removed because it has been marked as broken since at least November 2024."; # Added 2025-10-11
-   hiPrio = warnAlias "'hiPrio' has been removed from pkgs, use `lib.hiPrio` instead" lib.hiPrio; # Added 2025-10-30
-   hiraeth = throw "hiraeth has been removed due to being unmaintained upstream";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555353
+base-commit: d5155d37c47bf51a14080ece85c4b53c68d30518
