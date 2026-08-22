@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scite: 5.6.5 -> 5.7.0
-Date: Sat, 22 Aug 2026 03:29:53 +0000
-Message-ID: <555281.patch.e0c3ed38a41d@nixpkgs.nixlore.dev>
-In-Reply-To: <555281@nixpkgs.nixlore.dev>
-References: <555281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: replace systemd dependency with systemdMinimal
+Date: Sat, 22 Aug 2026 03:34:20 +0000
+Message-ID: <555253.merged.1787369660@nixpkgs.nixlore.dev>
+In-Reply-To: <555253@nixpkgs.nixlore.dev>
+References: <555253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555281/commits/e0c3ed38a41d1b52521a999004f07265a494d1e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555253
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scite/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sc/scite/package.nix b/pkgs/by-name/sc/scite/package.nix
-index 84875f4e42d9..886c12fb7119 100644
---- a/pkgs/by-name/sc/scite/package.nix
-+++ b/pkgs/by-name/sc/scite/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "scite";
--  version = "5.6.5";
-+  version = "5.7.0";
- 
-   src = fetchurl {
-     url = "https://www.scintilla.org/scite${lib.replaceStrings [ "." ] [ "" ] finalAttrs.version}.tgz";
--    hash = "sha256-HXkBz7v+oRfBNTqBhLgXFCMwblk6Mltp6OoR8X5kBL0=";
-+    hash = "sha256-72smPCYpEvj9WMyj1bmv/l7UXHNiWoDRLIqpNHV60k8=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 599f6fbc3e47064c6f69f09e05f0a9f96297f6a3.
