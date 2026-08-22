@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nezha: 2.3.2 -> 2.3.7; nezha-theme-admin: 2.2.5 -> 2.3.4
-Date: Sat, 22 Aug 2026 13:06:38 +0000
-Message-ID: <552977.c5380570253@nixpkgs.nixlore.dev>
-In-Reply-To: <552977@nixpkgs.nixlore.dev>
-References: <552977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coin3d: link zlib instead of dlopening it at runtime
+Date: Sat, 22 Aug 2026 14:38:44 +0000
+Message-ID: <553049.c5380950178@nixpkgs.nixlore.dev>
+In-Reply-To: <553049@nixpkgs.nixlore.dev>
+References: <553049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552977#issuecomment-5380570253
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553049#issuecomment-5380950178
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #555394
+@mornepousse Sure, you can add yourself to the maintainer list in one commit and then as a maintainer of the package in another.
