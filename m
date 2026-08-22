@@ -1,51 +1,62 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "tree-sapii" <144389458+tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] appium-inspector: update to electron v43
-Date: Sat, 22 Aug 2026 18:22:24 +0000
-Message-ID: <555467@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] appium-inspector: update to electron v43
+Date: Sat, 22 Aug 2026 18:22:25 +0000
+Message-ID: <555467.patch.38f95b37816a@nixpkgs.nixlore.dev>
+In-Reply-To: <555467@nixpkgs.nixlore.dev>
+References: <555467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555467/commits/38f95b37816a896496a7fceab85a48d5b7081f68
 X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Helps https://github.com/NixOS/nixpkgs/issues/555100.
-https://github.com/user-attachments/assets/a2b2bf08-7541-4637-98fd-81e87dd7ad9e
-General cleanup too.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555467
-base-commit: 20af2e5cb75c12642bb86cc0e30973aab7c267be
+ pkgs/by-name/ap/appium-inspector/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ap/appium-inspector/package.nix b/pkgs/by-name/ap/appium-inspector/package.nix
+index acaa8af81337..1ce6d1c9d4c5 100644
+--- a/pkgs/by-name/ap/appium-inspector/package.nix
++++ b/pkgs/by-name/ap/appium-inspector/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildNpmPackage,
+   copyDesktopItems,
+-  electron_41,
++  electron_43,
+   fetchFromGitHub,
+   makeDesktopItem,
+   makeWrapper,
+@@ -14,18 +14,17 @@
+ }:
+ 
+ let
+-  electron = electron_41;
+-  version = "2026.7.1";
++  electron = electron_43;
+ in
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "appium-inspector";
+-  inherit version;
++  version = "2026.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "appium";
+     repo = "appium-inspector";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-7pxXlY/aifrg4cuGZSgxONF+RPL8P7JcZ6Gobqv2nz4=";
+   };
+ 
+@@ -102,7 +101,7 @@ buildNpmPackage (finalAttrs: {
+   meta = {
+     description = "GUI inspector for the appium UI automation tool";
+     homepage = "https://appium.github.io/appium-inspector";
+-    changelog = "https://github.com/appium/appium-inspector/releases/tag/v${version}";
++    changelog = "https://github.com/appium/appium-inspector/releases/tag/v${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     mainProgram = "appium-inspector";
+     maintainers = with lib.maintainers; [ marie ];
