@@ -2,14 +2,14 @@ From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] codex: 0.147.0 -> 0.148.0
 Date: Sat, 22 Aug 2026 20:07:31 +0000
-Message-ID: <554225.c5382354458@nixpkgs.nixlore.dev>
+Message-ID: <554225.closed.1787429251@nixpkgs.nixlore.dev>
 In-Reply-To: <554225@nixpkgs.nixlore.dev>
 References: <554225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554225#issuecomment-5382354458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554225
 X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed in favor of #554884.
+Closed without merging.
