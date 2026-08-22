@@ -1,47 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mayl" <mayl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metacubexd: 1.271.0 -> 1.273.0
-Date: Sat, 22 Aug 2026 15:40:25 +0000
-Message-ID: <555430.patch.a09e9708b59c@nixpkgs.nixlore.dev>
-In-Reply-To: <555430@nixpkgs.nixlore.dev>
-References: <555430@nixpkgs.nixlore.dev>
+Subject: writers.writeRustBin fails to cross compile
+Date: Sat, 22 Aug 2026 15:45:01 +0000
+Message-ID: <555431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555430/commits/a09e9708b59c92deb7a5e393fdcfc8ecb41658e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555431
+X-GitHub-Login: mayl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/metacubexd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Calling `pkgs.pkgsCross.<arch>.writers.writeRustBin` should allow cross-compiling for alternate architectures.  However, it fails because it uses `pkgs.rustc` and `pkgs.gcc` instead of `buildPkgs.rustc` and `stdenv.cc`.  For reference the current implementation is below:
 
-diff --git a/pkgs/by-name/me/metacubexd/package.nix b/pkgs/by-name/me/metacubexd/package.nix
-index b290ba4c0995..db0c235c7189 100644
---- a/pkgs/by-name/me/metacubexd/package.nix
-+++ b/pkgs/by-name/me/metacubexd/package.nix
-@@ -10,13 +10,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "metacubexd";
--  version = "1.271.0";
-+  version = "1.273.0";
- 
-   src = fetchFromGitHub {
-     owner = "MetaCubeX";
-     repo = "metacubexd";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-i/B6CoDdpUJEMLSalBUVeXr/37GgpfsoAe58Bxwon7s=";
-+    hash = "sha256-qDPmIJDd8IKGrxFF7hHvx/ImvrFrf/tE/D46n5kQsaE=";
-   };
- 
-   nativeBuildInputs = [
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-ZmYNze8KrhCYMm9UZFhJKcakUitkBC1FSBX2UZwECiM=";
-+    hash = "sha256-gnPZgOIBlMVA+EDMurNAwF1wfov1kHkqKJLBizrx9Pk=";
-   };
- 
-   buildPhase = ''
+https://github.com/NixOS/nixpkgs/blob/a6a700b204d7808323e7e23daf9fecd0a31cb585/pkgs/build-support/writers/scripts.nix#L1022-L1041
+
+I got cross compilation working by calling with the following extra arguments and flags:
+```
+writers.writeRustBin "wg-endpointd" {
+  rustc = buildPackages.rustc;
+  rustcArgs = [
+    "--target"
+    stdenv.hostPlatform.rust.rustcTarget
+
+    # rustc uses this over the environment variable with pkgs.gcc hardcoded into it.
+    "-C"
+    "linker=${lib.getExe' stdenv.cc "${stdenv.cc.targetPrefix}cc"}"
+  ];
+} ./script.rs
+
+I think making these default arguments wouldn't change the default behavior of the writer, but would allow the writer to successfully cross-compile.  They of course could be override-able arguments if the behavior needed to be changed externally.
+
+I noticed that `writeHaskell` and `writeNim` seem to have the same defect, but I don't use either of those.
+
+Disclaimer: I used Claude to help figure this out, but I tested all the above myself.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/555431
