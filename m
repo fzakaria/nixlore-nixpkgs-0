@@ -1,15 +1,24 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmrig-proxy: unmaintain
+Subject: [PATCH 0/1] [Backport release-26.05] koboldcpp: 1.110 -> 1.119
 Date: Sat, 22 Aug 2026 22:03:33 +0000
-Message-ID: <555435.merged.1787436213@nixpkgs.nixlore.dev>
-In-Reply-To: <555435@nixpkgs.nixlore.dev>
-References: <555435@nixpkgs.nixlore.dev>
+Message-ID: <555519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555435
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555519
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8929516de929f33ba3a97cc2b34c206c0634c0c5.
+Bot-based backport to `release-26.05`, triggered by a label in #555450.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555519
+base-commit: c94d2bcb47ff5a584bc6b3d00c9c9242996d55a0
