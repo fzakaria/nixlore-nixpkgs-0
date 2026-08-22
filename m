@@ -1,91 +1,24 @@
-From: "Tyce Herrman" <Tyce.Herrman@pm.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastmcp-remote: init at 3.4.7
-Date: Sat, 22 Aug 2026 22:23:04 +0000
-Message-ID: <555523.patch.435e5012e480@nixpkgs.nixlore.dev>
-In-Reply-To: <555523@nixpkgs.nixlore.dev>
-References: <555523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] powershell: 7.6.2 -> 7.6.3
+Date: Sat, 22 Aug 2026 22:23:39 +0000
+Message-ID: <555524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555523/commits/435e5012e480ddd87a1dc62c23fd22a73d2ff7aa
-X-GitHub-Login: TyceHerrman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555524
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-5)
----
- pkgs/by-name/fa/fastmcp-remote/package.nix | 65 ++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 pkgs/by-name/fa/fastmcp-remote/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #532576.
 
-diff --git a/pkgs/by-name/fa/fastmcp-remote/package.nix b/pkgs/by-name/fa/fastmcp-remote/package.nix
-new file mode 100644
-index 000000000000..671b9d370079
---- /dev/null
-+++ b/pkgs/by-name/fa/fastmcp-remote/package.nix
-@@ -0,0 +1,65 @@
-+{
-+  lib,
-+  python3Packages,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "fastmcp-remote";
-+  inherit (python3Packages.fastmcp) version src;
-+
-+  sourceRoot = "${finalAttrs.src.name}/fastmcp_remote";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+  __darwinAllowLocalNetworking = true;
-+
-+  build-system = with python3Packages; [
-+    hatchling
-+    uv-dynamic-versioning
-+  ];
-+
-+  dependencies = lib.flatten (
-+    with python3Packages;
-+    [
-+      fastmcp-slim
-+      fastmcp-slim.optional-dependencies.client
-+      fastmcp-slim.optional-dependencies.server
-+    ]
-+  );
-+
-+  nativeCheckInputs = with python3Packages; [
-+    inline-snapshot
-+    opentelemetry-sdk
-+    pytest-asyncio
-+    pytest-env
-+    pytestCheckHook
-+    pytest-timeout
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  pytestFlags = [
-+    "-pno:cacheprovider"
-+    "../tests/cli/test_fastmcp_remote.py"
-+  ];
-+
-+  preCheck = ''
-+    export FASTMCP_REMOTE_CONFIG_DIR="$TMPDIR/fastmcp-remote-config"
-+    mkdir -p "$FASTMCP_REMOTE_CONFIG_DIR"
-+  '';
-+
-+  pythonImportsCheck = [ "fastmcp_remote" ];
-+
-+  postInstallCheck = ''
-+    $out/bin/fastmcp-remote --help >/dev/null
-+  '';
-+
-+  meta = {
-+    description = "Python stdio bridge for remote MCP servers, powered by FastMCP";
-+    homepage = "https://gofastmcp.com";
-+    changelog = "https://github.com/PrefectHQ/fastmcp/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.tyceherrman ];
-+    mainProgram = "fastmcp-remote";
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555524
+base-commit: e7b4bcbfd392bff3cb9c2e8015399d0155df2de2
