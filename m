@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.ipykernel: 7.1.0 -> 7.3.0
-Date: Sat, 22 Aug 2026 19:50:46 +0000
-Message-ID: <553922.merged.1787428246@nixpkgs.nixlore.dev>
-In-Reply-To: <553922@nixpkgs.nixlore.dev>
-References: <553922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] creduce: llvmPackages_18 -> llvmPackages_21
+Date: Sat, 22 Aug 2026 19:54:12 +0000
+Message-ID: <553792.merged.1787428452@nixpkgs.nixlore.dev>
+In-Reply-To: <553792@nixpkgs.nixlore.dev>
+References: <553792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553922
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553792
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 27616d52881775edf8c629f5bcd016617d5ed083.
+Merged into master as 141d002489eb1bc3e38bf46c56e0759b1ee62023.
