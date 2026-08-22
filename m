@@ -1,44 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SJ-Fang23" <SJ-Fang23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syswatch: 0.9.0 -> 0.10.0
-Date: Sat, 22 Aug 2026 11:02:01 +0000
-Message-ID: <555361.patch.298d2242306e@nixpkgs.nixlore.dev>
-In-Reply-To: <555361@nixpkgs.nixlore.dev>
-References: <555361@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_caja_1.28.0=E2=86=92_1.29.1?=
+Date: Sat, 22 Aug 2026 11:02:47 +0000
+Message-ID: <555362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555361/commits/298d2242306e532be4747896e5c3225750ffca53
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555362
+X-GitHub-Login: SJ-Fang23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syswatch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/sy/syswatch/package.nix b/pkgs/by-name/sy/syswatch/package.nix
-index 6bc4ecc8eaf9..0f99093d76e4 100644
---- a/pkgs/by-name/sy/syswatch/package.nix
-+++ b/pkgs/by-name/sy/syswatch/package.nix
-@@ -7,18 +7,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "syswatch";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "matthart1983";
-     repo = "syswatch";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jGVgp4K51saPkbQDV798asCGqc/zhO5vJjbOuXtFWpE=";
-+    hash = "sha256-EHijnB6hG3qrGteB0Q4Um9GgoIJqyZSflaMvQb2Zk8E=";
-   };
- 
-   __structuredAttrs = true;
- 
--  cargoHash = "sha256-VfwNasoraA/OqsvhIWzAw/DLc+bwSU3Wgla3xuqh0AE=";
-+  cargoHash = "sha256-5qpjGoA5do1zHytxAMhM1gweWH+aTkiSPK84Ur9WPhI=";
- 
-   nativeCheckInputs = [ versionCheckHook ];
- 
+- Unstable (26.11)
+
+### Package name
+
+caja
+
+### Upstream version
+
+1.29.1
+
+### Nixpkgs version
+
+1.28.0
+
+### Changelog
+
+https://github.com/mate-desktop/caja/releases/tag/v1.29.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@bobby285271 
+@romildo 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/555362
