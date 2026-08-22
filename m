@@ -1,24 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] simplex-chat-desktop: 7.0.0 -> 7.0.1
-Date: Sat, 22 Aug 2026 17:04:50 +0000
-Message-ID: <555448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplex-chat-desktop: 7.0.0 -> 7.0.1
+Date: Sat, 22 Aug 2026 17:04:51 +0000
+Message-ID: <555364.c5381578422@nixpkgs.nixlore.dev>
+In-Reply-To: <555364@nixpkgs.nixlore.dev>
+References: <555364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555364#issuecomment-5381578422
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #555364.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/555448
-base-commit: a9e6d84f9c2f9012f5fe7d964a7851352300e61a
+Successfully created backport PR for `release-26.05`:
+- #555448
