@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jiatao Liang" <jtliang24@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] obsidian: add startupWMClass to desktop item
-Date: Sat, 22 Aug 2026 00:29:26 +0000
-Message-ID: <555257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obsidian: add startupWMClass to desktop item
+Date: Sat, 22 Aug 2026 00:29:27 +0000
+Message-ID: <555257.patch.34569711b75a@nixpkgs.nixlore.dev>
+In-Reply-To: <555257@nixpkgs.nixlore.dev>
+References: <555257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555257/commits/34569711b75a5224376e61bb5a17a7263408cc23
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #554467.
+allows the application launcher to properly associate windows with the
+launch icon correctly
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 065a2e86ec563a3c865c2f6db5f8235d4f44b469)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555257
-base-commit: 7fd8dd05192e448a10d4509c41426057bbcd423d
+ pkgs/by-name/ob/obsidian/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ob/obsidian/package.nix b/pkgs/by-name/ob/obsidian/package.nix
+index 33169fc7ba8e..33a62ae50729 100644
+--- a/pkgs/by-name/ob/obsidian/package.nix
++++ b/pkgs/by-name/ob/obsidian/package.nix
+@@ -68,6 +68,7 @@ let
+   desktopItem = makeDesktopItem {
+     name = "obsidian";
+     desktopName = "Obsidian";
++    startupWMClass = "md.Obsidian";
+     comment = "Knowledge base";
+     icon = "obsidian";
+     exec = "obsidian %u";
