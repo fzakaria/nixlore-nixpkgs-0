@@ -1,45 +1,30 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shader-slang: 2026.14.1 -> 2026.16
-Date: Sat, 22 Aug 2026 15:54:19 +0000
-Message-ID: <555425.c5381275183@nixpkgs.nixlore.dev>
-In-Reply-To: <555425@nixpkgs.nixlore.dev>
-References: <555425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.58.0 -> 1.58.1
+Date: Sat, 22 Aug 2026 15:55:08 +0000
+Message-ID: <555304.c5381278658@nixpkgs.nixlore.dev>
+In-Reply-To: <555304@nixpkgs.nixlore.dev>
+References: <555304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555425#issuecomment-5381275183
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555304#issuecomment-5381278658
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/fe59ce19dce823b608932cf3feb39e29fdaa0694) · a6a700b204d7808323e7e23daf9fecd0a31cb585 → 89c2c3f7a16fe2bbdff99f952a4e03a14c2efd3a
+@iamanaws wants to merge this PR.
 
-Expand this for a reproducible command.
-```sh
-npb --base a6a700b204d7808323e7e23daf9fecd0a31cb585 --head 8cbc9a45c5ce65fb4fec56f8612ff5a112ee9cff --patch 8cbc9a45c5ce65fb4fec56f8612ff5a112ee9cff...89c2c3f7a16fe2bbdff99f952a4e03a14c2efd3a -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
 
-### `x86_64-linux`
-
-✅ → ✅ · 2 packages
-- `shader-slang.tests.hello`
-- `shader-slang`
-
-### `aarch64-linux`
-
-✅ → ✅ · 2 packages
-- `shader-slang.tests.hello`
-- `shader-slang`
-
-### `aarch64-darwin`
-
-✅ → ✅ · 2 packages
-- `shader-slang.tests.hello`
-- `shader-slang`
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
