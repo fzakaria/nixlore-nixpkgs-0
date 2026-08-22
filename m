@@ -1,34 +1,73 @@
 From: "void01n" <aetherlowk@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] maintainers: add void01n
-Date: Sat, 22 Aug 2026 00:09:04 +0000
-Message-ID: <555243.patch.1eb92f319eba@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] simplepkg: init at 0.1.0
+Date: Sat, 22 Aug 2026 00:09:05 +0000
+Message-ID: <555243.patch.c62e318e8b74@nixpkgs.nixlore.dev>
 In-Reply-To: <555243@nixpkgs.nixlore.dev>
 References: <555243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555243/commits/1eb92f319eba327c30901b609050fa2a4bfc1b3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555243/commits/c62e318e8b74f1b4c21f74ca59dfd5643d0a1147
 X-GitHub-Login: axiomwtf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/si/simplepkg/package.nix | 48 +++++++++++++++++++++++++++
+ 1 file changed, 48 insertions(+)
+ create mode 100644 pkgs/by-name/si/simplepkg/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 29055c774f38..493a3c978d74 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -1165,6 +1165,11 @@
-     githubId = 43479487;
-     name = "Titouan Biteau";
-   };
-+  void01n = {
-+  name = "void01";
-+  github = "void01n";
-+  githubId = 253173115;
-+};
-   albertchae = {
-     github = "albertchae";
-     githubId = 217050;
+diff --git a/pkgs/by-name/si/simplepkg/package.nix b/pkgs/by-name/si/simplepkg/package.nix
+new file mode 100644
+index 000000000000..194c93360eeb
+--- /dev/null
++++ b/pkgs/by-name/si/simplepkg/package.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  nix,
++  git,
++  sqlite,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "simplepkg";
++  version = "0.1.0";
++
++  src = fetchFromGitHub {
++    owner = "void01n";
++    repo = "simple-pkg";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-eYQ7szXFhI8azEz86OL3OjkLbdHtZgADRuZ1A+Gu6/E="; # nix build will report the correct value on first attempt
++  };
++
++  dontBuild = true;
++  dontConfigure = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/fish/vendor_functions.d
++    cp pkg.fish $out/share/fish/vendor_functions.d/
++    cp pkg-import.fish $out/share/fish/vendor_functions.d/
++
++    runHook postInstall
++  '';
++
++  propagatedBuildInputs = [
++    nix
++    git
++    sqlite
++  ];
++
++  meta = {
++    description = "Declarative-feeling pkg manager for NixOS packages.nix";
++    homepage = "https://github.com/void01n/simplepkg";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    mainProgram = "pkg";
++    maintainers = with lib.maintainers; [ void01n ];
++  };
++})
