@@ -1,19 +1,17 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "ius" <ius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] bulwark: init at 1.9.0, nixos/bulwark: init, nixos/tests/bulwark: add bulwark test
-Date: Sat, 22 Aug 2026 06:21:09 +0000
-Message-ID: <504200.c5378417484@nixpkgs.nixlore.dev>
-In-Reply-To: <504200@nixpkgs.nixlore.dev>
-References: <504200@nixpkgs.nixlore.dev>
+Subject: Re: nixos/gnome-keyring: keyring sometimes fails to unlock after login
+Date: Sat, 22 Aug 2026 12:09:20 +0000
+Message-ID: <504370.c5380350910@nixpkgs.nixlore.dev>
+In-Reply-To: <504370@nixpkgs.nixlore.dev>
+References: <504370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504200#issuecomment-5378417484
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/504370#issuecomment-5380350910
+X-GitHub-Login: ius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am using the commit mentioned [above](https://github.com/NixOS/nixpkgs/pull/504200#issuecomment-5089086199).
-> 
-> Is it possible to setup/use https://extensions.bulwarkmail.org/extension/pgp-true-end-to-end ?
+The gdm 50.1 → 50.2 update (https://github.com/NixOS/nixpkgs/pull/550867) pulls in an upstream regression in gdm ([upstream bug report](https://gitlab.gnome.org/GNOME/gdm/-/work_items/1090)) which causes its PAM agent to reject LUKS passphrases cached by systemd. The [upstream fix](https://gitlab.gnome.org/GNOME/gdm/-/commit/272a677e543541e87958c45d7b564784040c3eb5) will probably land in the next gdm release.
 
-Not yet, plugins are not implemented.
+As a workaround you can switch to systemd's `pam_systemd_loadkey`, see https://github.com/NixOS/nixpkgs/issues/417965#issuecomment-5264164324 for a drop-in Nix configuration fix. Perhaps this also helps OP (sorry for hijacking your issue).
