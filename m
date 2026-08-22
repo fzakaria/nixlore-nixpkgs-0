@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hyprland-schema: 0.7.0 -> 0.7.1
+Subject: [PATCH 1/1] nirimod: 0-unstable-2026-07-27 -> 0-unstable-2026-08-02
 Date: Sat, 22 Aug 2026 07:37:20 +0000
-Message-ID: <555313.patch.25e5f05a16f3@nixpkgs.nixlore.dev>
-In-Reply-To: <555313@nixpkgs.nixlore.dev>
-References: <555313@nixpkgs.nixlore.dev>
+Message-ID: <555314.patch.799a589a617e@nixpkgs.nixlore.dev>
+In-Reply-To: <555314@nixpkgs.nixlore.dev>
+References: <555314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555313/commits/25e5f05a16f301f29f3b720bcbf3ee74fa20ec67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555314/commits/799a589a617ef838d00735143eca6d0a3765470b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/hyprland-schema/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ni/nirimod/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hyprland-schema/default.nix b/pkgs/development/python-modules/hyprland-schema/default.nix
-index 10d618b86c0a..07fd86860de0 100644
---- a/pkgs/development/python-modules/hyprland-schema/default.nix
-+++ b/pkgs/development/python-modules/hyprland-schema/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/by-name/ni/nirimod/package.nix b/pkgs/by-name/ni/nirimod/package.nix
+index acb923800b84..18c69ab2ea1c 100644
+--- a/pkgs/by-name/ni/nirimod/package.nix
++++ b/pkgs/by-name/ni/nirimod/package.nix
+@@ -13,7 +13,7 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "hyprland-schema";
--  version = "0.7.0";
-+  version = "0.7.1";
+ python3Packages.buildPythonApplication {
+   pname = "nirimod";
+-  version = "0-unstable-2026-07-27";
++  version = "0-unstable-2026-08-02";
    pyproject = true;
  
+   __structuredAttrs = true;
+@@ -21,8 +21,8 @@ python3Packages.buildPythonApplication {
    src = fetchFromGitHub {
-     owner = "BlueManCZ";
-     repo = "hyprland-schema";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5wm21kpn7Car4hntm+ZYG0xdRBpfbwI57yCBmoHmooQ=";
-+    hash = "sha256-36nSnuiWtJeCGcxJB2hNlbWEd0t2Ke5hhsUJddoap+w=";
+     owner = "srinivasr";
+     repo = "nirimod";
+-    rev = "fb62bb30a060cb37868231846810c98bc1eb22d4";
+-    hash = "sha256-h4p5Nn7xFTJ+aHw2FALwMygDM5l0GXakvEwRxadx87k=";
++    rev = "7a449c8451bd171d3c1d4281afc61f9d9f3ed86d";
++    hash = "sha256-taHvAqDjemBHzFYCXjAVD2xZbIdsQxcXXlPq6Ebbio4=";
    };
  
-   build-system = [ hatchling ];
+   build-system = [ python3Packages.hatchling ];
