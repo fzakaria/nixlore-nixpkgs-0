@@ -1,53 +1,60 @@
-From: "Romain Delhommais" <romain@delhommais.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wealthfolio-server: 3.6.3 -> 3.7.0
-Date: Sat, 22 Aug 2026 20:24:52 +0000
-Message-ID: <555500.patch.61d84bfb97ce@nixpkgs.nixlore.dev>
-In-Reply-To: <555500@nixpkgs.nixlore.dev>
-References: <555500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: sdk-v0.0.5-unstable-2026-08-13 -> sdk-v0.0.5-unstable-2026-08-22
+Date: Sat, 22 Aug 2026 20:25:25 +0000
+Message-ID: <555493.c5382427852@nixpkgs.nixlore.dev>
+In-Reply-To: <555493@nixpkgs.nixlore.dev>
+References: <555493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555500/commits/61d84bfb97ce5751c1903bdfd9448d252ddbdf8a
-X-GitHub-Login: luuumine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555493#issuecomment-5382427852
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/wealthfolio-server/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/we/wealthfolio-server/package.nix b/pkgs/by-name/we/wealthfolio-server/package.nix
-index 247a80356d05..919513cfb6d6 100644
---- a/pkgs/by-name/we/wealthfolio-server/package.nix
-+++ b/pkgs/by-name/we/wealthfolio-server/package.nix
-@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage (
- 
-         pnpm = pnpm_10;
-         fetcherVersion = 3;
--        hash = "sha256-D83YrsSVNUfiyX4CTV9BOlQhP3tCvQsubaJecXCP/5Q=";
-+        hash = "sha256-P7N2Y41W467PxEcg6EGBuEB1s6n7wfQh4Rg2Mv8z8bs=";
-       };
- 
-       nativeBuildInputs = [
-@@ -54,18 +54,18 @@ rustPlatform.buildRustPackage (
-     __structuredAttrs = true;
- 
-     pname = "wealthfolio-server";
--    version = "3.6.3";
-+    version = "3.7.0";
- 
-     src = fetchFromGitHub {
-       owner = "wealthfolio";
-       repo = "wealthfolio";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-QUie1MpYOY9B50vcL8GanPgQpj4jMh9yzmDxjcY5dW4=";
-+      hash = "sha256-GsI2TrPXEiHKUnUxNNmYf2EveWlg5PJBGh5TYILK0yc=";
-     };
- 
-     cargoRoot = ".";
-     buildAndTestSubdir = "apps/server";
--    cargoHash = "sha256-UC+NhMuDisVjdZ8n25oKixosS6NLU7w9VVl7e2LtjK0=";
-+    cargoHash = "sha256-vnmhaAoF3O5N+y3HpYZz+2j/WU1HAA5uyKtxLCJBqA4=";
- 
-     nativeBuildInputs = [ makeWrapper ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 555493`
+Commit: [`7f940842876e7aa0004c02328b13d6e8a747a094`](https://github.com/NixOS/nixpkgs/commit/7f940842876e7aa0004c02328b13d6e8a747a094) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7f940842876e7aa0004c02328b13d6e8a747a094..pull/555493/head))
+Merge: [`08aca92ec88ec7b4ac2b095067c1c82b85506400`](https://github.com/NixOS/nixpkgs/commit/08aca92ec88ec7b4ac2b095067c1c82b85506400)
+
+Triggered by @delafthi (50531499)
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/32596167814/attempts/1
+
+---
+### `x86_64-linux`
+:x: 5 packages failed to build:
+
+- cyberstrike
+- kilo
+- models-dev
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+:x: 5 packages failed to build:
+
+- cyberstrike
+- kilo
+- models-dev
+- opencode
+- opencode-desktop
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 2 packages failed to build:
+
+- cyberstrike
+- kilo
+:white_check_mark: 3 packages built:
+
+- models-dev
+- opencode
+- opencode-desktop
