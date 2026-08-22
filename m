@@ -1,19 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibtool: 1.2.0 -> 1.2.1
-Date: Sat, 22 Aug 2026 14:23:57 +0000
-Message-ID: <555407.r5000357542@nixpkgs.nixlore.dev>
-In-Reply-To: <555407@nixpkgs.nixlore.dev>
-References: <555407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rapidraw: 1.6.1 -> 1.6.2
+Date: Sat, 22 Aug 2026 14:25:51 +0000
+Message-ID: <555399.c5380895913@nixpkgs.nixlore.dev>
+In-Reply-To: <555399@nixpkgs.nixlore.dev>
+References: <555399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555407#pullrequestreview-5000357542
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555399#issuecomment-5380895913
+X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM, thanks a lot for the fix!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Command: `nixpkgs-review pr 555399`
+Commit: `4686889793c5e270eb35c60a3d688f5d91efac96`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rapidraw
