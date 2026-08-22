@@ -1,15 +1,15 @@
-From: "zmre" <zmre@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herdr: 0.8.0 -> 0.8.2
-Date: Sat, 22 Aug 2026 02:40:38 +0000
-Message-ID: <554861.c5377422861@nixpkgs.nixlore.dev>
-In-Reply-To: <554861@nixpkgs.nixlore.dev>
-References: <554861@nixpkgs.nixlore.dev>
+Subject: Re: How to add a package for Archipelago version of sm64ex
+Date: Sat, 22 Aug 2026 03:27:24 +0000
+Message-ID: <554833.c5377613258@nixpkgs.nixlore.dev>
+In-Reply-To: <554833@nixpkgs.nixlore.dev>
+References: <554833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554861#issuecomment-5377422861
-X-GitHub-Login: zmre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554833#issuecomment-5377613258
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry about that. I certainly don't get to PRs anywhere close to as fast as you do.  Wasn't sure if a note was helpful or not for you. I'll forego in the future.
+It's probably best to have a separate sm64ap derivation. With 150+ commits this fork will probably diverge a lot in the future like sm64coopdx.
