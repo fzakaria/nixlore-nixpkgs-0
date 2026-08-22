@@ -1,27 +1,17 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lsdisplay: init at 0.2.5; lsgpus: init at 0.2.6
-Date: Sat, 22 Aug 2026 18:25:34 +0000
-Message-ID: <555371.rc3836709838@nixpkgs.nixlore.dev>
-In-Reply-To: <555371.patch.5ffdc3add563@nixpkgs.nixlore.dev>
-References: <555371@nixpkgs.nixlore.dev> <555371.patch.5ffdc3add563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vaultwarden: 1.37.1 -> 1.37.2
+Date: Sat, 22 Aug 2026 18:25:39 +0000
+Message-ID: <555449.r5000782123@nixpkgs.nixlore.dev>
+In-Reply-To: <555449@nixpkgs.nixlore.dev>
+References: <555449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555371#discussion_r3836709838
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555449#pullrequestreview-5000782123
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ls/lsdisplay/package.nix b/pkgs/by-name/ls/lsdisplay/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +python3Packages.buildPythonApplication rec {
-> +  pname = "lsdisplay";
-> +  version = "0.2.5";
-> +  pyproject = true;
-> +
-> +  __structuredAttrs = true;
-> +
-> +  src = fetchPypi {
+Approved.
 
-fetching from github is generally preferred, as it's removes the dependency from pypi
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
