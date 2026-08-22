@@ -1,17 +1,17 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.android-backup: migrate to pyproject, use tag
-Date: Sat, 22 Aug 2026 21:01:32 +0000
-Message-ID: <543930.rc3837006131@nixpkgs.nixlore.dev>
-In-Reply-To: <543930.rc3617181872@nixpkgs.nixlore.dev>
-References: <543930@nixpkgs.nixlore.dev> <543930.rc3617181872@nixpkgs.nixlore.dev>
+Date: Sat, 22 Aug 2026 21:01:43 +0000
+Message-ID: <543930.r5001045655@nixpkgs.nixlore.dev>
+In-Reply-To: <543930@nixpkgs.nixlore.dev>
+References: <543930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543930#discussion_r3837006131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543930#pullrequestreview-5001045655
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/android-backup/default.nix b/pkgs/development/python-modules/android-backup/default.nix
+Approved.
 
-because that does not work for some reason :shrug:
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
