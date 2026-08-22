@@ -1,62 +1,55 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] home-assistant: 2026.8.2 -> 2026.8.3
-Date: Sat, 22 Aug 2026 00:30:16 +0000
-Message-ID: <555258.patch.c4d4583574e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] Revert "python3Packages.nsapi: 3.1.3 -> 3.2.1"
+Date: Sat, 22 Aug 2026 00:30:17 +0000
+Message-ID: <555258.patch.2cf3f2312db2@nixpkgs.nixlore.dev>
 In-Reply-To: <555258@nixpkgs.nixlore.dev>
 References: <555258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555258/commits/c4d4583574e71afe2bf4b8d8371a6c6370dd4ad8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555258/commits/2cf3f2312db211da8ffe8d1127f62693248c92a2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/core/releases/tag/2026.8.3
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- pkgs/servers/home-assistant/default.nix            | 6 +++---
- 2 files changed, 4 insertions(+), 4 deletions(-)
+This reverts commit ef71d13a4780fbc2a4ff104b41ced1f0e742d25c.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 203941bfcd86..62402cb78fe4 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2,7 +2,7 @@
- # Do not edit!
+Breaks tests.home-assistant-components.nederlandse_spoorwegen.
+---
+ pkgs/development/python-modules/nsapi/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nsapi/default.nix b/pkgs/development/python-modules/nsapi/default.nix
+index d14e9091201c..e404e9d524b9 100644
+--- a/pkgs/development/python-modules/nsapi/default.nix
++++ b/pkgs/development/python-modules/nsapi/default.nix
+@@ -2,27 +2,24 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pyprojectVersionPatchHook,
+   pytz,
+   setuptools,
+ }:
  
- {
--  version = "2026.8.2";
-+  version = "2026.8.3";
-   components = {
-     "3_day_blinds" =
-       ps: with ps; [
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 3df0e1cec8b6..71771f6758a9 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -270,7 +270,7 @@ let
-   extraBuildInputs = extraPackages python3Packages;
+ buildPythonPackage (finalAttrs: {
+   pname = "nsapi";
+-  version = "3.2.1";
++  version = "3.1.3";
+   pyproject = true;
  
-   # Don't forget to run update-component-packages.py after updating
--  hassVersion = "2026.8.2";
-+  hassVersion = "2026.8.3";
- 
- in
- python3Packages.buildPythonApplication rec {
-@@ -291,13 +291,13 @@ python3Packages.buildPythonApplication rec {
-     owner = "home-assistant";
-     repo = "core";
-     tag = version;
--    hash = "sha256-u8vXAsO1jQpUpvqSRuYMOR8eY0Oqk7T4A/aRneE88Qg=";
-+    hash = "sha256-bM4YYwV4MNKnVe+1Gzh2DIY2LE2IvGexP/F0RR0R7Y0=";
+   src = fetchFromGitHub {
+     owner = "aquatix";
+     repo = "ns-api";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-eZT6DU68wcEYyoFejECuluzit9MDA269zaKVFWpSuc8=";
++    hash = "sha256-Buhc0643WeX/4ZU/RkzNWiFjfEAJUtNL6uJ98unTnCg=";
    };
  
-   # Secondary source is pypi sdist for translations
-   sdist = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ImLh7LxH/p08y2kPmfFxdp+vUgFyCLf/Zsnbv79w990=";
-+    hash = "sha256-f1zG2rBz4hKJ0lhMqk25Xp5INWgs6bEisF7vEQV7UPg=";
-   };
+   build-system = [ setuptools ];
  
-   build-system = with python3Packages; [
+-  nativeBuildInputs = [ pyprojectVersionPatchHook ];
+-
+   dependencies = [ pytz ];
+ 
+   # Project has no tests
