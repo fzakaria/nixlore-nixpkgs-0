@@ -1,19 +1,15 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.anonip: migrate to pyproject
-Date: Sat, 22 Aug 2026 20:32:15 +0000
-Message-ID: <526912.r5000998462@nixpkgs.nixlore.dev>
+Date: Sat, 22 Aug 2026 20:37:52 +0000
+Message-ID: <526912.merged.1787431072@nixpkgs.nixlore.dev>
 In-Reply-To: <526912@nixpkgs.nixlore.dev>
 References: <526912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526912#pullrequestreview-5000998462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526912
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+Merged into master as feca6f3967f7ec58d537aee5a203c63ef915a41b.
