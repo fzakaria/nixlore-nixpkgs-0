@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pdd: typo for completion
-Date: Sat, 22 Aug 2026 07:58:10 +0000
-Message-ID: <553853.closed.1787385490@nixpkgs.nixlore.dev>
-In-Reply-To: <553853@nixpkgs.nixlore.dev>
-References: <553853@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware: AV1 decoding artifacts on AMD GPUs after linux-firmware 20260810
+Date: Sat, 22 Aug 2026 08:04:12 +0000
+Message-ID: <553701.c5379157129@nixpkgs.nixlore.dev>
+In-Reply-To: <553701@nixpkgs.nixlore.dev>
+References: <553701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553853
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553701#issuecomment-5379157129
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/NixOS/nixpkgs/pull/554644
