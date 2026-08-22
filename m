@@ -1,40 +1,72 @@
 From: "void01n" <aetherlowk@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] simplepkg: fix homepage URL
-Date: Sat, 22 Aug 2026 00:09:07 +0000
-Message-ID: <555243.patch.478bf8426c05@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] simplepkg: install a real bin/pkg wrapper for bash/zsh support
+Date: Sat, 22 Aug 2026 00:09:08 +0000
+Message-ID: <555243.patch.010223a87494@nixpkgs.nixlore.dev>
 In-Reply-To: <555243@nixpkgs.nixlore.dev>
 References: <555243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555243/commits/478bf8426c05e46ce652f5e9030b49e28379afa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555243/commits/010223a874941a512e3b344ad7cd274a16811c4f
 X-GitHub-Login: axiomwtf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/simplepkg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/si/simplepkg/package.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/si/simplepkg/package.nix b/pkgs/by-name/si/simplepkg/package.nix
-index 194c93360eeb..05593d4f3d4a 100644
+index 05593d4f3d4a..905af001549f 100644
 --- a/pkgs/by-name/si/simplepkg/package.nix
 +++ b/pkgs/by-name/si/simplepkg/package.nix
-@@ -15,7 +15,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -5,38 +5,42 @@
+   nix,
+   git,
+   sqlite,
++  fish,
++  makeWrapper,
+ }:
+-
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "simplepkg";
+   version = "0.1.0";
+-
+   src = fetchFromGitHub {
      owner = "void01n";
      repo = "simple-pkg";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-eYQ7szXFhI8azEz86OL3OjkLbdHtZgADRuZ1A+Gu6/E="; # nix build will report the correct value on first attempt
-+    hash = "sha256-eYQ7szXFhI8azEz86OL3OjkLbdHtZgADRuZ1A+Gu6/E=";
+     hash = "sha256-eYQ7szXFhI8azEz86OL3OjkLbdHtZgADRuZ1A+Gu6/E=";
    };
- 
+-
    dontBuild = true;
-@@ -39,7 +39,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   dontConfigure = true;
+-
++  nativeBuildInputs = [ makeWrapper ];
+   installPhase = ''
+     runHook preInstall
+-
+     mkdir -p $out/share/fish/vendor_functions.d
+     cp pkg.fish $out/share/fish/vendor_functions.d/
+     cp pkg-import.fish $out/share/fish/vendor_functions.d/
  
++    mkdir -p $out/bin
++    cat > $out/bin/pkg <<'EOF'
++#!/usr/bin/env bash
++exec fish -c 'pkg $argv' -- "$@"
++EOF
++    chmod +x $out/bin/pkg
++    wrapProgram $out/bin/pkg --prefix PATH : ${lib.makeBinPath [ fish ]}
++
+     runHook postInstall
+   '';
+-
+   propagatedBuildInputs = [
+     nix
+     git
+     sqlite
+   ];
+-
    meta = {
      description = "Declarative-feeling pkg manager for NixOS packages.nix";
--    homepage = "https://github.com/void01n/simplepkg";
-+    homepage = "https://github.com/void01n/simple-pkg";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.linux;
-     mainProgram = "pkg";
+     homepage = "https://github.com/void01n/simple-pkg";
