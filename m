@@ -1,55 +1,43 @@
-From: "atomicptr" <atomicptr@users.noreply.github.com>
+From: "Christopher Kaster" <me@atomicptr.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mago: 1.47.1 -> 1.47.3
-Date: Sat, 22 Aug 2026 20:48:17 +0000
-Message-ID: <555505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mago: 1.47.1 -> 1.47.3
+Date: Sat, 22 Aug 2026 20:48:18 +0000
+Message-ID: <555505.patch.c20dd43a87e4@nixpkgs.nixlore.dev>
+In-Reply-To: <555505@nixpkgs.nixlore.dev>
+References: <555505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555505/commits/c20dd43a87e480b064a567c2b856894aa68c7bc2
 X-GitHub-Login: atomicptr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Updated mago to 1.47.3
-
-Changelog: 
-
-* 1.47.2 - https://github.com/carthage-software/mago/releases/tag/1.47.2
-* 1.47.3 - https://github.com/carthage-software/mago/releases/tag/1.47.3
-
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555505
-base-commit: e8c82212150de3036c4902025353502794fa4018
+ pkgs/by-name/ma/mago/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
+index fd2980000690..d9d30e3fbd6d 100644
+--- a/pkgs/by-name/ma/mago/package.nix
++++ b/pkgs/by-name/ma/mago/package.nix
+@@ -11,17 +11,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "mago";
+-  version = "1.47.1";
++  version = "1.47.3";
+ 
+   src = fetchFromGitHub {
+     owner = "carthage-software";
+     repo = "mago";
+     tag = finalAttrs.version;
+-    hash = "sha256-retxjVwNholuQK/kMoPVk8dXqJo01DYf8io0DLttqtA=";
++    hash = "sha256-XHEwkE732i2Is9hl7hzOrdn2AmlqYVccx4DT5F+EYAI=";
+     forceFetchGit = true; # Does not download all files otherwise
+   };
+ 
+-  cargoHash = "sha256-GF2wTEfJk5KM6h2Ef5a6JuQe5bYCUO23NtIzRWj76GE=";
++  cargoHash = "sha256-ibZ/YFKwwW1j7ZQonw0tizEFmFItuIDeKqgKOm3KZmc=";
+ 
+   env = {
+     # Get openssl-sys to use pkg-config
