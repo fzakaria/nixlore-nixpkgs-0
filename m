@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why is the koboldcpp package on both 26.05 and unstable stuck at 1.110 instead of the newest?
-Date: Sat, 22 Aug 2026 22:03:17 +0000
-Message-ID: <555426.closed.1787436197@nixpkgs.nixlore.dev>
-In-Reply-To: <555426@nixpkgs.nixlore.dev>
-References: <555426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove misusses of env and $TMPDIR
+Date: Sat, 22 Aug 2026 22:03:33 +0000
+Message-ID: <555283.merged.1787436213@nixpkgs.nixlore.dev>
+In-Reply-To: <555283@nixpkgs.nixlore.dev>
+References: <555283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555426
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555283
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 43d499bd931bb432840d0f2289e6163521b89f96.
