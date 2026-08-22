@@ -1,15 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docbook-xsl-*: enable strictDeps, enable structuredAttrs, modernize
-Date: Sat, 22 Aug 2026 09:27:02 +0000
-Message-ID: <551621.merged.1787390822@nixpkgs.nixlore.dev>
-In-Reply-To: <551621@nixpkgs.nixlore.dev>
-References: <551621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-rime: init at 0-unstable-2026-09-29
+Date: Sat, 22 Aug 2026 12:42:01 +0000
+Message-ID: <551728.rc3836054955@nixpkgs.nixlore.dev>
+In-Reply-To: <551728.patch.75188441643c@nixpkgs.nixlore.dev>
+References: <551728@nixpkgs.nixlore.dev> <551728.patch.75188441643c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551621
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551728#discussion_r3836054955
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ea82a83af64efe5c0ed551fff5d7db607071c749.
+> diff --git a/pkgs/by-name/oh/oh-my-rime/package.nix b/pkgs/by-name/oh/oh-my-rime/package.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +
+> +      ```yaml
+> +      patch:
+> +        __include: oh_my_rime_suggested_default:/
+> +      ```
+> +    '';
+> +    homepage = "https://github.com/Mintimate/oh-my-rime";
+> +    license = lib.licenses.gpl3;
+
+If upstream is not explicitly allowing later versions, use `gpl3Only`.
