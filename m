@@ -1,53 +1,49 @@
 From: "voidlily" <voidlily@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fetchzip fails if the contents have permissions 000
-Date: Sat, 22 Aug 2026 23:27:29 +0000
-Message-ID: <555542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fetchzip: change recursive permissions from +w to +rwX
+Date: Sat, 22 Aug 2026 23:29:25 +0000
+Message-ID: <555543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555543
 X-GitHub-Login: voidlily
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously in https://github.com/NixOS/nixpkgs/issues/136030, there was an issue where incorrect permissions in a zip file were not writable. The fix at the time was to do `chmod -R +w` on the unpacked files.
+closes #555542
 
-I've run into another case of this, where instead of the files just being unwritable, the permissions are 000.
+## Things done
 
-## repro
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-The following derivation fails with "cannot read directory: permission denied" due to the permissions inside the zip file, as mentioned above:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```
-fetchzip {
-  url = "https://github.com/BepInEx/BepInEx/releases/download/v6.0.0-pre.2/BepInEx-Unity.IL2CPP-win-x64-6.0.0-pre.2.zip";
-  hash = "sha256-Yk4af4YJL4cg+RAw/+l0im5OLnU4ujWor6tRxGyGDMw=";
-  stripRoot = false;
-}
-```
-
-## more info
-
-Build log excerpt:
-```
-unpacking source archive /build/BepInEx-Unity.IL2CPP-win-x64-6.0.0-pre.2.zip
-chmod: cannot read directory '/build/unpack/dotnet': Permission denied
-chmod: cannot read directory '/build/unpack/BepInEx': Permission denied
-```
-
-zipinfo output showing the contents of the zip file all have 000 permissions set on them
-
-```
-❯ zipinfo /tmp/BepInEx-Unity.IL2CPP-win-x64-6.0.0-pre.2.zip
-Archive:  /tmp/BepInEx-Unity.IL2CPP-win-x64-6.0.0-pre.2.zip
-Zip file size: 34146254 bytes, number of entries: 231
-?---------  2.0 unx        0 b- stor 24-Aug-12 19:54 BepInEx/
-?---------  2.0 unx        0 b- stor 24-Aug-12 19:54 dotnet/
-?---------  2.0 unx        5 b- defN 24-Aug-12 19:54 .doorstop_version
-?---------  2.0 unx     7914 b- defN 24-Aug-12 19:54 changelog.txt
-?---------  2.0 unx     1881 b- defN 24-Aug-12 19:54 doorstop_config.ini
-...
-```
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/555542
+GitHub: https://github.com/NixOS/nixpkgs/pull/555543
+base-commit: eb5321ffae558a1c000668d77e04b0bb22f3ceb2
