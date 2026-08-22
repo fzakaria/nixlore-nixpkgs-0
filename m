@@ -1,17 +1,17 @@
-From: "Curious-r" <Curious-r@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-switch: 3.16.5 -> 3.20.0
-Date: Sat, 22 Aug 2026 03:12:54 +0000
-Message-ID: <555152.c5377556564@nixpkgs.nixlore.dev>
-In-Reply-To: <555152@nixpkgs.nixlore.dev>
-References: <555152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zfs_2_3: 2.3.8 -> 2.3.9, zfs_2_4: 2.4.3 -> 2.4.4
+Date: Sat, 22 Aug 2026 03:21:04 +0000
+Message-ID: <555231.r4998790414@nixpkgs.nixlore.dev>
+In-Reply-To: <555231@nixpkgs.nixlore.dev>
+References: <555231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555152#issuecomment-5377556564
-X-GitHub-Login: Curious-r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555231#pullrequestreview-4998790414
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two new upstream tests fail in the Nix sandbox due to assumptions about a traditional FHS environment (/bin/echo and the npm/node env-shebang setup).
+Approved.
 
-Should we patch the tests to make them work in the Nix sandbox, or would skipping these two tests be preferable here? @imcvampire
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
