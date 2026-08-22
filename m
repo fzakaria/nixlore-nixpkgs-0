@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.zope-security: 8.3 -> 8.5
-Date: Sat, 22 Aug 2026 17:41:10 +0000
-Message-ID: <555458.patch.ee5389d7a566@nixpkgs.nixlore.dev>
-In-Reply-To: <555458@nixpkgs.nixlore.dev>
-References: <555458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlantis: 0.44.0 -> 0.47.1
+Date: Sat, 22 Aug 2026 17:42:40 +0000
+Message-ID: <555457.c5381739852@nixpkgs.nixlore.dev>
+In-Reply-To: <555457@nixpkgs.nixlore.dev>
+References: <555457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555458/commits/ee5389d7a566801bd01e1b903ac8a816f29ab496
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555457#issuecomment-5381739852
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/zope-security/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/zope-security/default.nix b/pkgs/development/python-modules/zope-security/default.nix
-index 59d4e9ebffd8..4fe41bdacb01 100644
---- a/pkgs/development/python-modules/zope-security/default.nix
-+++ b/pkgs/development/python-modules/zope-security/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "zope-security";
--  version = "8.3";
-+  version = "8.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zopefoundation";
-     repo = "zope.security";
-     tag = version;
--    hash = "sha256-iSWSBjtJe4iEvm+VUEWDvRCBdRz1R6m9mlfPLwh01Sk=";
-+    hash = "sha256-C72iNEpfV333E/Sg49fdlBSsN05wO7KfbksbKV3ZQYs=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555457`
+Commit: `c303e20136ec526991b1cec531c5c459c3d5d64b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- atlantis
