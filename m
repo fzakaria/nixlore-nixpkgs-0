@@ -1,44 +1,15 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tea: 0.14.0 -> 0.15.1
-Date: Sat, 22 Aug 2026 19:54:46 +0000
-Message-ID: <554629.c5382301877@nixpkgs.nixlore.dev>
+Date: Sat, 22 Aug 2026 20:33:03 +0000
+Message-ID: <554629.merged.1787430783@nixpkgs.nixlore.dev>
 In-Reply-To: <554629@nixpkgs.nixlore.dev>
 References: <554629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554629#issuecomment-5382301877
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554629
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
-
-Command: `nixpkgs-review pr 554629`
-Commit: [`c1d3bb8663c63929747c44193928f7436bfea942`](https://github.com/NixOS/nixpkgs/commit/c1d3bb8663c63929747c44193928f7436bfea942) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c1d3bb8663c63929747c44193928f7436bfea942..pull/554629/head))
-Merge: [`829b2ca44c391d4f274a811d095e26f0e081d6aa`](https://github.com/NixOS/nixpkgs/commit/829b2ca44c391d4f274a811d095e26f0e081d6aa)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/32594836808/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tea
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tea
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- tea
+Merged into master as 4716c0455f80522940a6aa35a71934b91ca303d0.
