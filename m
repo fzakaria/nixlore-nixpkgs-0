@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nirimod: 0-unstable-2026-07-27 -> 0-unstable-2026-08-02
-Date: Sat, 22 Aug 2026 07:37:20 +0000
-Message-ID: <555314.patch.799a589a617e@nixpkgs.nixlore.dev>
-In-Reply-To: <555314@nixpkgs.nixlore.dev>
-References: <555314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.mypy-boto3-*: updates
+Date: Sat, 22 Aug 2026 07:38:03 +0000
+Message-ID: <555260.c5379048831@nixpkgs.nixlore.dev>
+In-Reply-To: <555260@nixpkgs.nixlore.dev>
+References: <555260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555314/commits/799a589a617ef838d00735143eca6d0a3765470b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555260#issuecomment-5379048831
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nirimod/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ni/nirimod/package.nix b/pkgs/by-name/ni/nirimod/package.nix
-index acb923800b84..18c69ab2ea1c 100644
---- a/pkgs/by-name/ni/nirimod/package.nix
-+++ b/pkgs/by-name/ni/nirimod/package.nix
-@@ -13,7 +13,7 @@
- 
- python3Packages.buildPythonApplication {
-   pname = "nirimod";
--  version = "0-unstable-2026-07-27";
-+  version = "0-unstable-2026-08-02";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -21,8 +21,8 @@ python3Packages.buildPythonApplication {
-   src = fetchFromGitHub {
-     owner = "srinivasr";
-     repo = "nirimod";
--    rev = "fb62bb30a060cb37868231846810c98bc1eb22d4";
--    hash = "sha256-h4p5Nn7xFTJ+aHw2FALwMygDM5l0GXakvEwRxadx87k=";
-+    rev = "7a449c8451bd171d3c1d4281afc61f9d9f3ed86d";
-+    hash = "sha256-taHvAqDjemBHzFYCXjAVD2xZbIdsQxcXXlPq6Ebbio4=";
-   };
- 
-   build-system = [ python3Packages.hatchling ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555260`
+Commit: `74de442343440eb60decae19df8a4708884fae99`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- aws-sam-cli
+- python313Packages.boto3-stubs
+- python313Packages.mypy-boto3-backup
+- python313Packages.mypy-boto3-cloudwatch
+- python313Packages.mypy-boto3-devicefarm
+- python313Packages.mypy-boto3-kinesis
+- python313Packages.mypy-boto3-wafv2
+- python314Packages.boto3-stubs
+- python314Packages.mypy-boto3-backup
+- python314Packages.mypy-boto3-cloudwatch
+- python314Packages.mypy-boto3-devicefarm
+- python314Packages.mypy-boto3-kinesis
+- python314Packages.mypy-boto3-wafv2
