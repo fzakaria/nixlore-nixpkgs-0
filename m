@@ -1,15 +1,17 @@
-From: "laczek14" <laczek14@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koboldcpp: 1.110 -> 1.119
-Date: Sat, 22 Aug 2026 19:04:36 +0000
-Message-ID: <555450.c5382087939@nixpkgs.nixlore.dev>
-In-Reply-To: <555450@nixpkgs.nixlore.dev>
-References: <555450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-desktop: update to Electron 43
+Date: Sat, 22 Aug 2026 19:06:06 +0000
+Message-ID: <555280.r5000852952@nixpkgs.nixlore.dev>
+In-Reply-To: <555280@nixpkgs.nixlore.dev>
+References: <555280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555450#issuecomment-5382087939
-X-GitHub-Login: laczek14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555280#pullrequestreview-5000852952
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was it really that simple to update it anyways thanks for the effort, I'm new to nix most experience was with arch
+Changes requested.
+
+Should be superseded by https://github.com/NixOS/nixpkgs/pull/555475
