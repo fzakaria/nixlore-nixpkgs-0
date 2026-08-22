@@ -1,15 +1,15 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qaul, qauld: init at 2.0.0-rc.6
-Date: Sat, 22 Aug 2026 12:28:09 +0000
-Message-ID: <549249.r5000164818@nixpkgs.nixlore.dev>
-In-Reply-To: <549249@nixpkgs.nixlore.dev>
-References: <549249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obah: init at 0.1.1
+Date: Sat, 22 Aug 2026 19:33:32 +0000
+Message-ID: <549504.merged.1787427212@nixpkgs.nixlore.dev>
+In-Reply-To: <549504@nixpkgs.nixlore.dev>
+References: <549504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549249#pullrequestreview-5000164818
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549504
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Small questions I had, otherwise it looks good!
+Merged into master as ad87767e21110721a2e1755253054fa755f66aef.
