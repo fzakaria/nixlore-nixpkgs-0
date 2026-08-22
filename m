@@ -1,22 +1,17 @@
-From: "mathkimchi" <mathkimchi@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Touchpad acting as mouse after suspend
-Date: Sat, 22 Aug 2026 04:56:13 +0000
-Message-ID: <551770.c5378008762@nixpkgs.nixlore.dev>
-In-Reply-To: <551770@nixpkgs.nixlore.dev>
-References: <551770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] splayer-next: init at 1.0.0, drop splayer
+Date: Sat, 22 Aug 2026 05:08:51 +0000
+Message-ID: <551762.rc3835226618@nixpkgs.nixlore.dev>
+In-Reply-To: <551762.patch.b5894e05e5b8@nixpkgs.nixlore.dev>
+References: <551762@nixpkgs.nixlore.dev> <551762.patch.b5894e05e5b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551770#issuecomment-5378008762
-X-GitHub-Login: mathkimchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551762#discussion_r3835226618
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running:
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
 
-```sh
-sudo modprobe -r i2c_hid_acpi i2c_hid
-sudo modprobe i2c_hid_acpi i2c_hid
-```
-
-manually makes gestures work again, but putting that inside `powerManagement.resumeCommands` doesn't work, even with a sleep. I think whatever is causing the touchpad to stop working is set to always run after the `powerManagement.resumeCommands` is run.
+Would be nicer to users to start as a `warnAlias` to the new package name.
