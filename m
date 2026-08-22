@@ -1,35 +1,31 @@
-From: "pedorich-n" <pedorich-n@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/papra: Improve module definition; Harden systemd service
-Date: Sat, 22 Aug 2026 02:27:35 +0000
-Message-ID: <550771.c5377367418@nixpkgs.nixlore.dev>
-In-Reply-To: <550771@nixpkgs.nixlore.dev>
-References: <550771@nixpkgs.nixlore.dev>
+Date: Sat, 22 Aug 2026 05:16:25 +0000
+Message-ID: <550771.rc3835246926@nixpkgs.nixlore.dev>
+In-Reply-To: <550771.rc3743813023@nixpkgs.nixlore.dev>
+References: <550771@nixpkgs.nixlore.dev> <550771.rc3743813023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550771#issuecomment-5377367418
-X-GitHub-Login: pedorich-n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550771#discussion_r3835246926
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/nixos/modules/services/web-apps/papra.nix b/nixos/modules/services/web-apps/papra.nix
+> @@ -85,7 +101,31 @@ in
+> [...]
+> +        ProtectHostname = true;
+> +        ProtectProc = "invisible";
+> +
+> +        RestrictAddressFamilies = [
+> +          "AF_UNIX"
+> +          "AF_INET"
+> +          "AF_INET6"
+> +        ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+I think this should still have a breaking-changes release note, given that the directory settings won't be automatically follow whatever value anyone might've set them to through `environmentFile` before. I don't thinks it's going to break a lot of people's setups, but it's nice to document just in case anyway. Something along the lines of
 
-Command: `nixpkgs-review pr 550771 --additional-package nixosTests.papra`
-Commit: [`614fc8da27f09f90aa65a78cfee86c7a0db8e77f`](https://github.com/NixOS/nixpkgs/commit/614fc8da27f09f90aa65a78cfee86c7a0db8e77f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/614fc8da27f09f90aa65a78cfee86c7a0db8e77f..pull/550771/head))
-Merge: [`800f28bb4e84a9424c8ede938d270491ca3e406f`](https://github.com/NixOS/nixpkgs/commit/800f28bb4e84a9424c8ede938d270491ca3e406f)
+"The papra module is now hardening the systemd unit by default. If this breaks any of the configured directories, please reconfigure them through `services.papra.environment` to enable sandbox passthrough"
 
-Logs: https://github.com/pedorich-n/nixpkgs-review-gha/actions/runs/32546184208/attempts/1
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.papra
+The release notes are located at `nixos/doc/manual/release-notes/rl-2611.section.md`
