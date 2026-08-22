@@ -1,27 +1,19 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.passthru.doc: enable strictDeps, structuredAttrs
-Date: Sat, 22 Aug 2026 22:40:15 +0000
-Message-ID: <552712.c5382974823@nixpkgs.nixlore.dev>
-In-Reply-To: <552712@nixpkgs.nixlore.dev>
-References: <552712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchmtn: enable strictDeps, enable structuredAttrs
+Date: Sat, 22 Aug 2026 22:55:30 +0000
+Message-ID: <552756.c5383031989@nixpkgs.nixlore.dev>
+In-Reply-To: <552756@nixpkgs.nixlore.dev>
+References: <552756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552712#issuecomment-5382974823
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552756#issuecomment-5383031989
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+As I said in #545610 I object to dropping Monotone and to some claims about it, but `fetchmtn` was added when it was used in-tree, and it is fine to drop it now, I think.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`fetchmtn` as-is needs a publically readable network server of Monotone protocol, which is hosting something that is not Monotone (for bootstrapping reasons). I am not sure if there is one, and whether it is wise to create a new one (it's C++ etc.) without having some experience of Monotone development.
 
-Command: `nixpkgs-review pr 552712 --package python3.passthru.doc`
-Commit: `e25206301a146bc357bdbef6ca433d1b5f0f495f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- python3.passthru.doc
+#555532
