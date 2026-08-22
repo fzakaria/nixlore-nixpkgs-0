@@ -1,29 +1,17 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] greenlight: init at 3.8.2.4; nixos/greenlight: init
-Date: Sat, 22 Aug 2026 16:34:40 +0000
-Message-ID: <550046.rc3836486354@nixpkgs.nixlore.dev>
-In-Reply-To: <550046.patch.24673210d004@nixpkgs.nixlore.dev>
-References: <550046@nixpkgs.nixlore.dev> <550046.patch.24673210d004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unimatrix: 0-unstable-2023-04-25 -> 0-unstable-2026-05-20
+Date: Sat, 22 Aug 2026 23:01:23 +0000
+Message-ID: <549956.c5383053048@nixpkgs.nixlore.dev>
+In-Reply-To: <549956@nixpkgs.nixlore.dev>
+References: <549956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550046#discussion_r3836486354
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549956#issuecomment-5383053048
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/greenlight.nix b/nixos/modules/services/web-apps/greenlight.nix
-> @@ -0,0 +1,575 @@
-> [...]
-> +    systemd.services."greenlight-seeder" = {
-> +      script = ''
-> +        set -o pipefail -o nounset
-> +        shopt -s inherit_errexit
-> +        ${loadCredentialsIntoEnv}
-> +
-> +        export DATABASE_PASSWORD="''${DATABASE_PASSWORD:-}"
-> +        export DATABASE_URL="postgresql://${lib.strings.escapeURL cfg.database.user}:$DATABASE_PASSWORD@${lib.strings.escapeURL cfg.database.host}/${lib.strings.escapeURL cfg.database.name}"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-i assume by default database will be on unix socket?
-
-if user provides a database port, how would it be hooked into here? it seems i can't find references of `database.port` outside of assertions
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7442
