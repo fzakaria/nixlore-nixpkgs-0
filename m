@@ -1,51 +1,56 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.05] gale: 1.19.0 -> 1.21.0
-Date: Sat, 22 Aug 2026 00:59:19 +0000
-Message-ID: <555267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gale: 1.19.0 -> 1.21.0
+Date: Sat, 22 Aug 2026 00:59:20 +0000
+Message-ID: <555267.patch.f973a9ee60e1@nixpkgs.nixlore.dev>
+In-Reply-To: <555267@nixpkgs.nixlore.dev>
+References: <555267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555267/commits/f973a9ee60e160bb37079ea5191b5a681028fa62
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of several update bumps, most importantly https://github.com/NixOS/nixpkgs/pull/555028
-
-Only merge after https://github.com/NixOS/nixpkgs/pull/555028 is merged
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555267
-base-commit: 7fd8dd05192e448a10d4509c41426057bbcd423d
+ pkgs/by-name/ga/gale/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ga/gale/package.nix b/pkgs/by-name/ga/gale/package.nix
+index dc8eca9df22b..4d5db90b517e 100644
+--- a/pkgs/by-name/ga/gale/package.nix
++++ b/pkgs/by-name/ga/gale/package.nix
+@@ -38,13 +38,13 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "gale";
+-  version = "1.19.0";
++  version = "1.21.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Kesomannen";
+     repo = "gale";
+     tag = finalAttrs.version;
+-    hash = "sha256-VufV/Z1XODQKwbEpMrw0xNMdMl8D1t3bPIfdwRhQI9I=";
++    hash = "sha256-bJhmFIUl512zWVRG9coEszbEU9bJZDLeh/mbk9s8Km0=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+@@ -56,7 +56,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       ;
+     pnpm = pnpm_10;
+     fetcherVersion = 3;
+-    hash = "sha256-/IR+34cdnCt9WpYdMaT92YIC/2JjEe/mZdeQewdWTek=";
++    hash = "sha256-Duwy8cKOnMT8s0SWrxiBvkK/v1s9En0i+7z4NuY/m9E=";
+   };
+ 
+   postPatch = ''
+@@ -70,7 +70,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   cargoRoot = "src-tauri";
+   buildAndTestSubdir = finalAttrs.cargoRoot;
+ 
+-  cargoHash = "sha256-4WSWvMQIYPzfxjDyuQI37ymxJhMVGxmxYDVSoknIzmg=";
++  cargoHash = "sha256-AyhWoht+aigakWRXTNl/rm14Qe7SJMI1nngFjrXhZhk=";
+ 
+   checkFlags = [
+     "--skip=config::bepinex::tests::check_from_string" # Fails a left == right check, even with left and right data being identical
