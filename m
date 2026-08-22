@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipses.eclipse-platform: 4.39 -> 4.40
-Date: Tue, 18 Aug 2026 22:07:29 +0000
-Message-ID: <530565.merged.1787090849@nixpkgs.nixlore.dev>
-In-Reply-To: <530565@nixpkgs.nixlore.dev>
-References: <530565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gp-saml-gui: migrate to pyproject; use finalAttrs
+Date: Sat, 22 Aug 2026 10:14:56 +0000
+Message-ID: <530652.c5379718908@nixpkgs.nixlore.dev>
+In-Reply-To: <530652@nixpkgs.nixlore.dev>
+References: <530652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530565
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530652#issuecomment-5379718908
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32edec375937b4bb976c1c7a0fb7c672abba52d0.
+I had forgot this PR ;)
