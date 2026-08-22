@@ -1,35 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasmtime: 47.0.3 -> 48.0.0
-Date: Sat, 22 Aug 2026 23:58:20 +0000
-Message-ID: <555551.patch.a96e0bdd4ee1@nixpkgs.nixlore.dev>
-In-Reply-To: <555551@nixpkgs.nixlore.dev>
-References: <555551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastmcp-remote: init at 3.4.7
+Date: Sat, 22 Aug 2026 23:58:26 +0000
+Message-ID: <555523.c5383252595@nixpkgs.nixlore.dev>
+In-Reply-To: <555523@nixpkgs.nixlore.dev>
+References: <555523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555551/commits/a96e0bdd4ee10cc3d283a85f38dd7988fc1f43cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555523#issuecomment-5383252595
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wasmtime/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/wasmtime/package.nix b/pkgs/by-name/wa/wasmtime/package.nix
-index 86b385782ab0..fa8e93bba3c3 100644
---- a/pkgs/by-name/wa/wasmtime/package.nix
-+++ b/pkgs/by-name/wa/wasmtime/package.nix
-@@ -20,9 +20,9 @@ let
-       cargoHash = "sha256-q1l2zmfdCI7Yg41/8jDTjf5akeHiQcC/60iIzMnh6B0=";
-     };
-     main = {
--      version = "47.0.3";
--      hash = "sha256-LC+WeOCP3fKjhg2PhJPYdzr7U7Ghdxb0IFy061TSTak=";
--      cargoHash = "sha256-GrLdoffHrmVICB4oHZY1qlHhiS0SSaZabfmoLs78Dqc=";
-+      version = "48.0.0";
-+      hash = "sha256-WGnDC7iTEK2eLD1rPIy2jgbrsamWT7fElRwoy+EZ0dg=";
-+      cargoHash = "sha256-cYv+Ml8xgukxwnHVge6swtC0Ul5Vt2+diUini4C61eo=";
-     };
-   };
-   source = sources.${variant};
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 555523`
+Commit: [`00e2ff56923693baca88b689d763844403daea39`](https://github.com/NixOS/nixpkgs/commit/00e2ff56923693baca88b689d763844403daea39) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/00e2ff56923693baca88b689d763844403daea39..pull/555523/head))
+Merge: [`a78a5b68ce0db677edcfacb76f303684752ac576`](https://github.com/NixOS/nixpkgs/commit/a78a5b68ce0db677edcfacb76f303684752ac576)
+
+Triggered by @TyceHerrman (22066434)
+Logs: https://github.com/TyceHerrman/nixpkgs-review-gha/actions/runs/32606454161/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- fastmcp-remote
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- fastmcp-remote
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- fastmcp-remote
