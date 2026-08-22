@@ -1,43 +1,61 @@
-From: =?utf-8?q?Tom=C3=A1s_Rivera?= <tomas.riveral@icloud.com>
+From: "ngkz" <ngkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-task: 3.52.0 -> 3.53.1
-Date: Sat, 22 Aug 2026 06:50:59 +0000
-Message-ID: <555305.patch.f214bbab46d7@nixpkgs.nixlore.dev>
-In-Reply-To: <555305@nixpkgs.nixlore.dev>
-References: <555305@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_gnomeExtensions.battery-usage-wattmeter_21_?= =?utf-8?q?=E2=86=92_22?=
+Date: Sat, 22 Aug 2026 06:51:10 +0000
+Message-ID: <555306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555305/commits/f214bbab46d73063ee7a56341463b895a0862942
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555306
+X-GitHub-Login: ngkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/go-task/task/blob/v3.53.1/CHANGELOG.md
----
- pkgs/by-name/go/go-task/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/go/go-task/package.nix b/pkgs/by-name/go/go-task/package.nix
-index 2774b6d0b679..e52f5b2f2a5c 100644
---- a/pkgs/by-name/go/go-task/package.nix
-+++ b/pkgs/by-name/go/go-task/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-task";
--  version = "3.52.0";
-+  version = "3.53.1";
- 
-   src = fetchFromGitHub {
-     owner = "go-task";
-     repo = "task";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JgqvcSZng3GcHZ1G9zYvlPFkrtdPVLtPM7RxlcEEEZA=";
-+    hash = "sha256-YVAWNXCcXubMMp0/08q+IRomBvYm0Q6E0qlazjxXe2g=";
-   };
- 
--  vendorHash = "sha256-Q3fgeWD4KhL1CvhedyIX5BnRyWGlACKJVPg4rcWaIls=";
-+  vendorHash = "sha256-R8PmZ40Y+HPM07iBYTLn48d+5Tw6aj7raL49Ow2iCB8=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+- Stable (26.05)
+
+### Package name
+
+gnomeExtensions.battery-usage-wattmeter
+
+### Upstream version
+
+22
+
+### Nixpkgs version
+
+21
+
+### Changelog
+
+https://github.com/halfmexican/battery-usage-wattmeter-extension/commits/main/
+
+### Additional context
+
+Current battery-usage-wattmeter does not support GNOME 50. It needs update.
+
+### Notify maintainers
+
+@honnip 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/555306
