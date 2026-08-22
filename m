@@ -1,38 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wpprobe: 0.12.5 -> 0.12.7
-Date: Sat, 22 Aug 2026 18:29:57 +0000
-Message-ID: <555469.patch.21f786eb4655@nixpkgs.nixlore.dev>
-In-Reply-To: <555469@nixpkgs.nixlore.dev>
-References: <555469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lsdisplay: init at 0.2.5; lsgpus: init at 0.2.6
+Date: Sat, 22 Aug 2026 18:30:37 +0000
+Message-ID: <555371.c5381945834@nixpkgs.nixlore.dev>
+In-Reply-To: <555371@nixpkgs.nixlore.dev>
+References: <555371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555469/commits/21f786eb46554a99fa63c56638d29ee1cb412981
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555371#issuecomment-5381945834
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wp/wpprobe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wp/wpprobe/package.nix b/pkgs/by-name/wp/wpprobe/package.nix
-index 1923f88f1182..e57f2cfefd50 100644
---- a/pkgs/by-name/wp/wpprobe/package.nix
-+++ b/pkgs/by-name/wp/wpprobe/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "wpprobe";
--  version = "0.12.5";
-+  version = "0.12.7";
- 
-   src = fetchFromGitHub {
-     owner = "Chocapikk";
-     repo = "wpprobe";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3mHF2RqHjZu7XmF9/5FrHrmhPg1J1Nm63nPdQ9zqKIA=";
-+    hash = "sha256-OPVu1Kxq/szv01VUKnkWfsxwy3Brz73pz4otkOTjwgk=";
-   };
- 
-   vendorHash = "sha256-pAKFrdja+rH0kiJH6hToZwLjE8lLBHFAUCjnCLbgxVo=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 555371`
+Commit: [`bb37131a6870338090611c3d7515c70c51f923b8`](https://github.com/NixOS/nixpkgs/commit/bb37131a6870338090611c3d7515c70c51f923b8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bb37131a6870338090611c3d7515c70c51f923b8..pull/555371/head))
+Merge: [`ede1ae2d4dc508a876c6cda0af676bc0e775a3f3`](https://github.com/NixOS/nixpkgs/commit/ede1ae2d4dc508a876c6cda0af676bc0e775a3f3)
+
+Triggered by @felbinger (26925347)
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/32590779406/attempts/1
+
+---
+### `x86_64-linux`
+:x: 2 packages failed to build:
+
+- lsdisplay
+- lsgpus
+
+---
+### `aarch64-linux`
+:x: 2 packages failed to build:
+
+- lsdisplay
+- lsgpus
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
