@@ -1,58 +1,45 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xorg-server: re-enable strictflexarrays1 on darwin
-Date: Sat, 22 Aug 2026 00:05:37 +0000
-Message-ID: <555241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xtrans: fix darwin fortify crash in xorg-server
+Date: Sat, 22 Aug 2026 00:05:38 +0000
+Message-ID: <555241.patch.1cb8bb2f20bf@nixpkgs.nixlore.dev>
+In-Reply-To: <555241@nixpkgs.nixlore.dev>
+References: <555241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555241/commits/1cb8bb2f20bfe83b61a48f7d3bb6a6a34685d2cb
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a second attempt to merge it. The first targeted incorrect branch
-(staging-nixos) and was reverted. See:
-
-https://github.com/NixOS/nixpkgs/pull/543662
-
-- **xtrans: fix darwin fortify crash in xorg-server**
-- **xorg-server: enable strictflexarrays1 on darwin**
-
-I built xorg-server (x86_64-linux) and xquartz (aarch64-darwin) on staging-next
-with these commits cherry-picked to confirm the build still works as before. Also built `nixosTests.xterm`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555241
-base-commit: d26422768cf60c29556f7fa9784228df612111f7
+ pkgs/by-name/xt/xtrans/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/by-name/xt/xtrans/package.nix b/pkgs/by-name/xt/xtrans/package.nix
+index f5b69cdf854d..5f6a4b9b7eaa 100644
+--- a/pkgs/by-name/xt/xtrans/package.nix
++++ b/pkgs/by-name/xt/xtrans/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   pkg-config,
+   writeScript,
+   testers,
+@@ -15,6 +16,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-+q/qFmvyRRoXPZ1ZM1KUDsZAQUXF0dpcITQjzk01npI=";
+   };
+ 
++  patches = [
++    # fix darwin crashes with fortify when using launchctl socket activation
++    (fetchpatch {
++      url = "https://gitlab.freedesktop.org/xorg/lib/libxtrans/-/commit/79f6b0bfe2170496e8c37626043d009f4cd3f1e1.patch";
++      hash = "sha256-Y8QY1yAiOI/rSNi71/Qhsn6UEql556/pS2av7+vmGQA=";
++    })
++  ];
++
+   strictDeps = true;
+ 
+   nativeBuildInputs = [ pkg-config ];
