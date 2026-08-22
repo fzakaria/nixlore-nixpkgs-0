@@ -1,40 +1,30 @@
-From: "Felix Stupp" <felix.stupp@banananet.work>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nix: declare .settings.experimental-features
-Date: Sat, 22 Aug 2026 18:27:02 +0000
-Message-ID: <555468.patch.50383adbd00d@nixpkgs.nixlore.dev>
-In-Reply-To: <555468@nixpkgs.nixlore.dev>
-References: <555468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] obsidian: add startupWMClass to desktop item
+Date: Sat, 22 Aug 2026 18:27:04 +0000
+Message-ID: <555257.c5381931019@nixpkgs.nixlore.dev>
+In-Reply-To: <555257@nixpkgs.nixlore.dev>
+References: <555257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555468/commits/50383adbd00d78b20e7cae3a44042e1b67796a68
-X-GitHub-Login: Zocker1999NET
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555257#issuecomment-5381931019
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for documentation and for ensured mergeability
----
- nixos/modules/config/nix.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+@w-lfchen wants to merge this PR.
 
-diff --git a/nixos/modules/config/nix.nix b/nixos/modules/config/nix.nix
-index 671d0f7865e1..db9e70bb9c3f 100644
---- a/nixos/modules/config/nix.nix
-+++ b/nixos/modules/config/nix.nix
-@@ -252,6 +252,16 @@ in
-               '';
-             };
- 
-+            experimental-features = mkOption {
-+              type = with types; listOf str;
-+              default = [ ];
-+              example = [ "ca-derivations" ];
-+              description = ''
-+                List of experimental features to enable in Nix.
-+                See <https://nixos.org/manual/nix/stable/development/experimental-features> for available features.
-+              '';
-+            };
-+
-             sandbox = mkOption {
-               type = types.either types.bool (types.enum [ "relaxed" ]);
-               default = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: w-lfchen is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: w-lfchen is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
