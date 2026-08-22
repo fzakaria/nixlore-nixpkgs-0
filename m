@@ -1,27 +1,30 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rapidraw: 1.6.1 -> 1.6.2
-Date: Sat, 22 Aug 2026 13:31:32 +0000
-Message-ID: <555399.c5380671490@nixpkgs.nixlore.dev>
-In-Reply-To: <555399@nixpkgs.nixlore.dev>
-References: <555399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biome: 2.5.8 -> 2.5.9
+Date: Sat, 22 Aug 2026 13:31:59 +0000
+Message-ID: <555158.c5380673386@nixpkgs.nixlore.dev>
+In-Reply-To: <555158@nixpkgs.nixlore.dev>
+References: <555158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555399#issuecomment-5380671490
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555158#issuecomment-5380673386
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@SchahinRohani wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: SchahinRohani is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: SchahinRohani is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review`
-Commit: `4686889793c5e270eb35c60a3d688f5d91efac96`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rapidraw
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
