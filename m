@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pfcpsim: init at 1.4.4
-Date: Sat, 22 Aug 2026 21:22:01 +0000
-Message-ID: <551526.r5001077681@nixpkgs.nixlore.dev>
-In-Reply-To: <551526@nixpkgs.nixlore.dev>
-References: <551526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cachix: 1.11.1 -> 1.12.0
+Date: Sat, 22 Aug 2026 21:22:32 +0000
+Message-ID: <551216.merged.1787433752@nixpkgs.nixlore.dev>
+In-Reply-To: <551216@nixpkgs.nixlore.dev>
+References: <551216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551526#pullrequestreview-5001077681
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551216
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 97fc1ebe6194253f9edb9e0f8a050611551f03a4.
