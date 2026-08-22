@@ -1,69 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dataform: 3.0.64 -> 3.0.65
-Date: Sat, 22 Aug 2026 08:38:46 +0000
-Message-ID: <555329.patch.59402c710d7b@nixpkgs.nixlore.dev>
-In-Reply-To: <555329@nixpkgs.nixlore.dev>
-References: <555329@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_ftxui:_6.1.9_=E2=86=92_7.0.3,_json-tui:_1.4.1_?= =?utf-8?q?=E2=86=92_1.4.2?=
+Date: Sat, 22 Aug 2026 08:40:25 +0000
+Message-ID: <555330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555329/commits/59402c710d7b45795e1d08e73e7481f892a00ff6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555330
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/dataform/package-lock.json | 4 ++--
- pkgs/by-name/da/dataform/package.nix       | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+* https://github.com/ArthurSonzogni/FTXUI/compare/v6.1.9...v7.0.3
+* https://github.com/ArthurSonzogni/json-tui/compare/v1.4.1...v1.4.2
 
-diff --git a/pkgs/by-name/da/dataform/package-lock.json b/pkgs/by-name/da/dataform/package-lock.json
-index d0ead8fcf7d7..c5667de750b2 100644
---- a/pkgs/by-name/da/dataform/package-lock.json
-+++ b/pkgs/by-name/da/dataform/package-lock.json
-@@ -1,12 +1,12 @@
- {
-     "name": "@dataform/cli",
--    "version": "3.0.64",
-+    "version": "3.0.65",
-     "lockfileVersion": 3,
-     "requires": true,
-     "packages": {
-         "": {
-             "name": "@dataform/cli",
--            "version": "3.0.64",
-+            "version": "3.0.65",
-             "license": "Apache-2.0",
-             "dependencies": {
-                 "@google-cloud/bigquery": "~8.3.0",
-diff --git a/pkgs/by-name/da/dataform/package.nix b/pkgs/by-name/da/dataform/package.nix
-index f1a5735d8ea1..e6cdf38f43e1 100644
---- a/pkgs/by-name/da/dataform/package.nix
-+++ b/pkgs/by-name/da/dataform/package.nix
-@@ -13,7 +13,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "dataform";
--  version = "3.0.64";
-+  version = "3.0.65";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -22,7 +22,7 @@ buildNpmPackage (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://registry.npmjs.org/@dataform/cli/-/cli-${finalAttrs.version}.tgz";
--    hash = "sha256-ump4LsQzxkSsRzbBbJA4XxHW0C2abhfG+Wf10EZLt5g=";
-+    hash = "sha256-Xs370Tq4vMUC2b4xxcv4U5Qmh1JrqpARaz7n/peBYcw=";
-   };
- 
-   # Inject the locally committed lockfile into the extracted source
-@@ -30,7 +30,7 @@ buildNpmPackage (finalAttrs: {
-     cp ${./package-lock.json} package-lock.json
-   '';
- 
--  npmDepsHash = "sha256-2Uzh78D9KQzJSpDYOSi2DmJBeKqXbZpLYXlSy+a3Bs4=";
-+  npmDepsHash = "sha256-WhungUwY5egN8hcpffmh4hvLcjJ34Ph6hkxR6mmelnk=";
- 
-   dontNpmBuild = true;
- 
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555330
+base-commit: 110b78f86e923aeaa0d329fcb2d35b750f4c7195
