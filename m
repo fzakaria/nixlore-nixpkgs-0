@@ -1,52 +1,75 @@
-From: "usovalx" <usovalx@users.noreply.github.com>
+From: "Oleksandr Usov" <a.s.usov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] udp514-journal: new package and module
-Date: Sat, 22 Aug 2026 20:22:07 +0000
-Message-ID: <555498@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] udp514-journal: init at 0.3.0
+Date: Sat, 22 Aug 2026 20:22:08 +0000
+Message-ID: <555498.patch.48ea9be97ef4@nixpkgs.nixlore.dev>
+In-Reply-To: <555498@nixpkgs.nixlore.dev>
+References: <555498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555498/commits/48ea9be97ef4130484a92111181f778bed238c02
 X-GitHub-Login: usovalx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add new package and corresponding NixOS module.
-Simple daemon for writing remote syslog-style logs (e.g. from the router) to journal.
-
-Creating backport PR by hand due conflict (in the release notes)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit d347bbc0d24b6d12583edd189413e1641bf54d05)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555498
-base-commit: b957ca5bb644d3b02edd0e56dc80f7a9fb334ba6
+ pkgs/by-name/ud/udp514-journal/package.nix | 49 ++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/ud/udp514-journal/package.nix
+
+diff --git a/pkgs/by-name/ud/udp514-journal/package.nix b/pkgs/by-name/ud/udp514-journal/package.nix
+new file mode 100644
+index 000000000000..dde930b7e5ea
+--- /dev/null
++++ b/pkgs/by-name/ud/udp514-journal/package.nix
+@@ -0,0 +1,49 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  systemdLibs,
++  pkg-config,
++  discount
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "udp514-journal";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "eworm-de";
++    repo = "udp514-journal";
++    tag = finalAttrs.version;
++    hash = "sha256-ufxxeW2G6C/DEzVgVVrQjUsI4tDvaqi5VrXZIr2Eh7Y=";
++  };
++
++  buildInputs = [
++    systemdLibs
++  ];
++  nativeBuildInputs = [
++    pkg-config
++    discount
++  ];
++
++  # brute-force patching - remove /usr/ from install paths
++  postPatch = ''
++    substituteInPlace Makefile --replace-fail "$(DESTDIR)/usr/" "$(DESTDIR)/"
++  '';
++
++  makeFlags = [ "DESTDIR=$(out)" ];
++  installTargets = [
++    "install-bin"
++    "install-doc"
++  ];
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  meta = with lib; {
++    description = "Forward syslog from network (udp/514) to journal";
++    homepage = "https://github.com/eworm-de/udp514-journal";
++    license = with licenses; [ gpl3Plus ];
++    maintainers = with maintainers; [ usovalx ];
++  };
++})
