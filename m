@@ -1,27 +1,17 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "rajil" <rajil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mactrix: init at 0.3.0
-Date: Thu, 20 Aug 2026 21:55:59 +0000
-Message-ID: <504268.rc3825666336@nixpkgs.nixlore.dev>
-In-Reply-To: <504268.rc3824675784@nixpkgs.nixlore.dev>
-References: <504268@nixpkgs.nixlore.dev> <504268.rc3824675784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] bulwark: init at 1.9.0, nixos/bulwark: init, nixos/tests/bulwark: add bulwark test
+Date: Sat, 22 Aug 2026 01:29:52 +0000
+Message-ID: <504200.c5377092636@nixpkgs.nixlore.dev>
+In-Reply-To: <504200@nixpkgs.nixlore.dev>
+References: <504200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504268#discussion_r3825666336
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504200#issuecomment-5377092636
+X-GitHub-Login: rajil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/mactrix/package.nix b/pkgs/by-name/ma/mactrix/package.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/Applications
-> +    cp -R Mactrix.app $out/Applications/
-> +    mkdir -p $out/bin
-> +    makeWrapper "/usr/bin/open" $out/bin/mactrix --add-flags "-a $out/Applications/Mactrix.app --args"
+I am using the commit mentioned [above](https://github.com/NixOS/nixpkgs/pull/504200#issuecomment-5089086199).
 
-yup that works fine for me via nix-shell. i'll try and dig into why this isnt working some more
+Is it possible to setup/use https://extensions.bulwarkmail.org/extension/pgp-true-end-to-end ?
