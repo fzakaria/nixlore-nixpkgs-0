@@ -1,67 +1,75 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.pylance: 10.0.0 -> 11.0.0
-Date: Sat, 22 Aug 2026 02:05:09 +0000
-Message-ID: <555274.patch.4e1f58216ec9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.lancedb: 0.36.0 -> 0.37.1
+Date: Sat, 22 Aug 2026 02:05:10 +0000
+Message-ID: <555274.patch.7cd6fa1480ce@nixpkgs.nixlore.dev>
 In-Reply-To: <555274@nixpkgs.nixlore.dev>
 References: <555274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555274/commits/4e1f58216ec9ae52312bf36ca17ff51a4e95d023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555274/commits/7cd6fa1480ce75c30312d21d0604e75bc59a587d
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lancedb/lance/compare/v10.0.0...v11.0.0
+Diff: https://github.com/lancedb/lancedb/compare/v0.36.0...v0.37.1
 
-Changelog: https://github.com/lancedb/lance/releases/tag/v11.0.0
+Changelog: https://github.com/lancedb/lancedb/releases/tag/v0.37.1
 ---
- pkgs/development/python-modules/pylance/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../python-modules/lancedb/default.nix          | 17 ++++++-----------
+ 1 file changed, 6 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
-index e5bd8b4892e3..144110325c70 100644
---- a/pkgs/development/python-modules/pylance/default.nix
-+++ b/pkgs/development/python-modules/pylance/default.nix
-@@ -29,13 +29,14 @@
-   pillow,
-   polars,
-   psutil,
-+  pytest-xdist,
-   pytestCheckHook,
-   tqdm,
- }:
+diff --git a/pkgs/development/python-modules/lancedb/default.nix b/pkgs/development/python-modules/lancedb/default.nix
+index 096766b79646..f569c55eb361 100644
+--- a/pkgs/development/python-modules/lancedb/default.nix
++++ b/pkgs/development/python-modules/lancedb/default.nix
+@@ -42,22 +42,22 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "pylance";
--  version = "10.0.0";
-+  version = "11.0.0";
+   pname = "lancedb";
+-  version = "0.36.0";
++  version = "0.37.1";
    pyproject = true;
    __structuredAttrs = true;
  
-@@ -43,7 +44,7 @@ buildPythonPackage (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "lancedb";
-     repo = "lance";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-s97gITRZ7NLYQyBPd3vbn7mNB8By0CKbg4uEIL7gLkc=";
-+    hash = "sha256-+EHbyo+YLqp6TyUBWEbKRy44NUrRZjalRzjtVnaBDOk=";
+     repo = "lancedb";
+-    tag = "python-v${finalAttrs.version}";
+-    hash = "sha256-JOUrLHoVBZs4B8UGYFZIs00kzBnxFFAkTXFIz2bOZ7w=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ibyiZeZDSI7W7Cog+6N5zp7jr2Rm0Ql0BfePngucPW0=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/python";
-@@ -55,7 +56,7 @@ buildPythonPackage (finalAttrs: {
-       src
-       sourceRoot
-       ;
--    hash = "sha256-geWpbEa5xywjA2RAEmhrsu0miOmfmNHHaNdJwAPjnVM=";
-+    hash = "sha256-HtKqj7KcTrV1P4wi7wy24NwcSUgARrfht7uohh/JXnY=";
+   buildAndTestSubdir = "python";
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-KEczUf/e3+Eb53pouOzajp+yVjWctDUNbdVEgQVoCZE=";
++    hash = "sha256-aBc77iHWrFJhygwtcZaIu6ScHNnDXxn+QKHmvjRYLWg=";
    };
  
    # `lance-linalg`'s AVX-512 VNNI u8-distance kernels call `_mm512_dpbusd_epi32` /
-@@ -118,6 +119,7 @@ buildPythonPackage (finalAttrs: {
-     pillow
-     polars
-     psutil
-+    pytest-xdist
-     pytestCheckHook
-     tqdm
-   ]
+@@ -68,7 +68,7 @@ buildPythonPackage (finalAttrs: {
+   # dependencies), so they are never codegen'd and runtime dispatch falls back to the equivalent
+   # AVX2 / scalar kernels.
+   postPatch = ''
+-    lanceDistance="$cargoDepsCopy/source-registry-0/lance-linalg-9.0.0/src/distance"
++    lanceDistance=("$cargoDepsCopy"/source-registry-0/lance-linalg-*/src/distance)
+ 
+     substituteInPlace "$lanceDistance/dot_u8.rs" \
+       --replace-fail "return |a, b| unsafe { x86::dot_u8_avx512_vnni(a, b) };" ""
+@@ -169,12 +169,7 @@ buildPythonPackage (finalAttrs: {
+     "test_remote_db.py"
+   ];
+ 
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version-regex"
+-      "python-v(.*)"
+-    ];
+-  };
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Developer-friendly, serverless vector database for AI applications";
