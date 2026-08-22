@@ -1,17 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.expression: init at 5.6.0, add to litellm proxy dependency
-Date: Sat, 22 Aug 2026 00:51:48 +0000
-Message-ID: <555030.c5376885712@nixpkgs.nixlore.dev>
-In-Reply-To: <555030@nixpkgs.nixlore.dev>
-References: <555030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libtfr: 2.1.10 -> 2.2.0
+Date: Sat, 22 Aug 2026 00:53:21 +0000
+Message-ID: <554806.c5376892702@nixpkgs.nixlore.dev>
+In-Reply-To: <554806@nixpkgs.nixlore.dev>
+References: <554806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555030#issuecomment-5376885712
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554806#issuecomment-5376892702
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can add me as a maintainer if youre not interested in maintaining.
-
-Can you run a nixpkgs review ?
+@NixOS/nixpkgs-merge-bot merge
