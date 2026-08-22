@@ -1,15 +1,17 @@
-From: "luuumine" <luuumine@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wealthfolio-server: 3.6.3 -> 3.7.0
-Date: Sat, 22 Aug 2026 22:16:00 +0000
-Message-ID: <555500.c5382882982@nixpkgs.nixlore.dev>
-In-Reply-To: <555500@nixpkgs.nixlore.dev>
-References: <555500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ioq3-scion: Fix invalid unstable version scheme
+Date: Sat, 22 Aug 2026 22:16:25 +0000
+Message-ID: <555343.r5001165357@nixpkgs.nixlore.dev>
+In-Reply-To: <555343@nixpkgs.nixlore.dev>
+References: <555343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555500#issuecomment-5382882982
-X-GitHub-Login: luuumine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555343#pullrequestreview-5001165357
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No idea why [this job](https://github.com/NixOS/nixpkgs/actions/runs/32596605497/job/97088528947?pr=555500) was cancelled. I can push again if needed to re-trigger evaluation.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
