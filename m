@@ -1,49 +1,35 @@
-From: "i-love-lean" <i-love-lean@users.noreply.github.com>
+From: "Anthony Wang" <a@unnamed.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kdePackages.kio-snapshot: init at 1.0.0
-Date: Sat, 22 Aug 2026 18:45:12 +0000
-Message-ID: <555472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add i-love-lean
+Date: Sat, 22 Aug 2026 18:45:13 +0000
+Message-ID: <555472.patch.0f3ba3b5cb56@nixpkgs.nixlore.dev>
+In-Reply-To: <555472@nixpkgs.nixlore.dev>
+References: <555472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555472/commits/0f3ba3b5cb561bd8a76102b8f2aa55a2a6ebcdea
 X-GitHub-Login: i-love-lean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kio-snapshot is a [new KDE package that provides Btrfs snapshot integration](https://bharadwajraju.com/posts/btrfs-snapshots-in-kde/).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555472
-base-commit: 174eb786fb68e3a13e4e535a3deea479a0c07a6a
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 29055c774f38..5c664e1cfdde 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -11708,6 +11708,12 @@
+     github = "I-Al-Istannen";
+     githubId = 20284688;
+   };
++  i-love-lean = {
++    name = "i-love-lean";
++    github = "i-love-lean";
++    githubId = 170473930;
++    email = "nixpkgs@unnamed.website";
++  };
+   i01011001 = {
+     email = "yugen.m7@gmail.com";
+     github = "i01011001";
