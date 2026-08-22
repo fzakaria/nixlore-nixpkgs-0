@@ -1,58 +1,52 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "usovalx" <usovalx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] models-dev: sdk-v0.0.5-unstable-2026-08-13 -> sdk-v0.0.5-unstable-2026-08-22
-Date: Sat, 22 Aug 2026 20:22:01 +0000
-Message-ID: <555493.c5382413877@nixpkgs.nixlore.dev>
-In-Reply-To: <555493@nixpkgs.nixlore.dev>
-References: <555493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] udp514-journal: new package and module
+Date: Sat, 22 Aug 2026 20:22:07 +0000
+Message-ID: <555498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555493#issuecomment-5382413877
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555498
+X-GitHub-Login: usovalx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Add new package and corresponding NixOS module.
+Simple daemon for writing remote syslog-style logs (e.g. from the router) to journal.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Creating backport PR by hand due conflict (in the release notes)
 
-Command: `nixpkgs-review pr 555493`
-Commit: `7f940842876e7aa0004c02328b13d6e8a747a094`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- cyberstrike
-
-  :white_check_mark: 4 packages built:
-
-- kilo
-- models-dev
-- opencode
-- opencode-desktop
-
----
-
-cyberstrike
-<pre>    &quot;rekram1-node&quot;,
-    &quot;thdxr&quot;,
-    &quot;kommander&quot;,
-    &quot;jayair&quot;,
-    &quot;fwang&quot;,
-    &quot;adamdotdevin&quot;,
-    &quot;iamdavidhill&quot;,
-    &quot;cyberstrike-agent[bot]&quot;,
-    &quot;R44VC0RP&quot;
-  ]
-}
-Generated models-snapshot.ts
-Loaded 22 migrations
-building cyberstrike-darwin-arm64
-11227 | var module = await import(`@opentui/core-${process.platform}-${process.arch}/index.ts`);
-                                  ^
-error: Could not resolve: &quot;@opentui/core-darwin-arm64/index.ts&quot;. Maybe you need to &quot;bun install&quot;?
-    at /nix/var/nix/b/7ahb0kc0qcj72m611aiy5n264i/source/node_modules/.bun/@opentui+core@0.1.88+8e67d58793ed4a15/node_modules/@opentui/core/index-nkrr8a4c.js:11227:27
-
-Bun v1.3.13 (macOS arm64)</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/555498
+base-commit: b957ca5bb644d3b02edd0e56dc80f7a9fb334ba6
