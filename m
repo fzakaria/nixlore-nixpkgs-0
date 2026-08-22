@@ -1,17 +1,24 @@
-From: "anadon" <anadon@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: mkosi: "mkosi vm" fails because mkosi-sandbox wrapper breaks sandbox.main() __name__ guard
-Date: Thu, 20 Aug 2026 22:48:41 +0000
-Message-ID: <510068.c5362996370@nixpkgs.nixlore.dev>
+Date: Sat, 22 Aug 2026 01:17:54 +0000
+Message-ID: <510068.c5377007385@nixpkgs.nixlore.dev>
 In-Reply-To: <510068@nixpkgs.nixlore.dev>
 References: <510068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510068#issuecomment-5362996370
-X-GitHub-Login: anadon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/510068#issuecomment-5377007385
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm also running into this issue. Do you have any idea on how this could be fixed?
+I think I worked around this by removing the Python wrapper file, instead just replacing the shebang:
 
-IIRC, it depends on upstream not hard coding certain paths.  They've not done much because for them it is treated like an internal tool and they don't run tests on something like NixOS themselves.  You'd likely have to submit a patch series to fix all this.
+```nix
+postFixup = ''
+  rm -f "$out/bin/mkosi-sandbox" "$out/bin/.mkosi-sandbox-wrapped"
+  cp "$out/${python3Packages.python.sitePackages}/mkosi/sandbox.py" "$out/bin/mkosi-sandbox"
+  sed -i "1i#!${python3Packages.python.interpreter} -SI" "$out/bin/mkosi-sandbox"
+  chmod +x "$out/bin/mkosi-sandbox"
+'';
+```
