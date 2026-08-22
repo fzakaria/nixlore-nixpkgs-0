@@ -1,27 +1,22 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "zinzilulo" <zinzilulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] gnat{13, 14, 15, 16}, gprbuild, gprbuild-boot, gnatcoll, gpr2, alire, gnatprove: fix build on aarch64-darwin
-Date: Sat, 22 Aug 2026 13:59:00 +0000
-Message-ID: <539937.rc3836188673@nixpkgs.nixlore.dev>
-In-Reply-To: <539937.rc3835930141@nixpkgs.nixlore.dev>
-References: <539937@nixpkgs.nixlore.dev> <539937.rc3835930141@nixpkgs.nixlore.dev>
+Date: Sat, 22 Aug 2026 14:05:24 +0000
+Message-ID: <539937.rc3836200587@nixpkgs.nixlore.dev>
+In-Reply-To: <539937.rc3835927169@nixpkgs.nixlore.dev>
+References: <539937@nixpkgs.nixlore.dev> <539937.rc3835927169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539937#discussion_r3836188673
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539937#discussion_r3836200587
+X-GitHub-Login: zinzilulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ada-modules/gprbuild/boot.nix b/pkgs/development/ada-modules/gprbuild/boot.nix
-> @@ -11,15 +11,47 @@
-> [...]
-> -    name = "gprconfig-kb-${version}-src";
-> -    owner = "AdaCore";
-> -    repo = "gprconfig_kb";
-> -    rev = "v${version}";
-> -    sha256 = "09x1njq0i0z7fbwg0mg39r5ghy7369avbqvdycfj67lpmw17gb1r";
-> -  };
-> -in
-> +  gprconfig_kb = stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/development/ada-modules/gnatprove/default.nix b/pkgs/development/ada-modules/gnatprove/default.nix
+> @@ -108,6 +109,7 @@ stdenv.mkDerivation {
+>    patches = thisSpark.patches or [ ];
+>  
+>    nativeBuildInputs = [
+> +    clang
 
-It should just be postPatch. It's a hook run by the `runHook postPatch` at the bottom of the patch phase.
+Looks like on aarch64-linux it is either nothing at all (use gcc provided by gnat) or clang; otherwise using stdenv.cc causes a version mismatch. Should we optionally introduce stdenv.cc or clang for Darwin targets?
