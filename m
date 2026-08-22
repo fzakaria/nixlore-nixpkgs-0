@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serverpod_cli: 3.4.11 -> 3.4.12
-Date: Sat, 22 Aug 2026 09:14:28 +0000
-Message-ID: <555293.c5379495477@nixpkgs.nixlore.dev>
-In-Reply-To: <555293@nixpkgs.nixlore.dev>
-References: <555293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dataform: 3.0.64 -> 3.0.65
+Date: Sat, 22 Aug 2026 09:14:33 +0000
+Message-ID: <555329.c5379495800@nixpkgs.nixlore.dev>
+In-Reply-To: <555329@nixpkgs.nixlore.dev>
+References: <555329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555293#issuecomment-5379495477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555329#issuecomment-5379495800
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
