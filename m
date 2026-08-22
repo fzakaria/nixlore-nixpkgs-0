@@ -1,186 +1,129 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord: cannot use custom updater endpoints
-Date: Wed, 19 Aug 2026 13:53:22 +0000
-Message-ID: <519923.c5343118385@nixpkgs.nixlore.dev>
-In-Reply-To: <519923@nixpkgs.nixlore.dev>
-References: <519923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.3.13 -> 1.4.0
+Date: Sat, 22 Aug 2026 05:51:49 +0000
+Message-ID: <519796.c5378291646@nixpkgs.nixlore.dev>
+In-Reply-To: <519796@nixpkgs.nixlore.dev>
+References: <519796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519923#issuecomment-5343118385
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519796#issuecomment-5378291646
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, it's been some time. I've looked into this again, and the May override is outdated
+## `nixpkgs-review` result
 
-It still applies the same two patches, but it matches minified bundle.js text. That text moves whenever Discord ships a new host, so the override dies on the next update
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I switched to a small hook Discord loads before `bundle.js`. The hook patches those same two call sites when Node compiles the updater, so you don't have to chase webpack IDs after every release. Official endpoints stay on stock behavior. A custom `NEW_UPDATE_ENDPOINT` gets a user-data root and `allowObsoleteHost` when `SKIP_HOST_UPDATE` is set
+Command: `nixpkgs-review pr 519796`
+Commit: `a48a7024e4fe3ad03eb43464460c02a11ef785cf`
 
-OpenASAR still replaces `app.asar`, so this hook never runs there, patch OpenASAR's own `updater.js` and splash/index.js in the OpenASAR package instead
+---
+### `aarch64-darwin`
 
-Linux `pkgs.discord` is a `buildFHSEnv` now. `overrideAttrs` on that wrapper cannot see resources/app.asar, so we patch `unwrappedDiscord` instead
+  :x: 3 packages failed to build:
 
-Save this as say `discord-custom-updater-overlay.nix` next to your config and import it:
+- cyberstrike
+- kilo
+- mystmd
 
-```nix
-{
-  pkgs,
-  discordPackage ? pkgs.discord,
-}:
+  :white_check_mark: 27 packages built:
 
-let
-  inherit (pkgs) asar writeText;
+- atuin-desktop
+- beam27Packages.livebook
+- beam28Packages.livebook
+- beam29Packages.livebook
+- beamMinimal27Packages.livebook
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal29Packages.livebook
+- bun
+- context-mode
+- duplicati
+- filen-cli
+- ghui
+- gitlab-ci-local
+- gitlab-duo
+- gleam
+- gowebly
+- handy
+- hunk
+- iloader
+- jxscout
+- kulala-core
+- kulala-fmt
+- models-dev
+- opencode
+- opencode-desktop
+- swagger-typescript-api
+- vimPlugins.kulala-nvim
 
-  updaterHook = writeText "updater-hook.js" ''
-    "use strict";
+---
 
-    if (globalThis.__nixpkgsDiscordUpdaterHook) {
-      return;
-    }
-    globalThis.__nixpkgsDiscordUpdaterHook = true;
+Error logs: `aarch64-darwin`
 
-    const Module = require("module");
-    const origCompile = Module.prototype._compile;
-    const official = "https://updates.discord.com/";
-
-    Module.prototype._compile = function (content, filename) {
-      if (typeof content !== "string") {
-        return origCompile.call(this, content, filename);
-      }
-
-      if (
-        !content.includes("getRootPath") &&
-        !content.includes("startCurrentVersion")
-      ) {
-        return origCompile.call(this, content, filename);
-      }
-
-      content = content
-        .replace(
-          /rootPath=([\w$]+)\.getRootPath\(\),userDataPath=\1\.getUserData\(\);if\(null==rootPath\)return!1;/,
-          `rootPath=$1.getRootPath()??(repositoryUrl!=="''${official}"?$1.getUserData():null),userDataPath=$1.getUserData();if(null==rootPath)return!1;`,
-        )
-        .replace(
-          /await ([\w$]+)\.startCurrentVersion\(([\w$]+)\)(?!\s*\{)/,
-          `await $1.startCurrentVersion($2,{allowObsoleteHost:bootstrapConstants.NEW_UPDATE_ENDPOINT!=="''${official}"&&appSettings.getSettings()?.get("SKIP_HOST_UPDATE")})`,
-        )
-        .replace(
-          "const root_path = paths.getRootPath();",
-          `const root_path = paths.getRootPath() ?? (repository_url !== "''${official}" ? paths.getUserData() : null);`,
-        )
-        .replace(
-          "await inst.startCurrentVersion({});",
-          `await inst.startCurrentVersion({}, { allowObsoleteHost: require("../Constants").NEW_UPDATE_ENDPOINT !== "''${official}" && settings.get("SKIP_HOST_UPDATE") });`,
-        );
-
-      return origCompile.call(this, content, filename);
-    };
-  '';
-
-  updaterMain = writeText "updater-main.js" ''
-    "use strict";
-    require("./updater-hook.js");
-    require("./bundle.js");
-  '';
-
-  injectHook = ''
-    resources=""
-    for d in "$out"/opt/*/resources; do
-      if [ -d "$d" ]; then
-        resources="$d"
-        break
-      fi
-    done
-
-    host_asar=""
-    if [ -n "$resources" ] && [ -f "$resources/_app.asar" ]; then
-      host_asar="$resources/_app.asar"
-    elif [ -n "$resources" ] && [ -f "$resources/app.asar" ]; then
-      host_asar="$resources/app.asar"
-    fi
-
-    if [ -z "$host_asar" ]; then
-      echo "custom-updater: no packed app.asar; skipping"
-    else
-      unpack=app.asar.unpacked
-      rm -rf "$unpack"
-      ${asar}/bin/asar extract "$host_asar" "$unpack"
-      if [ ! -f "$unpack/bundle.js" ]; then
-        echo "custom-updater: asar has no bundle.js (OpenASAR?); skipping hook inject"
-      else
-        cp ${updaterHook} "$unpack/updater-hook.js"
-        cp ${updaterMain} "$unpack/updater-main.js"
-        substituteInPlace "$unpack/package.json" \
-          --replace-fail '"main": "bundle.js"' '"main": "updater-main.js"'
-        rm -f "$host_asar"
-        ${asar}/bin/asar pack "$unpack" "$host_asar"
-        echo "custom-updater: injected updater hook into $host_asar"
-      fi
-      rm -rf "$unpack"
-    fi
-  '';
-
-  patchOpenasar =
-    openasar:
-    openasar.overrideAttrs (old: {
-      postPatch = (old.postPatch or "") + ''
-        substituteInPlace ./src/updater/updater.js \
-          --replace-fail \
-            "const root_path = paths.getRootPath();" \
-            "const root_path = paths.getRootPath() ?? (repository_url !== 'https://updates.discord.com/' ? paths.getUserData() : null);"
-        substituteInPlace ./src/splash/index.js \
-          --replace-fail \
-            "await inst.startCurrentVersion({});" \
-            "await inst.startCurrentVersion({}, { allowObsoleteHost: require('../Constants').NEW_UPDATE_ENDPOINT !== 'https://updates.discord.com/' && settings.get('SKIP_HOST_UPDATE') });"
-      '';
-    });
-
-  enableCustomUpdater =
-    discordPkg:
-    discordPkg.override {
-      unwrappedDiscord = discordPkg.unwrappedDiscord.overrideAttrs (old: {
-        nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ asar ];
-        postInstall = (old.postInstall or "") + injectHook;
-      });
-    };
-
-in
-{
-  inherit enableCustomUpdater patchOpenasar;
-  discord = enableCustomUpdater discordPackage;
+cyberstrike
+<pre>    &quot;rekram1-node&quot;,
+    &quot;thdxr&quot;,
+    &quot;kommander&quot;,
+    &quot;jayair&quot;,
+    &quot;fwang&quot;,
+    &quot;adamdotdevin&quot;,
+    &quot;iamdavidhill&quot;,
+    &quot;cyberstrike-agent[bot]&quot;,
+    &quot;R44VC0RP&quot;
+  ]
 }
-```
+Generated models-snapshot.ts
+Loaded 22 migrations
+building cyberstrike-darwin-arm64
+11227 | var module = await import(`@opentui/core-${process.platform}-${process.arch}/index.ts`);
+                                  ^
+error: Could not resolve: &quot;@opentui/core-darwin-arm64/index.ts&quot;. Maybe you need to &quot;bun install&quot;?
+    at /nix/var/nix/b/664ays567m7k2ja805fas0c4il/source/node_modules/.bun/@opentui+core@0.1.88+8e67d58793ed4a15/node_modules/@opentui/core/index-nkrr8a4c.js:11227:27
 
-Stock Discord:
+Bun v1.4.0 (macOS arm64)</pre>
 
-```nix
-let
-  custom = import ./discord-custom-updater-overlay.nix { inherit pkgs; };
-in
-{
-  environment.systemPackages = [
-    (custom.enableCustomUpdater (pkgs.discord.override { disableUpdates = false; }))
-  ];
+kilo
+<pre>    &quot;Sureshkumars&quot;
+  ]
 }
-```
+Loaded 18 migrations
+Prepared models snapshot from /nix/store/blydgk699l7ar6namdiqs01p4yc66q3p-models-dev-sdk-v0.0.5-unstable-2026-08-13/dist/_api.json (184 providers, 6293 models)
+building Kilo Console
+$ vite build
+env: node: No such file or directory
+error: script &quot;build&quot; exited with code 127
+88 |     stdout: &quot;inherit&quot;,
+89 |     stderr: &quot;inherit&quot;,
+90 |     windowsHide: true,
+91 |   })
+92 |   const code = await proc.exited
+93 |   if (code !== 0) throw new Error(`Kilo Console build failed with exit code ${code}`)
+                                 ^
+error: Kilo Console build failed with exit code 127
+      at buildKiloConsole (/nix/var/nix/b/7vjn6rq26rvyip7hr05ywv1c4q/source/packages/opencode/script/build.ts:93:29)
 
-With OpenASAR:
+Bun v1.4.0 (macOS arm64)</pre>
 
-```nix
-let
-  custom = import ./discord-custom-updater-overlay.nix { inherit pkgs; };
-in
-{
-  environment.systemPackages = [
-    (custom.enableCustomUpdater (pkgs.discord.override {
-      disableUpdates = false;
-      withOpenASAR = true;
-      openasar = custom.patchOpenasar pkgs.openasar;
-    }))
-  ];
-}
-```
+mystmd
+<pre>myst-to-typst:build: error: script &quot;build&quot; exited with code 1
+myst-roles:build: [clean] $ rimraf dist
+myst-roles:build: [clean] /nix/store/szpwxfkbnw35ayiav64w8vxipsf6viwl-bash-5.3p15/bin/bash: line 1: rimraf: command not found
+myst-roles:build: [clean] error: script &quot;clean&quot; exited with code 127
+myst-templates:build: error: script &quot;build&quot; exited with code 1
+myst-directives:build: ERROR: command finished with error: command (/nix/var/nix/b/1w6137d40vdbx1h4b0wc1g68i9/source/packages/myst-directives) /nix/store/65g0vhkh5mx6fsdncm5a9jg2c3g6mvi0-bun-1.4.0/bin/bun run build exited (1)
+myst-templates:build: ERROR: command finished with error: command (/nix/var/nix/b/1w6137d40vdbx1h4b0wc1g68i9/source/packages/myst-templates) /nix/store/65g0vhkh5mx6fsdncm5a9jg2c3g6mvi0-bun-1.4.0/bin/bun run build exited (1)
+myst-to-typst:build: ERROR: command finished with error: command (/nix/var/nix/b/1w6137d40vdbx1h4b0wc1g68i9/source/packages/myst-to-typst) /nix/store/65g0vhkh5mx6fsdncm5a9jg2c3g6mvi0-bun-1.4.0/bin/bun run build exited (1)
+myst-directives#build: command (/nix/var/nix/b/1w6137d40vdbx1h4b0wc1g68i9/source/packages/myst-directives) /nix/store/65g0vhkh5mx6fsdncm5a9jg2c3g6mvi0-bun-1.4.0/bin/bun run build exited (1)
+myst-templates#build: command (/nix/var/nix/b/1w6137d40vdbx1h4b0wc1g68i9/source/packages/myst-templates) /nix/store/65g0vhkh5mx6fsdncm5a9jg2c3g6mvi0-bun-1.4.0/bin/bun run build exited (1)
+myst-to-typst#build: command (/nix/var/nix/b/1w6137d40vdbx1h4b0wc1g68i9/source/packages/myst-to-typst) /nix/store/65g0vhkh5mx6fsdncm5a9jg2c3g6mvi0-bun-1.4.0/bin/bun run build exited (1)
 
-Keep `SKIP_HOST_UPDATE` in `~/.config/discord/settings.json`. Without it, Discord still tries to replace the nix-store host
+ Tasks:    10 successful, 20 total
+Cached:    0 cached, 20 total
+  Time:    7.467s
+Failed:    myst-directives#build, myst-templates#build, myst-to-typst#build
+
+    ...Finishing writing to cache...
+ ERROR  run failed: command  exited (1)
+error: script &quot;build&quot; exited with code 1</pre>
