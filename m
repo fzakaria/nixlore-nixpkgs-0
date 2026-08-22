@@ -1,49 +1,42 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-output-monitor: allow overriding generated package more easily
-Date: Sat, 22 Aug 2026 18:31:01 +0000
-Message-ID: <553339.c5381947404@nixpkgs.nixlore.dev>
-In-Reply-To: <553339@nixpkgs.nixlore.dev>
-References: <553339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shiroa: init at 0.3.0
+Date: Sat, 22 Aug 2026 18:35:09 +0000
+Message-ID: <553373.c5381964650@nixpkgs.nixlore.dev>
+In-Reply-To: <553373@nixpkgs.nixlore.dev>
+References: <553373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553339#issuecomment-5381947404
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553373#issuecomment-5381964650
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, because `pkgs.nix-output-monitor` is called using `pkgs.callPackage` (via the by-name overlay), and the functions from `haskell.lib.compose` I want to apply require that `pkgs.haskellPackage.callPackage` be used.
+## :white_check_mark: `nixpkgs-review` result
 
-E.g.
-```
-% touch empty
-% nix repl -f default.nix
-Nix 2.34.8
-[snip]
-nix-repl> (haskell.lib.compose.appendPatch ./empty) pkgs.nix-output-monitor
-error:
-       … in the left operand of the update (//) operator
-         at /home/m/nixpkgs/pkgs/development/haskell-modules/lib/compose.nix:41:6:
-           40|     f: drv:
-           41|     (drv.override (
-             |      ^
-           42|       args:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`132c5b1`](https://github.com/Defelo/nixpkgs-review-gha/commit/132c5b17c5029eb6ab400b04e28cb7e43be8b57d))
 
-       … while calling a functor (an attribute set with a '__functor' attribute)
-         at /home/m/nixpkgs/pkgs/development/haskell-modules/lib/compose.nix:41:6:
-           40|     f: drv:
-           41|     (drv.override (
-             |      ^
-           42|       args:
+Command: `nixpkgs-review pr 553373`
+Commit: [`f9e3ec2c5c3a0db35d241d15d57eb603812eea25`](https://github.com/NixOS/nixpkgs/commit/f9e3ec2c5c3a0db35d241d15d57eb603812eea25) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f9e3ec2c5c3a0db35d241d15d57eb603812eea25..pull/553373/head))
+Merge: [`518c7169fa74b2119e46dcf436dd6fc128e6f286`](https://github.com/NixOS/nixpkgs/commit/518c7169fa74b2119e46dcf436dd6fc128e6f286)
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/32590474776/attempts/1
 
-       error: function 'anonymous lambda' called with unexpected argument 'mkDerivation'
-       at /home/m/nixpkgs/pkgs/by-name/ni/nix-output-monitor/package.nix:1:1:
-            1| {
-             | ^
-            2|   haskell,
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-nix-repl> pkgs.nix-output-monitor.override { extraComposeFunctions = [ (haskell.lib.compose.appendPatch ./empty) ]; }
-«derivation /nix/store/kcblmh0g2g2z4kvghbblsiqyayldjhh3-nix-output-monitor-2.2.0.drv»
-```
+- shiroa
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- shiroa
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- shiroa
