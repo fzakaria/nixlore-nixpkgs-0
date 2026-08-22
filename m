@@ -1,17 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] shiroa: init at 0.3.0
-Date: Sat, 22 Aug 2026 18:57:28 +0000
-Message-ID: <553373.r5000838172@nixpkgs.nixlore.dev>
-In-Reply-To: <553373@nixpkgs.nixlore.dev>
-References: <553373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portfolio: 0.86.1 -> 0.87.0
+Date: Sat, 22 Aug 2026 19:03:31 +0000
+Message-ID: <553402.merged.1787425411@nixpkgs.nixlore.dev>
+In-Reply-To: <553402@nixpkgs.nixlore.dev>
+References: <553402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553373#pullrequestreview-5000838172
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553402
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+Merged into master as 71f37482b0aa360c0cc8c160981954f4fe422724.
