@@ -1,27 +1,17 @@
-From: "jagu-sayan" <jagu-sayan@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scryer: init at 0.17.2
-Date: Sat, 22 Aug 2026 13:52:45 +0000
-Message-ID: <546327.c5380756695@nixpkgs.nixlore.dev>
-In-Reply-To: <546327@nixpkgs.nixlore.dev>
-References: <546327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krita: 6.0.2.1 -> 6.0.3
+Date: Sat, 22 Aug 2026 20:32:35 +0000
+Message-ID: <546550.r5000998978@nixpkgs.nixlore.dev>
+In-Reply-To: <546550@nixpkgs.nixlore.dev>
+References: <546550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546327#issuecomment-5380756695
-X-GitHub-Login: jagu-sayan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546550#pullrequestreview-5000998978
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 546327`
-Commit: `cc7f93eadc7f0667197cb9d2b55977847b8e8d31`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- scryer
+Reviewed-by: toastal <toastal@users.noreply.github.com>
