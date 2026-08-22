@@ -1,27 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-output-monitor: allow overriding generated package more easily
-Date: Sat, 22 Aug 2026 13:14:25 +0000
-Message-ID: <553339.c5380601820@nixpkgs.nixlore.dev>
-In-Reply-To: <553339@nixpkgs.nixlore.dev>
-References: <553339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests: filter out nspawn tests on darwin
+Date: Sat, 22 Aug 2026 13:56:15 +0000
+Message-ID: <553474.r5000311098@nixpkgs.nixlore.dev>
+In-Reply-To: <553474@nixpkgs.nixlore.dev>
+References: <553474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553339#issuecomment-5380601820
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553474#pullrequestreview-5000311098
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am confused by this.
+Approved.
 
-Isn’t
-
-```nix
-pkgs.nix-output-monitor.override { extraComposeFunctions = [ f ] }
-```
-equivalent to
-```
-f pkgs.nix-output-monitor
-```
-
-I am unsure what this change buys you?
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
