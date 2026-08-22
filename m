@@ -1,17 +1,27 @@
-From: "rschaffar" <rschaffar@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gogcli: 0.29.0 -> 0.36.0
-Date: Sat, 22 Aug 2026 11:35:38 +0000
-Message-ID: <552706.c5379998830@nixpkgs.nixlore.dev>
-In-Reply-To: <552706@nixpkgs.nixlore.dev>
-References: <552706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nezha: 2.3.2 -> 2.3.7; nezha-theme-admin: 2.2.5 -> 2.3.4
+Date: Sat, 22 Aug 2026 12:48:52 +0000
+Message-ID: <552977.c5380500628@nixpkgs.nixlore.dev>
+In-Reply-To: <552977@nixpkgs.nixlore.dev>
+References: <552977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552706#issuecomment-5379998830
-X-GitHub-Login: rschaffar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552977#issuecomment-5380500628
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just FYI why 0.37.0 will take a bit longer. It requires go >= 1.26.6 which is in staging-next but not on master yet. iiuc this means the best way forward is to wait until this is merged? Temporarily patching the required dependencies feels off.
+## `nixpkgs-review` result
 
-I have everything ready for when this happens and would open a, or review an existing PR then.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552977 --package nixosTests.nezha`
+Commit: `828057d45f9de4ad78be5f03aaf536a97afc159f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.nezha
