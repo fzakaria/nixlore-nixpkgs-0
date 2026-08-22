@@ -1,15 +1,44 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "saadndm" <saadndm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/services.ente Configure virtual host for albums instead of alias
-Date: Fri, 21 Aug 2026 21:24:20 +0000
-Message-ID: <545460.merged.1787347460@nixpkgs.nixlore.dev>
-In-Reply-To: <545460@nixpkgs.nixlore.dev>
-References: <545460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oneclient: init at 2.9.0
+Date: Sat, 22 Aug 2026 02:01:23 +0000
+Message-ID: <545530.c5377249220@nixpkgs.nixlore.dev>
+In-Reply-To: <545530@nixpkgs.nixlore.dev>
+References: <545530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545460
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545530#issuecomment-5377249220
+X-GitHub-Login: saadndm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bd57bc62494f3036d9b73f59c46c00cb7093feb.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+
+Command: `nixpkgs-review pr 545530 -P tests.config-nix-unit`
+Commit: [`7484769d34da0886a42df574867138244f11cc71`](https://github.com/NixOS/nixpkgs/commit/7484769d34da0886a42df574867138244f11cc71) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7484769d34da0886a42df574867138244f11cc71..pull/545530/head))
+Merge: [`b77ed3c36215ddb476bbadd5b84383b5e52c78ad`](https://github.com/NixOS/nixpkgs/commit/b77ed3c36215ddb476bbadd5b84383b5e52c78ad)
+
+Logs: https://github.com/saadndm/nixpkgs-review-gha/actions/runs/32542426083/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oneclient
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oneclient
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- oneclient
