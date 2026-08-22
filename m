@@ -1,47 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.apprise: 1.11.0 -> 1.13.0
-Date: Sat, 22 Aug 2026 00:28:47 +0000
-Message-ID: <555247.c5376773287@nixpkgs.nixlore.dev>
-In-Reply-To: <555247@nixpkgs.nixlore.dev>
-References: <555247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] obsidian: add startupWMClass to desktop item
+Date: Sat, 22 Aug 2026 00:29:26 +0000
+Message-ID: <555257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555247#issuecomment-5376773287
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555257
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #554467.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 555247`
-Commit: `b747ec475f1fb23f612e3dbc2f988265d5dcb4b7`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 21 packages built:
-
-- apprise
-- borgmatic
-- changedetection-io
-- healthchecks
-- mealie
-- moonraker
-- nemorosa
-- pinchflat
-- prefect
-- prometheus-borgmatic-exporter
-- python313Packages.apprise
-- python313Packages.prefect
-- python314Packages.apprise
-- python314Packages.prefect
-- sabnzbd
-- shelfmark
-- tdarr
-- tdarr-node
-- tdarr-server
-- tests.home-assistant-components.apprise
-- unifi-protect-backup
+GitHub: https://github.com/NixOS/nixpkgs/pull/555257
+base-commit: 7fd8dd05192e448a10d4509c41426057bbcd423d
