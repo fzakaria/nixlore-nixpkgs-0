@@ -1,15 +1,15 @@
-From: "blm768" <blm768@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silverbullet: 2.9.0 -> 2.10.0
-Date: Sat, 22 Aug 2026 17:51:52 +0000
-Message-ID: <550873.closed.1787421112@nixpkgs.nixlore.dev>
-In-Reply-To: <550873@nixpkgs.nixlore.dev>
-References: <550873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pnpmBuildHook: Fix pnpmFlags location, clarify argument segmentation
+Date: Sat, 22 Aug 2026 18:31:58 +0000
+Message-ID: <550875.c5381951486@nixpkgs.nixlore.dev>
+In-Reply-To: <550875@nixpkgs.nixlore.dev>
+References: <550875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550873
-X-GitHub-Login: blm768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550875#issuecomment-5381951486
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Looks like it might wrt the logs, I'd have to test it out. I'd still like to change the way flags are passed though.
