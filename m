@@ -1,95 +1,80 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Jomosoto" <Jomosoto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ansible: 14.2.0 -> 14.3.1
-Date: Sat, 22 Aug 2026 13:55:29 +0000
-Message-ID: <555165.c5380767749@nixpkgs.nixlore.dev>
-In-Reply-To: <555165@nixpkgs.nixlore.dev>
-References: <555165@nixpkgs.nixlore.dev>
+Subject: openldap: slapd in libexec/ not in bin/
+Date: Sat, 22 Aug 2026 14:00:02 +0000
+Message-ID: <555404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555165#issuecomment-5380767749
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555404
+X-GitHub-Login: Jomosoto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 555165`
-Commit: [`64b13299d9c0175c0c4be3a3f7e3d02905735dde`](https://github.com/NixOS/nixpkgs/commit/64b13299d9c0175c0c4be3a3f7e3d02905735dde) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/64b13299d9c0175c0c4be3a3f7e3d02905735dde..pull/555165/head))
-Merge: [`a3951267933f6c2623a90b5239869dce9a7dd05e`](https://github.com/NixOS/nixpkgs/commit/a3951267933f6c2623a90b5239869dce9a7dd05e)
+### Describe the bug
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/32576324079/attempts/1
+The `slapd` binary of the openldap package is installed into libexec/ and is not usable without the absolute store path.
+Most of the time you would use the openldap module or systemd service, but if you want to want to run slapd manually, you can't at the moment. On other distros this is less of a problem, because the path to libexec is stable.
+
+### Steps to reproduce
+
+Get the openldap package and try to run slapd
+
+### Expected behaviour
+
+In my opinion it would make sense to install slapd into bin/
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.1.8, NixOS, 26.11 (Zokor), 26.11.20260810.2fcb964`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/v3q54nkmkyvlrqihq7gjqpmsgan83049-source`
+
+
+### Notify maintainers
+
+@Conni2461 
+@helsinki-Jo 
 
 ---
-### `aarch64-linux`
-:white_check_mark: 30 packages built:
 
-- ansible
-- ansible-doctor
-- ansible-lint
-- ansible-navigator
-- bbot
-- molecule
-- pyinfra
-- python313Packages.ansible
-- python313Packages.ansible-compat
-- python313Packages.ansible-core
-- python313Packages.ansible-kernel
-- python313Packages.ansible-runner
-- python313Packages.ansible-vault
-- python313Packages.dynaconf
-- python313Packages.molecule
-- python313Packages.pyinfra
-- python313Packages.pytest-ansible
-- python313Packages.pytest-testinfra
-- python314Packages.ansible
-- python314Packages.ansible-compat
-- python314Packages.ansible-core
-- python314Packages.ansible-kernel
-- python314Packages.ansible-runner
-- python314Packages.ansible-vault
-- python314Packages.dynaconf
-- python314Packages.molecule
-- python314Packages.pyinfra
-- python314Packages.pytest-ansible
-- python314Packages.pytest-testinfra
-- scap-security-guide
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- bbot
-:white_check_mark: 28 packages built:
-
-- ansible
-- ansible-doctor
-- ansible-lint
-- ansible-navigator
-- molecule
-- pyinfra
-- python313Packages.ansible
-- python313Packages.ansible-compat
-- python313Packages.ansible-core
-- python313Packages.ansible-kernel
-- python313Packages.ansible-runner
-- python313Packages.ansible-vault
-- python313Packages.dynaconf
-- python313Packages.molecule
-- python313Packages.pyinfra
-- python313Packages.pytest-ansible
-- python313Packages.pytest-testinfra
-- python314Packages.ansible
-- python314Packages.ansible-compat
-- python314Packages.ansible-core
-- python314Packages.ansible-kernel
-- python314Packages.ansible-runner
-- python314Packages.ansible-vault
-- python314Packages.dynaconf
-- python314Packages.molecule
-- python314Packages.pyinfra
-- python314Packages.pytest-ansible
-- python314Packages.pytest-testinfra
+GitHub: https://github.com/NixOS/nixpkgs/issues/555404
