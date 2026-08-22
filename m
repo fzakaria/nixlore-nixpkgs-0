@@ -1,146 +1,19 @@
-From: "zinzilulo" <zinzilulo@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] gnat{13, 14, 15, 16}, gprbuild, gprbuild-boot, gnatcoll, gpr2, alire, gnatprove: fix build on aarch64-darwin
-Date: Sat, 22 Aug 2026 15:10:29 +0000
-Message-ID: <539937.c5381085494@nixpkgs.nixlore.dev>
+Date: Sat, 22 Aug 2026 16:08:18 +0000
+Message-ID: <539937.r5000536230@nixpkgs.nixlore.dev>
 In-Reply-To: <539937@nixpkgs.nixlore.dev>
 References: <539937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539937#issuecomment-5381085494
-X-GitHub-Login: zinzilulo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539937#pullrequestreview-5000536230
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+With all the changes this looks great! Thank you for spending the time to figure this all out.
 
-Command: `nixpkgs-review pr 539937`
-Commit: `3cfe668d2f3e74a482cd6fff5d7eb3a47cfb9a91`
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- gnat16Packages.gpr2
-
-  :white_check_mark: 92 packages built:
-
-- alire
-- eepers
-- ghdl (ghdl-llvm-jit)
-- ghdl-llvm
-- gnat (gnat15, gnat15Packages.gnat, gnatPackages.gnat)
-- gnat13 (gnat13Packages.gnat)
-- gnat13Packages.gnatcoll-core
-- gnat13Packages.gnatcoll-cpp
-- gnat13Packages.gnatcoll-db2ada
-- gnat13Packages.gnatcoll-gmp
-- gnat13Packages.gnatcoll-iconv
-- gnat13Packages.gnatcoll-lzma
-- gnat13Packages.gnatcoll-omp
-- gnat13Packages.gnatcoll-postgres
-- gnat13Packages.gnatcoll-python3
-- gnat13Packages.gnatcoll-readline
-- gnat13Packages.gnatcoll-sql
-- gnat13Packages.gnatcoll-sqlite
-- gnat13Packages.gnatcoll-syslog
-- gnat13Packages.gnatcoll-xref
-- gnat13Packages.gnatcoll-zlib
-- gnat13Packages.gnatinspect
-- gnat13Packages.gnatprove
-- gnat13Packages.gprbuild
-- gnat13Packages.gprbuild-boot
-- gnat13Packages.xmlada
-- gnat14 (gnat14Packages.gnat)
-- gnat14Packages.gnatcoll-core
-- gnat14Packages.gnatcoll-cpp
-- gnat14Packages.gnatcoll-db2ada
-- gnat14Packages.gnatcoll-gmp
-- gnat14Packages.gnatcoll-iconv
-- gnat14Packages.gnatcoll-lzma
-- gnat14Packages.gnatcoll-omp
-- gnat14Packages.gnatcoll-postgres
-- gnat14Packages.gnatcoll-python3
-- gnat14Packages.gnatcoll-readline
-- gnat14Packages.gnatcoll-sql
-- gnat14Packages.gnatcoll-sqlite
-- gnat14Packages.gnatcoll-syslog
-- gnat14Packages.gnatcoll-xref
-- gnat14Packages.gnatcoll-zlib
-- gnat14Packages.gnatinspect
-- gnat14Packages.gnatprove
-- gnat14Packages.gpr2
-- gnat14Packages.gprbuild
-- gnat14Packages.gprbuild-boot
-- gnat14Packages.xmlada
-- gnatPackages.gnatcoll-core (gnat15Packages.gnatcoll-core)
-- gnatPackages.gnatcoll-cpp (gnat15Packages.gnatcoll-cpp)
-- gnatPackages.gnatcoll-db2ada (gnat15Packages.gnatcoll-db2ada)
-- gnatPackages.gnatcoll-gmp (gnat15Packages.gnatcoll-gmp)
-- gnatPackages.gnatcoll-iconv (gnat15Packages.gnatcoll-iconv)
-- gnatPackages.gnatcoll-lzma (gnat15Packages.gnatcoll-lzma)
-- gnatPackages.gnatcoll-omp (gnat15Packages.gnatcoll-omp)
-- gnatPackages.gnatcoll-postgres (gnat15Packages.gnatcoll-postgres)
-- gnatPackages.gnatcoll-python3 (gnat15Packages.gnatcoll-python3)
-- gnatPackages.gnatcoll-readline (gnat15Packages.gnatcoll-readline)
-- gnatPackages.gnatcoll-sql (gnat15Packages.gnatcoll-sql)
-- gnatPackages.gnatcoll-sqlite (gnat15Packages.gnatcoll-sqlite)
-- gnatPackages.gnatcoll-syslog (gnat15Packages.gnatcoll-syslog)
-- gnatPackages.gnatcoll-xref (gnat15Packages.gnatcoll-xref)
-- gnatPackages.gnatcoll-zlib (gnat15Packages.gnatcoll-zlib)
-- gnatPackages.gnatinspect (gnat15Packages.gnatinspect)
-- gnatprove (gnatPackages.gnatprove)
-- gnatPackages.gpr2 (gnat15Packages.gpr2)
-- gprbuild (gnatPackages.gprbuild)
-- gnatPackages.gprbuild-boot (gnat15Packages.gprbuild-boot)
-- gnatPackages.xmlada (gnat15Packages.xmlada)
-- gnat16 (gnat16Packages.gnat)
-- gnat16Packages.gnatcoll-core
-- gnat16Packages.gnatcoll-cpp
-- gnat16Packages.gnatcoll-db2ada
-- gnat16Packages.gnatcoll-gmp
-- gnat16Packages.gnatcoll-iconv
-- gnat16Packages.gnatcoll-lzma
-- gnat16Packages.gnatcoll-omp
-- gnat16Packages.gnatcoll-postgres
-- gnat16Packages.gnatcoll-python3
-- gnat16Packages.gnatcoll-readline
-- gnat16Packages.gnatcoll-sql
-- gnat16Packages.gnatcoll-sqlite
-- gnat16Packages.gnatcoll-syslog
-- gnat16Packages.gnatcoll-xref
-- gnat16Packages.gnatcoll-zlib
-- gnat16Packages.gnatinspect
-- gnat16Packages.gprbuild
-- gnat16Packages.gprbuild-boot
-- gnat16Packages.xmlada
-- python313Packages.myhdl
-- python314Packages.myhdl
-- yosys-ghdl
-
----
-
-gnat16Packages.gpr2
-<pre>gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/5nxcbx9pr26d9by5ddpix53c8yr2d6gk-gnatcoll-core-25.0.0=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gnatcoll-core-25.0.0&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
-gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/5nxcbx9pr26d9by5ddpix53c8yr2d6gk-gnatcoll-core-25.0.0=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gnatcoll-core-25.0.0&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
-gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/na6wrkix3va55lgxzfm9yqmzdd8h8v9v-gmp-with-cxx-6.3.0-dev=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gmp-with-cxx-6.3.0-dev&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
-gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/na6wrkix3va55lgxzfm9yqmzdd8h8v9v-gmp-with-cxx-6.3.0-dev=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gmp-with-cxx-6.3.0-dev&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
-gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/5yxzwjjyv7g3rw2bg7mm0p48mxvwb4z4-gnatcoll-iconv-25.0.0=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gnatcoll-iconv-25.0.0&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
-gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/5yxzwjjyv7g3rw2bg7mm0p48mxvwb4z4-gnatcoll-iconv-25.0.0=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-gnatcoll-iconv-25.0.0&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
-gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/7783lm2vxch7v4v5pmlifkp91qdqdq6d-libiconv-115.100.1-dev=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libiconv-115.100.1-dev&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
-gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/7783lm2vxch7v4v5pmlifkp91qdqdq6d-libiconv-115.100.1-dev=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libiconv-115.100.1-dev&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
-gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/rdhs8xjmdjqdylx2z04dvk2xrr9rxx5r-libresolv-96-dev=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libresolv-96-dev&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
-gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/rdhs8xjmdjqdylx2z04dvk2xrr9rxx5r-libresolv-96-dev=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libresolv-96-dev&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
-gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/ix3dk0mn56lddmm8h4lmrj004g69ivjw-libsbuf-14.1.0-dev=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libsbuf-14.1.0-dev&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
-gnat1: warning: command-line option &#x27;-fmacro-prefix-map=/nix/store/ix3dk0mn56lddmm8h4lmrj004g69ivjw-libsbuf-14.1.0-dev=/nix/store/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-libsbuf-14.1.0-dev&#x27; is valid for C/C++/ObjC/ObjC++ but not for Ada
-
-   compilation of gpr2-kb-embedded.adb failed
-   compilation of gpr2-project_parser-registry.adb failed
-   compilation of gpr2-project_parser-create.adb failed
-   compilation of gpr2-pack_internal.ads failed
-
-gprbuild: *** compilation phase failed
-make: *** [Makefile:177: build-lib-static] Error 4</pre>
+Reviewed-by: sempiternal-aurora <sempiternal-aurora@users.noreply.github.com>
