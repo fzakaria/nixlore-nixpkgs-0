@@ -1,15 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] froide: 0-unstable-2025-09-10 -> 0-unstable-2026-08-19
-Date: Sat, 22 Aug 2026 07:40:50 +0000
-Message-ID: <554476.merged.1787384450@nixpkgs.nixlore.dev>
-In-Reply-To: <554476@nixpkgs.nixlore.dev>
-References: <554476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdd: fix bash completions typo
+Date: Sat, 22 Aug 2026 07:52:29 +0000
+Message-ID: <554236.r4999534133@nixpkgs.nixlore.dev>
+In-Reply-To: <554236@nixpkgs.nixlore.dev>
+References: <554236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554476
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554236#pullrequestreview-4999534133
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d17aa72758008a5ebd08a8c0a25527bb63dee5e8.
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
