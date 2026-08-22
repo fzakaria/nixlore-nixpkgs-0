@@ -1,91 +1,30 @@
-From: "9bingyin" <9bingyin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] bun: build from source
-Date: Sat, 22 Aug 2026 16:54:10 +0000
-Message-ID: <555390.c5381531257@nixpkgs.nixlore.dev>
-In-Reply-To: <555390@nixpkgs.nixlore.dev>
-References: <555390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildbox: 1.4.17 -> 1.4.18
+Date: Sat, 22 Aug 2026 16:54:51 +0000
+Message-ID: <555439.c5381534355@nixpkgs.nixlore.dev>
+In-Reply-To: <555439@nixpkgs.nixlore.dev>
+References: <555439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555390#issuecomment-5381531257
-X-GitHub-Login: 9bingyin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555439#issuecomment-5381534355
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@shymega wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: shymega is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: shymega is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 555390`
-Commit: `4cb470fffd554ea34c6e1d09b59c41864519697b`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- kilo
-
-  :white_check_mark: 37 packages built:
-
-- anytype
-- beam27Packages.livebook
-- beam28Packages.livebook
-- beam29Packages.livebook
-- beamMinimal27Packages.livebook
-- livebook (beamMinimal28Packages.livebook)
-- beamMinimal29Packages.livebook
-- bun-unwrapped
-- context-mode
-- balatro-mod-manager
-- cyberstrike
-- duplicati
-- atuin-desktop
-- filen-cli
-- ghui
-- gitlab-ci-local
-- gitlab-duo
-- gleam
-- equibop
-- gowebly
-- goofcord
-- home-assistant-custom-lovelace-modules.navbar-card
-- hunk
-- iloader
-- jxscout
-- kulala-core
-- kulala-fmt
-- models-dev
-- mystmd
-- opencode
-- opencode-desktop
-- surrealist
-- swagger-typescript-api
-- handy
-- windmill
-- vimPlugins.kulala-nvim
-- convertx
-
----
-
-kilo
-<pre>    &quot;Sureshkumars&quot;
-  ]
-}
-Loaded 18 migrations
-Prepared models snapshot from /nix/store/87kkalsfr4wzmsbdhv95ydlrpid6jz21-models-dev-sdk-v0.0.5-unstable-2026-08-13/dist/_api.json (184 providers, 6293 models)
-building Kilo Console
-$ vite build
-/nix/store/byi2zpy2bgcf3dr6y0l8m50rmjj8z7q1-bash-5.3p15/bin/bash: /build/source/packages/kilo-console/node_modules/.bin/vite: /usr/bin/env: bad interpreter: No such file or directory
-error: script &quot;build&quot; exited with code 126
-88 |     stdout: &quot;inherit&quot;,
-89 |     stderr: &quot;inherit&quot;,
-90 |     windowsHide: true,
-91 |   })
-92 |   const code = await proc.exited
-93 |   if (code !== 0) throw new Error(`Kilo Console build failed with exit code ${code}`)
-                                 ^
-error: Kilo Console build failed with exit code 126
-      at buildKiloConsole (/build/source/packages/opencode/script/build.ts:93:29)
-
-Bun v1.4.0 (Linux x64)</pre>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
