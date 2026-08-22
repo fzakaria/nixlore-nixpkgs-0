@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ink-Sakura" <Ink-Sakura@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/beszel.agent: fix GPU monitoring, expose SKIP_GPU and GPU_COLLECTOR
-Date: Thu, 20 Aug 2026 18:47:21 +0000
-Message-ID: <508090.r4986257624@nixpkgs.nixlore.dev>
-In-Reply-To: <508090@nixpkgs.nixlore.dev>
-References: <508090@nixpkgs.nixlore.dev>
+Subject: Re: blender: crashes after connecting denoising albedo to the oidn node with the accurate prefilter
+Date: Sat, 22 Aug 2026 08:05:48 +0000
+Message-ID: <508283.c5379167975@nixpkgs.nixlore.dev>
+In-Reply-To: <508283@nixpkgs.nixlore.dev>
+References: <508283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/508090#pullrequestreview-4986257624
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/508283#issuecomment-5379167975
+X-GitHub-Login: Ink-Sakura
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please rebase
+So I've recently been looking into this issue again. ChatGPT found a section in the official oneTBB documentation that also mentions this issue, saying it is related to Linux(https://uxlfoundation.github.io/oneTBB/main/intro/limitations.html (at the bottom)). Since the docs say so, probably it's a reasonable solution in this case...? Maybe we can add this variable into the pkg's def...?
