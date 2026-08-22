@@ -1,32 +1,61 @@
-From: "Lily" <voidlily@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchzip: change recursive permissions from +w to +rwX
-Date: Sat, 22 Aug 2026 23:29:26 +0000
-Message-ID: <555543.patch.9df3db0331a1@nixpkgs.nixlore.dev>
-In-Reply-To: <555543@nixpkgs.nixlore.dev>
-References: <555543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: 328 -> 329
+Date: Sat, 22 Aug 2026 23:30:15 +0000
+Message-ID: <555533.c5383155740@nixpkgs.nixlore.dev>
+In-Reply-To: <555533@nixpkgs.nixlore.dev>
+References: <555533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555543/commits/9df3db0331a1c9e0ab13d1e3f544e76104797d50
-X-GitHub-Login: voidlily
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555533#issuecomment-5383155740
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closes #555542
----
- pkgs/build-support/fetchzip/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/build-support/fetchzip/default.nix b/pkgs/build-support/fetchzip/default.nix
-index 4878ece47f76..ae76e9a35785 100644
---- a/pkgs/build-support/fetchzip/default.nix
-+++ b/pkgs/build-support/fetchzip/default.nix
-@@ -83,7 +83,7 @@ lib.extendMkDerivation {
-         renamed="$TMPDIR/${tmpFilename}"
-         mv "$downloadedFile" "$renamed"
-         unpackFile "$renamed"
--        chmod -R +w "$unpackDir"
-+        chmod -R +rwX "$unpackDir"
-       ''
-       + (
-         if finalAttrs.stripRoot then
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555533`
+Commit: `f0b486a665e91564b550fddd4f5f476649aa81c7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 35 packages built:
+
+- diffoscope
+- diffoscopeMinimal
+- tests.dotnet.final-attrs.check-output
+- tests.dotnet.final-attrs.output-matches-const
+- tests.dotnet.final-attrs.override-has-no-effect
+- tests.dotnet.final-attrs.override-modifies-output
+- tests.dotnet.structured-attrs.check-output
+- tests.dotnet.use-dotnet-from-env.fallback
+- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
+- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
+- tests.replaceVars.replaceVars.succeeds
+- tests.replaceVars.replaceVars.succeeds-with-exemption
+- tests.replaceVars.replaceVarsWith.succeeds
+- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
+- tests.substitute.legacySingleArg
+- tests.substitute.legacySingleReplace
+- tests.substitute.legacyString
+- tests.substitute.legacyVar
+- tests.substitute.substitutions
+- tests.testers.testEqualContents.emptyFileAndDir
+- tests.testers.testEqualContents.equalDir
+- tests.testers.testEqualContents.equalExe
+- tests.testers.testEqualContents.fileDiff
+- tests.testers.testEqualContents.fileMissing
+- tests.testers.testEqualContents.nonExistentPath
+- tests.testers.testEqualContents.unequalExe
+- tests.testers.testEqualContents.unequalExeInDir
+- tests.trivial-builders.symlinkJoin.symlinkJoin
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
+- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
+- tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs
+- tests.writers.data.json
+- tests.writers.data.toml
+- tests.writers.data.yaml
