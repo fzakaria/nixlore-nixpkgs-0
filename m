@@ -1,15 +1,19 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ftxui:_6.1.9_=E2=86=92_7.0.3,_json-tui:_1.4.1_?= =?utf-8?q?=E2=86=92_1.4.2?=
-Date: Sat, 22 Aug 2026 08:52:42 +0000
-Message-ID: <555330.c5379413538@nixpkgs.nixlore.dev>
-In-Reply-To: <555330@nixpkgs.nixlore.dev>
-References: <555330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] greenmask: 0.2.22 -> 0.2.23
+Date: Sat, 22 Aug 2026 08:54:18 +0000
+Message-ID: <555326.r4999795094@nixpkgs.nixlore.dev>
+In-Reply-To: <555326@nixpkgs.nixlore.dev>
+References: <555326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555330#issuecomment-5379413538
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555326#pullrequestreview-4999795094
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
