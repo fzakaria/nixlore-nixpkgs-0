@@ -1,46 +1,18 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/i2pd: fix config check for yggdrasil-only setups
-Date: Sat, 22 Aug 2026 16:25:11 +0000
-Message-ID: <554625.c5381406802@nixpkgs.nixlore.dev>
-In-Reply-To: <554625@nixpkgs.nixlore.dev>
-References: <554625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: bound a single retry attempt separately from the total budget
+Date: Sat, 22 Aug 2026 16:37:14 +0000
+Message-ID: <554716.c5381458061@nixpkgs.nixlore.dev>
+In-Reply-To: <554716@nixpkgs.nixlore.dev>
+References: <554716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554625#issuecomment-5381406802
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554716#issuecomment-5381458061
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@Ma27 yeah: this proposal guards against attempt-level time-outs, allowing to do multiple tries even for the failure-mode of time-out itself. that's also why distinct time-out durations would have to be specified at some level - and sensible values may depend on business logic, hence exposing that to the caller side: if such durations were the same, then just 1 timed-out attempt would fit in your total time-out.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
-
-Command: `nixpkgs-review pr 554625`
-Commit: [`a8edf0858ef36588c50acac3171fafb9a4799859`](https://github.com/NixOS/nixpkgs/commit/a8edf0858ef36588c50acac3171fafb9a4799859) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a8edf0858ef36588c50acac3171fafb9a4799859..pull/554625/head))
-Merge: [`590e296d10219506648effde197909fe5c6e851d`](https://github.com/NixOS/nixpkgs/commit/590e296d10219506648effde197909fe5c6e851d)
-
-Triggered by @jaredmontoya (49511278)
-Logs: https://github.com/jaredmontoya/nixpkgs-review-gha/actions/runs/32584479641/attempts/1
-
----
-### `x86_64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
----
-### `aarch64-linux`
-:fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+that said, there is overlap w.r.t. handling of the total time-out, as you noticed, so getting theirs landed might simplify out the `_AttemptBudget` over here.
+i'll mark this as draft then until it lands.
