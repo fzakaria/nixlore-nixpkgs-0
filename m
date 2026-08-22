@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slackdump: 4.4.3 -> 4.4.4
-Date: Sat, 22 Aug 2026 13:04:29 +0000
-Message-ID: <555393.patch.880589655c84@nixpkgs.nixlore.dev>
-In-Reply-To: <555393@nixpkgs.nixlore.dev>
-References: <555393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliamp: 1.63.1 -> 1.63.2
+Date: Sat, 22 Aug 2026 13:04:43 +0000
+Message-ID: <555300.c5380562349@nixpkgs.nixlore.dev>
+In-Reply-To: <555300@nixpkgs.nixlore.dev>
+References: <555300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555393/commits/880589655c84ca35be563926fb654edfffe578ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555300#issuecomment-5380562349
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slackdump/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@supermarin wants to merge this PR.
 
-diff --git a/pkgs/by-name/sl/slackdump/package.nix b/pkgs/by-name/sl/slackdump/package.nix
-index 66419c600d75..7b6457fc16f9 100644
---- a/pkgs/by-name/sl/slackdump/package.nix
-+++ b/pkgs/by-name/sl/slackdump/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "slackdump";
--  version = "4.4.3";
-+  version = "4.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "rusq";
-     repo = "slackdump";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mIgdUxNrWBlqKiPJmp8mHRnvRd+2z9iNbelIre53Y6A=";
-+    hash = "sha256-sEKWgl61ps2bRYBEG97NICYMGuE+6R7W+MR6vTgTE1U=";
-   };
- 
-   nativeCheckInputs = lib.optional stdenv.hostPlatform.isDarwin darwin.IOKitTools;
-@@ -35,7 +35,7 @@ buildGoModule (finalAttrs: {
-       "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$"
-     ];
- 
--  vendorHash = "sha256-U/Ib5IiROPiKgczz1af2R6DQi+6xxfRIu/cF3ZDkc8E=";
-+  vendorHash = "sha256-MDJ0WFuOiwFlDUuC0eF7ymEcWy/7qZykHIro5mJspYY=";
- 
-   __darwinAllowLocalNetworking = true;
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: supermarin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: supermarin is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
