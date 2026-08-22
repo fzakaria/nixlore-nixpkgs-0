@@ -1,19 +1,27 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "KangaZero" <KangaZero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] docuseal: 2.5.3 -> 3.2.0
-Date: Sat, 22 Aug 2026 07:56:13 +0000
-Message-ID: <555315.c5379121845@nixpkgs.nixlore.dev>
-In-Reply-To: <555315@nixpkgs.nixlore.dev>
-References: <555315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bibiman: 0.15.0 -> 0.19.5
+Date: Sat, 22 Aug 2026 07:58:00 +0000
+Message-ID: <555322.c5379128621@nixpkgs.nixlore.dev>
+In-Reply-To: <555322@nixpkgs.nixlore.dev>
+References: <555322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555315#issuecomment-5379121845
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555322#issuecomment-5379128621
+X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-version 3.0.0 states:
+## `nixpkgs-review` result
 
-> 🎉 This release marks 3 years of DocuSeal development - it does not contain breaking changes.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-relates to #547144
+Command: `nixpkgs-review pr 555322`
+Commit: `181cd767edac75121801a6d42b32290ca18a2552`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bibiman
