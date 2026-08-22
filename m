@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinx: fix compat with pygments 2.21.0
-Date: Sat, 22 Aug 2026 19:37:05 +0000
-Message-ID: <555456.closed.1787427425@nixpkgs.nixlore.dev>
-In-Reply-To: <555456@nixpkgs.nixlore.dev>
-References: <555456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telemt: 3.4.25 -> 3.5.0
+Date: Sat, 22 Aug 2026 19:37:42 +0000
+Message-ID: <555483.merged.1787427462@nixpkgs.nixlore.dev>
+In-Reply-To: <555483@nixpkgs.nixlore.dev>
+References: <555483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555456
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555483
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a910802979320804b1c2715483fce8442bc48cf6.
