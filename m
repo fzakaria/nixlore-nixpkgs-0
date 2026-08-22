@@ -1,17 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden-desktop: 2026.7.0 -> 2026.8.0
-Date: Sat, 22 Aug 2026 19:29:31 +0000
-Message-ID: <555475.r5000894485@nixpkgs.nixlore.dev>
-In-Reply-To: <555475@nixpkgs.nixlore.dev>
-References: <555475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koboldcpp: 1.110 -> 1.119
+Date: Sat, 22 Aug 2026 19:29:54 +0000
+Message-ID: <555450.c5382198649@nixpkgs.nixlore.dev>
+In-Reply-To: <555450@nixpkgs.nixlore.dev>
+References: <555450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555475#pullrequestreview-5000894485
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555450#issuecomment-5382198649
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+Some packages are easy, others are not 😅
