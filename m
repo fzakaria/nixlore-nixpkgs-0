@@ -1,17 +1,18 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "mathkimchi" <mathkimchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] splayer-next: init at 1.0.0, drop splayer
-Date: Sat, 22 Aug 2026 05:08:51 +0000
-Message-ID: <551762.rc3835226618@nixpkgs.nixlore.dev>
-In-Reply-To: <551762.patch.b5894e05e5b8@nixpkgs.nixlore.dev>
-References: <551762@nixpkgs.nixlore.dev> <551762.patch.b5894e05e5b8@nixpkgs.nixlore.dev>
+Subject: Re: Touchpad acting as mouse after suspend
+Date: Sat, 22 Aug 2026 05:14:32 +0000
+Message-ID: <551770.c5378141229@nixpkgs.nixlore.dev>
+In-Reply-To: <551770@nixpkgs.nixlore.dev>
+References: <551770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551762#discussion_r3835226618
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551770#issuecomment-5378141229
+X-GitHub-Login: mathkimchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+After many failures, the fix that works is setting:
+`boot.blacklistedKernelModules = [ "psmouse" ];`
 
-Would be nicer to users to start as a `warnAlias` to the new package name.
+which I guess disables support for an old type of mouse that my touchpad was defaulting to after suspends, but now it defaults to a normal touchpad.
