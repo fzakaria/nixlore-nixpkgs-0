@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.mypy-boto3-backup: 1.43.66 -> 1.43.78
-Date: Sat, 22 Aug 2026 00:34:52 +0000
-Message-ID: <555260.patch.5701aa9c5314@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.mypy-boto3-cloudwatch: 1.43.54 -> 1.43.78
+Date: Sat, 22 Aug 2026 00:34:53 +0000
+Message-ID: <555260.patch.41a6ab158c99@nixpkgs.nixlore.dev>
 In-Reply-To: <555260@nixpkgs.nixlore.dev>
 References: <555260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555260/commits/5701aa9c5314bdd2fe95d66da20cf9563030696f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555260/commits/41a6ab158c99dbcdbc8f466dc1268a4c141024b0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 6e3664002656..d5e09b92f2c8 100644
+index d5e09b92f2c8..0bc11ed0ba46 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -155,8 +155,8 @@ in
-       "sha256-imuX16TqfUAoPqzJTclvPMWiVnDSh6nJ8QbSksLEKps=";
+@@ -255,8 +255,8 @@ in
+       "sha256-PVskBSuwqSfNybHDtLLfVpDG0dwR/Q1LhrHz1imsR8A=";
  
-   mypy-boto3-backup =
--    buildMypyBoto3Package "backup" "1.43.66"
--      "sha256-7T19wui6KEHjIDVQ9Bl2G0mfNtlHF3AS219/YDES/gM=";
-+    buildMypyBoto3Package "backup" "1.43.78"
-+      "sha256-kERQjzlMwcmJ6e5W/7Q4qZuK3Mix+Q9Seel2xEf2AZc=";
+   mypy-boto3-cloudwatch =
+-    buildMypyBoto3Package "cloudwatch" "1.43.54"
+-      "sha256-g15yEndLsA3aVj3XKw0UlbFbYRDhXXsTkZDvoGsecLI=";
++    buildMypyBoto3Package "cloudwatch" "1.43.78"
++      "sha256-gPJbV1Dmthocp49ENiO9ND7ewUTuAhXV/nAsxkw+UGA=";
  
-   mypy-boto3-backup-gateway =
-     buildMypyBoto3Package "backup-gateway" "1.43.55"
+   mypy-boto3-codeartifact =
+     buildMypyBoto3Package "codeartifact" "1.43.0"
