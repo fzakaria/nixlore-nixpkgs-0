@@ -1,15 +1,17 @@
-From: "ern775" <ern775@users.noreply.github.com>
+From: "supermarin" <supermarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iloader: 2.2.7 -> 2.3.1
-Date: Sat, 22 Aug 2026 12:43:46 +0000
-Message-ID: <555374.c5380481437@nixpkgs.nixlore.dev>
-In-Reply-To: <555374@nixpkgs.nixlore.dev>
-References: <555374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliamp: 1.63.1 -> 1.63.2
+Date: Sat, 22 Aug 2026 12:44:58 +0000
+Message-ID: <555300.r5000201841@nixpkgs.nixlore.dev>
+In-Reply-To: <555300@nixpkgs.nixlore.dev>
+References: <555300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555374#issuecomment-5380481437
-X-GitHub-Login: ern775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555300#pullrequestreview-5000201841
+X-GitHub-Login: supermarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: supermarin <supermarin@users.noreply.github.com>
