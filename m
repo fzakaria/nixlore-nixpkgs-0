@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.typing-inspect: migrate to pyproject
-Date: Fri, 21 Aug 2026 22:24:00 +0000
-Message-ID: <549897.reopened.1787351040@nixpkgs.nixlore.dev>
-In-Reply-To: <549897@nixpkgs.nixlore.dev>
-References: <549897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] formats.yaml_1_1,formats.yaml_1_2: add tags option
+Date: Sat, 22 Aug 2026 08:13:38 +0000
+Message-ID: <550042.r4999626314@nixpkgs.nixlore.dev>
+In-Reply-To: <550042@nixpkgs.nixlore.dev>
+References: <550042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549897
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550042#pullrequestreview-4999626314
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: Stunkymonkey <Stunkymonkey@users.noreply.github.com>
