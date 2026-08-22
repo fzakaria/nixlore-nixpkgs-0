@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.langchain-core: 1.5.4 -> 1.6.3
-Date: Sat, 22 Aug 2026 19:26:39 +0000
-Message-ID: <555482.patch.40cad8144da9@nixpkgs.nixlore.dev>
-In-Reply-To: <555482@nixpkgs.nixlore.dev>
-References: <555482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-llvm: 7.0.0 -> 7.0.1
+Date: Sat, 22 Aug 2026 19:26:47 +0000
+Message-ID: <555358.c5382185944@nixpkgs.nixlore.dev>
+In-Reply-To: <555358@nixpkgs.nixlore.dev>
+References: <555358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555482/commits/40cad8144da9c3e7b4b39ce40ba2863d9c40132b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555358#issuecomment-5382185944
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langchain-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@kilyanni wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
-index a28455666371..eed448bf929a 100644
---- a/pkgs/development/python-modules/langchain-core/default.nix
-+++ b/pkgs/development/python-modules/langchain-core/default.nix
-@@ -37,7 +37,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "langchain-core";
--  version = "1.5.4";
-+  version = "1.6.3";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -45,7 +45,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-core==${finalAttrs.version}";
--    hash = "sha256-5aH12hWxnYlRYIa3UT5Z8JycL5ipRNg9KS9h4H2uKA4=";
-+    hash = "sha256-IOi1Yw1cYdsLogr/xrECYIlfDdHqZzCUz27ubK1QrSQ=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/libs/core";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kilyanni is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kilyanni is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
