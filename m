@@ -1,13 +1,13 @@
-From: "zinzilulo" <zinzilulo@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] gnat{13, 14, 15, 16}, gprbuild, gprbuild-boot, gnatcoll, gpr2, alire, gnatprove: fix build on aarch64-darwin
-Date: Sat, 22 Aug 2026 13:36:01 +0000
-Message-ID: <539937.rc3836146124@nixpkgs.nixlore.dev>
+Date: Sat, 22 Aug 2026 13:40:37 +0000
+Message-ID: <539937.rc3836153670@nixpkgs.nixlore.dev>
 In-Reply-To: <539937.rc3835930141@nixpkgs.nixlore.dev>
 References: <539937@nixpkgs.nixlore.dev> <539937.rc3835930141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539937#discussion_r3836146124
-X-GitHub-Login: zinzilulo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539937#discussion_r3836153670
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,15 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -in
 > +  gprconfig_kb = stdenv.mkDerivation (finalAttrs: {
 
-```nix
-  applyPatches = lib.extendMkDerivation {
-        # ...
-        # unconditionally disable phases that are we don't want
-        phases = [
-          "unpackPhase"
-          "patchPhase"
-          "installPhase"
-        ];
-```
-
-Since postPatchPhase is disabled by applyPatches, should I override installPhase instead?
+Uhhh, that looks like it shouldn't disable the hooks, and postPatch is a hook afaik. It should just work, unless you ran into problems?
