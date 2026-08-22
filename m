@@ -1,39 +1,166 @@
 From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gpupad: add nix-update-script
-Date: Sat, 22 Aug 2026 10:24:48 +0000
-Message-ID: <555353.patch.1c72586ed198@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gpupad: 3.4.1 -> 4.7.0
+Date: Sat, 22 Aug 2026 10:24:49 +0000
+Message-ID: <555353.patch.59b60f35bf37@nixpkgs.nixlore.dev>
 In-Reply-To: <555353@nixpkgs.nixlore.dev>
 References: <555353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555353/commits/1c72586ed198c8cfb9eeaea62af60e8760c16164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555353/commits/59b60f35bf37bb968958f9f89595419f78208427
 X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gp/gpupad/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/gp/gpupad/package.nix | 94 +++++++++++++++++++++++++++---
+ 1 file changed, 87 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/gp/gpupad/package.nix b/pkgs/by-name/gp/gpupad/package.nix
-index 9efdcebf43c2..4978b4412c1a 100644
+index 4978b4412c1a..448e3b779c25 100644
 --- a/pkgs/by-name/gp/gpupad/package.nix
 +++ b/pkgs/by-name/gp/gpupad/package.nix
-@@ -3,6 +3,7 @@
+@@ -3,56 +3,136 @@
    stdenv,
    fetchFromGitHub,
    cmake,
-+  nix-update-script,
++  getopt,
+   nix-update-script,
  
++  directx-headers,
    glslang,
    imath,
-@@ -46,6 +47,8 @@ stdenv.mkDerivation (finalAttrs: {
-     vulkan-memory-allocator
+-  ktx-tools,
++  kissfft,
++  nlohmann_json,
+   openimageio,
++  pipewire,
+   qt6Packages,
+   spdlog,
+   spirv-cross,
++  spirv-headers,
++  spirv-tools,
++  vulkan-headers,
++  vulkan-loader,
+   vulkan-memory-allocator,
+ }:
+ 
++let
++  directxmath-src = fetchFromGitHub {
++    owner = "microsoft";
++    repo = "DirectXMath";
++    tag = "jun2026";
++    hash = "sha256-iKUCtMDZklxLcNqaP0hNRfqhyd049xXZB0iF6D6DoWM=";
++  };
++
++  directxtex-src = fetchFromGitHub {
++    owner = "microsoft";
++    repo = "DirectXTex";
++    tag = "may2026";
++    hash = "sha256-2JqaAbZXOBIZ2oRQGnpAhuoCiZ4OaqNPYnYRkTll9IA=";
++  };
++
++  ktx-src = fetchFromGitHub {
++    owner = "KhronosGroup";
++    repo = "KTX-Software";
++    rev = "26cddc8d99386eb4120b8416956d54661fef15c5";
++    hash = "sha256-j5v8e/WxgXYVKAvSoqJcevAhFH59YJJzfYSTc20pICc=";
++  };
++
++  spirv-reflect-src = fetchFromGitHub {
++    owner = "KhronosGroup";
++    repo = "SPIRV-Reflect";
++    tag = "vulkan-sdk-1.4.363.0";
++    hash = "sha256-+GjE3tt0iLyEgmpQorjQYnR4rerXseWKzZqp8sX7gXI=";
++  };
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gpupad";
+-  version = "3.4.1";
++  version = "4.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "houmain";
+     repo = "gpupad";
+     tag = finalAttrs.version;
+-    hash = "sha256-8kDJRZPDzZA6ofaXWQ55VZfuXdOHvTCssoe64qgNrbU=";
++    hash = "sha256-B6rcoFcIWFpojOoMiTzYrY2iJY2ywMbafENcP43FPx8=";
+     fetchSubmodules = true;
+   };
+ 
++  __structuredAttrs = true;
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
+     cmake
++    getopt # needed by ktx-src/scripts/mkversion
+     qt6Packages.wrapQtAppsHook
    ];
  
-+  passthru.updateScript = nix-update-script { };
+   buildInputs = [
+     glslang
+     imath # needed for openimageio
+-    ktx-tools
++    nlohmann_json
+     openimageio
+     qt6Packages.qtbase
+     qt6Packages.qtdeclarative
+     qt6Packages.qtmultimedia
+     spdlog
+-    spirv-cross
+-    vulkan-memory-allocator
++    spirv-headers
++    spirv-tools
++    vulkan-headers
++    vulkan-loader
+   ];
+ 
++  cmakeFlags = [
++    (lib.cmakeFeature "VERSION" finalAttrs.version)
++    (lib.cmakeBool "GPUPAD_NLOHMANN_JSON_FIND_PACKAGE" true)
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_DIRECTX-HEADERS" "${directx-headers.src}")
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_DIRECTXMATH" "${directxmath-src}")
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_DIRECTXTEX" "${directxtex-src}")
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_KISSFFT" "${kissfft.src}")
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_SPIRV-CROSS" "${spirv-cross.src}")
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_SPIRV-REFLECT" "${spirv-reflect-src}")
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_VULKAN-MEMORY-ALLOCATOR" "${vulkan-memory-allocator.src
++    }")
++  ];
 +
++  preConfigure = ''
++    cp -r ${ktx-src} ktx-src
++    chmod -R +w ktx-src
++    patchShebangs ktx-src/scripts/mkversion
++    appendToVar cmakeFlags "-DFETCHCONTENT_SOURCE_DIR_KTXSOFTWARE=$(pwd)/ktx-src"
++  '';
++
++  # qtmultimedia's ffmpeg backend dlopens libpipewire-0.3 at runtime,
++  # so it is not kept in the shrunk RPATH
++  qtWrapperArgs = [
++    "--prefix"
++    "LD_LIBRARY_PATH"
++    ":"
++    (lib.makeLibraryPath [ pipewire ])
++  ];
++
++  # `gpupad` and a symlink to `gpupad` called `gpupad-headless` is installed into `$out/bin`
++  # The program knows it's in headless mode if the argv0 is gpupad-headless
++  # Sadly, the implementation of `wrapQtAppsHook` doesn't use --inherit-argv0 when replacing symlinks
++  # This means the automatic wrapping breaks the argv0 logic, so we need to manually wrap the main `gpupad` binary only
++  dontWrapQtApps = true;
++
++  postFixup = ''
++    wrapQtApp "$out/bin/gpupad"
++  '';
++
+   passthru.updateScript = nix-update-script { };
+ 
    meta = {
      description = "Flexible GLSL and HLSL shader editor and IDE";
      homepage = "https://github.com/houmain/gpupad";
+-    changelog = "https://github.com/houmain/gpupad/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/houmain/gpupad/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ tomasajt ];
+     mainProgram = "gpupad";
