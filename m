@@ -1,17 +1,15 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hifiscan: drop
-Date: Sat, 22 Aug 2026 11:17:10 +0000
-Message-ID: <555352.r5000002991@nixpkgs.nixlore.dev>
-In-Reply-To: <555352@nixpkgs.nixlore.dev>
-References: <555352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpstan: 2.2.8 -> 2.2.9
+Date: Sat, 22 Aug 2026 11:18:55 +0000
+Message-ID: <555357.merged.1787397535@nixpkgs.nixlore.dev>
+In-Reply-To: <555357@nixpkgs.nixlore.dev>
+References: <555357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555352#pullrequestreview-5000002991
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555357
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
+Merged into master as 02defdbdae964a1b4108574ce387df1c78f6ed90.
