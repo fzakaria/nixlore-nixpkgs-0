@@ -1,17 +1,32 @@
-From: "brett" <brett@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nmtrust: 0.1.1 -> 0.2.0
-Date: Sat, 22 Aug 2026 14:24:37 +0000
-Message-ID: <551739.rc3836237509@nixpkgs.nixlore.dev>
-In-Reply-To: <551739.rc3769006634@nixpkgs.nixlore.dev>
-References: <551739@nixpkgs.nixlore.dev> <551739.rc3769006634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sqlite: enable strictDeps, enable structuredAttrs, modernize
+Date: Sat, 22 Aug 2026 17:08:44 +0000
+Message-ID: <551634.c5381595464@nixpkgs.nixlore.dev>
+In-Reply-To: <551634@nixpkgs.nixlore.dev>
+References: <551634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551739#discussion_r3836237509
-X-GitHub-Login: brett
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551634#issuecomment-5381595464
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/nmtrust.nix b/nixos/modules/services/networking/nmtrust.nix
+## `nixpkgs-review` result
 
-@isabelroses: Just checking back in to see if there's anything else that needs correction.  Thank you!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551634 --package sqlite.tests --package sqlite`
+Commit: `ccddc49b948614616f7652b93d73e5b80462b1cd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- sqlite
+- sqlite.tests.sqlalchemy
+- sqlite.tests.sqldiff
+- sqlite.tests.sqlite-analyzer
+- sqlite.tests.sqlite-rsync
+- sqlite.tests.tinysparql
