@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.scaleway_scaleway: 2.80.0 -> 2.81.0
-Date: Sat, 22 Aug 2026 18:12:09 +0000
-Message-ID: <555465.patch.c668e7150467@nixpkgs.nixlore.dev>
-In-Reply-To: <555465@nixpkgs.nixlore.dev>
-References: <555465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] source-meta-json-schema: 16.7.0 -> 16.12.0
+Date: Sat, 22 Aug 2026 18:12:56 +0000
+Message-ID: <555432.c5381870645@nixpkgs.nixlore.dev>
+In-Reply-To: <555432@nixpkgs.nixlore.dev>
+References: <555432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555465/commits/c668e7150467100c888c63ba5699f8c20897ecff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555432#issuecomment-5381870645
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 98a51487598f..fd068d26179b 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1184,13 +1184,13 @@
-     "vendorHash": "sha256-axcwlLXe3HMgpGxWc6YAS/rF0Esy5/Sk4BRmMlKD6Yg="
-   },
-   "scaleway_scaleway": {
--    "hash": "sha256-luax9j0caBIO4qMWWQeSr9G2eCt0EpS/BuiYKpuXThg=",
-+    "hash": "sha256-78OOJDZmJWln3zS4KQHGU2nm5HjGLJxZ2MKAMLmeVEY=",
-     "homepage": "https://registry.terraform.io/providers/scaleway/scaleway",
-     "owner": "scaleway",
-     "repo": "terraform-provider-scaleway",
--    "rev": "v2.80.0",
-+    "rev": "v2.81.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-tjZ+6z1gqSiX19N0dC1/9+WC8l8+A2t2YB9YQQpWM+A="
-+    "vendorHash": "sha256-FtTZwQlRdYwQpQcvwuqbIf7KtFcA/ggN25vrYyhNH9k="
-   },
-   "scottwinkler_shell": {
-     "hash": "sha256-LTWEdXxi13sC09jh+EFZ6pOi1mzuvgBz5vceIkNE/JY=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 555432`
+Commit: [`65c37e68c9c7c54d8398dd74b509524995ec41eb`](https://github.com/NixOS/nixpkgs/commit/65c37e68c9c7c54d8398dd74b509524995ec41eb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/65c37e68c9c7c54d8398dd74b509524995ec41eb..pull/555432/head))
+Merge: [`0f2ba06b118f09d6efb9ef2d0dee09bf94cbc3c4`](https://github.com/NixOS/nixpkgs/commit/0f2ba06b118f09d6efb9ef2d0dee09bf94cbc3c4)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/32589713187/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- source-meta-json-schema
