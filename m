@@ -1,34 +1,35 @@
-From: "Jiatao Liang" <jtliang24@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obsidian: add startupWMClass to desktop item
-Date: Sat, 22 Aug 2026 00:29:27 +0000
-Message-ID: <555257.patch.34569711b75a@nixpkgs.nixlore.dev>
-In-Reply-To: <555257@nixpkgs.nixlore.dev>
-References: <555257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.ghapi: 1.0.15 -> 2.1.2
+Date: Sat, 22 Aug 2026 00:29:29 +0000
+Message-ID: <555249.c5376776943@nixpkgs.nixlore.dev>
+In-Reply-To: <555249@nixpkgs.nixlore.dev>
+References: <555249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555257/commits/34569711b75a5224376e61bb5a17a7263408cc23
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555249#issuecomment-5376776943
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-allows the application launcher to properly associate windows with the
-launch icon correctly
+## `nixpkgs-review` result
 
-(cherry picked from commit 065a2e86ec563a3c865c2f6db5f8235d4f44b469)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555249`
+Commit: `a0d038dde21ddcdc8e5ecbd9040b46617b1a83e6`
+
 ---
- pkgs/by-name/ob/obsidian/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ob/obsidian/package.nix b/pkgs/by-name/ob/obsidian/package.nix
-index 33169fc7ba8e..33a62ae50729 100644
---- a/pkgs/by-name/ob/obsidian/package.nix
-+++ b/pkgs/by-name/ob/obsidian/package.nix
-@@ -68,6 +68,7 @@ let
-   desktopItem = makeDesktopItem {
-     name = "obsidian";
-     desktopName = "Obsidian";
-+    startupWMClass = "md.Obsidian";
-     comment = "Knowledge base";
-     icon = "obsidian";
-     exec = "obsidian %u";
+  :white_check_mark: 9 packages built:
+
+- ghdorker
+- python313Packages.fastspec
+- python313Packages.fasttransport
+- python313Packages.ghapi
+- python313Packages.nbdev
+- python314Packages.fastspec
+- python314Packages.fasttransport
+- python314Packages.ghapi
+- python314Packages.nbdev
