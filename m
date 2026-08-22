@@ -1,29 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule.goModules: enable strictDeps, __structuredAttrs
-Date: Sat, 22 Aug 2026 05:05:03 +0000
-Message-ID: <555294.c5378075302@nixpkgs.nixlore.dev>
-In-Reply-To: <555294@nixpkgs.nixlore.dev>
-References: <555294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.spacy-pkuseg: update description, sort
+Date: Sat, 22 Aug 2026 05:06:17 +0000
+Message-ID: <555228.merged.1787375177@nixpkgs.nixlore.dev>
+In-Reply-To: <555228@nixpkgs.nixlore.dev>
+References: <555228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555294#issuecomment-5378075302
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555228
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 555294`
-Commit: `2a5a2027bd246df16c83b5ea22bbc67511659df4`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- tests.fetchFromHuggingFace.rootDir
-- tests.fetchFromHuggingFace.simple
-- tests.fetchgit.prefetch-git-no-add-path
+Merged into master as 6bdd40aa88087f51f9ef28d64af1b99f679db44c.
