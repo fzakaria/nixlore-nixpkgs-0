@@ -1,27 +1,24 @@
-From: "usovalx" <usovalx@users.noreply.github.com>
+From: "maxbrunet" <maxbrunet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git: fix interpreter paths in contrib scripts
-Date: Sat, 22 Aug 2026 20:50:39 +0000
-Message-ID: <553198.rc3836986209@nixpkgs.nixlore.dev>
-In-Reply-To: <553198.rc3823096386@nixpkgs.nixlore.dev>
-References: <553198@nixpkgs.nixlore.dev> <553198.rc3823096386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vllm-metal: init at 0.3.0-unstable-2026-08-24
+Date: Sat, 22 Aug 2026 20:56:57 +0000
+Message-ID: <553128.rc3836997740@nixpkgs.nixlore.dev>
+In-Reply-To: <553128.rc3813979513@nixpkgs.nixlore.dev>
+References: <553128@nixpkgs.nixlore.dev> <553128.rc3813979513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553198#discussion_r3836986209
-X-GitHub-Login: usovalx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553128#discussion_r3836997740
+X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
-> @@ -353,6 +353,16 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      ln -s $out/share/git/contrib/completion/git-prompt.sh $out/share/bash-completion/completions/
-> +  ''
-> +
-> +  + lib.optionalString perlSupport ''
-> +
-> +    substituteInPlace $out/share/git/contrib/git-jump/git-jump \
-> +      --replace-fail "perl -ne '" "${lib.getExe perlPackages.perl} -ne '" \
-> +      --replace-fail "perl -pe '" "${lib.getExe perlPackages.perl} -pe '"
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -22174,6 +22176,182 @@ self: super: with self; {
+>  
+>    vllm = callPackage ../development/python-modules/vllm { };
+>  
+> +  vllm-metal =
 
-Switched to makeWrapper, and updated to only install it when `perl` is enabled.
+As mentioned in the PR description, I will tidy up most of that by fixing these derivations directly then we will see if it warrants its own file.
+
+In case it does still need its own file, where should it be?
