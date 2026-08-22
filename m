@@ -1,47 +1,40 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] clamav: replace systemd dependency with systemdLibs
-Date: Sat, 22 Aug 2026 14:32:57 +0000
-Message-ID: <555414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] clamav: replace systemd dependency with systemdLibs
+Date: Sat, 22 Aug 2026 14:32:58 +0000
+Message-ID: <555414.patch.4c156b49485f@nixpkgs.nixlore.dev>
+In-Reply-To: <555414@nixpkgs.nixlore.dev>
+References: <555414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555414/commits/4c156b49485fee26c53c16c254ae0f2cd5da3259
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555414
-base-commit: da8ff62a7fdd672cc8ec56ead68fd5011de1e3de
+ pkgs/by-name/cl/clamav/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cl/clamav/package.nix b/pkgs/by-name/cl/clamav/package.nix
+index 9966d9f1f6b2..5c8f6481ea2f 100644
+--- a/pkgs/by-name/cl/clamav/package.nix
++++ b/pkgs/by-name/cl/clamav/package.nix
+@@ -14,7 +14,7 @@
+   libmilter,
+   pcre2,
+   libmspack,
+-  systemd,
++  systemdLibs,
+   json_c,
+   check,
+   rustc,
+@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+     json_c
+     check
+   ]
+-  ++ lib.optional stdenv.hostPlatform.isLinux systemd;
++  ++ lib.optional stdenv.hostPlatform.isLinux systemdLibs;
+ 
+   cmakeFlags = [
+     "-DSYSTEMD_UNIT_DIR=${placeholder "out"}/lib/systemd"
