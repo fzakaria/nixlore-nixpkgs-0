@@ -1,15 +1,15 @@
-From: "aln730" <aln730@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] timeular: 6.9.1 -> 6.9.5, rename to early
-Date: Thu, 20 Aug 2026 23:36:34 +0000
-Message-ID: <525187.closed.1787268994@nixpkgs.nixlore.dev>
-In-Reply-To: <525187@nixpkgs.nixlore.dev>
-References: <525187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pytak: init at 7.3.10, python3Packages.aiscot: init at 7.1.3, python3Packages.aircot: init at 4.0.2, python3Packages.adsbcot: init at 9.0.1
+Date: Sat, 22 Aug 2026 21:33:34 +0000
+Message-ID: <525346.merged.1787434414@nixpkgs.nixlore.dev>
+In-Reply-To: <525346@nixpkgs.nixlore.dev>
+References: <525346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525187
-X-GitHub-Login: aln730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525346
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 31a53f588a17696a451105ee971ca88ee13509c8.
