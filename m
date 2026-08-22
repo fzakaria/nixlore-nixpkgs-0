@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] doc: apply styleguide to the Haskell languages-frameworks section
-Date: Fri, 21 Aug 2026 08:23:02 +0000
-Message-ID: <543687.c5367350425@nixpkgs.nixlore.dev>
-In-Reply-To: <543687@nixpkgs.nixlore.dev>
-References: <543687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.android-backup: migrate to pyproject, use tag
+Date: Sat, 22 Aug 2026 21:01:32 +0000
+Message-ID: <543930.rc3837006131@nixpkgs.nixlore.dev>
+In-Reply-To: <543930.rc3617181872@nixpkgs.nixlore.dev>
+References: <543930@nixpkgs.nixlore.dev> <543930.rc3617181872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543687#issuecomment-5367350425
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543930#discussion_r3837006131
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/android-backup/default.nix b/pkgs/development/python-modules/android-backup/default.nix
 
-https://discourse.nixos.org/t/2026-08-19-documentation-team-meeting-notes/79672/1
+because that does not work for some reason :shrug:
