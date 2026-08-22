@@ -1,166 +1,30 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gpupad: 3.4.1 -> 4.7.0
-Date: Sat, 22 Aug 2026 10:24:49 +0000
-Message-ID: <555353.patch.59b60f35bf37@nixpkgs.nixlore.dev>
-In-Reply-To: <555353@nixpkgs.nixlore.dev>
-References: <555353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autobrr: 1.83.0 -> 1.84.0
+Date: Sat, 22 Aug 2026 10:26:41 +0000
+Message-ID: <555342.c5379759423@nixpkgs.nixlore.dev>
+In-Reply-To: <555342@nixpkgs.nixlore.dev>
+References: <555342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555353/commits/59b60f35bf37bb968958f9f89595419f78208427
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555342#issuecomment-5379759423
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gp/gpupad/package.nix | 94 +++++++++++++++++++++++++++---
- 1 file changed, 87 insertions(+), 7 deletions(-)
+@av-gal wants to merge this PR.
 
-diff --git a/pkgs/by-name/gp/gpupad/package.nix b/pkgs/by-name/gp/gpupad/package.nix
-index 4978b4412c1a..448e3b779c25 100644
---- a/pkgs/by-name/gp/gpupad/package.nix
-+++ b/pkgs/by-name/gp/gpupad/package.nix
-@@ -3,56 +3,136 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
-+  getopt,
-   nix-update-script,
- 
-+  directx-headers,
-   glslang,
-   imath,
--  ktx-tools,
-+  kissfft,
-+  nlohmann_json,
-   openimageio,
-+  pipewire,
-   qt6Packages,
-   spdlog,
-   spirv-cross,
-+  spirv-headers,
-+  spirv-tools,
-+  vulkan-headers,
-+  vulkan-loader,
-   vulkan-memory-allocator,
- }:
- 
-+let
-+  directxmath-src = fetchFromGitHub {
-+    owner = "microsoft";
-+    repo = "DirectXMath";
-+    tag = "jun2026";
-+    hash = "sha256-iKUCtMDZklxLcNqaP0hNRfqhyd049xXZB0iF6D6DoWM=";
-+  };
-+
-+  directxtex-src = fetchFromGitHub {
-+    owner = "microsoft";
-+    repo = "DirectXTex";
-+    tag = "may2026";
-+    hash = "sha256-2JqaAbZXOBIZ2oRQGnpAhuoCiZ4OaqNPYnYRkTll9IA=";
-+  };
-+
-+  ktx-src = fetchFromGitHub {
-+    owner = "KhronosGroup";
-+    repo = "KTX-Software";
-+    rev = "26cddc8d99386eb4120b8416956d54661fef15c5";
-+    hash = "sha256-j5v8e/WxgXYVKAvSoqJcevAhFH59YJJzfYSTc20pICc=";
-+  };
-+
-+  spirv-reflect-src = fetchFromGitHub {
-+    owner = "KhronosGroup";
-+    repo = "SPIRV-Reflect";
-+    tag = "vulkan-sdk-1.4.363.0";
-+    hash = "sha256-+GjE3tt0iLyEgmpQorjQYnR4rerXseWKzZqp8sX7gXI=";
-+  };
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gpupad";
--  version = "3.4.1";
-+  version = "4.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "houmain";
-     repo = "gpupad";
-     tag = finalAttrs.version;
--    hash = "sha256-8kDJRZPDzZA6ofaXWQ55VZfuXdOHvTCssoe64qgNrbU=";
-+    hash = "sha256-B6rcoFcIWFpojOoMiTzYrY2iJY2ywMbafENcP43FPx8=";
-     fetchSubmodules = true;
-   };
- 
-+  __structuredAttrs = true;
-   strictDeps = true;
- 
-   nativeBuildInputs = [
-     cmake
-+    getopt # needed by ktx-src/scripts/mkversion
-     qt6Packages.wrapQtAppsHook
-   ];
- 
-   buildInputs = [
-     glslang
-     imath # needed for openimageio
--    ktx-tools
-+    nlohmann_json
-     openimageio
-     qt6Packages.qtbase
-     qt6Packages.qtdeclarative
-     qt6Packages.qtmultimedia
-     spdlog
--    spirv-cross
--    vulkan-memory-allocator
-+    spirv-headers
-+    spirv-tools
-+    vulkan-headers
-+    vulkan-loader
-   ];
- 
-+  cmakeFlags = [
-+    (lib.cmakeFeature "VERSION" finalAttrs.version)
-+    (lib.cmakeBool "GPUPAD_NLOHMANN_JSON_FIND_PACKAGE" true)
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_DIRECTX-HEADERS" "${directx-headers.src}")
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_DIRECTXMATH" "${directxmath-src}")
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_DIRECTXTEX" "${directxtex-src}")
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_KISSFFT" "${kissfft.src}")
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_SPIRV-CROSS" "${spirv-cross.src}")
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_SPIRV-REFLECT" "${spirv-reflect-src}")
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_VULKAN-MEMORY-ALLOCATOR" "${vulkan-memory-allocator.src
-+    }")
-+  ];
-+
-+  preConfigure = ''
-+    cp -r ${ktx-src} ktx-src
-+    chmod -R +w ktx-src
-+    patchShebangs ktx-src/scripts/mkversion
-+    appendToVar cmakeFlags "-DFETCHCONTENT_SOURCE_DIR_KTXSOFTWARE=$(pwd)/ktx-src"
-+  '';
-+
-+  # qtmultimedia's ffmpeg backend dlopens libpipewire-0.3 at runtime,
-+  # so it is not kept in the shrunk RPATH
-+  qtWrapperArgs = [
-+    "--prefix"
-+    "LD_LIBRARY_PATH"
-+    ":"
-+    (lib.makeLibraryPath [ pipewire ])
-+  ];
-+
-+  # `gpupad` and a symlink to `gpupad` called `gpupad-headless` is installed into `$out/bin`
-+  # The program knows it's in headless mode if the argv0 is gpupad-headless
-+  # Sadly, the implementation of `wrapQtAppsHook` doesn't use --inherit-argv0 when replacing symlinks
-+  # This means the automatic wrapping breaks the argv0 logic, so we need to manually wrap the main `gpupad` binary only
-+  dontWrapQtApps = true;
-+
-+  postFixup = ''
-+    wrapQtApp "$out/bin/gpupad"
-+  '';
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     description = "Flexible GLSL and HLSL shader editor and IDE";
-     homepage = "https://github.com/houmain/gpupad";
--    changelog = "https://github.com/houmain/gpupad/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/houmain/gpupad/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ tomasajt ];
-     mainProgram = "gpupad";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: av-gal is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: av-gal is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
