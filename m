@@ -1,13 +1,13 @@
-From: "zinzilulo" <zinzilulo@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] gnat{13, 14, 15, 16}, gprbuild, gprbuild-boot, gnatcoll, gpr2, alire, gnatprove: fix build on aarch64-darwin
-Date: Sat, 22 Aug 2026 14:05:24 +0000
-Message-ID: <539937.rc3836200587@nixpkgs.nixlore.dev>
+Date: Sat, 22 Aug 2026 14:30:31 +0000
+Message-ID: <539937.rc3836248237@nixpkgs.nixlore.dev>
 In-Reply-To: <539937.rc3835927169@nixpkgs.nixlore.dev>
 References: <539937@nixpkgs.nixlore.dev> <539937.rc3835927169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539937#discussion_r3836200587
-X-GitHub-Login: zinzilulo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539937#discussion_r3836248237
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    nativeBuildInputs = [
 > +    clang
 
-Looks like on aarch64-linux it is either nothing at all (use gcc provided by gnat) or clang; otherwise using stdenv.cc causes a version mismatch. Should we optionally introduce stdenv.cc or clang for Darwin targets?
+I'd be fine with just adding clang on Darwin, like the gccStdenv do on Darwin.
