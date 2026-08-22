@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iloader: 2.2.7 -> 2.3.1
-Date: Sat, 22 Aug 2026 13:05:11 +0000
-Message-ID: <555374.c5380564260@nixpkgs.nixlore.dev>
-In-Reply-To: <555374@nixpkgs.nixlore.dev>
-References: <555374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dopamine: 3.0.7 -> 3.0.9
+Date: Sat, 22 Aug 2026 13:05:12 +0000
+Message-ID: <555384.c5380564330@nixpkgs.nixlore.dev>
+In-Reply-To: <555384@nixpkgs.nixlore.dev>
+References: <555384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555374#issuecomment-5380564260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555384#issuecomment-5380564330
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
