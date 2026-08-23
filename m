@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openterface-qt: 0.3.18 -> 0.5.28
-Date: Sun, 23 Aug 2026 19:54:48 +0000
-Message-ID: <554774.merged.1787514888@nixpkgs.nixlore.dev>
-In-Reply-To: <554774@nixpkgs.nixlore.dev>
-References: <554774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.17.5 -> 0.18.2
+Date: Sun, 23 Aug 2026 20:05:22 +0000
+Message-ID: <555042.c5388188008@nixpkgs.nixlore.dev>
+In-Reply-To: <555042@nixpkgs.nixlore.dev>
+References: <555042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554774
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555042#issuecomment-5388188008
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5e9f7445ee5bef4e0d0773c3907acb82a3c6ce51.
+changelog: https://github.com/modrinth/code/releases/tag/v0.18.2
+diff: https://github.com/modrinth/code/compare/v0.17.5...v0.18.2
+
+@NixOS/nixpkgs-merge-bot merge
