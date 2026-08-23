@@ -1,46 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsmlib: fix version, license; modernize
-Date: Sun, 23 Aug 2026 02:10:30 +0000
-Message-ID: <555582.c5383737270@nixpkgs.nixlore.dev>
-In-Reply-To: <555582@nixpkgs.nixlore.dev>
-References: <555582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-cli: 1.1.13 -> 1.1.19
+Date: Sun, 23 Aug 2026 02:11:23 +0000
+Message-ID: <555573.c5383740511@nixpkgs.nixlore.dev>
+In-Reply-To: <555573@nixpkgs.nixlore.dev>
+References: <555573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555582#issuecomment-5383737270
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555573#issuecomment-5383740511
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@u3kkasha wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: u3kkasha is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: u3kkasha is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 555582`
-Commit: [`873957f0d4260c1ab81d1a3f2774e28926ce56c7`](https://github.com/NixOS/nixpkgs/commit/873957f0d4260c1ab81d1a3f2774e28926ce56c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/873957f0d4260c1ab81d1a3f2774e28926ce56c7..pull/555582/head))
-Merge: [`a6f4ba9a573a017c5d6707ef6ebbe317a4dd2427`](https://github.com/NixOS/nixpkgs/commit/a6f4ba9a573a017c5d6707ef6ebbe317a4dd2427)
-
-Triggered by @coolcuber (35880825)
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/32611701434/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- freeswitch
-- gsmlib
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- freeswitch
-- gsmlib
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
