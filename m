@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/traefik: update and revamp module
-Date: Sun, 23 Aug 2026 01:49:40 +0000
-Message-ID: <553100.c5383656955@nixpkgs.nixlore.dev>
-In-Reply-To: <553100@nixpkgs.nixlore.dev>
-References: <553100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pipewire: make package more configurable
+Date: Sun, 23 Aug 2026 02:27:04 +0000
+Message-ID: <553430.c5383795286@nixpkgs.nixlore.dev>
+In-Reply-To: <553430@nixpkgs.nixlore.dev>
+References: <553430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553100#issuecomment-5383656955
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553430#issuecomment-5383795286
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I don't think the policy for NixOS should necessarily be the policy for Nixpkgs. People use built-for-linux packages in Nixpkgs for many other purposes besides NixOS.
 
-https://discourse.nixos.org/t/prs-in-distress/3604/143
+I mean in an ideal world, pipewire is just communicating with systemd over D-Bus or Varlink or whatever, right? In that case, whether or not you intend to use it with Systemd isn't even relevant at compile time! *This* is the world we should be striving for.
