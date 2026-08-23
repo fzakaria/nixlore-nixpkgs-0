@@ -1,27 +1,17 @@
-From: "SUBHAM-ROY" <SUBHAM-ROY@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iptvnator: electron_41 -> electron_43
-Date: Sun, 23 Aug 2026 22:07:47 +0000
-Message-ID: <555320.c5388729667@nixpkgs.nixlore.dev>
-In-Reply-To: <555320@nixpkgs.nixlore.dev>
-References: <555320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] udp514-journal: new package and module
+Date: Sun, 23 Aug 2026 22:08:05 +0000
+Message-ID: <555498.r5003489466@nixpkgs.nixlore.dev>
+In-Reply-To: <555498@nixpkgs.nixlore.dev>
+References: <555498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555320#issuecomment-5388729667
-X-GitHub-Login: SUBHAM-ROY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555498#pullrequestreview-5003489466
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 555320`
-Commit: `b5133eb61875df5f0c26ee6c71c8b19ac6d55dde`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- iptvnator
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
