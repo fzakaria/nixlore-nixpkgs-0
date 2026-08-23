@@ -1,15 +1,18 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] umbriel, xdg-desktop-portal-umbriel, nixos/umbriel: init
-Date: Sun, 23 Aug 2026 19:44:03 +0000
-Message-ID: <555208.merged.1787514243@nixpkgs.nixlore.dev>
-In-Reply-To: <555208@nixpkgs.nixlore.dev>
-References: <555208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitoxide: 0.56.0 -> 0.57.0
+Date: Sun, 23 Aug 2026 19:46:39 +0000
+Message-ID: <555501.c5388103363@nixpkgs.nixlore.dev>
+In-Reply-To: <555501@nixpkgs.nixlore.dev>
+References: <555501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555208
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555501#issuecomment-5388103363
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93f21f37522f13cfa6ec3049c56afbf08c8a69a5.
+changelog: https://github.com/GitoxideLabs/gitoxide/releases/tag/v0.57.0
+diff: https://github.com/GitoxideLabs/gitoxide/compare/v0.56.0...v0.57.0
+
+@NixOS/nixpkgs-merge-bot merge
