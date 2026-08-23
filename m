@@ -1,12 +1,12 @@
 From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] koboldcpp: refactor, 1.119 -> 1.124
-Date: Wed, 19 Aug 2026 22:47:20 +0000
-Message-ID: <537338.c5348915125@nixpkgs.nixlore.dev>
+Date: Sun, 23 Aug 2026 14:02:21 +0000
+Message-ID: <537338.c5386398072@nixpkgs.nixlore.dev>
 In-Reply-To: <537338@nixpkgs.nixlore.dev>
 References: <537338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537338#issuecomment-5348915125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537338#issuecomment-5386398072
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,10 +17,10 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
 
 Command: `nixpkgs-review pr 537338`
-Commit: [`dedb0badb646cbe6bb5f04276ad3902990738eb9`](https://github.com/NixOS/nixpkgs/commit/dedb0badb646cbe6bb5f04276ad3902990738eb9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dedb0badb646cbe6bb5f04276ad3902990738eb9..pull/537338/head))
-Merge: [`213a6fe3c2cf76c507b1e3f6c20459db02e7b7ac`](https://github.com/NixOS/nixpkgs/commit/213a6fe3c2cf76c507b1e3f6c20459db02e7b7ac)
+Commit: [`7fec204978446437b8719c645cf8698db8e86a4a`](https://github.com/NixOS/nixpkgs/commit/7fec204978446437b8719c645cf8698db8e86a4a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7fec204978446437b8719c645cf8698db8e86a4a..pull/537338/head))
+Merge: [`a1191578a423c0d05b24fcc68b5d5f9a6ddcf9ce`](https://github.com/NixOS/nixpkgs/commit/a1191578a423c0d05b24fcc68b5d5f9a6ddcf9ce)
 
-Logs: https://github.com/4evy/nixpkgs-review-gha/actions/runs/32289370067/attempts/1
+Logs: https://github.com/4evy/nixpkgs-review-gha/actions/runs/32632464097/attempts/1
 
 ---
 ### `x86_64-linux`
