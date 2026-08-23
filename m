@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_03/18]_[Backport_staging-nixos-26.05]_bcachefs-tools:_1.?= =?utf-8?q?38.8_->_1.39.1_(#554=E2=80=A6?=
-Date: Sun, 23 Aug 2026 13:17:22 +0000
-Message-ID: <555742.patch.afcafbfd781b@nixpkgs.nixlore.dev>
-In-Reply-To: <555742@nixpkgs.nixlore.dev>
-References: <555742@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/40] Merge master into staging-nixos
+Date: Sun, 23 Aug 2026 13:17:23 +0000
+Message-ID: <555741.patch.4bb5b8092f1e@nixpkgs.nixlore.dev>
+In-Reply-To: <555741@nixpkgs.nixlore.dev>
+References: <555741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555742/commits/afcafbfd781b10a23e80236e21fab874e0b24cba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555741/commits/4bb5b8092f1e1a9b28a87b84b024262d4d428db7
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit afcafbfd781b10a23e80236e21fab874e0b24cba is a merge and has no patch of its own.]
+[nixlore: commit 4bb5b8092f1e1a9b28a87b84b024262d4d428db7 is a merge and has no patch of its own.]
