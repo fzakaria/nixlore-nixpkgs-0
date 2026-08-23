@@ -1,89 +1,34 @@
-From: "vshulcz" <vshulcz@gmail.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deja-vu: init at 0.18.0
-Date: Sun, 23 Aug 2026 18:04:21 +0000
-Message-ID: <555813.patch.8c39a40b0ce6@nixpkgs.nixlore.dev>
-In-Reply-To: <555813@nixpkgs.nixlore.dev>
-References: <555813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] t3code: split desktop app into t3code-desktop and t3code-cli
+Date: Sun, 23 Aug 2026 18:05:36 +0000
+Message-ID: <555814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555813/commits/8c39a40b0ce6a6921be3f9ff0c79fcedf9acd5c0
-X-GitHub-Login: vshulcz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555814
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/deja-vu/package.nix | 64 +++++++++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/de/deja-vu/package.nix
+Split `t3code` into `t3code-cli` (server and web UI) and `t3code-desktop` (Electron app). Keep `t3code` as a warning alias for the desktop package.
 
-diff --git a/pkgs/by-name/de/deja-vu/package.nix b/pkgs/by-name/de/deja-vu/package.nix
-new file mode 100644
-index 000000000000..8ff3aff77245
---- /dev/null
-+++ b/pkgs/by-name/de/deja-vu/package.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  nix-update-script,
-+  stdenv,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "deja-vu";
-+  version = "0.18.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "vshulcz";
-+    repo = "deja-vu";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-h6YSQdbs5t49CeYbuI7QKtbrbVzYVZwtQDmN39bnINo=";
-+  };
-+
-+  # No third-party dependencies: the module has no go.sum.
-+  vendorHash = null;
-+
-+  subPackages = [ "cmd/deja" ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X=main.version=${finalAttrs.version}"
-+  ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd deja \
-+      --bash <($out/bin/deja completion bash) \
-+      --fish <($out/bin/deja completion fish) \
-+      --zsh <($out/bin/deja completion zsh)
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Local searchable memory over the session histories coding agents already write";
-+    longDescription = ''
-+      deja indexes the session transcripts that coding agents write to disk —
-+      Claude Code, Codex, Cursor, opencode, Zed and others — including sessions
-+      from before it was installed, and searches them from the command line or
-+      through an MCP server the agents can call.
-+
-+      Indexing and search are local: BM25 over the transcripts, no model and no
-+      embeddings, and credentials are redacted as the index is built.
-+    '';
-+    homepage = "https://github.com/vshulcz/deja-vu";
-+    changelog = "https://github.com/vshulcz/deja-vu/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = [ ];
-+    mainProgram = "deja";
-+  };
-+})
+The CLI derivation runs `pnpm exec vp run --filter t3 build`; upstream's task graph includes the web UI as a dependency. Only the desktop variant runs `build:desktop`, installs desktop artifacts, and references the Nix Electron package. The shared pnpm dependency fetch remains unchanged and still includes desktop npm dependencies; this is not a promise to eliminate every desktop-related tarball from the fetch.
+
+Rebased onto `master` at `e211f4b80b83`, retaining its T3 Code 0.1.0 source, dependency hashes, and packaging updates. Provider wrappers, resource monitor, shell completions, and desktop integration remain available.
+
+Validation for this revision:
+
+- Formatting and `git diff --check` pass.
+- Complete CLI derivation graphs on x86_64-linux and aarch64-linux contain no Electron derivations; the desktop graph does include Electron.
+- Both variants evaluate with the intended build commands and share the original pnpm dependency output.
+- Fresh x86_64-linux `nix-build -A t3code-cli.unwrapped --no-out-link` passed. Output: `/nix/store/4w2fnzwxw1j10hvwlsw4xbxhsf8r1i0j-t3code-unwrapped-0.1.0`.
+- Actual task log contains only `apps/web` and `apps/server` builds. The server bundled the web app into `dist/client`.
+- `t3 --version` reports `t3 v0.1.0`. An isolated `t3 serve --mode web` with a temporary home/state directory returned HTTP 200 and HTML on loopback; it was stopped afterward.
+- The built output has no desktop executable or installed desktop app directory, and its runtime closure has no Electron package.
+- No fresh ARM build or desktop runtime test is claimed for this revision; ARM was checked through derivation evaluation and dependency inspection.
+
+Assisted by Codex (OpenAI GPT-6.1-sol); validation uses Nix derivation inspection, nixfmt, and an isolated CLI/HTTP smoke test.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555814
+base-commit: 2c9ba70251a5747c634cf3d4a876b32ad2ea59a4
