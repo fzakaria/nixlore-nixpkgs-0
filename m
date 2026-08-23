@@ -1,61 +1,25 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 328 -> 329
-Date: Sun, 23 Aug 2026 03:24:06 +0000
-Message-ID: <555533.c5383987557@nixpkgs.nixlore.dev>
-In-Reply-To: <555533@nixpkgs.nixlore.dev>
-References: <555533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kmscon: enforce that at least one monospace font exists
+Date: Sun, 23 Aug 2026 03:29:30 +0000
+Message-ID: <555476.rc3837617255@nixpkgs.nixlore.dev>
+In-Reply-To: <555476.patch.97402c55d60a@nixpkgs.nixlore.dev>
+References: <555476@nixpkgs.nixlore.dev> <555476.patch.97402c55d60a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555533#issuecomment-5383987557
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555476#discussion_r3837617255
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/ttys/kmscon.nix b/nixos/modules/services/ttys/kmscon.nix
+> @@ -160,6 +160,10 @@ in
+>      );
+>  
+>      environment.systemPackages = [ cfg.package ];
+> +
+> +    # Install at least one monospace font, as otherwise the fallback is DejaVu Sans, a none monospace font
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 555533`
-Commit: `f0b486a665e91564b550fddd4f5f476649aa81c7`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 35 packages built:
-
-- diffoscope
-- diffoscopeMinimal
-- tests.dotnet.final-attrs.check-output
-- tests.dotnet.final-attrs.output-matches-const
-- tests.dotnet.final-attrs.override-has-no-effect
-- tests.dotnet.final-attrs.override-modifies-output
-- tests.dotnet.structured-attrs.check-output
-- tests.dotnet.use-dotnet-from-env.fallback
-- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
-- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
-- tests.replaceVars.replaceVars.succeeds
-- tests.replaceVars.replaceVars.succeeds-with-exemption
-- tests.replaceVars.replaceVarsWith.succeeds
-- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
-- tests.substitute.legacySingleArg
-- tests.substitute.legacySingleReplace
-- tests.substitute.legacyString
-- tests.substitute.legacyVar
-- tests.substitute.substitutions
-- tests.testers.testEqualContents.emptyFileAndDir
-- tests.testers.testEqualContents.equalDir
-- tests.testers.testEqualContents.equalExe
-- tests.testers.testEqualContents.fileDiff
-- tests.testers.testEqualContents.fileMissing
-- tests.testers.testEqualContents.nonExistentPath
-- tests.testers.testEqualContents.unequalExe
-- tests.testers.testEqualContents.unequalExeInDir
-- tests.trivial-builders.symlinkJoin.symlinkJoin
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
-- tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs
-- tests.writers.data.json
-- tests.writers.data.toml
-- tests.writers.data.yaml
+```suggestion
+    # Install at least one monospace font, as otherwise the fallback is DejaVu Sans, a non-monospace font
+```
