@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/40] kernel updates for 2026-08-23 (#555739)
+Subject: [PATCH 18/18] [Backport staging-nixos-26.05] kernel updates for 2026-08-23 (#555751)
 Date: Sun, 23 Aug 2026 13:17:37 +0000
-Message-ID: <555741.patch.6b43e0f80628@nixpkgs.nixlore.dev>
-In-Reply-To: <555741@nixpkgs.nixlore.dev>
-References: <555741@nixpkgs.nixlore.dev>
+Message-ID: <555742.patch.8721c2e7ea8e@nixpkgs.nixlore.dev>
+In-Reply-To: <555742@nixpkgs.nixlore.dev>
+References: <555742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555741/commits/6b43e0f806281cd9df6d48ca915247bec871c744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555742/commits/8721c2e7ea8e792db870b0726874eb73b7a8bc90
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 6b43e0f806281cd9df6d48ca915247bec871c744 is a merge and has no patch of its own.]
+[nixlore: commit 8721c2e7ea8e792db870b0726874eb73b7a8bc90 is a merge and has no patch of its own.]
