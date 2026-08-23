@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongosh: 2.9.2 -> 2.10.0
-Date: Sun, 23 Aug 2026 20:34:37 +0000
-Message-ID: <553501.merged.1787517277@nixpkgs.nixlore.dev>
-In-Reply-To: <553501@nixpkgs.nixlore.dev>
-References: <553501@nixpkgs.nixlore.dev>
+Subject: Re: stats: fails to launch on aarch64-darwin
+Date: Sun, 23 Aug 2026 22:27:34 +0000
+Message-ID: <553424.c5388814788@nixpkgs.nixlore.dev>
+In-Reply-To: <553424@nixpkgs.nixlore.dev>
+References: <553424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553501
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553424#issuecomment-5388814788
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e107f89dce64a90642043fed8190474caae7ecb.
+I just found out about this issue because of https://github.com/NixOS/nixpkgs/pull/555873
+
+Please ping maintainers next time!
