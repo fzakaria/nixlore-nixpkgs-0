@@ -1,42 +1,15 @@
-From: "jam1garner" <jam@jam1.re>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] swim: 0.19.0 -> 0.20.0
-Date: Sun, 23 Aug 2026 22:38:46 +0000
-Message-ID: <555880.patch.038c640e7abc@nixpkgs.nixlore.dev>
-In-Reply-To: <555880@nixpkgs.nixlore.dev>
-References: <555880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-*: unify descriptions
+Date: Sun, 23 Aug 2026 22:39:47 +0000
+Message-ID: <555868.c5388867348@nixpkgs.nixlore.dev>
+In-Reply-To: <555868@nixpkgs.nixlore.dev>
+References: <555868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555880/commits/038c640e7abca63731eccd8b1061a78ba3f3ee62
-X-GitHub-Login: jam1garner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555868#issuecomment-5388867348
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/swim/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sw/swim/package.nix b/pkgs/by-name/sw/swim/package.nix
-index 26cfc74f1cee..16a016956bb5 100644
---- a/pkgs/by-name/sw/swim/package.nix
-+++ b/pkgs/by-name/sw/swim/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "swim";
--  version = "0.19.0";
-+  version = "0.20.0";
- 
-   src = fetchFromGitLab {
-     owner = "spade-lang";
-     repo = "swim";
-     rev = "v${version}";
--    hash = "sha256-5/yIucyErZpY5iN/6r8JNAfsrYPxh+lBHDBD6cnjbHQ=";
-+    hash = "sha256-pd/ej6WCS36gHlzkHM+pSyV2e87jIAk/kR8OU+nmrDk=";
-   };
- 
--  cargoHash = "sha256-+znzedDuB7hMzaRtAvLNUC9gG0Q2R8Fn61D64udAyAM=";
-+  cargoHash = "sha256-7yQytwWDmb58aQzVb4EJZ1e7212qfaPXUhvO6fzbg/M=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Typically the descriptions exactly match the description from upstream (typically the repository description as many forges have a metadata field for it). `element-desktop` reads "Feature-rich client for Matrix.org", so I am not sure where that came from, since it shares the same source repository with `element-web` (this was probably from back when it was called Riot). I am curious what the rest thinks, but this is already way clearer.
