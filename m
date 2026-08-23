@@ -1,19 +1,28 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.phonenumbers: 9.0.34 -> 9.0.37
-Date: Sun, 23 Aug 2026 08:04:47 +0000
-Message-ID: <555666.r5001951237@nixpkgs.nixlore.dev>
-In-Reply-To: <555666@nixpkgs.nixlore.dev>
-References: <555666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slack-bolt: 1.29.0 -> 1.30.0
+Date: Sun, 23 Aug 2026 08:05:04 +0000
+Message-ID: <555662.c5384971298@nixpkgs.nixlore.dev>
+In-Reply-To: <555662@nixpkgs.nixlore.dev>
+References: <555662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555666#pullrequestreview-5001951237
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555662#issuecomment-5384971298
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-The PR's base branch is set to `master`, but this PR causes 1877 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555662`
+Commit: `81de8ac83a81e10bbfd3f10f4665d6a350033b9a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.slack-bolt
+- python314Packages.slack-bolt
