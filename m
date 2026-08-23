@@ -1,42 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python3Packages.oras: 0.2.42 -> 0.2.43
-Date: Sun, 23 Aug 2026 23:51:27 +0000
-Message-ID: <555900.patch.729fcd8f1085@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] python3Packages.json5: 0.13.0 -> 0.15.0
+Date: Sun, 23 Aug 2026 23:51:28 +0000
+Message-ID: <555900.patch.0ee5d59d1fbd@nixpkgs.nixlore.dev>
 In-Reply-To: <555900@nixpkgs.nixlore.dev>
 References: <555900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/729fcd8f10858bf89c4e179bd4a4e6b37706c17d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/0ee5d59d1fbd5a1e3e1a851092971e21b2e05ed7
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/oras-project/oras-py/compare/0.2.42...0.2.43
+Diff: https://github.com/dpranke/pyjson5/compare/v0.13.0...v0.15.0
 
-Changelog: https://github.com/oras-project/oras-py/blob/0.2.43/CHANGELOG.md
+Changelog: https://github.com/dpranke/pyjson5/releases/tag/v0.15.0
 ---
- pkgs/development/python-modules/oras/default.nix | 4 ++--
+ pkgs/development/python-modules/json5/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oras/default.nix b/pkgs/development/python-modules/oras/default.nix
-index 4a6f9427e777..49c25e489b79 100644
---- a/pkgs/development/python-modules/oras/default.nix
-+++ b/pkgs/development/python-modules/oras/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/json5/default.nix b/pkgs/development/python-modules/json5/default.nix
+index 89c2f5a15df5..8d035f86f56f 100644
+--- a/pkgs/development/python-modules/json5/default.nix
++++ b/pkgs/development/python-modules/json5/default.nix
+@@ -8,14 +8,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "oras";
--  version = "0.2.42";
-+  version = "0.2.43";
+ buildPythonPackage rec {
+   pname = "json5";
+-  version = "0.13.0";
++  version = "0.15.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "oras-project";
-     repo = "oras-py";
-     tag = finalAttrs.version;
--    hash = "sha256-fuDvhz7dTsPM1AZkPUUgalXUnslAKqTXplslbOUjS/I=";
-+    hash = "sha256-PcVRVCmAWhZ2i7kURwa83gO07chN4jVNUoR8e1vgi4s=";
+     owner = "dpranke";
+     repo = "pyjson5";
+     tag = "v${version}";
+-    hash = "sha256-KL5YsWSHS8xI+lQB+ZtdEKUHGKICOduZsBd51z4jItw=";
++    hash = "sha256-/Y8/IA3j5CJutqMM5fI/bWZrxOHWsEdYfuvWPTjFAJk=";
    };
  
    build-system = [ setuptools ];
