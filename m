@@ -1,24 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages: fix makeWrapperArgs
-Date: Sun, 23 Aug 2026 20:06:27 +0000
-Message-ID: <555828.rc3839472261@nixpkgs.nixlore.dev>
-In-Reply-To: <555828.patch.ac28b05cae99@nixpkgs.nixlore.dev>
-References: <555828@nixpkgs.nixlore.dev> <555828.patch.ac28b05cae99@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] croaring: 5.0.0 -> 5.1.0
+Date: Sun, 23 Aug 2026 20:06:38 +0000
+Message-ID: <555842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555828#discussion_r3839472261
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555842
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/luigi/default.nix b/pkgs/development/python-modules/luigi/default.nix
-> @@ -43,7 +43,12 @@ buildPythonPackage (finalAttrs: {
->    doCheck = false;
->  
->    # This enables accessing modules stored in cwd
-> -  makeWrapperArgs = [ "--prefix PYTHONPATH . :" ];
+Bot-based backport to `release-26.05`, triggered by a label in #555310.
 
-My fix has the order swapped; but it was wrong before :)
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-(It should be `--prefix ENV SEP VAL` per `pkgs/build-support/setup-hooks/make-wrapper.sh`)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555842
+base-commit: b957ca5bb644d3b02edd0e56dc80f7a9fb334ba6
