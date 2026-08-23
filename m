@@ -1,28 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] chaos: modernize
-Date: Sun, 23 Aug 2026 13:26:37 +0000
-Message-ID: <555689.c5386240793@nixpkgs.nixlore.dev>
-In-Reply-To: <555689@nixpkgs.nixlore.dev>
-References: <555689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] httpx: remove obsolete ldflags entry
+Date: Sun, 23 Aug 2026 13:27:31 +0000
+Message-ID: <555675.merged.1787491651@nixpkgs.nixlore.dev>
+In-Reply-To: <555675@nixpkgs.nixlore.dev>
+References: <555675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555689#issuecomment-5386240793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555675
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 555689`
-Commit: `7cb6379f3f0dba8ea8ddcef3e569e2f808ca18ba`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- chaos
-- openrisk
+Merged into master as 6ccd729b2ca87822043c3ff5b9f76b0c28a47056.
