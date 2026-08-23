@@ -1,46 +1,46 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mako: fix compat with pygments 2.21.0
-Date: Sun, 23 Aug 2026 00:29:59 +0000
-Message-ID: <555561.patch.8bcfd91d082d@nixpkgs.nixlore.dev>
-In-Reply-To: <555561@nixpkgs.nixlore.dev>
-References: <555561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-neb: drop
+Date: Sun, 23 Aug 2026 00:34:14 +0000
+Message-ID: <555559.c5383394605@nixpkgs.nixlore.dev>
+In-Reply-To: <555559@nixpkgs.nixlore.dev>
+References: <555559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555561/commits/8bcfd91d082d810ef53ae9fd3a3379bf8abf92f0
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555559#issuecomment-5383394605
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mako/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/mako/default.nix b/pkgs/development/python-modules/mako/default.nix
-index afa028ceddfc..2aaa2aa96fee 100644
---- a/pkgs/development/python-modules/mako/default.nix
-+++ b/pkgs/development/python-modules/mako/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch2,
-   isPyPy,
- 
-   # build-system
-@@ -32,6 +33,15 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-vVjCn1UaxflEiWp1GRra1aU7GUVGDvIgRXt5E4+lESU=";
-   };
- 
-+  patches = [
-+    # https://github.com/sqlalchemy/mako/issues/440
-+    (fetchpatch2 {
-+      name = "pygments-2.21.0-compat.patch";
-+      url = "https://github.com/sqlalchemy/mako/commit/411b4ac6cf054e61a8fb44c236990fda1e41ade4.patch?full_index=1";
-+      hash = "sha256-dQk3Qmi42rwX6ZTYXycict21ZcRJC4dPQaSTg8Vjzug=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail 'tag-build = "dev"' ""
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 555559`
+Commit: [`9f90dd5aa41de15eb60729202fcab0e9fd660ba6`](https://github.com/NixOS/nixpkgs/commit/9f90dd5aa41de15eb60729202fcab0e9fd660ba6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9f90dd5aa41de15eb60729202fcab0e9fd660ba6..pull/555559/head))
+Merge: [`3cd998b8902b822fc694b73f52d64b492dea0577`](https://github.com/NixOS/nixpkgs/commit/3cd998b8902b822fc694b73f52d64b492dea0577)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/32607962523/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
