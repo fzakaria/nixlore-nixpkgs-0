@@ -1,13 +1,13 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dart: add riscv64-linux support
-Date: Sun, 23 Aug 2026 13:23:43 +0000
-Message-ID: <555733.c5386228139@nixpkgs.nixlore.dev>
-In-Reply-To: <555733@nixpkgs.nixlore.dev>
-References: <555733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] katana: add versionCheckHook
+Date: Sun, 23 Aug 2026 13:24:04 +0000
+Message-ID: <555678.c5386229739@nixpkgs.nixlore.dev>
+In-Reply-To: <555678@nixpkgs.nixlore.dev>
+References: <555678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555733#issuecomment-5386228139
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555678#issuecomment-5386229739
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 555733 --package dart-sass --package dart`
-Commit: `51d0c8258552e46dec696293efea53b23fed4fd9`
+Command: `nixpkgs-review pr 555678`
+Commit: `c856c5f99f20790cfc02b4be14f0d702f26c5c41`
 
 ---
-### `riscv64-linux`
+### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- dart
-- dart-sass
+- katana
