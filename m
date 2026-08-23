@@ -1,42 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python3Packages.cbor2: 6.1.3 -> 6.1.4
-Date: Sun, 23 Aug 2026 23:51:42 +0000
-Message-ID: <555900.patch.01f25a11a181@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python3Packages.certifi: 2026.06.17 -> 2026.07.22
+Date: Sun, 23 Aug 2026 23:51:43 +0000
+Message-ID: <555900.patch.c74a434f7848@nixpkgs.nixlore.dev>
 In-Reply-To: <555900@nixpkgs.nixlore.dev>
 References: <555900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/01f25a11a181312b8193b3b65117ce5c3370ad18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/c74a434f7848f85df493c5861ad35cb7464f30ab
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/agronholm/cbor2/compare/6.1.3...6.1.4
-
-Changelog: https://github.com/agronholm/cbor2/releases/tag/6.1.4
+Diff: https://github.com/certifi/python-certifi/compare/2026.06.17...2026.07.22
 ---
- pkgs/development/python-modules/cbor2/default.nix | 4 ++--
+ pkgs/development/python-modules/certifi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cbor2/default.nix b/pkgs/development/python-modules/cbor2/default.nix
-index fe400c474984..68f9e952f608 100644
---- a/pkgs/development/python-modules/cbor2/default.nix
-+++ b/pkgs/development/python-modules/cbor2/default.nix
-@@ -16,14 +16,14 @@
+diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
+index ef37d8952751..c0a94af0e9b3 100644
+--- a/pkgs/development/python-modules/certifi/default.nix
++++ b/pkgs/development/python-modules/certifi/default.nix
+@@ -9,14 +9,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "cbor2";
--  version = "6.1.3";
-+  version = "6.1.4";
+   pname = "certifi";
+-  version = "2026.06.17";
++  version = "2026.07.22";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "agronholm";
-     repo = "cbor2";
+     owner = "certifi";
+     repo = "python-certifi";
      tag = finalAttrs.version;
--    hash = "sha256-DAhMoWZ820bfa7u+Mu+uqQ+ci+ibxQGwP70t4eOCHg8=";
-+    hash = "sha256-3NrqJFDuVfOJcqD1EJJYzhkAkyduhIAaph6PiyM6m3k=";
+-    hash = "sha256-/Jg/tNYuZtL3YeCzPUwP0phLfkHiLxiWbPfby05XKw4=";
++    hash = "sha256-euVWKJiFsx7F8YRMgRrrHswBmDBmrV/guiuvqtSUnSs=";
    };
  
-   cargoRoot = "rust";
+   patches = [
