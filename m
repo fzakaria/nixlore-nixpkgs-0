@@ -1,49 +1,39 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-eval-jobs: 2.35.1 -> 2.35.2
-Date: Sun, 23 Aug 2026 08:17:49 +0000
-Message-ID: <555671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-eval-jobs: 2.35.1 -> 2.35.2
+Date: Sun, 23 Aug 2026 08:17:50 +0000
+Message-ID: <555671.patch.393661af2871@nixpkgs.nixlore.dev>
+In-Reply-To: <555671@nixpkgs.nixlore.dev>
+References: <555671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555671/commits/393661af28713060acd316243831bbdc07f3bf58
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/NixOS/nix-eval-jobs/compare/v2.35.1...v2.35.2
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555671
-base-commit: 671cc4e7dfef020ecd7646f37353b4f51f5ca1ac
+ pkgs/tools/package-management/nix-eval-jobs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/nix-eval-jobs/default.nix b/pkgs/tools/package-management/nix-eval-jobs/default.nix
+index bf3e872fae79..134b1b7ff0b0 100644
+--- a/pkgs/tools/package-management/nix-eval-jobs/default.nix
++++ b/pkgs/tools/package-management/nix-eval-jobs/default.nix
+@@ -12,13 +12,13 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "nix-eval-jobs";
+-  version = "2.35.1";
++  version = "2.35.2";
+ 
+   src = fetchFromGitHub {
+     owner = "NixOS";
+     repo = "nix-eval-jobs";
+     tag = "v${version}";
+-    hash = "sha256-EFJnN35L7UieL8zV8qPrpqfdfzztWksY8JYuXF+mr9o=";
++    hash = "sha256-qHxk1wVKqz/UMtVC14ugkhySbqYcRQbwobyeO/fhAf0=";
+   };
+ 
+   buildInputs = [
