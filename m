@@ -1,49 +1,56 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stack-pr: init at 0.1.7
-Date: Sun, 23 Aug 2026 21:06:44 +0000
-Message-ID: <555856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stack-pr: init at 0.1.7
+Date: Sun, 23 Aug 2026 21:06:45 +0000
+Message-ID: <555856.patch.c4aa07d044ff@nixpkgs.nixlore.dev>
+In-Reply-To: <555856@nixpkgs.nixlore.dev>
+References: <555856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555856/commits/c4aa07d044ffa927f7a06c2137b0c48ac678a407
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds stack-pr (https://github.com/modular/stack-pr) to nixpkgs. I'm aware github now has support for stacks prs, but I prefer this implementation.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [X] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555856
-base-commit: 2ebb5e07650b0d0cc7bcbe22f4fc4b561572b87f
+ pkgs/by-name/st/stack-pr/package.nix | 31 ++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/st/stack-pr/package.nix
+
+diff --git a/pkgs/by-name/st/stack-pr/package.nix b/pkgs/by-name/st/stack-pr/package.nix
+new file mode 100644
+index 000000000000..92f9c1c3dbb5
+--- /dev/null
++++ b/pkgs/by-name/st/stack-pr/package.nix
+@@ -0,0 +1,31 @@
++{
++	python3Packages,
++	fetchFromGitHub,
++	lib,
++	git,
++	gh,
++	makeWrapper,
++}:
++python3Packages.buildPythonApplication (finalAttrs: {
++		pname = "stack-pr";
++		version = "0.1.7";
++		pyproject = true;
++		build-system = [python3Packages.pdm-backend];
++
++		src =
++			fetchFromGitHub {
++				repo = "stack-pr";
++				owner = "modular";
++				rev = "${finalAttrs.version}";
++				hash = "sha256-bOzSUE0bRMV6mskFjEJ0hDOnS7YpCrEpREf8ASXJkdU=";
++			};
++
++		nativeBuildInputs = [
++			makeWrapper
++		];
++
++		postFixup = ''
++			wrapProgram $out/bin/stack-pr \
++			    --prefix PATH : ${lib.makeBinPath [git gh]}
++		'';
++	})
