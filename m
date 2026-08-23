@@ -1,49 +1,71 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grpc-health-check: drop
-Date: Sun, 23 Aug 2026 01:47:29 +0000
-Message-ID: <555580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grpc-health-check: drop
+Date: Sun, 23 Aug 2026 01:47:30 +0000
+Message-ID: <555580.patch.1691f387ae10@nixpkgs.nixlore.dev>
+In-Reply-To: <555580@nixpkgs.nixlore.dev>
+References: <555580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555580/commits/1691f387ae10021cadd901a4125374f160d4aa74
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like the github user ([paypizza](https://github.com/paypizza)) deleted their account.
-- #541820
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555580
-base-commit: d9c3107bca70ae7dbd3655a4de53ca173a825029
+ pkgs/by-name/gr/grpc-health-check/package.nix | 33 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ 2 files changed, 1 insertion(+), 33 deletions(-)
+ delete mode 100644 pkgs/by-name/gr/grpc-health-check/package.nix
+
+diff --git a/pkgs/by-name/gr/grpc-health-check/package.nix b/pkgs/by-name/gr/grpc-health-check/package.nix
+deleted file mode 100644
+index 6208fc1479de..000000000000
+--- a/pkgs/by-name/gr/grpc-health-check/package.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{
+-  stdenv,
+-  fetchFromGitHub,
+-  rustPlatform,
+-  protobuf,
+-  lib,
+-}:
+-
+-rustPlatform.buildRustPackage {
+-  pname = "grpc-health-check";
+-  version = "unstable-2022-08-19";
+-
+-  src = fetchFromGitHub {
+-    owner = "paypizza";
+-    repo = "grpc-health-check";
+-    rev = "f61bb5e10beadc5ed53144cc540d66e19fc510bd";
+-    hash = "sha256-nKut9c1HHIacdRcmvlXe0GrtkgCWN6sxJ4ImO0CIDdo=";
+-  };
+-
+-  cargoHash = "sha256-NdwQ9gctO0Thaes2T5E9lo6dZ00+FoA3IO553g+NJh0=";
+-
+-  nativeBuildInputs = [ protobuf ];
+-  # tests fail
+-  doCheck = false;
+-
+-  meta = {
+-    description = "Minimal, high performance, memory-friendly, safe implementation of the gRPC health checking protocol";
+-    homepage = "https://github.com/paypizza/grpc-health-check";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ flokli ];
+-    platforms = lib.platforms.unix;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 07de2ecd21b7..917971b9bc5a 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1067,6 +1067,7 @@ mapAliases {
+   grig = throw "'grig' has been removed as it depended on the deprecated GTK 2 engine."; # Added 2026-08-14
+   gringo = throw "'gringo' has been renamed to/replaced by 'clingo'"; # Converted to throw 2025-10-27
+   grip = throw "'grip' has been removed because it depended on the deprecated GTK2 engine."; # Added 2026-07-30
++  grpc-health-check = throw "'grpc-health-check' has been removed because the upstream repository was deleted."; # Added 2026-08-23
+   grub2_full = throw "'grub2_full' has been renamed to/replaced by 'grub2'"; # Converted to throw 2025-10-27
+   grub4dos = throw "'grub4dos' has been removed due to being broken for more than a year; see RFC 180"; # Added 2026-02-05
+   gruvbox-material-gtk-theme = throw "'gruvbox-material-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
