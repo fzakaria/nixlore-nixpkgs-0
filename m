@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.advanced-scene-switcher: 1.36.1 -> 1.36.1-test
-Date: Sun, 23 Aug 2026 01:50:14 +0000
-Message-ID: <555581.patch.1cb382ecf98a@nixpkgs.nixlore.dev>
-In-Reply-To: <555581@nixpkgs.nixlore.dev>
-References: <555581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-health-check: drop
+Date: Sun, 23 Aug 2026 01:53:10 +0000
+Message-ID: <555580.c5383668592@nixpkgs.nixlore.dev>
+In-Reply-To: <555580@nixpkgs.nixlore.dev>
+References: <555580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555581/commits/1cb382ecf98ae31b190bc658b2c40660c722c943
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555580#issuecomment-5383668592
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../obs-studio/plugins/advanced-scene-switcher/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-index df135d161922..3a1df6a72d9f 100644
---- a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-@@ -36,13 +36,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "advanced-scene-switcher";
--  version = "1.36.1";
-+  version = "1.36.1-test";
- 
-   src = fetchFromGitHub {
-     owner = "WarmUpTill";
-     repo = "SceneSwitcher";
-     rev = version;
--    hash = "sha256-padrHEGUtgXV0ee5mgIHSLHjh+6npL/vZAEJ8nARML0=";
-+    hash = "sha256-T/IQAyfRGGGCBXq+DSFjtlUkrhLXKC0tWW/On31D6Qc=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 555580`
+Commit: [`1691f387ae10021cadd901a4125374f160d4aa74`](https://github.com/NixOS/nixpkgs/commit/1691f387ae10021cadd901a4125374f160d4aa74) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1691f387ae10021cadd901a4125374f160d4aa74..pull/555580/head))
+Merge: [`e2e904ffb22464cd8b9b2a347b0b01d725b8d894`](https://github.com/NixOS/nixpkgs/commit/e2e904ffb22464cd8b9b2a347b0b01d725b8d894)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/32611226834/attempts/1
+
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
