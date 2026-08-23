@@ -1,30 +1,27 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yarn-berry: 4.14.1 -> 4.18.0
-Date: Sun, 23 Aug 2026 19:20:47 +0000
-Message-ID: <555729.c5387988803@nixpkgs.nixlore.dev>
-In-Reply-To: <555729@nixpkgs.nixlore.dev>
-References: <555729@nixpkgs.nixlore.dev>
+Date: Sun, 23 Aug 2026 19:22:59 +0000
+Message-ID: <555729.rc3839378744@nixpkgs.nixlore.dev>
+In-Reply-To: <555729.rc3839364899@nixpkgs.nixlore.dev>
+References: <555729@nixpkgs.nixlore.dev> <555729.rc3839364899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555729#issuecomment-5387988803
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555729#discussion_r3839378744
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pr/prettier/package.nix b/pkgs/by-name/pr/prettier/package.nix
+> @@ -139,20 +139,22 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +    # Remove after upstream updates to Yarn 4.15
+>      # https://github.com/prettier/prettier/blob/main/package.json#L265
+> -    ./yarn-4.14-support.patch
+> -  ];
+> +    postFetch = ''
+> +      cd $out
+> +      sed -z -i 's/\n__metadata:\n  version: 8\n  cacheKey: 10\n/\n__metadata:\n  version: ${yarn-berry.lockfileVersion}\n  cacheKey: 10\n/g' yarn.lock
+> +      sed -z -i 's/\nyarnPath: .yarn\/releases\/yarn-4.12.0.cjs\n/\napprovedGitRepositories:\n  - "**"\nenableScripts: true\n/g' .yarnrc.yml
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
-
-Command: `nixpkgs-review pr 555729 -p home-assistant-custom-lovelace-modules.horizon-card`
-Commit: [`dd981394b79a4bf473bc92a6499e5a9de8d601a7`](https://github.com/NixOS/nixpkgs/commit/dd981394b79a4bf473bc92a6499e5a9de8d601a7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dd981394b79a4bf473bc92a6499e5a9de8d601a7..pull/555729/head))
-Merge: [`89590982a3f292951f09a1e9c894aa38b036fbef`](https://github.com/NixOS/nixpkgs/commit/89590982a3f292951f09a1e9c894aa38b036fbef)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/32660783561/attempts/1
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- home-assistant-custom-lovelace-modules.horizon-card
+Can subtituteInPlace do multiline?
