@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.snes9x2010: 0-unstable-2026-08-11 -> 0-unstable-2026-08-16
-Date: Sun, 23 Aug 2026 22:18:56 +0000
-Message-ID: <555874.patch.7e5b7804f9d0@nixpkgs.nixlore.dev>
-In-Reply-To: <555874@nixpkgs.nixlore.dev>
-References: <555874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stats: 3.0.6 -> 3.0.13
+Date: Sun, 23 Aug 2026 22:22:25 +0000
+Message-ID: <555873.c5388792991@nixpkgs.nixlore.dev>
+In-Reply-To: <555873@nixpkgs.nixlore.dev>
+References: <555873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555874/commits/7e5b7804f9d0b7bcd263b5cb96ed395245520197
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555873#issuecomment-5388792991
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/snes9x2010.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/snes9x2010.nix b/pkgs/applications/emulators/libretro/cores/snes9x2010.nix
-index 7418728918f5..efa29cb2a124 100644
---- a/pkgs/applications/emulators/libretro/cores/snes9x2010.nix
-+++ b/pkgs/applications/emulators/libretro/cores/snes9x2010.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore rec {
-   core = "snes9x2010";
--  version = "0-unstable-2026-08-11";
-+  version = "0-unstable-2026-08-16";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "snes9x2010";
--    rev = "421a8d9449031245f1dfdb632b84548a9f19fddd";
--    hash = "sha256-/F5/kU8zJzQGhy59c/0CwTM1Pb3aI9+iAWekwf74zDs=";
-+    rev = "7db129b1ecdccb38cb4d7184bcbed39beed79656";
-+    hash = "sha256-KvUseE8hYMv8W73gBYgzoFq5wklHHzU7B1DttBQS+yQ=";
-   };
- 
-   makeFlags = [ "GIT_VERSION=${builtins.substring 0 7 src.rev}" ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555873`
+Commit: `3ba420d05afd0a375dfef7498bc9d4ccd97d5454`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- stats
