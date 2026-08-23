@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/32] container2wasm: 0.8.3 -> 0.8.4
-Date: Sun, 23 Aug 2026 03:13:16 +0000
-Message-ID: <555599.patch.61a15d326915@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/32] quickjs-ng: 0.16.1 -> 0.16.2
+Date: Sun, 23 Aug 2026 03:13:17 +0000
+Message-ID: <555599.patch.00cd3fbf4956@nixpkgs.nixlore.dev>
 In-Reply-To: <555599@nixpkgs.nixlore.dev>
 References: <555599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555599/commits/61a15d326915c8db63463714aef2b997f62be876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555599/commits/00cd3fbf4956c9a4595d7071a244408b8e58e03d
 X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/container2wasm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/qu/quickjs-ng/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/container2wasm/package.nix b/pkgs/by-name/co/container2wasm/package.nix
-index e0d933fbdecd..9f691e2b2cf4 100644
---- a/pkgs/by-name/co/container2wasm/package.nix
-+++ b/pkgs/by-name/co/container2wasm/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/qu/quickjs-ng/package.nix b/pkgs/by-name/qu/quickjs-ng/package.nix
+index 2d611233f10e..ec0f979e3174 100644
+--- a/pkgs/by-name/qu/quickjs-ng/package.nix
++++ b/pkgs/by-name/qu/quickjs-ng/package.nix
+@@ -9,13 +9,13 @@
  
- buildGoModule (finalAttrs: {
-   pname = "container2wasm";
--  version = "0.8.3";
-+  version = "0.8.4";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "quickjs-ng";
+-  version = "0.16.1";
++  version = "0.16.2";
  
    src = fetchFromGitHub {
-     owner = "container2wasm";
-     repo = "container2wasm";
+     owner = "quickjs-ng";
+     repo = "quickjs";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-cE/cKMMslu4GGVV3aRcdsu7cTdsVABZLs8GX6ihgW38=";
-+    hash = "sha256-vmEof0mcvBau/eYtUj5DzzZm5QgkM3G6TsG8doLju78=";
+-    hash = "sha256-qTBRR38axE6CtShUBaaLjytszKRzo/8eyARw9JRJBAA=";
++    hash = "sha256-r4aO+ItSogpFeYRPfAditJsit5qN8J5LU+xGPhKhgwA=";
    };
  
--  vendorHash = "sha256-vKvQyrdmtPAjcaXU374eYPll5+Samo+zbaiMjOtGp7I=";
-+  vendorHash = "sha256-Lg8gvbnyEcrwDGPiHrB7NR4waB2/yqyQbZsp/pQK0jc=";
- 
-   ldflags = [
-     "-s"
+   outputs = [
