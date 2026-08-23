@@ -1,67 +1,72 @@
 From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] dvtm-unstable: migrate to by-name
-Date: Sun, 23 Aug 2026 15:36:05 +0000
-Message-ID: <555779.patch.f8b5aeb9b682@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] dvtm: inline derivation, modernize packaging, add config override
+Date: Sun, 23 Aug 2026 15:36:06 +0000
+Message-ID: <555779.patch.c7757dbb6a30@nixpkgs.nixlore.dev>
 In-Reply-To: <555779@nixpkgs.nixlore.dev>
 References: <555779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555779/commits/f8b5aeb9b68229242e14c367ba9b1eb139dfeeab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555779/commits/c7757dbb6a30a5728b48bd9509332b0936e27a85
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Replace callPackage wrapper with direct stdenv.mkDerivation
+- Add __structuredAttrs and strictDeps
+- Switch deprecated sha256 → hash for src and patch
+- Add customConfig option and inject config.h via postPatch
+- Add Darwin-specific CFLAGS for _DARWIN_C_SOURCE
+- Ensure terminfo directory exists before running tic
+- Add ncurses to nativeBuildInputs and buildInputs
+- Define outputs = [ "out" "man" ]
+- Refresh meta attributes and platforms
+- Remove old dvtm.nix file
 ---
- pkgs/by-name/dv/dvtm-unstable/package.nix | 72 +++++++++++++++++++++++
- pkgs/tools/misc/dvtm/unstable.nix         | 72 -----------------------
- pkgs/top-level/all-packages.nix           |  2 -
- 3 files changed, 72 insertions(+), 74 deletions(-)
- create mode 100644 pkgs/by-name/dv/dvtm-unstable/package.nix
- delete mode 100644 pkgs/tools/misc/dvtm/unstable.nix
+ pkgs/tools/misc/dvtm/default.nix | 57 ++++++++++++++++++++++++++++----
+ pkgs/tools/misc/dvtm/dvtm.nix    | 50 ----------------------------
+ 2 files changed, 51 insertions(+), 56 deletions(-)
+ delete mode 100644 pkgs/tools/misc/dvtm/dvtm.nix
 
-diff --git a/pkgs/by-name/dv/dvtm-unstable/package.nix b/pkgs/by-name/dv/dvtm-unstable/package.nix
-new file mode 100644
-index 000000000000..f5e1d4502aa9
---- /dev/null
-+++ b/pkgs/by-name/dv/dvtm-unstable/package.nix
-@@ -0,0 +1,72 @@
+diff --git a/pkgs/tools/misc/dvtm/default.nix b/pkgs/tools/misc/dvtm/default.nix
+index 0d415bace1a2..1ce9ed020a63 100644
+--- a/pkgs/tools/misc/dvtm/default.nix
++++ b/pkgs/tools/misc/dvtm/default.nix
+@@ -1,19 +1,64 @@
+-{ callPackage, fetchurl }:
+-callPackage ./dvtm.nix rec {
 +{
 +  lib,
 +  stdenv,
-+  fetchpatch,
-+  fetchzip,
++  fetchurl,
 +  ncurses,
 +  customConfig ? null,
 +}:
 +
-+let
-+  rev = "7bcf43f8dbd5c4a67ec573a1248114caa75fa3c2";
-+in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "dvtm-unstable";
-+  version = "0.15-unstable-2021-03-09";
-+
-+  src = fetchzip {
-+    urls = [
-+      "https://github.com/martanne/dvtm/archive/${rev}.tar.gz"
-+      "https://git.sr.ht/~martanne/dvtm/archive/${rev}.tar.gz"
-+    ];
-+    hash = "sha256-UtkNsW0mvLfbPSAIIZ1yvX9xzIDtiBeXCjhN2R8JhDc=";
-+  };
-+
+   pname = "dvtm";
+   version = "0.15";
+ 
+   src = fetchurl {
+-    url = "https://www.brain-dump.org/projects/dvtm/dvtm-${version}.tar.gz";
+-    sha256 = "0475w514b7i3gxk6khy8pfj2gx9l7lv2pwacmq92zn1abv01a84g";
++    url = "https://www.brain-dump.org/projects/dvtm/dvtm-${finalAttrs.version}.tar.gz";
++    hash = "sha256-jyAVwF4q2C8SrkzxKzY9NPUnpLvIw2lmfyOeRULh5RA=";
+   };
+ 
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
-+  patches = [
-+    # https://github.com/martanne/dvtm/pull/69
-+    # Use self-pipe instead of signal blocking fixes issues on darwin.
-+    (fetchpatch {
-+      name = "use-self-pipe-fix-darwin";
-+      url = "https://github.com/martanne/dvtm/commit/1f1ed664d64603f3f1ce1388571227dc723901b2.patch";
-+      hash = "sha256-69L4w5vPZfAzBnGDmwW4cB44VAtbECICxmaHdfScQ5I=";
-+    })
-+  ];
+   patches = [
+     # https://github.com/martanne/dvtm/pull/69
+     # Use self-pipe instead of signal blocking fixes issues on darwin.
+     (fetchurl {
+       url = "https://github.com/martanne/dvtm/commit/1f1ed664d64603f3f1ce1388571227dc723901b2.patch";
+-      sha256 = "1cby8x3ckvhzqa8yxlfrwzgm8wk7yz84kr9psdjr7xwpnca1cqrd";
++      hash = "sha256-LWMWFLOX95Nl0zflSdD3Z3JU3+fZ0e6Rwh/uyUZHfrE=";
+     })
+   ];
+-}
 +
 +  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
 +    CFLAGS = "-D_DARWIN_C_SOURCE";
@@ -98,48 +103,30 @@ index 000000000000..f5e1d4502aa9
 +    platforms = lib.platforms.unix;
 +  };
 +})
-diff --git a/pkgs/tools/misc/dvtm/unstable.nix b/pkgs/tools/misc/dvtm/unstable.nix
+diff --git a/pkgs/tools/misc/dvtm/dvtm.nix b/pkgs/tools/misc/dvtm/dvtm.nix
 deleted file mode 100644
-index f5e1d4502aa9..000000000000
---- a/pkgs/tools/misc/dvtm/unstable.nix
+index fcebb7734b36..000000000000
+--- a/pkgs/tools/misc/dvtm/dvtm.nix
 +++ /dev/null
-@@ -1,72 +0,0 @@
+@@ -1,50 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchpatch,
--  fetchzip,
 -  ncurses,
 -  customConfig ? null,
+-  pname,
+-  version,
+-  src,
+-  patches ? [ ],
 -}:
+-stdenv.mkDerivation {
 -
--let
--  rev = "7bcf43f8dbd5c4a67ec573a1248114caa75fa3c2";
--in
--stdenv.mkDerivation (finalAttrs: {
--  pname = "dvtm-unstable";
--  version = "0.15-unstable-2021-03-09";
--
--  src = fetchzip {
--    urls = [
--      "https://github.com/martanne/dvtm/archive/${rev}.tar.gz"
--      "https://git.sr.ht/~martanne/dvtm/archive/${rev}.tar.gz"
--    ];
--    hash = "sha256-UtkNsW0mvLfbPSAIIZ1yvX9xzIDtiBeXCjhN2R8JhDc=";
--  };
--
--  strictDeps = true;
--  __structuredAttrs = true;
--
--  patches = [
--    # https://github.com/martanne/dvtm/pull/69
--    # Use self-pipe instead of signal blocking fixes issues on darwin.
--    (fetchpatch {
--      name = "use-self-pipe-fix-darwin";
--      url = "https://github.com/martanne/dvtm/commit/1f1ed664d64603f3f1ce1388571227dc723901b2.patch";
--      hash = "sha256-69L4w5vPZfAzBnGDmwW4cB44VAtbECICxmaHdfScQ5I=";
--    })
--  ];
+-  inherit
+-    pname
+-    version
+-    src
+-    patches
+-    ;
 -
 -  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
 -    CFLAGS = "-D_DARWIN_C_SOURCE";
@@ -152,15 +139,12 @@ index f5e1d4502aa9..000000000000
 -  nativeBuildInputs = [ ncurses ];
 -  buildInputs = [ ncurses ];
 -
--  # 'tic' does not reliably create the target directory, so we make it first
--  preInstall = ''
--    mkdir -p $out/share/terminfo
+-  prePatch = ''
+-    substituteInPlace Makefile \
+-      --replace /usr/share/terminfo $out/share/terminfo
 -  '';
 -
--  makeFlags = [
--    "PREFIX=$(out)"
--    "TERMINFO=$(out)/share/terminfo"
--  ];
+-  makeFlags = [ "PREFIX=$(out)" ];
 -
 -  outputs = [
 -    "out"
@@ -169,23 +153,9 @@ index f5e1d4502aa9..000000000000
 -
 -  meta = {
 -    description = "Dynamic virtual terminal manager";
--    homepage = "https://www.brain-dump.org/projects/dvtm";
+-    homepage = "http://www.brain-dump.org/projects/dvtm";
 -    license = lib.licenses.mit;
 -    maintainers = [ ];
--    mainProgram = "dvtm";
 -    platforms = lib.platforms.unix;
 -  };
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 979e2f3bd7d1..32720517f02e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1820,8 +1820,6 @@ with pkgs;
-     # customConfig = builtins.readFile ./dvtm.config.h;
-   };
- 
--  dvtm-unstable = callPackage ../tools/misc/dvtm/unstable.nix { };
--
-   rocmPackages = recurseIntoAttrs (callPackage ../development/rocm-modules { });
- 
-   tsm-client-withGui = callPackage ../by-name/ts/tsm-client/package.nix { enableGui = true; };
+-}
