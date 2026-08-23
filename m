@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "asimpson" <asimpson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] proxify: modernize
-Date: Sun, 23 Aug 2026 13:31:07 +0000
-Message-ID: <555731.merged.1787491867@nixpkgs.nixlore.dev>
-In-Reply-To: <555731@nixpkgs.nixlore.dev>
-References: <555731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcx: 1.0.0 -> 1.1.0
+Date: Sun, 23 Aug 2026 13:32:39 +0000
+Message-ID: <555683.r5002493273@nixpkgs.nixlore.dev>
+In-Reply-To: <555683@nixpkgs.nixlore.dev>
+References: <555683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555731
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555683#pullrequestreview-5002493273
+X-GitHub-Login: asimpson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 172774d8ea6a10bd0ad4add4f8fcaa48809ab541.
+Approved.
+
+Reviewed-by: asimpson <asimpson@users.noreply.github.com>
