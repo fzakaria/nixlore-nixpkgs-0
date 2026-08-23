@@ -1,66 +1,69 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Packages.faust-cchardet: 2.1.20 -> 2.2.1
-Date: Sun, 23 Aug 2026 23:50:46 +0000
-Message-ID: <555900.patch.4899257e7aa0@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python3Packages.pydantic-settings: 2.12.0 -> 2.14.2
+Date: Sun, 23 Aug 2026 23:50:47 +0000
+Message-ID: <555900.patch.10705c93fd2c@nixpkgs.nixlore.dev>
 In-Reply-To: <555900@nixpkgs.nixlore.dev>
 References: <555900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/4899257e7aa0d85f97ee4eebdbcf29e077897962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/10705c93fd2cac137bf50573b7c928ddb4d02e15
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/faust-streaming/cChardet/compare/v2.1.20...v2.2.1
-
-Changelog: https://github.com/faust-streaming/cChardet/blob/v2.2.1/CHANGES.rst
+Diff: https://github.com/pydantic/pydantic-settings/compare/v2.12.0...v2.14.2
 ---
- .../python-modules/faust-cchardet/default.nix   | 17 ++++-------------
- 1 file changed, 4 insertions(+), 13 deletions(-)
+ .../python-modules/pydantic-settings/default.nix  | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/faust-cchardet/default.nix b/pkgs/development/python-modules/faust-cchardet/default.nix
-index 29ce8f863728..d0e6cd163a63 100644
---- a/pkgs/development/python-modules/faust-cchardet/default.nix
-+++ b/pkgs/development/python-modules/faust-cchardet/default.nix
-@@ -3,16 +3,14 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   cython,
--  packaging,
--  pkgconfig,
--  setuptools,
-+  meson-python,
-   pytestCheckHook,
-   python,
+diff --git a/pkgs/development/python-modules/pydantic-settings/default.nix b/pkgs/development/python-modules/pydantic-settings/default.nix
+index 206e8ff3b554..db68a58f7c94 100644
+--- a/pkgs/development/python-modules/pydantic-settings/default.nix
++++ b/pkgs/development/python-modules/pydantic-settings/default.nix
+@@ -5,7 +5,7 @@
+   hatchling,
+   pydantic,
+   python-dotenv,
+-  pytestCheckHook,
++  pytest9_0CheckHook,
+   pytest-examples,
+   pytest-mock,
  }:
+@@ -13,14 +13,14 @@
+ let
+   self = buildPythonPackage rec {
+     pname = "pydantic-settings";
+-    version = "2.12.0";
++    version = "2.14.2";
+     pyproject = true;
  
- buildPythonPackage rec {
-   pname = "faust-cchardet";
--  version = "2.1.20";
-+  version = "2.2.1";
-   pyproject = true;
+     src = fetchFromGitHub {
+       owner = "pydantic";
+       repo = "pydantic-settings";
+       tag = "v${version}";
+-      hash = "sha256-5SfF5Wfs/iLThd5xL/5C+qOQfg8s/9WUCSc5qag7CY0=";
++      hash = "sha256-7h0Jr/0qGJmve6fav9hKR1npDz29zD6Cci8h1TmuK4M=";
+     };
  
-   src = fetchFromGitHub {
-@@ -20,19 +18,12 @@ buildPythonPackage rec {
-     repo = "cChardet";
-     tag = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-MeRX/g38c+q2jiTtEhUpaGYf+5tkhexRGuIG0PdUGvI=";
-+    hash = "sha256-m/wa41dhLFmRg20iAn1YkXVCIubp5bT4PI+YuUIK3Wc=";
-   };
+     build-system = [ hatchling ];
+@@ -33,14 +33,15 @@ let
+     pythonImportsCheck = [ "pydantic_settings" ];
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "packaging<26" packaging
--  '';
--
-   build-system = [
-     cython
--    packaging
--    pkgconfig
--    setuptools
-+    meson-python
-   ];
+     nativeCheckInputs = [
+-      pytestCheckHook
++      pytest9_0CheckHook
+       pytest-examples
+       pytest-mock
+     ];
  
-   postFixup = ''
+-    disabledTests = [
+-      # expected to fail
+-      "test_docs_examples[docs/index.md:212-246]"
++    disabledTestPaths = [
++      # fail with our version of ruff, can be removed once we have
++      # https://github.com/pydantic/pydantic-settings/pull/924
++      "tests/test_docs.py::test_docs_examples"
+     ];
+ 
+     preCheck = ''
