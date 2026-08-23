@@ -1,17 +1,18 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/40] linux_6_6: 6.6.152 -> 6.6.153
+Subject: [PATCH 14/18] linux_6_6: 6.6.152 -> 6.6.153
 Date: Sun, 23 Aug 2026 13:17:33 +0000
-Message-ID: <555741.patch.93c458ec5b39@nixpkgs.nixlore.dev>
-In-Reply-To: <555741@nixpkgs.nixlore.dev>
-References: <555741@nixpkgs.nixlore.dev>
+Message-ID: <555742.patch.0c09897be6b8@nixpkgs.nixlore.dev>
+In-Reply-To: <555742@nixpkgs.nixlore.dev>
+References: <555742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555741/commits/93c458ec5b39f3bed391b0b4eba48cd6e41dbeca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555742/commits/0c09897be6b8e08ff6f3c797c44b71498526ad18
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 93c458ec5b39f3bed391b0b4eba48cd6e41dbeca)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
