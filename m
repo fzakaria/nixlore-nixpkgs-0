@@ -1,15 +1,15 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-caps-viewer: 4.12 -> 4.13
-Date: Sun, 23 Aug 2026 13:21:32 +0000
-Message-ID: <555470.c5386218590@nixpkgs.nixlore.dev>
-In-Reply-To: <555470@nixpkgs.nixlore.dev>
-References: <555470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shairport-sync-airplay2: 5.2.1 -> 5.2.2
+Date: Sun, 23 Aug 2026 13:26:15 +0000
+Message-ID: <555359.merged.1787491575@nixpkgs.nixlore.dev>
+In-Reply-To: <555359@nixpkgs.nixlore.dev>
+References: <555359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555470#issuecomment-5386218590
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555359
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as cf9da37296a2768feaa3731b2fd08cf2302e8dac.
