@@ -1,17 +1,19 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: migrate nixosTests to systemd-nspawn where appropriate
-Date: Sun, 23 Aug 2026 21:37:45 +0000
-Message-ID: <555640.c5388599481@nixpkgs.nixlore.dev>
-In-Reply-To: <555640@nixpkgs.nixlore.dev>
-References: <555640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] files-cli: modernize
+Date: Sun, 23 Aug 2026 21:38:25 +0000
+Message-ID: <555648.r5003436673@nixpkgs.nixlore.dev>
+In-Reply-To: <555648@nixpkgs.nixlore.dev>
+References: <555648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555640#issuecomment-5388599481
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555648#pullrequestreview-5003436673
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is part of why I opened the issue, to get more feedback.
+Approved.
 
-I want to thank you for creating this issue, I think that's a pretty responsible way to approach this, as opposed to other cases of people just batch migrating everything and self-merging.
+Thanks
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
