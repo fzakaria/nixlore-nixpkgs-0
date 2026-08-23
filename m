@@ -1,17 +1,15 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frogatto: fix invalid unstable version scheme
-Date: Sun, 23 Aug 2026 12:40:37 +0000
-Message-ID: <555346.r5002396759@nixpkgs.nixlore.dev>
-In-Reply-To: <555346@nixpkgs.nixlore.dev>
-References: <555346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-desktop: replace systemd dependency with systemdLibs
+Date: Sun, 23 Aug 2026 12:58:36 +0000
+Message-ID: <555248.closed.1787489916@nixpkgs.nixlore.dev>
+In-Reply-To: <555248@nixpkgs.nixlore.dev>
+References: <555248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555346#pullrequestreview-5002396759
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555248
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: astro <astro@users.noreply.github.com>
+Closed without merging.
