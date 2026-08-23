@@ -1,17 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] frogatto: fix invalid unstable version scheme
-Date: Sun, 23 Aug 2026 12:30:36 +0000
-Message-ID: <555346.r5002379655@nixpkgs.nixlore.dev>
+Date: Sun, 23 Aug 2026 12:40:37 +0000
+Message-ID: <555346.r5002396759@nixpkgs.nixlore.dev>
 In-Reply-To: <555346@nixpkgs.nixlore.dev>
 References: <555346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555346#pullrequestreview-5002379655
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555346#pullrequestreview-5002396759
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+Reviewed-by: astro <astro@users.noreply.github.com>
