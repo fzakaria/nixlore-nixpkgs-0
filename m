@@ -1,284 +1,454 @@
-From: "Manuel Sanchez Pinar" <aomanu@gmail.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] silverbullet: 2.9.0 -> 2.10.0
-Date: Sun, 23 Aug 2026 17:25:37 +0000
-Message-ID: <555805.patch.d92ae8b582bf@nixpkgs.nixlore.dev>
-In-Reply-To: <555805@nixpkgs.nixlore.dev>
-References: <555805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymdown-extensions: 11.0.1 -> 11.0.2
+Date: Sun, 23 Aug 2026 17:26:47 +0000
+Message-ID: <555556.c5387393113@nixpkgs.nixlore.dev>
+In-Reply-To: <555556@nixpkgs.nixlore.dev>
+References: <555556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555805/commits/d92ae8b582bffba71d8d9423825d876c9f7d7a28
-X-GitHub-Login: aorith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555556#issuecomment-5387393113
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/web-apps/silverbullet.nix        |  2 +-
- nixos/tests/silverbullet.nix                  |  4 +-
- .../override-public-version.patch             | 55 ----------------
- .../si/silverbullet/override-version.patch    | 64 +++++++++++++++++++
- pkgs/by-name/si/silverbullet/package.nix      | 41 ++++++------
- pkgs/by-name/si/silverbullet/update.sh        |  2 +-
- 6 files changed, 87 insertions(+), 81 deletions(-)
- delete mode 100644 pkgs/by-name/si/silverbullet/override-public-version.patch
- create mode 100644 pkgs/by-name/si/silverbullet/override-version.patch
+## [`npb`](https://github.com/samestep/npb/tree/fe59ce19dce823b608932cf3feb39e29fdaa0694) · 84969077c1381e491ea5a6f99e6a4da9ec4bfd5e → 05dd6276ff9434a5cfe7e958bfa64c435a8b87bd
 
-diff --git a/nixos/modules/services/web-apps/silverbullet.nix b/nixos/modules/services/web-apps/silverbullet.nix
-index 6d14842ebebc..3adb51dfd782 100644
---- a/nixos/modules/services/web-apps/silverbullet.nix
-+++ b/nixos/modules/services/web-apps/silverbullet.nix
-@@ -83,7 +83,7 @@ in
-       extraArgs = lib.mkOption {
-         type = lib.types.listOf lib.types.str;
-         default = [ ];
--        example = [ "--db /path/to/silverbullet.db" ];
-+        example = [ "--single" ];
-         description = "Extra arguments passed to silverbullet.";
-       };
-     };
-diff --git a/nixos/tests/silverbullet.nix b/nixos/tests/silverbullet.nix
-index 95e1dbf9d715..d713d7a4c995 100644
---- a/nixos/tests/silverbullet.nix
-+++ b/nixos/tests/silverbullet.nix
-@@ -46,8 +46,8 @@
-       SPACEDIR = "${nodes.configured.services.silverbullet.spaceDir}"
-       configured.wait_for_unit("silverbullet.service")
-       configured.wait_for_open_port(PORT)
--      assert int(configured.succeed(f"curl --max-time 5 -s -o /dev/null -w '%{{http_code}}' -XPUT -d 'test' --fail http://{ADDRESS}:{PORT}/test.md -H'Authorization: Bearer test'")) == 200
--      assert int(configured.fail(f"curl --max-time 5 -s -o /dev/null -w '%{{http_code}}' -XPUT -d 'test' --fail http://{ADDRESS}:{PORT}/test.md -H'Authorization: Bearer wrong'")) == 401
-+      assert int(configured.succeed(f"curl --max-time 5 -s -o /dev/null -w '%{{http_code}}' -XPUT -d 'test' --fail http://{ADDRESS}:{PORT}/.fs/test.md -H'Authorization: Bearer test'")) == 200
-+      assert int(configured.fail(f"curl --max-time 5 -s -o /dev/null -w '%{{http_code}}' -XPUT -d 'test' --fail http://{ADDRESS}:{PORT}/.fs/test.md -H'Authorization: Bearer wrong'")) == 401
-       configured.succeed(f"test -d '{SPACEDIR}'")
-     '';
- }
-diff --git a/pkgs/by-name/si/silverbullet/override-public-version.patch b/pkgs/by-name/si/silverbullet/override-public-version.patch
-deleted file mode 100644
-index 9a1d7adf945f..000000000000
---- a/pkgs/by-name/si/silverbullet/override-public-version.patch
-+++ /dev/null
-@@ -1,55 +0,0 @@
--diff --git a/build/build_plugs.ts b/build/build_plugs.ts
--index e72beaaa..e0660eef 100644
----- a/build/build_plugs.ts
--+++ b/build/build_plugs.ts
--@@ -42,41 +42,15 @@ export async function buildPlugsAndLibraries(options?: {
--
-- export function updateVersionFile(): Promise<void> {
--   return new Promise<void>((resolve, reject) => {
---    const gitProcess = spawn("git", ["describe", "--tags", "--long"], {
---      stdio: ["ignore", "pipe", "pipe"],
---    });
---
---    let stdout = "";
---
---    gitProcess.stdout?.on("data", (data) => {
---      stdout += data.toString();
---    });
---
---    gitProcess.on("close", async (code) => {
---      let commitVersion = stdout.trim();
---
---      if (!commitVersion || code !== 0) {
---        // Probably no valid .git repo, fallback to GITHUB_SHA env var (used in CI)
---        commitVersion = `${version}-${process.env.GITHUB_SHA || "unknown"}`;
---      }
---
---      const versionFilePath = "./public_version.ts";
---      // Write version to file with date in YYYY-MM-DDTHH-MM-SSZ format attached to the version
---      const versionContent = `export const publicVersion = "${commitVersion}-${new Date()
---        .toISOString()
---        .split(".")[0]
---        .replaceAll(":", "-")
---        .concat("Z")}";`;
---
---      try {
---        await writeFile(versionFilePath, versionContent, "utf-8");
---        resolve();
---      } catch (err) {
---        reject(err);
---      }
---    });
---
---    gitProcess.on("error", reject);
--+    const versionFilePath = "./public_version.ts";
--+    const versionContent = `export const publicVersion = "@version@";`;
--+
--+    try {
--+      writeFile(versionFilePath, versionContent, "utf-8");
--+      resolve();
--+    } catch (err) {
--+      reject(err);
--+    }
--   });
-- }
--
-diff --git a/pkgs/by-name/si/silverbullet/override-version.patch b/pkgs/by-name/si/silverbullet/override-version.patch
-new file mode 100644
-index 000000000000..4a845c64ee5c
---- /dev/null
-+++ b/pkgs/by-name/si/silverbullet/override-version.patch
-@@ -0,0 +1,64 @@
-+diff --git a/build/version.ts b/build/version.ts
-+index 0b1a2159..1234abcd 100644
-+--- a/build/version.ts
-++++ b/build/version.ts
-+@@ -31,51 +31,15 @@
-+  */
-+ export function updateVersionFile(): Promise<void> {
-+   return new Promise<void>((resolve, reject) => {
-+-    const gitProcess = spawn("git", ["describe", "--tags", "--long"], {
-+-      stdio: ["ignore", "pipe", "pipe"],
-+-    });
-++    const versionFilePath = "./version.json";
-++    const versionContent = `${JSON.stringify({ version: "@version@" })}\n`;
-+ 
-+-    let stdout = "";
-+-
-+-    gitProcess.stdout?.on("data", (data) => {
-+-      stdout += data.toString();
-+-    });
-+-
-+-    gitProcess.on("close", async (code) => {
-+-      let commitVersion = stdout.trim();
-+-
-+-      if (!commitVersion || code !== 0) {
-+-        // Probably no valid .git repo, fallback to GITHUB_SHA env var (used in CI)
-+-        commitVersion = `${version}-${process.env.GITHUB_SHA || "unknown"}`;
-+-      }
-+-
-+-      // Keep the existing string when it was minted for this same commit, so
-+-      // repeated builds stay byte-identical (see the note above).
-+-      if (isForCommit(await readVersionFile(), commitVersion)) {
-+-        resolve();
-+-        return;
-+-      }
-+-
-+-      // Attach the build date in YYYY-MM-DDTHH-MM-SSZ format to the version.
-+-      const publicVersion = `${commitVersion}-${new Date()
-+-        .toISOString()
-+-        .split(".")[0]
-+-        .replaceAll(":", "-")
-+-        .concat("Z")}`;
-+-
-+-      try {
-+-        await writeFile(
-+-          "./version.json",
-+-          `${JSON.stringify({ version: publicVersion })}\n`,
-+-          "utf-8",
-+-        );
-+-        resolve();
-+-      } catch (err) {
-+-        reject(err);
-+-      }
-+-    });
-+-
-+-    gitProcess.on("error", reject);
-++    try {
-++      writeFile(versionFilePath, versionContent, "utf-8");
-++      resolve();
-++    } catch (err) {
-++      reject(err);
-++    }
-+   });
-+ }
-+ 
-diff --git a/pkgs/by-name/si/silverbullet/package.nix b/pkgs/by-name/si/silverbullet/package.nix
-index 7233001a3c63..5ed61b59808d 100644
---- a/pkgs/by-name/si/silverbullet/package.nix
-+++ b/pkgs/by-name/si/silverbullet/package.nix
-@@ -2,44 +2,45 @@
-   lib,
-   fetchFromGitHub,
-   buildNpmPackage,
--  buildGoModule,
-+  rustPlatform,
-   replaceVars,
-+  versionCheckHook,
- }:
- 
--buildGoModule (finalAttrs: {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "silverbullet";
--  version = "2.9.0";
-+  version = "2.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "silverbulletmd";
-     repo = "silverbullet";
-     rev = finalAttrs.version;
--    hash = "sha256-XQ0OKkiQrrmwmdGXk3dcim/2qosenF3EG2lkglQQ/iY=";
-+    hash = "sha256-tcn0NrABLnX22OWJ3PzYJ5xbTLyNH5p6JtJ6CujkpQQ=";
-   };
- 
--  vendorHash = "sha256-8zZlhVptJq8y3k2DBghJ0lPNcIcaZYkrxN67b6dNBPs=";
-+  cargoHash = "sha256-M/bX9oj76kmXGkCzvBJZMeI7/4UJ+yvz84KrysyPOLA=";
- 
--  subPackages = [ "." ];
-+  cargoBuildFlags = [
-+    "-p"
-+    "silverbullet"
-+  ];
-+  cargoTestFlags = finalAttrs.cargoBuildFlags;
- 
-   frontend = buildNpmPackage {
-     pname = "silverbullet-frontend";
-     inherit (finalAttrs) version src;
- 
--    npmDepsHash = "sha256-Twcv3I3scF09onJQdYsc1zOFzMFPOEyPF7VPYa7LBko=";
-+    npmDepsHash = "sha256-We3K4jZGcC5Q1WBgEOKDKhn8M83srNLP3C36WCOX5Qs=";
- 
-     patches = [
--      (replaceVars ./override-public-version.patch { inherit (finalAttrs) version; })
-+      (replaceVars ./override-version.patch { inherit (finalAttrs) version; })
-     ];
- 
--    postBuild = ''
--      npm run build:plug-compile
--    '';
--
-     installPhase = ''
-       runHook preInstall
- 
-       mkdir -p $out
--      cp -r client_bundle public_version.ts $out/
-+      cp -r client_bundle version.json $out/
- 
-       runHook postInstall
-     '';
-@@ -47,21 +48,17 @@ buildGoModule (finalAttrs: {
- 
-   preBuild = ''
-     cp -r ${finalAttrs.frontend}/client_bundle .
--    cp ${finalAttrs.frontend}/public_version.ts .
-+    cp ${finalAttrs.frontend}/version.json .
-   '';
- 
--  installPhase = ''
--    runHook preInstall
--
--    install -Dm755 "$GOPATH/bin/silverbullet" $out/bin/silverbullet
--
--    runHook postInstall
--  '';
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "version";
-+  doInstallCheck = true;
- 
-   passthru.updateScript = ./update.sh;
- 
-   meta = {
--    changelog = "https://github.com/silverbulletmd/silverbullet/blob/${finalAttrs.version}/website/CHANGELOG.md";
-+    changelog = "https://github.com/silverbulletmd/silverbullet/blob/${finalAttrs.version}/docs/CHANGELOG.md";
-     description = "Open-source, self-hosted, offline-capable Personal Knowledge Management (PKM) web application";
-     homepage = "https://silverbullet.md";
-     license = lib.licenses.mit;
-diff --git a/pkgs/by-name/si/silverbullet/update.sh b/pkgs/by-name/si/silverbullet/update.sh
-index bc71173f4548..93cdb17818d0 100755
---- a/pkgs/by-name/si/silverbullet/update.sh
-+++ b/pkgs/by-name/si/silverbullet/update.sh
-@@ -5,4 +5,4 @@ set -euo pipefail
- 
- nix-update silverbullet --src-only --override-filename
- update-source-version silverbullet --source-key=frontend.npmDeps --ignore-same-version
--update-source-version silverbullet --source-key=goModules --ignore-same-version
-+update-source-version silverbullet --source-key=cargoDeps.vendorStaging --ignore-same-version
+Expand this for a reproducible command.
+```sh
+npb --base 84969077c1381e491ea5a6f99e6a4da9ec4bfd5e --head 05dd6276ff9434a5cfe7e958bfa64c435a8b87bd -s aarch64-linux
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `aarch64-linux`
+
+🚫 → ❌ · 5 packages
+- `copier`
+- `python313Packages.copier`
+- `python313Packages.mkdocs-embed-file-plugin`
+- `python314Packages.copier`
+- `python314Packages.mkdocs-embed-file-plugin`
+
+🚫 → 🚫 · 396 packages (370 unique)
+- `adscan`
+- `aider-chat-full`
+- `aider-chat-with-browser`
+- `alpaca`
+- `bambuddy`
+- `cai`
+- `comfyui.tests.withManager`
+- `comfyui`
+- `convertx`
+- `crewai`
+- `frigate.tests.frigate`
+- `frigate`
+- `ha-mcp`
+- `hydrus` = `python313Packages.pymdown-extensions.tests.hydrus` = `python314Packages.pymdown-extensions.tests.hydrus`
+- `ihaskell`
+- `jupyter-all`
+- `jupyter`
+- `kaggle`
+- `lasuite-docs.tests.login-and-create-doc`
+- `lasuite-docs`
+- `marimo`
+- `markitdown-mcp`
+- `markitdown`
+- `mcp-nixos`
+- `md2pdf`
+- `mlflow-server`
+- `music-assistant.tests`
+- `music-assistant`
+- `nbqa`
+- `netbox.tests.netbox-upgrade` = `netbox_4_5.tests.netbox-upgrade`
+- `netbox.tests.netbox` = `netbox_4_5.tests.netbox`
+- `netboxPlugins.netbox-attachments` = `python314Packages.netbox-attachments`
+- `netboxPlugins.netbox-bgp` = `python314Packages.netbox-bgp`
+- `netboxPlugins.netbox-config-backup`
+- `netboxPlugins.netbox-contract` = `python314Packages.netbox-contract`
+- `netboxPlugins.netbox-custom-objects`
+- `netboxPlugins.netbox-data-flows`
+- `netboxPlugins.netbox-documents` = `python314Packages.netbox-documents`
+- `netboxPlugins.netbox-floorplan-plugin` = `python314Packages.netbox-floorplan-plugin`
+- `netboxPlugins.netbox-interface-synchronization` = `python314Packages.netbox-interface-synchronization`
+- `netboxPlugins.netbox-inventory`
+- `netboxPlugins.netbox-lifecycle`
+- `netboxPlugins.netbox-lists`
+- `netboxPlugins.netbox-napalm-plugin` = `python314Packages.netbox-napalm-plugin`
+- `netboxPlugins.netbox-plugin-prometheus-sd` = `python314Packages.netbox-plugin-prometheus-sd`
+- `netboxPlugins.netbox-qrcode` = `python314Packages.netbox-qrcode`
+- `netboxPlugins.netbox-reorder-rack` = `python314Packages.netbox-reorder-rack`
+- `netboxPlugins.netbox-routing` = `python314Packages.netbox-routing`
+- `netboxPlugins.netbox-secrets`
+- `netboxPlugins.netbox-security`
+- `netboxPlugins.netbox-topology-views` = `python314Packages.netbox-topology-views`
+- `netbox` = `netbox_4_5`
+- `ntfy-sh.tests.ntfy-sh`
+- `open-webui.tests.open-webui`
+- `open-webui`
+- `oterm`
+- `pdf-mcp`
+- `pocket-tts`
+- `prefect.tests.prefect` = `python313Packages.prefect.tests.prefect` = `python314Packages.prefect.tests.prefect`
+- `prefect`
+- `python313Packages.ale-py`
+- `python313Packages.ansible-kernel`
+- `python313Packages.arviz-plots`
+- `python313Packages.arviz`
+- `python313Packages.augmax`
+- `python313Packages.ax-platform`
+- `python313Packages.bambi`
+- `python313Packages.batchspawner`
+- `python313Packages.bayesian-optimization`
+- `python313Packages.beat-this`
+- `python313Packages.botorch`
+- `python313Packages.bqplot`
+- `python313Packages.bqscales`
+- `python313Packages.brax`
+- `python313Packages.cleanlab`
+- `python313Packages.cometx`
+- `python313Packages.compressai`
+- `python313Packages.copier-template-tester`
+- `python313Packages.corner`
+- `python313Packages.crewai`
+- `python313Packages.deepface`
+- `python313Packages.deepspeed`
+- `python313Packages.distrax`
+- `python313Packages.dm-control`
+- `python313Packages.dockerspawner`
+- `python313Packages.edward`
+- `python313Packages.einops`
+- `python313Packages.emerge.tests.first-simulation`
+- `python313Packages.emerge`
+- `python313Packages.emmiai-noether`
+- `python313Packages.emsutil`
+- `python313Packages.encodec`
+- `python313Packages.etils`
+- `python313Packages.euporie`
+- `python313Packages.evosax`
+- `python313Packages.experiment-utilities`
+- `python313Packages.extra-streamlit-components`
+- `python313Packages.fast-simplification`
+- `python313Packages.fastmcp`
+- `python313Packages.flash-attn-4`
+- `python313Packages.flash-linear-attention`
+- `python313Packages.flax`
+- `python313Packages.flowjax`
+- `python313Packages.gstools`
+- `python313Packages.guidance-stitch`
+- `python313Packages.guidance`
+- `python313Packages.gymnasium`
+- `python313Packages.ha-mcp`
+- `python313Packages.hyper-connections`
+- `python313Packages.ipycanvas`
+- `python313Packages.ipydatagrid`
+- `python313Packages.ipylab`
+- `python313Packages.ipympl`
+- `python313Packages.ipytablewidgets`
+- `python313Packages.jupysql-plugin`
+- `python313Packages.jupysql`
+- `python313Packages.jupyter-builder`
+- `python313Packages.jupyter-collaboration-ui`
+- `python313Packages.jupyter-collaboration` = `python313Packages.jupyter-docprovider.tests` = `python313Packages.jupyter-collaboration-ui.tests`
+- `python313Packages.jupyter-contrib-core`
+- `python313Packages.jupyter-docprovider`
+- `python313Packages.jupyter-nbextensions-configurator`
+- `python313Packages.jupyter`
+- `python313Packages.jupyterhub-ldapauthenticator`
+- `python313Packages.jupyterhub-systemdspawner`
+- `python313Packages.jupyterhub-tmpauthenticator`
+- `python313Packages.jupyterhub`
+- `python313Packages.jupyterlab-execute-time`
+- `python313Packages.jupyterlab-git-core`
+- `python313Packages.jupyterlab-git`
+- `python313Packages.jupyterlab-lsp`
+- `python313Packages.jupyterlab-vim`
+- `python313Packages.jupyterlab`
+- `python313Packages.jupyterlite-sphinx`
+- `python313Packages.jupytext`
+- `python313Packages.k-diffusion`
+- `python313Packages.kaggle`
+- `python313Packages.keras`
+- `python313Packages.layoutparser`
+- `python313Packages.lerobot`
+- `python313Packages.llm-sentence-transformers.tests.llm-sentence-transformers`
+- `python313Packages.llm-sentence-transformers`
+- `python313Packages.local-attention`
+- `python313Packages.marimo`
+- `python313Packages.markitdown`
+- `python313Packages.md2pdf`
+- `python313Packages.minari`
+- `python313Packages.mkdocs-jupyter`
+- `python313Packages.mkdocstrings-python`
+- `python313Packages.mlcroissant`
+- `python313Packages.mlflow`
+- `python313Packages.mmcv`
+- `python313Packages.mmengine`
+- `python313Packages.mpltoolbox`
+- `python313Packages.mtcnn`
+- `python313Packages.mujoco-mjx`
+- `python313Packages.mujoco`
+- `python313Packages.nbdime`
+- `python313Packages.netbox-bgp`
+- `python313Packages.netbox-documents`
+- `python313Packages.netbox-interface-synchronization`
+- `python313Packages.netbox-plugin-prometheus-sd`
+- `python313Packages.netbox-qrcode`
+- `python313Packages.netbox-reorder-rack`
+- `python313Packages.netbox-routing`
+- `python313Packages.nglview`
+- `python313Packages.nikola`
+- `python313Packages.nix-kernel`
+- `python313Packages.notebook`
+- `python313Packages.notedown`
+- `python313Packages.numpyro`
+- `python313Packages.nutpie`
+- `python313Packages.oauthenticator`
+- `python313Packages.openai-agents`
+- `python313Packages.optuna-dashboard`
+- `python313Packages.orbax-checkpoint`
+- `python313Packages.orbax-export.tests.pytest`
+- `python313Packages.orbax-export`
+- `python313Packages.otter-grader`
+- `python313Packages.pdfplumber`
+- `python313Packages.pettingzoo`
+- `python313Packages.plopp`
+- `python313Packages.pocket-tts`
+- `python313Packages.prefect`
+- `python313Packages.pyannote-audio`
+- `python313Packages.pydeck`
+- `python313Packages.pykrige`
+- `python313Packages.pylitterbot`
+- `python313Packages.pymc`
+- `python313Packages.pymoo`
+- `python313Packages.pytest-notebook`
+- `python313Packages.pythreejs`
+- `python313Packages.pyvista`
+- `python313Packages.qgrid`
+- `python313Packages.quack-kernels`
+- `python313Packages.retina-face`
+- `python313Packages.rlax`
+- `python313Packages.rotary-embedding-torch`
+- `python313Packages.sagemaker-mlflow`
+- `python313Packages.scippneutron`
+- `python313Packages.shimmy`
+- `python313Packages.skops`
+- `python313Packages.skrl`
+- `python313Packages.spandrel`
+- `python313Packages.sphinx-gallery`
+- `python313Packages.spsdk`
+- `python313Packages.st-pages`
+- `python313Packages.stable-baselines3`
+- `python313Packages.streamlit-avatar`
+- `python313Packages.streamlit-card`
+- `python313Packages.streamlit-echarts`
+- `python313Packages.streamlit-folium`
+- `python313Packages.streamlit-kpi-card`
+- `python313Packages.streamlit-notify`
+- `python313Packages.streamlit`
+- `python313Packages.syne-tune`
+- `python313Packages.tensorflow-probability`
+- `python313Packages.tianshou`
+- `python313Packages.torch-einops-utils`
+- `python313Packages.torchtitan`
+- `python313Packages.txtai`
+- `python313Packages.vega`
+- `python313Packages.vegafusion`
+- `python313Packages.vmas`
+- `python313Packages.vqgan-jax`
+- `python313Packages.waymax`
+- `python313Packages.whisperx`
+- `python313Packages.x-transformers`
+- `python313Packages.xarray-einstats`
+- `python313Packages.xformers`
+- `python314Packages.ansible-kernel`
+- `python314Packages.arviz-plots`
+- `python314Packages.arviz`
+- `python314Packages.augmax`
+- `python314Packages.batchspawner`
+- `python314Packages.bayesian-optimization`
+- `python314Packages.beat-this`
+- `python314Packages.bqplot`
+- `python314Packages.bqscales`
+- `python314Packages.cometx`
+- `python314Packages.compressai`
+- `python314Packages.copier-template-tester`
+- `python314Packages.corner`
+- `python314Packages.crewai`
+- `python314Packages.deepspeed`
+- `python314Packages.dockerspawner`
+- `python314Packages.einops`
+- `python314Packages.emerge.tests.first-simulation`
+- `python314Packages.emerge`
+- `python314Packages.emmiai-noether`
+- `python314Packages.emsutil`
+- `python314Packages.encodec`
+- `python314Packages.experiment-utilities`
+- `python314Packages.extra-streamlit-components`
+- `python314Packages.fast-simplification`
+- `python314Packages.fastmcp-slim`
+- `python314Packages.fastmcp`
+- `python314Packages.flash-attn-4`
+- `python314Packages.flash-linear-attention`
+- `python314Packages.gstools`
+- `python314Packages.guidance-stitch`
+- `python314Packages.guidance`
+- `python314Packages.ha-mcp`
+- `python314Packages.hyper-connections`
+- `python314Packages.ipycanvas`
+- `python314Packages.ipydatagrid`
+- `python314Packages.ipylab`
+- `python314Packages.ipympl`
+- `python314Packages.ipytablewidgets`
+- `python314Packages.jupysql-plugin`
+- `python314Packages.jupysql`
+- `python314Packages.jupyter-builder`
+- `python314Packages.jupyter-collaboration-ui`
+- `python314Packages.jupyter-collaboration` = `python314Packages.jupyter-docprovider.tests` = `python314Packages.jupyter-collaboration-ui.tests`
+- `python314Packages.jupyter-contrib-core`
+- `python314Packages.jupyter-docprovider`
+- `python314Packages.jupyter-nbextensions-configurator`
+- `python314Packages.jupyter-themes`
+- `python314Packages.jupyter`
+- `python314Packages.jupyterhub-ldapauthenticator`
+- `python314Packages.jupyterhub-systemdspawner`
+- `python314Packages.jupyterhub-tmpauthenticator`
+- `python314Packages.jupyterhub`
+- `python314Packages.jupyterlab-execute-time`
+- `python314Packages.jupyterlab-git-core`
+- `python314Packages.jupyterlab-git`
+- `python314Packages.jupyterlab-lsp`
+- `python314Packages.jupyterlab-vim`
+- `python314Packages.jupyterlab`
+- `python314Packages.jupyterlite-sphinx`
+- `python314Packages.jupytext`
+- `python314Packages.k-diffusion`
+- `python314Packages.kaggle`
+- `python314Packages.layoutparser`
+- `python314Packages.llm-sentence-transformers.tests.llm-sentence-transformers`
+- `python314Packages.llm-sentence-transformers`
+- `python314Packages.local-attention`
+- `python314Packages.marimo`
+- `python314Packages.markitdown`
+- `python314Packages.md2pdf`
+- `python314Packages.mkdocs-jupyter`
+- `python314Packages.mkdocstrings-python`
+- `python314Packages.mlflow`
+- `python314Packages.mmcv`
+- `python314Packages.mmengine`
+- `python314Packages.mpltoolbox`
+- `python314Packages.nbdime`
+- `python314Packages.nglview`
+- `python314Packages.nikola`
+- `python314Packages.nix-kernel`
+- `python314Packages.notebook`
+- `python314Packages.notedown`
+- `python314Packages.oauthenticator`
+- `python314Packages.openai-agents`
+- `python314Packages.otter-grader`
+- `python314Packages.pdfplumber`
+- `python314Packages.plopp`
+- `python314Packages.pocket-tts`
+- `python314Packages.prefect`
+- `python314Packages.pyannote-audio`
+- `python314Packages.pydeck`
+- `python314Packages.pykrige`
+- `python314Packages.pylitterbot`
+- `python314Packages.pymc`
+- `python314Packages.pymoo`
+- `python314Packages.pytest-notebook`
+- `python314Packages.pythreejs`
+- `python314Packages.pyvista`
+- `python314Packages.qgrid`
+- `python314Packages.quack-kernels`
+- `python314Packages.rotary-embedding-torch`
+- `python314Packages.sagemaker-mlflow`
+- `python314Packages.scippneutron`
+- `python314Packages.skops`
+- `python314Packages.spandrel`
+- `python314Packages.sphinx-gallery`
+- `python314Packages.spsdk`
+- `python314Packages.st-pages`
+- `python314Packages.streamlit-avatar`
+- `python314Packages.streamlit-card`
+- `python314Packages.streamlit-echarts`
+- `python314Packages.streamlit-folium`
+- `python314Packages.streamlit-kpi-card`
+- `python314Packages.streamlit-notify`
+- `python314Packages.streamlit`
+- `python314Packages.torch-einops-utils`
+- `python314Packages.torchtitan`
+- `python314Packages.txtai`
+- `python314Packages.vega`
+- `python314Packages.vegafusion`
+- `python314Packages.whisperx`
+- `python314Packages.x-transformers`
+- `python314Packages.xarray-einstats`
+- `python314Packages.xformers`
+- `quarto.tests.quarto-check`
+- `quarto`
+- `rstudio-server`
+- `rstudio.tests.rstudio-server` = `rstudio-server.tests.rstudio-server`
+- `rstudioServerWrapper`
+- `rstudioWrapper`
+- `rstudio`
+- `sage.tests` = `sageWithDoc.tests`
+- `sageWithDoc`
+- `sage`
+- `sphinx-gallery`
+- `streamlit`
+- `tests.home-assistant-components.litterrobot` = `tests.home-assistant-components.litterrobot.tests.components.litterrobot`
+- `tocpdf`
+- `whisper-ctranslate2`
+- `whisperx`
+
+🚫 → ✅ · 46 packages (40 unique)
+- `ark-pixel-font`
+- `connect-box`
+- `ghcherry`
+- `internalallthethings`
+- `ntfy-sh`
+- `past-time`
+- `payloadsallthethings`
+- `python313Packages.canals`
+- `python313Packages.connect-box3`
+- `python313Packages.cyclopts`
+- `python313Packages.griffecli`
+- `python313Packages.griffelib`
+- `python313Packages.mkdocs-autorefs`
+- `python313Packages.mkdocs-awesome-nav`
+- `python313Packages.mkdocs-glightbox`
+- `python313Packages.mkdocs-macros-plugin`
+- `python313Packages.mkdocs-material` = `python313Packages.pymdown-extensions.tests.mkdocs-material`
+- `python313Packages.mkdocs-mermaid2-plugin` = `python313Packages.pymdown-extensions.tests.mkdocs-mermaid2-plugin`
+- `python313Packages.mkdocs-redoc-tag`
+- `python313Packages.mkdocs-section-index`
+- `python313Packages.mkdocs-table-reader-plugin`
+- `python313Packages.mkdocstrings` = `python313Packages.pymdown-extensions.tests.mkdocstrings`
+- `python313Packages.pydantic-ai-slim`
+- `python314Packages.canals`
+- `python314Packages.connect-box3`
+- `python314Packages.cyclopts`
+- `python314Packages.griffecli`
+- `python314Packages.griffelib`
+- `python314Packages.mkdocs-autorefs`
+- `python314Packages.mkdocs-awesome-nav`
+- `python314Packages.mkdocs-glightbox`
+- `python314Packages.mkdocs-macros-plugin`
+- `python314Packages.mkdocs-material` = `python314Packages.pymdown-extensions.tests.mkdocs-material`
+- `python314Packages.mkdocs-mermaid2-plugin` = `python314Packages.pymdown-extensions.tests.mkdocs-mermaid2-plugin`
+- `python314Packages.mkdocs-redoc-tag`
+- `python314Packages.mkdocs-section-index`
+- `python314Packages.mkdocs-table-reader-plugin`
+- `python314Packages.mkdocstrings` = `python314Packages.pymdown-extensions.tests.mkdocstrings`
+- `python314Packages.pydantic-ai-slim`
+- `zensical`
+
+❌ → ✅ · 2 packages
+- `python313Packages.pymdown-extensions`
+- `python314Packages.pymdown-extensions`
