@@ -1,42 +1,24 @@
-From: "Eric Rodrigues Pires" <eric@eric.dev.br>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgdog: 0.1.52 -> 0.1.54
-Date: Sun, 23 Aug 2026 19:44:55 +0000
-Message-ID: <555836.patch.e3b8e779c58b@nixpkgs.nixlore.dev>
-In-Reply-To: <555836@nixpkgs.nixlore.dev>
-References: <555836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guix: 1.5.0 -> 1.5.0-unstable-2026-08-23
+Date: Sun, 23 Aug 2026 19:47:29 +0000
+Message-ID: <555822.rc3839431192@nixpkgs.nixlore.dev>
+In-Reply-To: <555822.patch.7befe224f4bc@nixpkgs.nixlore.dev>
+References: <555822@nixpkgs.nixlore.dev> <555822.patch.7befe224f4bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555836/commits/e3b8e779c58b5fde1253185a725562dd4a9415cc
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555822#discussion_r3839431192
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pgdog/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/gu/guix/package.nix b/pkgs/by-name/gu/guix/package.nix
+> @@ -38,20 +38,19 @@
+>    storeDir ? "/gnu/store",
+>    confDir ? "/etc",
+>  }:
+> +let
+> +  rev = "bf8a5bce1bdbddc2a0097e153ef06210d637e398";
+> +in
 
-diff --git a/pkgs/by-name/pg/pgdog/package.nix b/pkgs/by-name/pg/pgdog/package.nix
-index 860cd0ddf8b5..98d2e69b4933 100644
---- a/pkgs/by-name/pg/pgdog/package.nix
-+++ b/pkgs/by-name/pg/pgdog/package.nix
-@@ -14,16 +14,16 @@ let
- in
- rustPlatform.buildRustPackage.override { inherit stdenv; } (finalAttrs: {
-   pname = "pgdog";
--  version = "0.1.52";
-+  version = "0.1.54";
- 
-   src = fetchFromGitHub {
-     owner = "pgdogdev";
-     repo = "pgdog";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-k2M5D4/g/NqCC34lnzNmTO0v5rTNClBA94rUlHdYEno=";
-+    hash = "sha256-4T8ttM0BYUEtldMr1sVIvPQuLDrubBnl8w8SB5qrv3g=";
-   };
- 
--  cargoHash = "sha256-lKDaBpbfNmOox96KVwh2MGj5u6V2Ak3g2vSrombUChI=";
-+  cargoHash = "sha256-7Te0H90ZHamAOWtUX49wemAdQ7/vYTC6P+7ZsD0c270=";
- 
-   # Hardcoded paths for C compiler and linker
-   postPatch = ''
+Remove this and use `finalAttrs.rev` instead.
