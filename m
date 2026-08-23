@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python314Packages.pypdfium2: skip test that does not work on ZFS
-Date: Sun, 23 Aug 2026 20:27:01 +0000
-Message-ID: <555847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python314Packages.pypdfium2: skip test that does not work on ZFS
+Date: Sun, 23 Aug 2026 20:27:02 +0000
+Message-ID: <555847.patch.39ea295047ef@nixpkgs.nixlore.dev>
+In-Reply-To: <555847@nixpkgs.nixlore.dev>
+References: <555847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555847/commits/39ea295047ef6ec1028bdad1b535925eebaa0f59
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #555821.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d923aeab060c5e053e58b6b39b22ea224c559003)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555847
-base-commit: b957ca5bb644d3b02edd0e56dc80f7a9fb334ba6
+ pkgs/development/python-modules/pypdfium2/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pypdfium2/default.nix b/pkgs/development/python-modules/pypdfium2/default.nix
+index 09795d6263ba..b1f7b13c8da0 100644
+--- a/pkgs/development/python-modules/pypdfium2/default.nix
++++ b/pkgs/development/python-modules/pypdfium2/default.nix
+@@ -84,6 +84,11 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  disabledTestPaths = [
++    # does not work on ZFS with normalization
++    "tests/test_opener.py::test_open_garbled_filename"
++  ];
++
+   pythonImportsCheck = [
+     "pypdfium2"
+   ];
