@@ -1,15 +1,29 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_webkitgtk=5F6=5F0:_2.5?= =?utf-8?q?2.5_=E2=86=92_2.52.6?=
-Date: Sun, 23 Aug 2026 03:39:25 +0000
-Message-ID: <554612.merged.1787456365@nixpkgs.nixlore.dev>
-In-Reply-To: <554612@nixpkgs.nixlore.dev>
-References: <554612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qbs: 1.24.1 -> 3.3.1
+Date: Sun, 23 Aug 2026 03:47:03 +0000
+Message-ID: <554606.rc3837641324@nixpkgs.nixlore.dev>
+In-Reply-To: <554606.patch.caa7fa5e09b7@nixpkgs.nixlore.dev>
+References: <554606@nixpkgs.nixlore.dev> <554606.patch.caa7fa5e09b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554612
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554606#discussion_r3837641324
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as e647742e7058b56c6348837afbc7c5a01dc5ec83.
+> diff --git a/pkgs/by-name/qb/qbs/package.nix b/pkgs/by-name/qb/qbs/package.nix
+> @@ -1,41 +1,38 @@
+> [...]
+> -  libsForQt5,
+> +  fetchgit,
+> +  cmake,
+> +  qt6,
+>  }:
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "qbs";
+
+```suggestion
+```
+nit
