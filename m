@@ -1,48 +1,72 @@
 From: "Mr. why" <silicalet@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] atomgit-cli: 0.5.0 -> 0.6.0
-Date: Sun, 23 Aug 2026 15:24:12 +0000
-Message-ID: <555775.patch.12739eff7fd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] atomgit-cli: 0.6.0 -> 0.7.1
+Date: Sun, 23 Aug 2026 15:24:13 +0000
+Message-ID: <555775.patch.08d95300dd5f@nixpkgs.nixlore.dev>
 In-Reply-To: <555775@nixpkgs.nixlore.dev>
 References: <555775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555775/commits/12739eff7fd4fd6faa020107df46f6ea2086988a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555775/commits/08d95300dd5f969bc0fe91105721c71d4a977fea
 X-GitHub-Login: silicalet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 25c139e20144e4b87e650334819e00de203f79f2)
+Update atomgit-cli to the latest upstream release.
+
+The 0.7.1 tests invoke git during the build, so include gitMinimal in the test environment.
+
+Changelog: https://atomgit.com/hust-open-atom-club/atomgit-cli/tags/v0.7.1
+(cherry picked from commit b804f6c0f9efc153a3579c04fc4f68f5ca2c9a6f)
 ---
- pkgs/by-name/at/atomgit-cli/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/at/atomgit-cli/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/at/atomgit-cli/package.nix b/pkgs/by-name/at/atomgit-cli/package.nix
-index 39bcf62fbe39..c000c43195bf 100644
+index c000c43195bf..52d3fa9c9c9d 100644
 --- a/pkgs/by-name/at/atomgit-cli/package.nix
 +++ b/pkgs/by-name/at/atomgit-cli/package.nix
-@@ -14,12 +14,12 @@ buildGoModule (finalAttrs: {
+@@ -4,6 +4,7 @@
+   buildGoModule,
+   fetchgit,
+   gitMinimal,
++  gitUpdater,
+   makeWrapper,
+   versionCheckHook,
+   writableTmpDirAsHomeHook,
+@@ -14,15 +15,15 @@ buildGoModule (finalAttrs: {
    __structuredAttrs = true;
  
    pname = "atomgit-cli";
--  version = "0.5.0";
-+  version = "0.6.0";
+-  version = "0.6.0";
++  version = "0.7.1";
  
    src = fetchgit {
      url = "https://atomgit.com/hust-open-atom-club/atomgit-cli.git";
--    rev = "11f1ff216053bf47c0a3baaed6698c9222f1ce77";
--    hash = "sha256-ZvQ8S0f1jUfN48UE/U+JnTTrtoWYZfwhDPDBbKKLlC0=";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-LBkozdOmNs3SbyUrwgim0pw4v3Irg44hH2lAsRdRpWk=";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-LBkozdOmNs3SbyUrwgim0pw4v3Irg44hH2lAsRdRpWk=";
++    hash = "sha256-SyOGkxDgkfQUeaHp6F+FhTLqWYCWvG7RVqVw1wfE1Uw=";
    };
  
-   vendorHash = "sha256-7K17JaXFsjf163g5PXCb5ng2gYdotnZ2IDKk8KFjNj0=";
-@@ -36,7 +36,7 @@ buildGoModule (finalAttrs: {
-     "-w"
-     "-X atomgit.com/hust-open-atom-club/atomgit-cli/internal/version.Version=v${finalAttrs.version}"
-     "-X atomgit.com/hust-open-atom-club/atomgit-cli/internal/version.Commit=${finalAttrs.src.rev}"
--    "-X atomgit.com/hust-open-atom-club/atomgit-cli/internal/version.BuildDate=2026-07-13T07:53:45Z"
-+    "-X atomgit.com/hust-open-atom-club/atomgit-cli/internal/version.BuildDate=2026-07-18T16:40:02Z"
-   ];
+-  vendorHash = "sha256-7K17JaXFsjf163g5PXCb5ng2gYdotnZ2IDKk8KFjNj0=";
++  vendorHash = "sha256-gkVSHoo7BWMy/vSKq2+sgm/TAhC4WYl04OXfG6INrG4=";
+ 
+   subPackages = [ "cmd/ag" ];
+ 
+@@ -41,6 +42,8 @@ buildGoModule (finalAttrs: {
  
    nativeBuildInputs = [ makeWrapper ];
+ 
++  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
++
+   postFixup = ''
+     wrapProgram $out/bin/ag \
+       --prefix PATH : ${
+@@ -49,6 +52,7 @@ buildGoModule (finalAttrs: {
+   '';
+ 
+   nativeInstallCheckInputs = [
++    gitMinimal
+     versionCheckHook
+     writableTmpDirAsHomeHook
+   ];
