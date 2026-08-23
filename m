@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] zipline: 4.6.5 -> 4.7.0
-Date: Sun, 23 Aug 2026 15:34:09 +0000
-Message-ID: <555778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zipline: 4.6.5 -> 4.7.0
+Date: Sun, 23 Aug 2026 15:34:10 +0000
+Message-ID: <555778.patch.78525d88ede1@nixpkgs.nixlore.dev>
+In-Reply-To: <555778@nixpkgs.nixlore.dev>
+References: <555778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555778/commits/78525d88ede17a72a11ad13d364e158122ac7a48
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #555773.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit c55cf5a4241b13255f8919fb03bdedff31812e4f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555778
-base-commit: 9854f5e5a66dc5e42acd8ad482cdb05d7ef0431a
+ pkgs/by-name/zi/zipline/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/zi/zipline/package.nix b/pkgs/by-name/zi/zipline/package.nix
+index 1c60357709c1..ae640c5b4f3d 100644
+--- a/pkgs/by-name/zi/zipline/package.nix
++++ b/pkgs/by-name/zi/zipline/package.nix
+@@ -36,13 +36,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zipline";
+-  version = "4.6.5";
++  version = "4.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "diced";
+     repo = "zipline";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ghliiEg6ZDpT3VRUx3fFgiTrkdweVYH5V6yug9oxnQ8=";
++    hash = "sha256-/ISegKJ6NyyLYMoovqWLzJCP9JKsPW76Lm6hTU4NTmU=";
+     leaveDotGit = true;
+     postFetch = ''
+       git -C $out rev-parse --short HEAD > $out/.git_head
