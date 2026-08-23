@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailspring: electron_41 -> electron_43
-Date: Sun, 23 Aug 2026 19:25:41 +0000
-Message-ID: <555732.r5003180591@nixpkgs.nixlore.dev>
-In-Reply-To: <555732@nixpkgs.nixlore.dev>
-References: <555732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yarn-berry: 4.14.1 -> 4.18.0
+Date: Sun, 23 Aug 2026 19:25:55 +0000
+Message-ID: <555729.c5388011841@nixpkgs.nixlore.dev>
+In-Reply-To: <555729@nixpkgs.nixlore.dev>
+References: <555729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555732#pullrequestreview-5003180591
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555729#issuecomment-5388011841
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> ## ❌ `nixpkgs-review` result
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+@SuperSandro2000 the PR is still a draft, I will check all dependents and run nixpkgs-review on all of them and create a table like I did in #513745
