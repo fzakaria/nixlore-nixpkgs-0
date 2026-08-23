@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] github-copilot-app: 1.1.11 -> 1.1.12
-Date: Sun, 23 Aug 2026 20:21:53 +0000
-Message-ID: <555579.c5388263464@nixpkgs.nixlore.dev>
+Date: Sun, 23 Aug 2026 20:22:22 +0000
+Message-ID: <555579.r5003287300@nixpkgs.nixlore.dev>
 In-Reply-To: <555579@nixpkgs.nixlore.dev>
 References: <555579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555579#issuecomment-5388263464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555579#pullrequestreview-5003287300
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you did not accept the org invite, yet.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
