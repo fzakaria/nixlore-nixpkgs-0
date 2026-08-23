@@ -1,52 +1,54 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] python3Packages.libvalkey: 4.0.1 -> 4.1.0
-Date: Sun, 23 Aug 2026 23:50:56 +0000
-Message-ID: <555900.patch.a910fbf5ed1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] python3Packages.buildPythonPackage: default to `__structuredAttrs = true`
+Date: Sun, 23 Aug 2026 23:50:57 +0000
+Message-ID: <555900.patch.9d99444486e8@nixpkgs.nixlore.dev>
 In-Reply-To: <555900@nixpkgs.nixlore.dev>
 References: <555900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/a910fbf5ed1b356a5ab010671317a25e727bd4bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/9d99444486e88456975a7277bf6d9bcb18120615
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/valkey-io/libvalkey-py/compare/v4.0.1...v4.1.0
-
-Changelog: https://github.com/valkey-io/libvalkey-py/releases/tag/v4.1.0
 ---
- pkgs/development/python-modules/libvalkey/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ doc/release-notes/rl-2611.section.md                          | 2 ++
+ pkgs/development/interpreters/python/mk-python-derivation.nix | 4 +++-
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/libvalkey/default.nix b/pkgs/development/python-modules/libvalkey/default.nix
-index 06a80ff2db52..20ccf0cbfa98 100644
---- a/pkgs/development/python-modules/libvalkey/default.nix
-+++ b/pkgs/development/python-modules/libvalkey/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 3c11e848a37f..fb958d9a7133 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -66,6 +66,8 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "libvalkey";
--  version = "4.0.1";
-+  version = "4.1.0";
-   pyproject = true;
+ - `nix-serve-ng` (and `haskellPackages.nix-serve-ng`) is now built against Lix instead of CppNix, following upstream which has switched to Lix as its supported Nix implementation.
  
-   src = fetchFromGitHub {
-@@ -16,7 +16,7 @@ buildPythonPackage (finalAttrs: {
-     repo = "libvalkey-py";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-tOq4SC9xA1rXfclqIzseedu7lyQ+7ZcVy/4ELTAorJ4=";
-+    hash = "sha256-L8qbJxMbYL/0fujzm5aRQAD/gm8UO8USgiwsLeMs6Ag=";
-   };
++- `buildPythonPackage` and `buildPythonApplication` now set `__structuredAttrs = true` by default. You can explicitly set `__structuredAttrs = false` in packages broken by this change.
++
+ - Linux kernel configuration has been moved out of the `linux-kernel` field of the platform structure into the kernel builders:
+   - `linux-kernel.name` has been removed.
+   - `linux-kernel.target` is available as the `target` parameter and passthru attribute on the kernel builders.
+diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
+index 48748b5eec77..88e32f7085a8 100644
+--- a/pkgs/development/interpreters/python/mk-python-derivation.nix
++++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
+@@ -195,6 +195,8 @@ lib.extendMkDerivation {
  
-   build-system = [ setuptools ];
-@@ -33,7 +33,7 @@ buildPythonPackage (finalAttrs: {
-   '';
+       doCheck ? true,
  
-   meta = {
--    changelog = "https://github.com/valkey-io/libvalkey-py/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/valkey-io/libvalkey-py/releases/tag/${finalAttrs.src.tag}";
-     description = "Python wrapper for libvalkey";
-     homepage = "https://github.com/valkey-io/libvalkey-py";
-     license = lib.licenses.mit;
++      __structuredAttrs ? true,
++
+       ...
+     }@attrs:
+ 
+@@ -397,7 +399,7 @@ lib.extendMkDerivation {
+           python
+         ];
+ 
+-      inherit strictDeps;
++      inherit __structuredAttrs strictDeps;
+ 
+       env = {
+         LANG = "${if python.stdenv.hostPlatform.isDarwin then "en_US" else "C"}.UTF-8";
