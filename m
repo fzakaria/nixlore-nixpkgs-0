@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] khal: 0.14.0 -> 0.14.1
-Date: Sun, 23 Aug 2026 17:00:59 +0000
-Message-ID: <555798.patch.fbdaa784103d@nixpkgs.nixlore.dev>
-In-Reply-To: <555798@nixpkgs.nixlore.dev>
-References: <555798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {banjo,mariokart64,starfox64,zelda64}recomp: fix clobber
+Date: Sun, 23 Aug 2026 17:04:15 +0000
+Message-ID: <555784.c5387225074@nixpkgs.nixlore.dev>
+In-Reply-To: <555784@nixpkgs.nixlore.dev>
+References: <555784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555798/commits/fbdaa784103d17de272e2474c5bb59d882ab0915
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555784#issuecomment-5387225074
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kh/khal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/kh/khal/package.nix b/pkgs/by-name/kh/khal/package.nix
-index f7fe9c68e474..95213d1d1a9b 100644
---- a/pkgs/by-name/kh/khal/package.nix
-+++ b/pkgs/by-name/kh/khal/package.nix
-@@ -10,14 +10,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "khal";
--  version = "0.14.0";
-+  version = "0.14.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pimutils";
-     repo = "khal";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ltb2c9p/kD0PtYnLxRIm/SNlg+W+Vca6JSA7BahZ9uQ=";
-+    hash = "sha256-d+6D5TuHoIhn/cmp5tHSFlKoaMulkEiqB+sfXcmZ2AE=";
-   };
- 
-   build-system = with python3Packages; [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555784`
+Commit: `c7a306f51515674788727d45198772b7084fb024`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- mariokart64recomp
+- starfox64recomp
+
+  :white_check_mark: 2 packages built:
+
+- banjorecomp
+- zelda64recomp
