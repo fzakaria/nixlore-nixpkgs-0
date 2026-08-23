@@ -1,39 +1,43 @@
 From: =?utf-8?q?Tom=C3=A1s_Rivera?= <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] anewer: add nix-update-script
-Date: Sun, 23 Aug 2026 12:31:49 +0000
-Message-ID: <555730.patch.9e4ba9824fb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] anewer: 0.1.6 -> 0.2.1
+Date: Sun, 23 Aug 2026 12:31:50 +0000
+Message-ID: <555730.patch.300750334563@nixpkgs.nixlore.dev>
 In-Reply-To: <555730@nixpkgs.nixlore.dev>
 References: <555730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555730/commits/9e4ba9824fb07905e699f74a5dd02974ab4c2b2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555730/commits/3007503345636d8dea977e0a2ed999dedad658f8
 X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/anewer/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/an/anewer/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/an/anewer/package.nix b/pkgs/by-name/an/anewer/package.nix
-index 219373d5b171..b604e9927143 100644
+index b604e9927143..d04ed399a368 100644
 --- a/pkgs/by-name/an/anewer/package.nix
 +++ b/pkgs/by-name/an/anewer/package.nix
-@@ -3,6 +3,7 @@
-   rustPlatform,
-   fetchFromGitHub,
-   versionCheckHook,
-+  nix-update-script,
- }:
+@@ -8,16 +8,16 @@
  
  rustPlatform.buildRustPackage (finalAttrs: {
-@@ -22,6 +23,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "anewer";
+-  version = "0.1.6";
++  version = "0.2.1";
  
-   nativeInstallCheckInputs = [ versionCheckHook ];
+   src = fetchFromGitHub {
+     owner = "ysf";
+     repo = "anewer";
+-    tag = finalAttrs.version;
+-    sha256 = "181mi674354bddnq894yyq587w7skjh35vn61i41vfi6lqz5dy3d";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-FyK0AvwGAFmxswrf42ZBzYCZdZ7X0goQRCUpqFOTD9o=";
+   };
  
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Append lines from stdin to a file if they don't already exist in the file";
-     mainProgram = "anewer";
+-  cargoHash = "sha256-ojgm5LTOOhnGS7tUD1UUktviivp68u0c06gIJNhEO1E=";
++  cargoHash = "sha256-7qOfGHS9WPsdBUOjWztkIrkr+krfw84aEf9+5fvmhXM=";
+ 
+   doInstallCheck = true;
+ 
