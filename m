@@ -1,19 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.casttube: migrate to pyproject
-Date: Sun, 23 Aug 2026 06:41:14 +0000
-Message-ID: <527333.r5001825978@nixpkgs.nixlore.dev>
-In-Reply-To: <527333@nixpkgs.nixlore.dev>
-References: <527333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.chacha20poly1305: migrate to pyproject, fix license
+Date: Sun, 23 Aug 2026 09:23:17 +0000
+Message-ID: <527328.r5002077295@nixpkgs.nixlore.dev>
+In-Reply-To: <527328@nixpkgs.nixlore.dev>
+References: <527328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527333#pullrequestreview-5001825978
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527328#pullrequestreview-5002077295
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, untested. Thanks!
-
-Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
+Reviewed-by: qweered <qweered@users.noreply.github.com>
