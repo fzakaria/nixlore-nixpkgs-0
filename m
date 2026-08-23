@@ -1,46 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] greenlight: init at 3.8.2.4; nixos/greenlight: init
-Date: Sun, 23 Aug 2026 17:29:22 +0000
-Message-ID: <550046.c5387421698@nixpkgs.nixlore.dev>
-In-Reply-To: <550046@nixpkgs.nixlore.dev>
-References: <550046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskell.compiler.ghc966DebianBinary: bootstrap natively on riscv64-linux
+Date: Sun, 23 Aug 2026 19:23:05 +0000
+Message-ID: <549823.rc3839379030@nixpkgs.nixlore.dev>
+In-Reply-To: <549823.rc3838926809@nixpkgs.nixlore.dev>
+References: <549823@nixpkgs.nixlore.dev> <549823.rc3838926809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550046#issuecomment-5387421698
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549823#discussion_r3839379030
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -933,7 +933,11 @@ lib.fix (
+> [...]
+>            mkdir -p $doc
+>          ''}
+> -        ${optionalString enableSeparateDataOutput "mkdir -p $data"}
+> +        ${optionalString enableSeparateDataOutput "mkdir -p $data"}${
+> +          optionalString (enableSeparateBinOutput && stdenv.hostPlatform.isRiscV64) ''
+> +            find "$bin" -type f -exec remove-references-to -t "$out" {} +
+> +          ''
+> +        }
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
-
-Command: `nixpkgs-review pr 550046 -p nixosTests.greenlight`
-Commit: [`ed247c89d6893fab981a2f9e72ebfde316bcdac0`](https://github.com/NixOS/nixpkgs/commit/ed247c89d6893fab981a2f9e72ebfde316bcdac0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ed247c89d6893fab981a2f9e72ebfde316bcdac0..pull/550046/head))
-Merge: [`15ef656ff7b7d5c33098d2d1efc3d0fb2c5ca87a`](https://github.com/NixOS/nixpkgs/commit/15ef656ff7b7d5c33098d2d1efc3d0fb2c5ca87a)
-
-Triggered by @lucasew (15693688)
-Logs: https://github.com/lucasew/nixpkgs-review-gha/actions/runs/32653487423/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 test built:
-
-- nixosTests.greenlight
-
----
-### `aarch64-linux`
-:grey_question: 1 package not supported on this runner:
-
-- nixosTests.greenlight
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:grey_question: 1 package not supported on this runner:
-
-- nixosTests.greenlight
+I just saw your comment here, and `haskellPackages.yaml` is indeed broken. So the cause is likely https://gitlab.haskell.org/ghc/ghc/-/issues/26770, which was fixed by [this commit](https://gitlab.haskell.org/ghc/ghc/-/commit/b18b2c42c32488ad6d3480a56a1fcd753cad2023) in GHC 9.12. Can the commit be backported to GHC 9.10?
