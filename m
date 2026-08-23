@@ -1,53 +1,15 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/18] bcachefs-tools: 1.38.8 -> 1.39.1
-Date: Sun, 23 Aug 2026 13:17:21 +0000
-Message-ID: <555742.patch.930c29f5f312@nixpkgs.nixlore.dev>
-In-Reply-To: <555742@nixpkgs.nixlore.dev>
-References: <555742@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/40] Merge master into staging-nixos
+Date: Sun, 23 Aug 2026 13:17:22 +0000
+Message-ID: <555741.patch.b52fcf751bd2@nixpkgs.nixlore.dev>
+In-Reply-To: <555741@nixpkgs.nixlore.dev>
+References: <555741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555742/commits/930c29f5f3120f91d7b98da73c90a80b3e59ab0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555741/commits/b52fcf751bd2ad4e90c89d9f373c86311fbff516
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://evilpiepirate.org/git/bcachefs-tools.git/tree/Changelog.mdwn
-(cherry picked from commit a3f12504d299d8c35e2e1f9799fadb3b6e4d0c03)
----
- pkgs/by-name/bc/bcachefs-tools/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index df6584b1433a..79f2831f6f52 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -31,18 +31,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bcachefs-tools";
--  version = "1.38.8";
-+  version = "1.39.1";
- 
-   src = fetchFromGitHub {
-     owner = "koverstreet";
-     repo = "bcachefs-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9sDE7ua3WMCfV9ZbwQdAbpatv2IhvcwHzzPr+/l2au0=";
-+    hash = "sha256-KJBzVbK5DL+ZK27Oyyn8vCWRQUHrIAelrex1oX+fWq4=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-F1+FeAlYSqOxeWJI8vHShpXrOZqYXjNGvty/s6f6u8w=";
-+    hash = "sha256-Yb2DaFLuhAkwYED+s9SRKsjxluWoES4RSvKPKfd/kyE=";
-   };
- 
-   postPatch = ''
-@@ -159,6 +159,5 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
-     platforms = lib.platforms.linux;
-     mainProgram = "bcachefs";
--    broken = stdenv.hostPlatform.isi686; # error: stack smashing detected
-   };
- })
+[nixlore: commit b52fcf751bd2ad4e90c89d9f373c86311fbff516 is a merge and has no patch of its own.]
