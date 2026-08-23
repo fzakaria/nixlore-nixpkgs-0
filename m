@@ -1,54 +1,44 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] python3Packages.anyio: Fetch patch for test_keyboard_interrupt_does_not_resume_test timeout
-Date: Sun, 23 Aug 2026 23:50:51 +0000
-Message-ID: <555900.patch.27f0b4544fdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] python3Packages.shtab: 1.9.2 -> 1.11.0
+Date: Sun, 23 Aug 2026 23:50:52 +0000
+Message-ID: <555900.patch.ae380da2fc02@nixpkgs.nixlore.dev>
 In-Reply-To: <555900@nixpkgs.nixlore.dev>
 References: <555900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/27f0b4544fdd06b26cdd30885d21611fafaa11ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/ae380da2fc02924ff4adbca957e67ebbe12f4456
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/anyio/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+Diff: https://github.com/tqdm/shtab/compare/v1.9.2...v1.11.0
 
-diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
-index 616b07091526..0fde9aa4637a 100644
---- a/pkgs/development/python-modules/anyio/default.nix
-+++ b/pkgs/development/python-modules/anyio/default.nix
-@@ -3,6 +3,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
-   pythonOlder,
+Release note for v1.9.3: https://github.com/tqdm/shtab/releases/tag/v1.9.3
+Release note for v1.10.0: https://github.com/tqdm/shtab/releases/tag/v1.10.0
+Release note for v1.11.0: https://github.com/tqdm/shtab/releases/tag/v1.11.0
+---
+ pkgs/development/python-modules/shtab/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/shtab/default.nix b/pkgs/development/python-modules/shtab/default.nix
+index 605f1b5d8138..5f62f1fa7e21 100644
+--- a/pkgs/development/python-modules/shtab/default.nix
++++ b/pkgs/development/python-modules/shtab/default.nix
+@@ -12,14 +12,14 @@
  
-   # build-system
-@@ -42,6 +43,14 @@ buildPythonPackage rec {
-     hash = "sha256-MEU0c8/NI1vlyNtBsg/hGLv6DR619ZqoZzNY1eJLEWM=";
+ buildPythonPackage (finalAttrs: {
+   pname = "shtab";
+-  version = "1.9.2";
++  version = "1.11.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tqdm";
+     repo = "shtab";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-+9M0IfiD5CJcg4AHqCfq1UON/E63etwzvx7Gc82H0PE=";
++    hash = "sha256-mbki7g0BuMfrSa107nXuvySbxp1AVhGfWFJSVQe6sYE=";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      name = "0001-anyio-Fixed-timeout-in-test_keyboard_interrupt_does_not_resume_test.patch";
-+      url = "https://github.com/agronholm/anyio/commit/61af6c65c4f047fe5f2d71ca0d4983537a18950c.patch";
-+      hash = "sha256-xSyoq7B4u9ygc/fZGDyF5uHhZud8IQ84Yb+/C1oL8WM=";
-+    })
-+  ];
-+
-   build-system = [ setuptools-scm ];
- 
-   dependencies = [
-@@ -92,8 +101,6 @@ buildPythonPackage rec {
-     #  3 second timeout expired
-     "test_keyboardinterrupt_during_test"
-     "test_dynamic_async_fixture_access_does_not_hang"
--    # 5 second timeout expires on weak hardware
--    "test_keyboard_interrupt_does_not_resume_test"
-     # racy with high thread count, see https://github.com/NixOS/nixpkgs/issues/448125
-     "test_multiple_threads"
- 
+   nativeBuildInputs = [
