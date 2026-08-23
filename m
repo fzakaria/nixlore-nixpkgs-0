@@ -1,50 +1,78 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.keyd: migrate to runTest
-Date: Sun, 23 Aug 2026 05:17:53 +0000
-Message-ID: <555623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.keyd: migrate to runTest
+Date: Sun, 23 Aug 2026 05:17:54 +0000
+Message-ID: <555623.patch.6daaac82bbd1@nixpkgs.nixlore.dev>
+In-Reply-To: <555623@nixpkgs.nixlore.dev>
+References: <555623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555623/commits/6daaac82bbd122a7ed8dd7325eb166e48c930c74
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+removed lib as it was unused and formatting would fail with it...
 
-no rebuilds, part of https://github.com/NixOS/nixpkgs/issues/386873
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555623
-base-commit: 5cd9194546953512e060082a5d045ca34e4490d0
+ nixos/tests/all-tests.nix |  5 ++++-
+ nixos/tests/keyd.nix      | 14 ++++++--------
+ 2 files changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 0e4e2fa3447f..47c566171e56 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -912,7 +912,10 @@ in
+   keter = runTest ./keter.nix;
+   kexec = runTest ./kexec.nix;
+   keycloak = discoverTests (import ./keycloak.nix);
+-  keyd = handleTest ./keyd.nix { };
++  keyd = import ./keyd.nix {
++    inherit pkgs runTest;
++    inherit (pkgs) lib;
++  };
+   keymap = import ./keymap.nix {
+     inherit pkgs runTest;
+     inherit (pkgs) lib;
+diff --git a/nixos/tests/keyd.nix b/nixos/tests/keyd.nix
+index 7dc07568be0c..81576fac2346 100644
+--- a/nixos/tests/keyd.nix
++++ b/nixos/tests/keyd.nix
+@@ -1,12 +1,10 @@
+ # The test template is taken from the `./keymap.nix`
+ {
+-  system ? builtins.currentSystem,
+-  config ? { },
+-  pkgs ? import ../.. { inherit system config; },
++  pkgs,
++  runTest,
++  lib,
+ }:
+ 
+-with import ../lib/testing-python.nix { inherit system pkgs; };
+-
+ let
+   readyFile = "/tmp/readerReady";
+   resultFile = "/tmp/readerResult";
+@@ -29,8 +27,8 @@ let
+   mkKeyboardTest =
+     name:
+     { default, test }:
+-    with pkgs.lib;
+-    makeTest {
++
++    runTest {
+       inherit name;
+ 
+       nodes.machine = {
+@@ -72,7 +70,7 @@ let
+     };
+ 
+ in
+-pkgs.lib.mapAttrs mkKeyboardTest {
++lib.mapAttrs mkKeyboardTest {
+   swap-ab_and_ctrl-as-shift = {
+     test.press = [
+       "a"
