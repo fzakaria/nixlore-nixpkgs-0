@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/32] labwc: 0.20.1 -> 0.20.2
-Date: Sun, 23 Aug 2026 03:13:30 +0000
-Message-ID: <555599.patch.08de31a95393@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/32] chsrc: 0.2.6 -> 0.2.7
+Date: Sun, 23 Aug 2026 03:13:31 +0000
+Message-ID: <555599.patch.dcf3c09b4a85@nixpkgs.nixlore.dev>
 In-Reply-To: <555599@nixpkgs.nixlore.dev>
 References: <555599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555599/commits/08de31a95393d6fdbf26ade5f5de462d03744bf7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555599/commits/dcf3c09b4a85ccf97ac5649d48708e76a705cef0
 X-GitHub-Login: maxbrunet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/la/labwc/package.nix | 4 ++--
+ pkgs/by-name/ch/chsrc/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/la/labwc/package.nix b/pkgs/by-name/la/labwc/package.nix
-index 44de740f5c71..aba9e2e6b50c 100644
---- a/pkgs/by-name/la/labwc/package.nix
-+++ b/pkgs/by-name/la/labwc/package.nix
-@@ -31,13 +31,13 @@
+diff --git a/pkgs/by-name/ch/chsrc/package.nix b/pkgs/by-name/ch/chsrc/package.nix
+index 557654e066bb..b205e0e2875c 100644
+--- a/pkgs/by-name/ch/chsrc/package.nix
++++ b/pkgs/by-name/ch/chsrc/package.nix
+@@ -7,13 +7,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "labwc";
--  version = "0.20.1";
-+  version = "0.20.2";
+   pname = "chsrc";
+-  version = "0.2.6";
++  version = "0.2.7";
  
    src = fetchFromGitHub {
-     owner = "labwc";
-     repo = "labwc";
-     tag = finalAttrs.version;
--    hash = "sha256-1LINOZsdN5btT0VQvUwYXbSjuKdQdbkaI062OYAJSiE=";
-+    hash = "sha256-gKix9UW4np6fMoMZgHN9G4opwbPkT6ax5G5ZWQCzYio=";
+     owner = "RubyMetric";
+     repo = "chsrc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-7vG/E1AtT/SqYI5VvE4bO3KWB867z5BHpo3vCL1M4jI=";
++    hash = "sha256-8GSsxFrZSQkJvJVsBTlCQFY5a2tG92CZVCWameRBEVY=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [ texinfo ];
