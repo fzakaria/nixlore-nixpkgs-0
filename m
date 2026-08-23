@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gsmlib: fix version, license; modernize
-Date: Sun, 23 Aug 2026 03:44:44 +0000
-Message-ID: <555582.merged.1787456684@nixpkgs.nixlore.dev>
-In-Reply-To: <555582@nixpkgs.nixlore.dev>
-References: <555582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] virtualbox: 7.2.14 -> 7.2.16
+Date: Sun, 23 Aug 2026 03:45:09 +0000
+Message-ID: <555603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555582
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555603
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b214772909c1b9186fa79ac0bf38327e1a388a8.
+Bot-based backport to `release-26.05`, triggered by a label in #554339.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555603
+base-commit: bd7351040c56dccb01c4481796d4f9dafd50558b
