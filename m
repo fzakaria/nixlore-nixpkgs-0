@@ -1,15 +1,81 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.314.2 -> 0.314.3
-Date: Sun, 23 Aug 2026 11:14:50 +0000
-Message-ID: <555711.merged.1787483690@nixpkgs.nixlore.dev>
-In-Reply-To: <555711@nixpkgs.nixlore.dev>
-References: <555711@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild-ng: `build-vm` & `build-image` doesn't respect `--specialisation`
+Date: Sun, 23 Aug 2026 11:16:01 +0000
+Message-ID: <555715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555711
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555715
+X-GitHub-Login: DerRockWolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15ed4462d2647cf36a7080ac9f529577fcda18be.
+### Nixpkgs version
+
+- Unstable (26.11)
+
+### Describe the bug
+
+`nixos-rebuild build-vm`, `nixos-rebuild build-vm-with-bootloader` & `nixos-rebuild build-image` don't respect the `--specialisation` flag
+
+### Steps to reproduce
+
+`nixos-rebuild build-vm --flake . --specialisation niri -v`
+outputs:
+```
+debug: nixos_rebuild.process: calling run with args=['nix', '--extra-experimental-features', 'nix-command flakes', 'build', '--print-out-paths', '/etc/nixos/dotfiles/internal#nixosConfigurations."framework".config.system.build.vm', '-v'], kwargs={'stdout': -1}, env=None, append_local_env=None
+```
+
+### Expected behaviour
+
+It should build the specialized configuration:
+
+```
+debug: nixos_rebuild.process: calling run with args=['nix', '--extra-experimental-features', 'nix-command flakes', 'build', '--print-out-paths', '/etc/nixos/dotfiles/internal#nixosConfigurations."framework".config.specialisation.niri.configuration.system.build.vm', '-v'], kwargs={'stdout': -1}, env=None, append_local_env=None
+```
+
+So `config.specialisation.NAME.configuration.system.build.vm` instead of `config.system.build.vm`
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+-
+
+### Notify maintainers
+
+@thiagokokada
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/555715
