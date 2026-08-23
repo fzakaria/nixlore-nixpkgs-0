@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kmscon: enforce that at least one monospace font exists
-Date: Sun, 23 Aug 2026 09:01:49 +0000
-Message-ID: <555476.c5385193491@nixpkgs.nixlore.dev>
-In-Reply-To: <555476@nixpkgs.nixlore.dev>
-References: <555476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: fix byte-code never being loaded
+Date: Sun, 23 Aug 2026 09:05:57 +0000
+Message-ID: <555065.c5385209653@nixpkgs.nixlore.dev>
+In-Reply-To: <555065@nixpkgs.nixlore.dev>
+References: <555065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555476#issuecomment-5385193491
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555065#issuecomment-5385209653
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How? At least the default freetype renderer uses fc-match monospace which returned garbage on my headless machine. I am not sure if that is the result of a totally crooked fontconfig or just a result of that being the only font available for some reason I did not dig deeper. Maybe the pango renderer can fallback to the kernel inbuilt font, not sure.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555065`
+Commit: `d8946735228edbc9132b97d4a1c5106b34042a3a`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- cve-bin-tool
+- google-cloud-sdk
+- google-cloud-sdk-gce
