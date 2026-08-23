@@ -1,38 +1,39 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python3Packages.shtab: use versionCheckHook
-Date: Sun, 23 Aug 2026 23:51:19 +0000
-Message-ID: <555900.patch.c6065371e239@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python3Packages.uv-dynamic-versioning: add gitMinimal to nativeCheckInputs
+Date: Sun, 23 Aug 2026 23:51:20 +0000
+Message-ID: <555900.patch.1c04b95b22d1@nixpkgs.nixlore.dev>
 In-Reply-To: <555900@nixpkgs.nixlore.dev>
 References: <555900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/c6065371e239d91e75f016a5833b379b079c425c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/1c04b95b22d1c920d96b34d53d5bfd4126b37a70
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This wasn't needed before because gitpython previously propagated it.
 ---
- pkgs/development/python-modules/shtab/default.nix | 2 ++
+ .../python-modules/uv-dynamic-versioning/default.nix            | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/shtab/default.nix b/pkgs/development/python-modules/shtab/default.nix
-index 213e69894e7b..e6a8548f8a64 100644
---- a/pkgs/development/python-modules/shtab/default.nix
-+++ b/pkgs/development/python-modules/shtab/default.nix
-@@ -8,6 +8,7 @@
-   pytest-cov-stub,
-   setuptools,
-   setuptools-scm,
-+  versionCheckHook,
-   bashInteractive,
-   fish,
-   zsh,
-@@ -36,6 +37,7 @@ buildPythonPackage (finalAttrs: {
-     fish
-     pytestCheckHook
-     pytest-cov-stub
-+    versionCheckHook
-     zsh
-   ];
+diff --git a/pkgs/development/python-modules/uv-dynamic-versioning/default.nix b/pkgs/development/python-modules/uv-dynamic-versioning/default.nix
+index 178ab5803106..1757e399c7cc 100644
+--- a/pkgs/development/python-modules/uv-dynamic-versioning/default.nix
++++ b/pkgs/development/python-modules/uv-dynamic-versioning/default.nix
+@@ -12,6 +12,7 @@
+   tomlkit,
  
+   # tests
++  gitMinimal,
+   gitpython,
+   pytestCheckHook,
+   writableTmpDirAsHomeHook,
+@@ -52,6 +53,7 @@ buildPythonPackage rec {
+   '';
+ 
+   nativeCheckInputs = [
++    gitMinimal
+     gitpython
+     pytestCheckHook
+     writableTmpDirAsHomeHook
