@@ -1,54 +1,30 @@
-From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] katex: add simple package test
-Date: Sun, 23 Aug 2026 11:41:29 +0000
-Message-ID: <555719.patch.3f151bc64078@nixpkgs.nixlore.dev>
-In-Reply-To: <555719@nixpkgs.nixlore.dev>
-References: <555719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacetimedb: 2.8.1 -> 2.8.3
+Date: Sun, 23 Aug 2026 11:43:10 +0000
+Message-ID: <555592.c5385812768@nixpkgs.nixlore.dev>
+In-Reply-To: <555592@nixpkgs.nixlore.dev>
+References: <555592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555719/commits/3f151bc6407835161c9924b582462407670ab32e
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555592#issuecomment-5385812768
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/katex/package.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+@akotro wants to merge this PR.
 
-diff --git a/pkgs/by-name/ka/katex/package.nix b/pkgs/by-name/ka/katex/package.nix
-index 62e2bd238af9..321763398606 100644
---- a/pkgs/by-name/ka/katex/package.nix
-+++ b/pkgs/by-name/ka/katex/package.nix
-@@ -10,6 +10,7 @@
-   makeBinaryWrapper,
-   nix-update-script,
-   versionCheckHook,
-+  runCommand,
- }:
- 
- let
-@@ -60,7 +61,22 @@ stdenv.mkDerivation (finalAttrs: {
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    updateScript = nix-update-script { };
-+
-+    tests = {
-+      mathml =
-+        runCommand "simple-mathml-output-test"
-+          {
-+            nativeBuildInputs = [ finalAttrs.finalPackage ];
-+          }
-+          ''
-+            echo "1+2" | katex -F mathml --output test.html
-+            grep -q "<semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn></mrow>" test.html
-+            touch $out
-+          '';
-+    };
-+  };
- 
-   meta = {
-     changelog = "https://github.com/KaTeX/KaTeX/releases/tag/v${finalAttrs.version}";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: akotro is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: akotro is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
