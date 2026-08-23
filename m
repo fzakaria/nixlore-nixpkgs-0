@@ -1,48 +1,76 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] files-cli: modernize
-Date: Sun, 23 Aug 2026 06:59:46 +0000
-Message-ID: <555648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] files-cli: modernize
+Date: Sun, 23 Aug 2026 06:59:47 +0000
+Message-ID: <555648.patch.c72ae9e9cfe7@nixpkgs.nixlore.dev>
+In-Reply-To: <555648@nixpkgs.nixlore.dev>
+References: <555648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555648/commits/c72ae9e9cfe7124dcdcc17e81cb98bc0c0ff6215
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555648
-base-commit: e41ed3159094cedecbf018bcf0ee859da1b0fb58
+ pkgs/by-name/fi/files-cli/package.nix | 25 +++++--------------------
+ 1 file changed, 5 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/by-name/fi/files-cli/package.nix b/pkgs/by-name/fi/files-cli/package.nix
+index a5b595c60674..896989ea9a21 100644
+--- a/pkgs/by-name/fi/files-cli/package.nix
++++ b/pkgs/by-name/fi/files-cli/package.nix
+@@ -2,18 +2,19 @@
+   lib,
+   fetchFromGitHub,
+   buildGoModule,
+-  testers,
+-  files-cli,
++  versionCheckHook,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+   pname = "files-cli";
+   version = "2.15.448";
+ 
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     repo = "files-cli";
+     owner = "files-com";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-blOBJWst/SYrf/POXM1hNrCr86SM+LBdEVewE0ej1CA=";
+   };
+ 
+@@ -21,28 +22,12 @@ buildGoModule (finalAttrs: {
+ 
+   ldflags = [
+     "-s"
+-    "-w"
+     "-X main.version=${finalAttrs.version}"
+   ];
+ 
++  nativeInstallCheckInputs = [ versionCheckHook ];
+   doInstallCheck = true;
+ 
+-  installCheckPhase = ''
+-    runHook preInstallCheck
+-
+-    $out/bin/files-cli --help
+-
+-    runHook postInstallCheck
+-  '';
+-
+-  passthru.tests = {
+-    version = testers.testVersion {
+-      package = files-cli;
+-      command = "files-cli -v";
+-      version = "files-cli version ${finalAttrs.version}";
+-    };
+-  };
+-
+   meta = {
+     description = "Files.com Command Line App for Windows, Linux, and macOS";
+     homepage = "https://developers.files.com";
