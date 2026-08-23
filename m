@@ -1,49 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyisbn: migrate to finalAttrs
-Date: Sun, 23 Aug 2026 08:11:23 +0000
-Message-ID: <555669.patch.1c0d906a78f4@nixpkgs.nixlore.dev>
-In-Reply-To: <555669@nixpkgs.nixlore.dev>
-References: <555669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] biome: expose json schema over `passthru.jsonschema`
+Date: Sun, 23 Aug 2026 08:11:32 +0000
+Message-ID: <555670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555669/commits/1c0d906a78f40e2f57c796e81f05fe6e1dcb6296
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555670
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyisbn/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #549232.
 
-diff --git a/pkgs/development/python-modules/pyisbn/default.nix b/pkgs/development/python-modules/pyisbn/default.nix
-index c831b45eb56e..0d9b1a1a5ca4 100644
---- a/pkgs/development/python-modules/pyisbn/default.nix
-+++ b/pkgs/development/python-modules/pyisbn/default.nix
-@@ -8,13 +8,13 @@
-   uv-build,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pyisbn";
-   version = "1.4.3";
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-qPOS8G/ZUqH23mvhSKcs93s8UfpXIxIc0cIgGvRjpbM=";
-   };
- 
-@@ -36,8 +36,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python module for working with 10- and 13-digit ISBNs";
-     homepage = "https://github.com/JNRowe/pyisbn";
--    changelog = "https://github.com/JNRowe/pyisbn/releases/tag/v${version}";
-+    changelog = "https://github.com/JNRowe/pyisbn/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl3Plus;
-     maintainers = [ ];
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555670
+base-commit: 501248a80b1523b4b73229791fd8ffa4144e2e83
