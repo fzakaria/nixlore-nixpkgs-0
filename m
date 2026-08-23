@@ -1,81 +1,102 @@
 From: "stefan" <stefan.r.boca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.htpy: init at 26.5.1
-Date: Sun, 23 Aug 2026 06:20:46 +0000
-Message-ID: <555638.patch.6e8833bdb582@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] {python3Packages.,}oidc-provider-mock: init at 0.4.8
+Date: Sun, 23 Aug 2026 06:20:47 +0000
+Message-ID: <555638.patch.df4c0db1ef47@nixpkgs.nixlore.dev>
 In-Reply-To: <555638@nixpkgs.nixlore.dev>
 References: <555638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555638/commits/6e8833bdb5825b7321c3620f6438b61a91c55b20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555638/commits/df4c0db1ef47cb586120c9a917239fb6bc20e46b
 X-GitHub-Login: stefanboca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/htpy/default.nix           | 42 +++++++++++++++++++
+ .../by-name/oi/oidc-provider-mock/package.nix |  2 +
+ .../oidc-provider-mock/default.nix            | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/htpy/default.nix
+ 3 files changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/oi/oidc-provider-mock/package.nix
+ create mode 100644 pkgs/development/python-modules/oidc-provider-mock/default.nix
 
-diff --git a/pkgs/development/python-modules/htpy/default.nix b/pkgs/development/python-modules/htpy/default.nix
+diff --git a/pkgs/by-name/oi/oidc-provider-mock/package.nix b/pkgs/by-name/oi/oidc-provider-mock/package.nix
 new file mode 100644
-index 000000000000..9c7fb63bfe0c
+index 000000000000..b5589991efc7
 --- /dev/null
-+++ b/pkgs/development/python-modules/htpy/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/oi/oidc-provider-mock/package.nix
+@@ -0,0 +1,2 @@
++{ python3Packages }:
++python3Packages.toPythonApplication python3Packages.oidc-provider-mock
+diff --git a/pkgs/development/python-modules/oidc-provider-mock/default.nix b/pkgs/development/python-modules/oidc-provider-mock/default.nix
+new file mode 100644
+index 000000000000..a1a5713e75b7
+--- /dev/null
++++ b/pkgs/development/python-modules/oidc-provider-mock/default.nix
+@@ -0,0 +1,53 @@
 +{
 +  buildPythonPackage,
 +  fetchPypi,
 +  lib,
 +
 +  # build-system
-+  setuptools,
-+  setuptools-scm,
++  hatchling,
 +  # dependencies
-+  markupsafe,
++  authlib,
++  flask,
++  htpy,
++  httpx2,
++  joserfc,
++  pydantic,
++  pyyaml,
 +  typing-extensions,
++  uvicorn,
 +}:
 +buildPythonPackage (finalAttrs: {
-+  pname = "htpy";
-+  version = "26.5.1";
++  pname = "oidc-provider-mock";
++  version = "0.4.8";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-Q6NlwfxnAJTaeBuSOIMBkznOwDE5fWHV/l+OLyJ4tj4=";
++    pname = "oidc_provider_mock";
++    inherit (finalAttrs) version;
++    hash = "sha256-6uNUIk59cp+sSuG/8W3k/Hrl91+cNnAgXnTPY2AuBN4=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
++  build-system = [ hatchling ];
 +  dependencies = [
-+    markupsafe
++    authlib
++    flask
++    htpy
++    httpx2
++    joserfc
++    pydantic
++    pyyaml
 +    typing-extensions
++    uvicorn
 +  ];
 +
-+  pythonImportsCheck = [ "htpy" ];
++  pythonImportsCheck = [ "oidc_provider_mock" ];
 +
 +  meta = {
-+    description = "Library that makes writing HTML in plain Python fun and efficient, without a template language";
-+    homepage = "https://htpy.dev/";
++    description = "A mock OpenID Provider server to test and develop OpenID Connect authentication";
++    homepage = "https://github.com/geigerzaehler/oidc-provider-mock";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ stefanboca ];
++    mainProgram = "oidc-provider-mock";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c2d398202ea5..b5a2efc0883b 100644
+index b5a2efc0883b..d49aedba990d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7935,6 +7935,8 @@ self: super: with self; {
+@@ -12659,6 +12659,8 @@ self: super: with self; {
  
-   htmltools = callPackage ../development/python-modules/htmltools { };
+   oic = callPackage ../development/python-modules/oic { };
  
-+  htpy = callPackage ../development/python-modules/htpy { };
++  oidc-provider-mock = callPackage ../development/python-modules/oidc-provider-mock { };
 +
-   htseq = callPackage ../development/python-modules/htseq { };
+   oinker = callPackage ../development/python-modules/oinker { };
  
-   httmock = callPackage ../development/python-modules/httmock { };
+   okonomiyaki = callPackage ../development/python-modules/okonomiyaki { };
