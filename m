@@ -1,27 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pokemmo-installer: drop, pokemmo: init at 32920
-Date: Sun, 23 Aug 2026 22:29:34 +0000
-Message-ID: <554418.rc3839767703@nixpkgs.nixlore.dev>
-In-Reply-To: <554418.rc3837648795@nixpkgs.nixlore.dev>
-References: <554418@nixpkgs.nixlore.dev> <554418.rc3837648795@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.eio:_1.4_=E2=86=92_1.5?=
+Date: Sun, 23 Aug 2026 23:26:11 +0000
+Message-ID: <554329.c5389068941@nixpkgs.nixlore.dev>
+In-Reply-To: <554329@nixpkgs.nixlore.dev>
+References: <554329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554418#discussion_r3839767703
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554329#issuecomment-5389068941
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/pokemmo/package.nix b/pkgs/by-name/po/pokemmo/package.nix
-> @@ -0,0 +1,208 @@
-> [...]
-> +  stdenvNoCC,
-> +  undmg,
-> +  unzip,
-> +  wayland,
-> +}:
-> +
-> +let
-> +  gtk = gtk3;
+The SuperSandroBot is just posting the messages and has the token. It is doing nothing on itself and without my doing.
 
-IMO, it's still useful for future upgrades.
+aarch64-darwin just fails in the sandbox which is a common problem.
