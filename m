@@ -1,47 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] acli: 1.3.23-stable -> 1.3.29-stable
-Date: Sun, 23 Aug 2026 15:28:37 +0000
-Message-ID: <555776.patch.16c5fa2d9264@nixpkgs.nixlore.dev>
-In-Reply-To: <555776@nixpkgs.nixlore.dev>
-References: <555776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vim: 9.2.0782 -> 9.2.0995
+Date: Sun, 23 Aug 2026 15:28:51 +0000
+Message-ID: <555777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555776/commits/16c5fa2d9264fd8b73baaca6f03bab3667180fea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555777
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ac/acli/sources.json | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Updates Vim to 9.2.0995, fixing CVE-2026-73070 through CVE-2026-73078.
 
-diff --git a/pkgs/by-name/ac/acli/sources.json b/pkgs/by-name/ac/acli/sources.json
-index 003455632aa1..06cea8c08c88 100644
---- a/pkgs/by-name/ac/acli/sources.json
-+++ b/pkgs/by-name/ac/acli/sources.json
-@@ -1,17 +1,17 @@
- {
--  "version": "1.3.23-stable",
-+  "version": "1.3.29-stable",
-   "sources": {
-     "aarch64-darwin": {
--      "url": "https://acli.atlassian.com/darwin/1.3.23-stable/acli_1.3.23-stable_darwin_arm64.tar.gz",
--      "sha256": "af78f7bb06b137ddab785257fb74367ac3304629c7d240af0117a700c7b56b64"
-+      "url": "https://acli.atlassian.com/darwin/1.3.29-stable/acli_1.3.29-stable_darwin_arm64.tar.gz",
-+      "sha256": "b2f6343d13ac8f3c32ea1043aba8317876d845662967793eb00016a2e5b5cf79"
-     },
-     "aarch64-linux": {
--      "url": "https://acli.atlassian.com/linux/1.3.23-stable/acli_1.3.23-stable_linux_arm64.tar.gz",
--      "sha256": "5d4e8580cf2aae681bc02bb4f61c8a62f3efa8fa2b051b3a5f4f560a90279a60"
-+      "url": "https://acli.atlassian.com/linux/1.3.29-stable/acli_1.3.29-stable_linux_arm64.tar.gz",
-+      "sha256": "cea39c4eb90c65d8d0cafc869a75fa3b6afaaf4573f8da650f4ae73801f8ec46"
-     },
-     "x86_64-linux": {
--      "url": "https://acli.atlassian.com/linux/1.3.23-stable/acli_1.3.23-stable_linux_amd64.tar.gz",
--      "sha256": "1678a6d0ac36904b1b7788191b5740962a3dc8694aa6f3eee9ccd8f4774996e5"
-+      "url": "https://acli.atlassian.com/linux/1.3.29-stable/acli_1.3.29-stable_linux_amd64.tar.gz",
-+      "sha256": "8dcfc7bcf9dc788e7143e93d74445310094977ba1bad2513c6c613460851d34e"
-     }
-   }
- }
+Upstream changes: https://github.com/vim/vim/compare/v9.2.0782...v9.2.0995
+
+Upstream security advisories: [CVE-2026-73070](https://github.com/vim/vim/security/advisories/GHSA-49m8-wwxj-mr69), [CVE-2026-73071](https://github.com/vim/vim/security/advisories/GHSA-69ch-22ch-r887), [CVE-2026-73072](https://github.com/vim/vim/security/advisories/GHSA-9jqx-hgpr-6v64), [CVE-2026-73073](https://github.com/vim/vim/security/advisories/GHSA-cx73-phcg-3j5g), [CVE-2026-73074](https://github.com/vim/vim/security/advisories/GHSA-hm4g-pjfx-m27j), [CVE-2026-73075](https://github.com/vim/vim/security/advisories/GHSA-pmvp-6rcj-98p4), [CVE-2026-73076](https://github.com/vim/vim/security/advisories/GHSA-r22p-fhw4-84p2), [CVE-2026-73077](https://github.com/vim/vim/security/advisories/GHSA-r5v6-q6j8-8qw2), [CVE-2026-73078](https://github.com/vim/vim/security/advisories/GHSA-rcr7-f3wr-22r2)
+
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555777
+base-commit: 1686d0f47f5e4cc0f2909739fac5c153b4a2972b
