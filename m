@@ -1,37 +1,36 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Amaan Qureshi" <git@amaanq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/40] strace: 7.1 -> 7.2
-Date: Sun, 23 Aug 2026 13:17:01 +0000
-Message-ID: <555741.patch.021625aa6376@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/40] qemu: enable parallel building
+Date: Sun, 23 Aug 2026 13:17:02 +0000
+Message-ID: <555741.patch.f2cf00ca59f4@nixpkgs.nixlore.dev>
 In-Reply-To: <555741@nixpkgs.nixlore.dev>
 References: <555741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555741/commits/021625aa63762e2711cdafffb5392c2a2d8df298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555741/commits/f2cf00ca59f4155069348c8a8a848cf9974007f7
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/strace/strace/releases/tag/v7.2
----
- pkgs/by-name/st/strace/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+In 3e9186206e, the build, check and install phases were switched from
+Ninja to Make, but stdenv only passes `-j` when `enableParallelBuilding`
+is set. Due to this, QEMU's Makefile fell back to `-j1` for its Ninja
+invocation, leading to very slow, serial builds.
 
-diff --git a/pkgs/by-name/st/strace/package.nix b/pkgs/by-name/st/strace/package.nix
-index 77345bd6a3ae..d4c01551bb27 100644
---- a/pkgs/by-name/st/strace/package.nix
-+++ b/pkgs/by-name/st/strace/package.nix
-@@ -11,11 +11,11 @@
+This commit just sets `enableParallelBuilding` to true.
+---
+ pkgs/by-name/qe/qemu/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
+index 7eb7facb578e..28399b8031c6 100644
+--- a/pkgs/by-name/qe/qemu/package.nix
++++ b/pkgs/by-name/qe/qemu/package.nix
+@@ -257,6 +257,7 @@ stdenv.mkDerivation (finalAttrs: {
+   dontUseNinjaCheck = true;
+   dontUseNinjaInstall = true;
+   dontAddStaticConfigureFlags = true;
++  enableParallelBuilding = true;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "strace";
--  version = "7.1";
-+  version = "7.2";
- 
-   src = fetchurl {
-     url = "https://strace.io/files/${finalAttrs.version}/strace-${finalAttrs.version}.tar.xz";
--    hash = "sha256-gXQ+zypbRBhrL1A4r9yL7aflxwrtFbT7+8xuns4kSQ8=";
-+    hash = "sha256-S95iRpJokNzugk9uasQqBnUvR9d+UJfYbjwNbUtwn+U=";
-   };
- 
+   outputs = [ "out" ] ++ lib.optional enableDocs "doc" ++ lib.optional guestAgentSupport "ga";
    separateDebugInfo = true;
