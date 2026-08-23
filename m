@@ -1,33 +1,30 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mkdocs-embed-file-plugin: unbreak by adding pyprojectVersionPatchHook
-Date: Sun, 23 Aug 2026 18:00:48 +0000
-Message-ID: <555811.c5387601990@nixpkgs.nixlore.dev>
-In-Reply-To: <555811@nixpkgs.nixlore.dev>
-References: <555811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dashy-ui: 4.5.10 -> 4.6.0
+Date: Sun, 23 Aug 2026 18:01:24 +0000
+Message-ID: <555807.c5387604705@nixpkgs.nixlore.dev>
+In-Reply-To: <555807@nixpkgs.nixlore.dev>
+References: <555807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555811#issuecomment-5387601990
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555807#issuecomment-5387604705
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/fe59ce19dce823b608932cf3feb39e29fdaa0694) · 9d44cfba8891801baff8656998343f7e6963372c → d055468ad223545d9aef233530a7c3e8d7778e78
+@TheRealGramdalf wants to merge this PR.
 
-Expand this for a reproducible command.
-```sh
-npb --base 9d44cfba8891801baff8656998343f7e6963372c --head 84969077c1381e491ea5a6f99e6a4da9ec4bfd5e --patch 84969077c1381e491ea5a6f99e6a4da9ec4bfd5e...d055468ad223545d9aef233530a7c3e8d7778e78 -s aarch64-linux
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: TheRealGramdalf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: TheRealGramdalf is a maintainer of all touched packages on the master branch.
 
-### `aarch64-linux`
-
-❌ → ✅ · 2 packages
-- `python313Packages.mkdocs-embed-file-plugin`
-- `python314Packages.mkdocs-embed-file-plugin`
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
