@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hpfr" <hpfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cyclonedx-gomod: 1.11.0 -> 1.12.0
-Date: Sun, 23 Aug 2026 20:16:25 +0000
-Message-ID: <555844.patch.f350011cf5ed@nixpkgs.nixlore.dev>
-In-Reply-To: <555844@nixpkgs.nixlore.dev>
-References: <555844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guix: 1.5.0 -> 1.5.0-unstable-2026-08-23
+Date: Sun, 23 Aug 2026 20:17:36 +0000
+Message-ID: <555822.rc3839495777@nixpkgs.nixlore.dev>
+In-Reply-To: <555822.rc3839477903@nixpkgs.nixlore.dev>
+References: <555822@nixpkgs.nixlore.dev> <555822.rc3839477903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555844/commits/f350011cf5ed8a8ead01bd6bc4592dc6d0cc3902
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555822#discussion_r3839495777
+X-GitHub-Login: hpfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cy/cyclonedx-gomod/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/gu/guix/package.nix b/pkgs/by-name/gu/guix/package.nix
+> @@ -40,18 +40,15 @@
+> [...]
+> +  rev = "bf8a5bce1bdbddc2a0097e153ef06210d637e398";
+>  
+>    src = fetchgit {
+>      url = "https://codeberg.org/guix/guix.git";
+> -    tag = "v${finalAttrs.version}";
+> -    hash = "sha256-/g8JMUGM5GaZjtPLnl4vlrBNYMxSTjsHUDdhKLtHaQA=";
+> +    rev = finalAttrs.rev;
+> +    hash = "sha256-Emd26l9buF1P7Dj14ulT6W6lrNC3PSTY4steU1I7T84=";
 
-diff --git a/pkgs/by-name/cy/cyclonedx-gomod/package.nix b/pkgs/by-name/cy/cyclonedx-gomod/package.nix
-index 52882ab8701c..90c8e42fe62a 100644
---- a/pkgs/by-name/cy/cyclonedx-gomod/package.nix
-+++ b/pkgs/by-name/cy/cyclonedx-gomod/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "cyclonedx-gomod";
--  version = "1.11.0";
-+  version = "1.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "CycloneDX";
-     repo = "cyclonedx-gomod";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9EjmYoOBn8BbSo+1L+9AO0Q2G7UmY6lp2LobJhKACu4=";
-+    hash = "sha256-lTIgASBf+mbbsugRDYlPIeNoIrhGwftpoB+lKj/9H44=";
-   };
- 
--  vendorHash = "sha256-py0K2ReoWY7q19P3VJE8jtDZ/1EgMPNIVnCs2/nz7wg=";
-+  vendorHash = "sha256-BtSBlkdEgJNJ1JWK33FIWMLfxbEDgx8mv36Mx2QesA4=";
- 
-   ldflags = [
-     "-w"
+Does `rev` from `fetchgit` get automagically promoted to the top level attribute set somehow so `finalAttrs.rev` still works? When I grepped the repo for uses of `finalAttrs.rev`, `hopper` and `zf` seemed to set `rev` at the top level.
