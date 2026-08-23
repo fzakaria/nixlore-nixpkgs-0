@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thierry Delafontaine" <delafthi@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] biome: expose json schema over `passthru.jsonschema`
-Date: Sun, 23 Aug 2026 08:11:32 +0000
-Message-ID: <555670@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] biome: expose json schema over `passthru.jsonschema`
+Date: Sun, 23 Aug 2026 08:11:33 +0000
+Message-ID: <555670.patch.2249e70ec339@nixpkgs.nixlore.dev>
+In-Reply-To: <555670@nixpkgs.nixlore.dev>
+References: <555670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555670/commits/2249e70ec3398b43692a427c63c8b236747cbd46
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #549232.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e89588c38323fbd926b9cd607c7dc5586a41fd0f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555670
-base-commit: 501248a80b1523b4b73229791fd8ffa4144e2e83
+ pkgs/by-name/bi/biome/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/bi/biome/package.nix b/pkgs/by-name/bi/biome/package.nix
+index c4fba227b0de..8a794728f1a3 100644
+--- a/pkgs/by-name/bi/biome/package.nix
++++ b/pkgs/by-name/bi/biome/package.nix
+@@ -72,7 +72,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     unset BIOME_VERSION
+   '';
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    updateScript = nix-update-script { };
++    jsonschema = "${finalAttrs.finalPackage}/share/schema.json";
++  };
+ 
+   meta = {
+     description = "Toolchain of the web";
