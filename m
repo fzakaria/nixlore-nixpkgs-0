@@ -1,27 +1,17 @@
-From: "yzhou216" <yzhou216@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pokemmo-installer: drop, pokemmo: init at 32920
-Date: Sun, 23 Aug 2026 05:43:13 +0000
-Message-ID: <554418.rc3837800366@nixpkgs.nixlore.dev>
-In-Reply-To: <554418.rc3837647471@nixpkgs.nixlore.dev>
-References: <554418@nixpkgs.nixlore.dev> <554418.rc3837647471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evtest-qt: 0.2.0-unstable-2023-09-13 -> 0.3.0
+Date: Sun, 23 Aug 2026 05:58:40 +0000
+Message-ID: <554551.r5001768822@nixpkgs.nixlore.dev>
+In-Reply-To: <554551@nixpkgs.nixlore.dev>
+References: <554551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554418#discussion_r3837800366
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554551#pullrequestreview-5001768822
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/pokemmo/package.nix b/pkgs/by-name/po/pokemmo/package.nix
-> @@ -0,0 +1,208 @@
-> [...]
-> +      (makeDesktopItem (
-> +        with finalAttrs;
-> +        {
-> +          name = pname;
-> +          desktopName = pname;
-> +          exec = meta.mainProgram;
-> +          icon = "pokemmo";
-> +          comment = meta.description;
+Approved.
 
-Do I just hardcode all of them to `"pokemmo"`?
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
