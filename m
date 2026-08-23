@@ -1,38 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3Packages.types-pyyaml: 6.0.12.20250915 -> 6.0.12.20260815
-Date: Sun, 23 Aug 2026 23:51:59 +0000
-Message-ID: <555900.patch.19e416de155a@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python3Packages.types-requests: 2.32.4.20260107 -> 2.33.0.20260712
+Date: Sun, 23 Aug 2026 23:52:00 +0000
+Message-ID: <555900.patch.bf398265a02b@nixpkgs.nixlore.dev>
 In-Reply-To: <555900@nixpkgs.nixlore.dev>
 References: <555900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/19e416de155a783fc281c941afd805b322271149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/bf398265a02bbbe3db14b476031a58e4e90cf7f4
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/types-pyyaml/default.nix | 4 ++--
+ pkgs/development/python-modules/types-requests/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/types-pyyaml/default.nix b/pkgs/development/python-modules/types-pyyaml/default.nix
-index 71758c8a20c6..056ad3ef8f5c 100644
---- a/pkgs/development/python-modules/types-pyyaml/default.nix
-+++ b/pkgs/development/python-modules/types-pyyaml/default.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/types-requests/default.nix b/pkgs/development/python-modules/types-requests/default.nix
+index 7bc8d05232ad..5234be775bb3 100644
+--- a/pkgs/development/python-modules/types-requests/default.nix
++++ b/pkgs/development/python-modules/types-requests/default.nix
+@@ -9,13 +9,13 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "types-pyyaml";
--  version = "6.0.12.20250915";
-+  version = "6.0.12.20260815";
+ buildPythonPackage rec {
+   pname = "types-requests";
+-  version = "2.32.4.20260107";
++  version = "2.33.0.20260712";
    pyproject = true;
  
    src = fetchPypi {
-     pname = "types_pyyaml";
-     inherit (finalAttrs) version;
--    hash = "sha256-D4tUpSjDA/Dm9xZWh90z+vqByAf8rCP2MrY6piTO0dM=";
-+    hash = "sha256-KHZBEMnPNYRucz2jLY1zTfdHPF3envZ8O3My7A6BmFg=";
+     pname = "types_requests";
+     inherit version;
+-    hash = "sha256-AYoRrBWPgBv6hIV93sFlB1Djk9+KAEqKmuKpvsb8sk8=";
++    hash = "sha256-IUG2erU0pcXNLaxQNPKjX0LmmcW/GF7uYIxSRqBp1/s=";
    };
  
    build-system = [ setuptools ];
