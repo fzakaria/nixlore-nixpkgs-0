@@ -1,17 +1,28 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-app: 1.1.11 -> 1.1.12
-Date: Sun, 23 Aug 2026 09:21:37 +0000
-Message-ID: <555579.c5385272331@nixpkgs.nixlore.dev>
-In-Reply-To: <555579@nixpkgs.nixlore.dev>
-References: <555579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] httpx: remove obsolete ldflags entry
+Date: Sun, 23 Aug 2026 09:21:43 +0000
+Message-ID: <555675.c5385272753@nixpkgs.nixlore.dev>
+In-Reply-To: <555675@nixpkgs.nixlore.dev>
+References: <555675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555579#issuecomment-5385272331
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555675#issuecomment-5385272753
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7443
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555675`
+Commit: `72d73e7ff50575041450913e2fb0dee09cffb490`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- easyeasm
+- httpx
