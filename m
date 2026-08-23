@@ -1,16 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "usovalx" <usovalx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkstyle: drop `nexus-codehaus-snapshot` plugin repository
-Date: Sat, 22 Aug 2026 23:39:26 +0000
-Message-ID: <553387.c5383187549@nixpkgs.nixlore.dev>
-In-Reply-To: <553387@nixpkgs.nixlore.dev>
-References: <553387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: fix interpreter paths in contrib scripts
+Date: Sun, 23 Aug 2026 00:14:31 +0000
+Message-ID: <553198.c5383317534@nixpkgs.nixlore.dev>
+In-Reply-To: <553198@nixpkgs.nixlore.dev>
+References: <553198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553387#issuecomment-5383187549
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553198#issuecomment-5383317534
+X-GitHub-Login: usovalx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #555546
+Ah, finally managed to build it proper - by disabling rust - that shrinks the build size just to manageable.
+Was now actually able to run fixed `git-jump` - works like a charm now.
