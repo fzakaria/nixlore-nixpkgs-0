@@ -1,49 +1,48 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Elliot Cameron" <camerone@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] python3Packages.typer: fix compat with click 8.4.0
-Date: Sun, 23 Aug 2026 23:50:31 +0000
-Message-ID: <555900@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python3Packages.distutils: use standard zlib
+Date: Sun, 23 Aug 2026 23:50:32 +0000
+Message-ID: <555900.patch.afd722eb9e93@nixpkgs.nixlore.dev>
+In-Reply-To: <555900@nixpkgs.nixlore.dev>
+References: <555900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/afd722eb9e93b274147125233d2634f5470a196e
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/fastapi/typer/discussions/1939
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Use standard zlib instead instead of sortix libz. Python itself depends
+on zlib so this dependency added a *different* version of the "z"
+library to the closures of all Python packages dependeng on distutils.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555900
-base-commit: 37a9e95c490bbea77014cec946a1b4bee9469fc7
+ pkgs/development/python-modules/distutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/distutils/default.nix b/pkgs/development/python-modules/distutils/default.nix
+index 292cf61b2fb9..1ab15b79418e 100644
+--- a/pkgs/development/python-modules/distutils/default.nix
++++ b/pkgs/development/python-modules/distutils/default.nix
+@@ -12,12 +12,12 @@
+   jaraco-envs,
+   jaraco-path,
+   jaraco-text,
+-  libz,
+   more-itertools,
+   packaging,
+   path,
+   pyfakefs,
+   pytestCheckHook,
++  zlib,
+   stdenv,
+ }:
+ 
+@@ -66,7 +66,7 @@ buildPythonPackage {
+ 
+   checkInputs = [
+     # https://github.com/pypa/distutils/blob/5ad8291ff2ad3e43583bc72a4c09299ca6134f09/distutils/tests/test_build_ext.py#L107
+-    libz
++    zlib
+   ];
+ 
+   # jaraco-path depends ob pyobjc
