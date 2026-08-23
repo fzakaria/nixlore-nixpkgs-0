@@ -1,27 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] katana: add versionCheckHook
-Date: Sun, 23 Aug 2026 09:26:53 +0000
-Message-ID: <555678.c5385293090@nixpkgs.nixlore.dev>
-In-Reply-To: <555678@nixpkgs.nixlore.dev>
-References: <555678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] continuwuity: 26.7.3 -> 26.8.1
+Date: Sun, 23 Aug 2026 09:27:20 +0000
+Message-ID: <555570.r5002083192@nixpkgs.nixlore.dev>
+In-Reply-To: <555570@nixpkgs.nixlore.dev>
+References: <555570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555678#issuecomment-5385293090
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555570#pullrequestreview-5002083192
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks Quad! I was asleep and on vacation :p
 
-Command: `nixpkgs-review pr 555678`
-Commit: `7d13a3d9ca9cd1228ef2cbcf7afd96ca33a19a88`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- katana
+Reviewed-by: bartoostveen <bartoostveen@users.noreply.github.com>
