@@ -1,53 +1,104 @@
-From: "Mikilio" <Mikilio@users.noreply.github.com>
+From: "Mikilio" <official.mikilio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rosec: 0.0.28 -> 0.0.34
-Date: Sun, 23 Aug 2026 08:59:57 +0000
-Message-ID: <555684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rosec: 0.0.28 -> 0.0.34
+Date: Sun, 23 Aug 2026 08:59:58 +0000
+Message-ID: <555684.patch.61921eada92f@nixpkgs.nixlore.dev>
+In-Reply-To: <555684@nixpkgs.nixlore.dev>
+References: <555684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555684/commits/61921eada92fa4a722411dcfc01c50fdc1e0a617
 X-GitHub-Login: Mikilio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rosec 0.0.28 -> 0.0.34, a version bump using `nix-shell maintainers/scripts/update.nix`. The companion packages `rosec-bitwarden-pm`, `rosec-bitwarden-sm` and `rosec-gnome-keyring` inherit `version` and `src` from `rosec`, so their hashes are updated in the same commit.
+https://github.com/jmylchreest/rosec/releases/tag/v0.0.34
 
-Includes a minor fix to make new cargo tests work.
-
-Changelog: https://github.com/jmylchreest/rosec/releases/tag/v0.0.34
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes:
+- Adds a writable xdg-data directory for tests.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555684
-base-commit: 1e8cb31c7818df92de4de5bb74f2cf406194fc35
+ pkgs/by-name/ro/rosec-bitwarden-pm/package.nix  | 2 +-
+ pkgs/by-name/ro/rosec-bitwarden-sm/package.nix  | 2 +-
+ pkgs/by-name/ro/rosec-gnome-keyring/package.nix | 2 +-
+ pkgs/by-name/ro/rosec/package.nix               | 8 +++++---
+ 4 files changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ro/rosec-bitwarden-pm/package.nix b/pkgs/by-name/ro/rosec-bitwarden-pm/package.nix
+index a9431c519d73..6a70da1aef62 100644
+--- a/pkgs/by-name/ro/rosec-bitwarden-pm/package.nix
++++ b/pkgs/by-name/ro/rosec-bitwarden-pm/package.nix
+@@ -12,7 +12,7 @@ rustPlatform.buildRustPackage (finalAttrs: rec {
+ 
+   sourceRoot = "${src.name}/rosec-bitwarden-pm";
+ 
+-  cargoHash = "sha256-hNeCZPclwz2WMKnHsECBL0TduqkWsYhadEfsw54lGBg=";
++  cargoHash = "sha256-TAP1G0QJGg3w0lKCUHTsfVvwON7nSlcM4jhtIB+WByQ=";
+ 
+   env.RUSTFLAGS = "-C linker=wasm-ld";
+   nativeBuildInputs = [ lld ];
+diff --git a/pkgs/by-name/ro/rosec-bitwarden-sm/package.nix b/pkgs/by-name/ro/rosec-bitwarden-sm/package.nix
+index c30a64efea13..80e8492abcc7 100644
+--- a/pkgs/by-name/ro/rosec-bitwarden-sm/package.nix
++++ b/pkgs/by-name/ro/rosec-bitwarden-sm/package.nix
+@@ -12,7 +12,7 @@ rustPlatform.buildRustPackage (finalAttrs: rec {
+ 
+   sourceRoot = "${src.name}/rosec-bitwarden-sm";
+ 
+-  cargoHash = "sha256-E4xxxK+7LEyYh7QtLnN8bHYwb2I9DQ7t4Inxbu72Fq4=";
++  cargoHash = "sha256-JeTUX/ZUtOrnpYPChdS7EP96rirrPlMajO/ptxonN7w=";
+ 
+   env.RUSTFLAGS = "-C linker=wasm-ld";
+   nativeBuildInputs = [ lld ];
+diff --git a/pkgs/by-name/ro/rosec-gnome-keyring/package.nix b/pkgs/by-name/ro/rosec-gnome-keyring/package.nix
+index 7a5d5f39caa8..f932d7d10d6f 100644
+--- a/pkgs/by-name/ro/rosec-gnome-keyring/package.nix
++++ b/pkgs/by-name/ro/rosec-gnome-keyring/package.nix
+@@ -12,7 +12,7 @@ rustPlatform.buildRustPackage (finalAttrs: rec {
+ 
+   sourceRoot = "${src.name}/rosec-gnome-keyring";
+ 
+-  cargoHash = "sha256-gkbD1N4veXhETwc5uzL/eq7a6naGq6suqJOAp53suFI=";
++  cargoHash = "sha256-DaEdT/E4blOM/wFwuZoEuquwMgcSmTKlHT5CtSsqJ3g=";
+ 
+   env.RUSTFLAGS = "-C linker=wasm-ld";
+   nativeBuildInputs = [ lld ];
+diff --git a/pkgs/by-name/ro/rosec/package.nix b/pkgs/by-name/ro/rosec/package.nix
+index 1eeb7470ede8..745f65b10615 100644
+--- a/pkgs/by-name/ro/rosec/package.nix
++++ b/pkgs/by-name/ro/rosec/package.nix
+@@ -22,7 +22,7 @@ symlinkJoin (
+       owner = "jmylchreest";
+       repo = "rosec";
+       tag = "v${version}";
+-      hash = "sha256-qs6WjgiK2AFhGlbsl85fEmVaWr/aw5pOIaKw68rsLZ0=";
++      hash = "sha256-dlHOzUW/kH9SS/mPl+VvEetCzOY/L2qEpoYLJTCWR90=";
+     };
+ 
+     rosecPam = stdenv.mkDerivation {
+@@ -48,7 +48,7 @@ symlinkJoin (
+       pname = "rosec-unwrapped";
+       inherit version src;
+ 
+-      cargoHash = "sha256-kE3qpdQGvXtjlospxSeoyPIUNyioLq5Ao5y94yIsjMs=";
++      cargoHash = "sha256-X1LEL8/ntKkdRQLU+XBJ7oaDhNph2WAeVWVJ2KnzVzA=";
+ 
+       nativeBuildInputs = [
+         autoPatchelfHook
+@@ -66,6 +66,8 @@ symlinkJoin (
+ 
+       preCheck = ''
+         export $(dbus-launch --config-file=${dbus}/share/dbus-1/session.conf)
++        # rosec-vault sidecar tests require writable xdg data directory
++        export XDG_DATA_HOME=$TMPDIR/xdg-data
+       '';
+ 
+       postInstall = ''
+@@ -85,7 +87,7 @@ symlinkJoin (
+   in
+   {
+     pname = "rosec";
+-    version = "0.0.28";
++    version = "0.0.34";
+ 
+     paths = [
+       rosecCore
