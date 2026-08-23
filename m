@@ -1,46 +1,50 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-outline: fix version; use structuredAttrs, hash
-Date: Sun, 23 Aug 2026 00:41:29 +0000
-Message-ID: <555562.c5383420232@nixpkgs.nixlore.dev>
-In-Reply-To: <555562@nixpkgs.nixlore.dev>
-References: <555562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-sct: fix version, enable structuredAttrs
+Date: Sun, 23 Aug 2026 00:46:44 +0000
+Message-ID: <555568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555562#issuecomment-5383420232
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555568
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+- #541820
+  - [pinned commit](https://github.com/d4l3k/go-sct/commit/4ae88a6bf50e0b917541ddbcec1ff10ab77a0b15)
+  - [tags](https://github.com/d4l3k/go-sct/tags)
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 555562`
-Commit: [`05ae2769f58e1e202b4c0c2d9341f1fbb81cfafc`](https://github.com/NixOS/nixpkgs/commit/05ae2769f58e1e202b4c0c2d9341f1fbb81cfafc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/05ae2769f58e1e202b4c0c2d9341f1fbb81cfafc..pull/555562/head))
-Merge: [`d326b7ef5676235cc6988c25a2e6fc40d37cdb05`](https://github.com/NixOS/nixpkgs/commit/d326b7ef5676235cc6988c25a2e6fc40d37cdb05)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @coolcuber (35880825)
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/32608270754/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- go-outline
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- go-outline
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- go-outline
+GitHub: https://github.com/NixOS/nixpkgs/pull/555568
+base-commit: 1013ecf7e6426544c74a5f4ebb54ae6ce93d6672
