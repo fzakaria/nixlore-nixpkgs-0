@@ -1,40 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python3Packages.certifi: 2026.06.17 -> 2026.07.22
-Date: Sun, 23 Aug 2026 23:51:43 +0000
-Message-ID: <555900.patch.c74a434f7848@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python3Packages.click: 8.3.3 -> 8.4.2
+Date: Sun, 23 Aug 2026 23:51:44 +0000
+Message-ID: <555900.patch.03820fd8ab69@nixpkgs.nixlore.dev>
 In-Reply-To: <555900@nixpkgs.nixlore.dev>
 References: <555900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/c74a434f7848f85df493c5861ad35cb7464f30ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/03820fd8ab69d14b8dc2f90697e2b9a2aed49310
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/certifi/python-certifi/compare/2026.06.17...2026.07.22
+Diff: https://github.com/pallets/click/compare/8.3.3...8.4.2
+
+Changelog: https://github.com/pallets/click/blob/8.4.2/CHANGES.rst
 ---
- pkgs/development/python-modules/certifi/default.nix | 4 ++--
+ pkgs/development/python-modules/click/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
-index ef37d8952751..c0a94af0e9b3 100644
---- a/pkgs/development/python-modules/certifi/default.nix
-+++ b/pkgs/development/python-modules/certifi/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/click/default.nix b/pkgs/development/python-modules/click/default.nix
+index 4f70e192501d..d79b1b5cede0 100644
+--- a/pkgs/development/python-modules/click/default.nix
++++ b/pkgs/development/python-modules/click/default.nix
+@@ -16,14 +16,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "certifi";
--  version = "2026.06.17";
-+  version = "2026.07.22";
+ buildPythonPackage rec {
+   pname = "click";
+-  version = "8.3.3";
++  version = "8.4.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "certifi";
-     repo = "python-certifi";
-     tag = finalAttrs.version;
--    hash = "sha256-/Jg/tNYuZtL3YeCzPUwP0phLfkHiLxiWbPfby05XKw4=";
-+    hash = "sha256-euVWKJiFsx7F8YRMgRrrHswBmDBmrV/guiuvqtSUnSs=";
+     owner = "pallets";
+     repo = "click";
+     tag = version;
+-    hash = "sha256-LcnAI4hyiuaJ4qnFnbAR5Cft/yvW5tAIjY6qc6K/Nrw=";
++    hash = "sha256-66JFGGwPXeCU7Fbqsrsq3giv6qsea1ZKGmZYPu9rcog=";
    };
  
-   patches = [
+   build-system = [ flit-core ];
