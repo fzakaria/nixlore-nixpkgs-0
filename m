@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-app: 1.1.11 -> 1.1.12
-Date: Sun, 23 Aug 2026 20:27:48 +0000
-Message-ID: <555579.merged.1787516868@nixpkgs.nixlore.dev>
-In-Reply-To: <555579@nixpkgs.nixlore.dev>
-References: <555579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linuxPackages.nvidiaPackages.legacy_*: update kernel patches
+Date: Sun, 23 Aug 2026 20:28:00 +0000
+Message-ID: <555840.c5388290038@nixpkgs.nixlore.dev>
+In-Reply-To: <555840@nixpkgs.nixlore.dev>
+References: <555840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555579
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555840#issuecomment-5388290038
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00123028dd2be6d6120bcd003fb58206d6c122d4.
+Verified builds of the following packages:
+- `linuxPackages_6_18.nvidiaPackages.legacy_340.mod`
+- `linuxPackages_7_1.nvidiaPackages.legacy_390.mod`
+- `linuxPackages_latest.nvidiaPackages.legacy_470.mod`
