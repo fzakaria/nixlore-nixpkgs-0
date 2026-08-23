@@ -1,12 +1,12 @@
 From: "SUBHAM-ROY" <SUBHAM-ROY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] iptvnator: electron_41 -> electron_43
-Date: Sun, 23 Aug 2026 21:56:12 +0000
-Message-ID: <555320.rc3839701700@nixpkgs.nixlore.dev>
-In-Reply-To: <555320.rc3838908696@nixpkgs.nixlore.dev>
-References: <555320@nixpkgs.nixlore.dev> <555320.rc3838908696@nixpkgs.nixlore.dev>
+Date: Sun, 23 Aug 2026 21:56:22 +0000
+Message-ID: <555320.rc3839702081@nixpkgs.nixlore.dev>
+In-Reply-To: <555320.rc3838910124@nixpkgs.nixlore.dev>
+References: <555320@nixpkgs.nixlore.dev> <555320.rc3838910124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555320#discussion_r3839701700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555320#discussion_r3839702081
 X-GitHub-Login: SUBHAM-ROY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,5 +19,6 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  # better-sqlite3 13.0.3 is needed to build against Electron 43; hand-ported
 > +  # because upstream's equivalent commit doesn't apply to the v0.22.0 manifests.
+> +  patches = [ ./better-sqlite3-13.patch ];
 
-Done
+done
