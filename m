@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 328 -> 329
-Date: Sun, 23 Aug 2026 03:29:52 +0000
-Message-ID: <555533.merged.1787455792@nixpkgs.nixlore.dev>
-In-Reply-To: <555533@nixpkgs.nixlore.dev>
-References: <555533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-glancer: init at 0.3.0
+Date: Sun, 23 Aug 2026 03:32:07 +0000
+Message-ID: <555434.rc3837620821@nixpkgs.nixlore.dev>
+In-Reply-To: <555434.rc3836782374@nixpkgs.nixlore.dev>
+References: <555434@nixpkgs.nixlore.dev> <555434.rc3836782374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555533
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555434#discussion_r3837620821
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 807e37e44e09c4d86cc8a1411b12aa73d1f0d635.
+> diff --git a/pkgs/by-name/ru/rust-glancer/package.nix b/pkgs/by-name/ru/rust-glancer/package.nix
+
+AH, okay great suggestion then :)
