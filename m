@@ -1,43 +1,46 @@
-From: "Henry-Hiles" <henry@henryhiles.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] continuwuity: 26.7.3 -> 26.8.1
-Date: Sun, 23 Aug 2026 00:57:25 +0000
-Message-ID: <555570.patch.eef928cd8012@nixpkgs.nixlore.dev>
-In-Reply-To: <555570@nixpkgs.nixlore.dev>
-References: <555570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golint: fix version, enable structuredAttrs, use hash
+Date: Sun, 23 Aug 2026 01:03:59 +0000
+Message-ID: <555569.c5383499214@nixpkgs.nixlore.dev>
+In-Reply-To: <555569@nixpkgs.nixlore.dev>
+References: <555569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555570/commits/eef928cd8012922a92234729882466fce5b0ca7c
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555569#issuecomment-5383499214
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-continuwuity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/matrix-continuwuity/package.nix b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-index 65d2ab4c808f..69a3fa5879e4 100644
---- a/pkgs/by-name/ma/matrix-continuwuity/package.nix
-+++ b/pkgs/by-name/ma/matrix-continuwuity/package.nix
-@@ -17,17 +17,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-continuwuity";
--  version = "26.7.3";
-+  version = "26.8.1";
- 
-   src = fetchFromGitea {
-     domain = "forgejo.ellis.link";
-     owner = "continuwuation";
-     repo = "continuwuity";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Uj4fcHoTiQ/G5vyEnSOatjdqaUquGSlOxeTt32F2xew=";
-+    hash = "sha256-slwfK5aEIFjIue01L4nVUHaLx/2j3nRKrmkNkfPPZXE=";
-   };
- 
--  cargoHash = "sha256-6C4dXm9+m2sKA4m1YXocifX4ss61s6/L2FeXzfkowMs=";
-+  cargoHash = "sha256-s87vdh+5rMNIXDWt2dZZvqSY9dJzEHuvEhJLG1HvphY=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 555569`
+Commit: [`cdc4414183edc75690e911d7c53e83e452f8f892`](https://github.com/NixOS/nixpkgs/commit/cdc4414183edc75690e911d7c53e83e452f8f892) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cdc4414183edc75690e911d7c53e83e452f8f892..pull/555569/head))
+Merge: [`070c666a3ea09d16fc6d5bd3d92f2be9b64e921b`](https://github.com/NixOS/nixpkgs/commit/070c666a3ea09d16fc6d5bd3d92f2be9b64e921b)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/32608993466/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- golint
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- golint
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- golint
