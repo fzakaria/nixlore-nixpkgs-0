@@ -1,63 +1,42 @@
-From: "0y2k" <0y2k@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ollama: Use passthru.llamaCppSrc
-Date: Sun, 23 Aug 2026 11:11:44 +0000
-Message-ID: <555713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oha: 1.15.0 -> 1.16.0
+Date: Sun, 23 Aug 2026 11:11:45 +0000
+Message-ID: <555712.patch.f1a433559f6c@nixpkgs.nixlore.dev>
+In-Reply-To: <555712@nixpkgs.nixlore.dev>
+References: <555712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555713
-X-GitHub-Login: 0y2k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555712/commits/f1a433559f6ccd9d57df988fe6647dab34f3a670
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make modifying through `passthru` valid.
-```nix
-# example overlay
-_: prev: {
-  ollama-cpu = prev.ollama-cpu.overrideAttrs (finalAttrs: prevAttrs: {
-    passthru = prevAttrs.passthru // {
-      llamaCppVersion = "(new version)";
-      llamaCppSrc = prev.fetchFromGitHub {
-        inherit (prevAttrs.passthru.llamaCppSrc) owner repo;
-        tag = finalAttrs.passthru.llamaCppVersion;
-        hash = "(new hash)";
-      };
-    };
-  });
-}
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555713
-base-commit: 62a25c35f2026174872f59a28b35e3c91606cee4
+ pkgs/by-name/oh/oha/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/oh/oha/package.nix b/pkgs/by-name/oh/oha/package.nix
+index 33b7d35d2ef6..11e6f191e65c 100644
+--- a/pkgs/by-name/oh/oha/package.nix
++++ b/pkgs/by-name/oh/oha/package.nix
+@@ -14,16 +14,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "oha";
+-  version = "1.15.0";
++  version = "1.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hatoo";
+     repo = "oha";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WkV4tiDjaFy0fttR7HhhqxWF2VggQfdNMLIZzxjTCOA=";
++    hash = "sha256-ajJFrcHvXKtbmLbu8xlinr68PgI+IlP5CTlkVD2uvVM=";
+   };
+ 
+-  cargoHash = "sha256-KZZKV5DXABfgjXRc+BhO0AGONaKxoCNKYxTnupzvZV0=";
++  cargoHash = "sha256-ONsYMaX4ZFmRd8+Pr33jg1iGkm4k5RktYl/6FHhfLhw=";
+ 
+   env = {
+     CARGO_PROFILE_RELEASE_LTO = "fat";
