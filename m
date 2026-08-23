@@ -1,20 +1,22 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pipewire: make package more configurable
-Date: Sun, 23 Aug 2026 13:22:49 +0000
-Message-ID: <553430.c5386224244@nixpkgs.nixlore.dev>
-In-Reply-To: <553430@nixpkgs.nixlore.dev>
-References: <553430@nixpkgs.nixlore.dev>
+Date: Sun, 23 Aug 2026 13:24:54 +0000
+Message-ID: <553430.rc3838604783@nixpkgs.nixlore.dev>
+In-Reply-To: <553430.patch.3f179d021b4c@nixpkgs.nixlore.dev>
+References: <553430@nixpkgs.nixlore.dev> <553430.patch.3f179d021b4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553430#issuecomment-5386224244
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553430#discussion_r3838604783
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- added documentation explaining what each knob does
-- added myself as maintainer, along with existing other maintainers
-- worth noting @qweered is a maintainer and has accepted this change
-- especially worth noting that much like @K900 "I sincerely hope it doesn't", re: "If NixOS ever gets proper support for non-systemd inits"... that would be a disaster :melting_face:
+> diff --git a/pkgs/by-name/pi/pipewire/package.nix b/pkgs/by-name/pi/pipewire/package.nix
+> @@ -9,10 +9,13 @@
+>    meson,
+>    ninja,
+>    freebsd,
+> +  # session tracking with (e)logind to arbitrate resource access
 
-@K900 next time someone asks for non-`systemd` support in NixOS please gently send them over to [finix](https://github.com/finix-community/finix) and tell them to never bother you with such nonsense requests again :bowing_man: - i am a **huge** fan of `systemd` and NixOS, i will do my part to protect NixOS from such ridiculous requests... let's work together to keep the NixOS project on the amazing trajectory it is heading :rocket:
+These comments really don't add much here. What I'd like to see is actual reasoning for why these knobs are even exposed, even if it is "finix wants this".
