@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphify: 0.9.42 -> 0.9.48
-Date: Sun, 23 Aug 2026 10:27:24 +0000
-Message-ID: <555709.patch.c0ccc7b40d79@nixpkgs.nixlore.dev>
-In-Reply-To: <555709@nixpkgs.nixlore.dev>
-References: <555709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter_rust_bridge_codegen: 2.12.0 -> 2.13.0
+Date: Sun, 23 Aug 2026 10:28:30 +0000
+Message-ID: <555706.merged.1787480910@nixpkgs.nixlore.dev>
+In-Reply-To: <555706@nixpkgs.nixlore.dev>
+References: <555706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555709/commits/c0ccc7b40d79d6d8e4c3e49a2666946537bc037a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555706
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/graphify/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gr/graphify/package.nix b/pkgs/by-name/gr/graphify/package.nix
-index 5cfe4c272b01..21205ba9a008 100644
---- a/pkgs/by-name/gr/graphify/package.nix
-+++ b/pkgs/by-name/gr/graphify/package.nix
-@@ -8,14 +8,14 @@
- python3Packages.buildPythonApplication rec {
-   __structuredAttrs = true;
-   pname = "graphify";
--  version = "0.9.42";
-+  version = "0.9.48";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Graphify-Labs";
-     repo = "graphify";
-     tag = "v${version}";
--    hash = "sha256-QXdjA+xSgh6I+A2snvlaigHG2FQJWoFWIYQJfCmshGQ=";
-+    hash = "sha256-gcQ8isXZQu/VQkK74vAaOKnbNdsxiez+TSZdRUxEMiA=";
-   };
- 
-   build-system = [
+Merged into master as f0802d3a14815c898d5b8754f2a26148dd2bf6bb.
