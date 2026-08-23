@@ -1,21 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mago: 1.47.1 -> 1.47.3
-Date: Sun, 23 Aug 2026 19:28:29 +0000
-Message-ID: <555505.r5003186231@nixpkgs.nixlore.dev>
-In-Reply-To: <555505@nixpkgs.nixlore.dev>
-References: <555505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] umbriel, xdg-desktop-portal-umbriel, nixos/umbriel: init
+Date: Sun, 23 Aug 2026 19:29:14 +0000
+Message-ID: <555208.r5003187571@nixpkgs.nixlore.dev>
+In-Reply-To: <555208@nixpkgs.nixlore.dev>
+References: <555208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555505#pullrequestreview-5003186231
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555208#pullrequestreview-5003187571
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-diff: https://github.com/carthage-software/mago/compare/1.47.1...1.47.3
-
-FYI, we can merge `r-ryantm` PRs without a committer.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Reviewed-by: samiser <samiser@users.noreply.github.com>
