@@ -1,84 +1,82 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] python3Packages.mako: 1.3.12 -> 1.4.1
-Date: Sun, 23 Aug 2026 23:51:47 +0000
-Message-ID: <555900.patch.9e685a1586a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] python3Packages.tuf: 6.0.0 -> 7.0.0
+Date: Sun, 23 Aug 2026 23:51:48 +0000
+Message-ID: <555900.patch.a68bcae7eed4@nixpkgs.nixlore.dev>
 In-Reply-To: <555900@nixpkgs.nixlore.dev>
 References: <555900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/9e685a1586a707411e51830d8bc3452b22ffc26a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/a68bcae7eed4eca8ca9a4ef7a154bdf2aca039f4
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/sqlalchemy/mako/releases/tag/rel_1_4_1
----
- .../python-modules/mako/default.nix           | 25 +++++++++++++------
- 1 file changed, 17 insertions(+), 8 deletions(-)
+Diff: https://github.com/theupdateframework/python-tuf/compare/v6.0.0...v7.0.0
 
-diff --git a/pkgs/development/python-modules/mako/default.nix b/pkgs/development/python-modules/mako/default.nix
-index 20da44ffd62a..afa028ceddfc 100644
---- a/pkgs/development/python-modules/mako/default.nix
-+++ b/pkgs/development/python-modules/mako/default.nix
-@@ -22,19 +22,19 @@
+Changelog: https://github.com/theupdateframework/python-tuf/blob/v7.0.0/docs/CHANGELOG.md
+---
+ .../python-modules/tuf/default.nix            | 24 +++++--------------
+ 1 file changed, 6 insertions(+), 18 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tuf/default.nix b/pkgs/development/python-modules/tuf/default.nix
+index 69e6e86710b4..24ea5d44be46 100644
+--- a/pkgs/development/python-modules/tuf/default.nix
++++ b/pkgs/development/python-modules/tuf/default.nix
+@@ -2,42 +2,31 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-
+-  # build-system
+-  flit-core,
++  freezegun,
+   hatchling,
+-
+-  # dependencies
++  pytestCheckHook,
+   requests,
+   securesystemslib,
+-
+-  # tests
+-  ed25519,
+-  freezegun,
+-  pytestCheckHook,
+ }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "mako";
--  version = "1.3.12";
-+  version = "1.4.1";
+   pname = "tuf";
+-  version = "6.0.0";
++  version = "7.0.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "sqlalchemy";
-     repo = "mako";
-     tag = "rel_${lib.replaceString "." "_" finalAttrs.version}";
--    hash = "sha256-YIMmP8CIGUlgnB8/96lR9yDvEZTES766dSN0vT0JfbM=";
-+    hash = "sha256-vVjCn1UaxflEiWp1GRra1aU7GUVGDvIgRXt5E4+lESU=";
+     owner = "theupdateframework";
+     repo = "python-tuf";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CPbZOpUYi7MWKLMj7kwTsmEkxLCf4wU7IOCcbzMkPlU=";
++    hash = "sha256-pn1M3e3Vzu2CYp/3KXkreaHunr+Nblph0QBWAkTmrIE=";
    };
  
    postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace-fail "tag_build = dev" ""
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'tag-build = "dev"' ""
+     substituteInPlace pyproject.toml \
+-      --replace-fail "hatchling==1.27.0" "hatchling"
++      --replace-fail "hatchling==1.29.0" "hatchling"
    '';
  
-   build-system = [ setuptools_80 ];
-@@ -51,9 +51,16 @@ buildPythonPackage (finalAttrs: {
-     mock
+-  build-system = [
+-    flit-core
+-    hatchling
+-  ];
++  build-system = [ hatchling ];
+ 
+   dependencies = [
+     requests
+@@ -49,7 +38,6 @@ buildPythonPackage (finalAttrs: {
+   __darwinAllowLocalNetworking = true;
+ 
+   nativeCheckInputs = [
+-    ed25519
+     freezegun
      pytestCheckHook
-   ]
-+
-   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
--  disabledTests = lib.optionals isPyPy [
-+  disabledTests = [
-+    # AssertionError
-+    "test_py_utf8_html_error_template"
-+    "test_utf8_format_exceptions_pygments"
-+    "test_custom_tback"
-+  ]
-+  ++ lib.optionals isPyPy [
-     # https://github.com/sqlalchemy/mako/issues/315
-     "test_alternating_file_names"
-     # https://github.com/sqlalchemy/mako/issues/238
-@@ -63,13 +70,15 @@ buildPythonPackage (finalAttrs: {
-     "test_bytestring_passthru"
    ];
- 
-+  pythonImportsCheck = [ "mako" ];
-+
-   meta = {
--    changelog = "https://github.com/sqlalchemy/mako/releases/tag/${finalAttrs.src.tag}";
-     description = "Super-fast templating language";
--    mainProgram = "mako-render";
-     homepage = "https://www.makotemplates.org/";
-+    changelog = "https://github.com/sqlalchemy/mako/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
--    platforms = lib.platforms.unix;
-     maintainers = [ ];
-+    mainProgram = "mako-render";
-+    platforms = lib.platforms.unix;
-   };
- })
