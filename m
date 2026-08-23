@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: 6.0.2.1 -> 6.0.3
-Date: Sat, 22 Aug 2026 20:33:04 +0000
-Message-ID: <546550.c5382460341@nixpkgs.nixlore.dev>
-In-Reply-To: <546550@nixpkgs.nixlore.dev>
-References: <546550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telepresence2: 2.27.3 -> 2.31.2
+Date: Sun, 23 Aug 2026 03:57:06 +0000
+Message-ID: <546282.merged.1787457426@nixpkgs.nixlore.dev>
+In-Reply-To: <546282@nixpkgs.nixlore.dev>
+References: <546282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546550#issuecomment-5382460341
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546282
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Been running this patch for a week now
+Merged into master as 6dc2d257c5a8efe16c582edfc4c562b0ec0342a3.
