@@ -1,15 +1,23 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "SUBHAM-ROY" <SUBHAM-ROY@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] actual-client: bump electron to v42
-Date: Sun, 23 Aug 2026 21:02:17 +0000
-Message-ID: <555167.merged.1787518937@nixpkgs.nixlore.dev>
-In-Reply-To: <555167@nixpkgs.nixlore.dev>
-References: <555167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iptvnator: electron_41 -> electron_43
+Date: Sun, 23 Aug 2026 21:56:12 +0000
+Message-ID: <555320.rc3839701700@nixpkgs.nixlore.dev>
+In-Reply-To: <555320.rc3838908696@nixpkgs.nixlore.dev>
+References: <555320@nixpkgs.nixlore.dev> <555320.rc3838908696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555167
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555320#discussion_r3839701700
+X-GitHub-Login: SUBHAM-ROY
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31424abaa583fe8b960add721c3b594bc2a51de9.
+> diff --git a/pkgs/by-name/ip/iptvnator/package.nix b/pkgs/by-name/ip/iptvnator/package.nix
+> @@ -26,11 +26,17 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-LKLM9SQ7TJCmsH2cDN4GAkTbvMtEfsDA3y40i4dGqJs=";
+>    };
+>  
+> +  # better-sqlite3 13.0.3 is needed to build against Electron 43; hand-ported
+> +  # because upstream's equivalent commit doesn't apply to the v0.22.0 manifests.
+
+Done
