@@ -1,51 +1,77 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.mesone-nvim: init at 2026-05-05
-Date: Sun, 23 Aug 2026 05:24:59 +0000
-Message-ID: <555624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.mesone-nvim: init at 2026-05-05
+Date: Sun, 23 Aug 2026 05:25:00 +0000
+Message-ID: <555624.patch.809057845c0a@nixpkgs.nixlore.dev>
+In-Reply-To: <555624@nixpkgs.nixlore.dev>
+References: <555624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555624/commits/809057845c0a1f6485722264a100653c862de715
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds mesone-nvim to nixpkgs:
-
-https://github.com/marc0x71/mesone.nvim
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [X] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555624
-base-commit: 3f7e52bc1f2c93b805ba62ce5754306b72b72fcb
+ .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
+ .../applications/editors/vim/plugins/overrides.nix |  9 +++++++++
+ .../editors/vim/plugins/vim-plugin-names           |  1 +
+ 3 files changed, 24 insertions(+)
+
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 42962ff7b521..a37a824771ff 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -9900,6 +9900,20 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  mesone-nvim = buildVimPlugin {
++    pname = "mesone.nvim";
++    version = "0-unstable-2026-05-05";
++    src = fetchFromGitHub {
++      owner = "marc0x71";
++      repo = "mesone.nvim";
++      rev = "82e46ba8ec2d4eb2ae251b5f4c9d74d81f580ca3";
++      hash = "sha256-F/BVo6anyOiOuStYsWiXRdYrVtq5eVCrZk+shsCSfvg=";
++    };
++    meta.homepage = "https://github.com/marc0x71/mesone.nvim/";
++    meta.license = getLicenseFromSpdxId "MIT";
++    meta.hydraPlatforms = [ ];
++  };
++
+   messenger-nvim = buildVimPlugin {
+     pname = "messenger.nvim";
+     version = "0-unstable-2024-07-18";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index db65ca34101c..3e0037cad3a4 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -2578,6 +2578,15 @@ assertNoAdditions {
+     };
+   });
+ 
++  mesone-nvim = super.mesone-nvim.overrideAttrs {
++    dependencies = with self; [
++      plenary-nvim
++      nvim-dap
++      telescope-nvim
++      fidget-nvim
++    ];
++  };
++
+   mini-nvim = super.mini-nvim.overrideAttrs {
+     # reduce closure size
+     postInstall = ''
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index e61d3b153716..67032e537d05 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -705,6 +705,7 @@ https://github.com/timantipov/md-table-tidy.nvim/,,
+ https://github.com/chikamichi/mediawiki.vim/,,
+ https://github.com/savq/melange-nvim/,,
+ https://github.com/mellow-theme/mellow.nvim/,,
++https://github.com/marc0x71/mesone.nvim/,,
+ https://github.com/lsig/messenger.nvim/,,
+ https://github.com/xero/miasma.nvim/,,
+ https://github.com/dasupradyumna/midnight.nvim/,,
