@@ -1,10 +1,12 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.keymap: migrate to runTest
-Date: Sun, 23 Aug 2026 05:28:09 +0000
-Message-ID: <555625@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.keymap: migrate to runTest
+Date: Sun, 23 Aug 2026 05:28:10 +0000
+Message-ID: <555625.patch.295e9675ebce@nixpkgs.nixlore.dev>
+In-Reply-To: <555625@nixpkgs.nixlore.dev>
+References: <555625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555625/commits/295e9675ebceaff622235542b06cb8b366a2db16
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,38 +16,64 @@ Content-Transfer-Encoding: 8bit
 
 Related: https://github.com/NixOS/nixpkgs/issues/386873
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555625
-base-commit: 3f7e52bc1f2c93b805ba62ce5754306b72b72fcb
+ nixos/tests/all-tests.nix |  5 ++++-
+ nixos/tests/keymap.nix    | 14 ++++++--------
+ 2 files changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 077989af66f8..5bb0105493ca 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -907,7 +907,10 @@ in
+   kexec = runTest ./kexec.nix;
+   keycloak = discoverTests (import ./keycloak.nix);
+   keyd = handleTest ./keyd.nix { };
+-  keymap = handleTest ./keymap.nix { };
++  keymap = import ./keymap.nix {
++    inherit pkgs runTest;
++    inherit (pkgs) lib;
++  };
+   kimai = runTest ./kimai.nix;
+   kismet = runTest ./kismet.nix;
+   kiwix-serve = runTest ./kiwix-serve;
+diff --git a/nixos/tests/keymap.nix b/nixos/tests/keymap.nix
+index 55c08a004a4e..3592ebadad0a 100644
+--- a/nixos/tests/keymap.nix
++++ b/nixos/tests/keymap.nix
+@@ -1,11 +1,9 @@
+ {
+-  system ? builtins.currentSystem,
+-  config ? { },
+-  pkgs ? import ../.. { inherit system config; },
++  pkgs,
++  runTest,
++  lib,
+ }:
+ 
+-with import ../lib/testing-python.nix { inherit system pkgs; };
+-
+ let
+   readyFile = "/tmp/readerReady";
+   resultFile = "/tmp/readerResult";
+@@ -32,8 +30,8 @@ let
+       extraConfig ? { },
+       tests,
+     }:
+-    with pkgs.lib;
+-    makeTest {
++    with lib;
++    runTest {
+       name = "keymap-${layout}";
+ 
+       nodes.machine.console.keyMap = mkOverride 900 layout;
+@@ -105,7 +103,7 @@ let
+     };
+ 
+ in
+-pkgs.lib.mapAttrs mkKeyboardTest {
++lib.mapAttrs mkKeyboardTest {
+   azerty = {
+     tests = {
+       azqw.qwerty = [
