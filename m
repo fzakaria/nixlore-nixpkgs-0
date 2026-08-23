@@ -1,85 +1,51 @@
-From: "Aleksi Hannula" <ahannula4+nixgit@gmail.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] minimal-bootstrap.stage0-posix: add more platforms
-Date: Sun, 23 Aug 2026 07:54:29 +0000
-Message-ID: <555663.patch.c1b59d5e62d9@nixpkgs.nixlore.dev>
-In-Reply-To: <555663@nixpkgs.nixlore.dev>
-References: <555663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diskwatch: 0.3.2 -> 0.4.0
+Date: Sun, 23 Aug 2026 07:54:32 +0000
+Message-ID: <555664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555663/commits/c1b59d5e62d9b466f62cfaec655647089bd853c1
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555664
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../linux/minimal-bootstrap/stage0-posix/hex0.nix   |  1 +
- .../stage0-posix/mescc-tools-boot.nix               | 13 ++++++++++++-
- .../minimal-bootstrap/stage0-posix/platforms.nix    |  3 +++
- 3 files changed, 16 insertions(+), 1 deletion(-)
+Diff: https://github.com/matthart1983/diskwatch/compare/v0.3.2...v0.4.0
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/hex0.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/hex0.nix
-index d6d509851d4d..738989e3686d 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/hex0.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/hex0.nix
-@@ -14,6 +14,7 @@ let
-       "AArch64" = "sha256-XTPsoKeI6wTZAF0UwEJPzuHelWOJe//wXg4HYO0dEJo=";
-       "AMD64" = "sha256-DCzZduYrix9yOeJoem/Jhz/WDzAss7UWwjZbkXJq6Ms=";
-       "x86" = "sha256-DFmSpy4EYoKBSuPQRqtTsUfIUjlg794PnMrEg5stOFY=";
-+      "riscv64" = "sha256-BMgaiXD8bnxOTHal4RlmYKItuWUcDIwSrRuPVAnm/BE=";
-     }
-     .${stage0Arch} or (throw "Unsupported system: ${hostPlatform.system}");
- 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/mescc-tools-boot.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/mescc-tools-boot.nix
-index 1c4360d67025..853693d0fff4 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/mescc-tools-boot.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/mescc-tools-boot.nix
-@@ -132,8 +132,19 @@ rec {
-   # Phase-4 Build cc_arch from M0 #
-   ################################
- 
-+  cc_arch_src =
-+    if hostPlatform.isRiscV then
-+      # See e.g. https://github.com/oriansj/stage0-posix-riscv64/blob/4688bc66bdfd00efd5964350c9d76bdb90a0f72e/mescc-tools-mini-kaem.kaem#L54
-+      run "cc_arch_riscv_c" catm [
-+        out
-+        "${src}/${stage0Arch}/${m2libcArch}_defs.M1"
-+        "${src}/${stage0Arch}/cc_${m2libcArch}.M1"
-+      ]
-+    else
-+      "${src}/${stage0Arch}/cc_${m2libcArch}.M1";
-+
-   cc_arch-0_hex2 = run "cc_arch-0.hex2" M0 [
--    "${src}/${stage0Arch}/cc_${m2libcArch}.M1"
-+    "${cc_arch_src}"
-     out
-   ];
-   cc_arch-1_hex2 = run "cc_arch-1.hex2" catm [
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/platforms.nix b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/platforms.nix
-index 15a84ad5d568..c1b016ffb456 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/platforms.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/stage0-posix/platforms.nix
-@@ -10,6 +10,7 @@ rec {
-     "aarch64-linux"
-     "i686-linux"
-     "x86_64-linux"
-+    "riscv64-linux"
-   ];
- 
-   # system arch as used within the stage0 project
-@@ -18,6 +19,7 @@ rec {
-       "aarch64-linux" = "AArch64";
-       "i686-linux" = "x86";
-       "x86_64-linux" = "AMD64";
-+      "riscv64-linux" = "riscv64";
-     }
-     .${hostPlatform.system} or (throw "Unsupported system: ${hostPlatform.system}");
- 
-@@ -33,6 +35,7 @@ rec {
-       "aarch64-linux" = "0x00600000";
-       "i686-linux" = "0x08048000";
-       "x86_64-linux" = "0x00600000";
-+      "riscv64-linux" = "0x00600000";
-     }
-     .${hostPlatform.system} or (throw "Unsupported system: ${hostPlatform.system}");
- }
+Changelog: https://github.com/matthart1983/diskwatch/releases/tag/v0.4.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555664
+base-commit: 81a850ffc5d3e5add838ffb76e42d14d46e019ff
