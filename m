@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] randomx: 1.2.2 -> 2.0.1
-Date: Mon, 17 Aug 2026 15:27:01 +0000
-Message-ID: <503371.closed.1786980421@nixpkgs.nixlore.dev>
-In-Reply-To: <503371@nixpkgs.nixlore.dev>
-References: <503371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typescript: 5.9.3 -> 6.0.3
+Date: Sun, 23 Aug 2026 20:52:45 +0000
+Message-ID: <503215.r5003344239@nixpkgs.nixlore.dev>
+In-Reply-To: <503215@nixpkgs.nixlore.dev>
+References: <503215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503371
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503215#pullrequestreview-5003344239
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+Breaks `decibels`.
