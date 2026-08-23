@@ -1,85 +1,51 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python3Packages.tomlkit: 0.15.0 -> 0.15.1
-Date: Sun, 23 Aug 2026 23:50:39 +0000
-Message-ID: <555900.patch.13d2ccfaafc6@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python3Packages.libcst: 1.8.6 -> 1.9.0
+Date: Sun, 23 Aug 2026 23:50:40 +0000
+Message-ID: <555900.patch.a79457f0e9f7@nixpkgs.nixlore.dev>
 In-Reply-To: <555900@nixpkgs.nixlore.dev>
 References: <555900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/13d2ccfaafc6b435d5bb6763b913a0402f812e08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/a79457f0e9f75f05304d5de5cb42cc59edec9115
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python-poetry/tomlkit/compare/0.15.0...0.15.1
+Diff: https://github.com/Instagram/LibCST/compare/v1.8.6...v1.9.0
 
-Changelog: https://github.com/python-poetry/tomlkit/blob/0.15.1/CHANGELOG.md
+Changelog: https://github.com/Instagram/LibCST/blob/v1.9.0/CHANGELOG.md
 ---
- .../python-modules/tomlkit/default.nix        | 33 +++++++++++++------
- 1 file changed, 23 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/libcst/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tomlkit/default.nix b/pkgs/development/python-modules/tomlkit/default.nix
-index b7407cceaf68..369dd8596e26 100644
---- a/pkgs/development/python-modules/tomlkit/default.nix
-+++ b/pkgs/development/python-modules/tomlkit/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/libcst/default.nix b/pkgs/development/python-modules/libcst/default.nix
+index de50526c0ae0..09d38f8071e2 100644
+--- a/pkgs/development/python-modules/libcst/default.nix
++++ b/pkgs/development/python-modules/libcst/default.nix
+@@ -20,14 +20,14 @@
  
-   # build-system
-   poetry-core,
-@@ -9,16 +9,22 @@
-   # tests
-   pytestCheckHook,
-   pyyaml,
-+
-+  # passthru.tests
-+  remarshal,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "tomlkit";
--  version = "0.15.0";
-+  version = "0.15.1";
+ buildPythonPackage rec {
+   pname = "libcst";
+-  version = "1.8.6";
++  version = "1.9.0";
    pyproject = true;
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-fRqey6MIZjghGxOBTqeckN1U3RGZNWQ3bzqpInH1x6M=";
-+  src = fetchFromGitHub {
-+    owner = "python-poetry";
-+    repo = "tomlkit";
-+    tag = finalAttrs.version;
-+    fetchSubmodules = true;
-+    hash = "sha256-6zPz07MdVgXIgmsTK7Sic9cHouP/BR8KAR0dN1hUEjU=";
+   src = fetchFromGitHub {
+     owner = "Instagram";
+     repo = "LibCST";
+     tag = "v${version}";
+-    hash = "sha256-AJm3grS+I/NXZ8ame4rmHPOxRHGO0Ofo35RtSDO2tyI=";
++    hash = "sha256-f3PtOTxf8AN55OF/M8QGv+ld0s+myOcLKQLVzl+6ONI=";
    };
  
-   build-system = [ poetry-core ];
-@@ -30,11 +36,18 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "tomlkit" ];
- 
-+  passthru.tests = {
-+    inherit remarshal;
-+  };
-+
-   meta = {
--    homepage = "https://github.com/sdispater/tomlkit";
--    changelog = "https://github.com/sdispater/tomlkit/blob/${version}/CHANGELOG.md";
-+    homepage = "https://github.com/python-poetry/tomlkit";
-+    changelog = "https://github.com/python-poetry/tomlkit/blob/${finalAttrs.version}/CHANGELOG.md";
-     description = "Style-preserving TOML library for Python";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ jakewaksbaum ];
-+    maintainers = with lib.maintainers; [
-+      dotlambda
-+      jakewaksbaum
-+    ];
+   cargoDeps = rustPlatform.fetchCargoVendor {
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+       src
+       cargoRoot
+       ;
+-    hash = "sha256-7/Yf2yn7wjW0CDG1Ha3SsvOIytbU1bJCpR9WFAFiPEA=";
++    hash = "sha256-juw/HILGZcGoicqzPXxliMGSGno5iBnYf5/9lgnc4rQ=";
    };
--}
-+})
+ 
+   cargoRoot = "native";
