@@ -1,88 +1,49 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prettier: 3.8.3 -> 3.9.6
-Date: Sun, 23 Aug 2026 23:39:27 +0000
-Message-ID: <555896.c5389123642@nixpkgs.nixlore.dev>
-In-Reply-To: <555896@nixpkgs.nixlore.dev>
-References: <555896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] moonlight: drop `_4evy` as maintainer
+Date: Sun, 23 Aug 2026 23:39:43 +0000
+Message-ID: <555899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555896#issuecomment-5389123642
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555899
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+I don't use moonlight anymore
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+## Things done
 
-Command: `nixpkgs-review pr 555896`
-Commit: [`796b24a06a5af1107f42ec254e4fb92ed66d091a`](https://github.com/NixOS/nixpkgs/commit/796b24a06a5af1107f42ec254e4fb92ed66d091a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/796b24a06a5af1107f42ec254e4fb92ed66d091a..pull/555896/head))
-Merge: [`1d380b2e9be62487581cfe712a00ab59b7186779`](https://github.com/NixOS/nixpkgs/commit/1d380b2e9be62487581cfe712a00ab59b7186779)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/DimitarNestorov/nixpkgs-review-gha/actions/runs/32673839927/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://dimitar.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    dimitar.cachix.org-1:y+vnGLwTFoGipOScJFDZZxA1F+dvx45Gz6mTx8m1eEk=
-  ' \
-  /nix/store/zrprf9rwa1gdwfw7n21pmsh2m23j893q-prettybat-2024.08.24-unstable-2025-02-22 \
-  /nix/store/w5dysg23rxylwxz5k94pvw7g1anfzq5n-jxscout-0.9.5 \
-  /nix/store/brcadc3dzys9rdmikpgsbr4qffcrlz27-prettier-3.9.6
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://dimitar.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    dimitar.cachix.org-1:y+vnGLwTFoGipOScJFDZZxA1F+dvx45Gz6mTx8m1eEk=
-  ' \
-  /nix/store/bfdhils446c5wsrlql0h4wkqxvs809w3-jxscout-0.9.5 \
-  /nix/store/g80bns8wh1wpnndj189ddz8s9n10ylzh-prettybat-2024.08.24-unstable-2025-02-22 \
-  /nix/store/grhx8bpp6kdv8fqfw4717b78g81gfbny-prettier-3.9.6
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://dimitar.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    dimitar.cachix.org-1:y+vnGLwTFoGipOScJFDZZxA1F+dvx45Gz6mTx8m1eEk=
-  ' \
-  /nix/store/7g4sia4y3mh0mqqf8s074s6wmlgv3x76-prettybat-2024.08.24-unstable-2025-02-22 \
-  /nix/store/h1zb2d86cp6ia3069ns2vc3s4dmjl4dv-jxscout-0.9.5 \
-  /nix/store/m7pc6gfgl88l27av4b631nyc9wl13wx7-prettier-3.9.6
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- bat-extras.prettybat
-- jxscout
-- prettier
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- bat-extras.prettybat
-- jxscout
-- prettier
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- bat-extras.prettybat
-- jxscout
-- prettier
+GitHub: https://github.com/NixOS/nixpkgs/pull/555899
+base-commit: d6d15564591ec9714a58c1a331d6ea83350d6317
