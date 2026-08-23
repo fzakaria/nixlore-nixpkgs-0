@@ -1,30 +1,27 @@
-From: "4evy" <git@evy.pink>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moonlight: drop `_4evy` as maintainer
-Date: Sun, 23 Aug 2026 23:39:44 +0000
-Message-ID: <555899.patch.badfc0116fe7@nixpkgs.nixlore.dev>
-In-Reply-To: <555899@nixpkgs.nixlore.dev>
-References: <555899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stack-pr: init at 0.1.7
+Date: Sun, 23 Aug 2026 23:47:05 +0000
+Message-ID: <555856.c5389156370@nixpkgs.nixlore.dev>
+In-Reply-To: <555856@nixpkgs.nixlore.dev>
+References: <555856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555899/commits/badfc0116fe73c4d97b78f24bb94921705c77b97
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555856#issuecomment-5389156370
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moonlight/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/moonlight/package.nix b/pkgs/by-name/mo/moonlight/package.nix
-index 71387251ca77..3519d39df8c9 100644
---- a/pkgs/by-name/mo/moonlight/package.nix
-+++ b/pkgs/by-name/mo/moonlight/package.nix
-@@ -86,7 +86,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.lgpl3;
-     maintainers = with lib.maintainers; [
-       ilys
--      _4evy
-       isabelroses
-     ];
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555856`
+Commit: `df6b196b398e1c39ee51d2cf5d1809a111f66969`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stack-pr
