@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knockoutcitylauncher: init at 2.4.6
-Date: Sun, 23 Aug 2026 20:35:45 +0000
-Message-ID: <550811.merged.1787517345@nixpkgs.nixlore.dev>
-In-Reply-To: <550811@nixpkgs.nixlore.dev>
-References: <550811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pnpmBuildHook: Fix pnpmFlags location, clarify argument segmentation
+Date: Sun, 23 Aug 2026 20:51:14 +0000
+Message-ID: <550875.c5388394646@nixpkgs.nixlore.dev>
+In-Reply-To: <550875@nixpkgs.nixlore.dev>
+References: <550875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550811
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550875#issuecomment-5388394646
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3892290ccd832d217b065eee683cb5b73e87d6b0.
+Yeah, that fixes the output.
