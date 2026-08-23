@@ -1,15 +1,36 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-graphics-compiler: 2.38.2 -> 2.40.13
-Date: Sun, 23 Aug 2026 13:46:09 +0000
-Message-ID: <553708.c5386329502@nixpkgs.nixlore.dev>
-In-Reply-To: <553708@nixpkgs.nixlore.dev>
-References: <553708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curlMinimal: disable some optional dependencies
+Date: Sun, 23 Aug 2026 15:37:17 +0000
+Message-ID: <553976.c5386828780@nixpkgs.nixlore.dev>
+In-Reply-To: <553976@nixpkgs.nixlore.dev>
+References: <553976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553708#issuecomment-5386329502
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553976#issuecomment-5386828780
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if it's the same, but on the current `staging-next` it failed with [this log](https://github.com/user-attachments/files/31349105/svg5alg949rczczxkq34v2hw2f3mg2k0-intel-graphics-compiler-2.40.13.log).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553976`
+Commit: `ae9d4825c05b2c073ab2219941230c45830b13f9`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- bat-extras.batdiff
+- bat-extras.batgrep
+- bat-extras.batman
+- bat-extras.batpipe
+- bat-extras.batwatch
+- bat-extras.core
+- bat-extras.prettybat
+- curlMinimal
+- nushell
+- tests.writers.simple.nu
