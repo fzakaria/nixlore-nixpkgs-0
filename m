@@ -1,47 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] intel-graphics-compiler: fix patch applying for opencl-clang
-Date: Sun, 23 Aug 2026 19:51:28 +0000
-Message-ID: <555838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] intel-graphics-compiler: do not print every file in tree when creating the dummy git repo
+Date: Sun, 23 Aug 2026 19:51:29 +0000
+Message-ID: <555838.patch.98a0e9fee108@nixpkgs.nixlore.dev>
+In-Reply-To: <555838@nixpkgs.nixlore.dev>
+References: <555838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555838/commits/98a0e9fee108eb4f61c12fca04e2c9fb1d19d3c5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555838
-base-commit: 870f3f49c1138503cb5269fed78276f064b6660a
+ pkgs/by-name/in/intel-graphics-compiler/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/in/intel-graphics-compiler/package.nix b/pkgs/by-name/in/intel-graphics-compiler/package.nix
+index 2443b412dd65..3fa764c458db 100644
+--- a/pkgs/by-name/in/intel-graphics-compiler/package.nix
++++ b/pkgs/by-name/in/intel-graphics-compiler/package.nix
+@@ -95,7 +95,7 @@ stdenv.mkDerivation rec {
+     # The build system only applies patches when the sources are in a Git repository.
+     git -C llvm-project init
+     git -C llvm-project add .
+-    git -C llvm-project -c user.name=nixbld -c user.email= commit -m stub
++    git -C llvm-project -c user.name=nixbld -c user.email= commit -m stub >/dev/null
+ 
+     substituteInPlace llvm-project/llvm/projects/opencl-clang/cmake/modules/CMakeFunctions.cmake \
+       --replace-fail 'COMMAND ''${GIT_EXECUTABLE} am --3way --keep-non-patch --ignore-whitespace -C0 ' \
