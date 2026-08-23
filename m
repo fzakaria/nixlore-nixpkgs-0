@@ -1,19 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Why is the koboldcpp package on both 26.05 and unstable stuck at 1.110 instead of the newest?
-Date: Sun, 23 Aug 2026 09:57:12 +0000
-Message-ID: <555426.c5385406049@nixpkgs.nixlore.dev>
-In-Reply-To: <555426@nixpkgs.nixlore.dev>
-References: <555426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchmtn: drop
+Date: Sun, 23 Aug 2026 10:03:19 +0000
+Message-ID: <555532.merged.1787479399@nixpkgs.nixlore.dev>
+In-Reply-To: <555532@nixpkgs.nixlore.dev>
+References: <555532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555426#issuecomment-5385406049
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555532
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I missed this issue
-
-I already had #537338 open, which originally had the same update to 1.119 along with a refactor
-
-Since #555450 was merged, I rebased my PR (https://github.com/NixOS/nixpkgs/pull/537338). So now it just splits the CPU, CUDA, ROCm, Vulkan, and Metal builds into separate packages, fixes some runtime issues and missing deps, and adds install checks
+Merged into master as cf2f9976acd6bfbd9e2a71fb0df5d8ddff1c0c14.
