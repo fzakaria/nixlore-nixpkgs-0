@@ -1,24 +1,57 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] modrinth-app-unwrapped: 0.17.5 -> 0.18.2
-Date: Sun, 23 Aug 2026 20:19:03 +0000
-Message-ID: <555846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] modrinth-app-unwrapped: 0.17.5 -> 0.18.2
+Date: Sun, 23 Aug 2026 20:19:04 +0000
+Message-ID: <555846.patch.19efe870dd47@nixpkgs.nixlore.dev>
+In-Reply-To: <555846@nixpkgs.nixlore.dev>
+References: <555846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555846/commits/19efe870dd4754ad53e574680c0dd087033bb9b1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #555042.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e16b30fb11f3874a528a0f1256b6a17afb3242e9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555846
-base-commit: b957ca5bb644d3b02edd0e56dc80f7a9fb334ba6
+ pkgs/by-name/mo/modrinth-app-unwrapped/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
+index 84b7167aed58..4bdbfc077808 100644
+--- a/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
++++ b/pkgs/by-name/mo/modrinth-app-unwrapped/package.nix
+@@ -31,13 +31,13 @@ in
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "modrinth-app-unwrapped";
+-  version = "0.17.5";
++  version = "0.18.2";
+ 
+   src = fetchFromGitHub {
+     owner = "modrinth";
+     repo = "code";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HNy+3Pmq3TzyC+APMjbRnkHNGkLmAo9gwlhA98rEoTI=";
++    hash = "sha256-epBnuViu9wJR7BkbjhatJhgDUrAFPkj2MyvfSRMw84E=";
+   };
+ 
+   patches = [
+@@ -67,7 +67,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail '1.0.0-local' '${finalAttrs.version}'
+   '';
+ 
+-  cargoHash = "sha256-xxENtlRwBvizNAlyKk+DdyqZN5YMJmm4CTGv8G6SXA8=";
++  cargoHash = "sha256-7Kl3sQe+A/68yjzX5F9o60x2JehETn7blMScKIr/f9U=";
+ 
+   mitmCache = gradle.fetchDeps {
+     inherit (finalAttrs) pname;
+@@ -78,7 +78,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_10;
+     fetcherVersion = 3;
+-    hash = "sha256-N4bNjls36V9H5gq4vEBFrjhanMXTGGiTl2Z04YTEUx4=";
++    hash = "sha256-jggr8RPEdBS0s5mNF4rGk+G0jeOWhLU0O7+SUIuNRrA=";
+   };
+ 
+   nativeBuildInputs = [
