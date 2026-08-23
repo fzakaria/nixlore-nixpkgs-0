@@ -1,21 +1,23 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] actual-client: bump electron to v42
-Date: Sun, 23 Aug 2026 15:27:25 +0000
-Message-ID: <555167.c5386784324@nixpkgs.nixlore.dev>
-In-Reply-To: <555167@nixpkgs.nixlore.dev>
-References: <555167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iptvnator: electron_41 -> electron_43
+Date: Sun, 23 Aug 2026 15:43:52 +0000
+Message-ID: <555320.rc3838908696@nixpkgs.nixlore.dev>
+In-Reply-To: <555320.patch.11f9e8792a93@nixpkgs.nixlore.dev>
+References: <555320@nixpkgs.nixlore.dev> <555320.patch.11f9e8792a93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555167#issuecomment-5386784324
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555320#discussion_r3838908696
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think the upstream PR is merged so should we wait until the next release is cut? Should be start of september?
-> 
-> Otherwise LGTM.
+> diff --git a/pkgs/by-name/ip/iptvnator/package.nix b/pkgs/by-name/ip/iptvnator/package.nix
+> @@ -26,11 +26,17 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-LKLM9SQ7TJCmsH2cDN4GAkTbvMtEfsDA3y40i4dGqJs=";
+>    };
+>  
+> +  # better-sqlite3 13.0.3 is needed to build against Electron 43; hand-ported
+> +  # because upstream's equivalent commit doesn't apply to the v0.22.0 manifests.
 
-The package will be marked as broken in 6 days, and upstream will make the next release, who knows when. I'd rather bump the Electron version now and then update it once upstream makes a new release 
-
-P.S. `actual-client` has not been backported to stable, so backporting is unnecessary
+A link to upstream's PR / commit would be nice.
