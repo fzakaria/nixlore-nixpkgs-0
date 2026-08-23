@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix: declare .settings.experimental-features
-Date: Sun, 23 Aug 2026 00:29:52 +0000
-Message-ID: <555468.reopened.1787444992@nixpkgs.nixlore.dev>
-In-Reply-To: <555468@nixpkgs.nixlore.dev>
-References: <555468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/vellum: fix missing attribute on empty settings
+Date: Sun, 23 Aug 2026 00:31:43 +0000
+Message-ID: <555427.c5383385266@nixpkgs.nixlore.dev>
+In-Reply-To: <555427@nixpkgs.nixlore.dev>
+References: <555427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555468
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555427#issuecomment-5383385266
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+added commits from @greyxp1
