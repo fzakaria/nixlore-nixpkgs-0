@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pokemmo-installer: drop, pokemmo: init at 32920
-Date: Sun, 23 Aug 2026 03:55:07 +0000
-Message-ID: <554418.rc3837652675@nixpkgs.nixlore.dev>
+Date: Sun, 23 Aug 2026 03:55:30 +0000
+Message-ID: <554418.rc3837653157@nixpkgs.nixlore.dev>
 In-Reply-To: <554418.patch.13c0c885f266@nixpkgs.nixlore.dev>
 References: <554418@nixpkgs.nixlore.dev> <554418.patch.13c0c885f266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554418#discussion_r3837652675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554418#discussion_r3837653157
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,17 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,64 @@
 > [...]
 > +
-> +echo "Updating pokemmo: revision $old_revision -> $revision, launcher version $old_launcher_version -> $launcher_version"
+> +zip_hash="$(nix --extra-experimental-features nix-command hash convert \
+> +  --hash-algo sha256 --to sri "$zip_hash")"
 > +
-> +# The server ignores the r= query parameter, so prefetch from the
-> +# stable URL. The pinned hash covers the ?r= URL too, since the
-> +# content is the same.
-> +prefetch_out="$(nix-prefetch-url --print-path \
-> +  https://dl.pokemmo.com/live/current/PokeMMO-Client.zip)"
+> +dmg_hash="$(nix-prefetch-url --quiet \
+> +  "https://dl.pokemmo.com/PokeMMO-v${launcher_version}.dmg")"
+> +dmg_hash="$(nix --extra-experimental-features nix-command hash convert \
+> +  --hash-algo sha256 --to sri "$dmg_hash")"
 
 ```suggestion
-prefetch_out="$(nix-prefetch-url --print-path https://dl.pokemmo.com/live/current/PokeMMO-Client.zip)"
+zip_hash="$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri "$zip_hash")"
+
+dmg_hash="$(nix-prefetch-url --quiet "https://dl.pokemmo.com/PokeMMO-v${launcher_version}.dmg")"
+dmg_hash="$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri "$dmg_hash")"
 ```
