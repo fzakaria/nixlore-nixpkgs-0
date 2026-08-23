@@ -1,64 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] tlsx: add versionCheckHook
-Date: Sun, 23 Aug 2026 09:13:40 +0000
-Message-ID: <555686.patch.354b3cd5ddfb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] tlsx: add nix-update-script
+Date: Sun, 23 Aug 2026 09:13:41 +0000
+Message-ID: <555686.patch.4b5a668c607c@nixpkgs.nixlore.dev>
 In-Reply-To: <555686@nixpkgs.nixlore.dev>
 References: <555686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555686/commits/354b3cd5ddfb354244180559a87682569e687fcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555686/commits/4b5a668c607c8c3bad9eaedc30141b055cd5bfa3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tl/tlsx/package.nix | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ pkgs/by-name/tl/tlsx/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/tl/tlsx/package.nix b/pkgs/by-name/tl/tlsx/package.nix
-index ac4a924dd8f7..0466303ea928 100644
+index 0466303ea928..10fd657a3cbc 100644
 --- a/pkgs/by-name/tl/tlsx/package.nix
 +++ b/pkgs/by-name/tl/tlsx/package.nix
-@@ -2,6 +2,8 @@
+@@ -2,6 +2,7 @@
    lib,
    buildGoModule,
    fetchFromGitHub,
-+  versionCheckHook,
-+  writableTmpDirAsHomeHook,
++  nix-update-script,
+   versionCheckHook,
+   writableTmpDirAsHomeHook,
  }:
+@@ -33,6 +34,8 @@ buildGoModule (finalAttrs: {
  
- buildGoModule (finalAttrs: {
-@@ -17,14 +19,20 @@ buildGoModule (finalAttrs: {
+   versionCheckKeepEnvironment = [ "HOME" ];
  
-   vendorHash = "sha256-5zqiA4Aoc5qjxXf8q+IzJqycSv49hJfynAVQ5Yomrro=";
- 
--  ldflags = [
--    "-s"
--    "-w"
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+    writableTmpDirAsHomeHook
-   ];
- 
-+  ldflags = [ "-s" ];
-+
-   # Tests require network access
-   doCheck = false;
- 
-+  doInstallCheck = true;
-+
-+  versionCheckKeepEnvironment = [ "HOME" ];
++  passthru.updateScript = nix-update-script { };
 +
    meta = {
      description = "TLS grabber focused on TLS based data collection";
      longDescription = ''
-@@ -32,7 +40,7 @@ buildGoModule (finalAttrs: {
-       collection and analysis.
-     '';
-     homepage = "https://github.com/projectdiscovery/tlsx";
--    changelog = "https://github.com/projectdiscovery/tlsx/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/projectdiscovery/tlsx/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
