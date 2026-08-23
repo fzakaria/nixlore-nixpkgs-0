@@ -1,67 +1,54 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "singhc7" <singhc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linuxPackages.nvidiaPackages.legacy_470: update patches
-Date: Sun, 23 Aug 2026 19:54:28 +0000
-Message-ID: <555840.patch.2fb1f8c6f126@nixpkgs.nixlore.dev>
-In-Reply-To: <555840@nixpkgs.nixlore.dev>
-References: <555840@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] girara: 2026.02.04 -> 2026.07.18
+Date: Sun, 23 Aug 2026 19:57:48 +0000
+Message-ID: <555841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555840/commits/2fb1f8c6f126e6d395290f6cb4484117c9caed4a
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555841
+X-GitHub-Login: singhc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+Update girara to the version 2026.07.18
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 8b77ee950c56..6464019919e5 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -145,11 +145,12 @@ rec {
-   # Last one supporting Kepler architecture
-   legacy_470 =
-     let
--      # Source corresponding to https://aur.archlinux.org/packages/nvidia-470xx-dkms
--      aurPatches = fetchgit {
--        url = "https://aur.archlinux.org/nvidia-470xx-utils.git";
--        rev = "7abbeeb510742be09e1eb806c14bab2833a25783";
--        hash = "sha256-hRBws0o4DWI5fvZRn0OwitXRSR9HCkRkgnvnkiZI6Ko=";
-+      # Updated variant of AUR nvidia-470xx-dkms patches
-+      aurPatches = fetchFromGitHub {
-+        owner = "joanbm";
-+        repo = "nvidia-470xx-linux-mainline";
-+        rev = "b68e153b018bb0b5cd4cbd72cb66c84e3b7d18e9";
-+        hash = "sha256-iXq5+UO1+Kk2C6wzodXqVeSjKKYV0c4AGtc00UYfeik=";
-       };
-     in
-     generic {
-@@ -159,13 +160,13 @@ rec {
-       settingsSha256 = "sha256-kftQ4JB0iSlE8r/Ze/+UMnwLzn0nfQtqYXBj+t6Aguk=";
-       persistencedSha256 = "sha256-iYoSib9VEdwjOPBP1+Hx5wCIMhW8q8cCHu9PULWfnyQ=";
- 
--      patches = map (patch: "${aurPatches}/${patch}") [
-+      patches = map (patch: "${aurPatches}/patches/${patch}") [
-         "0001-Fix-conftest-to-ignore-implicit-function-declaration.patch"
-         "0002-Fix-conftest-to-use-a-short-wchar_t.patch"
-         "0003-Fix-conftest-to-use-nv_drm_gem_vmap-which-has-the-se.patch"
--        "nvidia-470xx-fix-gcc-15.patch"
-         "kernel-6.10.patch"
-         "kernel-6.12.patch"
-+        "nvidia-470xx-fix-gcc-15.patch"
-         "nvidia-470xx-fix-linux-6.13.patch"
-         "nvidia-470xx-fix-linux-6.14.patch"
-         "nvidia-470xx-fix-linux-6.15.patch"
-@@ -173,6 +174,10 @@ rec {
-         "nvidia-470xx-fix-linux-6.19-part1.patch"
-         "nvidia-470xx-fix-linux-6.19-part2.patch"
-         "nvidia-470xx-fix-linux-7.0.patch"
-+        "nvidia-470xx-fix-linux-7.2-part1.patch"
-+        "nvidia-470xx-fix-linux-7.2-part2.patch"
-+        "nvidia-470xx-fix-linux-7.2-part3.patch"
-+        "nvidia-470xx-fix-linux-7.3.patch"
-       ];
-       patchFlags = [
-         "-p1"
+[changelog]
+
+Removed -Dtests from mesonFlags. Upstream no longer exposes a configurable tests
+option in its Meson build definitions, which previously caused the
+mesonConfigurePhase to fail with Unknown option: "tests".
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[changelog]: https://pwmt.org/projects/girara/changelog/2026.07.18/index.html
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555841
+base-commit: a91f9ce905017e7d1c70b1a965d464c9840afecd
