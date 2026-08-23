@@ -1,55 +1,74 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "4evy" <git@evy.pink>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] raycast{,-beta}: promote 2.0 release
-Date: Sun, 23 Aug 2026 21:45:34 +0000
-Message-ID: <555865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] raycast: 1.104.24 -> 2.0.5.0
+Date: Sun, 23 Aug 2026 21:45:35 +0000
+Message-ID: <555865.patch.9ef4b20ce659@nixpkgs.nixlore.dev>
+In-Reply-To: <555865@nixpkgs.nixlore.dev>
+References: <555865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555865/commits/9ef4b20ce659c3ff0a646be5de3d7afec15f79f8
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Raycast 2.0 is out of beta
-
-- updates `raycast` from 1.104.24 to 2.0.5.0
-- switches the updater to Raycast's arm64 download redirect
-- removes `raycast-beta` with a throwing alias to `raycast`
+Raycast 2.0 is out of beta and replaces the previous stable release
 
 https://www.raycast.com/new
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555865
-base-commit: c3706825937aca386c1b8a1d1819b6fe129e43b4
+ pkgs/by-name/ra/raycast/package.nix | 20 +++++++++++++-------
+ 1 file changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ra/raycast/package.nix b/pkgs/by-name/ra/raycast/package.nix
+index 6113908e4aec..08367d5d6ca1 100644
+--- a/pkgs/by-name/ra/raycast/package.nix
++++ b/pkgs/by-name/ra/raycast/package.nix
+@@ -10,14 +10,17 @@
+   undmg,
+ }:
+ 
+-stdenvNoCC.mkDerivation (finalAttrs: {
++stdenvNoCC.mkDerivation {
+   pname = "raycast";
+-  version = "1.104.24";
++  version = "2.0.5.0";
++
++  __structuredAttrs = true;
++  strictDeps = true;
+ 
+   src = fetchurl {
+     name = "Raycast.dmg";
+-    url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=arm";
+-    hash = "sha256-kn9bZYSeASKj23NYiWX76OIRXCTonAbUCATyYhPdGgo=";
++    url = "https://x-r2.raycast-releases.com/Raycast_2.0.5.0_7ecbc62a97_arm64.dmg";
++    hash = "sha256-8/EJVGTfTVqN+4U9vT84TLpo137RWnD2YtFTtYK7tH0=";
+   };
+ 
+   dontPatch = true;
+@@ -32,8 +35,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/Applications/Raycast.app
+-    cp -R . $out/Applications/Raycast.app
++    mkdir -p "$out/Applications/Raycast.app"
++    cp -R . "$out/Applications/Raycast.app"
++    mkdir -p "$out/bin"
++    ln -s "$out/Applications/Raycast.app/Contents/MacOS/Raycast" "$out/bin/raycast"
+ 
+     runHook postInstall
+   '';
+@@ -64,6 +69,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     description = "Control your tools with a few keystrokes";
+     homepage = "https://raycast.app/";
+     license = lib.licenses.unfree;
++    mainProgram = "raycast";
+     maintainers = with lib.maintainers; [
+       lovesegfault
+       stepbrobd
+@@ -75,4 +81,4 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   };
+-})
++}
