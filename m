@@ -1,18 +1,15 @@
-From: "mara004" <mara004@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.pypdfium2: skip test that does not work on ZFS
-Date: Sun, 23 Aug 2026 20:20:27 +0000
-Message-ID: <555821.c5388257204@nixpkgs.nixlore.dev>
-In-Reply-To: <555821@nixpkgs.nixlore.dev>
-References: <555821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] github-copilot-app: 1.1.11 -> 1.1.12
+Date: Sun, 23 Aug 2026 20:21:53 +0000
+Message-ID: <555579.c5388263464@nixpkgs.nixlore.dev>
+In-Reply-To: <555579@nixpkgs.nixlore.dev>
+References: <555579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555821#issuecomment-5388257204
-X-GitHub-Login: mara004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555579#issuecomment-5388263464
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should this be skipped linux only? Darwin file systems don't force this, I believe.
-
-FWIW the test case itself currently has a skipif `not sys.platform.startswith("linux")`
-May be that it could be enabled on macOS; I don't recall if I had tried that or not.
+I think you did not accept the org invite, yet.
