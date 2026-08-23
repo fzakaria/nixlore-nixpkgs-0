@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] urlfinder: modernize
-Date: Sun, 23 Aug 2026 12:35:08 +0000
-Message-ID: <555727.c5386025008@nixpkgs.nixlore.dev>
-In-Reply-To: <555727@nixpkgs.nixlore.dev>
-References: <555727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aioeagle: 1.1.0 -> 1.1.1
+Date: Sun, 23 Aug 2026 12:38:44 +0000
+Message-ID: <555705.c5386039121@nixpkgs.nixlore.dev>
+In-Reply-To: <555705@nixpkgs.nixlore.dev>
+References: <555705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555727#issuecomment-5386025008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555705#issuecomment-5386039121
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 555727`
-Commit: `022ee2ed20b8682e8d187d27a5d7c3846718b122`
+Command: `nixpkgs-review pr 555705`
+Commit: `c71d9fec13665992f24ad26c22362f06835417b4`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- urlfinder
+- python313Packages.aioeagle
+- python314Packages.aioeagle
+- tests.home-assistant-components.rainforest_eagle
