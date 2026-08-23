@@ -1,40 +1,44 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-autoconfig: fix version; use hash, structuredAttrs
-Date: Sun, 23 Aug 2026 00:03:26 +0000
-Message-ID: <555553.patch.f966dba6f486@nixpkgs.nixlore.dev>
-In-Reply-To: <555553@nixpkgs.nixlore.dev>
-References: <555553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuradioPackages.fosphor: fix version, modernize
+Date: Sun, 23 Aug 2026 00:04:30 +0000
+Message-ID: <555550.c5383275584@nixpkgs.nixlore.dev>
+In-Reply-To: <555550@nixpkgs.nixlore.dev>
+References: <555550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555553/commits/f966dba6f48603ef7aee56b3ab6d2498fa0cec68
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555550#issuecomment-5383275584
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-autoconfig/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/go-autoconfig/package.nix b/pkgs/by-name/go/go-autoconfig/package.nix
-index 4805c6addbd4..2d67a923d648 100644
---- a/pkgs/by-name/go/go-autoconfig/package.nix
-+++ b/pkgs/by-name/go/go-autoconfig/package.nix
-@@ -6,13 +6,15 @@
- 
- buildGoModule {
-   pname = "go-autoconfig";
--  version = "unstable-2022-08-03";
-+  version = "0.0.1-unstable-2022-08-03";
-+
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "savely-krasovsky";
-     repo = "go-autoconfig";
-     rev = "b1b182202da82cc881dccd715564853395d4f76a";
--    sha256 = "sha256-Rbg6Ghp5NdcLSLSIhwwFFMKmZPWsboDyHCG6ePqSSZA=";
-+    hash = "sha256-Rbg6Ghp5NdcLSLSIhwwFFMKmZPWsboDyHCG6ePqSSZA=";
-   };
- 
-   vendorHash = "sha256-pI2iucrt7XLLZNOz364kOEulXxPdvJp92OewqnkQEO4=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 555550`
+Commit: [`21790a900f5af8b603fbb8e9591a7058b2c7c45c`](https://github.com/NixOS/nixpkgs/commit/21790a900f5af8b603fbb8e9591a7058b2c7c45c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/21790a900f5af8b603fbb8e9591a7058b2c7c45c..pull/555550/head))
+Merge: [`0f274d2f17071a9727696869fc0c6f83edb691ff`](https://github.com/NixOS/nixpkgs/commit/0f274d2f17071a9727696869fc0c6f83edb691ff)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/32606620646/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- gnuradioPackages.fosphor
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- gnuradioPackages.fosphor
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
