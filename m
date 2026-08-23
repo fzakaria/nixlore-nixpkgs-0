@@ -1,50 +1,40 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-outline: fix version; use structuredAttrs, hash
-Date: Sun, 23 Aug 2026 00:35:43 +0000
-Message-ID: <555562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-outline: fix version; use structuredAttrs, hash
+Date: Sun, 23 Aug 2026 00:35:44 +0000
+Message-ID: <555562.patch.05ae2769f58e@nixpkgs.nixlore.dev>
+In-Reply-To: <555562@nixpkgs.nixlore.dev>
+References: <555562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555562/commits/05ae2769f58e1e202b4c0c2d9341f1fbb81cfafc
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #541820
-  - [pinned commit](https://github.com/ramya-rao-a/go-outline/commit/9736a4bde949f321d201e5eaa5ae2bcde011bf00)
-  - [tags](https://github.com/ramya-rao-a/go-outline/tags)
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555562
-base-commit: d5e1831a9752063db3c248cd6351228997cdb94d
+ pkgs/by-name/go/go-outline/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/go/go-outline/package.nix b/pkgs/by-name/go/go-outline/package.nix
+index 436497a1a6aa..738d5d86d689 100644
+--- a/pkgs/by-name/go/go-outline/package.nix
++++ b/pkgs/by-name/go/go-outline/package.nix
+@@ -6,13 +6,15 @@
+ 
+ buildGoModule {
+   pname = "go-outline";
+-  version = "unstable-2021-06-08";
++  version = "1.0.0-unstable-2021-06-08";
++
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ramya-rao-a";
+     repo = "go-outline";
+     rev = "9736a4bde949f321d201e5eaa5ae2bcde011bf00";
+-    sha256 = "sha256-5ns6n1UO9kRSw8iio4dmJDncsyvFeN01bjxHxQ9Fae4=";
++    hash = "sha256-5ns6n1UO9kRSw8iio4dmJDncsyvFeN01bjxHxQ9Fae4=";
+   };
+ 
+   vendorHash = "sha256-jYYtSXdJd2eUc80UfwRRMPcX6tFiXE3LbxV3NAdKVKE=";
