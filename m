@@ -1,47 +1,48 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dvtm{,-unstable}: inline derivation and modernize packaging, migrate to by-name
-Date: Sun, 23 Aug 2026 15:42:07 +0000
-Message-ID: <555779.c5386850590@nixpkgs.nixlore.dev>
-In-Reply-To: <555779@nixpkgs.nixlore.dev>
-References: <555779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kubeshark: modernize
+Date: Sun, 23 Aug 2026 15:42:09 +0000
+Message-ID: <555780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555779#issuecomment-5386850590
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555780
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b004bc9`](https://github.com/Defelo/nixpkgs-review-gha/commit/b004bc9c7f298b4dab947e2dbfde5b72f426734e))
+## Things done
 
-Command: `nixpkgs-review pr 555779`
-Commit: [`b72ad116d08eadccc5e6bdf1536608d363e423d4`](https://github.com/NixOS/nixpkgs/commit/b72ad116d08eadccc5e6bdf1536608d363e423d4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b72ad116d08eadccc5e6bdf1536608d363e423d4..pull/555779/head))
-Merge: [`5a046123086bfb548b7643e15eb86a8274ed86a3`](https://github.com/NixOS/nixpkgs/commit/5a046123086bfb548b7643e15eb86a8274ed86a3)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/32649071538/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- dvtm
-- dvtm-unstable
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- dvtm
-- dvtm-unstable
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- dvtm
-- dvtm-unstable
+GitHub: https://github.com/NixOS/nixpkgs/pull/555780
+base-commit: b7628530c957cb1bdd252db0f44d46c2e67df49f
