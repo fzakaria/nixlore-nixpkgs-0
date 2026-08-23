@@ -1,30 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quill-log: 12.1.0 -> 12.2.0
-Date: Sun, 23 Aug 2026 13:59:12 +0000
-Message-ID: <555745.c5386384547@nixpkgs.nixlore.dev>
-In-Reply-To: <555745@nixpkgs.nixlore.dev>
-References: <555745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghidra-extensions.reva: init at 7.3.0
+Date: Sun, 23 Aug 2026 14:03:29 +0000
+Message-ID: <555735.c5386403027@nixpkgs.nixlore.dev>
+In-Reply-To: <555735@nixpkgs.nixlore.dev>
+References: <555735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555745#issuecomment-5386384547
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555735#issuecomment-5386403027
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@odygrd wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: odygrd is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: odygrd is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 555735`
+Commit: [`8025ae00958cc90756827eabac69b4956cccedda`](https://github.com/NixOS/nixpkgs/commit/8025ae00958cc90756827eabac69b4956cccedda) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8025ae00958cc90756827eabac69b4956cccedda..pull/555735/head))
+Merge: [`f27f68c5edffd3c5b70b7ae0ffd639f3b1f23664`](https://github.com/NixOS/nixpkgs/commit/f27f68c5edffd3c5b70b7ae0ffd639f3b1f23664)
+
+Logs: https://github.com/brianmcgillion/nixpkgs-review-gha/actions/runs/32643976638/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ghidra-extensions.reva
+- mcp-reva
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ghidra-extensions.reva
+- mcp-reva
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 2 packages built:
+
+- ghidra-extensions.reva
+- mcp-reva
