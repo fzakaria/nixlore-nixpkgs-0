@@ -1,60 +1,312 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "Brian McGillion" <bmg.avoin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ghidra-extensions.reva: init at 7.3.0
-Date: Sun, 23 Aug 2026 13:07:02 +0000
-Message-ID: <555735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ghidra-extensions.reva: init at 7.3.0
+Date: Sun, 23 Aug 2026 13:07:03 +0000
+Message-ID: <555735.patch.b598702f5652@nixpkgs.nixlore.dev>
+In-Reply-To: <555735@nixpkgs.nixlore.dev>
+References: <555735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555735/commits/b598702f565223ede5bdd63fd62d0d27e0b9334e
 X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Adding the Ghidra extension ReVa and the headless MCP client.
 
 ReVa (Reverse Engineering Assistant) is a Ghidra MCP server that enables
 AI language models to interact with Ghidra's powerful reverse
 engineering capabilities. ReVa uses state of the art techniques to limit
 context rot and enable long form reverse engineering tasks.
 
-ReVa's headless command-line interface. It starts and manages Ghidra
-through PyGhidra and bridges it to an MCP client over stdio, so MCP
-clients can drive Ghidra's decompiler and analysis APIs.
-
 https://github.com/cyberkaida/reverse-engineering-assistant
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Brian McGillion <bmg.avoin@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555735
-base-commit: ebceb232816f5d9df36b3b30981842b69f703345
+ pkgs/tools/security/ghidra/extensions.nix     |   2 +
+ .../ghidra/extensions/reva/default.nix        |  34 +++
+ .../security/ghidra/extensions/reva/deps.json | 223 ++++++++++++++++++
+ 3 files changed, 259 insertions(+)
+ create mode 100644 pkgs/tools/security/ghidra/extensions/reva/default.nix
+ create mode 100644 pkgs/tools/security/ghidra/extensions/reva/deps.json
+
+diff --git a/pkgs/tools/security/ghidra/extensions.nix b/pkgs/tools/security/ghidra/extensions.nix
+index 56f03063821c..8f6c203870d0 100644
+--- a/pkgs/tools/security/ghidra/extensions.nix
++++ b/pkgs/tools/security/ghidra/extensions.nix
+@@ -35,6 +35,8 @@ lib.makeScope newScope (self: {
+ 
+   ret-sync = self.callPackage ./extensions/ret-sync { };
+ 
++  reva = self.callPackage ./extensions/reva { };
++
+   sleighdevtools = self.callPackage ./extensions/sleighdevtools { inherit ghidra; };
+ 
+   wasm = self.callPackage ./extensions/wasm { inherit ghidra; };
+diff --git a/pkgs/tools/security/ghidra/extensions/reva/default.nix b/pkgs/tools/security/ghidra/extensions/reva/default.nix
+new file mode 100644
+index 000000000000..0be196510af9
+--- /dev/null
++++ b/pkgs/tools/security/ghidra/extensions/reva/default.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildGhidraExtension,
++  gradle,
++}:
++buildGhidraExtension (finalAttrs: {
++  pname = "reva";
++  version = "7.3.0";
++
++  src = fetchFromGitHub {
++    owner = "cyberkaida";
++    repo = "reverse-engineering-assistant";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-5DVHEcZHq7Thi4L1OJuaOwK/nAqntolYCBEE2acHNHw=";
++  };
++
++  mitmCache = gradle.fetchDeps {
++    pkg = finalAttrs.finalPackage;
++    data = ./deps.json;
++  };
++
++  meta = {
++    description = "MCP server for reverse engineering tasks in Ghidra";
++    homepage = "https://github.com/cyberkaida/reverse-engineering-assistant";
++    downloadPage = "https://github.com/cyberkaida/reverse-engineering-assistant/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.brianmcgillion ];
++    sourceProvenance = with lib.sourceTypes; [
++      fromSource
++      binaryBytecode
++    ];
++  };
++})
+diff --git a/pkgs/tools/security/ghidra/extensions/reva/deps.json b/pkgs/tools/security/ghidra/extensions/reva/deps.json
+new file mode 100644
+index 000000000000..42d217a0dcd3
+--- /dev/null
++++ b/pkgs/tools/security/ghidra/extensions/reva/deps.json
+@@ -0,0 +1,223 @@
++{
++ "!comment": "This is a nixpkgs Gradle dependency lockfile. For more details, refer to the Gradle section in the nixpkgs manual.",
++ "!version": 1,
++ "https://repo.maven.apache.org/maven2": {
++  "com/ethlo/time#itu/1.14.0": {
++   "jar": "sha256-XPQKsMx3goqyuHWx8+zXHIKV13IZM0dqvC4I/dzqFko=",
++   "pom": "sha256-DVrgvsCUlVKcY8yKbBMlOHBoaDKk47IGwTgWUDWuS8U="
++  },
++  "com/fasterxml#oss-parent/75": {
++   "pom": "sha256-/LvxwYyQR+aRfThPIGTiG0Klj8hfsFI6ni4BXv98YZ0="
++  },
++  "com/fasterxml#oss-parent/79": {
++   "pom": "sha256-kga33Wf7E4A2V2w9/KlHoqjz4sTS2cHy0d6lGbOk2uE="
++  },
++  "com/fasterxml/jackson#jackson-base/2.21.3": {
++   "pom": "sha256-xELoDDE7VTLbLqfc0g4KAw+odvJACDRqS44Qof0uP/g="
++  },
++  "com/fasterxml/jackson#jackson-base/2.22.0": {
++   "pom": "sha256-JSCeuNzVprRyMLP8EZzxwDgB9pg7lSliS37/aBPwFyY="
++  },
++  "com/fasterxml/jackson#jackson-bom/2.21.3": {
++   "pom": "sha256-BccqDyCuH9ec7X7SnP9y2yhC0WCXCn6gM06bX9BH1Zc="
++  },
++  "com/fasterxml/jackson#jackson-bom/2.22.0": {
++   "pom": "sha256-Yx1zbVKdGb+iUFTYuaRCZFh72NJEmuisGMcfDvLS8kQ="
++  },
++  "com/fasterxml/jackson#jackson-parent/2.21": {
++   "pom": "sha256-OFHfYn+utGiHuVYQRjC3Sou7X33iLpdM8VmC4g4Dc94="
++  },
++  "com/fasterxml/jackson#jackson-parent/2.22": {
++   "pom": "sha256-fUWn77ad8ge+18xUuHoLsBLxCVLAlVcKJztJSF2g0Sk="
++  },
++  "com/fasterxml/jackson/core#jackson-annotations/2.21": {
++   "jar": "sha256-U8oIX0oVD3A/SeGqvZNb0DtD4eo9VdE1Q4KSryLO9Ws=",
++   "module": "sha256-yuj/7OwzKLbsuxOOJ0IY8v4cdymg6CTaVZJogQCVrUQ=",
++   "pom": "sha256-ccrFOSFR4qUozJoJF58KM0F58FxS+OWWz1jd8Suyfys="
++  },
++  "com/fasterxml/jackson/core#jackson-core/2.22.0": {
++   "jar": "sha256-0ujdTfHg9ht4bqBnkvW/QjXYJ48Vjzvm6ZfpVZMcDJg=",
++   "module": "sha256-YIIVtvFyn7S4gI73UdJki62kTgivii0JzOI5UFeV7l8=",
++   "pom": "sha256-WqFPSdI2n4hbfD3D6oLoqtscCTZ26GCIPmiHFQ5z0/Q="
++  },
++  "com/fasterxml/jackson/core#jackson-databind/2.22.0": {
++   "jar": "sha256-NSCgNR8pRpnj4bejfHpyav2B4aia5wKsfUf/NH/S7L8=",
++   "module": "sha256-McdjazHtpftn3FUh4gHzyV2WiWX+YMECdW4xmy0YD28=",
++   "pom": "sha256-dryzSDZ2c9C158+siWGxi9AIGrPBUaFui+UiEL7CMTY="
++  },
++  "com/fasterxml/jackson/dataformat#jackson-dataformat-yaml/2.21.3": {
++   "jar": "sha256-8KopfUb5Nkr4s2F/jxbuPWh7wRqLIOpiZlkKIeAhw6Q=",
++   "module": "sha256-iUSrl2d5GT8DTx2dtPn5LIZwNi0MXxWt2LISyjyo+O8=",
++   "pom": "sha256-eZY6haU8mlEkwY1Sgf2ctdX58bCy9RBgjQNRMd0PlxI="
++  },
++  "com/fasterxml/jackson/dataformat#jackson-dataformats-text/2.21.3": {
++   "pom": "sha256-bId1hw6F9TuY3rEKK5okXu4DCJKdww+BPDkshiikPNE="
++  },
++  "com/networknt#json-schema-validator/2.0.0": {
++   "jar": "sha256-7pQCQQQ64BgB31lUvDdEv3I8RJ/w2nGfl+G5poiXOdc=",
++   "pom": "sha256-k1SvFT2v0SLKW3LRr+szoE0CYqZKTBW/sNjzCNmC0jE="
++  },
++  "io/modelcontextprotocol/sdk#mcp-bom/1.1.3": {
++   "pom": "sha256-czOIgHJL3ZMuenYgaqW09ZE6Ctb3TKexW9n+amgFc8c="
++  },
++  "io/modelcontextprotocol/sdk#mcp-core/1.1.3": {
++   "jar": "sha256-NAWNz8Rau7B6SDSV9ls61oFWA6X/4aMcJ5QMWXl/SOE=",
++   "pom": "sha256-HQJSgu4ISaRQTXuxOHkeRVd34fs6jW55nVaNXjjUs1I="
++  },
++  "io/modelcontextprotocol/sdk#mcp-json-jackson2/1.1.3": {
++   "jar": "sha256-dVBVbAi/4Z0VJvm9AsFsQo+meOBmWCmjyVLenuBA9zU=",
++   "pom": "sha256-Asucavx+EuNeK/V09CIhgGy0Pcv8106RjwEAKWJBSL4="
++  },
++  "io/netty#netty-bom/4.2.13.Final": {
++   "pom": "sha256-Ua8kiRxINeMj5A2UFn+S5VdF50mA3VzogSX4xDvu7sQ="
++  },
++  "io/projectreactor#reactor-core/3.7.0": {
++   "jar": "sha256-FK661Igt7x+IOJZWz5tGF39rCQuwCgcHAl12rqyq6tI=",
++   "module": "sha256-GCbLT6Ef+hNtxAasq5BP+dUuW2Dwi4Je7efaKQhvH3s=",
++   "pom": "sha256-ShTcRgLFCiizwaDfa8eileLjnT2dGJFYjAz8GS2bLQk="
++  },
++  "jakarta/platform#jakarta.jakartaee-bom/10.0.0": {
++   "pom": "sha256-jnjPMtgXalHrrF0fcfE/KJm7/V3LslMOZmgo0IMI6CI="
++  },
++  "jakarta/platform#jakartaee-api-parent/10.0.0": {
++   "pom": "sha256-iwNrh/lKpP/SbpntH/els3Queh9CEKTYzBHyRhcgMSc="
++  },
++  "jakarta/servlet#jakarta.servlet-api/6.1.0": {
++   "jar": "sha256-ijH0ZfNZO/I1FTGlyVIBTrg52pamBbWCW5PdVHFMSMQ=",
++   "pom": "sha256-G6+Lb6bQIYAwINCXDqQ/sH32beZskNKZohZ3Dwsz5K4="
++  },
++  "junit#junit/4.13.2": {
++   "jar": "sha256-jklbY0Rp1k+4rPo0laBly6zIoP/1XOHjEAe+TBbcV9M=",
++   "pom": "sha256-Vptpd+5GA8llwcRsMFj6bpaSkbAWDraWTdCSzYnq3ZQ="
++  },
++  "net/bytebuddy#byte-buddy-agent/1.17.7": {
++   "jar": "sha256-qbqIfcolKtYbfVFTKU805vO99LJzawQ3PRNhWmlfwP8=",
++   "pom": "sha256-gU7kLWsBF/S40etrHWLBbbTAtZfYOzrY2qV4HrFF19w="
++  },
++  "net/bytebuddy#byte-buddy-parent/1.17.7": {
++   "pom": "sha256-ilfiDczgDaccM+8+GdndhY/p0gQsouK8onhxcA1SaYw="
++  },
++  "net/bytebuddy#byte-buddy/1.17.7": {
++   "jar": "sha256-NXXcuKmPr5Q9PBWVxHoWBHxPzoqD67smJi8aL2dUY1c=",
++   "pom": "sha256-7n+6hWnDu1wekeWBL9n0oPMb4n5WjVNU4a39GRGfl7M="
++  },
++  "org/eclipse/ee4j#project/1.0.7": {
++   "pom": "sha256-IFwDmkLLrjVW776wSkg+s6PPlVC9db+EJg3I8oIY8QU="
++  },
++  "org/eclipse/ee4j#project/1.0.9": {
++   "pom": "sha256-glN5k0oc8pJJ80ny0Yra95p7LLLb4jFRiXTh7nCUHBc="
++  },
++  "org/eclipse/jetty#jetty-core/12.1.10": {
++   "pom": "sha256-EsCwS+J1+r0XfBI2ZZE/1HxkuX539firfZgtafc39Bc="
++  },
++  "org/eclipse/jetty#jetty-http/12.1.10": {
++   "jar": "sha256-CQ8nZzn9m/jDBREAfK7Gaeo4BLHfEGHDf0RGdHS+5x0=",
++   "pom": "sha256-P4O41tTGCdVu7fJx2ILeZfguRfs9PA1Htu8zw28cW8U="
++  },
++  "org/eclipse/jetty#jetty-io/12.1.10": {
++   "jar": "sha256-RI/A+Pb19yUfxG3o46rn2hS9fFcagEPaw9w4HQgij6A=",
++   "pom": "sha256-xj97X7nlzN81G4Hpt5lByzHX945bbzqmTCFLTsayJgo="
++  },
++  "org/eclipse/jetty#jetty-project/12.1.10": {
++   "pom": "sha256-T+HSUQcoPfwisFFJgUPS0Z6ThprUwV2BUMjd8D/JdeI="
++  },
++  "org/eclipse/jetty#jetty-security/12.1.10": {
++   "jar": "sha256-LzS3iVzsTjVHobUuEufpKz86EQvzwXY3+HQ8o/TkLww=",
++   "pom": "sha256-N62PSGiLLtUB9w/FKhfOgspTFm5pPbanjFQ7tIJdHE4="
++  },
++  "org/eclipse/jetty#jetty-server/12.1.10": {
++   "jar": "sha256-SwEI6Hq62nAnEj3soXGGJJQTIy2tCivVik5wqYe1NUo=",
++   "pom": "sha256-UxPguay3GgwM7qUlMOen03yQPVe21HVXFrdmEP2T5PI="
++  },
++  "org/eclipse/jetty#jetty-session/12.1.10": {
++   "jar": "sha256-FkZJEj0Vo/K+XBlugqplLf8Fx1Ni23Gw9Ktrs1FlAgo=",
++   "pom": "sha256-a+FxwNRAIEtKJ8xd2faSd476ZDiLqiqYeEJ53syWWYc="
++  },
++  "org/eclipse/jetty#jetty-util/12.1.10": {
++   "jar": "sha256-xStP9izazKijmcYRIxEp5r0QdNt+OJLnjNEGclzdDvE=",
++   "pom": "sha256-1+lWAXx2pPr2GtTXA8R1zPsmeehM5hvFPXsuv3GXgZc="
++  },
++  "org/eclipse/jetty/ee10#jetty-ee10-servlet/12.1.10": {
++   "jar": "sha256-BczMdLvhR4zrdl6Wexyxo8jZtR6ZrPWGGQiH5Gf/2H0=",
++   "pom": "sha256-u17HDZ0DYwvbNv/X7Ex9ZYb/Z3vmFKo/A8kJP9Djwrc="
++  },
++  "org/eclipse/jetty/ee10#jetty-ee10/12.1.10": {
++   "pom": "sha256-RTXlk+96Zg2NQ/RkOdQoBg9kQrDZYhJbAWE+NSHBs/4="
++  },
++  "org/hamcrest#hamcrest-core/1.3": {
++   "jar": "sha256-Zv3vkelzk0jfeglqo4SlaF9Oh1WEzOiThqekclHE2Ok=",
++   "pom": "sha256-/eOGp5BRc6GxA95quCBydYS1DQ4yKC4nl3h8IKZP+pM="
++  },
++  "org/hamcrest#hamcrest-parent/1.3": {
++   "pom": "sha256-bVNflO+2Y722gsnyelAzU5RogAlkK6epZ3UEvBvkEps="
++  },
++  "org/hamcrest#hamcrest/3.0": {
++   "jar": "sha256-XWa2pKaAdVy27XyxBPp4Ne9kRmdYb/Bzet65d8Oezbw=",
++   "module": "sha256-mhBVNzjTWME+a69Zeb8sGlSQ7uScLcas8xcPzKCSDd4=",
++   "pom": "sha256-SgSmgTO/MkYfR7ilPI7p30zi9JoNrZeUvOhxe+5brDE="
++  },
++  "org/hibernate/search#hibernate-search-bom/8.3.1.Final": {
++   "pom": "sha256-tQPf+UyokY4U7eOD0xtPCzQCWvOA0W1sMezZVWOt808="
++  },
++  "org/infinispan#infinispan-bom/16.1.4": {
++   "pom": "sha256-rqveBOymbhrDD53zzDbJsHolo3xSBDszQY4nTOWiNhY="
++  },
++  "org/junit#junit-bom/5.14.1": {
++   "module": "sha256-J4rLEczJmYaUIkOG+W+0lBoi7bQstEbJLg8fMwFLa0g=",
++   "pom": "sha256-AbAd+jZlULQKxXYFSKfXKLYQnRfEUeg4ZNHl4M6GLJQ="
++  },
++  "org/junit#junit-bom/5.14.3": {
++   "module": "sha256-8lxAv6Usi3tCXVdqiPMQ9kMmFtYrpYkyA/on37yfAl4=",
++   "pom": "sha256-CKAoVuSHyTV/mynjh0X4roBYSBEectFarQNSM48WMuE="
++  },
++  "org/junit#junit-bom/6.0.3": {
++   "module": "sha256-KA48NIVfKhPeJBIZN+TPl+S565IG5g+JHk8KHPDnq6E=",
++   "pom": "sha256-plW2pdwA0b68kfsrFcDH6K6snWvc+HlZVQU3DidTAoc="
++  },
++  "org/mockito#mockito-core/5.23.0": {
++   "jar": "sha256-rilb69XRH6uXqyl4Fdx2FxiLhgA8vOPf1cDVw6bMSgw=",
++   "pom": "sha256-wC4pALknetv+EnVtfQuUcua55Zcq4fKNGaQaplE3d+M="
++  },
++  "org/mockito#mockito-inline/5.2.0": {
++   "jar": "sha256-7lLhwpmmMhhPuidKk3CZPgkUBCn15RbmxVcP1ldLKX8=",
++   "pom": "sha256-cG00cOVtMaO1YwaY0Qeb79uYMUWwGE5LorhNo4eo9oQ="
++  },
++  "org/objenesis#objenesis-parent/3.3": {
++   "pom": "sha256-MFw4SqLx4cf+U6ltpBw+w1JDuX1CjSSo93mBjMEL5P8="
++  },
++  "org/objenesis#objenesis/3.3": {
++   "jar": "sha256-At/QsEOaVZHjW3CO0vVHTrCUj1Or90Y36Vm45O9pv+s=",
++   "pom": "sha256-ugxA2iZpoEi24k73BmpHHw+8v8xQnmo+hWyk3fphStM="
++  },
++  "org/ow2#ow2/1.5.1": {
++   "pom": "sha256-Mh3bt+5v5PU96mtM1tt0FU1r+kI5HB92OzYbn0hazwU="
++  },
++  "org/ow2/asm#asm-bom/9.10": {
++   "pom": "sha256-bcX96KBAy9wyDc1/IvrusHG9zicOClCvjBBATEnyB8U="
++  },
++  "org/reactivestreams#reactive-streams/1.0.4": {
++   "jar": "sha256-91yll3ibPaxY9hhXuawuEDSmj6Zy2zUFWo+0UJ4yXyg=",
++   "pom": "sha256-VLoj2HotQ4VAyZ74eUoIVvxXOiVrSYZ4KDw8Z+8Yrag="
++  },
++  "org/slf4j#slf4j-api/2.0.17": {
++   "jar": "sha256-e3UdlSBhlU1av+1xgcH2RdM2CRtnmJFZHWMynGIuuDI=",
++   "pom": "sha256-FQxAKH987NwhuTgMqsmOkoxPM8Aj22s0jfHFrJdwJr8="
++  },
++  "org/slf4j#slf4j-bom/2.0.17": {
++   "pom": "sha256-940ntkK0uIbrg5/BArXNn+fzDzdZn/5oGFvk4WCQMek="
++  },
++  "org/slf4j#slf4j-parent/2.0.17": {
++   "pom": "sha256-lc1x6FLf2ykSbli3uTnVfsKy5gJDkYUuC1Rd7ggrvzs="
++  },
++  "org/sonatype/oss#oss-parent/7": {
++   "pom": "sha256-tR+IZ8kranIkmVV/w6H96ne9+e9XRyL+kM5DailVlFQ="
++  },
++  "org/testcontainers#testcontainers-bom/2.0.5": {
++   "pom": "sha256-u7oTdgIfv04UZjph8QzRr/FKXXT7VfGhS+b9beg9fu8="
++  },
++  "org/yaml#snakeyaml/2.5": {
++   "jar": "sha256-5mgqzxrOd1CO8TZJy/T40J0s9UV722HSX/tqwCM9eN0=",
++   "pom": "sha256-ugGuenRMtS/o7POwI8vDLgzMjGvu+fJt53pHgII5RH0="
++  }
++ }
++}
