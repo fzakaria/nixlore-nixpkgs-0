@@ -1,42 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.marshmallow: 4.3.0 -> 4.3.1
-Date: Sun, 23 Aug 2026 23:51:45 +0000
-Message-ID: <555900.patch.a795a02721c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] python3Packages.orjson: 3.11.9 -> 3.12.0
+Date: Sun, 23 Aug 2026 23:51:46 +0000
+Message-ID: <555900.patch.fb1b7e0c3e19@nixpkgs.nixlore.dev>
 In-Reply-To: <555900@nixpkgs.nixlore.dev>
 References: <555900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/a795a02721c2a166e3bddf8f1ff5c66742456b9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/fb1b7e0c3e19b28577e7058f543f97188c5e7bd2
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/marshmallow-code/marshmallow/compare/4.3.0...4.3.1
+Diff: https://github.com/ijl/orjson/compare/3.11.9...3.12.0
 
-Changelog: https://github.com/marshmallow-code/marshmallow/blob/4.3.1/CHANGELOG.rst
+Changelog: https://github.com/ijl/orjson/blob/3.12.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/marshmallow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/orjson/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/marshmallow/default.nix b/pkgs/development/python-modules/marshmallow/default.nix
-index 52f5633415f6..842e7850cf25 100644
---- a/pkgs/development/python-modules/marshmallow/default.nix
-+++ b/pkgs/development/python-modules/marshmallow/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/orjson/default.nix b/pkgs/development/python-modules/orjson/default.nix
+index 88efac21ff86..c81c701704c4 100644
+--- a/pkgs/development/python-modules/orjson/default.nix
++++ b/pkgs/development/python-modules/orjson/default.nix
+@@ -29,14 +29,14 @@
  
  buildPythonPackage rec {
-   pname = "marshmallow";
--  version = "4.3.0";
-+  version = "4.3.1";
+   pname = "orjson";
+-  version = "3.11.9";
++  version = "3.12.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "marshmallow-code";
-     repo = "marshmallow";
+     owner = "ijl";
+     repo = "orjson";
      tag = version;
--    hash = "sha256-KNxR8AiEJ9S15G5l3rB48BvLdgB5s6q6L1I83V7iMv0=";
-+    hash = "sha256-P3MaS0wXyRCYyHW07ifPoglP95SUakhH5rdkAsktXag=";
+-    hash = "sha256-CCwpD6pzO80GlMvjJt4HURQxbghYg53OG/6ZIJWggNU=";
++    hash = "sha256-pmp8j6035L46ejDOkz9aQnMdX48MFFmNHM3k5TW6kqM=";
    };
  
-   build-system = [ flit-core ];
+   patches = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+@@ -46,7 +46,7 @@ buildPythonPackage rec {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit pname version src;
+-    hash = "sha256-F1TFEj26trVV0TjK6tkS8kiorWRF0uijb1jQko7RDSM=";
++    hash = "sha256-h0zx3D4gVvPhHX4ziXUL4eKJEKlYOAj+9wiRbV2yuRw=";
+   };
+ 
+   nativeBuildInputs = [
