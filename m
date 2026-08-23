@@ -1,27 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell.compiler.ghc966DebianBinary: bootstrap natively on riscv64-linux
-Date: Sun, 23 Aug 2026 15:22:03 +0000
-Message-ID: <549823.rc3838861252@nixpkgs.nixlore.dev>
-In-Reply-To: <549823.patch.3231d1ea41e9@nixpkgs.nixlore.dev>
-References: <549823@nixpkgs.nixlore.dev> <549823.patch.3231d1ea41e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libreqos: init at 2.2
+Date: Sun, 23 Aug 2026 15:25:44 +0000
+Message-ID: <549846.rc3838869134@nixpkgs.nixlore.dev>
+In-Reply-To: <549846.rc3729752775@nixpkgs.nixlore.dev>
+References: <549846@nixpkgs.nixlore.dev> <549846.rc3729752775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549823#discussion_r3838861252
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549846#discussion_r3838869134
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix b/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix
-> @@ -66,7 +97,9 @@ let
->      targetPackages.stdenv.cc
->      targetPackages.stdenv.cc.bintools
->      coreutils # for cat
-> -  ];
-> +  ]
-> +  # GHC 9.6 has no NCG for riscv64, it uses LLVM.
-> +  ++ lib.optionals stdenv.hostPlatform.isRiscV64 [ llvmPackages_18.llvm ];
+> diff --git a/pkgs/by-name/li/libreqos/package.nix b/pkgs/by-name/li/libreqos/package.nix
+> @@ -0,0 +1,169 @@
+> [...]
+> +    "lqos_rs"
+> +  ];
+> +
+> +  postPatch = ''
+> +    echo 'fn main() { println!("cargo:rustc-env=GIT_HASH=${finalAttrs.src.tag}"); }' > lqosd/build.rs
+> +
+> +    shopt -s globstar
+> +    substituteInPlace **/*.rs \
 
-This information is already encoded in `./common-have-ncg.nix`. You can see how this is used as `useLLVM` in `9.0.2-binary.nix`.
-
-Also: I don't think pinning LLVM 18 is a good idea; IIRC it is supposed to be removed this cycle. Can this use latest LLVM?
+you cann add this link as a comment to your patch so other maintainers can check for updates
