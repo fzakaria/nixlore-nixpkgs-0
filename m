@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Binary-Eater" <Binary-Eater@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yarn-berry: 4.14.1 -> 4.18.0
-Date: Sun, 23 Aug 2026 21:21:13 +0000
-Message-ID: <555729.reopened.1787520073@nixpkgs.nixlore.dev>
-In-Reply-To: <555729@nixpkgs.nixlore.dev>
-References: <555729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gpauth: drop binary-eater as a maintainer
+Date: Sun, 23 Aug 2026 21:21:17 +0000
+Message-ID: <555861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555729
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555861
+X-GitHub-Login: Binary-Eater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+I am no longer using nixpkgs nor actively participating in reviews. This is a
+good opportunity for me to step aside from the gpauth and gpclient packages
+since we have good maintainers for the packages.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555861
+base-commit: 204c975a87762e0705018a5f930ab41208346403
