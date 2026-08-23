@@ -1,31 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "alden" <alden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell.compiler.ghc966DebianBinary: bootstrap natively on riscv64-linux
-Date: Sun, 23 Aug 2026 20:03:06 +0000
-Message-ID: <549823.rc3839465046@nixpkgs.nixlore.dev>
-In-Reply-To: <549823.rc3838926809@nixpkgs.nixlore.dev>
-References: <549823@nixpkgs.nixlore.dev> <549823.rc3838926809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fooyin: 0.11.1 -> 0.12.6
+Date: Sun, 23 Aug 2026 23:47:06 +0000
+Message-ID: <549927.c5389156482@nixpkgs.nixlore.dev>
+In-Reply-To: <549927@nixpkgs.nixlore.dev>
+References: <549927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549823#discussion_r3839465046
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549927#issuecomment-5389156482
+X-GitHub-Login: alden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -933,7 +933,11 @@ lib.fix (
-> [...]
->            mkdir -p $doc
->          ''}
-> -        ${optionalString enableSeparateDataOutput "mkdir -p $data"}
-> +        ${optionalString enableSeparateDataOutput "mkdir -p $data"}${
-> +          optionalString (enableSeparateBinOutput && stdenv.hostPlatform.isRiscV64) ''
-> +            find "$bin" -type f -exec remove-references-to -t "$out" {} +
-> +          ''
-> +        }
+## `nixpkgs-review` result
 
-Hi, @wegank 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Thanks for the info, I'll take a look once the LLVM 21 builds are finished.
+Command: `nixpkgs-review pr 549927`
+Commit: `ef0ae638ce0c0f2f5e0144f3150feb37bf282715`
 
-Best Regards
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fooyin
