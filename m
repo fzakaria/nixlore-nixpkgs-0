@@ -1,51 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python313Packages.id: migrate to finalAttrs
-Date: Sun, 23 Aug 2026 23:51:37 +0000
-Message-ID: <555900.patch.72a971ab03d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.pytest-httpserver: 1.1.3 -> 1.1.5
+Date: Sun, 23 Aug 2026 23:51:38 +0000
+Message-ID: <555900.patch.570eb566b4cd@nixpkgs.nixlore.dev>
 In-Reply-To: <555900@nixpkgs.nixlore.dev>
 References: <555900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/72a971ab03d02c9275c0dc1cd96df03985c2458b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/570eb566b4cd7399cbc52e41e4c2a5c55cba9849
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/id/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/csernazs/pytest-httpserver/compare/1.1.3...1.1.5
 
-diff --git a/pkgs/development/python-modules/id/default.nix b/pkgs/development/python-modules/id/default.nix
-index 414d1430c287..a014693aa510 100644
---- a/pkgs/development/python-modules/id/default.nix
-+++ b/pkgs/development/python-modules/id/default.nix
-@@ -8,7 +8,7 @@
-   requests,
- }:
+Changelog: https://github.com/csernazs/pytest-httpserver/blob/1.1.5/CHANGES.rst
+---
+ pkgs/development/python-modules/pytest-httpserver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytest-httpserver/default.nix b/pkgs/development/python-modules/pytest-httpserver/default.nix
+index e1f35a87d1d6..b728c4b94d36 100644
+--- a/pkgs/development/python-modules/pytest-httpserver/default.nix
++++ b/pkgs/development/python-modules/pytest-httpserver/default.nix
+@@ -11,14 +11,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "id";
-   version = "1.6.1";
+ buildPythonPackage rec {
+   pname = "pytest-httpserver";
+-  version = "1.1.3";
++  version = "1.1.5";
    pyproject = true;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
-     owner = "di";
-     repo = "id";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-qO9zUjJ2ATpulFANJw7XJexIs71XXMuEB8C0acoDnxI=";
+     owner = "csernazs";
+     repo = "pytest-httpserver";
+     tag = version;
+-    hash = "sha256-5pyCDzt9nCwYcUdCjWlJiAkyNmf6oWBqSHQL7kJJluA=";
++    hash = "sha256-6GU7LwCy5BacgdT1owrzN1NYazRE4zHSVl4hxPhrYSo=";
    };
  
-@@ -34,8 +34,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Tool for generating OIDC identities";
-     homepage = "https://github.com/di/id";
--    changelog = "https://github.com/di/id/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/di/id/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+   nativeBuildInputs = [ poetry-core ];
