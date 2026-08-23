@@ -1,24 +1,18 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guix: 1.5.0 -> 1.5.0-unstable-2026-08-23
-Date: Sun, 23 Aug 2026 20:47:54 +0000
-Message-ID: <555822.rc3839559905@nixpkgs.nixlore.dev>
-In-Reply-To: <555822.patch.7befe224f4bc@nixpkgs.nixlore.dev>
-References: <555822@nixpkgs.nixlore.dev> <555822.patch.7befe224f4bc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yarn-berry: 4.14.1 -> 4.18.0
+Date: Sun, 23 Aug 2026 20:51:11 +0000
+Message-ID: <555729.r5003341366@nixpkgs.nixlore.dev>
+In-Reply-To: <555729@nixpkgs.nixlore.dev>
+References: <555729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555822#discussion_r3839559905
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555729#pullrequestreview-5003341366
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gu/guix/package.nix b/pkgs/by-name/gu/guix/package.nix
-> @@ -40,18 +40,15 @@
->  }:
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "guix";
-> -  version = "1.5.0";
-> +  version = "1.5.0-unstable-2026-08-23";
-> +  rev = "bf8a5bce1bdbddc2a0097e153ef06210d637e398";
-
-Please remove it from here and use it only from src attribute.
+The PR's base branch is set to `master`, and this PR causes 501 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
