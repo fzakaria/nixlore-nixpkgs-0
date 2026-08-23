@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e-imzo: add disable-startup option
-Date: Sat, 22 Aug 2026 21:16:53 +0000
-Message-ID: <541835.rc3837033722@nixpkgs.nixlore.dev>
-In-Reply-To: <541835.patch.1906a49dc2c6@nixpkgs.nixlore.dev>
-References: <541835@nixpkgs.nixlore.dev> <541835.patch.1906a49dc2c6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] depot-cli: init at 2.101.73
+Date: Sun, 23 Aug 2026 07:52:56 +0000
+Message-ID: <541710.c5384927838@nixpkgs.nixlore.dev>
+In-Reply-To: <541710@nixpkgs.nixlore.dev>
+References: <541710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541835#discussion_r3837033722
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541710#issuecomment-5384927838
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/e-imzo.nix b/nixos/modules/services/security/e-imzo.nix
-> @@ -22,17 +24,17 @@ in
-> [...]
->  
-> -      after = [
-> +      wants = [
->          "network-online.target"
->          "graphical.target"
->        ];
-> -      wants = [
-> +      after = lib.optionals (!cfg.disable-startup) [
-
-```suggestion
-      after = lib.optionals cfg.autostart [
-```
+I noticed the renewed review request, but the PR has not changed since my review. Was it sent by mistake?
