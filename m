@@ -1,42 +1,24 @@
-From: "stefanboca" <stefanboca@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {python3Packages.,}oidc-provider-mock: init at 0.4.8
-Date: Sun, 23 Aug 2026 06:32:56 +0000
-Message-ID: <555638.c5384639377@nixpkgs.nixlore.dev>
-In-Reply-To: <555638@nixpkgs.nixlore.dev>
-References: <555638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] thunderbird-latest-bin-unwrapped: 153.0.3 -> 154.0
+Date: Sun, 23 Aug 2026 06:35:45 +0000
+Message-ID: <555641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555638#issuecomment-5384639377
-X-GitHub-Login: stefanboca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555641
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #555221.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 555638`
-Commit: `33aa5a92566a48ac4efda36a24737c1a6c53ce6e`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- oidc-provider-mock
-- python313Packages.htpy
-- python313Packages.oidc-provider-mock
-- python314Packages.htpy
-- python314Packages.oidc-provider-mock
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- oidc-provider-mock
-- python313Packages.htpy
-- python313Packages.oidc-provider-mock
-- python314Packages.htpy
-- python314Packages.oidc-provider-mock
+GitHub: https://github.com/NixOS/nixpkgs/pull/555641
+base-commit: 095b629f2eecc83f0f27373093e336600e886674
