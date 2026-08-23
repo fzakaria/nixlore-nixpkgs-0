@@ -1,26 +1,46 @@
-From: "tree-sapii" <144389458+tree-sapii@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solidtime-desktop: 0.2.7 -> 0.3.2, bump to electron v43
-Date: Sun, 23 Aug 2026 00:40:00 +0000
-Message-ID: <555567.patch.8de266fea3a5@nixpkgs.nixlore.dev>
-In-Reply-To: <555567@nixpkgs.nixlore.dev>
-References: <555567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-outline: fix version; use structuredAttrs, hash
+Date: Sun, 23 Aug 2026 00:41:29 +0000
+Message-ID: <555562.c5383420232@nixpkgs.nixlore.dev>
+In-Reply-To: <555562@nixpkgs.nixlore.dev>
+References: <555562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555567/commits/8de266fea3a5d34b9a670fbd690ba39df4a79339
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555562#issuecomment-5383420232
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 555562`
+Commit: [`05ae2769f58e1e202b4c0c2d9341f1fbb81cfafc`](https://github.com/NixOS/nixpkgs/commit/05ae2769f58e1e202b4c0c2d9341f1fbb81cfafc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/05ae2769f58e1e202b4c0c2d9341f1fbb81cfafc..pull/555562/head))
+Merge: [`d326b7ef5676235cc6988c25a2e6fc40d37cdb05`](https://github.com/NixOS/nixpkgs/commit/d326b7ef5676235cc6988c25a2e6fc40d37cdb05)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/32608270754/attempts/1
+
 ---
- .../so/solidtime-desktop/missing-hashes.patch | 11157 ----------------
- pkgs/by-name/so/solidtime-desktop/package.nix |    15 +-
- 2 files changed, 6 insertions(+), 11166 deletions(-)
- delete mode 100644 pkgs/by-name/so/solidtime-desktop/missing-hashes.patch
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-[nixlore: this patch is 519547 bytes, so its hunks are left out. The file headers below are complete.]
+- go-outline
 
-diff --git a/pkgs/by-name/so/solidtime-desktop/missing-hashes.patch b/pkgs/by-name/so/solidtime-desktop/missing-hashes.patch
-diff --git a/pkgs/by-name/so/solidtime-desktop/package.nix b/pkgs/by-name/so/solidtime-desktop/package.nix
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/8de266fea3a5d34b9a670fbd690ba39df4a79339.patch
+- go-outline
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- go-outline
