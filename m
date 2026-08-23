@@ -1,72 +1,47 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proxyauth: 0.8.0 -> 1.0.3
-Date: Sun, 23 Aug 2026 08:40:05 +0000
-Message-ID: <555674.patch.fd2edaf4168e@nixpkgs.nixlore.dev>
-In-Reply-To: <555674@nixpkgs.nixlore.dev>
-References: <555674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] httpx: remove obsolete ldflags entry
+Date: Sun, 23 Aug 2026 08:41:18 +0000
+Message-ID: <555675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555674/commits/fd2edaf4168ebce66dd946c5dab24dc8f8952282
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555675
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proxyauth/package.nix | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/pr/proxyauth/package.nix b/pkgs/by-name/pr/proxyauth/package.nix
-index d1706a6b94b3..7c45b8e92e0c 100644
---- a/pkgs/by-name/pr/proxyauth/package.nix
-+++ b/pkgs/by-name/pr/proxyauth/package.nix
-@@ -5,24 +5,26 @@
-   pkg-config,
-   openssl,
-   nettle,
-+  libmysqlclient,
-+  libpq,
-+  cacert,
-   versionCheckHook,
-   nix-update-script,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "proxyauth";
--  version = "0.8.0";
-+  version = "1.0.3";
- 
-   src = fetchFromForgejo {
-     domain = "git.proxyauth.app";
-     owner = "ProxyAuth";
-     repo = "ProxyAuth";
--    rev = "13b353e4a8b34fc1736c834cfcaa9afe06e8abf8";
--    # Tags were not replicated from GitHub to git.proxyauth.app
--    hash = "sha256-cVjD91tBCGyslLsYUSP1Gy7KuMQZDVxQXU7fQkWeWyM=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hdLkDM1xNqQnaTKcBDRzLCc0hocHiIwLNPxIEU2MYIE=";
-   };
- 
--  cargoHash = "sha256-YhFOh60D014Tb/Gi3u+tpmXbaaIFIB5HU4X8rhWPV40=";
-+  cargoHash = "sha256-IwIOlo5OyjvQBhgUZiRJy7fiNQshMgMHcl9MA6ju1h8=";
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -31,11 +33,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   buildInputs = [
-     openssl
-     nettle
-+    libmysqlclient
-+    libpq
-   ];
- 
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-+  nativeCheckInputs = [
-+    cacert
-+  ];
-+
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555675
+base-commit: 5359be45c519620945e5d0535adacc4e8cc86297
