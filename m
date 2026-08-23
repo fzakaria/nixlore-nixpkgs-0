@@ -1,27 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware.printers: add ensureClasses option
-Date: Sun, 23 Aug 2026 13:04:39 +0000
-Message-ID: <524127.rc3838564811@nixpkgs.nixlore.dev>
-In-Reply-To: <524127.rc3671937913@nixpkgs.nixlore.dev>
-References: <524127@nixpkgs.nixlore.dev> <524127.rc3671937913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] antigravity-hub: init at 2.12.2
+Date: Sun, 23 Aug 2026 19:28:24 +0000
+Message-ID: <524225.c5388022471@nixpkgs.nixlore.dev>
+In-Reply-To: <524225@nixpkgs.nixlore.dev>
+References: <524225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524127#discussion_r3838564811
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524225#issuecomment-5388022471
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/printers.nix b/nixos/modules/hardware/printers.nix
-> @@ -41,7 +55,61 @@ let
-> [...]
-> +      checkPrinter =
-> +        pname:
-> +        assert lib.assertMsg (builtins.any (p: p.name == pname)
-> +          cfg.ensurePrinters
-> +        ) "printer ${pname} is not specified by config.hardware.printers.ensurePrinters";
-> +        pname;
-> +    in
-> +    map checkPrinter finalList;
-
-Feel free to. Shouldn't have any impact as long as it stays lazy evaled behind the assertion.
+@BohdanTkachenko do you know if the latest version of the package would be compatible with the new remote feature out of the box? otherwise you might need to change it
