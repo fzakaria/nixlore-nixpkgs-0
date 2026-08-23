@@ -1,17 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: fix aapt errors in flake environments
-Date: Wed, 19 Aug 2026 14:31:52 +0000
-Message-ID: <528976.r4973288608@nixpkgs.nixlore.dev>
-In-Reply-To: <528976@nixpkgs.nixlore.dev>
-References: <528976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tailscale: order tailscaled after network-online.target
+Date: Sun, 23 Aug 2026 20:53:58 +0000
+Message-ID: <529035.c5388406586@nixpkgs.nixlore.dev>
+In-Reply-To: <529035@nixpkgs.nixlore.dev>
+References: <529035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528976#pullrequestreview-4973288608
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529035#issuecomment-5388406586
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Henry-Hiles <Henry-Hiles@users.noreply.github.com>
+Is Is https://github.com/NixOS/nixpkgs/pull/546003#issuecomment-5243437450 relevant for this?
