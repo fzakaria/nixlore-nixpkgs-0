@@ -1,63 +1,49 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.streamlit: 1.61.1 -> 1.62.0
-Date: Sun, 23 Aug 2026 08:16:50 +0000
-Message-ID: <555660.c5385016855@nixpkgs.nixlore.dev>
-In-Reply-To: <555660@nixpkgs.nixlore.dev>
-References: <555660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-eval-jobs: 2.35.1 -> 2.35.2
+Date: Sun, 23 Aug 2026 08:17:49 +0000
+Message-ID: <555671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555660#issuecomment-5385016855
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555671
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Diff: https://github.com/NixOS/nix-eval-jobs/compare/v2.35.1...v2.35.2
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 555660`
-Commit: `7e5c11033277f2c863921dec78d314f66c47a280`
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 37 packages built:
-
-- aider-chat-full
-- aider-chat-with-browser
-- mlflow-server
-- python313Packages.cometx
-- python313Packages.extra-streamlit-components
-- python313Packages.mlflow
-- python313Packages.mmcv
-- python313Packages.mmengine
-- python313Packages.optuna-dashboard
-- python313Packages.sagemaker-mlflow
-- python313Packages.skops
-- python313Packages.st-pages
-- python313Packages.streamlit
-- python313Packages.streamlit-avatar
-- python313Packages.streamlit-card
-- python313Packages.streamlit-echarts
-- python313Packages.streamlit-folium
-- python313Packages.streamlit-kpi-card
-- python313Packages.streamlit-notify
-- python313Packages.txtai
-- python314Packages.cometx
-- python314Packages.extra-streamlit-components
-- python314Packages.mlflow
-- python314Packages.mmcv
-- python314Packages.mmengine
-- python314Packages.sagemaker-mlflow
-- python314Packages.skops
-- python314Packages.st-pages
-- python314Packages.streamlit
-- python314Packages.streamlit-avatar
-- python314Packages.streamlit-card
-- python314Packages.streamlit-echarts
-- python314Packages.streamlit-folium
-- python314Packages.streamlit-kpi-card
-- python314Packages.streamlit-notify
-- python314Packages.txtai
-- streamlit
+GitHub: https://github.com/NixOS/nixpkgs/pull/555671
+base-commit: 671cc4e7dfef020ecd7646f37353b4f51f5ca1ac
