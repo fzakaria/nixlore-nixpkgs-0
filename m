@@ -1,17 +1,25 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "RafaelKr" <RafaelKr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.angr: 9.2.193 -> 9.2.197
-Date: Thu, 20 Aug 2026 18:42:26 +0000
-Message-ID: <487341.c5360207007@nixpkgs.nixlore.dev>
-In-Reply-To: <487341@nixpkgs.nixlore.dev>
-References: <487341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] update netbird server modules
+Date: Sun, 23 Aug 2026 11:27:35 +0000
+Message-ID: <487367.c5385753771@nixpkgs.nixlore.dev>
+In-Reply-To: <487367@nixpkgs.nixlore.dev>
+References: <487367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487341#issuecomment-5360207007
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487367#issuecomment-5385753771
+X-GitHub-Login: RafaelKr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1) I strongly suspect the previous comment is in violation of the nixpkgs AI/automation policy. Please review it and disclose whether language models were used to generate the text of the comment. If it was fully human-authored, I apologize profusely, but if it's not, I will warn you that my patience for shepherding bots is next-to-none. If I wanted to collaborate with a bot, I would do it myself.
+> Do we need an IdP? I've been running the netbird-relay fine (via podman) using using the NB_AUTH_SECRET. It doesn't seem to require an IdP.
 
-2) I am maintaining some out-of-tree nix packaging for angr [here](https://github.com/angr/angr-dev/blob/master/nix/overlay.nix). It's a little jank and angr is rapidly evolving, for better of for worse, so there's a lot of breakage, but I am using it for active research rn (though I am lagging a few releases behind the master branch). Might be able to consult it for packaging advice.
+It's not about `netbird-relay`, It's just much more convenient to have the embedded IdP when you run netbird fully managed with NixOS. Else you need to also configure another external IdP software.
+
+Overall in the end I'd like to be as near to the official way NetBird does things now by default (embedded IdP, netbird-relay instead of coturn, allow Traefik for the `netbird-proxy`), by still allowing the other (legacy) options that NetBird offers.
+
+Unfortunately I didn't have time to get anything ready for a PR. Still I want to provide a little sneak peek what I'm currently using to sucessfully run 2 NixOS 26.05 hosts to run netbird (one with the reverse proxy feature): https://github.com/RafaelKr/nixpkgs/commits/wip/nixos-26.05-netbird
+
+The first 5 commits are just some fixes on top of this PR (some could already be applied to master, independently of this PR). Then comes an interesting commit, opening up the possibility for different ingress reverse proxies, still only providing nginx at that point. Later there is [nixos/netbird: add Traefik ingress backend](https://github.com/RafaelKr/nixpkgs/commit/efc289150e0a23a28639e1dda966e7869871bcc2) and then on top of that the reverse proxy component is introduced.
+
+Please don't go into much detail yet, but it's more or less how the final configuration shape may look.
