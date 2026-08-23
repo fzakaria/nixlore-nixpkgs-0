@@ -1,27 +1,62 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "jungfred" <jungfred@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redis, valkey: migrate to runTest, simplify
-Date: Sun, 23 Aug 2026 09:54:18 +0000
-Message-ID: <555612.rc3838217636@nixpkgs.nixlore.dev>
-In-Reply-To: <555612.patch.0ccb58b2d953@nixpkgs.nixlore.dev>
-References: <555612@nixpkgs.nixlore.dev> <555612.patch.0ccb58b2d953@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_pdfsam-basic_5.4.1_=E2=86=92_6.0.5?=
+Date: Sun, 23 Aug 2026 09:55:34 +0000
+Message-ID: <555701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555612#discussion_r3838217636
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555701
+X-GitHub-Login: jungfred
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
-> @@ -112,7 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    passthru = {
->      tests = {
-> -      redis = nixosTests.redis;
-> +      redis = nixosTests.valkey;
+### Nixpkgs version
 
-```suggestion
-      valkey = nixosTests.valkey;
-```
+- Unstable (26.11)
 
-Nit.
+### Package name
+
+pdfsam-basic
+
+### Upstream version
+
+6.0.5
+
+### Nixpkgs version
+
+5.4.1
+
+### Changelog
+
+https://github.com/torakiki/pdfsam/releases/tag/v6.0.5
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@doronbehar 
+@1000101 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/555701
