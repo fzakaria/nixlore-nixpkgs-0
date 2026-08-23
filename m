@@ -1,15 +1,17 @@
-From: "rszyma" <rszyma@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airshipper: fix patches
-Date: Sat, 15 Aug 2026 22:14:12 +0000
-Message-ID: <483701.closed.1786832052@nixpkgs.nixlore.dev>
-In-Reply-To: <483701@nixpkgs.nixlore.dev>
-References: <483701@nixpkgs.nixlore.dev>
+Subject: Re: ollama: DynamicUser is unconditionally set to true even when a static user account is set
+Date: Sun, 23 Aug 2026 08:01:44 +0000
+Message-ID: <483840.c5384959193@nixpkgs.nixlore.dev>
+In-Reply-To: <483840@nixpkgs.nixlore.dev>
+References: <483840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/483701
-X-GitHub-Login: rszyma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/483840#issuecomment-5384959193
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+dupe of #357604
+
+And yeah, DynamicUser does not do much when the user exists other than maybe enabling other hardening things in addition to waht we already have.
