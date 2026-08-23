@@ -1,32 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] katana: add __structuredAttrs
-Date: Sun, 23 Aug 2026 08:41:58 +0000
-Message-ID: <555678.patch.2b10432a11ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] katana: add nix-update-script
+Date: Sun, 23 Aug 2026 08:41:59 +0000
+Message-ID: <555678.patch.c856c5f99f20@nixpkgs.nixlore.dev>
 In-Reply-To: <555678@nixpkgs.nixlore.dev>
 References: <555678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555678/commits/2b10432a11efb327438ddea952567eee0cbc06ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555678/commits/c856c5f99f20790cfc02b4be14f0d702f26c5c41
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add __structuredAttrs to katana package definition
+Add nix-update-script to passthru for Katana package
 ---
- pkgs/by-name/ka/katana/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/ka/katana/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/ka/katana/package.nix b/pkgs/by-name/ka/katana/package.nix
-index 7c077cbc0178..8bd1067c5a2d 100644
+index 8bd1067c5a2d..011f48475045 100644
 --- a/pkgs/by-name/ka/katana/package.nix
 +++ b/pkgs/by-name/ka/katana/package.nix
-@@ -10,6 +10,8 @@ buildGoModule (finalAttrs: {
-   pname = "katana";
-   version = "1.7.0";
+@@ -2,6 +2,7 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  nix-update-script,
+   versionCheckHook,
+   writableTmpDirAsHomeHook,
+ }:
+@@ -34,6 +35,8 @@ buildGoModule (finalAttrs: {
  
-+  __structuredAttrs = true;
+   doInstallCheck = true;
+ 
++  passthru.updateScript = nix-update-script { };
 +
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "katana";
+   meta = {
+     description = "Next-generation crawling and spidering framework";
+     homepage = "https://github.com/projectdiscovery/katana";
