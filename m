@@ -1,51 +1,53 @@
-From: "Artem Leshchev" <matshch@avride.ai>
+From: "aorith" <aorith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] desync: 1.0.4 -> 1.1.0
-Date: Sun, 23 Aug 2026 17:24:44 +0000
-Message-ID: <555804.patch.8f0d04303b45@nixpkgs.nixlore.dev>
-In-Reply-To: <555804@nixpkgs.nixlore.dev>
-References: <555804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] silverbullet: 2.9.0 -> 2.10.0
+Date: Sun, 23 Aug 2026 17:25:36 +0000
+Message-ID: <555805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555804/commits/8f0d04303b45904f50273ddde2d57fed1ea32de3
-X-GitHub-Login: matshch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555805
+X-GitHub-Login: aorith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/desync/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+https://github.com/silverbulletmd/silverbullet/blob/2.10.0/docs/CHANGELOG.md
+Upstream migrated from go to rust.
+This instroduces the concept of multi instances but when migrating from an old version it will auto-detect if the silverbullet "space" is not empty and run in single mode automatically.
 
-diff --git a/pkgs/by-name/de/desync/package.nix b/pkgs/by-name/de/desync/package.nix
-index e0345e12176d..0fdfd2b85e37 100644
---- a/pkgs/by-name/de/desync/package.nix
-+++ b/pkgs/by-name/de/desync/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "desync";
--  version = "1.0.4";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "folbricht";
-     repo = "desync";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/ojucBo+UOr5WFahVMSz7xJ84dzenwuotZk+5QqODls=";
-+    hash = "sha256-ViwNE+8fmYbAMPFd8yiWXDLbaenkgri9PBe92M0Se5U=";
-   };
- 
--  vendorHash = "sha256-PU2EbYei6X/fmA/POaFI6flAZYb2WcBA10E9+rS651U=";
-+  vendorHash = "sha256-dAFci7GXe1fPPABIG1dngEyGqC5TKa90fyQPYSbJJrk=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -41,6 +41,8 @@ buildGoModule (finalAttrs: {
-         "TestUnTarDirMTime" # xattr.list: operation not supported
-         "TestUnTarIntoReadOnlyDir" # xattr.list: operation not supported
-         "TestUnTarNoSamePermissionsOverReadOnlyTree" # xattr.list: operation not supported
-+        "TestUnTarReadOnlyDir" # xattr.list: operation not supported
-+        "TestUnTarReadOnlyDirNoSamePermissions" # xattr.list: operation not supported
-       ]
-       ++ lib.optionals stdenv.hostPlatform.isDarwin [
-         "TestS3StoreGetChunk/fail" # sendfile is not permitted in Darwin sandbox
+This follows up after #550873 was closed.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555805
+base-commit: 941ede61f9ab033fbf284f859af3b7f92562b85f
