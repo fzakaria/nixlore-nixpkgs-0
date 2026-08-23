@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-icon-theme: 8.2.0 -> 9.0.0
-Date: Sun, 23 Aug 2026 12:32:38 +0000
-Message-ID: <555657.merged.1787488358@nixpkgs.nixlore.dev>
-In-Reply-To: <555657@nixpkgs.nixlore.dev>
-References: <555657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] urlfinder: modernize
+Date: Sun, 23 Aug 2026 12:35:08 +0000
+Message-ID: <555727.c5386025008@nixpkgs.nixlore.dev>
+In-Reply-To: <555727@nixpkgs.nixlore.dev>
+References: <555727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555657
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555727#issuecomment-5386025008
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab9b9ebd4c1e5e4e375f602ad6b24b794cfa5661.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555727`
+Commit: `022ee2ed20b8682e8d187d27a5d7c3846718b122`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- urlfinder
