@@ -1,52 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antigravity-cli: 1.1.13 -> 1.1.19
-Date: Sun, 23 Aug 2026 01:19:54 +0000
-Message-ID: <555573.patch.5e064d0518ad@nixpkgs.nixlore.dev>
-In-Reply-To: <555573@nixpkgs.nixlore.dev>
-References: <555573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goofys: fix version, modernize
+Date: Sun, 23 Aug 2026 01:23:00 +0000
+Message-ID: <555572.c5383565688@nixpkgs.nixlore.dev>
+In-Reply-To: <555572@nixpkgs.nixlore.dev>
+References: <555572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555573/commits/5e064d0518ad532443bfbe3fd0cf11158fe6c30f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555572#issuecomment-5383565688
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/antigravity-cli/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/an/antigravity-cli/package.nix b/pkgs/by-name/an/antigravity-cli/package.nix
-index bbbbe0e8a6f5..d8336e7445c5 100644
---- a/pkgs/by-name/an/antigravity-cli/package.nix
-+++ b/pkgs/by-name/an/antigravity-cli/package.nix
-@@ -6,8 +6,8 @@
-   versionCheckHook,
- }:
- let
--  version = "1.1.13";
--  buildId = "6068529322131456";
-+  version = "1.1.19";
-+  buildId = "4894004681244672";
-   wholeVersion = "${version}-${buildId}";
- 
-   throwSystem = throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}";
-@@ -15,15 +15,15 @@ let
-   sourceData = {
-     x86_64-linux = fetchurl {
-       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/linux-x64/cli_linux_x64.tar.gz";
--      hash = "sha256-6X92AldCzlcWQ4ON2t2jEFNsqwIX4YAbpUh6cRz8/uY=";
-+      hash = "sha256-oCEyp8bGR+8K1IPsvnZ2Ga32tmClWJy6XJN7DIOQm5c=";
-     };
-     aarch64-linux = fetchurl {
-       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/linux-arm/cli_linux_arm64.tar.gz";
--      hash = "sha256-CcNHggD96vwkVl8s09HPlMIv3ayzWVEFK1YwVv7EFR4=";
-+      hash = "sha256-Fb2ZWewMCLy/7pSzdvAr2LVS3PF6U5vNIQpEP7gkQ8s=";
-     };
-     aarch64-darwin = fetchurl {
-       url = "https://storage.googleapis.com/antigravity-public/antigravity-cli/${wholeVersion}/darwin-arm/cli_mac_arm64.tar.gz";
--      hash = "sha256-ZkgCqzy6zU1XaxDJvdYPEs6JKDBeNFFHw22Rhbugkps=";
-+      hash = "sha256-rXLa9rJV2W5IZP5r0vP6QHD7TFVIRc6vHWOZ2PEJLkU=";
-     };
-   };
- in
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 555572`
+Commit: [`da38aa1c55ae197e1e909ed782e3b06061d49682`](https://github.com/NixOS/nixpkgs/commit/da38aa1c55ae197e1e909ed782e3b06061d49682) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/da38aa1c55ae197e1e909ed782e3b06061d49682..pull/555572/head))
+Merge: [`cde58b07c8457e73613e0ec75f68e340e18890c0`](https://github.com/NixOS/nixpkgs/commit/cde58b07c8457e73613e0ec75f68e340e18890c0)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/32610003116/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- goofys
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- goofys
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
