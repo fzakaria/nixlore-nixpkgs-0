@@ -1,33 +1,19 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tabby: mark broken
-Date: Sun, 23 Aug 2026 19:26:46 +0000
-Message-ID: <555830.patch.48d4cf12ba68@nixpkgs.nixlore.dev>
-In-Reply-To: <555830@nixpkgs.nixlore.dev>
-References: <555830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dart: add riscv64-linux support
+Date: Sun, 23 Aug 2026 19:27:06 +0000
+Message-ID: <555733.r5003183610@nixpkgs.nixlore.dev>
+In-Reply-To: <555733@nixpkgs.nixlore.dev>
+References: <555733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555830/commits/48d4cf12ba680b3f78af651abe7f039e9abe3931
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555733#pullrequestreview-5003183610
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's been broken for months for both platforms. Presumably a bump to
-0.32 could fix it: https://github.com/NixOS/nixpkgs/pull/485360 but it's
-also broken with our rust version and requires an upstream fix first.
----
- pkgs/by-name/ta/tabby/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/ta/tabby/package.nix b/pkgs/by-name/ta/tabby/package.nix
-index 328af70e0ec9..6ae1b447c375 100644
---- a/pkgs/by-name/ta/tabby/package.nix
-+++ b/pkgs/by-name/ta/tabby/package.nix
-@@ -188,6 +188,6 @@ rustPlatform.buildRustPackage {
-     mainProgram = "tabby";
-     license = lib.licenses.asl20;
-     maintainers = [ lib.maintainers.ghthor ];
--    broken = stdenv.hostPlatform.isDarwin && !stdenv.hostPlatform.isAarch64;
-+    broken = true;
-   };
- }
+Buf changes seem fine to me.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
