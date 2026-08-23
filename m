@@ -1,65 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python3Packages.charset-normalizer: 3.4.9 -> 3.5.1
-Date: Sun, 23 Aug 2026 23:51:23 +0000
-Message-ID: <555900.patch.0c2e35099767@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python3Packages.joserfc: 1.6.9 -> 1.7.4
+Date: Sun, 23 Aug 2026 23:51:24 +0000
+Message-ID: <555900.patch.5f30573fb42c@nixpkgs.nixlore.dev>
 In-Reply-To: <555900@nixpkgs.nixlore.dev>
 References: <555900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/0c2e3509976746d2ec2a4ac64277485fc3bd182a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/5f30573fb42c012be1a141d35506c23e98582b5f
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jawah/charset_normalizer/blob/3.5.1/CHANGELOG.md
----
- .../charset-normalizer/default.nix            | 19 +++++++------------
- 1 file changed, 7 insertions(+), 12 deletions(-)
+Diff: https://github.com/authlib/joserfc/compare/1.6.9...1.7.4
 
-diff --git a/pkgs/development/python-modules/charset-normalizer/default.nix b/pkgs/development/python-modules/charset-normalizer/default.nix
-index 1db84cffa0dd..4d5877b8b5bf 100644
---- a/pkgs/development/python-modules/charset-normalizer/default.nix
-+++ b/pkgs/development/python-modules/charset-normalizer/default.nix
-@@ -13,23 +13,18 @@
-   withMypyc ? !isPyPy && !stdenv.hostPlatform.isStatic,
- }:
+Changelog: https://github.com/authlib/joserfc/blob/1.7.4/docs/changelog.rst
+---
+ pkgs/development/python-modules/joserfc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/joserfc/default.nix b/pkgs/development/python-modules/joserfc/default.nix
+index a31a8bc44e94..0f91d71814df 100644
+--- a/pkgs/development/python-modules/joserfc/default.nix
++++ b/pkgs/development/python-modules/joserfc/default.nix
+@@ -16,14 +16,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "charset-normalizer";
--  version = "3.4.9";
-+  version = "3.5.1";
+ buildPythonPackage rec {
+   pname = "joserfc";
+-  version = "1.6.9";
++  version = "1.7.4";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "jawah";
-     repo = "charset_normalizer";
--    tag = version;
--    hash = "sha256-YOskF90ach/qEwnMeYDEEO2H4DOoz/LZApXDRU9mvnM=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-zIN1y9HVwaCqixjRFLn6g/tz95E41m7t7j4eY5jNZMs=";
+     owner = "authlib";
+     repo = "joserfc";
+     tag = version;
+-    hash = "sha256-Ge1r34GVmpJ9h5GtRkPd0mkV7HuLf7D31ikuPAnpkuY=";
++    hash = "sha256-VE5WWkklZXMBPS+mXcJj+HLgyBYZkxu2AthLo5V78J8=";
    };
  
--  postPatch = ''
--    substituteInPlace _mypyc_hook/backend.py \
--      --replace-fail "mypy>=1.4.1,<2.2" "mypy"
--  '';
--
-   build-system = [
-     setuptools
-   ]
-@@ -50,10 +45,10 @@ buildPythonPackage rec {
- 
-   meta = {
-     description = "Python module for encoding and language detection";
--    mainProgram = "normalizer";
-     homepage = "https://charset-normalizer.readthedocs.io/";
--    changelog = "https://github.com/jawah/charset_normalizer/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/jawah/charset_normalizer/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "normalizer";
-   };
--}
-+})
+   build-system = [ setuptools ];
