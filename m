@@ -1,17 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.material-you-utilities: 2.1.24 -> 2.1.25
-Date: Sun, 23 Aug 2026 04:09:14 +0000
-Message-ID: <555576.r5001629859@nixpkgs.nixlore.dev>
-In-Reply-To: <555576@nixpkgs.nixlore.dev>
-References: <555576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goofys: fix version, modernize
+Date: Sun, 23 Aug 2026 04:10:40 +0000
+Message-ID: <555572.merged.1787458240@nixpkgs.nixlore.dev>
+In-Reply-To: <555572@nixpkgs.nixlore.dev>
+References: <555572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555576#pullrequestreview-5001629859
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555572
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+Merged into master as 36573016ae64e674da62cef3911a537e761844d0.
