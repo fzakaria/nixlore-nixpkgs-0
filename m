@@ -1,82 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python3Packages.tuf: 6.0.0 -> 7.0.0
-Date: Sun, 23 Aug 2026 23:51:48 +0000
-Message-ID: <555900.patch.a68bcae7eed4@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python3Packages.platformdirs: 4.10.0 -> 4.11.3
+Date: Sun, 23 Aug 2026 23:51:49 +0000
+Message-ID: <555900.patch.f3c2483e0a71@nixpkgs.nixlore.dev>
 In-Reply-To: <555900@nixpkgs.nixlore.dev>
 References: <555900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/a68bcae7eed4eca8ca9a4ef7a154bdf2aca039f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/f3c2483e0a71550b6eaf9032b9b93761569c9df0
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/theupdateframework/python-tuf/compare/v6.0.0...v7.0.0
+Diff: https://github.com/tox-dev/platformdirs/compare/4.10.0...4.11.3
 
-Changelog: https://github.com/theupdateframework/python-tuf/blob/v7.0.0/docs/CHANGELOG.md
+Changelog: https://github.com/tox-dev/platformdirs/releases/tag/4.11.3
 ---
- .../python-modules/tuf/default.nix            | 24 +++++--------------
- 1 file changed, 6 insertions(+), 18 deletions(-)
+ pkgs/development/python-modules/platformdirs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tuf/default.nix b/pkgs/development/python-modules/tuf/default.nix
-index 69e6e86710b4..24ea5d44be46 100644
---- a/pkgs/development/python-modules/tuf/default.nix
-+++ b/pkgs/development/python-modules/tuf/default.nix
-@@ -2,42 +2,31 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--
--  # build-system
--  flit-core,
-+  freezegun,
-   hatchling,
--
--  # dependencies
-+  pytestCheckHook,
-   requests,
-   securesystemslib,
--
--  # tests
--  ed25519,
--  freezegun,
--  pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/platformdirs/default.nix b/pkgs/development/python-modules/platformdirs/default.nix
+index f224e733bd3e..118125b089a2 100644
+--- a/pkgs/development/python-modules/platformdirs/default.nix
++++ b/pkgs/development/python-modules/platformdirs/default.nix
+@@ -11,14 +11,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "tuf";
--  version = "6.0.0";
-+  version = "7.0.0";
+ buildPythonPackage rec {
+   pname = "platformdirs";
+-  version = "4.10.0";
++  version = "4.11.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "theupdateframework";
-     repo = "python-tuf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CPbZOpUYi7MWKLMj7kwTsmEkxLCf4wU7IOCcbzMkPlU=";
-+    hash = "sha256-pn1M3e3Vzu2CYp/3KXkreaHunr+Nblph0QBWAkTmrIE=";
+     owner = "tox-dev";
+     repo = "platformdirs";
+     tag = version;
+-    hash = "sha256-Sx5ln2mF2FkChP3UKu+GmOIIV8DNoJyYgsNiVDkVqQE=";
++    hash = "sha256-T98Ep64tBazYs2JtgsHtmzfVwU+dJC30xzrieVve3DI=";
    };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "hatchling==1.27.0" "hatchling"
-+      --replace-fail "hatchling==1.29.0" "hatchling"
-   '';
- 
--  build-system = [
--    flit-core
--    hatchling
--  ];
-+  build-system = [ hatchling ];
- 
-   dependencies = [
-     requests
-@@ -49,7 +38,6 @@ buildPythonPackage (finalAttrs: {
-   __darwinAllowLocalNetworking = true;
- 
-   nativeCheckInputs = [
--    ed25519
-     freezegun
-     pytestCheckHook
-   ];
+   build-system = [
