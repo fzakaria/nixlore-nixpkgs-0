@@ -1,49 +1,66 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.slack-bolt: 1.29.0 -> 1.30.0
-Date: Sun, 23 Aug 2026 07:51:35 +0000
-Message-ID: <555662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.slack-bolt: 1.29.0 -> 1.30.0
+Date: Sun, 23 Aug 2026 07:51:36 +0000
+Message-ID: <555662.patch.81de8ac83a81@nixpkgs.nixlore.dev>
+In-Reply-To: <555662@nixpkgs.nixlore.dev>
+References: <555662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555662/commits/81de8ac83a81e10bbfd3f10f4665d6a350033b9a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/slackapi/bolt-python/releases/tag/v1.30.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555662
-base-commit: 81a850ffc5d3e5add838ffb76e42d14d46e019ff
+ pkgs/development/python-modules/slack-bolt/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/slack-bolt/default.nix b/pkgs/development/python-modules/slack-bolt/default.nix
+index 4588046e0c26..e26c98668032 100644
+--- a/pkgs/development/python-modules/slack-bolt/default.nix
++++ b/pkgs/development/python-modules/slack-bolt/default.nix
+@@ -5,6 +5,7 @@
+ 
+   # build-system
+   setuptools,
++  pkg-resources-backport,
+ 
+   # dependencies
+   slack-sdk,
+@@ -34,21 +35,21 @@
+ 
+   # tests
+   docker,
+-  pytest-asyncio_0,
++  pytest-asyncio,
+   pytestCheckHook,
+   writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "slack-bolt";
+-  version = "1.29.0";
++  version = "1.30.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "slackapi";
+     repo = "bolt-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-3U15V++q/x73LuEgw9uWaIGWulJmPkmkpUxxK1EXuzU=";
++    hash = "sha256-B9yE2nZ+GF2s2pj5mCaVUiV2rSr6ilaXgQUiLB0XVRQ=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -85,7 +86,8 @@ buildPythonPackage (finalAttrs: {
+ 
+   nativeCheckInputs = [
+     docker
+-    pytest-asyncio_0
++    pkg-resources-backport
++    pytest-asyncio
+     pytestCheckHook
+     writableTmpDirAsHomeHook
+   ]
