@@ -1,39 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tlsx: add nix-update-script
-Date: Sun, 23 Aug 2026 09:13:41 +0000
-Message-ID: <555686.patch.4b5a668c607c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] tlsx: add __structuredAttrs
+Date: Sun, 23 Aug 2026 09:13:42 +0000
+Message-ID: <555686.patch.8de64eabc6db@nixpkgs.nixlore.dev>
 In-Reply-To: <555686@nixpkgs.nixlore.dev>
 References: <555686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555686/commits/4b5a668c607c8c3bad9eaedc30141b055cd5bfa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555686/commits/8de64eabc6db7797e2b7aa03f619e6623df437b7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tl/tlsx/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/tl/tlsx/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/tl/tlsx/package.nix b/pkgs/by-name/tl/tlsx/package.nix
-index 0466303ea928..10fd657a3cbc 100644
+index 10fd657a3cbc..2aafbca580e2 100644
 --- a/pkgs/by-name/tl/tlsx/package.nix
 +++ b/pkgs/by-name/tl/tlsx/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  nix-update-script,
-   versionCheckHook,
-   writableTmpDirAsHomeHook,
- }:
-@@ -33,6 +34,8 @@ buildGoModule (finalAttrs: {
+@@ -11,6 +11,8 @@ buildGoModule (finalAttrs: {
+   pname = "tlsx";
+   version = "1.3.0";
  
-   versionCheckKeepEnvironment = [ "HOME" ];
- 
-+  passthru.updateScript = nix-update-script { };
++  __structuredAttrs = true;
 +
-   meta = {
-     description = "TLS grabber focused on TLS based data collection";
-     longDescription = ''
+   src = fetchFromGitHub {
+     owner = "projectdiscovery";
+     repo = "tlsx";
