@@ -1,46 +1,32 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mssqlhound: init at 2.0.4
-Date: Sun, 23 Aug 2026 16:47:32 +0000
-Message-ID: <555792.c5387149393@nixpkgs.nixlore.dev>
-In-Reply-To: <555792@nixpkgs.nixlore.dev>
-References: <555792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libgit2: add linking exception
+Date: Sun, 23 Aug 2026 16:52:25 +0000
+Message-ID: <555691.rc3839055582@nixpkgs.nixlore.dev>
+In-Reply-To: <555691.patch.130ca7de82ac@nixpkgs.nixlore.dev>
+References: <555691@nixpkgs.nixlore.dev> <555691.patch.130ca7de82ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555792#issuecomment-5387149393
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555691#discussion_r3839055582
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/lib/licenses/licenses.nix b/lib/licenses/licenses.nix
+> @@ -1035,6 +1029,11 @@ lib.mapAttrs mkLicense (
+>        fullName = "Lesser General Public License For Linguistic Resources";
+>      };
+>  
+> +    libgit2LinkingException = {
+> +      fullName = "libgit2 Linking Exception";
+> +      url = "https://github.com/libgit2/libgit2/blob/0551dfd4ad989b6a3d5683c0d4cf326c6efef929/COPYING";
+> +    };
+> +
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
-
-Command: `nixpkgs-review pr 555792`
-Commit: [`3d8bd295bab57cb7392b58f0a4ec21b394b86c20`](https://github.com/NixOS/nixpkgs/commit/3d8bd295bab57cb7392b58f0a4ec21b394b86c20) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d8bd295bab57cb7392b58f0a4ec21b394b86c20..pull/555792/head))
-Merge: [`3a3a21d270f424237c06d009ca8d172042316cad`](https://github.com/NixOS/nixpkgs/commit/3a3a21d270f424237c06d009ca8d172042316cad)
-
-Triggered by @felbinger (26925347)
-Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/32652436653/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- mssqlhound
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- mssqlhound
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- mssqlhound
+This exception has an spdxId, please make use of that.
+```suggestion
+    gccException20 = {
+      spdxId = "GCC-exception-2.0";
+      fullName = "GCC Runtime Library exception 2.0";
+    };
+```
