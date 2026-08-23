@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lima: find virtiofsd for `mountType: virtiofs` on Linux
-Date: Sun, 23 Aug 2026 19:50:20 +0000
-Message-ID: <555286.c5388120136@nixpkgs.nixlore.dev>
-In-Reply-To: <555286@nixpkgs.nixlore.dev>
-References: <555286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.skia-pathops: cleanup
+Date: Sun, 23 Aug 2026 19:53:32 +0000
+Message-ID: <555518.merged.1787514812@nixpkgs.nixlore.dev>
+In-Reply-To: <555518@nixpkgs.nixlore.dev>
+References: <555518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555286#issuecomment-5388120136
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555518
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't we patch the code to hardcode a virtiofsd path from us instead?
+Merged into staging as ff38ca86a736c9b5fb92b3b45ac146e60c02361a.
