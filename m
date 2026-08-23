@@ -1,60 +1,263 @@
-From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
+From: "wrench-exile-legacy" <user@wrench-exile-legacy.site>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mailspring: electron_41 -> electron_43
-Date: Sun, 23 Aug 2026 12:44:59 +0000
-Message-ID: <555732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mailspring: electron_41 -> electron_43
+Date: Sun, 23 Aug 2026 12:45:00 +0000
+Message-ID: <555732.patch.d2552b6d4591@nixpkgs.nixlore.dev>
+In-Reply-To: <555732@nixpkgs.nixlore.dev>
+References: <555732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555732/commits/d2552b6d459192ec575ae6ed45ea39da888f111d
 X-GitHub-Login: wrench-exile-legacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #555100
-
 ---
-Updates electron from `41.7.2` -> `43.4.1`, due to electron 41 end of life.
-I had to update `node-abi` to allow `node-gyp` to recognise the newer electron version, and update `better-sqlite3` which has support for the newer javascript engine in newer versions of electron.
+ pkgs/by-name/ma/mailspring/package.nix        |   9 +-
+ .../update-electron-from-41.7.2-43.4.1.patch  | 194 ++++++++++++++++++
+ 2 files changed, 199 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/ma/mailspring/update-electron-from-41.7.2-43.4.1.patch
 
-To reproduce the lock file, change`electron` to `43.4.1`, and run the following:
-```
-  npm update better-sqlite3 node-abi
-  cd app/
-  npm update better-sqlite3 node-abi
-```
-I will also attempt to submit an upstream PR.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/555732
-base-commit: ab9b9ebd4c1e5e4e375f602ad6b24b794cfa5661
+diff --git a/pkgs/by-name/ma/mailspring/package.nix b/pkgs/by-name/ma/mailspring/package.nix
+index 68483b457314..11dda48a9809 100644
+--- a/pkgs/by-name/ma/mailspring/package.nix
++++ b/pkgs/by-name/ma/mailspring/package.nix
+@@ -11,7 +11,7 @@
+   wrapGAppsHook3,
+   zip,
+ 
+-  electron_41,
++  electron_43,
+   html-tidy,
+ 
+   # Command line arguments which are always set e.g "--password-store=kwallet6"
+@@ -30,9 +30,10 @@ let
+ 
+   patches = [
+     ./remove-rpm-deb-and-macos-package-generation.patch
++    ./update-electron-from-41.7.2-43.4.1.patch
+   ];
+ 
+-  electron = electron_41;
++  electron = electron_43;
+ 
+   mailspring-sync = callPackage ./mailsync.nix { inherit src version; };
+ 
+@@ -40,7 +41,7 @@ let
+     pname = "mailspring-app";
+     inherit version src patches;
+     postPatch = "cd app"; # we don't use sourceRoot so that we don't have to make the patch relative to it
+-    npmDepsHash = "sha256-JkjtC4WT3cBsVlmrfO5WAxU1Xe3vXbxuNBDs2Q7fEck=";
++    npmDepsHash = "sha256-FnbSnkMcOEoWTIy42JccdP+GqHWkoQKEZqVxzsw2cwc=";
+     dontNpmBuild = true;
+     env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+ 
+@@ -66,7 +67,7 @@ buildNpmPackage (finalAttrs: {
+   pname = "mailspring";
+   inherit version src patches;
+ 
+-  npmDepsHash = "sha256-0cg/DT0MUbfzTq5hejH7auSk77M9Md7FWzidov8iyA4=";
++  npmDepsHash = "sha256-jDuCLreiQvOUhSWw+E2zJXy39/6ITB7FEmrXBUiWYDU=";
+ 
+   nativeBuildInputs = [
+     makeBinaryWrapper
+diff --git a/pkgs/by-name/ma/mailspring/update-electron-from-41.7.2-43.4.1.patch b/pkgs/by-name/ma/mailspring/update-electron-from-41.7.2-43.4.1.patch
+new file mode 100644
+index 000000000000..eb162d1d071f
+--- /dev/null
++++ b/pkgs/by-name/ma/mailspring/update-electron-from-41.7.2-43.4.1.patch
+@@ -0,0 +1,194 @@
++From fba74f7d69198202057f08b2cb77aac7d8e17a06 Mon Sep 17 00:00:00 2001
++From: wrench-exile-legacy <user@wrench-exile-legacy.site>
++Date: Sun, 23 Aug 2026 11:57:14 +0100
++Subject: [PATCH] Update electron from 41.7.2 -> 43.4.1
++
++- Updates node-abi to allow node-gyp to recognise the electron version.
++- Updates better-sqlite3 to match the newer javascript engine in electron 43.
++---
++ app/package-lock.json | 15 ++++++++-------
++ app/package.json      |  2 +-
++ package-lock.json     | 44 +++++++++++++++++++++----------------------
++ package.json          |  2 +-
++ 4 files changed, 32 insertions(+), 31 deletions(-)
++
++diff --git a/app/package-lock.json b/app/package-lock.json
++index 52e9a74f4..951491cd4 100644
++--- a/app/package-lock.json
+++++ b/app/package-lock.json
++@@ -568,9 +568,9 @@
++       ]
++     },
++     "node_modules/better-sqlite3": {
++-      "version": "12.8.0",
++-      "resolved": "https://registry.npmjs.org/better-sqlite3/-/better-sqlite3-12.8.0.tgz",
++-      "integrity": "sha512-RxD2Vd96sQDjQr20kdP+F+dK/1OUNiVOl200vKBZY8u0vTwysfolF6Hq+3ZK2+h8My9YvZhHsF+RSGZW2VYrPQ==",
+++      "version": "12.11.1",
+++      "resolved": "https://registry.npmjs.org/better-sqlite3/-/better-sqlite3-12.11.1.tgz",
+++      "integrity": "sha512-dq9AtApgg5PGFtBzPFSBl3HZQjHok5gaQCM6zh2Yk0aSmDCs1CbnVI8/HgASQkNKsWFpseIO9beg5xxpYhbIfA==",
++       "hasInstallScript": true,
++       "license": "MIT",
++       "dependencies": {
++@@ -578,7 +578,7 @@
++         "prebuild-install": "^7.1.1"
++       },
++       "engines": {
++-        "node": "20.x || 22.x || 23.x || 24.x || 25.x"
+++        "node": "20.x || 22.x || 23.x || 24.x || 25.x || 26.x"
++       }
++     },
++     "node_modules/bindings": {
++@@ -3492,9 +3492,10 @@
++       "integrity": "sha512-CXdUiJembsNjuToQvxayPZF9Vqht7hewsvy2sOWafLvi2awflj9mOC6bHIg50orX8IJvWKY9wYQ/zB2kogPslQ=="
++     },
++     "node_modules/node-abi": {
++-      "version": "3.87.0",
++-      "resolved": "https://registry.npmjs.org/node-abi/-/node-abi-3.87.0.tgz",
++-      "integrity": "sha512-+CGM1L1CgmtheLcBuleyYOn7NWPVu0s0EJH2C4puxgEZb9h8QpR9G2dBfZJOAUhi7VQxuBPMd0hiISWcTyiYyQ==",
+++      "version": "3.94.0",
+++      "resolved": "https://registry.npmjs.org/node-abi/-/node-abi-3.94.0.tgz",
+++      "integrity": "sha512-W5ZNO5KRPB5TkYmGVD9F6YqhsglXJzE6etpbmT+f6EQElhiX/UTG551cnsRGvLG3fyZEg9HwaDmNmj5nwJ4z9g==",
+++      "license": "MIT",
++       "dependencies": {
++         "semver": "^7.3.5"
++       },
++diff --git a/app/package.json b/app/package.json
++index c53086e15..56e40feb9 100644
++--- a/app/package.json
+++++ b/app/package.json
++@@ -74,7 +74,7 @@
++     "xml2js": "^0.6.2"
++   },
++   "resolutions": {
++-    "electron": "41.7.2",
+++    "electron": "43.4.1",
++     "@types/react": "^17.0.0",
++     "@types/react-dom": "^17.0.0"
++   },
++diff --git a/package-lock.json b/package-lock.json
++index 4622a1e15..004cf4f8f 100644
++--- a/package-lock.json
+++++ b/package-lock.json
++@@ -42,7 +42,7 @@
++         "better-sqlite3": "^12.8.0",
++         "chalk": "1.x.x",
++         "devtron": "^1.4.0",
++-        "electron": "41.7.2",
+++        "electron": "43.4.1",
++         "electron-playwright-helpers": "^2.1.0",
++         "electron-winstaller": "5.4.0",
++         "eslint": "^8.0.0",
++@@ -1615,9 +1615,9 @@
++       ]
++     },
++     "node_modules/better-sqlite3": {
++-      "version": "12.9.0",
++-      "resolved": "https://registry.npmjs.org/better-sqlite3/-/better-sqlite3-12.9.0.tgz",
++-      "integrity": "sha512-wqUv4Gm3toFpHDQmaKD4QhZm3g1DjUBI0yzS4UBl6lElUmXFYdTQmmEDpAFa5o8FiFiymURypEnfVHzILKaxqQ==",
+++      "version": "12.11.1",
+++      "resolved": "https://registry.npmjs.org/better-sqlite3/-/better-sqlite3-12.11.1.tgz",
+++      "integrity": "sha512-dq9AtApgg5PGFtBzPFSBl3HZQjHok5gaQCM6zh2Yk0aSmDCs1CbnVI8/HgASQkNKsWFpseIO9beg5xxpYhbIfA==",
++       "hasInstallScript": true,
++       "license": "MIT",
++       "dependencies": {
++@@ -1625,7 +1625,7 @@
++         "prebuild-install": "^7.1.1"
++       },
++       "engines": {
++-        "node": "20.x || 22.x || 23.x || 24.x || 25.x"
+++        "node": "20.x || 22.x || 23.x || 24.x || 25.x || 26.x"
++       }
++     },
++     "node_modules/bindings": {
++@@ -2120,10 +2120,9 @@
++       }
++     },
++     "node_modules/electron": {
++-      "version": "41.7.2",
++-      "resolved": "https://registry.npmjs.org/electron/-/electron-41.7.2.tgz",
++-      "integrity": "sha512-oYbZNimoMlAy6Fp/o5x2vTggptuPsIbnPKCb6jGf1PJStXH7Gkw0MUQrBliHmDqKLW7yeE+SPsvFNILVN0ORMQ==",
++-      "hasInstallScript": true,
+++      "version": "43.4.1",
+++      "resolved": "https://registry.npmjs.org/electron/-/electron-43.4.1.tgz",
+++      "integrity": "sha512-5b+EuiwkgG5iRcsEL34rimgRpkYp15SsfZOa0pC5kXs0Tb82TH4n95rpQzTZa7yRCbA7tm0WoEbuBL6NaAhAcA==",
++       "license": "MIT",
++       "dependencies": {
++         "@electron-internal/extract-zip": "^1.0.1",
++@@ -2131,7 +2130,8 @@
++         "@types/node": "^24.9.0"
++       },
++       "bin": {
++-        "electron": "cli.js"
+++        "electron": "cli.js",
+++        "install-electron": "install.js"
++       },
++       "engines": {
++         "node": ">= 22.12.0"
++@@ -4637,9 +4637,9 @@
++       }
++     },
++     "node_modules/node-abi": {
++-      "version": "3.91.0",
++-      "resolved": "https://registry.npmjs.org/node-abi/-/node-abi-3.91.0.tgz",
++-      "integrity": "sha512-B+S7X/GS3Un6wMICtnsNjQD7oSpVBQrZftHE6GZ1Fe9/k3XOOoqbM5DZZ0GO4x3YiSCQfrM28yj1ppplwgIsfg==",
+++      "version": "3.94.0",
+++      "resolved": "https://registry.npmjs.org/node-abi/-/node-abi-3.94.0.tgz",
+++      "integrity": "sha512-W5ZNO5KRPB5TkYmGVD9F6YqhsglXJzE6etpbmT+f6EQElhiX/UTG551cnsRGvLG3fyZEg9HwaDmNmj5nwJ4z9g==",
++       "license": "MIT",
++       "dependencies": {
++         "semver": "^7.3.5"
++@@ -7636,9 +7636,9 @@
++       "integrity": "sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA=="
++     },
++     "better-sqlite3": {
++-      "version": "12.9.0",
++-      "resolved": "https://registry.npmjs.org/better-sqlite3/-/better-sqlite3-12.9.0.tgz",
++-      "integrity": "sha512-wqUv4Gm3toFpHDQmaKD4QhZm3g1DjUBI0yzS4UBl6lElUmXFYdTQmmEDpAFa5o8FiFiymURypEnfVHzILKaxqQ==",
+++      "version": "12.11.1",
+++      "resolved": "https://registry.npmjs.org/better-sqlite3/-/better-sqlite3-12.11.1.tgz",
+++      "integrity": "sha512-dq9AtApgg5PGFtBzPFSBl3HZQjHok5gaQCM6zh2Yk0aSmDCs1CbnVI8/HgASQkNKsWFpseIO9beg5xxpYhbIfA==",
++       "requires": {
++         "bindings": "^1.5.0",
++         "prebuild-install": "^7.1.1"
++@@ -7974,9 +7974,9 @@
++       }
++     },
++     "electron": {
++-      "version": "41.7.2",
++-      "resolved": "https://registry.npmjs.org/electron/-/electron-41.7.2.tgz",
++-      "integrity": "sha512-oYbZNimoMlAy6Fp/o5x2vTggptuPsIbnPKCb6jGf1PJStXH7Gkw0MUQrBliHmDqKLW7yeE+SPsvFNILVN0ORMQ==",
+++      "version": "43.4.1",
+++      "resolved": "https://registry.npmjs.org/electron/-/electron-43.4.1.tgz",
+++      "integrity": "sha512-5b+EuiwkgG5iRcsEL34rimgRpkYp15SsfZOa0pC5kXs0Tb82TH4n95rpQzTZa7yRCbA7tm0WoEbuBL6NaAhAcA==",
++       "requires": {
++         "@electron-internal/extract-zip": "^1.0.1",
++         "@electron/get": "^5.0.0",
++@@ -9653,9 +9653,9 @@
++       "integrity": "sha512-8Ofs/AUQh8MaEcrlq5xOX0CQ9ypTF5dl78mjlMNfOK08fzpgTHQRQPBxcPlEtIw0yRpws+Zo/3r+5WRby7u3Gg=="
++     },
++     "node-abi": {
++-      "version": "3.91.0",
++-      "resolved": "https://registry.npmjs.org/node-abi/-/node-abi-3.91.0.tgz",
++-      "integrity": "sha512-B+S7X/GS3Un6wMICtnsNjQD7oSpVBQrZftHE6GZ1Fe9/k3XOOoqbM5DZZ0GO4x3YiSCQfrM28yj1ppplwgIsfg==",
+++      "version": "3.94.0",
+++      "resolved": "https://registry.npmjs.org/node-abi/-/node-abi-3.94.0.tgz",
+++      "integrity": "sha512-W5ZNO5KRPB5TkYmGVD9F6YqhsglXJzE6etpbmT+f6EQElhiX/UTG551cnsRGvLG3fyZEg9HwaDmNmj5nwJ4z9g==",
++       "requires": {
++         "semver": "^7.3.5"
++       }
++diff --git a/package.json b/package.json
++index abf9b55dc..77cdd0414 100644
++--- a/package.json
+++++ b/package.json
++@@ -49,7 +49,7 @@
++     "better-sqlite3": "^12.8.0",
++     "chalk": "1.x.x",
++     "devtron": "^1.4.0",
++-    "electron": "41.7.2",
+++    "electron": "43.4.1",
++     "electron-playwright-helpers": "^2.1.0",
++     "electron-winstaller": "5.4.0",
++     "eslint": "^8.0.0",
++-- 
++2.55.0
++
