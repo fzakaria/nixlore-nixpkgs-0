@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] naabu: modernize
-Date: Sun, 23 Aug 2026 13:22:59 +0000
-Message-ID: <555677.c5386225037@nixpkgs.nixlore.dev>
-In-Reply-To: <555677@nixpkgs.nixlore.dev>
-References: <555677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dart: add riscv64-linux support
+Date: Sun, 23 Aug 2026 13:23:43 +0000
+Message-ID: <555733.c5386228139@nixpkgs.nixlore.dev>
+In-Reply-To: <555733@nixpkgs.nixlore.dev>
+References: <555733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555677#issuecomment-5386225037
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555733#issuecomment-5386228139
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 555677`
-Commit: `33eba10dc8c1fbff91070d68b3ad717612b777df`
+Command: `nixpkgs-review pr 555733 --package dart-sass --package dart`
+Commit: `51d0c8258552e46dec696293efea53b23fed4fd9`
 
 ---
-### `x86_64-linux`
+### `riscv64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- naabu
+- dart
+- dart-sass
