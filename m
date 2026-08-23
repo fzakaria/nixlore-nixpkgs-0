@@ -1,39 +1,55 @@
-From: "Ryan Omasta" <git@ryand.ca>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python3Packages.pygments: 2.20.0 -> 2.21.0
-Date: Sun, 23 Aug 2026 23:51:17 +0000
-Message-ID: <555900.patch.eab310817224@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python3Packages.shtab: install completions for shtab command
+Date: Sun, 23 Aug 2026 23:51:18 +0000
+Message-ID: <555900.patch.5df83b898ca2@nixpkgs.nixlore.dev>
 In-Reply-To: <555900@nixpkgs.nixlore.dev>
 References: <555900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/eab310817224076e1a942383e6107d744675714b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/5df83b898ca21e8aa75a624d13ca84135a2c12c7
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pygments/pygments/releases/tag/2.21.0
-Diff: https://github.com/pygments/pygments/compare/2.20.0...2.21.0
+Co-authored-by: dotlambda <github@dotlambda.de>
 ---
- pkgs/development/python-modules/pygments/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/shtab/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pygments/default.nix b/pkgs/development/python-modules/pygments/default.nix
-index 352c0092a51a..4512f60d541a 100644
---- a/pkgs/development/python-modules/pygments/default.nix
-+++ b/pkgs/development/python-modules/pygments/default.nix
-@@ -14,12 +14,12 @@
- let
-   pygments = buildPythonPackage (finalAttrs: {
-     pname = "pygments";
--    version = "2.20.0";
-+    version = "2.21.0";
-     pyproject = true;
+diff --git a/pkgs/development/python-modules/shtab/default.nix b/pkgs/development/python-modules/shtab/default.nix
+index ad7cb5a554a5..213e69894e7b 100644
+--- a/pkgs/development/python-modules/shtab/default.nix
++++ b/pkgs/development/python-modules/shtab/default.nix
+@@ -1,7 +1,9 @@
+ {
+   lib,
++  stdenvNoCC,
+   buildPythonPackage,
+   fetchFromGitHub,
++  installShellFiles,
+   pytestCheckHook,
+   pytest-cov-stub,
+   setuptools,
+@@ -24,6 +26,7 @@ buildPythonPackage (finalAttrs: {
+   };
  
-     src = fetchPypi {
-       inherit (finalAttrs) pname version;
--      hash = "sha256-Z1fNA3aAU/+Z8wOcGjbWwKoLJjQ4/KsXUgswowOoK18=";
-+      hash = "sha256-YQynUcm8JJKzjrmjin+8k+27stcYLtrzTmauST3uXIw=";
-     };
+   nativeBuildInputs = [
++    installShellFiles
+     setuptools
+     setuptools-scm
+   ];
+@@ -38,6 +41,13 @@ buildPythonPackage (finalAttrs: {
  
-     build-system = [ hatchling ];
+   pythonImportsCheck = [ "shtab" ];
+ 
++  postInstall = lib.optionalString (stdenvNoCC.buildPlatform.canExecute stdenvNoCC.hostPlatform) ''
++    installShellCompletion --cmd shtab \
++        --bash <("$out/bin/shtab" --print-own-completion bash) \
++        --fish <("$out/bin/shtab" --print-own-completion fish) \
++        --zsh <("$out/bin/shtab" --print-own-completion zsh)
++  '';
++
+   meta = {
+     description = "Automagic shell tab completion for Python CLI applications";
+     mainProgram = "shtab";
