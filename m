@@ -1,65 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.jwcrypto: 1.5.6 -> 1.5.8
-Date: Sun, 23 Aug 2026 23:51:26 +0000
-Message-ID: <555900.patch.6db1e0933cb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.oras: 0.2.42 -> 0.2.43
+Date: Sun, 23 Aug 2026 23:51:27 +0000
+Message-ID: <555900.patch.729fcd8f1085@nixpkgs.nixlore.dev>
 In-Reply-To: <555900@nixpkgs.nixlore.dev>
 References: <555900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/6db1e0933cb3930235eef162200c4987d16b4fc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555900/commits/729fcd8f10858bf89c4e179bd4a4e6b37706c17d
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/latchset/jwcrypto/releases/tag/1.5.8
----
- .../python-modules/jwcrypto/default.nix        | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+Diff: https://github.com/oras-project/oras-py/compare/0.2.42...0.2.43
 
-diff --git a/pkgs/development/python-modules/jwcrypto/default.nix b/pkgs/development/python-modules/jwcrypto/default.nix
-index 879b936cc12e..78f36980c58d 100644
---- a/pkgs/development/python-modules/jwcrypto/default.nix
-+++ b/pkgs/development/python-modules/jwcrypto/default.nix
-@@ -5,23 +5,23 @@
-   cryptography,
-   deprecated,
-   pytestCheckHook,
--  setuptools,
-+  hatchling,
-   typing-extensions,
- }:
+Changelog: https://github.com/oras-project/oras-py/blob/0.2.43/CHANGELOG.md
+---
+ pkgs/development/python-modules/oras/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/oras/default.nix b/pkgs/development/python-modules/oras/default.nix
+index 4a6f9427e777..49c25e489b79 100644
+--- a/pkgs/development/python-modules/oras/default.nix
++++ b/pkgs/development/python-modules/oras/default.nix
+@@ -11,14 +11,14 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "jwcrypto";
--  version = "1.5.6";
-+  version = "1.5.8";
+ buildPythonPackage (finalAttrs: {
+   pname = "oras";
+-  version = "0.2.42";
++  version = "0.2.43";
    pyproject = true;
  
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-dxqHdioMCBrmFmlYqVT4CEiCCyqwZpN9yLg3nWWxsDk=";
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-w9cRS29uZbUva32oF+uMuEI+HaMeHvE1CER8gey9zDQ=";
+   src = fetchFromGitHub {
+     owner = "oras-project";
+     repo = "oras-py";
+     tag = finalAttrs.version;
+-    hash = "sha256-fuDvhz7dTsPM1AZkPUUgalXUnslAKqTXplslbOUjS/I=";
++    hash = "sha256-PcVRVCmAWhZ2i7kURwa83gO07chN4jVNUoR8e1vgi4s=";
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ hatchling ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     cryptography
-     deprecated
-     typing-extensions
-@@ -34,8 +34,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Implementation of JOSE Web standards";
-     homepage = "https://github.com/latchset/jwcrypto";
--    changelog = "https://github.com/latchset/jwcrypto/releases/tag/v${version}";
-+    changelog = "https://github.com/latchset/jwcrypto/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.lgpl3Plus;
-     maintainers = [ ];
-   };
--}
-+})
+   build-system = [ setuptools ];
