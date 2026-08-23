@@ -1,15 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyisbn: 1.3.1 -> 1.4.3
-Date: Sun, 23 Aug 2026 13:22:34 +0000
-Message-ID: <555669.merged.1787491354@nixpkgs.nixlore.dev>
-In-Reply-To: <555669@nixpkgs.nixlore.dev>
-References: <555669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] naabu: modernize
+Date: Sun, 23 Aug 2026 13:22:59 +0000
+Message-ID: <555677.c5386225037@nixpkgs.nixlore.dev>
+In-Reply-To: <555677@nixpkgs.nixlore.dev>
+References: <555677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555677#issuecomment-5386225037
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebceb232816f5d9df36b3b30981842b69f703345.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555677`
+Commit: `33eba10dc8c1fbff91070d68b3ad717612b777df`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- naabu
