@@ -1,52 +1,52 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] chaos: modernize
-Date: Sun, 23 Aug 2026 09:21:59 +0000
-Message-ID: <555689.patch.cc50827fa05c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] openrisk: modernize
+Date: Sun, 23 Aug 2026 09:22:00 +0000
+Message-ID: <555689.patch.b949a306b2d6@nixpkgs.nixlore.dev>
 In-Reply-To: <555689@nixpkgs.nixlore.dev>
 References: <555689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555689/commits/cc50827fa05c86bfe31ff7a10e7a8bfa669205b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555689/commits/b949a306b2d6e1c6a2f460233a7948b891e72b3e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/chaos/package.nix | 9 ++++-----
+ pkgs/by-name/op/openrisk/package.nix | 9 ++++-----
  1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ch/chaos/package.nix b/pkgs/by-name/ch/chaos/package.nix
-index 0fd48e65d256..1d42ed5c416b 100644
---- a/pkgs/by-name/ch/chaos/package.nix
-+++ b/pkgs/by-name/ch/chaos/package.nix
+diff --git a/pkgs/by-name/op/openrisk/package.nix b/pkgs/by-name/op/openrisk/package.nix
+index edbeb372b825..1c45a279f9f6 100644
+--- a/pkgs/by-name/op/openrisk/package.nix
++++ b/pkgs/by-name/op/openrisk/package.nix
 @@ -9,6 +9,8 @@ buildGoModule (finalAttrs: {
-   pname = "chaos";
-   version = "0.5.2";
+   pname = "openrisk";
+   version = "0.0.1";
  
 +  __structuredAttrs = true;
 +
    src = fetchFromGitHub {
      owner = "projectdiscovery";
-     repo = "chaos-client";
-@@ -20,10 +22,7 @@ buildGoModule (finalAttrs: {
+     repo = "openrisk";
+@@ -18,10 +20,7 @@ buildGoModule (finalAttrs: {
  
-   subPackages = [ "cmd/chaos/" ];
+   vendorHash = "sha256-BLowqqlMLDtsthS4uKeycmtG7vASG25CARGpUcuibcw=";
  
 -  ldflags = [
--    "-s"
 -    "-w"
+-    "-s"
 -  ];
 +  ldflags = [ "-s" ];
  
    nativeInstallCheckInputs = [ versionCheckHook ];
  
-@@ -32,7 +31,7 @@ buildGoModule (finalAttrs: {
+@@ -30,7 +29,7 @@ buildGoModule (finalAttrs: {
    meta = {
-     description = "Tool to communicate with Chaos DNS API";
-     homepage = "https://github.com/projectdiscovery/chaos-client";
--    changelog = "https://github.com/projectdiscovery/chaos-client/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/projectdiscovery/chaos-client/releases/tag/${finalAttrs.src.tag}";
+     description = "Tool that generates an AI-based risk score";
+     homepage = "https://github.com/projectdiscovery/openrisk";
+-    changelog = "https://github.com/projectdiscovery/openrisk/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/projectdiscovery/openrisk/releases/tag/${finalAttrs.src.tag}";
      license = lib.licenses.mit;
      maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "chaos";
+     mainProgram = "openrisk";
