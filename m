@@ -1,17 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 10408 -> 10586
-Date: Sun, 23 Aug 2026 04:14:22 +0000
-Message-ID: <555499.r5001636301@nixpkgs.nixlore.dev>
-In-Reply-To: <555499@nixpkgs.nixlore.dev>
-References: <555499@nixpkgs.nixlore.dev>
+Subject: Re: Allow customizing the label of a boot entry
+Date: Sun, 23 Aug 2026 04:49:53 +0000
+Message-ID: <555461.c5384282077@nixpkgs.nixlore.dev>
+In-Reply-To: <555461@nixpkgs.nixlore.dev>
+References: <555461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555499#pullrequestreview-5001636301
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555461#issuecomment-5384282077
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Blocking so that we stop bumping for each git commit and instead adopt release versions.
+looks similar to #402584
