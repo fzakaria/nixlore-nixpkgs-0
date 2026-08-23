@@ -1,81 +1,30 @@
-From: "flippette" <me@flippo.cc>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] geoclue2: add [ip] source
-Date: Sun, 23 Aug 2026 06:43:03 +0000
-Message-ID: <555644.patch.4db1fc8099cb@nixpkgs.nixlore.dev>
-In-Reply-To: <555644@nixpkgs.nixlore.dev>
-References: <555644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] files-cli: 2.15.442 -> 2.15.448
+Date: Sun, 23 Aug 2026 06:51:09 +0000
+Message-ID: <555575.c5384704917@nixpkgs.nixlore.dev>
+In-Reply-To: <555575@nixpkgs.nixlore.dev>
+References: <555575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555644/commits/4db1fc8099cbb43cb40a31995962235298159b55
-X-GitHub-Login: flippette
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555575#issuecomment-5384704917
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/desktops/geoclue2.nix | 38 ++++++++++++++++++++
- 1 file changed, 38 insertions(+)
+@kashw2 wants to merge this PR.
 
-diff --git a/nixos/modules/services/desktops/geoclue2.nix b/nixos/modules/services/desktops/geoclue2.nix
-index e44816cf2542..6bb00068e098 100644
---- a/nixos/modules/services/desktops/geoclue2.nix
-+++ b/nixos/modules/services/desktops/geoclue2.nix
-@@ -141,6 +141,35 @@ in
-         '';
-       };
- 
-+      enableIP = lib.mkOption {
-+        type = lib.types.bool;
-+        default = true;
-+        description = ''
-+          Whether to enable IP source.
-+        '';
-+      };
-+
-+      ipMethod = lib.mkOption {
-+        type = lib.types.enum [
-+          "ichnaea"
-+          "gmaps"
-+          "reallyfreegeoip"
-+        ];
-+        default = "ichnaea";
-+        description = ''
-+          Method (backend) to use for IP location.
-+        '';
-+      };
-+
-+      ipAccuracy = lib.mkOption {
-+        type = lib.types.nullOr lib.types.float;
-+        default = 30000.0;
-+        description = ''
-+          Value with which to hardcode as, or override, the accuracy in the
-+          GeoIP service response.
-+        '';
-+      };
-+
-       enableStatic = lib.mkOption {
-         type = lib.types.bool;
-         default = false;
-@@ -277,6 +306,7 @@ in
-       enableModemGPS = lib.mkIf cfg.enableStatic false;
-       enableNmea = lib.mkIf cfg.enableStatic false;
-       enableWifi = lib.mkIf cfg.enableStatic false;
-+      enableIP = lib.mkIf cfg.enableStatic false;
-       staticLatitude = lib.mkDefault config.location.latitude;
-       staticLongitude = lib.mkDefault config.location.longitude;
-     };
-@@ -353,6 +383,14 @@ in
-           submission-url = cfg.submissionUrl;
-           submission-nick = cfg.submissionNick;
-         };
-+        ip = {
-+          enable = cfg.enableIP;
-+        }
-+        // lib.optionalAttrs cfg.enableIP {
-+          method = cfg.ipMethod;
-+          url = cfg.geoProviderUrl;
-+          accuracy = lib.mkIf (cfg.ipAccuracy != null) cfg.ipAccuracy;
-+        };
-         static-source = {
-           enable = cfg.enableStatic;
-         };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kashw2 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kashw2 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
