@@ -1,31 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/prometheus-restic-exporter: Fix cache dir and make it configurable
-Date: Sun, 23 Aug 2026 12:26:28 +0000
-Message-ID: <513633.rc3838490987@nixpkgs.nixlore.dev>
-In-Reply-To: <513633.rc3834392233@nixpkgs.nixlore.dev>
-References: <513633@nixpkgs.nixlore.dev> <513633.rc3834392233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] pdfium: init at 7749; pdfium-binaries: alias to pdfium; pdfium-binaries-v8: drop
+Date: Sun, 23 Aug 2026 17:02:12 +0000
+Message-ID: <513864.c5387215563@nixpkgs.nixlore.dev>
+In-Reply-To: <513864@nixpkgs.nixlore.dev>
+References: <513864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513633#discussion_r3838490987
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513864#issuecomment-5387215563
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/restic.nix b/nixos/modules/services/monitoring/prometheus/exporters/restic.nix
-> @@ -125,6 +125,14 @@ in
->          :::
->        '';
->      };
-> +
-> +    cacheDirectory = mkOption {
+The latest version is trimmed and simplified:
 
-It would maybe be nice to leave a link to any upstream docs explaining why you should set this, or alternatively leave a sentence or two explaining that the cache can be shared.
+- v8 and full are dropped completely;
+- update script is rewritten to generate a json file with all hashes; then it's loaded into the package;
+- added a simple integration test (that revealed a linkage issue on darwin that could not be caught by build, good!);
+- added a special `cross` passthru test to confirm cross works;
+- used a proper symlink farm to produce the right shape of the toolchain (like chromium does);
+- all patches are now applied unconditionally;
+- other minor style cleanups.
 
-Maybe also some example like this, to explicitly state what the value is supposed to be.
+The package is still not obvious (gn plus cross considerations plus us not using their vendored libraries...) But I am not sure what else can be simplified or trimmed here; I'm all ears if anyone has more ideas.
 
-```
-example = lib.literalExpression ''
-  config.systemd.services.restic-backup-example.serviceConfig.CacheDirectory
-'';
-```
+@SuperSandro2000 whenever you find some time for this again.
