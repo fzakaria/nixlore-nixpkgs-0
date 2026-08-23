@@ -1,30 +1,30 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_22: fix riscv64-linux build
-Date: Sun, 23 Aug 2026 07:35:49 +0000
-Message-ID: <555658.patch.4470fca5764a@nixpkgs.nixlore.dev>
-In-Reply-To: <555658@nixpkgs.nixlore.dev>
-References: <555658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] idescriptor: 0.6.1 -> 0.6.2
+Date: Sun, 23 Aug 2026 07:40:43 +0000
+Message-ID: <555627.c5384883990@nixpkgs.nixlore.dev>
+In-Reply-To: <555627@nixpkgs.nixlore.dev>
+References: <555627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555658/commits/4470fca5764aa22822333bb996322f39a4959cf1
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555627#issuecomment-5384883990
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/nodejs.nix | 1 +
- 1 file changed, 1 insertion(+)
+@amadejkastelic wants to merge this PR.
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index 63f5e7434b97..a60775aab246 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -542,6 +542,7 @@ let
-             ]
-             # Those are annoyingly flaky, but not enough to be marked as such upstream.
-             ++ lib.optional (majorVersion == "22") "test-child-process-stdout-flush-exit"
-+            ++ lib.optional (majorVersion == "22" && stdenv.hostPlatform.isRiscV64) "test-worker-messaging"
-             ++ lib.optional (
-               majorVersion == "22" && stdenv.buildPlatform.isDarwin
-             ) "test/sequential/test-http-server-request-timeouts-mixed.js"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: amadejkastelic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: amadejkastelic is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
