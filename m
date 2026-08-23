@@ -1,13 +1,13 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libreqos: init at 2.2
-Date: Sun, 23 Aug 2026 15:25:44 +0000
-Message-ID: <549846.rc3838869134@nixpkgs.nixlore.dev>
+Date: Sun, 23 Aug 2026 15:36:12 +0000
+Message-ID: <549846.rc3838892698@nixpkgs.nixlore.dev>
 In-Reply-To: <549846.rc3729752775@nixpkgs.nixlore.dev>
 References: <549846@nixpkgs.nixlore.dev> <549846.rc3729752775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549846#discussion_r3838869134
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549846#discussion_r3838892698
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    shopt -s globstar
 > +    substituteInPlace **/*.rs \
 
-you cann add this link as a comment to your patch so other maintainers can check for updates
+added
