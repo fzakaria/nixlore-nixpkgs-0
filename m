@@ -1,15 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "AdrielVelazquez" <AdrielVelazquez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gfan: modernize, 0.7->0.8beta
-Date: Sun, 23 Aug 2026 02:46:16 +0000
-Message-ID: <554108.c5383861744@nixpkgs.nixlore.dev>
-In-Reply-To: <554108@nixpkgs.nixlore.dev>
-References: <554108@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_antigravity-cli_1.1.13_=E2=86=92_1.1.15?=
+Date: Sun, 23 Aug 2026 02:56:44 +0000
+Message-ID: <554293.closed.1787453804@nixpkgs.nixlore.dev>
+In-Reply-To: <554293@nixpkgs.nixlore.dev>
+References: <554293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554108#issuecomment-5383861744
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554293
+X-GitHub-Login: AdrielVelazquez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That second one was to include the fix from #554385.
+Closed.
