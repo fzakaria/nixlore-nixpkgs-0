@@ -1,15 +1,16 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "KangaZero" <KangaZero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wanderer: init at 0.21.0, nixos/wanderer: init
-Date: Sun, 19 Jul 2026 00:44:28 +0000
-Message-ID: <445238.r4729538015@nixpkgs.nixlore.dev>
-In-Reply-To: <445238@nixpkgs.nixlore.dev>
-References: <445238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bunster: 0.9.0 -> 0.14.0
+Date: Sun, 23 Aug 2026 03:16:59 +0000
+Message-ID: <445285.c5383962818@nixpkgs.nixlore.dev>
+In-Reply-To: <445285@nixpkgs.nixlore.dev>
+References: <445285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445238#pullrequestreview-4729538015
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445285#issuecomment-5383962818
+X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your efforts, let's get the packaged!
+It has been a while but,
+@yunz-dev will this package be updated with the recommended code changes and merged into `master`?
