@@ -1,44 +1,24 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chroncal: init at 0.7.12
-Date: Sun, 23 Aug 2026 08:09:04 +0000
-Message-ID: <555349.c5384986755@nixpkgs.nixlore.dev>
-In-Reply-To: <555349@nixpkgs.nixlore.dev>
-References: <555349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firecrawl-mcp: 3.24.0 -> 3.36.1
+Date: Sun, 23 Aug 2026 08:20:07 +0000
+Message-ID: <555323.rc3838055864@nixpkgs.nixlore.dev>
+In-Reply-To: <555323.patch.4ccb0b3c818f@nixpkgs.nixlore.dev>
+References: <555323@nixpkgs.nixlore.dev> <555323.patch.4ccb0b3c818f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555349#issuecomment-5384986755
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555323#discussion_r3838055864
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fi/firecrawl-mcp/package.nix b/pkgs/by-name/fi/firecrawl-mcp/package.nix
+> @@ -15,7 +15,7 @@
+>  
+>  stdenvNoCC.mkDerivation (finalAttrs: {
+>    pname = "firecrawl-mcp";
+> -  version = "3.24.0";
+> +  version = "3.2.1";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
-
-Command: `nixpkgs-review pr 555349`
-Commit: [`93bf7159f8d824ae98b6adf1cd872cd51c5e6186`](https://github.com/NixOS/nixpkgs/commit/93bf7159f8d824ae98b6adf1cd872cd51c5e6186) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93bf7159f8d824ae98b6adf1cd872cd51c5e6186..pull/555349/head))
-Merge: [`83522aba8f381badd80f53badba3e5bc18c97205`](https://github.com/NixOS/nixpkgs/commit/83522aba8f381badd80f53badba3e5bc18c97205)
-
-Logs: https://github.com/tomasriveral/nixpkgs-review-gha/actions/runs/32627252937/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- chroncal
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- chroncal
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- chroncal
+Only version has changed and it's gone backwards.
+Update script needs fixing
