@@ -1,15 +1,24 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.slack-bolt: 1.29.0 -> 1.30.0
-Date: Sun, 23 Aug 2026 13:37:37 +0000
-Message-ID: <555662.merged.1787492257@nixpkgs.nixlore.dev>
-In-Reply-To: <555662@nixpkgs.nixlore.dev>
-References: <555662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] libmodsecurity: migrate to pcre2
+Date: Sun, 23 Aug 2026 13:38:49 +0000
+Message-ID: <555744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555662
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555744
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2044df17614325b3b26059052b541ffc96082b5a.
+Bot-based backport to `release-26.05`, triggered by a label in #533064.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555744
+base-commit: 9854f5e5a66dc5e42acd8ad482cdb05d7ef0431a
