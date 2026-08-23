@@ -1,29 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell.compiler.ghc966DebianBinary: bootstrap natively on riscv64-linux
-Date: Sun, 23 Aug 2026 16:05:38 +0000
-Message-ID: <549823.rc3838957203@nixpkgs.nixlore.dev>
-In-Reply-To: <549823.rc3838861252@nixpkgs.nixlore.dev>
-References: <549823@nixpkgs.nixlore.dev> <549823.rc3838861252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libreqos: init at 2.2
+Date: Sun, 23 Aug 2026 16:11:18 +0000
+Message-ID: <549846.c5386983804@nixpkgs.nixlore.dev>
+In-Reply-To: <549846@nixpkgs.nixlore.dev>
+References: <549846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549823#discussion_r3838957203
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549846#issuecomment-5386983804
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix b/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix
-> @@ -66,7 +97,9 @@ let
->      targetPackages.stdenv.cc
->      targetPackages.stdenv.cc.bintools
->      coreutils # for cat
-> -  ];
-> +  ]
-> +  # GHC 9.6 has no NCG for riscv64, it uses LLVM.
-> +  ++ lib.optionals stdenv.hostPlatform.isRiscV64 [ llvmPackages_18.llvm ];
-
-Hi,
-
-I can try that.
-
-Best Regards
+Can anyone with the commit bit retry the CI test?
