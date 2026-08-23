@@ -1,8 +1,8 @@
 From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libreqos: init at 2.2
-Date: Sun, 23 Aug 2026 16:12:47 +0000
-Message-ID: <549846.closed.1787501567@nixpkgs.nixlore.dev>
+Date: Sun, 23 Aug 2026 16:12:52 +0000
+Message-ID: <549846.reopened.1787501572@nixpkgs.nixlore.dev>
 In-Reply-To: <549846@nixpkgs.nixlore.dev>
 References: <549846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
