@@ -1,45 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.safety-schemas: migrate to finalAttrs
-Date: Sun, 23 Aug 2026 04:12:33 +0000
-Message-ID: <555607.patch.4401ea6c48b9@nixpkgs.nixlore.dev>
-In-Reply-To: <555607@nixpkgs.nixlore.dev>
-References: <555607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: fix darwin build
+Date: Sun, 23 Aug 2026 04:12:40 +0000
+Message-ID: <555604.r5001634094@nixpkgs.nixlore.dev>
+In-Reply-To: <555604@nixpkgs.nixlore.dev>
+References: <555604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555607/commits/4401ea6c48b9fa02b03dcfd4f1a1d9e3796e3005
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555604#pullrequestreview-5001634094
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/safety-schemas/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/safety-schemas/default.nix b/pkgs/development/python-modules/safety-schemas/default.nix
-index f7e7f26e3dc9..d77d8ef51896 100644
---- a/pkgs/development/python-modules/safety-schemas/default.nix
-+++ b/pkgs/development/python-modules/safety-schemas/default.nix
-@@ -10,14 +10,14 @@
-   typing-extensions,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "safety-schemas";
-   version = "0.0.20";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "safety_schemas";
--    inherit version;
-+    inherit (finalAttrs) version;
-     hash = "sha256-D9FHrnxlyLucCGEo9VHuhPrzEUALYQmmTkyiQSCw5WM=";
-   };
- 
-@@ -51,4 +51,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
--}
-+})
+sorry, should've gotten to the review quicker. thanks for doing this!
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
