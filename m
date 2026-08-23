@@ -1,29 +1,23 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/i2pd: fix config check for yggdrasil-only setups
-Date: Sun, 23 Aug 2026 17:22:25 +0000
-Message-ID: <554625.rc3839117250@nixpkgs.nixlore.dev>
-In-Reply-To: <554625.rc3836619626@nixpkgs.nixlore.dev>
-References: <554625@nixpkgs.nixlore.dev> <554625.rc3836619626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openterface-qt: 0.3.18 -> 0.5.28
+Date: Sun, 23 Aug 2026 18:09:43 +0000
+Message-ID: <554774.rc3839218120@nixpkgs.nixlore.dev>
+In-Reply-To: <554774.rc3824323950@nixpkgs.nixlore.dev>
+References: <554774@nixpkgs.nixlore.dev> <554774.rc3824323950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554625#discussion_r3839117250
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554774#discussion_r3839218120
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/i2pd.nix b/nixos/modules/services/networking/i2pd.nix
-> @@ -410,8 +410,13 @@ in
-> [...]
-> -      i2pdCheckedConfig = gen "placeholder";
-> +      i2pdConfig = gen "id" cfg.settings;
-> +      # i2pd has no parse-only mode and requires a transport during startup.
-> +      i2pdCheckedConfig = gen "placeholder" (
-> +        lib.recursiveUpdate cfg.settings {
-> +          ntcp2.enabled = true;
-> +        }
-> +      );
+> diff --git a/pkgs/by-name/op/openterface-qt/package.nix b/pkgs/by-name/op/openterface-qt/package.nix
+> @@ -22,29 +28,39 @@ let
+>  in
 
-I suspect it might not. [`lib.mkIf` just wraps the value in an attrset that gets recognized by the module system before the thunk inside gets evaluated](https://github.com/NixOS/nixpkgs/blob/6e90d09d59dde7442b03cde4a2682b415f78848c/lib/modules.nix#L1545-L1548), but in this case we are not going through the module system so it will probably not work as expected.
+👍 There seem to be several "sources of truth" for the necessary rules in the upstream repo. I would probably pull in this file verbatim, and get rid of the existing `udevRules` binding.
 
-The current code addresses the issue though, thanks :)
+https://github.com/TechxArtisanStudio/Openterface_QT/blob/4df2e5fe16de2fb7de03f10167bff6bb51b2ea9f/packaging/archlinux/openterfaceqt-udev.rules#L4
+
+Or copy the `postInstall` from the [upstream Nix package](https://github.com/TechxArtisanStudio/Openterface_QT/blob/4df2e5fe16de2fb7de03f10167bff6bb51b2ea9f/flake.nix#L168-L176).
