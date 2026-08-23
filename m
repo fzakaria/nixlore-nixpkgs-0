@@ -1,17 +1,18 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/40] linux_7_1: 7.1.9 -> 7.1.10
+Subject: [PATCH 11/18] linux_7_1: 7.1.9 -> 7.1.10
 Date: Sun, 23 Aug 2026 13:17:30 +0000
-Message-ID: <555741.patch.5e67bd9257b3@nixpkgs.nixlore.dev>
-In-Reply-To: <555741@nixpkgs.nixlore.dev>
-References: <555741@nixpkgs.nixlore.dev>
+Message-ID: <555742.patch.8f8c0ee6a0f7@nixpkgs.nixlore.dev>
+In-Reply-To: <555742@nixpkgs.nixlore.dev>
+References: <555742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555741/commits/5e67bd9257b3cbef1800ced7a03de66c5ae4abf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555742/commits/8f8c0ee6a0f79bcd925871acfe05224631892feb
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 5e67bd9257b3cbef1800ced7a03de66c5ae4abf3)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
