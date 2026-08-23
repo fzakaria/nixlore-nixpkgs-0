@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tev: 2.13.1 -> 2.14.0
-Date: Sun, 23 Aug 2026 11:53:21 +0000
-Message-ID: <555721.patch.4cb0f9653fea@nixpkgs.nixlore.dev>
-In-Reply-To: <555721@nixpkgs.nixlore.dev>
-References: <555721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oha: 1.15.0 -> 1.16.0
+Date: Sun, 23 Aug 2026 11:55:10 +0000
+Message-ID: <555712.c5385860081@nixpkgs.nixlore.dev>
+In-Reply-To: <555712@nixpkgs.nixlore.dev>
+References: <555712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555721/commits/4cb0f9653fea6bfdc2da31249f598b4667787ed2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555712#issuecomment-5385860081
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/tev/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@jpds wants to merge this PR.
 
-diff --git a/pkgs/by-name/te/tev/package.nix b/pkgs/by-name/te/tev/package.nix
-index c8cce90f0f09..835b8872a65f 100644
---- a/pkgs/by-name/te/tev/package.nix
-+++ b/pkgs/by-name/te/tev/package.nix
-@@ -24,14 +24,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tev";
--  version = "2.13.1";
-+  version = "2.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "Tom94";
-     repo = "tev";
-     tag = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-+11GpyUCtVvIeSTEJx6WTvN6aUcvuF/lDlA/+6IduKQ=";
-+    hash = "sha256-WfpanCZ3U/2jGNrOM+1euzfGCqcoODBLYuRtcPcCc4Y=";
-   };
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isLinux (
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jpds is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jpds is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
