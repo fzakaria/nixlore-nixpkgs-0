@@ -1,18 +1,26 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llama-cpp: enable __structuredAttrs and strictDeps
-Date: Sun, 23 Aug 2026 21:01:37 +0000
-Message-ID: <555851.c5388440172@nixpkgs.nixlore.dev>
-In-Reply-To: <555851@nixpkgs.nixlore.dev>
-References: <555851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: split desktop app into t3code-desktop and t3code-cli
+Date: Sun, 23 Aug 2026 21:03:53 +0000
+Message-ID: <555814.rc3839592919@nixpkgs.nixlore.dev>
+In-Reply-To: <555814.patch.9a2b1363e19a@nixpkgs.nixlore.dev>
+References: <555814@nixpkgs.nixlore.dev> <555814.patch.9a2b1363e19a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555851#issuecomment-5388440172
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555814#discussion_r3839592919
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Hmmm let me try this outside of `nixpkgs-review`~~
+> diff --git a/pkgs/by-name/t3/t3code-desktop/package.nix b/pkgs/by-name/t3/t3code-desktop/package.nix
+> @@ -0,0 +1,156 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  symlinkJoin,
+> +  makeBinaryWrapper,
+> +  copyDesktopItems,
+> +  makeDesktopItem,
+> +  electron_41,
 
-~~still failed~~ 
-nvm this is an issue on my build server, disregard
+We should also update electron to supported version, possibly even unpin it if it works, see #555100
