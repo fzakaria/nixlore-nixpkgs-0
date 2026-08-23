@@ -1,44 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datadog-pup: 1.10.8 -> 1.12.1
-Date: Sun, 23 Aug 2026 16:46:45 +0000
-Message-ID: <555795.patch.436903e253af@nixpkgs.nixlore.dev>
-In-Reply-To: <555795@nixpkgs.nixlore.dev>
-References: <555795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mssqlhound: init at 2.0.4
+Date: Sun, 23 Aug 2026 16:47:32 +0000
+Message-ID: <555792.c5387149393@nixpkgs.nixlore.dev>
+In-Reply-To: <555792@nixpkgs.nixlore.dev>
+References: <555792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555795/commits/436903e253af3c20b3ce4c7beb43c6cbd9d86aca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555792#issuecomment-5387149393
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/datadog-pup/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/da/datadog-pup/package.nix b/pkgs/by-name/da/datadog-pup/package.nix
-index 606639ae9226..e2dffda8e287 100644
---- a/pkgs/by-name/da/datadog-pup/package.nix
-+++ b/pkgs/by-name/da/datadog-pup/package.nix
-@@ -10,7 +10,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "datadog-pup";
--  version = "1.10.8";
-+  version = "1.12.1";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "DataDog";
-     repo = "pup";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EETtgS9ubFa8aQxefXyZiu8CNfqf7PpyqCCpz07Ld9I=";
-+    hash = "sha256-zq3XlBO70S3VUn7tky58/ObWHJSEhaaJVism1r614Fs=";
-   };
- 
--  cargoHash = "sha256-IhGAykqkxTnLtbHW0hh3a/7SkY5XxaA/ZP9czfXWPrM=";
-+  cargoHash = "sha256-yBe5hmzy0oqgA9Nu0L2BNn17dr5mdvXLbvwdN7xHg3k=";
- 
-   checkType = "debug";
-   dontUseCargoParallelTests = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 555792`
+Commit: [`3d8bd295bab57cb7392b58f0a4ec21b394b86c20`](https://github.com/NixOS/nixpkgs/commit/3d8bd295bab57cb7392b58f0a4ec21b394b86c20) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d8bd295bab57cb7392b58f0a4ec21b394b86c20..pull/555792/head))
+Merge: [`3a3a21d270f424237c06d009ca8d172042316cad`](https://github.com/NixOS/nixpkgs/commit/3a3a21d270f424237c06d009ca8d172042316cad)
+
+Triggered by @felbinger (26925347)
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/32652436653/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- mssqlhound
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- mssqlhound
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- mssqlhound
