@@ -1,26 +1,17 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "Tom94" <Tom94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openterface-qt: 0.5.28 -> 0.5.31, change udev rules
-Date: Sun, 23 Aug 2026 21:12:45 +0000
-Message-ID: <555857.rc3839611475@nixpkgs.nixlore.dev>
-In-Reply-To: <555857.patch.7f5d9ff5fde3@nixpkgs.nixlore.dev>
-References: <555857@nixpkgs.nixlore.dev> <555857.patch.7f5d9ff5fde3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tev: 2.13.1 -> 2.14.0
+Date: Sun, 23 Aug 2026 21:14:04 +0000
+Message-ID: <555721.r5003384307@nixpkgs.nixlore.dev>
+In-Reply-To: <555721@nixpkgs.nixlore.dev>
+References: <555721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555857#discussion_r3839611475
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555721#pullrequestreview-5003384307
+X-GitHub-Login: Tom94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openterface-qt/package.nix b/pkgs/by-name/op/openterface-qt/package.nix
-> @@ -15,15 +15,19 @@
->    ffmpeg,
->  }:
->  let
-> -  # Based on upstream instructions: https://github.com/TechxArtisanStudio/Openterface_QT#for-linux-users
-> -  udevRules = writeText "60-openterface.rules" ''
-> +  # Based on upstream instructions: https://github.com/TechxArtisanStudio/Openterface_QT#option-3-manual-installation
-> +  # some information got from:
-> +  # https://github.com/TechxArtisanStudio/Openterface_QT/blob/main/packaging/archlinux/openterfaceqt-udev.rules
+Approved.
 
-Is need to use some rules from here?
+Reviewed-by: Tom94 <Tom94@users.noreply.github.com>
