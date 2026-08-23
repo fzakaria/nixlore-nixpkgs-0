@@ -1,17 +1,15 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [python-updates] major updates 2026-08-18
-Date: Sun, 23 Aug 2026 00:42:28 +0000
-Message-ID: <554025.c5383423587@nixpkgs.nixlore.dev>
-In-Reply-To: <554025@nixpkgs.nixlore.dev>
-References: <554025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitcomet: init at 0.2.0
+Date: Sun, 23 Aug 2026 01:33:33 +0000
+Message-ID: <553870.c5383602698@nixpkgs.nixlore.dev>
+In-Reply-To: <553870@nixpkgs.nixlore.dev>
+References: <553870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554025#issuecomment-5383423587
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553870#issuecomment-5383602698
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed some more package breakages over Pygments 2.21.0:
-https://github.com/NixOS/nixpkgs/pull/555561
-https://github.com/NixOS/nixpkgs/pull/555556
+No, that is not a blocker. It is widely known that graphical programs on other distros need adjusting LD_LIBRARY_PATH or use nixGL, but I am going to prefer #554700 as that is from a more experienced contributor.
