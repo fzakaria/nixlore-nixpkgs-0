@@ -1,50 +1,38 @@
-From: "Chahatpreet Singh" <c@chahat.dev>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] girara: 2026.02.04 -> 2026.07.18
-Date: Sun, 23 Aug 2026 19:57:49 +0000
-Message-ID: <555841.patch.b136bf6c5a45@nixpkgs.nixlore.dev>
-In-Reply-To: <555841@nixpkgs.nixlore.dev>
-References: <555841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linuxPackages.nvidiaPackages.legacy_*: update kernel patches
+Date: Sun, 23 Aug 2026 19:59:56 +0000
+Message-ID: <555840.c5388162479@nixpkgs.nixlore.dev>
+In-Reply-To: <555840@nixpkgs.nixlore.dev>
+References: <555840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555841/commits/b136bf6c5a45a6e697d6ff96277e0dcea35d4a88
-X-GitHub-Login: singhc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555840#issuecomment-5388162479
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/girara/package.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/girara/package.nix b/pkgs/by-name/gi/girara/package.nix
-index 67182f5ee5cf..35c54d28a4c2 100644
---- a/pkgs/by-name/gi/girara/package.nix
-+++ b/pkgs/by-name/gi/girara/package.nix
-@@ -20,7 +20,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "girara";
--  version = "2026.02.04";
-+  version = "2026.07.18";
- 
-   outputs = [
-     "out"
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "pwmt";
-     repo = "girara";
-     tag = finalAttrs.version;
--    hash = "sha256-wTVgldfo8pWdY244nNldiogioijv/k32w1A8pEqOTRE=";
-+    hash = "sha256-Q4IbB8Wecob9NH6UPqyIifyd3D+IpMCfe725U3htR+s=";
-   };
- 
-   nativeBuildInputs = [
-@@ -63,9 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   mesonFlags = [
-     "-Ddocs=disabled" # docs do not seem to be installed
--    (lib.mesonEnable "tests" (
--      (stdenv.buildPlatform.canExecute stdenv.hostPlatform) && (!stdenv.hostPlatform.isDarwin)
--    ))
-   ];
- 
-   checkPhase = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555840 --extra-nixpkgs-config '{ nvidia.acceptLicense = true; }' --checkout commit`
+Commit: `e0a9541e208a0a8d3385dedf1133789693229676`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- linuxKernel.packages.linux_7_1.nvidia_x11_legacy340
+- linuxKernel.packages.linux_7_2.nvidia_x11_legacy340
+- linuxKernel.packages.linux_7_2.nvidia_x11_legacy390
+- linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy340
+- linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy340
+- linuxKernel.packages.linux_zen.nvidia_x11_legacy340
+
+  :white_check_mark: 3 packages built:
+
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy340 (linuxKernel.packages.linux_5_10.nvidia_x11_legacy340, linuxKernel.packages.linux_6_12.nvidia_x11_legacy340, linuxKernel.packages.linux_6_18.nvidia_x11_legacy340, linuxKernel.packages.linux_6_6.nvidia_x11_legacy340, linuxKernel.packages.linux_xanmod.nvidia_x11_legacy340)
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy390 (linuxKernel.packages.linux_5_10.nvidia_x11_legacy390, linuxKernel.packages.linux_6_12.nvidia_x11_legacy390, linuxKernel.packages.linux_6_18.nvidia_x11_legacy390, linuxKernel.packages.linux_6_6.nvidia_x11_legacy390, linuxKernel.packages.linux_7_1.nvidia_x11_legacy390, linuxKernel.packages.linux_xanmod.nvidia_x11_legacy390, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy390, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy390, linuxKernel.packages.linux_zen.nvidia_x11_legacy390)
+- linuxKernel.packages.linux_6_1.nvidia_x11_legacy470 (linuxKernel.packages.linux_5_10.nvidia_x11_legacy470, linuxKernel.packages.linux_6_12.nvidia_x11_legacy470, linuxKernel.packages.linux_6_18.nvidia_x11_legacy470, linuxKernel.packages.linux_6_6.nvidia_x11_legacy470, linuxKernel.packages.linux_7_1.nvidia_x11_legacy470, linuxKernel.packages.linux_7_2.nvidia_x11_legacy470, linuxKernel.packages.linux_xanmod.nvidia_x11_legacy470, linuxKernel.packages.linux_xanmod_latest.nvidia_x11_legacy470, linuxKernel.packages.linux_xanmod_stable.nvidia_x11_legacy470, linuxKernel.packages.linux_zen.nvidia_x11_legacy470)
