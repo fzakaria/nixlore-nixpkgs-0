@@ -1,39 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.sap_btp: 1.25.0 -> 1.26.0
-Date: Sun, 23 Aug 2026 06:21:56 +0000
-Message-ID: <555639.patch.cb92c61e9496@nixpkgs.nixlore.dev>
-In-Reply-To: <555639@nixpkgs.nixlore.dev>
-References: <555639@nixpkgs.nixlore.dev>
+Subject: Tracking: migrate nixosTests to systemd-nspawn where appropriate
+Date: Sun, 23 Aug 2026 06:27:52 +0000
+Message-ID: <555640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555639/commits/cb92c61e9496d10325d2b4ebb210f7fcafb72815
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555640
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Since https://github.com/NixOS/nixpkgs/pull/478109 was merged, we have an opportunity to start migrating tests to the new `systemd-nspawn` testing framework away from the pre-existing QEMU VM framework!
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index fd068d26179b..6deb4efe4453 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1175,13 +1175,13 @@
-     "vendorHash": "sha256-22bOJyR+ERVu8eTX3iT838q6mxViGt5Fd6MVFB49JZY="
-   },
-   "sap_btp": {
--    "hash": "sha256-fRg83kdeHizOi8riLFU0NKWmeQSAbG0xJUtkdMcvWp0=",
-+    "hash": "sha256-unoAcEYCPNldK1AeAjJVJ57YGEXiFIiKUW27zLv3mb8=",
-     "homepage": "https://registry.terraform.io/providers/SAP/btp",
-     "owner": "SAP",
-     "repo": "terraform-provider-btp",
--    "rev": "v1.25.0",
-+    "rev": "v1.26.0",
-     "spdx": "Apache-2.0",
--    "vendorHash": "sha256-axcwlLXe3HMgpGxWc6YAS/rF0Esy5/Sk4BRmMlKD6Yg="
-+    "vendorHash": "sha256-89ibvtps4hWcJ18G1LV09RjdeWhrUHLvhfgbuNE1cMI="
-   },
-   "scaleway_scaleway": {
-     "hash": "sha256-78OOJDZmJWln3zS4KQHGU2nm5HjGLJxZ2MKAMLmeVEY=",
+Most migrations are fairly simple:
+- https://github.com/NixOS/nixpkgs/pull/534188
+- https://github.com/NixOS/nixpkgs/pull/535090
+- https://github.com/NixOS/nixpkgs/pull/535092
+
+Switch out `nodes` for `containers` and build. 
+
+## Features
+
+The `systemd-nspawn` containers are much faster to boot and run and significantly less hardware intensive. Given these properties, there's potential to lessen the load on Hydra and reviewers' machines by migrating tests to the new `systemd-nspawn` or `containers` testing framework.
+
+Mixing and matching between VMs and containers within the same test is also possible, see https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/containers-gateway.nix .
+
+## Limitations
+
+The container testing framework does not support testing things like graphical applications (x, wayland), `specialisation`s, different kernels, etc. See https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/development/writing-nixos-tests.section.md#virtual-machines-vs-containers-sec-nixos-test-vms-vs-containers for a more comprehensive list of differences.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/555640
