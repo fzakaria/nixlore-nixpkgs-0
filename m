@@ -1,36 +1,53 @@
-From: "Amaan Qureshi" <git@amaanq.com>
+From: "cinereal" <cinereal@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/40] qemu: enable parallel building
-Date: Sun, 23 Aug 2026 13:17:02 +0000
-Message-ID: <555741.patch.f2cf00ca59f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/40] nixos/test-driver: keep streaming a container journal that is slow to appear
+Date: Sun, 23 Aug 2026 13:17:03 +0000
+Message-ID: <555741.patch.d700b4d24f29@nixpkgs.nixlore.dev>
 In-Reply-To: <555741@nixpkgs.nixlore.dev>
 References: <555741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555741/commits/f2cf00ca59f4155069348c8a8a848cf9974007f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555741/commits/d700b4d24f29c2bf973420a07109ba2f6a9524e5
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In 3e9186206e, the build, check and install phases were switched from
-Ninja to Make, but stdenv only passes `-j` when `enableParallelBuilding`
-is set. Due to this, QEMU's Makefile fell back to `-j1` for its Ninja
-invocation, leading to very slow, serial builds.
+Poll for nspawn containers' journal for as long as needed rather than giving up
+after ten seconds, ensuring we can still get output on slower nodes.
 
-This commit just sets `enableParallelBuilding` to true.
+Before this change, resource-constrained environments or node parallelism could
+make for a situation where it gave up before they loaded, preventing output
+for the rest of the run.
+
+Assisted-by: Claude:claude-opus-5
 ---
- pkgs/by-name/qe/qemu/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../test-driver/src/test_driver/machine/__init__.py | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/qe/qemu/package.nix b/pkgs/by-name/qe/qemu/package.nix
-index 7eb7facb578e..28399b8031c6 100644
---- a/pkgs/by-name/qe/qemu/package.nix
-+++ b/pkgs/by-name/qe/qemu/package.nix
-@@ -257,6 +257,7 @@ stdenv.mkDerivation (finalAttrs: {
-   dontUseNinjaCheck = true;
-   dontUseNinjaInstall = true;
-   dontAddStaticConfigureFlags = true;
-+  enableParallelBuilding = true;
+diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+index b215b0f02b00..ffc7c7517165 100644
+--- a/nixos/lib/test-driver/src/test_driver/machine/__init__.py
++++ b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+@@ -1809,15 +1809,16 @@ class NspawnMachine(BaseMachine):
  
-   outputs = [ "out" ] ++ lib.optional enableDocs "doc" ++ lib.optional guestAgentSupport "ga";
-   separateDebugInfo = true;
+         # 1. Wait for the directory to actually be created by the container
+         self.log(f"Waiting for journal at {journal_path}...")
+-        max_attempts = 10
++        warn_after = 10
+         attempts = 0
+-        while not journal_path.exists() and attempts < max_attempts:
++        while not journal_path.exists():
++            if proc.poll() is not None:
++                self.log(f"Error: Journal directory {journal_path} never appeared.")
++                return
+             time.sleep(1)
+             attempts += 1
+-
+-        if not journal_path.exists():
+-            self.log(f"Error: Journal directory {journal_path} never appeared.")
+-            return
++            if attempts == warn_after:
++                self.log(f"Still waiting for journal at {journal_path}...")
+ 
+         # 2. Start the journalctl process
+         # Using a loop here handles cases where journalctl might exit unexpectedly
