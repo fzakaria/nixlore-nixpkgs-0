@@ -1,19 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dart: add riscv64-linux support
-Date: Sun, 23 Aug 2026 19:27:06 +0000
-Message-ID: <555733.r5003183610@nixpkgs.nixlore.dev>
-In-Reply-To: <555733@nixpkgs.nixlore.dev>
-References: <555733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deja-vu: init at 0.18.0
+Date: Sun, 23 Aug 2026 19:27:12 +0000
+Message-ID: <555813.c5388017353@nixpkgs.nixlore.dev>
+In-Reply-To: <555813@nixpkgs.nixlore.dev>
+References: <555813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555733#pullrequestreview-5003183610
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555813#issuecomment-5388017353
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Buf changes seem fine to me.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Welcome to Nixpkgs! Please review our automation/AI policy.
