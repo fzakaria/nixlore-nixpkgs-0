@@ -1,49 +1,38 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "lukas-sgx" <lukas.soigneux@epitech.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arkade: 0.11.116 -> 0.11.124
-Date: Mon, 24 Aug 2026 09:33:05 +0000
-Message-ID: <556003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arkade: 0.11.116 -> 0.11.124
+Date: Mon, 24 Aug 2026 09:33:06 +0000
+Message-ID: <556003.patch.3b66100b43dd@nixpkgs.nixlore.dev>
+In-Reply-To: <556003@nixpkgs.nixlore.dev>
+References: <556003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556003/commits/3b66100b43dd151486294910062429d8ec09cc7b
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/alexellis/arkade/compare/0.11.116...0.11.124
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556003
-base-commit: 8e20afa98f0fd0f377c5f158482fa7e279dd0012
+ pkgs/by-name/ar/arkade/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ar/arkade/package.nix b/pkgs/by-name/ar/arkade/package.nix
+index 770583bc2c0b..baa8cf528cd5 100644
+--- a/pkgs/by-name/ar/arkade/package.nix
++++ b/pkgs/by-name/ar/arkade/package.nix
+@@ -8,13 +8,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "arkade";
+-  version = "0.11.116";
++  version = "0.11.124";
+ 
+   src = fetchFromGitHub {
+     owner = "alexellis";
+     repo = "arkade";
+     tag = finalAttrs.version;
+-    hash = "sha256-59e30fzfO0mUr6gP27i0+KzA/rVy2DCFN6v7xW8pD0E=";
++    hash = "sha256-IwOyvcpxgnalHF2QTQRVoMFOuatXWjIMknr/j+dfEYg=";
+   };
+ 
+   env.CGO_ENABLED = 0;
