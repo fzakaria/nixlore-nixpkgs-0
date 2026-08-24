@@ -1,15 +1,23 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "koffydrop" <koffydrop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.comfyui-embedded-docs: 0.5.11 -> 0.5.12
-Date: Mon, 24 Aug 2026 16:33:32 +0000
-Message-ID: <555697.c5398265967@nixpkgs.nixlore.dev>
-In-Reply-To: <555697@nixpkgs.nixlore.dev>
-References: <555697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Nushell updates
+Date: Mon, 24 Aug 2026 16:34:51 +0000
+Message-ID: <556007.rc3845478958@nixpkgs.nixlore.dev>
+In-Reply-To: <556007.patch.c132f4a0b426@nixpkgs.nixlore.dev>
+References: <556007@nixpkgs.nixlore.dev> <556007.patch.c132f4a0b426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555697#issuecomment-5398265967
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556007#discussion_r3845478958
+X-GitHub-Login: koffydrop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Withdrawing my approval and standing down in favor of SuperSandro2000's coordinated ComfyUI update in #555945. It selects compatible dependency versions, so I will not independently re-review or merge this bot bump.
+> diff --git a/pkgs/by-name/nu/nushell/plugins/default.nix b/pkgs/by-name/nu/nushell/plugins/default.nix
+> @@ -3,7 +3,7 @@
+>    dbus,
+
+```suggestion
+  dbus,
+  config,
+  lib,
+```
