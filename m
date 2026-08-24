@@ -1,50 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.schema-salad: 8.9.20260327095315 -> 8.10.20260814121804
-Date: Mon, 24 Aug 2026 18:41:55 +0000
-Message-ID: <556151.patch.713cc4f2f46e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.cwl-utils: 0.42 -> 0.43
+Date: Mon, 24 Aug 2026 18:41:56 +0000
+Message-ID: <556151.patch.e5cfe4bc4e26@nixpkgs.nixlore.dev>
 In-Reply-To: <556151@nixpkgs.nixlore.dev>
 References: <556151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556151/commits/713cc4f2f46e173ac6d5ba7ce566e0fac03fafd8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556151/commits/e5cfe4bc4e264f38fa3c10482ebbda5bf2db0a0f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/common-workflow-language/schema_salad/releases/tag/8.10.20260814121804
+Changelog: https://github.com/common-workflow-language/cwl-utils/releases/tag/v0.43
 ---
- pkgs/development/python-modules/schema-salad/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/cwl-utils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/schema-salad/default.nix b/pkgs/development/python-modules/schema-salad/default.nix
-index cecebf5fdc9e..36114982860a 100644
---- a/pkgs/development/python-modules/schema-salad/default.nix
-+++ b/pkgs/development/python-modules/schema-salad/default.nix
-@@ -21,14 +21,14 @@
+diff --git a/pkgs/development/python-modules/cwl-utils/default.nix b/pkgs/development/python-modules/cwl-utils/default.nix
+index 9704674522c2..cadaec0ef462 100644
+--- a/pkgs/development/python-modules/cwl-utils/default.nix
++++ b/pkgs/development/python-modules/cwl-utils/default.nix
+@@ -18,14 +18,14 @@
  
- buildPythonPackage rec {
-   pname = "schema-salad";
--  version = "8.9.20260327095315";
-+  version = "8.10.20260814121804";
+ buildPythonPackage (finalAttrs: {
+   pname = "cwl-utils";
+-  version = "0.42";
++  version = "0.43";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "common-workflow-language";
-     repo = "schema_salad";
-     tag = version;
--    hash = "sha256-j3jevOMsNHT9+HI/8MD4MUwj+IHUisKMs/OA5wpweao=";
-+    hash = "sha256-82124Xb4fOl0CjaE/FVbf8V1adtVw2dVpifql6xUB2k=";
+     repo = "cwl-utils";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4RmKVhYfyB7idO6euo0jJuHjW19Ybt9MIbNTM0WSAb4=";
++    hash = "sha256-B71B3cpf+ClbhIpUuhtu/deAECLkQEjpspor6jhi2is=";
    };
  
-   pythonRelaxDeps = [ "mistune" ];
-@@ -37,8 +37,7 @@ buildPythonPackage rec {
-     substituteInPlace setup.py \
-       --replace-fail 'pytest_runner + ["setuptools_scm>=8.0.4,<11"]' '["setuptools_scm"]'
-     substituteInPlace pyproject.toml \
--      --replace-fail '"setuptools_scm[toml]>=8.0.4,<11"' '"setuptools_scm[toml]"' \
--      --replace-fail "mypy[mypyc]==1.19.1" "mypy"
-+      --replace-fail '"setuptools_scm[toml]>=8.0.4,<11"' '"setuptools_scm[toml]"'
-     sed -i "/black>=/d" pyproject.toml
-   '';
- 
+   build-system = [ hatchling ];
