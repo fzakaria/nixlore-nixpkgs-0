@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thermald: patch error on non-mobile platforms
-Date: Mon, 24 Aug 2026 05:38:52 +0000
-Message-ID: <555356.merged.1787549932@nixpkgs.nixlore.dev>
-In-Reply-To: <555356@nixpkgs.nixlore.dev>
-References: <555356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlantis: 0.44.0 -> 0.47.1
+Date: Mon, 24 Aug 2026 05:40:08 +0000
+Message-ID: <555457.c5391177410@nixpkgs.nixlore.dev>
+In-Reply-To: <555457@nixpkgs.nixlore.dev>
+References: <555457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555356
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555457#issuecomment-5391177410
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d319ba8c66d28ffa2116dce8646d1bfb64134f6.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555457`
+Commit: `c6ff3b6b9090f84c878b76c6b92953c2cc490f68`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- atlantis
