@@ -1,38 +1,47 @@
-From: "lukas-sgx" <lukas.soigneux@epitech.eu>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aravis: 0.8.35 -> 0.9.2
-Date: Mon, 24 Aug 2026 09:34:21 +0000
-Message-ID: <556005.patch.5ba2166c8f55@nixpkgs.nixlore.dev>
-In-Reply-To: <556005@nixpkgs.nixlore.dev>
-References: <556005@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] vivliostyle: 11.1.0 -> 11.2.0
+Date: Mon, 24 Aug 2026 09:34:22 +0000
+Message-ID: <556004.patch.67b6316252ec@nixpkgs.nixlore.dev>
+In-Reply-To: <556004@nixpkgs.nixlore.dev>
+References: <556004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556005/commits/5ba2166c8f556e5dc4719d2b561480088327a259
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/67b6316252ec0361492e8379cc5029f182f4e188
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/aravis/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/vi/vivliostyle/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ar/aravis/package.nix b/pkgs/by-name/ar/aravis/package.nix
-index 82ea3b737c74..e0be0196550b 100644
---- a/pkgs/by-name/ar/aravis/package.nix
-+++ b/pkgs/by-name/ar/aravis/package.nix
-@@ -30,13 +30,13 @@ assert enableViewer -> wrapGAppsHook3 != null;
+diff --git a/pkgs/by-name/vi/vivliostyle/package.nix b/pkgs/by-name/vi/vivliostyle/package.nix
+index ce6cc9feee04..d2be7d205052 100644
+--- a/pkgs/by-name/vi/vivliostyle/package.nix
++++ b/pkgs/by-name/vi/vivliostyle/package.nix
+@@ -22,13 +22,13 @@ in
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "aravis";
--  version = "0.8.35";
-+  version = "0.9.2";
+   pname = "vivliostyle";
+-  version = "11.1.0";
++  version = "11.2.0";
  
    src = fetchFromGitHub {
-     owner = "AravisProject";
-     repo = "aravis";
-     tag = finalAttrs.version;
--    hash = "sha256-RRIYZHtljZ44s1kmmUI1KMx92+PLLI/eCJRs4m0+egg=";
-+    hash = "sha256-fNryABeWedtzhf2+Neci7EkS5OqcDNgNykT6q3WGdF0=";
+     owner = "vivliostyle";
+     repo = "vivliostyle-cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rbb/av3amlLit7OjTc+S/pf1SrxEnsENQOArgnc7k3s=";
++    hash = "sha256-AIzFccN9Q0qDe/x8gAGuVXFnzZNg9RIYB3y6Hm0mc+M=";
    };
  
-   outputs = [
+   patches = [
+@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit (finalAttrs) pname version src;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-WPTCLAEWmD1TY84281TJCzp+mcjMFM5Xwf02s7U+M4U=";
++    hash = "sha256-zgsbTUtkotQ07YP2JktiNRF2KLAbEdXGFzoNPwzcNjY=";
+   };
+ 
+   nativeBuildInputs = [
