@@ -1,19 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] replaceVarsWith: enable strictDeps, enable structuredAttrs
-Date: Mon, 24 Aug 2026 00:44:42 +0000
-Message-ID: <552709.rc3840056957@nixpkgs.nixlore.dev>
-In-Reply-To: <552709.patch.0ab9b043f6e9@nixpkgs.nixlore.dev>
-References: <552709@nixpkgs.nixlore.dev> <552709.patch.0ab9b043f6e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/soju: Replace enableMessageLogging with messageStoreDriver
+Date: Mon, 24 Aug 2026 01:52:31 +0000
+Message-ID: <552962.r5004022609@nixpkgs.nixlore.dev>
+In-Reply-To: <552962@nixpkgs.nixlore.dev>
+References: <552962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552709#discussion_r3840056957
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552962#pullrequestreview-5004022609
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/replace-vars/replace-vars-with.nix b/pkgs/build-support/replace-vars/replace-vars-with.nix
+Approved.
 
-This makes any `forcedAttrs` attribute name change backward-incompatible.
-
-We'll need a release note entry.
+Reviewed-by: malte-v <malte-v@users.noreply.github.com>
