@@ -1,28 +1,45 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dart: add riscv64-linux support
-Date: Mon, 24 Aug 2026 13:57:33 +0000
-Message-ID: <555733.c5396248372@nixpkgs.nixlore.dev>
-In-Reply-To: <555733@nixpkgs.nixlore.dev>
-References: <555733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-commonmark: fix version; enable strictDeps, structuredAttrs
+Date: Mon, 24 Aug 2026 14:00:55 +0000
+Message-ID: <555587.c5396289562@nixpkgs.nixlore.dev>
+In-Reply-To: <555587@nixpkgs.nixlore.dev>
+References: <555587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555733#issuecomment-5396248372
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555587#issuecomment-5396289562
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
 
-Command: `nixpkgs-review pr 555733 --package dart-sass --package dart`
-Commit: `bdc97573039b19746f642d4ff5a01b867a8df00f`
+Command: `nixpkgs-review pr 555587`
+Commit: [`5ee9f96a990636452aadcbdae8e92c26049ab79d`](https://github.com/NixOS/nixpkgs/commit/5ee9f96a990636452aadcbdae8e92c26049ab79d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5ee9f96a990636452aadcbdae8e92c26049ab79d..pull/555587/head))
+Merge: [`2f3574c013715ae8c9cb9dfe86836e2aa6512c38`](https://github.com/NixOS/nixpkgs/commit/2f3574c013715ae8c9cb9dfe86836e2aa6512c38)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/32735433339/attempts/1
 
 ---
-### `riscv64-linux`
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-  :white_check_mark: 2 packages built:
+- guile-commonmark
+- haunt
 
-- dart
-- dart-sass
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- guile-commonmark
+- haunt
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- guile-commonmark
+- haunt
