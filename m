@@ -1,15 +1,16 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05]: appium-inspector: 2026.5.1 -> 2026.7.1, update to electron v43
-Date: Mon, 24 Aug 2026 22:12:17 +0000
-Message-ID: <555974.merged.1787609537@nixpkgs.nixlore.dev>
-In-Reply-To: <555974@nixpkgs.nixlore.dev>
-References: <555974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gershwin-eau-theme: init at 0-unstable-2026-07-18
+Date: Mon, 24 Aug 2026 22:27:33 +0000
+Message-ID: <555934.c5402327024@nixpkgs.nixlore.dev>
+In-Reply-To: <555934@nixpkgs.nixlore.dev>
+References: <555934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555974
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555934#issuecomment-5402327024
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 885ef57dfcf276041b58d1ff71384136e4db9500.
+TODO: I need to update the version number. 
+Edit: done
