@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.turbot_turbot: 1.13.3 -> 1.14.0
-Date: Mon, 24 Aug 2026 13:25:16 +0000
-Message-ID: <556048.merged.1787577916@nixpkgs.nixlore.dev>
-In-Reply-To: <556048@nixpkgs.nixlore.dev>
-References: <556048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 0-unstable-2026-08-12 -> 0-unstable-2026-08-23
+Date: Mon, 24 Aug 2026 13:26:39 +0000
+Message-ID: <556044.c5395870061@nixpkgs.nixlore.dev>
+In-Reply-To: <556044@nixpkgs.nixlore.dev>
+References: <556044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556048
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556044#issuecomment-5395870061
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d1ac00e5efe90b4cae971804ecfec22d431e95d.
+@NixOS/nixpkgs-merge-bot merge
