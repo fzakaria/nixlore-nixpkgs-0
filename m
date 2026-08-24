@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] btrbk: 0.32.6 -> 0.32.7
-Date: Mon, 24 Aug 2026 13:47:24 +0000
-Message-ID: <556076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] btrbk: 0.32.6 -> 0.32.7
+Date: Mon, 24 Aug 2026 13:47:25 +0000
+Message-ID: <556076.patch.7e9d8e29b735@nixpkgs.nixlore.dev>
+In-Reply-To: <556076@nixpkgs.nixlore.dev>
+References: <556076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556076/commits/7e9d8e29b735cb1399b492096ee80803f87d05d4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #546559.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9e7ce790b4d6756ad5a0ff1c1ef125b846e804a1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556076
-base-commit: 6e73fa5de9f19e775af3002d24bc9f90cd457086
+ pkgs/by-name/bt/btrbk/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bt/btrbk/package.nix b/pkgs/by-name/bt/btrbk/package.nix
+index 9673585883d4..a92344935f3b 100644
+--- a/pkgs/by-name/bt/btrbk/package.nix
++++ b/pkgs/by-name/bt/btrbk/package.nix
+@@ -19,11 +19,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "btrbk";
+-  version = "0.32.6";
++  version = "0.32.7";
+ 
+   src = fetchurl {
+     url = "https://digint.ch/download/btrbk/releases/btrbk-${finalAttrs.version}.tar.xz";
+-    sha256 = "AuKsZHyRhGMgLL5ge7lVV6T3/SNwaRJDM8VNpbK7t2s=";
++    sha256 = "f1PPVaAHVwyd5aHE+UbKc3L61eBXyLHJ16/CF2zDLNM=";
+   };
+ 
+   nativeBuildInputs = [
