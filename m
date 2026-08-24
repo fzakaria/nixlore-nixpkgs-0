@@ -1,15 +1,15 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: scx.rustscheds: scx_lavd 1.1.3 regression
-Date: Mon, 24 Aug 2026 12:59:31 +0000
-Message-ID: <555996.c5395534068@nixpkgs.nixlore.dev>
-In-Reply-To: <555996@nixpkgs.nixlore.dev>
-References: <555996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] raycast{,-beta}: promote 2.0 release
+Date: Mon, 24 Aug 2026 13:00:39 +0000
+Message-ID: <555865.merged.1787576439@nixpkgs.nixlore.dev>
+In-Reply-To: <555865@nixpkgs.nixlore.dev>
+References: <555865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555996#issuecomment-5395534068
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555865
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMHO, we better revert to 1.1.2 until fixed upstream.
+Merged into master as aab1f6e3b9fa2ab400580b251ef82cc7118a403d.
