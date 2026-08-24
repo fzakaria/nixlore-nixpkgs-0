@@ -1,42 +1,36 @@
-From: "MysaaJava" <MysaaJava@users.noreply.github.com>
+From: "Mysaa Java" <mysaa@hadoly.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] sm64ap: init at 0-unstable-2026-07-27
-Date: Mon, 24 Aug 2026 14:01:13 +0000
-Message-ID: <556081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add mysaa
+Date: Mon, 24 Aug 2026 14:01:14 +0000
+Message-ID: <556081.patch.c60431930375@nixpkgs.nixlore.dev>
+In-Reply-To: <556081@nixpkgs.nixlore.dev>
+References: <556081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556081/commits/c60431930375742993a64346059e29a3ca3405b0
 X-GitHub-Login: MysaaJava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pr adds three packages:
-- sm64ap, a fork of sm64ex with support for archipelago
-- which depends on apcpp, a library for archipelago programs
-- which depends on ixwebsocket, a cpp library for web sockets
-
-(i don't know if i should do multiple pr for every one of my commits, or if i should merge them. Tests have been conducted after each commit)
-
-Closes #554833 
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556081
-base-commit: c42e1cf4845d9b810e356b0c2bd1e6d49feb5a5a
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 91a0da755b91..537af3b32654 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -20424,6 +20424,13 @@
+     githubId = 9636071;
+     name = "Myrl Hex";
+   };
++  mysaa = {
++    name = "Samy Avrillon";
++    email = "mysaa@hadoly.fr";
++    github = "MysaaJava";
++    githubId = 33335046;
++    keys = [ { fingerprint = "8803 52F5 FD83 DF24 F414  13CC 4E77 7255 80DA 73CE"; } ];
++  };
+   MysteryBlokHed = {
+     name = "Adam Thompson-Sharpe";
+     email = "nix@adamts.me";
