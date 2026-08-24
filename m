@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyanglianwater: 3.3.0 -> 3.3.1
-Date: Mon, 24 Aug 2026 04:50:04 +0000
-Message-ID: <555951.patch.66a975f1c789@nixpkgs.nixlore.dev>
-In-Reply-To: <555951@nixpkgs.nixlore.dev>
-References: <555951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ft2-clone: 2.22 -> 2.23
+Date: Mon, 24 Aug 2026 04:52:14 +0000
+Message-ID: <555758.c5390891681@nixpkgs.nixlore.dev>
+In-Reply-To: <555758@nixpkgs.nixlore.dev>
+References: <555758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555951/commits/66a975f1c789881b6263d44664e22c22115e7498
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555758#issuecomment-5390891681
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyanglianwater/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyanglianwater/default.nix b/pkgs/development/python-modules/pyanglianwater/default.nix
-index 6ac5633bf77e..f2a51426b2e6 100644
---- a/pkgs/development/python-modules/pyanglianwater/default.nix
-+++ b/pkgs/development/python-modules/pyanglianwater/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyanglianwater";
--  version = "3.3.0";
-+  version = "3.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pantherale0";
-     repo = "pyanglianwater";
-     tag = version;
--    hash = "sha256-RvfRl5BrZ88uBHuvUdLfuqC5URFOUp8zYI7jYngtpbg=";
-+    hash = "sha256-q7YCFlnWIQPjn3COoWdx/ASd4fY1C026YVsnfJ+vA+g=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555758`
+Commit: `c9bcf7ac6fe5b2a47ca815f9a65762f8f80fe34f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ft2-clone
