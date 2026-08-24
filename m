@@ -1,49 +1,53 @@
-From: "Mrmaxmeier" <Mrmaxmeier@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/ente: add and respect services.ente.api.settings.http.port option
-Date: Mon, 24 Aug 2026 09:26:30 +0000
-Message-ID: <555998.patch.3701f034ab4a@nixpkgs.nixlore.dev>
-In-Reply-To: <555998@nixpkgs.nixlore.dev>
-References: <555998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bacon: 3.24.0 -> 3.25.0
+Date: Mon, 24 Aug 2026 09:26:41 +0000
+Message-ID: <555999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555998/commits/3701f034ab4ac7429d4461a5a5416d650f88cbab
-X-GitHub-Login: Mrmaxmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555999
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows binding to a port other than the default (somewhat crowded)
-port 8080. It was already possible to set this option, but
-api.nginx.enable would still point to :8080 previously.
----
- nixos/modules/services/web-apps/ente.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/web-apps/ente.nix b/nixos/modules/services/web-apps/ente.nix
-index 63d237350c4c..780d0f7c9e32 100644
---- a/nixos/modules/services/web-apps/ente.nix
-+++ b/nixos/modules/services/web-apps/ente.nix
-@@ -145,6 +145,14 @@ in
-               };
-             };
- 
-+            http = {
-+              port = mkOption {
-+                type = types.port;
-+                default = 8080;
-+                description = "The HTTP port for the museum API service.";
-+              };
-+            };
-+
-             db = {
-               host = mkOption {
-                 type = types.str;
-@@ -286,7 +294,7 @@ in
-       services.nginx = mkIf cfgApi.nginx.enable {
-         enable = true;
-         upstreams.museum = {
--          servers."localhost:8080" = { };
-+          servers."localhost:${toString cfgApi.settings.http.port}" = { };
-           extraConfig = ''
-             zone museum 64k;
-             keepalive 20;
+## Things done
+
+Diff: https://github.com/Canop/bacon/compare/v3.24.0...v3.25.0
+Changelog: https://github.com/Canop/bacon/blob/v3.25.0/CHANGELOG.md
+
+cc @FlorianFranzen @matthiasbeyer
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555999
+base-commit: c1064215f05c3ae7ce4fb7ca71cd6d76f78ac93d
