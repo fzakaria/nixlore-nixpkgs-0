@@ -1,15 +1,19 @@
-From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminal-notifier: 2.0.0 -> 3.1.0
-Date: Mon, 24 Aug 2026 17:17:46 +0000
-Message-ID: <555789.c5398766939@nixpkgs.nixlore.dev>
-In-Reply-To: <555789@nixpkgs.nixlore.dev>
-References: <555789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flux9s: 1.0.2 -> 1.0.3
+Date: Mon, 24 Aug 2026 17:26:03 +0000
+Message-ID: <556051.r5010673320@nixpkgs.nixlore.dev>
+In-Reply-To: <556051@nixpkgs.nixlore.dev>
+References: <556051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555789#issuecomment-5398766939
-X-GitHub-Login: TyceHerrman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556051#pullrequestreview-5010673320
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the failing unifi-protect-backup is flaky tests. opened a pr for a nixpkgs workaround https://github.com/NixOS/nixpkgs/pull/556118 until upstream addresses the issue https://github.com/dparker2/py-expiring-dict/pull/9
+Approved.
+
+Works on my machine
+
+Reviewed-by: Skyb0rg007 <Skyb0rg007@users.noreply.github.com>
