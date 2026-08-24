@@ -1,37 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btrbk: 0.32.6 -> 0.32.7
-Date: Mon, 24 Aug 2026 13:47:25 +0000
-Message-ID: <556076.patch.7e9d8e29b735@nixpkgs.nixlore.dev>
-In-Reply-To: <556076@nixpkgs.nixlore.dev>
-References: <556076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orca-ide: init at 1.4.200
+Date: Mon, 24 Aug 2026 13:47:34 +0000
+Message-ID: <556070.c5396132589@nixpkgs.nixlore.dev>
+In-Reply-To: <556070@nixpkgs.nixlore.dev>
+References: <556070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556076/commits/7e9d8e29b735cb1399b492096ee80803f87d05d4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556070#issuecomment-5396132589
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9e7ce790b4d6756ad5a0ff1c1ef125b846e804a1)
----
- pkgs/by-name/bt/btrbk/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bt/btrbk/package.nix b/pkgs/by-name/bt/btrbk/package.nix
-index 9673585883d4..a92344935f3b 100644
---- a/pkgs/by-name/bt/btrbk/package.nix
-+++ b/pkgs/by-name/bt/btrbk/package.nix
-@@ -19,11 +19,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "btrbk";
--  version = "0.32.6";
-+  version = "0.32.7";
- 
-   src = fetchurl {
-     url = "https://digint.ch/download/btrbk/releases/btrbk-${finalAttrs.version}.tar.xz";
--    sha256 = "AuKsZHyRhGMgLL5ge7lVV6T3/SNwaRJDM8VNpbK7t2s=";
-+    sha256 = "f1PPVaAHVwyd5aHE+UbKc3L61eBXyLHJ16/CF2zDLNM=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 556070`
+Commit: [`cab659787e8c4758c9336228c47b496efaa1826e`](https://github.com/NixOS/nixpkgs/commit/cab659787e8c4758c9336228c47b496efaa1826e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cab659787e8c4758c9336228c47b496efaa1826e..pull/556070/head))
+Merge: [`b99e627d2d73b6b0ca53fbd0bfb751fa0b49adf6`](https://github.com/NixOS/nixpkgs/commit/b99e627d2d73b6b0ca53fbd0bfb751fa0b49adf6)
+
+Triggered by @imcvampire (9426721)
+Logs: https://github.com/imcvampire/nixpkgs-review-gha/actions/runs/32733994550/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- orca-ide
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- orca-ide
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- orca-ide
