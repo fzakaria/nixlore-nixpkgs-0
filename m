@@ -1,24 +1,35 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tomas Rivera" <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] [Backport release-26.05] songrec: 0.6.7 -> 0.7.4; various miscellaneous improvement
-Date: Mon, 24 Aug 2026 13:45:15 +0000
-Message-ID: <556073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] songrec: add tomasrivera as maintainer
+Date: Mon, 24 Aug 2026 13:45:16 +0000
+Message-ID: <556073.patch.d91bf85246f8@nixpkgs.nixlore.dev>
+In-Reply-To: <556073@nixpkgs.nixlore.dev>
+References: <556073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556073/commits/d91bf85246f8b309bbf29f282fdc4f8d64887a95
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #528351.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 32bc26bfeb783da6578b7516e759327f761e9b4a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556073
-base-commit: 6e73fa5de9f19e775af3002d24bc9f90cd457086
+ pkgs/by-name/so/songrec/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/so/songrec/package.nix b/pkgs/by-name/so/songrec/package.nix
+index 9de4c5154238..7f5cb9c1b525 100644
+--- a/pkgs/by-name/so/songrec/package.nix
++++ b/pkgs/by-name/so/songrec/package.nix
+@@ -57,7 +57,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://github.com/marin-m/SongRec";
+     license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.linux;
+-    maintainers = with lib.maintainers; [ tcbravo ];
++    maintainers = with lib.maintainers; [
++      tcbravo
++      tomasrivera
++    ];
+     mainProgram = "songrec";
+   };
+ })
