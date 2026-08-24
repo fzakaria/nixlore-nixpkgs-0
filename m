@@ -1,40 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KangaZero" <KangaZero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.textual-fastdatatable: 0.17.1 -> 0.19.0
-Date: Mon, 24 Aug 2026 01:43:06 +0000
-Message-ID: <555919.patch.e328b0caad11@nixpkgs.nixlore.dev>
-In-Reply-To: <555919@nixpkgs.nixlore.dev>
-References: <555919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-release: 1.1.3 -> 1.1.5
+Date: Mon, 24 Aug 2026 01:52:50 +0000
+Message-ID: <555920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555919/commits/e328b0caad112dbe5d2e06856e8808721cd7380b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555920
+X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/textual-fastdatatable/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bump `cargo-release` from 1.1.3 to 1.1.5
+Added `checkFlags` to skip tests that require an internet connection
 
-diff --git a/pkgs/development/python-modules/textual-fastdatatable/default.nix b/pkgs/development/python-modules/textual-fastdatatable/default.nix
-index d1df2b9395a3..616205aa401f 100644
---- a/pkgs/development/python-modules/textual-fastdatatable/default.nix
-+++ b/pkgs/development/python-modules/textual-fastdatatable/default.nix
-@@ -22,7 +22,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "textual-fastdatatable";
--  version = "0.17.1";
-+  version = "0.19.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -30,7 +30,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "tconbeer";
-     repo = "textual-fastdatatable";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-no2iLZmlQKSWLzHE9w5c6VRpHEQpPmVzrnBSvrwhgPI=";
-+    hash = "sha256-o+lM682bLwhirNMOJ4AXzdgaA1ggysBkWFnDqTOj1s0=";
-   };
- 
-   build-system = [ hatchling ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555920
+base-commit: 01bc5fa8f26f9278ff0a0b8853c5e4834c9a3b02
