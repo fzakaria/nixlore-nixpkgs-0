@@ -1,15 +1,15 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdrive: init at 4.0.4
-Date: Sat, 22 Aug 2026 17:01:35 +0000
-Message-ID: <536261.c5381563481@nixpkgs.nixlore.dev>
-In-Reply-To: <536261@nixpkgs.nixlore.dev>
-References: <536261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [26.05] podman: 5.8.2 -> 5.8.4
+Date: Mon, 24 Aug 2026 04:33:34 +0000
+Message-ID: <536367.c5390771458@nixpkgs.nixlore.dev>
+In-Reply-To: <536367@nixpkgs.nixlore.dev>
+References: <536367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536261#issuecomment-5381563481
-X-GitHub-Login: nicolas-goudry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536367#issuecomment-5390771458
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ping @SuperSandro2000 , could you please tell us what we need to do to make this move forward? Thanks!
+Since the target branch already contained the exact same commits, I think git was just like: that's a no-op or something 😅
