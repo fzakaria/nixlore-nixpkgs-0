@@ -1,53 +1,31 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zig.fetchDeps: allows empty hash
-Date: Mon, 24 Aug 2026 03:01:16 +0000
-Message-ID: <555927@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zig.fetchDeps: allows empty hash
+Date: Mon, 24 Aug 2026 03:01:17 +0000
+Message-ID: <555927.patch.e2dc432e1015@nixpkgs.nixlore.dev>
+In-Reply-To: <555927@nixpkgs.nixlore.dev>
+References: <555927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555927/commits/e2dc432e1015ba149fffe047cd133485787bd2ed
 X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows using empty hash (`hash = ""`) with `zig.fetchDeps`.
-
-Previously Nix refuses to eval `zig.fetchDeps { hash = ""; }`, which is a pattern that may be used to obtain the real hash.
-
-This follows [`fetchPnpmDeps`](https://github.com/NixOS/nixpkgs/blob/be06364c33c061d7edadcf02cc6fd5bad98eb09e/pkgs/build-support/node/fetch-pnpm-deps/default.nix#L41-L48).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555927
-base-commit: 152684047026dbe86c28f4da1aaffe285a729489
+ pkgs/development/compilers/zig/fetcher.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/zig/fetcher.nix b/pkgs/development/compilers/zig/fetcher.nix
+index 6327fef1ed3c..9624d5a8b13a 100644
+--- a/pkgs/development/compilers/zig/fetcher.nix
++++ b/pkgs/development/compilers/zig/fetcher.nix
+@@ -17,7 +17,7 @@ runCommand "${name}-zig-deps"
+ 
+     nativeBuildInputs = [ zig ];
+ 
+-    outputHashAlgo = null;
++    outputHashAlgo = if hash == "" then "sha256" else null;
+     outputHashMode = "recursive";
+     outputHash = hash;
+   }
