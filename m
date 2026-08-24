@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.vue.volar: 3.3.9 -> 3.3.11
+Subject: Re: [PATCH 0/2] emacs31: 31.1-rc1 -> 31.1
 Date: Mon, 24 Aug 2026 18:31:15 +0000
-Message-ID: <555736.merged.1787596275@nixpkgs.nixlore.dev>
-In-Reply-To: <555736@nixpkgs.nixlore.dev>
-References: <555736@nixpkgs.nixlore.dev>
+Message-ID: <556042.c5399613796@nixpkgs.nixlore.dev>
+In-Reply-To: <556042@nixpkgs.nixlore.dev>
+References: <556042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555736
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556042#issuecomment-5399613796
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3775cfa3278972b3ec17842483e080a91560842.
+> > Should the top-level emacs aliases be updated to point to emacs31?
+> 
+> Not sure, since IIRC it rebuilds emacs lisp packages. This is not atypical to have lots of packages that break after a major release.
+
+I think hydra does not build emacs packages anymore, right?
