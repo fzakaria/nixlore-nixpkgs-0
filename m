@@ -1,92 +1,54 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.aiothreads: init at 1.1.1
-Date: Mon, 24 Aug 2026 10:35:33 +0000
-Message-ID: <556037.patch.1652f6d6f9a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.aiomisc: 17.10.3 -> 18.0.26
+Date: Mon, 24 Aug 2026 10:35:34 +0000
+Message-ID: <556037.patch.09fc1dfd4272@nixpkgs.nixlore.dev>
 In-Reply-To: <556037@nixpkgs.nixlore.dev>
 References: <556037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556037/commits/1652f6d6f9a77140e459ae68d030a11f0cc0ce8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556037/commits/09fc1dfd42724e0e5b959429426de8abf86f5f13
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module to bridge async and thread
-
-https://github.com/mosquito/aiothreads
+Changelog: https://github.com/aiokitchen/aiomisc/blob/master/CHANGELOG.md
 ---
- .../python-modules/aiothreads/default.nix     | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiothreads/default.nix
+ pkgs/development/python-modules/aiomisc/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiothreads/default.nix b/pkgs/development/python-modules/aiothreads/default.nix
-new file mode 100644
-index 000000000000..c3ab811f4adb
---- /dev/null
-+++ b/pkgs/development/python-modules/aiothreads/default.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  async-timeout,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  nix-update-script,
-+  pyprojectVersionPatchHook,
-+  pytest-asyncio,
-+  pytest-cov-stub,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "aiothreads";
-+  version = "1.1.1";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "mosquito";
-+    repo = "aiothreads";
-+    tag = finalAttrs.version;
-+    hash = "sha256-dK9aDfrIfoFbqq2mvzysy3xAyE/Qhs6cbTmxGzc72hU=";
-+  };
-+
-+  build-system = [ hatchling ];
-+
-+  nativeBuildInputs = [ pyprojectVersionPatchHook ];
-+
-+  nativeCheckInputs = [
-+    async-timeout
-+    pytest-asyncio
-+    pytest-cov-stub
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "aiothreads" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Module to bridge async and thread";
-+    homepage = "https://github.com/mosquito/aiothreads";
-+    changelog = "https://github.com/mosquito/aiothreads/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 661984726c97..23dc7623b151 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -582,6 +582,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/aiomisc/default.nix b/pkgs/development/python-modules/aiomisc/default.nix
+index 93afe50e7fcd..7674a8eba6c3 100644
+--- a/pkgs/development/python-modules/aiomisc/default.nix
++++ b/pkgs/development/python-modules/aiomisc/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   aiocontextvars,
+   aiohttp,
++  aiothreads,
+   async-timeout,
+   buildPythonPackage,
+   colorlog,
+@@ -21,12 +22,12 @@
  
-   aiotedee = callPackage ../development/python-modules/aiotedee { };
+ buildPythonPackage (finalAttrs: {
+   pname = "aiomisc";
+-  version = "17.10.3";
++  version = "18.0.26";
+   pyproject = true;
  
-+  aiothreads = callPackage ../development/python-modules/aiothreads { };
-+
-   aiotools = callPackage ../development/python-modules/aiotools { };
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-24ka982Wx4Bk2TlWuw6pvfRLh47l8QJvHD+sc+LOxVY=";
++    hash = "sha256-wsTl43LQHMyHSMKlZzCV5KmcdUMJQA51ZljBuLMiUTg=";
+   };
  
-   aiotractive = callPackage ../development/python-modules/aiotractive { };
+   build-system = [
+@@ -35,6 +36,7 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   dependencies = [
++    aiothreads
+     colorlog
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ logging-journald ];
