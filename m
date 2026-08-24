@@ -1,48 +1,31 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "lukas-sgx" <lukas.soigneux@epitech.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] arftracksat: 1.0-unstable-2026-02-19 -> release
-Date: Mon, 24 Aug 2026 09:27:20 +0000
-Message-ID: <556000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] arftracksat: 1.0-unstable-2026-02-19 -> release
+Date: Mon, 24 Aug 2026 09:27:21 +0000
+Message-ID: <556000.patch.97f7b1e9744e@nixpkgs.nixlore.dev>
+In-Reply-To: <556000@nixpkgs.nixlore.dev>
+References: <556000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556000/commits/97f7b1e9744e6cde6b3dbaa78ae51253042f2076
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556000
-base-commit: c1064215f05c3ae7ce4fb7ca71cd6d76f78ac93d
+ pkgs/by-name/ar/arftracksat/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ar/arftracksat/package.nix b/pkgs/by-name/ar/arftracksat/package.nix
+index dfcd43bfab62..b903cd8ad282 100644
+--- a/pkgs/by-name/ar/arftracksat/package.nix
++++ b/pkgs/by-name/ar/arftracksat/package.nix
+@@ -14,7 +14,7 @@
+ 
+ stdenv.mkDerivation {
+   pname = "arftracksat";
+-  version = "1.0-unstable-2026-02-19";
++  version = "release";
+ 
+   src = fetchFromGitHub {
+     owner = "arf20";
