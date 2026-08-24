@@ -1,17 +1,17 @@
-From: "Hari-c137" <Hari-c137@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/river: init, kwm: init at 0.3.0, kwim: init at 0.2.0
-Date: Sun, 23 Aug 2026 18:18:41 +0000
-Message-ID: <550395.r5003049917@nixpkgs.nixlore.dev>
-In-Reply-To: <550395@nixpkgs.nixlore.dev>
-References: <550395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CONTRIBUTING.md: remove automation policy core team escalation path
+Date: Mon, 24 Aug 2026 09:40:23 +0000
+Message-ID: <550318.c5393412309@nixpkgs.nixlore.dev>
+In-Reply-To: <550318@nixpkgs.nixlore.dev>
+References: <550318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550395#pullrequestreview-5003049917
-X-GitHub-Login: Hari-c137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550318#issuecomment-5393412309
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> cc @NixOS/documentation-team – this has been pointing to a 404 for a while now.
 
-Reviewed-by: Hari-c137 <Hari-c137@users.noreply.github.com>
+What exactly points to 404?
