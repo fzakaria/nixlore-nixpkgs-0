@@ -1,15 +1,17 @@
-From: "lunar-seal" <lunar-seal@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sable-desktop: init at 1.21
-Date: Mon, 24 Aug 2026 18:52:33 +0000
-Message-ID: <548099.c5399846302@nixpkgs.nixlore.dev>
-In-Reply-To: <548099@nixpkgs.nixlore.dev>
-References: <548099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapserver: add dbus config for avahi
+Date: Mon, 24 Aug 2026 19:16:45 +0000
+Message-ID: <548066.c5400112551@nixpkgs.nixlore.dev>
+In-Reply-To: <548066@nixpkgs.nixlore.dev>
+References: <548066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548099#issuecomment-5399846302
-X-GitHub-Login: lunar-seal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548066#issuecomment-5400112551
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addressed review comments.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7450
