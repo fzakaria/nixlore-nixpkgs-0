@@ -1,17 +1,15 @@
-From: "cvengler" <cvengler@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs31: 31.1-rc1 -> 31.1
-Date: Mon, 24 Aug 2026 16:38:38 +0000
-Message-ID: <556042.r5010277420@nixpkgs.nixlore.dev>
-In-Reply-To: <556042@nixpkgs.nixlore.dev>
-References: <556042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] art: 1.26.7 -> 1.26.8
+Date: Mon, 24 Aug 2026 16:42:08 +0000
+Message-ID: <555774.c5398362883@nixpkgs.nixlore.dev>
+In-Reply-To: <555774@nixpkgs.nixlore.dev>
+References: <555774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556042#pullrequestreview-5010277420
-X-GitHub-Login: cvengler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555774#issuecomment-5398362883
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: cvengler <cvengler@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
