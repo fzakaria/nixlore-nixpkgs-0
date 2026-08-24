@@ -1,25 +1,41 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] music-assistant: disable another test on aarch64-linux
-Date: Mon, 24 Aug 2026 23:19:29 +0000
-Message-ID: <555902.rc3848247458@nixpkgs.nixlore.dev>
-In-Reply-To: <555902.patch.973ab186477b@nixpkgs.nixlore.dev>
-References: <555902@nixpkgs.nixlore.dev> <555902.patch.973ab186477b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 18.19.0 -> 18.20.1
+Date: Mon, 24 Aug 2026 23:36:18 +0000
+Message-ID: <555963.c5402926207@nixpkgs.nixlore.dev>
+In-Reply-To: <555963@nixpkgs.nixlore.dev>
+References: <555963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555902#discussion_r3848247458
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555963#issuecomment-5402926207
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
-> @@ -241,6 +241,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
->    disabledTests = lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
->      # RuntimeError: failed to initialize QNNPACK
->      "test_beat_detection"
-> +    "test_digital_silence_yields_finite_spectral_centroid"
->      "test_extended_analysis_fields"
->      "test_finalize_returns_audio_analysis_data"
->      "test_finalize_returns_none_on_early_exit"
+## `nixpkgs-review` result
 
-They are all from tests/providers/smart_fades/test_provider.py, just block the entire file.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555963 --checkout commit`
+Commit: `2af9a3df7c6969ee5eabababe8007714dd51a480`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- super-productivity
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- super-productivity
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- super-productivity
