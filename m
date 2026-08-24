@@ -1,10 +1,12 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "pancho horrillo" <pancho@pancho.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] emacs31: 31.1-rc1 -> 31.1
-Date: Mon, 24 Aug 2026 11:15:56 +0000
-Message-ID: <556042@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] emacs31: 31.1-rc1 -> 31.1
+Date: Mon, 24 Aug 2026 11:15:57 +0000
+Message-ID: <556042.patch.c0d336012910@nixpkgs.nixlore.dev>
+In-Reply-To: <556042@nixpkgs.nixlore.dev>
+References: <556042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556042
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556042/commits/c0d33601291021def122a8b45e77c3c7e5eb9320
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,25 @@ Content-Transfer-Encoding: 8bit
 Emacs 31.1 has been released! \o/
 
 https://lists.gnu.org/archive/html/emacs-devel/2026-08/msg00760.html
-
-Refs: #553685, #544989, #528753, #529355, #528448.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556042
-base-commit: bd9ec57806870b16256899df4f03cff5c1f8d0d3
+ pkgs/applications/editors/emacs/sources.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+index 53433ce31e37..16dc4d4cf24f 100644
+--- a/pkgs/applications/editors/emacs/sources.nix
++++ b/pkgs/applications/editors/emacs/sources.nix
+@@ -107,10 +107,10 @@ in
+ {
+   emacs31 = import ./make-emacs.nix (mkArgs {
+     pname = "emacs";
+-    version = "31.1-rc1";
++    version = "31.1";
+     variant = "mainline";
+-    rev = "emacs-31.1-rc1";
+-    hash = "sha256-ZNCYFfMA2f14p57g/LdG6YK7nwUio8fdXmllkChMOSc=";
++    rev = "emacs-31.1";
++    hash = "sha256-lFT5Vt49G17t/fRm5yppO5p9ui10I9JNJVaGO1GPZFI=";
+   });
+ 
+   emacs30 = import ./make-emacs.nix (mkArgs {
