@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/adguardhome: adguardhome overrides http settings
-Date: Sun, 23 Aug 2026 19:28:52 +0000
-Message-ID: <526188.closed.1787513332@nixpkgs.nixlore.dev>
-In-Reply-To: <526188@nixpkgs.nixlore.dev>
-References: <526188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] update nixos/hardware.fw-fanctrl + package fw-fanctrl
+Date: Mon, 24 Aug 2026 21:13:40 +0000
+Message-ID: <526318.c5401456280@nixpkgs.nixlore.dev>
+In-Reply-To: <526318@nixpkgs.nixlore.dev>
+References: <526318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/526188
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526318#issuecomment-5401456280
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@SuperSandro2000 maybe you can have a look at this.
