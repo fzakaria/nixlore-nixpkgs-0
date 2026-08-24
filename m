@@ -1,15 +1,27 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smithy-cli: 1.68.0 -> 1.72.1
-Date: Sun, 23 Aug 2026 03:57:40 +0000
-Message-ID: <546252.merged.1787457460@nixpkgs.nixlore.dev>
-In-Reply-To: <546252@nixpkgs.nixlore.dev>
-References: <546252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: 1.147.0 -> 1.160.0
+Date: Mon, 24 Aug 2026 03:35:02 +0000
+Message-ID: <546434.rc3840534156@nixpkgs.nixlore.dev>
+In-Reply-To: <546434.patch.e050f0f8dab6@nixpkgs.nixlore.dev>
+References: <546434@nixpkgs.nixlore.dev> <546434.patch.e050f0f8dab6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546252
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546434#discussion_r3840534156
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d22afb1e9e55ec3221259b7558ce0ffdca4a288.
+> diff --git a/pkgs/by-name/ci/circt/package.nix b/pkgs/by-name/ci/circt/package.nix
+> @@ -24,15 +22,16 @@
+> [...]
+>    pythonEnv = python3.withPackages (ps: [ ps.psutil ]);
+>    circt-llvm = callPackage ./circt-llvm.nix { };
+> +  circt-sv-lang = callPackage ./sv-lang.nix { };
+>  in
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "circt";
+> -  version = "1.147.0";
+> +  version = "1.156.0";
+
+1.157.0 is out.
