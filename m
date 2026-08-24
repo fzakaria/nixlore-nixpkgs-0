@@ -1,47 +1,46 @@
-From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
+From: "Tyce Herrman" <Tyce.Herrman@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.expiring-dict: disable flaky tests on Darwin
-Date: Mon, 24 Aug 2026 16:02:26 +0000
-Message-ID: <556118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.expiring-dict: disable flaky tests on Darwin
+Date: Mon, 24 Aug 2026 16:02:27 +0000
+Message-ID: <556118.patch.e90d82447eb9@nixpkgs.nixlore.dev>
+In-Reply-To: <556118@nixpkgs.nixlore.dev>
+References: <556118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556118/commits/e90d82447eb997c2c978f6f83a8bc967605a3528
 X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable the five timing-based `expiring-dict` tests on Darwin while retaining the full test suite on other platforms and the three deterministic tests on Darwin.
-
-All five tests use real-time sleeps around 10 ms TTLs. Each failed at least once across repeated local builds, and retrying failures five times was insufficient. Upstream previously identified the test design as flaky in https://github.com/dparker2/py-expiring-dict/issues/5. Upstream PR that would make this test disablement moot: https://github.com/dparker2/py-expiring-dict/pull/9
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests).
-  - [ ] [Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) at `passthru.tests`.
-  - [ ] Tests in [lib/tests](https://github.com/NixOS/nixpkgs/tree/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/tree/master/pkgs/test) for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR.
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
-- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
-
-Verification:
-
-- `nix-build -A python313Packages.expiring-dict --check --no-out-link`
-- `nix-build -A python314Packages.expiring-dict --check --no-out-link`
-- `nix-build -A unifi-protect-backup --no-out-link`
-
-Assisted-by: Codex (GPT-5). I reviewed the PR myself and made updates as needed.
-
+Assisted-by: Codex (GPT-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556118
-base-commit: b0b5526bb11051b8026b1be69620fb2f29f00739
+ .../python-modules/expiring-dict/default.nix           | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/python-modules/expiring-dict/default.nix b/pkgs/development/python-modules/expiring-dict/default.nix
+index 5da8b3aff24f..4e12f819729d 100644
+--- a/pkgs/development/python-modules/expiring-dict/default.nix
++++ b/pkgs/development/python-modules/expiring-dict/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchPypi,
+   setuptools,
+@@ -26,6 +27,15 @@ buildPythonPackage (finalAttrs: {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
++  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Flaky real-time assertions: https://github.com/dparker2/py-expiring-dict/issues/5
++    "test_class_ttl"
++    "test_set_ttl"
++    "test_class_ttl_twice"
++    "test_class_reset_ttl_with_reinsert"
++    "test_class_ttl_reinsert_after_delete"
++  ];
++
+   meta = {
+     description = "Python dict with TTL support for auto-expiring caches";
+     homepage = "https://github.com/dparker2/py-expiring-dict";
