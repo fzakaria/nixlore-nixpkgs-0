@@ -1,24 +1,22 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nautilus: Add glycin-loaders to wrapper XDG_DATA_DIRS
-Date: Mon, 24 Aug 2026 21:29:40 +0000
-Message-ID: <555938.r5012724544@nixpkgs.nixlore.dev>
-In-Reply-To: <555938@nixpkgs.nixlore.dev>
-References: <555938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs31: 31.1-rc1 -> 31.1
+Date: Mon, 24 Aug 2026 21:30:25 +0000
+Message-ID: <556042.c5401621305@nixpkgs.nixlore.dev>
+In-Reply-To: <556042@nixpkgs.nixlore.dev>
+References: <556042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555938#pullrequestreview-5012724544
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556042#issuecomment-5401621305
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > > Should the top-level emacs aliases be updated to point to emacs31?
+> > 
+> > 
+> > Not sure, since IIRC it rebuilds emacs lisp packages. This is not atypical to have lots of packages that break after a major release.
+> 
+> I think hydra does not build emacs packages anymore, right?
 
-- Diff LGTM 
-- Built with nixpkgs-review
-- Tested and confirmed that custom icons display correctly with this PR
-- Tested basic functionality of Files
-
-Thanks!
-
-Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
+It does not, but the end users do :)
