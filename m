@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskell.compiler.ghc966DebianBinary: bootstrap natively on riscv64-linux
-Date: Mon, 24 Aug 2026 18:33:38 +0000
-Message-ID: <549823.rc3846356505@nixpkgs.nixlore.dev>
+Date: Mon, 24 Aug 2026 18:36:58 +0000
+Message-ID: <549823.rc3846382377@nixpkgs.nixlore.dev>
 In-Reply-To: <549823.rc3846074080@nixpkgs.nixlore.dev>
 References: <549823@nixpkgs.nixlore.dev> <549823.rc3846074080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549823#discussion_r3846356505
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549823#discussion_r3846382377
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,8 @@ Content-Transfer-Encoding: 8bit
 > +          (
 > +            stdenv.hostPlatform.isRiscV64
 
-I think you can keep `stdenv.hostPlatform.isRiscV64` here (otherwise this PR might require a huge rebuild on Hydra platforms)
+Hi,
+
+Understood, I'll submit a PR for that once it's merged.
+
+Best Regards
