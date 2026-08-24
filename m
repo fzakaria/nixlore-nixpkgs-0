@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ttofu" <tt0fu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] xrizer: add version.txt
-Date: Mon, 24 Aug 2026 20:13:28 +0000
-Message-ID: <556188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xrizer: add version.txt
+Date: Mon, 24 Aug 2026 20:13:29 +0000
+Message-ID: <556188.patch.3325a1371032@nixpkgs.nixlore.dev>
+In-Reply-To: <556188@nixpkgs.nixlore.dev>
+References: <556188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556188/commits/3325a137103222eda489bf6b60adf009e45d6966
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #554145.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f237f2bf8432f18510b0c593e3b9355d00ef717f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556188
-base-commit: 41ead07c0d6065b4a7b880a41faac8e83506450b
+ pkgs/by-name/xr/xrizer/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/xr/xrizer/package.nix b/pkgs/by-name/xr/xrizer/package.nix
+index 948e6f5aed71..7ddf369be4b9 100644
+--- a/pkgs/by-name/xr/xrizer/package.nix
++++ b/pkgs/by-name/xr/xrizer/package.nix
+@@ -54,6 +54,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   postInstall = ''
+     mkdir -p $out/lib/xrizer/$platformPath
+     mv "$out/lib/libxrizer.so" "$out/lib/xrizer/$platformPath/vrclient.so"
++    touch $out/lib/xrizer/bin/version.txt
+   '';
+ 
+   platformPath = platformPaths."${stdenv.hostPlatform.system}";
