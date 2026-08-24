@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.id: 1.5.0 -> 1.6.1
-Date: Wed, 19 Aug 2026 21:44:44 +0000
-Message-ID: <488438.closed.1787175884@nixpkgs.nixlore.dev>
-In-Reply-To: <488438@nixpkgs.nixlore.dev>
-References: <488438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcc.libbpf-tools: init at 0.37.0
+Date: Mon, 24 Aug 2026 06:50:46 +0000
+Message-ID: <488231.closed.1787554246@nixpkgs.nixlore.dev>
+In-Reply-To: <488231@nixpkgs.nixlore.dev>
+References: <488231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488438
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488231
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
