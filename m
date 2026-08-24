@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-153-unwrapped: 153.0.1esr -> 153.1.0esr
-Date: Mon, 24 Aug 2026 06:37:10 +0000
-Message-ID: <555025.c5391618500@nixpkgs.nixlore.dev>
-In-Reply-To: <555025@nixpkgs.nixlore.dev>
-References: <555025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc/running-nixos-tests: Fix System Reqs
+Date: Mon, 24 Aug 2026 06:56:10 +0000
+Message-ID: <554680.merged.1787554570@nixpkgs.nixlore.dev>
+In-Reply-To: <554680@nixpkgs.nixlore.dev>
+References: <554680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555025#issuecomment-5391618500
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554680
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #555967
+Merged into master as 0c879201b4755cec550a127aa18379b28097309b.
