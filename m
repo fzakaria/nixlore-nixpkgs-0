@@ -1,10 +1,12 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] floorp-bin: 12.16.4 -> 12.17.0
-Date: Mon, 24 Aug 2026 08:08:00 +0000
-Message-ID: <555978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] floorp-bin: 12.16.4 -> 12.17.0
+Date: Mon, 24 Aug 2026 08:08:01 +0000
+Message-ID: <555978.patch.c5720b68a128@nixpkgs.nixlore.dev>
+In-Reply-To: <555978@nixpkgs.nixlore.dev>
+References: <555978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555978/commits/c5720b68a128a227bc7fa7d96dc6171b587d24d5
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,38 +15,37 @@ Content-Transfer-Encoding: 8bit
 Release notes: https://blog.floorp.app/release/12.17.0
 Git changelog: https://github.com/Floorp-Projects/Floorp/compare/v12.16.4...v12.17.0
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555978
-base-commit: b4193ba76e92e5f48f0ed1188c13398e05293822
+ pkgs/by-name/fl/floorp-bin-unwrapped/sources.json | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json b/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
+index b3389b7908ca..fe02058647c0 100644
+--- a/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
++++ b/pkgs/by-name/fl/floorp-bin-unwrapped/sources.json
+@@ -1,17 +1,17 @@
+ {
+-  "version": "12.16.4",
++  "version": "12.17.0",
+   "sources": {
+     "aarch64-linux": {
+-      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.16.4/floorp-linux-aarch64.tar.xz",
+-      "sha256": "e0f8b3824f6a4445273114eaff513d343d67ca26891e48848ae15fa3a3f32d37"
++      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.17.0/floorp-linux-aarch64.tar.xz",
++      "sha256": "7b36eed9e20e5d040a39b1167c6146f683c5883d703018125539fb9e54feb9da"
+     },
+     "x86_64-linux": {
+-      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.16.4/floorp-linux-x86_64.tar.xz",
+-      "sha256": "5192fcf1ac000e0f5e56d08cb088de799671958573d2fe5d42b8352f1599bdf7"
++      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.17.0/floorp-linux-x86_64.tar.xz",
++      "sha256": "9b2c1bbe985f02a009d8b5294ced411ddf2ff1c9c3b5d83e857635222693c890"
+     },
+     "aarch64-darwin": {
+-      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.16.4/floorp-macOS-universal.dmg",
+-      "sha256": "31c4e866ec054b1dee5b56454f1a39d8c08d5496c594ece1ad2a1111c7380412"
++      "url": "https://github.com/Floorp-Projects/Floorp/releases/download/v12.17.0/floorp-macOS-universal.dmg",
++      "sha256": "b35781bc14496ffe6b00792a5d3b18dc1a74617600f7ff553624cfcf3c22ce4f"
+     }
+   }
+ }
