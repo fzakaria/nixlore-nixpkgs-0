@@ -1,15 +1,15 @@
-From: "artur-sannikov" <artur-sannikov@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.infisicalsdk: 1.0.16 -> 1.0.17
-Date: Mon, 24 Aug 2026 09:24:56 +0000
-Message-ID: <555916.c5393224131@nixpkgs.nixlore.dev>
-In-Reply-To: <555916@nixpkgs.nixlore.dev>
-References: <555916@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/6]_[Backport_release-26.05]_trezor-suite_26.4.2_?= =?utf-8?q?=E2=86=92_26.8.2?=
+Date: Mon, 24 Aug 2026 09:26:07 +0000
+Message-ID: <555994.merged.1787563567@nixpkgs.nixlore.dev>
+In-Reply-To: <555994@nixpkgs.nixlore.dev>
+References: <555994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555916#issuecomment-5393224131
-X-GitHub-Login: artur-sannikov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555994
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.05 as b74eb1afc2b050f2d58ff600f426c48d22d1d12b.
