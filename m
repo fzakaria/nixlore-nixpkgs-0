@@ -1,48 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkstyle: 13.10.0 -> 14.0.0
-Date: Mon, 24 Aug 2026 16:16:27 +0000
-Message-ID: <556123.patch.5d64f606a820@nixpkgs.nixlore.dev>
-In-Reply-To: <556123@nixpkgs.nixlore.dev>
-References: <556123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paper-design: init at 0.5.5
+Date: Mon, 24 Aug 2026 16:17:57 +0000
+Message-ID: <556116.rc3845342701@nixpkgs.nixlore.dev>
+In-Reply-To: <556116.patch.988ba42053e4@nixpkgs.nixlore.dev>
+References: <556116@nixpkgs.nixlore.dev> <556116.patch.988ba42053e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556123/commits/5d64f606a8207370dc680cb95c801d836dfc2e97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556116#discussion_r3845342701
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/checkstyle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/pa/paper-design/package.nix b/pkgs/by-name/pa/paper-design/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  pname = "paper-design";
+> +  version = "0.5.5";
+> +
+> +  # Upstream always serves the latest build from this fixed URL, but the
+> +  # version is still exposed in the Content-Disposition filename, so
+> +  # passthru.updateScript below can discover and bump it automatically.
+> +  src = fetchurl {
+> +    url = "https://download.paper.design/linux/appImage";
 
-diff --git a/pkgs/by-name/ch/checkstyle/package.nix b/pkgs/by-name/ch/checkstyle/package.nix
-index 3290878f2fbd..b5d199cc3d05 100644
---- a/pkgs/by-name/ch/checkstyle/package.nix
-+++ b/pkgs/by-name/ch/checkstyle/package.nix
-@@ -8,14 +8,14 @@
- }:
- 
- maven.buildMavenPackage (finalAttrs: {
--  version = "13.10.0";
-+  version = "14.0.0";
-   pname = "checkstyle";
- 
-   src = fetchFromGitHub {
-     owner = "checkstyle";
-     repo = "checkstyle";
-     tag = "checkstyle-${finalAttrs.version}";
--    hash = "sha256-RJ0ALYE+X2wUdFB4WpGIKYYeRau7AHr5m2Qk3amiXX4=";
-+    hash = "sha256-8XrYOILxxPMFkSjJyFULzFiqF1T63F/PIzPiRevUYws=";
-   };
- 
-   patches = [
-@@ -23,7 +23,7 @@ maven.buildMavenPackage (finalAttrs: {
-     ./drop-nexus-codehaus-snapshot-plugin-repository.patch
-   ];
- 
--  mvnHash = "sha256-NWTabR7E3aXkLaERZmolOoWPzERnOT/1q7+DW815p9U=";
-+  mvnHash = "sha256-8HMUvqhvI8dl2E4uPj3qmgwnyY5fAMtbTbXm67P1Wpo=";
- 
-   nativeBuildInputs = [
-     maven
+This URL is not deterministic and would break in subsequent build.
