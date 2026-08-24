@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-clock-panel: 3.2.2 -> 3.2.3
-Date: Mon, 24 Aug 2026 17:47:14 +0000
-Message-ID: <555229.merged.1787593634@nixpkgs.nixlore.dev>
-In-Reply-To: <555229@nixpkgs.nixlore.dev>
-References: <555229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.linuxpy: 0.24.0 -> 0.25.0
+Date: Mon, 24 Aug 2026 17:48:02 +0000
+Message-ID: <555235.r5010903191@nixpkgs.nixlore.dev>
+In-Reply-To: <555235@nixpkgs.nixlore.dev>
+References: <555235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555235#pullrequestreview-5010903191
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47ef4a9faa38182bdd971c15aaa9995bd5f30ac9.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
