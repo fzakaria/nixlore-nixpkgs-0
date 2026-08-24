@@ -1,17 +1,27 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs31: 31.1-rc1 -> 31.1
-Date: Mon, 24 Aug 2026 19:13:57 +0000
-Message-ID: <556042.c5400082022@nixpkgs.nixlore.dev>
-In-Reply-To: <556042@nixpkgs.nixlore.dev>
-References: <556042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] undertalemodcli: 0.9.1.2 -> 0.9.2.0
+Date: Mon, 24 Aug 2026 19:15:43 +0000
+Message-ID: <555802.c5400101080@nixpkgs.nixlore.dev>
+In-Reply-To: <555802@nixpkgs.nixlore.dev>
+References: <555802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556042#issuecomment-5400082022
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555802#issuecomment-5400101080
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suggest accepting the PR as is, and tackling the rename of the top-level attrs (`emacs = emacs31;` _et al_) in a follow-up PR.
+## `nixpkgs-review` result
 
-We’ll also drop Emacs 30, since we are only supporting the last stable release (with the exception of `emacs30-macport`, which is lagging behind).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555802`
+Commit: `5f9fe8f62b2ac2709caba49cb1737aeb9c0fb968`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- undertalemodcli
