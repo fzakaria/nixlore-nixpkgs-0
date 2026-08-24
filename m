@@ -1,15 +1,17 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] server-box: 1.0.1480 -> 1.0.1491
-Date: Mon, 24 Aug 2026 02:13:53 +0000
-Message-ID: <555922.c5389935806@nixpkgs.nixlore.dev>
-In-Reply-To: <555922@nixpkgs.nixlore.dev>
-References: <555922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acli: 1.3.23-stable -> 1.3.29-stable
+Date: Mon, 24 Aug 2026 02:13:54 +0000
+Message-ID: <555776.r5004087620@nixpkgs.nixlore.dev>
+In-Reply-To: <555776@nixpkgs.nixlore.dev>
+References: <555776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555922#issuecomment-5389935806
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555776#pullrequestreview-5004087620
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
