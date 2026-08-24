@@ -1,32 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cliproxyapi: init at 7.2.146
-Date: Fri, 21 Aug 2026 20:48:37 +0000
-Message-ID: <532540.rc3833612974@nixpkgs.nixlore.dev>
-In-Reply-To: <532540.patch.764b86297198@nixpkgs.nixlore.dev>
-References: <532540@nixpkgs.nixlore.dev> <532540.patch.764b86297198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvm: build libLLVM with LTO by default (GCC fat-LTO)
+Date: Mon, 24 Aug 2026 08:39:22 +0000
+Message-ID: <532479.c5392730468@nixpkgs.nixlore.dev>
+In-Reply-To: <532479@nixpkgs.nixlore.dev>
+References: <532479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532540#discussion_r3833612974
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532479#issuecomment-5392730468
+X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cliproxyapi/package.nix b/pkgs/by-name/cl/cliproxyapi/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  vendorHash = "sha256-CrDp7MOr+AwJUhTovklXx3F1yaktQlvD7VYhYSY6VvY=";
-> +
-> +  subPackages = [ "cmd/server" ];
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X main.Version=${finalAttrs.version}"
+> Build cost goes up noticeably, since fat objects compile everything twice.
 
-Should we set those, too?
+... so, what is a typical amount it goes up?
+I'm also dubious about the size comparison since with fat objects we'd also expect the size to go up. So what does the closure size increase look like?
 
-```
-"-X main.Commit=v${finalAttrs.version}"
-"-X main.BuildDate=1970-01-01"
-```
+With the current information in hand I'm defaulting to being against this. I think there needs to be more consideration of the build time cost and closure time cost, and there needs to be more persuasive information about the benefit (including how to reproduce said benefit).
+
+The benefits as stated currently seem relatively weak to me (say, compared to the 20% perf notionally available by bolting clang for example). But what I'm asking for is more information about why this is being done and what the perceived benefits are, rather than outright rejecting this.
