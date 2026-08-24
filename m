@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.aiothreads: init at 1.1.1, python3Packages.aiomisc: 17.10.3 -> 18.0.26
-Date: Mon, 24 Aug 2026 11:51:58 +0000
-Message-ID: <556037.merged.1787572318@nixpkgs.nixlore.dev>
-In-Reply-To: <556037@nixpkgs.nixlore.dev>
-References: <556037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] vivaldi: 8.1.4087.66 -> 8.1.4087.70
+Date: Mon, 24 Aug 2026 11:52:17 +0000
+Message-ID: <556030.merged.1787572337@nixpkgs.nixlore.dev>
+In-Reply-To: <556030@nixpkgs.nixlore.dev>
+References: <556030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556037
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556030
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 376c95ec3676fa527e55047a35bbae880e4450ae.
+Merged into release-26.05 as 359cc63060c253f8b537401ccb87cdd2c42c6b8c.
