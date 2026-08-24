@@ -1,68 +1,48 @@
-From: "Samuel Silva" <samuel@ossystems.com.br>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crun: 1.27.1 -> 1.29.1
-Date: Mon, 24 Aug 2026 18:16:34 +0000
-Message-ID: <556146.patch.e1778639f7ea@nixpkgs.nixlore.dev>
-In-Reply-To: <556146@nixpkgs.nixlore.dev>
-References: <556146@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openvino-genai: add riscv64-linux support
+Date: Mon, 24 Aug 2026 18:17:01 +0000
+Message-ID: <556147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556146/commits/e1778639f7ea5392cd44e2fc94ad62abe3370ae7
-X-GitHub-Login: znaniye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556147
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream dropped yajl in favour of json-c, so swap the dependency.
+## Things done
 
-https://github.com/containers/crun/pull/2088
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] riscv64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/cr/crun/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/cr/crun/package.nix b/pkgs/by-name/cr/crun/package.nix
-index a177bebf906b..dbe2a4b97914 100644
---- a/pkgs/by-name/cr/crun/package.nix
-+++ b/pkgs/by-name/cr/crun/package.nix
-@@ -5,13 +5,13 @@
-   autoreconfHook,
-   go-md2man,
-   pkg-config,
-+  json_c,
-   libcap,
-   libkrun,
-   libkrun-sev,
-   libseccomp,
-   python3,
-   systemdMinimal,
--  yajl,
-   nixosTests,
-   criu,
-   versionCheckHook,
-@@ -45,13 +45,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "crun";
--  version = "1.27.1";
-+  version = "1.29.1";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "crun";
-     tag = finalAttrs.version;
--    hash = "sha256-cuzw0YbbV4LU5nOP2DZghLAIYhkSY3Qf1bdm+JskHZA=";
-+    hash = "sha256-KmwkiExekHozW84dmkcC8OW8AP11Fsqj2t/n+ZGXpB4=";
-     fetchSubmodules = true;
-     leaveDotGit = true;
-     postFetch = ''
-@@ -70,10 +70,10 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     criu
-+    json_c
-     libcap
-     libseccomp
-     systemdMinimal
--    yajl
-   ]
-   ++ lib.optionals withLibkrun [
-     libkrun
+GitHub: https://github.com/NixOS/nixpkgs/pull/556147
+base-commit: 2368361c4770c17af473b3ce4d66e758568e6d44
