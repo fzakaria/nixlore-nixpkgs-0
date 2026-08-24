@@ -1,142 +1,172 @@
 From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] ocamlPackages.kapla: init at 0.4.0
-Date: Mon, 24 Aug 2026 13:35:52 +0000
-Message-ID: <556069.patch.b3f5352c7c60@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] nixos/kapla: init
+Date: Mon, 24 Aug 2026 13:35:53 +0000
+Message-ID: <556069.patch.c0e2933ca5fd@nixpkgs.nixlore.dev>
 In-Reply-To: <556069@nixpkgs.nixlore.dev>
 References: <556069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556069/commits/b3f5352c7c6035a41eeb055070f65cac9010cba9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556069/commits/c0e2933ca5fdb659c8cae6dd7bebc0a89e7271d6
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../kapla/add-rresult-dependency.patch        | 12 +++
- .../ocaml-modules/kapla/default.nix           | 83 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 3 files changed, 97 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/kapla/add-rresult-dependency.patch
- create mode 100644 pkgs/development/ocaml-modules/kapla/default.nix
+ nixos/modules/module-list.nix               |   1 +
+ nixos/modules/services/networking/kapla.nix | 134 ++++++++++++++++++++
+ 2 files changed, 135 insertions(+)
+ create mode 100644 nixos/modules/services/networking/kapla.nix
 
-diff --git a/pkgs/development/ocaml-modules/kapla/add-rresult-dependency.patch b/pkgs/development/ocaml-modules/kapla/add-rresult-dependency.patch
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index ae8ad38b841e..7702387071f7 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1293,6 +1293,7 @@
+   ./services/networking/jitsi-videobridge.nix
+   ./services/networking/jool.nix
+   ./services/networking/jotta-cli.nix
++  ./services/networking/kapla.nix
+   ./services/networking/kea.nix
+   ./services/networking/keepalived/default.nix
+   ./services/networking/keybase.nix
+diff --git a/nixos/modules/services/networking/kapla.nix b/nixos/modules/services/networking/kapla.nix
 new file mode 100644
-index 000000000000..ac6e250987b6
+index 000000000000..4fee011a8877
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/kapla/add-rresult-dependency.patch
-@@ -0,0 +1,12 @@
-+diff --git a/bin/dune b/bin/dune
-+index 1c1e128..c3b53f8 100644
-+--- a/bin/dune
-++++ b/bin/dune
-+@@ -7,6 +7,7 @@
-+   kapla_fs
-+   kapla_sqlite
-+   cmdliner
-++  rresult
-+   miou
-+   logs
-+   logs.fmt
-diff --git a/pkgs/development/ocaml-modules/kapla/default.nix b/pkgs/development/ocaml-modules/kapla/default.nix
-new file mode 100644
-index 000000000000..a83155e1664b
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/kapla/default.nix
-@@ -0,0 +1,83 @@
++++ b/nixos/modules/services/networking/kapla.nix
+@@ -0,0 +1,134 @@
 +{
++  pkgs,
 +  lib,
-+  buildDunePackage,
-+  fetchFromCodeberg,
-+  nix-update-script,
-+  cmdliner,
-+  bytesrw,
-+  fmt,
-+  eris,
-+  base32,
-+  psq,
-+  lru,
-+  miou,
-+  sqlite3,
-+  astring,
-+  fpath,
-+  rresult,
-+  bos,
-+  logs,
-+  uuidm,
-+  ptime,
-+  htmlit,
-+  zarith,
-+  csexp,
++  config,
++  utils,
++  ...
 +}:
-+
-+buildDunePackage (finalAttrs: {
-+  pname = "kapla";
-+  version = "0.4.0";
-+
-+  src = fetchFromCodeberg {
-+    owner = "eris";
-+    repo = "kapla";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-xnPBv/20dH+fyNK6J/qJyyFTizhWfvbl6nUA8JzTRco=";
-+  };
-+
-+  patches = [
-+    # Replace with fetchpatch when https://codeberg.org/eris/kapla/pulls/2 is merged
-+    ./add-rresult-dependency.patch
-+  ];
-+
-+  postPatch = ''
-+    rm -rf vendor
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmdliner
-+  ];
-+
-+  buildInputs = [
-+    cmdliner
-+    fmt
-+    bytesrw
-+    eris
-+    base32
-+    psq
-+    lru
-+    miou
-+    sqlite3
-+    astring
-+    fpath
-+    rresult
-+    bos
-+    logs
-+    uuidm
-+    ptime
-+    htmlit
-+    zarith
-+    csexp
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
++let
++  inherit (lib)
++    getExe
++    mkEnableOption
++    mkOption
++    mkIf
++    optionalAttrs
++    optionals
++    types
++    ;
++  cfg = config.services.kapla;
++in
++{
 +  meta = {
-+    description = "ERIS block storage and transport";
-+    homepage = "https://codeberg.org/eris/kapla";
-+    mainProgram = "kapla";
-+    license = lib.licenses.agpl3Plus;
 +    maintainers = [ lib.maintainers.sempiternal-aurora ];
 +    teams = [ lib.teams.ngi ];
 +  };
-+})
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 7b3bc38bd012..ee26c8e5b3f1 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1063,6 +1063,8 @@ let
-           cmdliner = cmdliner_1;
-         };
- 
-+        kapla = callPackage ../development/ocaml-modules/kapla { };
 +
-         kcas = callPackage ../development/ocaml-modules/kcas { };
- 
-         kdf = callPackage ../development/ocaml-modules/kdf { };
++  options = {
++    services.kapla = {
++      enable = mkEnableOption "Kapla storage and transport service";
++
++      package = mkOption {
++        description = "Package to use for Kapla.";
++        default = pkgs.ocamlPackages.kapla;
++        defaultText = "pkgs.ocamlPackages.kapla";
++        type = types.package;
++      };
++
++      openFirewall = mkEnableOption "Open the UDP ports for CoAP peers to connect";
++
++      user = mkOption {
++        description = "User the kapla binary should execute under.";
++        type = types.str;
++        default = "kapla";
++        example = "kapla";
++      };
++
++      group = mkOption {
++        description = "Group required to access the kapla socket";
++        type = types.str;
++        default = "kapla";
++        example = "kapla";
++      };
++
++      erisSocket = {
++        path = mkOption {
++          description = "The socket to listen for eris connections on.";
++          type = types.str;
++          default = "/var/lib/kapla/eris.sock";
++          example = "/var/lib/kapla/eris.sock";
++        };
++        setSessionVariable = (mkEnableOption "Expose the eris socket in ERIS_UNIX_SOCKET") // {
++          default = true;
++        };
++      };
++
++      dataDirectory = mkOption {
++        description = "Directory where the ERIS blocks are stored.";
++        type = types.str;
++        default = "/var/lib/kapla";
++        example = "/var/lib/kapla";
++      };
++
++      stateDirectory = mkOption {
++        description = "Directory for kapla's socket and lock files.";
++        type = types.str;
++        default = "/var/lib/kapla";
++        example = "/var/lib/kapla";
++      };
++
++      extraArgs = mkOption {
++        description = "Extra arguments to pass to `kapla serve`.";
++        type = types.listOf types.str;
++        default = [ ];
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++    users.users = optionalAttrs (cfg.user == "kapla") {
++      kapla = {
++        group = cfg.group;
++        isSystemUser = true;
++      };
++    };
++
++    users.groups = optionalAttrs (cfg.group == "kapla") {
++      kapla = { };
++    };
++
++    networking.firewall.allowedUDPPorts = optionals cfg.openFirewall [
++      5683
++    ];
++
++    environment = {
++      systemPackages = [ cfg.package ];
++      sessionVariables = mkIf cfg.erisSocket.setSessionVariable {
++        ERIS_UNIX_SOCKET = cfg.erisSocket.path;
++      };
++    };
++
++    systemd.services.kapla = {
++      description = "Kapla";
++      after = [ "network-online.target" ];
++      wants = [ "network-online.target" ];
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        User = cfg.user;
++        Group = cfg.group;
++        ExecStart = utils.escapeSystemdExecArgs (
++          [
++            "${getExe cfg.package}"
++            "serve"
++            "--socket=${cfg.erisSocket.path}"
++            "--data=${cfg.dataDirectory}"
++            "--state=${cfg.stateDirectory}"
++          ]
++          ++ cfg.extraArgs
++        );
++        Type = "simple";
++        Restart = "on-failure";
++        StateDirectory = "kapla";
++      };
++    };
++  };
++}
