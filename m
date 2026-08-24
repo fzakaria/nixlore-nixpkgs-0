@@ -1,28 +1,24 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rosec: 0.0.28 -> 0.0.34
-Date: Mon, 24 Aug 2026 21:29:20 +0000
-Message-ID: <555684.c5401610996@nixpkgs.nixlore.dev>
-In-Reply-To: <555684@nixpkgs.nixlore.dev>
-References: <555684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nautilus: Add glycin-loaders to wrapper XDG_DATA_DIRS
+Date: Mon, 24 Aug 2026 21:29:40 +0000
+Message-ID: <555938.r5012724544@nixpkgs.nixlore.dev>
+In-Reply-To: <555938@nixpkgs.nixlore.dev>
+References: <555938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555684#issuecomment-5401610996
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555938#pullrequestreview-5012724544
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Diff LGTM 
+- Built with nixpkgs-review
+- Tested and confirmed that custom icons display correctly with this PR
+- Tested basic functionality of Files
 
-Command: `nixpkgs-review pr 555684`
-Commit: `61921eada92fa4a722411dcfc01c50fdc1e0a617`
+Thanks!
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- rosec
-- rosecFull
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
