@@ -1,36 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Bad3r" <Bad3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awakened-poe-trade: 3.29.104 -> 3.29.108
-Date: Mon, 24 Aug 2026 04:21:24 +0000
-Message-ID: <555939.patch.fb9cd40c7841@nixpkgs.nixlore.dev>
-In-Reply-To: <555939@nixpkgs.nixlore.dev>
-References: <555939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.{pyimg4,smart-meter-texas}: fix against asn1 3.x by adding asn1_2
+Date: Mon, 24 Aug 2026 04:21:36 +0000
+Message-ID: <555937.c5390688919@nixpkgs.nixlore.dev>
+In-Reply-To: <555937@nixpkgs.nixlore.dev>
+References: <555937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555939/commits/fb9cd40c7841837aff6a5bda78ec75ea474c96a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555937#issuecomment-5390688919
+X-GitHub-Login: Bad3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/awakened-poe-trade/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/aw/awakened-poe-trade/package.nix b/pkgs/by-name/aw/awakened-poe-trade/package.nix
-index 58027dbcbef7..16fdbe8d169d 100644
---- a/pkgs/by-name/aw/awakened-poe-trade/package.nix
-+++ b/pkgs/by-name/aw/awakened-poe-trade/package.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "awakened-poe-trade";
--  version = "3.29.104";
-+  version = "3.29.108";
- 
-   src = fetchurl {
-     url = "https://github.com/SnosMe/awakened-poe-trade/releases/download/v${finalAttrs.version}/Awakened-PoE-Trade-${finalAttrs.version}.AppImage";
--    hash = "sha256-ApZwjy1tJwUtevLA7QY8/zrnHI5Tt4aXMpTo+5VWGUg=";
-+    hash = "sha256-DIksV61mC0E2ZPztWK+WnMqR9KXwLMWQpc7hajaymyE=";
-   };
- 
-   passthru = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555937`
+Commit: `64192125d7944834852c07de0598ffe88f69086d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- python313Packages.asn1_2
+- python313Packages.ipsw-parser
+- python313Packages.pyimg4
+- python313Packages.pymobiledevice3
+- python314Packages.asn1_2
+- python314Packages.ipsw-parser
+- python314Packages.pyimg4
+- python314Packages.pymobiledevice3
+
+Built on `x86_64-linux`, 0 failures. This is the full closed set: `asn1_2` is new with only `pyimg4` consuming it, and `pyimg4` -> `ipsw-parser` -> `pymobiledevice3` terminates there.
