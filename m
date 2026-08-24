@@ -1,45 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] v2ray-rules-dat: 202608142215 -> 202608232215
-Date: Mon, 24 Aug 2026 15:13:08 +0000
-Message-ID: <556105.patch.e1838fc6147f@nixpkgs.nixlore.dev>
-In-Reply-To: <556105@nixpkgs.nixlore.dev>
-References: <556105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ioquake3: fix riscv cross-compilation
+Date: Mon, 24 Aug 2026 15:13:25 +0000
+Message-ID: <556068.c5397267300@nixpkgs.nixlore.dev>
+In-Reply-To: <556068@nixpkgs.nixlore.dev>
+References: <556068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556105/commits/e1838fc6147f8873100b5487ba238dc20bd5590a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556068#issuecomment-5397267300
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/v2/v2ray-rules-dat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/v2/v2ray-rules-dat/package.nix b/pkgs/by-name/v2/v2ray-rules-dat/package.nix
-index 50797ecc5b98..c9114176cf3f 100644
---- a/pkgs/by-name/v2/v2ray-rules-dat/package.nix
-+++ b/pkgs/by-name/v2/v2ray-rules-dat/package.nix
-@@ -5,7 +5,7 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "v2ray-rules-dat";
--  version = "202608142215";
-+  version = "202608232215";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -25,11 +25,11 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   passthru = {
-     geoipDat = fetchurl {
-       url = "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/${finalAttrs.version}/geoip.dat";
--      hash = "sha256-tAbdN1kDcYiwZ0sRDcrzNmSmmcBRgVLQyg2QI/x3TGs=";
-+      hash = "sha256-jryxEzP33u1L8nQPLOMkmqiZfvA9Q3FQx643PAEc1yo=";
-     };
-     geositeDat = fetchurl {
-       url = "https://github.com/Loyalsoldier/v2ray-rules-dat/releases/download/${finalAttrs.version}/geosite.dat";
--      hash = "sha256-7zXqIZASk5dOMwCdy/7sCwyZObbPVo886xN86GBeU4o=";
-+      hash = "sha256-rdUCe/OJuKA1eXyh3m7VtO1ZzvQBYvopE9xC7k2IGew=";
-     };
-     updateScript = ./update.sh;
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 556068`
+Commit: `b99582ee3d348a9db0f371750e6c27a5911f3a15`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- quake3arena
+- quake3arena-hires
+
+  :white_check_mark: 4 packages built:
+
+- ioq3-scion
+- ioquake3
+- quake3demo
+- quake3demo-hires
