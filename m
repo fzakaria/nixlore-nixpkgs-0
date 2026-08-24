@@ -1,31 +1,17 @@
-From: "lukas-sgx" <lukas.soigneux@epitech.eu>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arc-theme: 20221218-unstable-2025-10-18 -> 20221218
-Date: Mon, 24 Aug 2026 09:21:34 +0000
-Message-ID: <555995.patch.191880d05e49@nixpkgs.nixlore.dev>
-In-Reply-To: <555995@nixpkgs.nixlore.dev>
-References: <555995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight: drop `_4evy` as maintainer
+Date: Mon, 24 Aug 2026 09:23:27 +0000
+Message-ID: <555899.r5006322124@nixpkgs.nixlore.dev>
+In-Reply-To: <555899@nixpkgs.nixlore.dev>
+References: <555899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555995/commits/191880d05e492d26aba2dabd3dd0dc33e8230377
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555899#pullrequestreview-5006322124
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arc-theme/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/ar/arc-theme/package.nix b/pkgs/by-name/ar/arc-theme/package.nix
-index dbed2b3cfb4b..cbf0b1d53f90 100644
---- a/pkgs/by-name/ar/arc-theme/package.nix
-+++ b/pkgs/by-name/ar/arc-theme/package.nix
-@@ -16,7 +16,7 @@
- 
- stdenv.mkDerivation {
-   pname = "arc-theme";
--  version = "20221218-unstable-2025-10-18";
-+  version = "20221218";
- 
-   src = fetchFromGitHub {
-     owner = "jnsh";
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>
