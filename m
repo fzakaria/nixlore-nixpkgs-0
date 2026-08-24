@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwjs-ffmpeg-prebuilt: 0.114.2 -> 0.121.0
-Date: Mon, 24 Aug 2026 14:34:51 +0000
-Message-ID: <556091.patch.9e26a75e5a63@nixpkgs.nixlore.dev>
-In-Reply-To: <556091@nixpkgs.nixlore.dev>
-References: <556091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cyclopts: 4.23.1 -> 4.23.2
+Date: Mon, 24 Aug 2026 14:35:58 +0000
+Message-ID: <556092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556091/commits/9e26a75e5a6312b2e190d4a0a483a1f155b4ee2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556092
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nw/nwjs-ffmpeg-prebuilt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/BrianPugh/cyclopts/compare/v4.23.1...v4.23.2
 
-diff --git a/pkgs/by-name/nw/nwjs-ffmpeg-prebuilt/package.nix b/pkgs/by-name/nw/nwjs-ffmpeg-prebuilt/package.nix
-index e564a52ff5ac..92788ffe54bd 100644
---- a/pkgs/by-name/nw/nwjs-ffmpeg-prebuilt/package.nix
-+++ b/pkgs/by-name/nw/nwjs-ffmpeg-prebuilt/package.nix
-@@ -7,7 +7,7 @@
- 
- let
-   bits = if stdenv.hostPlatform.is64bit then "x64" else "ia32";
--  version = "0.114.2";
-+  version = "0.121.0";
- in
- stdenv.mkDerivation {
-   pname = "nwjs-ffmpeg-prebuilt";
-@@ -16,8 +16,8 @@ stdenv.mkDerivation {
-   src =
-     let
-       hashes = {
--        "x64" = "sha256-pjQonrh+UVBIL464FpeFonng6lsHdbqozy2Ye3YLfWM=";
--        "ia32" = "sha256-pjQonrh+UVBIL464FpeFonng6lsHdbqozy2Ye3YLfWM=";
-+        "x64" = "sha256-OPycQvUo2kjOwrINxz/BCaAJXq0V4j1irUfiD3WtCrY=";
-+        "ia32" = "sha256-OPycQvUo2kjOwrINxz/BCaAJXq0V4j1irUfiD3WtCrY=";
-       };
-     in
-     fetchurl {
+Changelog: https://github.com/BrianPugh/cyclopts/releases/tag/v4.23.2
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556092
+base-commit: f74405caa6977f7b68f53c5b0e00c45ba9858568
