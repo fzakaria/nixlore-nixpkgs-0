@@ -1,34 +1,27 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mssqlhound: remove duplicate checkPhase
-Date: Mon, 24 Aug 2026 00:37:04 +0000
-Message-ID: <555908.patch.c5f645c44676@nixpkgs.nixlore.dev>
-In-Reply-To: <555908@nixpkgs.nixlore.dev>
-References: <555908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hf-xet: enable tests
+Date: Mon, 24 Aug 2026 00:37:36 +0000
+Message-ID: <555905.c5389422682@nixpkgs.nixlore.dev>
+In-Reply-To: <555905@nixpkgs.nixlore.dev>
+References: <555905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555908/commits/c5f645c446769f0dc5613eaffd7ce344b6a5a7f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555905#issuecomment-5389422682
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/ms/mssqlhound/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ms/mssqlhound/package.nix b/pkgs/by-name/ms/mssqlhound/package.nix
-index 83bd5bba6bf5..d23f158da56b 100644
---- a/pkgs/by-name/ms/mssqlhound/package.nix
-+++ b/pkgs/by-name/ms/mssqlhound/package.nix
-@@ -22,10 +22,6 @@ buildGoModule (finalAttrs: {
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
--  checkPhase = ''
--    go test ./...
--  '';
--
-   __darwinAllowLocalNetworking = true;
- 
-   passthru.updateScript = nix-update-script { };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555905 --package python3Packages.hf-xet`
+Commit: `05c817245c6bbfa6ae7985054855773c118d6cfb`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python3Packages.hf-xet
