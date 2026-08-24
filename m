@@ -1,44 +1,50 @@
-From: "lukas-sgx" <lukas.soigneux@epitech.eu>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rofi-games: 1.16.2 -> 1.18.0
-Date: Mon, 24 Aug 2026 18:49:01 +0000
-Message-ID: <556154.patch.b53649421fce@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rofi-games: add updateScript
+Date: Mon, 24 Aug 2026 18:49:02 +0000
+Message-ID: <556154.patch.5e86349b2754@nixpkgs.nixlore.dev>
 In-Reply-To: <556154@nixpkgs.nixlore.dev>
 References: <556154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556154/commits/b53649421fcedc89be78befa5b9f33ba0d3977bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556154/commits/5e86349b2754dc4ae9e83b78419c72639ea7e619
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ro/rofi-games/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ro/rofi-games/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/ro/rofi-games/package.nix b/pkgs/by-name/ro/rofi-games/package.nix
-index 50ffb68edf76..87ab2347004a 100644
+index 87ab2347004a..51efa1e744b0 100644
 --- a/pkgs/by-name/ro/rofi-games/package.nix
 +++ b/pkgs/by-name/ro/rofi-games/package.nix
-@@ -15,18 +15,18 @@
+@@ -3,14 +3,18 @@
+   stdenv,
+   fetchFromGitHub,
+   rustPlatform,
++
+   cargo,
+   just,
+   rofi,
+   pkg-config,
++
+   glib,
+   cairo,
+   pango,
+   sqlite,
++
++  nix-update-script,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rofi-games";
--  version = "1.16.2";
-+  version = "1.18.0";
+@@ -53,6 +57,8 @@ stdenv.mkDerivation (finalAttrs: {
+     sqlite
+   ];
  
-   src = fetchFromGitHub {
-     owner = "Rolv-Apneseth";
-     repo = "rofi-games";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LwzlBjRh9YdUGBl9+L3Vdetmy7lUdAIvjKvp8hSebvY=";
-+    hash = "sha256-6/UeQ+j38NeQFkeP0Pb2UKUbwruPgUos3e9TUQwv9WI=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-opImhuLXj3/TtpmBjjMvrcdHalxYFyv5QZ0V8poYH7U=";
-+    hash = "sha256-oWmfzlt/qqg1CYfk1pKWhaapiP3iqFU4Idn6pBivjko=";
-   };
- 
-   patches = [
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     changelog = "https://github.com/Rolv-Apneseth/rofi-games/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     description = "Rofi plugin which adds a mode that will list available games for launch along with their box art";
