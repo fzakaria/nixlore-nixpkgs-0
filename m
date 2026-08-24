@@ -1,55 +1,48 @@
-From: "KangaZero" <samuelyongw@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ggh: 0.14.0 -> 0.15.0
-Date: Mon, 24 Aug 2026 06:35:30 +0000
-Message-ID: <555965.patch.8415d29050af@nixpkgs.nixlore.dev>
-In-Reply-To: <555965@nixpkgs.nixlore.dev>
-References: <555965@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.ansible-compat: improve source reproducibility
+Date: Mon, 24 Aug 2026 06:35:37 +0000
+Message-ID: <555966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555965/commits/8415d29050aff4ed44bc7c9eef5ff5fdf6b08484
-X-GitHub-Login: KangaZero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555966
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added `preCheck` to add TMP Home dir for needed for existing test
----
- pkgs/by-name/gg/ggh/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gg/ggh/package.nix b/pkgs/by-name/gg/ggh/package.nix
-index ecd85026f9ff..425234cb679e 100644
---- a/pkgs/by-name/gg/ggh/package.nix
-+++ b/pkgs/by-name/gg/ggh/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ggh";
--  version = "0.1.4";
-+  version = "0.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "byawitz";
-     repo = "ggh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-itNx/AcLUQCH99ZCOXiXPWNg3mx+UhHepidqmzPY8Oc=";
-+    hash = "sha256-IjiRz6ierqqjRZB4XBQYwohasx7ByAs7aPt1i2Tv5Eo=";
-   };
- 
--  vendorHash = "sha256-WPPjpxCD3WA3E7lx5+DPvG31p8djera5xRn980eaJT8=";
-+  vendorHash = "sha256-TVe6Yd3dOmrrcTIEGWnXRG+nCAyE/ygCv/M23ZXXzB4=";
- 
-   ldflags = [
-     "-s"
-@@ -24,6 +24,11 @@ buildGoModule (finalAttrs: {
-     "-X main.version=v${finalAttrs.version}"
-   ];
- 
-+  # Test requires a HOME dir
-+  preCheck = ''
-+    export HOME=$TMPDIR
-+  '';
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555966
+base-commit: e76c1f2e92761d422edb54e5248138b359900b5b
