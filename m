@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.softlayer: 6.2.7 -> 6.2.9
-Date: Mon, 24 Aug 2026 14:53:20 +0000
-Message-ID: <556084.c5396990420@nixpkgs.nixlore.dev>
-In-Reply-To: <556084@nixpkgs.nixlore.dev>
-References: <556084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiounifi: 91 -> 93
+Date: Mon, 24 Aug 2026 14:53:38 +0000
+Message-ID: <556093.c5396994363@nixpkgs.nixlore.dev>
+In-Reply-To: <556093@nixpkgs.nixlore.dev>
+References: <556093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556084#issuecomment-5396990420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556093#issuecomment-5396994363
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 556084`
-Commit: `19bccbd459b3d8e25fca27cca43955779b0926fa`
+Command: `nixpkgs-review pr 556093`
+Commit: `7257e6a07c753f50ef1a619bdde29a63aae55133`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 3 packages built:
 
-- certbot-full
-- lexicon
-- python313Packages.certbot-dns-ovh
-- python313Packages.dns-lexicon
-- python313Packages.softlayer
-- python314Packages.certbot-dns-ovh
-- python314Packages.dns-lexicon
-- python314Packages.softlayer
+- python313Packages.aiounifi
+- python314Packages.aiounifi
+- tests.home-assistant-components.unifi
