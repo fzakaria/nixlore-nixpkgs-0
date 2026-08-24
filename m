@@ -1,45 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tree-sapii" <144389458+tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] appium-inspector: 2026.5.1 -> 2026.7.1
-Date: Mon, 24 Aug 2026 07:37:18 +0000
-Message-ID: <555974.patch.e756fa97aa65@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] appium-inspector: update to electron v43
+Date: Mon, 24 Aug 2026 07:37:19 +0000
+Message-ID: <555974.patch.4ddb2791fd13@nixpkgs.nixlore.dev>
 In-Reply-To: <555974@nixpkgs.nixlore.dev>
 References: <555974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555974/commits/e756fa97aa652c2b84426016ddf968ac1b4988e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555974/commits/4ddb2791fd1334bcad3cd8824c5e535aedcfcaaa
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b95cbcf1993cf00c6ea28ae105d38666e163029a)
+(cherry picked from commit 38f95b37816a896496a7fceab85a48d5b7081f68)
 ---
- pkgs/by-name/ap/appium-inspector/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ap/appium-inspector/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/by-name/ap/appium-inspector/package.nix b/pkgs/by-name/ap/appium-inspector/package.nix
-index 13616599a684..acaa8af81337 100644
+index acaa8af81337..1ce6d1c9d4c5 100644
 --- a/pkgs/by-name/ap/appium-inspector/package.nix
 +++ b/pkgs/by-name/ap/appium-inspector/package.nix
-@@ -15,7 +15,7 @@
+@@ -2,7 +2,7 @@
+   lib,
+   buildNpmPackage,
+   copyDesktopItems,
+-  electron_41,
++  electron_43,
+   fetchFromGitHub,
+   makeDesktopItem,
+   makeWrapper,
+@@ -14,18 +14,17 @@
+ }:
  
  let
-   electron = electron_41;
--  version = "2026.5.1";
-+  version = "2026.7.1";
+-  electron = electron_41;
+-  version = "2026.7.1";
++  electron = electron_43;
  in
  
  buildNpmPackage (finalAttrs: {
-@@ -26,10 +26,10 @@ buildNpmPackage (finalAttrs: {
+   pname = "appium-inspector";
+-  inherit version;
++  version = "2026.7.1";
+ 
+   src = fetchFromGitHub {
      owner = "appium";
      repo = "appium-inspector";
-     tag = "v${version}";
--    hash = "sha256-SJlTTVTZ/zGIK7Nf35cZ62tdhevXC95MsbiQJCLiVtk=";
-+    hash = "sha256-7pxXlY/aifrg4cuGZSgxONF+RPL8P7JcZ6Gobqv2nz4=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-7pxXlY/aifrg4cuGZSgxONF+RPL8P7JcZ6Gobqv2nz4=";
    };
  
--  npmDepsHash = "sha256-2rjgKS1mIrjOg+YXuMaqKyEQt0utLA4DGxOs0oI4BaQ=";
-+  npmDepsHash = "sha256-W9FWIHhtS2d9xBpIEGB8sWmDfcdyphL+0eCk1+8pu2s=";
-   npmFlags = [ "--ignore-scripts" ];
- 
-   nativeBuildInputs = [
+@@ -102,7 +101,7 @@ buildNpmPackage (finalAttrs: {
+   meta = {
+     description = "GUI inspector for the appium UI automation tool";
+     homepage = "https://appium.github.io/appium-inspector";
+-    changelog = "https://github.com/appium/appium-inspector/releases/tag/v${version}";
++    changelog = "https://github.com/appium/appium-inspector/releases/tag/v${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     mainProgram = "appium-inspector";
+     maintainers = with lib.maintainers; [ marie ];
