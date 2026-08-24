@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.ajpy: migrate to pyproject, fix license
-Date: Sat, 22 Aug 2026 20:39:21 +0000
-Message-ID: <525734.merged.1787431161@nixpkgs.nixlore.dev>
-In-Reply-To: <525734@nixpkgs.nixlore.dev>
-References: <525734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] elk: 7.x -> 8.19.16 (elasticsearch, logstash, beats); drop journalbeat
+Date: Mon, 24 Aug 2026 09:29:48 +0000
+Message-ID: <525946.c5393284505@nixpkgs.nixlore.dev>
+In-Reply-To: <525946@nixpkgs.nixlore.dev>
+References: <525946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525734
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946#issuecomment-5393284505
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fb90071d528a707a2cdbbca99cf1770a0dea812.
+Will this PR be backported to nixos-26.05? If so I personally think it would be best to not backport the removal of outdated packages for the stable release. For that you might need to split each of your update commit into 2, one that only adds the new packages, and the other that removes the older one. Then we'll be able to backport only the new packages more easily.
