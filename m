@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] apio-udev-rules: 0.9.5 -> 1.5.0
-Date: Mon, 24 Aug 2026 09:34:06 +0000
-Message-ID: <556004.patch.745ad533d2e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] nixos/limine: make efibootmgr inclusion conditional
+Date: Mon, 24 Aug 2026 09:34:07 +0000
+Message-ID: <556004.patch.772c1a1a99b5@nixpkgs.nixlore.dev>
 In-Reply-To: <556004@nixpkgs.nixlore.dev>
 References: <556004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/745ad533d2e0b94e7ae68cf68229659660bfb9a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/772c1a1a99b594176bd058cd09e884b3ce7b43ef
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ap/apio-udev-rules/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/system/boot/loader/limine/limine.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ap/apio-udev-rules/package.nix b/pkgs/by-name/ap/apio-udev-rules/package.nix
-index b06e489dfb5e..8187433cfc6f 100644
---- a/pkgs/by-name/ap/apio-udev-rules/package.nix
-+++ b/pkgs/by-name/ap/apio-udev-rules/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "apio-udev-rules";
--  version = "0.9.5";
-+  version = "1.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "FPGAwars";
-     repo = "apio";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VU4tOszGkw20DWW2SerFsnjFiSkrSwqBcwosGnHJfU8=";
-+    hash = "sha256-tdsp7cBmZ2RjGJxtDre8v7Xw8KUmJs6YiOG80DUwd/A=";
-   };
- 
-   dontBuild = true;
+diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
+index f84ff61e66fb..aed21e726f98 100644
+--- a/nixos/modules/system/boot/loader/limine/limine.nix
++++ b/nixos/modules/system/boot/loader/limine/limine.nix
+@@ -11,7 +11,7 @@ let
+     builtins.toJSON {
+       inherit (config.system.nixos) distroName;
+       nixPath = config.nix.package;
+-      efiBootMgrPath = pkgs.efibootmgr;
++      efiBootMgrPath = if cfg.efiSupport then pkgs.efibootmgr else null;
+       liminePath = cfg.package;
+       efiMountPoint = efi.efiSysMountPoint;
+       fileSystems = config.fileSystems;
