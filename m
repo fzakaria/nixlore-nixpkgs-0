@@ -1,36 +1,42 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fetchurl: enable strictDeps, rework mirrorsFile
-Date: Mon, 24 Aug 2026 20:58:08 +0000
-Message-ID: <552662.c5401296860@nixpkgs.nixlore.dev>
-In-Reply-To: <552662@nixpkgs.nixlore.dev>
-References: <552662@nixpkgs.nixlore.dev>
+Date: Mon, 24 Aug 2026 21:21:35 +0000
+Message-ID: <552662.rc3847575374@nixpkgs.nixlore.dev>
+In-Reply-To: <552662.patch.0951abd8d2c4@nixpkgs.nixlore.dev>
+References: <552662@nixpkgs.nixlore.dev> <552662.patch.0951abd8d2c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552662#issuecomment-5401296860
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552662#discussion_r3847575374
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/build-support/fetchurl/builder.sh b/pkgs/build-support/fetchurl/builder.sh
+> @@ -125,28 +125,43 @@ tryHashedMirrors() {
+> [...]
+> 
+> -            for url3 in $mirrors; do
+> -                resolvedUrls+=("$url3$fileName");
+> -            done
+> +        # Try to get appropriate mirrors via the sourced mirrorsListFile
+> +        local urlAfterMirrorPrefix="${url:9}"
+> +        local site filePath
+> +        read -r site filePath < <(echo "${urlAfterMirrorPrefix/\// }")
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+        read -r site filePath <<< "${urlAfterMirrorPrefix/\// }"
+```
+Not 100% sure if `<<<` would work here, but if it does it's a better alternative.
+The process substitution (`<( )`) would silence any error in the subshell.
 
-Command: `nixpkgs-review pr 552662 --package tests.fetchurl`
-Commit: `b1d5bca6f02777476178c85e0591d41f9d453e1c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- tests.fetchurl.flag-appending-curlOpts
-- tests.fetchurl.flag-appending-curlOptsList
-- tests.fetchurl.flag-appending-netrcPhase-curlOpts
-- tests.fetchurl.flag-appending-netrcPhase-curlOptsList
-- tests.fetchurl.hashedMirrors
-- tests.fetchurl.header
-- tests.fetchurl.no-skipPostFetch
-- tests.fetchurl.showURLs-urls-mirrors
-- tests.fetchurl.urls-mirrors
-- tests.fetchurl.urls-simple
+For more control:
+```suggestion
+        if ! [[ "$urlAfterMirrorPrefix" =~ ^([^/ ]+)[/]([^ ]+)$ ]]; then
+          echo "ERROR: fetchurl: $name: Illegal mirror:// URL format: $url" >&2
+          exit 1
+        fi
+        site="${BASH_REMATCH[1]}"
+        filePath="${BASH_REMATCH[2]}"
+```
+(You can adjust the error message format as you wish.)
