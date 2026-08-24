@@ -1,54 +1,54 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/tests: mark nspawn tests as Linux-only
-Date: Mon, 24 Aug 2026 01:10:06 +0000
-Message-ID: <555917.patch.78325d3b46e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests: filter tests unavailable on the host
+Date: Mon, 24 Aug 2026 01:10:07 +0000
+Message-ID: <555917.patch.50c64aea7340@nixpkgs.nixlore.dev>
 In-Reply-To: <555917@nixpkgs.nixlore.dev>
 References: <555917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555917/commits/78325d3b46e4d0470fa34eb525602cd37cd6e89b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555917/commits/50c64aea7340caa59b771beaa74ee5934e7f5a17
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit abaaf7dfe3369eaf5247db5012bf8bfe9e04f7ce)
+(cherry picked from commit 5945396ff4c40046b95c2874e4b681a2ac7267f2)
 ---
- nixos/lib/testing/meta.nix | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ nixos/tests/all-tests.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/lib/testing/meta.nix b/nixos/lib/testing/meta.nix
-index 1e8f37cf9b51..86d7190c3b10 100644
---- a/nixos/lib/testing/meta.nix
-+++ b/nixos/lib/testing/meta.nix
-@@ -1,4 +1,8 @@
--{ lib, ... }:
-+{
-+  config,
-+  lib,
-+  ...
-+}:
- let
-   inherit (lib) types mkOption literalMD;
- in
-@@ -12,7 +16,7 @@ in
-       '';
-       apply = lib.filterAttrs (k: v: v != null);
-       type = types.submodule (
--        { config, ... }:
-+        { ... }:
-         {
-           options = {
-             maintainers = mkOption {
-@@ -38,7 +42,10 @@ in
-             };
-             platforms = mkOption {
-               type = types.listOf types.raw;
--              default = lib.platforms.linux ++ lib.platforms.darwin;
-+              default = lib.platforms.linux ++ lib.optionals (config.containers == { }) lib.platforms.darwin;
-+              defaultText = literalMD ''
-+                `lib.platforms.linux ++ lib.platforms.darwin` when no containers are configured; otherwise `lib.platforms.linux`.
-+              '';
-               description = ''
-                 Sets the [`meta.platforms`](https://nixos.org/manual/nixpkgs/stable/#var-meta-platforms) attribute on the [{option}`test`](#test-opt-test) derivation.
-               '';
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 09eb2c1af7bc..5ba1ecb630f5 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -20,16 +20,20 @@ let
+     isFunction
+     mapAttrs
+     elem
++    meta
+     recurseIntoAttrs
+     ;
+ 
++  callSupportedTest =
++    test: if meta.availableOn pkgs.stdenv.hostPlatform test then callTest test else { };
++
+   # TODO: remove when handleTest is gone (make sure nixosTests and nixos/release.nix#tests are unaffected)
+   # TODO: when removing, also deprecate `test` attribute in ../lib/testing/run.nix
+   discoverTests =
+     val:
+     if isAttrs val then
+       if (val ? test) then
+-        callTest val
++        callSupportedTest val
+       else
+         mapAttrs (n: s: if n == "passthru" then s else discoverTests s) val
+     else if isFunction val then
+@@ -120,7 +124,7 @@ let
+         if tree ? recurseForDerivations && tree.recurseForDerivations then
+           mapAttrs (k: findTests) (removeAttrs tree [ "recurseForDerivations" ])
+         else
+-          callTest tree;
++          callSupportedTest tree;
+ 
+       runTest =
+         arg:
