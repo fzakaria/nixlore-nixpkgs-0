@@ -1,25 +1,33 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compiler-rt: fix MinGW atomic runtime bootstrap
-Date: Sun, 23 Aug 2026 18:42:43 +0000
-Message-ID: <539430.rc3839290910@nixpkgs.nixlore.dev>
-In-Reply-To: <539430.rc3800330515@nixpkgs.nixlore.dev>
-References: <539430@nixpkgs.nixlore.dev> <539430.rc3800330515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lego: 4.35.2 -> 5.4.1
+Date: Mon, 24 Aug 2026 14:02:59 +0000
+Message-ID: <539076.c5396315484@nixpkgs.nixlore.dev>
+In-Reply-To: <539076@nixpkgs.nixlore.dev>
+References: <539076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539430#discussion_r3839290910
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539076#issuecomment-5396315484
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-> @@ -214,7 +215,7 @@ stdenv.mkDerivation (finalAttrs: {
->        # Fixes https://github.com/NixOS/nixpkgs/issues/393603
->        (lib.cmakeBool "COMPILER_RT_DISABLE_AARCH64_FMV" true)
->    ++ lib.optionals withAtomics [
-> -    (lib.cmakeBool "COMPILER_RT_EXCLUDE_ATOMIC_BUILTIN" (!withAtomicsLib))
-> +    (lib.cmakeBool "COMPILER_RT_EXCLUDE_ATOMIC_BUILTIN" withAtomicsLib)
+## `nixpkgs-review` result
 
-> @eveeifyeve Does this actually also solve #506348 for you, possibly?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Sorry I haven't responded, I have been really busy. However I will test it as soon as I can.
+Command: `nixpkgs-review pr 539076`
+Commit: `3139752974b0e2238965b319b793b21f08c71caf`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- lego
+- nixpkgs-manual
