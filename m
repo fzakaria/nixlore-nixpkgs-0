@@ -1,26 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] opencloud: introduce opencloud-production package
-Date: Mon, 24 Aug 2026 21:33:58 +0000
-Message-ID: <555011.rc3847652549@nixpkgs.nixlore.dev>
-In-Reply-To: <555011.rc3847460174@nixpkgs.nixlore.dev>
-References: <555011@nixpkgs.nixlore.dev> <555011.rc3847460174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neuralrack: fix crosscompilation
+Date: Mon, 24 Aug 2026 21:40:21 +0000
+Message-ID: <554575.merged.1787607621@nixpkgs.nixlore.dev>
+In-Reply-To: <554575@nixpkgs.nixlore.dev>
+References: <554575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555011#discussion_r3847652549
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554575
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/opencloud.nix b/nixos/modules/services/web-apps/opencloud.nix
-> @@ -19,7 +19,10 @@ in
->      services.opencloud = {
->        enable = lib.mkEnableOption "OpenCloud";
->  
-> -      package = lib.mkPackageOption pkgs "opencloud" { };
-> +      # NOTE: for exsiting users of the "opencloud" package on nixos-unstable this would make them downgrade, which is not what they want.
-> +      # I did this to reflect what is done on another web service with similar release cadence, forgejo.
-> +      # Is there a way of having this behavior only for new users?
-> +      package = lib.mkPackageOption pkgs "opencloud-production" { };
-
-You probably want to make this dependend on stateVersion.
+Merged into master as a73a9cd08d5e7b713aeaea2ece7fa4a982ed786b.
