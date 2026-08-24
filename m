@@ -1,17 +1,19 @@
-From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
+From: "poelzi" <poelzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] llvm: build libLLVM with LTO by default (GCC fat-LTO)
-Date: Mon, 24 Aug 2026 10:19:41 +0000
-Message-ID: <532479.c5393863139@nixpkgs.nixlore.dev>
+Date: Mon, 24 Aug 2026 14:31:03 +0000
+Message-ID: <532479.c5396691933@nixpkgs.nixlore.dev>
 In-Reply-To: <532479@nixpkgs.nixlore.dev>
 References: <532479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532479#issuecomment-5393863139
-X-GitHub-Login: peterwaller-arm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532479#issuecomment-5396691933
+X-GitHub-Login: poelzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@blahai: 'fat LTO' is not to be confused with 'full LTO'. And thinlto is an LLVM concept but this commit is about GCC.
+When we build rust ourself, and i guess clang is similar, we loose 1-2% speed in the compiler downstram and that will sum up. Rustc is compiled with lto and a few other flags.
+I wanted no regression so i startend this.
+Keep in mind, every percent compile time opimization in the compiler will add up the CPU weeks downstream. Adding a few mb is worth any time savings in my opinion. 
 
-I agree though that thinlto builds are much more managable than full lto builds; but this would also involve switching the compiler of LLVM over to clang, may have another set of considerations.
+I will create us a proper benchmark so we will have so hard values when I have some time and tokens left ;)
