@@ -1,50 +1,56 @@
-From: "KangaZero" <KangaZero@users.noreply.github.com>
+From: "KangaZero" <samuelyongw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-release: 1.1.3 -> 1.1.5
-Date: Mon, 24 Aug 2026 01:52:50 +0000
-Message-ID: <555920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-release: 1.1.3 -> 1.1.5
+Date: Mon, 24 Aug 2026 01:52:51 +0000
+Message-ID: <555920.patch.8530561db835@nixpkgs.nixlore.dev>
+In-Reply-To: <555920@nixpkgs.nixlore.dev>
+References: <555920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555920/commits/8530561db835ad0f2c6baeb584881305b70e71fb
 X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump `cargo-release` from 1.1.3 to 1.1.5
 Added `checkFlags` to skip tests that require an internet connection
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555920
-base-commit: 01bc5fa8f26f9278ff0a0b8853c5e4834c9a3b02
+ pkgs/by-name/ca/cargo-release/package.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ca/cargo-release/package.nix b/pkgs/by-name/ca/cargo-release/package.nix
+index 5f9f688ce43b..3cdda7c8723e 100644
+--- a/pkgs/by-name/ca/cargo-release/package.nix
++++ b/pkgs/by-name/ca/cargo-release/package.nix
+@@ -13,16 +13,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cargo-release";
+-  version = "1.1.3";
++  version = "1.1.5";
+ 
+   src = fetchFromGitHub {
+     owner = "crate-ci";
+     repo = "cargo-release";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5fe+iIPZAKi8aQW2PfanO7U2d70Oc3KvL/RZTV9/ZU8=";
++    hash = "sha256-ukzR9VAbrvI+r01D7vCXeBouQeamCtEnKmBg8kKGRpg=";
+   };
+ 
+-  cargoHash = "sha256-abTQuKpVcjorr6RQ1t9sAzqvS39XT6lg4fALAqO68YI=";
++  cargoHash = "sha256-E+ZhFMfASA6rP4E/+hbZihe0Rzf7RRe3I+W+wj389bo=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -40,6 +40,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     git
+   ];
+ 
++  checkFlags = [
++    # Skip tests that require internet connection
++    "--skip=publish::unpublished_git_dependency"
++    "--skip=publish::unpublished_workspace_dependency"
++  ];
++
+   # disable vendored-libgit2 and vendored-openssl
+   buildNoDefaultFeatures = true;
+ 
