@@ -1,27 +1,51 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "pkpbynum" <pkpbynum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paper-design: init at 0.5.5
-Date: Mon, 24 Aug 2026 16:17:57 +0000
-Message-ID: <556116.rc3845342701@nixpkgs.nixlore.dev>
-In-Reply-To: <556116.patch.988ba42053e4@nixpkgs.nixlore.dev>
-References: <556116@nixpkgs.nixlore.dev> <556116.patch.988ba42053e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/test-driver: coerced testScript merging
+Date: Mon, 24 Aug 2026 16:23:26 +0000
+Message-ID: <556124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556116#discussion_r3845342701
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556124
+X-GitHub-Login: pkpbynum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/paper-design/package.nix b/pkgs/by-name/pa/paper-design/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  pname = "paper-design";
-> +  version = "0.5.5";
-> +
-> +  # Upstream always serves the latest build from this fixed URL, but the
-> +  # version is still exposed in the Content-Disposition filename, so
-> +  # passthru.updateScript below can discover and bump it automatically.
-> +  src = fetchurl {
-> +    url = "https://download.paper.design/linux/appImage";
+This PR allows NixOS test scripts to use `lines` and `functionTo lines` within the same evaluation, whereas before all definitions had to be the same type. Just a small ergonomics improvement IMO, and also an slight overall simplification of the `testScript.nix` module.
 
-This URL is not deterministic and would break in subsequent build.
+cc @roberth @aszlig this is a follow-up to [nixos/test-driver: Use types.lines for testScript](https://github.com/NixOS/nixpkgs/pull/552059#top)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556124
+base-commit: c0e0ddae861e5de655f383dd3994a44f37a12cff
