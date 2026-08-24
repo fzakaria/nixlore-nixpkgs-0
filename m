@@ -1,118 +1,142 @@
 From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] ocamlPackages.eris: init at 1.0.0-unstable-2026-03-11
-Date: Mon, 24 Aug 2026 13:35:51 +0000
-Message-ID: <556069.patch.dd5f7064840b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] ocamlPackages.kapla: init at 0.4.0
+Date: Mon, 24 Aug 2026 13:35:52 +0000
+Message-ID: <556069.patch.b3f5352c7c60@nixpkgs.nixlore.dev>
 In-Reply-To: <556069@nixpkgs.nixlore.dev>
 References: <556069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556069/commits/dd5f7064840b67fb2238e6c113a90aa8a7a67e86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556069/commits/b3f5352c7c6035a41eeb055070f65cac9010cba9
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/eris/default.nix            | 79 +++++++++++++++++++
+ .../kapla/add-rresult-dependency.patch        | 12 +++
+ .../ocaml-modules/kapla/default.nix           | 83 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 81 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/eris/default.nix
+ 3 files changed, 97 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/kapla/add-rresult-dependency.patch
+ create mode 100644 pkgs/development/ocaml-modules/kapla/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/eris/default.nix b/pkgs/development/ocaml-modules/eris/default.nix
+diff --git a/pkgs/development/ocaml-modules/kapla/add-rresult-dependency.patch b/pkgs/development/ocaml-modules/kapla/add-rresult-dependency.patch
 new file mode 100644
-index 000000000000..c59d55ba0441
+index 000000000000..ac6e250987b6
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/eris/default.nix
-@@ -0,0 +1,79 @@
++++ b/pkgs/development/ocaml-modules/kapla/add-rresult-dependency.patch
+@@ -0,0 +1,12 @@
++diff --git a/bin/dune b/bin/dune
++index 1c1e128..c3b53f8 100644
++--- a/bin/dune
+++++ b/bin/dune
++@@ -7,6 +7,7 @@
++   kapla_fs
++   kapla_sqlite
++   cmdliner
+++  rresult
++   miou
++   logs
++   logs.fmt
+diff --git a/pkgs/development/ocaml-modules/kapla/default.nix b/pkgs/development/ocaml-modules/kapla/default.nix
+new file mode 100644
+index 000000000000..a83155e1664b
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/kapla/default.nix
+@@ -0,0 +1,83 @@
 +{
 +  lib,
 +  buildDunePackage,
 +  fetchFromCodeberg,
-+  unstableGitUpdater,
-+  zig,
-+  ctypes,
++  nix-update-script,
++  cmdliner,
++  bytesrw,
 +  fmt,
++  eris,
 +  base32,
-+  monocypher,
-+  js_of_ocaml,
-+  crunch,
-+  lwt,
-+  cborl,
-+  benchmark,
++  psq,
++  lru,
++  miou,
++  sqlite3,
++  astring,
++  fpath,
++  rresult,
 +  bos,
-+  decoders-yojson,
-+  alcotest,
-+  qcheck,
-+  qcheck-alcotest,
++  logs,
++  uuidm,
++  ptime,
++  htmlit,
++  zarith,
++  csexp,
 +}:
 +
 +buildDunePackage (finalAttrs: {
-+  pname = "eris";
-+  version = "1.0.0-unstable-2026-03-11";
-+
-+  minimalOCamlVersion = "4.14";
-+  __structuredAttrs = true;
++  pname = "kapla";
++  version = "0.4.0";
 +
 +  src = fetchFromCodeberg {
 +    owner = "eris";
-+    repo = "ocaml-eris";
-+    rev = "ced19e6054b4fcf546930a9ecee06055908c0b73";
-+    hash = "sha256-Yng7liiDS3Pupr9c4J5vNIyomxwjPLn2GJHIO12rIWc=";
++    repo = "kapla";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-xnPBv/20dH+fyNK6J/qJyyFTizhWfvbl6nUA8JzTRco=";
 +  };
 +
-+  dunePackages = [
-+    "eris"
-+    "eris-lwt"
-+    "eris_cbor"
++  patches = [
++    # Replace with fetchpatch when https://codeberg.org/eris/kapla/pulls/2 is merged
++    ./add-rresult-dependency.patch
 +  ];
++
++  postPatch = ''
++    rm -rf vendor
++  '';
 +
 +  nativeBuildInputs = [
-+    zig
-+    crunch
++    cmdliner
 +  ];
 +
-+  propagatedBuildInputs = [
-+    ctypes
++  buildInputs = [
++    cmdliner
 +    fmt
++    bytesrw
++    eris
 +    base32
-+    monocypher
-+    js_of_ocaml
-+    lwt
-+    cborl
-+  ];
-+
-+  doCheck = true;
-+  checkInputs = [
-+    benchmark
++    psq
++    lru
++    miou
++    sqlite3
++    astring
++    fpath
++    rresult
 +    bos
-+    decoders-yojson
-+    alcotest
-+    qcheck
-+    qcheck-alcotest
++    logs
++    uuidm
++    ptime
++    htmlit
++    zarith
++    csexp
 +  ];
 +
-+  passthru.updateScript = unstableGitUpdater {
-+    tagPrefix = "v";
-+  };
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "OCaml implementation of the Encoding for Robust Immutable Storage (ERIS)";
-+    homepage = "https://codeberg.org/eris/ocaml-eris";
++    description = "ERIS block storage and transport";
++    homepage = "https://codeberg.org/eris/kapla";
++    mainProgram = "kapla";
 +    license = lib.licenses.agpl3Plus;
 +    maintainers = [ lib.maintainers.sempiternal-aurora ];
 +    teams = [ lib.teams.ngi ];
 +  };
 +})
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 1b66e5908acb..7b3bc38bd012 100644
+index 7b3bc38bd012..ee26c8e5b3f1 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -606,6 +606,8 @@ let
+@@ -1063,6 +1063,8 @@ let
+           cmdliner = cmdliner_1;
+         };
  
-         eqaf-cstruct = callPackage ../development/ocaml-modules/eqaf/cstruct.nix { };
- 
-+        eris = callPackage ../development/ocaml-modules/eris { };
++        kapla = callPackage ../development/ocaml-modules/kapla { };
 +
-         erm_xml = callPackage ../development/ocaml-modules/erm_xml { };
+         kcas = callPackage ../development/ocaml-modules/kcas { };
  
-         erm_xmpp = callPackage ../development/ocaml-modules/erm_xmpp { };
+         kdf = callPackage ../development/ocaml-modules/kdf { };
