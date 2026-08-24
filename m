@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.desmume2015: 0-unstable-2026-07-26 -> 0-unstable-2026-08-23
-Date: Mon, 24 Aug 2026 10:01:43 +0000
-Message-ID: <555964.merged.1787565703@nixpkgs.nixlore.dev>
-In-Reply-To: <555964@nixpkgs.nixlore.dev>
-References: <555964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arwen: 0.0.5-unstable-2026-04-07 -> 0.0.5
+Date: Mon, 24 Aug 2026 10:02:15 +0000
+Message-ID: <556022.closed.1787565735@nixpkgs.nixlore.dev>
+In-Reply-To: <556022@nixpkgs.nixlore.dev>
+References: <556022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555964
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556022
+X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad9721a1c13a63193b35589df0ab7e5060d5283d.
+Closed without merging.
