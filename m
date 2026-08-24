@@ -1,15 +1,16 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/cross-seed: core-dump
-Date: Mon, 24 Aug 2026 19:10:35 +0000
-Message-ID: <553680.closed.1787598635@nixpkgs.nixlore.dev>
-In-Reply-To: <553680@nixpkgs.nixlore.dev>
-References: <553680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] undocker: fix upstream URL
+Date: Mon, 24 Aug 2026 19:25:04 +0000
+Message-ID: <554053.c5400207345@nixpkgs.nixlore.dev>
+In-Reply-To: <554053@nixpkgs.nixlore.dev>
+References: <554053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553680
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554053#issuecomment-5400207345
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-26.05`:
+- #556172
