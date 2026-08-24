@@ -1,51 +1,40 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] flex: enable structuredAttrs, use finalAttrs
-Date: Mon, 24 Aug 2026 09:35:20 +0000
-Message-ID: <556004.patch.a0c162295290@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] flex: use sri hashes
+Date: Mon, 24 Aug 2026 09:35:21 +0000
+Message-ID: <556004.patch.a6a5291e1626@nixpkgs.nixlore.dev>
 In-Reply-To: <556004@nixpkgs.nixlore.dev>
 References: <556004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/a0c16229529041f5be456d095809b9e79a078143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/a6a5291e1626bdd7e2d5c6252863b23be214b350
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/parsing/flex/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/tools/parsing/flex/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/tools/parsing/flex/default.nix b/pkgs/development/tools/parsing/flex/default.nix
-index b757a378fc8e..d2312e2fffce 100644
+index d2312e2fffce..9a0e13199255 100644
 --- a/pkgs/development/tools/parsing/flex/default.nix
 +++ b/pkgs/development/tools/parsing/flex/default.nix
-@@ -13,12 +13,12 @@
- # dependency during bootstrap. Useful when gcc is built from snapshot
- # or from a git tree (flex lexers are not pre-generated there).
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "flex";
-   version = "2.6.4";
+@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
--    url = "https://github.com/westes/flex/releases/download/v${version}/flex-${version}.tar.gz";
-+    url = "https://github.com/westes/flex/releases/download/v${finalAttrs.version}/flex-${finalAttrs.version}.tar.gz";
-     sha256 = "15g9bv236nzi665p9ggqjlfn4dwck5835vf0bbw2cz7h5c1swyp8";
+     url = "https://github.com/westes/flex/releases/download/v${finalAttrs.version}/flex-${finalAttrs.version}.tar.gz";
+-    sha256 = "15g9bv236nzi665p9ggqjlfn4dwck5835vf0bbw2cz7h5c1swyp8";
++    hash = "sha256-6HquAyvwfCb4WsDtMlCZjDdiHZX4vXSLMfFbM8Re6ZU=";
    };
  
-@@ -71,10 +71,12 @@ stdenv.mkDerivation rec {
-     ln -s $out/bin/flex $out/bin/lex
-   '';
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://github.com/westes/flex";
-     description = "Fast lexical analyser generator";
-     license = lib.licenses.bsd2;
-     platforms = lib.platforms.unix;
-   };
--}
-+})
+   patches = [
+@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+       # https://github.com/westes/flex/commit/24fd0551333e
+       name = "glibc-2.26.patch";
+       url = "https://raw.githubusercontent.com/lede-project/source/0fb14a2b1ab2f82ce63f4437b062229d73d90516/tools/flex/patches/200-build-AC_USE_SYSTEM_EXTENSIONS-in-configure.ac.patch";
+-      sha256 = "0mpp41zdg17gx30kcpj83jl8hssks3adbks0qzbhcz882b9c083r";
++      hash = "sha256-eSDA0hIIfQbXx0DP1dTQU2uIqBxIXjbB6O+E134g91Y=";
+     })
+     (fetchurl {
+       name = "gcc-15.patch";
