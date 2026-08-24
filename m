@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bsky-cli: 0.0.81 -> 0.0.82
-Date: Mon, 24 Aug 2026 21:00:54 +0000
-Message-ID: <556211.patch.7d18398bcbb3@nixpkgs.nixlore.dev>
-In-Reply-To: <556211@nixpkgs.nixlore.dev>
-References: <556211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf-git-sh: add unwrapped variant
+Date: Mon, 24 Aug 2026 21:01:11 +0000
+Message-ID: <556180.c5401327558@nixpkgs.nixlore.dev>
+In-Reply-To: <556180@nixpkgs.nixlore.dev>
+References: <556180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556211/commits/7d18398bcbb3eaf0e6325e51a4f19c6bf9e0e326
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556180#issuecomment-5401327558
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bs/bsky-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bs/bsky-cli/package.nix b/pkgs/by-name/bs/bsky-cli/package.nix
-index 154f6c686220..6674d6f33675 100644
---- a/pkgs/by-name/bs/bsky-cli/package.nix
-+++ b/pkgs/by-name/bs/bsky-cli/package.nix
-@@ -8,16 +8,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "bsky-cli";
--  version = "0.0.81";
-+  version = "0.0.82";
- 
-   src = fetchFromGitHub {
-     owner = "mattn";
-     repo = "bsky";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Su2AhHaIozuqTzK1vyAjZR/a01j0dnlayV14Q7hTcCU=";
-+    hash = "sha256-2Qtr9Q01ZbjfrZFw8315hDGiX2CmyQ0ru1MhqTvdjVw=";
-   };
- 
--  vendorHash = "sha256-jGeKaAR0rAqrhoUx/FqdDwdOxA/WioppFjGyi/PsIQs=";
-+  vendorHash = "sha256-pICYDE5rpGdyII53Ucxx2u51MG604/yjz9W9xsO3ZLs=";
- 
-   buildInputs = [
-     libpcap
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 556180`
+Commit: [`b591ed3b701150b3d286e6fead68927fdc26f295`](https://github.com/NixOS/nixpkgs/commit/b591ed3b701150b3d286e6fead68927fdc26f295) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b591ed3b701150b3d286e6fead68927fdc26f295..pull/556180/head))
+Merge: [`191451be10502b438effeec886ebb2c70d4d9586`](https://github.com/NixOS/nixpkgs/commit/191451be10502b438effeec886ebb2c70d4d9586)
+
+Triggered by @TyceHerrman (22066434)
+Logs: https://github.com/TyceHerrman/nixpkgs-review-gha/actions/runs/32776779293/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- fzf-git-sh
+- fzf-git-sh-unwrapped
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- fzf-git-sh
+- fzf-git-sh-unwrapped
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- fzf-git-sh
+- fzf-git-sh-unwrapped
