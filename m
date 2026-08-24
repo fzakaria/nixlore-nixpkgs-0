@@ -1,18 +1,29 @@
-From: "thbemme" <thbemme@users.noreply.github.com>
+From: "daanturo" <daanturo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: librewolf: about:editprofile is blank
-Date: Mon, 24 Aug 2026 13:00:45 +0000
-Message-ID: <556041.c5395548300@nixpkgs.nixlore.dev>
-In-Reply-To: <556041@nixpkgs.nixlore.dev>
-References: <556041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "tree-sitter-grammars.tree-sitter-regex: 0.25.0 -> 1.0.0" (revert the confusing downgrade)
+Date: Mon, 24 Aug 2026 13:06:41 +0000
+Message-ID: <556046.rc3843715079@nixpkgs.nixlore.dev>
+In-Reply-To: <556046.rc3843268296@nixpkgs.nixlore.dev>
+References: <556046@nixpkgs.nixlore.dev> <556046.rc3843268296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/556041#issuecomment-5395548300
-X-GitHub-Login: thbemme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556046#discussion_r3843715079
+X-GitHub-Login: daanturo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Issue is not present, if you manage your profile via [home manager](https://github.com/thbemme/nixos/blob/main/home/apps/librewolf.nix) / [stylix](https://github.com/thbemme/nixos/blob/main/home/profiles/stylix.nix)
-- Upstream issue with FF/LW confirmed by Hythera, test with fresh LW 154.0-2 or FF 154.0 on other OS with same result:
+> diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+> @@ -2300,9 +2300,13 @@
+> [...]
+>  
+>    regex = {
+> -    version = "1.0.0";
+> +    # note: if you see an attempt to update tree-sitter-regex to version 1.0.0,
+> +    # check https://github.com/tree-sitter/tree-sitter-regex/tags if is actually
+> +    # a recent version.  After v1.0.0, tree-sitter-regex confusingly released
+> +    # v0.20.0, v0.21.0, etc.
+> +    version = "0.25.0";
 
-https://github.com/user-attachments/assets/4dff76fa-3daf-483c-898d-4fabad577480
+Thank you, done!
+
+~~Edit: there is a git error of me that is mangling other commits, fixing~~
