@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] v2ray-rules-dat: 202608142215 -> 202608232215
-Date: Mon, 24 Aug 2026 18:54:28 +0000
-Message-ID: <556105.merged.1787597668@nixpkgs.nixlore.dev>
-In-Reply-To: <556105@nixpkgs.nixlore.dev>
-References: <556105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.shiboken6: don't propagate shiboken6-generator
+Date: Mon, 24 Aug 2026 18:56:04 +0000
+Message-ID: <556150.c5399885490@nixpkgs.nixlore.dev>
+In-Reply-To: <556150@nixpkgs.nixlore.dev>
+References: <556150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556105
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556150#issuecomment-5399885490
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7dfc27788c2a08e0a5d7202b79b33bb63fb2e7c1.
+`shiboken6` literally does not build.
