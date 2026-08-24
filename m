@@ -1,31 +1,62 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] byacc: enable structuredAttrs
-Date: Mon, 24 Aug 2026 09:35:40 +0000
-Message-ID: <556004.patch.35436c9d49ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] moreutils: enable structuredAttrs, use finalAttrs, use lib.getExe
+Date: Mon, 24 Aug 2026 09:35:41 +0000
+Message-ID: <556004.patch.dcb244cd9610@nixpkgs.nixlore.dev>
 In-Reply-To: <556004@nixpkgs.nixlore.dev>
 References: <556004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/35436c9d49ed3e4b765fe6b310b4fa8c5be09474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/dcb244cd96106579d88cf5acf7b03ee3cb0e07c6
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/by/byacc/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/misc/moreutils/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/by/byacc/package.nix b/pkgs/by-name/by/byacc/package.nix
-index a3e127c1ae29..93f40bfcfc6d 100644
---- a/pkgs/by-name/by/byacc/package.nix
-+++ b/pkgs/by-name/by/byacc/package.nix
-@@ -29,6 +29,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ln -s $out/bin/byacc $out/bin/yacc
-   '';
+diff --git a/pkgs/tools/misc/moreutils/default.nix b/pkgs/tools/misc/moreutils/default.nix
+index a239fee834e8..2f5c4d4014bf 100644
+--- a/pkgs/tools/misc/moreutils/default.nix
++++ b/pkgs/tools/misc/moreutils/default.nix
+@@ -13,13 +13,13 @@
+   gitUpdater,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "moreutils";
+   version = "0.70";
+ 
+   src = fetchgit {
+     url = "git://git.joeyh.name/moreutils";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-71ACHzzk258U4q2L7GJ59mrMZG99M7nQkcH4gHafGP0=";
+   };
+ 
+@@ -44,7 +44,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   makeFlags = [
+-    "CC=${stdenv.cc.targetPrefix}cc"
++    "CC=${lib.getExe stdenv.cc}"
+     "DOCBOOKXSL=${docbook-xsl}/xml/xsl/docbook"
+     "INSTALL_BIN=install"
+     "PREFIX=${placeholder "out"}"
+@@ -55,6 +55,8 @@ stdenv.mkDerivation rec {
+     url = "git://git.joeyh.name/moreutils";
+   };
  
 +  __structuredAttrs = true;
 +
    meta = {
-     homepage = "https://invisible-island.net/byacc/byacc.html";
-     description = "Berkeley YACC";
+     description = "Growing collection of the unix tools that nobody thought to write long ago when unix was young";
+     homepage = "https://joeyh.name/code/moreutils/";
+@@ -69,4 +71,4 @@ stdenv.mkDerivation rec {
+     # its parallel executable instead of moreutils'.
+     priority = (parallel.meta.priority or lib.meta.defaultPriority) + 1;
+   };
+-}
++})
