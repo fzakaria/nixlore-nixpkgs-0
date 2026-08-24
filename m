@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] squawk: 2.62.0 -> 2.63.0
-Date: Mon, 24 Aug 2026 17:06:11 +0000
-Message-ID: <555292.r5010502768@nixpkgs.nixlore.dev>
-In-Reply-To: <555292@nixpkgs.nixlore.dev>
-References: <555292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-pce-fast: 0-unstable-2026-07-31 -> 0-unstable-2026-08-21
+Date: Mon, 24 Aug 2026 17:06:35 +0000
+Message-ID: <555297.r5010505930@nixpkgs.nixlore.dev>
+In-Reply-To: <555297@nixpkgs.nixlore.dev>
+References: <555297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555292#pullrequestreview-5010502768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555297#pullrequestreview-5010505930
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
