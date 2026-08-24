@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.32.14 -> 0.32.15
-Date: Sun, 23 Aug 2026 23:58:09 +0000
-Message-ID: <555679.merged.1787529489@nixpkgs.nixlore.dev>
-In-Reply-To: <555679@nixpkgs.nixlore.dev>
-References: <555679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openhome: init at 1.15.2
+Date: Mon, 24 Aug 2026 00:01:19 +0000
+Message-ID: <555901.closed.1787529679@nixpkgs.nixlore.dev>
+In-Reply-To: <555901@nixpkgs.nixlore.dev>
+References: <555901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555679
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555901
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8150a7429783f648af04357ff3ed1f2e32d2ac98.
+Closed without merging.
