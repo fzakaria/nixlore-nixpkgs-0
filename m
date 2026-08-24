@@ -1,12 +1,12 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] libgpg-error: enable strictDeps
-Date: Mon, 24 Aug 2026 09:35:09 +0000
-Message-ID: <556004.patch.9b4652364fdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] libgpg-error: enable structuredAttrs
+Date: Mon, 24 Aug 2026 09:35:10 +0000
+Message-ID: <556004.patch.0cfc24fb19e0@nixpkgs.nixlore.dev>
 In-Reply-To: <556004@nixpkgs.nixlore.dev>
 References: <556004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/9b4652364fddbc09a0cff24c3421508c28a8edb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/0cfc24fb19e07e40649ec5e1966ae183dd8a5230
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,15 +17,15 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/li/libgpg-error/package.nix b/pkgs/by-name/li/libgpg-error/package.nix
-index 1c6d8590da60..a0ceefab9a48 100644
+index a0ceefab9a48..849871059b64 100644
 --- a/pkgs/by-name/li/libgpg-error/package.nix
 +++ b/pkgs/by-name/li/libgpg-error/package.nix
-@@ -81,6 +81,8 @@ stdenv.mkDerivation (
-       gettext
-     ];
+@@ -102,6 +102,8 @@ stdenv.mkDerivation (
  
-+    strictDeps = true;
+     doCheck = true; # not cross
+ 
++    __structuredAttrs = true;
 +
-     postConfigure =
-       # For some reason, /bin/sh on OpenIndiana leads to this at the end of the
-       # `config.status' run:
+     meta = {
+       homepage = "https://www.gnupg.org/software/libgpg-error/index.html";
+       changelog = "https://git.gnupg.org/cgi-bin/gitweb.cgi?p=libgpg-error.git;a=blob;f=NEWS;hb=refs/tags/libgpg-error-${version}";
