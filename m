@@ -1,37 +1,30 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sdroxide: init at 1.5.0
-Date: Mon, 24 Aug 2026 17:43:27 +0000
-Message-ID: <555859.c5399072533@nixpkgs.nixlore.dev>
-In-Reply-To: <555859@nixpkgs.nixlore.dev>
-References: <555859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flux9s: 1.0.2 -> 1.0.3
+Date: Mon, 24 Aug 2026 17:48:42 +0000
+Message-ID: <556051.c5399136539@nixpkgs.nixlore.dev>
+In-Reply-To: <556051@nixpkgs.nixlore.dev>
+References: <556051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555859#issuecomment-5399072533
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556051#issuecomment-5399136539
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Heya, v1.5.0 just dropped btw.
+@Skyb0rg007 wants to merge this PR.
 
-:tada: 
-Thanks for the heads-up, I'll update momentarily.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Skyb0rg007 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Skyb0rg007 is a maintainer of all touched packages on the master branch.
 
-> I think the error message might be related to #544495
-
-Thanks also for figuring this out before I had time to look!  =\^.\^=
-... and for making this cool SDR toolset in the first place.
-
-> You could also disable the VNNI path but I doubt this is the right way to go about this as most likely causing a performance hit. I don't suppose upgrading LLVM is an option?
-
-Upgrading LLVM nixpkgs-wide is something which is being worked on in #524570, and it seems (to me!) much more likely to land than a rust-specific upgrade (as proposed in the PR you linked) since it was a lot of work for the `rustPlatform` maintainers to get it to use the default LLVM in the first place.
-
-What I can do in the here-and-now is disable the VNNI path conditionally, based on LLVM version, and emit a warning on LLVM 22 and later, saying to remove the workaround.
-
-PS: Is there an existing way to disable it at compile-time, or will I need to write a patch (and submit sdroxide a PR) ?
-
-> There's gonna be more trouble down the road though: sdroxide vendors in rade_c, rtl_433 and faad2 which will need to be fetched. RADE downloads mid-build and these will probably have to be pre-fetched. RADE also needs cmake and the whole autoconf/automake shebang, and there's probably more stuff I forgot. Lastly, the gui libraries are dlopening vulkan-loader, libgl, libxkbcommon and wayland.
-
-Yeah, I figured there was likely be a fair amount more work needed to get everything to build and work correctly... and even moreso if I wanted to de-vendor those dependencies.  I only stopped there because it was past 11pm in my timezone  \^\^
-
-Side question, since you are in the thread anyhow: would you want to share maintainership of the nixpkgs drv?
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
