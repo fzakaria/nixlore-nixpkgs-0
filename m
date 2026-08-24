@@ -1,94 +1,55 @@
-From: "mlncn" <mlncn@users.noreply.github.com>
+From: "dz0ny" <dz0ny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Thunderbird: Crashed on Empty Trash of IMAP account
-Date: Mon, 24 Aug 2026 14:14:55 +0000
-Message-ID: <556085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-26.05] darwin.libffi: fix crashes loading the trampoline dylib on macOS 27
+Date: Mon, 24 Aug 2026 14:15:00 +0000
+Message-ID: <556086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/556085
-X-GitHub-Login: mlncn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556086
+X-GitHub-Login: dz0ny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Backport of #541990 to `staging-26.05`, as requested in https://github.com/NixOS/nixpkgs/pull/541990#issuecomment-5394120029.
 
-- Stable (26.05)
+The dylib was apparently built with invalid chained fixups. This hasn’t been a problem in the past, but dyld under macOS 27 is apparently stricter now about which binaries it will load. Binaries using the trampolines crash under macOS 27. Disabling them fixes those crashes.
 
-### Describe the bug
+Original author: @reckenrode.
 
-Crashed when selecting "Empty Trash" for an IMAP
+Fixes #541367 on the 26.05 release branch.
 
-OK going to paste the first half of the log message here, and the second half in the logs spot…
+Cherry-picked commits:
+- `darwin.libffi: check that the trampoline dylib is built correctly`
+- `darwin.libffi: disable linking with chained fixups`
 
+Conflict resolution: on this branch `postBuild` is wrapped in `lib.optionalString stdenv.hostPlatform.isAarch64`, so `-Wl,-no_fixup_chains` was applied inside that guard rather than to the unconditional `postBuild` upstream had.
 
-### Steps to reproduce
+## Things done
 
-In an account connected via IMAP, right click on Trash, choose "Empty Trash"
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-NOTE: Worked for me, did not crash, when doing it again.
-
-### Expected behaviour
-
-Shows "Delete all messages and subfolders in the Trash folder?" dialog, then empties trash, and does not crash.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-Aug 24 09:47:09 nixos plasmashell[1741]: The backend got an unknown wallpaper provider type. The wallpaper will now fall back to the default. Please check your wallpaper configuration!
-Aug 24 09:47:14 nixos systemd[1]: dbus-:1.3-org.kde.powerdevil.backlighthelper@268.service: Deactivated successfully.
-Aug 24 09:47:26 nixos kwin_wayland_wrapper[1607]: error in client communication (pid 323021)
-Aug 24 09:47:26 nixos thunderbird[323021]: Crash Annotation GraphicsCriticalError: |[0][GFX1-]: (kde) Wayland protocol error: wl_fixes#58: error 0: the given registry did not announce global 78
-Aug 24 09:47:26 nixos thunderbird[323021]:  (t=84642.5) [GFX1-]: (kde) Wayland protocol error: wl_fixes#58: error 0: the given registry did not announce global 78
-Aug 24 09:47:26 nixos systemd-coredump[667207]: Process 323021 (.thunderbird-wr) of user 1000 terminated abnormally with signal 11/SEGV, processing...
-Aug 24 09:47:26 nixos systemd[1]: Started Process Core Dump (PID 667207/UID 0).
-Aug 24 09:47:26 nixos systemd[1]: Started Pass systemd-coredump journal entries to relevant user for potential DrKonqi handling.
-Aug 24 09:47:36 nixos systemd-coredump[667208]: [🡕] Process 323021 (.thunderbird-wr) of user 1000 dumped core.
-                                   
-             
-(GitHub will not let me upload log messages even split up)
-```
-
-### Additional context
-
-Since the latest NixOS + packages update a couple days ago, both Thunderbird and Firefox, and also an electron-based program Logseq, have crashed "for no reason" during a trivial normal interaction.
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.44, NixOS, 26.11 (Zokor), 26.11pre1057499.b47ad65d73ab`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - channels(root): `"home-manager-24.05.tar.gz, nixos-25.05, nixos-hardware, nixpkgs"`
- - nixpkgs: `/nix/store/4jnnysmn3mpb7ndi3i71zlc0qj73srkc-nixos-25.05/nixos`
-
-
-### Notify maintainers
-
-@booxter @lovesegfault @nbp @vcunat
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/556085
+GitHub: https://github.com/NixOS/nixpkgs/pull/556086
+base-commit: a10a28cd75b7ec2825de3d0483670701087b506a
