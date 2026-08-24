@@ -1,40 +1,38 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/4]_yaziPlugins.ouch:_0.7.1_=E2=86=92_0.7.2?=
-Date: Mon, 24 Aug 2026 17:30:13 +0000
-Message-ID: <556135.patch.6113e46486f9@nixpkgs.nixlore.dev>
-In-Reply-To: <556135@nixpkgs.nixlore.dev>
-References: <556135@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] vimPlugins.project-nvim: 6.0.1-1 -> 6.0.2-1
+Date: Mon, 24 Aug 2026 17:30:14 +0000
+Message-ID: <556133.patch.baad3a29dacd@nixpkgs.nixlore.dev>
+In-Reply-To: <556133@nixpkgs.nixlore.dev>
+References: <556133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556135/commits/6113e46486f9116b67e7c021f09819e3f9de3450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556133/commits/baad3a29dacd4c48c0e611c5b4137b8c32f07e65
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compare: https://github.com/ndtoan96/ouch.yazi/compare/8e70ec74efbec63c7d7db3b1e567b56763affc09...cfe4f507ef7337c8ad4c90eef68ea91fc6694759
 ---
- pkgs/by-name/ya/yazi/plugins/ouch/default.nix | 6 +++---
+ pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/ouch/default.nix b/pkgs/by-name/ya/yazi/plugins/ouch/default.nix
-index 5a88ae55cbb4..29cb7b09469e 100644
---- a/pkgs/by-name/ya/yazi/plugins/ouch/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/ouch/default.nix
-@@ -5,13 +5,13 @@
- }:
- mkYaziPlugin {
-   pname = "ouch.yazi";
--  version = "0.7.1";
-+  version = "0.7.2";
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 0a9a2fb4b148..13e0fa28a893 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -15318,12 +15318,12 @@ final: prev: {
  
-   src = fetchFromGitHub {
-     owner = "ndtoan96";
-     repo = "ouch.yazi";
--    tag = "v0.7.1";
--    hash = "sha256-CSthsFIiIa81xHgs2Szoy9atRouRESHOPxUt/pOtvl0=";
-+    tag = "v0.7.2";
-+    hash = "sha256-t1kUo4+YODeTG9d5Yq/vxElcmRHIebC5TRv+uDGG88c=";
-   };
- 
-   meta = {
+   project-nvim = buildVimPlugin {
+     pname = "project.nvim";
+-    version = "6.0.1-1";
++    version = "6.0.2-1";
+     src = fetchFromGitHub {
+       owner = "DrKJeff16";
+       repo = "project.nvim";
+-      tag = "v6.0.1-1";
+-      hash = "sha256-j6N2M6YUjnqrhQt8F/AoGb/cDUa5TQc/EV5xX5hGyic=";
++      tag = "v6.0.2-1";
++      hash = "sha256-LE66wEabvJuvCSy0FlWg0LE/5YDq2TaJpNIRVrU4NKE=";
+     };
+     meta.homepage = "https://github.com/DrKJeff16/project.nvim/";
+     meta.license = getLicenseFromSpdxId "Apache-2.0";
