@@ -1,21 +1,17 @@
-From: "YordiLorenzo" <YordiLorenzo@users.noreply.github.com>
+From: "RustyNova016" <RustyNova016@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hbkit: init at 0.5.1
-Date: Mon, 24 Aug 2026 14:07:40 +0000
-Message-ID: <550225.c5396376052@nixpkgs.nixlore.dev>
-In-Reply-To: <550225@nixpkgs.nixlore.dev>
-References: <550225@nixpkgs.nixlore.dev>
+Subject: Re: librewolf: systematic crash on unlock session
+Date: Mon, 24 Aug 2026 18:27:22 +0000
+Message-ID: <550198.c5399571569@nixpkgs.nixlore.dev>
+In-Reply-To: <550198@nixpkgs.nixlore.dev>
+References: <550198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550225#issuecomment-5396376052
-X-GitHub-Login: YordiLorenzo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550198#issuecomment-5399571569
+X-GitHub-Login: RustyNova016
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both done, thanks.
+I can attest that it still bugs out on 154. It doesn't crash on my cinamon pc with no nvidia. Switching to librewolf-bin doesn't fix it. Although sometimes it doesn't do it...
 
-Source now comes from the GitHub tag via `fetchFromGitHub` instead of `fetchPypi`. Rebuilt and the test suite still runs in `pytestCheckPhase`, plus the binary works.
-
-Commit messages now carry `Assisted-by: Claude Code (claude-opus-5)` on both commits. Apologies for using the wrong disclosure form the first time round, I put it in a PR comment rather than a trailer.
-
-Force pushed since it was a message rewrite on the existing two commits rather than new work.
+Nix flake (using #ethermatrice-rustynova) https://codeberg.org/RustyNova016/nixos
