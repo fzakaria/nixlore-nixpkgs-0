@@ -1,27 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icm: 0.10.53 -> 0.10.61
-Date: Mon, 24 Aug 2026 09:56:03 +0000
-Message-ID: <556015.c5393574061@nixpkgs.nixlore.dev>
-In-Reply-To: <556015@nixpkgs.nixlore.dev>
-References: <556015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bacon: 3.24.0 -> 3.25.0
+Date: Mon, 24 Aug 2026 09:56:13 +0000
+Message-ID: <555999.r5006590254@nixpkgs.nixlore.dev>
+In-Reply-To: <555999@nixpkgs.nixlore.dev>
+References: <555999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556015#issuecomment-5393574061
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555999#pullrequestreview-5006590254
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 556015`
-Commit: `06ac8070031652d8ca130fcdb6145be83639f420`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- icm
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
