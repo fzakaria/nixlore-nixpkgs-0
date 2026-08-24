@@ -1,47 +1,72 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/tests/gitea: lots of clean up, reduce resource usage a lot
-Date: Mon, 24 Aug 2026 16:02:54 +0000
-Message-ID: <556119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/tests/gitea: clean up unused variables and other linter things
+Date: Mon, 24 Aug 2026 16:02:55 +0000
+Message-ID: <556119.patch.e1a810ed78fe@nixpkgs.nixlore.dev>
+In-Reply-To: <556119@nixpkgs.nixlore.dev>
+References: <556119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556119/commits/e1a810ed78fe9a901d77b544d11f2c080a805845
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556119
-base-commit: b0b5526bb11051b8026b1be69620fb2f29f00739
+ nixos/tests/gitea.nix | 18 ++++++++++--------
+ 1 file changed, 10 insertions(+), 8 deletions(-)
+
+diff --git a/nixos/tests/gitea.nix b/nixos/tests/gitea.nix
+index 7da87395cdab..38dda81e0ce5 100644
+--- a/nixos/tests/gitea.nix
++++ b/nixos/tests/gitea.nix
+@@ -39,7 +39,7 @@ let
+ 
+       nodes = {
+         server =
+-          { config, pkgs, ... }:
++          { pkgs, ... }:
+           {
+             virtualisation.memorySize = 2047;
+             services.gitea = {
+@@ -47,10 +47,12 @@ let
+               database = { inherit type; };
+               package = pkgs.gitea;
+               metricsTokenFile = (pkgs.writeText "metrics_secret" "fakesecret").outPath;
+-              settings.service.DISABLE_REGISTRATION = true;
+-              settings."repository.signing".SIGNING_KEY = signingPrivateKeyId;
+-              settings.actions.ENABLED = true;
+-              settings.metrics.ENABLED = true;
++              settings = {
++                "repository.signing".SIGNING_KEY = signingPrivateKeyId;
++                actions.ENABLED = true;
++                metrics.ENABLED = true;
++                service.DISABLE_REGISTRATION = true;
++              };
+             };
+             environment.systemPackages = [
+               pkgs.gitea
+@@ -75,12 +77,12 @@ let
+             };
+           };
+         client1 =
+-          { config, pkgs, ... }:
++          { pkgs, ... }:
+           {
+             environment.systemPackages = [ pkgs.git ];
+           };
+         client2 =
+-          { config, pkgs, ... }:
++          { pkgs, ... }:
+           {
+             environment.systemPackages = [ pkgs.git ];
+           };
+@@ -92,7 +94,7 @@ let
+           inherit (import ./ssh-keys.nix pkgs) snakeOilPrivateKey snakeOilPublicKey;
+           serverSystem = nodes.server.system.build.toplevel;
+         in
+-        ''
++        /* python */ ''
+           GIT_SSH_COMMAND = "ssh -i $HOME/.ssh/privk -o StrictHostKeyChecking=no"
+           REPO = "gitea@server:test/repo"
+           PRIVK = "${snakeOilPrivateKey}"
