@@ -1,19 +1,17 @@
-From: "gcleroux" <gcleroux@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazecor: 1.10.0, udevadm in FHS sandbox, fix udev-check workaround for 1.10.0
-Date: Mon, 24 Aug 2026 22:54:49 +0000
-Message-ID: <553434.r5013339104@nixpkgs.nixlore.dev>
-In-Reply-To: <553434@nixpkgs.nixlore.dev>
-References: <553434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] llvmPackages.*: enable strict Deps, enable structuredAttrs
+Date: Mon, 24 Aug 2026 23:05:10 +0000
+Message-ID: <553112.c5402681555@nixpkgs.nixlore.dev>
+In-Reply-To: <553112@nixpkgs.nixlore.dev>
+References: <553112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553434#pullrequestreview-5013339104
-X-GitHub-Login: gcleroux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553112#issuecomment-5402681555
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> This is quite a bit better. What is concerning though, is that `dust` failed to build because `rustc` failed to build. I'm attaching the build log and probably won't have the time to debug further, but I remain available to rerun the builds etc. [rustc.txt](https://github.com/user-attachments/files/31396232/rustc.txt)
 
-LGTM, thank you @sehHeiden
-
-Reviewed-by: gcleroux <gcleroux@users.noreply.github.com>
+Thanks for testing! There is maybe some chance this is a `rustc` 1.98.0 + darwin issue? `master` / `staging-next` are only up to 1.97.1. Well, I can hope :)
