@@ -1,38 +1,28 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zig: drop conditionals for versions < 0.12
-Date: Mon, 24 Aug 2026 19:29:45 +0000
-Message-ID: <556175.patch.1f11f5c8ae12@nixpkgs.nixlore.dev>
-In-Reply-To: <556175@nixpkgs.nixlore.dev>
-References: <556175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wasmedge: 0.16.3 -> 0.17.1, modernize, add ilkecan to maintainers
+Date: Mon, 24 Aug 2026 19:32:02 +0000
+Message-ID: <556171.c5400285705@nixpkgs.nixlore.dev>
+In-Reply-To: <556171@nixpkgs.nixlore.dev>
+References: <556171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556175/commits/1f11f5c8ae125b92f62e21264be8bf9b6b23985d
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556171#issuecomment-5400285705
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we only package 0.13+ in nixpkgs.
----
- pkgs/development/compilers/zig/generic.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/zig/generic.nix b/pkgs/development/compilers/zig/generic.nix
-index 842986195940..1e6a3fc99a9c 100644
---- a/pkgs/development/compilers/zig/generic.nix
-+++ b/pkgs/development/compilers/zig/generic.nix
-@@ -157,13 +157,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # https://github.com/ziglang/zig/issues/14281#issuecomment-1624220653
-     zig_default_cpu_flag = "-Dcpu=baseline";
- 
--    zig_default_optimize_flag =
--      if lib.versionAtLeast finalAttrs.version "0.12" then
--        "--release=safe"
--      else if lib.versionAtLeast finalAttrs.version "0.11" then
--        "-Doptimize=ReleaseSafe"
--      else
--        "-Drelease-safe=true";
-+    zig_default_optimize_flag = "--release=safe";
-   };
- 
-   setupHook = ./setup-hook.sh;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 556171`
+Commit: `33ce9a955c5ae46fcfa4afc186557efaa70b2bd5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- miracle-wm
+- wasmedge
