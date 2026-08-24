@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] llvmPackages_{18,19,20,21,22}.libllvm: backport Darwin triple parsing
-Date: Mon, 24 Aug 2026 11:04:46 +0000
-Message-ID: <552069.c5394322501@nixpkgs.nixlore.dev>
+Date: Mon, 24 Aug 2026 12:44:07 +0000
+Message-ID: <552069.c5395359884@nixpkgs.nixlore.dev>
 In-Reply-To: <552069@nixpkgs.nixlore.dev>
 References: <552069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552069#issuecomment-5394322501
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552069#issuecomment-5395359884
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
+Relevant, because I was building this when it merged. My Mac is on golden gate, so was breaking compilation before:
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-26.05
-git worktree add -d .worktree/backport-552069-to-staging-26.05 origin/staging-26.05
-cd .worktree/backport-552069-to-staging-26.05
-git switch --create backport-552069-to-staging-26.05
-git cherry-pick -x 6fb7a4dc0c9ba446ba0968bd046601a2e5903571 dca5964503eceb5695619b2ee84b94536e5028ee
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552069 --package stdenvNoCC --package stdenv --package clang`
+Commit: `dca5964503eceb5695619b2ee84b94536e5028ee`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- clang
+- stdenv
+- stdenvNoCC
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- clang
+- stdenv
+- stdenvNoCC
