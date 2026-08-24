@@ -1,21 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs31: 31.1-rc1 -> 31.1
-Date: Mon, 24 Aug 2026 19:04:29 +0000
-Message-ID: <556042.c5399978915@nixpkgs.nixlore.dev>
-In-Reply-To: <556042@nixpkgs.nixlore.dev>
-References: <556042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goa: 3.29.1 -> 3.30.0
+Date: Mon, 24 Aug 2026 19:04:38 +0000
+Message-ID: <555929.merged.1787598278@nixpkgs.nixlore.dev>
+In-Reply-To: <555929@nixpkgs.nixlore.dev>
+References: <555929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556042#issuecomment-5399978915
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555929
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think hydra does not build emacs packages anymore, right?
-
-Seems like it does not
-
-https://github.com/NixOS/nixpkgs/blob/0e94ec9775fdf4f4d719435368f6cb2b87a4bc83/pkgs/top-level/emacs-packages.nix#L121-L125
-
-https://github.com/NixOS/nixpkgs/blob/00ed755557ddd4d908e71525fb65a4dfb7559544/pkgs/top-level/all-packages.nix#L8468-L8471
+Merged into master as e2d7c137d432bf23f23100dc8bd7bfad6235e614.
