@@ -1,8 +1,8 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.coveralls: fix src hash
-Date: Mon, 24 Aug 2026 14:43:33 +0000
-Message-ID: <475425.closed.1787582613@nixpkgs.nixlore.dev>
+Date: Mon, 24 Aug 2026 14:43:38 +0000
+Message-ID: <475425.reopened.1787582618@nixpkgs.nixlore.dev>
 In-Reply-To: <475425@nixpkgs.nixlore.dev>
 References: <475425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
