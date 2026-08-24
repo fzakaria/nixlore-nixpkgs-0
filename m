@@ -1,15 +1,29 @@
-From: "StarGate01" <StarGate01@users.noreply.github.com>
+From: "Djabx" <Djabx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easylpac: 0.8.0.3 -> 0.8.1.1
-Date: Mon, 24 Aug 2026 09:06:23 +0000
-Message-ID: <555768.c5393015800@nixpkgs.nixlore.dev>
-In-Reply-To: <555768@nixpkgs.nixlore.dev>
-References: <555768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: 579.0.0 -> 581.0.0
+Date: Mon, 24 Aug 2026 09:08:02 +0000
+Message-ID: <555990.c5393032911@nixpkgs.nixlore.dev>
+In-Reply-To: <555990@nixpkgs.nixlore.dev>
+References: <555990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555768#issuecomment-5393015800
-X-GitHub-Login: StarGate01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555990#issuecomment-5393032911
+X-GitHub-Login: Djabx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555990`
+Commit: `e9a6ce2b83babaf5310270f1e78909516022c23a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- cve-bin-tool
+- google-cloud-sdk
+- google-cloud-sdk-gce
