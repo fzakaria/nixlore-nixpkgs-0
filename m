@@ -1,31 +1,32 @@
 From: "hesprs" <190185753+hesprs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] kilo: mark package as broken
-Date: Mon, 24 Aug 2026 11:53:18 +0000
-Message-ID: <556047.patch.e673f95b2af4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] zerobyte: update `outputHash` of `node_modules` for Bun 1.4
+Date: Mon, 24 Aug 2026 11:53:19 +0000
+Message-ID: <556047.patch.d8277adc99a3@nixpkgs.nixlore.dev>
 In-Reply-To: <556047@nixpkgs.nixlore.dev>
 References: <556047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556047/commits/e673f95b2af45c00b84b5091e4da7c32364d1169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556047/commits/d8277adc99a3e847576b4ab416b9cf1173a6ba32
 X-GitHub-Login: hesprs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kilo package has been broken on all platforms for over a month: https://github.com/NixOS/nixpkgs/issues/542516. Maintainer is irresponsive, mark broken to prevent blocking upstream updates.
+Bun 1.4 defaults to isolated linker (pnpm-style) `node_modules` installation, which changes the `node_modules` shape and causes hash mismatch. This change is harmless and doesn't impact building or runtime. Updated `node_modules` FOD hash to match Bun 1.4 installation.
 ---
- pkgs/by-name/ki/kilo/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/ze/zerobyte/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ki/kilo/package.nix b/pkgs/by-name/ki/kilo/package.nix
-index b49d470751de..e8232a62ecb8 100644
---- a/pkgs/by-name/ki/kilo/package.nix
-+++ b/pkgs/by-name/ki/kilo/package.nix
-@@ -191,5 +191,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       "x86_64-linux"
-       "aarch64-darwin"
-     ];
-+    # Has been broken on all platforms for over a month: https://github.com/NixOS/nixpkgs/issues/542516. Maintainer is irresponsive, mark broken to prevent blocking upstream updates.
-+    broken = true;
-   };
- })
+diff --git a/pkgs/by-name/ze/zerobyte/package.nix b/pkgs/by-name/ze/zerobyte/package.nix
+index d889e4e9670a..7594f25f6957 100644
+--- a/pkgs/by-name/ze/zerobyte/package.nix
++++ b/pkgs/by-name/ze/zerobyte/package.nix
+@@ -68,7 +68,7 @@ let
+       # Required, otherwise the fixed-output derivation references store paths.
+       dontFixup = true;
+ 
+-      outputHash = "sha256-4fMmwxknyj2jwDyooT3WAzHXW2J5uxi6LsHdOoFte0k=";
++      outputHash = "sha256-GHLJ04D+f7uzWhFDxWVP++XGF2tPziMcfYrgaz2oQL8=";
+       outputHashAlgo = "sha256";
+       outputHashMode = "recursive";
+     };
