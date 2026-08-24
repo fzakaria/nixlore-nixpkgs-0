@@ -1,42 +1,17 @@
-From: "lukas-sgx" <lukas.soigneux@epitech.eu>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roxctl: 4.11.2 -> 5.0.x
-Date: Mon, 24 Aug 2026 19:15:29 +0000
-Message-ID: <556166.patch.2478810ca175@nixpkgs.nixlore.dev>
-In-Reply-To: <556166@nixpkgs.nixlore.dev>
-References: <556166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame: 0-unstable-2026-08-12 -> 0-unstable-2026-08-20
+Date: Mon, 24 Aug 2026 19:15:30 +0000
+Message-ID: <556136.r5011638415@nixpkgs.nixlore.dev>
+In-Reply-To: <556136@nixpkgs.nixlore.dev>
+References: <556136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556166/commits/2478810ca17550969538f1aed779eb4f5d02fbc8
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556136#pullrequestreview-5011638415
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/roxctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ro/roxctl/package.nix b/pkgs/by-name/ro/roxctl/package.nix
-index e2be7a3e2593..ee318b29d423 100644
---- a/pkgs/by-name/ro/roxctl/package.nix
-+++ b/pkgs/by-name/ro/roxctl/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "roxctl";
--  version = "4.11.2";
-+  version = "5.0.x";
- 
-   src = fetchFromGitHub {
-     owner = "stackrox";
-     repo = "stackrox";
-     rev = finalAttrs.version;
--    sha256 = "sha256-3bfVcbSBmfiNuwi4LjXrfKrjcCbIWvAScfDvkueypXM=";
-+    sha256 = "sha256-DDXEeIgYeafCi/9FznCt/iG1xlU0AbOyQaRRnzdfDxQ=";
-   };
- 
--  vendorHash = "sha256-IueB6Ricl1IFolxnsEVmMU6JtlncA9spDp4/YU8wci4=";
-+  vendorHash = "sha256-e8CkGQUri9dTLcVVeHRI2UbDuSIFnYzo2+B4f7cuBJg=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
