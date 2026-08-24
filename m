@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "cktiel" <cktiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioghost: 0.4.23 -> 0.4.24
-Date: Mon, 24 Aug 2026 05:10:42 +0000
-Message-ID: <555782.merged.1787548242@nixpkgs.nixlore.dev>
-In-Reply-To: <555782@nixpkgs.nixlore.dev>
-References: <555782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] papermc: 1.21.11-69: 26.2-116
+Date: Mon, 24 Aug 2026 05:11:05 +0000
+Message-ID: <555952.c5390994093@nixpkgs.nixlore.dev>
+In-Reply-To: <555952@nixpkgs.nixlore.dev>
+References: <555952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555782
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555952#issuecomment-5390994093
+X-GitHub-Login: cktiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3fe169a198dd38b014815461696f3df81b0a117.
+  dupe of #541251
