@@ -1,15 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] elk: 7.x -> 8.19.16 (elasticsearch, logstash, beats); drop journalbeat
-Date: Mon, 24 Aug 2026 09:29:48 +0000
-Message-ID: <525946.c5393284505@nixpkgs.nixlore.dev>
-In-Reply-To: <525946@nixpkgs.nixlore.dev>
-References: <525946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nettle_4: init at 4.0
+Date: Mon, 24 Aug 2026 14:22:36 +0000
+Message-ID: <525975.closed.1787581356@nixpkgs.nixlore.dev>
+In-Reply-To: <525975@nixpkgs.nixlore.dev>
+References: <525975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525946#issuecomment-5393284505
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525975
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will this PR be backported to nixos-26.05? If so I personally think it would be best to not backport the removal of outdated packages for the stable release. For that you might need to split each of your update commit into 2, one that only adds the new packages, and the other that removes the older one. Then we'll be able to backport only the new packages more easily.
+Closed without merging.
