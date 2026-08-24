@@ -1,68 +1,56 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ray: 2.57.0 -> 2.58.0
-Date: Mon, 24 Aug 2026 11:49:37 +0000
-Message-ID: <555979.c5394769656@nixpkgs.nixlore.dev>
-In-Reply-To: <555979@nixpkgs.nixlore.dev>
-References: <555979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] letos: rename from sqlitestudio at 4.0.3
+Date: Mon, 24 Aug 2026 11:51:06 +0000
+Message-ID: <556040.c5394783842@nixpkgs.nixlore.dev>
+In-Reply-To: <556040@nixpkgs.nixlore.dev>
+References: <556040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555979#issuecomment-5394769656
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556040#issuecomment-5394783842
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
 
-Command: `nixpkgs-review pr 555979 --skip-package python313Packages.torchrl`
-Commit: `df7053939dc3679dff0640e16c730fb145527224`
+Command: `nixpkgs-review pr 556040`
+Commit: [`fabe65397b709bf072b04ddabf46aaf4f6eeb626`](https://github.com/NixOS/nixpkgs/commit/fabe65397b709bf072b04ddabf46aaf4f6eeb626) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fabe65397b709bf072b04ddabf46aaf4f6eeb626..pull/556040/head))
+Merge: [`b5a6b2781191761d59a873b3b8ad036059a3fc02`](https://github.com/NixOS/nixpkgs/commit/b5a6b2781191761d59a873b3b8ad036059a3fc02)
+
+Triggered by @AsterisMono (54884471)
+Logs: https://github.com/AsterisMono/nixpkgs-review-gha/actions/runs/32722359412/attempts/1
 
 ---
 ### `x86_64-linux`
+:fast_forward: 1 package blacklisted:
 
-  :white_check_mark: 12 packages built:
+- tests.nixos-functions.nixos-test
+:white_check_mark: 3 packages built:
 
-- docling-serve
-- python313Packages.daft
-- python313Packages.docling-jobkit
-- python313Packages.docling-serve
-- python313Packages.kserve
-- python313Packages.ray
-- python313Packages.vllm
-- python314Packages.daft
-- python314Packages.docling-jobkit
-- python314Packages.docling-serve
-- python314Packages.ray
-- vllm
+- letos
+- letos-plugins
+- nixpkgs-manual
 
 ---
 ### `aarch64-linux`
+:fast_forward: 1 package blacklisted:
 
-  :white_check_mark: 9 packages built:
+- tests.nixos-functions.nixos-test
+:white_check_mark: 3 packages built:
 
-- docling-serve
-- python313Packages.daft
-- python313Packages.docling-jobkit
-- python313Packages.docling-serve
-- python313Packages.ray
-- python314Packages.daft
-- python314Packages.docling-jobkit
-- python314Packages.docling-serve
-- python314Packages.ray
+- letos
+- letos-plugins
+- nixpkgs-manual
 
 ---
-### `aarch64-darwin`
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-  :x: 2 packages failed to build:
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
 
-- python313Packages.daft
-- python314Packages.daft
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.docling-jobkit
-- python313Packages.ray
-- python314Packages.docling-jobkit
-- python314Packages.ray
+- nixpkgs-manual
