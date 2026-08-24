@@ -1,49 +1,52 @@
-From: "dvn0" <dvn0@users.noreply.github.com>
+From: "Devan Carpenter" <devan@informatics.coop>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] generate-ipv6-address: init at 0.1
-Date: Mon, 24 Aug 2026 08:24:56 +0000
-Message-ID: <555980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] generate-ipv6-address: init at 0.1
+Date: Mon, 24 Aug 2026 08:24:57 +0000
+Message-ID: <555980.patch.5d34a90f9638@nixpkgs.nixlore.dev>
+In-Reply-To: <555980@nixpkgs.nixlore.dev>
+References: <555980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555980/commits/5d34a90f96385f6191a566ff33eb9bb46a53683e
 X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added a package for a simple utility that generates IPv6 addresses based on RFC 4193.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555980
-base-commit: 62e13e4657cb7f5177a21c1257b3bb7fc4fb7b17
+ .../ge/generate-ipv6-address/package.nix      | 27 +++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/ge/generate-ipv6-address/package.nix
+
+diff --git a/pkgs/by-name/ge/generate-ipv6-address/package.nix b/pkgs/by-name/ge/generate-ipv6-address/package.nix
+new file mode 100644
+index 000000000000..b09650349751
+--- /dev/null
++++ b/pkgs/by-name/ge/generate-ipv6-address/package.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "generate-ipv6-address";
++  version = "0.1";
++
++  src = fetchurl {
++    url = "https://www.irif.fr/~jch/software/files/generate-ipv6-address-0.1.tar.gz";
++    hash = "sha256-4TVtJF1fiR+jm3lqii3u/aqJ8IEw3JejeHOMpe2aIPo=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  makeFlags = [ "PREFIX=${placeholder "out"}" ];
++
++  meta = {
++    description = "Utility to generate IPv6 addresses according to RFC 4193";
++    mainProgram = "generate-ipv6-address";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.dvn0 ];
++  };
++})
