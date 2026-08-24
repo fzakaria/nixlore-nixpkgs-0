@@ -1,24 +1,19 @@
-From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.hasktorch: jailbreak
-Date: Mon, 24 Aug 2026 12:04:27 +0000
-Message-ID: <554074.rc3843267929@nixpkgs.nixlore.dev>
-In-Reply-To: <554074.rc3810737479@nixpkgs.nixlore.dev>
-References: <554074@nixpkgs.nixlore.dev> <554074.rc3810737479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-pages.services.default: init
+Date: Mon, 24 Aug 2026 13:56:02 +0000
+Message-ID: <554366.r5008595387@nixpkgs.nixlore.dev>
+In-Reply-To: <554366@nixpkgs.nixlore.dev>
+References: <554366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554074#discussion_r3843267929
-X-GitHub-Login: Ai-Ya-Ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554366#pullrequestreview-5008595387
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -1928,6 +1928,8 @@ with haskellLib;
->      doJailbreak
->    ];
->  
-> +  ghc-typelits-extra = dontCheck super.ghc-typelits-extra;
+Approved.
 
-Apologies, I understood that I should push a code comment, but I delayed just in case there did exist a Nix workaround that wasn't just disabling tests. 
+I don't personally use git-pages the server, but I have no objections.
 
-Your response suggests there isn't one, so I'll make the relevant rebase/comment changes shortly.
+Reviewed-by: dramforever <dramforever@users.noreply.github.com>
