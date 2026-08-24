@@ -1,48 +1,30 @@
-From: =?utf-8?q?Anger_J=C3=A9r=C3=A9my?= <angerj.dev@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vpv: 0.9.0 -> 0.9.1
-Date: Mon, 24 Aug 2026 10:15:00 +0000
-Message-ID: <556029.patch.ae7cca0f28d7@nixpkgs.nixlore.dev>
-In-Reply-To: <556029@nixpkgs.nixlore.dev>
-References: <556029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 8.1.4087.66 -> 8.1.4087.70
+Date: Mon, 24 Aug 2026 10:16:18 +0000
+Message-ID: <555936.c5393827632@nixpkgs.nixlore.dev>
+In-Reply-To: <555936@nixpkgs.nixlore.dev>
+References: <555936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556029/commits/ae7cca0f28d79074b5d7f134b78e0f265e48513f
-X-GitHub-Login: kidanger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555936#issuecomment-5393827632
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vp/vpv/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@max06 wants to merge this PR.
 
-diff --git a/pkgs/by-name/vp/vpv/package.nix b/pkgs/by-name/vp/vpv/package.nix
-index 583c87ab741d..17e9c0172cde 100644
---- a/pkgs/by-name/vp/vpv/package.nix
-+++ b/pkgs/by-name/vp/vpv/package.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   stdenv,
--  fetchFromGitHub,
-+  fetchFromCodeberg,
-   cmake,
-   pkg-config,
-   libGL,
-@@ -17,13 +17,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vpv";
--  version = "0.9.0";
-+  version = "0.9.1";
- 
--  src = fetchFromGitHub {
-+  src = fetchFromCodeberg {
-     owner = "kidanger";
-     repo = "vpv";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-eyfRMoocKEt0VezDRm5Tq7CjpEyfrcEb6WcUSO5M1Og=";
-+    sha256 = "sha256-S7+o2tPo5jvSHqm4S3wIzF2eRNZmMEZJcYV2tNLNPko=";
-   };
- 
-   cargoRoot = "src/fuzzy-finder";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: max06 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: max06 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
