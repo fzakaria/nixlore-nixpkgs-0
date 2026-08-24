@@ -1,18 +1,20 @@
-From: "koffydrop" <koffydrop@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Nushell updates
-Date: Mon, 24 Aug 2026 16:43:17 +0000
-Message-ID: <556007.rc3845538682@nixpkgs.nixlore.dev>
-In-Reply-To: <556007.patch.c132f4a0b426@nixpkgs.nixlore.dev>
-References: <556007@nixpkgs.nixlore.dev> <556007.patch.c132f4a0b426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gerbera: 3.0.0 -> 3.2.1
+Date: Mon, 24 Aug 2026 16:43:20 +0000
+Message-ID: <555878.rc3845539027@nixpkgs.nixlore.dev>
+In-Reply-To: <555878.patch.7ea49f1077dc@nixpkgs.nixlore.dev>
+References: <555878@nixpkgs.nixlore.dev> <555878.patch.7ea49f1077dc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556007#discussion_r3845538682
-X-GitHub-Login: koffydrop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555878#discussion_r3845539027
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nu/nushell/plugins/semver/package.nix b/pkgs/by-name/nu/nushell/plugins/semver/package.nix
+> diff --git a/pkgs/by-name/li/libzippp/package.nix b/pkgs/by-name/li/libzippp/package.nix
+> @@ -0,0 +1,37 @@
+> +{ lib
+> +, stdenv
 
-semver can be removed since version 0.114.0 of nushell supports it natively
-https://www.nushell.sh/blog/2026-07-04-nushell_v0_114_0.html#semver-is-a-real-value-now
+format the file with nixfmt
