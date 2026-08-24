@@ -1,32 +1,44 @@
-From: "hesprs" <190185753+hesprs@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] omp: update `outputHash` of `node_modules` for Bun 1.4
-Date: Mon, 24 Aug 2026 11:53:20 +0000
-Message-ID: <556047.patch.18fd6131f0b0@nixpkgs.nixlore.dev>
-In-Reply-To: <556047@nixpkgs.nixlore.dev>
-References: <556047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 0-unstable-2026-08-12 -> 0-unstable-2026-08-23
+Date: Mon, 24 Aug 2026 11:53:46 +0000
+Message-ID: <556044.c5394811036@nixpkgs.nixlore.dev>
+In-Reply-To: <556044@nixpkgs.nixlore.dev>
+References: <556044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556047/commits/18fd6131f0b01e71defb86a14032d99ee3a8e1e6
-X-GitHub-Login: hesprs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556044#issuecomment-5394811036
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bun 1.4 defaults to isolated linker (pnpm-style) `node_modules` installation, which changes the `node_modules` shape and causes hash mismatch. This change is harmless and doesn't impact building or runtime. Updated `node_modules` FOD hash to match Bun 1.4 installation.
----
- pkgs/by-name/om/omp/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/om/omp/package.nix b/pkgs/by-name/om/omp/package.nix
-index c5f77d0a7637..93aeac537066 100644
---- a/pkgs/by-name/om/omp/package.nix
-+++ b/pkgs/by-name/om/omp/package.nix
-@@ -91,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # Prevents breaking symlinks in node_modules
-     dontFixup = true;
- 
--    outputHash = "sha256-wqfKptBYo7GENPQLz3BfZ/m9i5lhng6yYjWbz7L6NNw=";
-+    outputHash = "sha256-d6ygla6moNBSB6tB8tfQ35lrpB65IJRiMGqaTpw++gc=";
-     outputHashMode = "recursive";
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 556044`
+Commit: [`e19e52174d0ea59ec45d89b3445ae50e72b3f974`](https://github.com/NixOS/nixpkgs/commit/e19e52174d0ea59ec45d89b3445ae50e72b3f974) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e19e52174d0ea59ec45d89b3445ae50e72b3f974..pull/556044/head))
+Merge: [`c2b88364886262f22cedb41412a63f9a45fcbc57`](https://github.com/NixOS/nixpkgs/commit/c2b88364886262f22cedb41412a63f9a45fcbc57)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/32721874816/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wezterm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wezterm
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- wezterm
