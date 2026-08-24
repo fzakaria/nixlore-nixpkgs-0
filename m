@@ -1,17 +1,27 @@
-From: "StarGate01" <StarGate01@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easylpac: 0.8.0.3 -> 0.8.1.1
-Date: Mon, 24 Aug 2026 08:58:34 +0000
-Message-ID: <555768.r5006125279@nixpkgs.nixlore.dev>
-In-Reply-To: <555768@nixpkgs.nixlore.dev>
-References: <555768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] probezen: init at 1.2.0
+Date: Mon, 24 Aug 2026 09:00:39 +0000
+Message-ID: <555977.c5392957837@nixpkgs.nixlore.dev>
+In-Reply-To: <555977@nixpkgs.nixlore.dev>
+References: <555977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555768#pullrequestreview-5006125279
-X-GitHub-Login: StarGate01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555977#issuecomment-5392957837
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: StarGate01 <StarGate01@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555977`
+Commit: `866eda4d541a0703e07254e06e024919b9c70ebf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- probezen
