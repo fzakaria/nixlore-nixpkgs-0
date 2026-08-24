@@ -1,33 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] libstemmer: tweak substitution
-Date: Mon, 24 Aug 2026 09:35:16 +0000
-Message-ID: <556004.patch.10e09b27196d@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] flex_2_5_35: enable strictDeps
+Date: Mon, 24 Aug 2026 09:35:17 +0000
+Message-ID: <556004.patch.81336b4df49f@nixpkgs.nixlore.dev>
 In-Reply-To: <556004@nixpkgs.nixlore.dev>
 References: <556004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/10e09b27196d810cc0bce2c12ff0b1ac8213cdfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/81336b4df49fd428e31765ffa38e650ce6c6c693
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-'./snowball' would also match 'STEMMING_DATA ?= ../snowball-data',
-which doesn't seem appropriate.
 ---
- pkgs/by-name/li/libstemmer/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/parsing/flex/2.5.35.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/li/libstemmer/package.nix b/pkgs/by-name/li/libstemmer/package.nix
-index 2cbf6c6cf910..675bbd84b178 100644
---- a/pkgs/by-name/li/libstemmer/package.nix
-+++ b/pkgs/by-name/li/libstemmer/package.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ''
-   + lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     substituteInPlace GNUmakefile \
--      --replace './snowball' '${lib.getBin buildPackages.libstemmer}/bin/snowball'
-+      --replace-fail './snowball ' '${lib.getExe' buildPackages.libstemmer "snowball"} '
-   '';
+diff --git a/pkgs/development/tools/parsing/flex/2.5.35.nix b/pkgs/development/tools/parsing/flex/2.5.35.nix
+index 0a07916020bd..e47dd49b244b 100644
+--- a/pkgs/development/tools/parsing/flex/2.5.35.nix
++++ b/pkgs/development/tools/parsing/flex/2.5.35.nix
+@@ -39,6 +39,8 @@ stdenv.mkDerivation rec {
  
-   makeTarget = "libstemmer.a";
+   propagatedBuildInputs = [ m4 ];
+ 
++  strictDeps = true;
++
+   preConfigure = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+     ac_cv_func_malloc_0_nonnull=yes
+     ac_cv_func_realloc_0_nonnull=yes
