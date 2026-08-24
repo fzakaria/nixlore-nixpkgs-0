@@ -1,19 +1,42 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "CrisAutomata" <CrisAutomata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pixel-font-builder: 0.0.47 -> 0.0.55
-Date: Mon, 24 Aug 2026 17:03:10 +0000
-Message-ID: <556117.r5010479143@nixpkgs.nixlore.dev>
-In-Reply-To: <556117@nixpkgs.nixlore.dev>
-References: <556117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paper-design: init at 0.5.5
+Date: Mon, 24 Aug 2026 17:07:28 +0000
+Message-ID: <556116.c5398645293@nixpkgs.nixlore.dev>
+In-Reply-To: <556116@nixpkgs.nixlore.dev>
+References: <556116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556117#pullrequestreview-5010479143
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556116#issuecomment-5398645293
+X-GitHub-Login: CrisAutomata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Checked upstream diff, no change in deps. `ark-pixel-font` builds successfully
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`52d764c`](https://github.com/Defelo/nixpkgs-review-gha/commit/52d764c741298b33562312f265804c446e768012))
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Command: `nixpkgs-review pr 556116 --extra-nixpkgs-config '{ allowUnfree = true; }'`
+Commit: [`6b8b3ce00f54f5db140c87883258926fe31601d2`](https://github.com/NixOS/nixpkgs/commit/6b8b3ce00f54f5db140c87883258926fe31601d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b8b3ce00f54f5db140c87883258926fe31601d2..pull/556116/head))
+Merge: [`8346d63d60d89da3acdb6c6159b5ec3a0257a388`](https://github.com/NixOS/nixpkgs/commit/8346d63d60d89da3acdb6c6159b5ec3a0257a388)
+
+Logs: https://github.com/CrisAutomata/nixpkgs-review-gha/actions/runs/32747800121/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- paper-design
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
