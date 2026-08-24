@@ -1,15 +1,15 @@
-From: "pcressant" <pcressant@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: BRLTTY: missing Polkit support prevents Orca from using BRLAPI
-Date: Mon, 24 Aug 2026 08:14:44 +0000
-Message-ID: <540757.c5392464281@nixpkgs.nixlore.dev>
-In-Reply-To: <540757@nixpkgs.nixlore.dev>
-References: <540757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perlPackages.CryptOpenSSLRSA: 0.35 -> 0.41
+Date: Mon, 24 Aug 2026 15:46:11 +0000
+Message-ID: <540832.merged.1787586371@nixpkgs.nixlore.dev>
+In-Reply-To: <540832@nixpkgs.nixlore.dev>
+References: <540832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540757#issuecomment-5392464281
-X-GitHub-Login: pcressant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540832
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for preparing the fix, and sorry for the late reply — I didn’t receive a notification when the PR was opened. The proposed change looks good to me and matches what I observed during testing. I really appreciate you taking the time to investigate and implement it.
+Merged into master as 03cc795a4bb8084a0d20a4208309adcbf1e59db5.
