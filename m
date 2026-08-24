@@ -1,33 +1,30 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gerbera: 3.0.0 -> 3.2.1
-Date: Mon, 24 Aug 2026 16:59:21 +0000
-Message-ID: <555878.rc3845661662@nixpkgs.nixlore.dev>
-In-Reply-To: <555878.rc3845567858@nixpkgs.nixlore.dev>
-References: <555878@nixpkgs.nixlore.dev> <555878.rc3845567858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] art: 1.26.7 -> 1.26.8
+Date: Mon, 24 Aug 2026 17:00:51 +0000
+Message-ID: <555774.c5398572688@nixpkgs.nixlore.dev>
+In-Reply-To: <555774@nixpkgs.nixlore.dev>
+References: <555774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555878#discussion_r3845661662
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555774#issuecomment-5398572688
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libzippp/package.nix b/pkgs/by-name/li/libzippp/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +  buildInputs = [ libzip zlib bzip2 xz zstd ];
-> +
-> +  meta = with lib; {
-> +    description = "A C++ wrapper for libzip";
-> +    homepage = "https://github.com";
-> +    license = licenses.mit;
+@paperdigits wants to merge this PR.
 
-correct license is BSD-3-Clause
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: paperdigits is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: paperdigits is a maintainer of all touched packages on the master branch.
 
-checked with https://tools.spdx.org/app/check_license/ and, because it' not a a 100% match, compared with https://www.textcompare.org/
-
-in this case the spdx tool falsely claims BSD-3-Clause-HP but comparing the text with libzippp's license lacks the "PATENT INFRINGEMENT" part
-comparing with nomal BSD-3-Clause only yields differences in the way the authors are named which is a common variation for these old licenses
-normally spdx matching should account for that, but it doesn't always work that well in my experience
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
