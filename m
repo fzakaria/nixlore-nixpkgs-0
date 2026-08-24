@@ -1,60 +1,89 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] python3Packages.spsdk-mcu-link: 0.6.6 -> 0.6.14
-Date: Mon, 24 Aug 2026 09:34:51 +0000
-Message-ID: <556004.patch.2708a629f02a@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] python3Packages.spsdk: 3.9.0 -> 3.11.0
+Date: Mon, 24 Aug 2026 09:34:52 +0000
+Message-ID: <556004.patch.e268b828fd05@nixpkgs.nixlore.dev>
 In-Reply-To: <556004@nixpkgs.nixlore.dev>
 References: <556004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/2708a629f02a1ec2cef9ae8d5c493e28fb1e5eee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/e268b828fd051c2afb0830169bffdf3c36e2a392
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/spsdk-mcu-link/default.nix      | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+Diff: https://github.com/nxp-mcuxpresso/spsdk/compare/v3.9.0...v3.11.0
 
-diff --git a/pkgs/development/python-modules/spsdk-mcu-link/default.nix b/pkgs/development/python-modules/spsdk-mcu-link/default.nix
-index 736370c78304..ce5a2a82d6ec 100644
---- a/pkgs/development/python-modules/spsdk-mcu-link/default.nix
-+++ b/pkgs/development/python-modules/spsdk-mcu-link/default.nix
-@@ -20,16 +20,17 @@
-   spsdk-mcu-link,
+Changelog: https://github.com/nxp-mcuxpresso/spsdk/blob/v3.11.0/docs/release_notes.rst
+---
+ .../python-modules/spsdk/default.nix          | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/spsdk/default.nix b/pkgs/development/python-modules/spsdk/default.nix
+index ac6ad10303c7..fe9756445baa 100644
+--- a/pkgs/development/python-modules/spsdk/default.nix
++++ b/pkgs/development/python-modules/spsdk/default.nix
+@@ -43,15 +43,16 @@
+   cookiecutter,
+   ipykernel,
+   pytest-notebook,
++  pytest-xdist,
+   pytestCheckHook,
+-  voluptuous,
+   versionCheckHook,
++  voluptuous,
+   writableTmpDirAsHomeHook,
  }:
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "spsdk-mcu-link";
--  version = "0.6.6";
-+  version = "0.6.14";
+ buildPythonPackage (finalAttrs: {
+   pname = "spsdk";
+-  version = "3.9.0";
++  version = "3.11.0";
    pyproject = true;
-+  __structuredAttrs = true;
+   __structuredAttrs = true;
  
-   # Latest tag missing on GitHub
-   src = fetchPypi {
-     pname = "spsdk_mcu_link";
--    inherit version;
--    hash = "sha256-KISqhJJFtHFCDOFs+Zx0ghX0lGK5tazVqEIOT9gyAQs=";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-9zcBx/apHX1RG0HbVvl/KzfCi4FRC56U2iSt6l1Urh8=";
+@@ -59,22 +60,32 @@ buildPythonPackage (finalAttrs: {
+     owner = "nxp-mcuxpresso";
+     repo = "spsdk";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-eA18DvQ0IIZtseJXXXMiFYkaOwBIhVXNaWiAObIj55I=";
++    hash = "sha256-BIYCOwXMw0PuZDWj7x4EG+mUBo+7RNJs0hvNVwbxlIg=";
    };
  
-   build-system = [
-@@ -40,6 +41,9 @@ buildPythonPackage rec {
-     # unpackaged
-     "libusb_package"
-     "wasmtime"
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail \
++        "setuptools_scm<10" \
++        "setuptools_scm"
++  '';
 +
-+    # cyclic dependency
-+    "spsdk"
+   build-system = [
+     setuptools
+     setuptools-scm
    ];
  
    pythonRelaxDeps = [
-@@ -78,4 +82,4 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-   };
--}
-+})
++    "chardet"
+     "cryptography"
++    "deepmerge"
+     "filelock"
+     "importlib-metadata"
+     "packaging"
+     "prettytable"
+     "requests"
+     "ruamel.yaml.clib"
++    "setuptools"
+     "setuptools_scm"
+     "typing-extensions"
+   ];
+@@ -126,8 +137,9 @@ buildPythonPackage (finalAttrs: {
+     ipykernel
+     pytest-notebook
+     pytestCheckHook
+-    voluptuous
++    pytest-xdist
+     versionCheckHook
++    voluptuous
+     writableTmpDirAsHomeHook
+   ];
+ 
