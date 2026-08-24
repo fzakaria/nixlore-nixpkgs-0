@@ -1,100 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/tests/gitea: remove specialisation
-Date: Mon, 24 Aug 2026 16:02:58 +0000
-Message-ID: <556119.patch.49686c0bae35@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/tests/gitea: get maintainers from package
+Date: Mon, 24 Aug 2026 16:02:59 +0000
+Message-ID: <556119.patch.dfa4aeb1bd5d@nixpkgs.nixlore.dev>
 In-Reply-To: <556119@nixpkgs.nixlore.dev>
 References: <556119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556119/commits/49686c0bae352e6552ef6eeedac56a57284a9911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556119/commits/dfa4aeb1bd5d55db671d94f4a5e868f66cf9bf99
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It didn't add anything to the test and just increased eval time and resource usage.
 ---
- nixos/tests/gitea.nix | 44 ++++++++++++++++++++-----------------------
- 1 file changed, 20 insertions(+), 24 deletions(-)
+ nixos/tests/gitea.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
 diff --git a/nixos/tests/gitea.nix b/nixos/tests/gitea.nix
-index eb6583cd0437..81177059b171 100644
+index 81177059b171..9a80d610ac48 100644
 --- a/nixos/tests/gitea.nix
 +++ b/nixos/tests/gitea.nix
-@@ -40,29 +40,21 @@ let
-           { pkgs, ... }:
-           {
-             virtualisation.memorySize = 2047;
--            services.gitea = {
--              enable = true;
--              database = { inherit type; };
--              package = pkgs.gitea;
--              metricsTokenFile = (pkgs.writeText "metrics_secret" "fakesecret").outPath;
--              settings = {
--                "repository.signing".SIGNING_KEY = signingPrivateKeyId;
--                actions.ENABLED = true;
--                metrics.ENABLED = true;
--                service.DISABLE_REGISTRATION = true;
-+            services = {
-+              gitea = {
-+                enable = true;
-+                database = { inherit type; };
-+                package = pkgs.gitea;
-+                metricsTokenFile = (pkgs.writeText "metrics_secret" "fakesecret").outPath;
-+                settings = {
-+                  "repository.signing".SIGNING_KEY = signingPrivateKeyId;
-+                  actions.ENABLED = true;
-+                  metrics.ENABLED = true;
-+                  service.DISABLE_REGISTRATION = true;
-+                };
-               };
--            };
--            environment.systemPackages = [
--              pkgs.gitea
--              pkgs.gnupg
--              pkgs.jq
--            ];
--            services.openssh.enable = true;
+@@ -30,10 +30,9 @@ let
+     type:
+     lib.nameValuePair type (runTest {
+       name = "${pkgs.gitea.pname}-${type}";
+-      meta.maintainers = with lib.maintainers; [
+-        aanderse
+-        kolaente
+-      ];
++      meta = {
++        inherit (pkgs.gitea.meta) maintainers;
++      };
  
--            specialisation.runner = {
--              inheritParentConfig = true;
--
--              configuration.services.gitea-actions-runner.instances."test" = {
-+              gitea-actions-runner.instances."test" = {
-                 enable = true;
-                 name = "ci";
-                 url = "http://localhost:3000";
-@@ -72,7 +64,14 @@ let
-                 ];
-                 tokenFile = "/var/lib/gitea/runner_token";
-               };
-+
-+              openssh.enable = true;
-             };
-+            environment.systemPackages = [
-+              pkgs.gitea
-+              pkgs.gnupg
-+              pkgs.jq
-+            ];
-           };
-         client =
-           { pkgs, ... }:
-@@ -82,10 +81,8 @@ let
-       };
- 
-       testScript =
--        { nodes, ... }:
-         let
-           inherit (import ./ssh-keys.nix pkgs) snakeOilPrivateKey snakeOilPublicKey;
--          serverSystem = nodes.server.system.build.toplevel;
-         in
-         /* python */ ''
-           GIT_SSH_COMMAND = "ssh -i $HOME/.ssh/privk -o StrictHostKeyChecking=no"
-@@ -169,7 +166,6 @@ let
-               server.succeed(
-                   "su -l gitea -c 'GITEA_WORK_DIR=/var/lib/gitea gitea actions generate-runner-token' | sed 's/^/TOKEN=/' | tee /var/lib/gitea/runner_token"
-               )
--              server.succeed("${serverSystem}/specialisation/runner/bin/switch-to-configuration test")
-               server.wait_for_unit("gitea-runner-test.service")
-               server.succeed("journalctl -o cat -u gitea-runner-test.service | grep -q 'Runner registered successfully'")
-         '';
+       nodes = {
+         server =
