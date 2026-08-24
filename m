@@ -1,40 +1,15 @@
-From: "lukas-sgx" <lukas.soigneux@epitech.eu>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arpa2cm: 1.0.7 -> 1.0.2
-Date: Mon, 24 Aug 2026 09:34:49 +0000
-Message-ID: <556006.patch.80c6abff866e@nixpkgs.nixlore.dev>
-In-Reply-To: <556006@nixpkgs.nixlore.dev>
-References: <556006@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] adscan: 11.1.0 -> 11.2.0 (#557895)
+Date: Mon, 24 Aug 2026 09:34:50 +0000
+Message-ID: <556004.patch.e2491a9931d6@nixpkgs.nixlore.dev>
+In-Reply-To: <556004@nixpkgs.nixlore.dev>
+References: <556004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556006/commits/80c6abff866e4a0a75ab94a21fc36298415e7421
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/e2491a9931d66342a3cf81d726833bf24cb70e1e
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arpa2cm/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ar/arpa2cm/package.nix b/pkgs/by-name/ar/arpa2cm/package.nix
-index 2e4dff0bcb96..95e9423fb644 100644
---- a/pkgs/by-name/ar/arpa2cm/package.nix
-+++ b/pkgs/by-name/ar/arpa2cm/package.nix
-@@ -8,7 +8,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "arpa2cm";
--  version = "1.0.7";
-+  version = "1.0.2";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -17,7 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "arpa2";
-     repo = "arpa2cm";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JkMZUXqmrVzURVi8BJRsHprD4Jz6l83qhPxnOfq4KE4=";
-+    hash = "sha256-JfA+oy685y9Igd5JHwPXm+/68zrtOqbnyII+aNamJt4=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+[nixlore: commit e2491a9931d66342a3cf81d726833bf24cb70e1e is a merge and has no patch of its own.]
