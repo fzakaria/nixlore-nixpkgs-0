@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyyardian: 1.4.1 -> 1.4.2
-Date: Mon, 24 Aug 2026 05:36:04 +0000
-Message-ID: <555959.patch.ca7f6651b477@nixpkgs.nixlore.dev>
-In-Reply-To: <555959@nixpkgs.nixlore.dev>
-References: <555959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] euphonica: 0.99.6-beta-1 -> 0.99.7-beta-1
+Date: Mon, 24 Aug 2026 05:37:34 +0000
+Message-ID: <555687.c5391162023@nixpkgs.nixlore.dev>
+In-Reply-To: <555687@nixpkgs.nixlore.dev>
+References: <555687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555959/commits/ca7f6651b477f32fcd0257000e3c76028e9ca865
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555687#issuecomment-5391162023
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyyardian/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pyyardian/default.nix b/pkgs/development/python-modules/pyyardian/default.nix
-index 28822e48d083..49e1ab2d9b16 100644
---- a/pkgs/development/python-modules/pyyardian/default.nix
-+++ b/pkgs/development/python-modules/pyyardian/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyyardian";
--  version = "1.4.1";
-+  version = "1.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "h3l1o5";
-     repo = "pyyardian";
-     tag = finalAttrs.version;
--    hash = "sha256-xikLOZjoa8XQ9v8odJRJpqM94zAjMPpSVH9uJSFvk68=";
-+    hash = "sha256-CL+FbgJqWmxNTPp7methLFMgLXkH2S9hkS2mru55cEI=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555687`
+Commit: `deb22c69b89ddfb39a04a0116f4b3f7fffdf70fa`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- euphonica
