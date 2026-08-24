@@ -1,74 +1,49 @@
-From: "Jennings Zhang" <dev@sl.jennin.xyz>
+From: "kjubybot" <kjubybot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rates: drop
-Date: Mon, 24 Aug 2026 15:28:24 +0000
-Message-ID: <556110.patch.b8847e892dd2@nixpkgs.nixlore.dev>
-In-Reply-To: <556110@nixpkgs.nixlore.dev>
-References: <556110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] release-plz: fix darwin build
+Date: Mon, 24 Aug 2026 15:33:41 +0000
+Message-ID: <556111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556110/commits/b8847e892dd24858b57cde977d5b1cb325bafd8e
-X-GitHub-Login: jennydaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556111
+X-GitHub-Login: kjubybot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rates/package.nix | 36 -------------------------------
- pkgs/top-level/aliases.nix        |  1 +
- 2 files changed, 1 insertion(+), 36 deletions(-)
- delete mode 100644 pkgs/by-name/ra/rates/package.nix
+Remove `broken` from the `release-plz` for Darwin and make it possible to build on this platform.
 
-diff --git a/pkgs/by-name/ra/rates/package.nix b/pkgs/by-name/ra/rates/package.nix
-deleted file mode 100644
-index c06769aeb4cd..000000000000
---- a/pkgs/by-name/ra/rates/package.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{
--  lib,
--  fetchFromGitHub,
--  rustPlatform,
--  versionCheckHook,
--}:
--
--rustPlatform.buildRustPackage (finalAttrs: {
--  pname = "rates";
--  version = "0.7.0";
--
--  src = fetchFromGitHub {
--    owner = "lunush";
--    repo = "rates";
--    tag = finalAttrs.version;
--    hash = "sha256-zw2YLTrvqbGKR8Dg5W+kJTDKIfro+MNyjHXfZMXZhaw=";
--  };
--
--  cargoHash = "sha256-qfuCA1kAEbYIYI274lNrEKZNhltQP71CwtsjBr0REJs=";
--
--  nativeInstallCheckInputs = [ versionCheckHook ];
--
--  doInstallCheck = true;
--
--  meta = {
--    description = "CLI tool that brings currency exchange rates right into your terminal";
--    homepage = "https://github.com/lunush/rates";
--    changelog = "https://github.com/lunush/rates/releases/tag/${finalAttrs.version}";
--    license = with lib.licenses; [
--      asl20
--      mit
--    ];
--    maintainers = with lib.maintainers; [ fab ];
--    mainProgram = "rates";
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index c727ff8c2d88..baa82a776925 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2143,6 +2143,7 @@ mapAliases {
-   rambox-pro = throw "'rambox-pro' has been renamed to/replaced by 'rambox'"; # Converted to throw 2025-10-27
-   rapidjson-unstable = throw "'rapidjson-unstable' has been renamed to/replaced by 'rapidjson'"; # Converted to throw 2025-10-27
-   rar2fs = throw "'rar2fs' has been removed as it is unmaintained, and depends on the unmaintained fuse2 library"; # Added 2026-05-19
-+  rates = throw "'rates' has been removed as it was broken and unmaintained upstream"; # Added 2026-08-24
-   raycast-beta = throw "'raycast-beta' has been removed because Raycast 2.0 is out of beta. Use 'raycast' instead."; # Added 2026-08-24
-   react-static = throw "'react-static' has been removed due to lack of maintenance upstream"; # Added 2025-11-04
-   recurseIntoAttrs = warnAlias "'recurseIntoAttrs' has been removed from pkgs, use `lib.recurseIntoAttrs` instead" lib.recurseIntoAttrs; # Added 2025-10-30
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556111
+base-commit: de8bd48ed389bd2c746f52a44cb36c8caaaf7479
