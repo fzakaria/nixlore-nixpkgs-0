@@ -1,92 +1,18 @@
-From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] nixosTests.kapla: init
-Date: Mon, 24 Aug 2026 13:35:54 +0000
-Message-ID: <556069.patch.642e37001523@nixpkgs.nixlore.dev>
-In-Reply-To: <556069@nixpkgs.nixlore.dev>
-References: <556069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: 0.12.4 -> 0.12.5
+Date: Mon, 24 Aug 2026 13:36:10 +0000
+Message-ID: <556067.r5008395161@nixpkgs.nixlore.dev>
+In-Reply-To: <556067@nixpkgs.nixlore.dev>
+References: <556067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556069/commits/642e370015234bbe1cd1fd5628b0a0912a3b17fc
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556067#pullrequestreview-5008395161
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/kapla.nix                         | 27 +++++++++++++++++++
- .../ocaml-modules/kapla/default.nix           |  8 +++++-
- 3 files changed, 35 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/kapla.nix
-
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 7a3d4536d6fb..1befaf299b73 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -900,6 +900,7 @@ in
-   kanboard = runTest ./web-apps/kanboard.nix;
-   kanidm = runTest ./kanidm.nix;
-   kanidm-provisioning = runTest ./kanidm-provisioning.nix;
-+  kapla = runTest ./kapla.nix;
-   karakeep = runTest ./web-apps/karakeep.nix;
-   karma = runTest ./karma.nix;
-   kavita = runTest ./kavita.nix;
-diff --git a/nixos/tests/kapla.nix b/nixos/tests/kapla.nix
-new file mode 100644
-index 000000000000..fb3da589396e
---- /dev/null
-+++ b/nixos/tests/kapla.nix
-@@ -0,0 +1,27 @@
-+{ lib, ... }:
-+{
-+  name = "kapla";
-+
-+  nodes.machine =
-+    { pkgs, ... }:
-+    {
-+      services.kapla = {
-+        enable = true;
-+        group = "users";
-+      };
-+    };
-+
-+  testScript = ''
-+    start_all()
-+
-+    machine.wait_for_unit("kapla.service")
-+
-+    resource = machine.succeed('echo "Hello world!" | kapla encode -')
-+    assert "Hello world!" in machine.succeed(f"kapla decode {resource.strip()}")
-+  '';
-+
-+  meta = {
-+    maintainers = [ lib.maintainers.sempiternal-aurora ];
-+    teams = [ lib.teams.ngi ];
-+  };
-+}
-diff --git a/pkgs/development/ocaml-modules/kapla/default.nix b/pkgs/development/ocaml-modules/kapla/default.nix
-index a83155e1664b..96d4b29860e6 100644
---- a/pkgs/development/ocaml-modules/kapla/default.nix
-+++ b/pkgs/development/ocaml-modules/kapla/default.nix
-@@ -3,6 +3,7 @@
-   buildDunePackage,
-   fetchFromCodeberg,
-   nix-update-script,
-+  nixosTests,
-   cmdliner,
-   bytesrw,
-   fmt,
-@@ -70,7 +71,12 @@ buildDunePackage (finalAttrs: {
-     csexp
-   ];
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    tests = {
-+      inherit (nixosTests) kapla;
-+    };
-+    updateScript = nix-update-script { };
-+  };
- 
-   meta = {
-     description = "ERIS block storage and transport";
+The PR's base branch is set to `master`, and this PR causes 510 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
