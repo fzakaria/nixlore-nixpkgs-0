@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] etlegacy-unwrapped: 2.84.0 -> 2.85.0
-Date: Mon, 24 Aug 2026 12:08:42 +0000
-Message-ID: <556027.c5394964515@nixpkgs.nixlore.dev>
-In-Reply-To: <556027@nixpkgs.nixlore.dev>
-References: <556027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] top-level/release.nix: use named constituents in aggregates
+Date: Mon, 24 Aug 2026 12:11:35 +0000
+Message-ID: <555622.c5394998244@nixpkgs.nixlore.dev>
+In-Reply-To: <555622@nixpkgs.nixlore.dev>
+References: <555622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556027#issuecomment-5394964515
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555622#issuecomment-5394998244
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build successful: https://github.com/drupol/nixpkgs-review-gha/actions/runs/32715515998/job/97395819991
+When evaluating whole nixpkgs:unstable, the time probably didn't go down too much, but RAM usage might have (it's harder to see the usage during previous eval of that jobset).
