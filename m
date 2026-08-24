@@ -1,47 +1,80 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] vivliostyle: 11.1.0 -> 11.2.0
-Date: Mon, 24 Aug 2026 09:34:22 +0000
-Message-ID: <556004.patch.67b6316252ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] introspectre: init at 1.13.5
+Date: Mon, 24 Aug 2026 09:34:23 +0000
+Message-ID: <556004.patch.90c0f0d18837@nixpkgs.nixlore.dev>
 In-Reply-To: <556004@nixpkgs.nixlore.dev>
 References: <556004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/67b6316252ec0361492e8379cc5029f182f4e188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/90c0f0d188375866e2b94fee4e05d87308b83ba1
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vivliostyle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Tool to scan graphql endpoint and find some vulnerabilities
 
-diff --git a/pkgs/by-name/vi/vivliostyle/package.nix b/pkgs/by-name/vi/vivliostyle/package.nix
-index ce6cc9feee04..d2be7d205052 100644
---- a/pkgs/by-name/vi/vivliostyle/package.nix
-+++ b/pkgs/by-name/vi/vivliostyle/package.nix
-@@ -22,13 +22,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vivliostyle";
--  version = "11.1.0";
-+  version = "11.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "vivliostyle";
-     repo = "vivliostyle-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rbb/av3amlLit7OjTc+S/pf1SrxEnsENQOArgnc7k3s=";
-+    hash = "sha256-AIzFccN9Q0qDe/x8gAGuVXFnzZNg9RIYB3y6Hm0mc+M=";
-   };
- 
-   patches = [
-@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-WPTCLAEWmD1TY84281TJCzp+mcjMFM5Xwf02s7U+M4U=";
-+    hash = "sha256-zgsbTUtkotQ07YP2JktiNRF2KLAbEdXGFzoNPwzcNjY=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/m3m0rydmp/Introspectre
+---
+ pkgs/by-name/in/introspectre/package.nix | 52 ++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/in/introspectre/package.nix
+
+diff --git a/pkgs/by-name/in/introspectre/package.nix b/pkgs/by-name/in/introspectre/package.nix
+new file mode 100644
+index 000000000000..0dd37646533c
+--- /dev/null
++++ b/pkgs/by-name/in/introspectre/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  fetchFromGitHub,
++  nix-update-script,
++  pkg-config,
++  rustPlatform,
++  sqlite,
++  versionCheckHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "introspectre";
++  version = "1.13.5";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "m3m0rydmp";
++    repo = "Introspectre";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-3wiVw51vHK1hrk6UUFIrUP7l3UkvFe1XSxVEvKZT9Ro=";
++  };
++
++  cargoHash = "sha256-FzNm9/iC7DTmMvGiV/SEWc2VXc0X3y9SYRhNWRd+NNU=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ sqlite ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  env = {
++    LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
++  };
++
++  checkFlags = [
++    "--skip=traffic::tests::session_headers_match_target_host_and_pick_auth_cookies"
++  ];
++
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Tool to scan graphql endpoint and find some vulnerabilities";
++    homepage = "https://github.com/m3m0rydmp/Introspectre";
++    changelog = "https://github.com/m3m0rydmp/Introspectre/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "introspectre";
++  };
++})
