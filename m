@@ -1,102 +1,42 @@
-From: "Cris Nguyen" <camnm.youthplus@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] paper-design: init at 0.5.5
-Date: Mon, 24 Aug 2026 15:53:51 +0000
-Message-ID: <556116.patch.988ba42053e4@nixpkgs.nixlore.dev>
-In-Reply-To: <556116@nixpkgs.nixlore.dev>
-References: <556116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plezy: 2.16.0 -> 2.17.0
+Date: Mon, 24 Aug 2026 15:55:26 +0000
+Message-ID: <556112.c5397801050@nixpkgs.nixlore.dev>
+In-Reply-To: <556112@nixpkgs.nixlore.dev>
+References: <556112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556116/commits/988ba42053e4b2f3d492182f0b8de1536879d4c3
-X-GitHub-Login: CrisAutomata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556112#issuecomment-5397801050
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/paper-design/package.nix | 77 ++++++++++++++++++++++++
- 1 file changed, 77 insertions(+)
- create mode 100644 pkgs/by-name/pa/paper-design/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/paper-design/package.nix b/pkgs/by-name/pa/paper-design/package.nix
-new file mode 100644
-index 000000000000..ee55d45838ad
---- /dev/null
-+++ b/pkgs/by-name/pa/paper-design/package.nix
-@@ -0,0 +1,77 @@
-+{
-+  appimageTools,
-+  asar,
-+  common-updater-scripts,
-+  curl,
-+  fetchurl,
-+  gnused,
-+  lib,
-+  writeShellApplication,
-+}:
-+
-+let
-+  pname = "paper-design";
-+  version = "0.5.5";
-+
-+  # The public download link always redirects to the newest build, so
-+  # pin ToDesktop's real per-build URL instead. Its build id isn't
-+  # derivable from the version, so updateScript replaces the whole URL.
-+  src = fetchurl {
-+    url = "https://download.todesktop.com/2601167vjw8xe/paper-desktop-0.5.5-build-2608248vduqftg0-x86_64.AppImage";
-+    hash = "sha256-Lrfs5NPbJpF7taUigNg8sICX774tVwF7MkJqNQR4iLw=";
-+  };
-+
-+  appimageContents = appimageTools.extract {
-+    inherit pname version src;
-+
-+    # Get rid of the autoupdater
-+    postExtract = ''
-+      ${lib.getExe asar} extract $out/resources/app.asar app
-+      sed -i 's/async isUpdateAvailable.*/async isUpdateAvailable(updateInfo) { return false;/g' app/node_modules/electron-updater/out/AppUpdater.js
-+      ${lib.getExe asar} pack app $out/resources/app.asar
-+    '';
-+  };
-+in
-+(appimageTools.wrapType2 {
-+  inherit pname version src;
-+
-+  extraInstallCommands = ''
-+    install -Dm444 ${appimageContents}/paper-desktop.desktop $out/share/applications/paper-design.desktop
-+    install -Dm444 ${appimageContents}/paper-desktop.png $out/share/icons/hicolor/1024x1024/apps/paper-design.png
-+    substituteInPlace $out/share/applications/paper-design.desktop \
-+      --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=paper-design %U' \
-+      --replace-fail 'Icon=paper-desktop' 'Icon=paper-design'
-+  '';
-+
-+  passthru.updateScript = writeShellApplication {
-+    name = "update-paper-design";
-+    runtimeInputs = [
-+      common-updater-scripts
-+      curl
-+      gnused
-+    ];
-+    text = ''
-+      feed="$(curl -sf https://download.todesktop.com/2601167vjw8xe/latest-linux.yml)"
-+      version="$(echo "$feed" | sed -n 's/^version: *//p')"
-+      path="$(echo "$feed" | sed -n 's/^path: *//p')"
-+      update-source-version paper-design "$version" "" \
-+        "https://download.todesktop.com/2601167vjw8xe/$path"
-+    '';
-+  };
-+
-+  meta = {
-+    description = "Native desktop client for a browser-based collaborative design tool";
-+    homepage = "https://paper.design";
-+    changelog = "https://paper.design/build-log";
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ crisautomata ];
-+    mainProgram = "paper-design";
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}).overrideAttrs
-+  {
-+    # wrapType2 extracts `src` itself for the runtime contents, ignoring
-+    # appimageContents above, so the autoupdater patch never took effect
-+    # without this override.
-+    contents = appimageContents;
-+  }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 556112`
+Commit: [`e769f224055acc09f5ac2d732e339352e185add0`](https://github.com/NixOS/nixpkgs/commit/e769f224055acc09f5ac2d732e339352e185add0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e769f224055acc09f5ac2d732e339352e185add0..pull/556112/head))
+Merge: [`2300f9d70dac62ea820521e751f36111bf82b0b5`](https://github.com/NixOS/nixpkgs/commit/2300f9d70dac62ea820521e751f36111bf82b0b5)
+
+Triggered by @BatteredBunny (52951851)
+Logs: https://github.com/BatteredBunny/nixpkgs-review-gha/actions/runs/32746730431/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- plezy
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- plezy
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- plezy
