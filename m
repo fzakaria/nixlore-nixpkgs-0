@@ -1,27 +1,15 @@
-From: "jcollie" <jcollie@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/23] netbox_4_6: init at 4.6.8
-Date: Sun, 23 Aug 2026 19:57:48 +0000
-Message-ID: <530025.rc3839453685@nixpkgs.nixlore.dev>
-In-Reply-To: <530025.rc3837611108@nixpkgs.nixlore.dev>
-References: <530025@nixpkgs.nixlore.dev> <530025.rc3837611108@nixpkgs.nixlore.dev>
+Date: Mon, 24 Aug 2026 14:09:28 +0000
+Message-ID: <530025.c5396399612@nixpkgs.nixlore.dev>
+In-Reply-To: <530025@nixpkgs.nixlore.dev>
+References: <530025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025#discussion_r3839453685
-X-GitHub-Login: jcollie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530025#issuecomment-5396399612
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netbox_4_6/package.nix b/pkgs/by-name/ne/netbox_4_6/package.nix
-> @@ -0,0 +1,149 @@
-> [...]
-> +    mkdocs-material-extensions
-> +    mkdocstrings
-> +    mkdocstrings-python
-> +  ];
-> +
-> +  postBuild = ''
-> +    PYTHONPATH=$PYTHONPATH:netbox/
-> +    ${py.interpreter} -m mkdocs build
-
-Done.
+Let's merge, thanks for your dedication, @jcollie!
