@@ -1,27 +1,15 @@
-From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
+From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gershwin-system: init at 0-unstable-2026-08-19
-Date: Mon, 24 Aug 2026 22:24:21 +0000
-Message-ID: <556229.rc3847963476@nixpkgs.nixlore.dev>
-In-Reply-To: <556229.rc3847925498@nixpkgs.nixlore.dev>
-References: <556229@nixpkgs.nixlore.dev> <556229.rc3847925498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mathematica: 15.0.0 -> 15.0.1
+Date: Mon, 24 Aug 2026 22:25:42 +0000
+Message-ID: <556237.r5013156116@nixpkgs.nixlore.dev>
+In-Reply-To: <556237@nixpkgs.nixlore.dev>
+References: <556237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556229#discussion_r3847963476
-X-GitHub-Login: OulipianSummer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556237#pullrequestreview-5013156116
+X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gershwin-system/package.nix b/pkgs/by-name/ge/gershwin-system/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  ];
-> +
-> +  buildPhase = ''
-> +    runHook preBuildPhase
-> +    export DESTDIR=$out
-> +    make
-> +    runHook postBuildPhase
-> +  '';
-
-Cool, this is way simpler than what I was trying to do.
+There already is https://github.com/NixOS/nixpkgs/pull/552015 which "just" needs someone with a committer status to push a button
