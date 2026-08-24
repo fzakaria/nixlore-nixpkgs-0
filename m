@@ -1,32 +1,19 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] goose-cli: 1.28.0 -> 1.47.0; goose-desktop: init at 1.47.0
-Date: Mon, 24 Aug 2026 08:56:27 +0000
-Message-ID: <511735.c5392903844@nixpkgs.nixlore.dev>
+Date: Mon, 24 Aug 2026 22:22:20 +0000
+Message-ID: <511735.r5013128746@nixpkgs.nixlore.dev>
 In-Reply-To: <511735@nixpkgs.nixlore.dev>
 References: <511735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511735#issuecomment-5392903844
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/511735#pullrequestreview-5013128746
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+The binaries work on my machine and the code looks good to me.
 
-Command: `nixpkgs-review pr 511735 --additional-package goose-desktop.tests.smoke`
-Commit: [`74ade165d7a039f9216757b497b964c9acaf6d2c`](https://github.com/NixOS/nixpkgs/commit/74ade165d7a039f9216757b497b964c9acaf6d2c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/74ade165d7a039f9216757b497b964c9acaf6d2c..pull/511735/head))
-Merge: [`f6bd61daaaf4bf7e73f47d6044f3ba8dab4e4149`](https://github.com/NixOS/nixpkgs/commit/f6bd61daaaf4bf7e73f47d6044f3ba8dab4e4149)
-
-Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/32699942713
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- goose-cli
-- goose-desktop
-- goose-desktop.tests.smoke
+Reviewed-by: justinlovinger <justinlovinger@users.noreply.github.com>
