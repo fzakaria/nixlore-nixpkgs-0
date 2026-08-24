@@ -1,17 +1,22 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] helium: init at 0.20.3
-Date: Mon, 24 Aug 2026 01:56:12 +0000
-Message-ID: <498572.c5389828609@nixpkgs.nixlore.dev>
-In-Reply-To: <498572@nixpkgs.nixlore.dev>
-References: <498572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud: direct pre-signed download link
+Date: Mon, 24 Aug 2026 03:54:32 +0000
+Message-ID: <498820.rc3840595442@nixpkgs.nixlore.dev>
+In-Reply-To: <498820.rc3832079064@nixpkgs.nixlore.dev>
+References: <498820@nixpkgs.nixlore.dev> <498820.rc3832079064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498572#issuecomment-5389828609
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498820#discussion_r3840595442
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can prepare a cached build if you'd like. I stopped running them after a while to save resources, since I thought this PR might be a long way off getting the reviews it needs.
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -214,6 +214,7 @@ let
+>                'use_ssl' => ${lib.boolToString s3.useSsl},
+>                ${lib.optionalString (s3.region != null) "'region' => '${s3.region}',"}
+>                'use_path_style' => ${lib.boolToString s3.usePathStyle},
+> +              'use_presigned_url' => ${lib.boolToString s3.usePresignedUrl},
 
-guessing it might be a vicious circle haha. at least for me, just seeing I'd have to build it took me out of testing it the other day. sharing it might get us some eyes
+It seems that I do not understand your question, then.
