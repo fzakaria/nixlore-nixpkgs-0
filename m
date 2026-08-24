@@ -1,72 +1,51 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim-unwrapped: 0.12.4 -> 0.12.5
-Date: Mon, 24 Aug 2026 13:30:57 +0000
-Message-ID: <556067.patch.6a96a4723c8e@nixpkgs.nixlore.dev>
-In-Reply-To: <556067@nixpkgs.nixlore.dev>
-References: <556067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ioquake3: fix riscv cross-compilation
+Date: Mon, 24 Aug 2026 13:31:59 +0000
+Message-ID: <556068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556067/commits/6a96a4723c8e3e170b6a504a01d789d2bc3eeedf
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556068
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/neovim/neovim/releases/tag/v0.12.5
----
- pkgs/by-name/ne/neovim-unwrapped/package.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+Manual backport of https://github.com/NixOS/nixpkgs/pull/550737
 
-diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-index f0482f3ad3e3..627b6f6e227d 100644
---- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
-+++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-@@ -20,7 +20,6 @@
-   procps ? null,
-   versionCheckHook,
-   nix-update-script,
--  writableTmpDirAsHomeHook,
-   wasmSupport ? false,
- }:
- 
-@@ -104,7 +103,7 @@ stdenv.mkDerivation (
-   in
-   {
-     pname = "neovim-unwrapped";
--    version = "0.12.4";
-+    version = "0.12.5";
- 
-     __structuredAttrs = true;
- 
-@@ -112,7 +111,7 @@ stdenv.mkDerivation (
-       owner = "neovim";
-       repo = "neovim";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-KSLFsrnoEOV712cnUtA8s4EoISp+ON36jslKxSvDthQ=";
-+      hash = "sha256-dpu2kncpm+2k+XR7qOEi4KeEy9a1E6X7kjf3s4AbcSo=";
-     };
- 
-     strictDeps = true;
-@@ -178,7 +177,14 @@ stdenv.mkDerivation (
-     # make oldtests too
-     checkPhase = ''
-       runHook preCheck
-+
-+      # tests listen socket gets created here. not using writableTmpDirAsHomeHook
-+      # as this path can be too long for the listen socket creation
-+      export XDG_RUNTIME_DIR="$NIX_BUILD_TOP/tests"
-+      mkdir -p "$XDG_RUNTIME_DIR"
-+
-       make functionaltest__treesitter
-+
-       runHook postCheck
-     '';
- 
-@@ -261,7 +267,6 @@ stdenv.mkDerivation (
-     nativeInstallCheckInputs = [
-       versionCheckHook
-       lua.pkgs.busted
--      writableTmpDirAsHomeHook
-       glibcLocales
- 
-       # needs git for vim.pack tests as well
+(cherry picked from commit 5252590203eca927b74d473481b94db0a8efeb97)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556068
+base-commit: 6e73fa5de9f19e775af3002d24bc9f90cd457086
