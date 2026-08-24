@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bubylou" <bubylou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oelint-adv: 9.10.3 -> 9.11.0
-Date: Mon, 24 Aug 2026 19:18:50 +0000
-Message-ID: <556152.merged.1787599130@nixpkgs.nixlore.dev>
-In-Reply-To: <556152@nixpkgs.nixlore.dev>
-References: <556152@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_vintagestory:_1.22.6_=E2=86=92_1.22.7?=
+Date: Mon, 24 Aug 2026 19:20:23 +0000
+Message-ID: <556157.c5400154909@nixpkgs.nixlore.dev>
+In-Reply-To: <556157@nixpkgs.nixlore.dev>
+References: <556157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556152
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556157#issuecomment-5400154909
+X-GitHub-Login: bubylou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8702cf358473e33f0b92bbc7ea7b1adcea7500b6.
+PR #553384 is already open for this.
