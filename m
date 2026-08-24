@@ -1,22 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] replaceVarsWith: enable strictDeps, enable structuredAttrs
-Date: Mon, 24 Aug 2026 22:20:51 +0000
-Message-ID: <552709.rc3847943425@nixpkgs.nixlore.dev>
-In-Reply-To: <552709.rc3847539945@nixpkgs.nixlore.dev>
-References: <552709@nixpkgs.nixlore.dev> <552709.rc3847539945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gimp2: drop
+Date: Mon, 24 Aug 2026 23:25:41 +0000
+Message-ID: <552743.c5402843137@nixpkgs.nixlore.dev>
+In-Reply-To: <552743@nixpkgs.nixlore.dev>
+References: <552743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552709#discussion_r3847943425
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552743#issuecomment-5402843137
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-> @@ -111,6 +111,8 @@
->      Users who must continue using ingress-nginx will now need to manually provide the rke2-images-ingress-nginx tarball.
->    - Future Removal: The ingress-nginx chart will not receive any additional updates and will be completely removed in v1.37 for community users.
->  
-> +- `replaceVarsWith` now enables `strictDeps` and `__structuredAttrs` and passing these attributes to the function is no longer allowed. By extension, `replaceVars` now also enables `strictDeps` and `__structuredAttrs`.
+> I thought gimp3 was supposed to work on darwin before we drop gimp2 as assumed in #411189
 
-Should we then also make it another bullet point since it technically pertains to another function?
+Yes, but considering we are removing gtk2 now, we should get rid of gimp2 before it becomes a blocker on further progress.
