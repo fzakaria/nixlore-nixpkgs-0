@@ -1,41 +1,24 @@
-From: =?utf-8?q?Annt=C3=B3in_Wilkinson?= <anntoin@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keymapper: 5.7.0 -> 5.7.1
-Date: Mon, 24 Aug 2026 20:13:17 +0000
-Message-ID: <556187.patch.46ca85c04db7@nixpkgs.nixlore.dev>
-In-Reply-To: <556187@nixpkgs.nixlore.dev>
-References: <556187@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] xrizer: add version.txt
+Date: Mon, 24 Aug 2026 20:13:28 +0000
+Message-ID: <556188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556187/commits/46ca85c04db71d5e2baa2f50872e0c0c07a05e71
-X-GitHub-Login: Anntoin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556188
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/houmain/keymapper/releases/tag/5.7.1
+Bot-based backport to `release-26.05`, triggered by a label in #554145.
 
-Assisted-by: Hermes:glm-5.2 [gh] [nix-build]
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/ke/keymapper/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ke/keymapper/package.nix b/pkgs/by-name/ke/keymapper/package.nix
-index c036305e036d..e7bb9ebf2478 100644
---- a/pkgs/by-name/ke/keymapper/package.nix
-+++ b/pkgs/by-name/ke/keymapper/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "keymapper";
--  version = "5.7.0";
-+  version = "5.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "houmain";
-     repo = "keymapper";
-     tag = finalAttrs.version;
--    hash = "sha256-w6QZlpONbJRY0PxbL1FyDMqG/y5DA7SzDbwobvpGB7o=";
-+    hash = "sha256-rHbhtcXRirpB2OL5Fh0wi3cjZ9IoyxzqrBNFsztorUo=";
-   };
- 
-   # all the following must be in nativeBuildInputs
+GitHub: https://github.com/NixOS/nixpkgs/pull/556188
+base-commit: 41ead07c0d6065b4a7b880a41faac8e83506450b
