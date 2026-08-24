@@ -1,27 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qovery-cli: 1.166.2 -> 1.167.1
-Date: Mon, 24 Aug 2026 22:34:06 +0000
-Message-ID: <556239.c5402402811@nixpkgs.nixlore.dev>
-In-Reply-To: <556239@nixpkgs.nixlore.dev>
-References: <556239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gershwin-system: init at 0-unstable-2026-08-19
+Date: Mon, 24 Aug 2026 22:36:42 +0000
+Message-ID: <556229.rc3848035251@nixpkgs.nixlore.dev>
+In-Reply-To: <556229.patch.4ade5a1a289c@nixpkgs.nixlore.dev>
+References: <556229@nixpkgs.nixlore.dev> <556229.patch.4ade5a1a289c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556239#issuecomment-5402402811
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556229#discussion_r3848035251
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ge/gershwin-system/package.nix b/pkgs/by-name/ge/gershwin-system/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  clangStdenv,
+> +  fetchFromGitHub,
+> +  gnustep-back,
+> +  lib,
+> +  wrapGNUstepAppsHook,
+> +}:
+> +
+> +clangStdenv.mkDerivation {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 556239`
-Commit: `dcfbd546b6f9de2999882381b2106806fa725ebc`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- qovery-cli
+okay, so last thing, why `clangStdenv` specifically?
+Taking the second suggestion, we can just:
+```suggestion
+stdenvNoCC.mkDerivation {
+```
