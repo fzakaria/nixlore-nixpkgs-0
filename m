@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kruziikrel13" <Kruziikrel13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powershell: 7.6.2 -> 7.6.3
-Date: Sat, 22 Aug 2026 22:23:41 +0000
-Message-ID: <532576.c5382912987@nixpkgs.nixlore.dev>
-In-Reply-To: <532576@nixpkgs.nixlore.dev>
-References: <532576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ncro: init at 2.4.0; init module
+Date: Mon, 24 Aug 2026 10:31:41 +0000
+Message-ID: <533027.c5393986079@nixpkgs.nixlore.dev>
+In-Reply-To: <533027@nixpkgs.nixlore.dev>
+References: <533027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532576#issuecomment-5382912987
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533027#issuecomment-5393986079
+X-GitHub-Login: Kruziikrel13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #555524
+I've been using the flake and modules from it for months to great effect.
+
+Possible to move this forward?
