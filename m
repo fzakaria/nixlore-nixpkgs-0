@@ -1,17 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] CONTRIBUTING.md: remove automation policy core team escalation path
-Date: Mon, 24 Aug 2026 09:40:23 +0000
-Message-ID: <550318.c5393412309@nixpkgs.nixlore.dev>
+Date: Mon, 24 Aug 2026 12:06:49 +0000
+Message-ID: <550318.c5394943388@nixpkgs.nixlore.dev>
 In-Reply-To: <550318@nixpkgs.nixlore.dev>
 References: <550318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550318#issuecomment-5393412309
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550318#issuecomment-5394943388
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> cc @NixOS/documentation-team – this has been pointing to a 404 for a while now.
-
-What exactly points to 404?
+The link being removed.
