@@ -1,80 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] introspectre: init at 1.13.5
-Date: Mon, 24 Aug 2026 09:34:23 +0000
-Message-ID: <556004.patch.90c0f0d18837@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] python3Packages.iamdata: 0.1.202608271 -> 0.1.202608291
+Date: Mon, 24 Aug 2026 09:34:24 +0000
+Message-ID: <556004.patch.fa8cfb807a81@nixpkgs.nixlore.dev>
 In-Reply-To: <556004@nixpkgs.nixlore.dev>
 References: <556004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/90c0f0d188375866e2b94fee4e05d87308b83ba1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/fa8cfb807a81f01962ebb7f5e0e9fb454f494d50
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tool to scan graphql endpoint and find some vulnerabilities
+Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202608271...v0.1.202608291
 
-https://github.com/m3m0rydmp/Introspectre
+Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202608291
 ---
- pkgs/by-name/in/introspectre/package.nix | 52 ++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/in/introspectre/package.nix
+ pkgs/development/python-modules/iamdata/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/in/introspectre/package.nix b/pkgs/by-name/in/introspectre/package.nix
-new file mode 100644
-index 000000000000..0dd37646533c
---- /dev/null
-+++ b/pkgs/by-name/in/introspectre/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  pkg-config,
-+  rustPlatform,
-+  sqlite,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "introspectre";
-+  version = "1.13.5";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "m3m0rydmp";
-+    repo = "Introspectre";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-3wiVw51vHK1hrk6UUFIrUP7l3UkvFe1XSxVEvKZT9Ro=";
-+  };
-+
-+  cargoHash = "sha256-FzNm9/iC7DTmMvGiV/SEWc2VXc0X3y9SYRhNWRd+NNU=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [ sqlite ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  env = {
-+    LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
-+  };
-+
-+  checkFlags = [
-+    "--skip=traffic::tests::session_headers_match_target_host_and_pick_auth_cookies"
-+  ];
-+
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Tool to scan graphql endpoint and find some vulnerabilities";
-+    homepage = "https://github.com/m3m0rydmp/Introspectre";
-+    changelog = "https://github.com/m3m0rydmp/Introspectre/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "introspectre";
-+  };
-+})
+diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
+index 0a51397d13a5..6c972f1db2c7 100644
+--- a/pkgs/development/python-modules/iamdata/default.nix
++++ b/pkgs/development/python-modules/iamdata/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "iamdata";
+-  version = "0.1.202608271";
++  version = "0.1.202608291";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "cloud-copilot";
+     repo = "iam-data-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-i+6Ot7DBsybZONiYc9oHaGjasNkYWxaNZl/u8vVcpz0=";
++    hash = "sha256-SuoWa7ZOuY89GgOKjscYEtiNst7Dv0jO3dm24kGpAd8=";
+   };
+ 
+   __darwinAllowLocalNetworking = true;
