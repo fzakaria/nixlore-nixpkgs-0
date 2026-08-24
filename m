@@ -1,15 +1,19 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wezterm: 0-unstable-2026-08-12 -> 0-unstable-2026-08-23
-Date: Mon, 24 Aug 2026 13:26:39 +0000
-Message-ID: <556044.c5395870061@nixpkgs.nixlore.dev>
-In-Reply-To: <556044@nixpkgs.nixlore.dev>
-References: <556044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hedgedoc: 1.11.1 -> 1.12.0
+Date: Mon, 24 Aug 2026 13:26:45 +0000
+Message-ID: <555958.r5008300806@nixpkgs.nixlore.dev>
+In-Reply-To: <555958@nixpkgs.nixlore.dev>
+References: <555958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556044#issuecomment-5395870061
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555958#pullrequestreview-5008300806
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Tested on an 26.05 instance, works.
+
+Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
