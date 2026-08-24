@@ -1,17 +1,15 @@
-From: "jherland" <jherland@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.comet-ml: 3.58.4 -> 3.58.5
-Date: Mon, 24 Aug 2026 08:51:20 +0000
-Message-ID: <554846.r5006068100@nixpkgs.nixlore.dev>
-In-Reply-To: <554846@nixpkgs.nixlore.dev>
-References: <554846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.expression: init at 5.6.0, add to litellm proxy dependency
+Date: Mon, 24 Aug 2026 08:51:47 +0000
+Message-ID: <555030.merged.1787561507@nixpkgs.nixlore.dev>
+In-Reply-To: <555030@nixpkgs.nixlore.dev>
+References: <555030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554846#pullrequestreview-5006068100
-X-GitHub-Login: jherland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555030
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jherland <jherland@users.noreply.github.com>
+Merged into master as 432724c94f152e92dd3308bf021d4e35101ea44c.
