@@ -1,17 +1,15 @@
-From: "motiejus" <motiejus@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] undocker: fix upstream URL
-Date: Mon, 24 Aug 2026 19:49:07 +0000
-Message-ID: <556172.r5011916765@nixpkgs.nixlore.dev>
-In-Reply-To: <556172@nixpkgs.nixlore.dev>
-References: <556172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.shiboken6: don't propagate shiboken6-generator
+Date: Mon, 24 Aug 2026 19:50:18 +0000
+Message-ID: <556150.c5400493034@nixpkgs.nixlore.dev>
+In-Reply-To: <556150@nixpkgs.nixlore.dev>
+References: <556150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556172#pullrequestreview-5011916765
-X-GitHub-Login: motiejus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556150#issuecomment-5400493034
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: motiejus <motiejus@users.noreply.github.com>
+Actually, why the hell are you rebuilding qtwebengine anyway.
