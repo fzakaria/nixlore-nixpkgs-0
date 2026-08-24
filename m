@@ -1,55 +1,41 @@
-From: "Anntoin" <Anntoin@users.noreply.github.com>
+From: =?utf-8?q?Annt=C3=B3in_Wilkinson?= <anntoin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keymapper: 5.7.0 -> 5.7.1
-Date: Mon, 24 Aug 2026 20:13:16 +0000
-Message-ID: <556187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keymapper: 5.7.0 -> 5.7.1
+Date: Mon, 24 Aug 2026 20:13:17 +0000
+Message-ID: <556187.patch.46ca85c04db7@nixpkgs.nixlore.dev>
+In-Reply-To: <556187@nixpkgs.nixlore.dev>
+References: <556187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556187/commits/46ca85c04db71d5e2baa2f50872e0c0c07a05e71
 X-GitHub-Login: Anntoin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-keymapper: 5.7.0 -> 5.7.1
-
 https://github.com/houmain/keymapper/releases/tag/5.7.1
 
-### Fixed
-
-- Fixed latency of `keymapperctl` actions on Linux ([#383](https://github.com/houmain/keymapper/discussions/383)).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Hermes:glm-5.2 [gh] [nix-build]
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556187
-base-commit: 32f785c1d48e0a3557e4c23a5d88eff1d3a81ace
+ pkgs/by-name/ke/keymapper/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ke/keymapper/package.nix b/pkgs/by-name/ke/keymapper/package.nix
+index c036305e036d..e7bb9ebf2478 100644
+--- a/pkgs/by-name/ke/keymapper/package.nix
++++ b/pkgs/by-name/ke/keymapper/package.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "keymapper";
+-  version = "5.7.0";
++  version = "5.7.1";
+ 
+   src = fetchFromGitHub {
+     owner = "houmain";
+     repo = "keymapper";
+     tag = finalAttrs.version;
+-    hash = "sha256-w6QZlpONbJRY0PxbL1FyDMqG/y5DA7SzDbwobvpGB7o=";
++    hash = "sha256-rHbhtcXRirpB2OL5Fh0wi3cjZ9IoyxzqrBNFsztorUo=";
+   };
+ 
+   # all the following must be in nativeBuildInputs
