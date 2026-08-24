@@ -1,23 +1,27 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cherry-studio: 1.9.11 -> 2.2.3
-Date: Mon, 24 Aug 2026 11:24:45 +0000
-Message-ID: <554221.rc3842997252@nixpkgs.nixlore.dev>
-In-Reply-To: <554221.patch.31c6c6666ac7@nixpkgs.nixlore.dev>
-References: <554221@nixpkgs.nixlore.dev> <554221.patch.31c6c6666ac7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-pages.services.default: init
+Date: Mon, 24 Aug 2026 11:49:39 +0000
+Message-ID: <554366.rc3843168983@nixpkgs.nixlore.dev>
+In-Reply-To: <554366.rc3842780480@nixpkgs.nixlore.dev>
+References: <554366@nixpkgs.nixlore.dev> <554366.rc3842780480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554221#discussion_r3842997252
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554366#discussion_r3843168983
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/cherry-studio/package.nix b/pkgs/by-name/ch/cherry-studio/package.nix
-> @@ -3,9 +3,9 @@
->    stdenv,
->    fetchFromGitHub,
->    fetchPnpmDeps,
-> -  electron_40,
-> +  electron_41,
+> diff --git a/pkgs/by-name/gi/git-pages/service.nix b/pkgs/by-name/gi/git-pages/service.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +      pages = lib.mkOptionDefault "tcp/0.0.0.0:${toString cfg.port}";
+> +      caddy = lib.mkOptionDefault (
+> +        if cfg.caddyPort == null then "-" else "tcp/0.0.0.0:${toString cfg.caddyPort}"
+> +      );
+> +      metrics = lib.mkOptionDefault (
+> +        if cfg.metricsPort == null then "-" else "tcp/0.0.0.0:${toString cfg.metricsPort}"
+> +      );
+> +    };
 
-Electron 41 will be marked as insecure soon. See #555100.
+Thanks for pointing to this, I dropped these options.
