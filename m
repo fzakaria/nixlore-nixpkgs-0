@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "obvionaoe" <obvionaoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.opensnitch-ebpf: fix build with kernel >= 7.2
-Date: Mon, 24 Aug 2026 21:43:58 +0000
-Message-ID: <554144.c5401768240@nixpkgs.nixlore.dev>
-In-Reply-To: <554144@nixpkgs.nixlore.dev>
-References: <554144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlogi: 0.6.25 -> 0.7.1
+Date: Mon, 24 Aug 2026 23:16:20 +0000
+Message-ID: <554233.c5402767570@nixpkgs.nixlore.dev>
+In-Reply-To: <554233@nixpkgs.nixlore.dev>
+References: <554233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554144#issuecomment-5401768240
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554233#issuecomment-5402767570
+X-GitHub-Login: obvionaoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #556226
+Hi. does this implement the openlogi-agent on darwin now? Because when I installed it I had to bundle the agent myself
