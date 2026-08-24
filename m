@@ -1,15 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gerbera: 3.0.0 -> 3.2.1
-Date: Mon, 24 Aug 2026 18:50:17 +0000
-Message-ID: <555878.c5399822464@nixpkgs.nixlore.dev>
-In-Reply-To: <555878@nixpkgs.nixlore.dev>
-References: <555878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvgm: 0-unstable-2026-08-11 -> 0-unstable-2026-08-18
+Date: Mon, 24 Aug 2026 18:51:20 +0000
+Message-ID: <555783.merged.1787597480@nixpkgs.nixlore.dev>
+In-Reply-To: <555783@nixpkgs.nixlore.dev>
+References: <555783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555878#issuecomment-5399822464
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555783
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-anyway wouldn't it be better to instead patch it by applying https://github.com/gerbera/gerbera/pull/3889 like gentoo https://gitweb.gentoo.org/repo/gentoo.git/tree/net-misc/gerbera/gerbera-3.2.1.ebuild
+Merged into master as 6d4ba4b7dff04afa04b1df9ae8c8567edc5c71eb.
