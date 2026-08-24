@@ -1,46 +1,47 @@
-From: "Tyce Herrman" <Tyce.Herrman@pm.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.expiring-dict: disable flaky tests on Darwin
-Date: Mon, 24 Aug 2026 16:02:27 +0000
-Message-ID: <556118.patch.e90d82447eb9@nixpkgs.nixlore.dev>
-In-Reply-To: <556118@nixpkgs.nixlore.dev>
-References: <556118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nixos/tests/gitea: lots of clean up, reduce resource usage a lot
+Date: Mon, 24 Aug 2026 16:02:54 +0000
+Message-ID: <556119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556118/commits/e90d82447eb997c2c978f6f83a8bc967605a3528
-X-GitHub-Login: TyceHerrman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556119
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Codex (GPT-5)
----
- .../python-modules/expiring-dict/default.nix           | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/python-modules/expiring-dict/default.nix b/pkgs/development/python-modules/expiring-dict/default.nix
-index 5da8b3aff24f..4e12f819729d 100644
---- a/pkgs/development/python-modules/expiring-dict/default.nix
-+++ b/pkgs/development/python-modules/expiring-dict/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchPypi,
-   setuptools,
-@@ -26,6 +27,15 @@ buildPythonPackage (finalAttrs: {
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-+  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Flaky real-time assertions: https://github.com/dparker2/py-expiring-dict/issues/5
-+    "test_class_ttl"
-+    "test_set_ttl"
-+    "test_class_ttl_twice"
-+    "test_class_reset_ttl_with_reinsert"
-+    "test_class_ttl_reinsert_after_delete"
-+  ];
-+
-   meta = {
-     description = "Python dict with TTL support for auto-expiring caches";
-     homepage = "https://github.com/dparker2/py-expiring-dict";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556119
+base-commit: b0b5526bb11051b8026b1be69620fb2f29f00739
