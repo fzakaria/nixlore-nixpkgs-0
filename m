@@ -1,19 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: discord: cannot use custom updater endpoints
-Date: Mon, 24 Aug 2026 01:23:19 +0000
-Message-ID: <519923.c5389654988@nixpkgs.nixlore.dev>
-In-Reply-To: <519923@nixpkgs.nixlore.dev>
-References: <519923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.3.13 -> 1.4.0
+Date: Mon, 24 Aug 2026 05:19:18 +0000
+Message-ID: <519796.c5391045741@nixpkgs.nixlore.dev>
+In-Reply-To: <519796@nixpkgs.nixlore.dev>
+References: <519796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519923#issuecomment-5389654988
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519796#issuecomment-5391045741
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fxzzi glad to hear it works and that you're enjoying Nixcord too! Unfortunately, I'll be traveling again (like today), so I'll be pretty busy
+> I think this could maybe be combined with #555390. It might be worth checking that one out to see if the two PRs can help each other.
 
-I'm still not sure how upstreamable this is (there may be a better approach, and I need to look into it more)
-
-If you have any ideas on your side, let me know!
+Sure, I would prefer #555390.
