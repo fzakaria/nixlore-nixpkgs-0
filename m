@@ -1,35 +1,39 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python3Packages.gflanguages: no longer disable tests
-Date: Mon, 24 Aug 2026 09:34:11 +0000
-Message-ID: <556004.patch.fbc6d0dc6ae7@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python3Packages.plac: 1.4.5 -> 1.4.6
+Date: Mon, 24 Aug 2026 09:34:12 +0000
+Message-ID: <556004.patch.a343ba049056@nixpkgs.nixlore.dev>
 In-Reply-To: <556004@nixpkgs.nixlore.dev>
 References: <556004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/fbc6d0dc6ae7b9ae00f81d7fec256c08fc01c687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/a343ba049056b186e7850fd9bb9d1c681257e22e
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/gflanguages/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/development/python-modules/plac/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gflanguages/default.nix b/pkgs/development/python-modules/gflanguages/default.nix
-index 162a8b14f118..8367305b78f9 100644
---- a/pkgs/development/python-modules/gflanguages/default.nix
-+++ b/pkgs/development/python-modules/gflanguages/default.nix
-@@ -52,12 +52,6 @@ buildPythonPackage (finalAttrs: {
+diff --git a/pkgs/development/python-modules/plac/default.nix b/pkgs/development/python-modules/plac/default.nix
+index 96209787144f..37825a4ed7f9 100644
+--- a/pkgs/development/python-modules/plac/default.nix
++++ b/pkgs/development/python-modules/plac/default.nix
+@@ -7,14 +7,14 @@
  
-   pythonImportsCheck = [ "gflanguages" ];
+ buildPythonPackage (finalAttrs: {
+   pname = "plac";
+-  version = "1.4.5";
++  version = "1.4.6";
+   format = "setuptools";
  
--  disabledTests = [
--    # AssertionError
--    "test_exemplars_are_in_script"
--    "test_sample_texts_are_in_script"
--  ];
--
-   meta = {
-     description = "Python library for Google Fonts language metadata";
-     homepage = "https://github.com/googlefonts/lang";
+   src = fetchFromGitHub {
+     owner = "ialbert";
+     repo = "plac";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GcPZ9Ufr2NU+95XZRVgB0+cKGAc17kIYxuxYvWiq//4=";
++    hash = "sha256-5bYQaZwojGSsfVvF4gkYczpUF77IdptFq1wG2vA4km4=";
+   };
+ 
+   # tests are broken, see https://github.com/ialbert/plac/issues/74
