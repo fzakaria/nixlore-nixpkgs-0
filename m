@@ -1,45 +1,80 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.4.83 -> 0.4.87
-Date: Mon, 24 Aug 2026 19:53:38 +0000
-Message-ID: <556182.patch.a694622116a1@nixpkgs.nixlore.dev>
-In-Reply-To: <556182@nixpkgs.nixlore.dev>
-References: <556182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zennotes-desktop: 2.36.0 -> 2.39.0
+Date: Mon, 24 Aug 2026 19:53:51 +0000
+Message-ID: <556176.r5011958275@nixpkgs.nixlore.dev>
+In-Reply-To: <556176@nixpkgs.nixlore.dev>
+References: <556176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556182/commits/a694622116a1c5142ea8e363a54824937fa96226
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556176#pullrequestreview-5011958275
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flyctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/fl/flyctl/package.nix b/pkgs/by-name/fl/flyctl/package.nix
-index e4ab147aa1a7..9f86a98eef11 100644
---- a/pkgs/by-name/fl/flyctl/package.nix
-+++ b/pkgs/by-name/fl/flyctl/package.nix
-@@ -12,7 +12,7 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.4.83";
-+  version = "0.4.87";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-@@ -22,11 +22,11 @@ buildGoModule rec {
-       cd "$out"
-       git rev-parse HEAD > COMMIT
-     '';
--    hash = "sha256-VqgSZqy4SfQi47tIj6MQ3BnAyFBv+PzTomegC4iU8HQ=";
-+    hash = "sha256-rvI9M4BDsll9ZoQgrRXQvXivKSe0NRrbAinXQ3w5RdE=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-4URp7oJokRhhnxJ6z1k6lv/Y7rjdLvg2r4eIjQN/wN4=";
-+  vendorHash = "sha256-N7lNBaT6DLroK0219d+lWy+APrAJqUqOFCeacBIqB8c=";
- 
-   subPackages = [ "." ];
- 
+## :white_check_mark: `nixpkgs-review` result for [#556176](https://github.com/NixOS/nixpkgs/pull/556176)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b38d73c`](https://github.com/Defelo/nixpkgs-review-gha/commit/b38d73c4d81c470e3a08c805a2fc8bfc145c6257))
+
+Command: `nixpkgs-review pr 556176`
+Commit: [`cbeaaf4ddac70f2f2ccef8940c8e248839764aca`](https://github.com/NixOS/nixpkgs/commit/cbeaaf4ddac70f2f2ccef8940c8e248839764aca) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cbeaaf4ddac70f2f2ccef8940c8e248839764aca..pull/556176/head))
+Merge: [`026540a3dbcdf8b6757b42a08f1225075d0eceda`](https://github.com/NixOS/nixpkgs/commit/026540a3dbcdf8b6757b42a08f1225075d0eceda)
+
+Logs: https://github.com/ShowhyT/nixpkgs-review-gha/actions/runs/32770273598/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://builds.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    builds.cachix.org-1:628RFN/JZH6b09pwud65gIAvYg9oGIEGIqNPy8cDRU4=
+  ' \
+  /nix/store/hvv3anmgfw9xfrrrgwhaqangd74fs5jw-zennotes-desktop-2.37.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://builds.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    builds.cachix.org-1:628RFN/JZH6b09pwud65gIAvYg9oGIEGIqNPy8cDRU4=
+  ' \
+  /nix/store/q1qap3r75lwgbc9rkisc2mq83jvcb7q2-zennotes-desktop-2.37.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://builds.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    builds.cachix.org-1:628RFN/JZH6b09pwud65gIAvYg9oGIEGIqNPy8cDRU4=
+  ' \
+  /nix/store/9wmjpxxfdknf27jj33070xp5a43rhyqz-zennotes-desktop-2.37.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zennotes-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zennotes-desktop
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- zennotes-desktop
+
+Reviewed-by: ShowhyT <ShowhyT@users.noreply.github.com>
