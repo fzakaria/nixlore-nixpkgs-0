@@ -1,27 +1,15 @@
-From: "KangaZero" <KangaZero@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctags-lsp: 0.10.2 -> 0.11.0
-Date: Mon, 24 Aug 2026 04:31:59 +0000
-Message-ID: <555931.c5390760894@nixpkgs.nixlore.dev>
-In-Reply-To: <555931@nixpkgs.nixlore.dev>
-References: <555931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stats: 3.0.6 -> 3.0.13
+Date: Mon, 24 Aug 2026 04:32:21 +0000
+Message-ID: <555873.merged.1787545941@nixpkgs.nixlore.dev>
+In-Reply-To: <555873@nixpkgs.nixlore.dev>
+References: <555873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555931#issuecomment-5390760894
-X-GitHub-Login: KangaZero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555873
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 555931`
-Commit: `bb5db0c3d54b1f3bdd1e57d479fdc85b8e23ae5a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ctags-lsp
+Merged into master as 4098eb03f6dc7b10da37c7f4e70330ab97564abd.
