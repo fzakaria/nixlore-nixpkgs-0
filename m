@@ -1,37 +1,53 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] splayer-next: init at 1.1.0, drop splayer
-Date: Mon, 24 Aug 2026 03:00:29 +0000
-Message-ID: <555925.c5390197957@nixpkgs.nixlore.dev>
-In-Reply-To: <555925@nixpkgs.nixlore.dev>
-References: <555925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zig.fetchDeps: allows empty hash
+Date: Mon, 24 Aug 2026 03:01:16 +0000
+Message-ID: <555927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555925#issuecomment-5390197957
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555927
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Allows using empty hash (`hash = ""`) with `zig.fetchDeps`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+Previously Nix refuses to eval `zig.fetchDeps { hash = ""; }`, which is a pattern that may be used to obtain the real hash.
 
-Command: `nixpkgs-review pr 555925`
-Commit: [`eb1139869f51e03bad4881868f22c398c93ef164`](https://github.com/NixOS/nixpkgs/commit/eb1139869f51e03bad4881868f22c398c93ef164) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb1139869f51e03bad4881868f22c398c93ef164..pull/555925/head))
-Merge: [`f9815b30ad456a57ef82e3142337710eca302dd1`](https://github.com/NixOS/nixpkgs/commit/f9815b30ad456a57ef82e3142337710eca302dd1)
+This follows [`fetchPnpmDeps`](https://github.com/NixOS/nixpkgs/blob/be06364c33c061d7edadcf02cc6fd5bad98eb09e/pkgs/build-support/node/fetch-pnpm-deps/default.nix#L41-L48).
 
-Logs: https://github.com/ccicnce113424/nixpkgs-review-gha/actions/runs/32684112895/attempts/1
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- splayer-next
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- splayer-next
+GitHub: https://github.com/NixOS/nixpkgs/pull/555927
+base-commit: 152684047026dbe86c28f4da1aaffe285a729489
