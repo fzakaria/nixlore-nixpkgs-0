@@ -1,37 +1,34 @@
 From: "Leon Klingele" <git@leonklingele.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] go_1_27: 1.27rc3 -> 1.27.0
-Date: Mon, 24 Aug 2026 14:04:29 +0000
-Message-ID: <556082.patch.e81a26137db2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] go_latest: 1.26 -> 1.27
+Date: Mon, 24 Aug 2026 14:04:30 +0000
+Message-ID: <556082.patch.e10ea552ae4e@nixpkgs.nixlore.dev>
 In-Reply-To: <556082@nixpkgs.nixlore.dev>
 References: <556082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556082/commits/e81a26137db240d89931dd55db7e6f3f8cee8c33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556082/commits/e10ea552ae4e25bd79d3281a9a9416b5bc9452df
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 30a8631bb18996a3cf754344f31f1a49050e56b9)
+(cherry picked from commit a3117e4331589e8b12949f78276a009d92c5b3e6)
 ---
- pkgs/development/compilers/go/1.27.nix | 4 ++--
+ pkgs/top-level/all-packages.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/go/1.27.nix b/pkgs/development/compilers/go/1.27.nix
-index b6a0efa1040e..afa36cce9880 100644
---- a/pkgs/development/compilers/go/1.27.nix
-+++ b/pkgs/development/compilers/go/1.27.nix
-@@ -25,11 +25,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "go";
--  version = "1.27rc3";
-+  version = "1.27.0";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 47eb955a7d66..b6fdafbb32ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7311,8 +7311,8 @@ with pkgs;
+   go = go_1_26;
+   buildGoModule = buildGo126Module;
  
-   src = fetchurl {
-     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-6eIO3RcgCV+RCWluljpmBp0/bUjQDrk4jIiM4GYx31w=";
-+    hash = "sha256-cAJAPXzERSnvbSb2mkSBgmM5Xq18FsBaWAiuBH6+sOU=";
-   };
+-  go_latest = go_1_26;
+-  buildGoLatestModule = buildGo126Module;
++  go_latest = go_1_27;
++  buildGoLatestModule = buildGo127Module;
  
-   strictDeps = true;
+   go_1_25 = callPackage ../development/compilers/go/1.25.nix { };
+   buildGo125Module = callPackage ../build-support/go/module.nix {
