@@ -1,10 +1,12 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] music-assistant: disable another test on aarch64-linux
-Date: Mon, 24 Aug 2026 00:04:09 +0000
-Message-ID: <555902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] music-assistant: disable another test on aarch64-linux
+Date: Mon, 24 Aug 2026 00:04:10 +0000
+Message-ID: <555902.patch.973ab186477b@nixpkgs.nixlore.dev>
+In-Reply-To: <555902@nixpkgs.nixlore.dev>
+References: <555902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555902/commits/973ab186477bc8b13ebb76561bd48f9bc28c94d2
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -137,40 +139,31 @@ tests/providers/smart_fades/test_provider.py::test_digital_silence_yields_finite
 ERROR tests/providers/smart_fades/test_provider.py::test_digital_silence_yields_finite_spectral_centroid - RuntimeError: failed to initialize QNNPACK
 = 3216 passed, 7 skipped, 6 deselected, 3 warnings, 1 error in 557.60s (0:09:17) =
 ```
-And now: `===== 3216 passed, 7 skipped, 7 deselected, 1 warning in 563.60s (0:09:23) =====`
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555902
-base-commit: 63eb9d82d12f59caa6080277feb484dc72c99c4e
+ pkgs/by-name/mu/music-assistant/package.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
+index e4998cd491db..9d1957a107de 100644
+--- a/pkgs/by-name/mu/music-assistant/package.nix
++++ b/pkgs/by-name/mu/music-assistant/package.nix
+@@ -310,15 +310,11 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+     "tests/benchmarks/test_bench_helpers.py"
+     # timing sensitive
+     "tests/controllers/music/test_music_migrations.py::test_migrate_database_backfills_external_id_lookup"
+-  ];
+-
+-  disabledTests = lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
++  ]
++  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+     # RuntimeError: failed to initialize QNNPACK
+-    "test_beat_detection"
+-    "test_digital_silence_yields_finite_spectral_centroid"
+-    "test_extended_analysis_fields"
+-    "test_finalize_returns_audio_analysis_data"
+-    "test_finalize_returns_none_on_early_exit"
++    # TODO: revisit with 2.11.0
++    "tests/providers/smart_fades/test_provider.py"
+   ];
+ 
+   pythonImportsCheck = [ "music_assistant" ];
