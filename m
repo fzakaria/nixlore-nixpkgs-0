@@ -1,10 +1,12 @@
-From: "daanturo" <daanturo@users.noreply.github.com>
+From: "Dan" <daanturo@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "tree-sitter-grammars.tree-sitter-regex: 0.25.0 -> 1.0.0" (revert the confusing downgrade)
-Date: Mon, 24 Aug 2026 11:44:37 +0000
-Message-ID: <556046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "tree-sitter-grammars.tree-sitter-regex: 0.25.0 -> 1.0.0"
+Date: Mon, 24 Aug 2026 11:44:38 +0000
+Message-ID: <556046.patch.25492ec67eee@nixpkgs.nixlore.dev>
+In-Reply-To: <556046@nixpkgs.nixlore.dev>
+References: <556046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556046/commits/25492ec67eee1a6359fc73b7253f68082c43a9ba
 X-GitHub-Login: daanturo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,42 +14,30 @@ Content-Transfer-Encoding: 8bit
 
 This reverts commit fba4f879eb658676a2c0943b1bde77db4225f10f.
 
-v1.0.0 is actually older than 0.20.0 to 0.25.0!
+v1.0.0 is actually older than 0.20.0..0.25.0!
 
-https://github.com/tree-sitter/tree-sitter-regex/tags: v1.0.0 released on 2023-07, v0.20.0 on 2023-07, v0.25.0 on 2025-09.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Hythera <87016780+Hythera@users.noreply.github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556046
-base-commit: aab1f6e3b9fa2ab400580b251ef82cc7118a403d
+ pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+index b4e4c2e39960..9b77c61f9966 100644
+--- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
++++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+@@ -2300,9 +2300,13 @@
+   };
+ 
+   regex = {
+-    version = "1.0.0";
++    # Note: if you see an attempt to update tree-sitter-regex to version 1.0.0,
++    # check if https://github.com/tree-sitter/tree-sitter-regex/tags is actually
++    # a recent version. After v1.0.0, tree-sitter-regex confusingly released
++    # v0.20.0, v0.21.0, etc.
++    version = "0.25.0";
+     url = "github:tree-sitter/tree-sitter-regex";
+-    hash = "sha256-3D+LOWRUamAdbegVfWD5yFcCjBucthPogOL/zWR78PY=";
++    hash = "sha256-bR0K6SR19QuQwDUic+CJ69VQTSGqry5a5IOpPTVJFlo=";
+     meta = {
+       license = lib.licenses.mit;
+     };
