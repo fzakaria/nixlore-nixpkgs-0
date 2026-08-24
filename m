@@ -1,49 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.schema-salad: 8.9.20260327095315 -> 8.10.20260814121804, python3Packages.cwl-utils: 0.42 -> 0.43
-Date: Mon, 24 Aug 2026 18:41:54 +0000
-Message-ID: <556151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.schema-salad: 8.9.20260327095315 -> 8.10.20260814121804
+Date: Mon, 24 Aug 2026 18:41:55 +0000
+Message-ID: <556151.patch.713cc4f2f46e@nixpkgs.nixlore.dev>
+In-Reply-To: <556151@nixpkgs.nixlore.dev>
+References: <556151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556151/commits/713cc4f2f46e173ac6d5ba7ce566e0fac03fafd8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/common-workflow-language/cwl-utils/releases/tag/v0.43
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/common-workflow-language/schema_salad/releases/tag/8.10.20260814121804
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556151
-base-commit: 44dbbdb8b14b01732e67e84ecb0070877b7ef3e9
+ pkgs/development/python-modules/schema-salad/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/schema-salad/default.nix b/pkgs/development/python-modules/schema-salad/default.nix
+index cecebf5fdc9e..36114982860a 100644
+--- a/pkgs/development/python-modules/schema-salad/default.nix
++++ b/pkgs/development/python-modules/schema-salad/default.nix
+@@ -21,14 +21,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "schema-salad";
+-  version = "8.9.20260327095315";
++  version = "8.10.20260814121804";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "common-workflow-language";
+     repo = "schema_salad";
+     tag = version;
+-    hash = "sha256-j3jevOMsNHT9+HI/8MD4MUwj+IHUisKMs/OA5wpweao=";
++    hash = "sha256-82124Xb4fOl0CjaE/FVbf8V1adtVw2dVpifql6xUB2k=";
+   };
+ 
+   pythonRelaxDeps = [ "mistune" ];
+@@ -37,8 +37,7 @@ buildPythonPackage rec {
+     substituteInPlace setup.py \
+       --replace-fail 'pytest_runner + ["setuptools_scm>=8.0.4,<11"]' '["setuptools_scm"]'
+     substituteInPlace pyproject.toml \
+-      --replace-fail '"setuptools_scm[toml]>=8.0.4,<11"' '"setuptools_scm[toml]"' \
+-      --replace-fail "mypy[mypyc]==1.19.1" "mypy"
++      --replace-fail '"setuptools_scm[toml]>=8.0.4,<11"' '"setuptools_scm[toml]"'
+     sed -i "/black>=/d" pyproject.toml
+   '';
+ 
