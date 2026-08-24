@@ -1,15 +1,17 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "redianthus" <redianthus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/upki: symlink upki config file in etc
-Date: Mon, 24 Aug 2026 01:04:23 +0000
-Message-ID: <554750.c5389554073@nixpkgs.nixlore.dev>
-In-Reply-To: <554750@nixpkgs.nixlore.dev>
-References: <554750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages: remove dead code
+Date: Mon, 24 Aug 2026 04:22:56 +0000
+Message-ID: <554979.r5004522798@nixpkgs.nixlore.dev>
+In-Reply-To: <554979@nixpkgs.nixlore.dev>
+References: <554979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554750#issuecomment-5389554073
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554979#pullrequestreview-5004522798
+X-GitHub-Login: redianthus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess I need to be listed as a module maintainer for nixpkgs-ci to allow that label.
+Approved.
+
+Reviewed-by: redianthus <redianthus@users.noreply.github.com>
