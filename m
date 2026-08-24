@@ -1,17 +1,30 @@
-From: "AhmedAmrNabil" <AhmedAmrNabil@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbc-parser-cpp: init at 0.5.0
-Date: Mon, 24 Aug 2026 13:44:24 +0000
-Message-ID: <555793.rc3844020943@nixpkgs.nixlore.dev>
-In-Reply-To: <555793.rc3842881422@nixpkgs.nixlore.dev>
-References: <555793@nixpkgs.nixlore.dev> <555793.rc3842881422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wezterm: 0-unstable-2026-08-12 -> 0-unstable-2026-08-23
+Date: Mon, 24 Aug 2026 13:45:35 +0000
+Message-ID: <556044.c5396107826@nixpkgs.nixlore.dev>
+In-Reply-To: <556044@nixpkgs.nixlore.dev>
+References: <556044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555793#discussion_r3844020943
-X-GitHub-Login: AhmedAmrNabil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556044#issuecomment-5396107826
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/db/dbc-parser-cpp/0002-fix-testcase-aarch64.patch b/pkgs/by-name/db/dbc-parser-cpp/0002-fix-testcase-aarch64.patch
+@yvnth wants to merge this PR.
 
-done: https://github.com/LinuxDevon/dbc_parser_cpp/pull/36
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: yvnth is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: yvnth is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
