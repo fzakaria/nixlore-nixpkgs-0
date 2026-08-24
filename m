@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xk6: 1.4.9 -> 1.4.11
-Date: Mon, 24 Aug 2026 18:16:51 +0000
-Message-ID: <555441.merged.1787595411@nixpkgs.nixlore.dev>
-In-Reply-To: <555441@nixpkgs.nixlore.dev>
-References: <555441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.remotezip: 0.12.3 -> 0.12.5
+Date: Mon, 24 Aug 2026 18:17:11 +0000
+Message-ID: <555445.merged.1787595431@nixpkgs.nixlore.dev>
+In-Reply-To: <555445@nixpkgs.nixlore.dev>
+References: <555445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555445
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac6bf0bf1c9485d603b6f0e3260bbfeacc030b8d.
+Merged into master as 90f9d2f315e39fa88114f5294ece7368e1eaf785.
