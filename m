@@ -1,34 +1,71 @@
-From: "pancho horrillo" <pancho@pancho.name>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc/rl-2611: add Emacs 31.1
-Date: Mon, 24 Aug 2026 11:15:58 +0000
-Message-ID: <556042.patch.47a4ab7a9669@nixpkgs.nixlore.dev>
-In-Reply-To: <556042@nixpkgs.nixlore.dev>
-References: <556042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aiothreads: init at 1.1.1, python3Packages.aiomisc: 17.10.3 -> 18.0.26
+Date: Mon, 24 Aug 2026 11:16:11 +0000
+Message-ID: <556037.c5394438327@nixpkgs.nixlore.dev>
+In-Reply-To: <556037@nixpkgs.nixlore.dev>
+References: <556037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556042/commits/47a4ab7a966902f2fde313cb7e77ce1b967a6173
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556037#issuecomment-5394438327
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2611.section.md | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index 962a303c1a83..51c0a4e2ccb7 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -16,6 +16,11 @@
-   +nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
-   ```
- 
-+- Emacs has been updated to 31.1.
-+  This introduces some backwards‐incompatible changes; see the NEWS for details.
-+  NEWS can be viewed from Emacs by typing `C-h n`, or by clicking `Help->Emacs News` from the menu bar.
-+  It can also be browsed [online](https://cgit.git.savannah.gnu.org/cgit/emacs.git/tree/etc/NEWS?h=emacs-31).
-+
- - `sing-box` now supports NaïveProxy outbounds.
- 
- ## Backward Incompatibilities {#sec-nixpkgs-release-26.11-incompatibilities}
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 556037`
+Commit: `d43bc5bd7ed5bf6252b77237e0b48a5bc421bfd6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 45 packages built:
+
+- calendar-cli
+- errands
+- gtg
+- ha-mcp
+- mcp-nixos
+- music-assistant
+- open-web-calendar
+- oterm
+- pdf-mcp
+- prefect
+- python313Packages.aiofile
+- python313Packages.aiomisc
+- python313Packages.aiomisc-pytest
+- python313Packages.aiothreads
+- python313Packages.caio
+- python313Packages.caldav
+- python313Packages.caldav_2
+- python313Packages.fastmcp
+- python313Packages.ha-mcp
+- python313Packages.niquests
+- python313Packages.prefect
+- python313Packages.py-key-value-aio
+- python313Packages.pydocket
+- python313Packages.pylitterbot
+- python313Packages.urllib3-future
+- python313Packages.velbus-aio
+- python314Packages.aiofile
+- python314Packages.aiomisc
+- python314Packages.aiomisc-pytest
+- python314Packages.aiothreads
+- python314Packages.caio
+- python314Packages.caldav
+- python314Packages.caldav_2
+- python314Packages.fastmcp
+- python314Packages.ha-mcp
+- python314Packages.niquests
+- python314Packages.prefect
+- python314Packages.py-key-value-aio
+- python314Packages.pydocket
+- python314Packages.pylitterbot
+- python314Packages.urllib3-future
+- python314Packages.velbus-aio
+- tests.home-assistant-components.caldav
+- tests.home-assistant-components.litterrobot
+- tests.home-assistant-components.velbus
