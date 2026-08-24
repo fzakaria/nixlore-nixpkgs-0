@@ -1,17 +1,29 @@
-From: "edoars" <edoars@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxKernel.packages.linux_7_2.evdi
-Date: Mon, 24 Aug 2026 08:29:33 +0000
-Message-ID: <554981.c5392631700@nixpkgs.nixlore.dev>
-In-Reply-To: <554981@nixpkgs.nixlore.dev>
-References: <554981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.expression: init at 5.6.0, add to litellm proxy dependency
+Date: Mon, 24 Aug 2026 08:37:32 +0000
+Message-ID: <555030.c5392712973@nixpkgs.nixlore.dev>
+In-Reply-To: <555030@nixpkgs.nixlore.dev>
+References: <555030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554981#issuecomment-5392631700
-X-GitHub-Login: edoars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555030#issuecomment-5392712973
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Upgrading to [evdi 1.15.0](https://github.com/DisplayLink/evdi/releases/tag/v1.15.0) should fix this.
+## `nixpkgs-review` result
 
-It still fails with v1.15.0. There is an upstream fix in https://github.com/DisplayLink/evdi/pull/592. I opened #555981 to update to 1.15.0 and include that fix.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555030`
+Commit: `6c8a3f4710cd72941cb9634e509e286db7f32484`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- litellm
+- python313Packages.expression
+- python314Packages.expression
