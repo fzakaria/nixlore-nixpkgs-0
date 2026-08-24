@@ -1,82 +1,54 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.bbpb: init at 1.4.2
-Date: Mon, 24 Aug 2026 22:28:29 +0000
-Message-ID: <556240.patch.4562afa2f13f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] time-decode: 9.0.0 -> 10.4.0
+Date: Mon, 24 Aug 2026 22:28:30 +0000
+Message-ID: <556240.patch.e22c712c178d@nixpkgs.nixlore.dev>
 In-Reply-To: <556240@nixpkgs.nixlore.dev>
 References: <556240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556240/commits/4562afa2f13f61eb98dce8134c5b9e4bae0721ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556240/commits/e22c712c178d2202e2bdb5ea72d340f09879aeec
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Library for working with protobuf messages without a protobuf
-type definition
-
-https://pypi.org/project/bbpb
+Changelog: https://github.com/digitalsleuth/time_decode/releases/tag/v10.4.0
 ---
- .../python-modules/bbpb/default.nix           | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/bbpb/default.nix
+ pkgs/by-name/ti/time-decode/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bbpb/default.nix b/pkgs/development/python-modules/bbpb/default.nix
-new file mode 100644
-index 000000000000..e92544a0a68b
---- /dev/null
-+++ b/pkgs/development/python-modules/bbpb/default.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  nix-update-script,
-+  poetry-core,
-+  six,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "bbpb";
-+  version = "1.4.2";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchPypi {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-A0RpkbxQDPyd0gSebMlImXnhV8Xst5PieTarPVedNJY=";
-+  };
-+
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [ six ];
-+
-+  pythonImportsCheck = [ "blackboxprotobuf" ];
-+
-+  # Would require to switch to GitHub as source
-+  doCheck = false;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Library for working with protobuf messages without a protobuf type definition";
-+    homepage = "https://pypi.org/project/bbpb";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 23dc7623b151..2f1e98da4130 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2231,6 +2231,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/ti/time-decode/package.nix b/pkgs/by-name/ti/time-decode/package.nix
+index 931c72f481ae..5b821396eb3a 100644
+--- a/pkgs/by-name/ti/time-decode/package.nix
++++ b/pkgs/by-name/ti/time-decode/package.nix
+@@ -6,23 +6,26 @@
  
-   bbox = callPackage ../development/python-modules/bbox { };
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "time-decode";
+-  version = "9.0.0";
++  version = "10.4.0";
+   pyproject = true;
  
-+  bbpb = callPackage ../development/python-modules/bbpb { };
-+
-   bc-detect-secrets = callPackage ../development/python-modules/bc-detect-secrets { };
+   src = fetchFromGitHub {
+     owner = "digitalsleuth";
+     repo = "time_decode";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-kydH5WN2PELq6YnoSBFRsyVnxL+0r09WxXuqFANXuNs=";
++    hash = "sha256-MZ876fQ1Si3P+OOaO7G3uQY7WGcTQMryig5rM4nvGrc=";
+   };
  
-   bc-jsonpath-ng = callPackage ../development/python-modules/bc-jsonpath-ng { };
+-  nativeBuildInputs = with python3.pkgs; [ setuptools ];
++  build-system = with python3.pkgs; [ setuptools ];
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  dependencies = with python3.pkgs; [
++    bbpb
+     colorama
+     juliandate
++    prettytable
+     pyqt6
+     python-dateutil
++    python-ulid
+     pytz
+     tzdata
+   ];
