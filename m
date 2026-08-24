@@ -1,45 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] foks: 0.1.8 -> 0.1.9
-Date: Mon, 24 Aug 2026 05:07:30 +0000
-Message-ID: <555954.patch.83b329f826c5@nixpkgs.nixlore.dev>
-In-Reply-To: <555954@nixpkgs.nixlore.dev>
-References: <555954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.8.3 -> 1.9.0
+Date: Mon, 24 Aug 2026 05:09:31 +0000
+Message-ID: <555763.c5390985158@nixpkgs.nixlore.dev>
+In-Reply-To: <555763@nixpkgs.nixlore.dev>
+References: <555763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555954/commits/83b329f826c543a8f71e179f91033c93e2d06daa
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555763#issuecomment-5390985158
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 45cec779fb71e524e79abae0ceab612bff05705e)
----
- pkgs/by-name/fo/foks/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fo/foks/package.nix b/pkgs/by-name/fo/foks/package.nix
-index e2fc73f21d2b..104916aeeae0 100644
---- a/pkgs/by-name/fo/foks/package.nix
-+++ b/pkgs/by-name/fo/foks/package.nix
-@@ -19,7 +19,7 @@ let
- in
- buildGoModule (finalAttrs: {
-   inherit pname;
--  version = "0.1.8";
-+  version = "0.1.9";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -28,10 +28,10 @@ buildGoModule (finalAttrs: {
-     owner = "foks-proj";
-     repo = "go-foks";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JY0ec+LNRQf0S8gTeazvQhvQ7LRM3zz1qvopGPaKM1k=";
-+    hash = "sha256-HnxMcYGb0fyGkZd1hRhQvb0eInay+/t8/cgI/SDlR24=";
-   };
- 
--  vendorHash = "sha256-W0lyLy7k3xin8VSdxNgeh1FpHprOKIDduHIW3Oqk1LY=";
-+  vendorHash = "sha256-vI4MzpjCCtNnd0pv3MgDpttslUUk6JU/wcp+QTcZqgw=";
- 
-   postPatch = ''
-     cd ./server/web/templates
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555763`
+Commit: `12ad6e8c08beac733db4577587780d0ea401cec6`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- matrix-tuwunel
