@@ -1,47 +1,48 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.stemming: migrate to pyproject
-Date: Mon, 24 Aug 2026 22:12:08 +0000
-Message-ID: <556235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.stemming: migrate to pyproject
+Date: Mon, 24 Aug 2026 22:12:09 +0000
+Message-ID: <556235.patch.f050c03b63e4@nixpkgs.nixlore.dev>
+In-Reply-To: <556235@nixpkgs.nixlore.dev>
+References: <556235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556235/commits/f050c03b63e488a341c943a875d5632eb4aa073d
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556235
-base-commit: 8cd54073dfbbf543d1cb98aef38214de71768ebe
+ pkgs/development/python-modules/stemming/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/python-modules/stemming/default.nix b/pkgs/development/python-modules/stemming/default.nix
+index a5eaf6714d3b..59a82280ef96 100644
+--- a/pkgs/development/python-modules/stemming/default.nix
++++ b/pkgs/development/python-modules/stemming/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  setuptools,
+ }:
+ let
+   pname = "stemming";
+@@ -9,7 +10,7 @@ let
+ in
+ buildPythonPackage {
+   inherit version pname;
+-  format = "setuptools";
++  pyproject = true;
+ 
+   # Pypi source package doesn't contain tests
+   src = fetchFromGitHub {
+@@ -19,6 +20,8 @@ buildPythonPackage {
+     hash = "sha256-wnmBCbxnCZ9mN1J7sLcN7OynMcvqgAnhEgpAwW2/xz4=";
+   };
+ 
++  build-system = [ setuptools ];
++
+   pythonImportsCheck = [ "stemming" ];
+ 
+   meta = {
