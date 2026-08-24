@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-mcp-server: 1.9.0 -> 1.10.1
-Date: Mon, 24 Aug 2026 19:16:39 +0000
-Message-ID: <556053.merged.1787598999@nixpkgs.nixlore.dev>
-In-Reply-To: <556053@nixpkgs.nixlore.dev>
-References: <556053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp-bin: 12.16.4 -> 12.17.0
+Date: Mon, 24 Aug 2026 19:16:53 +0000
+Message-ID: <555978.c5400113910@nixpkgs.nixlore.dev>
+In-Reply-To: <555978@nixpkgs.nixlore.dev>
+References: <555978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556053
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555978#issuecomment-5400113910
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 524b64340c811061692ce9d752e30f2672baa87f.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-555978-to-release-26.05 origin/release-26.05
+cd .worktree/backport-555978-to-release-26.05
+git switch --create backport-555978-to-release-26.05
+git cherry-pick -x c5720b68a128a227bc7fa7d96dc6171b587d24d5
+```
