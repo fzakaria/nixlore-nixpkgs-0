@@ -1,17 +1,17 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "AhmedAmrNabil" <AhmedAmrNabil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fasd: reinit at 2.0.0
-Date: Mon, 24 Aug 2026 13:34:35 +0000
-Message-ID: <555799.r5008337533@nixpkgs.nixlore.dev>
-In-Reply-To: <555799@nixpkgs.nixlore.dev>
-References: <555799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbc-parser-cpp: init at 0.5.0
+Date: Mon, 24 Aug 2026 13:44:24 +0000
+Message-ID: <555793.rc3844020943@nixpkgs.nixlore.dev>
+In-Reply-To: <555793.rc3842881422@nixpkgs.nixlore.dev>
+References: <555793@nixpkgs.nixlore.dev> <555793.rc3842881422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555799#pullrequestreview-5008337533
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555793#discussion_r3844020943
+X-GitHub-Login: AhmedAmrNabil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/db/dbc-parser-cpp/0002-fix-testcase-aarch64.patch b/pkgs/by-name/db/dbc-parser-cpp/0002-fix-testcase-aarch64.patch
 
-Hey Aaron, thanks for (re)adding this package.  I left a couple notes that will help modernize this package some.
+done: https://github.com/LinuxDevon/dbc_parser_cpp/pull/36
