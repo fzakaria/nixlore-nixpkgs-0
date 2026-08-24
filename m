@@ -1,22 +1,17 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.aiohomekit: 4.0.0 -> 4.0.1
-Date: Mon, 24 Aug 2026 20:10:58 +0000
-Message-ID: <556097.rc3847078618@nixpkgs.nixlore.dev>
-In-Reply-To: <556097.patch.859b899f80c7@nixpkgs.nixlore.dev>
-References: <556097@nixpkgs.nixlore.dev> <556097.patch.859b899f80c7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_doc/hooks:_mention_that_writableTmpDirAsHomeHoo?= =?utf-8?q?k_can_be_used_in_speci=E2=80=A6?=
+Date: Mon, 24 Aug 2026 20:12:35 +0000
+Message-ID: <556075.r5012117524@nixpkgs.nixlore.dev>
+In-Reply-To: <556075@nixpkgs.nixlore.dev>
+References: <556075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556097#discussion_r3847078618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556075#pullrequestreview-5012117524
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiohomekit/default.nix b/pkgs/development/python-modules/aiohomekit/default.nix
+Approved.
 
-> *Drop commentjson dep since it does not work with Python 3.15*
-- https://github.com/Jc2k/aiohomekit/releases/tag/4.0.1
-
-```suggestion
-
-```
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
