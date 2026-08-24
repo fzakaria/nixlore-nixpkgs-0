@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] thunderbird-153-unwrapped: 153.0.1esr -> 153.1.0esr
-Date: Mon, 24 Aug 2026 12:06:32 +0000
-Message-ID: <555967.c5394940315@nixpkgs.nixlore.dev>
-In-Reply-To: <555967@nixpkgs.nixlore.dev>
-References: <555967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] etlegacy-unwrapped: 2.84.0 -> 2.85.0
+Date: Mon, 24 Aug 2026 12:08:42 +0000
+Message-ID: <556027.c5394964515@nixpkgs.nixlore.dev>
+In-Reply-To: <556027@nixpkgs.nixlore.dev>
+References: <556027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555967#issuecomment-5394940315
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556027#issuecomment-5394964515
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems to work fine for me.
+Build successful: https://github.com/drupol/nixpkgs-review-gha/actions/runs/32715515998/job/97395819991
