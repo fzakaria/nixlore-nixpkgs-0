@@ -1,94 +1,98 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] python3Packages.azure-mgmt-resource-subscriptions: init at 1.0.0
-Date: Mon, 24 Aug 2026 09:34:27 +0000
-Message-ID: <556004.patch.fb36d759e875@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] azurefox: init at 1.5.0
+Date: Mon, 24 Aug 2026 09:34:28 +0000
+Message-ID: <556004.patch.2384b261c38b@nixpkgs.nixlore.dev>
 In-Reply-To: <556004@nixpkgs.nixlore.dev>
 References: <556004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/fb36d759e87510596731d9902ac09499b948c4ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/2384b261c38b6f1ae6a394a85625345485d8d693
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../default.nix                               | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 57 insertions(+)
- create mode 100644 pkgs/development/python-modules/azure-mgmt-resource-subscriptions/default.nix
+Azure situational awareness and management-plane reconnaissance tool
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-resource-subscriptions/default.nix b/pkgs/development/python-modules/azure-mgmt-resource-subscriptions/default.nix
+https://github.com/TacoRocket/AzureFox
+---
+ pkgs/by-name/az/azurefox/package.nix | 70 ++++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/az/azurefox/package.nix
+
+diff --git a/pkgs/by-name/az/azurefox/package.nix b/pkgs/by-name/az/azurefox/package.nix
 new file mode 100644
-index 000000000000..2ac00472bd85
+index 000000000000..4c46a8f7310b
 --- /dev/null
-+++ b/pkgs/development/python-modules/azure-mgmt-resource-subscriptions/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/by-name/az/azurefox/package.nix
+@@ -0,0 +1,70 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  azure-mgmt-core,
-+  azure-common,
-+  isodate,
-+  setuptools,
-+  typing-extensions,
-+  azure-cli,
++  python3Packages,
++  fetchFromGitHub,
++  nix-update-script,
 +}:
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "azure-mgmt-resource-subscriptions";
-+  version = "1.0.0";
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "azurefox";
++  version = "1.5.0";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    pname = "azure_mgmt_resource_subscriptions";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-jBJRxU70+phR/M9KrlMA9Nq9MZNXeDFSuTD9lh9NBOs=";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "TacoRocket";
++    repo = "AzureFox";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Uyw5+tD/+jucgKKihBeVP0AJY7hUf0Sk2776rbTTrRE=";
 +  };
 +
-+  build-system = [ setuptools ];
++  pythonRelaxDeps = true;
 +
-+  dependencies = [
-+    azure-common
-+    azure-mgmt-core
-+    isodate
-+    typing-extensions
++  build-system = with python3Packages; [ setuptools ];
++
++  dependencies = with python3Packages; [
++    azure-identity
++    azure-keyvault-secrets
++    azure-mgmt-apimanagement
++    azure-mgmt-authorization
++    azure-mgmt-automation
++    azure-mgmt-compute
++    azure-mgmt-containerregistry
++    azure-mgmt-containerservice
++    azure-mgmt-keyvault
++    azure-mgmt-mysqlflexibleservers
++    azure-mgmt-network
++    azure-mgmt-postgresqlflexibleservers
++    azure-mgmt-resource
++    azure-mgmt-resource-deployments
++    azure-mgmt-resource-subscriptions
++    azure-mgmt-sql
++    azure-mgmt-storage
++    azure-mgmt-web
++    certifi
++    pydantic
++    pyyaml
++    rich
++    six
++    typer
 +  ];
 +
-+  # Module has no tests
-+  doCheck = false;
-+
-+  pythonNamespaces = [
-+    "azure.mgmt"
-+    "azure.mgmt.resource"
++  nativeCheckInputs = with python3Packages; [
++    pytest-cov-stub
++    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [
-+    "azure.mgmt.resource.subscriptions"
-+    "azure.mgmt.resource.subscriptions.models"
-+  ];
++  pythonImportsCheck = [ "azurefox" ];
++
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Microsoft Azure SDK for Python";
-+    homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/resources/azure-mgmt-resource-subscriptions";
-+    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-resource-subscriptions_${finalAttrs.version}/sdk/resources/azure-mgmt-resource-subscriptions/CHANGELOG.md";
++    description = "Azure situational awareness and management-plane reconnaissance tool";
++    homepage = "https://github.com/TacoRocket/AzureFox";
++    changelog = "https://github.com/TacoRocket/AzureFox/blob/${finalAttrs.src.rev}/CHANGELOG.md";
 +    license = lib.licenses.mit;
-+    maintainers = azure-cli.meta.maintainers;
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "azurefox";
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7866ac047f7b..219095db991c 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2000,6 +2000,10 @@ self: super: with self; {
-     callPackage ../development/python-modules/azure-mgmt-resource-deploymentstacks
-       { };
- 
-+  azure-mgmt-resource-subscriptions =
-+    callPackage ../development/python-modules/azure-mgmt-resource-subscriptions
-+      { };
-+
-   azure-mgmt-resource-templatespecs =
-     callPackage ../development/python-modules/azure-mgmt-resource-templatespecs
-       { };
