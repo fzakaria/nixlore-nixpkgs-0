@@ -1,340 +1,145 @@
 From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixosTests.netbox: migrate to runTest
-Date: Mon, 24 Aug 2026 18:00:53 +0000
-Message-ID: <556140.patch.435605260bd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] netbox: add pkg test that base requirements are satisfied
+Date: Mon, 24 Aug 2026 18:00:54 +0000
+Message-ID: <556140.patch.5e24be15cb17@nixpkgs.nixlore.dev>
 In-Reply-To: <556140@nixpkgs.nixlore.dev>
 References: <556140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556140/commits/435605260bd13a41c42025f4c4d89fb1869d5008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556140/commits/5e24be15cb17706f6ed698bcf8f2f296e92a38e1
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The test doesn't necessarily have to pass, but at least we have a way of
+knowing when we don't respect upstream's dependencies requirements.
 ---
- nixos/tests/all-tests.nix               |   2 +-
- nixos/tests/web-apps/netbox/default.nix | 280 ++++++++++++------------
- 2 files changed, 138 insertions(+), 144 deletions(-)
+ pkgs/by-name/ne/netbox/package.nix            | 18 +++++
+ .../ne/netbox/test-netbox-requirements.py     | 81 +++++++++++++++++++
+ 2 files changed, 99 insertions(+)
+ create mode 100644 pkgs/by-name/ne/netbox/test-netbox-requirements.py
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 4085550e7d67..02ed0d9ed077 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1177,7 +1177,7 @@ in
-   nebula.reload = runTest ./nebula/reload.nix;
-   neo4j = runTest ./neo4j.nix;
-   netbird = runTest ./netbird.nix;
--  netbox = handleTest ./web-apps/netbox/default.nix { };
-+  netbox = runTest ./web-apps/netbox/default.nix;
-   netdata = runTest ./netdata.nix;
-   netfoil = runTest ./netfoil.nix;
-   netplan = runTest ./netplan.nix;
-diff --git a/nixos/tests/web-apps/netbox/default.nix b/nixos/tests/web-apps/netbox/default.nix
-index 00c2711548e8..f69eb85cf72e 100644
---- a/nixos/tests/web-apps/netbox/default.nix
-+++ b/nixos/tests/web-apps/netbox/default.nix
-@@ -1,3 +1,4 @@
-+{ lib, pkgs, ... }:
+diff --git a/pkgs/by-name/ne/netbox/package.nix b/pkgs/by-name/ne/netbox/package.nix
+index 14c01ff4dc22..ef87de172a6e 100644
+--- a/pkgs/by-name/ne/netbox/package.nix
++++ b/pkgs/by-name/ne/netbox/package.nix
+@@ -6,6 +6,8 @@
+   plugins ? _ps: [ ],
+   nixosTests,
+   nix-update-script,
++  runCommand,
++  writers,
+ }:
  let
-   ldapDomain = "example.org";
-   ldapSuffix = "dc=example,dc=org";
-@@ -9,162 +10,155 @@ let
-   testPassword = "verySecure";
-   testGroup = "netbox-users";
- in
--import ../../make-test-python.nix (
--  { lib, pkgs, ... }:
--  {
--    name = "netbox";
--
--    meta = with lib.maintainers; {
--      maintainers = [
--        minijackson
--      ];
--    };
-+{
-+  name = "netbox";
- 
--    skipTypeCheck = true;
-+  meta.maintainers = with lib.maintainers; [ minijackson ];
- 
--    containers.machine = {
--      boot.kernelParams = [
--        # helps debugging seccomp filter issues
--        "audit=1"
--      ];
--      services.netbox = {
--        enable = true;
-+  skipTypeCheck = true;
- 
--        nginx = {
--          enable = true;
--          hostname = "localhost";
--        };
-+  containers.machine = {
-+    boot.kernelParams = [
-+      # helps debugging seccomp filter issues
-+      "audit=1"
-+    ];
-+    services.netbox = {
-+      enable = true;
- 
--        ldapConfigFile = pkgs.writeText "ldap_config.py" ''
--          import ldap
--          from django_auth_ldap.config import LDAPSearch, PosixGroupType
-+      nginx = {
-+        enable = true;
-+        hostname = "localhost";
-+      };
- 
--          AUTH_LDAP_SERVER_URI = "ldap://localhost/"
-+      ldapConfigFile = pkgs.writeText "ldap_config.py" ''
-+        import ldap
-+        from django_auth_ldap.config import LDAPSearch, PosixGroupType
- 
--          AUTH_LDAP_USER_SEARCH = LDAPSearch(
--              "ou=accounts,ou=posix,${ldapSuffix}",
--              ldap.SCOPE_SUBTREE,
--              "(uid=%(user)s)",
--          )
-+        AUTH_LDAP_SERVER_URI = "ldap://localhost/"
- 
--          AUTH_LDAP_GROUP_SEARCH = LDAPSearch(
--              "ou=groups,ou=posix,${ldapSuffix}",
--              ldap.SCOPE_SUBTREE,
--              "(objectClass=posixGroup)",
--          )
--          AUTH_LDAP_GROUP_TYPE = PosixGroupType()
-+        AUTH_LDAP_USER_SEARCH = LDAPSearch(
-+            "ou=accounts,ou=posix,${ldapSuffix}",
-+            ldap.SCOPE_SUBTREE,
-+            "(uid=%(user)s)",
-+        )
- 
--          # Mirror LDAP group assignments.
--          AUTH_LDAP_MIRROR_GROUPS = True
-+        AUTH_LDAP_GROUP_SEARCH = LDAPSearch(
-+            "ou=groups,ou=posix,${ldapSuffix}",
-+            ldap.SCOPE_SUBTREE,
-+            "(objectClass=posixGroup)",
-+        )
-+        AUTH_LDAP_GROUP_TYPE = PosixGroupType()
- 
--          # For more granular permissions, we can map LDAP groups to Django groups.
--          AUTH_LDAP_FIND_GROUP_PERMS = True
--        '';
--      };
-+        # Mirror LDAP group assignments.
-+        AUTH_LDAP_MIRROR_GROUPS = True
- 
--      # Adapted from the sssd-ldap NixOS test
--      services.openldap = {
--        enable = true;
--        settings = {
--          children = {
--            "cn=schema".includes = [
--              "${pkgs.openldap}/etc/schema/core.ldif"
--              "${pkgs.openldap}/etc/schema/cosine.ldif"
--              "${pkgs.openldap}/etc/schema/inetorgperson.ldif"
--              "${pkgs.openldap}/etc/schema/nis.ldif"
--            ];
--            "olcDatabase={1}mdb" = {
--              attrs = {
--                objectClass = [
--                  "olcDatabaseConfig"
--                  "olcMdbConfig"
--                ];
--                olcDatabase = "{1}mdb";
--                olcDbDirectory = "/var/lib/openldap/db";
--                olcSuffix = ldapSuffix;
--                olcRootDN = "cn=${ldapRootUser},${ldapSuffix}";
--                olcRootPW = ldapRootPassword;
--              };
-+        # For more granular permissions, we can map LDAP groups to Django groups.
-+        AUTH_LDAP_FIND_GROUP_PERMS = True
-+      '';
-+    };
-+
-+    # Adapted from the sssd-ldap NixOS test
-+    services.openldap = {
-+      enable = true;
-+      settings = {
-+        children = {
-+          "cn=schema".includes = [
-+            "${pkgs.openldap}/etc/schema/core.ldif"
-+            "${pkgs.openldap}/etc/schema/cosine.ldif"
-+            "${pkgs.openldap}/etc/schema/inetorgperson.ldif"
-+            "${pkgs.openldap}/etc/schema/nis.ldif"
-+          ];
-+          "olcDatabase={1}mdb" = {
-+            attrs = {
-+              objectClass = [
-+                "olcDatabaseConfig"
-+                "olcMdbConfig"
-+              ];
-+              olcDatabase = "{1}mdb";
-+              olcDbDirectory = "/var/lib/openldap/db";
-+              olcSuffix = ldapSuffix;
-+              olcRootDN = "cn=${ldapRootUser},${ldapSuffix}";
-+              olcRootPW = ldapRootPassword;
-             };
-           };
-         };
--        declarativeContents = {
--          ${ldapSuffix} = ''
--            dn: ${ldapSuffix}
--            objectClass: top
--            objectClass: dcObject
--            objectClass: organization
--            o: ${ldapDomain}
--
--            dn: ou=posix,${ldapSuffix}
--            objectClass: top
--            objectClass: organizationalUnit
--
--            dn: ou=accounts,ou=posix,${ldapSuffix}
--            objectClass: top
--            objectClass: organizationalUnit
--
--            dn: uid=${testUser},ou=accounts,ou=posix,${ldapSuffix}
--            objectClass: person
--            objectClass: posixAccount
--            userPassword: ${testPassword}
--            homeDirectory: /home/${testUser}
--            uidNumber: 1234
--            gidNumber: 1234
--            cn: ""
--            sn: ""
--
--            dn: ou=groups,ou=posix,${ldapSuffix}
--            objectClass: top
--            objectClass: organizationalUnit
--
--            dn: cn=${testGroup},ou=groups,ou=posix,${ldapSuffix}
--            objectClass: posixGroup
--            gidNumber: 2345
--            memberUid: ${testUser}
--          '';
--        };
-       };
--
--      users.users.nginx.extraGroups = [ "netbox" ];
--
--      networking.firewall.allowedTCPPorts = [ 80 ];
-+      declarativeContents = {
-+        ${ldapSuffix} = ''
-+          dn: ${ldapSuffix}
-+          objectClass: top
-+          objectClass: dcObject
-+          objectClass: organization
-+          o: ${ldapDomain}
-+
-+          dn: ou=posix,${ldapSuffix}
-+          objectClass: top
-+          objectClass: organizationalUnit
-+
-+          dn: ou=accounts,ou=posix,${ldapSuffix}
-+          objectClass: top
-+          objectClass: organizationalUnit
-+
-+          dn: uid=${testUser},ou=accounts,ou=posix,${ldapSuffix}
-+          objectClass: person
-+          objectClass: posixAccount
-+          userPassword: ${testPassword}
-+          homeDirectory: /home/${testUser}
-+          uidNumber: 1234
-+          gidNumber: 1234
-+          cn: ""
-+          sn: ""
-+
-+          dn: ou=groups,ou=posix,${ldapSuffix}
-+          objectClass: top
-+          objectClass: organizationalUnit
-+
-+          dn: cn=${testGroup},ou=groups,ou=posix,${ldapSuffix}
-+          objectClass: posixGroup
-+          gidNumber: 2345
-+          memberUid: ${testUser}
-+        '';
-+      };
+   py = python3.override {
+@@ -121,6 +123,22 @@ py.pkgs.buildPythonApplication (finalAttrs: {
+     inherit (py.pkgs) gunicorn;
+     tests = {
+       inherit (nixosTests) netbox;
++      satisfiesBaseRequirements =
++        runCommand "test-netbox-satisfies-base-requirements"
++          {
++            nativeBuildInputs = [
++              (writers.writePython3Bin "test-netbox-requirements" {
++                libraries = finalAttrs.passthru.dependencies ++ [
++                  py.pkgs.packaging
++                  finalAttrs.passthru.gunicorn
++                ];
++              } (builtins.readFile ./test-netbox-requirements.py))
++            ];
++          }
++          ''
++            test-netbox-requirements ${finalAttrs.src}/base_requirements.txt
++            touch $out
++          '';
      };
- 
--    testScript =
--      let
--        changePassword = pkgs.writeText "change-password.py" ''
--          from users.models import User
--          u = User.objects.get(username='netbox')
--          u.set_password('netbox')
--          u.save()
--        '';
--        createToken = pkgs.writeText "create-token-v2.py" ''
--          from users.models import Token, User
--          from users.choices import TokenVersionChoices
--          u = User.objects.first()
--          t = Token.objects.create(user=u, token="0123456789abcdef0123456789abcdef01234567", version=TokenVersionChoices.V2)
--          print(t.get_auth_header_prefix())
--        '';
--        netboxVersion = pkgs.netbox.version;
--      in
--      builtins.replaceStrings
--        [
--          "\${changePassword}"
--          "\${testUser}"
--          "\${testPassword}"
--          "\${testGroup}"
--          "\${createToken}"
--          "\${netboxVersion}"
--        ]
--        [
--          "${changePassword}"
--          "${testUser}"
--          "${testPassword}"
--          "${testGroup}"
--          "${createToken}"
--          "${netboxVersion}"
--        ]
--        (lib.readFile "${./testScript.py}");
--  }
--)
-+    users.users.nginx.extraGroups = [ "netbox" ];
+     updateScript = nix-update-script { };
+     plugins = lib.recurseIntoAttrs (
+diff --git a/pkgs/by-name/ne/netbox/test-netbox-requirements.py b/pkgs/by-name/ne/netbox/test-netbox-requirements.py
+new file mode 100644
+index 000000000000..c4b7e92cb883
+--- /dev/null
++++ b/pkgs/by-name/ne/netbox/test-netbox-requirements.py
+@@ -0,0 +1,81 @@
++"""
++Inspired by runtimeDependenciesHook, test that all dependencies specified
++in base_requirements.txt are available in the Python environment.
++"""
 +
-+    networking.firewall.allowedTCPPorts = [ 80 ];
-+  };
++import importlib.metadata
++import re
++import sys
++from argparse import ArgumentParser
++from pathlib import Path
 +
-+  testScript =
-+    let
-+      changePassword = pkgs.writeText "change-password.py" ''
-+        from users.models import User
-+        u = User.objects.get(username='netbox')
-+        u.set_password('netbox')
-+        u.save()
-+      '';
-+      createToken = pkgs.writeText "create-token-v2.py" ''
-+        from users.models import Token, User
-+        from users.choices import TokenVersionChoices
-+        u = User.objects.first()
-+        t = Token.objects.create(user=u, token="0123456789abcdef0123456789abcdef01234567", version=TokenVersionChoices.V2)
-+        print(t.get_auth_header_prefix())
-+      '';
-+      netboxVersion = pkgs.netbox.version;
-+    in
-+    builtins.replaceStrings
-+      [
-+        "\${changePassword}"
-+        "\${testUser}"
-+        "\${testPassword}"
-+        "\${testGroup}"
-+        "\${createToken}"
-+        "\${netboxVersion}"
-+      ]
-+      [
-+        "${changePassword}"
-+        "${testUser}"
-+        "${testPassword}"
-+        "${testGroup}"
-+        "${createToken}"
-+        "${netboxVersion}"
-+      ]
-+      (lib.readFile "${./testScript.py}");
-+}
++from packaging.requirements import Requirement
++
++argparser = ArgumentParser()
++argparser.add_argument(
++    "base_requirements", help="Path to the base_requirements.txt file"
++)
++
++
++def error(msg: str) -> None:
++    print(f"  - {msg}", file=sys.stderr)
++
++
++def normalize_name(name: str) -> str:
++    """
++    Normalize package names according to PEP503
++    """
++    return re.sub(r"[-_.]+", "-", name).lower()
++
++
++def test_requirement(requirement: Requirement) -> bool:
++    """
++    Given a requirement specification, tests whether the dependency can
++    be resolved in the local environment, and whether it satisfies the
++    specified version constraints.
++    """
++    if requirement.marker and not requirement.marker.evaluate():
++        # ignore requirements with incompatible markers
++        return True
++
++    package_name = normalize_name(requirement.name)
++
++    try:
++        package = importlib.metadata.distribution(requirement.name)
++    except importlib.metadata.PackageNotFoundError:
++        error(f"{package_name} not installed")
++        return False
++
++    # Allow prereleases, to give to give us some wiggle-room
++    requirement.specifier.prereleases = True
++
++    if requirement.specifier and package.version not in requirement.specifier:
++        error(
++            f"{package_name}{requirement.specifier} not satisfied "
++            f"by version {package.version}"
++        )
++        return False
++
++    return True
++
++
++def get_requirements(base_requirements: Path) -> list[Requirement]:
++    return [
++        Requirement(requirement.strip())
++        for requirement in base_requirements.read_text().splitlines()
++        if requirement.strip() != ""
++        and not requirement.startswith("#")
++        # Documentation building
++        and not requirement.startswith(("mkdocs", "zensical"))
++    ]
++
++
++if __name__ == "__main__":
++    args = argparser.parse_args()
++
++    requirements = get_requirements(Path(args.base_requirements))
++
++    tests = [test_requirement(requirement) for requirement in requirements]
++
++    if not all(tests):
++        sys.exit(1)
