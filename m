@@ -1,17 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xsser: init at 1.9
-Date: Mon, 24 Aug 2026 11:41:45 +0000
-Message-ID: <554729.r5007401856@nixpkgs.nixlore.dev>
-In-Reply-To: <554729@nixpkgs.nixlore.dev>
-References: <554729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jsonargparse: 4.50.0 -> 4.51.0
+Date: Mon, 24 Aug 2026 11:48:05 +0000
+Message-ID: <554958.c5394754783@nixpkgs.nixlore.dev>
+In-Reply-To: <554958@nixpkgs.nixlore.dev>
+References: <554958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554729#pullrequestreview-5007401856
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554958#issuecomment-5394754783
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+Part of #554025
