@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pixel-font-builder: 0.0.47 -> 0.0.55
-Date: Mon, 24 Aug 2026 15:57:08 +0000
-Message-ID: <556117.patch.cc6a4f9ad244@nixpkgs.nixlore.dev>
-In-Reply-To: <556117@nixpkgs.nixlore.dev>
-References: <556117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cross-seed: fix better_sqlite3 crash
+Date: Mon, 24 Aug 2026 15:57:46 +0000
+Message-ID: <556114.c5397829163@nixpkgs.nixlore.dev>
+In-Reply-To: <556114@nixpkgs.nixlore.dev>
+References: <556114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556117/commits/cc6a4f9ad24451aa82d72855cfc47aaae5cab879
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556114#issuecomment-5397829163
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/pixel-font-builder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pixel-font-builder/default.nix b/pkgs/development/python-modules/pixel-font-builder/default.nix
-index 8b4494ad72ff..377b72e92aa6 100644
---- a/pkgs/development/python-modules/pixel-font-builder/default.nix
-+++ b/pkgs/development/python-modules/pixel-font-builder/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "pixel-font-builder";
--  version = "0.0.47";
-+  version = "0.0.55";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TakWolf";
-     repo = "pixel-font-builder";
-     tag = version;
--    hash = "sha256-a25JKZy5XaBfpeFwH7YnSTY28hQF8dLa/AGEOXHN94I=";
-+    hash = "sha256-WMwmhGspseqTkGUPrMNR16sZBB+n/lvthHX7JTtdlsQ=";
-   };
- 
-   build-system = [ uv-build ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 556114`
+Commit: [`f806455e43330571d36523d1960de117c6c2a763`](https://github.com/NixOS/nixpkgs/commit/f806455e43330571d36523d1960de117c6c2a763) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f806455e43330571d36523d1960de117c6c2a763..pull/556114/head))
+Merge: [`80c1286815d952bedcf458dbf6d6c5119e8cd4f8`](https://github.com/NixOS/nixpkgs/commit/80c1286815d952bedcf458dbf6d6c5119e8cd4f8)
+
+Triggered by @BatteredBunny (52951851)
+Logs: https://github.com/BatteredBunny/nixpkgs-review-gha/actions/runs/32747002862/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- cross-seed
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- cross-seed
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- cross-seed
