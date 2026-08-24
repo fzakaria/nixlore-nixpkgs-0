@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.desmume2015: 0-unstable-2026-07-26 -> 0-unstable-2026-08-23
-Date: Mon, 24 Aug 2026 06:04:23 +0000
-Message-ID: <555964.patch.522ff284f9f0@nixpkgs.nixlore.dev>
-In-Reply-To: <555964@nixpkgs.nixlore.dev>
-References: <555964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guix: 1.5.0 -> 1.5.0-unstable-2026-08-23
+Date: Mon, 24 Aug 2026 06:09:28 +0000
+Message-ID: <555822.c5391362413@nixpkgs.nixlore.dev>
+In-Reply-To: <555822@nixpkgs.nixlore.dev>
+References: <555822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555964/commits/522ff284f9f0b8f124bfa20bee78f8d4ddb5d70f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555822#issuecomment-5391362413
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/desmume2015.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/desmume2015.nix b/pkgs/applications/emulators/libretro/cores/desmume2015.nix
-index 2f7e9cf6af05..ab5339be8731 100644
---- a/pkgs/applications/emulators/libretro/cores/desmume2015.nix
-+++ b/pkgs/applications/emulators/libretro/cores/desmume2015.nix
-@@ -10,13 +10,13 @@
- }:
- mkLibretroCore {
-   core = "desmume2015";
--  version = "0-unstable-2026-07-26";
-+  version = "0-unstable-2026-08-23";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "desmume2015";
--    rev = "1cc4f73f85cdf33be8338edb4ac519e5e66abc3b";
--    hash = "sha256-1dYVeNwBMHfa3BTv0vCV6n3TQvDEzQ76N9DTXLuJPmc=";
-+    rev = "422b688009ccb9f2917c086a8fe79c8cecb030ae";
-+    hash = "sha256-jkzUalzkrxNv3IfO3admuy5PwvOoMJ5RrJHE6T07oSE=";
-   };
- 
-   extraBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 555822`
+Commit: [`7befe224f4bc6c0c3e9d8e3fc65b334cf9f8fa77`](https://github.com/NixOS/nixpkgs/commit/7befe224f4bc6c0c3e9d8e3fc65b334cf9f8fa77) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7befe224f4bc6c0c3e9d8e3fc65b334cf9f8fa77..pull/555822/head))
+Merge: [`3b3e65c544e13b9f4f221524c99bb800c20cfe77`](https://github.com/NixOS/nixpkgs/commit/3b3e65c544e13b9f4f221524c99bb800c20cfe77)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/32694346019/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- guix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- guix
