@@ -1,31 +1,30 @@
-From: "lukas-sgx" <lukas.soigneux@epitech.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arcanist: 0-unstable-2026-07-19 -> 2026.27
-Date: Mon, 24 Aug 2026 10:28:07 +0000
-Message-ID: <556036.patch.e8efcbaab128@nixpkgs.nixlore.dev>
-In-Reply-To: <556036@nixpkgs.nixlore.dev>
-References: <556036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lighthouse-steamvr: 1.5.0 -> 2.0.0
+Date: Mon, 24 Aug 2026 10:28:35 +0000
+Message-ID: <555982.c5393954494@nixpkgs.nixlore.dev>
+In-Reply-To: <555982@nixpkgs.nixlore.dev>
+References: <555982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556036/commits/e8efcbaab1285e31b92fc7671c0a9e9e607b6d27
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555982#issuecomment-5393954494
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arcanist/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@bddvlpr wants to merge this PR.
 
-diff --git a/pkgs/by-name/ar/arcanist/package.nix b/pkgs/by-name/ar/arcanist/package.nix
-index 287a40c7d53c..cf0bc092e0ac 100644
---- a/pkgs/by-name/ar/arcanist/package.nix
-+++ b/pkgs/by-name/ar/arcanist/package.nix
-@@ -28,7 +28,7 @@ let
- in
- stdenv.mkDerivation {
-   pname = "arcanist";
--  version = "0-unstable-2026-07-19";
-+  version = "2026.27";
- 
-   # The phorgeit fork is the maintained continuation of the upstream
-   # (archived) phacility/arcanist.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: bddvlpr is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bddvlpr is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
