@@ -1,27 +1,30 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eddie: 2.24.6 -> 2.26.2
-Date: Mon, 24 Aug 2026 05:57:35 +0000
-Message-ID: <555301.c5391283476@nixpkgs.nixlore.dev>
-In-Reply-To: <555301@nixpkgs.nixlore.dev>
-References: <555301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yffi: 0.27.3 -> 0.27.4
+Date: Mon, 24 Aug 2026 05:59:33 +0000
+Message-ID: <555367.c5391295438@nixpkgs.nixlore.dev>
+In-Reply-To: <555367@nixpkgs.nixlore.dev>
+References: <555367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555301#issuecomment-5391283476
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555367#issuecomment-5391295438
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@phanirithvij wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 555301`
-Commit: `ac0f4780df82dbfa8b292b7ccbac2881ddfbe97d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eddie
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
