@@ -1,19 +1,15 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "jbiel" <jbiel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-pages.services.default: init
-Date: Mon, 24 Aug 2026 13:56:02 +0000
-Message-ID: <554366.r5008595387@nixpkgs.nixlore.dev>
-In-Reply-To: <554366@nixpkgs.nixlore.dev>
-References: <554366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go_1_27: 1.27rc3 -> 1.27.0
+Date: Mon, 24 Aug 2026 14:00:58 +0000
+Message-ID: <554374.c5396290065@nixpkgs.nixlore.dev>
+In-Reply-To: <554374@nixpkgs.nixlore.dev>
+References: <554374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554366#pullrequestreview-5008595387
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554374#issuecomment-5396290065
+X-GitHub-Login: jbiel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I don't personally use git-pages the server, but I have no objections.
-
-Reviewed-by: dramforever <dramforever@users.noreply.github.com>
+Does this need a backport PR to get to current stable (26.05?)
