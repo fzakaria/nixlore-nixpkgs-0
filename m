@@ -1,53 +1,54 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] nixos/tests: filter out nspawn tests on darwin
-Date: Mon, 24 Aug 2026 01:10:05 +0000
-Message-ID: <555917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tests: mark nspawn tests as Linux-only
+Date: Mon, 24 Aug 2026 01:10:06 +0000
+Message-ID: <555917.patch.78325d3b46e4@nixpkgs.nixlore.dev>
+In-Reply-To: <555917@nixpkgs.nixlore.dev>
+References: <555917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555917/commits/78325d3b46e4d0470fa34eb525602cd37cd6e89b
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **nixos/tests: mark nspawn tests as Linux-only**
-- **nixos/tests: filter tests unavailable on the host**
-
-Tested the same way as described in the description of the original PR:
-https://github.com/NixOS/nixpkgs/pull/553474
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit abaaf7dfe3369eaf5247db5012bf8bfe9e04f7ce)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/555917
-base-commit: a3b98866eecd08edac6e61a3081e69540a35020f
+ nixos/lib/testing/meta.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/lib/testing/meta.nix b/nixos/lib/testing/meta.nix
+index 1e8f37cf9b51..86d7190c3b10 100644
+--- a/nixos/lib/testing/meta.nix
++++ b/nixos/lib/testing/meta.nix
+@@ -1,4 +1,8 @@
+-{ lib, ... }:
++{
++  config,
++  lib,
++  ...
++}:
+ let
+   inherit (lib) types mkOption literalMD;
+ in
+@@ -12,7 +16,7 @@ in
+       '';
+       apply = lib.filterAttrs (k: v: v != null);
+       type = types.submodule (
+-        { config, ... }:
++        { ... }:
+         {
+           options = {
+             maintainers = mkOption {
+@@ -38,7 +42,10 @@ in
+             };
+             platforms = mkOption {
+               type = types.listOf types.raw;
+-              default = lib.platforms.linux ++ lib.platforms.darwin;
++              default = lib.platforms.linux ++ lib.optionals (config.containers == { }) lib.platforms.darwin;
++              defaultText = literalMD ''
++                `lib.platforms.linux ++ lib.platforms.darwin` when no containers are configured; otherwise `lib.platforms.linux`.
++              '';
+               description = ''
+                 Sets the [`meta.platforms`](https://nixos.org/manual/nixpkgs/stable/#var-meta-platforms) attribute on the [{option}`test`](#test-opt-test) derivation.
+               '';
