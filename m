@@ -1,12 +1,12 @@
 From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] stats: refactor build to data-driven Nix functions
-Date: Mon, 24 Aug 2026 13:13:54 +0000
-Message-ID: <542371.rc3843769451@nixpkgs.nixlore.dev>
-In-Reply-To: <542371.rc3839853371@nixpkgs.nixlore.dev>
-References: <542371@nixpkgs.nixlore.dev> <542371.rc3839853371@nixpkgs.nixlore.dev>
+Date: Mon, 24 Aug 2026 13:14:33 +0000
+Message-ID: <542371.rc3843774721@nixpkgs.nixlore.dev>
+In-Reply-To: <542371.rc3839853373@nixpkgs.nixlore.dev>
+References: <542371@nixpkgs.nixlore.dev> <542371.rc3839853373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542371#discussion_r3843769451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542371#discussion_r3843774721
 X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
 > @@ -319,24 +328,21 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
->      find "Stats/Supporting Files" -name '*.lproj' -type d -exec cp -r {} "$app/Contents/Resources/" \;
-> 
->      # Copy module config plists into each framework's Resources
-> -    for mod in ${lib.concatStringsSep " " modules}; do
-> -      if [ -f "Modules/$mod/config.plist" ]; then
-> -        cp "Modules/$mod/config.plist" "$app/Contents/Frameworks/$mod.framework/Resources/config.plist"
 > +    ${lib.concatMapStrings (name: ''
 > +      if [ -f "Modules/${name}/config.plist" ]; then
+> +        cp "Modules/${name}/config.plist" "$app/Contents/Frameworks/${name}.framework/Resources/config.plist"
+>        fi
+> -    done
+> +    '') moduleNames}
+> 
+>      makeWrapper "$app/Contents/MacOS/Stats" "$out/bin/stats"
 
-Addressed in dc807d76127a. Every module config is now copied unconditionally, so a missing input fails the build. The derivation succeeds and the final app contains all ten module `config.plist` files.
+Addressed in add26bef597c. The input is now `makeBinaryWrapper` while the existing `makeWrapper` call is unchanged. `$out/bin/stats` is a Mach-O wrapper. the runtime closure contains only Stats, LevelDB, and Snappy (no Bash) and measures 11.2 MiB versus 14.0 MiB.
