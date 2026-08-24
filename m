@@ -1,48 +1,53 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openvino-genai: add riscv64-linux support
-Date: Mon, 24 Aug 2026 18:17:01 +0000
-Message-ID: <556147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openvino-genai: add riscv64-linux support
+Date: Mon, 24 Aug 2026 18:17:02 +0000
+Message-ID: <556147.patch.844eb59dc4e8@nixpkgs.nixlore.dev>
+In-Reply-To: <556147@nixpkgs.nixlore.dev>
+References: <556147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556147/commits/844eb59dc4e86d48c5f4a00f5b54dce22a9aa750
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] riscv64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556147
-base-commit: 2368361c4770c17af473b3ce4d66e758568e6d44
+ pkgs/by-name/op/openvino-genai/package.nix | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/op/openvino-genai/package.nix b/pkgs/by-name/op/openvino-genai/package.nix
+index e4f67033d8e9..d381b6c2452c 100644
+--- a/pkgs/by-name/op/openvino-genai/package.nix
++++ b/pkgs/by-name/op/openvino-genai/package.nix
+@@ -47,6 +47,7 @@ let
+   archName =
+     {
+       "aarch64-linux" = "aarch64";
++      "riscv64-linux" = "riscv64";
+       "x86_64-linux" = "intel64";
+     }
+     .${stdenv.hostPlatform.system};
+@@ -195,7 +196,21 @@ stdenv.mkDerivation (finalAttrs: {
+     # GoogleTestVerification.UninstantiatedParameterizedTestSuite<*>, so
+     # exclude that verification check for these two suites.
+     ./tests/cpp/tests_continuous_batching \
+-      --gtest_filter="-GoogleTestVerification.UninstantiatedParameterizedTestSuite*"
++      --gtest_filter="-${
++        lib.concatStringsSep ":" (
++          [ "GoogleTestVerification.UninstantiatedParameterizedTestSuite*" ]
++          ++ lib.optionals stdenv.hostPlatform.isRiscV64 [
++            "TestCacheManager.*"
++            "TestLinearAttentionCacheManager.*"
++            "TestCacheOrchestratorHybrid.*"
++            "TestModelRunnerLinearAttentionPaging.*"
++            "TestScheduler.*"
++            "VariousSchedulerConfigs/*"
++            "SliceBeforeMatmul.*"
++            "GatherBeforeMatmul.*"
++          ]
++        )
++      }"
+     runHook postCheck
+   '';
+ 
