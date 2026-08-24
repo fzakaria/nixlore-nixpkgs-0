@@ -1,33 +1,17 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fasd: reinit at 2.0.0
-Date: Mon, 24 Aug 2026 13:30:56 +0000
-Message-ID: <555799.rc3843909941@nixpkgs.nixlore.dev>
-In-Reply-To: <555799.patch.ccdf2c0f9133@nixpkgs.nixlore.dev>
-References: <555799@nixpkgs.nixlore.dev> <555799.patch.ccdf2c0f9133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.{pyimg4,smart-meter-texas}: fix against asn1 3.x by adding asn1_2
+Date: Mon, 24 Aug 2026 13:31:23 +0000
+Message-ID: <555937.r5008349724@nixpkgs.nixlore.dev>
+In-Reply-To: <555937@nixpkgs.nixlore.dev>
+References: <555937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555799#discussion_r3843909941
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555937#pullrequestreview-5008349724
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fasd/package.nix b/pkgs/by-name/fa/fasd/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  stdenv,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +stdenv.mkDerivation {
-> +  pname = "fasd";
-> +  version = "2.0.0";
-> +
+Changes requested.
 
-```suggestion
-
-  strictDeps = true;
-  __structuredAttrs = true;
-
-```
-Another "modern" Nixpkgs convention.
+Versioned attributes are not allowed in `dependencies` (they must not be propagated by `python3Packages`). You can downgrade asn1 instead.
