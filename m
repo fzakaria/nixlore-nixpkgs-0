@@ -1,15 +1,15 @@
-From: "pedorich-n" <pedorich-n@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/papra: Improve module definition; Harden systemd service
-Date: Mon, 24 Aug 2026 05:18:03 +0000
-Message-ID: <550771.c5391037370@nixpkgs.nixlore.dev>
-In-Reply-To: <550771@nixpkgs.nixlore.dev>
-References: <550771@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_joplin-desktop_3.6.15_=E2=86=92_3.7.0+?=
+Date: Mon, 24 Aug 2026 06:07:57 +0000
+Message-ID: <551039.closed.1787551677@nixpkgs.nixlore.dev>
+In-Reply-To: <551039@nixpkgs.nixlore.dev>
+References: <551039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550771#issuecomment-5391037370
-X-GitHub-Login: pedorich-n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551039
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, everyone! :bow:
+Closed.
