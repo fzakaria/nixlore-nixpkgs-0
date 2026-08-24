@@ -1,31 +1,34 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] flex_2_5_35: use sri hash
-Date: Mon, 24 Aug 2026 09:35:22 +0000
-Message-ID: <556004.patch.ffc47371a47a@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] flex: use --replace-fail
+Date: Mon, 24 Aug 2026 09:35:23 +0000
+Message-ID: <556004.patch.bb132e93b6a8@nixpkgs.nixlore.dev>
 In-Reply-To: <556004@nixpkgs.nixlore.dev>
 References: <556004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/ffc47371a47ac9f74418941d2beea548db96fd3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/bb132e93b6a8fad317f052749f10bc951e273ae4
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/parsing/flex/2.5.35.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/parsing/flex/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/parsing/flex/2.5.35.nix b/pkgs/development/tools/parsing/flex/2.5.35.nix
-index 4ee49484f2ab..3ee31be43ccb 100644
---- a/pkgs/development/tools/parsing/flex/2.5.35.nix
-+++ b/pkgs/development/tools/parsing/flex/2.5.35.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
-     url = "https://github.com/westes/flex/archive/flex-${
-       lib.replaceStrings [ "." ] [ "-" ] finalAttrs.version
-     }.tar.gz";
--    sha256 = "0wh06nix8bd4w1aq4k2fbbkdq5i30a9lxz3xczf3ff28yy0kfwzm";
-+    hash = "sha256-9XM3gfdIODfcZ338TpMCIxbc5lpOTIJV4KQt1KM1AHI=";
-   };
+diff --git a/pkgs/development/tools/parsing/flex/default.nix b/pkgs/development/tools/parsing/flex/default.nix
+index 9a0e13199255..420322fa2e3e 100644
+--- a/pkgs/development/tools/parsing/flex/default.nix
++++ b/pkgs/development/tools/parsing/flex/default.nix
+@@ -41,9 +41,9 @@ stdenv.mkDerivation (finalAttrs: {
+     patchShebangs tests
+   ''
+   + lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) ''
+-    substituteInPlace Makefile.in --replace "tests" " "
++    substituteInPlace Makefile.in --replace-fail "tests" " "
  
-   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+-    substituteInPlace doc/Makefile.am --replace 'flex.1: $(top_srcdir)/configure.ac' 'flex.1: '
++    substituteInPlace doc/Makefile.am --replace-fail 'flex.1: $(top_srcdir)/configure.ac' 'flex.1: '
+   '';
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
