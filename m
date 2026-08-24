@@ -1,17 +1,19 @@
-From: "fxzzi" <fxzzi@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: discord: cannot use custom updater endpoints
-Date: Mon, 24 Aug 2026 00:14:40 +0000
-Message-ID: <519923.c5389295543@nixpkgs.nixlore.dev>
+Date: Mon, 24 Aug 2026 01:23:19 +0000
+Message-ID: <519923.c5389654988@nixpkgs.nixlore.dev>
 In-Reply-To: <519923@nixpkgs.nixlore.dev>
 References: <519923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519923#issuecomment-5389295543
-X-GitHub-Login: fxzzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519923#issuecomment-5389654988
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for this, i gave it a try and it worked :)
+@fxzzi glad to hear it works and that you're enjoying Nixcord too! Unfortunately, I'll be traveling again (like today), so I'll be pretty busy
 
-is there any chance for this to be upstreamed to nixpkgs / openasar? I'm continuing to use your nixcord repo for now as it allows me to keep the equicord / vencord up to date.
+I'm still not sure how upstreamable this is (there may be a better approach, and I need to look into it more)
+
+If you have any ideas on your side, let me know!
