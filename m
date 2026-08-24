@@ -1,25 +1,45 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs31: 31.1-rc1 -> 31.1
-Date: Mon, 24 Aug 2026 21:21:41 +0000
-Message-ID: <556042.c5401535717@nixpkgs.nixlore.dev>
-In-Reply-To: <556042@nixpkgs.nixlore.dev>
-References: <556042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nautilus: Add glycin-loaders to wrapper XDG_DATA_DIRS
+Date: Mon, 24 Aug 2026 21:25:25 +0000
+Message-ID: <555938.c5401572680@nixpkgs.nixlore.dev>
+In-Reply-To: <555938@nixpkgs.nixlore.dev>
+References: <555938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556042#issuecomment-5401535717
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555938#issuecomment-5401572680
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note that I said "when bumping `emacs`", which is not done in this PR. To be clear, `emacs` means `pkgs.emacs`.
-> 
-> [It](https://github.com/nixos/nixpkgs/pull/556042#issuecomment-5400909800) is a helpful suggestion for the following PR that bumps `emacs`.
+## `nixpkgs-review` result
 
-Ah, understood. Sorry, my brain did not parse the quoting around the emacs noun, and considered it in the abstract, not in the concrete. It is clear now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Thanks, @jian-lin.
+Command: `nixpkgs-review pr 555938`
+Commit: `d3dbe25448b36f0c04c0be7d7694c78363487429`
 
-I’ll tackle that PR tomorrow; I’m too tired to do a good job now.
+---
+### `x86_64-linux`
 
-**EDIT**: Work proceeds on #556299.
+  :white_check_mark: 19 packages built:
+
+- cinnamon-gsettings-overrides
+- code-nautilus
+- collision
+- dropbox-cli
+- eiciel
+- file-roller
+- gnome-terminal
+- gnomeExtensions.desktop-icons-ng-ding
+- gnomeExtensions.gtk4-desktop-icons-ng-ding
+- insync-nautilus
+- nautilus
+- nautilus-open-any-terminal
+- nautilus-open-in-blackbox
+- nautilus-python
+- nemo-fileroller
+- nemo-with-extensions
+- pantheon.file-roller-contract
+- papers
+- themechanger
