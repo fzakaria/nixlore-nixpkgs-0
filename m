@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmtime: 47.0.3 -> 48.0.0
-Date: Mon, 24 Aug 2026 09:33:59 +0000
-Message-ID: <555551.merged.1787564039@nixpkgs.nixlore.dev>
-In-Reply-To: <555551@nixpkgs.nixlore.dev>
-References: <555551@nixpkgs.nixlore.dev>
+Subject: Re: Electron 41 EOL
+Date: Mon, 24 Aug 2026 11:56:16 +0000
+Message-ID: <555100.c5394835389@nixpkgs.nixlore.dev>
+In-Reply-To: <555100@nixpkgs.nixlore.dev>
+References: <555100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555551
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555100#issuecomment-5394835389
+X-GitHub-Login: wrench-exile-legacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9a37f04972e7aad9b9ecb0a87636ea156fa7c5d.
+`mailspring` is also now using electron 43, however its not backportable because it was changed from a binary derivation to a source build since 26.05.
