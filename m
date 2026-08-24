@@ -1,27 +1,20 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] undertalemodcli: 0.9.1.2 -> 0.9.2.0
-Date: Mon, 24 Aug 2026 19:15:43 +0000
-Message-ID: <555802.c5400101080@nixpkgs.nixlore.dev>
-In-Reply-To: <555802@nixpkgs.nixlore.dev>
-References: <555802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.cloudlog: migrate to systemd-nspawn
+Date: Mon, 24 Aug 2026 19:16:07 +0000
+Message-ID: <555650.r5011643146@nixpkgs.nixlore.dev>
+In-Reply-To: <555650@nixpkgs.nixlore.dev>
+References: <555650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555802#issuecomment-5400101080
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555650#pullrequestreview-5011643146
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 555802`
-Commit: `5f9fe8f62b2ac2709caba49cb1737aeb9c0fb968`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- undertalemodcli
+```
+error: Cannot build '/nix/store/xgxxqcicwh5p9c5dvz5lm5fgc2fs01zq-container-test-run-cloudlog.drv'.
+       Reason: missing system features
+       Required features: {kvm, nixos-test, uid-range}
+       Available features: {benchmark, big-parallel, kvm, nixos-test}
+```
