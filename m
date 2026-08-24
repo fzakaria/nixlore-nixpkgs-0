@@ -1,63 +1,47 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ssh-to-age: modernize
-Date: Mon, 24 Aug 2026 00:50:05 +0000
-Message-ID: <555911.patch.1c6c2eff7c79@nixpkgs.nixlore.dev>
-In-Reply-To: <555911@nixpkgs.nixlore.dev>
-References: <555911@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] scanservjs: 3.1.0 -> 3.3.0
+Date: Mon, 24 Aug 2026 00:50:46 +0000
+Message-ID: <555912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555911/commits/1c6c2eff7c795970959acefc1dfc9ace5282a905
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555912
+X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/ss/ssh-to-age/package.nix | 19 +++++++++++--------
- 1 file changed, 11 insertions(+), 8 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ss/ssh-to-age/package.nix b/pkgs/by-name/ss/ssh-to-age/package.nix
-index a863f128010d..973de1fb0224 100644
---- a/pkgs/by-name/ss/ssh-to-age/package.nix
-+++ b/pkgs/by-name/ss/ssh-to-age/package.nix
-@@ -2,28 +2,31 @@
-   lib,
-   fetchFromGitHub,
-   buildGoModule,
-+  versionCheckHook,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "ssh-to-age";
-   version = "1.3.0";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "Mic92";
-     repo = "ssh-to-age";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-j+X+kZCOmMdNw8LBDoixl8ToRmDjbmRVe7+IGS/2sMg=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-j+X+kZCOmMdNw8LBDoixl8ToRmDjbmRVe7+IGS/2sMg=";
-   };
- 
-   vendorHash = "sha256-FveYuYa6C3R50+jdAlU1jorRw/mg482eZ4ZJ8Pu+R0s=";
- 
--  checkPhase = ''
--    runHook preCheck
--    go test ./...
--    runHook postCheck
--  '';
-+  ldflags = [
-+    "-s"
-+    "-X main.version=${finalAttrs.version}"
-+  ];
- 
--  doCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
- 
-   meta = {
-     description = "Convert ssh private keys in ed25519 format to age keys";
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/555912
+base-commit: 8f2448d3ee8459d8030702889375cf4f29559e73
