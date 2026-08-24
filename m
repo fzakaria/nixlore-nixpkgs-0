@@ -1,15 +1,17 @@
-From: "wrench-exile-legacy" <wrench-exile-legacy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Electron 41 EOL
-Date: Mon, 24 Aug 2026 11:56:16 +0000
-Message-ID: <555100.c5394835389@nixpkgs.nixlore.dev>
-In-Reply-To: <555100@nixpkgs.nixlore.dev>
-References: <555100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cyberia: init at 0.2.8
+Date: Mon, 24 Aug 2026 11:57:49 +0000
+Message-ID: <555171.c5394850604@nixpkgs.nixlore.dev>
+In-Reply-To: <555171@nixpkgs.nixlore.dev>
+References: <555171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555100#issuecomment-5394835389
-X-GitHub-Login: wrench-exile-legacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555171#issuecomment-5394850604
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`mailspring` is also now using electron 43, however its not backportable because it was changed from a binary derivation to a source build since 26.05.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3262
