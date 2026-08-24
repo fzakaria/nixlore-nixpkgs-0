@@ -1,15 +1,19 @@
-From: "mlncn" <mlncn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Thunderbird: Crashed on Empty Trash of IMAP account
-Date: Mon, 24 Aug 2026 14:15:26 +0000
-Message-ID: <556085.c5396478953@nixpkgs.nixlore.dev>
-In-Reply-To: <556085@nixpkgs.nixlore.dev>
-References: <556085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei-templates: 10.4.7 -> 10.4.8
+Date: Mon, 24 Aug 2026 14:15:31 +0000
+Message-ID: <556074.r5008789111@nixpkgs.nixlore.dev>
+In-Reply-To: <556074@nixpkgs.nixlore.dev>
+References: <556074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/556085#issuecomment-5396478953
-X-GitHub-Login: mlncn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556074#pullrequestreview-5008789111
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[2026-08-24-nixos-crash-log-p2.txt](https://github.com/user-attachments/files/31378989/2026-08-24-nixos-crash-log-p2.txt)
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
