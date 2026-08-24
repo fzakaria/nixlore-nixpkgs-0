@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lambdock: init at 0.6.7
-Date: Mon, 24 Aug 2026 17:36:38 +0000
-Message-ID: <549891.c5398995911@nixpkgs.nixlore.dev>
-In-Reply-To: <549891@nixpkgs.nixlore.dev>
-References: <549891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskell.compiler.ghc966DebianBinary: bootstrap natively on riscv64-linux
+Date: Mon, 24 Aug 2026 17:53:26 +0000
+Message-ID: <549823.r5010961721@nixpkgs.nixlore.dev>
+In-Reply-To: <549823@nixpkgs.nixlore.dev>
+References: <549823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549891#issuecomment-5398995911
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549823#pullrequestreview-5010961721
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7448
+Reviewed-by: wegank <wegank@users.noreply.github.com>
