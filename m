@@ -1,17 +1,15 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/soju: Replace enableMessageLogging with messageStoreDriver
-Date: Mon, 24 Aug 2026 01:52:31 +0000
-Message-ID: <552962.r5004022609@nixpkgs.nixlore.dev>
-In-Reply-To: <552962@nixpkgs.nixlore.dev>
-References: <552962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.jsont: 0.2.0 -> 0.3.0
+Date: Mon, 24 Aug 2026 05:44:29 +0000
+Message-ID: <552968.c5391202411@nixpkgs.nixlore.dev>
+In-Reply-To: <552968@nixpkgs.nixlore.dev>
+References: <552968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552962#pullrequestreview-5004022609
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552968#issuecomment-5391202411
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: malte-v <malte-v@users.noreply.github.com>
+@eureka-cpu I can’t wait to see @r-ryantm auto un-`rec` projects
