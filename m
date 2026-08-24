@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Stefan Haan" <stefan@kikeriki.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python3Packages.plac: 1.4.5 -> 1.4.6
-Date: Mon, 24 Aug 2026 09:34:12 +0000
-Message-ID: <556004.patch.a343ba049056@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python3Packages.jupyter-server: 2.20.0 -> 2.21.0
+Date: Mon, 24 Aug 2026 09:34:13 +0000
+Message-ID: <556004.patch.16d5ddecc911@nixpkgs.nixlore.dev>
 In-Reply-To: <556004@nixpkgs.nixlore.dev>
 References: <556004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/a343ba049056b186e7850fd9bb9d1c681257e22e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556004/commits/16d5ddecc911fce734cbe111c1eb3bb96d381edb
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/plac/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/jupyter-server/default.nix          | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plac/default.nix b/pkgs/development/python-modules/plac/default.nix
-index 96209787144f..37825a4ed7f9 100644
---- a/pkgs/development/python-modules/plac/default.nix
-+++ b/pkgs/development/python-modules/plac/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/jupyter-server/default.nix b/pkgs/development/python-modules/jupyter-server/default.nix
+index db0e3f691d23..cfa5548cb5b6 100644
+--- a/pkgs/development/python-modules/jupyter-server/default.nix
++++ b/pkgs/development/python-modules/jupyter-server/default.nix
+@@ -43,7 +43,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "plac";
--  version = "1.4.5";
-+  version = "1.4.6";
-   format = "setuptools";
+   pname = "jupyter-server";
+-  version = "2.20.0";
++  version = "2.21.0";
+   pyproject = true;
+   __structuredAttrs = true;
  
-   src = fetchFromGitHub {
-     owner = "ialbert";
-     repo = "plac";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GcPZ9Ufr2NU+95XZRVgB0+cKGAc17kIYxuxYvWiq//4=";
-+    hash = "sha256-5bYQaZwojGSsfVvF4gkYczpUF77IdptFq1wG2vA4km4=";
+@@ -51,7 +51,7 @@ buildPythonPackage (finalAttrs: {
+   src = fetchPypi {
+     pname = "jupyter_server";
+     inherit (finalAttrs) version;
+-    hash = "sha256-tXeLozfYAVo9wrgIA+zdWsGNN5f932GlDqX7RytOvhQ=";
++    hash = "sha256-cNmhiD9X01duoX9M4GHsGnqtfvOI0AQoz7f15PACInE=";
    };
  
-   # tests are broken, see https://github.com/ialbert/plac/issues/74
+   build-system = [
+@@ -141,5 +141,11 @@ buildPythonPackage (finalAttrs: {
+     license = lib.licenses.bsdOriginal;
+     teams = [ lib.teams.jupyter ];
+     mainProgram = "jupyter-server";
++    identifiers.cpeParts = {
++      vendor = "jupyter";
++      product = "jupyter_server";
++      version = finalAttrs.version;
++      update = "*";
++    };
+   };
+ })
