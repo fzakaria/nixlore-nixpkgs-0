@@ -1,15 +1,15 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] depot-cli: init at 2.101.73
-Date: Sun, 23 Aug 2026 07:52:56 +0000
-Message-ID: <541710.c5384927838@nixpkgs.nixlore.dev>
-In-Reply-To: <541710@nixpkgs.nixlore.dev>
-References: <541710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin.libffi: fix crashes loading the trampoline dylib on macOS 27
+Date: Mon, 24 Aug 2026 08:40:58 +0000
+Message-ID: <541990.c5392746190@nixpkgs.nixlore.dev>
+In-Reply-To: <541990@nixpkgs.nixlore.dev>
+References: <541990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541710#issuecomment-5384927838
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541990#issuecomment-5392746190
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed the renewed review request, but the PR has not changed since my review. Was it sent by mistake?
+Can we get this backported into 26.05? 🙏
