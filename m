@@ -1,30 +1,20 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libxcrypt: enable strictDeps, remove unused argument
-Date: Tue, 25 Aug 2026 09:34:05 +0000
-Message-ID: <551837.c5408417431@nixpkgs.nixlore.dev>
-In-Reply-To: <551837@nixpkgs.nixlore.dev>
-References: <551837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] R updates
+Date: Tue, 25 Aug 2026 09:47:23 +0000
+Message-ID: <552051.rc3851709449@nixpkgs.nixlore.dev>
+In-Reply-To: <552051.rc3827345541@nixpkgs.nixlore.dev>
+References: <552051@nixpkgs.nixlore.dev> <552051.rc3827345541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551837#issuecomment-5408417431
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552051#discussion_r3851709449
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/r/R/package.nix b/pkgs/by-name/r/R/package.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Probably just OOM on linux, but I didn't look at the logs too much.
 
-Command: `nixpkgs-review pr 551837 --package libxcrypt.tests.login --package libxcrypt.tests.shadow --package libxcrypt`
-Commit: `97716456d68281dbcbeff828965f16ec0f97873a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- libxcrypt
-- libxcrypt.tests.login
-- libxcrypt.tests.shadow.login
-- libxcrypt.tests.shadow.system
+Btw you can use the `build` action to only build specific packages instead of running nixpkgs-review.
+I was just building `github:NixOS/nixpkgs/r-updates#R` for testing
