@@ -1,12 +1,12 @@
 From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cask-server: 0.6.0 -> 0.6.6
-Date: Tue, 25 Aug 2026 22:09:04 +0000
-Message-ID: <556207.closed.1787695744@nixpkgs.nixlore.dev>
-In-Reply-To: <556207@nixpkgs.nixlore.dev>
-References: <556207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rootlesskit: 2.3.6 -> 3.1.0
+Date: Tue, 25 Aug 2026 22:09:12 +0000
+Message-ID: <556197.closed.1787695752@nixpkgs.nixlore.dev>
+In-Reply-To: <556197@nixpkgs.nixlore.dev>
+References: <556197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556197
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
