@@ -1,23 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "scottstephens" <scottstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redis, valkey: migrate to runTest, simplify
-Date: Tue, 25 Aug 2026 13:09:58 +0000
-Message-ID: <555612.rc3853274466@nixpkgs.nixlore.dev>
-In-Reply-To: <555612.rc3838217636@nixpkgs.nixlore.dev>
-References: <555612@nixpkgs.nixlore.dev> <555612.rc3838217636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tpm2-pytss: 3.0.0rc1 -> 3.0.0
+Date: Tue, 25 Aug 2026 13:13:42 +0000
+Message-ID: <555634.c5410896983@nixpkgs.nixlore.dev>
+In-Reply-To: <555634@nixpkgs.nixlore.dev>
+References: <555634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555612#discussion_r3853274466
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555634#issuecomment-5410896983
+X-GitHub-Login: scottstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
-> @@ -112,7 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    passthru = {
->      tests = {
-> -      redis = nixosTests.redis;
-> +      redis = nixosTests.valkey;
-
-Normally passthru tests get enumerated, see ofborg for example. Either way is fine with me tho, these are just cosmetic nits.
+@baloo looks fine to me, but I can't merge it. Might also want to consider a backport to 26.05 so we can rid the stable release of a release candidate version.
