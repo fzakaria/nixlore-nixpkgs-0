@@ -1,51 +1,64 @@
-From: "tr3foil" <tr3foil@users.noreply.github.com>
+From: "Clover Ison" <clover@isons.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: rename pyrotelekinetic to tr3foil
-Date: Tue, 25 Aug 2026 18:31:02 +0000
-Message-ID: <556482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: rename pyrotelekinetic to tr3foil
+Date: Tue, 25 Aug 2026 18:31:03 +0000
+Message-ID: <556482.patch.564ae713dcc3@nixpkgs.nixlore.dev>
+In-Reply-To: <556482@nixpkgs.nixlore.dev>
+References: <556482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556482/commits/564ae713dcc35dee7d78bd4019cf06e278e08e71
 X-GitHub-Login: tr3foil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I changed my github username recently. Formerly "pyrotelekinetic", now "tr3foil".
-
-`nix-build lib/tests/maintainers.nix` succeeded. I also built the packages I maintain (just `pkgs/by-name/mi/minefair`) to sanity check eval.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Reflect my github username change by updating any references to
+`lib.maintainers.pyrotelekinetic` tree-wide (there's only one).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556482
-base-commit: b70d5c9385dab8ef605713a2b56115a1715469d5
+ maintainers/maintainer-list.nix      | 12 ++++++------
+ pkgs/by-name/mi/minefair/package.nix |  2 +-
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 28211810b4aa..f4923a3f794e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -23432,12 +23432,6 @@
+     github = "pyle";
+     githubId = 7279609;
+   };
+-  pyrotelekinetic = {
+-    name = "Clover Ison";
+-    email = "clover@isons.org";
+-    github = "pyrotelekinetic";
+-    githubId = 29682759;
+-  };
+   pyrox0 = {
+     name = "Pyrox";
+     email = "pyrox@pyrox.dev";
+@@ -29386,6 +29380,12 @@
+     github = "tpwrules";
+     githubId = 208010;
+   };
++  tr3foil = {
++    name = "Clover Ison";
++    email = "clover@isons.org";
++    github = "tr3foil";
++    githubId = 29682759;
++  };
+   transcaffeine = {
+     name = "transcaffeine";
+     email = "transcaffeine@finally.coffee";
+diff --git a/pkgs/by-name/mi/minefair/package.nix b/pkgs/by-name/mi/minefair/package.nix
+index 2fc84795abb9..f7572e1331b1 100644
+--- a/pkgs/by-name/mi/minefair/package.nix
++++ b/pkgs/by-name/mi/minefair/package.nix
+@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     description = "Fair and infinite implementation of Minesweeper";
+     homepage = "https://github.com/LyricLy/minefair";
+     license = lib.licenses.mit;
+-    maintainers = [ lib.maintainers.pyrotelekinetic ];
++    maintainers = [ lib.maintainers.tr3foil ];
+     mainProgram = "minefair";
+   };
+ })
