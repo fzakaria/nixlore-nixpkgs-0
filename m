@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "bcc32" <bcc32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firebase-tools: 15.27.0 -> 15.28.1
-Date: Tue, 25 Aug 2026 18:19:22 +0000
-Message-ID: <555816.c5414784293@nixpkgs.nixlore.dev>
-In-Reply-To: <555816@nixpkgs.nixlore.dev>
-References: <555816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fasd: reinit at 2.0.0
+Date: Tue, 25 Aug 2026 18:40:02 +0000
+Message-ID: <555799.r5022627265@nixpkgs.nixlore.dev>
+In-Reply-To: <555799@nixpkgs.nixlore.dev>
+References: <555799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555816#issuecomment-5414784293
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555799#pullrequestreview-5022627265
+X-GitHub-Login: bcc32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-P.S. When we update `master`, we have to choose to backport to release (in other words, it's not automatic). I tend to wait on backporting until an update reaches nixpkgs-unstable plus a few days to make sure there aren't any problems.
+Thanks for your suggestions, I will try to remember them going forward!  I tested the package again and it still seems to build and work correctly.
