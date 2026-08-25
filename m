@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nanopbMalloc: 0.4.9.1 -> 0.4.9.3
-Date: Tue, 25 Aug 2026 14:23:58 +0000
-Message-ID: <556419.patch.3bec42f75e22@nixpkgs.nixlore.dev>
-In-Reply-To: <556419@nixpkgs.nixlore.dev>
-References: <556419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.crontab: drop duplicate package
+Date: Tue, 25 Aug 2026 14:24:14 +0000
+Message-ID: <556348.merged.1787667854@nixpkgs.nixlore.dev>
+In-Reply-To: <556348@nixpkgs.nixlore.dev>
+References: <556348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556419/commits/3bec42f75e220bdbf2963f4bb623996195b8b13e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556348
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nanopb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/na/nanopb/package.nix b/pkgs/by-name/na/nanopb/package.nix
-index 3aa117b922c8..67f8dddb4cb3 100644
---- a/pkgs/by-name/na/nanopb/package.nix
-+++ b/pkgs/by-name/na/nanopb/package.nix
-@@ -61,13 +61,13 @@ stdenvNoCC.mkDerivation (
-   in
-   {
-     pname = "nanopb";
--    version = "0.4.9.1";
-+    version = "0.4.9.3";
- 
-     src = fetchFromGitHub {
-       owner = "nanopb";
-       repo = "nanopb";
-       rev = self.version;
--      hash = "sha256-bMSZZaF8egAegi3enCM+DRyxOrPoWKAKybvWsrKZEDc=";
-+      hash = "sha256-4f1aX6czadKxVpPvraXtACoBwAA3y29EX120h3qAnSE=";
-     };
- 
-     dontPatch = true;
+Merged into master as b20614f741a889576257ac22beb17c8f696a604c.
