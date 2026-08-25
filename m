@@ -1,41 +1,30 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyopenjtalk-plus: init at 0.4.1.post9, enable japanese support on piper-tts
-Date: Tue, 25 Aug 2026 16:04:12 +0000
-Message-ID: <556403.rc3854865517@nixpkgs.nixlore.dev>
-In-Reply-To: <556403.rc3854518777@nixpkgs.nixlore.dev>
-References: <556403@nixpkgs.nixlore.dev> <556403.rc3854518777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] positron-bin: 2026.08.1-2 -> 2026.08.2-4
+Date: Tue, 25 Aug 2026 16:04:48 +0000
+Message-ID: <556327.c5413202066@nixpkgs.nixlore.dev>
+In-Reply-To: <556327@nixpkgs.nixlore.dev>
+References: <556327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556403#discussion_r3854865517
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556327#issuecomment-5413202066
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyopenjtalk-plus/default.nix b/pkgs/development/python-modules/pyopenjtalk-plus/default.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +
-> +  preCheck = ''
-> +    # the built extension modules are only present in $out
-> +    # so we make sure to resolve pyopenjtalk from $out
-> +    rm -r pyopenjtalk
-> +    # dictionary files are only installed in compressed form (?),
-> +    # the tests need the originals from the source (which we just deleted)
-> +    export OPEN_JTALK_DICT_DIR=${finalAttrs.src}/pyopenjtalk/dictionary
+@b-rodrigues wants to merge this PR.
 
-Here's my proposal:
-```diff
-   preCheck = ''
-     # the built extension modules are only present in $out
-     # so we make sure to resolve pyopenjtalk from $out
--    rm -r pyopenjtalk
--    # dictionary files are only installed in compressed form (?),
--    # the tests need the originals from the source (which we just deleted)
--    export OPEN_JTALK_DICT_DIR=${finalAttrs.src}/pyopenjtalk/dictionary
-+    mv pyopenjtalk _pyopenjtalk
-+    # not all files in the dictionary dir are installed into $out
-+    # however, the tests still need them, so we specify the original dictionary dir
-+    export OPEN_JTALK_DICT_DIR=_pyopenjtalk/dictionary
-   '';
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: b-rodrigues is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: b-rodrigues is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
