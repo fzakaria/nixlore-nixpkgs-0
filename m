@@ -1,45 +1,41 @@
 From: "Corbin Wunderlich" <corbin@wcopy.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] sw_swaybar: init at 0-unstable-2026-04-04
-Date: Tue, 25 Aug 2026 18:42:53 +0000
-Message-ID: <556488.patch.d391d6f4ea15@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sw_swaybg: init at 0-unstable-2026-04-04
+Date: Tue, 25 Aug 2026 18:42:54 +0000
+Message-ID: <556488.patch.5a4e50c92fc7@nixpkgs.nixlore.dev>
 In-Reply-To: <556488@nixpkgs.nixlore.dev>
 References: <556488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556488/commits/d391d6f4ea15d9c05053b6fe2868f2e8d6e4248a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556488/commits/5a4e50c92fc7d38ed1f79617be5fc7a90f4e2650
 X-GitHub-Login: corbinwunderlich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sw/sw_swaybar/package.nix | 81 ++++++++++++++++++++++++++
- 1 file changed, 81 insertions(+)
- create mode 100644 pkgs/by-name/sw/sw_swaybar/package.nix
+ pkgs/by-name/sw/sw_swaybg/package.nix | 73 +++++++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/sw/sw_swaybg/package.nix
 
-diff --git a/pkgs/by-name/sw/sw_swaybar/package.nix b/pkgs/by-name/sw/sw_swaybar/package.nix
+diff --git a/pkgs/by-name/sw/sw_swaybg/package.nix b/pkgs/by-name/sw/sw_swaybg/package.nix
 new file mode 100644
-index 000000000000..0a21f3250bf2
+index 000000000000..961fb83421c4
 --- /dev/null
-+++ b/pkgs/by-name/sw/sw_swaybar/package.nix
-@@ -0,0 +1,81 @@
++++ b/pkgs/by-name/sw/sw_swaybg/package.nix
+@@ -0,0 +1,73 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  pkg-config,
-+  systemd,
-+  freetype,
-+  harfbuzz,
 +  resvg,
 +  wayland,
-+  fontconfig,
 +  wayland-scanner,
 +  wayland-protocols,
 +  libxkbcommon,
 +}:
 +stdenv.mkDerivation rec {
-+  pname = "sw_swaybar";
++  pname = "sw_swaybg";
 +  version = "0-unstable-2026-04-04";
 +
 +  src = fetchFromGitHub {
@@ -49,7 +45,7 @@ index 000000000000..0a21f3250bf2
 +    hash = "sha256-uWKJfJXVfUQrdThnBURloTLDQpn138wpIOHXKQg2E7c=";
 +  };
 +
-+  sourceRoot = "${src.name}/examples/sw_swaybar";
++  sourceRoot = "${src.name}/examples/sw_swaybg";
 +
 +  __structuredAttrs = true;
 +  strictDeps = true;
@@ -60,17 +56,13 @@ index 000000000000..0a21f3250bf2
 +  ];
 +
 +  buildInputs = [
-+    systemd
-+    freetype
-+    harfbuzz
 +    resvg
 +    wayland
-+    fontconfig
 +    libxkbcommon
 +  ];
 +
-+  NIX_CFLAGS_COMPILE = "-I${src} -I./include -I${fontconfig.dev}/include/fontconfig";
-+  NIX_LDFLAGS = "-lfreetype -lwayland-client -lresvg -lharfbuzz";
++  NIX_CFLAGS_COMPILE = "-I${src} -I./include";
++  NIX_LDFLAGS = "-lwayland-client -lresvg";
 +
 +  postConfigure = ''
 +    mkdir -p include
@@ -93,14 +85,14 @@ index 000000000000..0a21f3250bf2
 +  installPhase = ''
 +    mkdir -p $out/bin
 +
-+    cp -ar sw_swaybar $out/bin
++    cp -ar sw_swaybg $out/bin
 +  '';
 +
 +  meta = {
-+    description = "A nearly feature-compatible swaybar replacement with tray DBus Menu support";
++    description = "A feature-compatible swaybg replacement with support for more image formats";
 +    homepage = "https://github.com/pd2s/sw";
 +    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.corbinwunderlich ];
-+    mainProgram = "sw_swaybar";
++    mainProgram = "sw_swaybg";
 +  };
 +}
