@@ -1,15 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] canard: 0.0.2-unstable-2024-04-22 -> 0.0.2
-Date: Tue, 25 Aug 2026 16:37:01 +0000
-Message-ID: <556452.closed.1787675821@nixpkgs.nixlore.dev>
-In-Reply-To: <556452@nixpkgs.nixlore.dev>
-References: <556452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catch2_3: 3.15.3 -> 3.16.0
+Date: Tue, 25 Aug 2026 16:39:50 +0000
+Message-ID: <556451.r5021473009@nixpkgs.nixlore.dev>
+In-Reply-To: <556451@nixpkgs.nixlore.dev>
+References: <556451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556452
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556451#pullrequestreview-5021473009
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The PR's base branch is set to `master`, but this PR causes 23146 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
