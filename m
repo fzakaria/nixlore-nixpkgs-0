@@ -1,25 +1,22 @@
 From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] emacs: bump default version to latest stable release 31.1
-Date: Tue, 25 Aug 2026 07:02:52 +0000
-Message-ID: <556299.rc3850327861@nixpkgs.nixlore.dev>
-In-Reply-To: <556299.rc3850061948@nixpkgs.nixlore.dev>
-References: <556299@nixpkgs.nixlore.dev> <556299.rc3850061948@nixpkgs.nixlore.dev>
+Date: Tue, 25 Aug 2026 07:03:10 +0000
+Message-ID: <556299.rc3850329554@nixpkgs.nixlore.dev>
+In-Reply-To: <556299.rc3850062922@nixpkgs.nixlore.dev>
+References: <556299@nixpkgs.nixlore.dev> <556299.rc3850062922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556299#discussion_r3850327861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556299#discussion_r3850329554
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -8450,11 +8450,6 @@ with pkgs;
->      emacs31-nox
->      emacs31-pgtk
->  
-> -    emacs30
-> -    emacs30-gtk3
-> -    emacs30-nox
-> -    emacs30-pgtk
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -755,6 +755,7 @@ mapAliases {
+>    elixir_1_19 = warnAlias "'elixir_1_19' is deprecated in favor of using the beamPackages sets. Use 'beamPackages.elixir_1_19' instead." beamPackages.elixir_1_19; # added 2026-06-15
+>    elixir_ls = throw "'elixir_ls' has been renamed to/replaced by 'elixir-ls'"; # Converted to throw 2025-10-27
+>    elm-github-install = throw "'elm-github-install' has been removed as it is abandoned upstream and only supports Elm 0.18.0"; # Added 2025-08-25
+> +  emacs30 = throw "'emacs30' has been superseded by 'emacs31' on august 2026"; # Added 2026-08-25
 
 Done.
