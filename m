@@ -1,17 +1,32 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] readline, readline70: enable structuredAttrs, modernize
-Date: Tue, 25 Aug 2026 22:39:57 +0000
-Message-ID: <551965.r5024947929@nixpkgs.nixlore.dev>
-In-Reply-To: <551965@nixpkgs.nixlore.dev>
-References: <551965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xbstrap: init at 0.36
+Date: Tue, 25 Aug 2026 23:21:41 +0000
+Message-ID: <551905.rc3858332917@nixpkgs.nixlore.dev>
+In-Reply-To: <551905.patch.31f7de9d20b7@nixpkgs.nixlore.dev>
+References: <551905@nixpkgs.nixlore.dev> <551905.patch.31f7de9d20b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551965#pullrequestreview-5024947929
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551905#discussion_r3858332917
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/xb/xbstrap/package.nix b/pkgs/by-name/xb/xbstrap/package.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  dependencies = with python3Packages; [
+> +    colorama
+> +    jsonschema
+> +    pyyaml
+> +    zstandard
+> +  ];
+> +
+> +  __structuredAttrs = true;
 
-Reviewed-by: SandaruKasa <SandaruKasa@users.noreply.github.com>
+```suggestion
+  __structuredAttrs = true;
+
+  # has no tests
+  doCheck = false;
+```
