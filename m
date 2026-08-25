@@ -1,19 +1,17 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "AidanWelch" <AidanWelch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] photogimp: init at 3.1
-Date: Tue, 25 Aug 2026 13:20:59 +0000
-Message-ID: <551111.r5019372393@nixpkgs.nixlore.dev>
-In-Reply-To: <551111@nixpkgs.nixlore.dev>
-References: <551111@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_sonic-pi_4.6.0_=E2=86=92_5.0.0?=
+Date: Tue, 25 Aug 2026 13:57:02 +0000
+Message-ID: <551228.c5411460196@nixpkgs.nixlore.dev>
+In-Reply-To: <551228@nixpkgs.nixlore.dev>
+References: <551228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551111#pullrequestreview-5019372393
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551228#issuecomment-5411460196
+X-GitHub-Login: AidanWelch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Just created a PR for it https://github.com/NixOS/nixpkgs/pull/556412
 
-Sorry for the delay, I was playing around to see if there was any way to not write to `$HOME` on the first startup while still loading this theming.  As it turns out, GIMP isn't very flexible.
-
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+(Also sidenote because I'm just playing around with 5.0 now, wow, the help menu especially is great)
