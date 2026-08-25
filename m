@@ -1,48 +1,42 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "lukas-sgx" <lukas.soigneux@epitech.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brutespray: 2.6.3 -> 2.7.2
-Date: Tue, 25 Aug 2026 19:46:06 +0000
-Message-ID: <556506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brutespray: 2.6.3 -> 2.7.2
+Date: Tue, 25 Aug 2026 19:46:07 +0000
+Message-ID: <556506.patch.0b8e30515bf2@nixpkgs.nixlore.dev>
+In-Reply-To: <556506@nixpkgs.nixlore.dev>
+References: <556506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556506/commits/0b8e30515bf2dc73eef85f1468b70cadbe055927
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556506
-base-commit: e3916c5f58a9c1cc4e7f5942ffda3de028d2f65a
+ pkgs/by-name/br/brutespray/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/br/brutespray/package.nix b/pkgs/by-name/br/brutespray/package.nix
+index cbf5732b20db..5f56a2857ae6 100644
+--- a/pkgs/by-name/br/brutespray/package.nix
++++ b/pkgs/by-name/br/brutespray/package.nix
+@@ -8,16 +8,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "brutespray";
+-  version = "2.6.3";
++  version = "2.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "x90skysn3k";
+     repo = "brutespray";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Da43ngdqRsJW8Ippbu1vZ1vT0ushwg3h/3Ep5BQmoR0=";
++    hash = "sha256-O6bLzZaCNblPFLn1KStS/vdWEGg2+//+HpbCVxUJPMg=";
+   };
+ 
+-  vendorHash = "sha256-zmNhYW+r5WBgv2sEZgnvTEO/yfqfQuHX26kvIwJ7ygs=";
++  vendorHash = "sha256-yUMVPfZkZNxkby7Pg8s9knkG5Cw9FFhqLRN7qeP4agY=";
+ 
+   nativeBuildInputs = [ makeBinaryWrapper ];
+ 
