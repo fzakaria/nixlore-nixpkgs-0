@@ -1,12 +1,12 @@
 From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Re-enable MODULE_DECOMPRESS and fix out-of-tree module packages
-Date: Tue, 25 Aug 2026 20:55:31 +0000
-Message-ID: <549751.rc3857313468@nixpkgs.nixlore.dev>
+Date: Tue, 25 Aug 2026 21:04:26 +0000
+Message-ID: <549751.rc3857388001@nixpkgs.nixlore.dev>
 In-Reply-To: <549751.rc3791855189@nixpkgs.nixlore.dev>
 References: <549751@nixpkgs.nixlore.dev> <549751.rc3791855189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549751#discussion_r3857313468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549751#discussion_r3857388001
 X-GitHub-Login: jmbaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
