@@ -1,15 +1,15 @@
-From: "joaosreis" <joaosreis@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kmod: 31 -> 34.2
-Date: Tue, 25 Aug 2026 13:18:00 +0000
-Message-ID: <525525.c5410953318@nixpkgs.nixlore.dev>
-In-Reply-To: <525525@nixpkgs.nixlore.dev>
-References: <525525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] python3Packages.sglang: init at 0.5.12.post1
+Date: Tue, 25 Aug 2026 16:36:00 +0000
+Message-ID: <525141.c5413571868@nixpkgs.nixlore.dev>
+In-Reply-To: <525141@nixpkgs.nixlore.dev>
+References: <525141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525525#issuecomment-5410953318
-X-GitHub-Login: joaosreis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525141#issuecomment-5413571868
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also proposing myself as a maintainer of this package. The package has a single maintainer at the moment, and the packaging underwent a major refactor to migrate from an autotools-based build to a meson-based one in this new release I'm authoring in this PR, so it makes sense to me to commit to helping maintain it here on forth as well.
+@Prince213 Do you still plan to finish the PR? It seems that most of the deps have been merged already (🎉 ) and we are only missing `sgl-deep-gemm`, `sglang-kernel` and `sglang`.
