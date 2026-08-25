@@ -1,39 +1,35 @@
-From: "ITGourmand" <ITGourmand@users.noreply.github.com>
+From: "ITGourmand" <contactpro.gourmand@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] imageglass: init at 10.0.5.825
-Date: Tue, 25 Aug 2026 22:03:37 +0000
-Message-ID: <556549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ITGourmand
+Date: Tue, 25 Aug 2026 22:03:38 +0000
+Message-ID: <556549.patch.68431cad5bb9@nixpkgs.nixlore.dev>
+In-Reply-To: <556549@nixpkgs.nixlore.dev>
+References: <556549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556549/commits/68431cad5bb9f297519f61fdacef5bb5a94c1cb9
 X-GitHub-Login: ITGourmand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Initial package release for ImageGlass (v10.0.5.825), a lightweight, versatile image viewer.
-
-Homepage: https://imageglass.org
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556549
-base-commit: 763343d7bc96db4dd9119a826bb06c405e685440
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 464a3039b543..612af6cc8cf8 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12383,6 +12383,12 @@
+     email = "itepastra@gmail.com";
+     keys = [ { fingerprint = "E681 4CAF 06AE B076 D55D  3E32 A16C DCBF 1472 541F"; } ];
+   };
++  itgourmand = {
++    name = "Anthony Gourmand";
++    github = "ITGourmand";
++    githubId = 203161393;
++    email = "contactpro.gourmand@gmail.com";
++  };
+   itsvic-dev = {
+     email = "contact@itsvic.dev";
+     name = "Victor B.";
