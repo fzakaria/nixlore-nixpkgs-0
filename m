@@ -1,15 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ci/nixpkgs-vet: use temporary Nix store
-Date: Tue, 25 Aug 2026 14:05:14 +0000
-Message-ID: <552068.c5411570985@nixpkgs.nixlore.dev>
+Date: Tue, 25 Aug 2026 21:34:16 +0000
+Message-ID: <552068.r5024438993@nixpkgs.nixlore.dev>
 In-Reply-To: <552068@nixpkgs.nixlore.dev>
 References: <552068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552068#issuecomment-5411570985
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552068#pullrequestreview-5024438993
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, we don't run this in CI on Darwin, so it serves local development scenario.
+Approved.
+
+Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
