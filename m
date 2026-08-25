@@ -1,12 +1,12 @@
 From: "deadbaed" <deadbaed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] opencloud: introduce opencloud-production package
-Date: Tue, 25 Aug 2026 22:19:36 +0000
-Message-ID: <555011.rc3857947418@nixpkgs.nixlore.dev>
-In-Reply-To: <555011.rc3849846969@nixpkgs.nixlore.dev>
-References: <555011@nixpkgs.nixlore.dev> <555011.rc3849846969@nixpkgs.nixlore.dev>
+Date: Tue, 25 Aug 2026 22:25:28 +0000
+Message-ID: <555011.rc3857987922@nixpkgs.nixlore.dev>
+In-Reply-To: <555011.rc3847641610@nixpkgs.nixlore.dev>
+References: <555011@nixpkgs.nixlore.dev> <555011.rc3847641610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555011#discussion_r3857947418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555011#discussion_r3857987922
 X-GitHub-Login: deadbaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # no need to build protobuf bindings anyway, as they are in-repo already
 > +    sed -i -e '/\$(BINGO) get/d' -e '/\$(BUF) generate/d' .make/protobuf.mk
 
-Sadly the build broke when I removed that line.
+The wanted outcome is to completely remove the lines matching the regexes, is that possible with substituteInPlace?
+
+Judging by the documentation it's only to search and replace text (and optionally variables).
