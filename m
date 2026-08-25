@@ -1,50 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.jupyter-collaboration-ui: 3.0.0 -> 3.0.2
-Date: Tue, 25 Aug 2026 17:45:44 +0000
-Message-ID: <556366.c5414387800@nixpkgs.nixlore.dev>
-In-Reply-To: <556366@nixpkgs.nixlore.dev>
-References: <556366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] devin-desktop: fix tool-launch errors by using the original static binaries
+Date: Tue, 25 Aug 2026 17:46:59 +0000
+Message-ID: <556468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556366#issuecomment-5414387800
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556468
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #554795.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 556366`
-Commit: `0f2da1f1decb2ffec25780ef6ba4442cac983d5c`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration-ui
-- python314Packages.jupyter-collaboration
-- python314Packages.jupyter-collaboration-ui
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration-ui
-- python314Packages.jupyter-collaboration
-- python314Packages.jupyter-collaboration-ui
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.jupyter-collaboration
-- python313Packages.jupyter-collaboration-ui
-- python314Packages.jupyter-collaboration
-- python314Packages.jupyter-collaboration-ui
+GitHub: https://github.com/NixOS/nixpkgs/pull/556468
+base-commit: 021e57b266af95ff6d9e57719e7b3b805b38858a
