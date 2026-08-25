@@ -1,12 +1,12 @@
 From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcrctl: 1.8.0 -> 2.1.6
-Date: Tue, 25 Aug 2026 22:12:37 +0000
-Message-ID: <554274.closed.1787695957@nixpkgs.nixlore.dev>
-In-Reply-To: <554274@nixpkgs.nixlore.dev>
-References: <554274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dcrwallet: 2.1.5 -> 2.1.6
+Date: Tue, 25 Aug 2026 22:12:41 +0000
+Message-ID: <554273.closed.1787695961@nixpkgs.nixlore.dev>
+In-Reply-To: <554273@nixpkgs.nixlore.dev>
+References: <554273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554273
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
