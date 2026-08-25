@@ -1,227 +1,57 @@
 From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] prettier{,-unwrapped}: extract wrapper
-Date: Tue, 25 Aug 2026 03:15:06 +0000
-Message-ID: <556296.patch.570c8e9f86d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] prettier{,-unwrapped}: enable __structuredAttrs and strictDeps
+Date: Tue, 25 Aug 2026 03:15:07 +0000
+Message-ID: <556296.patch.59976f9796ff@nixpkgs.nixlore.dev>
 In-Reply-To: <556296@nixpkgs.nixlore.dev>
 References: <556296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556296/commits/570c8e9f86d71f8a28538c08c4d2207ef0e36294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556296/commits/59976f9796ff46b49cb71de70ec354c2ad7c5597
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/pr/prettier-unwrapped/package.nix |  70 +-----------
- pkgs/by-name/pr/prettier/package.nix          | 102 ++++++++++++++++++
- 2 files changed, 103 insertions(+), 69 deletions(-)
- create mode 100644 pkgs/by-name/pr/prettier/package.nix
+ pkgs/by-name/pr/prettier-unwrapped/package.nix | 6 ++++++
+ pkgs/by-name/pr/prettier/package.nix           | 3 +++
+ 2 files changed, 9 insertions(+)
 
 diff --git a/pkgs/by-name/pr/prettier-unwrapped/package.nix b/pkgs/by-name/pr/prettier-unwrapped/package.nix
-index ba13d54fdc79..895f63aaa0e3 100644
+index 895f63aaa0e3..e48dc0284951 100644
 --- a/pkgs/by-name/pr/prettier-unwrapped/package.nix
 +++ b/pkgs/by-name/pr/prettier-unwrapped/package.nix
-@@ -10,71 +10,10 @@
-   stdenv,
-   versionCheckHook,
-   yarn-berry,
--  plugins ? [ ],
- }:
- let
-   pnpm = pnpm_11;
+@@ -20,6 +20,9 @@ let
+     pname = "binding-wasm32-wasi";
+     version = "0.139.0";
  
--  ## Blame NodeJS
--  exportRelativePathOf =
--    let
--      nodeExportAttrAddresses = [
--        [ "main" ]
--        [
--          "exports"
--          "."
--          "default"
--        ]
--        [
--          "exports"
--          "."
--        ]
--        [
--          "exports"
--          "default"
--        ]
--        [ "exports" ]
--      ];
--
--      recAttrByPath =
--        addresses: default: attrs:
--        if builtins.length addresses == 0 then
--          default
--        else
--          let
--            addressNext = builtins.head addresses;
--            addressesRemaning = lib.lists.drop 1 addresses;
--          in
--          lib.attrByPath addressNext (recAttrByPath addressesRemaning default attrs) attrs;
--    in
--    packageJsonAttrs:
--    recAttrByPath nodeExportAttrAddresses (builtins.head (
--      lib.attrByPath [ "prettier" "plugins" ] [ "null" ] packageJsonAttrs
--    )) packageJsonAttrs;
--
--  nodeEntryPointOf =
--    plugin:
--    let
--      pluginDir = "${plugin.outPath}/lib/node_modules/${plugin.pname}";
--
--      packageJsonAttrs = builtins.fromJSON (builtins.readFile "${pluginDir}/package.json");
--
--      exportPath = exportRelativePathOf packageJsonAttrs;
--
--      pathAbsoluteNaive = "${pluginDir}/${exportPath}";
--      pathAbsoluteFallback = "${pluginDir}/${exportPath}.js";
--    in
--    if builtins.pathExists pathAbsoluteNaive then
--      pathAbsoluteNaive
--    else if builtins.pathExists pathAbsoluteFallback then
--      pathAbsoluteFallback
--    else
--      lib.warn ''
--        ${plugin.pname}: error context, tried finding entry point under;
--        pathAbsoluteNaive -> ${pathAbsoluteNaive}
--        pathAbsoluteFallback -> ${pathAbsoluteFallback}
--      '' throw "${plugin.pname}: does not provide parse-able entry point";
--
-   yarnHash = "sha256-OjJbhIVea5fnPWJsPynBYTPmPVZZz9gB/nHFmQJCAJc=";
- 
-   prettier-oxc-wasm-parser = stdenv.mkDerivation (finalAttrs: {
-@@ -150,7 +89,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     inherit (finalAttrs) src missingHashes;
-     hash = yarnHash;
--
-   };
- 
-   nativeBuildInputs = [
-@@ -183,13 +121,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     makeBinaryWrapper "${lib.getExe nodejs}" "$out/bin/prettier" \
-       --add-flags "$out/lib/node_modules/prettier/bin/prettier.cjs"
--  ''
--  + lib.optionalString (builtins.length plugins > 0) ''
--    wrapProgram $out/bin/prettier --add-flags "${
--      builtins.concatStringsSep " " (lib.map (plugin: "--plugin=${nodeEntryPointOf plugin}") plugins)
--    }";
--  ''
--  + ''
++    __structuredAttrs = true;
++    strictDeps = true;
 +
-     runHook postInstall
-   '';
+     src = fetchurl {
+       url = "https://registry.npmjs.org/@oxc-parser/${finalAttrs.pname}/-/${finalAttrs.pname}-${finalAttrs.version}.tgz";
+       sha256 = "sha256-mQYWVK52hHi3gsXKpPxK7liQEg16wxKjY2hjkX9NPZE=";
+@@ -76,6 +79,9 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "prettier-unwrapped";
+   version = "3.9.6";
  
++  __structuredAttrs = true;
++  strictDeps = true;
++
+   src = fetchFromGitHub {
+     owner = "prettier";
+     repo = "prettier";
 diff --git a/pkgs/by-name/pr/prettier/package.nix b/pkgs/by-name/pr/prettier/package.nix
-new file mode 100644
-index 000000000000..c8bd8248f623
---- /dev/null
+index c8bd8248f623..71f614e9c485 100644
+--- a/pkgs/by-name/pr/prettier/package.nix
 +++ b/pkgs/by-name/pr/prettier/package.nix
-@@ -0,0 +1,102 @@
-+{
-+  lib,
-+  makeBinaryWrapper,
-+  plugins ? [ ],
-+  prettier-unwrapped,
-+  symlinkJoin,
-+}:
-+let
-+  ## Blame NodeJS
-+  exportRelativePathOf =
-+    let
-+      nodeExportAttrAddresses = [
-+        [ "main" ]
-+        [
-+          "exports"
-+          "."
-+          "default"
-+        ]
-+        [
-+          "exports"
-+          "."
-+        ]
-+        [
-+          "exports"
-+          "default"
-+        ]
-+        [ "exports" ]
-+      ];
+@@ -70,6 +70,9 @@ symlinkJoin {
+   pname = "prettier";
+   inherit (prettier-unwrapped) version;
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
 +
-+      recAttrByPath =
-+        addresses: default: attrs:
-+        if builtins.length addresses == 0 then
-+          default
-+        else
-+          let
-+            addressNext = builtins.head addresses;
-+            addressesRemaning = lib.lists.drop 1 addresses;
-+          in
-+          lib.attrByPath addressNext (recAttrByPath addressesRemaning default attrs) attrs;
-+    in
-+    packageJsonAttrs:
-+    recAttrByPath nodeExportAttrAddresses (builtins.head (
-+      lib.attrByPath [ "prettier" "plugins" ] [ "null" ] packageJsonAttrs
-+    )) packageJsonAttrs;
-+
-+  nodeEntryPointOf =
-+    plugin:
-+    let
-+      pluginDir = "${plugin.outPath}/lib/node_modules/${plugin.pname}";
-+
-+      packageJsonAttrs = builtins.fromJSON (builtins.readFile "${pluginDir}/package.json");
-+
-+      exportPath = exportRelativePathOf packageJsonAttrs;
-+
-+      pathAbsoluteNaive = "${pluginDir}/${exportPath}";
-+      pathAbsoluteFallback = "${pluginDir}/${exportPath}.js";
-+    in
-+    if builtins.pathExists pathAbsoluteNaive then
-+      pathAbsoluteNaive
-+    else if builtins.pathExists pathAbsoluteFallback then
-+      pathAbsoluteFallback
-+    else
-+      lib.warn ''
-+        ${plugin.pname}: error context, tried finding entry point under;
-+        pathAbsoluteNaive -> ${pathAbsoluteNaive}
-+        pathAbsoluteFallback -> ${pathAbsoluteFallback}
-+      '' throw "${plugin.pname}: does not provide parse-able entry point";
-+in
-+symlinkJoin {
-+  pname = "prettier";
-+  inherit (prettier-unwrapped) version;
-+
-+  paths = [
-+    prettier-unwrapped
-+  ];
-+
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+  ];
-+
-+  postBuild = lib.optionalString (builtins.length plugins > 0) ''
-+    wrapProgram $out/bin/prettier --add-flags "${
-+      builtins.concatStringsSep " " (lib.map (plugin: "--plugin=${nodeEntryPointOf plugin}") plugins)
-+    }";
-+  '';
-+
-+  passthru = {
-+    unwrapped = prettier-unwrapped;
-+  }
-+  // prettier-unwrapped.passthru;
-+
-+  meta = {
-+    inherit (prettier-unwrapped.meta)
-+      changelog
-+      description
-+      homepage
-+      license
-+      mainProgram
-+      maintainers
-+      ;
-+  };
-+}
+   paths = [
+     prettier-unwrapped
+   ];
