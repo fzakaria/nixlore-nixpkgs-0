@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sh0rtRound-wq" <Sh0rtRound-wq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openlinkhub: 0.9.0 -> 0.9.1
-Date: Tue, 25 Aug 2026 18:36:33 +0000
-Message-ID: <556471.c5414995191@nixpkgs.nixlore.dev>
-In-Reply-To: <556471@nixpkgs.nixlore.dev>
-References: <556471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-easy-search: init at v1.0.0
+Date: Tue, 25 Aug 2026 18:37:55 +0000
+Message-ID: <556245.closed.1787683075@nixpkgs.nixlore.dev>
+In-Reply-To: <556245@nixpkgs.nixlore.dev>
+References: <556245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556471#issuecomment-5414995191
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556245
+X-GitHub-Login: Sh0rtRound-wq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #556484
+Closed without merging.
