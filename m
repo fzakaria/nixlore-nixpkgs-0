@@ -1,16 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lib/testing: don't require kvm if only containers are specified
-Date: Fri, 21 Aug 2026 14:01:42 +0000
-Message-ID: <538271.c5370814999@nixpkgs.nixlore.dev>
-In-Reply-To: <538271@nixpkgs.nixlore.dev>
-References: <538271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taws: init at 1.2.1
+Date: Tue, 25 Aug 2026 23:33:51 +0000
+Message-ID: <538434.rc3858403399@nixpkgs.nixlore.dev>
+In-Reply-To: <538434.patch.94143794fa17@nixpkgs.nixlore.dev>
+References: <538434@nixpkgs.nixlore.dev> <538434.patch.94143794fa17@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538271#issuecomment-5370814999
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538434#discussion_r3858403399
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-nixos-26.05`:
-- #555074
+> diff --git a/pkgs/by-name/ta/taws/package.nix b/pkgs/by-name/ta/taws/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +        --fish <(${taws} completion fish) \
+> +        --zsh <(${taws} completion zsh)
+> +    '';
+> +
+> +  meta = {
+> +    description = "Terminal-based AWS resource viewer and manager";
+> +    homepage = "https://github.com/huseyinbabal/taws";
+> +    changelog = "https://github.com/huseyinbabal/taws/releases/tag/v${finalAttrs.version}";
+
+```suggestion
+    changelog = "https://github.com/huseyinbabal/taws/releases/tag/${finalAttrs.src.tag}";
+```
