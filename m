@@ -1,32 +1,47 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "4ever2" <4ever2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] synapse-bt: fix invalid unstable version scheme
-Date: Tue, 25 Aug 2026 13:01:00 +0000
-Message-ID: <556397.patch.f4cefcb83266@nixpkgs.nixlore.dev>
-In-Reply-To: <556397@nixpkgs.nixlore.dev>
-References: <556397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rocqPackages.QuickChick: 2.1.1 -> 2.2.0
+Date: Tue, 25 Aug 2026 13:01:31 +0000
+Message-ID: <556398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556397/commits/f4cefcb832664b256ed962970c3021632d967be8
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556398
+X-GitHub-Login: 4ever2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of https://github.com/NixOS/nixpkgs/issues/541820
----
- pkgs/by-name/sy/synapse-bt/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/sy/synapse-bt/package.nix b/pkgs/by-name/sy/synapse-bt/package.nix
-index 4d0c63eb0290..f2730b4a49dc 100644
---- a/pkgs/by-name/sy/synapse-bt/package.nix
-+++ b/pkgs/by-name/sy/synapse-bt/package.nix
-@@ -8,7 +8,7 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "synapse-bt";
--  version = "unstable-2023-02-16";
-+  version = "1.0-unstable-2023-02-06";
- 
-   src = fetchFromGitHub {
-     owner = "Luminarys";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556398
+base-commit: 2edec3c4305cc3cce9924f55518e1a08bdc0b1d0
