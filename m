@@ -1,27 +1,27 @@
-From: "Th1nkK1D" <Th1nkK1D@users.noreply.github.com>
+From: "paulchen5" <paulchen5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dankcalendar: init at 1.6.1
-Date: Tue, 25 Aug 2026 15:53:52 +0000
-Message-ID: <556440.c5413067004@nixpkgs.nixlore.dev>
-In-Reply-To: <556440@nixpkgs.nixlore.dev>
-References: <556440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btp-cli: init at 2.116.2
+Date: Tue, 25 Aug 2026 15:56:55 +0000
+Message-ID: <556101.rc3854805148@nixpkgs.nixlore.dev>
+In-Reply-To: <556101.rc3852326419@nixpkgs.nixlore.dev>
+References: <556101@nixpkgs.nixlore.dev> <556101.rc3852326419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556440#issuecomment-5413067004
-X-GitHub-Login: Th1nkK1D
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556101#discussion_r3854805148
+X-GitHub-Login: paulchen5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bt/btp-cli/package.nix b/pkgs/by-name/bt/btp-cli/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +    };
+> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+> +    platforms = [
+> +      "aarch64-darwin"
+> +      "aarch64-linux"
+> +      "x86_64-darwin"
+> +      "x86_64-linux"
+> +    ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 556440`
-Commit: `54a56e62a9d15b33cad63bafd96bf0a9df48cb91`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dankcalendar
+I am not sure if I got this one right?
