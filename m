@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renode-dts2repl: 0-unstable-2026-08-13 -> 0-unstable-2026-08-24
-Date: Tue, 25 Aug 2026 23:26:12 +0000
-Message-ID: <556563.patch.5d1a29a026a7@nixpkgs.nixlore.dev>
-In-Reply-To: <556563@nixpkgs.nixlore.dev>
-References: <556563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/libvirtd: disable cloud-hypervisor on unsupported platforms
+Date: Tue, 25 Aug 2026 23:35:39 +0000
+Message-ID: <556564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556563/commits/5d1a29a026a75d002255b3757f49eb4d1645ada6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556564
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renode-dts2repl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Enabling libvirtd on architectures other than x86_64, aarch64, and riscv64 will cause errors about `cloud-hypervisor` not supporting the platform. This PR therefore makes `cloud-hypervisor` support conditional.
 
-diff --git a/pkgs/by-name/re/renode-dts2repl/package.nix b/pkgs/by-name/re/renode-dts2repl/package.nix
-index af1cbfbfb614..96288bb784c3 100644
---- a/pkgs/by-name/re/renode-dts2repl/package.nix
-+++ b/pkgs/by-name/re/renode-dts2repl/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication {
-   pname = "renode-dts2repl";
--  version = "0-unstable-2026-08-13";
-+  version = "0-unstable-2026-08-24";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "antmicro";
-     repo = "dts2repl";
--    rev = "93231a98a38187b7d16a528143077eb73764007f";
--    hash = "sha256-CSnf1op/X25MmaUFywn9kydl+A4Gj3R04mRMMJVpw5M=";
-+    rev = "cf9df05f6f0435e4ee94bd898de1e6797bf57328";
-+    hash = "sha256-slLNTLy++B7ChKUBAl3AUyQ+ZrTi4QcdBI2DEPqNJC4=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556564
+base-commit: ef4bb0618fcf5a5ca47f87fc2b65334c575cdd82
