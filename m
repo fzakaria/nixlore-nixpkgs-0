@@ -1,51 +1,69 @@
-From: "ak2k" <ak2k@users.noreply.github.com>
+From: "ak2k" <19240940+ak2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] auto-patchelf,autoPatchelfHook: sort library walks for determinism
-Date: Tue, 25 Aug 2026 01:06:41 +0000
-Message-ID: <556272@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] auto-patchelf,autoPatchelfHook: sort library walks for determinism
+Date: Tue, 25 Aug 2026 01:06:42 +0000
+Message-ID: <556272.patch.3c25e69ca86c@nixpkgs.nixlore.dev>
+In-Reply-To: <556272@nixpkgs.nixlore.dev>
+References: <556272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556272/commits/3c25e69ca86cb6990618b3a8862a9310687dfc1c
 X-GitHub-Login: ak2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`auto-patchelf` links the first library with the needed soname that it finds, in readdir order, so when an output holds two copies, the same derivation can link a different one on each build. Sorting makes the choice reproducible; which instance is right stays a packaging question.
+auto-patchelf links the first matching library it finds, so readdir
+order decides which of two copies gets linked.
 
-This pull request summary was written with Claude Code (Claude Opus 5, `claude-opus-5`; Claude Opus 5.5, `claude-opus-5-5`; Claude Fable 5, `claude-fable-5`); the commit has an `Assisted-by:` trailer.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5, claude-opus-5; Claude Opus 5.5, claude-opus-5-5; Claude Fable 5, claude-fable-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556272
-base-commit: 9d04293708c6955d37716a15ce79505efd966f95
+ .../au/auto-patchelf/source/auto-patchelf.py       |  7 +++++--
+ pkgs/by-name/au/autoPatchelfHook/auto-patchelf.sh  | 14 ++++++++------
+ 2 files changed, 13 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py b/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
+index b16c98096360..bd0ca4ce7948 100644
+--- a/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
++++ b/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
+@@ -142,9 +142,12 @@ def osabi_are_compatible(wanted: str, got: str) -> bool:
+     return wanted == got
+ 
+ 
+-def glob(path: Path, pattern: str, recursive: bool) -> Iterator[Path]:
++def glob(path: Path, pattern: str, recursive: bool) -> list[Path]:
+     if path.is_dir():
+-        return path.rglob(pattern) if recursive else path.glob(pattern)
++        # readdir order is not reproducible; put a directory's own files first.
++        return sorted(
++            path.rglob(pattern) if recursive else path.glob(pattern),
++            key=lambda p: (p.parent.parts, p.name))
+     else:
+         # path.glob won't return anything if the path is not a directory.
+         # We extend that behavior by matching the file name against the pattern.
+diff --git a/pkgs/by-name/au/autoPatchelfHook/auto-patchelf.sh b/pkgs/by-name/au/autoPatchelfHook/auto-patchelf.sh
+index 9f195ceead82..70b755192709 100644
+--- a/pkgs/by-name/au/autoPatchelfHook/auto-patchelf.sh
++++ b/pkgs/by-name/au/autoPatchelfHook/auto-patchelf.sh
+@@ -28,14 +28,16 @@ addAutoPatchelfSearchPath() {
+         esac
+     done
+ 
+-    local dir=
++    local root dir
+     while IFS= read -r -d '' dir; do
+         extraAutoPatchelfLibs+=("$dir")
+-    done <  <(find "$@" "${findOpts[@]}" \! -type d \
+-            \( -name '*.so' -o -name '*.so.*' \) -print0 \
+-            | sed -z 's#/[^/]*$##' \
+-            | uniq -z
+-        )
++    done <  <(for root in "$@"; do
++            find "$root" "${findOpts[@]}" \! -type d \
++                \( -name '*.so' -o -name '*.so.*' \) -print0 |
++                sed -z 's#/[^/]*$##' |
++                # find's order is not reproducible.
++                LC_ALL=C sort -z -u
++        done)
+ }
+ 
+ 
