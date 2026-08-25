@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nerd-font-patcher: 3.5.0 -> 3.5.1
-Date: Tue, 25 Aug 2026 07:33:36 +0000
-Message-ID: <556333.patch.80d4e20d7569@nixpkgs.nixlore.dev>
-In-Reply-To: <556333@nixpkgs.nixlore.dev>
-References: <556333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkd3d: 2.0 -> 2.1
+Date: Tue, 25 Aug 2026 07:41:50 +0000
+Message-ID: <556280.c5407120100@nixpkgs.nixlore.dev>
+In-Reply-To: <556280@nixpkgs.nixlore.dev>
+References: <556280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556333/commits/80d4e20d7569c7d25fdd4be0f3db8f8d914ddcae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556280#issuecomment-5407120100
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nerd-font-patcher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@liberodark wants to merge this PR.
 
-diff --git a/pkgs/by-name/ne/nerd-font-patcher/package.nix b/pkgs/by-name/ne/nerd-font-patcher/package.nix
-index 0fc27b25f6c1..4085ad081432 100644
---- a/pkgs/by-name/ne/nerd-font-patcher/package.nix
-+++ b/pkgs/by-name/ne/nerd-font-patcher/package.nix
-@@ -6,11 +6,11 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "nerd-font-patcher";
--  version = "3.5.0";
-+  version = "3.5.1";
- 
-   src = fetchzip {
-     url = "https://github.com/ryanoasis/nerd-fonts/releases/download/v${finalAttrs.version}/FontPatcher.zip";
--    hash = "sha256-Z3KpaSoJpZx3D07K5EtHBXDl4pyHxnTIg/AuXrzTWWA=";
-+    hash = "sha256-gZ41oZPnsVLcchA58eJ1Vl28ccqePpOZd/ZCEKYywX4=";
-     stripRoot = false;
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: liberodark is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: liberodark is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
