@@ -1,29 +1,27 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] omp: init at 18.1.17
-Date: Tue, 25 Aug 2026 13:36:21 +0000
-Message-ID: <552262.rc3853521703@nixpkgs.nixlore.dev>
-In-Reply-To: <552262.rc3844632877@nixpkgs.nixlore.dev>
-References: <552262@nixpkgs.nixlore.dev> <552262.rc3844632877@nixpkgs.nixlore.dev>
+Date: Tue, 25 Aug 2026 13:38:21 +0000
+Message-ID: <552262.rc3853539395@nixpkgs.nixlore.dev>
+In-Reply-To: <552262.rc3797279387@nixpkgs.nixlore.dev>
+References: <552262@nixpkgs.nixlore.dev> <552262.rc3797279387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552262#discussion_r3853521703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552262#discussion_r3853539395
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/om/omp/package.nix b/pkgs/by-name/om/omp/package.nix
-> @@ -0,0 +1,246 @@
+> diff --git a/pkgs/by-name/oh/oh-my-pi/package.nix b/pkgs/by-name/oh/oh-my-pi/package.nix
+> @@ -0,0 +1,240 @@
 > [...]
-> +  libpulseaudio,
-> +  pipewire,
-> +  darwin,
-> +  versionCheckHook,
-> +  writableTmpDirAsHomeHook,
-> +  nix-update-script,
-> +  withPuppeteer ? false,
-> +  withWaylandScreencast ? false,
+> +  passthru.node_modules = stdenv.mkDerivation {
+> +    pname = "oh-my-pi-node_modules";
+> +    inherit (finalAttrs) version src;
+> +
+> +    impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
+> +      "GIT_PROXY_COMMAND"
+> +      "SOCKS_SERVER"
+> +    ];
 
-*on Linux
-
-Though I'd argue pipewire is a non-tiny dependency even there.
+Looks like this is indeed something used elsewhere in nixpkgs (I hadn't noticed it myself). I'd lean towards not including it until needed, but that's a preference not a blocker.
