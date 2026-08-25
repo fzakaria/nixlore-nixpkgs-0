@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "deadbaed" <deadbaed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openscreen: add etiennelescot as maintainer
-Date: Tue, 25 Aug 2026 18:47:29 +0000
-Message-ID: <554713.c5415119515@nixpkgs.nixlore.dev>
-In-Reply-To: <554713@nixpkgs.nixlore.dev>
-References: <554713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] opencloud: introduce opencloud-production package
+Date: Tue, 25 Aug 2026 22:19:36 +0000
+Message-ID: <555011.rc3857947418@nixpkgs.nixlore.dev>
+In-Reply-To: <555011.rc3849846969@nixpkgs.nixlore.dev>
+References: <555011@nixpkgs.nixlore.dev> <555011.rc3849846969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554713#issuecomment-5415119515
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555011#discussion_r3857947418
+X-GitHub-Login: deadbaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/op/opencloud/generic.nix b/pkgs/by-name/op/opencloud/generic.nix
+> @@ -0,0 +1,248 @@
+> [...]
+> +      --replace-fail 'node-generate-prod: assets' 'node-generate-prod:'
+> +    # tries to download something web assets ..
+> +    substituteInPlace services/web/Makefile \
+> +      --replace-fail 'node-generate-prod: download-assets' 'node-generate-prod:'
+> +
+> +    # tries to build some random binaries off the internet and
+> +    # no need to build protobuf bindings anyway, as they are in-repo already
+> +    sed -i -e '/\$(BINGO) get/d' -e '/\$(BUF) generate/d' .make/protobuf.mk
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3267
+Sadly the build broke when I removed that line.
