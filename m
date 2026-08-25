@@ -1,104 +1,17 @@
-From: "Th1nkK1D" <witheep@gmail.com>
+From: "Renna42" <Renna42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dankcalendar: init at 1.6.1
-Date: Tue, 25 Aug 2026 15:42:15 +0000
-Message-ID: <556440.patch.b0dbf58d7ac8@nixpkgs.nixlore.dev>
-In-Reply-To: <556440@nixpkgs.nixlore.dev>
-References: <556440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openscreen: 1.4.0 -> 1.5.0, bump electron to 42
+Date: Tue, 25 Aug 2026 15:43:39 +0000
+Message-ID: <556241.r5020936470@nixpkgs.nixlore.dev>
+In-Reply-To: <556241@nixpkgs.nixlore.dev>
+References: <556241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556440/commits/b0dbf58d7ac86ba112db92eece315e128648aa84
-X-GitHub-Login: Th1nkK1D
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556241#pullrequestreview-5020936470
+X-GitHub-Login: Renna42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (claude-opus-5)
----
- pkgs/by-name/da/dankcalendar/package.nix | 78 ++++++++++++++++++++++++
- 1 file changed, 78 insertions(+)
- create mode 100644 pkgs/by-name/da/dankcalendar/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/da/dankcalendar/package.nix b/pkgs/by-name/da/dankcalendar/package.nix
-new file mode 100644
-index 000000000000..7b8a8562787e
---- /dev/null
-+++ b/pkgs/by-name/da/dankcalendar/package.nix
-@@ -0,0 +1,78 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  nix-update-script,
-+  stdenv,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "dankcalendar";
-+  version = "1.6.1";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "AvengeMedia";
-+    repo = "dankcalendar";
-+    tag = "v${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-Gaa6FkFLuX4g2oivHypbs6f8zf9wRWny5sAIndNDj7A=";
-+  };
-+
-+  modRoot = "core";
-+
-+  vendorHash = "sha256-sCGKtWWOzARUz+whX6tDfWTYb8jIGO3o4fhndMGCm9c=";
-+
-+  subPackages = [ "cmd/dcal" ];
-+
-+  # Embeds the quickshell UI into the binary, as upstream's Makefile does for
-+  # releases. Untagged builds carry no UI and require an external shell dir.
-+  tags = [ "withshell" ];
-+
-+  postPatch = ''
-+    make -C core sync-shell
-+  '';
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.Version=${finalAttrs.version}"
-+  ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = ''
-+    install -Dm644 $src/assets/com.danklinux.dankcalendar.desktop \
-+      $out/share/applications/com.danklinux.dankcalendar.desktop
-+    install -Dm644 $src/assets/com.danklinux.dankcalendar.svg \
-+      $out/share/icons/hicolor/scalable/apps/com.danklinux.dankcalendar.svg
-+
-+    install -Dm644 $src/assets/systemd/dcal.service \
-+      $out/lib/systemd/user/dcal.service
-+    substituteInPlace $out/lib/systemd/user/dcal.service \
-+      --replace-fail /usr/bin/dcal $out/bin/dcal
-+  ''
-+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd dcal \
-+      --bash <($out/bin/dcal completion bash) \
-+      --fish <($out/bin/dcal completion fish) \
-+      --zsh <($out/bin/dcal completion zsh)
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Local, Google, Microsoft, and CalDAV calendars for the dank desktop";
-+    homepage = "https://github.com/AvengeMedia/dankcalendar";
-+    changelog = "https://github.com/AvengeMedia/dankcalendar/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.th1nkk1d ];
-+    teams = [ lib.teams.danklinux ];
-+    mainProgram = "dcal";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Reviewed-by: Renna42 <Renna42@users.noreply.github.com>
