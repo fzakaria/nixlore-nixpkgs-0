@@ -1,12 +1,12 @@
 From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crun: 1.27.1 -> 1.29.1
-Date: Tue, 25 Aug 2026 06:07:43 +0000
-Message-ID: <556146.r5015478118@nixpkgs.nixlore.dev>
-In-Reply-To: <556146@nixpkgs.nixlore.dev>
-References: <556146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.36.3 -> 1.36.4
+Date: Tue, 25 Aug 2026 06:07:49 +0000
+Message-ID: <556249.r5015478706@nixpkgs.nixlore.dev>
+In-Reply-To: <556249@nixpkgs.nixlore.dev>
+References: <556249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556146#pullrequestreview-5015478118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556249#pullrequestreview-5015478706
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
