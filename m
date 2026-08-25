@@ -1,23 +1,30 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacs: bump default version to latest stable release 31.1
-Date: Tue, 25 Aug 2026 06:05:23 +0000
-Message-ID: <556299.c5406248736@nixpkgs.nixlore.dev>
-In-Reply-To: <556299@nixpkgs.nixlore.dev>
-References: <556299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ghostfolio: 3.50.0 -> 3.59.1
+Date: Tue, 25 Aug 2026 06:07:26 +0000
+Message-ID: <556315.c5406266272@nixpkgs.nixlore.dev>
+In-Reply-To: <556315@nixpkgs.nixlore.dev>
+References: <556315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556299#issuecomment-5406248736
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556315#issuecomment-5406266272
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This nixpkgs-review [report][1] looks weird:
+@Moraxyc wants to merge this PR.
 
-- It basically says all packages depending on `pkgs.emacs` fail to build.
-- x86_64-linux finishes before aarch64-linux.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the release-26.05 branch.
 
-So I checked your nixpkgs-review log and find that those build failure are caused by the [failure of fetching][2] `pkgs.emacs.src`.  Re-run nixpkgs-review multiple times should "fix" that.
-
-[1]: https://github.com/NixOS/nixpkgs/pull/556299#issuecomment-5405993119
-[2]: https://github.com/panchoh/niriga/actions/runs/32813164919/job/97696315105#step:5:5020
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
