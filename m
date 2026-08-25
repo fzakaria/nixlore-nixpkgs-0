@@ -1,72 +1,30 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/test-driver/junit: init
-Date: Tue, 25 Aug 2026 14:03:42 +0000
-Message-ID: <556413.patch.ab5f84574b3e@nixpkgs.nixlore.dev>
-In-Reply-To: <556413@nixpkgs.nixlore.dev>
-References: <556413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] reposilite: 3.5.28 -> 3.6.2
+Date: Tue, 25 Aug 2026 14:09:58 +0000
+Message-ID: <556408.c5411637353@nixpkgs.nixlore.dev>
+In-Reply-To: <556408@nixpkgs.nixlore.dev>
+References: <556408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556413/commits/ab5f84574b3e64303a923945be45c1a11e4232b7
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556408#issuecomment-5411637353
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix               | 10 ++++++++++
- nixos/tests/nixos-test-driver/junit.nix | 25 +++++++++++++++++++++++++
- 2 files changed, 35 insertions(+)
- create mode 100644 nixos/tests/nixos-test-driver/junit.nix
+@uku3lig wants to merge this PR.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 47c566171e56..012341ca77ce 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -175,6 +175,16 @@ in
-           touch $out
-         '';
-     efivars = runTestOn [ "x86_64-linux" ] ./nixos-test-driver/efivars.nix;
-+    junit =
-+      pkgs.runCommand "junit-xml-has-correct-testcases"
-+        {
-+          test = runTest ./nixos-test-driver/junit.nix;
-+          nativeBuildInputs = [ pkgs.yq-go ];
-+        }
-+        ''
-+          [[ 2 = $(yq '.testsuites.testsuite.+@tests' $test/junit.xml) ]]
-+          touch $out
-+        '';
-   };
- 
-   # NixOS vm tests and non-vm unit tests
-diff --git a/nixos/tests/nixos-test-driver/junit.nix b/nixos/tests/nixos-test-driver/junit.nix
-new file mode 100644
-index 000000000000..26638d9c582d
---- /dev/null
-+++ b/nixos/tests/nixos-test-driver/junit.nix
-@@ -0,0 +1,25 @@
-+# This tests the generation of junit files via the test driver.
-+{
-+  name = "junit";
-+
-+  extraDriverArgs = [ "--junit=junit.xml" ];
-+
-+  nodes.machine = {
-+    # Speeds up the boot significantly
-+    networking.useNetworkd = true;
-+
-+    environment.etc."something".text = "nothing";
-+  };
-+
-+  testScript = ''
-+    machine.start()
-+    machine.wait_for_unit("multi-user.target")
-+
-+    with subtest("systemd-networkd is started"):
-+      machine.succeed("systemctl status systemd-networkd.service")
-+
-+    with subtest("/etc is populated correctly"):
-+      output = machine.succeed("cat /etc/something")
-+      t.assertEqual(output, "nothing")
-+  '';
-+}
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: uku3lig is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: uku3lig is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
