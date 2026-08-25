@@ -1,17 +1,15 @@
-From: "wlcx" <wlcx@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-embassy: 0.3.4 -> 0.3.6
-Date: Tue, 25 Aug 2026 17:05:32 +0000
-Message-ID: <556457.r5021724482@nixpkgs.nixlore.dev>
-In-Reply-To: <556457@nixpkgs.nixlore.dev>
-References: <556457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "top-level/release.nix: use named constituents in aggregates"
+Date: Tue, 25 Aug 2026 17:05:36 +0000
+Message-ID: <556456.merged.1787677536@nixpkgs.nixlore.dev>
+In-Reply-To: <556456@nixpkgs.nixlore.dev>
+References: <556456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556457#pullrequestreview-5021724482
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556456
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hey, missing commits or something? This doesn't actually update the source as it stands!
+Merged into master as e1e0df5f658744682c000ebf46e696222175aaa0.
