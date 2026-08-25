@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.pi-hole-v6: 1.19.0 -> 1.20.0b0
-Date: Tue, 25 Aug 2026 00:07:55 +0000
-Message-ID: <556258.patch.8e0c9086d763@nixpkgs.nixlore.dev>
-In-Reply-To: <556258@nixpkgs.nixlore.dev>
-References: <556258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.ha_mcp_tools: Install Python module via Nix instead of UV
+Date: Tue, 25 Aug 2026 00:09:08 +0000
+Message-ID: <556183.c5403166965@nixpkgs.nixlore.dev>
+In-Reply-To: <556183@nixpkgs.nixlore.dev>
+References: <556183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556258/commits/8e0c9086d763cc04a2091f23578a9908449e8017
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556183#issuecomment-5403166965
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/pi-hole-v6/package.nix   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/home-assistant/custom-components/pi-hole-v6/package.nix b/pkgs/servers/home-assistant/custom-components/pi-hole-v6/package.nix
-index 58083c178ba4..97d30bab6968 100644
---- a/pkgs/servers/home-assistant/custom-components/pi-hole-v6/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/pi-hole-v6/package.nix
-@@ -7,13 +7,13 @@
- buildHomeAssistantComponent rec {
-   owner = "bastgau";
-   domain = "pi_hole_v6";
--  version = "1.19.0";
-+  version = "1.20.0b0";
- 
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "ha-pi-hole-v6";
-     tag = "v${version}";
--    hash = "sha256-2aEdiCNNHQH6HpOMxnwneWab9pvJTQbPvdU+Vm3Gm3Y=";
-+    hash = "sha256-/IgWIka79mBmd3C52QusLMq/WobApjFgnYJtUQ5j4A0=";
-   };
- 
-   # has no tests
+I wonder is this a flow that is only hit when you attempt to add ha_mcp as a new integration. I've been happily running (and using) ha_mcp for the last 6 months or so.
