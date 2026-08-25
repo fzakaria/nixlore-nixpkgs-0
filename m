@@ -1,15 +1,19 @@
-From: "dhogenson" <dhogenson@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obscura: add aarch64-darwin and x86_64-darwin support
-Date: Tue, 25 Aug 2026 14:45:18 +0000
-Message-ID: <555031.c5412141786@nixpkgs.nixlore.dev>
-In-Reply-To: <555031@nixpkgs.nixlore.dev>
-References: <555031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angle: fix eval for exotic platforms
+Date: Tue, 25 Aug 2026 15:27:53 +0000
+Message-ID: <554834.r5020779677@nixpkgs.nixlore.dev>
+In-Reply-To: <554834@nixpkgs.nixlore.dev>
+References: <554834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555031#issuecomment-5412141786
-X-GitHub-Login: dhogenson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554834#pullrequestreview-5020779677
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes that is a good idea, obscura just added that feature a couple of weeks ago so ill make another pull request for that and link it for you to test.
+Approved.
+
+Thanks for the adjustment :)
+
+Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
