@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxPackages_latest.opensnitch-ebpf
-Date: Tue, 25 Aug 2026 08:46:20 +0000
-Message-ID: <553951.c5407799908@nixpkgs.nixlore.dev>
-In-Reply-To: <553951@nixpkgs.nixlore.dev>
-References: <553951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.compliance-trestle: 3.12.0 -> 5.0.0
+Date: Tue, 25 Aug 2026 10:06:02 +0000
+Message-ID: <553648.c5408828066@nixpkgs.nixlore.dev>
+In-Reply-To: <553648@nixpkgs.nixlore.dev>
+References: <553648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553951#issuecomment-5407799908
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553648#issuecomment-5408828066
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-done in https://github.com/NixOS/nixpkgs/pull/556226
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7455
