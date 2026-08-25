@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "supermarin" <supermarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powershell: 7.6.3 -> 7.6.4
-Date: Sat, 22 Aug 2026 22:46:50 +0000
-Message-ID: <545012.c5382999735@nixpkgs.nixlore.dev>
-In-Reply-To: <545012@nixpkgs.nixlore.dev>
-References: <545012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastmail-desktop: 1.4.0 -> 1.7.0 (linux), 1.7.1 (darwin)
+Date: Tue, 25 Aug 2026 18:00:06 +0000
+Message-ID: <544808.c5414550879@nixpkgs.nixlore.dev>
+In-Reply-To: <544808@nixpkgs.nixlore.dev>
+References: <544808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545012#issuecomment-5382999735
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544808#issuecomment-5414550879
+X-GitHub-Login: supermarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #555530
+@nekowinston tested this and it's segfaulting on linux. https://github.com/NixOS/nixpkgs/pull/550556 works ok. can we please close this one and focus on getting https://github.com/NixOS/nixpkgs/pull/550556 in?
