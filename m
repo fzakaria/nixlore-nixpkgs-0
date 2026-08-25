@@ -1,17 +1,15 @@
-From: "mkannwischer" <mkannwischer@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ocaml: default to version 5.5
-Date: Tue, 25 Aug 2026 12:12:15 +0000
-Message-ID: <554609.r5018708998@nixpkgs.nixlore.dev>
-In-Reply-To: <554609@nixpkgs.nixlore.dev>
-References: <554609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsl-lite: 1.1.0 -> 1.1.1
+Date: Tue, 25 Aug 2026 12:15:32 +0000
+Message-ID: <554622.merged.1787660132@nixpkgs.nixlore.dev>
+In-Reply-To: <554622@nixpkgs.nixlore.dev>
+References: <554622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554609#pullrequestreview-5018708998
-X-GitHub-Login: mkannwischer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554622
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mkannwischer <mkannwischer@users.noreply.github.com>
+Merged into master as 41078626bcfb2fd44fba7ee126137eb733ce017b.
