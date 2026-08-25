@@ -1,42 +1,30 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/matter-server: fix service with enableStrictShellChecks enabled
-Date: Tue, 25 Aug 2026 17:12:57 +0000
-Message-ID: <556461.patch.7c85b4a84dd9@nixpkgs.nixlore.dev>
-In-Reply-To: <556461@nixpkgs.nixlore.dev>
-References: <556461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openfreebuds: 0.17.3 -> 0.18.0
+Date: Tue, 25 Aug 2026 17:14:05 +0000
+Message-ID: <556460.c5414025147@nixpkgs.nixlore.dev>
+In-Reply-To: <556460@nixpkgs.nixlore.dev>
+References: <556460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556461/commits/7c85b4a84dd934a493c448665e5fcd1608567a2d
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556460#issuecomment-5414025147
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/home-automation/matter-server.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@znaniye wants to merge this PR.
 
-diff --git a/nixos/modules/services/home-automation/matter-server.nix b/nixos/modules/services/home-automation/matter-server.nix
-index ac9058aeae7a..d960ab9ae468 100644
---- a/nixos/modules/services/home-automation/matter-server.nix
-+++ b/nixos/modules/services/home-automation/matter-server.nix
-@@ -71,7 +71,7 @@ in
-         # specified. This symlinks /data at the systemd-managed
-         # /var/lib/matter-server, so all files get dropped into the state
-         # directory.
--        ln -s $STATE_DIRECTORY $RUNTIME_DIRECTORY/data
-+        ln -s "$STATE_DIRECTORY" "$RUNTIME_DIRECTORY/data"
- 
-         # Create directories to hold certificates and OTA updates.
-         CERT_DIR="$CACHE_DIRECTORY/certs"
-@@ -87,8 +87,8 @@ in
-                 vendorid = vendorId;
-                 storage-path = storagePath;
-                 log-level = cfg.logLevel;
--                paa-root-cert-dir = "$CERT_DIR";
--                ota-provider-dir = "$OTA_UPDATE_DIR";
-+                paa-root-cert-dir = ''"$CERT_DIR"'';
-+                ota-provider-dir = ''"$OTA_UPDATE_DIR"'';
-               }
-               // cfg.extraArgs
-             )
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: znaniye is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: znaniye is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
