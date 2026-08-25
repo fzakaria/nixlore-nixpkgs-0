@@ -1,15 +1,19 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] greenlight: init at 3.8.2.4; nixos/greenlight: init
-Date: Tue, 25 Aug 2026 13:25:17 +0000
-Message-ID: <550046.r5019241811@nixpkgs.nixlore.dev>
-In-Reply-To: <550046@nixpkgs.nixlore.dev>
-References: <550046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice-bin: 26.2.4 -> 26.2.5
+Date: Tue, 25 Aug 2026 14:16:10 +0000
+Message-ID: <549952.r5019990700@nixpkgs.nixlore.dev>
+In-Reply-To: <549952@nixpkgs.nixlore.dev>
+References: <549952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550046#pullrequestreview-5019241811
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549952#pullrequestreview-5019990700
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mostly good
+Approved.
+
+LGTM, thanks! Would you be willing to [set up an update script](https://wiki.nixos.org/wiki/Nixpkgs/Automatic_Updates)? It shouldn't take long, and would ensure automatic updates in the future.
+
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
