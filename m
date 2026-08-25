@@ -1,38 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unordered_dense: 4.9.1 -> 4.9.2
-Date: Tue, 25 Aug 2026 08:59:58 +0000
-Message-ID: <556347.patch.9e7cc583be47@nixpkgs.nixlore.dev>
-In-Reply-To: <556347@nixpkgs.nixlore.dev>
-References: <556347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.crontab: drop duplicate package
+Date: Tue, 25 Aug 2026 09:04:50 +0000
+Message-ID: <556348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556347/commits/9e7cc583be472af6fe3a1719c74b36e97bc5c4f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556348
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unordered_dense/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Follow up to https://github.com/NixOS/nixpkgs/pull/548699
 
-diff --git a/pkgs/by-name/un/unordered_dense/package.nix b/pkgs/by-name/un/unordered_dense/package.nix
-index 234a39f0c4e7..10039d98deba 100644
---- a/pkgs/by-name/un/unordered_dense/package.nix
-+++ b/pkgs/by-name/un/unordered_dense/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unordered_dense";
--  version = "4.9.1";
-+  version = "4.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "martinus";
-     repo = "unordered_dense";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-f+gO4rzDq1vTpd6THeXiYY6MNov9k69CBimCIx3E0Ys=";
-+    hash = "sha256-ksAcGi3gbs809kuWkug9FYRXoOkvmI6XO9NdLmxFpVg=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+The last PR introduced this duplicate python package, it was already packaged before the PR in https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/parse-crontab/default.nix
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556348
+base-commit: f7078916123035fb0b73afda1ae514c90acb7f36
