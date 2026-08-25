@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "necrophcodr" <necrophcodr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: we should instantly close PRs that don't contain the automation/ai and contribution checkboxs
-Date: Tue, 25 Aug 2026 18:56:50 +0000
-Message-ID: <551976.c5415225180@nixpkgs.nixlore.dev>
-In-Reply-To: <551976@nixpkgs.nixlore.dev>
-References: <551976@nixpkgs.nixlore.dev>
+Subject: Re: ironwail: Can't find ironwail.pak
+Date: Tue, 25 Aug 2026 21:16:20 +0000
+Message-ID: <551949.c5416909192@nixpkgs.nixlore.dev>
+In-Reply-To: <551949@nixpkgs.nixlore.dev>
+References: <551949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551976#issuecomment-5415225180
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551949#issuecomment-5416909192
+X-GitHub-Login: necrophcodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> [@necrophcodr](https://github.com/necrophcodr) do you need anything more from me?
 
-https://discourse.nixos.org/t/can-we-explicitly-ban-llm-generated-pr-descriptions-commits/79736/17
+No, but if this is important to you then I'd recommend making a PR yourself. Otherwise I will get to this when I have some spare time to implement it.
