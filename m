@@ -1,35 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-unwrapped: 154.0 -> 154.0.1
-Date: Tue, 25 Aug 2026 21:56:31 +0000
-Message-ID: <556547.patch.c79c9c5eec0e@nixpkgs.nixlore.dev>
-In-Reply-To: <556547@nixpkgs.nixlore.dev>
-References: <556547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brewtarget: 5.1.1 -> 5.1.2
+Date: Tue, 25 Aug 2026 21:56:33 +0000
+Message-ID: <556500.closed.1787694993@nixpkgs.nixlore.dev>
+In-Reply-To: <556500@nixpkgs.nixlore.dev>
+References: <556500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556547/commits/c79c9c5eec0eb55ca1b875cc19cca4729f70c39b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556500
+X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/firefox/packages/firefox.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
-index ffc02056a326..70bff435efee 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox.nix
-@@ -9,10 +9,10 @@
- 
- buildMozillaMach rec {
-   pname = "firefox";
--  version = "154.0";
-+  version = "154.0.1";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "a77cd664982add628681167ef5939bd6bf0c894aa380cca66f9b5fb265947874d1e819d42264f1dd07c843f8a6dc020da268cca9ff1e064fca019de91af9b996";
-+    sha512 = "9141e34978c2ecbe1b267b3cc63136142625734618e67cbbbf6536e1427af66d01f19851200eba0db7c715991f39e7d5d0200abb9e2cd7c15d58a8a411b1b412";
-   };
- 
-   meta = {
+Closed without merging.
