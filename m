@@ -1,31 +1,25 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskell.compiler.ghc966DebianBinary: bootstrap natively on riscv64-linux
-Date: Mon, 24 Aug 2026 21:26:55 +0000
-Message-ID: <549823.c5401587782@nixpkgs.nixlore.dev>
-In-Reply-To: <549823@nixpkgs.nixlore.dev>
-References: <549823@nixpkgs.nixlore.dev>
+Date: Tue, 25 Aug 2026 02:20:21 +0000
+Message-ID: <549823.rc3849052817@nixpkgs.nixlore.dev>
+In-Reply-To: <549823.rc3838861252@nixpkgs.nixlore.dev>
+References: <549823@nixpkgs.nixlore.dev> <549823.rc3838861252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549823#issuecomment-5401587782
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549823#discussion_r3849052817
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix b/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix
+> @@ -66,7 +97,9 @@ let
+>      targetPackages.stdenv.cc
+>      targetPackages.stdenv.cc.bintools
+>      coreutils # for cat
+> -  ];
+> +  ]
+> +  # GHC 9.6 has no NCG for riscv64, it uses LLVM.
+> +  ++ lib.optionals stdenv.hostPlatform.isRiscV64 [ llvmPackages_18.llvm ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 549823 --package ghcid --package ghc --package pandoc --package ov --package nixfmt`
-Commit: `ec9226fa62a2081a77aaf275aeaf3171cb3dbf8f`
-
----
-### `riscv64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- ghc
-- ghcid
-- nixfmt
-- ov
-- pandoc
+No observable regression on my end either.
