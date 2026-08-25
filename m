@@ -1,15 +1,27 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/journald: migrate to RFC 42-style settings
-Date: Tue, 25 Aug 2026 05:26:15 +0000
-Message-ID: <536538.c5405903944@nixpkgs.nixlore.dev>
-In-Reply-To: <536538@nixpkgs.nixlore.dev>
-References: <536538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdrive: init at 4.0.4
+Date: Tue, 25 Aug 2026 21:30:38 +0000
+Message-ID: <536261.rc3857603362@nixpkgs.nixlore.dev>
+In-Reply-To: <536261.rc3650453380@nixpkgs.nixlore.dev>
+References: <536261@nixpkgs.nixlore.dev> <536261.rc3650453380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536538#issuecomment-5405903944
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536261#discussion_r3857603362
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ElvishJerricco, I think the points from your review are addressed now. The release note changes and typed options are gone. `Audit=keep` is preserved with `mkOptionDefault`, storage follows systemd's default, and the tests now cover the override priority directly. Could you take another look?
+> diff --git a/pkgs/by-name/kd/kdrive/package.nix b/pkgs/by-name/kd/kdrive/package.nix
+> @@ -0,0 +1,143 @@
+> [...]
+> +  xxhash,
+> +  zlib,
+> +}:
+> +
+> +let
+> +  # This is required because kdrive needs the log4cplusConfig.cmake file, which is only generated when built with cmake.
+> +  # Since log4cplus is built with make in nixpkgs, we rebuild it with cmake.
+> +  log4cplus-cmake = log4cplus.overrideAttrs (old: {
+
+Yes. OverrideAttrs are discouraged and should be generally avoided.
