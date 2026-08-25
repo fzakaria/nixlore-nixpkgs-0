@@ -1,50 +1,56 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "pancaek" <20342389+pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gnubg: use gtk3, modernize
-Date: Tue, 25 Aug 2026 04:42:20 +0000
-Message-ID: <556306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gnubg: use gtk3
+Date: Tue, 25 Aug 2026 04:42:21 +0000
+Message-ID: <556306.patch.32476b3cce06@nixpkgs.nixlore.dev>
+In-Reply-To: <556306@nixpkgs.nixlore.dev>
+References: <556306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556306/commits/32476b3cce06f2b41f5d42b844a0270bd5f5c118
 X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #410814
-Only very minor testing to figure out the schema problem
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556306
-base-commit: ac6b2166e7a9375683b8e98f860f273222337b16
+ pkgs/by-name/gn/gnubg/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gn/gnubg/package.nix b/pkgs/by-name/gn/gnubg/package.nix
+index 7635e0bad027..27f594a625c0 100644
+--- a/pkgs/by-name/gn/gnubg/package.nix
++++ b/pkgs/by-name/gn/gnubg/package.nix
+@@ -6,10 +6,11 @@
+   flex,
+   glib,
+   python3,
+-  gtk2,
++  gtk3,
+   readline,
+   copyDesktopItems,
+   makeDesktopItem,
++  wrapGAppsHook3,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -27,17 +28,18 @@ stdenv.mkDerivation rec {
+     python3
+     flex
+     glib
++    wrapGAppsHook3
+   ];
+ 
+   buildInputs = [
+-    gtk2
++    gtk3
+     readline
+   ];
+ 
+   strictDeps = true;
+ 
+   configureFlags = [
+-    "--with-gtk"
++    "--with-gtk3"
+     "--with--board3d"
+   ];
+ 
