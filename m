@@ -1,38 +1,106 @@
 From: =?utf-8?q?He=CC=84sperus?= <hesprs@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add hesprs
-Date: Tue, 25 Aug 2026 02:17:30 +0000
-Message-ID: <556285.patch.739d030a31b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] mactahoe-icon-theme: init at 2026-09-10
+Date: Tue, 25 Aug 2026 02:17:31 +0000
+Message-ID: <556285.patch.c8d626e94a68@nixpkgs.nixlore.dev>
 In-Reply-To: <556285@nixpkgs.nixlore.dev>
 References: <556285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556285/commits/739d030a31b545501a687ae431edf1aa0d431216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556285/commits/c8d626e94a68584294db7416cd7d723363eb40c6
 X-GitHub-Login: hesprs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds hesprs to the maintainers list.
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../ma/mactahoe-icon-theme/package.nix        | 81 +++++++++++++++++++
+ 1 file changed, 81 insertions(+)
+ create mode 100644 pkgs/by-name/ma/mactahoe-icon-theme/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 28211810b4aa..b71b21541685 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11306,6 +11306,14 @@
-     githubId = 69494718;
-     name = "Herschenglime";
-   };
-+  hesprs = {
-+    email = "hesprs@outlook.com";
-+    github = "hesprs";
-+    githubId = 190185753;
-+    name = "Hēsperus";
-+    matrix = "@hesprs:matrix.org";
-+    keys = [ { fingerprint = "D06E 2C53 BE99 C650 21C9  0A59 008F 467B 48E4 F85E"; } ];
-+  };
-   hexa = {
-     email = "hexa@darmstadt.ccc.de";
-     matrix = "@hexa:lossy.network";
+diff --git a/pkgs/by-name/ma/mactahoe-icon-theme/package.nix b/pkgs/by-name/ma/mactahoe-icon-theme/package.nix
+new file mode 100644
+index 000000000000..799636885248
+--- /dev/null
++++ b/pkgs/by-name/ma/mactahoe-icon-theme/package.nix
+@@ -0,0 +1,81 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  gtk3,
++  hicolor-icon-theme,
++  jdupes,
++  boldPanelIcons ? false,
++  themeVariants ? [ ],
++}:
++
++let
++  pname = "mactahoe-icon-theme";
++in
++lib.checkListOfEnum "${pname}: theme variants"
++  [
++    "default"
++    "blue"
++    "purple"
++    "green"
++    "red"
++    "orange"
++    "yellow"
++    "grey"
++    "nord"
++    "all"
++  ]
++  themeVariants
++
++  stdenvNoCC.mkDerivation
++  rec {
++    inherit pname;
++    version = "2026-09-10";
++
++    strictDeps = true;
++    __structuredAttrs = true;
++
++    src = fetchFromGitHub {
++      owner = "vinceliuice";
++      repo = "MacTahoe-icon-theme";
++      tag = "${version}";
++      hash = "sha256-NAahlBOYub0QlqkYStamoCbyWh+H5JG/iFm4Ws9EU3A=";
++    };
++
++    nativeBuildInputs = [
++      gtk3
++      jdupes
++    ];
++
++    buildInputs = [ hicolor-icon-theme ];
++
++    # These fixup steps are slow and unnecessary
++    dontPatchELF = true;
++    dontRewriteSymlinks = true;
++    dontDropIconThemeCache = true;
++
++    postPatch = ''
++      patchShebangs install.sh
++    '';
++
++    installPhase = ''
++      runHook preInstall
++
++      ./install.sh --dest $out/share/icons \
++        --name MacTahoe \
++        --theme ${toString themeVariants} \
++        ${lib.optionalString boldPanelIcons "--bold"}
++
++      jdupes --link-soft --recurse $out/share
++
++      runHook postInstall
++    '';
++
++    meta = {
++      description = "MacOS Tahoe style icon theme for Linux desktops";
++      homepage = "https://github.com/vinceliuice/MacTahoe-icon-theme";
++      license = lib.licenses.gpl3Only;
++      platforms = lib.platforms.linux;
++      maintainers = with lib.maintainers; [ hesprs ];
++    };
++  }
