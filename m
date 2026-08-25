@@ -1,27 +1,27 @@
 From: "prescientmoon" <prescientmoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] (Draft) NixOS vars
-Date: Tue, 25 Aug 2026 17:32:53 +0000
-Message-ID: <547171.rc3855571415@nixpkgs.nixlore.dev>
-In-Reply-To: <547171.rc3821015145@nixpkgs.nixlore.dev>
-References: <547171@nixpkgs.nixlore.dev> <547171.rc3821015145@nixpkgs.nixlore.dev>
+Date: Tue, 25 Aug 2026 17:33:41 +0000
+Message-ID: <547171.rc3855577378@nixpkgs.nixlore.dev>
+In-Reply-To: <547171.rc3821188057@nixpkgs.nixlore.dev>
+References: <547171@nixpkgs.nixlore.dev> <547171.rc3821188057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#discussion_r3855571415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#discussion_r3855577378
 X-GitHub-Login: prescientmoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/generate.py b/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/generate.py
-> @@ -0,0 +1,153 @@
+> diff --git a/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/cli.py b/pkgs/by-name/ni/nixos-secrets/src/nixos_secrets/cli.py
+> @@ -0,0 +1,131 @@
 > [...]
-> +                        capture_output=not args.verbose,
-> +                        check=True,
-> +                        text=True,
-> +                    )
-> +                else:
-> +                    subprocess.run(
-> +                        [
-> +                            "bwrap",
+> +    parser.add_argument(
+> +        "--dry-run",
+> +        action="store_true",
+> +        help="Print what would be done without executing",
+> +    )
+> +
+> +    parser.add_argument(
+> +        "--no-sandbox",
 
-Done!
+Oops, you're right, $prompts is not set. It's just that my local testing setup did not error out on this... Fixed it / added it to the test now!
