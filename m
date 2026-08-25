@@ -1,15 +1,15 @@
-From: "allegedengineer" <allegedengineer@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caper: 0.9 -> 1.0
-Date: Tue, 25 Aug 2026 23:40:45 +0000
-Message-ID: <556203.c5418489429@nixpkgs.nixlore.dev>
-In-Reply-To: <556203@nixpkgs.nixlore.dev>
-References: <556203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suitesparse-graphblas: 10.4.1 -> 10.5.0
+Date: Tue, 25 Aug 2026 23:58:38 +0000
+Message-ID: <556476.merged.1787702318@nixpkgs.nixlore.dev>
+In-Reply-To: <556476@nixpkgs.nixlore.dev>
+References: <556476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556203#issuecomment-5418489429
-X-GitHub-Login: allegedengineer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556476
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me.
+Merged into master as 5af051e8df7112aad33f7cd72c5c1216cd11f255.
