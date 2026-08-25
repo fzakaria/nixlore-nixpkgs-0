@@ -1,38 +1,49 @@
-From: "4ever2" <3417013+4ever2@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rocqPackages.QuickChick: 2.1.1 -> 2.2.0
-Date: Tue, 25 Aug 2026 13:01:32 +0000
-Message-ID: <556398.patch.d0d97e961745@nixpkgs.nixlore.dev>
-In-Reply-To: <556398@nixpkgs.nixlore.dev>
-References: <556398@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] systrayhelper: fix invalid unstable version scheme
+Date: Tue, 25 Aug 2026 13:02:40 +0000
+Message-ID: <556399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556398/commits/d0d97e961745a62e5b75b9c5040a6c983631426b
-X-GitHub-Login: 4ever2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556399
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/rocq-modules/QuickChick/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+As part of https://github.com/NixOS/nixpkgs/issues/541820
 
-diff --git a/pkgs/development/rocq-modules/QuickChick/default.nix b/pkgs/development/rocq-modules/QuickChick/default.nix
-index 5862733207f0..8dd67f7d8dc9 100644
---- a/pkgs/development/rocq-modules/QuickChick/default.nix
-+++ b/pkgs/development/rocq-modules/QuickChick/default.nix
-@@ -25,6 +25,7 @@
-     lib.switch
-       [ coq.coq-version mathcomp-boot.version ]
-       [
-+        (case (lib.versions.range "9.0" "9.2") lib.pred.true "2.2.0")
-         (case (lib.versions.range "8.20" "9.1") lib.pred.true "2.1.1")
-         (case (lib.versions.range "8.13" "8.16") lib.pred.true "1.6.5")
-         (case "8.13" lib.pred.true "1.5.0")
-@@ -34,6 +35,7 @@
-         (case "8.9" lib.pred.true "1.1.0")
-       ]
-       null;
-+  release."2.2.0".hash = "sha256-uVOYyl0xZXlxQthU78mQxZTy5tJfmay8KUz9koIpAFk=";
-   release."2.1.1".hash = "sha256-tcZFpf8joEdVCgy1oKWdaM/9q3EMsF/jT+zz+kIsix8=";
-   release."2.0.4".hash = "sha256-WD8B+n8gyGctHMO+M8201Ca3Uw8zCWYsOatSNGCf0/s=";
-   release."2.0.2".hash = "sha256-xxKkwDRjB8nUiXNhein1Ppn0DP5FZ13J90xUPAnQBbs=";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556399
+base-commit: 2edec3c4305cc3cce9924f55518e1a08bdc0b1d0
