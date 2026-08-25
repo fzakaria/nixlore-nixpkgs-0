@@ -1,21 +1,38 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fetchurl: enable strictDeps, rework mirrorsFile
-Date: Mon, 24 Aug 2026 22:19:10 +0000
-Message-ID: <552662.c5402221451@nixpkgs.nixlore.dev>
+Date: Tue, 25 Aug 2026 12:32:25 +0000
+Message-ID: <552662.c5410417057@nixpkgs.nixlore.dev>
 In-Reply-To: <552662@nixpkgs.nixlore.dev>
 References: <552662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552662#issuecomment-5402221451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552662#issuecomment-5410417057
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What does ShellCheck think anout the changed `builder.sh`?
+## `nixpkgs-review` result
 
-My personal settings for shellcheck always enforce consistent braces for variables, so there's a lot of spam about that (but that isn't the styie in nixpkgs in my experience). Other than that, mostly complaints about unassigned variables (which are sourced from `$NIX_ATTRS_SH_FILE`, but it doesn't know that).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It does suggest that we may split `$curlOpts` and `$NIX_CURL_FLAGS` in a more robust way.
+Command: `nixpkgs-review pr 552662 --package tests.fetchurl`
+Commit: `14579b38c6467b22937b83e411c3bd778284b07c`
 
-Independent of ShellCheck I did also see that I need to expand `${hashedMirrors[@]}` now that it's an array. I'll update this PR with that and your other suggestions (including whether you want me do do the curl opts splitting), probably tomorrow.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- tests.fetchurl.flag-appending-curlOpts
+- tests.fetchurl.flag-appending-curlOptsList
+- tests.fetchurl.flag-appending-netrcPhase-curlOpts
+- tests.fetchurl.flag-appending-netrcPhase-curlOptsList
+- tests.fetchurl.hashedMirrors
+- tests.fetchurl.hashedMirrorsFromEnv
+- tests.fetchurl.header
+- tests.fetchurl.multipleHashedMirrors
+- tests.fetchurl.no-skipPostFetch
+- tests.fetchurl.showURLs-urls-mirrors
+- tests.fetchurl.urls-mirrors
+- tests.fetchurl.urls-simple
