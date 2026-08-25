@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "sophronesis" <sophronesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/libvirtd: Dependency failure for libvirt legacy monolithic daemon.
-Date: Tue, 25 Aug 2026 06:54:39 +0000
-Message-ID: <501336.closed.1787640879@nixpkgs.nixlore.dev>
-In-Reply-To: <501336@nixpkgs.nixlore.dev>
-References: <501336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastflix: init at 6.2.1
+Date: Tue, 25 Aug 2026 13:52:13 +0000
+Message-ID: <501444.c5411398476@nixpkgs.nixlore.dev>
+In-Reply-To: <501444@nixpkgs.nixlore.dev>
+References: <501444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/501336
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501444#issuecomment-5411398476
+X-GitHub-Login: sophronesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@SuperSandro2000
