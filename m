@@ -1,42 +1,53 @@
-From: "lukas-sgx" <lukas.soigneux@epitech.eu>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] npm-check-updates: 23.0.2 -> 23.1.0
-Date: Tue, 25 Aug 2026 19:53:49 +0000
-Message-ID: <556509.patch.c8a2ceb1e9aa@nixpkgs.nixlore.dev>
-In-Reply-To: <556509@nixpkgs.nixlore.dev>
-References: <556509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.cramjam: 2.12.0 -> 2.12.1
+Date: Tue, 25 Aug 2026 19:54:11 +0000
+Message-ID: <556510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556509/commits/c8a2ceb1e9aae9f79ab30f0473632373062062fb
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556510
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/np/npm-check-updates/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/np/npm-check-updates/package.nix b/pkgs/by-name/np/npm-check-updates/package.nix
-index 67ed69ed1e4b..2aab5924300e 100644
---- a/pkgs/by-name/np/npm-check-updates/package.nix
-+++ b/pkgs/by-name/np/npm-check-updates/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "npm-check-updates";
--  version = "23.0.2";
-+  version = "23.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "raineorshine";
-     repo = "npm-check-updates";
-     tag = "v${version}";
--    hash = "sha256-XCUtMEYEkBvn5Y32uLrbvCdpSTXOEdq2Pf9tPo6JWLI=";
-+    hash = "sha256-YLATcN4n/QOpUk4w6cl9GJkugUrX82LRuvLBbPHTClA=";
-   };
- 
--  npmDepsHash = "sha256-dsgvdgJzpxKhMjfIVO7Tnu4xxvTJYyk8Wjth7++ZHdo=";
-+  npmDepsHash = "sha256-Wmipt2xYmlt64Rc8rQOyUU6jZz/B7Zs31YO4c099Tmw=";
- 
-   postPatch = ''
-     sed -i '/"prepare"/d' package.json
+## Things done
+
+Diff: https://github.com/milesgranger/cramjam/compare/v2.12.0...v2.12.1
+Changelog: https://github.com/milesgranger/cramjam/releases/tag/v2.12.1
+
+cc @veprbl
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556510
+base-commit: 1d8bbf290ae4081f5c826887fdd5dc083b048b93
