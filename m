@@ -1,16 +1,15 @@
-From: "luytan" <luytan@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/asusd: restore declarative configs on restart
-Date: Mon, 24 Aug 2026 22:21:12 +0000
-Message-ID: <548037.c5402252745@nixpkgs.nixlore.dev>
-In-Reply-To: <548037@nixpkgs.nixlore.dev>
-References: <548037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] man-db: test installed binaries
+Date: Tue, 25 Aug 2026 01:54:52 +0000
+Message-ID: <547963.c5404007775@nixpkgs.nixlore.dev>
+In-Reply-To: <547963@nixpkgs.nixlore.dev>
+References: <547963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548037#issuecomment-5402252745
-X-GitHub-Login: luytan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547963#issuecomment-5404007775
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If i understood correctly, the current issue is that asusd overwrites the nix declared config AND panic if it cannot open the config in write? 
-Wouldn't it be easier to directly fix this in upstream? i recently joined the asus-linux team, i could get this fixed in the next asusctl release
+Not sure how to proceed on this one. Code inspection didn't reveal anything interesting; without a core that would show the stack of the crash it's not much we have to work from. If you ever catch a collected diagnostics report on a builder that hits it, please share it in MacOS matrix channel or ping here, and I will take a look.
