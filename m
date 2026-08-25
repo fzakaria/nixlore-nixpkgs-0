@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.android-backup: migrate to pyproject, use tag
-Date: Sat, 22 Aug 2026 21:06:57 +0000
-Message-ID: <543930.merged.1787432817@nixpkgs.nixlore.dev>
-In-Reply-To: <543930@nixpkgs.nixlore.dev>
-References: <543930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wawa: init at 0.1.0
+Date: Tue, 25 Aug 2026 02:00:39 +0000
+Message-ID: <543854.rc3848968330@nixpkgs.nixlore.dev>
+In-Reply-To: <543854.patch.e60713f31642@nixpkgs.nixlore.dev>
+References: <543854@nixpkgs.nixlore.dev> <543854.patch.e60713f31642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543930
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543854#discussion_r3848968330
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98f223fbc9e707d1bd42753f0c0c0e44f9ca1fe0.
+> diff --git a/pkgs/by-name/wa/wawa/package.nix b/pkgs/by-name/wa/wawa/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  pkg-config,
+> +  wayland-scanner,
+> +  wayland,
+> +  wayland-protocols,
+> +}:
+> +stdenv.mkDerivation {
+> +  pname = "wawa";
+> +  version = "0-unstable-2026-08-21";
+
+There is a tag now, we should fetch that https://codeberg.org/sewn/wawa/src/tag/0.1.0
