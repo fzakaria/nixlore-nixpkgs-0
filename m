@@ -1,15 +1,18 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yarn-berry: 4.14.1 -> 4.18.0
-Date: Tue, 25 Aug 2026 17:51:55 +0000
-Message-ID: <555729.c5414458209@nixpkgs.nixlore.dev>
+Date: Tue, 25 Aug 2026 17:57:59 +0000
+Message-ID: <555729.r5022180911@nixpkgs.nixlore.dev>
 In-Reply-To: <555729@nixpkgs.nixlore.dev>
 References: <555729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555729#issuecomment-5414458209
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555729#pullrequestreview-5022180911
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` is taking forever, switching base back to `master` until I finish this PR
+The PR's base branch is set to `master`, and this PR causes 502 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
