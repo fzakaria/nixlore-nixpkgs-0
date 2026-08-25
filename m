@@ -1,17 +1,15 @@
-From: "dav-wolff" <dav-wolff@users.noreply.github.com>
+From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-health-check: 4.5.0 -> 4.5.1
-Date: Tue, 25 Aug 2026 12:38:48 +0000
-Message-ID: <556300.r5018945221@nixpkgs.nixlore.dev>
-In-Reply-To: <556300@nixpkgs.nixlore.dev>
-References: <556300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-sort: 2.1.3 -> 2.1.4
+Date: Tue, 25 Aug 2026 12:40:09 +0000
+Message-ID: <556224.c5410503027@nixpkgs.nixlore.dev>
+In-Reply-To: <556224@nixpkgs.nixlore.dev>
+References: <556224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556300#pullrequestreview-5018945221
-X-GitHub-Login: dav-wolff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556224#issuecomment-5410503027
+X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dav-wolff <dav-wolff@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
