@@ -1,54 +1,67 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "ginkogruen" <jasper@wolter-koeln.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clap-validator: init at 0.4.1
-Date: Tue, 25 Aug 2026 10:52:22 +0000
-Message-ID: <556369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clap-validator: init at 0.4.1
+Date: Tue, 25 Aug 2026 10:52:23 +0000
+Message-ID: <556369.patch.409e0dcf222e@nixpkgs.nixlore.dev>
+In-Reply-To: <556369@nixpkgs.nixlore.dev>
+References: <556369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556369/commits/409e0dcf222e57d23e33afb6a83378a00f88b8b8
 X-GitHub-Login: ginkogruen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `clap-validator`, a development tooling to test audio plugins developed for the open-source [CLAP](https://cleveraudio.org/) standard.
-The tool runs a suite of tests against any given CLAP plugin and validates it to work correctly.
-
-Repository at: https://github.com/free-audio/clap-validator.
-
-I chose to disable the tests which build test plugins and then run the tool against them because the plugin builds were failing in the Nix build environment due to changed paths.
-I'm also not sure if the tests could even be run if the plugins were built. So I would especially appreciate any review input on this matter.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Repository: https://github.com/free-audio/clap-validator
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556369
-base-commit: 4462bf4fed805185ce3e661681ce75a583189fbe
+ pkgs/by-name/cl/clap-validator/package.nix | 41 ++++++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/cl/clap-validator/package.nix
+
+diff --git a/pkgs/by-name/cl/clap-validator/package.nix b/pkgs/by-name/cl/clap-validator/package.nix
+new file mode 100644
+index 000000000000..b1ca4246610b
+--- /dev/null
++++ b/pkgs/by-name/cl/clap-validator/package.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  fetchFromGitHub,
++  nix-update-script,
++  rustPlatform,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "clap-validator";
++  version = "0.4.1";
++
++  src = fetchFromGitHub {
++    owner = "free-audio";
++    repo = "clap-validator";
++    rev = finalAttrs.version;
++    hash = "sha256-4GmmZIMRoPUEbsT34iCaOWRhYmhMonF9BXnc/rFQV0M=";
++  };
++
++  cargoHash = "sha256-m6VebZM8jVm22Xk8URpHF+UAHOJWYC74Ha3bpFuz1VU=";
++
++  checkFlags = [
++    # Disabled failing tests because the test plugins expect a directory layout
++    # not present in the build environment and therefore failed to build.
++    "--skip=fuzz_clack_effect"
++    "--skip=fuzz_clack_synth"
++    "--skip=validate_clack_effect"
++    "--skip=validate_clack_synth"
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  __structuredAttrs = true;
++
++  meta = {
++    changelog = "https://github.com/free-audio/clap-validator/releases/tag/${finalAttrs.version}";
++    description = "Development tooling for validation of CLAP audio plugins";
++    homepage = "https://github.com/free-audio/clap-validator";
++    license = lib.licenses.mit;
++    mainProgram = "clap-validator";
++    maintainers = [ lib.maintainers.ginkogruen ];
++  };
++})
