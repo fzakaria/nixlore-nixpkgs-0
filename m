@@ -1,45 +1,35 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 151.0.7922.173 -> 152.0.7977.64
-Date: Tue, 25 Aug 2026 22:01:01 +0000
-Message-ID: <556545.c5417400405@nixpkgs.nixlore.dev>
-In-Reply-To: <556545@nixpkgs.nixlore.dev>
-References: <556545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mongodb-7_0: 7.0.39 -> 7.0.40
+Date: Tue, 25 Aug 2026 22:01:51 +0000
+Message-ID: <556360.r5024663282@nixpkgs.nixlore.dev>
+In-Reply-To: <556360@nixpkgs.nixlore.dev>
+References: <556360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556545#issuecomment-5417400405
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556360#pullrequestreview-5024663282
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.0.0) · 828a2e4e53afd3142bb80d4747248d7c9ce75664 → 1df3568a49cb22bc9d04a13880faa99cd288d4ab
+Approved.
 
-Expand this for a reproducible command.
-```sh
-npb --base 828a2e4e53afd3142bb80d4747248d7c9ce75664 --head 828a2e4e53afd3142bb80d4747248d7c9ce75664 --patch 828a2e4e53afd3142bb80d4747248d7c9ce75664...1df3568a49cb22bc9d04a13880faa99cd288d4ab -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+## `nixpkgs-review` result
 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 556360 --additional-package nixosTests.mongodb`
+Commit: `27ad3a5c65a3e24759e95fdda2b01bcb807147a7`
+
+---
 ### `x86_64-linux`
 
-✅ → ✅ · 2 packages
-- `google-chrome`
-- `netflix`
+  :white_check_mark: 1 test built:
 
-### `aarch64-linux`
+- nixosTests.mongodb
 
-✅ → ✅ · 2 packages
-- `google-chrome`
-- `netflix`
+  :white_check_mark: 1 package built:
 
-### `aarch64-darwin`
+- mongodb (mongodb-7_0)
 
-✅ → ✅ · 2 packages
-- `google-chrome`
-- `netflix`
+Reviewed-by: qubitnano <qubitnano@users.noreply.github.com>
