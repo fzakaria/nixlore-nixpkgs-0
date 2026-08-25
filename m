@@ -1,17 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.ha_mcp_tools: Install Python module via Nix instead of UV
-Date: Tue, 25 Aug 2026 04:19:36 +0000
-Message-ID: <556183.c5405096846@nixpkgs.nixlore.dev>
-In-Reply-To: <556183@nixpkgs.nixlore.dev>
-References: <556183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: coerced testScript merging
+Date: Tue, 25 Aug 2026 04:21:53 +0000
+Message-ID: <556124.merged.1787631713@nixpkgs.nixlore.dev>
+In-Reply-To: <556124@nixpkgs.nixlore.dev>
+References: <556124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556183#issuecomment-5405096846
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556124
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did some investigation and the UV path only runs for the in-process server entry introduced in 7.10. Older entries are treated as the tools entry, which explains why my setup kept working.
-
-I've opened https://github.com/homeassistant-ai/ha-mcp/issues/2272 to add support for externally managed packages through [`skip_pip`](https://developers.home-assistant.io/docs/dev_101_config/). If that lands, nixpkgs should only need to add `ha-mcp` as a dependency and pass `--skip-pip`.
+Merged into master as ac6b2166e7a9375683b8e98f860f273222337b16.
