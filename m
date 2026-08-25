@@ -1,30 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crun: 1.27.1 -> 1.29.1
-Date: Tue, 25 Aug 2026 06:26:12 +0000
-Message-ID: <556146.c5406419743@nixpkgs.nixlore.dev>
-In-Reply-To: <556146@nixpkgs.nixlore.dev>
-References: <556146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-alertmanager: fix ui build
+Date: Tue, 25 Aug 2026 06:26:41 +0000
+Message-ID: <556289.rc3850115448@nixpkgs.nixlore.dev>
+In-Reply-To: <556289.patch.9aedad8eb453@nixpkgs.nixlore.dev>
+References: <556289@nixpkgs.nixlore.dev> <556289.patch.9aedad8eb453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556146#issuecomment-5406419743
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556289#discussion_r3850115448
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@saschagrunert wants to merge this PR.
+> diff --git a/pkgs/by-name/pr/prometheus-alertmanager/elm-ui.nix b/pkgs/by-name/pr/prometheus-alertmanager/elm-ui.nix
+> @@ -13,6 +13,7 @@ buildNpmPackage (finalAttrs: {
+>    postPatch = ''
+>      # don't download elm from github
+>      sed -i '/"elm":/d' package.json
+> +    substituteInPlace elm.json --replace-fail "0.19.1" "${elmPackages.elm.version}"
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: saschagrunert is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: saschagrunert is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+I would open PR upstream and add a comment with link to the PR.
