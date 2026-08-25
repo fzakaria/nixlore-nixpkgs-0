@@ -1,34 +1,22 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] csharp-ls: remove aarch64-darwin from meta.badPlatforms
-Date: Tue, 25 Aug 2026 06:51:26 +0000
-Message-ID: <556322.patch.5ef63701a8e7@nixpkgs.nixlore.dev>
-In-Reply-To: <556322@nixpkgs.nixlore.dev>
-References: <556322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs: bump default version to latest stable release 31.1
+Date: Tue, 25 Aug 2026 06:52:47 +0000
+Message-ID: <556299.rc3850268929@nixpkgs.nixlore.dev>
+In-Reply-To: <556299.rc3850087581@nixpkgs.nixlore.dev>
+References: <556299@nixpkgs.nixlore.dev> <556299.rc3850087581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556322/commits/5ef63701a8e71d1251a6477e08e9a4f818164581
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556299#discussion_r3850268929
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cs/csharp-ls/package.nix | 6 ------
- 1 file changed, 6 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -755,6 +755,7 @@ mapAliases {
+>    elixir_1_19 = warnAlias "'elixir_1_19' is deprecated in favor of using the beamPackages sets. Use 'beamPackages.elixir_1_19' instead." beamPackages.elixir_1_19; # added 2026-06-15
+>    elixir_ls = throw "'elixir_ls' has been renamed to/replaced by 'elixir-ls'"; # Converted to throw 2025-10-27
+>    elm-github-install = throw "'elm-github-install' has been removed as it is abandoned upstream and only supports Elm 0.18.0"; # Added 2025-08-25
+> +  emacs30 = throw "'emacs30' has been superseded by 'emacs31' on august 2026"; # Added 2026-08-25
 
-diff --git a/pkgs/by-name/cs/csharp-ls/package.nix b/pkgs/by-name/cs/csharp-ls/package.nix
-index 7335c3cd4f80..b4d236c836be 100644
---- a/pkgs/by-name/cs/csharp-ls/package.nix
-+++ b/pkgs/by-name/cs/csharp-ls/package.nix
-@@ -33,11 +33,5 @@ buildDotnetGlobalTool (finalAttrs: {
-     license = lib.licenses.mit;
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
--    badPlatforms = [
--      # Crashes immediately at runtime
--      # terminated by signal SIGKILL (Forced quit)
--      # https://github.com/razzmatazz/csharp-language-server/issues/211
--      "aarch64-darwin"
--    ];
-   };
- })
+Ah, makes sense. And since we are going to maintain the last release of Emacs at any point, we should mention `emacs` as the canonical attr mainly.
