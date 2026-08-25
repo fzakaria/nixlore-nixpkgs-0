@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.caido-schema-proxy: 0.58.0 -> 0.58.2
-Date: Tue, 25 Aug 2026 11:56:27 +0000
-Message-ID: <556380.c5410017352@nixpkgs.nixlore.dev>
-In-Reply-To: <556380@nixpkgs.nixlore.dev>
-References: <556380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix-agent2-plugin-postgresql: 7.4.11 -> 7.4.13
+Date: Tue, 25 Aug 2026 11:57:33 +0000
+Message-ID: <556383.c5410028481@nixpkgs.nixlore.dev>
+In-Reply-To: <556383@nixpkgs.nixlore.dev>
+References: <556383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556380#issuecomment-5410017352
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556383#issuecomment-5410028481
+X-GitHub-Login: thelolcoder2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 556380`
-Commit: `04b31903731854f05e4dc0f49746ff11b44e102f`
+Command: `nixpkgs-review pr 556383`
+Commit: `042ed48545625449d1d6317524a8e8993334a5b0`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.caido-schema-proxy
-- python314Packages.caido-schema-proxy
+- zabbix-agent2-plugin-postgresql
