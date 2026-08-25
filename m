@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 151.0.7922.173 -> 152.0.7977.64
-Date: Tue, 25 Aug 2026 22:09:20 +0000
-Message-ID: <556545.c5417494541@nixpkgs.nixlore.dev>
-In-Reply-To: <556545@nixpkgs.nixlore.dev>
-References: <556545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] robustirc-bridge: 1.9.0 -> 1.11.0
+Date: Tue, 25 Aug 2026 22:09:23 +0000
+Message-ID: <556194.closed.1787695763@nixpkgs.nixlore.dev>
+In-Reply-To: <556194@nixpkgs.nixlore.dev>
+References: <556194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556545#issuecomment-5417494541
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556194
+X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #556551
+Closed without merging.
