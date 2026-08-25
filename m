@@ -1,23 +1,27 @@
 From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/journald: migrate to RFC 42-style settings
-Date: Tue, 25 Aug 2026 05:23:58 +0000
-Message-ID: <536538.rc3849803258@nixpkgs.nixlore.dev>
-In-Reply-To: <536538.rc3585327636@nixpkgs.nixlore.dev>
-References: <536538@nixpkgs.nixlore.dev> <536538.rc3585327636@nixpkgs.nixlore.dev>
+Date: Tue, 25 Aug 2026 05:24:49 +0000
+Message-ID: <536538.rc3849806950@nixpkgs.nixlore.dev>
+In-Reply-To: <536538.rc3510265759@nixpkgs.nixlore.dev>
+References: <536538@nixpkgs.nixlore.dev> <536538.rc3510265759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536538#discussion_r3849803258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536538#discussion_r3849806950
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-journal.nix b/nixos/tests/systemd-journal.nix
-> @@ -14,7 +14,7 @@
->      security.audit.enable = true;
->    };
->    nodes.journaldAudit = {
-> -    services.journald.audit = true;
-> +    services.journald.settings.Journal.Audit = lib.mkDefault true;
+> diff --git a/nixos/modules/system/boot/systemd/journald.nix b/nixos/modules/system/boot/systemd/journald.nix
+> @@ -10,107 +9,94 @@ let
+> [...]
+> +          default = 10000;
+> +          type = lib.types.int;
+> +          description = ''
+> +            Rate limiting burst limit (number of messages per interval) applied
+> +            to all messages generated on the system. See
+> +            {manpage}`journald.conf(5)` for further information.
+> +          '';
+> +        };
 
-`Audit = mkDefault true` is intentional for the same reason as above. The journald module provides `mkOptionDefault "keep"`, and the test checks that a downstream module default can override it. Yes, `security.audit.enable = true` already enables kernel auditing, so the runtime check did not prove that the rendered value was `true`. I added an assertion against `/etc/systemd/journald.conf`.
+Confirmed this against systemd 260.2. Nixpkgs does not set `journal-storage-default`, so systemd uses the  `persistent` default. The explicit `Storage` value is gone so the module follows upstream.
