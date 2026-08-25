@@ -1,79 +1,77 @@
 From: "Priyanshu Tripathi" <priyanshu.tripathi@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.ciscoisesdk: init at 2.4.5
-Date: Tue, 25 Aug 2026 12:54:42 +0000
-Message-ID: <556393.patch.4fa79a12707f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.ixnetwork-restpy: init at 1.11.0
+Date: Tue, 25 Aug 2026 12:54:43 +0000
+Message-ID: <556393.patch.0f4ba4c46d39@nixpkgs.nixlore.dev>
 In-Reply-To: <556393@nixpkgs.nixlore.dev>
 References: <556393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556393/commits/4fa79a12707fcb8d35a5f62960713a5b57221815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556393/commits/0f4ba4c46d39d1529578b18bfb51a7d9a2394f69
 X-GitHub-Login: DESPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ciscoisesdk/default.nix    | 57 +++++++++++++++++++
+ .../ixnetwork-restpy/default.nix              | 55 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/ciscoisesdk/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ixnetwork-restpy/default.nix
 
-diff --git a/pkgs/development/python-modules/ciscoisesdk/default.nix b/pkgs/development/python-modules/ciscoisesdk/default.nix
+diff --git a/pkgs/development/python-modules/ixnetwork-restpy/default.nix b/pkgs/development/python-modules/ixnetwork-restpy/default.nix
 new file mode 100644
-index 000000000000..13c990308b8a
+index 000000000000..ee71a3d9ff8a
 --- /dev/null
-+++ b/pkgs/development/python-modules/ciscoisesdk/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/ixnetwork-restpy/default.nix
+@@ -0,0 +1,55 @@
 +{
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchPypi,
 +  lib,
-+  pythonOlder,
 +
 +  # build-system
-+  poetry-core,
++  setuptools,
 +
 +  # dependencies
-+  fastjsonschema,
++  packaging,
 +  requests,
-+  requests-toolbelt,
-+  xmltodict,
++  websocket-client,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "ciscoisesdk";
-+  version = "2.4.5";
++  pname = "ixnetwork-restpy";
++  version = "1.11.0";
 +  pyproject = true;
 +
 +  __structuredAttrs = true;
 +
-+  disabled = pythonOlder "3.12";
-+
-+  src = fetchFromGitHub {
-+    owner = "CiscoISE";
-+    repo = "ciscoisesdk";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-DidTHJnrG4ptVeURz+M9s68oEqNI8CNghsF+ReUk3so=";
++  src = fetchPypi {
++    pname = "ixnetwork_restpy";
++    inherit (finalAttrs) version;
++    hash = "sha256-Ag8RGuWUr/hbQ5S/IpHhWivTuhd8L5eYAuAS8lOhesI=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    fastjsonschema
++    packaging
 +    requests
-+    requests-toolbelt
-+    xmltodict
++    setuptools
++    websocket-client
 +  ];
 +
-+  pythonImportsCheck = [ "ciscoisesdk" ];
++  pythonImportsCheck = [
++    "ixnetwork_restpy"
++    "uhd_restpy"
++  ];
 +
-+  # The test suite talks to a live Cisco ISE deployment.
++  # The test suite requires a live IxNetwork chassis/session.
 +  doCheck = false;
 +
 +  meta = {
-+    changelog = "https://github.com/CiscoISE/ciscoisesdk/releases/tag/${finalAttrs.src.tag}";
-+    description = "Cisco Identity Services Engine (ISE) Platform SDK";
-+    homepage = "https://github.com/CiscoISE/ciscoisesdk";
++    changelog = "https://github.com/OpenIxia/ixnetwork_restpy/blob/-/RELEASENOTES.md";
++    description = "IxNetwork Python client library (RestPy)";
++    homepage = "https://github.com/OpenIxia/ixnetwork_restpy";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [
 +      de11n
@@ -82,15 +80,15 @@ index 000000000000..13c990308b8a
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6428544c7d4f..c5b40fe324d1 100644
+index c5b40fe324d1..48187c15e532 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3126,6 +3126,8 @@ self: super: with self; {
+@@ -8625,6 +8625,8 @@ self: super: with self; {
  
-   ciscoconfparse2 = callPackage ../development/python-modules/ciscoconfparse2 { };
+   ixia = callPackage ../development/python-modules/ixia { };
  
-+  ciscoisesdk = callPackage ../development/python-modules/ciscoisesdk { };
++  ixnetwork-restpy = callPackage ../development/python-modules/ixnetwork-restpy { };
 +
-   ciscomobilityexpress = callPackage ../development/python-modules/ciscomobilityexpress { };
+   j2cli = callPackage ../development/python-modules/j2cli { };
  
-   ciso8601 = callPackage ../development/python-modules/ciso8601 { };
+   j2lint = callPackage ../development/python-modules/j2lint { };
