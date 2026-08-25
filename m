@@ -1,29 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyopenjtalk-plus: init at 0.4.1.post9, enable japanese support on piper-tts
-Date: Tue, 25 Aug 2026 15:22:44 +0000
-Message-ID: <556403.rc3854508610@nixpkgs.nixlore.dev>
-In-Reply-To: <556403.patch.947cde199384@nixpkgs.nixlore.dev>
-References: <556403@nixpkgs.nixlore.dev> <556403.patch.947cde199384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasmtime_36: 36.0.13 -> 36.0.14
+Date: Tue, 25 Aug 2026 15:23:27 +0000
+Message-ID: <556350.c5412680093@nixpkgs.nixlore.dev>
+In-Reply-To: <556350@nixpkgs.nixlore.dev>
+References: <556350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556403#discussion_r3854508610
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556350#issuecomment-5412680093
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyopenjtalk-plus/default.nix b/pkgs/development/python-modules/pyopenjtalk-plus/default.nix
-> @@ -0,0 +1,102 @@
-> [...]
-> +  pname = "pyopenjtalk-plus";
-> +  version = "0.4.1.post9";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "tsukumijima";
-> +    repo = "pyopenjtalk-plus";
-> +    tag = "v0.4.1-post9";
+@nekowinston wants to merge this PR.
 
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nekowinston is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nekowinston is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
