@@ -1,81 +1,49 @@
-From: "Julius Michaelis" <gitter@liftm.de>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] piper-tts: enable japanese support
-Date: Tue, 25 Aug 2026 13:08:08 +0000
-Message-ID: <556403.patch.1a619535dd7f@nixpkgs.nixlore.dev>
-In-Reply-To: <556403@nixpkgs.nixlore.dev>
-References: <556403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tcping-go: fix invalid unstable version scheme
+Date: Tue, 25 Aug 2026 13:11:33 +0000
+Message-ID: <556404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556403/commits/1a619535dd7f02677a555541e53d96f7f0872999
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556404
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/piper-tts/package.nix | 28 ++++++++++++++-------------
- 1 file changed, 15 insertions(+), 13 deletions(-)
+As part of https://github.com/NixOS/nixpkgs/issues/541820
 
-diff --git a/pkgs/by-name/pi/piper-tts/package.nix b/pkgs/by-name/pi/piper-tts/package.nix
-index fd3f5c27d9fd..68f4a22eb9b5 100644
---- a/pkgs/by-name/pi/piper-tts/package.nix
-+++ b/pkgs/by-name/pi/piper-tts/package.nix
-@@ -10,9 +10,10 @@
-   espeak-ng,
- 
-   # extras
--  withTrain ? true,
--  withHTTP ? true,
-   withAlignment ? true,
-+  withHTTP ? true,
-+  withJapanese ? true,
-+  withTrain ? true,
- }:
- 
- let
-@@ -81,11 +82,21 @@ python3Packages.buildPythonApplication rec {
-       onnxruntime
-       pathvalidate
-     ]
--    ++ lib.optionals withTrain optional-dependencies.train
-+    ++ lib.optionals withAlignment optional-dependencies.alignment
-     ++ lib.optionals withHTTP optional-dependencies.http
--    ++ lib.optionals withAlignment optional-dependencies.alignment;
-+    ++ lib.optionals withJapanese optional-dependencies.ja
-+    ++ lib.optionals withTrain optional-dependencies.train;
- 
-   optional-dependencies = {
-+    alignment = with python3Packages; [
-+      onnx
-+    ];
-+    http = with python3Packages; [
-+      flask
-+    ];
-+    ja = with python3Packages; [
-+      pyopenjtalk-plus
-+    ];
-     train =
-       with python3Packages;
-       [
-@@ -99,21 +110,12 @@ python3Packages.buildPythonApplication rec {
-         torch
-       ]
-       ++ jsonargparse.optional-dependencies.signatures;
--    http = with python3Packages; [
--      flask
--    ];
--    alignment = with python3Packages; [
--      onnx
--    ];
-     zh = with python3Packages; [
-       # g2pw # not packaged
-       transformers
-       sentence-stream
-       unicode-rbnf
-     ];
--    ja = [
--      # pyopenjtalk-plus # not packaged
--    ];
-   };
- 
-   postInstall = ''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556404
+base-commit: 2edec3c4305cc3cce9924f55518e1a08bdc0b1d0
