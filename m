@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tuxy" <tuxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rush-lyrics: 6.5.3 -> 6.6.0
-Date: Tue, 25 Aug 2026 10:21:41 +0000
-Message-ID: <556358.merged.1787653301@nixpkgs.nixlore.dev>
-In-Reply-To: <556358@nixpkgs.nixlore.dev>
-References: <556358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2026-08-13 -> 0-unstable-2026-08-24
+Date: Tue, 25 Aug 2026 10:23:00 +0000
+Message-ID: <556363.c5409037271@nixpkgs.nixlore.dev>
+In-Reply-To: <556363@nixpkgs.nixlore.dev>
+References: <556363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556358
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556363#issuecomment-5409037271
+X-GitHub-Login: tuxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7ccfe5e427f6d39b06b26a54277bf902bc2ecee.
+@NixOS/nixpkgs-merge-bot merge
