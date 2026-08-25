@@ -1,22 +1,15 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacs: bump default version to latest stable release 31.1
-Date: Tue, 25 Aug 2026 06:22:16 +0000
-Message-ID: <556299.rc3850091432@nixpkgs.nixlore.dev>
-In-Reply-To: <556299.rc3850062922@nixpkgs.nixlore.dev>
-References: <556299@nixpkgs.nixlore.dev> <556299.rc3850062922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qt6.qtbase: backport icon theme fix
+Date: Tue, 25 Aug 2026 06:22:29 +0000
+Message-ID: <556317.merged.1787638949@nixpkgs.nixlore.dev>
+In-Reply-To: <556317@nixpkgs.nixlore.dev>
+References: <556317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556299#discussion_r3850091432
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556317
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -755,6 +755,7 @@ mapAliases {
->    elixir_1_19 = warnAlias "'elixir_1_19' is deprecated in favor of using the beamPackages sets. Use 'beamPackages.elixir_1_19' instead." beamPackages.elixir_1_19; # added 2026-06-15
->    elixir_ls = throw "'elixir_ls' has been renamed to/replaced by 'elixir-ls'"; # Converted to throw 2025-10-27
->    elm-github-install = throw "'elm-github-install' has been removed as it is abandoned upstream and only supports Elm 0.18.0"; # Added 2025-08-25
-> +  emacs30 = throw "'emacs30' has been superseded by 'emacs31' on august 2026"; # Added 2026-08-25
-
-Sure!
+Merged into staging-next as fa644cbd5f8cb9bdf56363ca4dd34918019d250e.
