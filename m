@@ -1,109 +1,72 @@
 From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/test-driver: cleanup junit.xml creation
-Date: Tue, 25 Aug 2026 14:03:41 +0000
-Message-ID: <556413.patch.6b83d98ffba9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/test-driver/junit: init
+Date: Tue, 25 Aug 2026 14:03:42 +0000
+Message-ID: <556413.patch.ab5f84574b3e@nixpkgs.nixlore.dev>
 In-Reply-To: <556413@nixpkgs.nixlore.dev>
 References: <556413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556413/commits/6b83d98ffba95a752a9fe3297ef2e7e9534948ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556413/commits/ab5f84574b3e64303a923945be45c1a11e4232b7
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- All logs are now stored in system-out of the testsuite
-- A "main" test case is now only created if there is no other subtest.
-  In other words: if there are any subtests, these are treated as the
-  only test cases in the suite. This is more aligned with expections of
-  users and makes the junit.xml more useful for reporting.
 ---
- .../lib/test-driver/src/test_driver/logger.py | 40 ++++++++++++++-----
- 1 file changed, 29 insertions(+), 11 deletions(-)
+ nixos/tests/all-tests.nix               | 10 ++++++++++
+ nixos/tests/nixos-test-driver/junit.nix | 25 +++++++++++++++++++++++++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 nixos/tests/nixos-test-driver/junit.nix
 
-diff --git a/nixos/lib/test-driver/src/test_driver/logger.py b/nixos/lib/test-driver/src/test_driver/logger.py
-index a5bf7c61c1a4..7b786b351417 100644
---- a/nixos/lib/test-driver/src/test_driver/logger.py
-+++ b/nixos/lib/test-driver/src/test_driver/logger.py
-@@ -80,17 +80,18 @@ class JunitXMLLogger(AbstractLogger):
-             self.failure = False
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 47c566171e56..012341ca77ce 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -175,6 +175,16 @@ in
+           touch $out
+         '';
+     efivars = runTestOn [ "x86_64-linux" ] ./nixos-test-driver/efivars.nix;
++    junit =
++      pkgs.runCommand "junit-xml-has-correct-testcases"
++        {
++          test = runTest ./nixos-test-driver/junit.nix;
++          nativeBuildInputs = [ pkgs.yq-go ];
++        }
++        ''
++          [[ 2 = $(yq '.testsuites.testsuite.+@tests' $test/junit.xml) ]]
++          touch $out
++        '';
+   };
  
-     def __init__(self, outfile: Path) -> None:
--        self.tests: dict[str, JunitXMLLogger.TestCaseState] = {
--            "main": self.TestCaseState()
--        }
--        self.currentSubtest = "main"
-+        self.testsuite = JunitXMLLogger.TestCaseState()
-+        self.tests: dict[str, JunitXMLLogger.TestCaseState] = {}
-+        self.currentSubtest = None
-         self.outfile: Path = outfile
-         self._print_serial_logs = True
-         self._log_level = LogLevel.INFO
-         atexit.register(self.close)
- 
-     def log(self, message: str, attributes: dict[str, str] = {}) -> None:
--        self.tests[self.currentSubtest].stdout += message + os.linesep
-+        self.testsuite.stdout += message + os.linesep
-+        if self.currentSubtest:
-+            self.tests[self.currentSubtest].stdout += message + os.linesep
- 
-     @contextmanager
-     def subtest(self, name: str, attributes: dict[str, str] = {}) -> Iterator[None]:
-@@ -109,19 +110,28 @@ class JunitXMLLogger(AbstractLogger):
- 
-     def debug(self, *args, **kwargs) -> None:
-         if self._log_level <= LogLevel.DEBUG:
--            self.tests[self.currentSubtest].stdout += args[0] + os.linesep
-+            self.testsuite.stdout += args[0] + os.linesep
-+            if self.currentSubtest:
-+                self.tests[self.currentSubtest].stdout += args[0] + os.linesep
- 
-     def info(self, *args, **kwargs) -> None:
-         if self._log_level <= LogLevel.INFO:
--            self.tests[self.currentSubtest].stdout += args[0] + os.linesep
-+            self.testsuite.stdout += args[0] + os.linesep
-+            if self.currentSubtest:
-+                self.tests[self.currentSubtest].stdout += args[0] + os.linesep
- 
-     def warning(self, *args, **kwargs) -> None:
-         if self._log_level <= LogLevel.WARNING:
--            self.tests[self.currentSubtest].stdout += args[0] + os.linesep
-+            self.testsuite.stdout += args[0] + os.linesep
-+            if self.currentSubtest:
-+                self.tests[self.currentSubtest].stdout += args[0] + os.linesep
- 
-     def error(self, *args, **kwargs) -> None:
--        self.tests[self.currentSubtest].stderr += args[0] + os.linesep
--        self.tests[self.currentSubtest].failure = True
-+        self.testsuite.stderr += args[0] + os.linesep
-+        self.testsuite.failure = True
-+        if self.currentSubtest:
-+            self.tests[self.currentSubtest].stderr += args[0] + os.linesep
-+            self.tests[self.currentSubtest].failure = True
- 
-     def log_test_error(self, *args, **kwargs) -> None:
-         self.error(*args, **kwargs)
-@@ -141,6 +151,9 @@ class JunitXMLLogger(AbstractLogger):
-     def close(self) -> None:
-         with open(self.outfile, "w") as f:
-             test_cases = []
-+            if len(self.tests) == 0:
-+                self.tests.setdefault("main", self.TestCaseState())
-+                self.tests["main"].failure = self.testsuite.failure
-             for name, test_case_state in self.tests.items():
-                 tc = TestCase(
-                     name,
-@@ -151,7 +164,12 @@ class JunitXMLLogger(AbstractLogger):
-                     tc.add_failure_info("test case failed")
- 
-                 test_cases.append(tc)
--            ts = TestSuite("NixOS integration test", test_cases)
-+            ts = TestSuite(
-+                "NixOS integration test",
-+                test_cases,
-+                stdout=self.testsuite.stdout,
-+                stderr=self.testsuite.stderr,
-+            )
-             f.write(TestSuite.to_xml_string([ts]))
- 
- 
+   # NixOS vm tests and non-vm unit tests
+diff --git a/nixos/tests/nixos-test-driver/junit.nix b/nixos/tests/nixos-test-driver/junit.nix
+new file mode 100644
+index 000000000000..26638d9c582d
+--- /dev/null
++++ b/nixos/tests/nixos-test-driver/junit.nix
+@@ -0,0 +1,25 @@
++# This tests the generation of junit files via the test driver.
++{
++  name = "junit";
++
++  extraDriverArgs = [ "--junit=junit.xml" ];
++
++  nodes.machine = {
++    # Speeds up the boot significantly
++    networking.useNetworkd = true;
++
++    environment.etc."something".text = "nothing";
++  };
++
++  testScript = ''
++    machine.start()
++    machine.wait_for_unit("multi-user.target")
++
++    with subtest("systemd-networkd is started"):
++      machine.succeed("systemctl status systemd-networkd.service")
++
++    with subtest("/etc is populated correctly"):
++      output = machine.succeed("cat /etc/something")
++      t.assertEqual(output, "nothing")
++  '';
++}
