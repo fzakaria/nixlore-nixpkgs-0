@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devin-desktop: fix tool-launch errors by using the original static binaries
-Date: Tue, 25 Aug 2026 17:47:02 +0000
-Message-ID: <554795.c5414402038@nixpkgs.nixlore.dev>
-In-Reply-To: <554795@nixpkgs.nixlore.dev>
-References: <554795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: Fix aarch64 cross compilation
+Date: Tue, 25 Aug 2026 17:54:03 +0000
+Message-ID: <554874.r5022147017@nixpkgs.nixlore.dev>
+In-Reply-To: <554874@nixpkgs.nixlore.dev>
+References: <554874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554795#issuecomment-5414402038
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554874#pullrequestreview-5022147017
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #556468
+Approved.
+
+Reproduced the failure locally, and verified that this PR fixes it. Thanks!
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
