@@ -1,17 +1,15 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] positron-bin: 2026.08.1-2 -> 2026.08.2-4
-Date: Tue, 25 Aug 2026 15:47:17 +0000
-Message-ID: <556327.r5020972805@nixpkgs.nixlore.dev>
-In-Reply-To: <556327@nixpkgs.nixlore.dev>
-References: <556327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-hook: fix substitution of null runtime
+Date: Tue, 25 Aug 2026 15:48:44 +0000
+Message-ID: <556420.merged.1787672924@nixpkgs.nixlore.dev>
+In-Reply-To: <556420@nixpkgs.nixlore.dev>
+References: <556420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556327#pullrequestreview-5020972805
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556420
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: detroyejr <detroyejr@users.noreply.github.com>
+Merged into master as 5bf820df71965115f773ac9cf55024f55fe09aeb.
