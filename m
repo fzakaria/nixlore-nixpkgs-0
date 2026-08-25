@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ghostfolio: 3.50.0 -> 3.59.1
-Date: Tue, 25 Aug 2026 06:12:35 +0000
-Message-ID: <556315.merged.1787638355@nixpkgs.nixlore.dev>
-In-Reply-To: <556315@nixpkgs.nixlore.dev>
-References: <556315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs: bump default version to latest stable release 31.1
+Date: Tue, 25 Aug 2026 06:16:15 +0000
+Message-ID: <556299.c5406339168@nixpkgs.nixlore.dev>
+In-Reply-To: <556299@nixpkgs.nixlore.dev>
+References: <556299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556315
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556299#issuecomment-5406339168
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 9d221b0844f10335d9870cec5e6b1ff764b98922.
+I'll keep trying to run niriga and post the result here when/if the src attr gets resolved.
