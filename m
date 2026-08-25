@@ -1,29 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: enable strictDeps
-Date: Tue, 25 Aug 2026 14:26:31 +0000
-Message-ID: <551829.c5411886268@nixpkgs.nixlore.dev>
-In-Reply-To: <551829@nixpkgs.nixlore.dev>
-References: <551829@nixpkgs.nixlore.dev>
+Subject: Re: we should instantly close PRs that don't contain the automation/ai and contribution checkboxs
+Date: Tue, 25 Aug 2026 18:56:50 +0000
+Message-ID: <551976.c5415225180@nixpkgs.nixlore.dev>
+In-Reply-To: <551976@nixpkgs.nixlore.dev>
+References: <551976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551829#issuecomment-5411886268
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551976#issuecomment-5415225180
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 551829 --package gcc --package tests.stdenv.tests-stdenv-gcc-stageCompare --package tests.cc-multilib-gcc`
-Commit: `ef9c2659632abe5d8ea1f84d852d85bcbb9b8711`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- gcc
-- tests.cc-multilib-gcc
-- tests.stdenv.tests-stdenv-gcc-stageCompare
+https://discourse.nixos.org/t/can-we-explicitly-ban-llm-generated-pr-descriptions-commits/79736/17
