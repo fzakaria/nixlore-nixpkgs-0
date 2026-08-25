@@ -1,19 +1,22 @@
-From: "ZZBaron" <ZZBaron@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-unrar: fix build error
-Date: Tue, 25 Aug 2026 20:48:02 +0000
-Message-ID: <556246.c5416567036@nixpkgs.nixlore.dev>
-In-Reply-To: <556246@nixpkgs.nixlore.dev>
-References: <556246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mjpg-streamer: unstable-2019-05-24 -> 1.0.0
+Date: Tue, 25 Aug 2026 20:48:15 +0000
+Message-ID: <556513.c5416569710@nixpkgs.nixlore.dev>
+In-Reply-To: <556513@nixpkgs.nixlore.dev>
+References: <556513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556246#issuecomment-5416567036
-X-GitHub-Login: ZZBaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556513#issuecomment-5416569710
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yes, you still do `environment.systemPackages = [python3Packages.python-unrar ];` and etc.
-only the `pname` changes, so the store path is:  `/nix/store/<hash>-python3.14-unrar-0.4`
-instead of `/nix/store/<hash>-python3.14-python-unrar-0.4`
+> > > @pyrox0 This user has a very clear pattern of this behavior for all his contributions to nixpkgs is there a way to get any action on this?
+> > 
+> > 
+> > They've been reported in the moderation room on matrix already, just may take some time.
+> 
+> Sorry @pyrox0 I just want to help to upgrade package but if you don't want I can stop it or just stop the bot automation
 
-But I'm not sure if this is preferred over `dontCheckMetadata = true;`
+I mean few things, whatever your using is badly configured and secondly we have automated bumps via @r-ryantm so if you really wanted to help maybe talk with folks in the Matrix chat to contribute the infra your running the bot on (assuming this is a server).
