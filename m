@@ -1,43 +1,48 @@
-From: "lukas-sgx" <lukas.soigneux@epitech.eu>
+From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cardwire: 0.12.0 -> 0.12.1
-Date: Tue, 25 Aug 2026 18:20:31 +0000
-Message-ID: <556478.patch.620037d3d2e2@nixpkgs.nixlore.dev>
-In-Reply-To: <556478@nixpkgs.nixlore.dev>
-References: <556478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] catnest: 0.2.1 -> 0.3.0
+Date: Tue, 25 Aug 2026 18:21:00 +0000
+Message-ID: <556479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556478/commits/620037d3d2e2780d49f7d32f5f3bfdbf9750c6df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556479
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cardwire/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cardwire/package.nix b/pkgs/by-name/ca/cardwire/package.nix
-index f344cc629a79..dd92d75448c0 100644
---- a/pkgs/by-name/ca/cardwire/package.nix
-+++ b/pkgs/by-name/ca/cardwire/package.nix
-@@ -21,7 +21,7 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cardwire";
--  version = "0.12.0";
-+  version = "0.12.1";
- 
-   __structuredAttrs = true;
- 
-@@ -29,9 +29,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "opengamingcollective";
-     repo = "cardwire";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WuXFztiy6G2HYCu3KpKrjR8YCpcLePfGEZ+f71x1WnM=";
-+    hash = "sha256-Jt8CxN99JSayN6UawAKEFrxU3wz5OiAFqYnBytLB1Xs=";
-   };
--  cargoHash = "sha256-8eJSxL9RkHtbUxXuKPvyxhvSJD/0JeNaEM/oZf0n2Q4=";
-+  cargoHash = "sha256-3wgdr9R5eY3BwdhzZ7LjlxHkJFRd2imqXIMlAszKvQY=";
- 
-   postPatch = ''
-     # Workaround to build cardwire-ebpf, when RUSTC_BOOTSTRAP is set to 1
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556479
+base-commit: f9c61a8e127adf53d7d73b50f1cd8be48ca64ffe
