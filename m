@@ -1,27 +1,17 @@
-From: "ginkogruen" <ginkogruen@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clap-validator: init at 0.4.1
-Date: Tue, 25 Aug 2026 11:09:48 +0000
-Message-ID: <556369.c5409502980@nixpkgs.nixlore.dev>
-In-Reply-To: <556369@nixpkgs.nixlore.dev>
-References: <556369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rolespec: 20161104 -> 0.3.2
+Date: Tue, 25 Aug 2026 11:11:13 +0000
+Message-ID: <556199.r5018174866@nixpkgs.nixlore.dev>
+In-Reply-To: <556199@nixpkgs.nixlore.dev>
+References: <556199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556369#issuecomment-5409502980
-X-GitHub-Login: ginkogruen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556199#pullrequestreview-5018174866
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 556369`
-Commit: `409e0dcf222e57d23e33afb6a83378a00f88b8b8`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- clap-validator
+pinned rev does not change?
