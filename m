@@ -1,35 +1,192 @@
 From: "pancho horrillo" <pancho@pancho.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] doc/rl-2611: add Emacs 31
-Date: Tue, 25 Aug 2026 03:39:53 +0000
-Message-ID: <556299.patch.e16ac5de0fad@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] emacs30: remove
+Date: Tue, 25 Aug 2026 03:39:54 +0000
+Message-ID: <556299.patch.b4dc1e199d1b@nixpkgs.nixlore.dev>
 In-Reply-To: <556299@nixpkgs.nixlore.dev>
 References: <556299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556299/commits/e16ac5de0fadd298c2625d8178c1ff217585a3a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556299/commits/b4dc1e199d1b6e5fe0dfe73378cd4892ef26e03b
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Superseded by emacs31, which was released¹ on august 24 2026, and made
+available on Nixpkgs at #556042.
+
+¹: https://lists.gnu.org/archive/html/emacs-devel/2026-08/msg00760.html
+
 Co-authored-by: LIN, Jian <me@linj.tech>
 ---
- doc/release-notes/rl-2611.section.md | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../editors/emacs/build-support/elpa2nix.el   |  9 -----
+ pkgs/applications/editors/emacs/default.nix   | 14 -------
+ ...ibit-lexical-cookie-warning-67916-30.patch | 30 --------------
+ pkgs/applications/editors/emacs/sources.nix   | 39 -------------------
+ pkgs/top-level/aliases.nix                    |  4 ++
+ pkgs/top-level/all-packages.nix               |  5 ---
+ 6 files changed, 4 insertions(+), 97 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs/inhibit-lexical-cookie-warning-67916-30.patch
 
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index a7e1bd2c8a94..34f643ca1fee 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -16,6 +16,11 @@
-   +nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
-   ```
+diff --git a/pkgs/applications/editors/emacs/build-support/elpa2nix.el b/pkgs/applications/editors/emacs/build-support/elpa2nix.el
+index 7ab094793b63..5b363b7b6640 100644
+--- a/pkgs/applications/editors/emacs/build-support/elpa2nix.el
++++ b/pkgs/applications/editors/emacs/build-support/elpa2nix.el
+@@ -1,15 +1,6 @@
+ (require 'package)
+ (package-initialize)
  
-+- Emacs has been updated to 31.
-+  This introduces some backwards‐incompatible changes; see the NEWS for details.
-+  NEWS can be viewed from Emacs by typing `C-h n`, or by clicking `Help->Emacs News` from the menu bar.
-+  It can also be browsed [online](https://cgit.git.savannah.gnu.org/cgit/emacs.git/tree/etc/NEWS?h=emacs-31).
-+
- - `sing-box` now supports NaïveProxy outbounds.
+-;; TODO remove this patch when Emacs bug#77143 and bug#80744 are fixed
+-(defun package--description-file (dir)
+-  "Return package description file name for package DIR."
+-  (concat (let ((subdir (file-name-nondirectory
+-                         (directory-file-name dir))))
+-            (if (string-match "\\([^.].*?\\)-\\([0-9]+\\(?:[.][0-9]+\\|\\(?:pre\\|beta\\|alpha\\|snapshot\\)[0-9]*\\)*\\)\\'" subdir)
+-                (match-string 1 subdir) subdir))
+-          "-pkg.el"))
+-
+ (defun elpa2nix-install-package ()
+   (if (not noninteractive)
+       (error "`elpa2nix-install-package' is to be used only with -batch"))
+diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
+index 2c7253ffb7b7..99ee8576603d 100644
+--- a/pkgs/applications/editors/emacs/default.nix
++++ b/pkgs/applications/editors/emacs/default.nix
+@@ -31,20 +31,6 @@ lib.makeScope pkgs.newScope (
+       withPgtk = true;
+     };
  
- ## Backward Incompatibilities {#sec-nixpkgs-release-26.11-incompatibilities}
+-    emacs30 = callPackage (self.sources.emacs30) inheritedArgs;
+-
+-    emacs30-gtk3 = self.emacs30.override {
+-      withGTK3 = true;
+-    };
+-
+-    emacs30-nox = self.emacs30.override {
+-      noGui = true;
+-    };
+-
+-    emacs30-pgtk = self.emacs30.override {
+-      withPgtk = true;
+-    };
+-
+     emacs30-macport = callPackage (self.sources.emacs30-macport) inheritedArgs;
+   }
+ )
+diff --git a/pkgs/applications/editors/emacs/inhibit-lexical-cookie-warning-67916-30.patch b/pkgs/applications/editors/emacs/inhibit-lexical-cookie-warning-67916-30.patch
+deleted file mode 100644
+index c81a0d0b94b8..000000000000
+--- a/pkgs/applications/editors/emacs/inhibit-lexical-cookie-warning-67916-30.patch
++++ /dev/null
+@@ -1,30 +0,0 @@
+-From: Lin Jian <me@linj.tech>
+-Bug: https://debbugs.gnu.org/cgi/bugreport.cgi?bug=67916
+-
+-Inhibit lexical cookie warning for *-pkg.el files (bug#67916)
+-
+-Users may use byte-compile-error-on-warn to turn compilation warnings
+-into errors to make sure their Emacs lisp packages are warning-free.
+-Emacs bug 67916 makes that difficult because the Emacs-generated file
+-*-pkg.el emits a compilation warning about missing lexical cookie.
+-
+-There is an upstream patch to fix this.  That patch makes Emacs also
+-generate the needed lexical cookie when generating *-pkg.el files.
+-However, that patch has stalled.
+-
+-This patch takes an easier but less accurate approach by inhibiting
+-lexical cookie warning for *-pkg.el files.  Given that not all
+-*-pkg.el files are generated by Emacs, to reduce impact, this patch
+-also checks no-byte-compile.
+-
+---- a/lisp/emacs-lisp/bytecomp.el
+-+++ b/lisp/emacs-lisp/bytecomp.el
+-@@ -2266,6 +2266,8 @@ See also `emacs-lisp-byte-compile-and-load'."
+-               filename buffer-file-name))
+-       ;; Don't inherit lexical-binding from caller (bug#12938).
+-       (unless (or (local-variable-p 'lexical-binding)
+-+                  (and (string-suffix-p "-pkg.el" filename)
+-+                       (with-current-buffer input-buffer no-byte-compile))
+-                   bytecomp--inhibit-lexical-cookie-warning)
+-         (let ((byte-compile-current-buffer (current-buffer)))
+-           (displaying-byte-compile-warnings
+diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+index a536c3e59447..33079d475832 100644
+--- a/pkgs/applications/editors/emacs/sources.nix
++++ b/pkgs/applications/editors/emacs/sources.nix
+@@ -113,45 +113,6 @@ in
+     hash = "sha256-lFT5Vt49G17t/fRm5yppO5p9ui10I9JNJVaGO1GPZFI=";
+   });
+ 
+-  emacs30 = import ./make-emacs.nix (mkArgs {
+-    pname = "emacs";
+-    version = "30.2";
+-    variant = "mainline";
+-    rev = "emacs-30.2";
+-    hash = "sha256-3Lfb3HqdlXqSnwJfxe7npa4GGR9djldy8bKRpkQCdSA=";
+-    patches = fetchpatch: [
+-      (fetchpatch {
+-        name = "fix-off-by-one-mistake-80851-CVE-2026-6861.patch";
+-        url = "https://cgit.git.savannah.gnu.org/cgit/emacs.git/patch/?id=8f535370b9efbc91673b20c6987a5cae4f6dc562";
+-        hash = "sha256-ny44eIi8DUa9pQhVGzhGz4H6FXU4+ki86SITLXhkwpw=";
+-      })
+-      (builtins.path {
+-        name = "inhibit-lexical-cookie-warning-67916.patch";
+-        path = ./inhibit-lexical-cookie-warning-67916-30.patch;
+-      })
+-      (fetchpatch {
+-        # tree-sitter 0.26 compatibility fix, see https://bugs.gentoo.org/970856
+-        url = "https://gitweb.gentoo.org/proj/emacs-patches.git/plain/emacs/30.2/01_all_treesit-0.26.patch?id=d0f47979806d9be5a190fdb4ffa1bde439b2d616";
+-        hash = "sha256-3pWeRxjAhr3ntBR3xDhoDUZDjU6xICU23NUpb/Vl6R4=";
+-      })
+-      (fetchpatch {
+-        # tree-sitter 0.26 compatibility fix, see https://bugs.gentoo.org/971731
+-        url = "https://gitweb.gentoo.org/proj/emacs-patches.git/plain/emacs/30.2/02_all_ts-query-pred.patch?id=86190bf195b3e17108372d8ad89eb57037180dd2";
+-        hash = "sha256-0GPyfKLSaB09a8hamrSf6lx4Qk8Big4AKMOivkN1wEM=";
+-      })
+-      (fetchpatch {
+-        name = "nullify-read-symbol-shorthands-around-risky-intern-calls-80574.patch";
+-        url = "https://cgit.git.savannah.gnu.org/cgit/emacs.git/patch/?id=8466eb44991707d128110bdc549fad14c8e1d61e";
+-        hash = "sha256-SyRCay2MahCJovtzBHA9M1H9hXhtD5IG3ZFSEUwaWlg=";
+-      })
+-      (fetchpatch {
+-        name = "CVE-2026-79992.patch";
+-        url = "https://gitweb.gentoo.org/proj/emacs-patches.git/plain/emacs/30.2/05_all_tramp.patch?id=2a6292f81affedcc468c594c60808e652ae87118";
+-        hash = "sha256-WMjTscIuOXakuTO2H+w/Hd61V61V6ZrLh9WPMd58l+M=";
+-      })
+-    ];
+-  });
+-
+   emacs30-macport = import ./make-emacs.nix (mkArgs {
+     pname = "emacs-mac";
+     version = "30.2.50";
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 6452d66cee02..00e91d96ed27 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -756,6 +756,10 @@ mapAliases {
+   elixir_1_19 = warnAlias "'elixir_1_19' is deprecated in favor of using the beamPackages sets. Use 'beamPackages.elixir_1_19' instead." beamPackages.elixir_1_19; # added 2026-06-15
+   elixir_ls = throw "'elixir_ls' has been renamed to/replaced by 'elixir-ls'"; # Converted to throw 2025-10-27
+   elm-github-install = throw "'elm-github-install' has been removed as it is abandoned upstream and only supports Elm 0.18.0"; # Added 2025-08-25
++  emacs30 = throw "'emacs30' has been superseded by 'emacs' on august 2026"; # Added 2026-08-25
++  emacs30-gtk3 = throw "'emacs30-gtk3' has been superseded by 'emacs-gtk3' on august 2026"; # Added 2026-08-25
++  emacs30-nox = throw "'emacs30-nox' has been superseded by 'emacs-nox' on august 2026"; # Added 2026-08-25
++  emacs30-pgtk = throw "'emacs30-pgtk' has been superseded by 'emacs-pgtk' on august 2026"; # Added 2026-08-25
+   emacsMacport = throw "'emacsMacport' has been renamed to/replaced by 'emacs-macport'"; # Converted to throw 2025-10-27
+   emacsNativeComp = throw "'emacsNativeComp' has been renamed to/replaced by 'emacs'"; # Converted to throw 2025-10-27
+   emanote = throw "'emanote' has been removed due to lack of a Nixpkgs maintainer"; # Added 2025-09-18
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ca94556995ff..689daaf29d69 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8420,11 +8420,6 @@ with pkgs;
+     emacs31-nox
+     emacs31-pgtk
+ 
+-    emacs30
+-    emacs30-gtk3
+-    emacs30-nox
+-    emacs30-pgtk
+-
+     emacs30-macport
+     ;
+ 
