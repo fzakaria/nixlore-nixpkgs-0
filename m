@@ -1,51 +1,74 @@
-From: "dmkhitaryan" <dmkhitaryan@users.noreply.github.com>
+From: "David Mkhitaryan" <davtot111@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vxwm: init at 2.3-unstable-2026-08-08
-Date: Tue, 25 Aug 2026 22:42:26 +0000
-Message-ID: <556558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vxwm: init at 2.3-unstable-2026-08-08
+Date: Tue, 25 Aug 2026 22:42:27 +0000
+Message-ID: <556558.patch.281d51bf9886@nixpkgs.nixlore.dev>
+In-Reply-To: <556558@nixpkgs.nixlore.dev>
+References: <556558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556558/commits/281d51bf98862da385e6dbc1de04dcf3949c37d7
 X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds `vxwm`, a versatile X Window Manager for X11 forked from `dwm` where windows exist across infinite tags on a continuous canvas. Additionally includes the module for the window manager under `services.xserver.windowManager.vxwm`.
-
-Homepage: https://codeberg.org/wh1tepearl/vxwm
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556558
-base-commit: 2bc7fd48592ed1e1f67c9c9ebcb5b1f87eb2134a
+ pkgs/by-name/vx/vxwm/package.nix | 49 ++++++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/vx/vxwm/package.nix
+
+diff --git a/pkgs/by-name/vx/vxwm/package.nix b/pkgs/by-name/vx/vxwm/package.nix
+new file mode 100644
+index 000000000000..357bd81a087c
+--- /dev/null
++++ b/pkgs/by-name/vx/vxwm/package.nix
+@@ -0,0 +1,49 @@
++{
++  lib,
++  stdenv,
++  fetchFromCodeberg,
++  pkg-config,
++  libx11,
++  libxft,
++  libxinerama,
++  fontconfig,
++}:
++stdenv.mkDerivation {
++  pname = "vxwm";
++  version = "2.3-unstable-2026-08-08";
++
++  src = fetchFromCodeberg {
++    owner = "wh1tepearl";
++    repo = "vxwm";
++    rev = "e3c929a622f87a4463fd1feb99dd3faf3acd3f55";
++    hash = "sha256-W7BYpvU1oBfHN3QzZDvDhWVEQ4w/1hKRFdiDzpqfhJ8=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    libx11
++    libxft
++    libxinerama
++    fontconfig
++  ];
++
++  makeFlags = [
++    "PREFIX=$(out)"
++    "MANPREFIX=$(out)/share/man"
++  ];
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Versatile X Window Manager for X11 forked from dwm";
++    homepage = "https://codeberg.org/wh1tepearl/vxwm";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dmkhitaryan ];
++    platforms = lib.platforms.linux;
++    mainProgram = "vxwm";
++  };
++}
