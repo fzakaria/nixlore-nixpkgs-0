@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] haskell.compiler.ghc966DebianBinary: bootstrap natively on riscv64-linux
-Date: Tue, 25 Aug 2026 20:11:21 +0000
-Message-ID: <549823.rc3856905593@nixpkgs.nixlore.dev>
-In-Reply-To: <549823.patch.3231d1ea41e9@nixpkgs.nixlore.dev>
-References: <549823@nixpkgs.nixlore.dev> <549823.patch.3231d1ea41e9@nixpkgs.nixlore.dev>
+Date: Tue, 25 Aug 2026 20:53:32 +0000
+Message-ID: <549823.rc3857291696@nixpkgs.nixlore.dev>
+In-Reply-To: <549823.rc3856905593@nixpkgs.nixlore.dev>
+References: <549823@nixpkgs.nixlore.dev> <549823.rc3856905593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549823#discussion_r3856905593
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549823#discussion_r3857291696
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      };
 > +    })
 
-Is this `subopt` script really needed? IIRC it was only required for GHC 9.0.2 or something - does building GHC fail without it?
+I'm spinning a treewide rebuild on my side. Maybe @liberodark has some insights, since this didn't exist when this PR depended on LLVM 18?
