@@ -1,52 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] positron-bin: 2026.08.1-2 -> 2026.08.2-4
-Date: Tue, 25 Aug 2026 07:10:56 +0000
-Message-ID: <556327.patch.658fd7a6d184@nixpkgs.nixlore.dev>
-In-Reply-To: <556327@nixpkgs.nixlore.dev>
-References: <556327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.238 -> 2.1.245
+Date: Tue, 25 Aug 2026 07:13:28 +0000
+Message-ID: <556326.c5406833711@nixpkgs.nixlore.dev>
+In-Reply-To: <556326@nixpkgs.nixlore.dev>
+References: <556326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556327/commits/658fd7a6d1846d68f98a17f5158e02dccc4f96df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556326#issuecomment-5406833711
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/positron-bin/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/positron-bin/package.nix b/pkgs/by-name/po/positron-bin/package.nix
-index a61b4b15df7d..1de17268cfc3 100644
---- a/pkgs/by-name/po/positron-bin/package.nix
-+++ b/pkgs/by-name/po/positron-bin/package.nix
-@@ -31,7 +31,7 @@
- }:
- let
-   pname = "positron-bin";
--  version = "2026.08.1-2";
-+  version = "2026.08.2-4";
- in
- stdenv.mkDerivation {
-   dontFixup = stdenv.hostPlatform.isDarwin;
-@@ -41,17 +41,17 @@ stdenv.mkDerivation {
-     if stdenv.hostPlatform.isDarwin then
-       fetchurl {
-         url = "https://cdn.posit.co/positron/releases/mac/arm64/Positron-${version}-arm64.dmg";
--        hash = "sha256-U4uO1T0SsFq/gzE5SdvAMj6tt+Bi1KiMImT+JcSBBwA=";
-+        hash = "sha256-ocDWNEWiIfgLcFOTD6KqaqswRpQqf4dVqJe28lDYs9k=";
-       }
-     else if stdenv.hostPlatform.system == "aarch64-linux" then
-       fetchurl {
-         url = "https://cdn.posit.co/positron/releases/deb/arm64/Positron-${version}-arm64.deb";
--        hash = "sha256-eMy5uPJfagyZ/SMzZ/ZnXCQAG/VDR9WtaUQjAgl218o=";
-+        hash = "sha256-EHZZYLGquikmhWYPjv7+I4f1ZkSvyI9Q6nRJXvgGBk0=";
-       }
-     else
-       fetchurl {
-         url = "https://cdn.posit.co/positron/releases/deb/x86_64/Positron-${version}-x64.deb";
--        hash = "sha256-4wfTcQsFTeQja2JZFwJBmIfXO9tl6CU/J5/HZj087Yk=";
-+        hash = "sha256-DmlFAr24drfuqWK22uPXfHvPIuvQrtq3Yl5hUgcY3Oo=";
-       };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 556326`
+Commit: [`4e729057f0b96daf640f26cb4ce1b9deba446187`](https://github.com/NixOS/nixpkgs/commit/4e729057f0b96daf640f26cb4ce1b9deba446187) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e729057f0b96daf640f26cb4ce1b9deba446187..pull/556326/head))
+Merge: [`d11e13ec89cfd67e8de7a6520e68df15fd5631de`](https://github.com/NixOS/nixpkgs/commit/d11e13ec89cfd67e8de7a6520e68df15fd5631de)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/32820110823/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
