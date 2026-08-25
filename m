@@ -1,18 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "joehan" <joehan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yarn-berry: 4.14.1 -> 4.18.0
-Date: Tue, 25 Aug 2026 17:57:59 +0000
-Message-ID: <555729.r5022180911@nixpkgs.nixlore.dev>
-In-Reply-To: <555729@nixpkgs.nixlore.dev>
-References: <555729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firebase-tools: 15.27.0 -> 15.28.1
+Date: Tue, 25 Aug 2026 18:12:40 +0000
+Message-ID: <555816.c5414697226@nixpkgs.nixlore.dev>
+In-Reply-To: <555816@nixpkgs.nixlore.dev>
+References: <555816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555729#pullrequestreview-5022180911
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555816#issuecomment-5414697226
+X-GitHub-Login: joehan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, and this PR causes 502 rebuilds.
-Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
-If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
-If it does not cause a mass rebuild, this message can be ignored.
+@sarahec & @momeemt  - i noticed that https://search.nixos.org/packages?channel=26.05&query=firebase-tools#show=firebase-tools is stuck on 15.18.0 even tho this repo was been updated to a more recent version. In the past, this has meant that there was some NixOS specific build issue blocking rollout. Are we seeing osmething similar again, or is that site just out of date?
