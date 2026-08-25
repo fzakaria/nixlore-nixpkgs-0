@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Martin1887" <Martin1887@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-scripts: enable structuredAttrs
-Date: Tue, 25 Aug 2026 15:23:37 +0000
-Message-ID: <552697.merged.1787671417@nixpkgs.nixlore.dev>
-In-Reply-To: <552697@nixpkgs.nixlore.dev>
-References: <552697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flatpak: 1.16.6 -> 1.16.7
+Date: Tue, 25 Aug 2026 17:02:14 +0000
+Message-ID: <552987.c5413890197@nixpkgs.nixlore.dev>
+In-Reply-To: <552987@nixpkgs.nixlore.dev>
+References: <552987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552697
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552987#issuecomment-5413890197
+X-GitHub-Login: Martin1887
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 423a797da3ad753fa6da413010b050c8f6b95b0e.
+Can any maintainer approve this pull request? Maybe @ryand56?
+
+Thanks.
