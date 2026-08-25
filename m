@@ -1,12 +1,12 @@
 From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brickstore: 2026.3.2 -> 2026.8.1
-Date: Tue, 25 Aug 2026 21:56:51 +0000
-Message-ID: <556483.closed.1787695011@nixpkgs.nixlore.dev>
-In-Reply-To: <556483@nixpkgs.nixlore.dev>
-References: <556483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpprobe: 0.12.7 -> 0.12.10
+Date: Tue, 25 Aug 2026 21:57:02 +0000
+Message-ID: <556481.closed.1787695022@nixpkgs.nixlore.dev>
+In-Reply-To: <556481@nixpkgs.nixlore.dev>
+References: <556481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556481
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
