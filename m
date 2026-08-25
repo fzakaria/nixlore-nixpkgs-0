@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] yarn-berry: 4.14.1 -> 4.18.0
-Date: Tue, 25 Aug 2026 17:51:30 +0000
-Message-ID: <555729.closed.1787680290@nixpkgs.nixlore.dev>
+Date: Tue, 25 Aug 2026 17:51:31 +0000
+Message-ID: <555729.reopened.1787680291@nixpkgs.nixlore.dev>
 In-Reply-To: <555729@nixpkgs.nixlore.dev>
 References: <555729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
