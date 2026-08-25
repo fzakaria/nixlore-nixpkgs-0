@@ -1,37 +1,33 @@
 From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3.tests.test-overrideScope: also test ps.python.pkgs
-Date: Tue, 25 Aug 2026 00:00:49 +0000
-Message-ID: <556255.patch.e72cce0f3918@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3.tests.test-packageOverrides: also check python.pkgs.python
+Date: Tue, 25 Aug 2026 00:00:50 +0000
+Message-ID: <556255.patch.c98a3ab455ce@nixpkgs.nixlore.dev>
 In-Reply-To: <556255@nixpkgs.nixlore.dev>
 References: <556255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556255/commits/e72cce0f39185a6221023b2d64d95ddf26f74261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556255/commits/c98a3ab455cea463dc5fffcd2d43470a7aff96b1
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/python/tests.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/development/interpreters/python/tests.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/interpreters/python/tests.nix b/pkgs/development/interpreters/python/tests.nix
-index 16e3818a08ef..785c9befb97b 100644
+index 785c9befb97b..7d28ccc1a6eb 100644
 --- a/pkgs/development/interpreters/python/tests.nix
 +++ b/pkgs/development/interpreters/python/tests.nix
-@@ -216,7 +216,13 @@ let
-             myPackages = python.pkgs.overrideScope extension;
+@@ -210,6 +210,10 @@ let
+               self;
            in
-           assert myPackages.foobar == myPackages.numpy;
--          myPackages.python.withPackages (ps: with ps; [ foobar ]);
-+          assert myPackages.python.pkgs.foobar == myPackages.numpy;
-+          myPackages.python.withPackages (
-+            ps: with ps; [
-+              foobar
-+              ps.python.pkgs.foobar
-+            ]
-+          );
-         #
-         # Have to skip prebuilt python as it's not present in top-level
-         # `pkgs` as an attribute.
+           assert myPython.pkgs.foobar == myPython.pkgs.numpy;
++          assert myPython.pkgs.python.pkgs.foobar == myPython.pkgs.numpy;
++          assert
++            myPython.pkgs.python.withPackages (ps: with ps; [ foobar ])
++            == myPython.withPackages (ps: with ps; [ numpy ]);
+           myPython.withPackages (ps: with ps; [ foobar ]);
+         test-overrideScope =
+           let
