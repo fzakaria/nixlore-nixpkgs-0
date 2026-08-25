@@ -1,31 +1,47 @@
-From: "lukas-sgx" <lukas.soigneux@epitech.eu>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-embassy: 0.3.4 -> 0.3.6
-Date: Tue, 25 Aug 2026 16:57:10 +0000
-Message-ID: <556457.patch.5514c175a98e@nixpkgs.nixlore.dev>
-In-Reply-To: <556457@nixpkgs.nixlore.dev>
-References: <556457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocket-tts: 2.1.0 -> 3.0.2
+Date: Tue, 25 Aug 2026 17:00:58 +0000
+Message-ID: <556447.c5413875650@nixpkgs.nixlore.dev>
+In-Reply-To: <556447@nixpkgs.nixlore.dev>
+References: <556447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556457/commits/5514c175a98ef9881a685860653e5318025cf4c8
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556447#issuecomment-5413875650
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-embassy/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/cargo-embassy/package.nix b/pkgs/by-name/ca/cargo-embassy/package.nix
-index 7ada1b7a0330..9a3621cb0144 100644
---- a/pkgs/by-name/ca/cargo-embassy/package.nix
-+++ b/pkgs/by-name/ca/cargo-embassy/package.nix
-@@ -8,7 +8,7 @@
- }:
- rustPlatform.buildRustPackage {
-   pname = "cargo-embassy";
--  version = "0.3.4";
-+  version = "0.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "adinack";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 556447`
+Commit: `129278f3c6712f37f0d546b87cb511916fc418e3`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- pocket-tts
+- python313Packages.pocket-tts
+- python314Packages.pocket-tts
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- pocket-tts
+- python313Packages.pocket-tts
+- python314Packages.pocket-tts
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- pocket-tts
+- python313Packages.pocket-tts
+- python314Packages.pocket-tts
