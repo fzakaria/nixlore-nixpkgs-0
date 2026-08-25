@@ -1,44 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnspec: 13.35.2 -> 13.36.0
-Date: Tue, 25 Aug 2026 15:18:06 +0000
-Message-ID: <556432.patch.314c5cee74bb@nixpkgs.nixlore.dev>
-In-Reply-To: <556432@nixpkgs.nixlore.dev>
-References: <556432@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samba: fix dylib linking on Darwin
+Date: Tue, 25 Aug 2026 15:19:17 +0000
+Message-ID: <556433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556432/commits/314c5cee74bb651f99de072944dfa44595175cbb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556433
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cn/cnspec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+On Darwin, Samba embeds temporary build directory paths in the dylib install names and load commands. Previously, postFixup hardcoded a match for '/private/tmp/', which fails when sandboxing or daemon builds use different build top directories such as '/nix/var/nix/builds/...'.
 
-diff --git a/pkgs/by-name/cn/cnspec/package.nix b/pkgs/by-name/cn/cnspec/package.nix
-index ffa12d69be85..ff805d2f7d9d 100644
---- a/pkgs/by-name/cn/cnspec/package.nix
-+++ b/pkgs/by-name/cn/cnspec/package.nix
-@@ -9,18 +9,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "cnspec";
--  version = "13.35.2";
-+  version = "13.36.0";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnspec";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-V3fVmIrrbTQhbOMFKmsUHkRADlcPadCi5zwr2WXwzAM=";
-+    hash = "sha256-KDubdJ+OgXRxe2DX/8lDGITdl57ViZ8FPgrNNefKI3I=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-WA4O3WITS4QW/yVQ8qcpgvSir77iWG7wRmS5JKML2zw=";
-+  vendorHash = "sha256-2YccHGxnVz/4sHAjmOSSJ+W3tAKVQOPTl0NchKycHjI=";
- 
-   subPackages = [ "apps/cnspec" ];
- 
+Fix this by:
+- Dynamically matching $NIX_BUILD_TOP and its canonical path.
+- Including Python C-extension .so modules in the search.
+- Only setting install_name_tool -id on shared libraries.
+
+Assisted-by: Antigravity (Gemini 3.7 Flash)
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556433
+base-commit: c61a74e1e2c8c75d774d7883927d3d21cb7d4e90
