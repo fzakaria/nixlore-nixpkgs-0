@@ -1,10 +1,12 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nikstur" <nikstur@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/test-driver: cleanup junit.xml creation
-Date: Tue, 25 Aug 2026 14:03:40 +0000
-Message-ID: <556413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/test-driver: cleanup junit.xml creation
+Date: Tue, 25 Aug 2026 14:03:41 +0000
+Message-ID: <556413.patch.6b83d98ffba9@nixpkgs.nixlore.dev>
+In-Reply-To: <556413@nixpkgs.nixlore.dev>
+References: <556413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556413/commits/6b83d98ffba95a752a9fe3297ef2e7e9534948ec
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,39 +17,93 @@ Content-Transfer-Encoding: 8bit
   In other words: if there are any subtests, these are treated as the
   only test cases in the suite. This is more aligned with expections of
   users and makes the junit.xml more useful for reporting.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556413
-base-commit: cb5baefc368d67e201ce00f8dd0794fc5aa06778
+ .../lib/test-driver/src/test_driver/logger.py | 40 ++++++++++++++-----
+ 1 file changed, 29 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/lib/test-driver/src/test_driver/logger.py b/nixos/lib/test-driver/src/test_driver/logger.py
+index a5bf7c61c1a4..7b786b351417 100644
+--- a/nixos/lib/test-driver/src/test_driver/logger.py
++++ b/nixos/lib/test-driver/src/test_driver/logger.py
+@@ -80,17 +80,18 @@ class JunitXMLLogger(AbstractLogger):
+             self.failure = False
+ 
+     def __init__(self, outfile: Path) -> None:
+-        self.tests: dict[str, JunitXMLLogger.TestCaseState] = {
+-            "main": self.TestCaseState()
+-        }
+-        self.currentSubtest = "main"
++        self.testsuite = JunitXMLLogger.TestCaseState()
++        self.tests: dict[str, JunitXMLLogger.TestCaseState] = {}
++        self.currentSubtest = None
+         self.outfile: Path = outfile
+         self._print_serial_logs = True
+         self._log_level = LogLevel.INFO
+         atexit.register(self.close)
+ 
+     def log(self, message: str, attributes: dict[str, str] = {}) -> None:
+-        self.tests[self.currentSubtest].stdout += message + os.linesep
++        self.testsuite.stdout += message + os.linesep
++        if self.currentSubtest:
++            self.tests[self.currentSubtest].stdout += message + os.linesep
+ 
+     @contextmanager
+     def subtest(self, name: str, attributes: dict[str, str] = {}) -> Iterator[None]:
+@@ -109,19 +110,28 @@ class JunitXMLLogger(AbstractLogger):
+ 
+     def debug(self, *args, **kwargs) -> None:
+         if self._log_level <= LogLevel.DEBUG:
+-            self.tests[self.currentSubtest].stdout += args[0] + os.linesep
++            self.testsuite.stdout += args[0] + os.linesep
++            if self.currentSubtest:
++                self.tests[self.currentSubtest].stdout += args[0] + os.linesep
+ 
+     def info(self, *args, **kwargs) -> None:
+         if self._log_level <= LogLevel.INFO:
+-            self.tests[self.currentSubtest].stdout += args[0] + os.linesep
++            self.testsuite.stdout += args[0] + os.linesep
++            if self.currentSubtest:
++                self.tests[self.currentSubtest].stdout += args[0] + os.linesep
+ 
+     def warning(self, *args, **kwargs) -> None:
+         if self._log_level <= LogLevel.WARNING:
+-            self.tests[self.currentSubtest].stdout += args[0] + os.linesep
++            self.testsuite.stdout += args[0] + os.linesep
++            if self.currentSubtest:
++                self.tests[self.currentSubtest].stdout += args[0] + os.linesep
+ 
+     def error(self, *args, **kwargs) -> None:
+-        self.tests[self.currentSubtest].stderr += args[0] + os.linesep
+-        self.tests[self.currentSubtest].failure = True
++        self.testsuite.stderr += args[0] + os.linesep
++        self.testsuite.failure = True
++        if self.currentSubtest:
++            self.tests[self.currentSubtest].stderr += args[0] + os.linesep
++            self.tests[self.currentSubtest].failure = True
+ 
+     def log_test_error(self, *args, **kwargs) -> None:
+         self.error(*args, **kwargs)
+@@ -141,6 +151,9 @@ class JunitXMLLogger(AbstractLogger):
+     def close(self) -> None:
+         with open(self.outfile, "w") as f:
+             test_cases = []
++            if len(self.tests) == 0:
++                self.tests.setdefault("main", self.TestCaseState())
++                self.tests["main"].failure = self.testsuite.failure
+             for name, test_case_state in self.tests.items():
+                 tc = TestCase(
+                     name,
+@@ -151,7 +164,12 @@ class JunitXMLLogger(AbstractLogger):
+                     tc.add_failure_info("test case failed")
+ 
+                 test_cases.append(tc)
+-            ts = TestSuite("NixOS integration test", test_cases)
++            ts = TestSuite(
++                "NixOS integration test",
++                test_cases,
++                stdout=self.testsuite.stdout,
++                stderr=self.testsuite.stderr,
++            )
+             f.write(TestSuite.to_xml_string([ts]))
+ 
+ 
