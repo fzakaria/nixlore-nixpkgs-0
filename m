@@ -1,44 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rumdl: 0.2.55 -> 0.2.60
-Date: Tue, 25 Aug 2026 11:24:52 +0000
-Message-ID: <556375.patch.8946fba5b749@nixpkgs.nixlore.dev>
-In-Reply-To: <556375@nixpkgs.nixlore.dev>
-References: <556375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-youtube: skip failing tests
+Date: Tue, 25 Aug 2026 11:25:02 +0000
+Message-ID: <556318.c5409672168@nixpkgs.nixlore.dev>
+In-Reply-To: <556318@nixpkgs.nixlore.dev>
+References: <556318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556375/commits/8946fba5b7498ce874aaa40287c6cac5afb7fb4c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556318#issuecomment-5409672168
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rumdl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
-index 36022fe17ab6..5f42fc8243d3 100644
---- a/pkgs/by-name/ru/rumdl/package.nix
-+++ b/pkgs/by-name/ru/rumdl/package.nix
-@@ -11,7 +11,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rumdl";
--  version = "0.2.55";
-+  version = "0.2.60";
- 
-   __structuredAttrs = true;
- 
-@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "rvben";
-     repo = "rumdl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EZNHzJPnCkOaVxwz1lUQyNlk0mDAgK/ubTYu0ZMsttc=";
-+    hash = "sha256-YKQFH0F/fZr6zeVDPAkF1nDXyg3Xk7Oi4vyJ2Jz+CM0=";
-   };
- 
--  cargoHash = "sha256-ooLf+EpWDRfDQBQTI3xRGR9qm5kFptTB4eRIu09Jyvs=";
-+  cargoHash = "sha256-far2A4aCTlGmvsaAf9/i0osmAYECkdTvgVorf1umxKo=";
- 
-   cargoBuildFlags = [
-     "--bin=rumdl"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 556318`
+Commit: [`b0de0d81af996901aecbc6a6d3492d32ab4243c5`](https://github.com/NixOS/nixpkgs/commit/b0de0d81af996901aecbc6a6d3492d32ab4243c5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b0de0d81af996901aecbc6a6d3492d32ab4243c5..pull/556318/head))
+Merge: [`2db926a8124eef6f37fd860c431454e954467b95`](https://github.com/NixOS/nixpkgs/commit/2db926a8124eef6f37fd860c431454e954467b95)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/32841838392/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.python-youtube
+- python314Packages.python-youtube
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.python-youtube
+- python314Packages.python-youtube
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.python-youtube
+- python314Packages.python-youtube
