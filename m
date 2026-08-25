@@ -1,30 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] reposilite: 3.5.28 -> 3.6.2
-Date: Tue, 25 Aug 2026 14:09:58 +0000
-Message-ID: <556408.c5411637353@nixpkgs.nixlore.dev>
-In-Reply-To: <556408@nixpkgs.nixlore.dev>
-References: <556408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrangler: 4.94.0 -> 4.125.0
+Date: Tue, 25 Aug 2026 14:10:54 +0000
+Message-ID: <556410.c5411651713@nixpkgs.nixlore.dev>
+In-Reply-To: <556410@nixpkgs.nixlore.dev>
+References: <556410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556408#issuecomment-5411637353
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556410#issuecomment-5411651713
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@uku3lig wants to merge this PR.
+## :x: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: uku3lig is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: uku3lig is a maintainer of all touched packages on the release-26.05 branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Command: `nixpkgs-review pr 556410`
+Commit: [`38d4acc3596fa129e9929f47ee7ec63546299339`](https://github.com/NixOS/nixpkgs/commit/38d4acc3596fa129e9929f47ee7ec63546299339) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/38d4acc3596fa129e9929f47ee7ec63546299339..pull/556410/head))
+Merge: [`c3c8f074529f29b3a1238aabd788e1e363da4b00`](https://github.com/NixOS/nixpkgs/commit/c3c8f074529f29b3a1238aabd788e1e363da4b00)
+
+Triggered by @DaVinci42 (4347318)
+Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/32856327867/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- wrangler
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- wrangler
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- wrangler
