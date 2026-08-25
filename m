@@ -1,38 +1,15 @@
-From: "lukas-sgx" <lukas.soigneux@epitech.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catnest: 0.2.1 -> 0.3.0
-Date: Tue, 25 Aug 2026 18:21:01 +0000
-Message-ID: <556479.patch.100b624f490f@nixpkgs.nixlore.dev>
-In-Reply-To: <556479@nixpkgs.nixlore.dev>
-References: <556479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] somo: 1.3.3 -> 1.3.4
+Date: Tue, 25 Aug 2026 18:21:09 +0000
+Message-ID: <556465.merged.1787682069@nixpkgs.nixlore.dev>
+In-Reply-To: <556465@nixpkgs.nixlore.dev>
+References: <556465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556479/commits/100b624f490f12678ee071f99eaadb81bdb61886
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556465
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/catnest/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ca/catnest/package.nix b/pkgs/by-name/ca/catnest/package.nix
-index 8c78f1786416..0be4f468b05b 100644
---- a/pkgs/by-name/ca/catnest/package.nix
-+++ b/pkgs/by-name/ca/catnest/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "catnest";
--  version = "0.2.1";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "eweOS";
-     repo = "catnest";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/t1clnxBNU5lfTjtUbt5eOl5KPeAfG8Hq6jBVMqkkWY=";
-+    hash = "sha256-rMIZZtsBX7Tyeg/HMj9fOU6d/VCdTHHiBeHGPtYFNu8=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles ];
+Merged into master as d2a72e3610f511575f2c2c2135cdc7bce91120d1.
