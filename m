@@ -1,39 +1,17 @@
-From: "lukas-sgx" <lukas.soigneux@epitech.eu>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] out-of-tree: 2.1.1 -> 2.1.2
-Date: Tue, 25 Aug 2026 19:51:19 +0000
-Message-ID: <556508.patch.2053cd0fcc9e@nixpkgs.nixlore.dev>
-In-Reply-To: <556508@nixpkgs.nixlore.dev>
-References: <556508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tauon: 11.1.1 -> 12.0.0
+Date: Tue, 25 Aug 2026 19:52:00 +0000
+Message-ID: <556498.c5415896114@nixpkgs.nixlore.dev>
+In-Reply-To: <556498@nixpkgs.nixlore.dev>
+References: <556498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556508/commits/2053cd0fcc9e85f315d40ad5cd16d09bd5ebe72c
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556498#issuecomment-5415896114
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ou/out-of-tree/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> If only we had build tools that can, idk, automatically figure out where external dependencies are installed and what the correct flags for building against them are...
 
-diff --git a/pkgs/by-name/ou/out-of-tree/package.nix b/pkgs/by-name/ou/out-of-tree/package.nix
-index fa8ebb472840..26538f7f6cf2 100644
---- a/pkgs/by-name/ou/out-of-tree/package.nix
-+++ b/pkgs/by-name/ou/out-of-tree/package.nix
-@@ -9,14 +9,14 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "out-of-tree";
--  version = "2.1.1";
-+  version = "2.1.2";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
-   src = fetchgit {
-     tag = "v${finalAttrs.version}";
-     url = "https://code.dumpstack.io/tools/out-of-tree.git";
--    hash = "sha256-XzO8NU7A5m631PjAm0F/K7qLrD+ZDSdHXaNowGaZAPo=";
-+    hash = "sha256-vf4XxyeJq1BPSYpqQiB5DMfbZdMbwsSsZhLWfaD6BB4=";
-   };
- 
-   vendorHash = "sha256-p1dqzng3ak9lrnzrEABhE1TP1lM2Ikc8bmvp5L3nUp0=";
+If only, if only :)
