@@ -1,12 +1,12 @@
 From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cardwire: 0.12.0 -> 0.12.1
-Date: Tue, 25 Aug 2026 21:57:46 +0000
-Message-ID: <556478.closed.1787695066@nixpkgs.nixlore.dev>
-In-Reply-To: <556478@nixpkgs.nixlore.dev>
-References: <556478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-pio: 0.25.6 -> 0.26.0
+Date: Tue, 25 Aug 2026 21:58:49 +0000
+Message-ID: <556472.closed.1787695129@nixpkgs.nixlore.dev>
+In-Reply-To: <556472@nixpkgs.nixlore.dev>
+References: <556472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556472
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
