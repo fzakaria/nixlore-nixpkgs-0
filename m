@@ -1,15 +1,30 @@
-From: "jdauphant-dinum" <jdauphant-dinum@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veracrypt: Update download URL for VeraCrypt source
-Date: Tue, 25 Aug 2026 09:10:51 +0000
-Message-ID: <556104.c5408115726@nixpkgs.nixlore.dev>
-In-Reply-To: <556104@nixpkgs.nixlore.dev>
-References: <556104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl-impersonate: 2.1.0 -> 2.1.1
+Date: Tue, 25 Aug 2026 09:13:15 +0000
+Message-ID: <556298.c5408146220@nixpkgs.nixlore.dev>
+In-Reply-To: <556298@nixpkgs.nixlore.dev>
+References: <556298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556104#issuecomment-5408115726
-X-GitHub-Login: jdauphant-dinum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556298#issuecomment-5408146220
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superseed by #556120
+@ui-1 wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ui-1 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ui-1 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
