@@ -1,15 +1,22 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.profile-nvim: init at 0-unstable-2025-03-05
-Date: Tue, 25 Aug 2026 06:37:57 +0000
-Message-ID: <556294.merged.1787639877@nixpkgs.nixlore.dev>
-In-Reply-To: <556294@nixpkgs.nixlore.dev>
-References: <556294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-alertmanager: fix ui build
+Date: Tue, 25 Aug 2026 06:38:34 +0000
+Message-ID: <556289.rc3850181114@nixpkgs.nixlore.dev>
+In-Reply-To: <556289.rc3850115448@nixpkgs.nixlore.dev>
+References: <556289@nixpkgs.nixlore.dev> <556289.rc3850115448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556294
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556289#discussion_r3850181114
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7074c11340e75a5c15c1d7ddeae24dc33541c16.
+> diff --git a/pkgs/by-name/pr/prometheus-alertmanager/elm-ui.nix b/pkgs/by-name/pr/prometheus-alertmanager/elm-ui.nix
+> @@ -13,6 +13,7 @@ buildNpmPackage (finalAttrs: {
+>    postPatch = ''
+>      # don't download elm from github
+>      sed -i '/"elm":/d' package.json
+> +    substituteInPlace elm.json --replace-fail "0.19.1" "${elmPackages.elm.version}"
+
+No, all I'm going to do is fix the breakage caused by https://github.com/NixOS/nixpkgs/pull/541199.
