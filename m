@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.shiboken6: don't propagate shiboken6-generator
-Date: Tue, 25 Aug 2026 11:42:15 +0000
-Message-ID: <556150.merged.1787658135@nixpkgs.nixlore.dev>
-In-Reply-To: <556150@nixpkgs.nixlore.dev>
-References: <556150@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware: Power management, thermal throttling, performance degradation
+Date: Tue, 25 Aug 2026 11:44:21 +0000
+Message-ID: <556260.c5409876238@nixpkgs.nixlore.dev>
+In-Reply-To: <556260@nixpkgs.nixlore.dev>
+References: <556260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556150
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/556260#issuecomment-5409876238
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as c6936a9a249af8823a8ec5b7d48a53eacbfa59eb.
+CC @NixOS/linux-kernel
