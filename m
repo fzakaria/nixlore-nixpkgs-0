@@ -1,15 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csharp-ls: remove aarch64-darwin from meta.badPlatforms
-Date: Tue, 25 Aug 2026 07:22:49 +0000
-Message-ID: <556322.merged.1787642569@nixpkgs.nixlore.dev>
-In-Reply-To: <556322@nixpkgs.nixlore.dev>
-References: <556322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkd3d: 2.0 -> 2.1
+Date: Tue, 25 Aug 2026 07:24:56 +0000
+Message-ID: <556280.r5016005386@nixpkgs.nixlore.dev>
+In-Reply-To: <556280@nixpkgs.nixlore.dev>
+References: <556280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556322
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556280#pullrequestreview-5016005386
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c31f86faf4b060a186e94ee258278de30c69b90b.
+Approved.
+
+Diff LGTM
+
+Reviewed-by: liberodark <liberodark@users.noreply.github.com>
