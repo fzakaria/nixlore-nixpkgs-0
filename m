@@ -1,27 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] csharp-ls: remove aarch64-darwin from meta.badPlatforms
-Date: Tue, 25 Aug 2026 06:59:41 +0000
-Message-ID: <556322.c5406706206@nixpkgs.nixlore.dev>
-In-Reply-To: <556322@nixpkgs.nixlore.dev>
-References: <556322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs: bump default version to latest stable release 31.1
+Date: Tue, 25 Aug 2026 07:02:52 +0000
+Message-ID: <556299.rc3850327861@nixpkgs.nixlore.dev>
+In-Reply-To: <556299.rc3850061948@nixpkgs.nixlore.dev>
+References: <556299@nixpkgs.nixlore.dev> <556299.rc3850061948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556322#issuecomment-5406706206
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556299#discussion_r3850327861
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -8450,11 +8450,6 @@ with pkgs;
+>      emacs31-nox
+>      emacs31-pgtk
+>  
+> -    emacs30
+> -    emacs30-gtk3
+> -    emacs30-nox
+> -    emacs30-pgtk
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 556322`
-Commit: `5ef63701a8e71d1251a6477e08e9a4f818164581`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- csharp-ls
+Done.
