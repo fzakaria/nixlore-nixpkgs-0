@@ -1,42 +1,47 @@
-From: "Sh0rtRound" <97189175+Sh0rtRound-wq@users.noreply.github.com>
+From: "corbinwunderlich" <corbinwunderlich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-easy-search: init at 1.0.0
-Date: Tue, 25 Aug 2026 18:42:49 +0000
-Message-ID: <556487.patch.78b21af2e662@nixpkgs.nixlore.dev>
-In-Reply-To: <556487@nixpkgs.nixlore.dev>
-References: <556487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] sw, sw_swaybar, sw_swaybg: init at 0-unstable-2026-04-04
+Date: Tue, 25 Aug 2026 18:42:51 +0000
+Message-ID: <556488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556487/commits/78b21af2e662fb479993d6a2bd9fc1279e98add1
-X-GitHub-Login: Sh0rtRound-wq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556488
+X-GitHub-Login: corbinwunderlich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nix-easy-search/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/ni/nix-easy-search/package.nix b/pkgs/by-name/ni/nix-easy-search/package.nix
-index 1c5da3fbcddb..06225b41c230 100644
---- a/pkgs/by-name/ni/nix-easy-search/package.nix
-+++ b/pkgs/by-name/ni/nix-easy-search/package.nix
-@@ -1,4 +1,8 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
- 
- buildGoModule rec {
-   pname = "nix-easy-search";
-@@ -13,6 +17,9 @@ buildGoModule rec {
- 
-   vendorHash = null;
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   postInstall = ''
-     mv $out/bin/nix-easy-search $out/bin/nes
-   '';
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556488
+base-commit: 8a6888a42954ea180d4f72f3a4861bf783669253
