@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "DrymarchonShaun" <DrymarchonShaun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.36.3 -> 1.36.4
-Date: Tue, 25 Aug 2026 06:27:45 +0000
-Message-ID: <556249.c5406432647@nixpkgs.nixlore.dev>
-In-Reply-To: <556249@nixpkgs.nixlore.dev>
-References: <556249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-unrar: fix build error
+Date: Tue, 25 Aug 2026 06:30:34 +0000
+Message-ID: <556246.c5406456442@nixpkgs.nixlore.dev>
+In-Reply-To: <556246@nixpkgs.nixlore.dev>
+References: <556246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556249#issuecomment-5406432647
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556246#issuecomment-5406456442
+X-GitHub-Login: DrymarchonShaun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@saschagrunert wants to merge this PR.
+I was meaning to look into this, I wasn't sure what the proper fix would be, changing the package to `python3Packages.unrar` seemed like a bad idea since in certain situations it could overlap with `unrar`, but disabling the check also seemed like it would be frowned upon.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: saschagrunert is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: saschagrunert is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+This seems like a good compromise, if I'm understanding correctly, the package is still referenced by `python3Packages.python-unrar` and it's just the internal package name that is effected?
