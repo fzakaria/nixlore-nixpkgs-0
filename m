@@ -1,15 +1,16 @@
-From: "wlcx" <wlcx@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cannelloni: 2.0.1 -> 2.1.2
-Date: Tue, 25 Aug 2026 17:07:33 +0000
-Message-ID: <554675.c5413950962@nixpkgs.nixlore.dev>
-In-Reply-To: <554675@nixpkgs.nixlore.dev>
-References: <554675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devin-desktop: fix tool-launch errors by using the original static binaries
+Date: Tue, 25 Aug 2026 17:47:02 +0000
+Message-ID: <554795.c5414402038@nixpkgs.nixlore.dev>
+In-Reply-To: <554795@nixpkgs.nixlore.dev>
+References: <554795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554675#issuecomment-5413950962
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554795#issuecomment-5414402038
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Successfully created backport PR for `release-26.05`:
+- #556468
