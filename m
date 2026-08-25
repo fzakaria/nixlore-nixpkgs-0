@@ -1,31 +1,15 @@
-From: "lukas-sgx" <lukas.soigneux@epitech.eu>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] canard: 0.0.2-unstable-2024-04-22 -> 0.0.2
-Date: Tue, 25 Aug 2026 16:35:03 +0000
-Message-ID: <556452.patch.37a5211eefea@nixpkgs.nixlore.dev>
-In-Reply-To: <556452@nixpkgs.nixlore.dev>
-References: <556452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] captive-browser: 0-unstable-2025-11-05 -> 1.0.0
+Date: Tue, 25 Aug 2026 16:35:12 +0000
+Message-ID: <556444.c5413562792@nixpkgs.nixlore.dev>
+In-Reply-To: <556444@nixpkgs.nixlore.dev>
+References: <556444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556452/commits/37a5211eefea22b3b689ac838594cca167a288fc
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556444#issuecomment-5413562792
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/canard/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/ca/canard/package.nix b/pkgs/by-name/ca/canard/package.nix
-index 845d18b84bfc..df315529c115 100644
---- a/pkgs/by-name/ca/canard/package.nix
-+++ b/pkgs/by-name/ca/canard/package.nix
-@@ -6,7 +6,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "canard";
--  version = "0.0.2-unstable-2024-04-22";
-+  version = "0.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "mrusme";
+There is no tagged 1.0.0 (nor does this PR even change the hashes) release on Github nor Codeberg in addition upstream project has moved to Codeberg. If you want to change the package from using ``fetchFromGithub`` to ``fetchFomCodeberg``. Please do so, rename this pr, and re-open.
