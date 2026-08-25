@@ -1,15 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/31] [26.05] electron_{41,42,43}: updates, electron_44: init at 44.3.0
-Date: Tue, 25 Aug 2026 06:55:55 +0000
-Message-ID: <555084.c5406674065@nixpkgs.nixlore.dev>
-In-Reply-To: <555084@nixpkgs.nixlore.dev>
-References: <555084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bettbox: init at 1.20.3
+Date: Tue, 25 Aug 2026 10:25:58 +0000
+Message-ID: <555131.rc3852045860@nixpkgs.nixlore.dev>
+In-Reply-To: <555131.rc3836048580@nixpkgs.nixlore.dev>
+References: <555131@nixpkgs.nixlore.dev> <555131.rc3836048580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555084#issuecomment-5406674065
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555131#discussion_r3852045860
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm hesitant to merge this until a fix for #556106 is confirmed...
+> diff --git a/pkgs/by-name/be/bettbox/package.nix b/pkgs/by-name/be/bettbox/package.nix
+> @@ -0,0 +1,194 @@
+> [...]
+> +      buildPhase = ''
+> +        runHook preBuild
+> +
+> +        mkdir -p $out/bin
+> +        go build -ldflags="-w -s" -tags=with_gvisor -o $out/bin/BettboxCore
+> +
+> +        runHook postBuild
+> +      '';
+
+done
