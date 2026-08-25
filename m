@@ -1,33 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.mypy-boto3-kafka: 1.43.66 -> 1.43.79
-Date: Tue, 25 Aug 2026 06:54:54 +0000
-Message-ID: <556325.patch.b4f8c8c7a8eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python3Packages.boto3-stubs: 1.43.78 -> 1.43.79
+Date: Tue, 25 Aug 2026 06:54:55 +0000
+Message-ID: <556325.patch.c354b6a85c61@nixpkgs.nixlore.dev>
 In-Reply-To: <556325@nixpkgs.nixlore.dev>
 References: <556325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556325/commits/b4f8c8c7a8eb4cd4b680399252922b3a8922b0cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556325/commits/c354b6a85c610a2c3a632371d5e8af59acfee5e1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 35363bc12b00..fccd35731e77 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -706,8 +706,8 @@ in
-       "sha256-9XMdnVsYUmz8Uf9kAgVMbG960vy0TOJturoD9/ZoM98=";
+diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
+index 35c75197bacf..f4383510640c 100644
+--- a/pkgs/development/python-modules/boto3-stubs/default.nix
++++ b/pkgs/development/python-modules/boto3-stubs/default.nix
+@@ -358,13 +358,13 @@
  
-   mypy-boto3-kafka =
--    buildMypyBoto3Package "kafka" "1.43.66"
--      "sha256-reGKCXTFRIebc26zStSUrcX8TxFF+3FJ+t4cSaSpnW0=";
-+    buildMypyBoto3Package "kafka" "1.43.79"
-+      "sha256-kgfPSlNO0uj6Az83Bc/p3uyjqI3VMgwK+5/6tRoY4ok=";
+ buildPythonPackage (finalAttrs: {
+   pname = "boto3-stubs";
+-  version = "1.43.78";
++  version = "1.43.79";
+   pyproject = true;
  
-   mypy-boto3-kafkaconnect =
-     buildMypyBoto3Package "kafkaconnect" "1.43.0"
+   src = fetchPypi {
+     pname = "boto3_stubs";
+     inherit (finalAttrs) version;
+-    hash = "sha256-TosHjxSZH4l0/IOrjZb8cuaRP8iiRy1x3qD+ItaHZQ8=";
++    hash = "sha256-bfdQ6vu9WakrZ4v7ci0FLJ2b6FtACw5KI2e/LgJZ4k4=";
+   };
+ 
+   build-system = [ setuptools ];
