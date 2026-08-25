@@ -1,17 +1,17 @@
-From: "AidanWelch" <AidanWelch@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_sonic-pi_4.6.0_=E2=86=92_5.0.0?=
-Date: Tue, 25 Aug 2026 13:57:02 +0000
-Message-ID: <551228.c5411460196@nixpkgs.nixlore.dev>
-In-Reply-To: <551228@nixpkgs.nixlore.dev>
-References: <551228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k6: 2.0.0 -> 2.2.0
+Date: Tue, 25 Aug 2026 23:56:31 +0000
+Message-ID: <551161.r5025469697@nixpkgs.nixlore.dev>
+In-Reply-To: <551161@nixpkgs.nixlore.dev>
+References: <551161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551228#issuecomment-5411460196
-X-GitHub-Login: AidanWelch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551161#pullrequestreview-5025469697
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just created a PR for it https://github.com/NixOS/nixpkgs/pull/556412
+Approved.
 
-(Also sidenote because I'm just playing around with 5.0 now, wow, the help menu especially is great)
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
