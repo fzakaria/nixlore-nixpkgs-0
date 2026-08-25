@@ -1,17 +1,27 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "ulic-youthlic" <ulic-youthlic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] R updates
-Date: Mon, 24 Aug 2026 23:45:44 +0000
-Message-ID: <552051.rc3848369355@nixpkgs.nixlore.dev>
-In-Reply-To: <552051.rc3827345541@nixpkgs.nixlore.dev>
-References: <552051@nixpkgs.nixlore.dev> <552051.rc3827345541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oh-my-rime: init at 0-unstable-2026-09-29
+Date: Tue, 25 Aug 2026 04:11:11 +0000
+Message-ID: <551728.c5404977126@nixpkgs.nixlore.dev>
+In-Reply-To: <551728@nixpkgs.nixlore.dev>
+References: <551728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552051#discussion_r3848369355
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551728#issuecomment-5404977126
+X-GitHub-Login: ulic-youthlic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/r/R/package.nix b/pkgs/by-name/r/R/package.nix
+## `nixpkgs-review` result
 
-I don't really know enough about MacOS sandboxing to figure this one out. I'm leaning towards disabling this specific test on darwin, since it seems to be flaky with the sandbox, what's your opinion?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 551728`
+Commit: `e3e363f86a0dc8f5a11467f41aaf0fa5ba4f8703`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oh-my-rime
