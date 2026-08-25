@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cardwire: 0.12.0 -> 0.12.1
-Date: Tue, 25 Aug 2026 08:25:07 +0000
-Message-ID: <553650.c5407562747@nixpkgs.nixlore.dev>
-In-Reply-To: <553650@nixpkgs.nixlore.dev>
-References: <553650@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxPackages_latest.opensnitch-ebpf
+Date: Tue, 25 Aug 2026 08:46:20 +0000
+Message-ID: <553951.c5407799908@nixpkgs.nixlore.dev>
+In-Reply-To: <553951@nixpkgs.nixlore.dev>
+References: <553951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553650#issuecomment-5407562747
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553951#issuecomment-5407799908
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7454
+done in https://github.com/NixOS/nixpkgs/pull/556226
