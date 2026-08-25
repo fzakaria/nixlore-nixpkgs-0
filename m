@@ -1,15 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos: pkgs.systemd -> config.systemd.package
-Date: Tue, 25 Aug 2026 19:57:18 +0000
-Message-ID: <556418.merged.1787687838@nixpkgs.nixlore.dev>
-In-Reply-To: <556418@nixpkgs.nixlore.dev>
-References: <556418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mjpg-streamer: unstable-2019-05-24 -> 1.0.0
+Date: Tue, 25 Aug 2026 19:57:21 +0000
+Message-ID: <556513.c5415966342@nixpkgs.nixlore.dev>
+In-Reply-To: <556513@nixpkgs.nixlore.dev>
+References: <556513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556418
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556513#issuecomment-5415966342
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 184a8447e059a4aabf6699ca15c9d63210ca7ec4.
+Junk PR
