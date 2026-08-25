@@ -1,48 +1,42 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "lukas-sgx" <lukas.soigneux@epitech.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] versatiles: 4.9.1 -> 4.10.0
-Date: Tue, 25 Aug 2026 20:16:11 +0000
-Message-ID: <556519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] versatiles: 4.9.1 -> 4.10.0
+Date: Tue, 25 Aug 2026 20:16:12 +0000
+Message-ID: <556519.patch.391302ff1f21@nixpkgs.nixlore.dev>
+In-Reply-To: <556519@nixpkgs.nixlore.dev>
+References: <556519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556519/commits/391302ff1f2160afde1bcb3b1e6f924ce00cc8a1
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556519
-base-commit: 0bb7ce51c4b0508716d6e687abab6f51fb77559a
+ pkgs/by-name/ve/versatiles/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ve/versatiles/package.nix b/pkgs/by-name/ve/versatiles/package.nix
+index 039a9bb3f510..be975879ca87 100644
+--- a/pkgs/by-name/ve/versatiles/package.nix
++++ b/pkgs/by-name/ve/versatiles/package.nix
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "versatiles";
+-  version = "4.9.1";
++  version = "4.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "versatiles-org";
+     repo = "versatiles-rs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WPn96f9wN1p0uDtWzOQVx5fqBwKM1l93dVwNSReBkwc=";
++    hash = "sha256-uR8EHFiU5tVTDO8qBOUNa1kP0dknCGIL77VypO7G1+I=";
+   };
+ 
+-  cargoHash = "sha256-WFUIIjb+bXq/Sz7tTI2Z5Fyqrnjac0F3fVNTxCQeUT0=";
++  cargoHash = "sha256-euqfGuvyv0phGkjQT3hpwbhJwxqTNvu3HZNY0m3dZTg=";
+ 
+   nativeBuildInputs = [
+     pkg-config
