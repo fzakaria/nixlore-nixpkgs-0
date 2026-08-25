@@ -1,15 +1,33 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "nekowinston" <nekowinston@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: split desktop app into t3code-desktop and t3code-cli
-Date: Tue, 25 Aug 2026 00:58:24 +0000
-Message-ID: <555814.c5403565867@nixpkgs.nixlore.dev>
-In-Reply-To: <555814@nixpkgs.nixlore.dev>
-References: <555814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oscar64: 1.32.272 -> 1.32.273
+Date: Tue, 25 Aug 2026 01:14:51 +0000
+Message-ID: <555810.r5014071642@nixpkgs.nixlore.dev>
+In-Reply-To: <555810@nixpkgs.nixlore.dev>
+References: <555810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555814#issuecomment-5403565867
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555810#pullrequestreview-5014071642
+X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up pushed on the same commit: `t3code` now builds `t3code-unwrapped` server-only by default (`enableDesktop ? true` on the unwrapped derivation; the desktop workspace is dropped from the monorepo build filters and install). `t3code-desktop` builds its own desktop-enabled copy, so it is unchanged in behavior. Rationale: headless `t3 serve --mode web` users shouldn't compile or store the desktop workspace at all. Verified on x86_64: server-only output is 205 MB / 136 closure paths / zero Electron references, and `t3 serve --mode web` serves the UI; `t3code-desktop` still builds with the desktop entry and Electron. aarch64 check running on a Pi 5.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555810`
+Commit: `3022dac42cd076bdec6a28f5a7cc816d8d316fd2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- oscar64
+
+Reviewed-by: nekowinston <nekowinston@users.noreply.github.com>
