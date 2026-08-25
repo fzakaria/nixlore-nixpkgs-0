@@ -1,52 +1,42 @@
 From: "Sh0rtRound" <97189175+Sh0rtRound-wq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Create package.nix
-Date: Tue, 25 Aug 2026 18:42:48 +0000
-Message-ID: <556487.patch.b7693a9403cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nix-easy-search: init at 1.0.0
+Date: Tue, 25 Aug 2026 18:42:49 +0000
+Message-ID: <556487.patch.78b21af2e662@nixpkgs.nixlore.dev>
 In-Reply-To: <556487@nixpkgs.nixlore.dev>
 References: <556487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556487/commits/b7693a9403cc55dce3da53909d34cbf76f453929
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556487/commits/78b21af2e662fb479993d6a2bd9fc1279e98add1
 X-GitHub-Login: Sh0rtRound-wq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nix-easy-search/package.nix | 27 +++++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/ni/nix-easy-search/package.nix
+ pkgs/by-name/ni/nix-easy-search/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ni/nix-easy-search/package.nix b/pkgs/by-name/ni/nix-easy-search/package.nix
-new file mode 100644
-index 000000000000..1c5da3fbcddb
---- /dev/null
+index 1c5da3fbcddb..06225b41c230 100644
+--- a/pkgs/by-name/ni/nix-easy-search/package.nix
 +++ b/pkgs/by-name/ni/nix-easy-search/package.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
+@@ -1,4 +1,8 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
+ 
+ buildGoModule rec {
+   pname = "nix-easy-search";
+@@ -13,6 +17,9 @@ buildGoModule rec {
+ 
+   vendorHash = null;
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
 +
-+buildGoModule rec {
-+  pname = "nix-easy-search";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Sh0rtRound-wq";
-+    repo = "NixEasySearch";
-+    rev = "v${version}";
-+    hash = "sha256-LvWXZlTUVVJpcjKdVDojyuw246RgOm9dDh9LgWAT49I=";
-+  };
-+
-+  vendorHash = null;
-+
-+  postInstall = ''
-+    mv $out/bin/nix-easy-search $out/bin/nes
-+  '';
-+
-+  meta = {
-+    description = "Fast NixOS package search CLI with clean output";
-+    homepage = "https://github.com/Sh0rtRound-wq/NixEasySearch";
-+    license = lib.licenses.mit;
-+    mainProgram = "nes";
-+    maintainers = [ ];
-+  };
-+}
+   postInstall = ''
+     mv $out/bin/nix-easy-search $out/bin/nes
+   '';
