@@ -1,15 +1,17 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "hesprs" <hesprs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aravis: 0.8.35 -> 0.9.2
-Date: Tue, 25 Aug 2026 22:11:11 +0000
-Message-ID: <556005.closed.1787695871@nixpkgs.nixlore.dev>
-In-Reply-To: <556005@nixpkgs.nixlore.dev>
-References: <556005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] bun: 1.3.13 -> 1.4.2 with resolution of downstream package failures
+Date: Tue, 25 Aug 2026 23:12:17 +0000
+Message-ID: <556047.c5418176812@nixpkgs.nixlore.dev>
+In-Reply-To: <556047@nixpkgs.nixlore.dev>
+References: <556047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556005
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556047#issuecomment-5418176812
+X-GitHub-Login: hesprs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> How about using #555390 for the build method?
+
+Compiling from source is unnecessary. Both methods finally lead to the same downstream failures if we don't resolve them. And that method alone introduced thousands of lines of complex Python script, JSON dependency locking, and ugly source patching that can break anytime.
