@@ -1,12 +1,12 @@
 From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] out-of-tree: 2.1.1 -> 2.1.2
-Date: Tue, 25 Aug 2026 21:55:47 +0000
-Message-ID: <556508.closed.1787694947@nixpkgs.nixlore.dev>
-In-Reply-To: <556508@nixpkgs.nixlore.dev>
-References: <556508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] equicord: 2026-08-15 -> 2026-08-25
+Date: Tue, 25 Aug 2026 21:56:00 +0000
+Message-ID: <556507.closed.1787694960@nixpkgs.nixlore.dev>
+In-Reply-To: <556507@nixpkgs.nixlore.dev>
+References: <556507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556507
 X-GitHub-Login: lukas-sgx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
