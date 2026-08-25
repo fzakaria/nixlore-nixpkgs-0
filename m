@@ -1,19 +1,39 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fetchurl: enable strictDeps, rework mirrorsFile
-Date: Tue, 25 Aug 2026 17:47:05 +0000
-Message-ID: <552662.c5414402728@nixpkgs.nixlore.dev>
+Date: Tue, 25 Aug 2026 18:31:06 +0000
+Message-ID: <552662.c5414935588@nixpkgs.nixlore.dev>
 In-Reply-To: <552662@nixpkgs.nixlore.dev>
 References: <552662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552662#issuecomment-5414402728
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552662#issuecomment-5414935588
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It does suggest that we may split $curlOpts and $NIX_CURL_FLAGS in a more robust way.
+## `nixpkgs-review` result
 
-IIRC, ShellCheck would suggest using `readarray` in this case.
-Still, I think the usual expansion is okay for individual packages as long as it's morally correct.
-Since `stdenv` provides a `builder` hack to provide Bash builder scripts with `$stdenv/setup` sourcing, we could also use the `concatTo` bash helper.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552662 --package tests.fetchurl`
+Commit: `0cec26e06c8bfb693e4acc26a37ad29eb51c9a13`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- tests.fetchurl.flag-appending-curlOpts
+- tests.fetchurl.flag-appending-curlOptsEnv
+- tests.fetchurl.flag-appending-curlOptsList
+- tests.fetchurl.flag-appending-netrcPhase-curlOpts
+- tests.fetchurl.flag-appending-netrcPhase-curlOptsList
+- tests.fetchurl.hashedMirrors
+- tests.fetchurl.hashedMirrorsFromEnv
+- tests.fetchurl.header
+- tests.fetchurl.multipleHashedMirrors
+- tests.fetchurl.no-skipPostFetch
+- tests.fetchurl.showURLs-urls-mirrors
+- tests.fetchurl.urls-mirrors
+- tests.fetchurl.urls-simple
