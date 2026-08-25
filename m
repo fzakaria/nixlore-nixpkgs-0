@@ -1,17 +1,29 @@
-From: "Atemo-C" <Atemo-C@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitter: 0-unstable-2026-07-11 -> 0-unstable-2026-10-10
-Date: Tue, 25 Aug 2026 22:55:40 +0000
-Message-ID: <554340.c5417996938@nixpkgs.nixlore.dev>
-In-Reply-To: <554340@nixpkgs.nixlore.dev>
-References: <554340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ib-async: init at 2.1.0, aeventkit: init at 2.1.0
+Date: Tue, 25 Aug 2026 23:05:35 +0000
+Message-ID: <554478.rc3858235114@nixpkgs.nixlore.dev>
+In-Reply-To: <554478.patch.7dfd6f925c99@nixpkgs.nixlore.dev>
+References: <554478@nixpkgs.nixlore.dev> <554478.patch.7dfd6f925c99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554340#issuecomment-5417996938
-X-GitHub-Login: Atemo-C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554478#discussion_r3858235114
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nitter is dead: [zedeus/nitter#1442](https://github.com/zedeus/nitter/issues/1442) (for the lack of a better source)
+> diff --git a/pkgs/development/python-modules/ib-async/default.nix b/pkgs/development/python-modules/ib-async/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    src = fetchPypi {
+> +      inherit (finalAttrs) pname version;
+> +      hash = "sha256-3jnCyl3HsDRPLrqG9J1hQBnSnwYPxOvIpBeJamILVqc=";
+> +    };
+> +    pyproject = true;
+> +    build-system = [ setuptools ];
+> +  });
+> +in
 
-We really cannot have nice things on the internet anymore… I love this world.
+```suggestion
+```
+Please just remove the pin
