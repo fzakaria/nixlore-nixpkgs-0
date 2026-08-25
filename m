@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocqPackages.{mathcomp-word,ITree}: enable for recent versions of Rocq
-Date: Tue, 25 Aug 2026 11:39:04 +0000
-Message-ID: <556108.c5409815667@nixpkgs.nixlore.dev>
-In-Reply-To: <556108@nixpkgs.nixlore.dev>
-References: <556108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202608241 -> 0.1.202608251
+Date: Tue, 25 Aug 2026 11:39:21 +0000
+Message-ID: <556324.c5409818535@nixpkgs.nixlore.dev>
+In-Reply-To: <556324@nixpkgs.nixlore.dev>
+References: <556324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556108#issuecomment-5409815667
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556324#issuecomment-5409818535
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-556108-to-release-26.05 origin/release-26.05
-cd .worktree/backport-556108-to-release-26.05
-git switch --create backport-556108-to-release-26.05
-git cherry-pick -x 9ad1af907307f832a516caf0574545d0d90e7172 829bbb6005a033fe295dd679aaffba67bdfd575a
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 556324`
+Commit: `9900169099030451287f41f9e77d7c393d0ecd85`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- prowler
+- python313Packages.iamdata
+- python313Packages.py-iam-expand
+- python314Packages.iamdata
+- python314Packages.py-iam-expand
