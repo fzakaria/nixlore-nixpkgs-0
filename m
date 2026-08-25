@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lPhiNix" <lPhiNix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ab-av1: 0.11.6 -> 0.11.7
-Date: Tue, 25 Aug 2026 22:22:48 +0000
-Message-ID: <556552.patch.9b127ede5c3f@nixpkgs.nixlore.dev>
-In-Reply-To: <556552@nixpkgs.nixlore.dev>
-References: <556552@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atlauncher-bin: init at 3.4.41.2
+Date: Tue, 25 Aug 2026 22:25:46 +0000
+Message-ID: <556553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556552/commits/9b127ede5c3f28c6046973b0e342b043f4ff9cfa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556553
+X-GitHub-Login: lPhiNix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ab/ab-av1/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Adds `atlauncher-bin`, a new package distributing the official prebuilt ATLauncher jar from GitHub releases.
 
-diff --git a/pkgs/by-name/ab/ab-av1/package.nix b/pkgs/by-name/ab/ab-av1/package.nix
-index 40519f5b8df3..d0a8e32e0a34 100644
---- a/pkgs/by-name/ab/ab-av1/package.nix
-+++ b/pkgs/by-name/ab/ab-av1/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ab-av1";
--  version = "0.11.6";
-+  version = "0.11.7";
- 
-   src = fetchFromGitHub {
-     owner = "alexheretic";
-     repo = "ab-av1";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PDLvDH6a1/ci5flcyRsYyUEOc+ZxG4Xg8ItzDgEWoa0=";
-+    hash = "sha256-A28si8NepQYD+OCqSYFxOQJWLI1PF8VXojSsfkrCCgY=";
-   };
- 
--  cargoHash = "sha256-yFGuiEYZA4ogBPAzi590R/PHU4hd2LzwOMPh/qtnvGY=";
-+  cargoHash = "sha256-gvXXbRoqqMygme5zpdy2dY0zWVno2x/zulgfwHsCh2g=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+The existing `atlauncher` package builds the launcher from source (Gradle `shadowJar`). ATLauncher's API (`api.atlauncher.com/v2/graphql`) returns **HTTP 403** for any launcher whose jar SHA-1 (sent in the `User-Agent`) isn't an official release, so the source-built jar is always rejected. Every `/v2/graphql` call fails: news tab, loader version dropdowns, installing packs.
+
+Reported in #536972 (open) and #396123.
+
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556553
+base-commit: 2bc7fd48592ed1e1f67c9c9ebcb5b1f87eb2134a
