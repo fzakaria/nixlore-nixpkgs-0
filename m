@@ -1,15 +1,15 @@
-From: "deadbaed" <deadbaed@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [26.05] opencloud{,-web}: 7.0.0 -> 7.2.0
-Date: Mon, 24 Aug 2026 21:13:06 +0000
-Message-ID: <549569.c5401450675@nixpkgs.nixlore.dev>
-In-Reply-To: <549569@nixpkgs.nixlore.dev>
-References: <549569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] various pkgs: drop setuptools dependency, pin setuptools_80; jenkins-job-builder: 6.4.4 -> 6.5.0
+Date: Tue, 25 Aug 2026 12:23:37 +0000
+Message-ID: <549608.c5410319287@nixpkgs.nixlore.dev>
+In-Reply-To: <549608@nixpkgs.nixlore.dev>
+References: <549608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549569#issuecomment-5401450675
-X-GitHub-Login: deadbaed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549608#issuecomment-5410319287
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR https://github.com/NixOS/nixpkgs/pull/555011 should remove friction to get the production releases onto future nixos releases, if you are interested @rharish101 @uwu-420
+Cross-ref: `reno` https://github.com/NixOS/nixpkgs/pull/554614#issuecomment-5405748901 and around
