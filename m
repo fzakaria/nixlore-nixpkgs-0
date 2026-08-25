@@ -1,25 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskell.compiler.ghc966DebianBinary: bootstrap natively on riscv64-linux
-Date: Tue, 25 Aug 2026 02:20:21 +0000
-Message-ID: <549823.rc3849052817@nixpkgs.nixlore.dev>
-In-Reply-To: <549823.rc3838861252@nixpkgs.nixlore.dev>
-References: <549823@nixpkgs.nixlore.dev> <549823.rc3838861252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauon: use libayatana-appindicator and expose it at runtime
+Date: Tue, 25 Aug 2026 10:49:06 +0000
+Message-ID: <549863.c5409297548@nixpkgs.nixlore.dev>
+In-Reply-To: <549863@nixpkgs.nixlore.dev>
+References: <549863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549823#discussion_r3849052817
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549863#issuecomment-5409297548
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix b/pkgs/development/compilers/ghc/9.6.6-debian-binary.nix
-> @@ -66,7 +97,9 @@ let
->      targetPackages.stdenv.cc
->      targetPackages.stdenv.cc.bintools
->      coreutils # for cat
-> -  ];
-> +  ]
-> +  # GHC 9.6 has no NCG for riscv64, it uses LLVM.
-> +  ++ lib.optionals stdenv.hostPlatform.isRiscV64 [ llvmPackages_18.llvm ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-No observable regression on my end either.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3265
