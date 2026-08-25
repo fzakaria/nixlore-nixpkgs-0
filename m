@@ -1,12 +1,12 @@
 From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] emacs: bump default version to latest stable release 31.1
-Date: Tue, 25 Aug 2026 07:03:10 +0000
-Message-ID: <556299.rc3850329554@nixpkgs.nixlore.dev>
-In-Reply-To: <556299.rc3850062922@nixpkgs.nixlore.dev>
-References: <556299@nixpkgs.nixlore.dev> <556299.rc3850062922@nixpkgs.nixlore.dev>
+Date: Tue, 25 Aug 2026 07:03:23 +0000
+Message-ID: <556299.rc3850330832@nixpkgs.nixlore.dev>
+In-Reply-To: <556299.rc3850087581@nixpkgs.nixlore.dev>
+References: <556299@nixpkgs.nixlore.dev> <556299.rc3850087581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556299#discussion_r3850329554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556299#discussion_r3850330832
 X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
