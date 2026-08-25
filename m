@@ -1,17 +1,17 @@
-From: "imcvampire" <imcvampire@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openlogi: 0.6.25 -> 0.7.1
-Date: Tue, 25 Aug 2026 07:25:14 +0000
-Message-ID: <554233.c5406959141@nixpkgs.nixlore.dev>
-In-Reply-To: <554233@nixpkgs.nixlore.dev>
-References: <554233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.ena: fix build against Linux 7.2
+Date: Tue, 25 Aug 2026 10:20:43 +0000
+Message-ID: <554254.c5409014314@nixpkgs.nixlore.dev>
+In-Reply-To: <554254@nixpkgs.nixlore.dev>
+References: <554254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554233#issuecomment-5406959141
-X-GitHub-Login: imcvampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554254#issuecomment-5409014314
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi. does this implement the openlogi-agent on darwin now? Because when I installed it I had to bundle the agent myself
+> Are we going to keep upstream ENA driver with our patch? I have no preference as long as it builds in NixOS.
 
-No, I don't think so. This one is just a package
+i'd say lets fetch patch for now to unblock builds then drop it after new release
