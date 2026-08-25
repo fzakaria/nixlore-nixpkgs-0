@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa-utils: fix cross-compiled shebangs
-Date: Tue, 25 Aug 2026 11:30:22 +0000
-Message-ID: <556273.merged.1787657422@nixpkgs.nixlore.dev>
-In-Reply-To: <556273@nixpkgs.nixlore.dev>
-References: <556273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-netlib: drop
+Date: Tue, 25 Aug 2026 11:32:04 +0000
+Message-ID: <556256.r5018375539@nixpkgs.nixlore.dev>
+In-Reply-To: <556256@nixpkgs.nixlore.dev>
+References: <556256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556256#pullrequestreview-5018375539
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c924c41f92d1e7717f5097b788c424d7de6c883.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
