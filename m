@@ -1,17 +1,15 @@
-From: "Gernomaly" <Gernomaly@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mactahoe-icon-theme: init at 2026-09-10
-Date: Tue, 25 Aug 2026 11:29:04 +0000
-Message-ID: <556285.r5018351696@nixpkgs.nixlore.dev>
-In-Reply-To: <556285@nixpkgs.nixlore.dev>
-References: <556285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-utils: fix cross-compiled shebangs
+Date: Tue, 25 Aug 2026 11:30:22 +0000
+Message-ID: <556273.merged.1787657422@nixpkgs.nixlore.dev>
+In-Reply-To: <556273@nixpkgs.nixlore.dev>
+References: <556273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556285#pullrequestreview-5018351696
-X-GitHub-Login: Gernomaly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556273
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Gernomaly <Gernomaly@users.noreply.github.com>
+Merged into master as 2c924c41f92d1e7717f5097b788c424d7de6c883.
