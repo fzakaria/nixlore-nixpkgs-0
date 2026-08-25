@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "chessai" <chessai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.flycast: 0-unstable-2026-08-07 -> 0-unstable-2026-08-23
-Date: Tue, 25 Aug 2026 22:55:12 +0000
-Message-ID: <553344.merged.1787698512@nixpkgs.nixlore.dev>
-In-Reply-To: <553344@nixpkgs.nixlore.dev>
-References: <553344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simdjson: 4.6.5 -> 4.6.8
+Date: Tue, 25 Aug 2026 23:26:24 +0000
+Message-ID: <553355.r5025273552@nixpkgs.nixlore.dev>
+In-Reply-To: <553355@nixpkgs.nixlore.dev>
+References: <553355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553344
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553355#pullrequestreview-5025273552
+X-GitHub-Login: chessai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2bc7fd48592ed1e1f67c9c9ebcb5b1f87eb2134a.
+Approved.
+
+Reviewed-by: chessai <chessai@users.noreply.github.com>
