@@ -1,15 +1,15 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-bootimage: 0.10.3 -> 0.10.5
-Date: Tue, 25 Aug 2026 22:08:31 +0000
-Message-ID: <556215.closed.1787695711@nixpkgs.nixlore.dev>
-In-Reply-To: <556215@nixpkgs.nixlore.dev>
-References: <556215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 151.0.7922.173 -> 152.0.7977.64
+Date: Tue, 25 Aug 2026 22:08:34 +0000
+Message-ID: <556545.merged.1787695714@nixpkgs.nixlore.dev>
+In-Reply-To: <556545@nixpkgs.nixlore.dev>
+References: <556545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556215
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556545
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a5799f44b904794d17e0435b44f0ac9653301168.
