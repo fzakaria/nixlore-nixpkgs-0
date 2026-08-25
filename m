@@ -1,25 +1,24 @@
-From: "jbiel" <jbiel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] go_1_27: 1.27rc3 -> 1.27.0
-Date: Tue, 25 Aug 2026 18:21:25 +0000
-Message-ID: <556082.rc3855968303@nixpkgs.nixlore.dev>
-In-Reply-To: <556082.rc3853108947@nixpkgs.nixlore.dev>
-References: <556082@nixpkgs.nixlore.dev> <556082.rc3853108947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] somo: 1.3.3 -> 1.3.4
+Date: Tue, 25 Aug 2026 18:21:37 +0000
+Message-ID: <556480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556082#discussion_r3855968303
-X-GitHub-Login: jbiel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556480
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -7311,8 +7311,8 @@ with pkgs;
->    go = go_1_26;
->    buildGoModule = buildGo126Module;
->  
-> -  go_latest = go_1_26;
-> -  buildGoLatestModule = buildGo126Module;
-> +  go_latest = go_1_27;
-> +  buildGoLatestModule = buildGo127Module;
+Bot-based backport to `release-26.05`, triggered by a label in #556465.
 
-Is the intent of the `latest` package documented somewhere? It seems to me that if people require a specific version of go they can use the `go_X_YY` packages instead of `latest`. As a user of the current nixos stable version I'd like to have `latest` be a pointer to the latest version of golang. Some golang modules that I import are already requiring 1.27.0, and I'd rather not have to change `go_1_26` to `go_1_27` everywhere.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556480
+base-commit: 021e57b266af95ff6d9e57719e7b3b805b38858a
