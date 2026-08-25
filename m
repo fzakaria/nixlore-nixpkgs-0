@@ -1,19 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "BerriJ" <BerriJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Change networking.firewall.checkReversePath to "loose"
-Date: Tue, 25 Aug 2026 18:42:03 +0000
-Message-ID: <550306.c5415056642@nixpkgs.nixlore.dev>
+Date: Tue, 25 Aug 2026 19:30:45 +0000
+Message-ID: <550306.c5415640585@nixpkgs.nixlore.dev>
 In-Reply-To: <550306@nixpkgs.nixlore.dev>
 References: <550306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550306#issuecomment-5415056642
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550306#issuecomment-5415640585
+X-GitHub-Login: BerriJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > It seems to break `nix-build -A nixosTests.firewall-nftables`.
-> 
-> To be honest I think this is a false-positive. I get the same error output on staging-nixos. To reproduce:
+Hm okay, no worries I understand your concern. 
+Maybe someone can adjust the test and I can rebase this PR. 
 
-You're right. But I'm not comfortable with merging when a test is broken, sorry.
+Or maybe I'll find time myself to open another PR to adjust the test myself.
+
+Anyway thank you for reviewing this. I'll keep this updates if there are some news :)
