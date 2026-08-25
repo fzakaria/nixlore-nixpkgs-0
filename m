@@ -1,43 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-vault: 7.13.4 -> 7.13.5
-Date: Tue, 25 Aug 2026 01:56:01 +0000
-Message-ID: <556281.patch.d661af078c85@nixpkgs.nixlore.dev>
-In-Reply-To: <556281@nixpkgs.nixlore.dev>
-References: <556281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] beamPackages: add extend throw to guide users
+Date: Tue, 25 Aug 2026 01:56:39 +0000
+Message-ID: <556282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556281/commits/d661af078c852b1411d77e1a0e942a44ab4f5608
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556282
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-vault/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The docs are not actually updated yet, but we should guide external users. Maybe they will get updated before this gets out.
+```
+nix-repl> beam29Packages.extend (_: prev: { elixir = prev.elixir_1_20; })
+error:
+       … while evaluating the attribute 'extend'
+         at /home/adam/git/nixpkgs/pkgs/development/beam-modules/default.nix:94:7:
+           93|     // lib.optionalAttrs config.allowAliases {
+           94|       extend = throw ''
+             |       ^
+           95|         'beamPackages.extend' has been replaced by 'beamPackages.overrideScope'
 
-diff --git a/pkgs/by-name/aw/aws-vault/package.nix b/pkgs/by-name/aw/aws-vault/package.nix
-index eaac82eb4366..20a98c5dd371 100644
---- a/pkgs/by-name/aw/aws-vault/package.nix
-+++ b/pkgs/by-name/aw/aws-vault/package.nix
-@@ -10,17 +10,17 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "aws-vault";
--  version = "7.13.4";
-+  version = "7.13.5";
- 
-   src = fetchFromGitHub {
-     owner = "ByteNess";
-     repo = "aws-vault";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-c+irnO2rMS0JnxknDma4j9EdmUe9YiIUAflHF1calrw=";
-+    hash = "sha256-LQu1SKPAROv+1wfREgQiSYCo/mv0WuiJ2wkKGYOJJCE=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-DYUZWHlVG0usgFrVOMwvOJgMCQnhFQMWuKR9U1j6IsE=";
-+  vendorHash = "sha256-jytF037CRWTPlWDk1luyLrkFkW9LXNqpbDXVX8xbxsM=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+       … while calling the 'throw' builtin
+         at /home/adam/git/nixpkgs/pkgs/development/beam-modules/default.nix:94:16:
+           93|     // lib.optionalAttrs config.allowAliases {
+           94|       extend = throw ''
+             |                ^
+           95|         'beamPackages.extend' has been replaced by 'beamPackages.overrideScope'
+
+       error: 'beamPackages.extend' has been replaced by 'beamPackages.overrideScope'
+
+       See examples at https://nixos.org/manual/nixpkgs/unstable/#sec-beam
+
+```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556282
+base-commit: b63c04484cc3e29b0d6e89a7d3bf065bb87a836c
