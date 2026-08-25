@@ -1,74 +1,66 @@
 From: "David Mkhitaryan" <davtot111@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vxwm: init at 2.3-unstable-2026-08-08
-Date: Tue, 25 Aug 2026 22:42:27 +0000
-Message-ID: <556558.patch.281d51bf9886@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/vxwm: init module
+Date: Tue, 25 Aug 2026 22:42:28 +0000
+Message-ID: <556558.patch.3c7c2cfd4a1f@nixpkgs.nixlore.dev>
 In-Reply-To: <556558@nixpkgs.nixlore.dev>
 References: <556558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556558/commits/281d51bf98862da385e6dbc1de04dcf3949c37d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556558/commits/3c7c2cfd4a1ffb2f20e6662e00580c81d93ea9f2
 X-GitHub-Login: dmkhitaryan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vx/vxwm/package.nix | 49 ++++++++++++++++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/vx/vxwm/package.nix
+ nixos/modules/module-list.nix                 |  1 +
+ .../services/x11/window-managers/vxwm.nix     | 28 +++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 nixos/modules/services/x11/window-managers/vxwm.nix
 
-diff --git a/pkgs/by-name/vx/vxwm/package.nix b/pkgs/by-name/vx/vxwm/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 5c77c2014238..6891cd2980ca 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1939,6 +1939,7 @@
+   ./services/x11/window-managers/none.nix
+   ./services/x11/window-managers/oxwm.nix
+   ./services/x11/window-managers/twm.nix
++  ./services/x11/window-managers/vxwm.nix
+   ./services/x11/window-managers/windowlab.nix
+   ./services/x11/window-managers/wmii.nix
+   ./services/x11/window-managers/xmonad.nix
+diff --git a/nixos/modules/services/x11/window-managers/vxwm.nix b/nixos/modules/services/x11/window-managers/vxwm.nix
 new file mode 100644
-index 000000000000..357bd81a087c
+index 000000000000..e2c55fda81f7
 --- /dev/null
-+++ b/pkgs/by-name/vx/vxwm/package.nix
-@@ -0,0 +1,49 @@
++++ b/nixos/modules/services/x11/window-managers/vxwm.nix
+@@ -0,0 +1,28 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchFromCodeberg,
-+  pkg-config,
-+  libx11,
-+  libxft,
-+  libxinerama,
-+  fontconfig,
++  pkgs,
++  config,
++  ...
 +}:
-+stdenv.mkDerivation {
-+  pname = "vxwm";
-+  version = "2.3-unstable-2026-08-08";
 +
-+  src = fetchFromCodeberg {
-+    owner = "wh1tepearl";
-+    repo = "vxwm";
-+    rev = "e3c929a622f87a4463fd1feb99dd3faf3acd3f55";
-+    hash = "sha256-W7BYpvU1oBfHN3QzZDvDhWVEQ4w/1hKRFdiDzpqfhJ8=";
++with lib;
++
++let
++  cfg = config.services.xserver.windowManager.vxwm;
++in
++{
++  options = {
++    services.xserver.windowManager.vxwm.enable = mkEnableOption "vxwm";
 +  };
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    libx11
-+    libxft
-+    libxinerama
-+    fontconfig
-+  ];
-+
-+  makeFlags = [
-+    "PREFIX=$(out)"
-+    "MANPREFIX=$(out)/share/man"
-+  ];
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  meta = {
-+    description = "Versatile X Window Manager for X11 forked from dwm";
-+    homepage = "https://codeberg.org/wh1tepearl/vxwm";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ dmkhitaryan ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "vxwm";
++  config = mkIf cfg.enable {
++    services.xserver.windowManager.session = singleton {
++      name = "vxwm";
++      start = ''
++        ${pkgs.vxwm}/bin/vxwm &
++        waitPID=$!
++      '';
++    };
++    environment.systemPackages = [ pkgs.vxwm ];
 +  };
 +}
