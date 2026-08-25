@@ -1,25 +1,30 @@
-From: "eliasnaur" <eliasnaur@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] go_1_27: 1.27rc3 -> 1.27.0
-Date: Tue, 25 Aug 2026 12:50:05 +0000
-Message-ID: <556082.rc3853108947@nixpkgs.nixlore.dev>
-In-Reply-To: <556082.patch.e10ea552ae4e@nixpkgs.nixlore.dev>
-References: <556082@nixpkgs.nixlore.dev> <556082.patch.e10ea552ae4e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpantom-lsp: 0.9.0 -> 0.10.0
+Date: Tue, 25 Aug 2026 12:50:39 +0000
+Message-ID: <556153.c5410625852@nixpkgs.nixlore.dev>
+In-Reply-To: <556153@nixpkgs.nixlore.dev>
+References: <556153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556082#discussion_r3853108947
-X-GitHub-Login: eliasnaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556153#issuecomment-5410625852
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -7311,8 +7311,8 @@ with pkgs;
->    go = go_1_26;
->    buildGoModule = buildGo126Module;
->  
-> -  go_latest = go_1_26;
-> -  buildGoLatestModule = buildGo126Module;
-> +  go_latest = go_1_27;
-> +  buildGoLatestModule = buildGo127Module;
+@nanoyaki wants to merge this PR.
 
-Is this change appropriate for backporting?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nanoyaki is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nanoyaki is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
