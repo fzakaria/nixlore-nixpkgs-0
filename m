@@ -1,71 +1,23 @@
-From: "r4v3n6101" <raven6107@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darkplaces: add darwin support
-Date: Tue, 25 Aug 2026 19:26:00 +0000
-Message-ID: <556497.patch.4b9b0e6ee7e5@nixpkgs.nixlore.dev>
-In-Reply-To: <556497@nixpkgs.nixlore.dev>
-References: <556497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.crontab: drop duplicate package
+Date: Tue, 25 Aug 2026 19:28:28 +0000
+Message-ID: <556348.c5415613442@nixpkgs.nixlore.dev>
+In-Reply-To: <556348@nixpkgs.nixlore.dev>
+References: <556348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556497/commits/4b9b0e6ee7e5008a55126e084a4495d863f0958c
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556348#issuecomment-5415613442
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/darkplaces/package.nix | 29 ++++++++++++++++++--------
- 1 file changed, 20 insertions(+), 9 deletions(-)
+> The last PR introduced this duplicate python package, it was already packaged before the PR in https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/parse-crontab/default.nix
 
-diff --git a/pkgs/by-name/da/darkplaces/package.nix b/pkgs/by-name/da/darkplaces/package.nix
-index 66181890271c..b6c7c21f6ed7 100644
---- a/pkgs/by-name/da/darkplaces/package.nix
-+++ b/pkgs/by-name/da/darkplaces/package.nix
-@@ -23,8 +23,13 @@ stdenv.mkDerivation {
-     zlib
-     libjpeg
-     SDL2
--    libx11
--  ];
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [ libx11 ];
-+
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace makefile.inc \
-+      --replace-fail '$(SDLCONFIG_STATICLIBS)' '$(SDLCONFIG_LIBS)'
-+  '';
- 
-   buildFlags = [ "release" ];
- 
-@@ -38,12 +43,18 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
- 
--  postFixup = ''
--    patchelf \
--      --add-needed ${libvorbis}/lib/libvorbisfile.so \
--      --add-needed ${libvorbis}/lib/libvorbis.so \
--      $out/bin/darkplaces
--  '';
-+  postFixup =
-+    lib.optionalString stdenv.hostPlatform.isLinux ''
-+      patchelf \
-+        --add-needed ${libvorbis}/lib/libvorbisfile.so \
-+        --add-needed ${libvorbis}/lib/libvorbis.so \
-+        $out/bin/darkplaces
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      ${stdenv.cc.targetPrefix}install_name_tool \
-+        -add_rpath ${lib.getLib libvorbis}/lib \
-+        $out/bin/darkplaces
-+    '';
- 
-   meta = {
-     homepage = "https://www.icculus.org/twilight/darkplaces/";
-@@ -56,6 +67,6 @@ stdenv.mkDerivation {
-     '';
-     maintainers = with lib.maintainers; [ necrophcodr ];
-     license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
- }
+Here we are talking about a package called `python3Packages.parse-crontab` that violates our guidelines and should have been introduced in the first place. It looks like a "workaround" to get #547607 in.
+
+Well, I explained in details in #548699 why it doesn't make sense to add an alias. Thus, I fixed it the proper way by actually pointing to the right module. Everything inside Nixpkgs was migrated. Which leaves the users that are pulling the module manually after checking PyPI. Personally I doubt that there are many users as I never had a complain after I introduced the "wrong `python3Packages.crontab`" that pointed to the wrong source. #547607 would have been the first one if done properly.
+
+Now the correct package (`python3Packages.crontab`) is removed instead of `python3Packages.parse-crontab`. IMHO, running with it will be a boomerang. We will see how this plays out...
+
+This PR should be reverted, `python3Packages.parse-crontab` removed and the alias adjusted.
