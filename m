@@ -1,8 +1,8 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ostui: 1.3.6 -> 1.3.8
-Date: Wed, 26 Aug 2026 18:54:09 +0000
-Message-ID: <556755.closed.1787770449@nixpkgs.nixlore.dev>
+Date: Wed, 26 Aug 2026 18:54:12 +0000
+Message-ID: <556755.reopened.1787770452@nixpkgs.nixlore.dev>
 In-Reply-To: <556755@nixpkgs.nixlore.dev>
 References: <556755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
