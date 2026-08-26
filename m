@@ -1,32 +1,30 @@
-From: "mmc" <96266047+mmclinton@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] spectral-mic: suffix xdg-utils onto PATH instead of prefixing
-Date: Wed, 26 Aug 2026 19:36:35 +0000
-Message-ID: <556816.patch.a44ee47c4246@nixpkgs.nixlore.dev>
-In-Reply-To: <556816@nixpkgs.nixlore.dev>
-References: <556816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] traccar: 6.13.3 -> 6.15.2
+Date: Wed, 26 Aug 2026 19:37:12 +0000
+Message-ID: <556605.c5430184681@nixpkgs.nixlore.dev>
+In-Reply-To: <556605@nixpkgs.nixlore.dev>
+References: <556605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556816/commits/a44ee47c424607a161fc9f9307948835fe57d618
-X-GitHub-Login: mmclinton
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556605#issuecomment-5430184681
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/by-name/sp/spectral-mic/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@frederictobiasc wants to merge this PR.
 
-diff --git a/pkgs/by-name/sp/spectral-mic/package.nix b/pkgs/by-name/sp/spectral-mic/package.nix
-index 53ae49bab9aa..a5dd740483e4 100644
---- a/pkgs/by-name/sp/spectral-mic/package.nix
-+++ b/pkgs/by-name/sp/spectral-mic/package.nix
-@@ -65,7 +65,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # xdg-utils would otherwise fail the spawn silently.
-     wrapProgram $out/bin/spectral \
-       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath dlopenLibs}" \
--      --prefix PATH : "${lib.makeBinPath [ xdg-utils ]}"
-+      --suffix PATH : "${lib.makeBinPath [ xdg-utils ]}"
-   '';
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: frederictobiasc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: frederictobiasc is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
