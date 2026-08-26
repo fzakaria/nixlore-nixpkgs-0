@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-tolk: 0-unstable-2025-07-14 -> nightly-unstable-2026-06-30
-Date: Wed, 26 Aug 2026 06:41:09 +0000
-Message-ID: <556642.patch.9c97ffbaf14f@nixpkgs.nixlore.dev>
-In-Reply-To: <556642@nixpkgs.nixlore.dev>
-References: <556642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] libheif: 1.23.1 -> 1.23.2
+Date: Wed, 26 Aug 2026 06:41:14 +0000
+Message-ID: <556643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556642/commits/9c97ffbaf14fee3f243a077a4088384ba2e0997e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556643
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #556415.
 
-diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index f3e28bf47d1a..11c83cf88425 100644
---- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-+++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -3181,10 +3181,10 @@
-   };
- 
-   tolk = {
--    version = "0-unstable-2025-07-14";
-+    version = "nightly-unstable-2026-06-30";
-     url = "github:ton-blockchain/ton-language-server";
--    rev = "e90dbb89f8ec8fbf8a16b61a31d6cc19a840de4f";
--    hash = "sha256-EeCp7i8ao+KCm8OAx4ALCDg7Nj0GAZbcC1ecyw76qZQ=";
-+    rev = "342d87c26b5fab1e300015bf2831cafa59fda457";
-+    hash = "sha256-XmGahz5ezNIAaZTec0apAorXGveWKHvbm2fNkDRrwSw=";
-     location = "server/src/languages/tolk/tree-sitter-tolk";
-     meta.license = lib.licenses.mit;
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556643
+base-commit: db8f18cd6af33c89e57adb57ec86217895c12b5c
