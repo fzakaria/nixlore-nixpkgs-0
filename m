@@ -1,41 +1,44 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] openvino-genai: 2026.3.0.0 -> 2026.3.1.0
-Date: Wed, 26 Aug 2026 12:41:10 +0000
-Message-ID: <556726.patch.6ef07bd365b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.ai-edge-litert: relax libopenvino soversion
+Date: Wed, 26 Aug 2026 12:41:11 +0000
+Message-ID: <556726.patch.5f0c95f44f6f@nixpkgs.nixlore.dev>
 In-Reply-To: <556726@nixpkgs.nixlore.dev>
 References: <556726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556726/commits/6ef07bd365b0f4a9240cb162fb37691451a357c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556726/commits/5f0c95f44f6f639ce5782f0ecf028f4e0062d533
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openvinotoolkit/openvino.genai/releases/tag/2026.3.1.0
 ---
- pkgs/by-name/op/openvino-genai/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/ai-edge-litert/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/op/openvino-genai/package.nix b/pkgs/by-name/op/openvino-genai/package.nix
-index e4f67033d8e9..079cfbd7fcd7 100644
---- a/pkgs/by-name/op/openvino-genai/package.nix
-+++ b/pkgs/by-name/op/openvino-genai/package.nix
-@@ -54,7 +54,7 @@ in
+diff --git a/pkgs/development/python-modules/ai-edge-litert/default.nix b/pkgs/development/python-modules/ai-edge-litert/default.nix
+index 0aae44020c8a..3e87c5445ddd 100644
+--- a/pkgs/development/python-modules/ai-edge-litert/default.nix
++++ b/pkgs/development/python-modules/ai-edge-litert/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   fetchurl,
+   lib,
++  patchelf,
+   python,
+   pythonAtLeast,
+   stdenv,
+@@ -70,6 +71,13 @@ buildPythonPackage {
+     # TODO: npu-sdk
+   };
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openvino-genai";
--  version = "2026.3.0.0";
-+  version = "2026.3.1.0";
- 
-   __structuredAttrs = true;
- 
-@@ -64,7 +64,7 @@ stdenv.mkDerivation (finalAttrs: {
-       owner = "openvinotoolkit";
-       repo = "openvino.genai";
-       tag = finalAttrs.version;
--      hash = "sha256-NlMXX+PpFE2pVHXxGKwJuN0W6BslIVrGijFV2m6GaYA=";
-+      hash = "sha256-iZfsOyqtpPdJXhxxzA9m17y6+TViXCI1XK19BnDDdTY=";
-     };
- 
-   outputs = [
++  preFixup = ''
++    while IFS= read -r -d "" so; do
++      ${patchelf}/bin/patchelf --replace-needed libopenvino.so.2630 libopenvino.so "$so"
++      ${patchelf}/bin/patchelf --replace-needed libopenvino_tensorflow_lite_frontend.so.2630 libopenvino_tensorflow_lite_frontend.so "$so"
++    done < <(find "$out" -type f \( -name '*.so' -o -name '*.so.*' \) -print0)
++  '';
++
+   autoPatchelfIgnoreMissingDeps = [
+     # Qualcomm Neural Network SDK
+     # https://www.qualcomm.com/developer/software/qualcomm-ai-engine-direct-sdk
