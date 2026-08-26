@@ -1,33 +1,32 @@
-From: "stealthybox" <stealthybox@users.noreply.github.com>
+From: "leigh capili" <leigh@null.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-26.05] fluxcd: 2.8.8 -> 2.9.4
-Date: Wed, 26 Aug 2026 04:05:10 +0000
-Message-ID: <556613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] fluxcd: remove superherointj from maintainers
+Date: Wed, 26 Aug 2026 04:05:11 +0000
+Message-ID: <556613.patch.439da3384286@nixpkgs.nixlore.dev>
+In-Reply-To: <556613@nixpkgs.nixlore.dev>
+References: <556613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556613/commits/439da33842862e55e22c639fb9b3999123f666d5
 X-GitHub-Login: stealthybox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of the fluxcd 2.9.4 to `release-26.05`
-
-auto-backport failed: https://github.com/NixOS/nixpkgs/pull/552029#issuecomment-5343533101
-
-Cherry-picked from master:
-
-- 3ce0672e05be fluxcd: remove superherointj from maintainers (#532708)
-- 627d8c6c4727 fluxcd: 2.8.8 -> 2.9.0 (#537960)
-- 9c672d119ddf fluxcd: 2.9.0 -> 2.9.1 (#539442)
-- bf13b635d62a fluxcd: 2.9.1 -> 2.9.2 (#542794)
-- 5b79c00d1290 fluxcd: 2.9.2 -> 2.9.3 (#545856)
-- f7003d522005 fluxcd: 2.9.3 -> 2.9.4 (#552029)
-
-resulting `pkgs/by-name/fl/fluxcd` is identical to master
-
-- built on aarch64-linux
-- tested basic functionality of the binary (`flux --version`, `flux check`)
-
+(cherry picked from commit 3ce0672e05be882db5b4b35435467d93f82e621a)
+Signed-off-by: leigh capili <leigh@null.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556613
-base-commit: 74351b46498a1a492c7a0df8f83dfad5072dac10
+ pkgs/by-name/fl/fluxcd/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/fl/fluxcd/package.nix b/pkgs/by-name/fl/fluxcd/package.nix
+index 79f2cf5543d5..91a5b01408c4 100644
+--- a/pkgs/by-name/fl/fluxcd/package.nix
++++ b/pkgs/by-name/fl/fluxcd/package.nix
+@@ -85,7 +85,6 @@ buildGoModule rec {
+       ryan4yin
+       SchahinRohani
+       stealthybox
+-      superherointj
+     ];
+     mainProgram = "flux";
+   };
