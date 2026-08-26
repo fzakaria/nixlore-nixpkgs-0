@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.battery_notes: 3.5.3 -> 3.6.0
+Subject: Re: [PATCH 0/1] chromium,chromedriver: 151.0.7922.173 -> 152.0.7977.64
 Date: Wed, 26 Aug 2026 16:52:15 +0000
-Message-ID: <556598.merged.1787763135@nixpkgs.nixlore.dev>
-In-Reply-To: <556598@nixpkgs.nixlore.dev>
-References: <556598@nixpkgs.nixlore.dev>
+Message-ID: <556739.merged.1787763135@nixpkgs.nixlore.dev>
+In-Reply-To: <556739@nixpkgs.nixlore.dev>
+References: <556739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556598
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556739
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be6311f009657a0dc2d718fdb138ca745634e79e.
+Merged into master as ce56ec9d6e3fc50e1b5f3b0fc3444889f02152ef.
