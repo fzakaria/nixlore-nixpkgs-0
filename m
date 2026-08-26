@@ -1,15 +1,16 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libheif: 1.23.1 -> 1.23.2
-Date: Wed, 26 Aug 2026 06:40:55 +0000
-Message-ID: <556415.merged.1787726455@nixpkgs.nixlore.dev>
+Date: Wed, 26 Aug 2026 06:41:17 +0000
+Message-ID: <556415.c5421584877@nixpkgs.nixlore.dev>
 In-Reply-To: <556415@nixpkgs.nixlore.dev>
 References: <556415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556415
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556415#issuecomment-5421584877
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b47152016b3c964b459e0a139d290e771e5510de.
+Successfully created backport PR for `staging-26.05`:
+- #556643
