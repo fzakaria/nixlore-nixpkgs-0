@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] angie: refactor
-Date: Wed, 26 Aug 2026 07:45:19 +0000
-Message-ID: <548875.merged.1787730319@nixpkgs.nixlore.dev>
-In-Reply-To: <548875@nixpkgs.nixlore.dev>
-References: <548875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sstorytime: init at 0-unstable-2026-08-12
+Date: Wed, 26 Aug 2026 11:22:22 +0000
+Message-ID: <548837.r5029785554@nixpkgs.nixlore.dev>
+In-Reply-To: <548837@nixpkgs.nixlore.dev>
+References: <548837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548875
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548837#pullrequestreview-5029785554
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0693e33d5fb253be8315d8a241a6bd786fcd9fd7.
+Approved.
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
