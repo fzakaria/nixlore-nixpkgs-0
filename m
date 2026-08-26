@@ -1,27 +1,17 @@
 From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: add package override config
-Date: Wed, 26 Aug 2026 18:03:19 +0000
-Message-ID: <556141.rc3865422077@nixpkgs.nixlore.dev>
-In-Reply-To: <556141.patch.56a41a31b44e@nixpkgs.nixlore.dev>
-References: <556141@nixpkgs.nixlore.dev> <556141.patch.56a41a31b44e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddcci-driver: Fix build for kernel 7.2
+Date: Wed, 26 Aug 2026 18:08:19 +0000
+Message-ID: <556080.c5429209617@nixpkgs.nixlore.dev>
+In-Reply-To: <556080@nixpkgs.nixlore.dev>
+References: <556080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556141#discussion_r3865422077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556080#issuecomment-5429209617
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
-> @@ -176,6 +176,44 @@ in
-> [...]
->      };
->  
-> +    package = mkOption {
-> +      type = types.package;
-> +      example = literalExpression ''
-> +        let
-> +          systemd = config.systemd.package;
-> +          disabledAllWith = lib.pipe systemd.override [
+> I am not sure if `staging-nixos` is the correct target branch for this PR.
 
-Can't you use the `systemdMinimal` package here instead?
+SInce the rebuild amount is so low you can probably just target `master`.
