@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: add version check test
-Date: Wed, 26 Aug 2026 21:59:57 +0000
-Message-ID: <554105.c5431613794@nixpkgs.nixlore.dev>
-In-Reply-To: <554105@nixpkgs.nixlore.dev>
-References: <554105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar-client: 3.7.14 -> 3.7.15
+Date: Wed, 26 Aug 2026 23:55:04 +0000
+Message-ID: <554118.c5432489607@nixpkgs.nixlore.dev>
+In-Reply-To: <554118@nixpkgs.nixlore.dev>
+References: <554118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554105#issuecomment-5431613794
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554118#issuecomment-5432489607
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #556841
+@NixOS/nixpkgs-merge-bot merge
