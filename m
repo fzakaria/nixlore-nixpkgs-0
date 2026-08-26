@@ -1,15 +1,19 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fut: 3.3.6 -> 3.3.7
-Date: Wed, 26 Aug 2026 03:14:13 +0000
-Message-ID: <556455.c5420057577@nixpkgs.nixlore.dev>
-In-Reply-To: <556455@nixpkgs.nixlore.dev>
-References: <556455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dicomweb-client: 0.61.1 -> 0.61.2
+Date: Wed, 26 Aug 2026 03:14:42 +0000
+Message-ID: <556295.r5026418195@nixpkgs.nixlore.dev>
+In-Reply-To: <556295@nixpkgs.nixlore.dev>
+References: <556295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556455#issuecomment-5420057577
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556295#pullrequestreview-5026418195
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+[diff](https://github.com/ImagingDataCommons/dicomweb-client/compare/v0.61.1...v0.61.2)
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
