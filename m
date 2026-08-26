@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-ssh-client-config: 2026.7.9 -> 2026.8.20
+Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-systemverilog: 0.3.1 -> 0.4.0
 Date: Wed, 26 Aug 2026 06:41:09 +0000
-Message-ID: <556640.patch.110b9bb2be47@nixpkgs.nixlore.dev>
-In-Reply-To: <556640@nixpkgs.nixlore.dev>
-References: <556640@nixpkgs.nixlore.dev>
+Message-ID: <556641.patch.c043b3ba3823@nixpkgs.nixlore.dev>
+In-Reply-To: <556641@nixpkgs.nixlore.dev>
+References: <556641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556640/commits/110b9bb2be4714a3f9ef70cc789a192e3bb35329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556641/commits/c043b3ba3823f6925e7e7d21b058768d6fd3ebd1
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,18 +17,18 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-index f3e28bf47d1a..0d676ef7d17c 100644
+index f3e28bf47d1a..55ebf0d1e18a 100644
 --- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
 +++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
-@@ -2910,9 +2910,9 @@
+@@ -3006,9 +3006,9 @@
    };
  
-   ssh-client-config = rec {
--    version = "2026.7.9";
-+    version = "2026.8.20";
-     url = "github:metio/tree-sitter-ssh-client-config?ref=${version}";
--    hash = "sha256-La1h6uJC5gUA84OAr3zBbQiR+AnrhcUhNf6r4HUpwhg=";
-+    hash = "sha256-uwiDL2Rc2kW7TiRqtjmAocceLJOFT/9yDtR4c1IU7PI=";
-     meta.license = lib.licenses.cc0;
+   systemverilog = {
+-    version = "0.3.1";
++    version = "0.4.0";
+     url = "github:gmlarumbe/tree-sitter-systemverilog";
+-    hash = "sha256-wzsjHDn6ZdGfOlufARurxCTwT8HqMvyfsnIIpXzRUYs=";
++    hash = "sha256-ig4mpzN/bvnD5e5MN11a7YkONDeJ3R8kz/AbS0GDreI=";
+     meta.license = lib.licenses.mit;
    };
  
