@@ -1,15 +1,17 @@
-From: "rachalaraj" <rachalaraj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caelestia-shell: add updateScript
-Date: Wed, 26 Aug 2026 03:03:23 +0000
-Message-ID: <556494.closed.1787713403@nixpkgs.nixlore.dev>
-In-Reply-To: <556494@nixpkgs.nixlore.dev>
-References: <556494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrangler: 4.94.0 -> 4.125.0
+Date: Wed, 26 Aug 2026 03:05:16 +0000
+Message-ID: <556410.c5419997999@nixpkgs.nixlore.dev>
+In-Reply-To: <556410@nixpkgs.nixlore.dev>
+References: <556410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556494
-X-GitHub-Login: rachalaraj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556410#issuecomment-5419997999
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3268
