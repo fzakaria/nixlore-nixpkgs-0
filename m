@@ -1,28 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cloudcompare: 2.13.2 -> 2.13.2-unstable-2026-08-21
-Date: Wed, 26 Aug 2026 15:11:52 +0000
-Message-ID: <555707.rc3864175972@nixpkgs.nixlore.dev>
-In-Reply-To: <555707.patch.e6bb426ee84c@nixpkgs.nixlore.dev>
-References: <555707@nixpkgs.nixlore.dev> <555707.patch.e6bb426ee84c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: split desktop app into t3code-desktop and t3code-cli
+Date: Wed, 26 Aug 2026 15:38:50 +0000
+Message-ID: <555814.rc3864363165@nixpkgs.nixlore.dev>
+In-Reply-To: <555814.rc3861818793@nixpkgs.nixlore.dev>
+References: <555814@nixpkgs.nixlore.dev> <555814.rc3861818793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555707#discussion_r3864175972
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555814#discussion_r3864363165
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cloudcompare/package.nix b/pkgs/by-name/cl/cloudcompare/package.nix
-> @@ -15,39 +14,39 @@
+> diff --git a/pkgs/by-name/t3/t3code-desktop/package.nix b/pkgs/by-name/t3/t3code-desktop/package.nix
+> @@ -0,0 +1,156 @@
 > [...]
-> +  __structuredAttrs = true;
->  
->    src = fetchFromGitHub {
->      owner = "CloudCompare";
->      repo = "CloudCompare";
-> -    tag = "v${finalAttrs.version}";
-> -    hash = "sha256-a/0lf3Mt5ZpLFRM8jAoqZer8pY1ROgPRY4dPt34Bk3E=";
-> +    # tag = "v${finalAttrs.version}";
+> +  enableOpencode ? false,
+> +  opencode,
+> +  enableResourceMonitor ? true,
+> +  t3code,
+> +}:
+> +
+> +let
+> +  appName = "T3 Code (Alpha)";
 
-```suggestion
-```
+Yeah, is upstream branding, they name it and package it like that.
+
+---
+
+I prefer keeping version bump on other PR (https://github.com/NixOS/nixpkgs/pull/556674)
