@@ -1,41 +1,40 @@
-From: "K900" <me@0upti.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] opencloud: 7.4.0 -> 7.5.0
-Date: Wed, 26 Aug 2026 10:56:34 +0000
-Message-ID: <556698.patch.faa1dad9d404@nixpkgs.nixlore.dev>
-In-Reply-To: <556698@nixpkgs.nixlore.dev>
-References: <556698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hareThirdParty.hare-http: 0.26.0.0 -> 0.26.0.1
+Date: Wed, 26 Aug 2026 11:03:27 +0000
+Message-ID: <556580.c5424369438@nixpkgs.nixlore.dev>
+In-Reply-To: <556580@nixpkgs.nixlore.dev>
+References: <556580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556698/commits/faa1dad9d404db4d59a00c216f68363811da2e7e
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556580#issuecomment-5424369438
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/opencloud-eu/opencloud/compare/v7.4.0...v7.5.0
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/opencloud-eu/opencloud/blob/v7.5.0/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 556580`
+Commit: [`d3d418817e7bc55241ffd9828ed9135a56441338`](https://github.com/NixOS/nixpkgs/commit/d3d418817e7bc55241ffd9828ed9135a56441338) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d3d418817e7bc55241ffd9828ed9135a56441338..pull/556580/head))
+Merge: [`de0e4782c535a79a3eb0b5311c0781fb49f854ec`](https://github.com/NixOS/nixpkgs/commit/de0e4782c535a79a3eb0b5311c0781fb49f854ec)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/32961048507/attempts/1
+
 ---
- pkgs/by-name/op/opencloud/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/op/opencloud/package.nix b/pkgs/by-name/op/opencloud/package.nix
-index f801ff9a3935..5288e2454db0 100644
---- a/pkgs/by-name/op/opencloud/package.nix
-+++ b/pkgs/by-name/op/opencloud/package.nix
-@@ -28,13 +28,13 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "opencloud";
--  version = "7.4.0";
-+  version = "7.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "opencloud-eu";
-     repo = "opencloud";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/j3aXAzsIWPHNIRcHLlbi6Y53be5d5GBqrVIZCk0bEw=";
-+    hash = "sha256-OMQuNfm9xqXaDexuoDRvvSEoEb7hXEMF7ynRU3CawbI=";
-   };
- 
-   postPatch = ''
+- hareThirdParty.hare-http
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- hareThirdParty.hare-http
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
