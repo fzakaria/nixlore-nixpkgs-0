@@ -1,43 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastapi-mail: 1.6.5 -> 1.6.8
-Date: Wed, 26 Aug 2026 12:22:50 +0000
-Message-ID: <556721.patch.f6b5d13b2328@nixpkgs.nixlore.dev>
-In-Reply-To: <556721@nixpkgs.nixlore.dev>
-References: <556721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entire: 0.10.0 -> 0.10.2
+Date: Wed, 26 Aug 2026 12:24:02 +0000
+Message-ID: <556707.c5425232254@nixpkgs.nixlore.dev>
+In-Reply-To: <556707@nixpkgs.nixlore.dev>
+References: <556707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556721/commits/f6b5d13b2328b883c3f79e35abdd716e47668dea
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556707#issuecomment-5425232254
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/sabuhish/fastapi-mail/compare/v1.6.5...v1.6.8
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/sabuhish/fastapi-mail/releases/tag/v1.6.8
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 556707`
+Commit: [`3a7ccfd64f11ed0ed3d0c178c9429128c67c896e`](https://github.com/NixOS/nixpkgs/commit/3a7ccfd64f11ed0ed3d0c178c9429128c67c896e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a7ccfd64f11ed0ed3d0c178c9429128c67c896e..pull/556707/head))
+Merge: [`abbfec1da7433b8b50d1d8688e83757fc52c100a`](https://github.com/NixOS/nixpkgs/commit/abbfec1da7433b8b50d1d8688e83757fc52c100a)
+
+Triggered by @sheeeng (305414)
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/32967720225/attempts/1
+
 ---
- pkgs/development/python-modules/fastapi-mail/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/development/python-modules/fastapi-mail/default.nix b/pkgs/development/python-modules/fastapi-mail/default.nix
-index ba131039b2ad..837a2be8723c 100644
---- a/pkgs/development/python-modules/fastapi-mail/default.nix
-+++ b/pkgs/development/python-modules/fastapi-mail/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fastapi-mail";
--  version = "1.6.5";
-+  version = "1.6.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sabuhish";
-     repo = "fastapi-mail";
--    tag = finalAttrs.version;
--    hash = "sha256-7Of7PSfY5lFbuxqBM5IyCnOa1CwbOijruSSrRylz3S8=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-KWwR/p3CFjQCLPa+TRFVLwVn+y5pqs7ZjRnce2f5B0U=";
-   };
- 
-   pythonRelaxDeps = [ "cryptography" ];
+- entire
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- entire
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- entire
