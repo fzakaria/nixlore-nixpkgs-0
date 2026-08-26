@@ -1,15 +1,29 @@
-From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: treefmt: and fmt SIGSEGV for package update textadept
-Date: Wed, 26 Aug 2026 09:25:01 +0000
-Message-ID: <555755.c5423273564@nixpkgs.nixlore.dev>
-In-Reply-To: <555755@nixpkgs.nixlore.dev>
-References: <555755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: split desktop app into t3code-desktop and t3code-cli
+Date: Wed, 26 Aug 2026 10:25:14 +0000
+Message-ID: <555814.rc3861818793@nixpkgs.nixlore.dev>
+In-Reply-To: <555814.patch.9a2b1363e19a@nixpkgs.nixlore.dev>
+References: <555814@nixpkgs.nixlore.dev> <555814.patch.9a2b1363e19a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555755#issuecomment-5423273564
-X-GitHub-Login: MaxwellDupre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555814#discussion_r3861818793
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fixed this by adding a space on the last empty line of the file then I could successfully run `nix fmt` which amended the package.nix. Then pushed the changed and the tests pasted.
+> diff --git a/pkgs/by-name/t3/t3code-desktop/package.nix b/pkgs/by-name/t3/t3code-desktop/package.nix
+> @@ -0,0 +1,156 @@
+> [...]
+> +  enableOpencode ? false,
+> +  opencode,
+> +  enableResourceMonitor ? true,
+> +  t3code,
+> +}:
+> +
+> +let
+> +  appName = "T3 Code (Alpha)";
+
+```suggestion
+  appName = "T3 Code";
+```
