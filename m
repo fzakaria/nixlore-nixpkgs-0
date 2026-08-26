@@ -1,46 +1,29 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "sebfried" <sebfried@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qaul, qauld: init at 2.0.0-rc.6
-Date: Wed, 26 Aug 2026 12:04:16 +0000
-Message-ID: <549249.c5424991487@nixpkgs.nixlore.dev>
-In-Reply-To: <549249@nixpkgs.nixlore.dev>
-References: <549249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buzz-cli: init at 0.1.0-unstable-2026-08-27
+Date: Wed, 26 Aug 2026 16:52:18 +0000
+Message-ID: <549341.rc3864882988@nixpkgs.nixlore.dev>
+In-Reply-To: <549341.rc3792051529@nixpkgs.nixlore.dev>
+References: <549341@nixpkgs.nixlore.dev> <549341.rc3792051529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549249#issuecomment-5424991487
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549341#discussion_r3864882988
+X-GitHub-Login: sebfried
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bu/buzz-cli/package.nix b/pkgs/by-name/bu/buzz-cli/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +  cargoHash = "sha256-5dscMwSf9EXaQMhZR1sZg9VPKJ63PD/EpALPWaNxM3A=";
+> +  cargoBuildFlags = [ "--package=buzz-cli" ];
+> +  cargoTestFlags = [ "--package=buzz-cli" ];
+> +
+> +  # reqwest initializes its rustls client in tests and needs a CA bundle.
+> +  nativeCheckInputs = [ cacert ];
+> +
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+Added `__darwinAllowLocalNetworking = true;`. The exact updated package now builds on `aarch64-darwin`, with 367 tests passing, 0 failing, and one intentionally ignored doctest.
 
-Command: `nixpkgs-review pr 549249 -p nixosTests.qauld`
-Commit: [`70bbc4223352761c67161288d3d1e4d853334173`](https://github.com/NixOS/nixpkgs/commit/70bbc4223352761c67161288d3d1e4d853334173) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/70bbc4223352761c67161288d3d1e4d853334173..pull/549249/head))
-Merge: [`30d7a194e71695f6e2a6e5678538a53843f969bd`](https://github.com/NixOS/nixpkgs/commit/30d7a194e71695f6e2a6e5678538a53843f969bd)
-
-Triggered by @lucasew (15693688)
-Logs: https://github.com/lucasew/nixpkgs-review-gha/actions/runs/32965656945/attempts/1
-
----
-### `x86_64-linux`
-:x: 1 package failed to build:
-
-- nixosTests.qauld
-
----
-### `aarch64-linux`
-:grey_question: 1 package not supported on this runner:
-
-- nixosTests.qauld
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:grey_question: 1 package not supported on this runner:
-
-- nixosTests.qauld
+Automation/AI disclosure: OpenAI Codex (gpt-5.6-sol) assisted with drafting this reply. I reviewed it and accept responsibility for its contents.
