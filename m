@@ -1,27 +1,47 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpqxx: build with cmake
-Date: Wed, 26 Aug 2026 20:50:09 +0000
-Message-ID: <556732.rc3866618734@nixpkgs.nixlore.dev>
-In-Reply-To: <556732.rc3864228529@nixpkgs.nixlore.dev>
-References: <556732@nixpkgs.nixlore.dev> <556732.rc3864228529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] delly: 2.1.0 -> 2.6.0; delly: fix build failure on `aarch64-darwin`; delly: adopt package as maintainer
+Date: Wed, 26 Aug 2026 20:54:18 +0000
+Message-ID: <556825.c5430992345@nixpkgs.nixlore.dev>
+In-Reply-To: <556825@nixpkgs.nixlore.dev>
+References: <556825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556732#discussion_r3866618734
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556825#issuecomment-5430992345
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libpqxx/package.nix b/pkgs/by-name/li/libpqxx/package.nix
-> @@ -26,53 +26,60 @@
-> [...]
-> +  ];
->  
-> -    patchShebangs ./tools/splitconfig.py
-> -    # Needed for autoreconfHook
-> -    patchShebangs tools/*.py
-> +  postInstall = ''
-> +    # cmake somehow messes up that file so make it manually
-> +    substitute $src/libpqxx.pc.in $out/lib/pkgconfig/libpqxx.pc \
+## :white_check_mark: `nixpkgs-review` result for [#556825](https://github.com/NixOS/nixpkgs/pull/556825)
 
-ah, it cd's into the build directory
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 556825 -p delly -p delly.passthru.tests.simple`
+Commit: [`51177954003e1abd5e6d372fe7540f6b8c2dcd81`](https://github.com/NixOS/nixpkgs/commit/51177954003e1abd5e6d372fe7540f6b8c2dcd81) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/51177954003e1abd5e6d372fe7540f6b8c2dcd81..pull/556825/head))
+Merge: [`6fc2c26deea37f843af2e818210a4fbd1a735534`](https://github.com/NixOS/nixpkgs/commit/6fc2c26deea37f843af2e818210a4fbd1a735534)
+
+Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/33011936370/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- delly
+- delly.passthru.tests.simple
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- delly
+- delly.passthru.tests.simple
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 2 packages built:
+
+- delly
+- delly.passthru.tests.simple
