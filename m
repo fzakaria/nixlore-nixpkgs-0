@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "timothyklim" <timothyklim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] libheif: 1.23.1 -> 1.23.2
-Date: Wed, 26 Aug 2026 06:50:48 +0000
-Message-ID: <556643.merged.1787727048@nixpkgs.nixlore.dev>
-In-Reply-To: <556643@nixpkgs.nixlore.dev>
-References: <556643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_23: 23.1.0-rc1 -> 23.1.0
+Date: Wed, 26 Aug 2026 06:51:14 +0000
+Message-ID: <556627.rc3860303164@nixpkgs.nixlore.dev>
+In-Reply-To: <556627.rc3860108469@nixpkgs.nixlore.dev>
+References: <556627@nixpkgs.nixlore.dev> <556627.rc3860108469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556643
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556627#discussion_r3860303164
+X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as 0ce4a9d6b3133bf0c6b177f546a586426e407488.
+> diff --git a/pkgs/development/compilers/llvm/23/llvm/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/23/llvm/gnu-install-dirs.patch
+> @@ -1,5 +1,4 @@
+>  diff --git a/CMakeLists.txt b/CMakeLists.txt
+
+yes, I tried to build locally and it failed because of the patch mismatch
