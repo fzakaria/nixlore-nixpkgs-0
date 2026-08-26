@@ -1,17 +1,17 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "babeuh" <babeuh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] domine: set license to gpl2Only
-Date: Wed, 26 Aug 2026 17:22:36 +0000
-Message-ID: <556690.r5033218646@nixpkgs.nixlore.dev>
-In-Reply-To: <556690@nixpkgs.nixlore.dev>
-References: <556690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multiviewer-for-f1: 2.8.3 -> 2.8.4
+Date: Wed, 26 Aug 2026 17:23:20 +0000
+Message-ID: <556775.r5033227045@nixpkgs.nixlore.dev>
+In-Reply-To: <556775@nixpkgs.nixlore.dev>
+References: <556775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556690#pullrequestreview-5033218646
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556775#pullrequestreview-5033227045
+X-GitHub-Login: babeuh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+Reviewed-by: babeuh <babeuh@users.noreply.github.com>
