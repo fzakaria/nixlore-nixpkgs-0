@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] curl: Fix TODOs from #553075
-Date: Wed, 26 Aug 2026 18:50:58 +0000
-Message-ID: <556773.closed.1787770258@nixpkgs.nixlore.dev>
+Date: Wed, 26 Aug 2026 18:51:00 +0000
+Message-ID: <556773.reopened.1787770260@nixpkgs.nixlore.dev>
 In-Reply-To: <556773@nixpkgs.nixlore.dev>
 References: <556773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
