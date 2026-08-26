@@ -1,12 +1,12 @@
 From: "Aliaksandr" <grubian2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libxml2Python: move to pkgs/by-name
-Date: Wed, 26 Aug 2026 23:52:53 +0000
-Message-ID: <556860.patch.4207733405a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] top-level: drop res and super arguments from all-packages.nix
+Date: Wed, 26 Aug 2026 23:52:54 +0000
+Message-ID: <556860.patch.feb5a926b777@nixpkgs.nixlore.dev>
 In-Reply-To: <556860@nixpkgs.nixlore.dev>
 References: <556860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556860/commits/4207733405a80f4d94a7b0cbc658336b033d7566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556860/commits/feb5a926b77732f7ef5ce72e333c9ecc0909a864
 X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,76 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: claude-code with claude-opus-5[1m]-high
 ---
- pkgs/by-name/li/libxml2Python/package.nix | 27 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           | 24 --------------------
- 2 files changed, 27 insertions(+), 24 deletions(-)
- create mode 100644 pkgs/by-name/li/libxml2Python/package.nix
+ pkgs/top-level/all-packages.nix | 4 ++--
+ pkgs/top-level/stage.nix        | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libxml2Python/package.nix b/pkgs/by-name/li/libxml2Python/package.nix
-new file mode 100644
-index 000000000000..9938a0376707
---- /dev/null
-+++ b/pkgs/by-name/li/libxml2Python/package.nix
-@@ -0,0 +1,27 @@
-+{
-+  buildEnv,
-+  libxml2,
-+  python3,
-+}:
-+let
-+  pythonLibxml2 = python3.pkgs.libxml2;
-+in
-+buildEnv {
-+  # slightly hacky
-+  name = "libxml2+py-${libxml2.version}";
-+  paths = with pythonLibxml2; [
-+    dev
-+    bin
-+    py
-+  ];
-+  # Avoid update.nix/tests conflicts with libxml2.
-+  passthru = removeAttrs pythonLibxml2.passthru [
-+    "updateScript"
-+    "tests"
-+  ];
-+  # the hook to find catalogs is hidden by buildEnv
-+  postBuild = ''
-+    mkdir "$out/nix-support"
-+    cp '${pythonLibxml2.dev}/nix-support/propagated-build-inputs' "$out/nix-support/"
-+  '';
-+}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 265e27ec5f48..552a9890a6f6 100644
+index 552a9890a6f6..1706c5456936 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -6111,30 +6111,6 @@ with pkgs;
-     libxml2
+@@ -23,7 +23,7 @@ let
      ;
+ in
  
--  libxml2Python =
--    let
--      inherit (python3.pkgs) libxml2;
--    in
--    pkgs.buildEnv {
--      # slightly hacky
--      name = "libxml2+py-${res.libxml2.version}";
--      paths = with libxml2; [
--        dev
--        bin
--        py
--      ];
--      # Avoid update.nix/tests conflicts with libxml2.
--      passthru = removeAttrs libxml2.passthru [
--        "updateScript"
--        "tests"
--      ];
--      # the hook to find catalogs is hidden by buildEnv
--      postBuild = ''
--        mkdir "$out/nix-support"
--        cp '${libxml2.dev}/nix-support/propagated-build-inputs' "$out/nix-support/"
--      '';
--    };
--
-   libxmlxx = callPackage ../development/libraries/libxmlxx { };
-   libxmlxx3 = callPackage ../development/libraries/libxmlxx/v3.nix { };
+-res: pkgs: super:
++pkgs:
  
+ with pkgs;
+ 
+@@ -10624,7 +10624,7 @@ with pkgs;
+ 
+   samsung-unified-linux-driver_1_00_37 = callPackage ../misc/cups/drivers/samsung/1.00.37.nix { };
+   samsung-unified-linux-driver_4_01_17 = callPackage ../misc/cups/drivers/samsung/4.01.17.nix { };
+-  samsung-unified-linux-driver = res.samsung-unified-linux-driver_4_01_17;
++  samsung-unified-linux-driver = samsung-unified-linux-driver_4_01_17;
+ 
+   sane-backends = callPackage ../applications/graphics/sane/backends (config.sane or { });
+ 
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index 947a3c266cf7..b21a9c461549 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -153,7 +153,7 @@ let
+           config
+           overlays
+           ;
+-      } res self super;
++      } self;
+ 
+       conflictingAttrs = lib.intersectAttrs res super;
+     in
