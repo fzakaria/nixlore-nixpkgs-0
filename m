@@ -1,17 +1,17 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "suorcd" <suorcd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-vandelay: 1.0.8 -> 1.0.9
-Date: Wed, 26 Aug 2026 17:09:24 +0000
-Message-ID: <556705.r5033101266@nixpkgs.nixlore.dev>
-In-Reply-To: <556705@nixpkgs.nixlore.dev>
-References: <556705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] angie: remove stale knownVulnerabilities warning
+Date: Wed, 26 Aug 2026 17:11:15 +0000
+Message-ID: <556784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556705#pullrequestreview-5033101266
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556784
+X-GitHub-Login: suorcd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Backport of #548875 to release-26.05. Removes the now-stale knownVulnerabilities marker from angie: the 1.12.1 security bump already landed on this branch, and angie now has an active co-maintainer, so the warning falsely blocks angie builds on stable.
 
-Reviewed-by: debtquity <debtquity@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556784
+base-commit: 062346a6d85bc4b49dfaa61c986e9c5be21217d1
