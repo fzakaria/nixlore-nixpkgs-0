@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.reolink-aio: 0.21.9 -> 0.21.13
-Date: Wed, 26 Aug 2026 14:07:07 +0000
-Message-ID: <556741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.reolink-aio: 0.21.9 -> 0.21.13
+Date: Wed, 26 Aug 2026 14:07:08 +0000
+Message-ID: <556741.patch.d0c571f515b4@nixpkgs.nixlore.dev>
+In-Reply-To: <556741@nixpkgs.nixlore.dev>
+References: <556741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556741/commits/d0c571f515b4b9e2dff45f083fbd4afb0a959c09
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,28 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/starkillerOG/reolink_aio/compare/0.21.9...0.21.13
 
 Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.21.13
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556741
-base-commit: bc6b8eba2fffce49a600e74782b3ab75d1e2b2b6
+ pkgs/development/python-modules/reolink-aio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/reolink-aio/default.nix b/pkgs/development/python-modules/reolink-aio/default.nix
+index 1d893e2cfa66..a96d433e803f 100644
+--- a/pkgs/development/python-modules/reolink-aio/default.nix
++++ b/pkgs/development/python-modules/reolink-aio/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "reolink-aio";
+-  version = "0.21.9";
++  version = "0.21.13";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "starkillerOG";
+     repo = "reolink_aio";
+     tag = finalAttrs.version;
+-    hash = "sha256-t1mmmHhh5J9i28ISVbZp8PbRQTXv8YUcAVl6ZtSCF1o=";
++    hash = "sha256-YnzP4ArMoyMaaAI90Hz5wEKHcTLY3ER/Ar4u4MJ2gFc=";
+   };
+ 
+   build-system = [ setuptools ];
