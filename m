@@ -1,27 +1,27 @@
-From: "ein-shved" <ein-shved@users.noreply.github.com>
+From: "krzysztofkusmierczyk" <krzysztofkusmierczyk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yandex-music: 5.63.1 -> 5.116.3
-Date: Wed, 26 Aug 2026 11:59:20 +0000
-Message-ID: <556576.rc3862478241@nixpkgs.nixlore.dev>
-In-Reply-To: <556576.rc3860334808@nixpkgs.nixlore.dev>
-References: <556576@nixpkgs.nixlore.dev> <556576.rc3860334808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-vandelay: 1.0.8 -> 1.0.9
+Date: Wed, 26 Aug 2026 11:59:49 +0000
+Message-ID: <556705.c5424942944@nixpkgs.nixlore.dev>
+In-Reply-To: <556705@nixpkgs.nixlore.dev>
+References: <556705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556576#discussion_r3862478241
-X-GitHub-Login: ein-shved
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556705#issuecomment-5424942944
+X-GitHub-Login: krzysztofkusmierczyk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yandex-music/package.nix b/pkgs/by-name/ya/yandex-music/package.nix
-> @@ -1,122 +1,78 @@
-> [...]
->      description = "Personal recommendations, selections for any occasion and new music";
->      homepage = "https://music.yandex.ru/";
-> -    downloadPage = "https://music.yandex.ru/download/";
-> -    changelog = "https://github.com/cucumber-sp/yandex-music-linux/releases/tag/v${version}";
-> +    downloadPage = "https://desktop.app.music.yandex.net/stable/";
->      license = lib.licenses.unfree;
-> -    platforms = lib.platforms.linux;
-> +    platforms = [ "x86_64-linux" ];
+## `nixpkgs-review` result
 
-You can check it on qemu-arm machine. I can do this after vacation a couple of weeks later
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 556705`
+Commit: `dc8b7346f15af6e8bb62f3423a8973fb1b09300d`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- stalwart-vandelay
