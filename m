@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl.interpreter: enable structuredAttrs
-Date: Wed, 26 Aug 2026 19:55:02 +0000
-Message-ID: <548759.merged.1787774102@nixpkgs.nixlore.dev>
-In-Reply-To: <548759@nixpkgs.nixlore.dev>
-References: <548759@nixpkgs.nixlore.dev>
+Subject: Re: gnome: request to join team
+Date: Wed, 26 Aug 2026 20:33:54 +0000
+Message-ID: <548725.c5430781968@nixpkgs.nixlore.dev>
+In-Reply-To: <548725@nixpkgs.nixlore.dev>
+References: <548725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548759
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548725#issuecomment-5430781968
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0bf82c3f49a2457ff0321e496d2c2237f587cd33.
+Hi, my availability will be limited during fall so I will not be able to take charge.
