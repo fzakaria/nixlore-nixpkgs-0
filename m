@@ -1,15 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peergos: 1.31.0 -> 1.32.0
-Date: Wed, 26 Aug 2026 07:57:50 +0000
-Message-ID: <556355.c5422327003@nixpkgs.nixlore.dev>
-In-Reply-To: <556355@nixpkgs.nixlore.dev>
-References: <556355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feishin: bump electron to v43, clean up
+Date: Wed, 26 Aug 2026 07:58:35 +0000
+Message-ID: <556548.c5422335082@nixpkgs.nixlore.dev>
+In-Reply-To: <556548@nixpkgs.nixlore.dev>
+References: <556548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556355#issuecomment-5422327003
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556548#issuecomment-5422335082
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Did you try if electron v43/44 works? Last time iirc the maintainer bumped to latest available electron version https://github.com/jeffvli/feishin/issues/2047
