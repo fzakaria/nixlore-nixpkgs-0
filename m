@@ -1,15 +1,27 @@
-From: "jdelStrother" <jdelStrother@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: can't compile from source when sandboxed on aarch64-darwin (Tahoe)
-Date: Sat, 22 Aug 2026 13:39:24 +0000
-Message-ID: <520441.c5380702832@nixpkgs.nixlore.dev>
-In-Reply-To: <520441@nixpkgs.nixlore.dev>
-References: <520441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/k3s,rke2: clean up manifests via linkFarm on config changes
+Date: Wed, 26 Aug 2026 19:44:16 +0000
+Message-ID: <520433.rc3866159099@nixpkgs.nixlore.dev>
+In-Reply-To: <520433.patch.7cc2e61f1c82@nixpkgs.nixlore.dev>
+References: <520433@nixpkgs.nixlore.dev> <520433.patch.7cc2e61f1c82@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/520441#issuecomment-5380702832
-X-GitHub-Login: jdelStrother
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520433#discussion_r3866159099
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Feyorsh sorry for the slow reply. Your fix works great - I removed my extra-sandbox-paths and can still build emacs now.
+> diff --git a/nixos/modules/services/cluster/rancher/default.nix b/nixos/modules/services/cluster/rancher/default.nix
+> @@ -837,49 +840,57 @@ let
+> [...]
+> +              mkChartTarget = name: if (lib.hasSuffix ".tgz" name) then name else name + ".tgz";
+> +              mkChartRule = target: source: {
+> +                name = "${staticContentChartDir}/${mkChartTarget target}";
+> +                value = {
+> +                  "L+".argument = "${source}";
+> +                };
+> +              };
+> +            in
+
+Why is this deleted from the upper `let ... in` block and moved down here to a new block? Please try to keep the diff small by not moving around stuff, or elaborate why this is an improvement
