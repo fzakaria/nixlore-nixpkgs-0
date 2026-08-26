@@ -1,28 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-08-25
-Date: Wed, 26 Aug 2026 09:02:14 +0000
-Message-ID: <556530.c5423014605@nixpkgs.nixlore.dev>
-In-Reply-To: <556530@nixpkgs.nixlore.dev>
-References: <556530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pdns-recursor: add api.enable to start the built-in webserver
+Date: Wed, 26 Aug 2026 09:07:08 +0000
+Message-ID: <556253.r5028599101@nixpkgs.nixlore.dev>
+In-Reply-To: <556253@nixpkgs.nixlore.dev>
+References: <556253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556530#issuecomment-5423014605
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556253#pullrequestreview-5028599101
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 556530 --package linux_xanmod_latest --package linux_xanmod`
-Commit: `97aa611db2a85a168c1bc2a329b222d5ccfab92a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- linux_xanmod
-- linux_xanmod_latest
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
