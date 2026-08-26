@@ -1,17 +1,15 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "kylerisse" <kylerisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k6: 2.0.0 -> 2.2.0
-Date: Tue, 25 Aug 2026 23:56:31 +0000
-Message-ID: <551161.r5025469697@nixpkgs.nixlore.dev>
-In-Reply-To: <551161@nixpkgs.nixlore.dev>
-References: <551161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openrct2: support darwin, add schrobingus as maintainer
+Date: Wed, 26 Aug 2026 01:10:10 +0000
+Message-ID: <551264.c5419192601@nixpkgs.nixlore.dev>
+In-Reply-To: <551264@nixpkgs.nixlore.dev>
+References: <551264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551161#pullrequestreview-5025469697
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551264#issuecomment-5419192601
+X-GitHub-Login: kylerisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
