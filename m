@@ -1,15 +1,26 @@
-From: "babeuh" <babeuh@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multiviewer-for-f1: 2.8.3 -> 2.8.4
-Date: Wed, 26 Aug 2026 17:23:25 +0000
-Message-ID: <556775.c5428672599@nixpkgs.nixlore.dev>
-In-Reply-To: <556775@nixpkgs.nixlore.dev>
-References: <556775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-bjnp: set license to gpl2Plus
+Date: Wed, 26 Aug 2026 17:24:27 +0000
+Message-ID: <556689.rc3865124633@nixpkgs.nixlore.dev>
+In-Reply-To: <556689.patch.9c6dcc005d0e@nixpkgs.nixlore.dev>
+References: <556689@nixpkgs.nixlore.dev> <556689.patch.9c6dcc005d0e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556775#issuecomment-5428672599
-X-GitHub-Login: babeuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556689#discussion_r3865124633
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/cu/cups-bjnp/package.nix b/pkgs/by-name/cu/cups-bjnp/package.nix
+> @@ -39,5 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
+>      '';
+>      homepage = "http://cups-bjnp.sourceforge.net";
+>      platforms = lib.platforms.linux;
+> +    license = lib.licenses.gpl2Only;
+
+```suggestion
+    license = lib.licenses.gpl2Plus;
+```
+From the [project page](https://sourceforge.net/projects/cups-bjnp/):
+>Version 2.0.1 is now released under GPLv2 or later to be compatible with the changed cups license. No other changes.
