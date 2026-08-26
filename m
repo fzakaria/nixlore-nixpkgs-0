@@ -1,52 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pypck: 0.9.14 -> 0.9.15a3
-Date: Wed, 26 Aug 2026 07:35:45 +0000
-Message-ID: <556665.patch.7616c71b4cba@nixpkgs.nixlore.dev>
-In-Reply-To: <556665@nixpkgs.nixlore.dev>
-References: <556665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.reactivex: 4.1.0 -> 5.1.0
+Date: Wed, 26 Aug 2026 07:36:02 +0000
+Message-ID: <556666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556665/commits/7616c71b4cbaec40f89541d46ce4217d04af67a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556666
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/alengwenus/pypck/releases/tag/0.9.15a3
----
- pkgs/development/python-modules/pypck/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+Diff: https://github.com/ReactiveX/RxPY/compare/v4.1.0...v5.1.0
 
-diff --git a/pkgs/development/python-modules/pypck/default.nix b/pkgs/development/python-modules/pypck/default.nix
-index 3092fd4432d7..f69c82b7aad4 100644
---- a/pkgs/development/python-modules/pypck/default.nix
-+++ b/pkgs/development/python-modules/pypck/default.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pyprojectVersionPatchHook,
-   pytest-asyncio,
-   pytest-timeout,
-   pytestCheckHook,
-@@ -12,18 +11,16 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pypck";
--  version = "0.9.14";
-+  version = "0.9.15a3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "alengwenus";
-     repo = "pypck";
-     tag = finalAttrs.version;
--    hash = "sha256-SQ9yi8NyvT22Fgaa0FAsJf71XGwGCGPHlzYAXnP1Y44=";
-+    hash = "sha256-ep/D0MWHnmoorCYhWxlyd/iEBiSIrWL4aEPPn4uRgDI=";
-   };
- 
--  nativeBuildInputs = [ pyprojectVersionPatchHook ];
--
-   build-system = [ setuptools ];
- 
-   nativeCheckInputs = [
+Changelog: https://github.com/ReactiveX/RxPY/releases/tag/v5.1.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556666
+base-commit: 4518d76858d0fef5c84a4e4bb1f0a0e41f6b5608
