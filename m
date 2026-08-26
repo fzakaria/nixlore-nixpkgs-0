@@ -1,17 +1,15 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "NovaViper" <NovaViper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yopass: init at 14.9.0
-Date: Wed, 26 Aug 2026 18:38:46 +0000
-Message-ID: <551500.r5033913692@nixpkgs.nixlore.dev>
-In-Reply-To: <551500@nixpkgs.nixlore.dev>
-References: <551500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Proton VPN: update Linux and Darwin packages
+Date: Wed, 26 Aug 2026 20:58:32 +0000
+Message-ID: <551532.c5431035709@nixpkgs.nixlore.dev>
+In-Reply-To: <551532@nixpkgs.nixlore.dev>
+References: <551532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551500#pullrequestreview-5033913692
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551532#issuecomment-5431035709
+X-GitHub-Login: NovaViper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lassulus <lassulus@users.noreply.github.com>
+Hey @schembriaiden Stealth's now available in the [stable version of ProtonVPN](https://www.reddit.com/r/ProtonVPN/comments/1vxx5bt/stealth_is_now_on_the_stable_linux_release/)!
