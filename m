@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mynacol" <Mynacol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] zotero: 10.0.0 -> 10.0.1
-Date: Wed, 26 Aug 2026 15:11:51 +0000
-Message-ID: <556757.patch.7bc089048ccf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] zotero: skip new failing unit test
+Date: Wed, 26 Aug 2026 15:11:52 +0000
+Message-ID: <556757.patch.4118d63e017f@nixpkgs.nixlore.dev>
 In-Reply-To: <556757@nixpkgs.nixlore.dev>
 References: <556757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556757/commits/7bc089048ccf5414eabd57e626b433a071902718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556757/commits/4118d63e017feb54b48e7341e4b6f0ac5348f074
 X-GitHub-Login: Mynacol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+As before, tests on symlinks fail, because they want to call `/bin/ln`
+directly, which is not available with nix.
 ---
- pkgs/by-name/zo/zotero/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/zo/zotero/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/zo/zotero/package.nix b/pkgs/by-name/zo/zotero/package.nix
-index df71565bfcd6..fbefa985739a 100644
+index fbefa985739a..679a1cdd8a2b 100644
 --- a/pkgs/by-name/zo/zotero/package.nix
 +++ b/pkgs/by-name/zo/zotero/package.nix
-@@ -33,14 +33,14 @@ let
-   nodejs = nodejs_22;
- 
-   pname = "zotero";
--  version = "10.0.0";
-+  version = "10.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "zotero";
-     repo = "zotero";
-     tag = version;
-     fetchSubmodules = true;
--    hash = "sha256-lNeujToTGzOTG7aKycoZfnyZawM9EQFWSdRJ4/KEPqQ=";
-+    hash = "sha256-ySFz91WD1KW2V0PETnMQLPm8Og69nbvlpmkf0PHWTQQ=";
-   };
- 
-   pdf-js = buildNpmPackage {
+@@ -223,6 +223,7 @@ buildNpmPackage (finalAttrs: {
+       "should use BrowserRequest for 403 when enforcing file type" \
+       "should use BrowserRequest for a JS redirect page" \
+       "should throw error on broken symlink" \
++      "should convert the target of a symlinked database file" \
+       "should mark every selected collection as current for a multiple-collection selection" \
+     ; do
+       sed -i -E "s|it(\([\"']$test.*[\"'])|it.skip\1|" test/tests/*.js
