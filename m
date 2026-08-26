@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bubblewrap: 0.11.2 -> 0.12.0
-Date: Wed, 26 Aug 2026 17:40:00 +0000
-Message-ID: <556791.patch.2746c9d5fbcd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bubblewrap: fix the license
+Date: Wed, 26 Aug 2026 17:40:01 +0000
+Message-ID: <556791.patch.967629f04491@nixpkgs.nixlore.dev>
 In-Reply-To: <556791@nixpkgs.nixlore.dev>
 References: <556791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556791/commits/2746c9d5fbcdd5289d819c4df8209f0350f10718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556791/commits/967629f044914376873efa81b1f353f74a8ab6fb
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/containers/bubblewrap/commit/f74c7745a7c2ff95eca04d9e5927c01faf537a6e
 ---
- pkgs/by-name/bu/bubblewrap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/bu/bubblewrap/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/bu/bubblewrap/package.nix b/pkgs/by-name/bu/bubblewrap/package.nix
-index 9bef0440e177..989c0c21f7d9 100644
+index 989c0c21f7d9..542cf9db780e 100644
 --- a/pkgs/by-name/bu/bubblewrap/package.nix
 +++ b/pkgs/by-name/bu/bubblewrap/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bubblewrap";
--  version = "0.11.2";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "bubblewrap";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-MUjJMhJ8Q9sYQyGqA7zfMutYjMSZNmEHXs2H3WN4mbE=";
-+    hash = "sha256-VnhJ5bej3/GTHcU8+AkyR7f3J0KKDuoc94SFxo4grhk=";
-   };
- 
-   outputs = [
+@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/containers/bubblewrap/releases/tag/${finalAttrs.src.rev}";
+     description = "Unprivileged sandboxing tool";
+     homepage = "https://github.com/containers/bubblewrap";
+-    license = lib.licenses.lgpl2Plus;
++    license = lib.licenses.lgpl21Plus;
+     maintainers = with lib.maintainers; [ dotlambda ];
+     platforms = lib.platforms.linux;
+     mainProgram = "bwrap";
