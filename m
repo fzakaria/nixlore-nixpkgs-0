@@ -1,61 +1,24 @@
-From: "Adam Dinwoodie" <adam@dinwoodie.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] patchutils: patch bash shebangs
-Date: Wed, 26 Aug 2026 19:56:28 +0000
-Message-ID: <556821.patch.692a41b69e1c@nixpkgs.nixlore.dev>
-In-Reply-To: <556821@nixpkgs.nixlore.dev>
-References: <556821@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python314Packages.guidata: enable python 3.14
+Date: Wed, 26 Aug 2026 19:56:50 +0000
+Message-ID: <556822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556821/commits/692a41b69e1cf7a8ba1937235c6636b8937bcf24
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556822
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also make sure that all executables get wrapped properly.
+Bot-based backport to `release-26.05`, triggered by a label in #542269.
 
-Fixes #556799
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/tools/text/patchutils/generic.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/text/patchutils/generic.nix b/pkgs/tools/text/patchutils/generic.nix
-index c42cc5be4d63..d3577d4ce8da 100644
---- a/pkgs/tools/text/patchutils/generic.nix
-+++ b/pkgs/tools/text/patchutils/generic.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchurl,
-   perl,
-+  bashNonInteractive,
-   makeWrapper,
-   version,
-   sha256,
-@@ -20,7 +21,11 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
--  buildInputs = [ perl ] ++ extraBuildInputs;
-+  buildInputs = [
-+    perl
-+    bashNonInteractive
-+  ]
-+  ++ extraBuildInputs;
-   hardeningDisable = [ "format" ];
- 
-   preConfigure = ''
-@@ -28,9 +33,11 @@ stdenv.mkDerivation rec {
-   '';
- 
-   postInstall = ''
--    for bin in $out/bin/{splitdiff,rediff,editdiff,dehtmldiff}; do
--      wrapProgram "$bin" \
--        --prefix PATH : "$out/bin"
-+    for bin in $out/bin/*; do
-+      if [[ ! -h "$bin" ]]; then
-+        wrapProgram "$bin" \
-+          --prefix PATH : "$out/bin"
-+      fi
-     done
-   '';
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/556822
+base-commit: 64fe358a6ae3164bc1d54423f7d771cdee926b27
