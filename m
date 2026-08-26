@@ -1,19 +1,21 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avahi: Do not disable timeout cleanup on watch cleanup
-Date: Wed, 26 Aug 2026 16:40:13 +0000
-Message-ID: <556753.r5032860753@nixpkgs.nixlore.dev>
-In-Reply-To: <556753@nixpkgs.nixlore.dev>
-References: <556753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-conduit: 0.10.12 -> 0.10.13
+Date: Wed, 26 Aug 2026 16:44:47 +0000
+Message-ID: <556727.r5032896948@nixpkgs.nixlore.dev>
+In-Reply-To: <556727@nixpkgs.nixlore.dev>
+References: <556727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556753#pullrequestreview-5032860753
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556727#pullrequestreview-5032896948
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-The PR's base branch is set to `master`, but this PR causes 19615 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Looks good to me. This version fixes a vulnerability, so...
+
+> It is recommended you upgrade ASAP.
+
+Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
