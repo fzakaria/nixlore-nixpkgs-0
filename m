@@ -1,15 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxKernel.packages.linux_6_19.virtualboxGuestAdditions
-Date: Tue, 25 Aug 2026 11:40:29 +0000
-Message-ID: <506002.closed.1787658029@nixpkgs.nixlore.dev>
-In-Reply-To: <506002@nixpkgs.nixlore.dev>
-References: <506002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "build-support/vm: enable structuredAttrs for runInLinuxVM"
+Date: Wed, 26 Aug 2026 22:48:15 +0000
+Message-ID: <505929.closed.1787784495@nixpkgs.nixlore.dev>
+In-Reply-To: <505929@nixpkgs.nixlore.dev>
+References: <505929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/506002
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505929
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
