@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stealthybox" <stealthybox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ejsonkms: 0.3.3 -> 0.3.4
-Date: Wed, 26 Aug 2026 04:05:05 +0000
-Message-ID: <556612.patch.64836fa25148@nixpkgs.nixlore.dev>
-In-Reply-To: <556612@nixpkgs.nixlore.dev>
-References: <556612@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-26.05] fluxcd: 2.8.8 -> 2.9.4
+Date: Wed, 26 Aug 2026 04:05:10 +0000
+Message-ID: <556613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556612/commits/64836fa25148778609f0c4e613331934b0366e3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556613
+X-GitHub-Login: stealthybox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ej/ejsonkms/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Manual backport of the fluxcd 2.9.4 to `release-26.05`
 
-diff --git a/pkgs/by-name/ej/ejsonkms/package.nix b/pkgs/by-name/ej/ejsonkms/package.nix
-index 7254ce48fe99..2602659d8a3b 100644
---- a/pkgs/by-name/ej/ejsonkms/package.nix
-+++ b/pkgs/by-name/ej/ejsonkms/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ejsonkms";
--  version = "0.3.3";
-+  version = "0.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "envato";
-     repo = "ejsonkms";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-PoFRKnh9XMXOPn2kj9UCzO0ahom+c4bSvxszNQ941L0=";
-+    hash = "sha256-uvTIyc3z8rpculfmiV8ojQ5K70R5cwP7IQPrM5teSQQ=";
-   };
- 
--  vendorHash = "sha256-GHLS5fQo65vS0uEo0xTC9oiznmwW27wvu7TYl0BjqR4=";
-+  vendorHash = "sha256-RXzZ+5CqVBcGAYB/IiPG8Mu4fUAgE0xr1UUVMqWTwEw=";
- 
-   ldflags = [
-     "-X main.version=v${finalAttrs.version}"
+auto-backport failed: https://github.com/NixOS/nixpkgs/pull/552029#issuecomment-5343533101
+
+Cherry-picked from master:
+
+- 3ce0672e05be fluxcd: remove superherointj from maintainers (#532708)
+- 627d8c6c4727 fluxcd: 2.8.8 -> 2.9.0 (#537960)
+- 9c672d119ddf fluxcd: 2.9.0 -> 2.9.1 (#539442)
+- bf13b635d62a fluxcd: 2.9.1 -> 2.9.2 (#542794)
+- 5b79c00d1290 fluxcd: 2.9.2 -> 2.9.3 (#545856)
+- f7003d522005 fluxcd: 2.9.3 -> 2.9.4 (#552029)
+
+resulting `pkgs/by-name/fl/fluxcd` is identical to master
+
+- built on aarch64-linux
+- tested basic functionality of the binary (`flux --version`, `flux check`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556613
+base-commit: 74351b46498a1a492c7a0df8f83dfad5072dac10
