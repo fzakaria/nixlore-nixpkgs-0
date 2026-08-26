@@ -1,15 +1,30 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] clamav: replace systemd dependency with systemdLibs
-Date: Wed, 26 Aug 2026 19:59:44 +0000
-Message-ID: <555414.merged.1787774384@nixpkgs.nixlore.dev>
-In-Reply-To: <555414@nixpkgs.nixlore.dev>
-References: <555414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apidog: 2.8.42 -> 2.8.43
+Date: Wed, 26 Aug 2026 20:19:05 +0000
+Message-ID: <555396.c5430627660@nixpkgs.nixlore.dev>
+In-Reply-To: <555396@nixpkgs.nixlore.dev>
+References: <555396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555414
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555396#issuecomment-5430627660
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c1a01de74fb27f17aedb8bf8b39536090cdc9ba.
+@DomagojAlaber wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: DomagojAlaber is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DomagojAlaber is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
