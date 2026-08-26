@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vladislav Grechannik" <vgrechannik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] josm: 19555 -> 19613
-Date: Wed, 26 Aug 2026 12:50:50 +0000
-Message-ID: <556728@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] josm: 19555 -> 19613
+Date: Wed, 26 Aug 2026 12:50:51 +0000
+Message-ID: <556728.patch.91cdc23bcf55@nixpkgs.nixlore.dev>
+In-Reply-To: <556728@nixpkgs.nixlore.dev>
+References: <556728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556728
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556728/commits/91cdc23bcf55771c31309ebe99ac8b8fd8922006
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #553964.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 84fe96f4539c0f21b107ec0d0106fe3e9c809e65)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556728
-base-commit: b35803f4be39044fbe8d0cb9c243e05da6e344d7
+ pkgs/by-name/jo/josm/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/jo/josm/package.nix b/pkgs/by-name/jo/josm/package.nix
+index 1edcce2560a7..15c014f74cdc 100644
+--- a/pkgs/by-name/jo/josm/package.nix
++++ b/pkgs/by-name/jo/josm/package.nix
+@@ -11,15 +11,15 @@
+ }:
+ let
+   pname = "josm";
+-  version = "19555";
++  version = "19613";
+   srcs = {
+     jar = fetchurl {
+       url = "https://josm.openstreetmap.de/download/josm-snapshot-${version}.jar";
+-      hash = "sha256-OvpkNeppbaSnZBbRkHqoIVEVhKxhuJYTFDZm1n5reik=";
++      hash = "sha256-e7qbXV61fbOQZy3c5XGmfenVzwsOj+YQxNveFfvlkHc=";
+     };
+     macosx = fetchurl {
+       url = "https://josm.openstreetmap.de/download/macosx/josm-macos-${version}-java21.zip";
+-      hash = "sha256-dVy+gEokVDImS/wOM8h6RqgfAnMHIiSQfb/8BoZICJo=";
++      hash = "sha256-9qSb8gGNuWhIIV/ZOtLTVnUAGME1HfGuA9zeatWLKmY=";
+     };
+     pkg = fetchsvn {
+       url = "https://josm.openstreetmap.de/svn/trunk/native/linux/tested";
