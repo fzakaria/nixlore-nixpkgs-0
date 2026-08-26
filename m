@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bee: 2.8.1 -> 2.8.2
-Date: Wed, 26 Aug 2026 21:21:05 +0000
-Message-ID: <556795.merged.1787779265@nixpkgs.nixlore.dev>
-In-Reply-To: <556795@nixpkgs.nixlore.dev>
-References: <556795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-credential-helpers: 0.9.8 -> 0.9.9
+Date: Wed, 26 Aug 2026 21:22:04 +0000
+Message-ID: <556790.merged.1787779324@nixpkgs.nixlore.dev>
+In-Reply-To: <556790@nixpkgs.nixlore.dev>
+References: <556790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556790
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f833a0a1eee8fa8de5809455106ae5d7cea8f5f3.
+Merged into master as 3909cd7790aa03b6c20b64bb2f2017deefe6bf92.
