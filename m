@@ -1,15 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-regex: 0.25.0 -> 1.0.0
-Date: Wed, 26 Aug 2026 08:52:37 +0000
-Message-ID: <556583.c5422907297@nixpkgs.nixlore.dev>
-In-Reply-To: <556583@nixpkgs.nixlore.dev>
-References: <556583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpprobe: 0.12.7 -> 0.12.11
+Date: Wed, 26 Aug 2026 08:53:20 +0000
+Message-ID: <556657.c5422917539@nixpkgs.nixlore.dev>
+In-Reply-To: <556657@nixpkgs.nixlore.dev>
+References: <556657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556583#issuecomment-5422907297
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556657#issuecomment-5422917539
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Incorrect version `1.0.0` is older than `0.25.0`
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 556657`
+Commit: `7c56a83fc107a0c320dd6ae067238f61fd2e407e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wpprobe
