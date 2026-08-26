@@ -1,19 +1,28 @@
-From: "S0AndS0" <S0AndS0@users.noreply.github.com>
+From: "zinzilulo" <zinzilulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prettier: adjust method of loading prettier plugins
-Date: Wed, 26 Aug 2026 02:06:02 +0000
-Message-ID: <551820.c5419594607@nixpkgs.nixlore.dev>
-In-Reply-To: <551820@nixpkgs.nixlore.dev>
-References: <551820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc: enable strictDeps
+Date: Wed, 26 Aug 2026 05:16:30 +0000
+Message-ID: <551829.c5420934273@nixpkgs.nixlore.dev>
+In-Reply-To: <551829@nixpkgs.nixlore.dev>
+References: <551829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551820#issuecomment-5419594607
-X-GitHub-Login: S0AndS0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551829#issuecomment-5420934273
+X-GitHub-Login: zinzilulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So long as double loading doesn't cause issues, and migrating to whatever the always-on option of listing plugins is easy, I've no preference on what it's called.  Because my usage with Vim is beyond what most normal users are going to do ;-]
+## `nixpkgs-review` result
 
-I'll agree that name and documentation should be explicit for new users of the package/plugins via Nix
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-And for any existing users (and my future forgetful self) it might be a kindness to add a `lib.warn` of things changing
+Command: `nixpkgs-review pr 551829 --package gcc16 --package gnat14`
+Commit: `ef9c2659632abe5d8ea1f84d852d85bcbb9b8711`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- gcc16
+- gnat14
