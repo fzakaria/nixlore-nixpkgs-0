@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.reactivex: 4.1.0 -> 5.1.0
-Date: Wed, 26 Aug 2026 07:36:02 +0000
-Message-ID: <556666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.reactivex: 4.1.0 -> 5.1.0
+Date: Wed, 26 Aug 2026 07:36:03 +0000
+Message-ID: <556666.patch.5f10a498658c@nixpkgs.nixlore.dev>
+In-Reply-To: <556666@nixpkgs.nixlore.dev>
+References: <556666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556666/commits/5f10a498658c69c0e1ea8a01f5ac9816d212f162
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,75 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/ReactiveX/RxPY/compare/v4.1.0...v5.1.0
 
 Changelog: https://github.com/ReactiveX/RxPY/releases/tag/v5.1.0
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556666
-base-commit: 4518d76858d0fef5c84a4e4bb1f0a0e41f6b5608
+ .../python-modules/reactivex/default.nix      | 32 +++++--------------
+ 1 file changed, 8 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/development/python-modules/reactivex/default.nix b/pkgs/development/python-modules/reactivex/default.nix
+index 84cb4db4283a..429715e5d38a 100644
+--- a/pkgs/development/python-modules/reactivex/default.nix
++++ b/pkgs/development/python-modules/reactivex/default.nix
+@@ -2,35 +2,25 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+-  poetry-core,
++  hatchling,
+   pytest-asyncio,
+   pytestCheckHook,
+   typing-extensions,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "reactivex";
+-  version = "4.1.0";
++  version = "5.1.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ReactiveX";
+     repo = "RxPY";
+-    tag = "v${version}";
+-    hash = "sha256-napPfp72gqy43UmkPu1/erhjmJbZypHZQikmjIFVBqA=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-wgUbZsHIqBSXVnFjYFosoj1FptAwHz3Lqz+rlAG/Zw4=";
+   };
+ 
+-  patches = [
+-    # Upstream PR: https://github.com/ReactiveX/RxPY/pull/728
+-    (fetchpatch {
+-      name = "python-3.14.patch";
+-      url = "https://github.com/ReactiveX/RxPY/commit/78f4a594ca2b0e27ad93ec0e1b1c0d56d5d6540d.patch";
+-      hash = "sha256-1GQm/4BTd5ZnIqfEUSb0Ja3w0y1R9EoFpzwua7gpIzo=";
+-    })
+-  ];
+-
+-  build-system = [ poetry-core ];
++  build-system = [ hatchling ];
+ 
+   dependencies = [ typing-extensions ];
+ 
+@@ -39,19 +29,13 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  postPatch = ''
+-    # Upstream doesn't set a version for their GitHub releases
+-    substituteInPlace pyproject.toml \
+-      --replace 'version = "0.0.0"' 'version = "${version}"'
+-  '';
+-
+   pythonImportsCheck = [ "reactivex" ];
+ 
+   meta = {
+-    changelog = "https://github.com/ReactiveX/RxPY/releases/tag/${src.tag}";
+     description = "Library for composing asynchronous and event-based programs";
+     homepage = "https://github.com/ReactiveX/RxPY";
++    changelog = "https://github.com/ReactiveX/RxPY/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
