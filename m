@@ -1,47 +1,15 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] delly: 2.1.0 -> 2.6.0; delly: fix build failure on `aarch64-darwin`; delly: adopt package as maintainer
-Date: Wed, 26 Aug 2026 20:54:18 +0000
-Message-ID: <556825.c5430992345@nixpkgs.nixlore.dev>
-In-Reply-To: <556825@nixpkgs.nixlore.dev>
-References: <556825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nebula: 1.10.3 -> 1.11.1
+Date: Wed, 26 Aug 2026 20:56:27 +0000
+Message-ID: <556602.c5431014642@nixpkgs.nixlore.dev>
+In-Reply-To: <556602@nixpkgs.nixlore.dev>
+References: <556602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556825#issuecomment-5430992345
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556602#issuecomment-5431014642
+X-GitHub-Login: Jaculabilis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#556825](https://github.com/NixOS/nixpkgs/pull/556825)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
-
-Command: `nixpkgs-review pr 556825 -p delly -p delly.passthru.tests.simple`
-Commit: [`51177954003e1abd5e6d372fe7540f6b8c2dcd81`](https://github.com/NixOS/nixpkgs/commit/51177954003e1abd5e6d372fe7540f6b8c2dcd81) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/51177954003e1abd5e6d372fe7540f6b8c2dcd81..pull/556825/head))
-Merge: [`6fc2c26deea37f843af2e818210a4fbd1a735534`](https://github.com/NixOS/nixpkgs/commit/6fc2c26deea37f843af2e818210a4fbd1a735534)
-
-Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/33011936370/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- delly
-- delly.passthru.tests.simple
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- delly
-- delly.passthru.tests.simple
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- delly
-- delly.passthru.tests.simple
+https://github.com/slackhq/nebula/pull/1602/files#diff-77a25d6e5228e4b481bd3ebe277e3ef4d3110ff4b1ab5d35a8635c3d9066c655R124 removes the ping test and replaces it with using `ncat` to send UDP to port 4000, which I gather still has the same effect of allowing responses that the firewall forbids. If we can continue to verify that behavior with `ncat` we should just switch the test to use that; otherwise, that ping should just be deleted like upstream did in their test.
