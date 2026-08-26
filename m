@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "onurbbr" <onurbbr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taproot-assets: 0.8.1 -> 0.8.2
-Date: Wed, 26 Aug 2026 18:48:19 +0000
-Message-ID: <556766.reopened.1787770099@nixpkgs.nixlore.dev>
-In-Reply-To: <556766@nixpkgs.nixlore.dev>
-References: <556766@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_bottles_65.4_=E2=86=92_67.2?=
+Date: Wed, 26 Aug 2026 18:49:57 +0000
+Message-ID: <556700.c5429676290@nixpkgs.nixlore.dev>
+In-Reply-To: <556700@nixpkgs.nixlore.dev>
+References: <556700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556766
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/556700#issuecomment-5429676290
+X-GitHub-Login: onurbbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Thanks I'll wait.
