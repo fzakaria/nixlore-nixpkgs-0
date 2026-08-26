@@ -1,15 +1,25 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-credential-helpers: 0.9.8 -> 0.9.9
-Date: Wed, 26 Aug 2026 21:22:04 +0000
-Message-ID: <556790.merged.1787779324@nixpkgs.nixlore.dev>
-In-Reply-To: <556790@nixpkgs.nixlore.dev>
-References: <556790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {sysprof,libsysprof-capture}: move to pkgs/by-name
+Date: Wed, 26 Aug 2026 21:22:14 +0000
+Message-ID: <556824.rc3866831547@nixpkgs.nixlore.dev>
+In-Reply-To: <556824.patch.473fb17f75f8@nixpkgs.nixlore.dev>
+References: <556824@nixpkgs.nixlore.dev> <556824.patch.473fb17f75f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556824#discussion_r3866831547
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3909cd7790aa03b6c20b64bb2f2017deefe6bf92.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -7911,9 +7911,7 @@ with pkgs;
+>      kernel = null;
+>    }; # sysdig is a client, for a driver look at linuxPackagesFor
+>  
+> -  sysprof = callPackage ../development/tools/profiling/sysprof { };
+> -
+> -  libsysprof-capture = callPackage ../development/tools/profiling/sysprof/capture.nix { };
+> +  libsysprof-capture = callPackage ../by-name/sy/sysprof/capture.nix { };
+
+Is there a specific reason why the file does not go to `pkgs/by-name/li/libsysprof-capture/package.nix`?
