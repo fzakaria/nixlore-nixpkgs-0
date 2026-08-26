@@ -1,21 +1,22 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nomacs
-Date: Wed, 26 Aug 2026 19:15:53 +0000
-Message-ID: <556142.c5429958697@nixpkgs.nixlore.dev>
-In-Reply-To: <556142@nixpkgs.nixlore.dev>
-References: <556142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.shiboken6-generator: add hook
+Date: Wed, 26 Aug 2026 19:26:09 +0000
+Message-ID: <556388.rc3866032969@nixpkgs.nixlore.dev>
+In-Reply-To: <556388.rc3865820304@nixpkgs.nixlore.dev>
+References: <556388@nixpkgs.nixlore.dev> <556388.rc3865820304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/556142#issuecomment-5429958697
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556388#discussion_r3866032969
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, due to the eval fail hydra is not building it anymore, those are builds from before it was introduced.
+> diff --git a/pkgs/development/python-modules/shiboken6-generator/default.nix b/pkgs/development/python-modules/shiboken6-generator/default.nix
+> @@ -54,6 +56,12 @@ stdenv'.mkDerivation (finalAttrs: {
+>      cp -r shiboken6_generator.egg-info $out/${python.sitePackages}/
+>    '';
+>  
+> +  postFixup = ''
 
-I'm a bit confused why it suddenly broke though, `git blame pkgs/kde/lib/mk-kde-derivation.nix` tells me this:
-
-`5b3bd93bab9c4 (K900                 2024-09-20 08:54:48 +0300 165)     platforms = lib.platforms.linux ++ lib.platforms.freebsd;`
-
-I'm quite confused where the eval fail is actually coming from right now. I'm not sure if we should make kimageformats optional though, but if you could try and test I'm open to that. I don't have any darwin machines to test on.
+It could technically, but it also doesn't seem to be mad at `--typesystems-path=""` so it should be fine.
