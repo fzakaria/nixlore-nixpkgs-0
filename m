@@ -1,67 +1,65 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sqawk: init at 0.24.0
-Date: Wed, 26 Aug 2026 06:32:52 +0000
-Message-ID: <556636.patch.99959143f72b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tclPackages.tabulate: init at 0.24.0
+Date: Wed, 26 Aug 2026 06:32:53 +0000
+Message-ID: <556636.patch.5ab1d9af9037@nixpkgs.nixlore.dev>
 In-Reply-To: <556636@nixpkgs.nixlore.dev>
 References: <556636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556636/commits/99959143f72bc2596cccda39344730c022ae6db4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556636/commits/5ab1d9af9037c18b765b2e5cacc5e99180d468b0
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sq/sqawk/package.nix | 42 +++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/sq/sqawk/package.nix
+ .../by-name/ta/tabulate/package.nix           | 40 +++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/development/tcl-modules/by-name/ta/tabulate/package.nix
 
-diff --git a/pkgs/by-name/sq/sqawk/package.nix b/pkgs/by-name/sq/sqawk/package.nix
+diff --git a/pkgs/development/tcl-modules/by-name/ta/tabulate/package.nix b/pkgs/development/tcl-modules/by-name/ta/tabulate/package.nix
 new file mode 100644
-index 000000000000..b66e2123afa1
+index 000000000000..7449132b6bad
 --- /dev/null
-+++ b/pkgs/by-name/sq/sqawk/package.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/tcl-modules/by-name/ta/tabulate/package.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  tcl,
-+  tclPackages,
++  mkTclDerivation,
++  sqawk,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "sqawk";
-+  version = "0.24.0";
++mkTclDerivation {
++  pname = "tabulate";
++  version = sqawk.version;
 +
-+  src = fetchFromGitHub {
-+    owner = "dbohdan";
-+    repo = "sqawk";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ES7P9m/meudN3RKd3DgFMuaTChyMwus7cKEYxasi/3w=";
-+  };
++  src = sqawk.src;
 +
-+  strictDeps = true;
-+  __structuredAttrs = true;
++  dontConfigure = true;
++  dontBuild = true;
 +
-+  nativeBuildInputs = [
-+    tcl
-+    tcl.tclPackageHook
-+  ];
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 lib/tabulate.tcl $out/lib/tabulate/tabulate.tcl
++    cat > $out/lib/tabulate/pkgIndex.tcl <<EOF
++    package ifneeded tabulate ${sqawk.version} {
++      source $out/lib/tabulate/tabulate.tcl
++      package provide tabulate ${sqawk.version}
++    }
++    EOF
++    mkdir $out/bin
++    ln -s $out/lib/tabulate/tabulate.tcl $out/bin/tabulate.tcl
++    runHook postInstall
++  '';
 +
-+  buildInputs = [
-+    tclPackages.tcllib
-+  ];
-+
-+  makeFlags = [ "prefix=$(out)" ];
++  tclRequiresCheck = [ "tabulate" ];
 +
 +  meta = {
-+    description = "Like awk, but with SQL and table joins";
-+    homepage = "https://github.com/dbohdan/sqawk/";
++    description = "Convert standard input or Tcl lists into pretty-printed tables";
++    homepage = "https://wiki.tcl-lang.org/page/tabulate";
 +    license = lib.licenses.mit;
-+    mainProgram = "sqawk";
++    mainProgram = "tabulate.tcl";
 +    maintainers = with lib.maintainers; [ fgaz ];
 +    platforms = lib.platforms.all;
 +  };
-+})
++}
