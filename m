@@ -1,84 +1,47 @@
-From: "Casey Link" <14830+Ramblurr@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roon-server: 2.70.1671 -> 2.71.1683
-Date: Wed, 26 Aug 2026 06:59:40 +0000
-Message-ID: <556654.patch.c2bb4505e50d@nixpkgs.nixlore.dev>
-In-Reply-To: <556654@nixpkgs.nixlore.dev>
-References: <556654@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] python3Packages.mypy-boto3-*: updates
+Date: Wed, 26 Aug 2026 07:01:54 +0000
+Message-ID: <556655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556654/commits/c2bb4505e50d8a4d5b0e921bc4b5d6d7564a87da
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556655
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.roonlabs.com/t/roon-2-71-hotfix-1683-is-live/323450
+## Things done
 
-Assisted-by: Pi (OpenAI Codex gpt-5.6-sol)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ro/roon-server/package.nix | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
-
-diff --git a/pkgs/by-name/ro/roon-server/package.nix b/pkgs/by-name/ro/roon-server/package.nix
-index 7c92324111f7..5eef70809318 100644
---- a/pkgs/by-name/ro/roon-server/package.nix
-+++ b/pkgs/by-name/ro/roon-server/package.nix
-@@ -16,7 +16,7 @@
-   stdenv,
- }:
- let
--  version = "2.70.1671";
-+  version = "2.71.1683";
-   urlVersion = builtins.replaceStrings [ "." ] [ "0" ] version;
- in
- stdenv.mkDerivation {
-@@ -25,7 +25,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://download.roonlabs.com/updates/production/RoonServer_linuxx64_${urlVersion}.tar.bz2";
--    hash = "sha256-vYFhYMGFyu/eaQnVoRij9aUP9aZvxBj8N7yHmXD7904=";
-+    hash = "sha256-z/8rORTsDUhgh2hfep62jMVeAvX/c5HW4vBkVnvhcQc=";
-   };
- 
-   dontConfigure = true;
-@@ -50,19 +50,14 @@ stdenv.mkDerivation {
-       # NB: While this might seem like odd behavior, it's what Roon expects. The
-       # tarball distribution provides scripts that do a bunch of nonsense on top
-       # of what wrapBin is doing here, so consider it the lesser of two evils.
--      # I didn't bother checking whether the symlinks are really necessary, but
--      # I wouldn't put it past Roon to have custom code based on the binary
--      # name, so we're playing it safe.
-       wrapBin = binPath: ''
-         (
-           binDir="$(dirname "${binPath}")"
-           binName="$(basename "${binPath}")"
--          dotnetDir="$out/RoonDotnet"
-+          actualBin="$binDir/$binName.exe"
- 
--          ln -sf "$dotnetDir/dotnet" "$dotnetDir/$binName"
-           rm "${binPath}"
--          makeWrapper "$dotnetDir/$binName" "${binPath}" \
--            --add-flags "$binDir/$binName.dll" \
-+          makeWrapper "$actualBin" "${binPath}" \
-             --argv0 "$binName" \
-             --prefix LD_LIBRARY_PATH : "${
-               lib.makeLibraryPath [
-@@ -72,7 +67,7 @@ stdenv.mkDerivation {
-                 openssl
-               ]
-             }" \
--            --prefix PATH : "$dotnetDir" \
-+            --prefix PATH : "$binDir" \
-             --prefix PATH : "${
-               lib.makeBinPath [
-                 alsa-utils
-@@ -80,8 +75,7 @@ stdenv.mkDerivation {
-                 ffmpeg
-               ]
-             }" \
--            --chdir "$binDir" \
--            --set DOTNET_ROOT "$dotnetDir"
-+            --chdir "$binDir"
-         )
-       '';
-     in
+GitHub: https://github.com/NixOS/nixpkgs/pull/556655
+base-commit: a57a2093cd639aca269920172b157d9367dcbda8
