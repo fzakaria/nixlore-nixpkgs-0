@@ -1,23 +1,30 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] librewolf-unwrapped: 154.0-2 -> 154.0.1-2
-Date: Wed, 26 Aug 2026 20:22:54 +0000
-Message-ID: <556783.r5034746317@nixpkgs.nixlore.dev>
-In-Reply-To: <556783@nixpkgs.nixlore.dev>
-References: <556783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ostui: 1.3.6 -> 1.3.8
+Date: Wed, 26 Aug 2026 20:24:20 +0000
+Message-ID: <556755.c5430682514@nixpkgs.nixlore.dev>
+In-Reply-To: <556755@nixpkgs.nixlore.dev>
+References: <556755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556783#pullrequestreview-5034746317
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556755#issuecomment-5430682514
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@M0streng0 wants to merge this PR.
 
-Thanks. Yea looks good to me. Didn't want to block this, just good for the future.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: M0streng0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: M0streng0 is a maintainer of all touched packages on the master branch.
 
-Cleanup: `fetchSubmodules = true;` is redundant as upstream source doesn't contain any since [`8d62bd7`](https://librewolf.dev/librewolf/source/commit/8d62bd79c51f02e67267cd8cc962a9822d0c328d).
-
-https://github.com/NixOS/nixpkgs/blob/724e3ecb5ac33e517f01c9aa9c95de6768ae460f/pkgs/by-name/li/librewolf-unwrapped/src.nix#L11-L18
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
