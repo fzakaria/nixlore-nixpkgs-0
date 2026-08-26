@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ripe-atlas-sagan: 1.3.1 -> 2.0.1
-Date: Sat, 15 Aug 2026 13:52:17 +0000
-Message-ID: <466308.r4943962152@nixpkgs.nixlore.dev>
-In-Reply-To: <466308@nixpkgs.nixlore.dev>
-References: <466308@nixpkgs.nixlore.dev>
+Subject: Re: nixos/snapserver: Deprecated and broken config options
+Date: Wed, 26 Aug 2026 23:18:45 +0000
+Message-ID: <466173.c5432227049@nixpkgs.nixlore.dev>
+In-Reply-To: <466173@nixpkgs.nixlore.dev>
+References: <466173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/466308#pullrequestreview-4943962152
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/466173#issuecomment-5432227049
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Breaks `ripe-atlas-tools`.
+Sorry for not getting back earlier. I'll defer to @tobim to make that call.
