@@ -1,32 +1,53 @@
-From: "Aliaksandr Samatyia" <41731334+qweered@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmateweather: remove unnecessary deletion of icon-theme.cache
-Date: Wed, 26 Aug 2026 11:27:58 +0000
-Message-ID: <556704.patch.cc451ffb44b5@nixpkgs.nixlore.dev>
-In-Reply-To: <556704@nixpkgs.nixlore.dev>
-References: <556704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npb: init at 1.0.0
+Date: Wed, 26 Aug 2026 11:30:18 +0000
+Message-ID: <556676.r5029849980@nixpkgs.nixlore.dev>
+In-Reply-To: <556676@nixpkgs.nixlore.dev>
+References: <556676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556704/commits/cc451ffb44b500d6b836c27855ca49a9c2f59170
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556676#pullrequestreview-5029849980
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is handled by drop-icon-theme-cache hook
----
- pkgs/by-name/li/libmateweather/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libmateweather/package.nix b/pkgs/by-name/li/libmateweather/package.nix
-index 715c88951512..3fbcd6fd0faa 100644
---- a/pkgs/by-name/li/libmateweather/package.nix
-+++ b/pkgs/by-name/li/libmateweather/package.nix
-@@ -62,8 +62,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "--with-zoneinfo-dir=${tzdata}/share/zoneinfo"
-   ];
- 
--  preFixup = "rm -f $out/share/icons/mate/icon-theme.cache";
--
-   enableParallelBuilding = true;
- 
-   passthru.updateScript = gitUpdater {
+Amazing, thank you for doing this! This PR looks good to me. I believe @yvnth is correct about `strictDeps` here. I also ran this PR on itself as a smoke check.
+
+Expand this for an `npb` report from running this PR on itself.
+## [`npb`](https://github.com/samestep/npb/tree/v1.0.0) · 172bfd4d540eda0a65ec1e090e40295b960e15e5 → 2f364bf6308286fc9665d8ef6c5796e014d006f8
+
+Expand this for a reproducible command.
+```sh
+npb --base 172bfd4d540eda0a65ec1e090e40295b960e15e5 --head ac6b2166e7a9375683b8e98f860f273222337b16 --patch ac6b2166e7a9375683b8e98f860f273222337b16...2f364bf6308286fc9665d8ef6c5796e014d006f8 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+➖ → ✅ · 1 package
+- `npb`
+
+### `aarch64-linux`
+
+➖ → ✅ · 1 package
+- `npb`
+
+### `aarch64-darwin`
+
+➖ → ✅ · 1 package
+- `npb`
+
+@dtomvan @mdaniels5757 I wanted to ping you just as a heads up, since this would supercede #546792.
+
+@pbsds would you be willing to merge this?
+
+Reviewed-by: samestep <samestep@users.noreply.github.com>
