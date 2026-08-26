@@ -1,13 +1,13 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kaidan: 0.14.0 -> 0.16.0
-Date: Wed, 26 Aug 2026 14:42:13 +0000
-Message-ID: <495112.rc3863914735@nixpkgs.nixlore.dev>
-In-Reply-To: <495112.patch.cd325b49aed9@nixpkgs.nixlore.dev>
-References: <495112@nixpkgs.nixlore.dev> <495112.patch.cd325b49aed9@nixpkgs.nixlore.dev>
+Date: Wed, 26 Aug 2026 16:34:18 +0000
+Message-ID: <495112.rc3864754619@nixpkgs.nixlore.dev>
+In-Reply-To: <495112.rc3863914735@nixpkgs.nixlore.dev>
+References: <495112@nixpkgs.nixlore.dev> <495112.rc3863914735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495112#discussion_r3863914735
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495112#discussion_r3864754619
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        add_contact("alice")
 > +        machine.sleep(20)
 
-I remember that sleep calls are not recommended for nixos tests on hydra as they can still be very flaky along wasting CPU time. 
+> Is it possible to do this reducing the number of sleep calls?
 
-Is it possible to do this reducing the number of sleep calls?
+This wait is especially important since adding the contact may take a bit of time. I think `20` is quite reasonable, but I've reduced it to `10`, which also seems to work.
