@@ -1,15 +1,19 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidStudioPackages.beta: 2026.1.3.6 -> 2026.1.4.5
-Date: Wed, 26 Aug 2026 03:50:30 +0000
-Message-ID: <555717.merged.1787716230@nixpkgs.nixlore.dev>
-In-Reply-To: <555717@nixpkgs.nixlore.dev>
-References: <555717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-commonmark: fix version; enable strictDeps, structuredAttrs
+Date: Wed, 26 Aug 2026 03:55:19 +0000
+Message-ID: <555587.r5026615801@nixpkgs.nixlore.dev>
+In-Reply-To: <555587@nixpkgs.nixlore.dev>
+References: <555587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555717
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555587#pullrequestreview-5026615801
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8aabb1618d8d70853b2198422e2b6cd0b74e4980.
+Approved.
+
+diff lgtm
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
