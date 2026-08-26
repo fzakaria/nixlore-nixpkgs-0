@@ -1,72 +1,38 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] spice-gtk: 0.42 -> 0.43; split into spice-glib and spice-gtk
-Date: Wed, 26 Aug 2026 00:28:19 +0000
-Message-ID: <550821.c5418875198@nixpkgs.nixlore.dev>
-In-Reply-To: <550821@nixpkgs.nixlore.dev>
-References: <550821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwarf-fortress-packages.dwarf-fortress-original: 53.15 -> 53.16
+Date: Wed, 26 Aug 2026 03:53:05 +0000
+Message-ID: <550688.r5026605723@nixpkgs.nixlore.dev>
+In-Reply-To: <550688@nixpkgs.nixlore.dev>
+References: <550688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550821#issuecomment-5418875198
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550688#pullrequestreview-5026605723
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+## `nixpkgs-review` result
 
-Command: `nixpkgs-review pr 550821`
-Commit: [`a3932d01b65e7137bc43b43a8f4f10e5812e2606`](https://github.com/NixOS/nixpkgs/commit/a3932d01b65e7137bc43b43a8f4f10e5812e2606) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a3932d01b65e7137bc43b43a8f4f10e5812e2606..pull/550821/head))
-Merge: [`6c705d04a0daaa300c1931ab96565af9175b813e`](https://github.com/NixOS/nixpkgs/commit/6c705d04a0daaa300c1931ab96565af9175b813e)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/32913620753/attempts/1
+Command: `nixpkgs-review pr 550688`
+Commit: `cd2e71a1ffaead88b457f710e8d308caccb63302`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 11 packages built:
+  :fast_forward: 1 package marked as broken and skipped:
 
-- appvm
-- field-monitor
-- gnome-boxes
-- gnome-connections
-- quickemu
-- quickgui
-- remmina
-- spice-glib
-- spice-gtk
-- virt-manager
-- virt-viewer
+- tests.config-nix-unit
 
----
-### `aarch64-linux`
+  :white_check_mark: 4 packages built:
 
-  :white_check_mark: 10 packages built:
+- dfhack (dwarf-fortress-full, dwarf-fortress-packages.dwarf-fortress-full)
+- dwarf-fortress (dwarf-fortress-packages.dwarf-fortress, dwarf-fortress-packages.dwarf-fortress_53_16)
+- dwarf-fortress-packages.dwarf-fortress-original
+- dwarf-therapist (dwarf-fortress-packages.dwarf-therapist)
 
-- appvm
-- field-monitor
-- gnome-boxes
-- gnome-connections
-- quickemu
-- remmina
-- spice-glib
-- spice-gtk
-- virt-manager
-- virt-viewer
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- virt-manager
-
-  :white_check_mark: 6 packages built:
-
-- appvm
-- quickemu
-- remmina
-- spice-glib
-- spice-gtk
-- virt-viewer
+Reviewed-by: numinit <numinit@users.noreply.github.com>
