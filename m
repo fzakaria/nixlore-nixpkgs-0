@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] libheif: 1.23.1 -> 1.23.2
-Date: Wed, 26 Aug 2026 06:41:14 +0000
-Message-ID: <556643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libheif: 1.23.1 -> 1.23.2
+Date: Wed, 26 Aug 2026 06:41:15 +0000
+Message-ID: <556643.patch.3a4d645502c9@nixpkgs.nixlore.dev>
+In-Reply-To: <556643@nixpkgs.nixlore.dev>
+References: <556643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556643/commits/3a4d645502c9e27a040ad6b8d3c68790ebc5f6fd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #556415.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e5adcabacdfcd5517ba95b195c48e78fd0e24bf3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556643
-base-commit: db8f18cd6af33c89e57adb57ec86217895c12b5c
+ pkgs/by-name/li/libheif/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libheif/package.nix b/pkgs/by-name/li/libheif/package.nix
+index 940c3015dfb5..d2ad22f93e1c 100644
+--- a/pkgs/by-name/li/libheif/package.nix
++++ b/pkgs/by-name/li/libheif/package.nix
+@@ -24,7 +24,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libheif";
+-  version = "1.23.1";
++  version = "1.23.2";
+ 
+   outputs = [
+     "bin"
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "strukturag";
+     repo = "libheif";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-o+gQCv/lpRx+IaqpjHACh8ysgl/N4Mo/9zbAI/cnWas=";
++    hash = "sha256-fqz2BfdcnnR5tylKcxM1xESoTRh5WgqvgdsBLJcnySU=";
+   };
+ 
+   nativeBuildInputs = [
