@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] essh: 0.2.8 -> 0.3.3
-Date: Wed, 26 Aug 2026 12:05:20 +0000
-Message-ID: <556379.c5425002395@nixpkgs.nixlore.dev>
-In-Reply-To: <556379@nixpkgs.nixlore.dev>
-References: <556379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodebb: init at 4.15.1
+Date: Wed, 26 Aug 2026 12:06:27 +0000
+Message-ID: <556079.c5425014859@nixpkgs.nixlore.dev>
+In-Reply-To: <556079@nixpkgs.nixlore.dev>
+References: <556079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556379#issuecomment-5425002395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556079#issuecomment-5425014859
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
 
-Command: `nixpkgs-review pr 556379`
-Commit: [`d1ac2b1a476f61d946edb5745bb8793fde27e0b3`](https://github.com/NixOS/nixpkgs/commit/d1ac2b1a476f61d946edb5745bb8793fde27e0b3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d1ac2b1a476f61d946edb5745bb8793fde27e0b3..pull/556379/head))
-Merge: [`a5f4652e57b508d96f1e5d5d53d8fb8561648350`](https://github.com/NixOS/nixpkgs/commit/a5f4652e57b508d96f1e5d5d53d8fb8561648350)
+Command: `nixpkgs-review pr 556079 -p nixosTests.nodebb -p nixosTests.nodebb-redis`
+Commit: [`3b3b8004334c329e7d98680fee05538982d27807`](https://github.com/NixOS/nixpkgs/commit/3b3b8004334c329e7d98680fee05538982d27807) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3b3b8004334c329e7d98680fee05538982d27807..pull/556079/head))
+Merge: [`66211ae0da2e88ee04f57f4b942de436c20f2bf2`](https://github.com/NixOS/nixpkgs/commit/66211ae0da2e88ee04f57f4b942de436c20f2bf2)
 
-Triggered by @coolcuber (35880825)
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/32965672181/attempts/1
+Triggered by @lucasew (15693688)
+Logs: https://github.com/lucasew/nixpkgs-review-gha/actions/runs/32966176120/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
+:white_check_mark: 2 tests built:
 
-- essh
+- nixosTests.nodebb
+- nixosTests.nodebb-redis
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
+:grey_question: 2 packages not supported on this runner:
 
-- essh
+- nixosTests.nodebb
+- nixosTests.nodebb-redis
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+:grey_question: 2 packages not supported on this runner:
 
-- essh
+- nixosTests.nodebb
+- nixosTests.nodebb-redis
