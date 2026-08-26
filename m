@@ -1,19 +1,27 @@
-From: "timothyklim" <timothyklim@users.noreply.github.com>
+From: "ein-shved" <ein-shved@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_23: 23.1.0-rc1 -> 23.1.0
-Date: Wed, 26 Aug 2026 06:56:18 +0000
-Message-ID: <556627.rc3860331036@nixpkgs.nixlore.dev>
-In-Reply-To: <556627.rc3860108469@nixpkgs.nixlore.dev>
-References: <556627@nixpkgs.nixlore.dev> <556627.rc3860108469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yandex-music: 5.63.1 -> 5.116.3
+Date: Wed, 26 Aug 2026 06:57:00 +0000
+Message-ID: <556576.rc3860334808@nixpkgs.nixlore.dev>
+In-Reply-To: <556576.patch.71c07afa0aa8@nixpkgs.nixlore.dev>
+References: <556576@nixpkgs.nixlore.dev> <556576.patch.71c07afa0aa8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556627#discussion_r3860331036
-X-GitHub-Login: timothyklim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556576#discussion_r3860334808
+X-GitHub-Login: ein-shved
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/23/llvm/gnu-install-dirs.patch b/pkgs/development/compilers/llvm/23/llvm/gnu-install-dirs.patch
-> @@ -1,5 +1,4 @@
->  diff --git a/CMakeLists.txt b/CMakeLists.txt
+> diff --git a/pkgs/by-name/ya/yandex-music/package.nix b/pkgs/by-name/ya/yandex-music/package.nix
+> @@ -1,122 +1,78 @@
+> [...]
+>      description = "Personal recommendations, selections for any occasion and new music";
+>      homepage = "https://music.yandex.ru/";
+> -    downloadPage = "https://music.yandex.ru/download/";
+> -    changelog = "https://github.com/cucumber-sp/yandex-music-linux/releases/tag/v${version}";
+> +    downloadPage = "https://desktop.app.music.yandex.net/stable/";
+>      license = lib.licenses.unfree;
+> -    platforms = lib.platforms.linux;
+> +    platforms = [ "x86_64-linux" ];
 
-https://github.com/NixOS/nixpkgs/pull/556627/changes#diff-183decffa13d0d73c8ac314049d97863417e5a337b76ec538779616db82242e3R81
+Are you sure, it won't work on other platforms? I thought it depends on the electron.
