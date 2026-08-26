@@ -1,17 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "euphemism" <euphemism@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] glibc: read a per-DSO resolution-cache note (stat-storm #481620)
-Date: Wed, 26 Aug 2026 13:09:11 +0000
-Message-ID: <535735.c5425775137@nixpkgs.nixlore.dev>
-In-Reply-To: <535735@nixpkgs.nixlore.dev>
-References: <535735@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nub: init at 0.2.3
+Date: Wed, 26 Aug 2026 23:02:19 +0000
+Message-ID: <535802.c5432103001@nixpkgs.nixlore.dev>
+In-Reply-To: <535802@nixpkgs.nixlore.dev>
+References: <535802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535735#issuecomment-5425775137
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535802#issuecomment-5432103001
+X-GitHub-Login: euphemism
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> could a branch with this be cached so more people,
+> Actually nub does provide a [`flake.nix`](https://github.com/nubjs/nub/blob/main/flake.nix) so I think it building from source should be even simpler.
 
-As elaborated in the previous reviews, somebody just needs to do the work of figuring this out with the infra people (it's a lot of compute, it's arguably worth it). Also note we've suggested a way forward that works around the need to patch glibc. There are no unsolvable problems in this PR, it's literally all a matter of doing the work.
+Yes, I was referencing the upstream `flake.nix` when I opened this PR, and almost simultaneously it was updated to build from source instead of pulling binaries. I will get this updated.
