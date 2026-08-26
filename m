@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ngff-zarr: 0.42.1 -> 0.43.0
-Date: Wed, 26 Aug 2026 13:09:26 +0000
-Message-ID: <556712.c5425778256@nixpkgs.nixlore.dev>
-In-Reply-To: <556712@nixpkgs.nixlore.dev>
-References: <556712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: use zstd distribution and bump to 2.1.251
+Date: Wed, 26 Aug 2026 13:10:44 +0000
+Message-ID: <556673.c5425795691@nixpkgs.nixlore.dev>
+In-Reply-To: <556673@nixpkgs.nixlore.dev>
+References: <556673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556712#issuecomment-5425778256
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556673#issuecomment-5425795691
+X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,15 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 556712`
-Commit: `84b80791993f87ba80929ed38b94456a00996da4`
+Command: `nixpkgs-review pr 556673`
+Commit: `456d7f27a1f455da7395a471192d3fb9dad0e189`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 3 packages built:
 
-- python313Packages.multiscale-spatial-image
-- python313Packages.ngff-zarr
-- python314Packages.multiscale-spatial-image
-- python314Packages.ngff-zarr
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
