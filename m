@@ -1,35 +1,34 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Frigate/multiprocessing socket fix
-Date: Wed, 26 Aug 2026 21:19:46 +0000
-Message-ID: <555428.rc3866816124@nixpkgs.nixlore.dev>
-In-Reply-To: <555428.patch.4093442be1fe@nixpkgs.nixlore.dev>
-References: <555428@nixpkgs.nixlore.dev> <555428.patch.4093442be1fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mktxp: 1.2.17 -> 1.2.20
+Date: Wed, 26 Aug 2026 22:38:25 +0000
+Message-ID: <555213.r5035640561@nixpkgs.nixlore.dev>
+In-Reply-To: <555213@nixpkgs.nixlore.dev>
+References: <555213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555428#discussion_r3866816124
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555213#pullrequestreview-5035640561
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
-> @@ -802,5 +802,12 @@ in
-> [...]
->      };
-> +    systemd.tmpfiles.settings = {
-> +      "frigate" = {
-> +        "/tmp/systemd-private-%b-${config.systemd.services.frigate.name}-*/tmp/pymp-*" = {
-> +          x = { };
-> +        };
-> +      };
-> +    };
+Approved.
 
-```suggestion
+Looks good. Verified that upstream build system did change.
 
-    systemd.tmpfiles.settings."frigate" = {
-        # prevent gc of multiprocessing forkserver socket due to default systemd tmpfiles rules
-        "/tmp/systemd-private-%b-${config.systemd.services.frigate.name}-*/tmp/pymp-*".x = { };
-    };
-```
+## `nixpkgs-review` result
 
-the added spacing is intentional
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555213`
+Commit: `18b612e9c65a91f2d1b7224f8df285dc4db5ba78`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mktxp
+- mktxp.dist
+
+Reviewed-by: BonusPlay <BonusPlay@users.noreply.github.com>
