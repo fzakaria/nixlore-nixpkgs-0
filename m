@@ -1,8 +1,8 @@
 From: "rachalaraj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] caelestia-shell: add updateScript
-Date: Wed, 26 Aug 2026 02:54:13 +0000
-Message-ID: <556494.closed.1787712853@nixpkgs.nixlore.dev>
+Date: Wed, 26 Aug 2026 02:57:09 +0000
+Message-ID: <556494.reopened.1787713029@nixpkgs.nixlore.dev>
 In-Reply-To: <556494@nixpkgs.nixlore.dev>
 References: <556494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
