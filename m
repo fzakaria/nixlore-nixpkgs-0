@@ -1,56 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.reolink-aio: 0.21.9 -> 0.21.13
-Date: Wed, 26 Aug 2026 14:20:01 +0000
-Message-ID: <556741.c5426704572@nixpkgs.nixlore.dev>
-In-Reply-To: <556741@nixpkgs.nixlore.dev>
-References: <556741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] yutto: 2.2.0 -> 2.3.0
+Date: Wed, 26 Aug 2026 14:20:13 +0000
+Message-ID: <556743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556741#issuecomment-5426704572
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556743
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 556741`
-Commit: `d0c571f515b4b9e2dff45f083fbd4afb0a959c09`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- tests.home-assistant-components.reolink
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.reolink-aio
-- python314Packages.reolink-aio
-
----
-
-tests.home-assistant-components.reolink
-<pre>tests/conftest.py:153
-  /build/source/tests/conftest.py:153: DeprecationWarning: &#x27;asyncio.set_event_loop_policy&#x27; is deprecated and slated for removal in Python 3.16
-    asyncio.set_event_loop_policy(runner.HassEventLoopPolicy(False))
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
---------------------------- snapshot report summary ----------------------------
-1 snapshot failed. 370 snapshots passed.
-=========================== short test summary info ============================
-FAILED tests/components/reolink/test_diagnostics.py::test_entry_diagnostics - AssertionError: assert [+ received] == [- snapshot]
-    ......
-      ...
-        &#x27;GetIsp&#x27;: dict({
-  -       &#x27;0&#x27;: 6,
-  +       &#x27;0&#x27;: 5,
-  -       &#x27;null&#x27;: 6,
-  +       &#x27;null&#x27;: 5,
-        }),
-      ...
-    })
-================== 1 failed, 189 passed, 2 warnings in 23.16s ==================</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/556743
+base-commit: 86ecbd6057960b285a3d7f73a8a10412d0a6cd1c
