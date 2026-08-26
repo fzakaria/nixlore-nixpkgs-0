@@ -1,15 +1,15 @@
 From: "AdrielVelazquez" <AdrielVelazquez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] antigravity-cli: 1.1.19 -> 1.1.21
-Date: Wed, 26 Aug 2026 11:45:58 +0000
-Message-ID: <556664.c5424800402@nixpkgs.nixlore.dev>
+Date: Wed, 26 Aug 2026 11:46:07 +0000
+Message-ID: <556664.closed.1787744767@nixpkgs.nixlore.dev>
 In-Reply-To: <556664@nixpkgs.nixlore.dev>
 References: <556664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556664#issuecomment-5424800402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556664
 X-GitHub-Login: AdrielVelazquez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm going to close this PR so that the automated builds pick this up properly. If it's still open, sometimes ignores updating.
+Closed without merging.
