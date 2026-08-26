@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: Fix TODOs from #553075
-Date: Wed, 26 Aug 2026 21:17:05 +0000
-Message-ID: <556773.merged.1787779025@nixpkgs.nixlore.dev>
-In-Reply-To: <556773@nixpkgs.nixlore.dev>
-References: <556773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bee: 2.8.1 -> 2.8.2
+Date: Wed, 26 Aug 2026 21:21:05 +0000
+Message-ID: <556795.merged.1787779265@nixpkgs.nixlore.dev>
+In-Reply-To: <556795@nixpkgs.nixlore.dev>
+References: <556795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556773
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556795
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 92859f84bfeba6382a26e34f1525f43e4f74dfeb.
+Merged into master as f833a0a1eee8fa8de5809455106ae5d7cea8f5f3.
