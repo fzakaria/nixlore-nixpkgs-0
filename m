@@ -1,31 +1,24 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ghc: add loongarch64-linux support
-Date: Wed, 26 Aug 2026 09:18:00 +0000
-Message-ID: <556678.rc3861299936@nixpkgs.nixlore.dev>
-In-Reply-To: <556678.patch.a23aa37dcfb1@nixpkgs.nixlore.dev>
-References: <556678@nixpkgs.nixlore.dev> <556678.patch.a23aa37dcfb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] oras: 1.3.0 -> 1.3.3
+Date: Wed, 26 Aug 2026 09:19:12 +0000
+Message-ID: <556681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556678#discussion_r3861299936
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556681
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/ghc-9.10-hadrian-Enable-GHCi-on-all-platforms.patch b/pkgs/development/compilers/ghc/ghc-9.10-hadrian-Enable-GHCi-on-all-platforms.patch
-> @@ -0,0 +1,42 @@
-> [...]
-> +-                anyTargetArch [ ArchX86, ArchX86_64, ArchPPC
-> +-                              , ArchAArch64, ArchS390X
-> +-                              , ArchPPC_64 ELF_V1, ArchPPC_64 ELF_V2
-> +-                              , ArchRISCV64 ]
-> +-                              <*> isArmTarget
-> +-    return $ goodOs && goodArch
-> ++    -- Enable GHCi on all platforms
-> ++    return True
+Bot-based backport to `release-26.05`, triggered by a label in #501585.
 
-Hi,
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Regarding the patches: instead of deleting everything, wouldn't it have been cleaner to simply add loongarch64 ?
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Best Regards
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556681
+base-commit: 6cc4a36af21f1080dd55b7acd0d6c103370b6c4c
