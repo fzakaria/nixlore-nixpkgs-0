@@ -1,15 +1,15 @@
-From: "Masrepus" <Masrepus@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.ha_mcp_tools: Install Python module via Nix instead of UV
-Date: Wed, 26 Aug 2026 05:36:41 +0000
-Message-ID: <556183.c5421077553@nixpkgs.nixlore.dev>
-In-Reply-To: <556183@nixpkgs.nixlore.dev>
-References: <556183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] imagemagick: 7.1.2-29 -> 7.1.2-30
+Date: Wed, 26 Aug 2026 05:38:43 +0000
+Message-ID: <556520.merged.1787722723@nixpkgs.nixlore.dev>
+In-Reply-To: <556520@nixpkgs.nixlore.dev>
+References: <556520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556183#issuecomment-5421077553
-X-GitHub-Login: Masrepus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556520
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Very nice, that was quick! I'm guessing we'd still need to add the Python module to the component's dependencies list, but I'll test it locally to see if that's necessary
+Merged into staging-26.05 as db8f18cd6af33c89e57adb57ec86217895c12b5c.
