@@ -1,23 +1,27 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: use zstd distribution and bump to 2.1.251
-Date: Wed, 26 Aug 2026 17:44:45 +0000
-Message-ID: <556673.r5033254098@nixpkgs.nixlore.dev>
-In-Reply-To: <556673@nixpkgs.nixlore.dev>
-References: <556673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pokego: 0.5.2 -> 0.5.6
+Date: Wed, 26 Aug 2026 17:45:28 +0000
+Message-ID: <556709.rc3865281546@nixpkgs.nixlore.dev>
+In-Reply-To: <556709.patch.170d4908c7be@nixpkgs.nixlore.dev>
+References: <556709@nixpkgs.nixlore.dev> <556709.patch.170d4908c7be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556673#pullrequestreview-5033254098
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556709#discussion_r3865281546
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/po/pokego/package.nix b/pkgs/by-name/po/pokego/package.nix
+> @@ -29,9 +31,10 @@ buildGoModule (finalAttrs: {
+> [...]
+>    postInstall = ''
+> -    installShellCompletion completions/pokego.bash
+> -    installShellCompletion completions/pokego.fish
+> -    installShellCompletion completions/pokego.zsh
+> +    installShellCompletion --cmd pokego \
+> +      --bash <($out/bin/pokego completion bash) \
+> +      --fish <($out/bin/pokego completion fish) \
+> +      --zsh <($out/bin/pokego completion zsh)
 
-Thanks for the PR.  We need to ship both manifest files IMO.  The .zst.json has the checksum of the download for `fetchurl` and the original `manifest.json` should verify the *decompressed* binary.
-
-Keeping only the zst manifest means a regenerated `.zst` upstream would ship silently, and let's be honest, we know that an agent might do something crazy over there someday :)  
-
-If you apply my changes, you also need to re-generate the manifest.*.json files
-
-I'd be happy to close #556625 in favor of this PR, though we could keep the `zst` change independent from a version bump as well? Not sure if that really buys us anything as other bumps would conflict either way I guess...
+Would it be possible to use a pattern like [this](https://github.com/NixOS/nixpkgs/blob/f4f698677b11021a8f84f452e23ae9ef2427bec3/pkgs/by-name/av/avalanche-cli/package.nix#L54-L73) instead?  This setup doesn't allow for cross-compilation if the build platform can't execute binaries built for the host platform.
