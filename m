@@ -1,30 +1,15 @@
-From: "Sergei Volkov" <taranarmo@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] antigravity-cli: add taranarmo as maintainer
-Date: Wed, 26 Aug 2026 07:34:00 +0000
-Message-ID: <556664.patch.834000c071c7@nixpkgs.nixlore.dev>
-In-Reply-To: <556664@nixpkgs.nixlore.dev>
-References: <556664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] release-unfree-redistributable: filter any cuda/nvidia matches
+Date: Wed, 26 Aug 2026 07:35:04 +0000
+Message-ID: <556662.merged.1787729704@nixpkgs.nixlore.dev>
+In-Reply-To: <556662@nixpkgs.nixlore.dev>
+References: <556662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556664/commits/834000c071c743f20ec82773f4c4822ec5148ca2
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556662
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/antigravity-cli/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/an/antigravity-cli/package.nix b/pkgs/by-name/an/antigravity-cli/package.nix
-index e9eb498d40ff..3d99be7caa12 100644
---- a/pkgs/by-name/an/antigravity-cli/package.nix
-+++ b/pkgs/by-name/an/antigravity-cli/package.nix
-@@ -67,6 +67,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       adrielvelazquez
-       u3kkasha
-+      taranarmo
-     ];
-     platforms = lib.attrNames sourceData;
-     mainProgram = "agy";
+Merged into release-26.05 as 30c9b66d114e6df9287cb4a8df0ff6fc6e1503fd.
