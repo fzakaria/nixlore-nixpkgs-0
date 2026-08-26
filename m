@@ -1,49 +1,52 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cbonsai: adopt, enable strictDeps, enable __structuredAttrs & use tag for fetcher
-Date: Wed, 26 Aug 2026 22:23:10 +0000
-Message-ID: <556844@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cbonsai: enable strictDeps & __structuredAttrs, use tag for fetcher, adopt
+Date: Wed, 26 Aug 2026 22:23:11 +0000
+Message-ID: <556844.patch.a1d768735dde@nixpkgs.nixlore.dev>
+In-Reply-To: <556844@nixpkgs.nixlore.dev>
+References: <556844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556844/commits/a1d768735ddede04d36c711e1d25e08b53ed3471
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just adopting the package and enabling a few modern nixpkgs things
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556844
-base-commit: 35bcfb3d4226a9a03ee13ff360d8f692e3edb8ff
+ pkgs/by-name/cb/cbonsai/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cb/cbonsai/package.nix b/pkgs/by-name/cb/cbonsai/package.nix
+index 104b3045a3a1..beda36aebd3b 100644
+--- a/pkgs/by-name/cb/cbonsai/package.nix
++++ b/pkgs/by-name/cb/cbonsai/package.nix
+@@ -11,14 +11,16 @@
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cbonsai";
+   version = "1.4.2";
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitLab {
+     owner = "jallbrit";
+     repo = "cbonsai";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-TZb/5DBdWcl54GoZXxz2xYy9dXq5lmJQsOA3C26tjEU=";
+   };
+ 
++  strictDeps = true;
+   nativeBuildInputs = [
+     pkg-config
+     scdoc
+@@ -32,9 +34,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     description = "Grow bonsai trees in your terminal";
+-    mainProgram = "cbonsai";
+     homepage = "https://gitlab.com/jallbrit/cbonsai";
+     license = lib.licenses.gpl3Only;
++    mainProgram = "cbonsai";
++    maintainers = with lib.maintainers; [ quantenzitrone ];
+     platforms = lib.platforms.unix;
+   };
+ })
