@@ -1,89 +1,136 @@
 From: "quantenzitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] libzippp: init at 7.1-1.10.1
-Date: Wed, 26 Aug 2026 13:40:17 +0000
-Message-ID: <556738.patch.c0014ffc1fd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] gerbera: sort dependencies and options
+Date: Wed, 26 Aug 2026 13:40:18 +0000
+Message-ID: <556738.patch.987af42d0bb9@nixpkgs.nixlore.dev>
 In-Reply-To: <556738@nixpkgs.nixlore.dev>
 References: <556738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556738/commits/c0014ffc1fd434d1e73ce2e90cbd7d50e89f7c19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556738/commits/987af42d0bb91839a9f98a044a9dcaa8b43f4c0a
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Herwig Hochleitner <herwig@bendlas.net>
 ---
- pkgs/by-name/li/libzippp/package.nix | 63 ++++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/li/libzippp/package.nix
+ pkgs/by-name/ge/gerbera/package.nix | 63 +++++++++++++++++++----------
+ 1 file changed, 42 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/by-name/li/libzippp/package.nix b/pkgs/by-name/li/libzippp/package.nix
-new file mode 100644
-index 000000000000..df91e0e520f4
---- /dev/null
-+++ b/pkgs/by-name/li/libzippp/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  libzip,
-+  zlib,
-+  bzip2,
-+  xz,
-+  zstd,
-+  testers,
-+}:
+diff --git a/pkgs/by-name/ge/gerbera/package.nix b/pkgs/by-name/ge/gerbera/package.nix
+index 95d214060029..b69b08ceb63e 100644
+--- a/pkgs/by-name/ge/gerbera/package.nix
++++ b/pkgs/by-name/ge/gerbera/package.nix
+@@ -5,7 +5,12 @@
+   cmake,
+   pkg-config,
+   nixosTests,
+-  # required
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "libzippp";
-+  version = "7.1-1.10.1";
++  # required deps
++  # keep-sorted start case=no numeric=no block=yes
++  fmt,
++  icu77,
++  jsoncpp,
+   libiconv,
+   libupnp,
+   libuuid,
+@@ -13,35 +18,47 @@
+   spdlog,
+   sqlite,
+   zlib,
+-  fmt,
+-  jsoncpp,
+-  icu77,
+-  # options
+-  enableMysql ? false,
+-  libmysqlclient,
+-  enableDuktape ? true,
+-  duktape,
+-  enableCurl ? true,
+-  curl,
+-  enableTaglib ? true,
+-  taglib,
+-  enableLibmagic ? true,
+-  file,
+-  enableLibmatroska ? true,
+-  libmatroska,
+-  libebml,
++  # keep-sorted end
 +
-+  src = fetchFromGitHub {
-+    owner = "ctabin";
-+    repo = "libzippp";
-+    tag = "libzippp-v${finalAttrs.version}";
-+    hash = "sha256-ffX4UuDKMgSYwIecmJnj+XLnjsMwUbK6rraOk0z4Ma8=";
-+  };
++  # optional deps
++  # keep-sorted start case=no numeric=no group_start_regex=["^  enable"] newline_separated=2
+   enableAvcodec ? false,
+   ffmpeg,
+-  enableLibexif ? true,
+-  libexif,
 +
-+  strictDeps = true;
-+  __structuredAttrs = true;
++  enableCurl ? true,
++  curl,
 +
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [
-+    libzip
-+    zlib
-+    bzip2
-+    xz
-+    zstd
-+  ];
++  enableDuktape ? true,
++  duktape,
 +
-+  postPatch = ''
-+    # https://github.com/ctabin/libzippp/issues/243
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail 'VERSION 6.0.0' 'VERSION ${lib.head (lib.splitString "-" finalAttrs.version)}.0'
-+  '';
+   enableExiv2 ? false,
+   exiv2,
 +
-+  cmakeFlags = [
-+    "-DBUILD_SHARED_LIBS=ON"
-+    "-DLIBZIPPP_GNUINSTALLDIRS=ON"
-+  ];
+   enableFFmpegThumbnailer ? false,
+   ffmpegthumbnailer,
 +
-+  passthru = {
-+    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+  };
+   enableInotifyTools ? true,
+   inotify-tools,
+-  wavpack,
 +
-+  meta = {
-+    description = "A C++ wrapper for libzip";
-+    longDescription = ''
-+      libzippp is a simple basic C++ wrapper around the libzip library.
-+      It is meant to be a portable and easy-to-use library for ZIP handling.
-+    '';
-+    homepage = "https://github.com/ctabin/libzippp";
-+    license = lib.licenses.bsd3;
-+    pkgConfigModules = [ "libzippp" ];
-+    platforms = lib.platforms.all;
-+  };
-+})
++  enableLibexif ? true,
++  libexif,
++
++  enableLibmagic ? true,
++  file,
++
++  enableLibmatroska ? true,
++  libmatroska,
++  libebml,
++
++  enableMysql ? false,
++  libmysqlclient,
++
++  enableTaglib ? true,
++  taglib,
++
+   enableWavPack ? false,
++  wavpack,
++  # keep-sorted end
+ }:
+ 
+ let
+@@ -53,6 +70,7 @@ let
+   });
+ 
+   options = [
++    # keep-sorted start case=no numeric=no block=yes
+     {
+       name = "AVCODEC";
+       enable = enableAvcodec;
+@@ -116,6 +134,7 @@ let
+       enable = enableWavPack;
+       packages = [ wavpack ];
+     }
++    # keep-sorted end
+   ];
+ 
+   inherit (lib) flatten;
+@@ -157,6 +176,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    # keep-sorted start case=no numeric=no block=yes
+     libiconv
+     libupnp'
+     libuuid
+@@ -167,6 +187,7 @@ stdenv.mkDerivation (finalAttrs: {
+     fmt
+     jsoncpp
+     icu77
++    # keep-sorted end
+   ]
+   ++ flatten (builtins.catAttrs "packages" (builtins.filter (e: e.enable) options));
+ 
