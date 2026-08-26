@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "timothyklim" <timothyklim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "cups: add `doc` output"
-Date: Wed, 26 Aug 2026 06:00:35 +0000
-Message-ID: <556624.c5421255329@nixpkgs.nixlore.dev>
-In-Reply-To: <556624@nixpkgs.nixlore.dev>
-References: <556624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_23: 23.1.0-rc1 -> 23.1.0
+Date: Wed, 26 Aug 2026 06:01:52 +0000
+Message-ID: <556627.c5421264845@nixpkgs.nixlore.dev>
+In-Reply-To: <556627@nixpkgs.nixlore.dev>
+References: <556627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556624#issuecomment-5421255329
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556627#issuecomment-5421264845
+X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It **is** an annoyingly big rebuild.  Ideas are very welcome.  Just overriding the service's `cups = cfg.package;` didn't work for me either.
+/cc @RossComputerGuy @alyssais
