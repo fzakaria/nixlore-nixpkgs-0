@@ -1,30 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "thbemme" <thbemme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.setupHook: enable structuredAttrs
-Date: Wed, 26 Aug 2026 19:00:45 +0000
-Message-ID: <556806.patch.4deac8ebd87b@nixpkgs.nixlore.dev>
-In-Reply-To: <556806@nixpkgs.nixlore.dev>
-References: <556806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librewolf-unwrapped: 154.0-2 -> 154.0.1-2
+Date: Wed, 26 Aug 2026 19:01:06 +0000
+Message-ID: <556783.c5429798664@nixpkgs.nixlore.dev>
+In-Reply-To: <556783@nixpkgs.nixlore.dev>
+References: <556783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556806/commits/4deac8ebd87b4a10f5d60f209a54ae91dae034e9
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556783#issuecomment-5429798664
+X-GitHub-Login: thbemme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/python/setup-hook.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/interpreters/python/setup-hook.nix b/pkgs/development/interpreters/python/setup-hook.nix
-index 6f1933aaa25d..5c146d84d0f0 100644
---- a/pkgs/development/interpreters/python/setup-hook.nix
-+++ b/pkgs/development/interpreters/python/setup-hook.nix
-@@ -13,6 +13,7 @@ in
- runCommand "python-setup-hook.sh"
-   {
-     strictDeps = true;
-+    __structuredAttrs = true;
-   }
-   ''
-     cp ${hook} $out
+@NixOS/nixpkgs-merge-bot merge
