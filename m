@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alembic: 1.8.8 -> 1.8.12
-Date: Sat, 15 Aug 2026 16:07:30 +0000
-Message-ID: <450978.merged.1786810050@nixpkgs.nixlore.dev>
+Date: Wed, 26 Aug 2026 10:14:57 +0000
+Message-ID: <450978.c5423852477@nixpkgs.nixlore.dev>
 In-Reply-To: <450978@nixpkgs.nixlore.dev>
 References: <450978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450978
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/450978#issuecomment-5423852477
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 702462ea3931f0a7bf925a04ddc4d5b4f76d1ae7.
+FYI, this update regressed the darwin build.  Now it fails because of a cycle between .dev and .lib.  Hydra doesn't show the reason of failure well: https://hydra.nixos.org/job/nixpkgs/unstable/alembic.aarch64-darwin
