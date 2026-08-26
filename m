@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stb: 0-unstable-2026-04-15 -> 0-unstable-2026-11-19
-Date: Wed, 26 Aug 2026 00:36:14 +0000
-Message-ID: <556581.patch.2b40a3e51a08@nixpkgs.nixlore.dev>
-In-Reply-To: <556581@nixpkgs.nixlore.dev>
-References: <556581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] limine: 12.6.0 -> 12.6.1
+Date: Wed, 26 Aug 2026 00:36:54 +0000
+Message-ID: <556582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556581/commits/2b40a3e51a085cd1a100bc1ce9268181b3b3f2fc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556582
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/Limine-Bootloader/Limine/releases/tag/v12.6.1
+Diff: https://github.com/Limine-Bootloader/Limine/compare/v12.6.0...v12.6.1
 
-diff --git a/pkgs/by-name/st/stb/package.nix b/pkgs/by-name/st/stb/package.nix
-index cd3e8b268a66..02476a7238d4 100644
---- a/pkgs/by-name/st/stb/package.nix
-+++ b/pkgs/by-name/st/stb/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "stb";
--  version = "0-unstable-2026-04-15";
-+  version = "0-unstable-2026-11-19";
- 
-   src = fetchFromGitHub {
-     owner = "nothings";
-     repo = "stb";
--    rev = "31c1ad37456438565541f4919958214b6e762fb4";
--    hash = "sha256-m2yNUlA37hDkKQVrQ+R8nufHfW/cXLnMo+n1X1Cyun0=";
-+    rev = "6b5799bae8a1fe3792691ef4b72ae26434c3e799";
-+    hash = "sha256-mfsRj/uWJ6NQpwbndGjHwDwqNomAWgaC+/kVR9nPL98=";
-   };
- 
-   nativeBuildInputs = [ copyPkgconfigItems ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556582
+base-commit: 25358bd3861c6a5d5111bc6f75c05050d8193b9c
