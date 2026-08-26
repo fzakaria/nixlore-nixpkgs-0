@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teavpn2: fix invalid unstable version scheme
-Date: Wed, 26 Aug 2026 18:03:16 +0000
-Message-ID: <556406.merged.1787767396@nixpkgs.nixlore.dev>
-In-Reply-To: <556406@nixpkgs.nixlore.dev>
-References: <556406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot: add package override config
+Date: Wed, 26 Aug 2026 18:03:19 +0000
+Message-ID: <556141.rc3865422077@nixpkgs.nixlore.dev>
+In-Reply-To: <556141.patch.56a41a31b44e@nixpkgs.nixlore.dev>
+References: <556141@nixpkgs.nixlore.dev> <556141.patch.56a41a31b44e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556406
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556141#discussion_r3865422077
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d38b1018ac14b811d65c732b0e2a94c9376a8f9.
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot.nix
+> @@ -176,6 +176,44 @@ in
+> [...]
+>      };
+>  
+> +    package = mkOption {
+> +      type = types.package;
+> +      example = literalExpression ''
+> +        let
+> +          systemd = config.systemd.package;
+> +          disabledAllWith = lib.pipe systemd.override [
+
+Can't you use the `systemdMinimal` package here instead?
