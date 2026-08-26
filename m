@@ -1,24 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyopenjtalk-plus: init at 0.4.1.post9, enable japanese support on piper-tts
-Date: Wed, 26 Aug 2026 12:25:12 +0000
-Message-ID: <556403.rc3862671228@nixpkgs.nixlore.dev>
-In-Reply-To: <556403.rc3854491059@nixpkgs.nixlore.dev>
-References: <556403@nixpkgs.nixlore.dev> <556403.rc3854491059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matter-server: fix service with enableStrictShellChecks enabled
+Date: Wed, 26 Aug 2026 12:28:00 +0000
+Message-ID: <556461.merged.1787747280@nixpkgs.nixlore.dev>
+In-Reply-To: <556461@nixpkgs.nixlore.dev>
+References: <556461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556403#discussion_r3862671228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556461
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/piper-tts/package.nix b/pkgs/by-name/pi/piper-tts/package.nix
-> @@ -83,7 +84,8 @@ python3Packages.buildPythonApplication rec {
->      ]
->      ++ lib.optionals withTrain optional-dependencies.train
->      ++ lib.optionals withHTTP optional-dependencies.http
-> -    ++ lib.optionals withAlignment optional-dependencies.alignment;
-> +    ++ lib.optionals withAlignment optional-dependencies.alignment
-> +    ++ lib.optionals withJapanese optional-dependencies.ja;
-
-I am usually a big fan of sorting stuff. I would say we just keep it like this.
+Merged into master as bc2168e1aaacf426012bfb3d17052390ddb3a222.
