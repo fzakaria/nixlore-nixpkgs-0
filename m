@@ -1,27 +1,41 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ghc: add loongarch64-linux support
-Date: Wed, 26 Aug 2026 20:57:08 +0000
-Message-ID: <556678.rc3866666729@nixpkgs.nixlore.dev>
-In-Reply-To: <556678.rc3866053399@nixpkgs.nixlore.dev>
-References: <556678@nixpkgs.nixlore.dev> <556678.rc3866053399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sandbox-runtime: 0.0.73 -> 0.0.74
+Date: Wed, 26 Aug 2026 21:04:10 +0000
+Message-ID: <556771.c5431092850@nixpkgs.nixlore.dev>
+In-Reply-To: <556771@nixpkgs.nixlore.dev>
+References: <556771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556678#discussion_r3866666729
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556771#issuecomment-5431092850
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-> @@ -353,6 +353,22 @@
-> [...]
->            ]
->  
-> +      # Enable GHCi on LoongArch64 (not in upstream's hardcoded platform list)
-> +      ++ lib.optionals stdenv.targetPlatform.isLoongArch64 [
-> +        (
-> +          if lib.versionOlder version "9.6" then
-> +            null
-> +          else if lib.versionOlder version "9.10" then
+## `nixpkgs-review` result
 
-Sure, done.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 556771`
+Commit: `13369b639888e50645ed13f4e429c43ebdf41756`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sandbox-runtime
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sandbox-runtime
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sandbox-runtime
