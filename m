@@ -1,42 +1,52 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iamdata: 0.1.202608251 -> 0.1.202608261
-Date: Wed, 26 Aug 2026 06:48:22 +0000
-Message-ID: <556646.patch.961f77ebedb2@nixpkgs.nixlore.dev>
-In-Reply-To: <556646@nixpkgs.nixlore.dev>
-References: <556646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usage: 5.1.0 -> 6.4.1
+Date: Wed, 26 Aug 2026 06:49:07 +0000
+Message-ID: <556626.c5421652130@nixpkgs.nixlore.dev>
+In-Reply-To: <556626@nixpkgs.nixlore.dev>
+References: <556626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556646/commits/961f77ebedb23da1b0cd778149de921511e1fa47
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556626#issuecomment-5421652130
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202608251...v0.1.202608261
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202608261
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 556626`
+Commit: [`3c611ebacec08abd894297c255b05a045bebc67b`](https://github.com/NixOS/nixpkgs/commit/3c611ebacec08abd894297c255b05a045bebc67b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3c611ebacec08abd894297c255b05a045bebc67b..pull/556626/head))
+Merge: [`755161329099d489d7cb008ca7a6bfef69213253`](https://github.com/NixOS/nixpkgs/commit/755161329099d489d7cb008ca7a6bfef69213253)
+
+Triggered by @0xgsvs (161702876)
+Logs: https://github.com/0xgsvs/nixpkgs-review-gha/actions/runs/32935858682/attempts/1
+
 ---
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
 
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 5b9241fb3ef8..5ae4cf24b17f 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202608251";
-+  version = "0.1.202608261";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BiObFh1DdHQTadEHjkg5yh2DH/gK1rDAEDD1iI41iG4=";
-+    hash = "sha256-/RaUOjiD7V03Qkjxbw+2J8GECekfY+XSf6bNRxqCrVc=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+- hk
+- mise
+- usage
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- hk
+- mise
+- usage
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 3 packages built:
+
+- hk
+- mise
+- usage
