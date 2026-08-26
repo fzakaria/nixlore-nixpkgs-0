@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mendeley: 2.148.0 -> 2.149.0
-Date: Wed, 26 Aug 2026 12:55:40 +0000
-Message-ID: <556586.merged.1787748940@nixpkgs.nixlore.dev>
-In-Reply-To: <556586@nixpkgs.nixlore.dev>
-References: <556586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npb: init at 1.0.0
+Date: Wed, 26 Aug 2026 13:00:17 +0000
+Message-ID: <556676.merged.1787749217@nixpkgs.nixlore.dev>
+In-Reply-To: <556676@nixpkgs.nixlore.dev>
+References: <556676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556586
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556676
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ada229c0ad49c481593fa9579fbcb1c0ad9c82b1.
+Merged into master as d8cbd1b47180ae1cb1d2a8247a834bd833fd173d.
