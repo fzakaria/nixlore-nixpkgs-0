@@ -1,61 +1,45 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update Request: bbedit: 15.5.5 -> 16.0.3
-Date: Wed, 26 Aug 2026 09:28:31 +0000
-Message-ID: <556684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] oras: 1.3.0 -> 1.3.3
+Date: Wed, 26 Aug 2026 09:28:44 +0000
+Message-ID: <556681.c5423314393@nixpkgs.nixlore.dev>
+In-Reply-To: <556681@nixpkgs.nixlore.dev>
+References: <556681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/556684
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556681#issuecomment-5423314393
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-Please select a version.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
 
-### Package name
+Command: `nixpkgs-review pr 556681`
+Commit: [`48a418b4ecc7703c4c2eb19f41e6edafad7f7872`](https://github.com/NixOS/nixpkgs/commit/48a418b4ecc7703c4c2eb19f41e6edafad7f7872) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/48a418b4ecc7703c4c2eb19f41e6edafad7f7872..pull/556681/head))
+Merge: [`bc00adf85c7301ab4852b487f48cc55da48dffb1`](https://github.com/NixOS/nixpkgs/commit/bc00adf85c7301ab4852b487f48cc55da48dffb1)
 
-bbedit
-
-### Upstream version
-
-16.0.3
-
-### Nixpkgs version
-
-15.5.5
-
-### Changelog
-
-https://www.barebones.com/support/bbedit/notes-16.0.html
-
-### Additional context
-
-tried bumping but the app is flagged due to being modified and being in the nix store (same as #320494), even though `dontFixup` is true
-
-### Notify maintainers
-
-@iedame 
+Triggered by @06kellyjac (9866621)
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/32952418283/attempts/1
 
 ---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- copacetic
+- oras
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/556684
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- copacetic
+- oras
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- copacetic
+- oras
