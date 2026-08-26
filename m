@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jackboykin" <jackboykin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] firefox: select ffmpeg by the libavcodec each browser prefers
-Date: Wed, 26 Aug 2026 20:47:59 +0000
-Message-ID: <554652.rc3866603865@nixpkgs.nixlore.dev>
-In-Reply-To: <554652.patch.91d722aaccbc@nixpkgs.nixlore.dev>
-References: <554652@nixpkgs.nixlore.dev> <554652.patch.91d722aaccbc@nixpkgs.nixlore.dev>
+Date: Wed, 26 Aug 2026 21:03:25 +0000
+Message-ID: <554652.rc3866708813@nixpkgs.nixlore.dev>
+In-Reply-To: <554652.rc3866603865@nixpkgs.nixlore.dev>
+References: <554652@nixpkgs.nixlore.dev> <554652.rc3866603865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554652#discussion_r3866603865
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554652#discussion_r3866708813
+X-GitHub-Login: jackboykin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +      # libavcodec 63: 154 (bug 2057577), uplifted to ESR 153.1 (bug 2057577).
 > +      ffmpegPackage = if lib.versionAtLeast browser.version "153.1" then ffmpeg_9 else ffmpeg_8;
 
-```suggestion
-      # libavcodec 62: 146 (bug 1962139), uplifted to ESR 140.10.2 (bug 2036244).
-      # libavcodec 63: 154 (bug 2057577), uplifted to ESR 153.1 (bug 2057577).
-      ffmpegPackage = if lib.versionAtLeast browser.version "153.1" then ffmpeg_9 else ffmpeg_8;
-```
+140.10.1 adds the `ffmpeg62/` directory, but the runtime linker on that tag still only loads up to `libavcodec.so.61`. `libavcodec.so.62` is added in 140.11
 
-See https://github.com/mozilla-firefox/firefox/commits/FIREFOX_140_10_1esr_RELEASE/
+https://github.com/mozilla-firefox/firefox/blob/FIREFOX_140_10_1esr_RELEASE/dom/media/platforms/ffmpeg/FFmpegRuntimeLinker.cpp#L51
+https://github.com/mozilla-firefox/firefox/blob/FIREFOX_140_11_0esr_RELEASE/dom/media/platforms/ffmpeg/FFmpegRuntimeLinker.cpp#L52
