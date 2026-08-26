@@ -1,15 +1,17 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp: 10408 -> 10586
-Date: Wed, 26 Aug 2026 12:43:13 +0000
-Message-ID: <555499.closed.1787748193@nixpkgs.nixlore.dev>
-In-Reply-To: <555499@nixpkgs.nixlore.dev>
-References: <555499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncspot: 1.3.4 -> 1.4.0
+Date: Wed, 26 Aug 2026 13:26:22 +0000
+Message-ID: <555433.c5425989816@nixpkgs.nixlore.dev>
+In-Reply-To: <555433@nixpkgs.nixlore.dev>
+References: <555433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555499
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555433#issuecomment-5425989816
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3270
