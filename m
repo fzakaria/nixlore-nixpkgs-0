@@ -1,50 +1,17 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "FelixLusseau" <FelixLusseau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.245 -> 2.1.246
-Date: Wed, 26 Aug 2026 05:56:13 +0000
-Message-ID: <556625.c5421224210@nixpkgs.nixlore.dev>
-In-Reply-To: <556625@nixpkgs.nixlore.dev>
-References: <556625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] deezer-desktop: 7.1.300 -> 7.1.310
+Date: Wed, 26 Aug 2026 05:56:50 +0000
+Message-ID: <556565.r5027191033@nixpkgs.nixlore.dev>
+In-Reply-To: <556565@nixpkgs.nixlore.dev>
+References: <556565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556625#issuecomment-5421224210
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556565#pullrequestreview-5027191033
+X-GitHub-Login: FelixLusseau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
-
-Command: `nixpkgs-review pr 556625`
-Commit: [`1c7bd6475789054acc299e42e45e97198352312d`](https://github.com/NixOS/nixpkgs/commit/1c7bd6475789054acc299e42e45e97198352312d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1c7bd6475789054acc299e42e45e97198352312d..pull/556625/head))
-Merge: [`28d3e9af0728306584e933f3f9cc38b864fbe5da`](https://github.com/NixOS/nixpkgs/commit/28d3e9af0728306584e933f3f9cc38b864fbe5da)
-
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/32935687094/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+Reviewed-by: FelixLusseau <FelixLusseau@users.noreply.github.com>
