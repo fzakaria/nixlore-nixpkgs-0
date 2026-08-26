@@ -1,40 +1,64 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "m1-s" <m1-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hareThirdParty.hare-http: 0.26.0.0 -> 0.26.0.1
-Date: Wed, 26 Aug 2026 11:03:27 +0000
-Message-ID: <556580.c5424369438@nixpkgs.nixlore.dev>
-In-Reply-To: <556580@nixpkgs.nixlore.dev>
-References: <556580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/pgbackrest: enable logging to file by default
+Date: Wed, 26 Aug 2026 11:05:53 +0000
+Message-ID: <556699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556580#issuecomment-5424369438
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556699
+X-GitHub-Login: m1-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Depends on #556692 (this PR includes the commit)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+Currently, _most_ of the pgbackrest log output is going to journald:
 
-Command: `nixpkgs-review pr 556580`
-Commit: [`d3d418817e7bc55241ffd9828ed9135a56441338`](https://github.com/NixOS/nixpkgs/commit/d3d418817e7bc55241ffd9828ed9135a56441338) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d3d418817e7bc55241ffd9828ed9135a56441338..pull/556580/head))
-Merge: [`de0e4782c535a79a3eb0b5311c0781fb49f854ec`](https://github.com/NixOS/nixpkgs/commit/de0e4782c535a79a3eb0b5311c0781fb49f854ec)
+1. backup jobs, since each job is its own systemd unit
+2. Synchronous archive-push, a child of the postgresql.service, logs to postgresql's journal.
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/32961048507/attempts/1
+There are two reasons why this PR enables logging to file by default in addition to the existing journal logs:
+
+1. Commands such as a `restore` are usually executed manually. They will log their output to the operators shell whose history may be temporary. Since these are critical operations that are usually executed under pressure, it is nice to have their output permanently saved in a file just in case you ever have to retrace your steps.
+
+2. The async archiver. It runs as a dedicated process under the postgres service. It does not log anything to the console/postgres-journal because the timing of its log messages would not match that of the other log messages in that journal (it is asynchronous). It would just be confusing. Therefore, the pgbackrest implementation silences console output for the async archiver [here](https://github.com/pgbackrest/pgbackrest/blob/908a11a841e85d4e66e4aa551380b52aabfe606f/src/command/archive/push/push.c#L350). For debugging the backup process, these logs are essential. The only way to get them is to have it log to a dedicated file.
+
+This PR enables logging to file by default. The log files need to be accessible by the pgbackrest user as well as the postgresql user since its archive commands write logs as well.
+
+Assisted-by: Claude Code (Claude Opus 5)
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- hareThirdParty.hare-http
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- hareThirdParty.hare-http
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/556699
+base-commit: fb6fd7a04abe09403de90bc7a0a24164775a8a59
