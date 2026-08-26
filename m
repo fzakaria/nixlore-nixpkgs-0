@@ -1,15 +1,29 @@
-From: "rachalaraj" <rachalaraj@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caelestia-shell: add updateScript
-Date: Wed, 26 Aug 2026 02:57:35 +0000
-Message-ID: <556494.closed.1787713055@nixpkgs.nixlore.dev>
-In-Reply-To: <556494@nixpkgs.nixlore.dev>
-References: <556494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sm64ap: init at 0-unstable-2026-07-27
+Date: Wed, 26 Aug 2026 02:57:49 +0000
+Message-ID: <556081.rc3859284153@nixpkgs.nixlore.dev>
+In-Reply-To: <556081.patch.fd7214086778@nixpkgs.nixlore.dev>
+References: <556081@nixpkgs.nixlore.dev> <556081.patch.fd7214086778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556494
-X-GitHub-Login: rachalaraj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556081#discussion_r3859284153
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ix/ixwebsocket/package.nix b/pkgs/by-name/ix/ixwebsocket/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  fetchFromGitHub,
+> +  openssl,
+> +  cmake,
+> +  zlib,
+> +  useTLS ? true,
+> +}:
+> +stdenv.mkDerivation {
+> +  name = "IXWebSocket";
+
+```suggestion
+  pname = "ixwebsocket";
+```
