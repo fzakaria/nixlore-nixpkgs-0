@@ -1,39 +1,49 @@
-From: "Thomas Bemme" <thomas.bemme@gmail.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] librewolf-unwrapped: 154.0-2 -> 154.0.1-2
-Date: Wed, 26 Aug 2026 17:06:08 +0000
-Message-ID: <556783.patch.73a6aa7c625a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] librewolf-unwrapped: switch to fetchFromForgejo
+Date: Wed, 26 Aug 2026 17:06:09 +0000
+Message-ID: <556783.patch.606bc4523a5d@nixpkgs.nixlore.dev>
 In-Reply-To: <556783@nixpkgs.nixlore.dev>
 References: <556783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556783/commits/73a6aa7c625a05acbd0d6e5a249fc30ba35acd28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556783/commits/606bc4523a5da212f2c2033406c91bb2f41f9c02
 X-GitHub-Login: thbemme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Since 154.0.1-2 there are no submodules anymore. When removing the flag
+the fetcher does not use git anymore, at which point the old gitlab
+fetcher fails to download the archive, because the repo is actually
+hosted on forgejo now.
 ---
- pkgs/by-name/li/librewolf-unwrapped/src.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/li/librewolf-unwrapped/src.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/librewolf-unwrapped/src.json b/pkgs/by-name/li/librewolf-unwrapped/src.json
-index f8a454af709b..4445eca55ee4 100644
---- a/pkgs/by-name/li/librewolf-unwrapped/src.json
-+++ b/pkgs/by-name/li/librewolf-unwrapped/src.json
-@@ -1,11 +1,11 @@
+diff --git a/pkgs/by-name/li/librewolf-unwrapped/src.nix b/pkgs/by-name/li/librewolf-unwrapped/src.nix
+index 5270c1821773..44102c80fff4 100644
+--- a/pkgs/by-name/li/librewolf-unwrapped/src.nix
++++ b/pkgs/by-name/li/librewolf-unwrapped/src.nix
+@@ -1,20 +1,19 @@
  {
--  "packageVersion": "154.0-2",
-+  "packageVersion": "154.0.1-2",
-   "source": {
--    "rev": "154.0-2",
--    "hash": "sha256-J7n4xjl6RO9PQD0rMWeB+0EKkZcvopY8GvkM0+WbkM4="
-+    "rev": "154.0.1-2",
-+    "hash": "sha256-cwPJzF9kvbVGAB8lBJSTCoP26k1EKQUKGbngsKmdtt0="
-   },
-   "firefox": {
--    "version": "154.0",
--    "hash": "sha512-p3zWZJgq3WKGgRZ+9ZOb1r8MiUqjgMymb5tfsmWUeHTR6BnUImTx3QfIQ/im3AINomjMqf8eBk/KAZ3pGvm5lg=="
-+    "version": "154.0.1",
-+    "hash": "sha512-kUHjSXjC7L4bJns8xjE2FCYlc0YY5ny7v2U24UJ69m0B8ZhRIA66DbfHFZkfOefV0CAKu54s18FdWKikEbG0Eg=="
-   }
- }
+   lib,
+   fetchurl,
+-  fetchFromGitLab,
++  fetchFromForgejo,
+ }:
+ let
+   src = lib.importJSON ./src.json;
+ in
+ {
+   inherit (src) packageVersion;
+-  source = fetchFromGitLab (
++  source = fetchFromForgejo (
+     src.source
+     // {
+       domain = "librewolf.dev";
+       owner = "librewolf";
+       repo = "source";
+-      fetchSubmodules = true;
+     }
+   );
+   firefox = fetchurl (
