@@ -1,33 +1,17 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "DirectXMan12" <DirectXMan12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_26: 26.8.0 -> 26.8.1
-Date: Wed, 26 Aug 2026 22:12:43 +0000
-Message-ID: <556843.patch.227b7ffc599f@nixpkgs.nixlore.dev>
-In-Reply-To: <556843@nixpkgs.nixlore.dev>
-References: <556843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roon-server: 2.70.1671 -> 2.71.1683
+Date: Wed, 26 Aug 2026 22:13:35 +0000
+Message-ID: <556654.r5035506001@nixpkgs.nixlore.dev>
+In-Reply-To: <556654@nixpkgs.nixlore.dev>
+References: <556654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556843/commits/227b7ffc599fa44b587561f7e0691b56d2d43254
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556654#pullrequestreview-5035506001
+X-GitHub-Login: DirectXMan12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v26.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/web/nodejs/v26.nix b/pkgs/development/web/nodejs/v26.nix
-index c1d93df66a27..182d4b35991e 100644
---- a/pkgs/development/web/nodejs/v26.nix
-+++ b/pkgs/development/web/nodejs/v26.nix
-@@ -23,8 +23,8 @@ let
-       [ ];
- in
- buildNodejs {
--  version = "26.8.0";
--  sha256 = "2287613caa71f9ab8dff4cbec7da32f0fae3e8807a6876a77764acc16d4cca4c";
-+  version = "26.8.1";
-+  sha256 = "d1698832a1a10f050cdda044a3e3d6a748246811e2e7bc89ba9a8bd693dc45f2";
-   patches =
-     (lib.optional (!(stdenv.hostPlatform.emulatorAvailable buildPackages)) (fetchpatch2 {
-       url = "https://raw.githubusercontent.com/buildroot/buildroot/2f0c31bffdb59fb224387e35134a6d5e09a81d57/package/nodejs/nodejs-src/0003-include-obj-name-in-shared-intermediate.patch";
+Reviewed-by: DirectXMan12 <DirectXMan12@users.noreply.github.com>
