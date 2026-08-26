@@ -1,17 +1,15 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vicinae: 0.26.3 -> 0.27.0
-Date: Wed, 26 Aug 2026 18:16:59 +0000
-Message-ID: <556560.r5033734414@nixpkgs.nixlore.dev>
-In-Reply-To: <556560@nixpkgs.nixlore.dev>
-References: <556560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-vandelay: 1.0.8 -> 1.0.9
+Date: Wed, 26 Aug 2026 18:17:58 +0000
+Message-ID: <556705.merged.1787768278@nixpkgs.nixlore.dev>
+In-Reply-To: <556705@nixpkgs.nixlore.dev>
+References: <556705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556560#pullrequestreview-5033734414
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556705
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: leiserfg <leiserfg@users.noreply.github.com>
+Merged into master as 92877cb0922a85e75370e1e80dcaf0095cd69030.
