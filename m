@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] traccar: 6.13.3 -> 6.15.2
-Date: Wed, 26 Aug 2026 02:57:13 +0000
-Message-ID: <556605.patch.bb3bae30a764@nixpkgs.nixlore.dev>
-In-Reply-To: <556605@nixpkgs.nixlore.dev>
-References: <556605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pb: 1.0.0 -> 1.0.1
+Date: Wed, 26 Aug 2026 03:01:03 +0000
+Message-ID: <556594.c5419968991@nixpkgs.nixlore.dev>
+In-Reply-To: <556594@nixpkgs.nixlore.dev>
+References: <556594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556605/commits/bb3bae30a7647b3b8c3f8613e5acdb80f553d67b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556594#issuecomment-5419968991
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/traccar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@aaronjheng wants to merge this PR.
 
-diff --git a/pkgs/by-name/tr/traccar/package.nix b/pkgs/by-name/tr/traccar/package.nix
-index d91f3869b083..0a0f0c91a8c9 100644
---- a/pkgs/by-name/tr/traccar/package.nix
-+++ b/pkgs/by-name/tr/traccar/package.nix
-@@ -6,13 +6,13 @@
- }:
- stdenvNoCC.mkDerivation rec {
-   pname = "traccar";
--  version = "6.13.3";
-+  version = "6.15.2";
-   nativeBuildInputs = [ pkgs.makeWrapper ];
- 
-   src = fetchzip {
-     stripRoot = false;
-     url = "https://github.com/traccar/traccar/releases/download/v${version}/traccar-other-${version}.zip";
--    hash = "sha256-QQJ3+QByXkdfGBPA38F8+sQ72NnRbet6zcD3K82JLbI=";
-+    hash = "sha256-PxZFun5fxe7Y9xU25WfeuxZGodD/vbs2dSqOzkzJgQc=";
-   };
- 
-   installPhase = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aaronjheng is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
