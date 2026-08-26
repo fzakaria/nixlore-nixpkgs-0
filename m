@@ -1,30 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inngest: 1.41.1 -> 1.43.0
+Subject: [PATCH 1/1] arnis: 3.0.0 -> 3.1.0
 Date: Wed, 26 Aug 2026 18:12:35 +0000
-Message-ID: <556788.c5429264484@nixpkgs.nixlore.dev>
-In-Reply-To: <556788@nixpkgs.nixlore.dev>
-References: <556788@nixpkgs.nixlore.dev>
+Message-ID: <556796.patch.b91606441cb5@nixpkgs.nixlore.dev>
+In-Reply-To: <556796@nixpkgs.nixlore.dev>
+References: <556796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556788#issuecomment-5429264484
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556796/commits/b91606441cb5162ad1b3fc5d0594efc8711c4628
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@albertchae wants to merge this PR.
+---
+ pkgs/by-name/ar/arnis/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: albertchae is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: albertchae is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/pkgs/by-name/ar/arnis/package.nix b/pkgs/by-name/ar/arnis/package.nix
+index 90295a807a89..3abde9f40c02 100644
+--- a/pkgs/by-name/ar/arnis/package.nix
++++ b/pkgs/by-name/ar/arnis/package.nix
+@@ -12,16 +12,16 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "arnis";
+-  version = "3.0.0";
++  version = "3.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "louis-e";
+     repo = "arnis";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-mdBicZIHonfVs2r6eNRNdpr8saZ54k1m0czWRqBYvq4=";
++    hash = "sha256-BS+kzgVE3DnFrV1V5FQuKG0cytbFhcLZdJbXNPAvcmc=";
+   };
+ 
+-  cargoHash = "sha256-G0lEKjF9xNF4zs/+yf/8fvZTRZOH6IGud0tpEB86IXE=";
++  cargoHash = "sha256-h8dy4ZdQFY8tYS9fuV4p6FM0IrFFWgJrhM5Dd8L96Yc=";
+ 
+   nativeBuildInputs = [
+     cargo-tauri.hook
