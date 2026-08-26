@@ -1,38 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkg-config{,unwrapped}: enable structuredAttrs
-Date: Wed, 26 Aug 2026 15:46:59 +0000
-Message-ID: <551474.c5427646545@nixpkgs.nixlore.dev>
-In-Reply-To: <551474@nixpkgs.nixlore.dev>
-References: <551474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/36] tcl*: enable strictDeps and structuredAttrs, modernize
+Date: Wed, 26 Aug 2026 15:49:03 +0000
+Message-ID: <551143.rc3864430978@nixpkgs.nixlore.dev>
+In-Reply-To: <551143.patch.194487497c0d@nixpkgs.nixlore.dev>
+References: <551143@nixpkgs.nixlore.dev> <551143.patch.194487497c0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551474#issuecomment-5427646545
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551143#discussion_r3864430978
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sc/scid-vs-pc/package.nix b/pkgs/by-name/sc/scid-vs-pc/package.nix
+> @@ -10,19 +10,18 @@
+> [...]
+> +    url = "mirror://sourceforge/scidvspc/scid_vs_pc-${finalAttrs.version}.tgz";
+>      hash = "sha256-aWN1w46dOW7VMACs8huvUsACtk3ggIS6BZ51BM9k+VM=";
+>    };
+>  
+>    postPatch = ''
+>      substituteInPlace configure Makefile.conf \
+> -      --replace "~/.fonts" "$out/share/fonts/truetype/Scid" \
+> -      --replace "which fc-cache" "false"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 551474 --package tests.pkg-config.defaultPkgConfigPackages.tests-combined --package pkg-config --package tests.pkg-config.defaultPkgConfigPackages.ncurses --package tests.pkg-config.defaultPkgConfigPackages.zlib --package tests.pkg-config.defaultPkgConfigPackages.libssh2 --package pkg-config-unwrapped --package tests.pkg-config.defaultPkgConfigPackages.bzip2 --package tests.pkg-config.defaultPkgConfigPackages.libcurl --package tests.pkg-config.defaultPkgConfigPackages.libidn`
-Commit: `84a004e6e72520dff24137487a0a04a6cc367caf`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.pkg-config.defaultPkgConfigPackages.tests-combined
-
-  :white_check_mark: 8 packages built:
-
-- pkg-config
-- pkg-config-unwrapped
-- tests.pkg-config.defaultPkgConfigPackages.bzip2
-- tests.pkg-config.defaultPkgConfigPackages.libcurl
-- tests.pkg-config.defaultPkgConfigPackages.libidn
-- tests.pkg-config.defaultPkgConfigPackages.libssh2
-- tests.pkg-config.defaultPkgConfigPackages.ncurses
-- tests.pkg-config.defaultPkgConfigPackages.zlib
+not needed anymore?
