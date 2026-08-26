@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] millipixels: 0.23.0 -> 0.24.0
-Date: Sun, 16 Aug 2026 17:59:12 +0000
-Message-ID: <515967.merged.1786903152@nixpkgs.nixlore.dev>
-In-Reply-To: <515967@nixpkgs.nixlore.dev>
-References: <515967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsvg: fix gdk-pixbuf-loader on Darwin
+Date: Wed, 26 Aug 2026 10:05:40 +0000
+Message-ID: <516039.merged.1787738740@nixpkgs.nixlore.dev>
+In-Reply-To: <516039@nixpkgs.nixlore.dev>
+References: <516039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515967
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516039
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f063f3d99cbc2c644474dd3268d81fac96df4b5c.
+Merged into staging as 971e80e94fc2959009f609fb8ccded6421cc9630.
