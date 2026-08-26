@@ -1,15 +1,15 @@
-From: "dhogenson" <dhogenson@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obscura: add aarch64-darwin and x86_64-darwin support
-Date: Wed, 26 Aug 2026 00:31:26 +0000
-Message-ID: <555031.closed.1787704286@nixpkgs.nixlore.dev>
-In-Reply-To: <555031@nixpkgs.nixlore.dev>
-References: <555031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mark: modernize
+Date: Wed, 26 Aug 2026 00:38:56 +0000
+Message-ID: <554701.merged.1787704736@nixpkgs.nixlore.dev>
+In-Reply-To: <554701@nixpkgs.nixlore.dev>
+References: <554701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555031
-X-GitHub-Login: dhogenson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554701
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 99b0af39a0ff8239eedfb2d6b636e91b3795cf97.
