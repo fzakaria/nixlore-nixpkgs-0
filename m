@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-conduit: 0.10.12 -> 0.10.13
-Date: Wed, 26 Aug 2026 12:50:36 +0000
-Message-ID: <556727.patch.18187a03dae8@nixpkgs.nixlore.dev>
-In-Reply-To: <556727@nixpkgs.nixlore.dev>
-References: <556727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] josm: 19555 -> 19613
+Date: Wed, 26 Aug 2026 12:50:50 +0000
+Message-ID: <556728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556727/commits/18187a03dae81db9e7bb8770a996cb34e48ad008
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556728
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-conduit/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #553964.
 
-diff --git a/pkgs/by-name/ma/matrix-conduit/package.nix b/pkgs/by-name/ma/matrix-conduit/package.nix
-index c108a821edec..9debe7777978 100644
---- a/pkgs/by-name/ma/matrix-conduit/package.nix
-+++ b/pkgs/by-name/ma/matrix-conduit/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-conduit";
--  version = "0.10.12";
-+  version = "0.10.13";
- 
-   src = fetchFromGitLab {
-     owner = "famedly";
-     repo = "conduit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OBrbZlrhh8QqAlaC38Y9g2PH5503CzZAf7Kg7Wflgds=";
-+    hash = "sha256-1j3q/n6sC3bIVwbcZfegJQO9WaLPfJWqgibO/XNmj6s=";
-   };
- 
--  cargoHash = "sha256-JN3Vs3Epv1P66EdsFMY5ojVV+a9rrPcW0/7NrEepo78=";
-+  cargoHash = "sha256-YfgvcY1yYwlQuoEl21XEAxDR/SDce+OHhZOzp6tkzR0=";
- 
-   # Conduit enables rusqlite's bundled feature by default, but we'd rather use our copy of SQLite.
-   preBuild = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556728
+base-commit: b35803f4be39044fbe8d0cb9c243e05da6e344d7
