@@ -1,12 +1,12 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-glimmer-typescript: 0-unstable-2025-04-01 -> 0.3.0-tree-sitter-glimmer-typescript-unstable-2025-04-01
-Date: Wed, 26 Aug 2026 08:48:42 +0000
-Message-ID: <556649.c5422867183@nixpkgs.nixlore.dev>
-In-Reply-To: <556649@nixpkgs.nixlore.dev>
-References: <556649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-glimmer-javascript: 0-unstable-2026-05-14 -> 0.2.0-tree-sitter-glimmer-javascript-unstable-2026-05-14
+Date: Wed, 26 Aug 2026 08:49:04 +0000
+Message-ID: <556638.c5422870912@nixpkgs.nixlore.dev>
+In-Reply-To: <556638@nixpkgs.nixlore.dev>
+References: <556638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556649#issuecomment-5422867183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556638#issuecomment-5422870912
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
