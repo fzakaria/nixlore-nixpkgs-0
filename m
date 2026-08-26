@@ -1,11 +1,11 @@
-From: "onurbbr" <onurbbr@users.noreply.github.com>
+From: "amycatgirl" <amycatgirl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_bottles_65.4_=E2=86=92_67.2?=
-Date: Wed, 26 Aug 2026 11:12:34 +0000
-Message-ID: <556700@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_wheelwizard_2.4.11_=E2=86=92_2.5.1?=
+Date: Wed, 26 Aug 2026 11:17:04 +0000
+Message-ID: <556701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/556700
-X-GitHub-Login: onurbbr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/556701
+X-GitHub-Login: amycatgirl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-bottles
+wheelwizard
 
 ### Upstream version
 
-67.2
+2.5.1
 
 ### Nixpkgs version
 
-65.4
+2.4.11
 
 ### Changelog
 
-https://github.com/bottlesdevs/Bottles/compare/65.4...67.2
+https://github.com/TeamWheelWizard/WheelWizard/releases/tag/v2.5.1
 
 ### Additional context
 
@@ -39,7 +39,7 @@ _No response_
 
 
 ---
-
+@DerHalbGrieche
 **Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
 
@@ -58,4 +58,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/556700
+GitHub: https://github.com/NixOS/nixpkgs/issues/556701
