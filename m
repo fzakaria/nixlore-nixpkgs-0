@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matter-server: fix service with enableStrictShellChecks enabled
+Subject: Re: [PATCH 0/1] ovito: set ffmpeg version to 8 to fix build failure
 Date: Wed, 26 Aug 2026 12:28:00 +0000
-Message-ID: <556461.merged.1787747280@nixpkgs.nixlore.dev>
-In-Reply-To: <556461@nixpkgs.nixlore.dev>
-References: <556461@nixpkgs.nixlore.dev>
+Message-ID: <556470.merged.1787747280@nixpkgs.nixlore.dev>
+In-Reply-To: <556470@nixpkgs.nixlore.dev>
+References: <556470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556470
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc2168e1aaacf426012bfb3d17052390ddb3a222.
+Merged into master as f0e4a33083de6e70d6ebdce5bc3ece0e0ba192ce.
