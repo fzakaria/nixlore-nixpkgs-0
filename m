@@ -1,17 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-glimmer-typescript: 0-unstable-2025-04-01 -> 0.3.0-tree-sitter-glimmer-typescript-unstable-2025-04-01
-Date: Wed, 26 Aug 2026 08:43:22 +0000
-Message-ID: <556649.r5028402210@nixpkgs.nixlore.dev>
-In-Reply-To: <556649@nixpkgs.nixlore.dev>
-References: <556649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fscan: 2.2.0 -> 2.2.1
+Date: Wed, 26 Aug 2026 08:43:28 +0000
+Message-ID: <556603.c5422813532@nixpkgs.nixlore.dev>
+In-Reply-To: <556603@nixpkgs.nixlore.dev>
+References: <556603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556649#pullrequestreview-5028402210
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556603#issuecomment-5422813532
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
