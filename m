@@ -1,30 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandora-launcher-unwrapped: 5.3.1 -> 5.5.2
-Date: Wed, 26 Aug 2026 16:06:24 +0000
-Message-ID: <556021.c5427812735@nixpkgs.nixlore.dev>
-In-Reply-To: <556021@nixpkgs.nixlore.dev>
-References: <556021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: split desktop app into t3code-desktop and t3code-cli
+Date: Wed, 26 Aug 2026 16:45:21 +0000
+Message-ID: <555814.c5428231949@nixpkgs.nixlore.dev>
+In-Reply-To: <555814@nixpkgs.nixlore.dev>
+References: <555814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556021#issuecomment-5427812735
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555814#issuecomment-5428231949
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtomvan wants to merge this PR.
+doesn't seem like there's a standard in repo
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: dtomvan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: dtomvan is a maintainer of all touched packages on the master branch.
+bitwarden-cli / bitwarden-desktop
+plex / plex-desktop
+1password-cli/ 1password-gui
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+might be better to do -cli and -gui/desktop and just throw a warning?
