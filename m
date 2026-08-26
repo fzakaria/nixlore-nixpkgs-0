@@ -1,34 +1,51 @@
 From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] delly: update `passthru.tests.simple`
-Date: Wed, 26 Aug 2026 20:22:07 +0000
-Message-ID: <556825.patch.e2fed1195e63@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] delly: add debtquity as maintainer
+Date: Wed, 26 Aug 2026 20:22:08 +0000
+Message-ID: <556825.patch.51177954003e@nixpkgs.nixlore.dev>
 In-Reply-To: <556825@nixpkgs.nixlore.dev>
 References: <556825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556825/commits/e2fed1195e63b8515ba8c0121ae912e664db4ef8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556825/commits/51177954003e1abd5e6d372fe7540f6b8c2dcd81
 X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* since `v2.3.0`, the `call` subcommand was renamed to `sr` (https://github.com/dellytools/delly/releases/tag/v2.3.0)
-
-Related to: #556820
 ---
- pkgs/by-name/de/delly/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/de/delly/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/de/delly/package.nix b/pkgs/by-name/de/delly/package.nix
-index 38ae3f74f5f9..f0ad36fbcb27 100644
+index f0ad36fbcb27..48e5003e30f8 100644
 --- a/pkgs/by-name/de/delly/package.nix
 +++ b/pkgs/by-name/de/delly/package.nix
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru.tests = {
-     simple = runCommand "${finalAttrs.pname}-test" { } ''
-       mkdir $out
--      ${lib.getExe delly} call -g ${delly.src}/example/ref.fa ${delly.src}/example/sr.bam > $out/sr.vcf
-+      ${lib.getExe delly} sr -g ${delly.src}/example/ref.fa ${delly.src}/example/sr.bam > $out/sr.vcf
-       ${lib.getExe delly} lr -g ${delly.src}/example/ref.fa ${delly.src}/example/lr.bam > $out/lr.vcf
-       ${lib.getExe delly} cnv -g ${delly.src}/example/ref.fa -m ${delly.src}/example/map.fa.gz ${delly.src}/example/sr.bam > cnv.vcf
+@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "dellytools";
+     repo = "delly";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-W7qPiwYwTv26XLlBX2ZCTu6HGZrKcb4rlY2DCllm21w=";
+   };
+ 
+@@ -55,8 +55,9 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   meta = {
+-    description = "Structural variant caller for mapped DNA sequenced data";
++    description = "Structural variant discovery by integrated paired-end and split-read analysis";
+     homepage = "https://github.com/dellytools/delly";
++    changelog = "https://github.com/dellytools/delly/releases/tag/${finalAttrs.src.tag}";
+     mainProgram = "delly";
+     license = lib.licenses.bsd3;
+     platforms = lib.platforms.unix;
+@@ -68,5 +69,8 @@ stdenv.mkDerivation (finalAttrs: {
+       split-reads and read-depth to sensitively and accurately delineate
+       genomic rearrangements throughout the genome.
      '';
++    maintainers = with lib.maintainers; [
++      debtquity
++    ];
+   };
+ })
