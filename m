@@ -1,15 +1,21 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "Lunkentuss" <Lunkentuss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shutdown-or-switch: init at 1.1.3
-Date: Tue, 25 Aug 2026 07:25:59 +0000
-Message-ID: <447227.c5406966332@nixpkgs.nixlore.dev>
-In-Reply-To: <447227@nixpkgs.nixlore.dev>
-References: <447227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tfctl: init at 0.16.5
+Date: Wed, 26 Aug 2026 20:12:47 +0000
+Message-ID: <447549.c5430561261@nixpkgs.nixlore.dev>
+In-Reply-To: <447549@nixpkgs.nixlore.dev>
+References: <447549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447227#issuecomment-5406966332
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447549#issuecomment-5430561261
+X-GitHub-Login: Lunkentuss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient I have implemented your changes, can you please have a look?
+> Please make sure to squash your commits
+
+I have now done this and the following:
+
+- Updated to the latest version
+- Use `wrapProgram` instead of subsistuteInPlace for using nixpkgs kubectl
+- Fix vetting errors in CI pipeline
