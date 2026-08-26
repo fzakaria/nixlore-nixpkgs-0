@@ -1,79 +1,43 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] COSMIC stable 1.7.0
-Date: Wed, 26 Aug 2026 15:57:36 +0000
-Message-ID: <556651.c5427733917@nixpkgs.nixlore.dev>
-In-Reply-To: <556651@nixpkgs.nixlore.dev>
-References: <556651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "rust: 1.97.1 -> 1.98.0"
+Date: Wed, 26 Aug 2026 15:58:12 +0000
+Message-ID: <556706.c5427739242@nixpkgs.nixlore.dev>
+In-Reply-To: <556706@nixpkgs.nixlore.dev>
+References: <556706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556651#issuecomment-5427733917
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556706#issuecomment-5427739242
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Seems like this is https://github.com/rust-lang/rust/pull/157205, which introduced libLLVM.dylib into the release tarball, which then shadows our nixpkgs-built `libLLVM.dylib` that's in the nix store when we run our own toolchain. 
 
-## `nixpkgs-review` result
+This patch seems to fix the issue for me by renaming theirs, similar to what they do themselves for linux:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```patch
+diff --git a/pkgs/development/compilers/rust/binary.nix b/pkgs/development/compilers/rust/binary.nix
+index 82643f4a6f41..37d05a550f88 100644
+--- a/pkgs/development/compilers/rust/binary.nix
++++ b/pkgs/development/compilers/rust/binary.nix
+@@ -65,6 +65,21 @@ rec {
+     + lib.optionalString stdenv.hostPlatform.isDarwin ''
+       install_name_tool -change "/usr/lib/libcurl.4.dylib" \
+       "${lib.getLib curl}/lib/libcurl.4.dylib" "$out/bin/cargo"
++
++      if [ -e "$out/lib/libLLVM.dylib" ]; then
++        versioned=libLLVM-rust-bootstrap-${version}.dylib
++        mv "$out/lib/libLLVM.dylib" "$out/lib/$versioned"
++        install_name_tool -id "@rpath/$versioned" "$out/lib/$versioned"
++        find "$out/bin" "$out/lib" -type f \( -perm -0100 -o -name '*.dylib' \) \
++          -exec install_name_tool -change "@rpath/libLLVM.dylib" \
++          "@rpath/$versioned" {} \;
++      fi
+     '';
+ 
+     # The strip tool in cctools 973.0.1 and up appears to break rlibs in the
 
-Command: `nixpkgs-review pr 556651 --extra-nixpkgs-config '{ allowBroken = true; allowUnfree = true; }' --additional-package nixosTests.cosmic-autologin-noxwayland --additional-package nixosTests.cosmic-autologin --additional-package nixosTests.cosmic-noxwayland --additional-package nixosTests.cosmic`
-Commit: `3aaa60d7ee8dfdf219b7ea93077b17af119868bb`
+```
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 tests built:
-
-- nixosTests.cosmic
-- nixosTests.cosmic-autologin
-- nixosTests.cosmic-autologin-noxwayland
-- nixosTests.cosmic-noxwayland
-
-  :white_check_mark: 45 packages built:
-
-- cosmic-app-library
-- cosmic-applets
-- cosmic-bg
-- cosmic-comp
-- cosmic-design-demo
-- cosmic-edit
-- cosmic-ext-applet-caffeine
-- cosmic-ext-applet-external-monitor-brightness
-- cosmic-ext-applet-minimon
-- cosmic-ext-applet-privacy-indicator
-- cosmic-ext-applet-sysinfo
-- cosmic-ext-applet-weather
-- cosmic-ext-calculator
-- cosmic-ext-tweaks
-- cosmic-files
-- cosmic-greeter
-- cosmic-icons
-- cosmic-idle
-- cosmic-initial-setup
-- cosmic-launcher
-- cosmic-monitor
-- cosmic-notifications
-- cosmic-osd
-- cosmic-panel
-- cosmic-player
-- cosmic-randr
-- cosmic-reader
-- cosmic-screenshot
-- cosmic-session
-- cosmic-settings
-- cosmic-settings-daemon
-- cosmic-sound-theme
-- cosmic-store
-- cosmic-term
-- cosmic-wallpapers
-- cosmic-workspaces-epoch
-- examine
-- forecast
-- libcosmicAppHook
-- miro
-- oboete
-- open-scq30
-- quick-webapps
-- tasks
-- xdg-desktop-portal-cosmic
+I think some subtle stuff about the apple-provided LLVM toolchain makes this not an issue in upstream CI.
