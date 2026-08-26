@@ -1,8 +1,8 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sbcl: fix memory envvar name
-Date: Wed, 26 Aug 2026 18:55:04 +0000
-Message-ID: <556758.closed.1787770504@nixpkgs.nixlore.dev>
+Date: Wed, 26 Aug 2026 18:55:08 +0000
+Message-ID: <556758.reopened.1787770508@nixpkgs.nixlore.dev>
 In-Reply-To: <556758@nixpkgs.nixlore.dev>
 References: <556758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
