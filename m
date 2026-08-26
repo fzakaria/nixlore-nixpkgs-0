@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avahi: Do not disable timeout cleanup on watch cleanup
-Date: Wed, 26 Aug 2026 15:13:01 +0000
-Message-ID: <556753.c5427365407@nixpkgs.nixlore.dev>
-In-Reply-To: <556753@nixpkgs.nixlore.dev>
-References: <556753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler: apply LLVM split sections fix unconditionally
+Date: Wed, 26 Aug 2026 15:14:55 +0000
+Message-ID: <556637.c5427382343@nixpkgs.nixlore.dev>
+In-Reply-To: <556637@nixpkgs.nixlore.dev>
+References: <556637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556753#issuecomment-5427365407
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556637#issuecomment-5427382343
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or do we maybe want to update to [0.9-rc5](https://github.com/avahi/avahi/releases/tag/v0.9-rc5) instead?
+The patch here concerns the LLVM backend, but I think Windows uses the NCG backend?
