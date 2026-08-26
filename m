@@ -1,27 +1,22 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ib-async: init at 2.1.0, aeventkit: init at 2.1.0
-Date: Tue, 25 Aug 2026 23:57:48 +0000
-Message-ID: <554478.rc3858542356@nixpkgs.nixlore.dev>
-In-Reply-To: <554478.rc3858235114@nixpkgs.nixlore.dev>
-References: <554478@nixpkgs.nixlore.dev> <554478.rc3858235114@nixpkgs.nixlore.dev>
+Subject: Re: nixos/account-utils: Error message displayed on login
+Date: Wed, 26 Aug 2026 01:18:43 +0000
+Message-ID: <554085.c5419253857@nixpkgs.nixlore.dev>
+In-Reply-To: <554085@nixpkgs.nixlore.dev>
+References: <554085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554478#discussion_r3858542356
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554085#issuecomment-5419253857
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ib-async/default.nix b/pkgs/development/python-modules/ib-async/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    src = fetchPypi {
-> +      inherit (finalAttrs) pname version;
-> +      hash = "sha256-3jnCyl3HsDRPLrqG9J1hQBnSnwYPxOvIpBeJamILVqc=";
-> +    };
-> +    pyproject = true;
-> +    build-system = [ setuptools ];
-> +  });
-> +in
+@LordGrimmauld were you able to reproduce this with the VM configuration? I could simplify it while still demonstrating the bug; I just want to ensure it’s not a NixOS-specific bug before I try to report it upstream.
 
-or did you mean to patch their pyproject.toml on the fly? I think this is less hacky
+{
+  services.homed.enable = true;
+  services.nscd.enable = true;
+  security.account-utils.enable = true;
+  security.pam.services.login.enableGnomeKeyring = true;
+}
