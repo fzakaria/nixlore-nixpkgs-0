@@ -1,13 +1,13 @@
-From: "JonasFranke" <JonasFranke@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalable-cli: init at 1.0.0
-Date: Wed, 26 Aug 2026 08:58:45 +0000
-Message-ID: <556378.c5422977485@nixpkgs.nixlore.dev>
-In-Reply-To: <556378@nixpkgs.nixlore.dev>
-References: <556378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-08-25
+Date: Wed, 26 Aug 2026 09:02:14 +0000
+Message-ID: <556530.c5423014605@nixpkgs.nixlore.dev>
+In-Reply-To: <556530@nixpkgs.nixlore.dev>
+References: <556530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556378#issuecomment-5422977485
-X-GitHub-Login: JonasFranke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556530#issuecomment-5423014605
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 556378`
-Commit: `78415ceec40cbdc9f77190fee07bedf93255111a`
+Command: `nixpkgs-review pr 556530 --package linux_xanmod_latest --package linux_xanmod`
+Commit: `97aa611db2a85a168c1bc2a329b222d5ccfab92a`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- scalable-cli
+- linux_xanmod
+- linux_xanmod_latest
