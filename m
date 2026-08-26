@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vim: 9.2.0782 -> 9.2.1001
-Date: Wed, 26 Aug 2026 01:31:15 +0000
-Message-ID: <547194.merged.1787707875@nixpkgs.nixlore.dev>
-In-Reply-To: <547194@nixpkgs.nixlore.dev>
-References: <547194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-robot: 1.4.0 -> 1.5.0
+Date: Wed, 26 Aug 2026 09:08:28 +0000
+Message-ID: <547145.r5028610219@nixpkgs.nixlore.dev>
+In-Reply-To: <547145@nixpkgs.nixlore.dev>
+References: <547145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547194
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547145#pullrequestreview-5028610219
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 248117914caae61da8ac8ffe4f5f77f986005aaf.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
