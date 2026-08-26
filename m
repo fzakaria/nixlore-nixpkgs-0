@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] Firefox: 154.0 -> 154.0.1
-Date: Wed, 26 Aug 2026 12:24:27 +0000
-Message-ID: <556555.merged.1787747067@nixpkgs.nixlore.dev>
-In-Reply-To: <556555@nixpkgs.nixlore.dev>
-References: <556555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyopenjtalk-plus: init at 0.4.1.post9, enable japanese support on piper-tts
+Date: Wed, 26 Aug 2026 12:25:12 +0000
+Message-ID: <556403.rc3862671228@nixpkgs.nixlore.dev>
+In-Reply-To: <556403.rc3854491059@nixpkgs.nixlore.dev>
+References: <556403@nixpkgs.nixlore.dev> <556403.rc3854491059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556555
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556403#discussion_r3862671228
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as b35803f4be39044fbe8d0cb9c243e05da6e344d7.
+> diff --git a/pkgs/by-name/pi/piper-tts/package.nix b/pkgs/by-name/pi/piper-tts/package.nix
+> @@ -83,7 +84,8 @@ python3Packages.buildPythonApplication rec {
+>      ]
+>      ++ lib.optionals withTrain optional-dependencies.train
+>      ++ lib.optionals withHTTP optional-dependencies.http
+> -    ++ lib.optionals withAlignment optional-dependencies.alignment;
+> +    ++ lib.optionals withAlignment optional-dependencies.alignment
+> +    ++ lib.optionals withJapanese optional-dependencies.ja;
+
+I am usually a big fan of sorting stuff. I would say we just keep it like this.
