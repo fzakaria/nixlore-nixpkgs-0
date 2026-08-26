@@ -1,47 +1,19 @@
-From: "mirkolenz" <mirkolenz@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] claude-code: use zstd distribution and bump to 2.1.251
-Date: Wed, 26 Aug 2026 08:42:51 +0000
-Message-ID: <556673.c5422807159@nixpkgs.nixlore.dev>
-In-Reply-To: <556673@nixpkgs.nixlore.dev>
-References: <556673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fscan: 2.2.0 -> 2.2.1
+Date: Wed, 26 Aug 2026 08:43:13 +0000
+Message-ID: <556603.r5028401087@nixpkgs.nixlore.dev>
+In-Reply-To: <556603@nixpkgs.nixlore.dev>
+References: <556603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556673#issuecomment-5422807159
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556603#pullrequestreview-5028401087
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tested on `aarch64-darwin`
 
-Command: `nixpkgs-review pr 556673`
-Commit: `456d7f27a1f455da7395a471192d3fb9dad0e189`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+Reviewed-by: Misaka13514 <Misaka13514@users.noreply.github.com>
