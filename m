@@ -1,29 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypck: 0.9.14 -> 0.9.15a3
-Date: Wed, 26 Aug 2026 12:02:55 +0000
-Message-ID: <556665.c5424975374@nixpkgs.nixlore.dev>
-In-Reply-To: <556665@nixpkgs.nixlore.dev>
-References: <556665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] actions-languageserver: init at 0.3.61
+Date: Wed, 26 Aug 2026 12:03:52 +0000
+Message-ID: <556714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556665#issuecomment-5424975374
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556714
+X-GitHub-Login: TyceHerrman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Packages `actions-languageserver` 0.3.61, the language server for GitHub Actions workflows. Upstream publishes the Node.js CLI and prebuilt language-server bundle in the npm tarball.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Upstream: https://github.com/actions/languageservices/tree/main/languageserver
 
-Command: `nixpkgs-review pr 556665`
-Commit: `7616c71b4cbaec40f89541d46ce4217d04af67a6`
+This draft overlaps #477307, which currently packages version 0.3.34. This PR provides the current release using the published npm artifact so maintainers can evaluate the alternative implementation.
+
+This pull request was prepared with assistance from OpenAI Codex (GPT-5).
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.pypck
-- python314Packages.pypck
-- tests.home-assistant-components.lcn
+GitHub: https://github.com/NixOS/nixpkgs/pull/556714
+base-commit: 9ed9ac0d8ef70ed3b644211168feffef1b7d837c
