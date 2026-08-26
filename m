@@ -1,27 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ghc: add loongarch64-linux support
-Date: Wed, 26 Aug 2026 09:22:53 +0000
-Message-ID: <556678.rc3861339327@nixpkgs.nixlore.dev>
-In-Reply-To: <556678.rc3861299936@nixpkgs.nixlore.dev>
-References: <556678@nixpkgs.nixlore.dev> <556678.rc3861299936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wapiti: 3.3.1 -> 3.3.2
+Date: Wed, 26 Aug 2026 09:23:23 +0000
+Message-ID: <556663.c5423255510@nixpkgs.nixlore.dev>
+In-Reply-To: <556663@nixpkgs.nixlore.dev>
+References: <556663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556678#discussion_r3861339327
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556663#issuecomment-5423255510
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/ghc-9.10-hadrian-Enable-GHCi-on-all-platforms.patch b/pkgs/development/compilers/ghc/ghc-9.10-hadrian-Enable-GHCi-on-all-platforms.patch
-> @@ -0,0 +1,42 @@
-> [...]
-> +-                anyTargetArch [ ArchX86, ArchX86_64, ArchPPC
-> +-                              , ArchAArch64, ArchS390X
-> +-                              , ArchPPC_64 ELF_V1, ArchPPC_64 ELF_V2
-> +-                              , ArchRISCV64 ]
-> +-                              <*> isArmTarget
-> +-    return $ goodOs && goodArch
-> ++    -- Enable GHCi on all platforms
-> ++    return True
+## `nixpkgs-review` result
 
-If we proceed in this way, someone wishing to add a new architecture might have to modify the patch again. So I think removing the condition entirely would be more beneficial?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 556663`
+Commit: `53a8591a4e4fc32c3f4f20cfb265164191565b56`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wapiti
