@@ -1,19 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.shiboken6-generator: add hook
-Date: Wed, 26 Aug 2026 18:57:24 +0000
-Message-ID: <556388.r5034060551@nixpkgs.nixlore.dev>
-In-Reply-To: <556388@nixpkgs.nixlore.dev>
-References: <556388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-unrar: fix build error
+Date: Wed, 26 Aug 2026 19:05:25 +0000
+Message-ID: <556246.r5034137237@nixpkgs.nixlore.dev>
+In-Reply-To: <556246@nixpkgs.nixlore.dev>
+References: <556246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556388#pullrequestreview-5034060551
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556246#pullrequestreview-5034137237
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good assuming it works as intended, one comment and one nit.
-
-Reviewed-by: ConnorBaker <ConnorBaker@users.noreply.github.com>
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
