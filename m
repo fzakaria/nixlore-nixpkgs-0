@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chainsaw: 2.16.4 -> 2.16.5
-Date: Wed, 26 Aug 2026 06:50:02 +0000
-Message-ID: <556538.r5027503989@nixpkgs.nixlore.dev>
-In-Reply-To: <556538@nixpkgs.nixlore.dev>
-References: <556538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.resend: 2.36.0 -> 2.40.1
+Date: Wed, 26 Aug 2026 06:50:40 +0000
+Message-ID: <556514.r5027508250@nixpkgs.nixlore.dev>
+In-Reply-To: <556514@nixpkgs.nixlore.dev>
+References: <556514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556538#pullrequestreview-5027503989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556514#pullrequestreview-5027508250
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
