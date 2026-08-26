@@ -1,45 +1,70 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wpprobe: 0.12.7 -> 0.12.11
-Date: Wed, 26 Aug 2026 07:07:41 +0000
-Message-ID: <556657.patch.7c56a83fc107@nixpkgs.nixlore.dev>
-In-Reply-To: <556657@nixpkgs.nixlore.dev>
-References: <556657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] anytype: 0.56.1 -> 0.56.5
+Date: Wed, 26 Aug 2026 07:08:05 +0000
+Message-ID: <556648.c5421824138@nixpkgs.nixlore.dev>
+In-Reply-To: <556648@nixpkgs.nixlore.dev>
+References: <556648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556657/commits/7c56a83fc107a0c320dd6ae067238f61fd2e407e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556648#issuecomment-5421824138
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Chocapikk/wpprobe/compare/v0.12.7...v0.12.11
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/Chocapikk/wpprobe/releases/tag/v0.12.11
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 556648`
+Commit: [`a4d7f74dea4dcc62ccbb278b7db9de81255fae29`](https://github.com/NixOS/nixpkgs/commit/a4d7f74dea4dcc62ccbb278b7db9de81255fae29) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a4d7f74dea4dcc62ccbb278b7db9de81255fae29..pull/556648/head))
+Merge: [`1092d97474421b62f5bf649f87126a9d0d880597`](https://github.com/NixOS/nixpkgs/commit/1092d97474421b62f5bf649f87126a9d0d880597)
+
+Triggered by @Adda0 (52529234)
+Logs: https://github.com/Adda0/nixpkgs-review-gha/actions/runs/32940476485/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/6dk3bgryz12c95b81lcxwm28lk5b37r2-anytype-0.56.5 \
+  /nix/store/v9yia2qsl6nxyang02nbymffvnvcgwbx-anytype-heart-0.51.0-rc1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://adda-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    adda-nixpkgs-review-gha.cachix.org-1:Su6AY0Jzes6OsLLrBT/YWh+5fCCn4rfpaUrACh+e9AE=
+  ' \
+  /nix/store/x67p5d6pzb8gss8zf5xhjv5bb0arqsf6-anytype-heart-0.51.0-rc1 \
+  /nix/store/wfgc87f7n4zk6rlcag37ihx605pacjr6-anytype-0.56.5
+```
 ---
- pkgs/by-name/wp/wpprobe/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
 
-diff --git a/pkgs/by-name/wp/wpprobe/package.nix b/pkgs/by-name/wp/wpprobe/package.nix
-index e57f2cfefd50..1da25cb2477d 100644
---- a/pkgs/by-name/wp/wpprobe/package.nix
-+++ b/pkgs/by-name/wp/wpprobe/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "wpprobe";
--  version = "0.12.7";
-+  version = "0.12.11";
- 
-   src = fetchFromGitHub {
-     owner = "Chocapikk";
-     repo = "wpprobe";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OPVu1Kxq/szv01VUKnkWfsxwy3Brz73pz4otkOTjwgk=";
-+    hash = "sha256-DEDbLnQRAYex6OAHoXRHxE6SQ5C/uTznk7klTosiauk=";
-   };
- 
--  vendorHash = "sha256-pAKFrdja+rH0kiJH6hToZwLjE8lLBHFAUCjnCLbgxVo=";
-+  vendorHash = "sha256-0l7n6u2iODxoVR1fIMyUBaQj7cYk0Q5VnXUePaqOHXc=";
- 
-   nativeCheckInputs = [
-     versionCheckHook
+- anytype
+- anytype-heart
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- anytype
+- anytype-heart
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
