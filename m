@@ -1,29 +1,19 @@
 From: "zinzilulo" <zinzilulo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gcc: enable strictDeps
-Date: Wed, 26 Aug 2026 06:38:24 +0000
-Message-ID: <551829.c5421560957@nixpkgs.nixlore.dev>
+Date: Wed, 26 Aug 2026 06:40:00 +0000
+Message-ID: <551829.r5027439539@nixpkgs.nixlore.dev>
 In-Reply-To: <551829@nixpkgs.nixlore.dev>
 References: <551829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551829#issuecomment-5421560957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551829#pullrequestreview-5027439539
 X-GitHub-Login: zinzilulo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The change is straightforward, and I don't see any obvious issues that `strictDeps` would introduce after checking dependencies. I tested the compilers on `aarch64-darwin` and `aarch64-linux`; everything appears to work as expected.
 
-Command: `nixpkgs-review pr 551829 --package gnatPackages.gnatprove --package gcc --package tests.stdenv.tests-stdenv-gcc-stageCompare`
-Commit: `ef9c2659632abe5d8ea1f84d852d85bcbb9b8711`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- gcc
-- gnatPackages.gnatprove
-- tests.stdenv.tests-stdenv-gcc-stageCompare
+Reviewed-by: zinzilulo <zinzilulo@users.noreply.github.com>
