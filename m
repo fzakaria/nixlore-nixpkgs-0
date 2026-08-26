@@ -1,21 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler: apply LLVM split sections fix unconditionally
-Date: Wed, 26 Aug 2026 19:33:05 +0000
-Message-ID: <556637.r5034354627@nixpkgs.nixlore.dev>
-In-Reply-To: <556637@nixpkgs.nixlore.dev>
-References: <556637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vicinae: 0.26.3 -> 0.27.0
+Date: Wed, 26 Aug 2026 19:36:23 +0000
+Message-ID: <556560.c5430175801@nixpkgs.nixlore.dev>
+In-Reply-To: <556560@nixpkgs.nixlore.dev>
+References: <556560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556637#pullrequestreview-5034354627
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556560#issuecomment-5430175801
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@nolight132 wants to merge this PR.
 
-Diff LGTM
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :x: nolight132 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: nolight132 is a maintainer of all touched packages on the master branch.
 
-(I assume it makes no sense to put this through haskell-updates, because we're not testing the LLVM backend there anyway)
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+:x: Pull Request could not be merged (#305350)
