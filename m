@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inngest: 1.41.1 -> 1.43.0
-Date: Wed, 26 Aug 2026 17:25:15 +0000
-Message-ID: <556788.patch.4ae80f275821@nixpkgs.nixlore.dev>
-In-Reply-To: <556788@nixpkgs.nixlore.dev>
-References: <556788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-code: use zstd distribution and bump to 2.1.251
+Date: Wed, 26 Aug 2026 17:25:21 +0000
+Message-ID: <556673.rc3865133570@nixpkgs.nixlore.dev>
+In-Reply-To: <556673.patch.a96171f71f0a@nixpkgs.nixlore.dev>
+References: <556673@nixpkgs.nixlore.dev> <556673.patch.a96171f71f0a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556788/commits/4ae80f2758212ac7f073a3f76690582c3ea45654
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556673#discussion_r3865133570
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inngest/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/cl/claude-code/update.sh b/pkgs/by-name/cl/claude-code/update.sh
+> @@ -9,4 +9,4 @@ BASE_URL="https://downloads.claude.ai/claude-code-releases"
+>  
+>  VERSION="${1:-$(curl -fsSL "$BASE_URL/latest")}"
+>  
+> -curl -fsSL "$BASE_URL/$VERSION/manifest.json" --output manifest.json
+> +curl -fsSL "$BASE_URL/$VERSION/manifest.zst.json" --output manifest.json
 
-diff --git a/pkgs/by-name/in/inngest/package.nix b/pkgs/by-name/in/inngest/package.nix
-index 39ba533076d2..d4dd32159b18 100644
---- a/pkgs/by-name/in/inngest/package.nix
-+++ b/pkgs/by-name/in/inngest/package.nix
-@@ -10,14 +10,14 @@
-   testers,
- }:
- let
--  version = "1.41.1";
-+  version = "1.43.0";
-   websiteRev = "159c0ac611e85ec85ffe0a8c8bf2c4a0330bdb38";
- 
-   src = fetchFromGitHub {
-     owner = "inngest";
-     repo = "inngest";
-     tag = "v${version}";
--    hash = "sha256-vP8If2O3JIF6DDGLar8ovKeFAS1wp0ql1nt5m7rKIuA=";
-+    hash = "sha256-4/xKqjSeRV11kGi7MJFCRmm3+86vxmzj9QEQD144KJk=";
-   };
- 
-   website = fetchFromGitHub {
+```suggestion
+curl -fsSL "$BASE_URL/$VERSION/manifest.json" --output manifest.json
+curl -fsSL "$BASE_URL/$VERSION/manifest.zst.json" --output manifest.zst.json
+```
+We need to save both (1) manifest.json AND (2) manifest.zst.json, because (1) tells us what should actually come out of the zst and (2) is necessary now, too
