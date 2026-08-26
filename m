@@ -1,51 +1,41 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "Holiu618" <165534185+Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcx: 1.1.0 -> 1.2.0
-Date: Wed, 26 Aug 2026 07:11:11 +0000
-Message-ID: <556658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcx: 1.1.0 -> 1.2.0
+Date: Wed, 26 Aug 2026 07:11:12 +0000
+Message-ID: <556658.patch.71414dd10799@nixpkgs.nixlore.dev>
+In-Reply-To: <556658@nixpkgs.nixlore.dev>
+References: <556658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556658/commits/71414dd107991d58ae00f93a23a0025a46831bc6
 X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-gcx: 1.1.0 -> 1.2.0
 Diff: https://github.com/grafana/gcx/compare/v1.1.0...v1.2.0
+
 Changelog: https://github.com/grafana/gcx/releases/tag/v1.2.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556658
-base-commit: 74845caa512e9b6c9d2ebd16348755172a02f5c1
+ pkgs/by-name/gc/gcx/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gc/gcx/package.nix b/pkgs/by-name/gc/gcx/package.nix
+index 3112eeec9031..6524b32bf4ee 100644
+--- a/pkgs/by-name/gc/gcx/package.nix
++++ b/pkgs/by-name/gc/gcx/package.nix
+@@ -9,13 +9,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "gcx";
+-  version = "1.1.0";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "grafana";
+     repo = "gcx";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-RbXa5ZCGOy9TQ/Cm/21JES4C0vl0owsFfLiMlEQ2MfQ=";
++    hash = "sha256-Dlg0HT/tW4+nCHLVZHaQR++sR2DRh+00Ueh8cVVSdyM=";
+   };
+ 
+   vendorHash = "sha256-OvIK8sgWUo3t0+oure7+PpU7SFzbLyppyeaWQtKyZXg=";
