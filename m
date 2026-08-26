@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hareThirdParty.hare-http: 0.26.0.0 -> 0.26.0.1
-Date: Wed, 26 Aug 2026 14:49:12 +0000
-Message-ID: <556580.r5031912038@nixpkgs.nixlore.dev>
-In-Reply-To: <556580@nixpkgs.nixlore.dev>
-References: <556580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencloud: 7.4.0 -> 7.5.0
+Date: Wed, 26 Aug 2026 14:53:14 +0000
+Message-ID: <556698.merged.1787755994@nixpkgs.nixlore.dev>
+In-Reply-To: <556698@nixpkgs.nixlore.dev>
+References: <556698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556580#pullrequestreview-5031912038
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556698
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Merged into master as baeb7d29f91fb9f9475731906848515da6d9ae56.
