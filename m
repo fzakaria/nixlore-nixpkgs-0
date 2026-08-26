@@ -1,12 +1,12 @@
 From: "ak2k" <ak2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pnpmConfigHook: strip pnpm install state from outputs
-Date: Wed, 26 Aug 2026 21:52:41 +0000
-Message-ID: <556271.rc3867018074@nixpkgs.nixlore.dev>
-In-Reply-To: <556271.rc3862411284@nixpkgs.nixlore.dev>
-References: <556271@nixpkgs.nixlore.dev> <556271.rc3862411284@nixpkgs.nixlore.dev>
+Date: Wed, 26 Aug 2026 21:52:43 +0000
+Message-ID: <556271.rc3867018224@nixpkgs.nixlore.dev>
+In-Reply-To: <556271.rc3862412821@nixpkgs.nixlore.dev>
+References: <556271@nixpkgs.nixlore.dev> <556271.rc3862412821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556271#discussion_r3867018074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556271#discussion_r3867018224
 X-GitHub-Login: ak2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
 > @@ -122,3 +121,50 @@ pnpmConfigHook() {
 > [...]
-> +        # then the store path component is "...-node_modules" and no
-> +        # /node_modules/ component exists to anchor on. Anchoring on
-> +        # "${!output}" is not a substitute, since a store path can contain
-> +        # fnmatch metacharacters. Both names are pnpm's own, which is what
-> +        # makes a bare name match safe here.
-> +        find "${!output}" \
-> +            \( -name .modules.yaml -o -name .pnpm-workspace-state-v1.json \) \
-> +            -delete
+> +    done
+> +}
+> +
+> +# dontPnpmConfigure is documented as fully disabling pnpmConfigHook, so it has
+> +# to disable this half too -- a derivation that opts out is not necessarily one
+> +# where deleting files is safe. netbird sets it on its goModules, which is
+> +# fixed-output: a deletion there would change content the declared hash covers.
+> +# dontPnpmStripInstallState opts out of only the strip.
 
-Taken verbatim, thanks.
+Removed.
