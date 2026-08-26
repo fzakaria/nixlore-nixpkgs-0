@@ -1,15 +1,19 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kener,nixos/kener: init at 4.1.2, init module
-Date: Wed, 26 Aug 2026 08:32:54 +0000
-Message-ID: <549506.merged.1787733174@nixpkgs.nixlore.dev>
-In-Reply-To: <549506@nixpkgs.nixlore.dev>
-References: <549506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qaul, qauld: init at 2.0.0-rc.6
+Date: Wed, 26 Aug 2026 10:44:06 +0000
+Message-ID: <549249.rc3861966019@nixpkgs.nixlore.dev>
+In-Reply-To: <549249.patch.8fe3d8e73f16@nixpkgs.nixlore.dev>
+References: <549249@nixpkgs.nixlore.dev> <549249.patch.8fe3d8e73f16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549506
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549249#discussion_r3861966019
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3823fdd4fe3758f532e9d3ba6915af1e3407c8f8.
+> diff --git a/pkgs/by-name/qa/qauld/package.nix b/pkgs/by-name/qa/qauld/package.nix
+
+i think auto update will fail because upstream have cargo lock file in gitignore and iirc updatebot is just coping the lock file from src...
+
+maybe its worth it to open and issue/PR there and have them put the lock file in repo properly
