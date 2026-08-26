@@ -1,49 +1,41 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] opencloud.web: 7.3.0 -> 7.4.0
-Date: Wed, 26 Aug 2026 10:56:33 +0000
-Message-ID: <556698.patch.8bbf224c8701@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] opencloud: 7.4.0 -> 7.5.0
+Date: Wed, 26 Aug 2026 10:56:34 +0000
+Message-ID: <556698.patch.faa1dad9d404@nixpkgs.nixlore.dev>
 In-Reply-To: <556698@nixpkgs.nixlore.dev>
 References: <556698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556698/commits/8bbf224c8701d78b7c67520f8fa57a59915a7758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556698/commits/faa1dad9d404db4d59a00c216f68363811da2e7e
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/opencloud-eu/web/compare/v7.3.0...v7.4.0
+Diff: https://github.com/opencloud-eu/opencloud/compare/v7.4.0...v7.5.0
 
-Changelog: https://github.com/opencloud-eu/web/blob/v7.4.0/CHANGELOG.md
+Changelog: https://github.com/opencloud-eu/opencloud/blob/v7.5.0/CHANGELOG.md
 ---
- pkgs/by-name/op/opencloud/web.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/op/opencloud/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/opencloud/web.nix b/pkgs/by-name/op/opencloud/web.nix
-index 5ad4db8f03a5..f6ab914c9099 100644
---- a/pkgs/by-name/op/opencloud/web.nix
-+++ b/pkgs/by-name/op/opencloud/web.nix
-@@ -10,20 +10,20 @@
- }:
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "opencloud-web";
--  version = "7.3.0";
-+  version = "7.4.0";
+diff --git a/pkgs/by-name/op/opencloud/package.nix b/pkgs/by-name/op/opencloud/package.nix
+index f801ff9a3935..5288e2454db0 100644
+--- a/pkgs/by-name/op/opencloud/package.nix
++++ b/pkgs/by-name/op/opencloud/package.nix
+@@ -28,13 +28,13 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "opencloud";
+-  version = "7.4.0";
++  version = "7.5.0";
  
    src = fetchFromGitHub {
      owner = "opencloud-eu";
-     repo = "web";
+     repo = "opencloud";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-v1VmX3q2YQUd3PvRVVEvDvpsgVcNklflXRXRvtHOuCU=";
-+    hash = "sha256-idoR5R97k5ZfYBh7vboXzg2CdbVX5TBPrpL6s1k9qPA=";
+-    hash = "sha256-/j3aXAzsIWPHNIRcHLlbi6Y53be5d5GBqrVIZCk0bEw=";
++    hash = "sha256-OMQuNfm9xqXaDexuoDRvvSEoEb7hXEMF7ynRU3CawbI=";
    };
  
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_11;
-     fetcherVersion = 4;
--    hash = "sha256-Y/Xz62ZS7pU6WB3dxewfhNI4POW/r/DGodpEy+xw/ww=";
-+    hash = "sha256-h2QNq51GE8qnLsvPhDobzT/8am0jzbW6Mx6tnungY/k=";
-   };
- 
-   nativeBuildInputs = [
+   postPatch = ''
