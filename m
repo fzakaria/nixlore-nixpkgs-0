@@ -1,15 +1,30 @@
-From: "kylerisse" <kylerisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] openrct2: support darwin, add schrobingus as maintainer
-Date: Wed, 26 Aug 2026 01:10:10 +0000
-Message-ID: <551264.c5419192601@nixpkgs.nixlore.dev>
+Date: Wed, 26 Aug 2026 01:43:42 +0000
+Message-ID: <551264.c5419439829@nixpkgs.nixlore.dev>
 In-Reply-To: <551264@nixpkgs.nixlore.dev>
 References: <551264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551264#issuecomment-5419192601
-X-GitHub-Login: kylerisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551264#issuecomment-5419439829
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@kylerisse wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kylerisse is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kylerisse is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
