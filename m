@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpprobe: 0.12.7 -> 0.12.11
-Date: Wed, 26 Aug 2026 08:53:20 +0000
-Message-ID: <556657.c5422917539@nixpkgs.nixlore.dev>
-In-Reply-To: <556657@nixpkgs.nixlore.dev>
-References: <556657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ledger-live-desktop: 4.15.0 -> 4.17.1
+Date: Wed, 26 Aug 2026 08:53:45 +0000
+Message-ID: <556571.r5028486979@nixpkgs.nixlore.dev>
+In-Reply-To: <556571@nixpkgs.nixlore.dev>
+References: <556571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556657#issuecomment-5422917539
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556571#pullrequestreview-5028486979
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 556657`
-Commit: `7c56a83fc107a0c320dd6ae067238f61fd2e407e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wpprobe
+Reviewed-by: andresilva <andresilva@users.noreply.github.com>
