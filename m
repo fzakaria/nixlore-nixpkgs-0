@@ -1,20 +1,17 @@
-From: "BerriJ" <BerriJ@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Change networking.firewall.checkReversePath to "loose"
-Date: Tue, 25 Aug 2026 19:30:45 +0000
-Message-ID: <550306.c5415640585@nixpkgs.nixlore.dev>
-In-Reply-To: <550306@nixpkgs.nixlore.dev>
-References: <550306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-scala: 0.26.0 -> 0.26.2
+Date: Wed, 26 Aug 2026 08:54:21 +0000
+Message-ID: <550427.r5028491982@nixpkgs.nixlore.dev>
+In-Reply-To: <550427@nixpkgs.nixlore.dev>
+References: <550427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550306#issuecomment-5415640585
-X-GitHub-Login: BerriJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550427#pullrequestreview-5028491982
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm okay, no worries I understand your concern. 
-Maybe someone can adjust the test and I can rebase this PR. 
+Approved.
 
-Or maybe I'll find time myself to open another PR to adjust the test myself.
-
-Anyway thank you for reviewing this. I'll keep this updates if there are some news :)
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
