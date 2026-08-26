@@ -1,15 +1,42 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_bottles_65.4_=E2=86=92_67.2?=
-Date: Wed, 26 Aug 2026 18:57:55 +0000
-Message-ID: <556700.reopened.1787770675@nixpkgs.nixlore.dev>
-In-Reply-To: <556700@nixpkgs.nixlore.dev>
-References: <556700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ameba-ls: add updateScript, 0.1.0 -> 0.2.0
+Date: Wed, 26 Aug 2026 18:58:32 +0000
+Message-ID: <556801.c5429769807@nixpkgs.nixlore.dev>
+In-Reply-To: <556801@nixpkgs.nixlore.dev>
+References: <556801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/556700
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556801#issuecomment-5429769807
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 556801`
+Commit: `161574db52bf4c23e551d3dc513d9d2fa7f7a2a7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ameba-ls
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ameba-ls
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ameba-ls
