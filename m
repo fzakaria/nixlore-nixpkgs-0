@@ -1,23 +1,20 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OVMF: fix build for -none-elf targets
-Date: Wed, 26 Aug 2026 09:48:54 +0000
-Message-ID: <556454.rc3861538878@nixpkgs.nixlore.dev>
-In-Reply-To: <556454.rc3859156371@nixpkgs.nixlore.dev>
-References: <556454@nixpkgs.nixlore.dev> <556454.rc3859156371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feishin: bump electron to v43, clean up
+Date: Wed, 26 Aug 2026 10:07:06 +0000
+Message-ID: <556548.c5423764916@nixpkgs.nixlore.dev>
+In-Reply-To: <556548@nixpkgs.nixlore.dev>
+References: <556548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556454#discussion_r3861538878
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556548#issuecomment-5423764916
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/OVMF/default.nix b/pkgs/applications/virtualization/OVMF/default.nix
-> @@ -213,7 +213,7 @@ edk2.mkDerivation projectDscPath (finalAttrs: {
->      "pic"
->      "fortify"
->    ]
-> -  ++ lib.optional stdenv.hostPlatform.isAarch64 "relro";
-> +  ++ lib.optional stdenv.hostPlatform.isNone "relro";
+> Did you try if electron v43/44 works? Last time iirc the maintainer bumped to latest available electron version [jeffvli/feishin#2047](https://github.com/jeffvli/feishin/issues/2047)
 
-I tested building it and aarch64-linux doesn't seem to need it anymore. I'll build again today just to make sure.
+Tested with v43. The package built and launched successfully.
+> yep please split the changes into separate commits
+
+Done
