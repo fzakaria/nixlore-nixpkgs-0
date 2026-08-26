@@ -1,28 +1,19 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vicinae: 0.26.3 -> 0.27.0
-Date: Wed, 26 Aug 2026 21:07:21 +0000
-Message-ID: <556560.c5431125506@nixpkgs.nixlore.dev>
-In-Reply-To: <556560@nixpkgs.nixlore.dev>
-References: <556560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] curl: Fix TODOs from #553075
+Date: Wed, 26 Aug 2026 21:08:18 +0000
+Message-ID: <556773.r5035089209@nixpkgs.nixlore.dev>
+In-Reply-To: <556773@nixpkgs.nixlore.dev>
+References: <556773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556560#issuecomment-5431125506
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556773#pullrequestreview-5035089209
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Changes LGTM
 
-Command: `nixpkgs-review pr 556560`
-Commit: `f13e387d8844e82ca1edc3dc373c7ad5d99d4436`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- numen
-- vicinae
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
