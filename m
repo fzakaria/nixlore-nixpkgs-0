@@ -1,19 +1,21 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalable-cli: init at 1.0.0
-Date: Wed, 26 Aug 2026 03:38:38 +0000
-Message-ID: <556378.r5026537996@nixpkgs.nixlore.dev>
-In-Reply-To: <556378@nixpkgs.nixlore.dev>
-References: <556378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs: bump default version to latest stable release 31.1
+Date: Wed, 26 Aug 2026 03:59:55 +0000
+Message-ID: <556299.r5026634581@nixpkgs.nixlore.dev>
+In-Reply-To: <556299@nixpkgs.nixlore.dev>
+References: <556299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556378#pullrequestreview-5026537996
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556299#pullrequestreview-5026634581
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-nice work. this overall lgtm. few changes.
+I find that hydra also [fails][1] to fetch `src` of Emacs 31.  I have asked hydra admins to restart Emacs 31 jobs in "NixOS Infrastructure" matrix room.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Before merging this PR, we should make sure Emacs 31 `src` has been cached.
+
+[1]: https://hydra.nixos.org/build/343096466
