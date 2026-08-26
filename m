@@ -1,47 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] zigpy-cli: 1.2.1 -> 2.0.0; python3Packages.zha: 2.1.0 -> 2.2.0
-Date: Wed, 26 Aug 2026 21:56:26 +0000
-Message-ID: <556840@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.bellows: 1.0.0 -> 1.0.1
+Date: Wed, 26 Aug 2026 21:56:27 +0000
+Message-ID: <556840.patch.d08dae2b1644@nixpkgs.nixlore.dev>
+In-Reply-To: <556840@nixpkgs.nixlore.dev>
+References: <556840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556840/commits/d08dae2b1644b7706ac785c5f959f639fa4943dd
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/zigpy/bellows/compare/1.0.0...1.0.1
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/zigpy/bellows/releases/tag/1.0.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556840
-base-commit: a22a48243f8dc53c47d57f5b5683fb1057722bb4
+ pkgs/development/python-modules/bellows/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
+index 12ab70b2d445..85c09594a7b6 100644
+--- a/pkgs/development/python-modules/bellows/default.nix
++++ b/pkgs/development/python-modules/bellows/default.nix
+@@ -14,14 +14,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "bellows";
+-  version = "1.0.0";
++  version = "1.0.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "zigpy";
+     repo = "bellows";
+     tag = finalAttrs.version;
+-    hash = "sha256-R9oQ18EjAWkJtVjFDjTo+DV373Up+UFw7+tgCPqre/k=";
++    hash = "sha256-UxvVV0zcBr21l5rgekRHqzNUP+4eg8BGp03czuULYQk=";
+   };
+ 
+   postPatch = ''
