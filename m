@@ -1,27 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/36] tcl*: enable strictDeps and structuredAttrs, modernize
-Date: Wed, 26 Aug 2026 15:49:03 +0000
-Message-ID: <551143.rc3864430978@nixpkgs.nixlore.dev>
-In-Reply-To: <551143.patch.194487497c0d@nixpkgs.nixlore.dev>
-References: <551143@nixpkgs.nixlore.dev> <551143.patch.194487497c0d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkg-config{,unwrapped}: enable structuredAttrs
+Date: Wed, 26 Aug 2026 16:35:06 +0000
+Message-ID: <551474.r5032819884@nixpkgs.nixlore.dev>
+In-Reply-To: <551474@nixpkgs.nixlore.dev>
+References: <551474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551143#discussion_r3864430978
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551474#pullrequestreview-5032819884
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scid-vs-pc/package.nix b/pkgs/by-name/sc/scid-vs-pc/package.nix
-> @@ -10,19 +10,18 @@
-> [...]
-> +    url = "mirror://sourceforge/scidvspc/scid_vs_pc-${finalAttrs.version}.tgz";
->      hash = "sha256-aWN1w46dOW7VMACs8huvUsACtk3ggIS6BZ51BM9k+VM=";
->    };
->  
->    postPatch = ''
->      substituteInPlace configure Makefile.conf \
-> -      --replace "~/.fonts" "$out/share/fonts/truetype/Scid" \
-> -      --replace "which fc-cache" "false"
+Approved.
 
-not needed anymore?
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
