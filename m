@@ -1,51 +1,39 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] intel-compute-runtime: add update script
+Subject: [PATCH 1/1] srt: 1.5.6 -> 1.5.7
 Date: Wed, 26 Aug 2026 15:28:08 +0000
-Message-ID: <556760.patch.86a9593187b6@nixpkgs.nixlore.dev>
-In-Reply-To: <556760@nixpkgs.nixlore.dev>
-References: <556760@nixpkgs.nixlore.dev>
+Message-ID: <556761.patch.1f5f4ac8710c@nixpkgs.nixlore.dev>
+In-Reply-To: <556761@nixpkgs.nixlore.dev>
+References: <556761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556760/commits/86a9593187b6a1868b2a1929a72e224ce36db1f1
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556761/commits/1f5f4ac8710c4475dd10ae87d7bda9c37c477d6f
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Niklas Hambüchen <mail@nh2.me>
 ---
- pkgs/by-name/in/intel-compute-runtime/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/by-name/sr/srt/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/in/intel-compute-runtime/package.nix b/pkgs/by-name/in/intel-compute-runtime/package.nix
-index 47b1adb376e2..6fc4b504c471 100644
---- a/pkgs/by-name/in/intel-compute-runtime/package.nix
-+++ b/pkgs/by-name/in/intel-compute-runtime/package.nix
-@@ -1,13 +1,14 @@
- {
-   lib,
--  stdenv,
--  fetchFromGitHub,
-   cmake,
--  pkg-config,
-+  fetchFromGitHub,
-   intel-gmmlib,
-   intel-graphics-compiler,
-   level-zero,
-   libva,
-+  nix-update-script,
-+  pkg-config,
-+  stdenv,
- }:
+diff --git a/pkgs/by-name/sr/srt/package.nix b/pkgs/by-name/sr/srt/package.nix
+index 7021a2f3b6ab..7330ee82bd43 100644
+--- a/pkgs/by-name/sr/srt/package.nix
++++ b/pkgs/by-name/sr/srt/package.nix
+@@ -10,13 +10,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -74,6 +75,10 @@ stdenv.mkDerivation (finalAttrs: {
-       $out/lib/intel-opencl/libigdrcl.so
-   '';
+   pname = "srt";
+-  version = "1.5.6";
++  version = "1.5.7";
  
-+  passthru = {
-+    updateScript = nix-update-script { extraArgs = [ "--use-github-releases" ]; };
-+  };
-+
-   meta = {
-     description = "Intel Graphics Compute Runtime oneAPI Level Zero and OpenCL, supporting 12th Gen and newer";
-     mainProgram = "ocloc";
+   src = fetchFromGitHub {
+     owner = "Haivision";
+     repo = "srt";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-fdgj6URuMaem+ZVy7D8Hnf2Ev1HindevdvX0xyxCL4M=";
++    hash = "sha256-PMSwAfAafOd3UAfpVb6HD9VJgRtErUxElNPu7rkBC50=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
