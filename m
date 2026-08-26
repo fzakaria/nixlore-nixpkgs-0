@@ -1,15 +1,15 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: roc: update to zig beyond 0.13 and llvm beyond 18
-Date: Wed, 26 Aug 2026 16:47:15 +0000
-Message-ID: <556391.c5428252893@nixpkgs.nixlore.dev>
-In-Reply-To: <556391@nixpkgs.nixlore.dev>
-References: <556391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xonsh: 0.24.1 -> 0.24.2
+Date: Wed, 26 Aug 2026 16:52:15 +0000
+Message-ID: <556486.merged.1787763135@nixpkgs.nixlore.dev>
+In-Reply-To: <556486@nixpkgs.nixlore.dev>
+References: <556486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/556391#issuecomment-5428252893
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556486
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you so much! i very much appreciate it (and especially how quickly you got to it) <3
+Merged into master as cd3344f806dbe98a3b34f78a0c923e009e90c52c.
