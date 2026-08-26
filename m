@@ -1,16 +1,17 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] t3code: bake T3 Connect public identifiers into the web client
-Date: Wed, 26 Aug 2026 21:07:53 +0000
-Message-ID: <555921.c5431130831@nixpkgs.nixlore.dev>
-In-Reply-To: <555921@nixpkgs.nixlore.dev>
-References: <555921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libs-av: init at 0-unstable-2026-07-27
+Date: Wed, 26 Aug 2026 22:10:06 +0000
+Message-ID: <555946.c5431699220@nixpkgs.nixlore.dev>
+In-Reply-To: <555946@nixpkgs.nixlore.dev>
+References: <555946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555921#issuecomment-5431130831
-X-GitHub-Login: repparw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555946#issuecomment-5431699220
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-trying to solve url handling for SSO (google, github)
-~currently works through mail code, still testing rest~ works
+I've updated this PR to be patchable on demand so it can be used to build Gershwin stuff. Apparently that is required to get some of the internals to work properly.
+
+This also means targeting a slightly older version of libsav for the purposes of building Gershwin.
