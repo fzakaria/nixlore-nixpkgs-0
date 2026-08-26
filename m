@@ -1,15 +1,17 @@
-From: "JonasFranke" <JonasFranke@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalable-cli: init at 1.0.0
-Date: Wed, 26 Aug 2026 13:13:52 +0000
-Message-ID: <556378.c5425836815@nixpkgs.nixlore.dev>
-In-Reply-To: <556378@nixpkgs.nixlore.dev>
-References: <556378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-plz: fix darwin build
+Date: Wed, 26 Aug 2026 13:14:09 +0000
+Message-ID: <556111.r5030815257@nixpkgs.nixlore.dev>
+In-Reply-To: <556111@nixpkgs.nixlore.dev>
+References: <556111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556378#issuecomment-5425836815
-X-GitHub-Login: JonasFranke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556111#pullrequestreview-5030815257
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: chrjabs <chrjabs@users.noreply.github.com>
