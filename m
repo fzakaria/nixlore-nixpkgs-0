@@ -1,27 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-swagger: 0.36.4 -> 0.36.5
-Date: Wed, 26 Aug 2026 14:24:23 +0000
-Message-ID: <556570.c5426759708@nixpkgs.nixlore.dev>
-In-Reply-To: <556570@nixpkgs.nixlore.dev>
-References: <556570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gren-format: 1.2.0
+Date: Wed, 26 Aug 2026 14:27:13 +0000
+Message-ID: <556737.r5031661596@nixpkgs.nixlore.dev>
+In-Reply-To: <556737@nixpkgs.nixlore.dev>
+References: <556737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556570#issuecomment-5426759708
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556737#pullrequestreview-5031661596
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+IMHO packages this small and young should not yet be part of nixpkgs. `gren` itself has many stars and has a much longer history, unlike this package.
 
-Command: `nixpkgs-review pr 556570`
-Commit: `35b76958b3ec41a2093c60d149344b632cb41d58`
+My recommendation is that we wait a bit more with the inclusion into nixpkgs. Until then, anyone is free to use the package locally, without this being merged.
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
-
-- go-swagger
+If you're a passerby reading this and you would like to have this package inside nixpkgs, please leave a comment
