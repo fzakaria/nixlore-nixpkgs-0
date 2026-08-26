@@ -1,39 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchurl: enable strictDeps, rework mirrorsFile
-Date: Tue, 25 Aug 2026 18:31:06 +0000
-Message-ID: <552662.c5414935588@nixpkgs.nixlore.dev>
-In-Reply-To: <552662@nixpkgs.nixlore.dev>
-References: <552662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport to release-26.05] {hister,nixos/hister,nixosTests.hister}: init at 0.17.0
+Date: Wed, 26 Aug 2026 00:09:18 +0000
+Message-ID: <552601.closed.1787702958@nixpkgs.nixlore.dev>
+In-Reply-To: <552601@nixpkgs.nixlore.dev>
+References: <552601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552662#issuecomment-5414935588
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552601
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 552662 --package tests.fetchurl`
-Commit: `0cec26e06c8bfb693e4acc26a37ad29eb51c9a13`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- tests.fetchurl.flag-appending-curlOpts
-- tests.fetchurl.flag-appending-curlOptsEnv
-- tests.fetchurl.flag-appending-curlOptsList
-- tests.fetchurl.flag-appending-netrcPhase-curlOpts
-- tests.fetchurl.flag-appending-netrcPhase-curlOptsList
-- tests.fetchurl.hashedMirrors
-- tests.fetchurl.hashedMirrorsFromEnv
-- tests.fetchurl.header
-- tests.fetchurl.multipleHashedMirrors
-- tests.fetchurl.no-skipPostFetch
-- tests.fetchurl.showURLs-urls-mirrors
-- tests.fetchurl.urls-mirrors
-- tests.fetchurl.urls-simple
+Closed without merging.
