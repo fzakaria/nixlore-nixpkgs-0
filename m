@@ -1,75 +1,99 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/fail2ban: add `fail2ban` group for socket access
-Date: Wed, 26 Aug 2026 11:50:02 +0000
-Message-ID: <556710.patch.6960e2c3acd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/prometheus-exporters/fail2ban: use socket group to access socket
+Date: Wed, 26 Aug 2026 11:50:03 +0000
+Message-ID: <556710.patch.5eb437789ff2@nixpkgs.nixlore.dev>
 In-Reply-To: <556710@nixpkgs.nixlore.dev>
 References: <556710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556710/commits/6960e2c3acd89725a11eadfde7bfeaf603eb888d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556710/commits/5eb437789ff26bf020a7c6894a5c26f96bd93169
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2611.section.md | 2 +-
- nixos/modules/services/security/fail2ban.nix      | 8 +++++++-
- nixos/tests/fail2ban.nix                          | 3 +++
- 3 files changed, 11 insertions(+), 2 deletions(-)
+ .../manual/release-notes/rl-2611.section.md   |  2 ++
+ .../monitoring/prometheus/exporters.nix       | 25 -------------------
+ .../prometheus/exporters/fail2ban.nix         |  5 ++--
+ nixos/tests/prometheus-exporters.nix          |  1 -
+ 4 files changed, 5 insertions(+), 28 deletions(-)
 
 diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index c70887a5514a..bf43480d00dd 100644
+index bf43480d00dd..e9fac40696a9 100644
 --- a/nixos/doc/manual/release-notes/rl-2611.section.md
 +++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -280,7 +280,7 @@
+@@ -282,6 +282,8 @@
  
- - `services.gitlab.registry` now uses PostgreSQL as database storage for new installations and supports old installations that use the filesystem as metadata storage. It creates the required PostgreSQL database and user. Users can manually migrate their filesystem based metadata storage. See [GitLab Container Registry Migration to database metadata store](#module-services-gitlab-registry-database-migration).
+ - `services.fail2ban` now supports systemd socket activation via `fail2ban.socket`. The socket is owned by a system group `fail2ban` with mode `0660` (previously owned by the `root` group and had mode `0600`).
  
--- `services.fail2ban` now supports systemd socket activation via `fail2ban.socket`
-+- `services.fail2ban` now supports systemd socket activation via `fail2ban.socket`. The socket is owned by a system group `fail2ban` with mode `0660` (previously owned by the `root` group and had mode `0600`).
- 
++- `services.prometheus.exporters.fail2ban` now runs as `DynamicUser` instead of the `fail2ban-exporter` user.
++
  - Enabling [`services.userborn`](#opt-services.userborn.enable) on a system that was previously managed by the default `update-users-groups.pl` script now imports the legacy state from `/var/lib/nixos/` on the first switch. Locked stub entries are added to `/etc/passwd` and `/etc/group` for every name recorded in `uid-map`/`gid-map` that no longer has a live entry, so a previously-used UID/GID cannot be reassigned to a different user. Subordinate id ranges recorded in `auto-subuid-map` are seeded into the subid files as well. If the import fails, userborn does not start and the user database is left untouched. Inspect `journalctl -u userborn-import-legacy.service`, fix or remove the legacy state, and switch again. The import can be skipped entirely with [`services.userborn.importLegacyState`](#opt-services.userborn.importLegacyState)` = false`.
  
-diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-index 7ab1f4fa49e1..0d4ebc3dd956 100644
---- a/nixos/modules/services/security/fail2ban.nix
-+++ b/nixos/modules/services/security/fail2ban.nix
-@@ -400,7 +400,7 @@ in
-         # Security
-         NoNewPrivileges = true;
-         # Directory
--        RuntimeDirectoryMode = "0750";
-+        RuntimeDirectoryMode = "0755";
-         StateDirectoryMode = "0750";
-         # Sandboxing
-         ProtectSystem = "strict";
-@@ -423,8 +423,14 @@ in
-         ""
-         cfg.daemonSettings.Definition.socket
-       ];
-+      socketConfig = {
-+        SocketGroup = "fail2ban";
-+        SocketMode = "0660";
-+      };
-     };
+ - The `newuidmap` and `newgidmap` security wrappers are now installed with `cap_setuid`/`cap_setgid` file capabilities instead of the setuid-root bit, matching shadow's `--with-fcaps` install mode and other major distributions. Rootless containers (podman, docker-rootless, unprivileged user namespaces) are unaffected. The only behavioural change is that mapping host uid 0 via `/etc/subuid` (which NixOS never configures by default) additionally requires `cap_setfcap`; users who explicitly grant uid 0 in a subuid range can restore the previous behaviour with `security.wrappers.newuidmap.capabilities = lib.mkForce "cap_setuid,cap_setfcap+ep";`.
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index 8748745256e1..60322a3f6b70 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -345,31 +345,6 @@ let
+       services.udev.extraRules = mkIf (name == "smartctl") ''
+         ACTION=="add", SUBSYSTEM=="nvme", KERNEL=="nvme[0-9]*", RUN+="${pkgs.acl}/bin/setfacl -m g:smartctl-exporter-access:rw /dev/$kernel"
+       '';
+-      systemd.services.prometheus-fail2ban-exporter-setup =
+-        mkIf (config.services.fail2ban.enable && name == "fail2ban")
+-          {
+-            description = "Set fail2ban socket ACLs";
+-            after = [ "fail2ban.service" ];
+-            requires = [ "fail2ban.service" ];
+-            before = [ "prometheus-fail2ban-exporter.service" ];
+-            wantedBy = [ "prometheus-fail2ban-exporter.service" ];
+-            path = [
+-              pkgs.acl
+-              pkgs.coreutils
+-            ];
+-            script = ''
+-              while [ ! -S ${conf.fail2banSocket} ]; do
+-                sleep 0.1
+-              done
+-
+-              setfacl -m u:${conf.user}:x $(dirname ${conf.fail2banSocket})
+-              setfacl -m u:${conf.user}:rwx ${conf.fail2banSocket}
+-            '';
+-            serviceConfig = {
+-              Type = "oneshot";
+-              User = "root";
+-            };
+-          };
+       networking.firewall.extraCommands = mkIf (conf.openFirewall && !nftables) (concatStrings [
+         "ip46tables -A nixos-fw ${conf.firewallFilter} "
+         "-m comment --comment ${name}-exporter -j nixos-fw-accept"
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/fail2ban.nix b/nixos/modules/services/monitoring/prometheus/exporters/fail2ban.nix
+index 8e86ccb79605..60bc25f88e2f 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/fail2ban.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/fail2ban.nix
+@@ -59,9 +59,10 @@ in
+   ];
  
-+    users.groups.fail2ban = { };
-+
-     # Defaults for the daemon settings
-     services.fail2ban.daemonSettings.Definition = {
-       logtarget = lib.mkDefault "SYSLOG";
-diff --git a/nixos/tests/fail2ban.nix b/nixos/tests/fail2ban.nix
-index 934319a3939a..2e2accb04e88 100644
---- a/nixos/tests/fail2ban.nix
-+++ b/nixos/tests/fail2ban.nix
-@@ -37,6 +37,9 @@
-     serverVersion = machine.succeed("fail2ban-server -V").rstrip()
-     t.assertEqual(serverVersion, "${pkgs.fail2ban.version}")
- 
-+    # Verify that the socket is reachable via the fail2ban group
-+    machine.succeed("sudo -u nobody -g fail2ban fail2ban-client ping")
-+
-     # Verify that fail2ban-client can communicate with the server
-     machine.succeed("fail2ban-client ping")
- 
+   serviceOpts = {
+-    requires = mkIf config.services.fail2ban.enable [ "prometheus-fail2ban-exporter-setup.service" ];
+     serviceConfig = {
+-      DynamicUser = false;
++      SupplementaryGroups = [
++        config.systemd.sockets.fail2ban.socketConfig.SocketGroup
++      ];
+       ExecStart = ''
+         ${getExe pkgs.prometheus-fail2ban-exporter} \
+           ${optionalString cfg.exitOnError ''--collector.f2b.exit-on-socket-connection-error \''}
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index e6d47c45ccc9..075ec023b109 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -474,7 +474,6 @@ let
+     fail2ban =
+       { ... }:
+       {
+-        testBackend = "nodes"; # setfacl
+         exporterConfig = {
+           enable = true;
+           exitOnError = true;
