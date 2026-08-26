@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [26.05] atomgit-cli: init at 0.7.2
-Date: Tue, 25 Aug 2026 23:32:49 +0000
-Message-ID: <555775.merged.1787700769@nixpkgs.nixlore.dev>
-In-Reply-To: <555775@nixpkgs.nixlore.dev>
-References: <555775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/step-agent init
+Date: Wed, 26 Aug 2026 00:29:37 +0000
+Message-ID: <555971.rc3858673952@nixpkgs.nixlore.dev>
+In-Reply-To: <555971.patch.84da5ad046b7@nixpkgs.nixlore.dev>
+References: <555971@nixpkgs.nixlore.dev> <555971.patch.84da5ad046b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555775
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555971#discussion_r3858673952
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as d16345742379058ef22379d1466c828a1713bd5f.
+> diff --git a/nixos/modules/services/security/step-agent.nix b/nixos/modules/services/security/step-agent.nix
+> @@ -0,0 +1,101 @@
+> +{
+
+Remember to register in `module-list.nix`
