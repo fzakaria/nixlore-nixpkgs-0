@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-container-registry: 4.40.2 -> 4.41.0
-Date: Wed, 26 Aug 2026 17:11:52 +0000
-Message-ID: <554648.c5428531535@nixpkgs.nixlore.dev>
-In-Reply-To: <554648@nixpkgs.nixlore.dev>
-References: <554648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wealthfolio: 3.6.2 -> 3.7.0
+Date: Wed, 26 Aug 2026 18:14:33 +0000
+Message-ID: <554987.merged.1787768073@nixpkgs.nixlore.dev>
+In-Reply-To: <554987@nixpkgs.nixlore.dev>
+References: <554987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554648#issuecomment-5428531535
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554987
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #556785
+Merged into master as b122350f8338b88b029bc556a446e8b077eee97c.
