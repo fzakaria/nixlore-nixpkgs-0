@@ -1,15 +1,15 @@
-From: "peterablehmann" <peterablehmann@users.noreply.github.com>
+From: "maxskokov" <maxskokov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/routinator: Use /var/cache instead of /var/lib by default
-Date: Tue, 25 Aug 2026 18:10:09 +0000
-Message-ID: <545587.c5414665730@nixpkgs.nixlore.dev>
-In-Reply-To: <545587@nixpkgs.nixlore.dev>
-References: <545587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubus: unstable-202-10-17 -> 0-unstable-2025-10-17
+Date: Wed, 26 Aug 2026 20:37:26 +0000
+Message-ID: <545667.c5430818422@nixpkgs.nixlore.dev>
+In-Reply-To: <545667@nixpkgs.nixlore.dev>
+References: <545667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545587#issuecomment-5414665730
-X-GitHub-Login: peterablehmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545667#issuecomment-5430818422
+X-GitHub-Login: maxskokov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, I would prefer not to deviate from upstream so we should wait until the upstream conversation has resolved.
+Hey @mkg20001 checks are all green mind taking a look when you get a chance? Happy to merge if it looks good to you 🙂
