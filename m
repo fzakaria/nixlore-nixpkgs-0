@@ -1,19 +1,27 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "ak2k" <ak2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] feishin: bump electron to v43, clean up
-Date: Wed, 26 Aug 2026 21:46:28 +0000
-Message-ID: <556548.r5035346145@nixpkgs.nixlore.dev>
-In-Reply-To: <556548@nixpkgs.nixlore.dev>
-References: <556548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpmConfigHook: strip pnpm install state from outputs
+Date: Wed, 26 Aug 2026 21:52:41 +0000
+Message-ID: <556271.rc3867018074@nixpkgs.nixlore.dev>
+In-Reply-To: <556271.rc3862411284@nixpkgs.nixlore.dev>
+References: <556271@nixpkgs.nixlore.dev> <556271.rc3862411284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556548#pullrequestreview-5035346145
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556271#discussion_r3867018074
+X-GitHub-Login: ak2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
+> @@ -122,3 +121,50 @@ pnpmConfigHook() {
+> [...]
+> +        # then the store path component is "...-node_modules" and no
+> +        # /node_modules/ component exists to anchor on. Anchoring on
+> +        # "${!output}" is not a substitute, since a store path can contain
+> +        # fnmatch metacharacters. Both names are pnpm's own, which is what
+> +        # makes a bare name match safe here.
+> +        find "${!output}" \
+> +            \( -name .modules.yaml -o -name .pnpm-workspace-state-v1.json \) \
+> +            -delete
 
-LGTM. Tested on aarch64-darwin
-
-Reviewed-by: BatteredBunny <BatteredBunny@users.noreply.github.com>
+Taken verbatim, thanks.
