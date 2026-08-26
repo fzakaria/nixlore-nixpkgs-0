@@ -1,42 +1,31 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: 10.0.0 -> 10.0.1
-Date: Wed, 26 Aug 2026 09:53:05 +0000
-Message-ID: <556620.c5423601401@nixpkgs.nixlore.dev>
-In-Reply-To: <556620@nixpkgs.nixlore.dev>
-References: <556620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages: add deprecation warnings for aliases
+Date: Wed, 26 Aug 2026 09:53:23 +0000
+Message-ID: <556669.c5423605020@nixpkgs.nixlore.dev>
+In-Reply-To: <556669@nixpkgs.nixlore.dev>
+References: <556669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556620#issuecomment-5423601401
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556669#issuecomment-5423605020
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 556620`
-Commit: [`7bc089048ccf5414eabd57e626b433a071902718`](https://github.com/NixOS/nixpkgs/commit/7bc089048ccf5414eabd57e626b433a071902718) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7bc089048ccf5414eabd57e626b433a071902718..pull/556620/head))
-Merge: [`34c40202cce5a5b5e6531e6f3937cc4e788aca70`](https://github.com/NixOS/nixpkgs/commit/34c40202cce5a5b5e6531e6f3937cc4e788aca70)
-
-Triggered by @Mynacol (26695166)
-Logs: https://github.com/Mynacol/nixpkgs-review-gha/actions/runs/32953954822/attempts/1
+Command: `nixpkgs-review pr 556669`
+Commit: `074a903c5b31ef17441c6a414b3778acbc92b5a3`
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- zotero
+  :fast_forward: 1 package blacklisted:
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
+- tests.nixos-functions.nixos-test
 
-- zotero
+  :white_check_mark: 1 package built:
 
----
-### `aarch64-darwin` (sandbox = false)
-:white_check_mark: 1 package built:
-
-- zotero
+- nixpkgs-manual
