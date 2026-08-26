@@ -1,50 +1,49 @@
-From: "jakob1379" <jakob1379@users.noreply.github.com>
+From: "Jakob Stender Guldberg" <jakob1379@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] t3code: 0.0.33 -> 0.0.34
-Date: Wed, 26 Aug 2026 08:50:12 +0000
-Message-ID: <556674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] t3code: 0.0.33 -> 0.0.34
+Date: Wed, 26 Aug 2026 08:50:13 +0000
+Message-ID: <556674.patch.6051b0ffbeb3@nixpkgs.nixlore.dev>
+In-Reply-To: <556674@nixpkgs.nixlore.dev>
+References: <556674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556674/commits/6051b0ffbeb3843342047c732a6afef56e9f2eac
 X-GitHub-Login: jakob1379
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/pingdotgg/t3code/releases/tag/v0.0.34
-Changelog: https://github.com/pingdotgg/t3code/compare/v0.0.33...v0.0.34
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556674
-base-commit: 2700fe2f873dda3b51bdc779acd8ea7685c5b941
+ pkgs/by-name/t3/t3code/unwrapped.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
+index e74cfebc115b..3b822d1629b0 100644
+--- a/pkgs/by-name/t3/t3code/unwrapped.nix
++++ b/pkgs/by-name/t3/t3code/unwrapped.nix
+@@ -37,7 +37,7 @@ stdenv.mkDerivation (
+   in
+   {
+     pname = "t3code-unwrapped";
+-    version = "0.0.33";
++    version = "0.0.34";
+     strictDeps = true;
+     __structuredAttrs = true;
+ 
+@@ -45,7 +45,7 @@ stdenv.mkDerivation (
+       owner = "pingdotgg";
+       repo = "t3code";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-qZi9hMGzqpmnpqvvVtsQvkZIiVqTgOMWv1y15MiSAYg=";
++      hash = "sha256-dS9sDlvepbQe8ATAU/DANGcyBk+BX2mxPaoljeIUn48=";
+     };
+ 
+     postPatch = ''
+@@ -93,7 +93,7 @@ stdenv.mkDerivation (
+         ;
+ 
+       fetcherVersion = 4;
+-      hash = "sha256-i/K5bj7CS7PGIX5hfayxAJ7ngNib92w3SDKGXTVWccA=";
++      hash = "sha256-y/sJIluwbn65APmJ2p07FK1ScXpetCloTHtQzZMchDU=";
+     };
+ 
+     preBuild = ''
