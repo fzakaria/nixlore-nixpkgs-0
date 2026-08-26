@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dorion: 6.12.2 -> 6.13.0
-Date: Wed, 26 Aug 2026 01:06:49 +0000
-Message-ID: <547359.merged.1787706409@nixpkgs.nixlore.dev>
-In-Reply-To: <547359@nixpkgs.nixlore.dev>
-References: <547359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-vhdl: 1.5.0-unstable-2026-06-06 -> 1.5.0-unstable-2026-08-10
+Date: Wed, 26 Aug 2026 09:11:05 +0000
+Message-ID: <547395.r5028631772@nixpkgs.nixlore.dev>
+In-Reply-To: <547395@nixpkgs.nixlore.dev>
+References: <547395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547359
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547395#pullrequestreview-5028631772
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71940ae1878a5f2a08424e1942fe41de91b619f1.
+Approved.
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
