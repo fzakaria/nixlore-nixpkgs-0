@@ -1,54 +1,30 @@
-From: "fin444" <fin444@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] niri-sidebar: init at 0.4.0
-Date: Wed, 26 Aug 2026 00:10:00 +0000
-Message-ID: <556573.patch.be7136282d3d@nixpkgs.nixlore.dev>
-In-Reply-To: <556573@nixpkgs.nixlore.dev>
-References: <556573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2026-08-13 -> 0-unstable-2026-08-24
+Date: Wed, 26 Aug 2026 00:12:17 +0000
+Message-ID: <556563.c5418758734@nixpkgs.nixlore.dev>
+In-Reply-To: <556563@nixpkgs.nixlore.dev>
+References: <556563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556573/commits/be7136282d3dab31e3192dde0478d62b6fa8dbc7
-X-GitHub-Login: fin444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556563#issuecomment-5418758734
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/niri-sidebar/package.nix | 29 ++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
- create mode 100644 pkgs/by-name/ni/niri-sidebar/package.nix
+@otavio wants to merge this PR.
 
-diff --git a/pkgs/by-name/ni/niri-sidebar/package.nix b/pkgs/by-name/ni/niri-sidebar/package.nix
-new file mode 100644
-index 000000000000..014e01cef36c
---- /dev/null
-+++ b/pkgs/by-name/ni/niri-sidebar/package.nix
-@@ -0,0 +1,29 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "niri-sidebar";
-+  version = "0.4.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Vigintillionn";
-+    repo = "niri-sidebar";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-MYP1ZiwV9+yJhl0zpuri6NQkQHlaYZjGBhXpZEaPZyI=";
-+  };
-+
-+  cargoHash = "sha256-zZlfwAxWE1ZZy6k7QoBOamCGigGShd89sD27vfvgR00=";
-+
-+  meta = {
-+    description = "Lightweight, external sidebar manager for the Niri window manager";
-+    homepage = "https://github.com/Vigintillionn/niri-sidebar";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fin444 ];
-+    mainProgram = "niri-sidebar";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: otavio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: otavio is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
