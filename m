@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyopenjtalk-plus: init at 0.4.1.post9, enable japanese support on piper-tts
-Date: Wed, 26 Aug 2026 12:29:09 +0000
-Message-ID: <556403.r5030360193@nixpkgs.nixlore.dev>
-In-Reply-To: <556403@nixpkgs.nixlore.dev>
-References: <556403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.st: fix build
+Date: Wed, 26 Aug 2026 12:56:57 +0000
+Message-ID: <556392.rc3862923431@nixpkgs.nixlore.dev>
+In-Reply-To: <556392.rc3858045455@nixpkgs.nixlore.dev>
+References: <556392@nixpkgs.nixlore.dev> <556392.rc3858045455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556403#pullrequestreview-5030360193
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556392#discussion_r3862923431
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/st/st/package.nix b/pkgs/by-name/st/st/package.nix
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Indeed. Thank you.
