@@ -1,44 +1,29 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.ai-edge-litert: relax libopenvino soversion
-Date: Wed, 26 Aug 2026 12:41:11 +0000
-Message-ID: <556726.patch.5f0c95f44f6f@nixpkgs.nixlore.dev>
-In-Reply-To: <556726@nixpkgs.nixlore.dev>
-References: <556726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.nettigo-air-monitor: 5.0.0 -> 5.1.0
+Date: Wed, 26 Aug 2026 12:46:30 +0000
+Message-ID: <556715.c5425505336@nixpkgs.nixlore.dev>
+In-Reply-To: <556715@nixpkgs.nixlore.dev>
+References: <556715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556726/commits/5f0c95f44f6f639ce5782f0ecf028f4e0062d533
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556715#issuecomment-5425505336
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/ai-edge-litert/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/ai-edge-litert/default.nix b/pkgs/development/python-modules/ai-edge-litert/default.nix
-index 0aae44020c8a..3e87c5445ddd 100644
---- a/pkgs/development/python-modules/ai-edge-litert/default.nix
-+++ b/pkgs/development/python-modules/ai-edge-litert/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchurl,
-   lib,
-+  patchelf,
-   python,
-   pythonAtLeast,
-   stdenv,
-@@ -70,6 +71,13 @@ buildPythonPackage {
-     # TODO: npu-sdk
-   };
- 
-+  preFixup = ''
-+    while IFS= read -r -d "" so; do
-+      ${patchelf}/bin/patchelf --replace-needed libopenvino.so.2630 libopenvino.so "$so"
-+      ${patchelf}/bin/patchelf --replace-needed libopenvino_tensorflow_lite_frontend.so.2630 libopenvino_tensorflow_lite_frontend.so "$so"
-+    done < <(find "$out" -type f \( -name '*.so' -o -name '*.so.*' \) -print0)
-+  '';
-+
-   autoPatchelfIgnoreMissingDeps = [
-     # Qualcomm Neural Network SDK
-     # https://www.qualcomm.com/developer/software/qualcomm-ai-engine-direct-sdk
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 556715`
+Commit: `a6874d95362fae5d6759e2f41d2130185b20cb80`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.nettigo-air-monitor
+- python314Packages.nettigo-air-monitor
+- tests.home-assistant-components.nam
