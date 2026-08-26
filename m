@@ -1,29 +1,19 @@
 From: "omarjatoi" <omarjatoi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] claude-code: use zstd distribution and bump to 2.1.251
-Date: Wed, 26 Aug 2026 13:10:44 +0000
-Message-ID: <556673.c5425795691@nixpkgs.nixlore.dev>
+Date: Wed, 26 Aug 2026 13:10:45 +0000
+Message-ID: <556673.r5030777019@nixpkgs.nixlore.dev>
 In-Reply-To: <556673@nixpkgs.nixlore.dev>
 References: <556673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556673#issuecomment-5425795691
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556673#pullrequestreview-5030777019
 X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 556673`
-Commit: `456d7f27a1f455da7395a471192d3fb9dad0e189`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+Reviewed-by: omarjatoi <omarjatoi@users.noreply.github.com>
