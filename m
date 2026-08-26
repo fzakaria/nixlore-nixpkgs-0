@@ -1,43 +1,38 @@
-From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hyper8: add debtquity as maintainer
-Date: Wed, 26 Aug 2026 23:24:10 +0000
-Message-ID: <556857.patch.dffd2cefefa8@nixpkgs.nixlore.dev>
-In-Reply-To: <556857@nixpkgs.nixlore.dev>
-References: <556857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.specialized-turbo: init at 0.8.2
+Date: Wed, 26 Aug 2026 23:24:19 +0000
+Message-ID: <556855.c5432267271@nixpkgs.nixlore.dev>
+In-Reply-To: <556855@nixpkgs.nixlore.dev>
+References: <556855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556857/commits/dffd2cefefa8475c62368a567b5e2f43b0018d04
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556855#issuecomment-5432267271
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* package had no maintainers, decided to adopt it
----
- pkgs/by-name/hy/hyper8/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/hy/hyper8/package.nix b/pkgs/by-name/hy/hyper8/package.nix
-index 93de0dd12ff4..6c9cd47d5eea 100644
---- a/pkgs/by-name/hy/hyper8/package.nix
-+++ b/pkgs/by-name/hy/hyper8/package.nix
-@@ -51,9 +51,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   meta = {
-     homepage = "https://hyper8.org";
--    description = "Static site generator for video publishing.";
-+    changelog = "https://hyper8.org/changes/${finalAttrs.version}";
-+    description = "Static site generator for video publishing";
-+    longDescription = ''
-+      * Build and publish video sites, from single videos to large archives
-+      * No database, no programming, no maintenance required
-+      * Compatible with virtually every webhost on this planet
-+    '';
-     license = lib.licenses.gpl3;
-     platforms = lib.platforms.all;
-     mainProgram = "hyper8";
-+    maintainers = with lib.maintainers; [
-+      debtquity
-+    ];
-   };
- })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 556855`
+Commit: [`3ffbd65bcaf0ff4ce3c0d942b9f8681383203225`](https://github.com/NixOS/nixpkgs/commit/3ffbd65bcaf0ff4ce3c0d942b9f8681383203225) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3ffbd65bcaf0ff4ce3c0d942b9f8681383203225..pull/556855/head))
+Merge: [`fc178121f374b2ddd572e4b9a8cafc876f027768`](https://github.com/NixOS/nixpkgs/commit/fc178121f374b2ddd572e4b9a8cafc876f027768)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/33022896306/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- python313Packages.specialized-turbo
+- python314Packages.specialized-turbo
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- python313Packages.specialized-turbo
+- python314Packages.specialized-turbo
