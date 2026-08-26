@@ -1,17 +1,28 @@
-From: "rosscarter154" <rosscarter154@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avahi: Do not disable timeout cleanup on watch cleanup
-Date: Wed, 26 Aug 2026 15:31:57 +0000
-Message-ID: <556753.c5427527518@nixpkgs.nixlore.dev>
-In-Reply-To: <556753@nixpkgs.nixlore.dev>
-References: <556753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.urlscan-python: 0.0.1 -> 2026.08.18
+Date: Wed, 26 Aug 2026 15:32:08 +0000
+Message-ID: <556756.c5427528923@nixpkgs.nixlore.dev>
+In-Reply-To: <556756@nixpkgs.nixlore.dev>
+References: <556756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556753#issuecomment-5427527518
-X-GitHub-Login: rosscarter154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556756#issuecomment-5427528923
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Or do we maybe want to update to [0.9-rc5](https://github.com/avahi/avahi/releases/tag/v0.9-rc5) instead?
+## `nixpkgs-review` result
 
-Happy to do that, however it's a much larger scope than what I have verified.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 556756`
+Commit: `e3e5d0293d7296152fc81c04f7a8c22b739d2d4f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.urlscan-python
+- python314Packages.urlscan-python
