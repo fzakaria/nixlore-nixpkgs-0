@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler: apply LLVM split sections fix unconditionally
-Date: Wed, 26 Aug 2026 16:37:26 +0000
-Message-ID: <556637.c5428144058@nixpkgs.nixlore.dev>
-In-Reply-To: <556637@nixpkgs.nixlore.dev>
-References: <556637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sstorytime: 0-unstable-2026-08-12 -> 1.0-beta-unstable-2026-08-20
+Date: Wed, 26 Aug 2026 16:39:04 +0000
+Message-ID: <556729.r5032851657@nixpkgs.nixlore.dev>
+In-Reply-To: <556729@nixpkgs.nixlore.dev>
+References: <556729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556637#issuecomment-5428144058
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556729#pullrequestreview-5032851657
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm true, maybe I conflated this patch with the one that is in 9.14.2 (?) that fixes split sections on windows.
+Approved.
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
