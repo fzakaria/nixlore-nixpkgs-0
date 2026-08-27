@@ -1,36 +1,114 @@
-From: "Freed-Wu" <Freed-Wu@users.noreply.github.com>
+From: "KangaZero" <KangaZero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: A new option for zsh compinit
-Date: Thu, 27 Aug 2026 05:30:10 +0000
-Message-ID: <556921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] visidata: 3.3 -> 3.4
+Date: Thu, 27 Aug 2026 05:31:03 +0000
+Message-ID: <556896.c5434801012@nixpkgs.nixlore.dev>
+In-Reply-To: <556896@nixpkgs.nixlore.dev>
+References: <556896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/556921
-X-GitHub-Login: Freed-Wu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556896#issuecomment-5434801012
+X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/4b6a3304e2b148b8d569307660b42b0fa3924cef/nixos/modules/programs/zsh/zsh.nix#L268
+## `nixpkgs-review` result
 
-```nix
-      ${lib.optionalString cfg.enableGlobalCompInit ''
-        # Enable autocompletion.
-        autoload -U compinit && compinit
-      ''}
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-By default, compinit will create ~/.zcompdump .
-Can we create a new option for dump path? such as:
-
-```zsh
-compinit -d ${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump
-```
-
-or
-
-```zsh
-compinit -D
-```
+Command: `nixpkgs-review pr 556896`
+Commit: `ad05197890a4d008695f04d3aed6c9f2da2483ca`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/556921
+### `x86_64-linux`
+
+  :x: 20 packages failed to build:
+
+- aider-chat-full
+- aider-chat-with-help
+- open-webui
+- paperless-ngx
+- python313Packages.daft
+- python313Packages.langchain-huggingface
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llm-sentence-transformers
+- python313Packages.manifest-ml
+- python313Packages.sentence-transformers
+- python313Packages.txtai
+- python314Packages.daft
+- python314Packages.langchain-huggingface
+- python314Packages.llama-index-embeddings-huggingface
+- python314Packages.llm-sentence-transformers
+- python314Packages.manifest-ml
+- python314Packages.sentence-transformers
+- python314Packages.txtai
+- vectorcode
+- vimPlugins.vectorcode-nvim
+
+  :white_check_mark: 19 packages built:
+
+- alpaca
+- phonemizer
+- python313Packages.csvw
+- python313Packages.frictionless
+- python313Packages.kokoro
+- python313Packages.misaki
+- python313Packages.pandera
+- python313Packages.phonemizer
+- python313Packages.segments
+- python313Packages.svgdigitizer
+- python314Packages.csvw
+- python314Packages.frictionless
+- python314Packages.kokoro
+- python314Packages.misaki
+- python314Packages.pandera
+- python314Packages.phonemizer
+- python314Packages.segments
+- python314Packages.svgdigitizer
+- visidata
+
+---
+
+python313Packages.sentence-transformers
+<pre>ERROR tests/sentence_transformer/losses/test_merged_forward.py::test_adaptive_layer_disables_merging_for_the_dict_replay - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/losses/test_merged_forward.py::test_gist_embed_guide_embeds_the_original_features - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/losses/test_merged_forward.py::test_gist_embed_repeated_calls_with_the_same_dicts_match - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/losses/test_merged_forward.py::test_losses_match_in_train_mode_with_dropout_zeroed - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/losses/test_merged_forward.py::test_pair_losses_embed_each_column_separately[cosent] - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/losses/test_merged_forward.py::test_pair_losses_embed_each_column_separately[contrastive] - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/modules/test_pooling.py::test_pooling_respects_include_prompt[-right] - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/modules/test_pooling.py::test_pooling_respects_include_prompt[-left] - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/modules/test_pooling.py::test_pooling_respects_include_prompt[query: -right] - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/modules/test_pooling.py::test_pooling_respects_include_prompt[query: -left] - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/modules/test_pooling.py::test_pooling_respects_include_prompt[Summarize the following information: -right] - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/modules/test_pooling.py::test_pooling_respects_include_prompt[Summarize the following information: -left] - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/modules/test_pooling.py::test_pooling_prompt_exclusion_is_idempotent[right] - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/modules/test_pooling.py::test_pooling_prompt_exclusion_is_idempotent[left] - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sparse_encoder/losses/test_merged_forward.py::test_splade_loss_merged_forward_matches_per_column - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sparse_encoder/losses/test_merged_forward.py::test_splade_loss_document_only_mode_merges_every_column - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sparse_encoder/losses/test_merged_forward.py::test_router_task_document_columns_still_merge - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sparse_encoder/losses/test_sparse_distill_kl_div.py::test_sparse_distill_kl_div_forwards_per_side_temperatures - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sparse_encoder/losses/test_sparse_distill_kl_div.py::test_sparse_distill_kl_div_must_be_wrapped - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+= 59 failed, 1285 passed, 69 skipped, 884 deselected, 23 warnings, 76 errors in 5406.59s (1:30:06) =</pre>
+
+python314Packages.sentence-transformers
+<pre>ERROR tests/sentence_transformer/losses/test_merged_forward.py::test_adaptive_layer_disables_merging_for_the_dict_replay - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/losses/test_merged_forward.py::test_gist_embed_guide_embeds_the_original_features - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/losses/test_merged_forward.py::test_gist_embed_repeated_calls_with_the_same_dicts_match - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/losses/test_merged_forward.py::test_losses_match_in_train_mode_with_dropout_zeroed - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/losses/test_merged_forward.py::test_pair_losses_embed_each_column_separately[cosent] - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/losses/test_merged_forward.py::test_pair_losses_embed_each_column_separately[contrastive] - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/modules/test_pooling.py::test_pooling_respects_include_prompt[-right] - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/modules/test_pooling.py::test_pooling_respects_include_prompt[-left] - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/modules/test_pooling.py::test_pooling_respects_include_prompt[query: -right] - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/modules/test_pooling.py::test_pooling_respects_include_prompt[query: -left] - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/modules/test_pooling.py::test_pooling_respects_include_prompt[Summarize the following information: -right] - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/modules/test_pooling.py::test_pooling_respects_include_prompt[Summarize the following information: -left] - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/modules/test_pooling.py::test_pooling_prompt_exclusion_is_idempotent[right] - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sentence_transformer/modules/test_pooling.py::test_pooling_prompt_exclusion_is_idempotent[left] - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sparse_encoder/losses/test_merged_forward.py::test_splade_loss_merged_forward_matches_per_column - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sparse_encoder/losses/test_merged_forward.py::test_splade_loss_document_only_mode_merges_every_column - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sparse_encoder/losses/test_merged_forward.py::test_router_task_document_columns_still_merge - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sparse_encoder/losses/test_sparse_distill_kl_div.py::test_sparse_distill_kl_div_forwards_per_side_temperatures - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+ERROR tests/sparse_encoder/losses/test_sparse_distill_kl_div.py::test_sparse_distill_kl_div_must_be_wrapped - OSError: We couldn&#x27;t connect to &#x27;https://huggingface.co&#x27; to load the files,...
+= 59 failed, 1277 passed, 69 skipped, 892 deselected, 23 warnings, 76 errors in 5500.98s (1:31:40) =</pre>
