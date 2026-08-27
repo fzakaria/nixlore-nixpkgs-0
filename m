@@ -1,27 +1,17 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nls-cli: init at 0.8.0
-Date: Thu, 27 Aug 2026 13:12:32 +0000
-Message-ID: <543004.rc3872018615@nixpkgs.nixlore.dev>
-In-Reply-To: <543004.patch.5f075b390780@nixpkgs.nixlore.dev>
-References: <543004@nixpkgs.nixlore.dev> <543004.patch.5f075b390780@nixpkgs.nixlore.dev>
+Date: Thu, 27 Aug 2026 13:12:45 +0000
+Message-ID: <543004.r5041143960@nixpkgs.nixlore.dev>
+In-Reply-To: <543004@nixpkgs.nixlore.dev>
+References: <543004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543004#discussion_r3872018615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543004#pullrequestreview-5041143960
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nl/nls-cli/package.nix b/pkgs/by-name/nl/nls-cli/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    hash = "sha256-kY/57F/k2Geei3WPC49HwDJl7B8frNiQugP04wHw50A=";
-> +  };
-> +
-> +  proxyVendor = true;
-> +  vendorHash = "sha256-LgheQyb3W8wkqZT3fR9BWFHzh1U4I42AJktc292f6sc=";
-> +
-> +  subPackages = [ "cmd/nls" ];
-> +
+Changes requested.
 
-add https://github.com/NixOS/nixpkgs/blob/master/doc/hooks/versionCheckHook.section.md if possible
+overall lgtm. thank you. looks very good. Welcome to Nixpkgs! sorry it took someone so long to review
