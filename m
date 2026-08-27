@@ -1,38 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leigh capili" <leigh@null.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/76] open-vm-tools-headless: 13.0.5 -> 13.1.0
-Date: Thu, 27 Aug 2026 19:20:07 +0000
-Message-ID: <557137.patch.db343ff150e4@nixpkgs.nixlore.dev>
-In-Reply-To: <557137@nixpkgs.nixlore.dev>
-References: <557137@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] fluxcd-operator: 0.55.0 -> 0.56.0
+Date: Thu, 27 Aug 2026 19:20:08 +0000
+Message-ID: <557136.patch.3fed61f6d11c@nixpkgs.nixlore.dev>
+In-Reply-To: <557136@nixpkgs.nixlore.dev>
+References: <557136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557137/commits/db343ff150e458adc72ae5db3d3b6f1018440e8f
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557136/commits/3fed61f6d11cacd02e686db346761a7955be52db
+X-GitHub-Login: stealthybox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 8ef669b0c3561b978eec4ce443edd2a8a7c28a1e)
+Signed-off-by: leigh capili <leigh@null.net>
 ---
- pkgs/by-name/op/open-vm-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/fl/fluxcd-operator/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/op/open-vm-tools/package.nix b/pkgs/by-name/op/open-vm-tools/package.nix
-index 8d0823306974..7980da5a076f 100644
---- a/pkgs/by-name/op/open-vm-tools/package.nix
-+++ b/pkgs/by-name/op/open-vm-tools/package.nix
-@@ -53,13 +53,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "open-vm-tools";
--  version = "13.0.5";
-+  version = "13.1.0";
+diff --git a/pkgs/by-name/fl/fluxcd-operator/package.nix b/pkgs/by-name/fl/fluxcd-operator/package.nix
+index 9a34b5c495cb..1b721c0119ac 100644
+--- a/pkgs/by-name/fl/fluxcd-operator/package.nix
++++ b/pkgs/by-name/fl/fluxcd-operator/package.nix
+@@ -9,16 +9,16 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "fluxcd-operator";
+-  version = "0.55.0";
++  version = "0.56.0";
  
    src = fetchFromGitHub {
-     owner = "vmware";
-     repo = "open-vm-tools";
-     tag = "stable-${finalAttrs.version}";
--    hash = "sha256-N0z7OpJP8ubYOeb0KHEQkITlWkKP04rpm79VXRnCe0I=";
-+    hash = "sha256-XDIgWp6imGVFrodDAncTKh4ohGkTQKulAw5AC4iQ/zc=";
+     owner = "controlplaneio-fluxcd";
+     repo = "flux-operator";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MWtjoTQuB6G/f9MnKOkIKlbI5tvaP5TLb5PvEySNLFM=";
++    hash = "sha256-wx6FI4X5kBtbz1ZWeF35RSNu/FP3y4pfLnnn7ltofRQ=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/open-vm-tools";
+-  vendorHash = "sha256-DW+dnakqnpSiV7MlzshGEzoy3Osv93dAsJYe4cR0sJ4=";
++  vendorHash = "sha256-sPAmFrB8Lxedsp1rmmsp2p4at0to7syxK9IR6Geh+ak=";
+ 
+   ldflags = [
+     "-s"
