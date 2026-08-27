@@ -1,22 +1,15 @@
-From: "Username404-59" <Username404-59@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hyprproxlock: 0.1.1 -> 0.1.2
-Date: Thu, 27 Aug 2026 23:26:56 +0000
-Message-ID: <557192.c5446422342@nixpkgs.nixlore.dev>
-In-Reply-To: <557192@nixpkgs.nixlore.dev>
-References: <557192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyvicare: 2.61.0 -> 2.62.0
+Date: Thu, 27 Aug 2026 23:27:00 +0000
+Message-ID: <557185.merged.1787873220@nixpkgs.nixlore.dev>
+In-Reply-To: <557185@nixpkgs.nixlore.dev>
+References: <557185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557192#issuecomment-5446422342
-X-GitHub-Login: Username404-59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557185
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> In theory @r-ryantm should update this package
-
-I made this because it wouldn't build without
-```
-preBuild = ''
-  rm -rf tests
-'';
-```
+Merged into master as 155a1de53cbdf26484d6c311661d062721f764ce.
