@@ -1,38 +1,23 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xformers: fix Darwin build with CPU backend
-Date: Thu, 27 Aug 2026 17:30:18 +0000
-Message-ID: <556762.c5442811374@nixpkgs.nixlore.dev>
-In-Reply-To: <556762@nixpkgs.nixlore.dev>
-References: <556762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/{fail2ban,prometheus-exporter/fail2ban}: use group for socket permissions + various fixes
+Date: Thu, 27 Aug 2026 17:30:27 +0000
+Message-ID: <556710.rc3874170023@nixpkgs.nixlore.dev>
+In-Reply-To: <556710.patch.6960e2c3acd8@nixpkgs.nixlore.dev>
+References: <556710@nixpkgs.nixlore.dev> <556710.patch.6960e2c3acd8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556762#issuecomment-5442811374
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556710#discussion_r3874170023
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
+> @@ -400,7 +400,7 @@ in
+>          # Security
+>          NoNewPrivileges = true;
+>          # Directory
+> -        RuntimeDirectoryMode = "0750";
+> +        RuntimeDirectoryMode = "0755";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
-
-Command: `nixpkgs-review pr 556762`
-Commit: [`4957deb9867a5f1482e31d130f55194f91496202`](https://github.com/NixOS/nixpkgs/commit/4957deb9867a5f1482e31d130f55194f91496202) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4957deb9867a5f1482e31d130f55194f91496202..pull/556762/head))
-Merge: [`9ec198039b171d5b753d2c4daef5e5ada10f6a8b`](https://github.com/NixOS/nixpkgs/commit/9ec198039b171d5b753d2c4daef5e5ada10f6a8b)
-
-Triggered by @maxbrunet (32458727)
-Logs: https://github.com/maxbrunet/nixpkgs-review-gha/actions/runs/33097769034/attempts/1
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- python313Packages.xformers
-- python314Packages.xformers
-
----
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 2 packages built:
-
-- python313Packages.xformers
-- python314Packages.xformers
+Why is this? In the runtime directory (`/var/lib/fail2ban` by default) the ban database is typically stored, and giving the world read-only access to it seems not like the greatest idea in the world, but I may be wrong here.
