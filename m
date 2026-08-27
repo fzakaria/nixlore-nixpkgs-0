@@ -1,36 +1,103 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-esr: 140.x -> 153.x
-Date: Thu, 27 Aug 2026 16:39:45 +0000
-Message-ID: <557102.patch.f360c1119acc@nixpkgs.nixlore.dev>
-In-Reply-To: <557102@nixpkgs.nixlore.dev>
-References: <557102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: fix build with emacs >= 31
+Date: Thu, 27 Aug 2026 16:49:15 +0000
+Message-ID: <557098.c5442354950@nixpkgs.nixlore.dev>
+In-Reply-To: <557098@nixpkgs.nixlore.dev>
+References: <557098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557102/commits/f360c1119accec1b7a33060bb7c557395cdc0285
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557098#issuecomment-5442354950
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 140 branch gets EOL in October, but I think nixpkgs master/unstable
-can switch already, as the default got to 154 now and firefox-esr
-also switched to 153 in commit 83a9ed7c65108.
+## :x: `nixpkgs-review` result
 
-(cherry picked from commit db13d612a220be3ce7e2698dd8691f7ad7a7407e)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 557098`
+Commit: [`a248a17e82f6d82db6fc44e242d043f9118c0d7d`](https://github.com/NixOS/nixpkgs/commit/a248a17e82f6d82db6fc44e242d043f9118c0d7d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a248a17e82f6d82db6fc44e242d043f9118c0d7d..pull/557098/head))
+Merge: [`1e201289656edcccbc38ea8bccc52933d0aec854`](https://github.com/NixOS/nixpkgs/commit/1e201289656edcccbc38ea8bccc52933d0aec854)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/33092133729/attempts/1
+
 ---
- .../networking/mailreaders/thunderbird/packages.nix             | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 3a8750095f03..482eb848f059 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -86,7 +86,7 @@ rec {
-   };
- 
-   # Eventually, switch to an updateScript without versionPrefix hardcoded...
--  thunderbird-esr = thunderbird-140;
-+  thunderbird-esr = thunderbird-153;
- 
-   thunderbird-153 = common {
-     applicationName = "Thunderbird ESR";
+  :white_check_mark: 19 packages built:
+
+- aerc
+- afew
+- alot
+- astroid
+- haskellPackages.notmuch
+- lieer
+- meli
+- muchsync
+- mujmap
+- neomutt
+- notifymuch
+- notmuch
+- notmuch-addrlookup
+- notmuch-mailmover
+- python313Packages.notmuch
+- python313Packages.notmuch2
+- python314Packages.notmuch
+- python314Packages.notmuch2
+- vimPlugins.notmuch-vim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 19 packages built:
+
+- aerc
+- afew
+- alot
+- astroid
+- haskellPackages.notmuch
+- lieer
+- meli
+- muchsync
+- mujmap
+- neomutt
+- notifymuch
+- notmuch
+- notmuch-addrlookup
+- notmuch-mailmover
+- python313Packages.notmuch
+- python313Packages.notmuch2
+- python314Packages.notmuch
+- python314Packages.notmuch2
+- vimPlugins.notmuch-vim
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- meli
+
+  :white_check_mark: 16 packages built:
+
+- aerc
+- afew
+- haskellPackages.notmuch
+- lieer
+- muchsync
+- mujmap
+- neomutt
+- notifymuch
+- notmuch
+- notmuch-addrlookup
+- notmuch-mailmover
+- python313Packages.notmuch
+- python313Packages.notmuch2
+- python314Packages.notmuch
+- python314Packages.notmuch2
+- vimPlugins.notmuch-vim
