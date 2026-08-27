@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spidermonkey_140: 140.13.0 -> 140.14.0
-Date: Thu, 27 Aug 2026 02:25:33 +0000
-Message-ID: <555787.c5433575042@nixpkgs.nixlore.dev>
-In-Reply-To: <555787@nixpkgs.nixlore.dev>
-References: <555787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gershwin-eau-theme: init at 0-unstable-2026-07-18
+Date: Thu, 27 Aug 2026 03:26:33 +0000
+Message-ID: <555934.closed.1787801193@nixpkgs.nixlore.dev>
+In-Reply-To: <555934@nixpkgs.nixlore.dev>
+References: <555934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555787#issuecomment-5433575042
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555934
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #556894
+Closed without merging.
