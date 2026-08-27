@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.165 -> 3.1.166
-Date: Thu, 27 Aug 2026 21:33:20 +0000
-Message-ID: <556965.merged.1787866400@nixpkgs.nixlore.dev>
-In-Reply-To: <556965@nixpkgs.nixlore.dev>
-References: <556965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202608261 -> 0.1.202608271
+Date: Thu, 27 Aug 2026 21:34:25 +0000
+Message-ID: <556966.merged.1787866465@nixpkgs.nixlore.dev>
+In-Reply-To: <556966@nixpkgs.nixlore.dev>
+References: <556966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556966
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f85ab601733dc32b3ca4ed5251fac19b75f6728f.
+Merged into master as b870a40d13ddccbbc571fdfc8dae29522e243766.
