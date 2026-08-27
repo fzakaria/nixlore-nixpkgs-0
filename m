@@ -1,18 +1,53 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "ConnorNelson" <ConnorNelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/upki: symlink upki config file in etc
-Date: Thu, 27 Aug 2026 18:52:05 +0000
-Message-ID: <554750.rc3874894943@nixpkgs.nixlore.dev>
-In-Reply-To: <554750.rc3873643938@nixpkgs.nixlore.dev>
-References: <554750@nixpkgs.nixlore.dev> <554750.rc3873643938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] angr-management: 9.2.154 -> 10.0.4
+Date: Thu, 27 Aug 2026 19:58:21 +0000
+Message-ID: <554851.c5444527693@nixpkgs.nixlore.dev>
+In-Reply-To: <554851@nixpkgs.nixlore.dev>
+References: <554851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554750#discussion_r3874894943
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554851#issuecomment-5444527693
+X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/upki.nix b/nixos/modules/programs/upki.nix
-> @@ -56,9 +58,10 @@ in
+## `nixpkgs-review` result
 
-If they choose to go out of their way to set `config.environment.etc."upki/config.toml".source` to null, I think it's fine to expect them to set `restartTriggers` to null as well. As long as the module config unconditionally sets the config file, you're free to unconditionally set it here too
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554851`
+Commit: `a5b7db9138a6df62e96afe1b6b5018eaba9ccb6f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 27 packages built:
+
+- angr-management
+- python313Packages.angr
+- python313Packages.angr-data
+- python313Packages.angrcli
+- python313Packages.angrop
+- python313Packages.archinfo
+- python313Packages.binsync
+- python313Packages.claripy
+- python313Packages.cle
+- python313Packages.declib
+- python313Packages.pypcode
+- python313Packages.pyqodeng
+- python313Packages.pyvex
+- python313Packages.pyxdia
+- python314Packages.angr
+- python314Packages.angr-data
+- python314Packages.angrcli
+- python314Packages.angrop
+- python314Packages.archinfo
+- python314Packages.binsync
+- python314Packages.claripy
+- python314Packages.cle
+- python314Packages.declib
+- python314Packages.pypcode
+- python314Packages.pyqodeng
+- python314Packages.pyvex
+- python314Packages.pyxdia
