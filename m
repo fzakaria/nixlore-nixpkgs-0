@@ -1,32 +1,15 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.hierarchy-builder: fix old versions
-Date: Thu, 27 Aug 2026 08:03:06 +0000
-Message-ID: <556950.patch.be5f3b19a063@nixpkgs.nixlore.dev>
-In-Reply-To: <556950@nixpkgs.nixlore.dev>
-References: <556950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pgbackrest: make the SFTP key accessible for postgres
+Date: Thu, 27 Aug 2026 08:03:36 +0000
+Message-ID: <556686.c5436173905@nixpkgs.nixlore.dev>
+In-Reply-To: <556686@nixpkgs.nixlore.dev>
+References: <556686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556950/commits/be5f3b19a063ed4be921f50ba2162901475f1453
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556686#issuecomment-5436173905
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/rocq-modules/hierarchy-builder/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/rocq-modules/hierarchy-builder/default.nix b/pkgs/development/rocq-modules/hierarchy-builder/default.nix
-index 3ed67fea6b91..5e0a438b07e4 100644
---- a/pkgs/development/rocq-modules/hierarchy-builder/default.nix
-+++ b/pkgs/development/rocq-modules/hierarchy-builder/default.nix
-@@ -66,6 +66,9 @@ let
-     lib.optionalAttrs (lib.versions.isGe "1.2.0" o.version || o.version == "dev") {
-       buildPhase = "make build";
-     }
-+    // (lib.optionalAttrs (lib.versions.range "1.1" "1.6" o.version) {
-+      nativeBuildInputs = [ rocq-core.ocamlPackages.ocaml ] ++ o.nativeBuildInputs;
-+    })
-     // (
-       if lib.versions.range "1.1.0" "1.9.1" o.version then
-         { installFlags = [ "DESTDIR=$(out)" ] ++ o.installFlags; }
+I'll do you a favor and step down as maintainer of the pgbackrest module. This should (in theory, not sure whether CI is smart enough) lead to CI adding a "needs reviewer" label.
