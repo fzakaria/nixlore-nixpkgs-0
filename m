@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.spotinst_spotinst: 1.240.0 -> 1.241.0
-Date: Thu, 27 Aug 2026 10:57:00 +0000
-Message-ID: <557015.patch.95a30bbf10dd@nixpkgs.nixlore.dev>
-In-Reply-To: <557015@nixpkgs.nixlore.dev>
-References: <557015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] niks3: 1.8.0 -> 1.9.0
+Date: Thu, 27 Aug 2026 10:57:37 +0000
+Message-ID: <557012.c5438001434@nixpkgs.nixlore.dev>
+In-Reply-To: <557012@nixpkgs.nixlore.dev>
+References: <557012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557015/commits/95a30bbf10dd8c38c6b8b22aa7ce0518c2feea0e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557012#issuecomment-5438001434
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 1efbb2d49223..bdd9ab20c8bd 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1256,13 +1256,13 @@
-     "vendorHash": "sha256-mNEzE2eACy63BGoFOamG52JD8mvC7okhSN9hMuesTlg="
-   },
-   "spotinst_spotinst": {
--    "hash": "sha256-zfEZyJyD/yH1lnH1tawrX/FzKhcP4bhZKl2jreQjqR4=",
-+    "hash": "sha256-CgsA+mw+8EXbDMO7t897B2Xa19o2naW2gu6qDSKrAeA=",
-     "homepage": "https://registry.terraform.io/providers/spotinst/spotinst",
-     "owner": "spotinst",
-     "repo": "terraform-provider-spotinst",
--    "rev": "v1.240.0",
-+    "rev": "v1.241.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-gAYHmSFGNEAm/LhouWlQtLFra2ZSsacR/PjrSQxTfR0="
-+    "vendorHash": "sha256-o7DX6kQgt5+qNbZO3o8TfE8H/wT/8V5kZIuyT9z7+J0="
-   },
-   "statuscakedev_statuscake": {
-     "hash": "sha256-zXBZZA+2uRN2FeGrayq0a4EBk7T+PvlBIwbuxwM7yBc=",
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557012`
+Commit: `00688dc2c47049d2216154a7da27a1f66f1754e2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- niks3
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- niks3
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- niks3
