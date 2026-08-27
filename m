@@ -1,38 +1,15 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] noctalia: 5.0.0-beta.9 -> 5.0.0-beta.10
-Date: Thu, 27 Aug 2026 19:57:49 +0000
-Message-ID: <557148.patch.8a0412c5724b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noctalia: 5.0.0-beta.9 -> 5.0.0-beta.10
+Date: Thu, 27 Aug 2026 19:59:23 +0000
+Message-ID: <557148.c5444538729@nixpkgs.nixlore.dev>
 In-Reply-To: <557148@nixpkgs.nixlore.dev>
 References: <557148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557148/commits/8a0412c5724bf94a53395b9e4f8cca48aaf8dde5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557148#issuecomment-5444538729
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/noctalia/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/no/noctalia/package.nix b/pkgs/by-name/no/noctalia/package.nix
-index 0246942e9c40..31c985abcd0e 100644
---- a/pkgs/by-name/no/noctalia/package.nix
-+++ b/pkgs/by-name/no/noctalia/package.nix
-@@ -54,13 +54,13 @@ stdenv.mkDerivation (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "noctalia";
--  version = "5.0.0-beta.9";
-+  version = "5.0.0-beta.10";
- 
-   src = fetchFromGitHub {
-     owner = "noctalia-dev";
-     repo = "noctalia";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-O07tHqxugZ/XE/90kx/UCZ0YCbHSI88v2ct2ezuCKi4=";
-+    hash = "sha256-WijEuINvjcXMO/e/zMqwG1lyGiWNosnVt1QY+ko0Rw8=";
-   };
- 
-   strictDeps = true;
+Superceded by #557147
