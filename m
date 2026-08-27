@@ -1,48 +1,17 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "christo-auer" <christo-auer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notmuch: fix build with emacs >= 31
-Date: Thu, 27 Aug 2026 16:10:40 +0000
-Message-ID: <557098.patch.a248a17e82f6@nixpkgs.nixlore.dev>
-In-Reply-To: <557098@nixpkgs.nixlore.dev>
-References: <557098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eilmeldung: 1.7.2 -> 1.7.3
+Date: Thu, 27 Aug 2026 16:11:31 +0000
+Message-ID: <557084.r5043013145@nixpkgs.nixlore.dev>
+In-Reply-To: <557084@nixpkgs.nixlore.dev>
+References: <557084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557098/commits/a248a17e82f6d82db6fc44e242d043f9118c0d7d
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557084#pullrequestreview-5043013145
+X-GitHub-Login: christo-auer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream skips the broken test for these emacs versions, fetchpatch
-this in.
+Approved.
 
-Fixes #556557.
----
- .../networking/mailreaders/notmuch/default.nix            | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-index df945098ef7b..a11c3d74599c 100644
---- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
-+++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-@@ -23,6 +23,7 @@
-   dtach,
-   openssl,
-   bash,
-+  fetchpatch,
-   gdb,
-   man,
-   git,
-@@ -42,6 +43,13 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-S0MUu/HCAp/feTY35se7FcGxcw0ivpqgSAPJjFu8RG8=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/notmuch/notmuch/commit/f5e58cdb9b93b10ac32379b36b452532a32b8ece.patch";
-+      hash = "sha256-x+WHarE752IQzic/CTT26YuSi5Oox3lcQJP1FYNR6AE=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     pkg-config
-     doxygen # (optional) api docs
+Reviewed-by: christo-auer <christo-auer@users.noreply.github.com>
