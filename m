@@ -1,49 +1,48 @@
-From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
+From: "Conor" <conorboyle07@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zsh-z: 0-unstable-2021-02-15 -> 2.0.0, modernise
-Date: Thu, 27 Aug 2026 16:01:05 +0000
-Message-ID: <557095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zsh-z: 0-unstable-2021-02-15 -> 2.0.0
+Date: Thu, 27 Aug 2026 16:01:06 +0000
+Message-ID: <557095.patch.aa15f9606c4f@nixpkgs.nixlore.dev>
+In-Reply-To: <557095@nixpkgs.nixlore.dev>
+References: <557095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557095/commits/aa15f9606c4fc463e11345f295a3dc72a59c13cc
 X-GitHub-Login: chocoblocko9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does a standard package update and modernise on `zsh-z`, i didnt test it but the `./result/share` folder looks fine
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557095
-base-commit: b85f3295722ceee652843302f2d7072c731f4fad
+ pkgs/by-name/zs/zsh-z/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/zs/zsh-z/package.nix b/pkgs/by-name/zs/zsh-z/package.nix
+index 65cd9aecf6be..753e560c42b2 100644
+--- a/pkgs/by-name/zs/zsh-z/package.nix
++++ b/pkgs/by-name/zs/zsh-z/package.nix
+@@ -4,15 +4,15 @@
+   fetchFromGitHub,
+ }:
+ 
+-stdenvNoCC.mkDerivation {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "zsh-z";
+-  version = "0-unstable-2021-02-15";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "agkozak";
+     repo = "zsh-z";
+-    rev = "595c883abec4682929ffe05eb2d088dd18e97557";
+-    sha256 = "sha256-HnwUWqzwavh/Qox+siOe5lwTp7PBdiYx+9M0NMNFx00=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-r12crTTTYRYztuTCz7/59d4ig/O1x+I7lvf4r+b2fFM=";
+   };
+ 
+   strictDeps = true;
+@@ -30,4 +30,4 @@ stdenvNoCC.mkDerivation {
+     platforms = lib.platforms.unix;
+     maintainers = [ lib.maintainers.evalexpr ];
+   };
+-}
++})
