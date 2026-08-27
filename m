@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "marrobHD" <marrobHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] re-flex: 6.3.0 -> 6.5.0
-Date: Thu, 27 Aug 2026 08:41:07 +0000
-Message-ID: <556969.patch.a6c5d0f6967d@nixpkgs.nixlore.dev>
-In-Reply-To: <556969@nixpkgs.nixlore.dev>
-References: <556969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] materia-theme: reinit without gtk-engine-murrine
+Date: Thu, 27 Aug 2026 08:41:40 +0000
+Message-ID: <556957.rc3870107017@nixpkgs.nixlore.dev>
+In-Reply-To: <556957.rc3870092732@nixpkgs.nixlore.dev>
+References: <556957@nixpkgs.nixlore.dev> <556957.rc3870092732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556969/commits/a6c5d0f6967d5b006ab5b3ad92deceec6f5b446c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556957#discussion_r3870107017
+X-GitHub-Login: marrobHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/re-flex/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1629,7 +1629,6 @@ mapAliases {
+>    marwaita-yellow = throw "'marwaita-yellow' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+>    massif-visualizer = throw "'massif-visualizer' has been removed due to outdated KF5 dependencies."; # Added 2026-05-01
+>    mastodon-bot = throw "'mastodon-bot' has been removed because it was archived by upstream in 2021."; # Added 2025-11-07
+> -  materia-theme = throw "'materia-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+>    material-kwin-decoration = throw "'material-kwin-decoration' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
+>    matheria-theme-transparent = throw "'matheria-theme-transparent' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
 
-diff --git a/pkgs/by-name/re/re-flex/package.nix b/pkgs/by-name/re/re-flex/package.nix
-index 4461637611d4..52efd147b4fc 100644
---- a/pkgs/by-name/re/re-flex/package.nix
-+++ b/pkgs/by-name/re/re-flex/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "re-flex";
--  version = "6.3.0";
-+  version = "6.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "Genivia";
-     repo = "RE-flex";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-+wQyNmHfWQxO58q0M7hrW2xp8i6xrwb8oHAjfZLiI28=";
-+    hash = "sha256-ixyu0FvBMPdTTTjbhvnspxeIEylJyWk5u60YsNlcp38=";
-   };
- 
-   outputs = [
+Already did :D
