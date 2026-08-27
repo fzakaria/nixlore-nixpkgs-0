@@ -1,39 +1,50 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] tpsecore: set updateScript
-Date: Thu, 27 Aug 2026 21:57:08 +0000
-Message-ID: <557179.patch.ced298cee5e2@nixpkgs.nixlore.dev>
-In-Reply-To: <557179@nixpkgs.nixlore.dev>
-References: <557179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.microsoft-kiota-*: 1.11.9 -> 1.12.0
+Date: Thu, 27 Aug 2026 21:58:57 +0000
+Message-ID: <557177.c5445711448@nixpkgs.nixlore.dev>
+In-Reply-To: <557177@nixpkgs.nixlore.dev>
+References: <557177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557179/commits/ced298cee5e29b7b63cc8baca8cd0da2bfbbe230
-X-GitHub-Login: vodkya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557177#issuecomment-5445711448
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tp/tpsecore/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tp/tpsecore/package.nix b/pkgs/by-name/tp/tpsecore/package.nix
-index 2ff5b3a7d9dc..15b13b0106b8 100644
---- a/pkgs/by-name/tp/tpsecore/package.nix
-+++ b/pkgs/by-name/tp/tpsecore/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchFromGitLab,
-+  nix-update-script,
-   rustPlatform,
-   rustc,
-   writableTmpDirAsHomeHook,
-@@ -48,6 +49,8 @@ rustPlatform.buildRustPackage {
- 
-   doCheck = false;
- 
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+
-   meta = {
-     description = "Self contained toolkit for creating, editing, and previewing TPSE files";
-     homepage = "https://gitlab.com/UniQMG/tpsecore";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557177`
+Commit: `56422c093208e9d0157b24fbfe399ba92b650793`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- authentik
+- parsedmarc
+- prowler
+- python313Packages.microsoft-kiota-abstractions
+- python313Packages.microsoft-kiota-authentication-azure
+- python313Packages.microsoft-kiota-http
+- python313Packages.microsoft-kiota-serialization-form
+- python313Packages.microsoft-kiota-serialization-json
+- python313Packages.microsoft-kiota-serialization-multipart
+- python313Packages.microsoft-kiota-serialization-text
+- python313Packages.msgraph-core
+- python313Packages.msgraph-sdk
+- python313Packages.parsedmarc
+- python314Packages.microsoft-kiota-abstractions
+- python314Packages.microsoft-kiota-authentication-azure
+- python314Packages.microsoft-kiota-http
+- python314Packages.microsoft-kiota-serialization-form
+- python314Packages.microsoft-kiota-serialization-json
+- python314Packages.microsoft-kiota-serialization-multipart
+- python314Packages.microsoft-kiota-serialization-text
+- python314Packages.msgraph-core
+- python314Packages.msgraph-sdk
+- python314Packages.parsedmarc
+- scoutsuite
