@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.impacket: removed openssl legacy override
-Date: Thu, 27 Aug 2026 21:46:24 +0000
-Message-ID: <557103.r5045942554@nixpkgs.nixlore.dev>
-In-Reply-To: <557103@nixpkgs.nixlore.dev>
-References: <557103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webanalyze: 0.4.3 -> 0.4.4
+Date: Thu, 27 Aug 2026 21:47:40 +0000
+Message-ID: <557089.merged.1787867260@nixpkgs.nixlore.dev>
+In-Reply-To: <557089@nixpkgs.nixlore.dev>
+References: <557089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557103#pullrequestreview-5045942554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557089
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 3bf58f8db9bb632cddcfcacba25aa947b349b575.
