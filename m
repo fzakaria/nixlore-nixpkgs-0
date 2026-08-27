@@ -1,15 +1,15 @@
-From: "sophronesis" <sophronesis@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailcat: init at 0.3.0
-Date: Thu, 27 Aug 2026 18:44:17 +0000
-Message-ID: <556808.c5443702555@nixpkgs.nixlore.dev>
-In-Reply-To: <556808@nixpkgs.nixlore.dev>
-References: <556808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cargo-zigbuild: 0.23.0 -> 0.23.2
+Date: Thu, 27 Aug 2026 18:45:44 +0000
+Message-ID: <557007.c5443719747@nixpkgs.nixlore.dev>
+In-Reply-To: <557007@nixpkgs.nixlore.dev>
+References: <557007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556808#issuecomment-5443702555
-X-GitHub-Login: sophronesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557007#issuecomment-5443719747
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NyCodeGHG I'm sorry for that, I totally missed "not using LLMs for review discussion" in nixpkgs contribution rules. From now on i will write all replies in PR discussion by me personally. Sorry i made you feel this way. I'd appreciate it if you gave this PR another chance, but i understand if you don't want to.
+@NixOS/nixpkgs-merge-bot merge
