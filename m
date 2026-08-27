@@ -1,15 +1,17 @@
-From: "elliotberman" <elliotberman@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cudaPackages: setting NIX_DEBUG breaks RUNPATH of resulting binaries
-Date: Wed, 19 Aug 2026 21:49:26 +0000
-Message-ID: <434096.closed.1787176166@nixpkgs.nixlore.dev>
-In-Reply-To: <434096@nixpkgs.nixlore.dev>
-References: <434096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/phpfpm: set systemd Type to notify-reload when possible
+Date: Thu, 27 Aug 2026 12:07:28 +0000
+Message-ID: <434262.r5040544898@nixpkgs.nixlore.dev>
+In-Reply-To: <434262@nixpkgs.nixlore.dev>
+References: <434262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/434096
-X-GitHub-Login: elliotberman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/434262#pullrequestreview-5040544898
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Changes requested.
+
+Please look into the `reloadCommand` and `reloadSignal` as these should cleanup most of these changes.
