@@ -1,31 +1,30 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/{fail2ban,prometheus-exporter/fail2ban}: use group for socket permissions + various fixes
-Date: Thu, 27 Aug 2026 17:26:56 +0000
-Message-ID: <556710.rc3874143437@nixpkgs.nixlore.dev>
-In-Reply-To: <556710.patch.6960e2c3acd8@nixpkgs.nixlore.dev>
-References: <556710@nixpkgs.nixlore.dev> <556710.patch.6960e2c3acd8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xformers: fix Darwin build with CPU backend
+Date: Thu, 27 Aug 2026 17:30:00 +0000
+Message-ID: <556762.c5442807980@nixpkgs.nixlore.dev>
+In-Reply-To: <556762@nixpkgs.nixlore.dev>
+References: <556762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556710#discussion_r3874143437
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556762#issuecomment-5442807980
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-> @@ -413,10 +413,17 @@ in
-> [...]
-> +
-> +    systemd.sockets.fail2ban = {
-> +      wantedBy = [
-> +        "sockets.target"
-> +        "fail2ban.service"
-> +      ];
-> +      listenStreams = [
-> +        ""
+## :white_check_mark: `nixpkgs-review` result
 
-Curious to know why this empty string entry is neccesary. The systemd manpage reads:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
 
-> If the empty string is assigned to any of these options, the list of addresses to listen on is reset, all prior uses of any of these options will have no effect.
+Command: `nixpkgs-review pr 556762 --package python3Packages.xformers`
+Commit: [`4957deb9867a5f1482e31d130f55194f91496202`](https://github.com/NixOS/nixpkgs/commit/4957deb9867a5f1482e31d130f55194f91496202) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4957deb9867a5f1482e31d130f55194f91496202..pull/556762/head))
+Merge: [`9ec198039b171d5b753d2c4daef5e5ada10f6a8b`](https://github.com/NixOS/nixpkgs/commit/9ec198039b171d5b753d2c4daef5e5ada10f6a8b)
 
-But I don't immediately see why there would be multiple instances of `listenStreams` while using the defaults, and even for the module consumer it might still be nice to add additional `listenStreams` (if there are a poweruser), so now they are forced to `mkAfter` those definitions for no apparent reason.
+Triggered by @maxbrunet (32458727)
+Logs: https://github.com/maxbrunet/nixpkgs-review-gha/actions/runs/33098147424/attempts/2
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- python3Packages.xformers
