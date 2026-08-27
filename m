@@ -1,31 +1,37 @@
-From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlive.bin.pygmentex: fix typo in alias
-Date: Thu, 27 Aug 2026 18:32:20 +0000
-Message-ID: <557120.patch.1c7473346714@nixpkgs.nixlore.dev>
-In-Reply-To: <557120@nixpkgs.nixlore.dev>
-References: <557120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 151.0.7922.173-1 -> 152.0.7977.64-1
+Date: Thu, 27 Aug 2026 18:37:18 +0000
+Message-ID: <557104.r5044420145@nixpkgs.nixlore.dev>
+In-Reply-To: <557104@nixpkgs.nixlore.dev>
+References: <557104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557120/commits/1c74733467142e147ea0649cae6145d965508c55
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557104#pullrequestreview-5044420145
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/typesetting/tex/texlive/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-index 12de9b6345b5..9faca1c147b2 100644
---- a/pkgs/tools/typesetting/tex/texlive/default.nix
-+++ b/pkgs/tools/typesetting/tex/texlive/default.nix
-@@ -674,7 +674,7 @@ allPkgLists
-     // {
-       # for backward compatibility
-       latexindent = texlive.pkgs.latexindent;
--      pygmentex = texlive.pkgs.pigmentex;
-+      pygmentex = texlive.pkgs.pygmentex;
-     };
- 
-   combine =
+~~~shellSession
+$ nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/6rr4nlf2384362hb9vyk5rpyq8i87bsm-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557104`
+Commit: `2dd8d32dcf76967680166415c90075674fc0807b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ungoogled-chromium
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
