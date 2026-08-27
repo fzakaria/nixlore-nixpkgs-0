@@ -1,19 +1,27 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.evdi: 1.14.15 -> 1.15.0
-Date: Thu, 27 Aug 2026 14:51:45 +0000
-Message-ID: <555981.r5042222022@nixpkgs.nixlore.dev>
-In-Reply-To: <555981@nixpkgs.nixlore.dev>
-References: <555981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rcu: 5.1.0 -> 5.1.1
+Date: Thu, 27 Aug 2026 15:30:39 +0000
+Message-ID: <556039.rc3873241111@nixpkgs.nixlore.dev>
+In-Reply-To: <556039.rc3865522587@nixpkgs.nixlore.dev>
+References: <556039@nixpkgs.nixlore.dev> <556039.rc3865522587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555981#pullrequestreview-5042222022
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556039#discussion_r3873241111
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/rc/rcu/package.nix b/pkgs/by-name/rc/rcu/package.nix
+> @@ -42,7 +42,9 @@ python3Packages.buildPythonApplication rec {
+>      '';
+>  
+>    patches = [
+> -    ./Port-to-paramiko-4.x.patch
+> +    ./Port-to-paramiko-5.x.patch
+> +    ./Fix-urllib-cafile.patch
+> +    ./Fix-Python-SyntaxWarnings.patch
 
-thanks! not too familiar with the mechanics of linux packages, but this fixes the build for me on x86_64-linux and aarch64-linux with linux 7.2 and the diff looks quite reasonable.
-
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+That comment and the patches mostly LGTM:
+* The SyntaxWarnings patch comment should note which future python version will break without it. 
+* Please include a note about whether these patches have been submitted upstream or not (and how/where, by email?). This is nice to have for future maintenance
