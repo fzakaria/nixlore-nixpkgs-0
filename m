@@ -1,17 +1,15 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/{fail2ban,prometheus-exporter/fail2ban}: use group for socket permissions + various fixes
-Date: Thu, 27 Aug 2026 17:38:32 +0000
-Message-ID: <556710.r5043679649@nixpkgs.nixlore.dev>
-In-Reply-To: <556710@nixpkgs.nixlore.dev>
-References: <556710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] librewolf-unwrapped: 154.0-2 -> 154.0.1-2
+Date: Thu, 27 Aug 2026 17:50:54 +0000
+Message-ID: <556967.merged.1787853054@nixpkgs.nixlore.dev>
+In-Reply-To: <556967@nixpkgs.nixlore.dev>
+References: <556967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556710#pullrequestreview-5043679649
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556967
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Commit-by-commit review. Haven't tested this, but I like the test coverage improvements and the fact that this is now possible to begin with. Call my comments nitpicks, but I care about the security of (tooling interacting with) a security tool (anti-DoS, whatever you want to call it). Thanks for the heavy lifting though.
+Merged into release-26.05 as deceb5821061b1ab016317a97310a13cbe45e627.
