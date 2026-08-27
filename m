@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eilmeldung: 1.7.2 -> 1.7.3
-Date: Thu, 27 Aug 2026 18:29:17 +0000
-Message-ID: <557084.merged.1787855357@nixpkgs.nixlore.dev>
-In-Reply-To: <557084@nixpkgs.nixlore.dev>
-References: <557084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olympus-unwrapped: 26.07.27.01 -> 26.08.24.03
+Date: Thu, 27 Aug 2026 18:30:58 +0000
+Message-ID: <557093.merged.1787855458@nixpkgs.nixlore.dev>
+In-Reply-To: <557093@nixpkgs.nixlore.dev>
+References: <557093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557093
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d38b3e47fb067153e035bff32b2c201731206ea0.
+Merged into master as dd075bbebdf6b3e77bc188954f6b20cb6dc12e1b.
