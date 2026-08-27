@@ -1,40 +1,42 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] jjui: buildGo125Module -> buildGoModule
-Date: Thu, 27 Aug 2026 19:19:15 +0000
-Message-ID: <557134.patch.8ec81ae9fa8c@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] go-away: buildGo125Module -> buildGoModule
+Date: Thu, 27 Aug 2026 19:19:16 +0000
+Message-ID: <557134.patch.1054acbe573f@nixpkgs.nixlore.dev>
 In-Reply-To: <557134@nixpkgs.nixlore.dev>
 References: <557134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557134/commits/8ec81ae9fa8ca08177f0c23f0cdb3e67cd4664b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557134/commits/1054acbe573fbf8d16c39e406a491fff63d9462c
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-jjui appears to build fine with this unpinned. originally pinned in
-7512c7d23d6f691d8399424cccd85e4cee38431f, though we're having trouble
-discerning why exactly that happened.
+tinygo now supports 1.26, so pinning go 1.25 is no longer necessary.
+originally pinned in 4b065c03d8650f6e2304d58845c68d06bd0faf4a.
 ---
- pkgs/by-name/jj/jjui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/go/go-away/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/jj/jjui/package.nix b/pkgs/by-name/jj/jjui/package.nix
-index c9f17b2eaf62..0213bd89512c 100644
---- a/pkgs/by-name/jj/jjui/package.nix
-+++ b/pkgs/by-name/jj/jjui/package.nix
-@@ -1,12 +1,12 @@
+diff --git a/pkgs/by-name/go/go-away/package.nix b/pkgs/by-name/go/go-away/package.nix
+index 1336e28df751..55b31be7e04b 100644
+--- a/pkgs/by-name/go/go-away/package.nix
++++ b/pkgs/by-name/go/go-away/package.nix
+@@ -1,7 +1,6 @@
  {
    lib,
+-  # tinygo currently only supports Go <=1.25
 -  buildGo125Module,
 +  buildGoModule,
-   fetchFromGitHub,
+   fetchFromGitea,
    nix-update-script,
-   versionCheckHook,
-   stdenv,
+ 
+@@ -14,7 +13,7 @@
+   tinygo,
  }:
+ 
 -buildGo125Module (finalAttrs: {
 +buildGoModule (finalAttrs: {
-   pname = "jjui";
-   version = "0.10.9";
-   __structuredAttrs = true;
+   pname = "go-away";
+   version = "0.7.0";
+ 
