@@ -1,51 +1,198 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] socalabs-piano: init at 1.0.14
-Date: Thu, 27 Aug 2026 10:55:15 +0000
-Message-ID: <557014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] socalabs-piano: init at 1.0.14
+Date: Thu, 27 Aug 2026 10:55:16 +0000
+Message-ID: <557014.patch.dc182bada8b2@nixpkgs.nixlore.dev>
+In-Reply-To: <557014@nixpkgs.nixlore.dev>
+References: <557014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557014/commits/dc182bada8b22593a2684882af340ece0e16261b
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on https://github.com/NixOS/nixpkgs/pull/461894 by @mrtnvgr.
-I added myself as a maintainer.
-@mrtnvgr if you would prefer to maintain it alone, or I maintain it alone, let me know.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557014
-base-commit: b1e860856580c71976bb29e0cfecc3377681960a
+ pkgs/by-name/so/socalabs-piano/package.nix | 173 +++++++++++++++++++++
+ 1 file changed, 173 insertions(+)
+ create mode 100644 pkgs/by-name/so/socalabs-piano/package.nix
+
+diff --git a/pkgs/by-name/so/socalabs-piano/package.nix b/pkgs/by-name/so/socalabs-piano/package.nix
+new file mode 100644
+index 000000000000..562389ff2784
+--- /dev/null
++++ b/pkgs/by-name/so/socalabs-piano/package.nix
+@@ -0,0 +1,173 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  nix-update-script,
++  cmake,
++  ninja,
++  pkg-config,
++  writableTmpDirAsHomeHook,
++  copyDesktopItems,
++  makeDesktopItem,
++  libx11,
++  libxcursor,
++  libxext,
++  libxi,
++  libxinerama,
++  libxrandr,
++  expat,
++  freetype,
++  fontconfig,
++  curl,
++  alsa-lib,
++  buildStandalone ? false, # TODO: `__structuredAttrs` breaks standalone
++  buildVST3 ? true,
++  buildLV2 ? true,
++  buildCLAP ? true,
++}:
++let
++  cmakeFormats = [
++    (lib.optionalString buildStandalone "Standalone")
++    (lib.optionalString buildVST3 "VST3")
++    (lib.optionalString buildLV2 "LV2")
++  ];
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "socalabs-piano";
++  version = "1.0.14";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "FigBug";
++    repo = "piano";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-cx2yWGxU8u7SOklRCogdgMsAeIsRlAnOkjp5l7S/keY=";
++    fetchSubmodules = true;
++    preFetch = ''
++      export GIT_CONFIG_COUNT=1
++      export GIT_CONFIG_KEY_0=url.https://github.com/.insteadOf
++      export GIT_CONFIG_VALUE_0=git@github.com:
++    '';
++  };
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "FORMATS Standalone VST VST3 AU LV2" "FORMATS ${lib.concatStringsSep " " cmakeFormats}"
++  ''
++  + lib.optionalString (!buildCLAP) ''
++    # CLAP is not part of juce_add_plugin's FORMATS; it is added by a separate
++    # clap_juce_extensions_plugin call. Shadow that with a no-op function
++    # rather than trying to delete the multi-line call itself.
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "clap_juce_extensions_plugin (TARGET" \
++    "function (clap_juce_extensions_plugin)
++    endfunction ()
++    clap_juce_extensions_plugin (TARGET"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pkg-config
++    writableTmpDirAsHomeHook
++  ]
++  ++ lib.optional buildStandalone copyDesktopItems;
++
++  buildInputs = [
++    libx11
++    libxcursor
++    libxext
++    libxi
++    libxinerama
++    libxrandr
++    expat
++    freetype
++    fontconfig
++    alsa-lib
++    curl
++  ];
++
++  cmakeFlags = [
++    "--preset ninja-gcc"
++    (lib.cmakeBool "JUCE_COPY_PLUGIN_AFTER_BUILD" false)
++    (lib.cmakeFeature "CMAKE_EXE_LINKER_FLAGS" "-L${lib.getLib curl}/lib")
++  ];
++
++  # JUCE dlopens these rather than linking them, so nothing lands in the
++  # RUNPATH otherwise. -lXi is essential: JUCE requests the unversioned
++  # "libXi.so", which no host has already loaded, and when that dlopen fails
++  # JUCE still believes XInput2 is present (the stub for the missing
++  # XIQueryVersion returns 0, which equals Success), so it discards all core
++  # pointer events and the GUI stops responding to the mouse entirely.
++  env.NIX_LDFLAGS = toString [
++    "-lX11"
++    "-lXcursor"
++    "-lXext"
++    "-lXi"
++    "-lXinerama"
++    "-lXrandr"
++  ];
++
++  # Fontconfig error: Cannot load default config file: No such file: (null)
++  env.FONTCONFIG_FILE = "${fontconfig.out}/etc/fonts/fonts.conf";
++
++  preBuild = "cd ../Builds/ninja-gcc";
++
++  installPhase = ''
++    runHook preInstall
++
++    pushd Piano_artefacts/Release
++      ${lib.optionalString buildStandalone ''
++        install -Dm755 Standalone/Piano -t $out/bin
++      ''}
++      ${lib.optionalString buildVST3 ''
++        mkdir -p $out/lib/vst3
++        cp -r VST3/Piano.vst3 $out/lib/vst3
++      ''}
++      ${lib.optionalString buildLV2 ''
++        mkdir -p $out/lib/lv2
++        cp -r LV2/Piano.lv2 $out/lib/lv2
++      ''}
++      ${lib.optionalString buildCLAP ''
++        install -Dm755 CLAP/Piano.clap -t $out/lib/clap
++      ''}
++    popd
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  desktopItems = lib.optional buildStandalone (makeDesktopItem {
++    type = "Application";
++    name = "socalabs-piano";
++    desktopName = "Socalabs Piano";
++    comment = "Socalabs Piano Plugin (Standalone)";
++    exec = "Piano";
++    categories = [
++      "Audio"
++      "AudioVideo"
++    ];
++  });
++
++  meta = {
++    description = "Digital waveguide piano physical model as a VST3, LV2 and CLAP plugin";
++    homepage = "https://socalabs.com/synths/piano/";
++    platforms = [ "x86_64-linux" ];
++    # COPYING is GPL-2, the README says GPL-3.0; the bundled JUCE is
++    # AGPLv3-or-commercial and is statically linked into the plugin.
++    license = with lib.licenses; [
++      gpl3Only
++      agpl3Only
++    ];
++    maintainers = with lib.maintainers; [
++      mrtnvgr
++      magnetophon
++    ];
++  }
++  // lib.optionalAttrs buildStandalone {
++    mainProgram = "Piano";
++  };
++})
