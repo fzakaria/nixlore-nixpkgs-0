@@ -1,49 +1,63 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ollama: 0.32.15 -> 0.33.1
-Date: Thu, 27 Aug 2026 21:28:36 +0000
-Message-ID: <557173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ollama: 0.32.15 -> 0.33.1
+Date: Thu, 27 Aug 2026 21:28:37 +0000
+Message-ID: <557173.patch.acbfc8fc5d32@nixpkgs.nixlore.dev>
+In-Reply-To: <557173@nixpkgs.nixlore.dev>
+References: <557173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557173/commits/acbfc8fc5d323b416eda35ad2ff7a6912a8915a8
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/ollama/ollama/releases/tag/v0.33.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557173
-base-commit: a9f0b7b0b33cc0c2ed8205cc3c9aa5b64b3888fb
+ pkgs/by-name/ol/ollama/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
+index 9c134a36a774..7a15ba418e6e 100644
+--- a/pkgs/by-name/ol/ollama/package.nix
++++ b/pkgs/by-name/ol/ollama/package.nix
+@@ -111,12 +111,12 @@ let
+   # vendored in-tree. Pre-stage the pin (tracks upstream's
+   # `LLAMA_CPP_VERSION` file) so the FetchContent step uses our copy
+   # instead of trying to clone over the network in the sandbox.
+-  llamaCppVersion = "b10488";
++  llamaCppVersion = "b10630";
+   llamaCppSrc = fetchFromGitHub {
+     owner = "ggml-org";
+     repo = "llama.cpp";
+     tag = llamaCppVersion;
+-    hash = "sha256-5noPIcSD9Ki1D3J7b6JofeXiPO1RdL/Q8z+E0ZCwceY=";
++    hash = "sha256-h7D/vn/tu2DyzvqhJauWJ+a2TMcjnW527Gv28YrB80I=";
+   };
+ 
+   wrapperOptions = [
+@@ -152,13 +152,13 @@ let
+ in
+ goBuild (finalAttrs: {
+   pname = "ollama";
+-  version = "0.32.15";
++  version = "0.33.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ollama";
+     repo = "ollama";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BpN3y1unf6Yd1RBura2S4O5jLSkImzi1Guo6GWbNZI8=";
++    hash = "sha256-63Zjqaw+c+8ppShhy4vnJofjG1WzVLIUq7JgO+4eehY=";
+   };
+ 
+   vendorHash = "sha256-HMwoaFBMbpoy8f0I+O+i7kIa9BslLu3FcVWeaIOkpvs=";
+@@ -233,7 +233,7 @@ goBuild (finalAttrs: {
+     chmod -R +w $TMPDIR/llama-cpp-src
+     ( cd $TMPDIR/llama-cpp-src && \
+       cmake -DPATCH_DIR=$NIX_BUILD_TOP/source/llama/compat \
+-        -P $NIX_BUILD_TOP/source/llama/compat/apply-patch.cmake )
++        -P $NIX_BUILD_TOP/source/cmake/apply-git-patches.cmake )
+   '';
+ 
+   overrideModAttrs = _: _: {
