@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tomat: 2.11.0 -> 2.12.0
-Date: Thu, 27 Aug 2026 13:08:32 +0000
-Message-ID: <557046.patch.0e9a5ec52e47@nixpkgs.nixlore.dev>
-In-Reply-To: <557046@nixpkgs.nixlore.dev>
-References: <557046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mcp: 1.29.0 -> 2.1.1
+Date: Thu, 27 Aug 2026 13:10:18 +0000
+Message-ID: <556839.c5439611065@nixpkgs.nixlore.dev>
+In-Reply-To: <556839@nixpkgs.nixlore.dev>
+References: <556839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557046/commits/0e9a5ec52e470d0e207bccb7e0e4ce102e996043
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556839#issuecomment-5439611065
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/tomat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/to/tomat/package.nix b/pkgs/by-name/to/tomat/package.nix
-index 8e65b2a93ddb..60d2748e79cc 100644
---- a/pkgs/by-name/to/tomat/package.nix
-+++ b/pkgs/by-name/to/tomat/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tomat";
--  version = "2.11.0";
-+  version = "2.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "jolars";
-     repo = "tomat";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-bHmVwtpDQCO8NS1dsilSsDBlMWotEZ3x1J/KD40vbVs=";
-+    hash = "sha256-UJcUvTaFaR0I12T1MtMlXM/lFNEps8eOfaqR66OeNBI=";
-   };
- 
--  cargoHash = "sha256-wxVWYOMYVi8R1YpBp+KPirqubAPYA561R+maG1vgrl0=";
-+  cargoHash = "sha256-b6b5fIjortiVhCgzU3Qn1w3ccsTZsuuyY6Me+ZuuUHk=";
- 
-   nativeBuildInputs = [
-     pkg-config
+@remix7531 lean-lsp-mcp v0.30.0 [now supports](https://github.com/oOo0oOo/lean-lsp-mcp/releases/tag/v0.30.0) the v2 MCP Python SDK, but [it needs certifi>=2026.7.22](https://r.ryantm.com/log/lean-lsp-mcp/2026-08-19.log) so I've opened #557036
