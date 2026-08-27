@@ -1,15 +1,26 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rudenkornk" <rudenkornk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/wireless: add pkcs11 option for smartcard/TPM EAP-TLS
-Date: Thu, 27 Aug 2026 11:30:57 +0000
-Message-ID: <550650.c5438341161@nixpkgs.nixlore.dev>
-In-Reply-To: <550650@nixpkgs.nixlore.dev>
-References: <550650@nixpkgs.nixlore.dev>
+Date: Thu, 27 Aug 2026 14:27:24 +0000
+Message-ID: <550650.rc3872682199@nixpkgs.nixlore.dev>
+In-Reply-To: <550650.rc3867807278@nixpkgs.nixlore.dev>
+References: <550650@nixpkgs.nixlore.dev> <550650.rc3867807278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550650#issuecomment-5438341161
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550650#discussion_r3872682199
+X-GitHub-Login: rudenkornk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the wireless chapter needs to be updated, particularly because it's currently recommending to disable hardening for tmp or other hardware tokens: https://github.com/NixOS/nixpkgs/blob/4083a0d5079724eedff8f6a1e61e182aa4c93e88/nixos/doc/manual/configuration/wireless.section.md?plain=1#L217
+> diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
+> @@ -154,14 +170,27 @@ let
+>            "/dev/rfkill"
+>          ]
+>          ++ lib.optional cfg.dbusControlled "/run/dbus"
+> -        ++ lib.optional cfg.allowAuxiliaryImperativeNetworks "/etc/wpa_supplicant";
+> +        ++ lib.optional cfg.allowAuxiliaryImperativeNetworks "/etc/wpa_supplicant"
+> +        # token access for the PKCS#11 backends
+> +        ++ lib.optionals cfg.pkcs11.enable [
+> +          "-/dev/tpmrm0"
+
+I changed this to `config.security.tpm2.tctiEnvironment.deviceConf`, which is probably better fit here.
