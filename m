@@ -1,41 +1,27 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.nvidiaPackages.production: 595.91.07 -> 595.99.02
-Date: Thu, 27 Aug 2026 20:04:20 +0000
-Message-ID: <557149.patch.732aa773edf2@nixpkgs.nixlore.dev>
-In-Reply-To: <557149@nixpkgs.nixlore.dev>
-References: <557149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noctalia: 5.0.0-beta.9 -> 5.0.0-beta.10
+Date: Thu, 27 Aug 2026 20:04:53 +0000
+Message-ID: <557147.c5444595575@nixpkgs.nixlore.dev>
+In-Reply-To: <557147@nixpkgs.nixlore.dev>
+References: <557147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557149/commits/732aa773edf24580d40cc4241d2185b8ef1c60c1
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557147#issuecomment-5444595575
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index fc8283dd21cb..af9047374781 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -71,12 +71,12 @@ rec {
-   bleeding_edge = selectHighestVersion latest beta;
- 
-   production = generic {
--    version = "595.91.07";
--    sha256_64bit = "sha256-yiPIjdJLB6GRZE4eEc+3vN11NzBXSa9A+YABiwleYxM=";
--    sha256_aarch64 = "sha256-fqkN7ONFXtTeXyu2mQxorrk362Epxq3bz88hhKYQzwQ=";
--    openSha256 = "sha256-OB8Epd+qn/WywxsPiFpxEOAzlJqb6I1SyRoV3a8l71k=";
--    settingsSha256 = "sha256-QzT8Cw1luuZGP9DUje3HN/0ngiayqHURj+bqPsxlJ5w=";
--    persistencedSha256 = "sha256-3JQBaNmkwxvCXv9q8aHKas6VZM/JjLsuilC2t7ET0u0=";
-+    version = "595.99.02";
-+    sha256_64bit = "sha256-6HR3lYv3YwcFSTJL1a1slI66btIQ5EAFs+/4SUD24ew=";
-+    sha256_aarch64 = "sha256-CCqHZTN2KNOZ4yZp2rDcuRJp9pHfRw47k4m4dWnS/2w=";
-+    openSha256 = "sha256-T36x/jx8yQ8l3LFp1rZIrTfcSwbGy8YSAvXOUSptpb4=";
-+    settingsSha256 = "sha256-GYCcnxfKPrTCrsmd25sMyzfC5cqJQJx0c31haooyTYM=";
-+    persistencedSha256 = "sha256-VyKtF/HdHPQrHHK6opSO69M72LmnGZtauuchj9uuje8=";
-   };
- 
-   new_feature = generic {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557147`
+Commit: `1db923ff8ad1fa5081bb5d465d1d1573d82a944c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- noctalia
