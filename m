@@ -1,44 +1,30 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vicinae: 0.27.0 -> 0.27.1
-Date: Thu, 27 Aug 2026 10:27:16 +0000
-Message-ID: <556956.c5437691716@nixpkgs.nixlore.dev>
-In-Reply-To: <556956@nixpkgs.nixlore.dev>
-References: <556956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-zigbuild: 0.23.0 -> 0.23.2
+Date: Thu, 27 Aug 2026 10:28:11 +0000
+Message-ID: <556915.c5437701422@nixpkgs.nixlore.dev>
+In-Reply-To: <556915@nixpkgs.nixlore.dev>
+References: <556915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556956#issuecomment-5437691716
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556915#issuecomment-5437701422
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@JarvisCraft wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: JarvisCraft is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: JarvisCraft is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 556956`
-Commit: [`88fdf856b10299fa591de7537d82036595f40c37`](https://github.com/NixOS/nixpkgs/commit/88fdf856b10299fa591de7537d82036595f40c37) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/88fdf856b10299fa591de7537d82036595f40c37..pull/556956/head))
-Merge: [`b72b162750b41ad24276b84ac839bcd270878bbb`](https://github.com/NixOS/nixpkgs/commit/b72b162750b41ad24276b84ac839bcd270878bbb)
-
-Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/33061366780/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vicinae
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vicinae
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- vicinae
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
