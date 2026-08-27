@@ -1,49 +1,48 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "marrobHD" <marrobHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] wootility: 5.3.1 -> 5.3.2
-Date: Thu, 27 Aug 2026 08:22:54 +0000
-Message-ID: <556951.r5038698886@nixpkgs.nixlore.dev>
-In-Reply-To: <556951@nixpkgs.nixlore.dev>
-References: <556951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] materia-theme: reinit without gtk-engine-murrine
+Date: Thu, 27 Aug 2026 08:23:39 +0000
+Message-ID: <556957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556951#pullrequestreview-5038698886
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556957
+X-GitHub-Login: marrobHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Reinit materia-theme without gtk-engine-murrine as it was removed: https://github.com/NixOS/nixpkgs/pull/553074
+## Things done
 
-> **Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-At the moment, [the “Changes acceptable for releases” section of `CONTRIBUTING.md` says:](https://github.com/NixOS/nixpkgs/blob/dc4225f56786d36d05f9d6277944a6223888e9cc/CONTRIBUTING.md#changes-acceptable-for-releases)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-> The release branches should generally only receive backwards-compatible changes, both for the Nix expressions and derivations.
-> Here are some examples of changes that are okay to backport:
-> - ✔️ New packages, modules and functions
-> - ✔️ Security fixes
-> - ✔️ Package version updates
->   - ✔️ Patch versions with fixes
->   - ✔️ Minor versions with new functionality, but no breaking changes
-
-I looked at [the changelog for Wootility v5.3.2](https://wooting.io/wootility/changelogs/5.3.2). It looks like the only changes are a few bug fixes and one new feature (“[ARM] Added support for Lekker Tikken Light switches.”). It doesn’t look like there are any breaking changes which means that the changes in this pull request are acceptable for releases.
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-I tested out this pull request on NixOS 26.05, and everything seemed to work fine.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 556951`
-Commit: `96d04045c4df49b01d20769a07c60960c6c15b34`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wootility
-
-Reviewed-by: Jayman2000 <Jayman2000@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/556957
+base-commit: b952ae4de65cd64118f3388b29c78b755e8a7ad0
