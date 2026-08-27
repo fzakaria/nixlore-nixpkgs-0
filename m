@@ -1,15 +1,20 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "gabyx" <gabyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_entt_3.14_=E2=86=92_3.16?=
-Date: Thu, 27 Aug 2026 20:00:57 +0000
-Message-ID: <479163.closed.1787860857@nixpkgs.nixlore.dev>
-In-Reply-To: <479163@nixpkgs.nixlore.dev>
-References: <479163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/cage: add option to restart service if changed
+Date: Thu, 27 Aug 2026 21:28:25 +0000
+Message-ID: <479381.r5045824247@nixpkgs.nixlore.dev>
+In-Reply-To: <479381@nixpkgs.nixlore.dev>
+References: <479381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/479163
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/479381#pullrequestreview-5045824247
+X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+I think the attribute set scoping is an improvement and nice.
+Also exposing the restartIfChanges makes sense for this compositor when `program` changes for example
+
+Reviewed-by: gabyx <gabyx@users.noreply.github.com>
