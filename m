@@ -1,10 +1,10 @@
 From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/foot: don't write settings if empty
+Subject: [PATCH 0/2] nixos/gtklock: don't write config if empty
 Date: Thu, 27 Aug 2026 01:10:06 +0000
-Message-ID: <556881@nixpkgs.nixlore.dev>
+Message-ID: <556882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556882
 X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -43,5 +43,5 @@ Content-Transfer-Encoding: 8bit
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556881
+GitHub: https://github.com/NixOS/nixpkgs/pull/556882
 base-commit: 063239eabaff46c46547e2af9ed07c3bb7d9d963
