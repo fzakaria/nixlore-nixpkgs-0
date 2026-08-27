@@ -1,44 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyrefly: 1.3.0-dev.1 -> 1.3.0-dev.2
-Date: Thu, 27 Aug 2026 05:47:37 +0000
-Message-ID: <556923.patch.6b35612a666c@nixpkgs.nixlore.dev>
-In-Reply-To: <556923@nixpkgs.nixlore.dev>
-References: <556923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open62541pp: 0.21.2 -> 0.21.3
+Date: Thu, 27 Aug 2026 05:47:59 +0000
+Message-ID: <556853.c5434920245@nixpkgs.nixlore.dev>
+In-Reply-To: <556853@nixpkgs.nixlore.dev>
+References: <556853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556923/commits/6b35612a666cf70558533ddd4390cf47bf6661ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556853#issuecomment-5434920245
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/py/pyrefly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
-index 417171c0fe83..72e8b563cb6a 100644
---- a/pkgs/by-name/py/pyrefly/package.nix
-+++ b/pkgs/by-name/py/pyrefly/package.nix
-@@ -10,18 +10,18 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pyrefly";
--  version = "1.3.0-dev.1";
-+  version = "1.3.0-dev.2";
- 
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "pyrefly";
-     tag = finalAttrs.version;
--    hash = "sha256-Yy++t4Dt9EqCIKWb9UUokJplc6bJe0zeZ0DjDTbPRKU=";
-+    hash = "sha256-ABdR+bdJh5WKltIECD0+pq55neGaUycuElBKaKjD/RA=";
-   };
- 
-   buildAndTestSubdir = "pyrefly";
- 
--  cargoHash = "sha256-uccN2djXZPkWqbRGW/ssv7Usl85YPD4sgolOgXcqu/A=";
-+  cargoHash = "sha256-teQTacWpt63W9LVCo6mHpo8Qp0kBZiQco3kyDErYqRQ=";
- 
-   buildInputs = [ rust-jemalloc-sys ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 556853`
+Commit: [`25e9a9c389d65a699395e7a701d1db1883336617`](https://github.com/NixOS/nixpkgs/commit/25e9a9c389d65a699395e7a701d1db1883336617) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/25e9a9c389d65a699395e7a701d1db1883336617..pull/556853/head))
+Merge: [`60de6f6519f3e93b37f0f8d1be5982b063dcd41f`](https://github.com/NixOS/nixpkgs/commit/60de6f6519f3e93b37f0f8d1be5982b063dcd41f)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/33043418321/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- open62541pp
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- open62541pp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- open62541pp
