@@ -1,17 +1,15 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vscode: files duplicated between `node_modules` and `node_modules.asar.unpacked`
-Date: Thu, 27 Aug 2026 00:21:32 +0000
-Message-ID: <547856.c5432686268@nixpkgs.nixlore.dev>
-In-Reply-To: <547856@nixpkgs.nixlore.dev>
-References: <547856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pnpm_12: init at 12.3.4
+Date: Thu, 27 Aug 2026 07:09:18 +0000
+Message-ID: <547612.c5435576152@nixpkgs.nixlore.dev>
+In-Reply-To: <547612@nixpkgs.nixlore.dev>
+References: <547612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547856#issuecomment-5432686268
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547612#issuecomment-5435576152
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed in: https://github.com/NixOS/nixpkgs/pull/556867
-
-Idk if this is the best way to do it, but seems to be some weird residue from the asar util. I couldn't find a way to disable this, if anyone knows please lmk or open a PR, thx.
+A stable release is now available: https://github.com/pnpm/pnpm/releases/tag/v12.0.0
