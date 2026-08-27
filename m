@@ -1,39 +1,49 @@
-From: "ayushthoren" <ayushthoren@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qaseprite: init at 1.0.3; tiled: add qaseprite plugin
-Date: Thu, 27 Aug 2026 02:39:38 +0000
-Message-ID: <556893.c5433667720@nixpkgs.nixlore.dev>
-In-Reply-To: <556893@nixpkgs.nixlore.dev>
-References: <556893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qmk: Use contemporary python packaging guidelines, adopt
+Date: Thu, 27 Aug 2026 02:41:27 +0000
+Message-ID: <556895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556893#issuecomment-5433667720
-X-GitHub-Login: ayushthoren
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556895
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+As the title says. I am now the owner of a QMK powered keyboard so I figure it should have a maintainer.
 
-Command: `nixpkgs-review pr 556893`
-Commit: [`d36461d5ea13625d4026608087ebaeefafe20444`](https://github.com/NixOS/nixpkgs/commit/d36461d5ea13625d4026608087ebaeefafe20444) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d36461d5ea13625d4026608087ebaeefafe20444..pull/556893/head))
-Merge: [`c212cad0a1df9ea616d1a617fd42166ea0a1d833`](https://github.com/NixOS/nixpkgs/commit/c212cad0a1df9ea616d1a617fd42166ea0a1d833)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/ayushthoren/nixpkgs-review-gha/actions/runs/33033543867/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- qaseprite
-- tiled
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- qaseprite
-- tiled
+GitHub: https://github.com/NixOS/nixpkgs/pull/556895
+base-commit: e6340217c15f42fed215f1453686a9300746edab
