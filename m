@@ -1,15 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.mariadb: 1.3.0 -> 2.0.0
-Date: Wed, 26 Aug 2026 13:08:04 +0000
-Message-ID: <546329.merged.1787749684@nixpkgs.nixlore.dev>
-In-Reply-To: <546329@nixpkgs.nixlore.dev>
-References: <546329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scryer: init at 0.17.2
+Date: Thu, 27 Aug 2026 10:04:58 +0000
+Message-ID: <546327.c5437455048@nixpkgs.nixlore.dev>
+In-Reply-To: <546327@nixpkgs.nixlore.dev>
+References: <546327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546329
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546327#issuecomment-5437455048
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 554b87c183c20eefdca79f3d703d9bb729093933.
+or we rather just remove the codegen 1? https://github.com/scryer-media/scryer/blob/main/Cargo.toml#L91-L92
+
+If we set debug profile for the check phase we compile all crates twice which is also not nice.
