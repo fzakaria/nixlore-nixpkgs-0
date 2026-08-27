@@ -1,15 +1,15 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patch-shebangs: fix regression in patching of hard links
-Date: Tue, 13 Jan 2026 20:07:12 +0000
-Message-ID: <429609.closed.1768334832@nixpkgs.nixlore.dev>
-In-Reply-To: <429609@nixpkgs.nixlore.dev>
-References: <429609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc928Bindist: produce bindist for loongarch64-linux
+Date: Thu, 27 Aug 2026 09:19:41 +0000
+Message-ID: <429571.c5436973269@nixpkgs.nixlore.dev>
+In-Reply-To: <429571@nixpkgs.nixlore.dev>
+References: <429571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429609
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/429571#issuecomment-5436973269
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+We've already added support using prebuilt binaries from Debian: https://github.com/NixOS/nixpkgs/pull/556678
