@@ -1,52 +1,74 @@
 From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.htmltools: modernize
-Date: Thu, 27 Aug 2026 00:11:46 +0000
-Message-ID: <556863.patch.6a3575cb47d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.shiny: 1.5.1 -> 1.7.0
+Date: Thu, 27 Aug 2026 00:11:47 +0000
+Message-ID: <556863.patch.97bb964f01d6@nixpkgs.nixlore.dev>
 In-Reply-To: <556863@nixpkgs.nixlore.dev>
 References: <556863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556863/commits/6a3575cb47d91045401c6b57f20b128cdf36c6f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556863/commits/97bb964f01d6e9cea5b6a0008bc33ec5ecff4c4a
 X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/htmltools/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/shiny/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/htmltools/default.nix b/pkgs/development/python-modules/htmltools/default.nix
-index 4c2372809e6d..8ba0631dce63 100644
---- a/pkgs/development/python-modules/htmltools/default.nix
-+++ b/pkgs/development/python-modules/htmltools/default.nix
-@@ -8,8 +8,7 @@
+diff --git a/pkgs/development/python-modules/shiny/default.nix b/pkgs/development/python-modules/shiny/default.nix
+index 107e6a17233f..7fbb4164db45 100644
+--- a/pkgs/development/python-modules/shiny/default.nix
++++ b/pkgs/development/python-modules/shiny/default.nix
+@@ -16,6 +16,7 @@
+   markdown-it-py,
+   mdit-py-plugins,
+   narwhals,
++  opentelemetry-api,
+   orjson,
+   packaging,
+   platformdirs,
+@@ -36,6 +37,7 @@
+   langchain-core,
+   ollama,
+   openai,
++  opentelemetry-sdk,
+   pandas,
+   polars,
+   pytest-asyncio,
+@@ -45,17 +47,16 @@
+   pytest-xdist,
    pytestCheckHook,
-   syrupy,
  }:
 -
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "htmltools";
-   version = "0.7.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "shiny";
+-  version = "1.5.1";
++  version = "1.7.0";
    pyproject = true;
-@@ -17,7 +16,7 @@ buildPythonPackage rec {
+ 
    src = fetchFromGitHub {
      owner = "posit-dev";
-     repo = "py-htmltools";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-Cs/aft5mghyRnMCeLrCMXRs3c5SmAZ/xPG0s7NBf8Yc=";
+     repo = "py-shiny";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-8iqnm1SQ4h0GuwqKDzL6qEdbw0gJ2a5Aqg5WJgbaKBI=";
++    hash = "sha256-4DnWfJS3vb2AASXyhLBcYhBh4LjLihTEIylm2ChWNtk=";
    };
  
-@@ -40,8 +39,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Tools for HTML generation and output";
-     homepage = "https://github.com/posit-dev/py-htmltools";
--    changelog = "https://github.com/posit-dev/py-htmltools/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/posit-dev/py-htmltools/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ bcdarwin ];
-   };
--}
-+})
+   build-system = [
+@@ -71,6 +72,7 @@ buildPythonPackage (finalAttrs: {
+     markdown-it-py
+     mdit-py-plugins
+     narwhals
++    opentelemetry-api
+     orjson
+     packaging
+     platformdirs
+@@ -101,6 +103,7 @@ buildPythonPackage (finalAttrs: {
+     langchain-core
+     ollama
+     openai
++    opentelemetry-sdk
+     pandas
+     polars
+     pytest-asyncio
