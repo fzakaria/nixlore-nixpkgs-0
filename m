@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mvfst: 2026.07.27.00 -> 2026.08.24.00
-Date: Thu, 27 Aug 2026 09:23:38 +0000
-Message-ID: <556981.patch.d34f49983139@nixpkgs.nixlore.dev>
-In-Reply-To: <556981@nixpkgs.nixlore.dev>
-References: <556981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rolldown: 1.0.0 -> 1.2.5
+Date: Thu, 27 Aug 2026 09:27:56 +0000
+Message-ID: <556982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556981/commits/d34f4998313976f6e7819e55305c7080932e9a5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556982
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mv/mvfst/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Upstream no longer provides @rolldown/pluginutils as a workspace package. Use pnpm deploy to install production dependencies and copy the locally built native binding excluded by package.json.
 
-diff --git a/pkgs/by-name/mv/mvfst/package.nix b/pkgs/by-name/mv/mvfst/package.nix
-index ceea48d8cbba..af8174df38bc 100644
---- a/pkgs/by-name/mv/mvfst/package.nix
-+++ b/pkgs/by-name/mv/mvfst/package.nix
-@@ -23,7 +23,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mvfst";
--  version = "2026.07.27.00";
-+  version = "2026.08.24.00";
- 
-   outputs = [
-     "out"
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "facebook";
-     repo = "mvfst";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-H5T039YtYWP01UFtg7Y/7uGt9jhYEa7Q7j/9JhhSDfw=";
-+    hash = "sha256-i2gp3dhNZTvuG5qvtKdgOCK5qrvCp/X6ApMAdIK/BOk=";
-   };
- 
-   nativeBuildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556982
+base-commit: aca2e60873f87df7262bb981676f9e751c6502af
