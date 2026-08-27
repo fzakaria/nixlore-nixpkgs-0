@@ -1,48 +1,39 @@
 From: "Conor" <conorboyle07@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zsh-z: 0-unstable-2021-02-15 -> 2.0.0
-Date: Thu, 27 Aug 2026 16:01:06 +0000
-Message-ID: <557095.patch.aa15f9606c4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zsh-z: modernise
+Date: Thu, 27 Aug 2026 16:01:07 +0000
+Message-ID: <557095.patch.8b934a9a7bc5@nixpkgs.nixlore.dev>
 In-Reply-To: <557095@nixpkgs.nixlore.dev>
 References: <557095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557095/commits/aa15f9606c4fc463e11345f295a3dc72a59c13cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557095/commits/8b934a9a7bc5a23a2b12c8a440af4da02038c19d
 X-GitHub-Login: chocoblocko9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/zs/zsh-z/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/zs/zsh-z/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/zs/zsh-z/package.nix b/pkgs/by-name/zs/zsh-z/package.nix
-index 65cd9aecf6be..753e560c42b2 100644
+index 753e560c42b2..de418f0f4fa9 100644
 --- a/pkgs/by-name/zs/zsh-z/package.nix
 +++ b/pkgs/by-name/zs/zsh-z/package.nix
-@@ -4,15 +4,15 @@
-   fetchFromGitHub,
- }:
- 
--stdenvNoCC.mkDerivation {
-+stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -8,6 +8,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
    pname = "zsh-z";
--  version = "0-unstable-2021-02-15";
-+  version = "2.0.0";
+   version = "2.0.0";
  
++  __structuredAttrs = true;
++
    src = fetchFromGitHub {
      owner = "agkozak";
      repo = "zsh-z";
--    rev = "595c883abec4682929ffe05eb2d088dd18e97557";
--    sha256 = "sha256-HnwUWqzwavh/Qox+siOe5lwTp7PBdiYx+9M0NMNFx00=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-r12crTTTYRYztuTCz7/59d4ig/O1x+I7lvf4r+b2fFM=";
-   };
- 
-   strictDeps = true;
-@@ -30,4 +30,4 @@ stdenvNoCC.mkDerivation {
+@@ -26,6 +28,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Jump quickly to directories that you have visited frequently in the past, or recently";
+     homepage = "https://github.com/agkozak/zsh-z";
++    changelog = "https://github.com/agkozak/zsh-z/releases/tag/v${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
      platforms = lib.platforms.unix;
      maintainers = [ lib.maintainers.evalexpr ];
-   };
--}
-+})
