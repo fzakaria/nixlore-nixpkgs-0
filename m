@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "JustinLex" <JustinLex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prism-model-checker: 4.9 -> 4.10
-Date: Sat, 15 Aug 2026 16:50:03 +0000
-Message-ID: <485215.merged.1786812603@nixpkgs.nixlore.dev>
-In-Reply-To: <485215@nixpkgs.nixlore.dev>
-References: <485215@nixpkgs.nixlore.dev>
+Subject: Re: kea: kea-shell has non-existant import
+Date: Thu, 27 Aug 2026 22:00:44 +0000
+Message-ID: <485415.c5445726901@nixpkgs.nixlore.dev>
+In-Reply-To: <485415@nixpkgs.nixlore.dev>
+References: <485415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485215
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/485415#issuecomment-5445726901
+X-GitHub-Login: JustinLex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb7e19e28a8efc1f93cf89aacdd22dc1b5256c42.
+I believe this has been fixed in Unstable with #536903.
