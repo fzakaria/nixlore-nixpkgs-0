@@ -1,52 +1,83 @@
-From: "asdfer-1234" <sh__lv@naver.com>
+From: "vodkya" <vodkya@vodkya.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] tetrio-plus: 0.27.7 -> 0.28.1
-Date: Thu, 27 Aug 2026 21:57:04 +0000
-Message-ID: <557179.patch.3306accc62c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] tpsecore: 0.1.1 -> 0.1.1-unstable-2026-04-06
+Date: Thu, 27 Aug 2026 21:57:05 +0000
+Message-ID: <557179.patch.af7768d3fe35@nixpkgs.nixlore.dev>
 In-Reply-To: <557179@nixpkgs.nixlore.dev>
 References: <557179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557179/commits/3306accc62c4125d5ed03e1066de23d1becbf540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557179/commits/af7768d3fe35e4f2288f8677d137b785d08fe023
 X-GitHub-Login: vodkya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/tetrio-plus/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+- remove wasm-pack and wasm-bindgen, use cargo for building
+- set build target to wasm32-unknown-unknown and enable wasm_rendering
 
-diff --git a/pkgs/by-name/te/tetrio-plus/package.nix b/pkgs/by-name/te/tetrio-plus/package.nix
-index 9a7b02447a14..29a5f83eb8b4 100644
---- a/pkgs/by-name/te/tetrio-plus/package.nix
-+++ b/pkgs/by-name/te/tetrio-plus/package.nix
-@@ -13,19 +13,19 @@
+Co-authored-by: Michael Daniels <mdaniels5757@gmail.com>
+---
+ pkgs/by-name/tp/tpsecore/package.nix | 23 ++++++++++-------------
+ 1 file changed, 10 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/by-name/tp/tpsecore/package.nix b/pkgs/by-name/tp/tpsecore/package.nix
+index 06fbe136ae6f..06db8afbef43 100644
+--- a/pkgs/by-name/tp/tpsecore/package.nix
++++ b/pkgs/by-name/tp/tpsecore/package.nix
+@@ -3,30 +3,23 @@
+   fetchFromGitLab,
+   rustPlatform,
+   rustc,
+-  wasm-pack,
+-  wasm-bindgen-cli_0_2_95,
+   binaryen,
  }:
  
- let
--  version = "0.27.7";
-+  version = "0.28.1";
-   tag = "electron-v${version}-tetrio-v${tetrio-desktop.version}";
+-let
+-  version = "0.1.1";
+-in
+ rustPlatform.buildRustPackage {
+   pname = "tpsecore";
+-  inherit version;
++  version = "0.1.1-unstable-2026-04-06";
  
    src = fetchFromGitLab {
      owner = "UniQMG";
-     repo = "tetrio-plus";
-     inherit tag;
--    hash = "sha256-AEn1TrC0hUVRgfL2QZ5TMN8pTOm36zpHr2b/LqQp5RY=";
-+    hash = "sha256-+yOqHH/RtzjVKHVpVsw2RhECMskCyAyWnjBJNslbGaw=";
+     repo = "tpsecore";
+-    rev = "v${version}";
+-    hash = "sha256-+OynnLMBEiYwdFzxGzgkcBN6xrHoH1Q6O5i+OW7RBLo=";
++    rev = "549767cac60df6f887f6012fa5d26ca12d55a2eb";
++    hash = "sha256-nnekiqs9W7oOl0/yjuQI83MsRgRZRrgipnwIbhRdLW8=";
    };
  
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${src}/resources/desktop-ci/yarn.lock";
--    hash = "sha256-LfUC2bkUX+sFq3vMMOC1YVYbpDxUSnLO9GiKdoQBdAw=";
-+    hash = "sha256-ZU4ObEpJwnC71V5IemG5XWNbX/xvlWdKsXulus7ec5A=";
-   };
+-  cargoHash = "sha256-EM/THiR0NV4N3mFGjRYe1cpaF82rCYnOPLxv67BronU=";
++  cargoHash = "sha256-rJDy0gbtIGM5q6w0tfgIE09HW1lQ9pEL9o+LSdX6RyU=";
  
- in
-@@ -106,6 +106,5 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
-     maintainers = with lib.maintainers; [ huantian ];
-     platforms = lib.platforms.linux;
--    broken = true; # not yet updated for tetrio-desktop v10
-   };
- })
+   nativeBuildInputs = [
+-    wasm-pack
+-    wasm-bindgen-cli_0_2_95
+     binaryen
+     rustc.llvmPackages.lld
+   ];
+@@ -34,7 +27,8 @@ rustPlatform.buildRustPackage {
+   buildPhase = ''
+     runHook preBuild
+ 
+-    HOME=$(mktemp -d) wasm-pack build --target web --release
++    HOME=$(mktemp -d) cargo build --profile release \
++    --target wasm32-unknown-unknown --features wasm_rendering
+ 
+     runHook postBuild
+   '';
+@@ -42,7 +36,10 @@ rustPlatform.buildRustPackage {
+   installPhase = ''
+     runHook preInstall
+ 
+-    cp -r pkg/ $out
++    mkdir -p $out
++
++    cp target/wasm32-unknown-unknown/release/tpsecore.wasm $out/
++    cp tpsecore.js $out/
+ 
+     runHook postInstall
+   '';
