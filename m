@@ -1,40 +1,124 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_yaziPlugins.sudo:_0-unstable-2026-08-23_=E2=86=92_0?= =?utf-8?q?-unstable-2026-08-26?=
-Date: Thu, 27 Aug 2026 09:56:12 +0000
-Message-ID: <556994.patch.53b4b7cce73a@nixpkgs.nixlore.dev>
-In-Reply-To: <556994@nixpkgs.nixlore.dev>
-References: <556994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] vimPlugins: update on 2026-08-27
+Date: Thu, 27 Aug 2026 09:56:21 +0000
+Message-ID: <556993.c5437364759@nixpkgs.nixlore.dev>
+In-Reply-To: <556993@nixpkgs.nixlore.dev>
+References: <556993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556994/commits/53b4b7cce73ac5a84271f4ce9f7e5d3672ced1d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556993#issuecomment-5437364759
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compare: https://github.com/TD-Sky/sudo.yazi/compare/be3670f3eae8c565e541d65e5f8f292f2e4f2398...74e17fe22810521430223ed10fb997cdce5c008d
----
- pkgs/by-name/ya/yazi/plugins/sudo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/sudo/default.nix b/pkgs/by-name/ya/yazi/plugins/sudo/default.nix
-index 01480fd698c3..1e2d97befd50 100644
---- a/pkgs/by-name/ya/yazi/plugins/sudo/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/sudo/default.nix
-@@ -5,13 +5,13 @@
- }:
- mkYaziPlugin {
-   pname = "sudo.yazi";
--  version = "0-unstable-2026-08-23";
-+  version = "0-unstable-2026-08-26";
- 
-   src = fetchFromGitHub {
-     owner = "TD-Sky";
-     repo = "sudo.yazi";
--    rev = "be3670f3eae8c565e541d65e5f8f292f2e4f2398";
--    hash = "sha256-GNhoRnEKfA6otuXal87JWLW1bUW4Ago94BbQQ1ae3zA=";
-+    rev = "74e17fe22810521430223ed10fb997cdce5c008d";
-+    hash = "sha256-+wjSDVkeL4K/1wVAPL7qph6TCMTWF/WYUghw4ggNYa8=";
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `2a434f005b2d59aca1c61f9b222288fe85b8dcb2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 29 packages built:
+
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.alpha-nvim
+- vimPlugins.async-nvim
+- vimPlugins.asyncomplete-lsp-vim
+- vimPlugins.coc-nvim
+- vimPlugins.codecompanion-history-nvim
+- vimPlugins.codecompanion-nvim
+- vimPlugins.coq_nvim
+- vimPlugins.flit-nvim
+- vimPlugins.gitlab-vim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.lf-vim
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-lint
+- vimPlugins.package-info-nvim
+- vimPlugins.papercolor-theme-slim
+- vimPlugins.persisted-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.solarized-osaka-nvim
+- vimPlugins.treewalker-nvim
+- vimPlugins.vectorcode-nvim
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-habamax
+- vimPlugins.vim-illuminate
+- vimPlugins.vim-lsp-settings
+- vimPlugins.vim-spirv
+- vimPlugins.zk-nvim
+- vimPlugins.zotcite
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.alpha-nvim
+- vimPlugins.async-nvim
+- vimPlugins.asyncomplete-lsp-vim
+- vimPlugins.coc-nvim
+- vimPlugins.codecompanion-history-nvim
+- vimPlugins.codecompanion-nvim
+- vimPlugins.coq_nvim
+- vimPlugins.flit-nvim
+- vimPlugins.gitlab-vim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.lf-vim
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-lint
+- vimPlugins.package-info-nvim
+- vimPlugins.papercolor-theme-slim
+- vimPlugins.persisted-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.solarized-osaka-nvim
+- vimPlugins.treewalker-nvim
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-habamax
+- vimPlugins.vim-illuminate
+- vimPlugins.vim-lsp-settings
+- vimPlugins.vim-spirv
+- vimPlugins.zk-nvim
+- vimPlugins.zotcite
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 29 packages built:
+
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.alpha-nvim
+- vimPlugins.async-nvim
+- vimPlugins.asyncomplete-lsp-vim
+- vimPlugins.coc-nvim
+- vimPlugins.codecompanion-history-nvim
+- vimPlugins.codecompanion-nvim
+- vimPlugins.coq_nvim
+- vimPlugins.flit-nvim
+- vimPlugins.gitlab-vim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.lf-vim
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-lint
+- vimPlugins.package-info-nvim
+- vimPlugins.papercolor-theme-slim
+- vimPlugins.persisted-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.solarized-osaka-nvim
+- vimPlugins.treewalker-nvim
+- vimPlugins.vectorcode-nvim
+- vimPlugins.vim-floaterm
+- vimPlugins.vim-habamax
+- vimPlugins.vim-illuminate
+- vimPlugins.vim-lsp-settings
+- vimPlugins.vim-spirv
+- vimPlugins.zk-nvim
+- vimPlugins.zotcite
