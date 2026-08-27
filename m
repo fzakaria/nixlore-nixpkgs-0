@@ -1,24 +1,26 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gtklock: don't write config if empty
-Date: Thu, 27 Aug 2026 07:26:02 +0000
-Message-ID: <556882.rc3869600760@nixpkgs.nixlore.dev>
-In-Reply-To: <556882.rc3869583898@nixpkgs.nixlore.dev>
-References: <556882@nixpkgs.nixlore.dev> <556882.rc3869583898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nebula: 1.10.3 -> 1.11.1
+Date: Thu, 27 Aug 2026 07:28:07 +0000
+Message-ID: <556602.c5435765477@nixpkgs.nixlore.dev>
+In-Reply-To: <556602@nixpkgs.nixlore.dev>
+References: <556602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556882#discussion_r3869600760
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556602#issuecomment-5435765477
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wayland/gtklock.nix b/nixos/modules/programs/wayland/gtklock.nix
-> @@ -61,15 +61,17 @@ in
->    };
->  
->    config = lib.mkIf cfg.enable {
-> -    programs.gtklock.config.main = {
-> +    programs.gtklock.config.main = lib.mkIf (cfg.style != null || cfg.modules != [ ]) {
+The changes marked as breaking interestingly aren't as "breaking"	 as this one. 
 
-Or possibly even simpler, doing `programs.gtklock.config.main.style = lib.mkIf (cfg.style != null) ...`
-and the same for modules.
+Log format changes, and:
+
+```
+firewall.inbound_action and firewall.outbound_action (used to set reject vs. drop policy) were each being
+applied to the opposite direction, that is now corrected. This only affects how blocked packets are answered, not
+which packets the firewall allows or denies. If you set either of these you are getting the behavior of the other
+one today and likely want to swap them before upgrading. (#1798)
+```
+
+In any case, I was able to upgrade to this no problem, but I'm split on the backport because it broke NixOS tests but contains a lot of bugfixes.
