@@ -1,28 +1,15 @@
-From: "M0streng0" <M0streng0@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rcu: 5.1.0 -> 5.1.1
-Date: Thu, 27 Aug 2026 17:57:42 +0000
-Message-ID: <556039.rc3874441308@nixpkgs.nixlore.dev>
-In-Reply-To: <556039.rc3865522587@nixpkgs.nixlore.dev>
-References: <556039@nixpkgs.nixlore.dev> <556039.rc3865522587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] continuwuity: 26.7.3 -> 26.8.1
+Date: Thu, 27 Aug 2026 17:58:38 +0000
+Message-ID: <555570.c5443139542@nixpkgs.nixlore.dev>
+In-Reply-To: <555570@nixpkgs.nixlore.dev>
+References: <555570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556039#discussion_r3874441308
-X-GitHub-Login: M0streng0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555570#issuecomment-5443139542
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rc/rcu/package.nix b/pkgs/by-name/rc/rcu/package.nix
-> @@ -42,7 +42,9 @@ python3Packages.buildPythonApplication rec {
->      '';
->  
->    patches = [
-> -    ./Port-to-paramiko-4.x.patch
-> +    ./Port-to-paramiko-5.x.patch
-> +    ./Fix-urllib-cafile.patch
-> +    ./Fix-Python-SyntaxWarnings.patch
-
-I have just updated the comments in package.nix to properly document what those patches are meant to do.
-
-I have also gone ahead and emailed the developer directly (with the patches attached).
-As soon as I get a response, I'll mention it here (and in the package comments, if pertinent).
+I finally got hold of a maintainer (my mistake, I was away), and talked about the severity of this security issue that is theoretically still there. In my honest opinion, the severity is low enough for us to not care too much. Given the fact that it'd take a huge, unreviewable ~~patch~~ mess that backports [this pr](https://forgejo.ellis.link/continuwuation/continuwuity/pulls/1656) to nixpkgs' already patched version of 0.5.10, or multiple breaking changes, doing so would probably do more harm than good, if such a change even ever lands. Technically it's feasible (and would not even be that time costly, even while I am still away), but I'm not convinced this would land before the 26.05 branch starts to become deprecated anyway.
