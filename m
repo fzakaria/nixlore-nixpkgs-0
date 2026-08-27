@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gogup: 1.8.0 -> 1.8.1
-Date: Thu, 27 Aug 2026 07:32:00 +0000
-Message-ID: <556942.patch.c3a57f0d5ce3@nixpkgs.nixlore.dev>
-In-Reply-To: <556942@nixpkgs.nixlore.dev>
-References: <556942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hockeypuck: 2.3.3 -> 2.4
+Date: Thu, 27 Aug 2026 07:32:35 +0000
+Message-ID: <556854.c5435827876@nixpkgs.nixlore.dev>
+In-Reply-To: <556854@nixpkgs.nixlore.dev>
+References: <556854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556942/commits/c3a57f0d5ce32ce19b8bc31f05fbdaa6792e7d5c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556854#issuecomment-5435827876
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gogup/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/gogup/package.nix b/pkgs/by-name/go/gogup/package.nix
-index f5527f225da4..dc350416c490 100644
---- a/pkgs/by-name/go/gogup/package.nix
-+++ b/pkgs/by-name/go/gogup/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gogup";
--  version = "1.8.0";
-+  version = "1.8.1";
- 
-   src = fetchFromGitHub {
-     owner = "nao1215";
-     repo = "gup";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-kit/xnnkhY7N98QK4KSPW3K+mKTfttv5sHW5By4nd68=";
-+    hash = "sha256-3GOdORigV+5pqFySnlsL/ZOUqAIFQicfDCzeOCFa+A0=";
-   };
- 
-   vendorHash = "sha256-qYMUIy9yvWAedA2fL0KKoysaHHoKFJnzl58pInXpa60=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 556854 -a hockeypuck.tests`
+Commit: [`b908b68a5ef6b31ec7477b8789acaddee7d9e6aa`](https://github.com/NixOS/nixpkgs/commit/b908b68a5ef6b31ec7477b8789acaddee7d9e6aa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b908b68a5ef6b31ec7477b8789acaddee7d9e6aa..pull/556854/head))
+Merge: [`8627096864c11f0ff8c2ba888f7128a5eacf91f5`](https://github.com/NixOS/nixpkgs/commit/8627096864c11f0ff8c2ba888f7128a5eacf91f5)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/33049479599/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- hockeypuck
+- hockeypuck-web
+- hockeypuck.tests
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- hockeypuck
+- hockeypuck-web
+- hockeypuck.tests
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- hockeypuck.tests
+
+  :white_check_mark: 2 packages built:
+
+- hockeypuck
+- hockeypuck-web
