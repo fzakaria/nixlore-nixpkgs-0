@@ -1,43 +1,52 @@
-From: "dennisse" <dennisse@users.noreply.github.com>
+From: "Dennis Eriksen" <d@ennis.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] file-rename: 0.20 -> 2.02
-Date: Thu, 27 Aug 2026 12:32:18 +0000
-Message-ID: <557035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] file-rename: remove obsolete Darwin workarounds
+Date: Thu, 27 Aug 2026 12:32:19 +0000
+Message-ID: <557035.patch.60ed7684a8d3@nixpkgs.nixlore.dev>
+In-Reply-To: <557035@nixpkgs.nixlore.dev>
+References: <557035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557035/commits/60ed7684a8d39dbecac520ebf810d01a9eac3d47
 X-GitHub-Login: dennisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update File-Rename from 0.20 to 2.02.
-
-Upstream release: https://metacpan.org/release/RMBARKER/File-Rename-2.02
-
-On aarch64-darwin, the package builds and its test suite passes without the existing Darwin-specific workarounds, so those are removed in a separate commit.
-
 Assisted-by: ChatGPT (GPT-5.6 Sol)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md, [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557035
-base-commit: f7252b8a2bdc62907fe6fb4a968a6e86279c15dd
+ pkgs/by-name/fi/file-rename/package.nix | 15 ---------------
+ 1 file changed, 15 deletions(-)
+
+diff --git a/pkgs/by-name/fi/file-rename/package.nix b/pkgs/by-name/fi/file-rename/package.nix
+index f173eabb067f..fb5051ef3594 100644
+--- a/pkgs/by-name/fi/file-rename/package.nix
++++ b/pkgs/by-name/fi/file-rename/package.nix
+@@ -1,8 +1,6 @@
+ {
+   lib,
+-  stdenv,
+   fetchurl,
+-  perl,
+   perlPackages,
+ }:
+ 
+@@ -15,19 +13,6 @@ perlPackages.buildPerlPackage {
+     sha256 = "1cf6xx2hiy1xalp35fh8g73j67r0w0g66jpcbc6971x9jbm7bvjy";
+   };
+ 
+-  # Fix an incorrect platform test that misidentifies Darwin as Windows
+-  postPatch = ''
+-    substituteInPlace Makefile.PL \
+-      --replace '/win/i' '/MSWin32/'
+-  '';
+-
+-  postFixup = ''
+-    substituteInPlace $out/bin/rename \
+-      --replace "#!${perl}/bin/perl" "#!${perl}/bin/perl -I $out/${perl.libPrefix}"
+-  '';
+-
+-  doCheck = !stdenv.hostPlatform.isDarwin;
+-
+   meta = {
+     description = "Perl extension for renaming multiple files";
+     license = lib.licenses.artistic1;
