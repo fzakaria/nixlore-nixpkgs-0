@@ -1,48 +1,40 @@
-From: "marrobHD" <marrobHD@users.noreply.github.com>
+From: "May Otto" <may@theghostsip.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] materia-theme: reinit without gtk-engine-murrine
-Date: Thu, 27 Aug 2026 08:23:39 +0000
-Message-ID: <556957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add marrobHD
+Date: Thu, 27 Aug 2026 08:23:40 +0000
+Message-ID: <556957.patch.5247b1951755@nixpkgs.nixlore.dev>
+In-Reply-To: <556957@nixpkgs.nixlore.dev>
+References: <556957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556957/commits/5247b195175558d8f332fb2dea6e511e26133469
 X-GitHub-Login: marrobHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reinit materia-theme without gtk-engine-murrine as it was removed: https://github.com/NixOS/nixpkgs/pull/553074
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556957
-base-commit: b952ae4de65cd64118f3388b29c78b755e8a7ad0
+ maintainers/maintainer-list.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index ba3ae502d07c..b44b9b1db237 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -17743,6 +17743,17 @@
+     githubId = 56825922;
+     name = "Markus Nyman";
+   };
++  marrobHD = {
++    email = "may@kuzu.sh";
++    github = "marrobHD";
++    githubId = 29308361;
++    name = "May";
++    keys = [
++      {
++        fingerprint = "2908 6DCF 6374 6968 DACA  8B8F 8B5F F186 D06F 16B9";
++      }
++    ];
++  };
+   marsupialgutz = {
+     email = "mars@possums.xyz";
+     github = "skulldogged";
