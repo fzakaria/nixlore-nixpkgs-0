@@ -1,45 +1,56 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "chrisportela" <chrisportela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: 1.19.0 -> 1.19.1
-Date: Thu, 27 Aug 2026 14:19:36 +0000
-Message-ID: <556988.c5440487517@nixpkgs.nixlore.dev>
-In-Reply-To: <556988@nixpkgs.nixlore.dev>
-References: <556988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rolldown: 1.0.0 -> 1.2.5
+Date: Thu, 27 Aug 2026 14:19:40 +0000
+Message-ID: <556982.c5440488475@nixpkgs.nixlore.dev>
+In-Reply-To: <556982@nixpkgs.nixlore.dev>
+References: <556982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556988#issuecomment-5440487517
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556982#issuecomment-5440488475
+X-GitHub-Login: chrisportela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`caa4adb`](https://github.com/Defelo/nixpkgs-review-gha/commit/caa4adbf595287bb6c988fa2a56fc8eab550ded5))
 
-Command: `nixpkgs-review pr 556988`
-Commit: [`d70edc9d3e85414f7ba44ba823c928e4c9af7e76`](https://github.com/NixOS/nixpkgs/commit/d70edc9d3e85414f7ba44ba823c928e4c9af7e76) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d70edc9d3e85414f7ba44ba823c928e4c9af7e76..pull/556988/head))
-Merge: [`ad6de9afd3ccd09d619f659f4031211d3d337b5c`](https://github.com/NixOS/nixpkgs/commit/ad6de9afd3ccd09d619f659f4031211d3d337b5c)
+Command: `nixpkgs-review pr 556982`
+Commit: [`8c70b90cab4c8b10de04df6acadd1039c2dff0e5`](https://github.com/NixOS/nixpkgs/commit/8c70b90cab4c8b10de04df6acadd1039c2dff0e5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8c70b90cab4c8b10de04df6acadd1039c2dff0e5..pull/556982/head))
+Merge: [`32a46356749a9274b7538fe8ad6717fcaf57bfa7`](https://github.com/NixOS/nixpkgs/commit/32a46356749a9274b7538fe8ad6717fcaf57bfa7)
 
-Triggered by @06kellyjac (9866621)
-Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/33078402389/attempts/1
+Logs: https://github.com/0xaio/nixpkgs-review-gha/actions/runs/33072384156/attempts/2
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 2 packages built:
 
-- matrix-authentication-service
-- open-policy-agent
+  :fast_forward: 1 package marked as broken and skipped:
+
+- openclaw
+
+  :white_check_mark: 1 package built:
+
+- rolldown
 
 ---
 ### `aarch64-linux`
-:x: 2 packages failed to build:
 
-- matrix-authentication-service
-- open-policy-agent
+  :fast_forward: 1 package marked as broken and skipped:
+
+- openclaw
+
+  :white_check_mark: 1 package built:
+
+- rolldown
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
 
-- matrix-authentication-service
-- open-policy-agent
+  :fast_forward: 1 package marked as broken and skipped:
+
+- openclaw
+
+  :x: 1 package failed to build:
+
+- rolldown
