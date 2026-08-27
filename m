@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] [Backport staging-nixos-26.05] kernel updates for 2026-08-27 (#557072)
-Date: Thu, 27 Aug 2026 13:50:26 +0000
-Message-ID: <557056.patch.179e2dee7423@nixpkgs.nixlore.dev>
-In-Reply-To: <557056@nixpkgs.nixlore.dev>
-References: <557056@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] penpot-desktop: 0.23.1 -> 0.23.2
+Date: Thu, 27 Aug 2026 13:58:23 +0000
+Message-ID: <557057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557056/commits/179e2dee7423847e50c23cc34af9839fb9f904e1
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557057
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 179e2dee7423847e50c23cc34af9839fb9f904e1 is a merge and has no patch of its own.]
+Bot-based backport to `release-26.05`, triggered by a label in #555145.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557057
+base-commit: 617e637db5c6f4265f9b49da8a593b2fd51b5396
