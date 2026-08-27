@@ -1,25 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librechat: 0.8.6 -> 0.8.7
-Date: Thu, 27 Aug 2026 12:12:27 +0000
-Message-ID: <555143.rc3871562553@nixpkgs.nixlore.dev>
-In-Reply-To: <555143.patch.cbf5c7866dbc@nixpkgs.nixlore.dev>
-References: <555143@nixpkgs.nixlore.dev> <555143.patch.cbf5c7866dbc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glpaper: fix version, modernize
+Date: Thu, 27 Aug 2026 13:39:02 +0000
+Message-ID: <555541.merged.1787837942@nixpkgs.nixlore.dev>
+In-Reply-To: <555541@nixpkgs.nixlore.dev>
+References: <555541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555143#discussion_r3871562553
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555541
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/librechat/package.nix b/pkgs/by-name/li/librechat/package.nix
-> @@ -2,7 +2,7 @@
->    lib,
->    buildNpmPackage,
->    fetchFromGitHub,
-> -  nodejs_22,
-> +  nodejs,
-
-Unused
-```suggestion
-```
+Merged into master as 1469d42eb4b3e88d7f30267d86253e6a3eeb5356.
