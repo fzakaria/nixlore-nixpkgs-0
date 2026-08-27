@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Passage: Add plugin passthru
-Date: Tue, 25 Aug 2026 09:48:14 +0000
-Message-ID: <524417.c5408598327@nixpkgs.nixlore.dev>
-In-Reply-To: <524417@nixpkgs.nixlore.dev>
-References: <524417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hardware.printers: add ensureClasses option
+Date: Thu, 27 Aug 2026 08:15:20 +0000
+Message-ID: <524127.r5038640202@nixpkgs.nixlore.dev>
+In-Reply-To: <524127@nixpkgs.nixlore.dev>
+References: <524127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524417#issuecomment-5408598327
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524127#pullrequestreview-5038640202
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3264
+Did some basic testing. Diff looks good. Thank you :)
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
