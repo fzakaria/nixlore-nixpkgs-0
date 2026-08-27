@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pkgsStatic.shishi: fix build
-Date: Thu, 27 Aug 2026 20:29:24 +0000
-Message-ID: <543385.r5045370017@nixpkgs.nixlore.dev>
+Date: Thu, 27 Aug 2026 20:35:05 +0000
+Message-ID: <543385.merged.1787862905@nixpkgs.nixlore.dev>
 In-Reply-To: <543385@nixpkgs.nixlore.dev>
 References: <543385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543385#pullrequestreview-5045370017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543385
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as a5f86b188fc799e7e9e9e99adebc51bc78a6ac81.
