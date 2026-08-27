@@ -1,47 +1,41 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] staging-nixos-26.05 merge for 2026-08-27
-Date: Thu, 27 Aug 2026 13:50:11 +0000
-Message-ID: <557056@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] libgit2: 1.9.4 -> 1.9.7
+Date: Thu, 27 Aug 2026 13:50:12 +0000
+Message-ID: <557056.patch.538b86fe7e38@nixpkgs.nixlore.dev>
+In-Reply-To: <557056@nixpkgs.nixlore.dev>
+References: <557056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557056/commits/538b86fe7e3874c943569c163741dae2a220dbba
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 5c365368a625a39d5262bd3db12d73cc2b46fcf7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557056
-base-commit: 617e637db5c6f4265f9b49da8a593b2fd51b5396
+ pkgs/by-name/li/libgit2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libgit2/package.nix b/pkgs/by-name/li/libgit2/package.nix
+index c17240378a92..f6fec301ef4a 100644
+--- a/pkgs/by-name/li/libgit2/package.nix
++++ b/pkgs/by-name/li/libgit2/package.nix
+@@ -23,7 +23,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libgit2";
+-  version = "1.9.4";
++  version = "1.9.7";
+   # also check the following packages for updates: python3Packages.pygit2 and libgit2-glib
+ 
+   outputs = [
+@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libgit2";
+     repo = "libgit2";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZKUiz3pdFE2SKxh53X2oyr7hs32Njj5YVA0OXDXz7h0=";
++    hash = "sha256-kBQqTxMIWMCZJA1SuxVb29Y7k+V1Y2qVR2EntoY4FUo=";
+   };
+ 
+   cmakeFlags = [
