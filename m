@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] mkSignedPackages: init
-Date: Thu, 27 Aug 2026 19:07:31 +0000
-Message-ID: <549373.closed.1787857651@nixpkgs.nixlore.dev>
+Date: Thu, 27 Aug 2026 19:07:33 +0000
+Message-ID: <549373.reopened.1787857653@nixpkgs.nixlore.dev>
 In-Reply-To: <549373@nixpkgs.nixlore.dev>
 References: <549373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
