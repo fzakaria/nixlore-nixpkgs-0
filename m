@@ -1,19 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rectangle: 0.99 -> 1.100
-Date: Thu, 27 Aug 2026 15:25:06 +0000
-Message-ID: <556846.r5042572154@nixpkgs.nixlore.dev>
-In-Reply-To: <556846@nixpkgs.nixlore.dev>
-References: <556846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustinel: init at 1.3.0
+Date: Thu, 27 Aug 2026 15:26:58 +0000
+Message-ID: <557031.c5441372057@nixpkgs.nixlore.dev>
+In-Reply-To: <557031@nixpkgs.nixlore.dev>
+References: <557031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556846#pullrequestreview-5042572154
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557031#issuecomment-5441372057
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested locally, LGTM!
-
-Reviewed-by: 4evy <4evy@users.noreply.github.com>
+Please actually read the AI policy when you check the box that says you read the AI policy
