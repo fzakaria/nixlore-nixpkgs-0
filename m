@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-zigbuild: 0.23.0 -> 0.23.2
-Date: Thu, 27 Aug 2026 05:00:01 +0000
-Message-ID: <556915.patch.152688ccabe4@nixpkgs.nixlore.dev>
-In-Reply-To: <556915@nixpkgs.nixlore.dev>
-References: <556915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] feh: 3.12.2 -> 3.12.3
+Date: Thu, 27 Aug 2026 05:04:42 +0000
+Message-ID: <556879.r5037401420@nixpkgs.nixlore.dev>
+In-Reply-To: <556879@nixpkgs.nixlore.dev>
+References: <556879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556915/commits/152688ccabe42141bf0f8e4837755f3da4fe43f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556879#pullrequestreview-5037401420
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-zigbuild/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ca/cargo-zigbuild/package.nix b/pkgs/by-name/ca/cargo-zigbuild/package.nix
-index e8327d1ba95f..afaf16c272a6 100644
---- a/pkgs/by-name/ca/cargo-zigbuild/package.nix
-+++ b/pkgs/by-name/ca/cargo-zigbuild/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-zigbuild";
--  version = "0.23.0";
-+  version = "0.23.2";
- 
-   src = fetchFromGitHub {
-     owner = "rust-cross";
-     repo = "cargo-zigbuild";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Y73aPGsrSAZVxNJ1r1lS9uXmfpAwthq6NW4urKS8ab0=";
-+    hash = "sha256-Woa8lcx9D5U2NyxHqLE9nIkgtvLc35lo+H+Cp+NOHKg=";
-   };
- 
--  cargoHash = "sha256-dt2s18B9RVwEBlun5cegoqfW1KYXFqjdScdc/Q2aDlI=";
-+  cargoHash = "sha256-Q/Hf9fHxA/3EhnbWapyMak4nyZt/5HTL8osE7Nit6g0=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
