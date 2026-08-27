@@ -1,51 +1,57 @@
-From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
+From: "Andrew Benbow" <andrew.benbow@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnustep-back: allow patches for gershwin
-Date: Thu, 27 Aug 2026 00:50:19 +0000
-Message-ID: <556875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnustep-back: allow patches for gershwin
+Date: Thu, 27 Aug 2026 00:50:20 +0000
+Message-ID: <556875.patch.2939bcd0413e@nixpkgs.nixlore.dev>
+In-Reply-To: <556875@nixpkgs.nixlore.dev>
+References: <556875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556875/commits/2939bcd0413e0d84e38b284d34df353884680352
 X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR introduces an argument to gnustep-back so that it can be overridden and patched for use in building gershwin components. The patches derive from the https://github.com/gershwin-desktop/gershwin-developer repo.
-
-This PR was created without the use of AI assisted coding tools.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556875
-base-commit: cdb82e36e0fd73881383a2a4d93cd68148ba31c8
+ pkgs/by-name/gn/gnustep-back/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/pkgs/by-name/gn/gnustep-back/package.nix b/pkgs/by-name/gn/gnustep-back/package.nix
+index 0682ff350431..6a223566fdfa 100644
+--- a/pkgs/by-name/gn/gnustep-back/package.nix
++++ b/pkgs/by-name/gn/gnustep-back/package.nix
+@@ -3,12 +3,14 @@
+   clangStdenv,
+   fetchzip,
+   cairo,
++  fetchpatch,
+   fontconfig,
+   freetype,
+   gnustep-gui,
+   libxft,
+   libxmu,
+   pkg-config,
++  withGershwinPatches ? false,
+   wrapGNUstepAppsHook,
+ }:
+ 
+@@ -34,6 +36,19 @@ clangStdenv.mkDerivation (finalAttrs: {
+     libxmu
+   ];
+ 
++  patches = lib.optionals withGershwinPatches [
++    (fetchpatch {
++      name = "inter-bold.patch";
++      url = "https://raw.githubusercontent.com/gershwin-desktop/gershwin-developer/54f56923a7c47fc721c51e6195369a98f5e55661/Library/Patches/libs-back/inter-bold.patch";
++      sha256 = "sha256-jau7Npjy/aGfBK3SC0ub/ZJS2oz3rUIeUPZZaks5nho=";
++    })
++    (fetchpatch {
++      name = "net-wm-pid.patch";
++      url = "https://raw.githubusercontent.com/gershwin-desktop/gershwin-developer/5983da933e19dc6c84498501314cde0310961c73/Library/Patches/libs-back/net-wm-pid.patch";
++      sha256 = "sha256-hB6NobYKZIlhR728TDObU8CN/6Slzf7DawPHicZfE4o=";
++    })
++  ];
++
+   propagatedBuildInputs = [ gnustep-gui ];
+ 
+   meta = {
