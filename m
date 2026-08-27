@@ -1,15 +1,24 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.setupHook: enable structuredAttrs
-Date: Thu, 27 Aug 2026 08:23:46 +0000
-Message-ID: <556806.merged.1787819026@nixpkgs.nixlore.dev>
-In-Reply-To: <556806@nixpkgs.nixlore.dev>
-References: <556806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] syncthing-relay: 2.1.2 -> 2.1.3
+Date: Thu, 27 Aug 2026 08:23:52 +0000
+Message-ID: <556958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556806
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556958
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 746f6b48d9a60ea96da218b8cc8b85b09a973b80.
+Bot-based backport to `release-26.05`, triggered by a label in #549640.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556958
+base-commit: 8ced074a6c3715104d77a08a6f22a8bcc6acc5d9
