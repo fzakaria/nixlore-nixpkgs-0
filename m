@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincenzo Mantova" <1962985+xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] texlive.bin.pygmentex: fix typo in alias
-Date: Thu, 27 Aug 2026 20:35:25 +0000
-Message-ID: <557159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive.bin.pygmentex: fix typo in alias
+Date: Thu, 27 Aug 2026 20:35:26 +0000
+Message-ID: <557159.patch.54b05d19486b@nixpkgs.nixlore.dev>
+In-Reply-To: <557159@nixpkgs.nixlore.dev>
+References: <557159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557159/commits/54b05d19486bad21bb8fe1a9029b9918590b2d3f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #557120.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1c74733467142e147ea0649cae6145d965508c55)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557159
-base-commit: ac350bcb9a159e37229535bce88ffc0f5876fd57
+ pkgs/tools/typesetting/tex/texlive/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+index 379292358aae..113b78b27de5 100644
+--- a/pkgs/tools/typesetting/tex/texlive/default.nix
++++ b/pkgs/tools/typesetting/tex/texlive/default.nix
+@@ -670,7 +670,7 @@ allPkgLists
+     // {
+       # for backward compatibility
+       latexindent = texlive.pkgs.latexindent;
+-      pygmentex = texlive.pkgs.pigmentex;
++      pygmentex = texlive.pkgs.pygmentex;
+     };
+ 
+   combine =
