@@ -1,45 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NonsensicalNickname" <NonsensicalNickname@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teamviewer: 15.80.4 -> 15.81.5
-Date: Thu, 27 Aug 2026 06:14:28 +0000
-Message-ID: <556928.patch.20e0ef0e2b67@nixpkgs.nixlore.dev>
-In-Reply-To: <556928@nixpkgs.nixlore.dev>
-References: <556928@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] retroshare: fix desktop entry
+Date: Thu, 27 Aug 2026 06:14:47 +0000
+Message-ID: <556929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556928/commits/20e0ef0e2b67d2fb77c5b045f37517ecfded270e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556929
+X-GitHub-Login: NonsensicalNickname
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/teamviewer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Added a post-install substituteInPlace so that the desktop entry produced by retroshare's build scripts has correct paths instead of /usr/bin and so on.
 
-diff --git a/pkgs/by-name/te/teamviewer/package.nix b/pkgs/by-name/te/teamviewer/package.nix
-index cfc95f64badb..26e4e9d2dbfc 100644
---- a/pkgs/by-name/te/teamviewer/package.nix
-+++ b/pkgs/by-name/te/teamviewer/package.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "out"
-     "dev"
-   ];
--  version = "15.80.4";
-+  version = "15.81.5";
- 
-   src =
-     let
-@@ -38,11 +38,11 @@ stdenv.mkDerivation (finalAttrs: {
-     {
-       x86_64-linux = fetchurl {
-         url = "${base_url}/teamviewer_${finalAttrs.version}_amd64.deb";
--        hash = "sha256-nF6c3E5+xAAi0oIXawT5JVgajCn1kHXgLy7VXG9XD4I=";
-+        hash = "sha256-Wf0MmfOi5ryXWGOpqenZUu3kmQgJCaqt/fE6Z/brMeI=";
-       };
-       aarch64-linux = fetchurl {
-         url = "${base_url}/teamviewer_${finalAttrs.version}_arm64.deb";
--        hash = "sha256-oAXD6ngt9/wuw0Dih5oFsV4e2W8qBFVD4JgubITuQLE=";
-+        hash = "sha256-eut46sFd/c/3RxsTJ1MHMGKIqJNSO0BD4uTYkayOoOE=";
-       };
-     }
-     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556929
+base-commit: aca2e60873f87df7262bb981676f9e751c6502af
