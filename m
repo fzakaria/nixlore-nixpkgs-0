@@ -1,32 +1,24 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] iagno: enable structuredAttrs and strictDeps
-Date: Thu, 27 Aug 2026 16:38:05 +0000
-Message-ID: <557101.patch.bdd43d1b0e82@nixpkgs.nixlore.dev>
-In-Reply-To: <557101@nixpkgs.nixlore.dev>
-References: <557101@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] thunderbird-esr: 140.x -> 153.x
+Date: Thu, 27 Aug 2026 16:39:44 +0000
+Message-ID: <557102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557101/commits/bdd43d1b0e82258cc4e8b2af58818034889bf548
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557102
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ia/iagno/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #556011.
 
-diff --git a/pkgs/by-name/ia/iagno/package.nix b/pkgs/by-name/ia/iagno/package.nix
-index 03b669d73af8..5d42e02585e9 100644
---- a/pkgs/by-name/ia/iagno/package.nix
-+++ b/pkgs/by-name/ia/iagno/package.nix
-@@ -23,6 +23,9 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "iagno";
-   version = "50.0";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchurl {
-     url = "mirror://gnome/sources/iagno/${lib.versions.major finalAttrs.version}/iagno-${finalAttrs.version}.tar.xz";
-     hash = "sha256-/f1i0YdEGuofHWoOy71OJ3B/XI3cB5cUHKdQ3TBdyII=";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557102
+base-commit: 0e6ed10c3ec725bb85303ee6d0808509ba0a7b18
