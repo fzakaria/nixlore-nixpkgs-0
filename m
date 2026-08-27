@@ -1,52 +1,50 @@
-From: "Ambossmann" <Ambossmann@users.noreply.github.com>
+From: "Timo Gottszky" <timogottszky+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.opensimplex: 0.4.5 -> 0.4.5.1, migrate to pyproject, enable __structuredAttrs, use finalAttrs
-Date: Thu, 27 Aug 2026 21:05:22 +0000
-Message-ID: <557165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.opensimplex: 0.4.5 -> 0.4.5.1
+Date: Thu, 27 Aug 2026 21:05:23 +0000
+Message-ID: <557165.patch.aac4d70b0aeb@nixpkgs.nixlore.dev>
+In-Reply-To: <557165@nixpkgs.nixlore.dev>
+References: <557165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557165/commits/aac4d70b0aeb8774a735056a942d0b8ace780e68
 X-GitHub-Login: Ambossmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [0.4.5 -> 0.4.5.1](https://code.larus.se/lmas/opensimplex/compare/v0.4.5...v0.4.5.1), no functional changes
-- https://github.com/NixOS/nixpkgs/issues/515974
-- use `finalAttrs`
-- enable `__structuredAttrs`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557165
-base-commit: 1e93d4ac8ee2b3ccb37aa299c9668e6642aaf19f
+ .../development/python-modules/opensimplex/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/opensimplex/default.nix b/pkgs/development/python-modules/opensimplex/default.nix
+index 5c29fc76e683..880c22bbb4c3 100644
+--- a/pkgs/development/python-modules/opensimplex/default.nix
++++ b/pkgs/development/python-modules/opensimplex/default.nix
+@@ -1,21 +1,23 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
++  fetchFromForgejo,
+   numpy,
+   pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "opensimplex";
+-  version = "0.4.5";
++  version = "0.4.5.1";
+   format = "setuptools";
+ 
+-  src = fetchFromGitHub {
++  src = fetchFromForgejo {
++    domain = "code.larus.se";
+     owner = "lmas";
+     repo = "opensimplex";
+     rev = "v${version}";
+-    sha256 = "sha256-pxPak0H6Rh9KwhIsrnMvBFm1uF5XKb4B3H9cN6DM0g4=";
++    forceFetchGit = true;
++    sha256 = "sha256-pM/vazhFfMip4G31Zj6jv02lEGVYymYCpCVz6sGBwVw=";
+   };
+ 
+   propagatedBuildInputs = [ numpy ];
