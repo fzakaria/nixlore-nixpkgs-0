@@ -1,13 +1,13 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Sh0rtRound-wq" <Sh0rtRound-wq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noctalia: 5.0.0-beta.9 -> 5.0.0-beta.10
-Date: Thu, 27 Aug 2026 19:59:23 +0000
-Message-ID: <557148.closed.1787860763@nixpkgs.nixlore.dev>
-In-Reply-To: <557148@nixpkgs.nixlore.dev>
-References: <557148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-easy-search: init at 1.0.0
+Date: Thu, 27 Aug 2026 20:00:14 +0000
+Message-ID: <557146.closed.1787860814@nixpkgs.nixlore.dev>
+In-Reply-To: <557146@nixpkgs.nixlore.dev>
+References: <557146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557148
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557146
+X-GitHub-Login: Sh0rtRound-wq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
