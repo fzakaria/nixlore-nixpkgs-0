@@ -1,42 +1,77 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LocNguyenHuu" <LocNguyenHuu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ctlptl: 0.9.4 -> 0.9.5
-Date: Thu, 27 Aug 2026 02:55:45 +0000
-Message-ID: <556900.patch.4118fe2269bb@nixpkgs.nixlore.dev>
-In-Reply-To: <556900@nixpkgs.nixlore.dev>
-References: <556900@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] rockxy: init at 0.36.0+53
+Date: Thu, 27 Aug 2026 02:59:40 +0000
+Message-ID: <556901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556900/commits/4118fe2269bb473f7334e0a5c35b02893c6f319d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556901
+X-GitHub-Login: LocNguyenHuu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ct/ctlptl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Packages Rockxy 0.36.0 build 53 for `aarch64-darwin` from the official signed and notarized upstream DMG.
 
-diff --git a/pkgs/by-name/ct/ctlptl/package.nix b/pkgs/by-name/ct/ctlptl/package.nix
-index e28db468f5ae..74d4e14c9ae9 100644
---- a/pkgs/by-name/ct/ctlptl/package.nix
-+++ b/pkgs/by-name/ct/ctlptl/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ctlptl";
--  version = "0.9.4";
-+  version = "0.9.5";
- 
-   src = fetchFromGitHub {
-     owner = "tilt-dev";
-     repo = "ctlptl";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-/E1E3agKPYIgBjhUDGr2eKmoWH3tAbx+eSQRnDja2k0=";
-+    hash = "sha256-q7RQupB9rfWkloLd4Cgp8i4kSL/OE4qmFltUu0MdBaM=";
-   };
- 
--  vendorHash = "sha256-uARktb9Umo/SkJ8UvbOZhNSYb2ooXFybHhtY4xIVSFs=";
-+  vendorHash = "sha256-dGdKVC3WDin+EvfqI2YORty64etrBwzEG2m13jyyeFs=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+The derivation:
+
+- installs the app bundle under `$out/Applications`
+- extracts the APFS-formatted DMG with `_7zz`, preserving symlinks and excluding Apple extended-attribute streams that would otherwise corrupt the signed bundle
+- verifies both `CFBundleShortVersionString` and `CFBundleVersion`
+- preserves the signed bundle by disabling fixup
+- marks the binary distribution as unfree and `binaryNativeCode`
+- disables Hydra builds because redistribution is restricted
+- includes an updater sourced from the public `releases/latest.json` metadata
+
+Rockxy is a native macOS application and does not support NixOS or Linux. Current nixpkgs master has also dropped `x86_64-darwin`, so the package is scoped to `aarch64-darwin`.
+
+Validation performed locally on an `aarch64-darwin` host after reviewer feedback:
+
+- Nix 2.35.2 multi-user installation with daemon sandboxing enabled (`sandbox = true`)
+- `nixfmt 1.4.0 --check` passed for both changed Nix files
+- whitespace checks passed for both PR commits
+- `nix-build . -A rockxy --arg config '{ allowUnfree = true; }' --no-out-link` passed
+- the same derivation passed a forced reproducibility rebuild with `--check`
+- `versionCheckHook` verified `0.36.0+53`
+- `nixpkgs-review pr 556901 -p rockxy --systems aarch64-darwin --extra-nixpkgs-config '{ allowUnfree = true; }'` passed with one package built: `rockxy`
+- the app copied into the Nix store passed `codesign --verify --deep --strict` and Gatekeeper assessment (`accepted`, `source=Notarized Developer ID`)
+- the GUI app launched successfully from its exact `/nix/store/.../Applications/Rockxy.app` path; the proxy was not enabled during this smoke test
+
+The first local derivation build exposed that the upstream DMG is APFS-formatted and therefore cannot be unpacked by `undmg`. Commit `3719a9474a45` fixes that issue using the established nixpkgs `_7zz` pattern for APFS disk images.
+
+Automation disclosure: this package bootstrap, its two commits, and this pull request summary were prepared with assistance from OpenAI Codex (GPT-5). The submitter remains responsible for the resulting changes and validation.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556901
+base-commit: ac84fadbd6640192236f0d66098b6a179a34d069
