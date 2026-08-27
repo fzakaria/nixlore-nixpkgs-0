@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/dnscache: Add option to put extra files into the chroot
-Date: Thu, 27 Aug 2026 21:24:21 +0000
-Message-ID: <515923.rc3875988242@nixpkgs.nixlore.dev>
-In-Reply-To: <515923.patch.a02100c2e81e@nixpkgs.nixlore.dev>
-References: <515923@nixpkgs.nixlore.dev> <515923.patch.a02100c2e81e@nixpkgs.nixlore.dev>
+Date: Thu, 27 Aug 2026 22:11:09 +0000
+Message-ID: <515923.rc3876264882@nixpkgs.nixlore.dev>
+In-Reply-To: <515923.rc3875988242@nixpkgs.nixlore.dev>
+References: <515923@nixpkgs.nixlore.dev> <515923.rc3875988242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515923#discussion_r3875988242
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515923#discussion_r3876264882
+X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          options of this service, but that option might be necessary if additional
 > +          patches were applied to the "djbdns" package via nixpkgs overlay.
 
-I am not a fan of out of tree things like this. Can we make this more generic? Or just expose the package, so that it can be easily overriden from the outside.
+Sure, I can add `package` option.
