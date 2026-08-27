@@ -1,12 +1,12 @@
 From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonlight: remove inactive maintainer
-Date: Thu, 27 Aug 2026 18:09:45 +0000
-Message-ID: <555891.reopened.1787854185@nixpkgs.nixlore.dev>
-In-Reply-To: <555891@nixpkgs.nixlore.dev>
-References: <555891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koboldcpp: remove inactive maintainer
+Date: Thu, 27 Aug 2026 18:09:47 +0000
+Message-ID: <555890.reopened.1787854187@nixpkgs.nixlore.dev>
+In-Reply-To: <555890@nixpkgs.nixlore.dev>
+References: <555890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555890
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
