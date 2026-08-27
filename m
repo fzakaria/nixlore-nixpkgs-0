@@ -1,17 +1,17 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nak: 0.20.3 -> 0.20.6
-Date: Thu, 27 Aug 2026 13:02:59 +0000
-Message-ID: <556286.r5041067641@nixpkgs.nixlore.dev>
-In-Reply-To: <556286@nixpkgs.nixlore.dev>
-References: <556286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feishin: bump electron to v43, clean up
+Date: Thu, 27 Aug 2026 13:56:08 +0000
+Message-ID: <556548.r5041607407@nixpkgs.nixlore.dev>
+In-Reply-To: <556548@nixpkgs.nixlore.dev>
+References: <556548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556286#pullrequestreview-5041067641
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556548#pullrequestreview-5041607407
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: nartsisss <nartsisss@users.noreply.github.com>
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>
