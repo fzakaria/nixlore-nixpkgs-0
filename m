@@ -1,17 +1,19 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "marienz" <marienz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bs-manager: 1.5.6 -> 1.6.0
-Date: Thu, 27 Aug 2026 04:31:54 +0000
-Message-ID: <556190.c5434406111@nixpkgs.nixlore.dev>
-In-Reply-To: <556190@nixpkgs.nixlore.dev>
-References: <556190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs: bump default version to latest stable release 31.1
+Date: Thu, 27 Aug 2026 05:28:58 +0000
+Message-ID: <556299.c5434785963@nixpkgs.nixlore.dev>
+In-Reply-To: <556299@nixpkgs.nixlore.dev>
+References: <556299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556190#issuecomment-5434406111
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556299#issuecomment-5434785963
+X-GitHub-Login: marienz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream has swapped to using pnpm, so it would probably be in our best interest to change this package to use pnpm now as well instead of npm
+> emacs-swift-mode-20260801.1244.drv
 
-At least this is something we gotta know for the future. The swap was 4 days ago, not in the release
+That may be the same thing I found in https://github.com/marienz/nix-doom-emacs-unstraightened/issues/141. I think it's a bug in Emacs (which I've just reported as https://debbugs.gnu.org/cgi/bugreport.cgi?bug=81717). It can be worked around in swift-mode: I sent that upstream as https://github.com/swift-emacs/swift-mode/pull/204 (depending on upstream's response you might want to apply that patch in nixpkgs).
+
+(At first glance the bug is not new in Emacs 31, but I think it's an out-of-bounds read that for some reason fairly consistently crashes Emacs 31 but not Emacs 30.)
