@@ -1,32 +1,49 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "Golbinex" <Golbinex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] svn-all-fast-export: do not build bundle on darwin
-Date: Thu, 27 Aug 2026 12:06:02 +0000
-Message-ID: <557029.patch.1f20f67ef1a5@nixpkgs.nixlore.dev>
-In-Reply-To: <557029@nixpkgs.nixlore.dev>
-References: <557029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] heroic{,-unwrapped}: 2.22.0 -> 2.22.1; gogdl: 1.2.1 -> 1.3.0
+Date: Thu, 27 Aug 2026 12:07:37 +0000
+Message-ID: <557030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557029/commits/1f20f67ef1a56a12d2420a122dfea65d08fb00c6
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557030
+X-GitHub-Login: Golbinex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/svn-all-fast-export/default.nix         | 3 +++
- 1 file changed, 3 insertions(+)
+Backport of #550824
+Update of `legendary` skipped because it cannot be built on 26.05 due to outdated `uv-build`. Heroic however works fine with the current version.
+## Things done
 
-diff --git a/pkgs/applications/version-management/svn-all-fast-export/default.nix b/pkgs/applications/version-management/svn-all-fast-export/default.nix
-index a5a69cc512d8..f1ee54731663 100644
---- a/pkgs/applications/version-management/svn-all-fast-export/default.nix
-+++ b/pkgs/applications/version-management/svn-all-fast-export/default.nix
-@@ -36,6 +36,9 @@ stdenv.mkDerivation {
-     "VERSION=${version}"
-     "APR_INCLUDE=${apr.dev}/include/apr-1"
-     "SVN_INCLUDE=${subversion.dev}/include/subversion-1"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    "CONFIG-=app_bundle"
-   ];
- 
-   env.NIX_LDFLAGS = "-lsvn_fs-1";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557030
+base-commit: e82c2e47dd8b5208167f4b985f69a64fad57e926
