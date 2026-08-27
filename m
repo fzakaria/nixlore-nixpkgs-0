@@ -1,15 +1,19 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "Denperidge" <Denperidge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arnis: 3.0.0 -> 3.1.0
-Date: Thu, 27 Aug 2026 15:39:33 +0000
-Message-ID: <556796.c5441529446@nixpkgs.nixlore.dev>
-In-Reply-To: <556796@nixpkgs.nixlore.dev>
-References: <556796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] filebrowser-quantum: 1.4.0-stable -> 1.5.2-stable
+Date: Thu, 27 Aug 2026 15:44:03 +0000
+Message-ID: <556803.r5042754423@nixpkgs.nixlore.dev>
+In-Reply-To: <556803@nixpkgs.nixlore.dev>
+References: <556803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556796#issuecomment-5441529446
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556803#pullrequestreview-5042754423
+X-GitHub-Login: Denperidge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+lgtm!
+
+Reviewed-by: Denperidge <Denperidge@users.noreply.github.com>
