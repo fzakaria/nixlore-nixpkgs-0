@@ -1,100 +1,49 @@
-From: "sh0uv1" <mirantuten@yandex.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] feishin: clean up
-Date: Thu, 27 Aug 2026 14:02:46 +0000
-Message-ID: <557060.patch.5d46a1a6fbf9@nixpkgs.nixlore.dev>
-In-Reply-To: <557060@nixpkgs.nixlore.dev>
-References: <557060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pnut: init at 1.1
+Date: Thu, 27 Aug 2026 14:02:57 +0000
+Message-ID: <557061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557060/commits/5d46a1a6fbf9369c232739cd1d7bdac9759daaa7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557061
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 17bfb6b19606f4f9927217a250836bc95f9467ab)
----
- pkgs/by-name/fe/feishin/package.nix | 36 ++++++++++++++++-------------
- 1 file changed, 20 insertions(+), 16 deletions(-)
+Migrated from NGI Forge. https://github.com/ngi-nix/forge/blob/master/recipes/pkgs/pnut/recipe.nix
 
-diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
-index bee3c1cd6da7..094111c60555 100644
---- a/pkgs/by-name/fe/feishin/package.nix
-+++ b/pkgs/by-name/fe/feishin/package.nix
-@@ -15,28 +15,25 @@
-   makeDesktopItem,
-   nix-update-script,
-   webVersion ? false,
-+  nixosTests,
- }:
- let
-+  electron = electron_43;
-+
-+  # Fix pnpm issue on darwin https://github.com/NixOS/nixpkgs/issues/525627
-+  pnpm = pnpm_11.override { nodejs-slim = nodejs-slim_latest; };
-+in
-+buildNpmPackage (finalAttrs: {
-   pname = "feishin";
-   version = "1.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "jeffvli";
-     repo = "feishin";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-2UKJBUZNUpUUZIG1JFXok7YJdzqt+Ge0ykHUm8BeNcw=";
-   };
- 
--  electron = electron_43;
--
--  # Fix pnpm issue on darwin https://github.com/NixOS/nixpkgs/issues/525627
--  pnpm = pnpm_11.override { nodejs-slim = nodejs-slim_latest; };
--in
--buildNpmPackage {
--  inherit pname version;
--
--  inherit src;
--
-   __structuredAttrs = true;
- 
-   npmConfigHook = pnpmConfigHook;
-@@ -44,9 +41,9 @@ buildNpmPackage {
- 
-   npmDeps = null;
-   pnpmDeps = fetchPnpmDeps {
--    inherit
-+    inherit pnpm;
-+    inherit (finalAttrs)
-       pname
--      pnpm
-       version
-       src
-       ;
-@@ -145,12 +142,19 @@ buildNpmPackage {
-     })
-   ];
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    updateScript = nix-update-script { };
-+
-+    # add a tests
-+    tests = {
-+      inherit (nixosTests.feishin) caddy nginx;
-+    };
-+  };
- 
-   meta = {
-     description = "Full-featured Jellyfin, Navidrome, and OpenSubsonic Compatible Music Player";
-     homepage = "https://github.com/jeffvli/feishin";
--    changelog = "https://github.com/jeffvli/feishin/releases/tag/v${version}";
-+    changelog = "https://github.com/jeffvli/feishin/releases/tag/v${finalAttrs.version}";
-     sourceProvenance = with lib.sourceTypes; [ fromSource ];
-     license = lib.licenses.gpl3Plus;
-     platforms = lib.platforms.unix;
-@@ -161,4 +165,4 @@ buildNpmPackage {
-     ];
-   }
-   // lib.optionalAttrs (!webVersion) { mainProgram = "feishin"; };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557061
+base-commit: 61a17b0d57f6e6135c2a663faa80caece828fa1f
