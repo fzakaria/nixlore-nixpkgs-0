@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [Backport staging-26.05] kernel updates for 2026-08-27
-Date: Thu, 27 Aug 2026 14:28:12 +0000
-Message-ID: <557071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] linux_7_2: 7.2 -> 7.2.1
+Date: Thu, 27 Aug 2026 14:28:13 +0000
+Message-ID: <557071.patch.c6d0df0a795b@nixpkgs.nixlore.dev>
+In-Reply-To: <557071@nixpkgs.nixlore.dev>
+References: <557071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557071/commits/c6d0df0a795bfe0a0db50b9316426cf01d8f43d0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #557053.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 87b52cf9d5b30c7b472120ae56b4b6dbfdd6330b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557071
-base-commit: da4016e364cd5ae5bab39c25a540ada49d6464f5
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 82a08cb36728..b8f6db9e9480 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -40,8 +40,8 @@
+         "lts": false
+     },
+     "7.2": {
+-        "version": "7.2",
+-        "hash": "sha256:1cq2jj1g06gav6xvbxfb1l5jlp43b52ffjvg08ckix8d9k8z7zpr",
++        "version": "7.2.1",
++        "hash": "sha256:1csp8m7a5ws9j35x7bc2cb8067illqx5v1cc0sz8zsi8ia60jn21",
+         "lts": false
+     }
+ }
