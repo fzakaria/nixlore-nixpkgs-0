@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auto-patchelf,autoPatchelfHook: sort library walks for determinism
-Date: Thu, 27 Aug 2026 00:30:44 +0000
-Message-ID: <556272.c5432749845@nixpkgs.nixlore.dev>
-In-Reply-To: <556272@nixpkgs.nixlore.dev>
-References: <556272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crun: 1.27.1 -> 1.29.1
+Date: Thu, 27 Aug 2026 01:44:26 +0000
+Message-ID: <556146.merged.1787795066@nixpkgs.nixlore.dev>
+In-Reply-To: <556146@nixpkgs.nixlore.dev>
+References: <556146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556272#issuecomment-5432749845
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556146
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/can-we-explicitly-ban-llm-generated-pr-descriptions-commits/79736/40
+Merged into master as 3f6679aed84b7e739c863b84e7c4ae93aa9e1d88.
