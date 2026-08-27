@@ -1,15 +1,17 @@
-From: "s9gf4ult" <s9gf4ult@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linux_7_2.ddcci-driver
-Date: Thu, 27 Aug 2026 08:41:25 +0000
-Message-ID: <554041.c5436562221@nixpkgs.nixlore.dev>
-In-Reply-To: <554041@nixpkgs.nixlore.dev>
-References: <554041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lobster: 2026.4 -> 2026.5
+Date: Thu, 27 Aug 2026 12:08:35 +0000
+Message-ID: <553762.r5040555512@nixpkgs.nixlore.dev>
+In-Reply-To: <553762@nixpkgs.nixlore.dev>
+References: <553762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554041#issuecomment-5436562221
-X-GitHub-Login: s9gf4ult
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553762#pullrequestreview-5040555512
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@liquidnya I tested on my machine against  `nixos-unstable` and it works on my machine. So LGTM for me.
+Approved.
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
