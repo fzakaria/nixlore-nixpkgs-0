@@ -1,36 +1,30 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/{fail2ban,prometheus-exporter/fail2ban}: use group for socket permissions + various fixes
-Date: Thu, 27 Aug 2026 18:18:47 +0000
-Message-ID: <556710.rc3874633791@nixpkgs.nixlore.dev>
-In-Reply-To: <556710.rc3874143437@nixpkgs.nixlore.dev>
-References: <556710@nixpkgs.nixlore.dev> <556710.rc3874143437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arnis: 3.0.0 -> 3.1.0
+Date: Thu, 27 Aug 2026 18:19:45 +0000
+Message-ID: <556796.c5443403923@nixpkgs.nixlore.dev>
+In-Reply-To: <556796@nixpkgs.nixlore.dev>
+References: <556796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556710#discussion_r3874633791
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556796#issuecomment-5443403923
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-> @@ -413,10 +413,17 @@ in
-> [...]
-> +
-> +    systemd.sockets.fail2ban = {
-> +      wantedBy = [
-> +        "sockets.target"
-> +        "fail2ban.service"
-> +      ];
-> +      listenStreams = [
-> +        ""
+@nartsisss wants to merge this PR.
 
-Since the systemd unit is vendored in the package, anything we specify here will end up in a `.override` file. In order to clear out the previous value of an option that might take a list of values, we need the final override file to render to this:
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nartsisss is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nartsisss is a maintainer of all touched packages on the master branch.
 
-```
-ListenStream=
-ListenStream=...
-```
-
-Else, it will use both the value in the vendored unit and the one we specify here.
-
-This is a relatively common pattern around in the modules, especially for overriding `ExecStart`.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
