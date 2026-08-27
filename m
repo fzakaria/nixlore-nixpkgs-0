@@ -1,15 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/i2pd: fix config check for yggdrasil-only setups
-Date: Thu, 27 Aug 2026 08:02:44 +0000
-Message-ID: <554625.merged.1787817764@nixpkgs.nixlore.dev>
-In-Reply-To: <554625@nixpkgs.nixlore.dev>
-References: <554625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/garm: init
+Date: Thu, 27 Aug 2026 13:04:09 +0000
+Message-ID: <554709.rc3871954244@nixpkgs.nixlore.dev>
+In-Reply-To: <554709.patch.47c01f1aea34@nixpkgs.nixlore.dev>
+References: <554709@nixpkgs.nixlore.dev> <554709.patch.47c01f1aea34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554625
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554709#discussion_r3871954244
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc4225f56786d36d05f9d6277944a6223888e9cc.
+> diff --git a/nixos/modules/services/continuous-integration/garm.md b/nixos/modules/services/continuous-integration/garm.md
+> @@ -0,0 +1,129 @@
+> [...]
+> +
+> +GARM requires `jwt_auth.secret` and `database.passphrase` to be set, and
+> +validates both: the passphrase must be exactly 32 characters, and both values
+> +have to pass a password strength check.
+> +
+> +```ShellSession
+> +# install -d -m 0700 /var/lib/secrets
+> +# tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 48 > /var/lib/secrets/garm-jwt-secret
+
+the above paragraph said something different about the lengths
