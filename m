@@ -1,17 +1,17 @@
-From: "kaveh-ahmadian" <kaveh-ahmadian@users.noreply.github.com>
+From: "cassandracomar" <cassandracomar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: make-initrd-ng: fails on NixOS 26.05+ due to ncurses 6.6 case-hack broken symlinks in initrd
-Date: Thu, 27 Aug 2026 06:24:53 +0000
-Message-ID: <550124.c5435195645@nixpkgs.nixlore.dev>
-In-Reply-To: <550124@nixpkgs.nixlore.dev>
-References: <550124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinnacle: install shell completions
+Date: Thu, 27 Aug 2026 11:50:13 +0000
+Message-ID: <550078.c5438561474@nixpkgs.nixlore.dev>
+In-Reply-To: <550078@nixpkgs.nixlore.dev>
+References: <550078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550124#issuecomment-5435195645
-X-GitHub-Login: kaveh-ahmadian
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550078#issuecomment-5438561474
+X-GitHub-Login: cassandracomar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the suggestion @GeekDuanLian !
+> @cassandracomar you're not getting pinged on pinnacle PRs, probably because you're not in the NixOS org (did you accept the invite?). ~are you still planning on maintaining this package?~ edit: i see you fixed the rust config package yesterday, so active indeed.
 
-I haven't had a chance to test it yet (for the time being, I have abandoned the path that led me here), but found that this nix config resolution unfortunately doesn't work for solutions that explicitly enable case hacks (like nix2container, which also seems to cause issues with ncurses' terminfo paths when cross-compiling Linux from Darwin hosts).
+oh didn't realize there was an invite. I'll try to find it.
