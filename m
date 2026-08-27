@@ -1,473 +1,104 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Wasabi375" <Wasabi375@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tcl: use finalAttrs, use let binding instead of rec
-Date: Thu, 27 Aug 2026 19:36:46 +0000
-Message-ID: <557141.patch.d9ea3b121d50@nixpkgs.nixlore.dev>
-In-Reply-To: <557141@nixpkgs.nixlore.dev>
-References: <557141@nixpkgs.nixlore.dev>
+Subject: Build failure: font-manager
+Date: Thu, 27 Aug 2026 19:37:53 +0000
+Message-ID: <557142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557141/commits/d9ea3b121d50bc3f6598298f745a6a18d69e9b0a
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557142
+X-GitHub-Login: Wasabi375
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adapted from 8f39f938d630e18b205f673236b7e5d670b869d8. That went to
-staging, but some parts can go straight to master, and should because
-they will reduce staging/master conflicts.
+### Nixpkgs version
 
-In additional, I used `finalAttrs.finalPackgee` to get rid of
-`baseInterp` entirely.
+- Unstable (26.11)
 
-Please diff ignoring whitespace.
+### Steps to reproduce
+
+add font-manager to enviroment.systemPackages in a nixosSystem using the latest unstable.
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/343723204
+
+### Relevant log output
+
+```console
+error: Cannot build '/nix/store/1yj9h1j4cy6ivngxyzka60da114zv0z4-font-manager-0.9.4.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/shnkplzgyh5ns1xny3n8sxn095g4kysd-font-manager-0.9.4
+       Last 25 log lines:
+       >    41 |         Gtk.EntryCompletion family_completion = new Gtk.EntryCompletion();
+       >       |                                                     ^~~~~~~~~~~~~~~~~~~
+       > ../src/font-manager/preferences/Substitutions.vala:41.29-41.45: warning: `Gtk.EntryCompletion' has been deprecated since 4.10
+       >    41 |         Gtk.EntryCompletion family_completion = new Gtk.EntryCompletion();
+       >       |                             ^~~~~~~~~~~~~~~~~
+       > ../src/font-manager/preferences/Substitutions.vala:24.5-24.51: warning: `Gtk.ListStore' has been deprecated since 4.10
+       >    24 |     internal Gtk.ListStore? family_completion_model = null;
+       >       |     ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       > ../src/font-manager/preferences/Substitutions.vala:28.43-28.55: warning: `Gtk.ListStore' has been deprecated since 4.10
+       >    28 |             family_completion_model = new Gtk.ListStore(1, typeof(string));
+       >       |                                           ^~~~~~~~~~~~~
+       > ../src/font-manager/preferences/Substitutions.vala:32.30-32.33: warning: `Gtk.TreeIter' has been deprecated since 4.10
+       >    32 |                 Gtk.TreeIter iter;
+       >       |                              ^~~~
+       > ../src/font-manager/preferences/Substitutions.vala:66.13-66.33: warning: `Gtk.Entry.set_completion' has been deprecated since 4.10
+       >    66 |             target.set_completion(get_family_completion());
+       >       |             ^~~~~~~~~~~~~~~~~~~~~
+       > ../src/font-manager/Application.vala:88.17-88.53: warning: `Gtk.Settings.gtk_application_prefer_dark_theme' has been deprecated since 4.20
+       >    88 |                 gtk.gtk_application_prefer_dark_theme = prefer_dark_theme;
+       >       |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       > Compilation failed: 2 error(s), 22 warning(s)
+       > [160/208] Compiling C object src/common/libvala-common.a.p/meson-generated_WaterfallSettings.c.o
+       > [161/208] Compiling C object src/font-viewer/font-viewer.p/meson-generated_MainWindow.c.o
+       > [162/208] Compiling C object src/font-viewer/font-viewer.p/meson-generated_Application.c.o
+       > ninja: build stopped: subcommand failed.
+       For full logs, run:
+         nix log /nix/store/1yj9h1j4cy6ivngxyzka60da114zv0z4-font-manager-0.9.4.drv
+```
+
+### Additional context
+
+This might be related to https://github.com/NixOS/nixpkgs/pull/556842 but I'm not sure
+
+### System metadata
+
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.38, NixOS, 26.11 (Zokor), 26.11.20260718.61b7c44`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `/nix/store/fh26k9i5639i5hp5lp0f1bxwzlrj40by-source`
+
+### Notify maintainers
+
+
+@romildo
 ---
- pkgs/development/interpreters/tcl/generic.nix | 396 +++++++++---------
- 1 file changed, 196 insertions(+), 200 deletions(-)
 
-diff --git a/pkgs/development/interpreters/tcl/generic.nix b/pkgs/development/interpreters/tcl/generic.nix
-index ea9c690913c4..3e1d01c595bd 100644
---- a/pkgs/development/interpreters/tcl/generic.nix
-+++ b/pkgs/development/interpreters/tcl/generic.nix
-@@ -27,212 +27,216 @@ let
-   needsAutoreconf =
-     stdenv.hostPlatform.isWindows || (stdenv.hostPlatform.isCygwin && lib.versionOlder version "9.0");
- 
--  baseInterp = stdenv.mkDerivation rec {
--    pname = "tcl";
--    inherit version src;
--
--    outputs = [
--      "out"
--      "man"
--    ];
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "tcl";
-+  inherit version src;
- 
--    setOutputFlags = false;
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
- 
--    inherit patches;
-+  setOutputFlags = false;
- 
--    postPatch = ''
--      substituteInPlace library/clock.tcl \
--        --replace "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo" \
--        --replace "/usr/share/lib/zoneinfo" "" \
--        --replace "/usr/lib/zoneinfo" "" \
--        --replace "/usr/local/etc/zoneinfo" ""
--    ''
--    # A shared Cygwin build tries to configure the windows build system
--    # to separately build these DLLs so it can load them later. That's
--    # not gonna work for us --- in Nixpkgs this would need to be a
--    # separate derivation with a separate wrapped C compiler --- so
--    # let's just drop this for now.
--    #
--    # Matching just the recursive `make` and not the whole `( cd ...; ... )`
--    # around it: 8.6 writes that without inner spaces and 9.0 with, and the
--    # part we care about is the same either way.
--    + lib.optionalString stdenv.hostPlatform.isCygwin ''
--      substituteInPlace unix/Makefile.in \
--        --replace-fail "\''${MAKE} winextensions" true
--    ''
--    + extraPatch;
-+  inherit patches;
- 
--    nativeBuildInputs =
--      lib.optionals (lib.versionAtLeast version "9.0") [
--        # Only used to detect the presence of zlib. Could be replaced with a stub.
--        zip
--      ]
--      # In the windows build, `install-msgs` (and `install-tzdata`, but
--      # we don't do that) are done via TCL not via shell. This is for
--      # the sake of the "build = host = windows" case; we are merely
--      # doing build = unix, host = windows, where the old shell way would
--      # have worked.
--      ++ lib.optionals (stdenv.hostPlatform.isWindows && stdenv.buildPlatform != stdenv.hostPlatform) [
--        buildPackages.tcl
--      ]
--      # The default hook is the newest autoconf that works for every tree we
--      # regenerate, 8.6's 2.59-era `configure.in` included.
--      ++ lib.optionals needsAutoreconf [
--        autoreconfHook
--      ];
-+  postPatch = ''
-+    substituteInPlace library/clock.tcl \
-+      --replace "/usr/share/zoneinfo" "${tzdata}/share/zoneinfo" \
-+      --replace "/usr/share/lib/zoneinfo" "" \
-+      --replace "/usr/lib/zoneinfo" "" \
-+      --replace "/usr/local/etc/zoneinfo" ""
-+  ''
-+  # A shared Cygwin build tries to configure the windows build system
-+  # to separately build these DLLs so it can load them later. That's
-+  # not gonna work for us --- in Nixpkgs this would need to be a
-+  # separate derivation with a separate wrapped C compiler --- so
-+  # let's just drop this for now.
-+  #
-+  # Matching just the recursive `make` and not the whole `( cd ...; ... )`
-+  # around it: 8.6 writes that without inner spaces and 9.0 with, and the
-+  # part we care about is the same either way.
-+  + lib.optionalString stdenv.hostPlatform.isCygwin ''
-+    substituteInPlace unix/Makefile.in \
-+      --replace-fail "\''${MAKE} winextensions" true
-+  ''
-+  + extraPatch;
- 
--    buildInputs = lib.optionals (lib.versionAtLeast version "9.0") [
--      zlib
-+  nativeBuildInputs =
-+    lib.optionals (lib.versionAtLeast version "9.0") [
-+      # Only used to detect the presence of zlib. Could be replaced with a stub.
-+      zip
-+    ]
-+    # In the windows build, `install-msgs` (and `install-tzdata`, but
-+    # we don't do that) are done via TCL not via shell. This is for
-+    # the sake of the "build = host = windows" case; we are merely
-+    # doing build = unix, host = windows, where the old shell way would
-+    # have worked.
-+    ++ lib.optionals (stdenv.hostPlatform.isWindows && stdenv.buildPlatform != stdenv.hostPlatform) [
-+      buildPackages.tcl
-+    ]
-+    # The default hook is the newest autoconf that works for every tree we
-+    # regenerate, 8.6's 2.59-era `configure.in` included.
-+    ++ lib.optionals needsAutoreconf [
-+      autoreconfHook
-     ];
- 
--    # Windows has its own build system under `win`, autoconf like the one under
--    # `unix` but with its own `Makefile.in` and a smaller set of options. Cygwin
--    # is not Windows for this purpose: it is POSIX enough for the `unix` one.
--    #
--    # Whichever phase reaches it first does the `cd`; where we regenerate
--    # `configure` that is `autoreconfPhase`, below.
--    preConfigure = lib.optionalString (!needsAutoreconf) ''
--      cd ${if stdenv.hostPlatform.isWindows then "win" else "unix"}
--    '';
-+  buildInputs = lib.optionals (lib.versionAtLeast version "9.0") [
-+    zlib
-+  ];
- 
--    # `null`, not `""`: an empty string is still a variable, and adding one to
--    # every other platform's derivation is a mass rebuild for nothing.
--    preAutoreconf =
--      if needsAutoreconf then
--        ''
--          cd ${if stdenv.hostPlatform.isWindows then "win" else "unix"}
--        ''
--      else
--        null;
-+  # Windows has its own build system under `win`, autoconf like the one under
-+  # `unix` but with its own `Makefile.in` and a smaller set of options. Cygwin
-+  # is not Windows for this purpose: it is POSIX enough for the `unix` one.
-+  #
-+  # Whichever phase reaches it first does the `cd`; where we regenerate
-+  # `configure` that is `autoreconfPhase`, below.
-+  preConfigure = lib.optionalString (!needsAutoreconf) ''
-+    cd ${if stdenv.hostPlatform.isWindows then "win" else "unix"}
-+  '';
- 
--    # No `--install`: there is no automake here, and letting `autoreconf`
--    # regenerate `aclocal.m4` would lose the `tcl.m4` the build depends on.
--    autoreconfFlags = if needsAutoreconf then "--force --verbose" else null;
-+  # `null`, not `""`: an empty string is still a variable, and adding one to
-+  # every other platform's derivation is a mass rebuild for nothing.
-+  preAutoreconf =
-+    if needsAutoreconf then
-+      ''
-+        cd ${if stdenv.hostPlatform.isWindows then "win" else "unix"}
-+      ''
-+    else
-+      null;
- 
--    # Note: pre-9.0 flags are temporarily interspersed to avoid a mass rebuild.
--    configureFlags =
--      lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
--        # TODO make this unconditional
--        "tcl_cv_sys_version=${stdenv.hostPlatform.uname.system}"
--      ]
--      ++ lib.optionals (lib.versionOlder version "9.0") [
--        # Unlike the two `versionOlder` gates below, this one is real: enabled
--        # is merely the default pre-9.0, and 9.0 dropped the option entirely
--        # because threads are always on there.
--        "--enable-threads"
--      ]
--      ++ [
--        # Note: using $out instead of $man to prevent a runtime dependency on $man.
--        "--mandir=${placeholder "out"}/share/man"
--      ]
--      # Does not exist in the `win` build system.
--      #
--      # TODO drop the `versionOlder` here too, same mistake as below.
--      ++ lib.optionals (lib.versionOlder version "9.0" && !stdenv.hostPlatform.isWindows) [
--        "--enable-man-symlinks"
--      ]
--      # Don't install tzdata because NixOS already has a more up-to-date copy.
--      #
--      # TODO drop the `versionOlder`. 9.0 still has `--with-tzdata`; it was
--      # gated by mistake in ec6950e63a74, along with `--enable-threads` which
--      # really did go away. Correcting it rebuilds 9.0.
--      ++ lib.optionals (lib.versionOlder version "9.0" || stdenv.hostPlatform.isWindows) [
--        "--with-tzdata=no"
--      ]
--      ++ lib.optionals (lib.versionAtLeast version "9.0") [
--        # By default, tcl libraries get zipped and embedded into libtcl*.so,
--        # which gets `zipfs mount`ed at runtime. This is fragile (for example
--        # stripping the .so removes the zip trailer), so we install them as
--        # traditional files.
--        # This might make tcl slower to start from slower storage on cold cache,
--        # however according to my benchmarks on fast storage and warm cache
--        # tcl built with --disable-zipfs actually starts in half the time.
--        "--disable-zipfs"
--      ]
--      ++ [
--        # During cross compilation, the tcl build system assumes that libc
--        # functions are broken if it cannot test if they are broken or not and
--        # then causes a link error on static platforms due to symbol conflict.
--        # These functions are *checks notes* strtoul and strstr. These are
--        # never broken on modern platforms!
--        "tcl_cv_strtod_unbroken=ok"
--        "tcl_cv_strtoul_unbroken=ok"
--        "tcl_cv_strstr_unbroken=ok"
--      ]
--      ++ lib.optional stdenv.hostPlatform.is64bit "--enable-64bit";
-+  # No `--install`: there is no automake here, and letting `autoreconf`
-+  # regenerate `aclocal.m4` would lose the `tcl.m4` the build depends on.
-+  autoreconfFlags = if needsAutoreconf then "--force --verbose" else null;
- 
--    # https://core.tcl-lang.org/thread/tktview/30e201c7111a438e2fe6aadc9d733b954874cbb9
--    env = lib.optionalAttrs (lib.versionAtLeast version "9.0") { ZIPFS_BUILD = 0; };
-+  # Note: pre-9.0 flags are temporarily interspersed to avoid a mass rebuild.
-+  configureFlags =
-+    lib.optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
-+      # TODO make this unconditional
-+      "tcl_cv_sys_version=${stdenv.hostPlatform.uname.system}"
-+    ]
-+    ++ lib.optionals (lib.versionOlder version "9.0") [
-+      # Unlike the two `versionOlder` gates below, this one is real: enabled
-+      # is merely the default pre-9.0, and 9.0 dropped the option entirely
-+      # because threads are always on there.
-+      "--enable-threads"
-+    ]
-+    ++ [
-+      # Note: using $out instead of $man to prevent a runtime dependency on $man.
-+      "--mandir=${placeholder "out"}/share/man"
-+    ]
-+    # Does not exist in the `win` build system.
-+    #
-+    # TODO drop the `versionOlder` here too, same mistake as below.
-+    ++ lib.optionals (lib.versionOlder version "9.0" && !stdenv.hostPlatform.isWindows) [
-+      "--enable-man-symlinks"
-+    ]
-+    # Don't install tzdata because NixOS already has a more up-to-date copy.
-+    #
-+    # TODO drop the `versionOlder`. 9.0 still has `--with-tzdata`; it was
-+    # gated by mistake in ec6950e63a74, along with `--enable-threads` which
-+    # really did go away. Correcting it rebuilds 9.0.
-+    ++ lib.optionals (lib.versionOlder version "9.0" || stdenv.hostPlatform.isWindows) [
-+      "--with-tzdata=no"
-+    ]
-+    ++ lib.optionals (lib.versionAtLeast version "9.0") [
-+      # By default, tcl libraries get zipped and embedded into libtcl*.so,
-+      # which gets `zipfs mount`ed at runtime. This is fragile (for example
-+      # stripping the .so removes the zip trailer), so we install them as
-+      # traditional files.
-+      # This might make tcl slower to start from slower storage on cold cache,
-+      # however according to my benchmarks on fast storage and warm cache
-+      # tcl built with --disable-zipfs actually starts in half the time.
-+      "--disable-zipfs"
-+    ]
-+    ++ [
-+      # During cross compilation, the tcl build system assumes that libc
-+      # functions are broken if it cannot test if they are broken or not and
-+      # then causes a link error on static platforms due to symbol conflict.
-+      # These functions are *checks notes* strtoul and strstr. These are
-+      # never broken on modern platforms!
-+      "tcl_cv_strtod_unbroken=ok"
-+      "tcl_cv_strtoul_unbroken=ok"
-+      "tcl_cv_strstr_unbroken=ok"
-+    ]
-+    ++ lib.optional stdenv.hostPlatform.is64bit "--enable-64bit";
- 
--    buildFlags = lib.optionals stdenv.hostPlatform.isStatic [
--      # Don't use the default Make target for static,
--      # since it builds shared libraries for bundled packages.
--      "binaries"
--      "libraries"
--      "doc"
--    ];
-+  # https://core.tcl-lang.org/thread/tktview/30e201c7111a438e2fe6aadc9d733b954874cbb9
-+  env = lib.optionalAttrs (lib.versionAtLeast version "9.0") { ZIPFS_BUILD = 0; };
- 
--    makeFlags = lib.optionals stdenv.hostPlatform.isStatic [
--      "INSTALL_PACKAGE_TARGETS="
--    ];
-+  buildFlags = lib.optionals stdenv.hostPlatform.isStatic [
-+    # Don't use the default Make target for static,
-+    # since it builds shared libraries for bundled packages.
-+    "binaries"
-+    "libraries"
-+    "doc"
-+  ];
- 
--    enableParallelBuilding = true;
-+  makeFlags = lib.optionals stdenv.hostPlatform.isStatic [
-+    "INSTALL_PACKAGE_TARGETS="
-+  ];
- 
--    # TODO make this `lib.optionals` next rebuilds
--    allowedImpureDLLs =
--      if stdenv.hostPlatform.isWindows then
--        [ ]
--      else if stdenv.hostPlatform.isCygwin then
--        [ "USER32.dll" ]
--      else
--        null;
-+  enableParallelBuilding = true;
- 
--    postInstall =
--      let
--        exeExtension = stdenv.hostPlatform.extensions.executable;
--        dllExtension = stdenv.hostPlatform.extensions.sharedLibrary;
--        staticExtension = stdenv.hostPlatform.extensions.staticLibrary;
--        # The `win` build system drops the dot from the version when naming
--        # files, so `tclsh86.exe` rather than `tclsh8.6`.
--        infix =
--          if stdenv.hostPlatform.isWindows then lib.replaceStrings [ "." ] [ "" ] release else release;
--        # On PE platforms --- Mingw and Cygwin alike --- the DLL lives in
--        # `bin` and the thing one links against is the import library in
--        # `lib`, so that is what the unversioned name should point at.
--        #
--        # The import library is always `lib`-prefixed, even where the DLL
--        # is not: Tcl 9 names its Cygwin DLL the way that platform does,
--        # `cygtcl9.0.dll`, and 9.0's Cygwin `SHLIB_LD` in `unix/tcl.m4`
--        # rewrites `cyg%.dll` to `lib%.dll.a` for the import library.
--        linkExtension =
--          if stdenv.hostPlatform.isWindows || stdenv.hostPlatform.isCygwin then
--            "${dllExtension}.a"
--          else
--            dllExtension;
--      in
--      ''
--        make install-private-headers
--        ln -s $out/bin/tclsh${infix}${exeExtension} $out/bin/tclsh${exeExtension}
--        if [[ -e $out/lib/libtcl${infix}${staticExtension} ]]; then
--          ln -s $out/lib/libtcl${infix}${staticExtension} $out/lib/libtcl${staticExtension}
--        fi
--        ${lib.optionalString (!stdenv.hostPlatform.isStatic) ''
--          ln -s $out/lib/libtcl${infix}${linkExtension} $out/lib/libtcl${linkExtension}
--        ''}
--      '';
-+  # TODO make this `lib.optionals` next rebuilds
-+  allowedImpureDLLs =
-+    if stdenv.hostPlatform.isWindows then
-+      [ ]
-+    else if stdenv.hostPlatform.isCygwin then
-+      [ "USER32.dll" ]
-+    else
-+      null;
- 
--    meta = {
--      description = "Tcl scripting language";
--      homepage = "https://www.tcl.tk/";
--      license = lib.licenses.tcltk;
--      platforms = lib.platforms.all;
--      maintainers = with lib.maintainers; [ agbrooks ];
--    };
-+  postInstall =
-+    let
-+      exeExtension = stdenv.hostPlatform.extensions.executable;
-+      dllExtension = stdenv.hostPlatform.extensions.sharedLibrary;
-+      staticExtension = stdenv.hostPlatform.extensions.staticLibrary;
-+      # The `win` build system drops the dot from the version when naming
-+      # files, so `tclsh86.exe` rather than `tclsh8.6`.
-+      infix =
-+        if stdenv.hostPlatform.isWindows then lib.replaceStrings [ "." ] [ "" ] release else release;
-+      # On PE platforms --- Mingw and Cygwin alike --- the DLL lives in
-+      # `bin` and the thing one links against is the import library in
-+      # `lib`, so that is what the unversioned name should point at.
-+      #
-+      # The import library is always `lib`-prefixed, even where the DLL
-+      # is not: Tcl 9 names its Cygwin DLL the way that platform does,
-+      # `cygtcl9.0.dll`, and 9.0's Cygwin `SHLIB_LD` in `unix/tcl.m4`
-+      # rewrites `cyg%.dll` to `lib%.dll.a` for the import library.
-+      linkExtension =
-+        if stdenv.hostPlatform.isWindows || stdenv.hostPlatform.isCygwin then
-+          "${dllExtension}.a"
-+        else
-+          dllExtension;
-+    in
-+    ''
-+      make install-private-headers
-+      ln -s $out/bin/tclsh${infix}${exeExtension} $out/bin/tclsh${exeExtension}
-+      if [[ -e $out/lib/libtcl${infix}${staticExtension} ]]; then
-+        ln -s $out/lib/libtcl${infix}${staticExtension} $out/lib/libtcl${staticExtension}
-+      fi
-+      ${lib.optionalString (!stdenv.hostPlatform.isStatic) ''
-+        ln -s $out/lib/libtcl${infix}${linkExtension} $out/lib/libtcl${linkExtension}
-+      ''}
-+    '';
- 
--    passthru = rec {
--      inherit release version;
--      isTcl9 = lib.versions.major version == "9";
-+  meta = {
-+    description = "Tcl scripting language";
-+    homepage = "https://www.tcl.tk/";
-+    license = lib.licenses.tcltk;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ agbrooks ];
-+  };
-+
-+  passthru =
-+    let
-       libPrefix = "tcl${release}";
-+    in
-+    {
-+      inherit release version libPrefix;
-+      isTcl9 = lib.versions.major version == "9";
-       libdir = "lib/${libPrefix}";
-       tclPackageHook = callPackage (
-         { buildPackages }:
-@@ -240,7 +244,7 @@ let
-           name = "tcl-package-hook";
-           propagatedBuildInputs = [ buildPackages.makeBinaryWrapper ];
-           meta = {
--            inherit (meta) maintainers platforms;
-+            inherit (finalAttrs.meta) maintainers platforms;
-             license = lib.licenses.mit;
-           };
-         } ./tcl-package-hook.sh
-@@ -251,25 +255,17 @@ let
-           name = "tcl-requires-check-hook";
-           propagatedBuildInputs = [ buildPackages.makeBinaryWrapper ];
-           meta = {
--            inherit (meta) maintainers platforms;
-+            inherit (finalAttrs.meta) maintainers platforms;
-             license = lib.licenses.mit;
-           };
-         } ./tcl-requires-check-hook.sh
-       ) { };
-       # verify that Tcl's clock library can access tzdata
--      tests.tzdata = runCommand "${pname}-test-tzdata" { } ''
--        ${baseInterp}/bin/tclsh <(echo "set t [clock scan {2004-10-30 05:00:00} \
-+      tests.tzdata = runCommand "${finalAttrs.pname}-test-tzdata" { } ''
-+        ${finalAttrs.finalPackage}/bin/tclsh <(echo "set t [clock scan {2004-10-30 05:00:00} \
-                                       -format {%Y-%m-%d %H:%M:%S} \
-                                       -timezone :America/New_York]") > $out
-       '';
-+      mkTclDerivation = callPackage ./mk-tcl-derivation.nix { tcl = finalAttrs.finalPackage; };
-     };
--  };
--
--  mkTclDerivation = callPackage ./mk-tcl-derivation.nix { tcl = baseInterp; };
--
--in
--baseInterp.overrideAttrs (self: {
--  passthru = self.passthru // {
--    inherit mkTclDerivation;
--  };
- })
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/557142
