@@ -1,49 +1,44 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "leigh capili" <leigh@null.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/76] Manual `staging-next` -> `staging` merge
-Date: Thu, 27 Aug 2026 19:20:03 +0000
-Message-ID: <557137@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] fluxcd-operator: 0.50.0 -> 0.52.0
+Date: Thu, 27 Aug 2026 19:20:04 +0000
+Message-ID: <557136.patch.1cc79e5f8ba2@nixpkgs.nixlore.dev>
+In-Reply-To: <557136@nixpkgs.nixlore.dev>
+References: <557136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557137
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557136/commits/1cc79e5f8ba2ccd7bff525afb73e80182de914c5
+X-GitHub-Login: stealthybox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Solving the conflict that blocked https://github.com/NixOS/nixpkgs/actions/runs/33110655426/job/98652467840
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit e0d8c9c45e3772435aa69d7235c5b5d7390fb34a)
+Signed-off-by: leigh capili <leigh@null.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557137
-base-commit: e66ae351de18cd41c1d01ea8b0118f86000ca90a
+ pkgs/by-name/fl/fluxcd-operator/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fl/fluxcd-operator/package.nix b/pkgs/by-name/fl/fluxcd-operator/package.nix
+index 127f93b5a779..6e6cf8bcd6b3 100644
+--- a/pkgs/by-name/fl/fluxcd-operator/package.nix
++++ b/pkgs/by-name/fl/fluxcd-operator/package.nix
+@@ -9,16 +9,16 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "fluxcd-operator";
+-  version = "0.50.0";
++  version = "0.52.0";
+ 
+   src = fetchFromGitHub {
+     owner = "controlplaneio-fluxcd";
+     repo = "fluxcd-operator";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-4FIsad3/57KtyTVQE0T4jhQGEvuEw9/ZFWsriLyc6Ok=";
++    hash = "sha256-l+IJtFmVR3WZaFW4aaYjirTqj+X1FGLAVgbA21MHO1k=";
+   };
+ 
+-  vendorHash = "sha256-DxXTepwTjgc+Xy3MAIFcYZ/XZZ3zGgyStmXN2/BqM74=";
++  vendorHash = "sha256-DW+dnakqnpSiV7MlzshGEzoy3Osv93dAsJYe4cR0sJ4=";
+ 
+   ldflags = [
+     "-s"
