@@ -1,55 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pillowtrucker" <pillowtrucker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buck2: 2026-08-01 -> 2026-08-22
-Date: Thu, 27 Aug 2026 10:46:57 +0000
-Message-ID: <557009.patch.bc7d008ba42e@nixpkgs.nixlore.dev>
-In-Reply-To: <557009@nixpkgs.nixlore.dev>
-References: <557009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crow-translate: 4.0.2 -> 4.1.0
+Date: Thu, 27 Aug 2026 10:47:48 +0000
+Message-ID: <557010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557009/commits/bc7d008ba42ecfb3460897e2ab847cc77634c4cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557010
+X-GitHub-Login: pillowtrucker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buck2/hashes.json | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+crow-translate 4.0.2 -> 4.1.0.
 
-diff --git a/pkgs/by-name/bu/buck2/hashes.json b/pkgs/by-name/bu/buck2/hashes.json
-index eeb3a0fadcef..c67f14288f39 100644
---- a/pkgs/by-name/bu/buck2/hashes.json
-+++ b/pkgs/by-name/bu/buck2/hashes.json
-@@ -1,20 +1,20 @@
- {
-   "aarch64-darwin": {
--    "buck2": "sha256-zol0Uh3MnXg5KUO0+QvBpBYN0t8ylHFl64lRVtgwPxc=",
--    "rust-project": "sha256-3x0wqA5K/30ITQO3Xl3NZW5HnQG9yOBFQr0xI0UGbJo=",
--    "starlark_fmt": "sha256-guJ2EGyaP6WLNSaW9fUPYNM5xU3Ge2AzAM3xAGvrdGI="
-+    "buck2": "sha256-odZQ/iiMmM0XCMk6hO2lvRtQ5PCQ93WeSkjtKXfDNS8=",
-+    "rust-project": "sha256-1kI0OHkBV8Cq9YR3T2Fyvn9jk9ZHD9sDD/Zx5eCDk3M=",
-+    "starlark_fmt": "sha256-7UX2aCbpR0cJDIEKqm63kWqeXk9UDfy4+NKuWoxh5YM="
-   },
-   "aarch64-linux": {
--    "buck2": "sha256-g/HrVfXV3zt7BstOfoZAB9ZArhbxqGq1HpvQKmubck8=",
--    "rust-project": "sha256-vOt/uCO3S5hbXhdq0S7uvKNiszSiTkWMh/hM5CkcOwI=",
--    "starlark_fmt": "sha256-GKsyygMfsGWdBLGv46pyRBeCq3CKqjL5Vi6F+sR1GAY="
-+    "buck2": "sha256-935OTtLIOgWqh0vFfC+P64yElBLQkWdLNccion3Ph5o=",
-+    "rust-project": "sha256-4zhvmVOM/w+R8VJ74HoNhrkLM4gX6MxrXvHc+Q5Kikg=",
-+    "starlark_fmt": "sha256-mwYNYZGYkk7LcbyYEOffDhTF06gFic7h7tnBvFDQKT4="
-   },
-   "x86_64-linux": {
--    "buck2": "sha256-qjBNRxp59pIzsJdn1Lqa3XaQSbejf3ijpxpymDNy9RE=",
--    "rust-project": "sha256-Nr0agbScDlppNlUrJ+YVxTbXBmRlLdzC2f9AYUR2pEs=",
--    "starlark_fmt": "sha256-W7LjUgUhCTlMtiFz9ExmtkWw0hSOUzZKwAF3np9+Qu4="
-+    "buck2": "sha256-ZcsR/hR5Szrz5zK2Up8scs5OXZKdEeYMAcMfXMuDi6c=",
-+    "rust-project": "sha256-oFfEizUVfMsG7Q33HXf3API5INeaLiXEAsIkjLwENoU=",
-+    "starlark_fmt": "sha256-u2PbMoFq9jU/Csrbnl5iTdts7d05+BDSgTDG/uO/V44="
-   },
--  "version": "2026-08-01",
--  "preludeGit": "be471f9dd31a45b6c9c1610b1d996455b413b1f6",
--  "preludeFod": "sha256-EqbOUT67jJDx51euhGFWOrLTrZ416Y/ODILsKr5omxE="
-+  "version": "2026-08-22",
-+  "preludeGit": "b662bc5f374762afc05e7033d6a0f8d4da462d45",
-+  "preludeFod": "sha256-sblbKPjU4t/kK0DyCt16/KW6DqmZaJRA/lXXyE3Ez1k="
- }
+Refiles #556823, which was closed for not following the current PR template; the expression is unchanged from that PR.
+
+Release notes: https://invent.kde.org/office/crow-translate/-/releases/v4.1.0
+
+Upstream changes that affect the expression:
+- KF6::IconThemes is now a hard dependency (add kdePackages.kiconthemes; configure fails with "Could NOT find KF6 (missing: IconThemes)" without it)
+- New WITH_TTS option, default ON (mirrored as a withTts passthrough flag)
+- New ESPEAKNG_USE_SYSTEM option: link the system espeak-ng via pkg-config instead of building the bundled copy. Enabled here; nixpkgs' espeak-ng snapshot provides espeak_TextToPhonemesWithTerminator, and crow's configure probes for that symbol
+
+Built and verified on top of 70a9c9e (nixpkgs != master): binary reports 4.1.0, links the system libespeak-ng.so.1, TTS and OCR symbols present.
+
+Disclosure per the automation policy: the PR body was drafted with LLM help; the expression changes were authored and reviewed by the upstream crow-translate maintainer (co-author of the upstream build changes), and the build output was verified manually.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557010
+base-commit: e0628d47112ad318fa9dda31ed4cff8b75fb377d
