@@ -1,8 +1,8 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tcl: Use `finalAttrs.finalPackage` to avoid needing let-in
-Date: Thu, 27 Aug 2026 19:17:48 +0000
-Message-ID: <556847.closed.1787858268@nixpkgs.nixlore.dev>
+Date: Thu, 27 Aug 2026 19:17:53 +0000
+Message-ID: <556847.reopened.1787858273@nixpkgs.nixlore.dev>
 In-Reply-To: <556847@nixpkgs.nixlore.dev>
 References: <556847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
