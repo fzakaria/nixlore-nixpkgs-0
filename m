@@ -1,15 +1,15 @@
-From: "ndenissov" <ndenissov@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cloudflare-warp: 2026.3.846.0 -> 2026.6.836.0 (Darwin: 2026.6.822.0)
-Date: Thu, 27 Aug 2026 09:46:21 +0000
-Message-ID: <542553.closed.1787823981@nixpkgs.nixlore.dev>
-In-Reply-To: <542553@nixpkgs.nixlore.dev>
-References: <542553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] skillspector,python3Packages.skillspector: init at 2.10.0
+Date: Thu, 27 Aug 2026 13:24:04 +0000
+Message-ID: <542554.c5439773210@nixpkgs.nixlore.dev>
+In-Reply-To: <542554@nixpkgs.nixlore.dev>
+References: <542554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542553
-X-GitHub-Login: ndenissov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542554#issuecomment-5439773210
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Updated, rebased, added basic functionality tests
