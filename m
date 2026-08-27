@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "AdrielVelazquez" <AdrielVelazquez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usage: 5.1.0 -> 6.4.1
-Date: Thu, 27 Aug 2026 00:17:54 +0000
-Message-ID: <556626.merged.1787789874@nixpkgs.nixlore.dev>
-In-Reply-To: <556626@nixpkgs.nixlore.dev>
-References: <556626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fleet-{orbit,desktop}: 1.55.0 -> 1.63.0
+Date: Thu, 27 Aug 2026 00:18:55 +0000
+Message-ID: <556865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556626
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556865
+X-GitHub-Login: AdrielVelazquez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 984528bfa1a1898a7c1291b2b90045089a251fbe.
+Fleet updated their binary to work with nixos. Updating this PR to use their offical deployment of it. This deletes all of my patches to use the upstream binary.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556865
+base-commit: aefab7fab59d0c57c52b3b439e8cf6cd36e314ac
