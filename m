@@ -1,47 +1,66 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.gflanguages: switch to fetchFromGitHub
-Date: Thu, 27 Aug 2026 07:46:04 +0000
-Message-ID: <556948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.gflanguages: switch to fetchFromGitHub
+Date: Thu, 27 Aug 2026 07:46:05 +0000
+Message-ID: <556948.patch.8fbb6ebaa476@nixpkgs.nixlore.dev>
+In-Reply-To: <556948@nixpkgs.nixlore.dev>
+References: <556948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556948/commits/8fbb6ebaa476aebe2a38c6e814bd732cef86c141
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556948
-base-commit: f08237f98c13db7bb61dd22a35b25ba65c957825
+ .../python-modules/gflanguages/default.nix       | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/gflanguages/default.nix b/pkgs/development/python-modules/gflanguages/default.nix
+index a9ab94c90ecc..162a8b14f118 100644
+--- a/pkgs/development/python-modules/gflanguages/default.nix
++++ b/pkgs/development/python-modules/gflanguages/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   protobuf,
+   pytestCheckHook,
+   regex,
+@@ -12,14 +12,16 @@
+   gfmetadata,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "gflanguages";
+   version = "0.7.10";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-d5tSIlJhwlJ/8lwYlfLoPglV57+bNehlnghDwk4nNU0=";
++  src = fetchFromGitHub {
++    owner = "googlefonts";
++    repo = "lang";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-N7hFJ9qvb+i8j7NKGtJivFnrCKBE4tsvBAclrFBGFiw=";
+   };
+ 
+   # Relax the dependency on protobuf 3. Other packages in the Google Fonts
+@@ -59,11 +61,11 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python library for Google Fonts language metadata";
+     homepage = "https://github.com/googlefonts/lang";
+-    changelog = "https://github.com/googlefonts/lang/releases/tag/v${version}";
++    changelog = "https://github.com/googlefonts/lang/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [
+       danc86
+       jopejoe1
+     ];
+   };
+-}
++})
