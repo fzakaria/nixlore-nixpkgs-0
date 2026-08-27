@@ -1,60 +1,49 @@
-From: "HackTFTP" <liamtftp@gmail.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-easy-search: init at 1.0.0
-Date: Thu, 27 Aug 2026 20:12:58 +0000
-Message-ID: <557152.patch.47bf29275f97@nixpkgs.nixlore.dev>
-In-Reply-To: <557152@nixpkgs.nixlore.dev>
-References: <557152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefoxpwa-unwrapped: fix icon association to desktop file
+Date: Thu, 27 Aug 2026 20:15:41 +0000
+Message-ID: <557153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557152/commits/47bf29275f9708bbba820e3e9aedabaffa11e056
-X-GitHub-Login: Sh0rtRound-wq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557153
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nix-easy-search/package.nix | 35 +++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/ni/nix-easy-search/package.nix
+The desktop item sets Icon and StartupWMClass to `firefoxpwa`, but that's not how the icon was installed so the icon was blank.
 
-diff --git a/pkgs/by-name/ni/nix-easy-search/package.nix b/pkgs/by-name/ni/nix-easy-search/package.nix
-new file mode 100644
-index 000000000000..94910b925107
---- /dev/null
-+++ b/pkgs/by-name/ni/nix-easy-search/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "nix-easy-search";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Sh0rtRound-wq";
-+    repo = "NixEasySearch";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-LvWXZlTUVVJpcjKdVDojyuw246RgOm9dDh9LgWAT49I=";
-+  };
-+
-+  vendorHash = null;
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  postInstall = ''
-+    mv $out/bin/nix-easy-search $out/bin/nes
-+  '';
-+
-+  meta = {
-+    description = "Fast NixOS package search CLI with clean output";
-+    homepage = "https://github.com/Sh0rtRound-wq/NixEasySearch";
-+    license = lib.licenses.mit;
-+    mainProgram = "nes";
-+    maintainers = [ lib.maintainers.sh0rtround ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557153
+base-commit: d8a3f2a7f35989a3073365582dbc82a961f6bf31
