@@ -1,45 +1,15 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] incus-lts: backport 7.4 security fixes
-Date: Thu, 27 Aug 2026 22:37:09 +0000
-Message-ID: <557189.patch.aab3bb3eb19d@nixpkgs.nixlore.dev>
-In-Reply-To: <557189@nixpkgs.nixlore.dev>
-References: <557189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcl: fix build on Darwin
+Date: Thu, 27 Aug 2026 22:40:12 +0000
+Message-ID: <557184.merged.1787870412@nixpkgs.nixlore.dev>
+In-Reply-To: <557184@nixpkgs.nixlore.dev>
+References: <557184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557189/commits/aab3bb3eb19d102014960c28476da3b0790b4eb8
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557184
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sourced from:
-- https://github.com/lxc/incus/pull/3916
-
-advisories:
-- https://github.com/lxc/incus/security/advisories/GHSA-9pqw-c7m4-xvg7 (Moderate)
-- https://github.com/lxc/incus/security/advisories/GHSA-c6wx-8679-hpr9 (Moderate)
----
- pkgs/by-name/in/incus/lts.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
-
-diff --git a/pkgs/by-name/in/incus/lts.nix b/pkgs/by-name/in/incus/lts.nix
-index dbfeb2cec332..a0185fba0496 100644
---- a/pkgs/by-name/in/incus/lts.nix
-+++ b/pkgs/by-name/in/incus/lts.nix
-@@ -101,6 +101,16 @@ import ./generic.nix {
-       url = "https://raw.githubusercontent.com/zabbly/incus/8834ea357ab4f0fd546077fa7630bd75762a485d/patches/incus-0002-incusd-project-Enforce-isolated-restriction-when-idm.patch?full_index=1";
-       hash = "sha256-KIrSDgD4AI5F72YySAlPosBEQTZEfSQmkrSn3VUVtLs=";
-     })
-+    # incusd/images: Check access before reusing cross-project image
-+    (fetchpatch2 {
-+      url = "https://github.com/lxc/incus/commit/83682ab16af5777b2a5650bb7c9878d57d0187f9.patch?full_index=1";
-+      hash = "sha256-Tz7e1/kHF5uhuTWJWeV74trhTkx8hLjfKuOCM1hpmXo=";
-+    })
-+    # client/images: Prevent path traversal in downloaded image name
-+    (fetchpatch2 {
-+      url = "https://github.com/lxc/incus/commit/9e188e31e43c21fa8f2a4cac265aa246d4c947f2.patch?full_index=1";
-+      hash = "sha256-KFYKB9PJK/U4/jSe3rmMeR9FWevvvi47BRy055Zj8Io=";
-+    })
- 
-   ];
-   lts = true;
+Merged into staging as 2953f3d603a2ab42b713770c9d02affd0f8d9a40.
