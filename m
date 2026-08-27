@@ -1,17 +1,15 @@
-From: "AlexBSoD" <AlexBSoD@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ergohaven-entropy: mark as an IBus engine, fix the udev rule; 0.3.4 -> 0.3.20
-Date: Wed, 26 Aug 2026 15:32:35 +0000
-Message-ID: <552644.c5427532658@nixpkgs.nixlore.dev>
+Date: Thu, 27 Aug 2026 02:18:41 +0000
+Message-ID: <552644.c5433528702@nixpkgs.nixlore.dev>
 In-Reply-To: <552644@nixpkgs.nixlore.dev>
 References: <552644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552644#issuecomment-5427532658
-X-GitHub-Login: AlexBSoD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552644#issuecomment-5433528702
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto master and refreshed: bump is now 0.3.4 -> 0.3.20, plus a third commit fixing the udev rule (missing v2 marker and the Bluetooth match, so the app reports the rules as not installed and BLE keyboards get no access).
-
-@geekiot-hub could you take a look? The module is currently unusable — `programs.entropy.enable = true` aborts the eval on master.
+Please do not modify the PR template. It is as it is for a reason. If you wish to continue this PR, please review the listed guidelines, and apply proper PR template. Thank you.
