@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgschema: 1.12.3 -> 1.12.4
-Date: Thu, 27 Aug 2026 16:56:27 +0000
-Message-ID: <557105.patch.7fc76fc492b0@nixpkgs.nixlore.dev>
-In-Reply-To: <557105@nixpkgs.nixlore.dev>
-References: <557105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [26.05] picgo: 3.0.0 -> 3.0.2
+Date: Thu, 27 Aug 2026 17:01:09 +0000
+Message-ID: <557077.c5442488900@nixpkgs.nixlore.dev>
+In-Reply-To: <557077@nixpkgs.nixlore.dev>
+References: <557077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557105/commits/7fc76fc492b0d93e7a8c6cc4c1dd383c846ab651
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557077#issuecomment-5442488900
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pgschema/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pg/pgschema/package.nix b/pkgs/by-name/pg/pgschema/package.nix
-index 397d3bb6a2c7..8dbc55c12896 100644
---- a/pkgs/by-name/pg/pgschema/package.nix
-+++ b/pkgs/by-name/pg/pgschema/package.nix
-@@ -9,14 +9,14 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pgschema";
--  version = "1.12.3";
-+  version = "1.12.4";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "pgplex";
-     repo = "pgschema";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zfG87Uc5bx14zhYnuT3CF+sW5EEQLBRRMyBe57FBHJ4=";
-+    hash = "sha256-xURQHIkvEWaYko9RvEhYl1TPqc5ABx9WTMVKuWYGfwE=";
-   };
- 
-   # Adapted from $src/nix/pgschema.nix
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557077`
+Commit: `a43f8677799ca56fe270a63228b1740cf41cd964`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- picgo
