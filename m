@@ -1,15 +1,15 @@
-From: "maxbrunet" <maxbrunet@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xformers: fix Darwin build with CPU backend
-Date: Thu, 27 Aug 2026 17:32:04 +0000
-Message-ID: <556762.c5442830976@nixpkgs.nixlore.dev>
-In-Reply-To: <556762@nixpkgs.nixlore.dev>
-References: <556762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilypond: enable structuredAttrs
+Date: Thu, 27 Aug 2026 17:32:14 +0000
+Message-ID: <557022.c5442832889@nixpkgs.nixlore.dev>
+In-Reply-To: <557022@nixpkgs.nixlore.dev>
+References: <557022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556762#issuecomment-5442830976
-X-GitHub-Login: maxbrunet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557022#issuecomment-5442832889
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was already running `nixpkgs-review`, but it was taking too long on `linux-x86_64`, I had to limit it to build `xformers` only ^
+[Only 4 packages](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs+asciidoc-full&type=code) use `asciidoc-full`, thankfully.
