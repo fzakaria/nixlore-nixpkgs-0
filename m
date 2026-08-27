@@ -1,31 +1,48 @@
 From: "vodkya" <vodkya@vodkya.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] tetrio-plus: update tpsecore wasm filename
-Date: Thu, 27 Aug 2026 21:57:06 +0000
-Message-ID: <557179.patch.ebbaf3eb4f30@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] tpsecore: use writableTmpDirAsHomeHook
+Date: Thu, 27 Aug 2026 21:57:07 +0000
+Message-ID: <557179.patch.6bc192f2998c@nixpkgs.nixlore.dev>
 In-Reply-To: <557179@nixpkgs.nixlore.dev>
 References: <557179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557179/commits/ebbaf3eb4f3068050de3e5d62ddd44bc5afcb79c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557179/commits/6bc192f2998c64b83fef34a5f640dd9b6e679d9f
 X-GitHub-Login: vodkya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Michael Daniels <mdaniels5757@gmail.com>
 ---
- pkgs/by-name/te/tetrio-plus/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/tp/tpsecore/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/te/tetrio-plus/package.nix b/pkgs/by-name/te/tetrio-plus/package.nix
-index 29a5f83eb8b4..ef3043271335 100644
---- a/pkgs/by-name/te/tetrio-plus/package.nix
-+++ b/pkgs/by-name/te/tetrio-plus/package.nix
-@@ -71,7 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cp -r $src out/tetrioplus
-     chmod -R u+w out/tetrioplus
-     # Install tpsecore
--    cp ${tpsecore}/{tpsecore_bg.wasm,tpsecore.js} out/tetrioplus/source/lib/
-+    cp ${tpsecore}/{tpsecore.wasm,tpsecore.js} out/tetrioplus/source/lib/
+diff --git a/pkgs/by-name/tp/tpsecore/package.nix b/pkgs/by-name/tp/tpsecore/package.nix
+index 06db8afbef43..2ff5b3a7d9dc 100644
+--- a/pkgs/by-name/tp/tpsecore/package.nix
++++ b/pkgs/by-name/tp/tpsecore/package.nix
+@@ -3,6 +3,7 @@
+   fetchFromGitLab,
+   rustPlatform,
+   rustc,
++  writableTmpDirAsHomeHook,
+   binaryen,
+ }:
  
-     # Disable useless uninstall button in the tetrio-plus popup
-     substituteInPlace out/tetrioplus/desktop-manifest.js \
+@@ -22,13 +23,14 @@ rustPlatform.buildRustPackage {
+   nativeBuildInputs = [
+     binaryen
+     rustc.llvmPackages.lld
++    writableTmpDirAsHomeHook
+   ];
+ 
+   buildPhase = ''
+     runHook preBuild
+ 
+-    HOME=$(mktemp -d) cargo build --profile release \
+-    --target wasm32-unknown-unknown --features wasm_rendering
++    cargo build --profile release \
++      --target wasm32-unknown-unknown --features wasm_rendering
+ 
+     runHook postBuild
+   '';
