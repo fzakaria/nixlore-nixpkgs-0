@@ -1,50 +1,31 @@
-From: "Ruud van Asseldonk" <dev@ruuda.nl>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nsd: 4.15.0 -> 4.15.1
-Date: Thu, 27 Aug 2026 11:42:18 +0000
-Message-ID: <557026.patch.e7abad2faa3e@nixpkgs.nixlore.dev>
-In-Reply-To: <557026@nixpkgs.nixlore.dev>
-References: <557026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crow-translate: 4.0.2 -> 4.1.0
+Date: Thu, 27 Aug 2026 11:43:09 +0000
+Message-ID: <557010.r5040321233@nixpkgs.nixlore.dev>
+In-Reply-To: <557010@nixpkgs.nixlore.dev>
+References: <557010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557026/commits/e7abad2faa3e5bfd7f66889949196add1236362a
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557010#pullrequestreview-5040321233
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes fixes for CVE-2026-18664, CVE-2026-18916, CVE-2026-19401, and
-CVE-2026-19538.
----
- pkgs/by-name/ns/nsd/package.nix | 14 ++------------
- 1 file changed, 2 insertions(+), 12 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/ns/nsd/package.nix b/pkgs/by-name/ns/nsd/package.nix
-index a49d4809dbfb..8df9ab8cf2b0 100644
---- a/pkgs/by-name/ns/nsd/package.nix
-+++ b/pkgs/by-name/ns/nsd/package.nix
-@@ -33,23 +33,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nsd";
--  version = "4.15.0";
-+  version = "4.15.1";
- 
-   src = fetchurl {
-     url = "https://www.nlnetlabs.nl/downloads/nsd/nsd-${finalAttrs.version}.tar.gz";
--    hash = "sha256-hPG+4ukqna20HZXsxkET5NPe+GIk3ndM2SADrdjE9XA=";
-+    hash = "sha256-zkHhMxfTXXpbPzRgVIdCk5GkHsp3sgBu3RHpRTQyxgk=";
-   };
- 
--  patches = [
--    # https://github.com/NLnetLabs/nsd/pull/495 -- Without this patch, the build
--    # breaks with { openssl = libressl; bind8Stats = true; }. The patch will be
--    # included in 4.15.1, so we can drop it here on the next update.
--    (fetchurl {
--      url = "https://github.com/NLnetLabs/nsd/commit/15cf8736e3bfa0fd8f426b13637c44e638fa0d40.patch";
--      hash = "sha256-JVazJ83U80ASZypjic0epE92PZd3F1yi8UU6EapdW5U=";
--    })
--  ];
--
-   nativeBuildInputs = [
-     pkg-config
-     removeReferencesTo
+~~This should be fixed in https://github.com/NixOS/nixpkgs/pull/556823 instead (details there in a moment)~~
+
+Continuing from there since that one can't be reopned:
+
+---
+
+> is this a joke? I'm a maintainer of the upstream package and coauthor of the build. Won't even ask me to update to whatever template you have now? @cafkafk @sikmir
+
+The code looks *fine-ish* on first glance, even if enabling espeak as a default could have been controversial (I think that may have been the right call anyways).
+
+I think that there is nothing crazy going on here, you can just reopen the PR as @RossSmyth said when you're in compliance with the policy.
+
+Also, note that I think keeping a cool head here would have done you a massive favor. I don't think there was anything aggressive meant by closing the PR, and it could have easily been opened again later.
+
+I also don't mean you anything bad. I hope you'll be able to get this resolved when you've addressed the previous asks.
