@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] search-vulns: 1.2.4 -> 1.2.5
-Date: Thu, 27 Aug 2026 08:37:45 +0000
-Message-ID: <556968.patch.cbc7163bb869@nixpkgs.nixlore.dev>
-In-Reply-To: <556968@nixpkgs.nixlore.dev>
-References: <556968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] materia-theme: reinit without gtk-engine-murrine
+Date: Thu, 27 Aug 2026 08:39:33 +0000
+Message-ID: <556957.rc3870092732@nixpkgs.nixlore.dev>
+In-Reply-To: <556957.patch.1ba816482b50@nixpkgs.nixlore.dev>
+References: <556957@nixpkgs.nixlore.dev> <556957.patch.1ba816482b50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556968/commits/cbc7163bb869156576851d6f3147ded46b5bf8ab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556957#discussion_r3870092732
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/search-vulns/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1629,7 +1629,6 @@ mapAliases {
+>    marwaita-yellow = throw "'marwaita-yellow' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+>    massif-visualizer = throw "'massif-visualizer' has been removed due to outdated KF5 dependencies."; # Added 2026-05-01
+>    mastodon-bot = throw "'mastodon-bot' has been removed because it was archived by upstream in 2021."; # Added 2025-11-07
+> -  materia-theme = throw "'materia-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+>    material-kwin-decoration = throw "'material-kwin-decoration' has been removed, as it is only compatible with Plasma 5, which is EOL"; # Added 2025-08-20
+>    matheria-theme-transparent = throw "'matheria-theme-transparent' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
 
-diff --git a/pkgs/by-name/se/search-vulns/package.nix b/pkgs/by-name/se/search-vulns/package.nix
-index 8b05af30d512..7a92b2bf6e87 100644
---- a/pkgs/by-name/se/search-vulns/package.nix
-+++ b/pkgs/by-name/se/search-vulns/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "search-vulns";
--  version = "1.2.4";
-+  version = "1.2.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ra1nb0rn";
-     repo = "search_vulns";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OflNIW4EnFArnfU1wPgjjOFAFQq7m2in5DJnNheLhWI=";
-+    hash = "sha256-3sulN19ZmuG5M8++V3GvZJx4lFf/Wi1ZI7siJ8YCtkw=";
-     fetchSubmodules = true;
-   };
- 
+We should also remove this alias; that seems to have been a typo in the PR that removed them
