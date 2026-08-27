@@ -1,39 +1,47 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] vimPlugins.zk-nvim: 0.4.11 -> 0.5.1
-Date: Thu, 27 Aug 2026 09:56:10 +0000
-Message-ID: <556993.patch.2a434f005b2d@nixpkgs.nixlore.dev>
-In-Reply-To: <556993@nixpkgs.nixlore.dev>
-References: <556993@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_yaziPlugins.sudo:_0-unstable-2026-08-23_=E2=86=92_0?= =?utf-8?q?-unstable-2026-08-26?=
+Date: Thu, 27 Aug 2026 09:56:11 +0000
+Message-ID: <556994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556993/commits/2a434f005b2d59aca1c61f9b222288fe85b8dcb2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556994
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compare: https://github.com/zk-org/zk-nvim/compare/v0.4.11...v0.5.1
----
- pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index f98be6f5085a..d0d9bae38692 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -26306,12 +26306,12 @@ final: prev: {
- 
-   zk-nvim = buildVimPlugin {
-     pname = "zk-nvim";
--    version = "0.4.11";
-+    version = "0.5.1";
-     src = fetchFromGitHub {
-       owner = "zk-org";
-       repo = "zk-nvim";
--      tag = "v0.4.11";
--      hash = "sha256-klRgCkfH4x38ZBQLXsMRZE6+KgdaxQo7XfXZSXv/ajk=";
-+      tag = "v0.5.1";
-+      hash = "sha256-wht9e3/KDLv6yrqH7TWCKP4dRDG1evnWwDKXGxrQz7k=";
-     };
-     meta.homepage = "https://github.com/zk-org/zk-nvim/";
-     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556994
+base-commit: a57a2093cd639aca269920172b157d9367dcbda8
