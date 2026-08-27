@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bluez: fix segfault on UUID discovery
-Date: Thu, 27 Aug 2026 17:34:20 +0000
-Message-ID: <557110.closed.1787852060@nixpkgs.nixlore.dev>
+Date: Thu, 27 Aug 2026 17:34:22 +0000
+Message-ID: <557110.reopened.1787852062@nixpkgs.nixlore.dev>
 In-Reply-To: <557110@nixpkgs.nixlore.dev>
 References: <557110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
