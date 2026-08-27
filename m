@@ -1,12 +1,12 @@
 From: "KAction" <KAction@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/dnscache: Add option to put extra files into the chroot
-Date: Thu, 27 Aug 2026 22:11:09 +0000
-Message-ID: <515923.rc3876264882@nixpkgs.nixlore.dev>
+Date: Thu, 27 Aug 2026 22:12:13 +0000
+Message-ID: <515923.rc3876270773@nixpkgs.nixlore.dev>
 In-Reply-To: <515923.rc3875988242@nixpkgs.nixlore.dev>
 References: <515923@nixpkgs.nixlore.dev> <515923.rc3875988242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515923#discussion_r3876264882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515923#discussion_r3876270773
 X-GitHub-Login: KAction
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          options of this service, but that option might be necessary if additional
 > +          patches were applied to the "djbdns" package via nixpkgs overlay.
 
-Sure, I can add `package` option.
+Actually, instead of very specific `extraFiles`, I can add `postBuild` instead. Do you think it is better?
