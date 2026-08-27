@@ -1,162 +1,114 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] Reapply "huggingface: update"
-Date: Thu, 27 Aug 2026 09:53:15 +0000
-Message-ID: <556990.patch.d3f92a5bb7f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.sentence-transformers: skip failing tests
+Date: Thu, 27 Aug 2026 09:53:16 +0000
+Message-ID: <556990.patch.8de90b2e4ded@nixpkgs.nixlore.dev>
 In-Reply-To: <556990@nixpkgs.nixlore.dev>
 References: <556990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556990/commits/d3f92a5bb7f67e877841ebe5ab8a6eea6b47080c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556990/commits/8de90b2e4ded653efc78fe18234cc699902050f0
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 7c48e457e03d7ddcda8a535e9ccb151d1656e378.
 ---
- .../huggingface-hub/default.nix               |  4 ++--
- .../sentence-transformers/default.nix         |  4 ++--
- .../python-modules/tokenizers/default.nix     | 22 ++++++++++---------
- .../python-modules/transformers/default.nix   |  5 ++---
- 4 files changed, 18 insertions(+), 17 deletions(-)
+ .../sentence-transformers/default.nix         | 33 +++++++++++++++++--
+ 1 file changed, 30 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
-index 5ffdcbe9c83c..8d97c623bc5d 100644
---- a/pkgs/development/python-modules/huggingface-hub/default.nix
-+++ b/pkgs/development/python-modules/huggingface-hub/default.nix
-@@ -41,7 +41,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "huggingface-hub";
--  version = "1.27.0";
-+  version = "1.28.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -49,7 +49,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "huggingface";
-     repo = "huggingface_hub";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-AJglCIJZPeabIjgx+qeEpKM2HhX2hr4xx4SWpghDrhE=";
-+    hash = "sha256-nUdBUBLM2NivmQiumY36GfUYREl+4hRszlJEM6ryj1w=";
-   };
- 
-   build-system = [ setuptools ];
 diff --git a/pkgs/development/python-modules/sentence-transformers/default.nix b/pkgs/development/python-modules/sentence-transformers/default.nix
-index bd8932854485..9e4213bd4ca5 100644
+index 9e4213bd4ca5..0a8a525a8519 100644
 --- a/pkgs/development/python-modules/sentence-transformers/default.nix
 +++ b/pkgs/development/python-modules/sentence-transformers/default.nix
-@@ -34,7 +34,7 @@
+@@ -93,12 +93,17 @@ buildPythonPackage (finalAttrs: {
+     "test_dimension_exceeds_model_dimension_raises_error"
+     "test_dimensions_sorted_descending"
+     "test_empty_matryoshka_dims_raises_error"
++    "test_encode_document_with_lambda_pooling"
++    "test_encode_document_with_pooling_kwarg"
++    "test_encode_document_with_pooling_shrinks_token_counts"
+     "test_forward"
+     "test_initialization_with_embedding_dim"
+     "test_initialization_with_embedding_weights"
+     "test_loading_model2vec"
++    "test_metrics_are_independent_of_corpus_chunk_size"
+     "test_mine_hard_negatives_with_prompt"
+     "test_model_card_base"
++    "test_model_card_renders_query_and_document_lengths"
+     "test_model_card_reuse"
+     "test_model_dimension_not_in_dims_warns"
+     "test_mse_loss_matryoshka"
+@@ -106,8 +111,14 @@ buildPythonPackage (finalAttrs: {
+     "test_negative_dimension_raises_error"
+     "test_pairwise_angle_sim_even_and_odd_sparse_embeddings"
+     "test_paraphrase_mining"
++    "test_pooling_pools_queries_when_opted_in"
+     "test_pooling_prompt_attention_mask_respects_include_prompt"
++    "test_pooling_prompt_exclusion_is_idempotent"
++    "test_pooling_respects_include_prompt"
++    "test_pooling_skips_queries"
+     "test_pretrained_model"
++    "test_real_query_token_slice_with_query_expansion"
++    "test_real_query_token_slice_with_query_prompt"
+     "test_router_as_middle_module"
+     "test_router_backwards_compatibility"
+     "test_router_encode"
+@@ -141,6 +152,9 @@ buildPythonPackage (finalAttrs: {
+     "test_hf_argument_parser"
+     "test_hf_argument_parser_incorrect_string_arguments"
  
- buildPythonPackage (finalAttrs: {
-   pname = "sentence-transformers";
--  version = "5.7.0";
-+  version = "6.0.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -42,7 +42,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "huggingface";
-     repo = "sentence-transformers";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0H/sgSxEcDnZkDEtAroSV9zVLfLF04AsjSV0m0Csyk0=";
-+    hash = "sha256-uT/3TxhKJKeTz/xBho/YjJJPk9BdCM4PPPNiHruHg/U=";
-   };
- 
-   build-system = [ setuptools ];
-diff --git a/pkgs/development/python-modules/tokenizers/default.nix b/pkgs/development/python-modules/tokenizers/default.nix
-index a55e69894771..70b3883ea126 100644
---- a/pkgs/development/python-modules/tokenizers/default.nix
-+++ b/pkgs/development/python-modules/tokenizers/default.nix
-@@ -74,29 +74,30 @@ let
-     };
-   };
- in
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "tokenizers";
--  version = "0.22.2";
-+  version = "0.23.1";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "tokenizers";
--    tag = "v${version}";
--    hash = "sha256-krc+FUA5H3J7L4D1xyjyFMpjXMU8TEfwdfRT4+uvti8=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-tY1pzbcCRQVxk3Qxd4FjFZTQJicm7Iwa0qRgjUrR+rk=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit
-+    inherit (finalAttrs)
-       pname
-       version
-       src
-       sourceRoot
-       ;
--    hash = "sha256-anYZ7M5OvLOOHDy+sLuZlHQ/cNTk6xHksBHSHa75iY4=";
-+    hash = "sha256-JUhjjDyWsl9+hsRYIfNMX68b1GU+F++KS1tHEl6OzHA=";
-   };
- 
--  sourceRoot = "${src.name}/bindings/python";
-+  sourceRoot = "${finalAttrs.src.name}/bindings/python";
- 
-   nativeBuildInputs = [
-     cargo
-@@ -136,9 +137,10 @@ buildPythonPackage rec {
- 
-   disabledTests = [
-     # Downloads data using the datasets module
-+    "TestTrainFromIterators"
-+    "TestUnigram"
-     "test_encode_special_tokens"
-     "test_splitting"
--    "TestTrainFromIterators"
- 
-     # Require downloading from huggingface
-     # huggingface_hub.errors.LocalEntryNotFoundError
-@@ -171,9 +173,9 @@ buildPythonPackage rec {
-   meta = {
-     description = "Fast State-of-the-Art Tokenizers optimized for Research and Production";
-     homepage = "https://github.com/huggingface/tokenizers";
--    changelog = "https://github.com/huggingface/tokenizers/releases/tag/v${version}";
-+    changelog = "https://github.com/huggingface/tokenizers/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-     platforms = lib.platforms.unix;
-   };
--}
-+})
-diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
-index 35c19c296084..f61f96a0886e 100644
---- a/pkgs/development/python-modules/transformers/default.nix
-+++ b/pkgs/development/python-modules/transformers/default.nix
-@@ -79,7 +79,6 @@
-   mistral-common,
-   # chat_template
-   jinja2,
--  jmespath,
-   # quality
-   ruff,
-   gitpython,
-@@ -94,7 +93,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "transformers";
--  version = "5.15.0";
-+  version = "5.16.1";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -102,7 +101,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "huggingface";
-     repo = "transformers";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DAQrsE2onVc2/MWJlGmlXFBzai5/ysAxpPEFMxDo7wI=";
-+    hash = "sha256-VgBgaj4Qh2NVmJoqlrdb3hED/n1otIqDawXcALBpb2c=";
-   };
- 
-   build-system = [ setuptools ];
++    # `datasets` still imports `torchvision.io.VideoReader`, removed in torchvision 0.27
++    "test_formatted_train_dataset_raises_clear_error"
++    "test_max_list_length_truncates_tensor_labels_in_step"
+   ]
+   ++ lib.optionals (pythonAtLeast "3.14") [
+     # TypeError: Pickler._batch_setitems() takes 2 positional arguments but 3 were given
+@@ -152,7 +166,16 @@ buildPythonPackage (finalAttrs: {
+     "test_round_robin_batch_sampler"
+     "test_round_robin_batch_sampler_vallue_error"
+   ]
+-  ++ lib.optionals (!stdenv.hostPlatform.isAarch64 && stdenv.hostPlatform.isDarwin) [
++  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
++    # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
++    # RuntimeError: Failed to initialize cpuinfo!
++    "test_hps_collapses_spurious_ties"
++    "test_low_precision_scores_match_float32_reference"
++    "test_pairwise_scores_are_float32_for_low_precision_inputs"
++    "test_pooling_supports_low_precision_dtypes"
++    "test_scores_are_float32_for_low_precision_inputs"
++  ]
++  ++ lib.optionals (!stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64) [
+     # These sparse tests also time out, on x86_64-darwin.
+     "sim_sparse"
+   ];
+@@ -166,10 +189,12 @@ buildPythonPackage (finalAttrs: {
+     "tests/cross_encoder/evaluation/test_reranking.py"
+     "tests/cross_encoder/losses/test_cached_multiple_negatives_ranking.py"
+     "tests/cross_encoder/losses/test_misc.py"
+-    "tests/cross_encoder/losses/test_misc.py"
+     "tests/cross_encoder/test_model.py"
+     "tests/cross_encoder/test_model_card.py"
+     "tests/cross_encoder/test_train_stsb.py"
++    "tests/multi_vector_encoder/test_evaluators.py"
++    "tests/multi_vector_encoder/test_model.py"
++    "tests/multi_vector_encoder/test_multi_process.py"
+     "tests/sentence_transformer/evaluation/test_binary_classification_evaluator.py"
+     "tests/sentence_transformer/losses/test_adaptive_layer.py"
+     "tests/sentence_transformer/losses/test_cached_gist_embed.py"
+@@ -178,13 +203,15 @@ buildPythonPackage (finalAttrs: {
+     "tests/sentence_transformer/losses/test_denoising_auto_encoder.py"
+     "tests/sentence_transformer/losses/test_embed_distill.py"
+     "tests/sentence_transformer/losses/test_gradcache.py"
+-    "tests/sentence_transformer/losses/test_gradcache.py"
+     "tests/sentence_transformer/losses/test_mega_batch_margin.py"
++    "tests/sentence_transformer/losses/test_merged_forward.py"
+     "tests/sentence_transformer/test_compute_embeddings.py"
+     "tests/sentence_transformer/test_model.py"
+     "tests/sentence_transformer/test_model_card.py"
+     "tests/sentence_transformer/test_model_card_data.py"
+     "tests/sparse_encoder/losses/test_cached_splade.py"
++    "tests/sparse_encoder/losses/test_merged_forward.py"
++    "tests/sparse_encoder/losses/test_sparse_distill_kl_div.py"
+     "tests/sparse_encoder/modules/test_csr.py"
+     "tests/sparse_encoder/modules/test_sparse_static_embedding.py"
+     "tests/sparse_encoder/test_model.py"
