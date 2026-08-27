@@ -1,42 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.iamdata: 0.1.202608261 -> 0.1.202608271
-Date: Thu, 27 Aug 2026 08:35:51 +0000
-Message-ID: <556966.patch.06087f07435d@nixpkgs.nixlore.dev>
-In-Reply-To: <556966@nixpkgs.nixlore.dev>
-References: <556966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ghc: add loongarch64-linux support
+Date: Thu, 27 Aug 2026 08:36:13 +0000
+Message-ID: <556678.merged.1787819773@nixpkgs.nixlore.dev>
+In-Reply-To: <556678@nixpkgs.nixlore.dev>
+References: <556678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556966/commits/06087f07435dcde454ddb64ceb8184ac5cfbf91d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556678
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cloud-copilot/iam-data-python/compare/v0.1.202608261...v0.1.202608271
-
-Changelog: https://github.com/cloud-copilot/iam-data-python/releases/tag/v0.1.202608271
----
- pkgs/development/python-modules/iamdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/iamdata/default.nix b/pkgs/development/python-modules/iamdata/default.nix
-index 5ae4cf24b17f..0a51397d13a5 100644
---- a/pkgs/development/python-modules/iamdata/default.nix
-+++ b/pkgs/development/python-modules/iamdata/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "iamdata";
--  version = "0.1.202608261";
-+  version = "0.1.202608271";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cloud-copilot";
-     repo = "iam-data-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-/RaUOjiD7V03Qkjxbw+2J8GECekfY+XSf6bNRxqCrVc=";
-+    hash = "sha256-i+6Ot7DBsybZONiYc9oHaGjasNkYWxaNZl/u8vVcpz0=";
-   };
- 
-   __darwinAllowLocalNetworking = true;
+Merged into master as e2adbd8e912e5b3600c05198d8316ba9909f93e3.
