@@ -1,15 +1,15 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.txzmq: migrate to pyproject
-Date: Thu, 27 Aug 2026 02:27:20 +0000
-Message-ID: <549915.c5433586051@nixpkgs.nixlore.dev>
-In-Reply-To: <549915@nixpkgs.nixlore.dev>
-References: <549915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] greenlight: init at 3.8.2.4; nixos/greenlight: init
+Date: Thu, 27 Aug 2026 09:16:05 +0000
+Message-ID: <550046.c5436931570@nixpkgs.nixlore.dev>
+In-Reply-To: <550046@nixpkgs.nixlore.dev>
+References: <550046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549915#issuecomment-5433586051
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550046#issuecomment-5436931570
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies, I forgot to mark this as ready 😵‍💫
+@NixOS/ngi-nixpkgs
