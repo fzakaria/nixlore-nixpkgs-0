@@ -1,13 +1,13 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ctx7: 0.5.8 -> 0.5.9
-Date: Thu, 27 Aug 2026 11:20:12 +0000
-Message-ID: <557017.c5438231581@nixpkgs.nixlore.dev>
-In-Reply-To: <557017@nixpkgs.nixlore.dev>
-References: <557017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogup: 1.8.0 -> 1.8.1
+Date: Thu, 27 Aug 2026 11:21:15 +0000
+Message-ID: <556942.c5438241968@nixpkgs.nixlore.dev>
+In-Reply-To: <556942@nixpkgs.nixlore.dev>
+References: <556942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557017#issuecomment-5438231581
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556942#issuecomment-5438241968
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
