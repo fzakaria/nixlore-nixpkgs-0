@@ -1,44 +1,80 @@
-From: "leigh capili" <leigh@null.net>
+From: "Kevin Brubeck Unhammer" <unhammer@fsfe.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] fluxcd-operator: 0.50.0 -> 0.52.0
+Subject: [PATCH 01/76] lttoolbox: 3.7.6 -> 3.8.2
 Date: Thu, 27 Aug 2026 19:20:04 +0000
-Message-ID: <557136.patch.1cc79e5f8ba2@nixpkgs.nixlore.dev>
-In-Reply-To: <557136@nixpkgs.nixlore.dev>
-References: <557136@nixpkgs.nixlore.dev>
+Message-ID: <557137.patch.9aeef7005b59@nixpkgs.nixlore.dev>
+In-Reply-To: <557137@nixpkgs.nixlore.dev>
+References: <557137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557136/commits/1cc79e5f8ba2ccd7bff525afb73e80182de914c5
-X-GitHub-Login: stealthybox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557137/commits/9aeef7005b59660d1011289c837e862d38f938b5
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e0d8c9c45e3772435aa69d7235c5b5d7390fb34a)
-Signed-off-by: leigh capili <leigh@null.net>
 ---
- pkgs/by-name/fl/fluxcd-operator/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/lt/lttoolbox/package.nix | 26 ++++++++++++++------------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/fl/fluxcd-operator/package.nix b/pkgs/by-name/fl/fluxcd-operator/package.nix
-index 127f93b5a779..6e6cf8bcd6b3 100644
---- a/pkgs/by-name/fl/fluxcd-operator/package.nix
-+++ b/pkgs/by-name/fl/fluxcd-operator/package.nix
-@@ -9,16 +9,16 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "fluxcd-operator";
--  version = "0.50.0";
-+  version = "0.52.0";
+diff --git a/pkgs/by-name/lt/lttoolbox/package.nix b/pkgs/by-name/lt/lttoolbox/package.nix
+index dd4e74203b78..1694d12e316a 100644
+--- a/pkgs/by-name/lt/lttoolbox/package.nix
++++ b/pkgs/by-name/lt/lttoolbox/package.nix
+@@ -2,10 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+-  autoreconfHook,
+-  autoconf,
+-  automake,
++  cmake,
+   pkg-config,
+   utf8cpp,
+   libtool,
+@@ -16,19 +13,17 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "lttoolbox";
+-  version = "3.7.6";
++  version = "3.8.2";
  
    src = fetchFromGitHub {
-     owner = "controlplaneio-fluxcd";
-     repo = "fluxcd-operator";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4FIsad3/57KtyTVQE0T4jhQGEvuEw9/ZFWsriLyc6Ok=";
-+    hash = "sha256-l+IJtFmVR3WZaFW4aaYjirTqj+X1FGLAVgbA21MHO1k=";
+     owner = "apertium";
+     repo = "lttoolbox";
+     tag = "v${version}";
+-    hash = "sha256-T92TEhrWwPYW8e49rc0jfM0C3dmNYtuexhO/l5s+tQ0=";
++    hash = "sha256-g9mWHd9MzVKg/6zF7Fh7owFM3uX9vOQzX0IkrEzr5LY=";
    };
  
--  vendorHash = "sha256-DxXTepwTjgc+Xy3MAIFcYZ/XZZ3zGgyStmXN2/BqM74=";
-+  vendorHash = "sha256-DW+dnakqnpSiV7MlzshGEzoy3Osv93dAsJYe4cR0sJ4=";
+   nativeBuildInputs = [
+-    autoreconfHook
+-    autoconf
+-    automake
++    cmake
+     pkg-config
+     utf8cpp
+     libtool
+@@ -40,12 +35,19 @@ stdenv.mkDerivation rec {
+   buildFlags = [
+     "CPPFLAGS=-I${utf8cpp}/include/utf8cpp"
+   ];
++  cmakeFlags = [
++  ];
++
++  # Workaround based on
++  # https://github.com/NixOS/nixpkgs/issues/144170#issuecomment-1423195220
++  # for https://github.com/apertium/lttoolbox/issues/207
++  preInstall = ''
++    sed -i.tmp 's,[$$]{\(exec_\)*prefix}//nix/store,/nix/store,' ./lttoolbox.pc
++    rm ./lttoolbox.pc.tmp
++  '';
  
-   ldflags = [
-     "-s"
+   nativeCheckInputs = [ python3 ];
+   doCheck = true;
+-  checkPhase = ''
+-    python3 tests/run_tests.py
+-  '';
+ 
+   meta = {
+     description = "Finite state compiler, processor and helper tools used by apertium";
