@@ -1,33 +1,24 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.installed-tests.gjs: fix build
-Date: Thu, 27 Aug 2026 22:48:18 +0000
-Message-ID: <557190.patch.107da3649cd0@nixpkgs.nixlore.dev>
-In-Reply-To: <557190@nixpkgs.nixlore.dev>
-References: <557190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] sbcl: fix memory envvar name
+Date: Thu, 27 Aug 2026 22:51:45 +0000
+Message-ID: <557191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557190/commits/107da3649cd032de86c3d720d7e7680e960fde4a
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557191
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These tests require cairo and xlib typelibs.
+Bot-based backport to `staging-26.05`, triggered by a label in #556758.
 
-Hydra: https://hydra.nixos.org/build/343716867
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/gj/gjs/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/gj/gjs/package.nix b/pkgs/by-name/gj/gjs/package.nix
-index 08cfe8bd2db4..8f6e794042aa 100644
---- a/pkgs/by-name/gj/gjs/package.nix
-+++ b/pkgs/by-name/gj/gjs/package.nix
-@@ -37,6 +37,7 @@ let
-     gdk-pixbuf
-     harfbuzz
-     glib.out
-+    gobject-introspection
-   ];
- in
- stdenv.mkDerivation (finalAttrs: {
+GitHub: https://github.com/NixOS/nixpkgs/pull/557191
+base-commit: 285df4e2a6c562de53b94da6539787e4fa91cae3
