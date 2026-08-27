@@ -1,31 +1,49 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "archessmn" <archessmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Revert "nixos/tests/paperless: fix nginx defaulting to the name of the upstream for the Host header"
+Subject: [PATCH 0/1] terraform-providers.archessmn_powerdns: init at 1.0.6
 Date: Thu, 27 Aug 2026 22:15:54 +0000
-Message-ID: <557182.patch.e6036eb1a08c@nixpkgs.nixlore.dev>
-In-Reply-To: <557182@nixpkgs.nixlore.dev>
-References: <557182@nixpkgs.nixlore.dev>
+Message-ID: <557183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557182/commits/e6036eb1a08cdac5723f1b23f494c1c73821cce3
-X-GitHub-Login: Erethon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557183
+X-GitHub-Login: archessmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit ca97e63dd0962cee3426270975a431fb89ae8ab6.
----
- nixos/modules/services/misc/paperless.nix | 1 -
- 1 file changed, 1 deletion(-)
+Add new terraform provider archessmn/powerdns (forked from pan-net/powerdns) which has additional features allowing the provider to work with non-standard setups such as that used by [Servfail](https://servfail.network).
 
-diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
-index 42c171b4f839..8ff9cafcbeb4 100644
---- a/nixos/modules/services/misc/paperless.nix
-+++ b/nixos/modules/services/misc/paperless.nix
-@@ -496,7 +496,6 @@ in
- 
-         services.nginx = lib.mkIf cfg.configureNginx {
-           enable = true;
--          recommendedProxySettings = true;
-           upstreams.paperless.servers."${cfg.address}:${toString cfg.port}" = { };
-           virtualHosts.${cfg.domain} = {
-             forceSSL = lib.mkDefault true;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557183
+base-commit: c10bd172f72e976184c356e52356da729216ac4e
