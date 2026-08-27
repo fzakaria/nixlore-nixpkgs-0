@@ -1,17 +1,30 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] netbox: remove EOL versions
-Date: Thu, 27 Aug 2026 17:30:35 +0000
-Message-ID: <556140.c5442814648@nixpkgs.nixlore.dev>
-In-Reply-To: <556140@nixpkgs.nixlore.dev>
-References: <556140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nak: 0.20.3 -> 0.20.6
+Date: Thu, 27 Aug 2026 18:18:47 +0000
+Message-ID: <556286.c5443391924@nixpkgs.nixlore.dev>
+In-Reply-To: <556286@nixpkgs.nixlore.dev>
+References: <556286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556140#issuecomment-5442814648
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556286#issuecomment-5443391924
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Draft because it depends on https://github.com/NixOS/nixpkgs/pull/531181.
+@nartsisss wants to merge this PR.
 
-has been merged
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nartsisss is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nartsisss is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
