@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "oskardotglobal" <oskardotglobal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware.printers: add ensureClasses option
-Date: Thu, 27 Aug 2026 08:22:10 +0000
-Message-ID: <524127.merged.1787818930@nixpkgs.nixlore.dev>
-In-Reply-To: <524127@nixpkgs.nixlore.dev>
-References: <524127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/pelican-panel: init, nixos/tests/pelican-panel: init, nixos/pelican-wings: init, pelican-panel: init at 1.0.0-rc.2, pelican-wings: init at 1.0.0-rc.1
+Date: Thu, 27 Aug 2026 10:17:08 +0000
+Message-ID: <524420.c5437581345@nixpkgs.nixlore.dev>
+In-Reply-To: <524420@nixpkgs.nixlore.dev>
+References: <524420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524127
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524420#issuecomment-5437581345
+X-GitHub-Login: oskardotglobal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0130e924157450b98f3a97644a36cdca0259d2b8.
+I've updated the docs and pulled in your changes, good work; I've kept the option name as `domain` though
