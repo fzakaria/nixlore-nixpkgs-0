@@ -1,15 +1,15 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/76] autopen: init at 0.2.0 (#545457)
-Date: Thu, 27 Aug 2026 19:21:09 +0000
-Message-ID: <557137.patch.2ab1f4f6bc4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/76] yopass: fix the hash. (#557121)
+Date: Thu, 27 Aug 2026 19:21:10 +0000
+Message-ID: <557137.patch.d763eda6ba53@nixpkgs.nixlore.dev>
 In-Reply-To: <557137@nixpkgs.nixlore.dev>
 References: <557137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557137/commits/2ab1f4f6bc4bab6b64f2689e9c17865ee87de8dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557137/commits/d763eda6ba53e2f6b7944938a252abab161dbe03
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2ab1f4f6bc4bab6b64f2689e9c17865ee87de8dc is a merge and has no patch of its own.]
+[nixlore: commit d763eda6ba53e2f6b7944938a252abab161dbe03 is a merge and has no patch of its own.]
