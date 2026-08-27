@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] checkstyle: 13.10.0 -> 14.0.0
-Date: Thu, 27 Aug 2026 10:32:26 +0000
-Message-ID: <556528.merged.1787826746@nixpkgs.nixlore.dev>
-In-Reply-To: <556528@nixpkgs.nixlore.dev>
-References: <556528@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_python3Packages.jiter:_0.12.0_=E2=86=92_0.17.0,?= =?utf-8?q?_python3Packages.openai:_2.53.0_=E2=86=92_3.14.1,_python3Packag?= =?utf-8?q?es.openai-agents:_0.18.1_=E2=86=92_0.22.2?=
+Date: Thu, 27 Aug 2026 11:52:04 +0000
+Message-ID: <556554.c5438591570@nixpkgs.nixlore.dev>
+In-Reply-To: <556554@nixpkgs.nixlore.dev>
+References: <556554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556528
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556554#issuecomment-5438591570
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 21ef71ee0113fa68aa5c82b3f17fbf15697d35ac.
+OpenAI Agents SDK v0.22.0 also supports v2 of the MCP Python SDK that I've got an update for (https://github.com/NixOS/nixpkgs/pull/556839)
