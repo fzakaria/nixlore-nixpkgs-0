@@ -1,40 +1,38 @@
-From: "quantenzitrone" <general@dev.quantenzitrone.eu>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] aalib: enable strictDeps and __structuredAttrs
-Date: Thu, 27 Aug 2026 00:59:23 +0000
-Message-ID: <556877.patch.10a4b6d1aa8b@nixpkgs.nixlore.dev>
-In-Reply-To: <556877@nixpkgs.nixlore.dev>
-References: <556877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notesnook: fix `sourceRoot` for darwin systems
+Date: Thu, 27 Aug 2026 01:03:46 +0000
+Message-ID: <556876.c5432977624@nixpkgs.nixlore.dev>
+In-Reply-To: <556876@nixpkgs.nixlore.dev>
+References: <556876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556877/commits/10a4b6d1aa8bc90292e868572a645c22d191825e
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556876#issuecomment-5432977624
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aa/aalib/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result for [#556876](https://github.com/NixOS/nixpkgs/pull/556876)
 
-diff --git a/pkgs/by-name/aa/aalib/package.nix b/pkgs/by-name/aa/aalib/package.nix
-index 10aa94a07654..0810ccf1b3a1 100644
---- a/pkgs/by-name/aa/aalib/package.nix
-+++ b/pkgs/by-name/aa/aalib/package.nix
-@@ -8,6 +8,8 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aalib";
-   version = "1.4rc5";
-+  __structuredAttrs = true;
-+  strictDeps = true;
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/aa-project/aalib-${finalAttrs.version}.tar.gz";
-@@ -38,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   preConfigure =
-     # The configure script does the correct thing when 'system' is already set
--    # Export it explicitly in case __structuredAttrs is true.
-+    # Export it explicitly for __structuredAttrs.
-     ''
-       export system
-     ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 556876`
+Commit: [`6b4dcf225606ac94026735426566a1fe42346a2e`](https://github.com/NixOS/nixpkgs/commit/6b4dcf225606ac94026735426566a1fe42346a2e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6b4dcf225606ac94026735426566a1fe42346a2e..pull/556876/head))
+Merge: [`a667b5552a70f9d67421e8905af598e54a4e52fe`](https://github.com/NixOS/nixpkgs/commit/a667b5552a70f9d67421e8905af598e54a4e52fe)
+
+Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/33028614328/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- notesnook
