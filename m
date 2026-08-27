@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tart: 2.30.6 -> 2.36.0
-Date: Thu, 27 Aug 2026 10:31:30 +0000
-Message-ID: <543726.merged.1787826690@nixpkgs.nixlore.dev>
-In-Reply-To: <543726@nixpkgs.nixlore.dev>
-References: <543726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i2pd: 2.60.0 -> 2.61.0
+Date: Thu, 27 Aug 2026 13:26:47 +0000
+Message-ID: <543982.merged.1787837207@nixpkgs.nixlore.dev>
+In-Reply-To: <543982@nixpkgs.nixlore.dev>
+References: <543982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543726
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543982
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39f30528ab869e3681e27440ee1a265c67d15998.
+Merged into master as 13265c564b076b0357fe5b05131add0834c1795e.
