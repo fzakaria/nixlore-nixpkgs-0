@@ -1,39 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ayushthoren" <ayushthoren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.fceumm: 0-unstable-2026-07-28 -> 0-unstable-2026-08-22
-Date: Thu, 27 Aug 2026 02:14:05 +0000
-Message-ID: <556892.patch.9e4abe5b1d8e@nixpkgs.nixlore.dev>
-In-Reply-To: <556892@nixpkgs.nixlore.dev>
-References: <556892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qaseprite: init at 1.0.3; tiled: add qaseprite plugin
+Date: Thu, 27 Aug 2026 02:14:47 +0000
+Message-ID: <556893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556892/commits/9e4abe5b1d8e3493b4276d83bd413d2c1feac987
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556893
+X-GitHub-Login: ayushthoren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/fceumm.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Tiled supports loading `.ase/.aseprite` tilesets upstream, but the nixpkgs package did not provide the `qaseprite` Qt image plugin, causing Aseprite tilesets to render as missing images.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/fceumm.nix b/pkgs/applications/emulators/libretro/cores/fceumm.nix
-index 071ebeeeb398..e3ac9a9e5de9 100644
---- a/pkgs/applications/emulators/libretro/cores/fceumm.nix
-+++ b/pkgs/applications/emulators/libretro/cores/fceumm.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "fceumm";
--  version = "0-unstable-2026-07-28";
-+  version = "0-unstable-2026-08-22";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "libretro-fceumm";
--    rev = "b5e3566515c27dc66c9c20572171673126532e06";
--    hash = "sha256-MnI7SItJcFw8RmpF9BsV3d160azLG7rFmOoZ2DKnyR4=";
-+    rev = "236ccdfc911e84c60fea6b9d0699c2d440a8de14";
-+    hash = "sha256-BCue1mINcrIjc+45T/JpTyxhW669pUl5HgzoMPbaDj8=";
-   };
- 
-   meta = {
+`qaseprite` was not previously packaged in nixpkgs, so this adds it at version `1.0.3` with myself as a maintainer.
+
+The Tiled package now includes `qaseprite` in its Qt runtime environment so the image plugin is available at runtime.
+
+Fixes #556653
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556893
+base-commit: c3e4109996f995dbc9df016637a697cfaa716abb
