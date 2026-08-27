@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-language-server: modernize
-Date: Thu, 27 Aug 2026 00:36:12 +0000
-Message-ID: <554719.merged.1787790972@nixpkgs.nixlore.dev>
-In-Reply-To: <554719@nixpkgs.nixlore.dev>
-References: <554719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ocaml: default to version 5.5
+Date: Thu, 27 Aug 2026 05:26:42 +0000
+Message-ID: <554609.merged.1787808402@nixpkgs.nixlore.dev>
+In-Reply-To: <554609@nixpkgs.nixlore.dev>
+References: <554609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554719
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554609
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d171b2affdba9464c77e9e408b2c35520fb56f4.
+Merged into staging as e2e4a69e5018272dce537182e614aa9e5bf42f69.
