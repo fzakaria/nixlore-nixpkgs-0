@@ -1,15 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vintagestory:_1.22.6_=E2=86=92_1.22.7?=
-Date: Thu, 27 Aug 2026 10:48:53 +0000
-Message-ID: <553384.merged.1787827733@nixpkgs.nixlore.dev>
-In-Reply-To: <553384@nixpkgs.nixlore.dev>
-References: <553384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/gnome: don't restart gnome-session-monitor.service on switch
+Date: Thu, 27 Aug 2026 12:51:20 +0000
+Message-ID: <553542.r5040960678@nixpkgs.nixlore.dev>
+In-Reply-To: <553542@nixpkgs.nixlore.dev>
+References: <553542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553384
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553542#pullrequestreview-5040960678
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1e860856580c71976bb29e0cfecc3377681960a.
+Approved.
+
+Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
