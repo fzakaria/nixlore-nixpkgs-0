@@ -1,16 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "lPhiNix" <lPhiNix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vencord: 1.15.1 -> 1.15.3
-Date: Thu, 27 Aug 2026 07:25:15 +0000
-Message-ID: <556236.c5435730385@nixpkgs.nixlore.dev>
-In-Reply-To: <556236@nixpkgs.nixlore.dev>
-References: <556236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlauncher-bin: init at 3.4.41.2
+Date: Thu, 27 Aug 2026 07:25:56 +0000
+Message-ID: <556553.c5435738302@nixpkgs.nixlore.dev>
+In-Reply-To: <556553@nixpkgs.nixlore.dev>
+References: <556553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556236#issuecomment-5435730385
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556553#issuecomment-5435738302
+X-GitHub-Login: lPhiNix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #556940
+Hi @RossSmyth!
+I've updated the description following the repository's template. 
+If you need anything else edited, please let me know.
+Thanks!
