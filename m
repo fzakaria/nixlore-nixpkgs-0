@@ -1,34 +1,27 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] linux_5_10: 5.10.266 -> 5.10.267
-Date: Thu, 27 Aug 2026 14:28:20 +0000
-Message-ID: <557071.patch.ba50fcb678b1@nixpkgs.nixlore.dev>
-In-Reply-To: <557071@nixpkgs.nixlore.dev>
-References: <557071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stashcat: init at 6.52.0
+Date: Thu, 27 Aug 2026 14:29:06 +0000
+Message-ID: <557065.rc3872697051@nixpkgs.nixlore.dev>
+In-Reply-To: <557065.patch.c575fb5d8408@nixpkgs.nixlore.dev>
+References: <557065@nixpkgs.nixlore.dev> <557065.patch.c575fb5d8408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557071/commits/ba50fcb678b120b299057b3c506366d374b3b610
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557065#discussion_r3872697051
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a3d20154eed4b2170314bba55ddd83356f779f28)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/st/stashcat/update.py b/pkgs/by-name/st/stashcat/update.py
+> @@ -0,0 +1,99 @@
+> [...]
+> +            )
+> +
+> +
+> +def verified_packages() -> bytes:
+> +    release = fetch(f"{DIST_URL}/Release")
+> +    signature = fetch(f"{DIST_URL}/Release.gpg")
+> +    key = fetch(KEY_URL)
+> +    verify_release_signature(release, signature, key)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 65ba1f5c94f5..956e33771b40 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -15,8 +15,8 @@
-         "lts": true
-     },
-     "5.10": {
--        "version": "5.10.266",
--        "hash": "sha256:1zisyafmky3s4byxh98gg8q4gw702gkcp2krf1q6z94hjfza63ll",
-+        "version": "5.10.267",
-+        "hash": "sha256:01migk31fib50zgqf8rqmm71cff8s93msvy20sy8mj22mi80fi2v",
-         "lts": true
-     },
-     "6.6": {
+Please add a comment above that this function will execute a exit if it fails
