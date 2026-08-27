@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/76] omnictl: 1.10.0 -> 1.10.5
-Date: Thu, 27 Aug 2026 19:20:22 +0000
-Message-ID: <557137.patch.efcdaed3c13e@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/76] labwc-menu-generator: 0.2.0-unstable-2026-08-15 -> 0.2.0-unstable-2026-08-21
+Date: Thu, 27 Aug 2026 19:20:23 +0000
+Message-ID: <557137.patch.5bc05f71b5e7@nixpkgs.nixlore.dev>
 In-Reply-To: <557137@nixpkgs.nixlore.dev>
 References: <557137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557137/commits/efcdaed3c13e8cb394a67d98b9224a8a80a54c89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557137/commits/5bc05f71b5e77ad085563c715c301882b377ee05
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/om/omnictl/package.nix | 6 +++---
+ pkgs/by-name/la/labwc-menu-generator/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/om/omnictl/package.nix b/pkgs/by-name/om/omnictl/package.nix
-index 194789fbd9b8..50c692755526 100644
---- a/pkgs/by-name/om/omnictl/package.nix
-+++ b/pkgs/by-name/om/omnictl/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/by-name/la/labwc-menu-generator/package.nix b/pkgs/by-name/la/labwc-menu-generator/package.nix
+index 09b78f61ddac..de63d79b23ff 100644
+--- a/pkgs/by-name/la/labwc-menu-generator/package.nix
++++ b/pkgs/by-name/la/labwc-menu-generator/package.nix
+@@ -11,13 +11,13 @@
  
- buildGoModule rec {
-   pname = "omnictl";
--  version = "1.10.0";
-+  version = "1.10.5";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "labwc-menu-generator";
+-  version = "0.2.0-unstable-2026-08-15";
++  version = "0.2.0-unstable-2026-08-21";
  
    src = fetchFromGitHub {
-     owner = "siderolabs";
-     repo = "omni";
-     rev = "v${version}";
--    hash = "sha256-9hzNQfAGVZlMxLg5n2zFmCqeYJmss2PxpSV+KIgX29g=";
-+    hash = "sha256-UV106G6B2ygT83zUe5C8HrS1/TLixZtmyI4OGqqAUfY=";
+     owner = "labwc";
+     repo = "labwc-menu-generator";
+-    rev = "ae466068ffaea10d10819d993b012da9e27a169a";
+-    hash = "sha256-mzBgqmpMLq3VTn9gkbEkH3jHMsDBWZ/XnWUFIcOo28s=";
++    rev = "b31ae37532d77e638e27e8a3f3a4865ca5ccab71";
++    hash = "sha256-iKaHQdpYGG0gk9uWh2NPFhn/LEw6Bu1tgbvVqGZdWNA=";
    };
  
--  vendorHash = "sha256-3a0Sqlmsl0FlvKl9vm13qpwFdj1mjOgMKkqjt1d+XIY=";
-+  vendorHash = "sha256-02wymmQpzojZej+v5lhZ3SDXwVq3l6Wr64fIKp8L6vk=";
- 
-   ldflags = [
-     "-s"
+   nativeBuildInputs = [
