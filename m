@@ -1,47 +1,63 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "yuannan" <brandon@emergence.ltd>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode: 1.133.0 -> 1.135.0
-Date: Thu, 27 Aug 2026 00:20:36 +0000
-Message-ID: <556867@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode: 1.133.0 -> 1.135.0
+Date: Thu, 27 Aug 2026 00:20:37 +0000
+Message-ID: <556867.patch.a6e0f597736e@nixpkgs.nixlore.dev>
+In-Reply-To: <556867@nixpkgs.nixlore.dev>
+References: <556867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556867/commits/a6e0f597736e986e4a75534064d08a991351458f
 X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Michael Daniels <mdaniels5757@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556867
-base-commit: 4eea3b8856244634c2f8c656e374a280b2f559ee
+ pkgs/applications/editors/vscode/vscode.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+index d5b1f184a7a5..433433dfb4ec 100644
+--- a/pkgs/applications/editors/vscode/vscode.nix
++++ b/pkgs/applications/editors/vscode/vscode.nix
+@@ -34,16 +34,16 @@ let
+ 
+   hash =
+     {
+-      x86_64-linux = "sha256-K/GpDS8AivAJ6zxKe9CEm5JHoFiM05pASgseaRvmgWE=";
+-      aarch64-linux = "sha256-1u5D2VoiULvHrs1GdWJGXlCvzHXwvrQGltla0IyqfXo=";
+-      aarch64-darwin = "sha256-KxP/IfZArzsb6c8sJn/V8BdfZwBOxuEmNTVgDzgr9C0=";
+-      armv7l-linux = "sha256-6zU1vbMscFPojetijtmvZigIVpJYL89FkFW4jIYHUaI=";
++      x86_64-linux = "sha256-Rw8oHp118DsblX844ZNYAUDeOx2cm6bbE+e/MK6tTgA=";
++      aarch64-linux = "sha256-nWe+3yRHB96FEFVNFGJz0WNQGCl8b2ynkqXjeGiFZmI=";
++      aarch64-darwin = "sha256-yaORecVLW5rdAwdhPkxm9ENnJFbGLUP9aJU/iqEOdDI=";
++      armv7l-linux = "sha256-eI3yRcCXK0MPSjAuBuaK1JHMx/pMoUIotgqFOR1bCWs=";
+     }
+     .${system} or throwSystem;
+ 
+   # Please backport all compatible updates to the stable release.
+   # This is important for the extension ecosystem.
+-  version = "1.133.0";
++  version = "1.135.0";
+ 
+   # The update server (update.code.visualstudio.com) expects the version path
+   # segment in X.Y.Z form, so we normalize X.Y to X.Y.0 (e.g. "1.110" → "1.110.0").
+@@ -51,7 +51,7 @@ let
+   downloadVersion = lib.versions.pad 3 version;
+ 
+   # This is used for VS Code - Remote SSH test
+-  rev = "a5b500951314efd502d07465bd138dfbd714a960";
++  rev = "08d4889f9ec4a1685d257b9b95de036c8e1ce1e5";
+ in
+ buildVscode {
+   pname = "vscode" + lib.optionalString isInsiders "-insiders";
+@@ -84,7 +84,7 @@ buildVscode {
+     src = fetchurl {
+       name = "vscode-server-${rev}.tar.gz";
+       url = "https://update.code.visualstudio.com/commit:${rev}/server-linux-x64/stable";
+-      hash = "sha256-aqMWk7sFuMsHyTnxkRJUj771dS+QX7WDTiZJO5YZpDA=";
++      hash = "sha256-GqqUokBmyMhFiwwEP+IQqxrr+wfjgXtTLIudsQWOIYc=";
+     };
+     stdenv = stdenvNoCC;
+   };
