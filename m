@@ -1,427 +1,134 @@
-From: "bitbloxhub" <45184892+bitbloxhub@users.noreply.github.com>
+From: "schrobingus" <brent.monning.jr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/76] skawarePackages: use pkg-config for dependencies
-Date: Thu, 27 Aug 2026 19:20:10 +0000
-Message-ID: <557137.patch.2bd54f5f8782@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/76] openrct2: support darwin
+Date: Thu, 27 Aug 2026 19:20:11 +0000
+Message-ID: <557137.patch.39748eac906d@nixpkgs.nixlore.dev>
 In-Reply-To: <557137@nixpkgs.nixlore.dev>
 References: <557137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557137/commits/2bd54f5f8782c4de55003ed8f9d50391e4373b64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557137/commits/39748eac906d795f3cd811a047ab3fc9913de413
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use pkg-config for dependency discovery while retaining explicit system dependency handling.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/544293.
-
-Assisted-by: pi (GPT-5.6-Luna)
 ---
- .../build-skaware-package.nix                 | 11 ++++++++
- .../skaware-packages/execline/default.nix     |  9 +++----
- .../skaware-packages/mdevd/default.nix        |  4 +--
- .../skaware-packages/nsss/default.nix         |  4 ---
- .../skaware-packages/s6-dns/default.nix       |  5 ++--
- .../s6-linux-init/default.nix                 | 14 ++++------
- .../s6-linux-utils/default.nix                | 11 ++++----
- .../s6-networking/default.nix                 | 26 ++++++-------------
- .../s6-portable-utils/default.nix             |  5 ++--
- .../skaware-packages/s6-rc/default.nix        | 14 ++++------
- .../skaware-packages/s6/default.nix           | 11 ++++----
- .../skaware-packages/skalibs/2_10.nix         |  3 ---
- .../skaware-packages/skalibs/default.nix      |  3 ---
- .../skaware-packages/tipidee/default.nix      |  5 ++--
- .../skaware-packages/utmps/default.nix        |  3 ---
- 15 files changed, 50 insertions(+), 78 deletions(-)
+ pkgs/by-name/op/openrct2/package.nix | 70 +++++++++++++++++++++++++++-
+ 1 file changed, 68 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/skaware-packages/build-skaware-package.nix b/pkgs/development/skaware-packages/build-skaware-package.nix
-index b4e2291425c0..76ec796c5f7b 100644
---- a/pkgs/development/skaware-packages/build-skaware-package.nix
-+++ b/pkgs/development/skaware-packages/build-skaware-package.nix
-@@ -42,6 +42,7 @@ lib.extendMkDerivation {
-         "tools/**/*"
-         "package/**/*"
-         "config.mak"
-+        "*.pc"
-       ];
-       # File globs that should be moved to $doc
-       commonMetaFiles = [
-@@ -84,9 +85,19 @@ lib.extendMkDerivation {
-         configureFlags
-         ++ [
-           "--enable-absolute-paths"
-+          # We assume every Nix-based cross target has urandom.
-+          # This might not hold for e.g. BSD.
-           "--with-sysdep-devurandom=yes"
-           (if stdenv.hostPlatform.isDarwin then "--disable-shared" else "--enable-shared")
-+          # Use pkg-config
-+          "--with-pkgconfig=pkg-config"
-+          "--enable-pkgconfig"
-         ]
-+        # On Darwin, the target triplet from -dumpmachine includes version number,
-+        # but skarnet.org software uses the triplet to test binary compatibility.
-+        # Explicitly setting target ensures code can be compiled against a skalibs
-+        # binary built on a different version of Darwin.
-+        # http://www.skarnet.org/cgi-bin/archive.cgi?1:mss:623:heiodchokfjdkonfhdph
-         ++ (lib.optional stdenv.hostPlatform.isDarwin "--build=${stdenv.hostPlatform.system}");
-       makeFlags = lib.optionals stdenv.cc.isClang [
-         "AR=${stdenv.cc.targetPrefix}ar"
-diff --git a/pkgs/development/skaware-packages/execline/default.nix b/pkgs/development/skaware-packages/execline/default.nix
-index 2edfaaa5befd..52a2902a3e2e 100644
---- a/pkgs/development/skaware-packages/execline/default.nix
-+++ b/pkgs/development/skaware-packages/execline/default.nix
-@@ -37,6 +37,7 @@ skawarePackages.buildPackage {
-     "doc"
-     "out"
-   ];
-+  buildInputs = [ skalibs ];
- 
-   # TODO: nsss support
-   configureFlags = [
-@@ -47,9 +48,6 @@ skawarePackages.buildPackage {
-     "--includedir=${placeholder "dev"}/include"
-     "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
-     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
--    "--with-include=${skalibs.dev}/include"
--    "--with-lib=${skalibs.lib}/lib"
--    "--with-dynlib=${skalibs.lib}/lib"
+diff --git a/pkgs/by-name/op/openrct2/package.nix b/pkgs/by-name/op/openrct2/package.nix
+index 793a766a5e48..384426bf8f48 100644
+--- a/pkgs/by-name/op/openrct2/package.nix
++++ b/pkgs/by-name/op/openrct2/package.nix
+@@ -26,6 +26,7 @@
+   libvorbis,
+   libzip,
+   makeWrapper,
++  makeBinaryWrapper,
+   nlohmann_json,
+   openssl,
+   pkg-config,
+@@ -88,6 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     unzip
+     makeWrapper
++    makeBinaryWrapper
+     versionCheckHook
    ];
  
-   postInstall = ''
-@@ -72,11 +70,10 @@ skawarePackages.buildPackage {
-       -Wall -Wpedantic \
-       -D "EXECLINEB_PATH()=\"$bin/bin/.execlineb-wrapped\"" \
-       -D "EXECLINE_BIN_PATH()=\"$bin/bin\"" \
--      -I "${skalibs.dev}/include" \
--      -L "${skalibs.lib}/lib" \
-+      $(pkg-config --cflags libskarnet) \
-       -o "$bin/bin/execlineb" \
-       ${./execlineb-wrapper.c} \
--      -lskarnet
-+      $(pkg-config --libs libskarnet)
+@@ -124,6 +126,10 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "DOWNLOAD_OPENSFX" false)
+     (lib.cmakeBool "DOWNLOAD_TITLE_SEQUENCES" false)
+     (lib.cmakeBool "DISABLE_DISCORD_RPC" (!withDiscordRpc))
++  ]
++  ++ lib.optionals stdenv.isDarwin [
++    (lib.cmakeBool "MACOS_USE_DEPENDENCIES" false)
++    (lib.cmakeBool "MACOS_BUNDLE" true)
+   ];
+ 
+   postUnpack = ''
+@@ -132,6 +138,56 @@ stdenv.mkDerivation (finalAttrs: {
+     unzip -o ${finalAttrs.passthru.assets.openmusic} -d $sourceRoot/data
+     unzip -o ${finalAttrs.passthru.assets.opensfx} -d $sourceRoot/data
+     unzip -o ${finalAttrs.passthru.assets.title-sequences} -d $sourceRoot/data/sequence
++  ''
++  + lib.optionalString stdenv.isDarwin ''
++    mkdir -p $sourceRoot/build/object $sourceRoot/build/sequence
++    unzip -o ${finalAttrs.passthru.assets.objects} -d $sourceRoot/build/object
++    unzip -o ${finalAttrs.passthru.assets.title-sequences} -d $sourceRoot/build/sequence
++    unzip -o ${finalAttrs.passthru.assets.opensfx} -d $sourceRoot/build
++    unzip -o ${finalAttrs.passthru.assets.openmusic} -d $sourceRoot/build
++    printf '%s' "${finalAttrs.passthru.assets.objects.url}" > $sourceRoot/build/object/objects.zip.zipversion
++    printf '%s' "${finalAttrs.passthru.assets.title-sequences.url}" > $sourceRoot/build/sequence/title-sequences.zip.zipversion
++    printf '%s' "${finalAttrs.passthru.assets.opensfx.url}" > $sourceRoot/build/opensound.zip.zipversion
++    printf '%s' "${finalAttrs.passthru.assets.openmusic.url}" > $sourceRoot/build/openmusic.zip.zipversion
++  '';
++
++  postPatch = lib.optionalString stdenv.isDarwin ''
++    # MACOS_BUNDLE (to build a .APP) is tied to MACOS_USE_DEPENDENCIES by default.
++    # Decouple the two variables so that we can use resources downloaded from Nix.
++    sed -i \
++      -e 's/^CMAKE_DEPENDENT_OPTION(MACOS_BUNDLE.*/option(MACOS_BUNDLE "Build macOS application bundle (OpenRCT2.app)" ON)/' \
++      -e '/"MACOS_USE_DEPENDENCIES; NOT DISABLE_GUI" OFF)/d' \
++      CMakeLists.txt
++    sed -i '/^if (MACOS_USE_DEPENDENCIES)$/i include(cmake/download.cmake)' CMakeLists.txt
++
++    # Clang 21 on Nixpkgs will provide a broken Foundation module, as of now.
++    # The Apple Obj-C modules requested are not explicitly required, so drop them.
++    sed -i 's/-x objective-c++ -fmodules/-x objective-c++/' \
++      src/openrct2/CMakeLists.txt \
++      src/openrct2-ui/CMakeLists.txt
++
++    # `fixup_bundle` will inherit mismatched dependencies relative to compilation.
++    # Hence, disable `fixup_bundle` for Darwin builds.
++    substituteInPlace src/openrct2-ui/CMakeLists.txt \
++        --replace-fail 'fixup_bundle(''${CMAKE_BINARY_DIR}/''${MACOS_APP_NAME} \"\" \"\")' \
++                       '# fixup_bundle disabled for Nix builds'
++
++    # sdl2-compat is the default for SDL2 in Nixpkgs, which has issues on Darwin.
++    # Set OpenGL as the default renderer in Darwin to bypass them.
++    substituteInPlace src/openrct2/config/Config.cpp \
++        --replace-fail 'DrawingEngine::SoftwareWithHardwareDisplay, Enum_DrawingEngine)' \
++                       'DrawingEngine::OpenGL, Enum_DrawingEngine)'
++
++    # Wrapping with --rct*-data-path will not work on Darwin for OpenRCT2.app.
++    # This simply sets that data path as the default in source, if defined.
++    ${lib.optionalString (rct1Path != null) ''
++      substituteInPlace src/openrct2/config/Config.cpp \
++          --replace-fail 'GetString("rct1_path", "")' 'GetString("rct1_path", "${rct1Path}")'
++    ''}
++    ${lib.optionalString (rct2Path != null) ''
++      substituteInPlace src/openrct2/config/Config.cpp \
++          --replace-fail 'GetString("rct2_path", "")' 'GetString("rct2_path", "${rct2Path}")'
++    ''}
    '';
  
-   # Write an execline script.
-diff --git a/pkgs/development/skaware-packages/mdevd/default.nix b/pkgs/development/skaware-packages/mdevd/default.nix
-index 637876a9e890..bb7eaa8d8caf 100644
---- a/pkgs/development/skaware-packages/mdevd/default.nix
-+++ b/pkgs/development/skaware-packages/mdevd/default.nix
-@@ -19,6 +19,8 @@ skawarePackages.buildPackage {
-     "doc"
-   ];
+   preConfigure =
+@@ -147,7 +203,17 @@ stdenv.mkDerivation (finalAttrs: {
  
-+  buildInputs = [ skalibs ];
+   doInstallCheck = true;
+ 
+-  postInstall = ''
++  installPhase = lib.optionalString stdenv.isDarwin ''
++    runHook preInstall
++    mkdir -p $out/Applications $out/bin $out/share
++    cp -R OpenRCT2.app $out/Applications/
++    makeBinaryWrapper $out/Applications/OpenRCT2.app/Contents/MacOS/openrct2 $out/bin/openrct2
++    cp openrct2-cli $out/bin/openrct2-cli
++    ln -s $out/Applications/OpenRCT2.app/Contents/Resources $out/share/openrct2
++    runHook postInstall
++  '';
 +
-   configureFlags = [
-     "--libdir=${placeholder "out"}/lib"
-     "--dynlibdir=${placeholder "out"}/lib"
-@@ -27,8 +29,6 @@ skawarePackages.buildPackage {
-     "--includedir=${placeholder "dev"}/include"
-     "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
-     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
--    "--with-include=${skalibs.dev}/include"
--    "--with-lib=${skalibs.lib}/lib"
-   ];
- 
-   postInstall = ''
-diff --git a/pkgs/development/skaware-packages/nsss/default.nix b/pkgs/development/skaware-packages/nsss/default.nix
-index ef5c1c6446ae..28b158adec92 100644
---- a/pkgs/development/skaware-packages/nsss/default.nix
-+++ b/pkgs/development/skaware-packages/nsss/default.nix
-@@ -9,7 +9,6 @@ skawarePackages.buildPackage {
- 
-   buildInputs = [ skalibs ];
- 
--  # TODO: nsss support
-   configureFlags = [
-     "--libdir=${placeholder "lib"}/lib"
-     "--dynlibdir=${placeholder "out"}/lib"
-@@ -18,9 +17,6 @@ skawarePackages.buildPackage {
-     "--includedir=${placeholder "dev"}/include"
-     "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
-     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
--    "--with-include=${skalibs.dev}/include"
--    "--with-lib=${skalibs.lib}/lib"
--    "--with-dynlib=${skalibs.lib}/lib"
-   ];
- 
-   postInstall = ''
-diff --git a/pkgs/development/skaware-packages/s6-dns/default.nix b/pkgs/development/skaware-packages/s6-dns/default.nix
-index fc47c59a888a..d4f1af4037f8 100644
---- a/pkgs/development/skaware-packages/s6-dns/default.nix
-+++ b/pkgs/development/skaware-packages/s6-dns/default.nix
-@@ -15,6 +15,8 @@ skawarePackages.buildPackage {
-     "out"
-   ];
- 
-+  buildInputs = [ skalibs ];
-+
-   configureFlags = [
-     "--libdir=${placeholder "lib"}/lib"
-     "--dynlibdir=${placeholder "out"}/lib"
-@@ -23,9 +25,6 @@ skawarePackages.buildPackage {
-     "--includedir=${placeholder "dev"}/include"
-     "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
-     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
--    "--with-include=${skalibs.dev}/include"
--    "--with-lib=${skalibs.lib}/lib"
--    "--with-dynlib=${skalibs.lib}/lib"
-   ];
- 
-   postInstall = ''
-diff --git a/pkgs/development/skaware-packages/s6-linux-init/default.nix b/pkgs/development/skaware-packages/s6-linux-init/default.nix
-index 62f3e2bf0274..0c357615c91f 100644
---- a/pkgs/development/skaware-packages/s6-linux-init/default.nix
-+++ b/pkgs/development/skaware-packages/s6-linux-init/default.nix
-@@ -22,6 +22,11 @@ skawarePackages.buildPackage {
-     "doc"
-     "out"
-   ];
-+  buildInputs = [
-+    skalibs
-+    execline
-+    s6
-+  ];
- 
-   configureFlags = [
-     "--libdir=${placeholder "out"}/lib"
-@@ -31,15 +36,6 @@ skawarePackages.buildPackage {
-     "--includedir=${placeholder "dev"}/include"
-     "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
-     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
--    "--with-include=${skalibs.dev}/include"
--    "--with-include=${execline.dev}/include"
--    "--with-include=${s6.dev}/include"
--    "--with-lib=${skalibs.lib}/lib"
--    "--with-lib=${s6.out}/lib"
--    "--with-lib=${execline.lib}/lib"
--    "--with-dynlib=${skalibs.lib}/lib"
--    "--with-dynlib=${execline.lib}/lib"
--    "--with-dynlib=${s6.out}/lib"
-   ];
- 
-   # See ../s6-rc/default.nix for an explanation
-diff --git a/pkgs/development/skaware-packages/s6-linux-utils/default.nix b/pkgs/development/skaware-packages/s6-linux-utils/default.nix
-index e2b981321d32..6a7e3b8be2d0 100644
---- a/pkgs/development/skaware-packages/s6-linux-utils/default.nix
-+++ b/pkgs/development/skaware-packages/s6-linux-utils/default.nix
-@@ -20,6 +20,11 @@ skawarePackages.buildPackage {
-     "out"
-   ];
- 
-+  buildInputs = [
-+    skalibs
-+    execline
-+  ];
-+
-   # TODO: nsss support
-   configureFlags = [
-     "--libdir=${placeholder "out"}/lib"
-@@ -29,12 +34,6 @@ skawarePackages.buildPackage {
-     "--includedir=${placeholder "dev"}/include"
-     "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
-     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
--    "--with-include=${skalibs.dev}/include"
--    "--with-include=${execline.dev}/include"
--    "--with-lib=${skalibs.lib}/lib"
--    "--with-lib=${execline.lib}/lib"
--    "--with-dynlib=${skalibs.lib}/lib"
--    "--with-dynlib=${execline.lib}/lib"
-   ];
- 
-   postInstall = ''
-diff --git a/pkgs/development/skaware-packages/s6-networking/default.nix b/pkgs/development/skaware-packages/s6-networking/default.nix
-index 9e05d47af36a..c972b2920be2 100644
---- a/pkgs/development/skaware-packages/s6-networking/default.nix
-+++ b/pkgs/development/skaware-packages/s6-networking/default.nix
-@@ -45,6 +45,13 @@ skawarePackages.buildPackage {
-     "doc"
-     "out"
-   ];
-+  buildInputs = [
-+    skalibs
-+    execline
-+    s6
-+    s6-dns
-+  ]
-+  ++ lib.optional sslSupportEnabled sslLibs.${sslSupport};
- 
-   # TODO: nsss support
-   configureFlags = [
-@@ -55,25 +62,8 @@ skawarePackages.buildPackage {
-     "--includedir=${placeholder "dev"}/include"
-     "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
-     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
--    "--with-include=${skalibs.dev}/include"
--    "--with-include=${execline.dev}/include"
--    "--with-include=${s6.dev}/include"
--    "--with-include=${s6-dns.dev}/include"
--    "--with-lib=${skalibs.lib}/lib"
--    "--with-lib=${execline.lib}/lib"
--    "--with-lib=${s6.out}/lib"
--    "--with-lib=${s6-dns.lib}/lib"
--    "--with-dynlib=${skalibs.lib}/lib"
--    "--with-dynlib=${execline.lib}/lib"
--    "--with-dynlib=${s6.out}/lib"
--    "--with-dynlib=${s6-dns.lib}/lib"
-   ]
--  ++ (lib.optionals sslSupportEnabled [
--    "--enable-ssl=${sslSupport}"
--    "--with-include=${lib.getDev sslLibs.${sslSupport}}/include"
--    "--with-lib=${lib.getLib sslLibs.${sslSupport}}/lib"
--    "--with-dynlib=${lib.getLib sslLibs.${sslSupport}}/lib"
--  ]);
-+  ++ lib.optional sslSupportEnabled "--enable-ssl=${sslSupport}";
- 
-   postInstall = ''
-     # remove all s6 executables from build directory
-diff --git a/pkgs/development/skaware-packages/s6-portable-utils/default.nix b/pkgs/development/skaware-packages/s6-portable-utils/default.nix
-index 8a5eee7a5cd3..53b7cd708d48 100644
---- a/pkgs/development/skaware-packages/s6-portable-utils/default.nix
-+++ b/pkgs/development/skaware-packages/s6-portable-utils/default.nix
-@@ -26,6 +26,8 @@ skawarePackages.buildPackage {
-     "out"
-   ];
- 
-+  buildInputs = [ skalibs ];
-+
-   configureFlags = [
-     "--libdir=${placeholder "out"}/lib"
-     "--dynlibdir=${placeholder "out"}/lib"
-@@ -34,9 +36,6 @@ skawarePackages.buildPackage {
-     "--includedir=${placeholder "dev"}/include"
-     "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
-     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
--    "--with-include=${skalibs.dev}/include"
--    "--with-lib=${skalibs.lib}/lib"
--    "--with-dynlib=${skalibs.lib}/lib"
-   ];
- 
-   postInstall = ''
-diff --git a/pkgs/development/skaware-packages/s6-rc/default.nix b/pkgs/development/skaware-packages/s6-rc/default.nix
-index 5706a12385a5..acb39ee96728 100644
---- a/pkgs/development/skaware-packages/s6-rc/default.nix
-+++ b/pkgs/development/skaware-packages/s6-rc/default.nix
-@@ -30,6 +30,11 @@ skawarePackages.buildPackage {
-     "dev"
-     "doc"
-   ];
-+  buildInputs = [
-+    skalibs
-+    execline
-+    s6
-+  ];
- 
-   configureFlags = [
-     "--libdir=${placeholder "out"}/lib"
-@@ -39,15 +44,6 @@ skawarePackages.buildPackage {
-     "--includedir=${placeholder "dev"}/include"
-     "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
-     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
--    "--with-include=${skalibs.dev}/include"
--    "--with-include=${execline.dev}/include"
--    "--with-include=${s6.dev}/include"
--    "--with-lib=${skalibs.lib}/lib"
--    "--with-lib=${execline.lib}/lib"
--    "--with-lib=${s6.out}/lib"
--    "--with-dynlib=${skalibs.lib}/lib"
--    "--with-dynlib=${execline.lib}/lib"
--    "--with-dynlib=${s6.out}/lib"
-   ];
- 
-   # s6-rc-compile generates built-in service definitions containing
-diff --git a/pkgs/development/skaware-packages/s6/default.nix b/pkgs/development/skaware-packages/s6/default.nix
-index 2e1fa0ed2f99..683e8bdf5190 100644
---- a/pkgs/development/skaware-packages/s6/default.nix
-+++ b/pkgs/development/skaware-packages/s6/default.nix
-@@ -30,6 +30,11 @@ skawarePackages.buildPackage {
-     "doc"
-   ];
- 
-+  buildInputs = [
-+    skalibs
-+    execline
-+  ];
-+
-   # TODO: nsss support
-   configureFlags = [
-     "--libdir=${placeholder "out"}/lib"
-@@ -39,12 +44,6 @@ skawarePackages.buildPackage {
-     "--includedir=${placeholder "dev"}/include"
-     "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
-     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
--    "--with-include=${skalibs.dev}/include"
--    "--with-include=${execline.dev}/include"
--    "--with-lib=${skalibs.lib}/lib"
--    "--with-lib=${execline.lib}/lib"
--    "--with-dynlib=${skalibs.lib}/lib"
--    "--with-dynlib=${execline.lib}/lib"
-   ];
- 
-   postInstall = ''
-diff --git a/pkgs/development/skaware-packages/skalibs/2_10.nix b/pkgs/development/skaware-packages/skalibs/2_10.nix
-index 42f67311491f..83fd72b7231a 100644
---- a/pkgs/development/skaware-packages/skalibs/2_10.nix
-+++ b/pkgs/development/skaware-packages/skalibs/2_10.nix
-@@ -22,9 +22,6 @@ skawarePackages.buildPackage {
-     "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
-     # assume /dev/random works
-     "--enable-force-devr"
--    "--libdir=\${lib}/lib"
--    "--dynlibdir=\${lib}/lib"
--    "--includedir=\${dev}/include"
-     "--sysdepdir=\${lib}/lib/skalibs/sysdeps"
-     # Empty the default path, which would be "/usr/bin:bin".
-     # It would be set when PATH is empty. This hurts hermeticity.
-diff --git a/pkgs/development/skaware-packages/skalibs/default.nix b/pkgs/development/skaware-packages/skalibs/default.nix
-index ec36d81657ce..0fad540ea43b 100644
---- a/pkgs/development/skaware-packages/skalibs/default.nix
-+++ b/pkgs/development/skaware-packages/skalibs/default.nix
-@@ -27,9 +27,6 @@ skawarePackages.buildPackage {
-     "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
-     # assume /dev/random works
-     "--enable-force-devr"
--    "--libdir=\${lib}/lib"
--    "--dynlibdir=\${lib}/lib"
--    "--includedir=\${dev}/include"
-     "--sysdepdir=\${lib}/lib/skalibs/sysdeps"
-     # Empty the default path, which would be "/usr/bin:bin".
-     # It would be set when PATH is empty. This hurts hermeticity.
-diff --git a/pkgs/development/skaware-packages/tipidee/default.nix b/pkgs/development/skaware-packages/tipidee/default.nix
-index 080a6c3d373c..ff6f18e2f32e 100644
---- a/pkgs/development/skaware-packages/tipidee/default.nix
-+++ b/pkgs/development/skaware-packages/tipidee/default.nix
-@@ -19,6 +19,8 @@ skawarePackages.buildPackage {
-     "out"
-   ];
- 
-+  buildInputs = [ skalibs ];
-+
-   configureFlags = [
-     "--libdir=${placeholder "lib"}/lib"
-     "--dynlibdir=${placeholder "out"}/lib"
-@@ -27,9 +29,6 @@ skawarePackages.buildPackage {
-     "--includedir=${placeholder "dev"}/include"
-     "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
-     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
--    "--with-include=${skalibs.dev}/include"
--    "--with-lib=${skalibs.lib}/lib"
--    "--with-dynlib=${skalibs.lib}/lib"
- 
-     # we set sysconfdir to /etc here to allow tipidee-config
-     # to look in the global paths for its configs.
-diff --git a/pkgs/development/skaware-packages/utmps/default.nix b/pkgs/development/skaware-packages/utmps/default.nix
-index 580ecb70fc4e..84cc9d301fe7 100644
---- a/pkgs/development/skaware-packages/utmps/default.nix
-+++ b/pkgs/development/skaware-packages/utmps/default.nix
-@@ -17,9 +17,6 @@ skawarePackages.buildPackage {
-     "--includedir=${placeholder "dev"}/include"
-     "--pkgconfdir=${placeholder "dev"}/lib/pkgconfig"
-     "--with-sysdeps=${skalibs.lib}/lib/skalibs/sysdeps"
--    "--with-include=${skalibs.dev}/include"
--    "--with-lib=${skalibs.lib}/lib"
--    "--with-dynlib=${skalibs.lib}/lib"
-   ];
- 
-   postInstall = ''
++  postInstall = lib.optionalString (!stdenv.isDarwin) ''
+     wrapProgram $out/bin/openrct2 \
+       ${lib.optionalString (rct1Path != null) "--add-flags '--rct1-data-path=\"${rct1Path}\"'"} \
+       ${lib.optionalString (rct2Path != null) "--add-flags '--rct2-data-path=\"${rct2Path}\"'"}
+@@ -183,7 +249,7 @@ stdenv.mkDerivation (finalAttrs: {
+       kylerisse
+     ];
+     mainProgram = "openrct2";
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     sourceProvenance = with lib.sourceTypes; [ fromSource ];
+   };
+ })
