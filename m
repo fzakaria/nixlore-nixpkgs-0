@@ -1,17 +1,30 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilypond: enable structuredAttrs
-Date: Thu, 27 Aug 2026 14:25:18 +0000
-Message-ID: <557022.c5440561341@nixpkgs.nixlore.dev>
-In-Reply-To: <557022@nixpkgs.nixlore.dev>
-References: <557022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: 5.2.0 -> 5.2.1
+Date: Thu, 27 Aug 2026 14:25:23 +0000
+Message-ID: <556794.c5440562347@nixpkgs.nixlore.dev>
+In-Reply-To: <556794@nixpkgs.nixlore.dev>
+References: <556794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557022#issuecomment-5440561341
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556794#issuecomment-5440562347
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not surprised, there's only like 3 packages that need lilypond anyway
+@amarshall wants to merge this PR.
 
-It appears in `asciidoc`, [which itself caused many rebuilds](https://github.com/NixOS/nixpkgs/pull/551633), but I didn't check in what capacity. Probably a more minimal version is used for the low-level stuff, so this doesn't affect that.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: amarshall is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: amarshall is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
