@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "wormt" <wormt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilypond: enable structuredAttrs
-Date: Thu, 27 Aug 2026 20:50:50 +0000
-Message-ID: <557022.merged.1787863850@nixpkgs.nixlore.dev>
-In-Reply-To: <557022@nixpkgs.nixlore.dev>
-References: <557022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pulumi-java: init at 1.36.2
+Date: Thu, 27 Aug 2026 21:13:16 +0000
+Message-ID: <556656.c5445290182@nixpkgs.nixlore.dev>
+In-Reply-To: <556656@nixpkgs.nixlore.dev>
+References: <556656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557022
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556656#issuecomment-5445290182
+X-GitHub-Login: wormt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e93d4ac8ee2b3ccb37aa299c9668e6642aaf19f.
+hope this is good :)
