@@ -1,49 +1,37 @@
-From: "crimeminister" <crimeminister@users.noreply.github.com>
+From: "Robert Medeiros" <robert@crimeminister.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] overturemaps: 1.0.1 -> 1.0.2
-Date: Thu, 27 Aug 2026 01:12:40 +0000
-Message-ID: <556883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] overturemaps: 1.0.1 -> 1.0.2
+Date: Thu, 27 Aug 2026 01:12:41 +0000
+Message-ID: <556883.patch.031888bbb1db@nixpkgs.nixlore.dev>
+In-Reply-To: <556883@nixpkgs.nixlore.dev>
+References: <556883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556883/commits/031888bbb1db1ef5a3257ab3239be8e805cbe614
 X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates `overturemaps` to release [v1.0.2](https://github.com/OvertureMaps/overturemaps-py/releases/tag/v1.0.2).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/556883
-base-commit: d480fadb1282f403b4faf8d8ff8fbeae9126dce6
+ pkgs/by-name/ov/overturemaps/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ov/overturemaps/package.nix b/pkgs/by-name/ov/overturemaps/package.nix
+index 1e6f0daa5572..23ce371481a0 100644
+--- a/pkgs/by-name/ov/overturemaps/package.nix
++++ b/pkgs/by-name/ov/overturemaps/package.nix
+@@ -6,12 +6,12 @@
+ 
+ python3Packages.buildPythonPackage (finalAttrs: {
+   pname = "overturemaps";
+-  version = "1.0.1";
++  version = "1.0.2";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+-    hash = "sha256-yKl13Y9kRCGHzoqeZIQEac/PrByTCtCQFaz8sUgeVIs=";
++    hash = "sha256-6SNV3MKWHaDOlauYN6WfLRW8w1e+UdDEFc6rPYEvyX0=";
+   };
+ 
+   nativeBuildInputs = with python3Packages; [
