@@ -1,50 +1,51 @@
-From: "Timo Gottszky" <timogottszky+git@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.python-yate: migrate to pyproject
-Date: Thu, 27 Aug 2026 13:47:08 +0000
-Message-ID: <557052.patch.e0ad8b6418ca@nixpkgs.nixlore.dev>
-In-Reply-To: <557052@nixpkgs.nixlore.dev>
-References: <557052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] heroic{,-unwrapped}: 2.22.0 -> 2.22.1; gogdl: 1.2.1 -> 1.3.0
+Date: Thu, 27 Aug 2026 13:48:47 +0000
+Message-ID: <557030.c5440084454@nixpkgs.nixlore.dev>
+In-Reply-To: <557030@nixpkgs.nixlore.dev>
+References: <557030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557052/commits/e0ad8b6418ca21e5075e84b9ca1a4d773c3acf50
-X-GitHub-Login: Ambossmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557030#issuecomment-5440084454
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-yate/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/python-yate/default.nix b/pkgs/development/python-modules/python-yate/default.nix
-index 9d23dc629223..99c36b7cebb4 100644
---- a/pkgs/development/python-modules/python-yate/default.nix
-+++ b/pkgs/development/python-modules/python-yate/default.nix
-@@ -5,12 +5,13 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pytestCheckHook,
-+  setuptools,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "python-yate";
-   version = "0.5.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   __structuredAttrs = true;
- 
-@@ -21,7 +22,11 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-/tlDme4RmO9XH5PNTvK2yVzbF+iDNeCY21nArq6NU+g=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-     aiohttp
-     async-timeout
-   ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 557030`
+Commit: [`ad31878ca538fb51416b2d32b6262223fabd6273`](https://github.com/NixOS/nixpkgs/commit/ad31878ca538fb51416b2d32b6262223fabd6273) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ad31878ca538fb51416b2d32b6262223fabd6273..pull/557030/head))
+Merge: [`51ff0f42604bc79eda87e5b2eed7b98b8426bd93`](https://github.com/NixOS/nixpkgs/commit/51ff0f42604bc79eda87e5b2eed7b98b8426bd93)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/33078355643/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- gogdl
+- heroic
+- heroic-unwrapped
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- gogdl
+- heroic-unwrapped
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- gogdl
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- gogdl
