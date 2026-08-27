@@ -1,44 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] k8sgpt: 0.4.36 -> 0.4.37
-Date: Thu, 27 Aug 2026 07:45:00 +0000
-Message-ID: <556947.patch.17f0d187b359@nixpkgs.nixlore.dev>
-In-Reply-To: <556947@nixpkgs.nixlore.dev>
-References: <556947@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.gflanguages: switch to fetchFromGitHub
+Date: Thu, 27 Aug 2026 07:46:04 +0000
+Message-ID: <556948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556947/commits/17f0d187b35910ab07a668ab71ca9bdbca8a6816
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556948
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/k8/k8sgpt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/k8/k8sgpt/package.nix b/pkgs/by-name/k8/k8sgpt/package.nix
-index 2385803572eb..acddfbda22bd 100644
---- a/pkgs/by-name/k8/k8sgpt/package.nix
-+++ b/pkgs/by-name/k8/k8sgpt/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "k8sgpt";
--  version = "0.4.36";
-+  version = "0.4.37";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
-     owner = "k8sgpt-ai";
-     repo = "k8sgpt";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-J8imL+Rkp7/0xMppjMSXFdLTH3CwLvS1+Tbt6CWI6SQ=";
-+    hash = "sha256-yXTLDMk9A+urFrjvgZQu6zdojuXUo3Vl49JalMveTr0=";
-   };
- 
--  vendorHash = "sha256-XLlBDFbvjr+Bun9V36MYwknz7SPw39ovd0b9gCht7L8=";
-+  vendorHash = "sha256-OSpu+04r2Pn9D8TAKMIhAy5A4qbJQneoMQ19mr8RbRQ=";
- 
-   # https://nixos.org/manual/nixpkgs/stable/#var-go-CGO_ENABLED
-   env.CGO_ENABLED = 0;
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556948
+base-commit: f08237f98c13db7bb61dd22a35b25ba65c957825
