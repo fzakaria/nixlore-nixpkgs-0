@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "johanot" <johanot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sc-controller: 0.6.6 -> 0.7.2
-Date: Thu, 27 Aug 2026 10:31:33 +0000
-Message-ID: <557005.patch.8abd3806896b@nixpkgs.nixlore.dev>
-In-Reply-To: <557005@nixpkgs.nixlore.dev>
-References: <557005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.36.3 -> 1.37.0
+Date: Thu, 27 Aug 2026 10:32:29 +0000
+Message-ID: <556989.rc3870903582@nixpkgs.nixlore.dev>
+In-Reply-To: <556989.patch.e4ac98eb17f5@nixpkgs.nixlore.dev>
+References: <556989@nixpkgs.nixlore.dev> <556989.patch.e4ac98eb17f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557005/commits/8abd3806896b3b617c3809901a9aa2a46b486e37
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556989#discussion_r3870903582
+X-GitHub-Login: johanot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/sc-controller/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/tests/kubernetes/base.nix b/nixos/tests/kubernetes/base.nix
+> @@ -84,7 +84,6 @@ let
+>                # https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/
+>                featureGates = {
+>                  AllowParsingUserUIDFromCertAuth = true;
+> -                ClusterTrustBundle = false;
 
-diff --git a/pkgs/by-name/sc/sc-controller/package.nix b/pkgs/by-name/sc/sc-controller/package.nix
-index 026e83ac5899..48bc383b9bab 100644
---- a/pkgs/by-name/sc/sc-controller/package.nix
-+++ b/pkgs/by-name/sc/sc-controller/package.nix
-@@ -21,14 +21,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "sc-controller";
--  version = "0.6.6";
-+  version = "0.7.2";
-   format = "setuptools";
- 
-   src = fetchFromGitHub {
-     owner = "C0rn3j";
-     repo = "sc-controller";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wbhRfTU+e/Xm+TwPyBcLBMypC365XHZwPjiGvJ8YdDU=";
-+    hash = "sha256-Sp7sds+FoAOaSCwJuTxCijO5ZIU4JXhL47MGbAf/k1s=";
-   };
- 
-   nativeBuildInputs = [
+Is it possible to find another featureGate which is default enabled in 1.37, that we can disable for the test? Previously, we had problems with this, hence both the positive and negative test.
