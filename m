@@ -1,66 +1,47 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/nextcloud: simplify imaginary configuration
-Date: Thu, 27 Aug 2026 09:03:14 +0000
-Message-ID: <556974.patch.1ebcbf6142e4@nixpkgs.nixlore.dev>
-In-Reply-To: <556974@nixpkgs.nixlore.dev>
-References: <556974@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libopus: switch to fetchFromGitLab and fetch models separately
+Date: Thu, 27 Aug 2026 09:03:58 +0000
+Message-ID: <556975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556974/commits/1ebcbf6142e49432c73e2f264b7345270ca8cc18
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556975
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/web-apps/nextcloud.nix | 30 ++++++++++++-------
- 1 file changed, 20 insertions(+), 10 deletions(-)
+## Things done
 
-diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
-index ab087cbce682..f3bd791ccd91 100644
---- a/nixos/modules/services/web-apps/nextcloud.nix
-+++ b/nixos/modules/services/web-apps/nextcloud.nix
-@@ -994,6 +994,20 @@ in
-               "OC\\Preview\\TXT"
-               "OC\\Preview\\OpenDocument"
-             ];
-+            defaultText = lib.literalExpression ''
-+              [
-+                "OC\\Preview\\PNG"
-+                "OC\\Preview\\JPEG"
-+                "OC\\Preview\\GIF"
-+                "OC\\Preview\\BMP"
-+                "OC\\Preview\\XBitmap"
-+                "OC\\Preview\\Krita"
-+                "OC\\Preview\\WebP"
-+                "OC\\Preview\\MarkDown"
-+                "OC\\Preview\\TXT"
-+                "OC\\Preview\\OpenDocument"
-+              ]
-+            '';
-             description = ''
-               The preview providers that should be explicitly enabled.
-             '';
-@@ -1624,16 +1638,12 @@ in
-             # https://docs.nextcloud.com/server/latest/admin_manual/installation/server_tuning.html#previews
-             (lib.mkIf cfg.imaginary.enable {
-               preview_imaginary_url = "http://${config.services.imaginary.address}:${toString config.services.imaginary.port}";
--
--              # Imaginary replaces a few of the built-in providers, so the default value has to be adjusted.
--              enabledPreviewProviders = lib.mkDefault [
--                "OC\\Preview\\Imaginary"
--                "OC\\Preview\\ImaginaryPDF"
--                "OC\\Preview\\Krita"
--                "OC\\Preview\\MarkDown"
--                "OC\\Preview\\TXT"
--                "OC\\Preview\\OpenDocument"
--              ];
-+              enabledPreviewProviders = lib.mkOptionDefault (
-+                lib.mkBefore [
-+                  "OC\\Preview\\Imaginary"
-+                  "OC\\Preview\\ImaginaryPDF"
-+                ]
-+              );
-             })
-           ];
-         };
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/556975
+base-commit: faf9837db037428e75893d5e72c7e229c3a9c66d
