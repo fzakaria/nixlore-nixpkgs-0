@@ -1,15 +1,17 @@
-From: "chillcicada" <chillcicada@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folia-major: 0.6.19 -> 0.7.0
-Date: Thu, 27 Aug 2026 17:19:22 +0000
-Message-ID: <557054.c5442689333@nixpkgs.nixlore.dev>
-In-Reply-To: <557054@nixpkgs.nixlore.dev>
-References: <557054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_11: 11.22.0 -> 11.25.0
+Date: Thu, 27 Aug 2026 17:21:52 +0000
+Message-ID: <556837.c5442716876@nixpkgs.nixlore.dev>
+In-Reply-To: <556837@nixpkgs.nixlore.dev>
+References: <556837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557054#issuecomment-5442689333
-X-GitHub-Login: chillcicada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556837#issuecomment-5442716876
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Seems like prettier-plugin-tailwindcss builds fine on master :/
+
+Breaking change?
