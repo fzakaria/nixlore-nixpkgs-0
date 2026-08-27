@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/tests/gitea: lots of clean up, reduce resource usage a lot
-Date: Thu, 27 Aug 2026 00:21:31 +0000
-Message-ID: <556119.merged.1787790091@nixpkgs.nixlore.dev>
-In-Reply-To: <556119@nixpkgs.nixlore.dev>
-References: <556119@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-patchelf,autoPatchelfHook: sort library walks for determinism
+Date: Thu, 27 Aug 2026 00:30:44 +0000
+Message-ID: <556272.c5432749845@nixpkgs.nixlore.dev>
+In-Reply-To: <556272@nixpkgs.nixlore.dev>
+References: <556272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556119
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556272#issuecomment-5432749845
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 132e9b7a2b09891a3a7837a3db37c79b2a229847.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/can-we-explicitly-ban-llm-generated-pr-descriptions-commits/79736/40
