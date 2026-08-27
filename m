@@ -1,39 +1,51 @@
-From: "Conor" <conorboyle07@protonmail.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zsh-z: modernise
-Date: Thu, 27 Aug 2026 16:01:07 +0000
-Message-ID: <557095.patch.8b934a9a7bc5@nixpkgs.nixlore.dev>
-In-Reply-To: <557095@nixpkgs.nixlore.dev>
-References: <557095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tremor: drop
+Date: Thu, 27 Aug 2026 16:07:43 +0000
+Message-ID: <557096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557095/commits/8b934a9a7bc5a23a2b12c8a440af4da02038c19d
-X-GitHub-Login: chocoblocko9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557096
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zs/zsh-z/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+This PR drops the tremor library, as it is unmaintained in nixpkgs and not used by default anywhere.
 
-diff --git a/pkgs/by-name/zs/zsh-z/package.nix b/pkgs/by-name/zs/zsh-z/package.nix
-index 753e560c42b2..de418f0f4fa9 100644
---- a/pkgs/by-name/zs/zsh-z/package.nix
-+++ b/pkgs/by-name/zs/zsh-z/package.nix
-@@ -8,6 +8,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "zsh-z";
-   version = "2.0.0";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "agkozak";
-     repo = "zsh-z";
-@@ -26,6 +28,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Jump quickly to directories that you have visited frequently in the past, or recently";
-     homepage = "https://github.com/agkozak/zsh-z";
-+    changelog = "https://github.com/agkozak/zsh-z/releases/tag/v${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     platforms = lib.platforms.unix;
-     maintainers = [ lib.maintainers.evalexpr ];
+This is a follow-up for: https://github.com/NixOS/nixpkgs/pull/546827
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557096
+base-commit: b85f3295722ceee652843302f2d7072c731f4fad
