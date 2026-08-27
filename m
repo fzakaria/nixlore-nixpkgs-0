@@ -1,17 +1,17 @@
-From: "chemonke" <chemonke@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.biopandas fix pandas 3.0 compatibility
-Date: Thu, 27 Aug 2026 06:29:48 +0000
-Message-ID: <556338.c5435235952@nixpkgs.nixlore.dev>
-In-Reply-To: <556338@nixpkgs.nixlore.dev>
-References: <556338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.15.1 -> 1.15.3
+Date: Thu, 27 Aug 2026 07:17:51 +0000
+Message-ID: <556236.r5038186191@nixpkgs.nixlore.dev>
+In-Reply-To: <556236@nixpkgs.nixlore.dev>
+References: <556236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556338#issuecomment-5435235952
-X-GitHub-Login: chemonke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556236#pullrequestreview-5038186191
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The commit message should also contain the version bump.
+Approved.
 
-Oops... Thanks for reviewing!
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
