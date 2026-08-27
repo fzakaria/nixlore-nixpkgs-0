@@ -1,24 +1,76 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] sbcl: fix memory envvar name
-Date: Thu, 27 Aug 2026 22:51:45 +0000
-Message-ID: <557191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] various: buildGo125Module -> buildGoModule where trivial
+Date: Thu, 27 Aug 2026 22:51:46 +0000
+Message-ID: <557134.c5446156484@nixpkgs.nixlore.dev>
+In-Reply-To: <557134@nixpkgs.nixlore.dev>
+References: <557134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557191
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557134#issuecomment-5446156484
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #556758.
+## :x: `nixpkgs-review` result
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+Command: `nixpkgs-review pr 557134`
+Commit: [`bcc90f4d62fe2c72ada692461acbfcc0aa78d19c`](https://github.com/NixOS/nixpkgs/commit/bcc90f4d62fe2c72ada692461acbfcc0aa78d19c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bcc90f4d62fe2c72ada692461acbfcc0aa78d19c..pull/557134/head))
+Merge: [`279948d5e447d91ec3e0f163921e4c8ccd6171c3`](https://github.com/NixOS/nixpkgs/commit/279948d5e447d91ec3e0f163921e4c8ccd6171c3)
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/33122120148/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557191
-base-commit: 285df4e2a6c562de53b94da6539787e4fa91cae3
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- burstui
+- f2
+- gitlab-container-registry
+- go-away
+- go-camo
+- gobuster
+- gotosocial
+- jjui
+- plakar
+- teleport (teleport_18)
+- tpm-trust
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- burstui
+- f2
+- gitlab-container-registry
+- go-away
+- go-camo
+- gobuster
+- gotosocial
+- jjui
+- plakar
+- teleport (teleport_18)
+- tpm-trust
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- go-camo
+
+  :white_check_mark: 9 packages built:
+
+- burstui
+- f2
+- gitlab-container-registry
+- go-away
+- gobuster
+- gotosocial
+- jjui
+- plakar
+- teleport (teleport_18)
