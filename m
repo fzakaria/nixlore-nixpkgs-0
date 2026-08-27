@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thrift-ls: 0.2.10 -> 0.2.11
-Date: Thu, 27 Aug 2026 08:57:23 +0000
-Message-ID: <556973.patch.df9154b7b5b9@nixpkgs.nixlore.dev>
-In-Reply-To: <556973@nixpkgs.nixlore.dev>
-References: <556973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dusklight: fix aarch64 hash
+Date: Thu, 27 Aug 2026 08:58:38 +0000
+Message-ID: <556962.c5436741062@nixpkgs.nixlore.dev>
+In-Reply-To: <556962@nixpkgs.nixlore.dev>
+References: <556962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556973/commits/df9154b7b5b9d5cafe15a5052f107fadf746d87b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556962#issuecomment-5436741062
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/thrift-ls/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/th/thrift-ls/package.nix b/pkgs/by-name/th/thrift-ls/package.nix
-index 7560995d953c..156d8752aeaa 100644
---- a/pkgs/by-name/th/thrift-ls/package.nix
-+++ b/pkgs/by-name/th/thrift-ls/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "thrift-ls";
--  version = "0.2.10";
-+  version = "0.2.11";
- 
-   src = fetchFromGitHub {
-     owner = "joyme123";
-     repo = "thrift-ls";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-v1PUrIHgdKqH7D5/KkJuNYYPMbjY817BGOix8B64sOA=";
-+    hash = "sha256-iXrfGoX24bOqV39PhHIshb7GzqDt7EW3aRwTptd50e8=";
-   };
- 
-   vendorHash = "sha256-SGCJ12BxjFUQ7bnaNY0bvrrtm2qNNrwYKKfNEi1lPco=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 556962`
+Commit: [`dccde518a45fda73284c3c4772b6556337975805`](https://github.com/NixOS/nixpkgs/commit/dccde518a45fda73284c3c4772b6556337975805) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dccde518a45fda73284c3c4772b6556337975805..pull/556962/head))
+Merge: [`b7efd480cb9ba6496e99c32c8b5624b749390356`](https://github.com/NixOS/nixpkgs/commit/b7efd480cb9ba6496e99c32c8b5624b749390356)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/33055237955/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dusklight
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
