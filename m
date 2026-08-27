@@ -1,47 +1,70 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pycflow2dot: fix build
-Date: Thu, 27 Aug 2026 15:43:57 +0000
-Message-ID: <557090@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pycflow2dot: fix build
+Date: Thu, 27 Aug 2026 15:43:58 +0000
+Message-ID: <557090.patch.c95659cdd102@nixpkgs.nixlore.dev>
+In-Reply-To: <557090@nixpkgs.nixlore.dev>
+References: <557090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557090
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557090/commits/c95659cdd102fcddb320da19c09b1e9188d9881f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557090
-base-commit: 04a1d3aa7f0c1ef4fd84974b757ba4c279747642
+ .../python-modules/pycflow2dot/default.nix           | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pycflow2dot/default.nix b/pkgs/development/python-modules/pycflow2dot/default.nix
+index 13b1082b1457..9d0d64a94917 100644
+--- a/pkgs/development/python-modules/pycflow2dot/default.nix
++++ b/pkgs/development/python-modules/pycflow2dot/default.nix
+@@ -6,28 +6,34 @@
+   graphviz,
+   pydot,
+   networkx,
++  pkg-resources-backport,
++  setuptools,
+   which,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pycflow2dot";
+   version = "0.2.3";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "1zm8x2pd0q6zza0fw7hg9g1qvybfnjq6ql9b8mh2fc45l7l25655";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     cflow
+     graphviz
+     pydot
++    pkg-resources-backport
+     networkx
+     which
+   ];
+ 
+   pythonImportsCheck = [ "pycflow2dot" ];
++
+   checkPhase = ''
+     cd tests
+     export PATH=$out/bin:$PATH
+@@ -36,9 +42,9 @@ buildPythonPackage rec {
+ 
+   meta = {
+     description = "Layout C call graphs from cflow using GraphViz dot";
+-    mainProgram = "cflow2dot";
+     homepage = "https://github.com/johnyf/pycflow2dot";
+     license = lib.licenses.gpl3Plus;
+     maintainers = [ ];
++    mainProgram = "cflow2dot";
+   };
+ }
