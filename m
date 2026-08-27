@@ -1,15 +1,15 @@
-From: "brokkohli" <brokkohli@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Frigate/multiprocessing socket fix
-Date: Thu, 27 Aug 2026 19:31:04 +0000
-Message-ID: <555428.c5444231072@nixpkgs.nixlore.dev>
+Date: Thu, 27 Aug 2026 19:35:38 +0000
+Message-ID: <555428.c5444279225@nixpkgs.nixlore.dev>
 In-Reply-To: <555428@nixpkgs.nixlore.dev>
 References: <555428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555428#issuecomment-5444231072
-X-GitHub-Login: brokkohli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555428#issuecomment-5444279225
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mweinelt Done
+Run `nix fmt`, the indent is off.
