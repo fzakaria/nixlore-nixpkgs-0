@@ -1,15 +1,21 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "player131007" <player131007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] ramalama: add smoke tests for supported backends; make mlx-lm dependency darwin only
-Date: Thu, 27 Aug 2026 01:15:39 +0000
-Message-ID: <556871.merged.1787793339@nixpkgs.nixlore.dev>
-In-Reply-To: <556871@nixpkgs.nixlore.dev>
-References: <556871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: Improve the configuration/adding-custom-packages chapter
+Date: Thu, 27 Aug 2026 01:30:44 +0000
+Message-ID: <556851.r5036481156@nixpkgs.nixlore.dev>
+In-Reply-To: <556851@nixpkgs.nixlore.dev>
+References: <556851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556871
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556851#pullrequestreview-5036481156
+X-GitHub-Login: player131007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 93c999b3ebd35f44dcca615ed3d1a68cd5c1a979.
+Approved.
+
+LGTM
+
+not sure why the CI failed though, try closing and re-opening the PR to re-run CI
+
+Reviewed-by: player131007 <player131007@users.noreply.github.com>
