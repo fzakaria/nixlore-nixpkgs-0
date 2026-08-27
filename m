@@ -1,17 +1,42 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lm_sensors: final_attrs, update homepage
+Subject: [PATCH 5/7] python3Packages.microsoft-kiota-serialization-json: 1.11.9 -> 1.12.0
 Date: Thu, 27 Aug 2026 21:50:43 +0000
-Message-ID: <557107.r5045969331@nixpkgs.nixlore.dev>
-In-Reply-To: <557107@nixpkgs.nixlore.dev>
-References: <557107@nixpkgs.nixlore.dev>
+Message-ID: <557177.patch.167c2556b547@nixpkgs.nixlore.dev>
+In-Reply-To: <557177@nixpkgs.nixlore.dev>
+References: <557177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557107#pullrequestreview-5045969331
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557177/commits/167c2556b54715da7b67cb29498a38421e58a8e1
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Diff: https://github.com/microsoft/kiota-python/compare/microsoft-kiota-serialization-json-v1.11.9...microsoft-kiota-serialization-json-v1.12.0
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Changelog: https://github.com/microsoft/kiota-python/releases/tag/microsoft-kiota-serialization-json-microsoft-kiota-serialization-json-v1.12.0
+---
+ .../microsoft-kiota-serialization-json/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix b/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
+index dacda7aa3232..b72c8608744f 100644
+--- a/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
++++ b/pkgs/development/python-modules/microsoft-kiota-serialization-json/default.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "microsoft-kiota-serialization-json";
+-  version = "1.11.9";
++  version = "1.12.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = "kiota-python";
+     tag = "microsoft-kiota-serialization-json-v${finalAttrs.version}";
+-    hash = "sha256-VjtOga7UvL6MH9C0ERJehpjY+p15rDnfxvKiJnk2r0Y=";
++    hash = "sha256-m1ebEOYEdmuFMtpxGtPJeQ1MqnckzWbITPVZ96mZ5Ec=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/packages/serialization/json/";
