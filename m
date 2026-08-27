@@ -1,82 +1,64 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.scikit-learn: 1.8.0 -> 1.9.0
-Date: Thu, 27 Aug 2026 23:19:50 +0000
-Message-ID: <557197.patch.de78a71d9c53@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] paperless-ngx: 3.0.5 -> 3.1.0
+Date: Thu, 27 Aug 2026 23:19:51 +0000
+Message-ID: <557197.patch.2c8d2edea373@nixpkgs.nixlore.dev>
 In-Reply-To: <557197@nixpkgs.nixlore.dev>
 References: <557197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557197/commits/de78a71d9c53a21f6e8c3fa5290be10f10ab3d2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557197/commits/2c8d2edea37328f68f757c806a65a599ac3eeba5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scikit-learn/scikit-learn/compare/1.8.0...1.9.0
-Changelog: https://github.com/scikit-learn/scikit-learn/releases/tag/1.9.0
 ---
- .../python-modules/scikit-learn/default.nix   | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+ pkgs/by-name/pa/paperless-ngx/frontend.nix | 2 +-
+ pkgs/by-name/pa/paperless-ngx/package.nix  | 7 +++----
+ 2 files changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/scikit-learn/default.nix b/pkgs/development/python-modules/scikit-learn/default.nix
-index bf50ab0b7a63..1ce36ba3cd71 100644
---- a/pkgs/development/python-modules/scikit-learn/default.nix
-+++ b/pkgs/development/python-modules/scikit-learn/default.nix
-@@ -16,8 +16,9 @@
-   llvmPackages,
-   pytestCheckHook,
-   pytest-xdist,
--  pillow,
-   joblib,
-+  narwhals,
-+  pillow,
-   threadpoolctl,
- }:
+diff --git a/pkgs/by-name/pa/paperless-ngx/frontend.nix b/pkgs/by-name/pa/paperless-ngx/frontend.nix
+index 94f006614dd9..2c947d46a7de 100644
+--- a/pkgs/by-name/pa/paperless-ngx/frontend.nix
++++ b/pkgs/by-name/pa/paperless-ngx/frontend.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+     inherit pnpm;
+     inherit (finalAttrs) pname version src;
+     fetcherVersion = 4;
+-    hash = "sha256-Q7JA5fDtdLiuhzwISBRyUtP541jtdsNpKMrEfbvy+rg=";
++    hash = "sha256-14RMkwDGsFLBIUd7ZW0HI9mM5VunZi1n2P+JBU3oZXY=";
+   };
  
-@@ -25,13 +26,13 @@ buildPythonPackage rec {
-   __structuredAttrs = true;
- 
-   pname = "scikit-learn";
--  version = "1.8.0";
-+  version = "1.9.0";
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/pa/paperless-ngx/package.nix b/pkgs/by-name/pa/paperless-ngx/package.nix
+index ddf82a520104..a8f2da47499d 100644
+--- a/pkgs/by-name/pa/paperless-ngx/package.nix
++++ b/pkgs/by-name/pa/paperless-ngx/package.nix
+@@ -70,14 +70,14 @@ let
+ in
+ pythonPackages.buildPythonApplication (finalAttrs: {
+   pname = "paperless-ngx";
+-  version = "3.0.5";
++  version = "3.1.0";
    pyproject = true;
  
-   src = fetchPypi {
-     pname = "scikit_learn";
-     inherit version;
--    hash = "sha256-m8y7O0Dj3hA1H49QaOEF0PQIOxpl+ge2Y0+8QBpih/0=";
-+    hash = "sha256-iDMmaYnTpREBeKn64weDZ1Rgck0OHvsTsUkB0sZgxVc=";
+   src = fetchFromGitHub {
+     owner = "paperless-ngx";
+     repo = "paperless-ngx";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ByITplmCoZNt38gZXDc2DPlo5B+bjDpxsfby0TbWB5M=";
++    hash = "sha256-SipdhPxnGpCM/U0K5O59fdaKUuMLWiaXRE+XS3lpb/c=";
    };
  
    postPatch = ''
-@@ -39,9 +40,9 @@ buildPythonPackage rec {
-       "run_command('sklearn/_build_utils/version.py', check: true).stdout().strip()," \
-       "'${version}',"
-     substituteInPlace pyproject.toml \
--      --replace-fail "meson-python>=0.17.1,<0.19.0" meson-python \
--      --replace-fail "numpy>=2,<2.4.0" numpy \
--      --replace-fail "scipy>=1.10.0,<1.17.0" scipy
-+      --replace-fail "meson-python>=0.17.1,<0.20.0" meson-python \
-+      --replace-fail "numpy>=2,<2.5.0" numpy \
-+      --replace-fail "scipy>=1.10.0,<1.18.0" scipy
-   '';
- 
-   buildInputs = [
-@@ -64,16 +65,12 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     joblib
-+    narwhals
-     numpy
-     scipy
-     threadpoolctl
-   ];
- 
--  pythonRelaxDeps = [
--    "numpy"
--    "scipy"
--  ];
--
-   nativeCheckInputs = [
-     pytestCheckHook
-     pytest-xdist
+@@ -98,9 +98,8 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+     "django-filter"
+     "drf-spectacular-sidecar"
+     "redis"
++    "regex"
+     "torch"
+-    "zxing-cpp"
+-    "zxing-cpp"
+     # requested by maintainer
+     "imap-tools"
+     "ocrmypdf"
