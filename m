@@ -1,37 +1,44 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/systemd-confinement: fix probe collision on shared mounts
-Date: Thu, 27 Aug 2026 20:11:45 +0000
-Message-ID: <557150.patch.6976a6d1fadf@nixpkgs.nixlore.dev>
-In-Reply-To: <557150@nixpkgs.nixlore.dev>
-References: <557150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordchatexporter-cli: 2.47.3 -> 2.48
+Date: Thu, 27 Aug 2026 20:11:58 +0000
+Message-ID: <557144.c5444671858@nixpkgs.nixlore.dev>
+In-Reply-To: <557144@nixpkgs.nixlore.dev>
+References: <557144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557150/commits/6976a6d1fadf1e63eebe59c9627c62bf5b8818fd
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557144#issuecomment-5444671858
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The writability probe touched and unlinked a fixed filename, so
-concurrently probing units collided in shared mounts, e.g.
-/dev/hugepages. Use a per-process filename instead.
+## `nixpkgs-review` result
 
-Assisted-by: Claude:claude-fable-5
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 557144`
+Commit: [`8a01d52436cbf821ea0991b1f9d6b4c845edacda`](https://github.com/NixOS/nixpkgs/commit/8a01d52436cbf821ea0991b1f9d6b4c845edacda) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8a01d52436cbf821ea0991b1f9d6b4c845edacda..pull/557144/head))
+Merge: [`07126ea641621cabc31ac5e1eed131e4d0309f42`](https://github.com/NixOS/nixpkgs/commit/07126ea641621cabc31ac5e1eed131e4d0309f42)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/33111726867/attempts/1
+
 ---
- nixos/tests/systemd-confinement/checkperms.py | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/nixos/tests/systemd-confinement/checkperms.py b/nixos/tests/systemd-confinement/checkperms.py
-index 3c7ba279a3d2..3fecc9f2e884 100644
---- a/nixos/tests/systemd-confinement/checkperms.py
-+++ b/nixos/tests/systemd-confinement/checkperms.py
-@@ -45,7 +45,8 @@ class Accessibility(IntEnum):
-         elif path.is_dir():
-             writable = True
- 
--            dummy_file = path / 'can_i_write'
-+            # Concurrent probes collide in shared mounts like /dev/hugepages.
-+            dummy_file = path / f'can_i_write.{os.getpid()}'
-             try:
-                 dummy_file.touch()
-             except OSError as e:
+  :white_check_mark: 1 package built:
+
+- discordchatexporter-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- discordchatexporter-cli
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- discordchatexporter-cli
