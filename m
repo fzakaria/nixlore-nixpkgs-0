@@ -1,53 +1,19 @@
 From: "ConnorNelson" <ConnorNelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] angr-management: 9.2.154 -> 10.0.4
-Date: Thu, 27 Aug 2026 19:58:21 +0000
-Message-ID: <554851.c5444527693@nixpkgs.nixlore.dev>
+Date: Thu, 27 Aug 2026 20:35:12 +0000
+Message-ID: <554851.c5444907566@nixpkgs.nixlore.dev>
 In-Reply-To: <554851@nixpkgs.nixlore.dev>
 References: <554851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554851#issuecomment-5444527693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554851#issuecomment-5444907566
 X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+It would be great to get the angr ecosystem back into a working state on nixpkgs, since it currently fails to build on master.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Is there anything I can do to help get this merged @fabaff?
 
-Command: `nixpkgs-review pr 554851`
-Commit: `a5b7db9138a6df62e96afe1b6b5018eaba9ccb6f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 27 packages built:
-
-- angr-management
-- python313Packages.angr
-- python313Packages.angr-data
-- python313Packages.angrcli
-- python313Packages.angrop
-- python313Packages.archinfo
-- python313Packages.binsync
-- python313Packages.claripy
-- python313Packages.cle
-- python313Packages.declib
-- python313Packages.pypcode
-- python313Packages.pyqodeng
-- python313Packages.pyvex
-- python313Packages.pyxdia
-- python314Packages.angr
-- python314Packages.angr-data
-- python314Packages.angrcli
-- python314Packages.angrop
-- python314Packages.archinfo
-- python314Packages.binsync
-- python314Packages.claripy
-- python314Packages.cle
-- python314Packages.declib
-- python314Packages.pypcode
-- python314Packages.pyqodeng
-- python314Packages.pyvex
-- python314Packages.pyxdia
+Additionally, @rhelmot, as the angr expert, please let me know if you have any concerns with this PR.  On #487341, you mentioned using `importCargoLock` (probably as you do [here](https://github.com/angr/angr-dev/blob/b5577b770f2737bb72df361d78005525e85304d4/nix/overlay.nix#L54)). I tested it, but nixpkgs CI sets `allow-import-from-derivation = false`, so it cannot read `Cargo.lock` from the fetched angr source. Avoiding that would require adding a copy of `Cargo.lock` to nixpkgs, so I kept `fetchCargoVendor` instead.
