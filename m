@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] exabgp: 5.0.1 -> 5.0.13
-Date: Tue, 18 Aug 2026 06:07:54 +0000
-Message-ID: <436553.c5324301057@nixpkgs.nixlore.dev>
+Date: Thu, 27 Aug 2026 20:35:25 +0000
+Message-ID: <436553.c5444909928@nixpkgs.nixlore.dev>
 In-Reply-To: <436553@nixpkgs.nixlore.dev>
 References: <436553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436553#issuecomment-5324301057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436553#issuecomment-5444909928
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,7 @@ meta.description for exabgp is: BGP swiss army knife of networking
 
 meta.homepage for exabgp is: https://github.com/Exa-Networks/exabgp
 
-meta.changelog for exabgp is: https://github.com/Exa-Networks/exabgp/releases/tag/5.0.10
+meta.changelog for exabgp is: https://github.com/Exa-Networks/exabgp/releases/tag/5.0.13
 
 ###### Updates performed
 - Ran passthru.UpdateScript
@@ -33,8 +33,8 @@ meta.changelog for exabgp is: https://github.com/Exa-Networks/exabgp/releases/ta
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 5.0.10 with grep in /nix/store/pxqdj4ravmvhwgva5m83x414qjhxdrxm-exabgp-5.0.10
-- found 5.0.10 in filename of file in /nix/store/pxqdj4ravmvhwgva5m83x414qjhxdrxm-exabgp-5.0.10
+- found 5.0.13 with grep in /nix/store/rkfr80mxwq92d14zriql07vnas0k35gy-exabgp-5.0.13
+- found 5.0.13 in filename of file in /nix/store/rkfr80mxwq92d14zriql07vnas0k35gy-exabgp-5.0.13
 
 ---
 
@@ -53,7 +53,7 @@ exabgp
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/pxqdj4ravmvhwgva5m83x414qjhxdrxm-exabgp-5.0.10 \
+nix-store -r /nix/store/rkfr80mxwq92d14zriql07vnas0k35gy-exabgp-5.0.13 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -65,16 +65,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A exabgp https://github.com/r-ryantm/nixpkgs/archive/d1a8a08111706bdb903b7cc2f6a22ae3b7af9225.tar.gz
+nix-build -A exabgp https://github.com/r-ryantm/nixpkgs/archive/aeacc63b7a3b728cb913cb77a9ea6b64ad4037f4.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/d1a8a08111706bdb903b7cc2f6a22ae3b7af9225#exabgp
+nix build github:r-ryantm/nixpkgs/aeacc63b7a3b728cb913cb77a9ea6b64ad4037f4#exabgp
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/pxqdj4ravmvhwgva5m83x414qjhxdrxm-exabgp-5.0.10
-ls -la /nix/store/pxqdj4ravmvhwgva5m83x414qjhxdrxm-exabgp-5.0.10/bin
+ls -la /nix/store/rkfr80mxwq92d14zriql07vnas0k35gy-exabgp-5.0.13
+ls -la /nix/store/rkfr80mxwq92d14zriql07vnas0k35gy-exabgp-5.0.13/bin
 ```
 ---
 
@@ -92,7 +92,7 @@ change, simply because they are already broken on the target branch.
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review --extra-nixpkgs-config '{ allowBroken = false; }'`
-Commit: `d1a8a08111706bdb903b7cc2f6a22ae3b7af9225`
+Commit: `aeacc63b7a3b728cb913cb77a9ea6b64ad4037f4`
 
 ---
 ### `x86_64-linux`
