@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "c4patino" <c4patino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lilypond: enable structuredAttrs
-Date: Thu, 27 Aug 2026 12:39:09 +0000
-Message-ID: <557022.c5439255881@nixpkgs.nixlore.dev>
-In-Reply-To: <557022@nixpkgs.nixlore.dev>
-References: <557022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teamviewer: 15.80.4 -> 15.81.5
+Date: Thu, 27 Aug 2026 12:40:18 +0000
+Message-ID: <556928.r5040852645@nixpkgs.nixlore.dev>
+In-Reply-To: <556928@nixpkgs.nixlore.dev>
+References: <556928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557022#issuecomment-5439255881
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556928#pullrequestreview-5040852645
+X-GitHub-Login: c4patino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failures look like an upstream `tcl` failure on staging and unrelated to the changes. Will test again the next time staging flips
+Approved.
+
+Reviewed-by: c4patino <c4patino@users.noreply.github.com>
