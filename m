@@ -1,17 +1,15 @@
-From: "Lyndeno" <Lyndeno@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lubelogger: 1.7.0 -> 1.7.1
-Date: Thu, 27 Aug 2026 00:52:17 +0000
-Message-ID: <554487.r5036298797@nixpkgs.nixlore.dev>
-In-Reply-To: <554487@nixpkgs.nixlore.dev>
-References: <554487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] refract: init at 1.3.4
+Date: Thu, 27 Aug 2026 02:13:53 +0000
+Message-ID: <554448.c5433496194@nixpkgs.nixlore.dev>
+In-Reply-To: <554448@nixpkgs.nixlore.dev>
+References: <554448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554487#pullrequestreview-5036298797
-X-GitHub-Login: Lyndeno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554448#issuecomment-5433496194
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Lyndeno <Lyndeno@users.noreply.github.com>
+Please do not modify the PR template. It is as it is for a reason. If you wish to continue this PR, please review the listed guidelines, and apply the PR template. Thank you.
