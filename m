@@ -1,15 +1,16 @@
-From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-autocomplete: 26.08.03 -> 26.08.04
-Date: Wed, 26 Aug 2026 21:20:27 +0000
-Message-ID: <549732.c5431256307@nixpkgs.nixlore.dev>
-In-Reply-To: <549732@nixpkgs.nixlore.dev>
-References: <549732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] syncthing-relay: 2.1.2 -> 2.1.3
+Date: Thu, 27 Aug 2026 08:23:53 +0000
+Message-ID: <549640.c5436383545@nixpkgs.nixlore.dev>
+In-Reply-To: <549640@nixpkgs.nixlore.dev>
+References: <549640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549732#issuecomment-5431256307
-X-GitHub-Login: TyceHerrman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549640#issuecomment-5436383545
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@leona-ya can you take a look at this when you get a moment?
+Successfully created backport PR for `release-26.05`:
+- #556958
