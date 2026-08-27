@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bubblewrap: 0.11.2 -> 0.12.0
-Date: Thu, 27 Aug 2026 20:09:34 +0000
-Message-ID: <556791.c5444646532@nixpkgs.nixlore.dev>
-In-Reply-To: <556791@nixpkgs.nixlore.dev>
-References: <556791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sourceHighlight: enable structuredAttrs, modernize
+Date: Thu, 27 Aug 2026 20:31:43 +0000
+Message-ID: <557013.merged.1787862703@nixpkgs.nixlore.dev>
+In-Reply-To: <557013@nixpkgs.nixlore.dev>
+References: <557013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556791#issuecomment-5444646532
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557013
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if https://github.com/containers/bubblewrap/commit/b19286919b171f135403a53844c67378f1fff4ff is relevant to us. Skimmed through upstream diff. LGTM.
+Merged into staging as e66ae351de18cd41c1d01ea8b0118f86000ca90a.
