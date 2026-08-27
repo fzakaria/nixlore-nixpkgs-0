@@ -1,39 +1,39 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vimPlugins.persisted-nvim: 3.0.0-unstable-2026-04-11 -> 3.1.0
-Date: Thu, 27 Aug 2026 09:56:09 +0000
-Message-ID: <556993.patch.3581623496cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vimPlugins.zk-nvim: 0.4.11 -> 0.5.1
+Date: Thu, 27 Aug 2026 09:56:10 +0000
+Message-ID: <556993.patch.2a434f005b2d@nixpkgs.nixlore.dev>
 In-Reply-To: <556993@nixpkgs.nixlore.dev>
 References: <556993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556993/commits/3581623496cdb77fabf24cdd614302fc61f47ec2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556993/commits/2a434f005b2d59aca1c61f9b222288fe85b8dcb2
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compare: https://github.com/olimorris/persisted.nvim/compare/1a8e9dcf277d61105619498b2002c287c50424b8...v3.1.0
+Compare: https://github.com/zk-org/zk-nvim/compare/v0.4.11...v0.5.1
 ---
  pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index d2488c24dbd1..f98be6f5085a 100644
+index f98be6f5085a..d0d9bae38692 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -14995,12 +14995,12 @@ final: prev: {
+@@ -26306,12 +26306,12 @@ final: prev: {
  
-   persisted-nvim = buildVimPlugin {
-     pname = "persisted.nvim";
--    version = "3.0.0-unstable-2026-04-11";
-+    version = "3.1.0";
+   zk-nvim = buildVimPlugin {
+     pname = "zk-nvim";
+-    version = "0.4.11";
++    version = "0.5.1";
      src = fetchFromGitHub {
-       owner = "olimorris";
-       repo = "persisted.nvim";
--      rev = "1a8e9dcf277d61105619498b2002c287c50424b8";
--      hash = "sha256-L9gCb+Dg8ox+WoidCxmMgJnfgWFAJyphN5INHCtEXuQ=";
-+      tag = "v3.1.0";
-+      hash = "sha256-DCO1ztkXaS2QJF/nrUB3DQg838MepjiJ+zGUY7z6VFo=";
+       owner = "zk-org";
+       repo = "zk-nvim";
+-      tag = "v0.4.11";
+-      hash = "sha256-klRgCkfH4x38ZBQLXsMRZE6+KgdaxQo7XfXZSXv/ajk=";
++      tag = "v0.5.1";
++      hash = "sha256-wht9e3/KDLv6yrqH7TWCKP4dRDG1evnWwDKXGxrQz7k=";
      };
-     meta.homepage = "https://github.com/olimorris/persisted.nvim/";
-     meta.license = getLicenseFromSpdxId "MIT";
+     meta.homepage = "https://github.com/zk-org/zk-nvim/";
+     meta.license = getLicenseFromSpdxId "GPL-3.0-only";
