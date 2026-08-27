@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] spidermonkey_140: 140.13.0 -> 140.14.0
-Date: Thu, 27 Aug 2026 16:06:40 +0000
-Message-ID: <556894.merged.1787846800@nixpkgs.nixlore.dev>
-In-Reply-To: <556894@nixpkgs.nixlore.dev>
-References: <556894@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: notmuch
+Date: Thu, 27 Aug 2026 16:10:57 +0000
+Message-ID: <556557.c5441909279@nixpkgs.nixlore.dev>
+In-Reply-To: <556557@nixpkgs.nixlore.dev>
+References: <556557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556894
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/556557#issuecomment-5441909279
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as 285df4e2a6c562de53b94da6539787e4fa91cae3.
+> Adding a few more people who have touched `notmuch` PRs recently: [@DamienCassou](https://github.com/DamienCassou) [@cafkafk](https://github.com/cafkafk) [@doronbehar](https://github.com/doronbehar)
+
+It might have been faster to open a PR 😆 I just did that now: #557098
