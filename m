@@ -1,31 +1,30 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qrencode: enable structuredAttrs
-Date: Thu, 27 Aug 2026 11:02:32 +0000
-Message-ID: <557018.patch.4f410a39a8be@nixpkgs.nixlore.dev>
-In-Reply-To: <557018@nixpkgs.nixlore.dev>
-References: <557018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] socalabs-piano: init at 1.0.14
+Date: Thu, 27 Aug 2026 11:05:44 +0000
+Message-ID: <557014.c5438081157@nixpkgs.nixlore.dev>
+In-Reply-To: <557014@nixpkgs.nixlore.dev>
+References: <557014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557018/commits/4f410a39a8be269d7a867d4019a8acfaa968504c
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557014#issuecomment-5438081157
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qr/qrencode/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qr/qrencode/package.nix b/pkgs/by-name/qr/qrencode/package.nix
-index 37b4eeb47662..8fe9f7c1df28 100644
---- a/pkgs/by-name/qr/qrencode/package.nix
-+++ b/pkgs/by-name/qr/qrencode/package.nix
-@@ -59,6 +59,8 @@ stdenv.mkDerivation (finalAttrs: {
-     updateScript = nix-update-script { };
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://fukuchi.org/works/qrencode/";
-     description = "C library and command line tool for encoding data in a QR Code symbol";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 557014`
+Commit: [`dc182bada8b22593a2684882af340ece0e16261b`](https://github.com/NixOS/nixpkgs/commit/dc182bada8b22593a2684882af340ece0e16261b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dc182bada8b22593a2684882af340ece0e16261b..pull/557014/head))
+Merge: [`1923116c397fea2ecc3dd657c67b29a1aa9358bf`](https://github.com/NixOS/nixpkgs/commit/1923116c397fea2ecc3dd657c67b29a1aa9358bf)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/33065238421/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- socalabs-piano
