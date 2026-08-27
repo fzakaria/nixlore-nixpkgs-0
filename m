@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scryer: init at 0.17.2
-Date: Thu, 27 Aug 2026 10:04:58 +0000
-Message-ID: <546327.c5437455048@nixpkgs.nixlore.dev>
-In-Reply-To: <546327@nixpkgs.nixlore.dev>
-References: <546327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] objection: 1.12.4 -> 1.12.5
+Date: Thu, 27 Aug 2026 19:04:26 +0000
+Message-ID: <546358.c5443931816@nixpkgs.nixlore.dev>
+In-Reply-To: <546358@nixpkgs.nixlore.dev>
+References: <546358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546327#issuecomment-5437455048
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546358#issuecomment-5443931816
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-or we rather just remove the codegen 1? https://github.com/scryer-media/scryer/blob/main/Cargo.toml#L91-L92
-
-If we set debug profile for the check phase we compile all crates twice which is also not nice.
+Why is nixpkgs-review not showing any rebuilds?
