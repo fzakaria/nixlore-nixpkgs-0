@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] badness: 0.16.0 -> 0.20.0
+Subject: Re: [PATCH 0/1] eilmeldung: 1.7.2 -> 1.7.3
 Date: Thu, 27 Aug 2026 18:29:17 +0000
-Message-ID: <557082.merged.1787855357@nixpkgs.nixlore.dev>
-In-Reply-To: <557082@nixpkgs.nixlore.dev>
-References: <557082@nixpkgs.nixlore.dev>
+Message-ID: <557084.merged.1787855357@nixpkgs.nixlore.dev>
+In-Reply-To: <557084@nixpkgs.nixlore.dev>
+References: <557084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557084
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db588c4ef572d706c35b30d49a42864e33d19d37.
+Merged into master as d38b3e47fb067153e035bff32b2c201731206ea0.
