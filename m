@@ -1,15 +1,15 @@
-From: "pillowtrucker" <pillowtrucker@users.noreply.github.com>
+From: "nolight132" <nolight132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crow-translate: 4.0.2 -> 4.1.0
-Date: Thu, 27 Aug 2026 11:48:21 +0000
-Message-ID: <557010.c5438529948@nixpkgs.nixlore.dev>
-In-Reply-To: <557010@nixpkgs.nixlore.dev>
-References: <557010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vicinae: 0.27.0 -> 0.27.1
+Date: Thu, 27 Aug 2026 11:51:44 +0000
+Message-ID: <556956.c5438586260@nixpkgs.nixlore.dev>
+In-Reply-To: <556956@nixpkgs.nixlore.dev>
+References: <556956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557010#issuecomment-5438529948
-X-GitHub-Login: pillowtrucker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556956#issuecomment-5438586260
+X-GitHub-Login: nolight132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cafkafk yeah I opened the follow-up with the new template, the bot tried to reopen the old one but I obviously don't have permission. The changes are trivial and I would like to stop arguing about this because it's really not important, although the process has been really unpleasant throughout. Thanks for having a look!
+Thanks for the review. This is a sandbox issue - builds fine on actual hardware. I have removed the check in #557021, nixpkgs-review should be clean now.
