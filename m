@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "chgrv" <chgrv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kaidan: 0.14.0 -> 0.16.0
-Date: Wed, 26 Aug 2026 18:45:30 +0000
-Message-ID: <495112.merged.1787769930@nixpkgs.nixlore.dev>
-In-Reply-To: <495112@nixpkgs.nixlore.dev>
-References: <495112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubernetes-helmPlugins.helm-schema: split into helm-schema-losisin and helm-schema-dadav
+Date: Thu, 27 Aug 2026 13:26:16 +0000
+Message-ID: <495252.c5439803105@nixpkgs.nixlore.dev>
+In-Reply-To: <495252@nixpkgs.nixlore.dev>
+References: <495252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495112
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495252#issuecomment-5439803105
+X-GitHub-Login: chgrv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a692ee75021c127fe35f5e1a19e22527461fb34.
+Hi @blacksd, just checking in on this again. Would you be open to me opening an alternate PR to get this done?
