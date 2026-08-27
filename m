@@ -1,49 +1,33 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "stealthybox" <stealthybox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] go-camo: buildGo125Module -> buildGoModule
-Date: Thu, 27 Aug 2026 19:19:23 +0000
-Message-ID: <557134.patch.92f61f01aba8@nixpkgs.nixlore.dev>
-In-Reply-To: <557134@nixpkgs.nixlore.dev>
-References: <557134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] fluxcd-operator-mcp: 0.50.0 -> 0.58.1
+Date: Thu, 27 Aug 2026 19:19:51 +0000
+Message-ID: <557135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557134/commits/92f61f01aba8412b873c0f1603a393501723f1bf
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557135
+X-GitHub-Login: stealthybox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-go-camo appears to build fine with this unpinned. originally pinned in
-6d5d7154e094ffc018ac3249178d59ea8584778f.
----
- pkgs/by-name/go/go-camo/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Manual backport of fluxcd-operator-mcp 0.50.0 -> 0.58.1 to `release-26.05`
 
-diff --git a/pkgs/by-name/go/go-camo/package.nix b/pkgs/by-name/go/go-camo/package.nix
-index f16590e6e2ac..c0fba6954fd8 100644
---- a/pkgs/by-name/go/go-camo/package.nix
-+++ b/pkgs/by-name/go/go-camo/package.nix
-@@ -1,13 +1,13 @@
- {
-   lib,
--  buildGo125Module,
-+  buildGoModule,
-   fetchFromGitHub,
-   installShellFiles,
-   nixosTests,
-   scdoc,
- }:
- 
--buildGo125Module rec {
-+buildGoModule rec {
-   pname = "go-camo";
-   version = "2.7.5";
- 
-@@ -20,6 +20,8 @@ buildGo125Module rec {
- 
-   vendorHash = "sha256-Fl+amgzolwcuz+eVQzD6mfBdMNzUm6UCwf9BbAt+85U=";
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   nativeBuildInputs = [
-     installShellFiles
-     scdoc
+auto-backport failed: https://github.com/NixOS/nixpkgs/pull/557006#issuecomment-5443495258
+(no backports were tagged on the earlier PRs)
+
+Cherry-picked from master:
+
+- dddb0d1d8917 fluxcd-operator-mcp: 0.50.0 -> 0.52.0 (#532296)
+- af24e675e55b treewide: follow some GitHub redirects for `fetchFromGitHub` (#538077)
+  — partial pick restricted to `pkgs/by-name/fl/fluxcd-operator-mcp` (repo rename `fluxcd-operator` -> `flux-operator`)
+- 8b420c4eadcb fluxcd-operator-mcp: 0.52.0 -> 0.58.0 (#541120)
+- 49c7875dacdd fluxcd-operator-mcp: 0.58.0 -> 0.58.1 (#557006)
+
+resulting `pkgs/by-name/fl/fluxcd-operator-mcp` is identical to master
+
+- built on aarch64-linux
+- tested basic functionality of the binary (`flux-operator-mcp --version`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557135
+base-commit: ac350bcb9a159e37229535bce88ffc0f5876fd57
