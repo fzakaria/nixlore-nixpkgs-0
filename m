@@ -1,15 +1,15 @@
 From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gemini-cli: remove `_4evy` as maintainer
-Date: Thu, 27 Aug 2026 18:09:10 +0000
-Message-ID: <555895.closed.1787854150@nixpkgs.nixlore.dev>
-In-Reply-To: <555895@nixpkgs.nixlore.dev>
-References: <555895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli: remove inactive maintainer
+Date: Thu, 27 Aug 2026 18:09:43 +0000
+Message-ID: <555897.reopened.1787854183@nixpkgs.nixlore.dev>
+In-Reply-To: <555897@nixpkgs.nixlore.dev>
+References: <555897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555897
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
