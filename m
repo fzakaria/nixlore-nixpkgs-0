@@ -1,15 +1,17 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ubus: unstable-202-10-17 -> 0-unstable-2025-10-17
-Date: Wed, 26 Aug 2026 20:56:41 +0000
-Message-ID: <545667.merged.1787777801@nixpkgs.nixlore.dev>
-In-Reply-To: <545667@nixpkgs.nixlore.dev>
-References: <545667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] skawarePackages: simplify/modernize packaging and use pkg-config
+Date: Thu, 27 Aug 2026 17:46:30 +0000
+Message-ID: <545714.c5442994885@nixpkgs.nixlore.dev>
+In-Reply-To: <545714@nixpkgs.nixlore.dev>
+References: <545714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545667
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545714#issuecomment-5442994885
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c3238458c041c6a702ad1f4ee680d6829c4ae2d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7465
