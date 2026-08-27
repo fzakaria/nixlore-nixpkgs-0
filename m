@@ -1,15 +1,15 @@
 From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tcl: Use `finalAttrs.finalPackage` to avoid needing let-in
-Date: Thu, 27 Aug 2026 19:18:03 +0000
-Message-ID: <556847.closed.1787858283@nixpkgs.nixlore.dev>
+Date: Thu, 27 Aug 2026 19:18:26 +0000
+Message-ID: <556847.c5444098010@nixpkgs.nixlore.dev>
 In-Reply-To: <556847@nixpkgs.nixlore.dev>
 References: <556847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556847#issuecomment-5444098010
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+GHA state is too busted here, I will make a fresh PR.
