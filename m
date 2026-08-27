@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lilypond: enable structuredAttrs
-Date: Thu, 27 Aug 2026 13:31:54 +0000
-Message-ID: <557022.closed.1787837514@nixpkgs.nixlore.dev>
+Date: Thu, 27 Aug 2026 13:31:56 +0000
+Message-ID: <557022.reopened.1787837516@nixpkgs.nixlore.dev>
 In-Reply-To: <557022@nixpkgs.nixlore.dev>
 References: <557022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
