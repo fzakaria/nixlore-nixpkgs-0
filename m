@@ -1,36 +1,30 @@
-From: "Subhrajyoti Sen" <subhrajyoti12@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maestro: 2.8.0 -> 2.10.0
-Date: Thu, 27 Aug 2026 18:21:40 +0000
-Message-ID: <557117.patch.4095be1a4241@nixpkgs.nixlore.dev>
-In-Reply-To: <557117@nixpkgs.nixlore.dev>
-References: <557117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] penpot-desktop: 0.23.1 -> 0.23.2
+Date: Thu, 27 Aug 2026 18:22:56 +0000
+Message-ID: <557057.c5443442043@nixpkgs.nixlore.dev>
+In-Reply-To: <557057@nixpkgs.nixlore.dev>
+References: <557057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557117/commits/4095be1a42413cec6bc36b370cfe8d156c0510d2
-X-GitHub-Login: SubhrajyotiSen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557057#issuecomment-5443442043
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/maestro/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@NTBBloodbath wants to merge this PR.
 
-diff --git a/pkgs/by-name/ma/maestro/package.nix b/pkgs/by-name/ma/maestro/package.nix
-index 661a62b95de8..4d495252ca64 100644
---- a/pkgs/by-name/ma/maestro/package.nix
-+++ b/pkgs/by-name/ma/maestro/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "maestro";
--  version = "2.8.0";
-+  version = "2.10.0";
- 
-   src = fetchurl {
-     url = "https://github.com/mobile-dev-inc/maestro/releases/download/cli-${finalAttrs.version}/maestro.zip";
--    hash = "sha256-s+VhFhkE+zkYdcpYNNWyLPCwHAUt0bQIrYPjDY+JUbM=";
-+    hash = "sha256-KbZ14QzBIIDkRem/suK05N+5wPLjDViEEg0li14c2ZE=";
-   };
- 
-   dontUnpack = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: NTBBloodbath is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: NTBBloodbath is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
