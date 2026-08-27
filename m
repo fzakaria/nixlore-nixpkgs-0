@@ -1,26 +1,30 @@
-From: "Rexcrazy804" <Rexcrazy804@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] winboat: 0.9.0 -> 0.9.2
-Date: Thu, 27 Aug 2026 04:19:35 +0000
-Message-ID: <556668.rc3868684389@nixpkgs.nixlore.dev>
-In-Reply-To: <556668.patch.a33e99f87c25@nixpkgs.nixlore.dev>
-References: <556668@nixpkgs.nixlore.dev> <556668.patch.a33e99f87c25@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrangler: 4.125.0 -> 4.126.0
+Date: Thu, 27 Aug 2026 04:27:06 +0000
+Message-ID: <556864.c5434375542@nixpkgs.nixlore.dev>
+In-Reply-To: <556864@nixpkgs.nixlore.dev>
+References: <556864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556668#discussion_r3868684389
-X-GitHub-Login: Rexcrazy804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556864#issuecomment-5434375542
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wi/winboat/package.nix b/pkgs/by-name/wi/winboat/package.nix
-> @@ -44,7 +44,7 @@ buildNpmPackage (finalAttrs: {
->    buildInputs = [ udev ];
->  
->    env.ELECTRON_SKIP_BINARY_DOWNLOAD = 1;
-> -  npmDepsHash = "sha256-DLkI9a030uM2X1et94e4nd/HEyw5ugtK8NEAn/J8p9U=";
-> +  npmDepsHash = "sha256-38hDI0z3lrdSvMTUZAotIuT7Kt/NZcl8UdrYpum1i1M=";
->    makeCacheWritable = true;
->  
->    guest-server = pkgsCross.mingwW64.callPackage ./guest-server.nix { };
+@ryand56 wants to merge this PR.
 
-diff looks good, but could you extend this bit hy setting { winboat = finalAttrs.finalPackage; } been meaning to add this with my PR pre release. I will test it later today
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ryand56 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
