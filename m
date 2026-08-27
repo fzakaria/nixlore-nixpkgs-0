@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] ci/OWNERS: drop katexochen from Go team
-Date: Thu, 27 Aug 2026 10:25:09 +0000
-Message-ID: <557003.patch.fe532f695080@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] capslock: drop katexochen as maintainer
+Date: Thu, 27 Aug 2026 10:25:10 +0000
+Message-ID: <557003.patch.edb1f970e9ff@nixpkgs.nixlore.dev>
 In-Reply-To: <557003@nixpkgs.nixlore.dev>
 References: <557003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557003/commits/fe532f6950800fbd0379aa486b786ae0056028ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557003/commits/edb1f970e9ffd98a460d8f1e494ad951de74894f
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,18 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- ci/OWNERS | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ca/capslock/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/ci/OWNERS b/ci/OWNERS
-index 80804f901772..20cf6132928d 100644
---- a/ci/OWNERS
-+++ b/ci/OWNERS
-@@ -393,9 +393,9 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- /doc/build-helpers/images/dockertools.section.md @roberth @jhol
- 
- # Go
--/doc/languages-frameworks/go.section.md @kalbasit @katexochen @Mic92
--/pkgs/build-support/go @kalbasit @katexochen @Mic92
--/pkgs/development/compilers/go @kalbasit @katexochen @Mic92
-+/doc/languages-frameworks/go.section.md @kalbasit @Mic92
-+/pkgs/build-support/go @kalbasit @Mic92
-+/pkgs/development/compilers/go @kalbasit @Mic92
- 
- # GNOME
- /pkgs/desktops/gnome                              @NixOS/gnome
+diff --git a/pkgs/by-name/ca/capslock/package.nix b/pkgs/by-name/ca/capslock/package.nix
+index 1bb792ae1390..e8fa07889dd8 100644
+--- a/pkgs/by-name/ca/capslock/package.nix
++++ b/pkgs/by-name/ca/capslock/package.nix
+@@ -31,6 +31,6 @@ buildGoModule (finalAttrs: {
+     homepage = "https://github.com/google/capslock";
+     license = lib.licenses.bsd3;
+     mainProgram = "capslock";
+-    maintainers = with lib.maintainers; [ katexochen ];
++    maintainers = [ ];
+   };
+ })
