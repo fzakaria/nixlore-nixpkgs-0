@@ -1,17 +1,15 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: regreet: static background images still go through GStreamer video decoding (glycin loaders missing from the wrapper)
-Date: Thu, 27 Aug 2026 10:34:36 +0000
-Message-ID: <557002.c5437777693@nixpkgs.nixlore.dev>
-In-Reply-To: <557002@nixpkgs.nixlore.dev>
-References: <557002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mango: 0.16.1 -> 0.16.2
+Date: Thu, 27 Aug 2026 10:35:03 +0000
+Message-ID: <556953.merged.1787826903@nixpkgs.nixlore.dev>
+In-Reply-To: <556953@nixpkgs.nixlore.dev>
+References: <556953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557002#issuecomment-5437777693
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556953
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good, feel free to open a PR.
-
-I haven't used regreet in a long time, which is why this slipped through. Any new maintainers are welcome to pick up regreet in my place.
+Merged into master as 43e35640d6babec83356e1e8e5f749856853c0bd.
