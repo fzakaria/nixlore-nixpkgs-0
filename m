@@ -1,50 +1,47 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.microsoft-kiota-*: 1.11.9 -> 1.12.0
-Date: Thu, 27 Aug 2026 21:58:57 +0000
-Message-ID: <557177.c5445711448@nixpkgs.nixlore.dev>
-In-Reply-To: <557177@nixpkgs.nixlore.dev>
-References: <557177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.alibabacloud-ram20150501: 1.2.1 -> 1.3.0
+Date: Thu, 27 Aug 2026 22:00:40 +0000
+Message-ID: <557180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557177#issuecomment-5445711448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557180
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 557177`
-Commit: `56422c093208e9d0157b24fbfe399ba92b650793`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 24 packages built:
-
-- authentik
-- parsedmarc
-- prowler
-- python313Packages.microsoft-kiota-abstractions
-- python313Packages.microsoft-kiota-authentication-azure
-- python313Packages.microsoft-kiota-http
-- python313Packages.microsoft-kiota-serialization-form
-- python313Packages.microsoft-kiota-serialization-json
-- python313Packages.microsoft-kiota-serialization-multipart
-- python313Packages.microsoft-kiota-serialization-text
-- python313Packages.msgraph-core
-- python313Packages.msgraph-sdk
-- python313Packages.parsedmarc
-- python314Packages.microsoft-kiota-abstractions
-- python314Packages.microsoft-kiota-authentication-azure
-- python314Packages.microsoft-kiota-http
-- python314Packages.microsoft-kiota-serialization-form
-- python314Packages.microsoft-kiota-serialization-json
-- python314Packages.microsoft-kiota-serialization-multipart
-- python314Packages.microsoft-kiota-serialization-text
-- python314Packages.msgraph-core
-- python314Packages.msgraph-sdk
-- python314Packages.parsedmarc
-- scoutsuite
+GitHub: https://github.com/NixOS/nixpkgs/pull/557180
+base-commit: 204d37889d759b783e77557b8085d5a095f33e92
