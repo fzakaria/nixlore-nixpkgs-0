@@ -1,59 +1,51 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] font-manager: fix build issue
-Date: Fri, 28 Aug 2026 09:34:53 +0000
-Message-ID: <557155.c5450907270@nixpkgs.nixlore.dev>
-In-Reply-To: <557155@nixpkgs.nixlore.dev>
-References: <557155@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freetube: 0.25.2 -> 0.25.3
+Date: Fri, 28 Aug 2026 09:36:02 +0000
+Message-ID: <557326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557155#issuecomment-5450907270
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557326
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#557155](https://github.com/NixOS/nixpkgs/pull/557155)
+Changelog: https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.25.3-beta
+Diff: https://github.com/FreeTubeApp/FreeTube/compare/v0.25.2-beta...v0.25.3-beta
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85088ce`](https://github.com/Defelo/nixpkgs-review-gha/commit/85088ce477ac92e020bcea5afa8c87d5b891da96))
+~~Still need to build and test since~~ electron seems out of cache and building takes forever.
 
-Command: `nixpkgs-review pr 557155`
-Commit: [`6cf9465b65ee6e9a9015394a932d142f88cb72b9`](https://github.com/NixOS/nixpkgs/commit/6cf9465b65ee6e9a9015394a932d142f88cb72b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6cf9465b65ee6e9a9015394a932d142f88cb72b9..pull/557155/head))
-Merge: [`7f0b54b06c88be659c5c45db27d8f24582c07f2d`](https://github.com/NixOS/nixpkgs/commit/7f0b54b06c88be659c5c45db27d8f24582c07f2d)
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/ShowhyT/nixpkgs-review-gha/actions/runs/33158996470/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://builds.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    builds.cachix.org-1:628RFN/JZH6b09pwud65gIAvYg9oGIEGIqNPy8cDRU4=
-  ' \
-  /nix/store/088270ibmrxkjxrkzsjg9w759g59s7sn-font-manager-0.9.4
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://builds.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    builds.cachix.org-1:628RFN/JZH6b09pwud65gIAvYg9oGIEGIqNPy8cDRU4=
-  ' \
-  /nix/store/18blf7ih1wimyn7i7gay05jv93j0x8jn-font-manager-0.9.4
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- font-manager
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- font-manager
+GitHub: https://github.com/NixOS/nixpkgs/pull/557326
+base-commit: 997ddc6dc622c35872bd2fb0a123f8cbbbf57a61
