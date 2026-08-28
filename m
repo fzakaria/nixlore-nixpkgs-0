@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-openpyxl: 3.1.5.20260807 -> 3.1.5.20260827
+Subject: Re: [PATCH 0/8] [Backport release-26.05] kernel updates for 2026-08-28
 Date: Fri, 28 Aug 2026 10:04:24 +0000
-Message-ID: <557317.merged.1787911464@nixpkgs.nixlore.dev>
-In-Reply-To: <557317@nixpkgs.nixlore.dev>
-References: <557317@nixpkgs.nixlore.dev>
+Message-ID: <557339.r5050067644@nixpkgs.nixlore.dev>
+In-Reply-To: <557339@nixpkgs.nixlore.dev>
+References: <557339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557317
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557339#pullrequestreview-5050067644
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96a7b5fdc9769a3e6283701d7a464d67293e862c.
+The PR's base branch is set to `release-26.05`, but this PR causes 1275 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-26.05`).
