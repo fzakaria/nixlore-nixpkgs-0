@@ -1,30 +1,27 @@
-From: "Tomodachi94" <tomodachi94@protonmail.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apache-orc: remove superfluous definition of CMAKE_BUILD_TYPE
-Date: Fri, 28 Aug 2026 18:07:25 +0000
-Message-ID: <557461.patch.92deb45f020b@nixpkgs.nixlore.dev>
-In-Reply-To: <557461@nixpkgs.nixlore.dev>
-References: <557461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinycast: init at 0.10.3-beta.72
+Date: Fri, 28 Aug 2026 18:08:17 +0000
+Message-ID: <557439.rc3882916885@nixpkgs.nixlore.dev>
+In-Reply-To: <557439.rc3882100264@nixpkgs.nixlore.dev>
+References: <557439@nixpkgs.nixlore.dev> <557439.rc3882100264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557461/commits/92deb45f020bb5fc41e22c8a81f5fdf8191f4ed7
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557439#discussion_r3882916885
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apache-orc/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/by-name/ti/tinycast/package.nix b/pkgs/by-name/ti/tinycast/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  pname = "tinycast";
+> +  inherit (sources) version;
+> +
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/abue-ammar/tinycast/releases/download/${sources.tag}/Tinycast-${sources.version}.dmg";
 
-diff --git a/pkgs/by-name/ap/apache-orc/package.nix b/pkgs/by-name/ap/apache-orc/package.nix
-index 215823a668ac..291eba91198b 100644
---- a/pkgs/by-name/ap/apache-orc/package.nix
-+++ b/pkgs/by-name/ap/apache-orc/package.nix
-@@ -59,7 +59,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   cmakeFlags = [
--    (lib.cmakeFeature "CMAKE_BUILD_TYPE" "Release")
-     (lib.cmakeBool "BUILD_JAVA" false)
-     (lib.cmakeBool "STOP_BUILD_ON_WARNING" false)
-     (lib.cmakeBool "INSTALL_VENDORED_LIBS" false)
+I don't see any reason not to if you can.
