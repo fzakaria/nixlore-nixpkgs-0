@@ -1,74 +1,59 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.snakemake-interface-storage-plugins: fix dependency list to match upstream pyproject.toml
-Date: Fri, 28 Aug 2026 19:47:43 +0000
-Message-ID: <557487.patch.d98bfa9f972c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.snakemake-interface-common: add missing packaging dependency
+Date: Fri, 28 Aug 2026 19:47:44 +0000
+Message-ID: <557487.patch.18716b11031c@nixpkgs.nixlore.dev>
 In-Reply-To: <557487@nixpkgs.nixlore.dev>
 References: <557487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557487/commits/d98bfa9f972c01230f724383885f9094543fcf7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557487/commits/18716b11031ccee7b0ecad72f3d1315f341885d4
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compared with upstream's pyproject.toml at the matching v4.4.1 tag
-(https://github.com/snakemake/snakemake-interface-storage-plugins/blob/main/pyproject.toml):
-humanfriendly, snakemake-interface-common, tenacity, throttler and
-wrapt are declared and used, matching the current nix dependency list
-exactly except for reretry, which is not listed upstream and is not
-imported anywhere in the source (verified via grep on the v4.4.1
-source tarball). Remove it.
+Compared against upstream's pyproject.toml at the matching v1.23.0 tag:
+dependencies = ["argparse-dataclass>=2.0.0", "ConfigArgParse>=1.7", "packaging >=24.0,<26.0"]
 
-reretry is still used by snakemake-storage-plugin-xrootd, so the
-reretry package itself is left in place.
+The in-tree patch (relax-packaging-dependency.patch, from upstream PR
+#89) only relaxes the version upper bound on packaging, it does not
+remove it as a dependency. `packaging` is genuinely imported by
+`snakemake_interface_common/__init__.py`, so add it to `dependencies`.
 
-Verified with `nix-build -A python3Packages.snakemake-interface-storage-plugins`
-and `nix-build -A python3Packages.snakemake` (its consumer).
+Also reviewed the remaining snakemake-interface-* packages against
+their respective upstream pyproject.toml files at the matching tags;
+their dependency lists already match upstream exactly:
+- snakemake-interface-executor-plugins (v9.4.0): snakemake-interface-common, throttler, argparse-dataclass
+- snakemake-interface-logger-plugins (v2.1.0): snakemake-interface-common
+- snakemake-interface-report-plugins (v1.3.0): snakemake-interface-common
+- snakemake-interface-scheduler-plugins (v2.0.2): snakemake-interface-common
+- snakemake-interface-storage-plugins: fixed in a previous commit
+
+Verified by building each snakemake-interface-* package plus their
+consumer python3Packages.snakemake.
 
 Assisted-by: Claude Sonnet 5 <noreply@anthropic.com>
 ---
- .../snakemake-interface-storage-plugins/default.nix             | 2 --
- .../python-modules/snakemake-storage-plugin-fs/default.nix      | 2 ++
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/snakemake-interface-common/default.nix       | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/snakemake-interface-storage-plugins/default.nix b/pkgs/development/python-modules/snakemake-interface-storage-plugins/default.nix
-index 8b3f8c5f94ea..51eecb1406c0 100644
---- a/pkgs/development/python-modules/snakemake-interface-storage-plugins/default.nix
-+++ b/pkgs/development/python-modules/snakemake-interface-storage-plugins/default.nix
-@@ -8,7 +8,6 @@
- 
+diff --git a/pkgs/development/python-modules/snakemake-interface-common/default.nix b/pkgs/development/python-modules/snakemake-interface-common/default.nix
+index 11eafb41897a..6d75761241a1 100644
+--- a/pkgs/development/python-modules/snakemake-interface-common/default.nix
++++ b/pkgs/development/python-modules/snakemake-interface-common/default.nix
+@@ -10,6 +10,7 @@
    # dependencies
-   humanfriendly,
--  reretry,
-   snakemake-interface-common,
-   tenacity,
-   throttler,
-@@ -40,7 +39,6 @@ buildPythonPackage (finalAttrs: {
- 
-   dependencies = [
-     humanfriendly
--    reretry
-     snakemake-interface-common
-     tenacity
-     throttler
-diff --git a/pkgs/development/python-modules/snakemake-storage-plugin-fs/default.nix b/pkgs/development/python-modules/snakemake-storage-plugin-fs/default.nix
-index 96bcb3fc30fc..766cb526b4e1 100644
---- a/pkgs/development/python-modules/snakemake-storage-plugin-fs/default.nix
-+++ b/pkgs/development/python-modules/snakemake-storage-plugin-fs/default.nix
-@@ -9,6 +9,7 @@
-   # dependencies
-   snakemake-interface-common,
-   snakemake-interface-storage-plugins,
-+  reretry,
-   sysrsync,
+   argparse-dataclass,
+   configargparse,
++  packaging,
  
    # tests
-@@ -35,6 +36,7 @@ buildPythonPackage (finalAttrs: {
+   pytestCheckHook,
+@@ -48,6 +49,7 @@ buildPythonPackage (finalAttrs: {
+   dependencies = [
+     argparse-dataclass
+     configargparse
++    packaging
    ];
  
-   dependencies = [
-+    reretry
-     snakemake-interface-common
-     snakemake-interface-storage-plugins
-     sysrsync
+   pythonImportsCheck = [ "snakemake_interface_common" ];
