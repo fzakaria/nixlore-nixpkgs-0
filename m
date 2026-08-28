@@ -1,15 +1,15 @@
-From: "deftdawg" <deftdawg@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliproxyapi: init at 6.5.54
-Date: Fri, 21 Aug 2026 12:35:11 +0000
-Message-ID: <468983.closed.1787315711@nixpkgs.nixlore.dev>
-In-Reply-To: <468983@nixpkgs.nixlore.dev>
-References: <468983@nixpkgs.nixlore.dev>
+Subject: Re: pkgs/types: Generic types should not require a pkgs instance
+Date: Fri, 28 Aug 2026 14:05:23 +0000
+Message-ID: <468919.c5453489401@nixpkgs.nixlore.dev>
+In-Reply-To: <468919@nixpkgs.nixlore.dev>
+References: <468919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/468983
-X-GitHub-Login: deftdawg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/468919#issuecomment-5453489401
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed in #470842
