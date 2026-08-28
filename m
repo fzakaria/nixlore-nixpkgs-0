@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asynch: init at 0.3.1
-Date: Fri, 28 Aug 2026 00:49:35 +0000
-Message-ID: <536995.rc3877000612@nixpkgs.nixlore.dev>
-In-Reply-To: <536995.patch.512c024af10f@nixpkgs.nixlore.dev>
-References: <536995@nixpkgs.nixlore.dev> <536995.patch.512c024af10f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.native-sparse-attention-pytorch: init at 0.2.3
+Date: Fri, 28 Aug 2026 00:50:13 +0000
+Message-ID: <536962.rc3877003890@nixpkgs.nixlore.dev>
+In-Reply-To: <536962.patch.9a82ffe0baf2@nixpkgs.nixlore.dev>
+References: <536962@nixpkgs.nixlore.dev> <536962.patch.9a82ffe0baf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536995#discussion_r3877000612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536962#discussion_r3877003890
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/asynch/default.nix b/pkgs/development/python-modules/asynch/default.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/development/python-modules/native-sparse-attention-pytorch/default.nix b/pkgs/development/python-modules/native-sparse-attention-pytorch/default.nix
+> @@ -0,0 +1,74 @@
 > [...]
-> +  pythonRelaxDeps = [ "pytz" ];
-> +
-> +  optional-dependencies = {
-> +    compression = [
-> +      clickhouse-cityhash
+> +      wandb
+> +    ];
+> +    test = [
+> +      pytest
+> +      tqdm
 > +    ];
 > +  };
 > +
 
-We want to fetch from GitHub to run these tests https://github.com/long2ice/asynch/tree/dev/tests
+```suggestion
+```
+I do not think we need those. We often skip test only or development deps that are not very likely to be used by other packages.
