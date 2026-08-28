@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wtf: 0.5.7 -> 0.5.8
-Date: Fri, 28 Aug 2026 09:19:15 +0000
-Message-ID: <557320.patch.c44e2e9bc38b@nixpkgs.nixlore.dev>
-In-Reply-To: <557320@nixpkgs.nixlore.dev>
-References: <557320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gelly: 1.10.0 -> 1.11.0
+Date: Fri, 28 Aug 2026 09:22:50 +0000
+Message-ID: <557319.r5049745958@nixpkgs.nixlore.dev>
+In-Reply-To: <557319@nixpkgs.nixlore.dev>
+References: <557319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557320/commits/c44e2e9bc38b1772567a8001d78a167f00b99540
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557319#pullrequestreview-5049745958
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wt/wtf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/wt/wtf/package.nix b/pkgs/by-name/wt/wtf/package.nix
-index 18d5bf31f71e..9336b0fe74ea 100644
---- a/pkgs/by-name/wt/wtf/package.nix
-+++ b/pkgs/by-name/wt/wtf/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wtf";
--  version = "0.5.7";
-+  version = "0.5.8";
- 
-   src = fetchFromGitHub {
-     owner = "0vercl0k";
-     repo = "wtf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lfPx9RQEW457VQkDbvu/D9EFZrdNLz2ToQ9dfa7+tzY=";
-+    hash = "sha256-d2Gh70FG3maAZ9JV6AxH0Jkm5Eb2hONw5236AqPUBFY=";
-   };
- 
-   nativeBuildInputs = [
+Ah, doesn't build because it now needs `rustc 1.96.0` due to the `kstring` dependency.
