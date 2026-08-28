@@ -1,23 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] font-manager: fix build issue
-Date: Fri, 28 Aug 2026 13:29:31 +0000
-Message-ID: <557155.rc3880966515@nixpkgs.nixlore.dev>
-In-Reply-To: <557155.patch.0658f7b584ac@nixpkgs.nixlore.dev>
-References: <557155@nixpkgs.nixlore.dev> <557155.patch.0658f7b584ac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.licenses: drop gfl in favor of `lppl13c`
+Date: Fri, 28 Aug 2026 13:29:42 +0000
+Message-ID: <557118.r5051535058@nixpkgs.nixlore.dev>
+In-Reply-To: <557118@nixpkgs.nixlore.dev>
+References: <557118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557155#discussion_r3880966515
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557118#pullrequestreview-5051535058
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/font-manager/package.nix b/pkgs/by-name/fo/font-manager/package.nix
-> @@ -41,12 +41,14 @@ stdenv.mkDerivation (finalAttrs: {
->    };
->  
->    patches = [
-> -    # TODO: drop this patch when updating beyond version 0.9.4
-> +    # TODO: drop these patches when updating beyond version 0.9.4
-
-Not quite true, since the new patch is not yet merged.
+Is this necessary?  Even if they two licenses are legally equivalent, the non-legally binding addition is a part of the license, right?  I'm not totally against it in the name of simplicity, but wanted to put this out there.
