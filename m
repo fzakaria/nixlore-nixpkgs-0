@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "marrobHD" <marrobHD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] visidata: 3.3 -> 3.4
-Date: Fri, 28 Aug 2026 05:48:38 +0000
-Message-ID: <556896.c5448950685@nixpkgs.nixlore.dev>
-In-Reply-To: <556896@nixpkgs.nixlore.dev>
-References: <556896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] materia-theme: reinit without gtk-engine-murrine
+Date: Fri, 28 Aug 2026 06:06:40 +0000
+Message-ID: <556957.c5449071938@nixpkgs.nixlore.dev>
+In-Reply-To: <556957@nixpkgs.nixlore.dev>
+References: <556957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556896#issuecomment-5448950685
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556957#issuecomment-5449071938
+X-GitHub-Login: marrobHD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird, vectorcode seems to succeed on Hydra?
+I applied the review feedback :)
