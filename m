@@ -1,15 +1,32 @@
-From: "Abdillah" <Abdillah@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/27] COSMIC stable 1.6.0
-Date: Thu, 27 Aug 2026 21:09:50 +0000
-Message-ID: <554099.c5445256726@nixpkgs.nixlore.dev>
-In-Reply-To: <554099@nixpkgs.nixlore.dev>
-References: <554099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ib-async: init at 2.1.0, aeventkit: init at 2.1.0
+Date: Fri, 28 Aug 2026 00:03:38 +0000
+Message-ID: <554478.rc3876792119@nixpkgs.nixlore.dev>
+In-Reply-To: <554478.rc3872033264@nixpkgs.nixlore.dev>
+References: <554478@nixpkgs.nixlore.dev> <554478.rc3872033264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554099#issuecomment-5445256726
-X-GitHub-Login: Abdillah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554478#discussion_r3876792119
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will this PR be backported or we must wait for new NixOS release?
+> diff --git a/pkgs/development/python-modules/ib-async/default.nix b/pkgs/development/python-modules/ib-async/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +  build-system = [ poetry-core ];
+> +  dependencies = [
+> +    aeventkit
+> +    nest-asyncio
+> +    tzdata_2025_3
+> +  ];
+> +
+
+```suggestion
+
+  # require a running service
+  doCheck = false;
+
+```
