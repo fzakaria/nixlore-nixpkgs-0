@@ -1,47 +1,87 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.snakemake: update dependencies to what upstream uses
-Date: Fri, 28 Aug 2026 19:47:40 +0000
-Message-ID: <557487@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.snakemake: fix dependency list to match upstream pyproject.toml
+Date: Fri, 28 Aug 2026 19:47:41 +0000
+Message-ID: <557487.patch.52f572529a74@nixpkgs.nixlore.dev>
+In-Reply-To: <557487@nixpkgs.nixlore.dev>
+References: <557487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557487/commits/52f572529a74e05c272fb1256b5f64076781602f
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Compared the runtime dependencies declared in package.nix against
+snakemake's own pyproject.toml (checked at the matching v9.23.1 tag):
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- Add missing dependencies that are actually imported: platformdirs
+  (replaces the removed appdirs usage, code now imports
+  `from platformdirs import AppDirs`), dpath, packaging and referencing.
+- Remove unused dependencies that are not imported anywhere in the
+  source: appdirs, datrie, reretry, stopit and toposort. Notably,
+  stopit is currently marked broken on python3.14, which made the
+  package fail to evaluate; removing this unused dependency fixes
+  that.
+- Relax the docutils version constraint via pythonRelaxDeps, since
+  nixpkgs' docutils (0.23) is newer than upstream's pinned
+  `<0.23,>=0.20` range, which otherwise fails pythonRuntimeDepsCheck.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+Verified with `nix-build -A python3Packages.snakemake` and running
+`snakemake --version`.
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Sonnet 5 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557487
-base-commit: f3aa7d3d72c2bc66e0f30f4262d7ec2e33c9eab2
+ pkgs/by-name/sn/snakemake/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/sn/snakemake/package.nix b/pkgs/by-name/sn/snakemake/package.nix
+index d3fd4a7a9acb..dbad1dead0c6 100644
+--- a/pkgs/by-name/sn/snakemake/package.nix
++++ b/pkgs/by-name/sn/snakemake/package.nix
+@@ -36,28 +36,30 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   build-system = with python3Packages; [ setuptools-scm ];
+ 
+   pythonRelaxDeps = [
++    "docutils"
+     "packaging"
+     "sqlmodel"
+   ];
+   dependencies = with python3Packages; [
+-    appdirs
+     conda-inject
+     configargparse
+     connection-pool
+-    datrie
+     docutils
++    dpath
+     gitpython
+     humanfriendly
+     immutables
+     jinja2
+     jsonschema
+     nbformat
++    packaging
++    platformdirs
+     psutil
+     pulp
+     pygments
+     pyyaml
++    referencing
+     requests
+-    reretry
+     smart-open
+     snakemake-interface-common
+     snakemake-interface-executor-plugins
+@@ -66,11 +68,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     snakemake-interface-scheduler-plugins
+     snakemake-interface-storage-plugins
+     sqlmodel
+-    stopit
+     tabulate
+     tenacity
+     throttler
+-    toposort
+     wrapt
+     yte
+   ];
