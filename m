@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.vancluever_acme: 2.48.3 -> 3.0.0
-Date: Fri, 28 Aug 2026 03:32:36 +0000
-Message-ID: <557237.merged.1787887956@nixpkgs.nixlore.dev>
-In-Reply-To: <557237@nixpkgs.nixlore.dev>
-References: <557237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/cockpit-zfs: init
+Date: Fri, 28 Aug 2026 03:44:15 +0000
+Message-ID: <557236.c5448130198@nixpkgs.nixlore.dev>
+In-Reply-To: <557236@nixpkgs.nixlore.dev>
+References: <557236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557237
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557236#issuecomment-5448130198
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce00dede674e200ecfc710ddefec7fee38daa128.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7470
