@@ -1,200 +1,263 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/82] trurl: fix build w/ glibc-2.44
-Date: Fri, 28 Aug 2026 17:11:03 +0000
-Message-ID: <557451.patch.ac80cd0e9557@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/82] dragmap: drop
+Date: Fri, 28 Aug 2026 17:11:04 +0000
+Message-ID: <557451.patch.829921e643c2@nixpkgs.nixlore.dev>
 In-Reply-To: <557451@nixpkgs.nixlore.dev>
 References: <557451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451/commits/ac80cd0e95571b5427d70234a8e9ea4caa185498
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451/commits/829921e643c27178cd565b76ef0e3df44f0e28af
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/344213650
----
- ...build-constify-strchr-memchr-results.patch | 146 ++++++++++++++++++
- pkgs/by-name/tr/trurl/package.nix             |   9 +-
- 2 files changed, 154 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/tr/trurl/0001-build-constify-strchr-memchr-results.patch
+Failing Hydra build: https://hydra.nixos.org/build/344145730
 
-diff --git a/pkgs/by-name/tr/trurl/0001-build-constify-strchr-memchr-results.patch b/pkgs/by-name/tr/trurl/0001-build-constify-strchr-memchr-results.patch
-new file mode 100644
-index 000000000000..eb43174b2f28
---- /dev/null
-+++ b/pkgs/by-name/tr/trurl/0001-build-constify-strchr-memchr-results.patch
-@@ -0,0 +1,146 @@
-+From f081fc506e0e53f671f02ebac8b324f3fd421ee8 Mon Sep 17 00:00:00 2001
-+From: Viktor Szakats <commit@vsz.me>
-+Date: Sun, 1 Mar 2026 11:39:41 +0100
-+Subject: [PATCH] build: constify `strchr()`/`memchr()` results
-+
-+To fix building with glibc-2.43.
-+(also seen with gcc 16 on Fedora rawhide/f44)
-+
-+Also:
-+- scope a variable while there.
-+- fix altering the const format buffer on bad syntax.
-+
-+Reported-by: Gustavo Costa
-+Fixes #430
-+Reported-by: Michael Ablassmeier
-+Fixes #431
-+
-+Closes #432
-+---
-+ trurl.c | 37 +++++++++++++++++++------------------
-+ 1 file changed, 19 insertions(+), 18 deletions(-)
-+
-+diff --git a/trurl.c b/trurl.c
-+index b5a716c..d150a93 100644
-+--- a/trurl.c
-++++ b/trurl.c
-+@@ -483,7 +483,7 @@ static void pathadd(struct option *o, const char *path)
-+ 
-+ static char *encodeassign(const char *query)
-+ {
-+-  char *p = strchr(query, '=');
-++  const char *p = strchr(query, '=');
-+   char *urle;
-+   if(p) {
-+     /* URL encode the left and the right side of the '=' separately */
-+@@ -600,7 +600,7 @@ static int getarg(struct option *o,
-+     gap = false;
-+   }
-+   else if((flag[0] == '-') && (flag[1] == '-')) {
-+-    char *equals = strchr(&flag[2], '=');
-++    const char *equals = strchr(&flag[2], '=');
-+     if(equals) {
-+       arg = (char *)&equals[1];
-+       gap = false;
-+@@ -861,9 +861,10 @@ static void get(struct option *o, CURLU *uh)
-+       else {
-+         /* this is meant as a variable to output */
-+         const char *start = ptr;
-+-        char *end;
-+-        char *cl;
-++        const char *end;
-++        const char *cl;
-+         size_t vlen;
-++        size_t badlen = 0;
-+         bool isquery = false;
-+         bool queryall = false;
-+         bool strict = false; /* strict mode, fail on URL decode problems */
-+@@ -923,7 +924,7 @@ static void get(struct option *o, CURLU *uh)
-+             else {
-+               /* syntax error */
-+               vlen = 0;
-+-              end[1] = '\0';
-++              badlen = end - start + 1;
-+             }
-+             break;
-+           }
-+@@ -938,7 +939,7 @@ static void get(struct option *o, CURLU *uh)
-+                    queryall);
-+         }
-+         else if(!vlen)
-+-          errorf(o, ERROR_GET, "Bad --get syntax: %s", start);
-++          errorf(o, ERROR_GET, "Bad --get syntax: %.*s", (int)badlen, start);
-+         else if(!strncmp(ptr, "url", vlen))
-+           showurl(stream, o, mods, uh);
-+         else {
-+@@ -1022,7 +1023,7 @@ static void get(struct option *o, CURLU *uh)
-+ static const struct var *setone(CURLU *uh, const char *setline,
-+                                 struct option *o)
-+ {
-+-  char *ptr = strchr(setline, '=');
-++  const char *ptr = strchr(setline, '=');
-+   const struct var *v = NULL;
-+   if(ptr && (ptr > setline)) {
-+     size_t vlen = ptr - setline;
-+@@ -1269,9 +1270,9 @@ static bool trim(struct option *o)
-+           inslen--;
-+       }
-+ 
-+-      for(i = 0 ; i < nqpairs; i++) {
-+-        char *q = qpairs[i].str;
-+-        char *sep = strchr(q, '=');
-++      for(i = 0; i < nqpairs; i++) {
-++        const char *q = qpairs[i].str;
-++        const char *sep = strchr(q, '=');
-+         size_t qlen;
-+         if(sep)
-+           qlen = sep - q;
-+@@ -1546,10 +1547,9 @@ static bool extractqpairs(CURLU *uh, struct option *o)
-+   /* extract the query */
-+   if(!curl_url_get(uh, CURLUPART_QUERY, &q, 0)) {
-+     char *p = q;
-+-    char *amp;
-+     while(*p) {
-+       size_t len;
-+-      amp = strchr(p, o->qsep[0]);
-++      char *amp = strchr(p, o->qsep[0]);
-+       if(!amp)
-+         len = strlen(p);
-+       else
-+@@ -1684,7 +1684,7 @@ static char *canonical_path(const char *path)
-+ {
-+   /* split the path per slash, URL decode + encode, then put together again */
-+   size_t len = strlen(path);
-+-  char *sl;
-++  const char *sl;
-+   char *dupe = NULL;
-+ 
-+   do {
-+@@ -1810,7 +1810,8 @@ static void singleurl(struct option *o,
-+       size_t plen;
-+       const char *w;
-+       size_t wlen;
-+-      char *sep;
-++      const char *sep;
-++      char *sepw;
-+       bool urlencode = true;
-+       const struct var *v;
-+ 
-+@@ -1852,10 +1853,10 @@ static void singleurl(struct option *o,
-+         w = iinfo->ptr;
-+       }
-+ 
-+-      sep = strchr(w, ' ');
-+-      if(sep) {
-+-        wlen = sep - w;
-+-        iinfo->ptr = sep + 1; /* next word is here */
-++      sepw = strchr(w, ' ');
-++      if(sepw) {
-++        wlen = sepw - w;
-++        iinfo->ptr = sepw + 1; /* next word is here */
-+       }
-+       else {
-+         /* last word */
-+-- 
-+2.54.0
-+
-diff --git a/pkgs/by-name/tr/trurl/package.nix b/pkgs/by-name/tr/trurl/package.nix
-index 5cddcd00a35e..bd2e932fd697 100644
---- a/pkgs/by-name/tr/trurl/package.nix
-+++ b/pkgs/by-name/tr/trurl/package.nix
-@@ -6,7 +6,6 @@
-   curl,
-   python3,
-   perl,
--  trurl,
-   versionCheckHook,
- }:
- 
-@@ -22,6 +21,14 @@ stdenv.mkDerivation rec {
-   };
- 
-   patches = [
-+    # fix build w/ glibc-2.44
-+    # https://github.com/curl/trurl/commit/6e1479cc3bdece8d9a7602e6f8f799305d5a5b7d, but rebased
-+    ./0001-build-constify-strchr-memchr-results.patch
-+    (fetchpatch {
-+      url = "https://github.com/curl/trurl/commit/b3c2faf7ee519e4686248957ee079a2452741d61.patch";
-+      hash = "sha256-khA77XHPVF+2Vn492UuPrhVAEUijRBA2P8lvPlKYSQM=";
-+    })
-+
-     (fetchpatch {
-       url = "https://github.com/curl/trurl/commit/f22a2c45956f35702e437fb83ac05376f1956ec5.patch";
-       hash = "sha256-7CkUs5tMk77WKc7SlgE2NslHtU5cViKSGhHj3IBlpWo=";
+Repo is archived as well.
+---
+ .../dr/dragmap/boost-iterator-range.patch     | 12 ---
+ pkgs/by-name/dr/dragmap/cstdint.patch         | 73 -----------------
+ pkgs/by-name/dr/dragmap/getHostVersion.patch  | 11 ---
+ pkgs/by-name/dr/dragmap/package.nix           | 82 -------------------
+ pkgs/by-name/dr/dragmap/stdio-pclose.patch    | 12 ---
+ pkgs/top-level/aliases.nix                    |  1 +
+ 6 files changed, 1 insertion(+), 190 deletions(-)
+ delete mode 100644 pkgs/by-name/dr/dragmap/boost-iterator-range.patch
+ delete mode 100644 pkgs/by-name/dr/dragmap/cstdint.patch
+ delete mode 100644 pkgs/by-name/dr/dragmap/getHostVersion.patch
+ delete mode 100644 pkgs/by-name/dr/dragmap/package.nix
+ delete mode 100644 pkgs/by-name/dr/dragmap/stdio-pclose.patch
+
+diff --git a/pkgs/by-name/dr/dragmap/boost-iterator-range.patch b/pkgs/by-name/dr/dragmap/boost-iterator-range.patch
+deleted file mode 100644
+index bd70eab43f49..000000000000
+--- a/pkgs/by-name/dr/dragmap/boost-iterator-range.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/src/lib/map/Mapper.cpp b/src/lib/map/Mapper.cpp
+-index 6eaa2c5..781988c 100644
+---- a/src/lib/map/Mapper.cpp
+-+++ b/src/lib/map/Mapper.cpp
+-@@ -22,6 +22,7 @@
+- //#include "common/Crc32Hw.hpp"
+- #include "common/DragenLogger.hpp"
+- #include "map/Mapper.hpp"
+-+#include <boost/range/iterator_range.hpp>
+- 
+- namespace dragenos {
+- namespace map {
+diff --git a/pkgs/by-name/dr/dragmap/cstdint.patch b/pkgs/by-name/dr/dragmap/cstdint.patch
+deleted file mode 100644
+index 6004510d2999..000000000000
+--- a/pkgs/by-name/dr/dragmap/cstdint.patch
++++ /dev/null
+@@ -1,73 +0,0 @@
+-diff --git a/src/include/map/SeedPosition.hpp b/src/include/map/SeedPosition.hpp
+-index 30a7d47..c05af16 100644
+---- a/src/include/map/SeedPosition.hpp
+-+++ b/src/include/map/SeedPosition.hpp
+-@@ -16,6 +16,7 @@
+- #define MAP_SEED_POSITION_HPP
+- 
+- #include <ostream>
+-+#include <cstdint>
+- 
+- #include "sequences/Seed.hpp"
+- 
+-diff --git a/src/include/sequences/Read.hpp b/src/include/sequences/Read.hpp
+-index 460c1cb..c7ff619 100644
+---- a/src/include/sequences/Read.hpp
+-+++ b/src/include/sequences/Read.hpp
+-@@ -16,6 +16,7 @@
+- #define SEQUENCES_READ_HPP
+- 
+- #include <iostream>
+-+#include <cstdint>
+- #include <string>
+- #include <vector>
+- 
+-diff --git a/src/include/sequences/Seed.hpp b/src/include/sequences/Seed.hpp
+-index a242153..dd4d23b 100644
+---- a/src/include/sequences/Seed.hpp
+-+++ b/src/include/sequences/Seed.hpp
+-@@ -16,6 +16,7 @@
+- #define SEQUENCES_SEED_HPP
+- 
+- #include <ostream>
+-+#include <cstdint>
+- #include <vector>
+- 
+- #include "sequences/Read.hpp"
+-diff --git a/src/lib/sequences/tests/unit/CrcHasherMocks.hpp b/src/lib/sequences/tests/unit/CrcHasherMocks.hpp
+-index 1866be7..5d9b7d7 100644
+---- a/src/lib/sequences/tests/unit/CrcHasherMocks.hpp
+-+++ b/src/lib/sequences/tests/unit/CrcHasherMocks.hpp
+-@@ -2,6 +2,7 @@
+- 
+- #include <array>
+- #include <cassert>
+-+#include <cstdint>
+- #include <cstdlib>
+- #include <string>
+- 
+-diff --git a/stubs/dragen/src/host/dragen_api/read_group_list.hpp b/stubs/dragen/src/host/dragen_api/read_group_list.hpp
+-index eefb9ae..623a77f 100644
+---- a/stubs/dragen/src/host/dragen_api/read_group_list.hpp
+-+++ b/stubs/dragen/src/host/dragen_api/read_group_list.hpp
+-@@ -14,6 +14,7 @@
+- #define __READ_GROUP_LIST_HPP__
+- 
+- #include "dragen_exception.hpp"
+-+#include <cstdint>
+- class ReadGroupList {
+- public:
+-   const std::string &getReadGroupName(const uint16_t idx) const {
+-
+-diff --git a/stubs/dragen/src/host/metrics/public/run_stats.hpp b/stubs/dragen/src/host/metrics/public/run_stats.hpp
+-index 998fe4e..9561b0b 100644
+---- a/stubs/dragen/src/host/metrics/public/run_stats.hpp
+-+++ b/stubs/dragen/src/host/metrics/public/run_stats.hpp
+-@@ -10,6 +10,7 @@
+- #include <string>
+- #include <vector>
+- #include <memory>
+-+#include <cstdint>
+- //
+- // RP: HA! HA! HA! That's what you get when you write code logging to cout all
+- // over the place!
+diff --git a/pkgs/by-name/dr/dragmap/getHostVersion.patch b/pkgs/by-name/dr/dragmap/getHostVersion.patch
+deleted file mode 100644
+index ba769c9b09a3..000000000000
+--- a/pkgs/by-name/dr/dragmap/getHostVersion.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff --git a/thirdparty/dragen/src/common/hash_generation/gen_hash_table.c b/thirdparty/dragen/src/common/hash_generation/gen_hash_table.c
+-index cdca3df..5a55699 100644
+---- a/thirdparty/dragen/src/common/hash_generation/gen_hash_table.c
+-+++ b/thirdparty/dragen/src/common/hash_generation/gen_hash_table.c
+-@@ -249,7 +249,7 @@ void setDefaultHashParams(hashTableConfig_t* defConfig, const char* destDir, Has
+-     free(dir);
+-   }
+-
+--  defConfig->hostVersion = (char*)getHostVersion(0);
+-+  defConfig->hostVersion = (char*)getHostVersion();
+- }
+diff --git a/pkgs/by-name/dr/dragmap/package.nix b/pkgs/by-name/dr/dragmap/package.nix
+deleted file mode 100644
+index 8f554102db65..000000000000
+--- a/pkgs/by-name/dr/dragmap/package.nix
++++ /dev/null
+@@ -1,82 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  boost,
+-  gtest,
+-  zlib,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "dragmap";
+-  version = "1.3.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "Illumina";
+-    repo = "DRAGMAP";
+-    tag = finalAttrs.version;
+-    fetchSubmodules = true;
+-    hash = "sha256-f1jsOErriS1I/iUS4CzJ3+Dz8SMUve/ccb3KaE+L7U8=";
+-  };
+-
+-  nativeBuildInputs = [ boost ];
+-  buildInputs = [
+-    gtest
+-    zlib
+-  ];
+-
+-  # Latest boost do not need system as a linking flag
+-  postPatch = ''
+-    sed -i 's/system filesystem/filesystem/' config.mk
+-  '';
+-
+-  patches = [
+-    # getHostVersion use an empty parameter list. This is now an error for GC
+-    ./getHostVersion.patch
+-
+-    # pclose is called on a NULL value. This is no longer allowed since
+-    #  https://github.com/bminor/glibc/commit/64b1a44183a3094672ed304532bedb9acc707554
+-    ./stdio-pclose.patch
+-
+-    # Add missing include cstdint.  Upstream does not accept PR. Issue opened at
+-    # https://github.com/Illumina/DRAGMAP/issues/63
+-    ./cstdint.patch
+-
+-    # Missing import in Mapper.cpp
+-    # Issue opened upstream https://github.com/Illumina/DRAGMAP/pull/66
+-    ./boost-iterator-range.patch
+-  ];
+-
+-  env = {
+-    GTEST_INCLUDEDIR = "${gtest.dev}/include";
+-    CPPFLAGS = "-I ${boost.dev}/include";
+-    LDFLAGS = "-L ${boost.out}/lib";
+-  };
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/bin
+-    cp build/release/dragen-os $out/bin/
+-
+-    runHook postInstall
+-  '';
+-
+-  # Tests are launched by default from makefile
+-  doCheck = false;
+-
+-  meta = {
+-    description = "Open Source version of Dragen mapper for genomics";
+-    mainProgram = "dragen-os";
+-    longDescription = ''
+-      DRAGMAP is an open-source software implementation of the DRAGEN mapper,
+-      which the Illumina team created to produce the same results as their
+-      proprietary DRAGEN hardware.
+-    '';
+-    homepage = "https://github.com/Illumina/DRAGMAP";
+-    changelog = "https://github.com/Illumina/DRAGMAP/releases/tag/${finalAttrs.version}";
+-    license = lib.licenses.gpl3;
+-    platforms = [ "x86_64-linux" ];
+-    maintainers = with lib.maintainers; [ apraga ];
+-  };
+-})
+diff --git a/pkgs/by-name/dr/dragmap/stdio-pclose.patch b/pkgs/by-name/dr/dragmap/stdio-pclose.patch
+deleted file mode 100644
+index 74e8d57e9fa5..000000000000
+--- a/pkgs/by-name/dr/dragmap/stdio-pclose.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/stubs/dragen/src/host/infra/linux/infra_linux_utils.cpp b/stubs/dragen/src/host/infra/linux/infra_linux_utils.cpp
+-index cd02cd4..c26e9cf 100644
+---- a/stubs/dragen/src/host/infra/linux/infra_linux_utils.cpp
+-+++ b/stubs/dragen/src/host/infra/linux/infra_linux_utils.cpp
+-@@ -57,7 +57,6 @@ int GetDmiValue(const std::string& label, std::string& value)
+-   FILE* dmiOutput = popen("sudo /usr/sbin/dmidecode -t 2", "r");
+-   if (dmiOutput == NULL) {
+-     perror("dmidecode popen");
+--    pclose(dmiOutput);
+-     return -1;
+-   }
+- 
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 79b886d1de47..f6d9491bcce4 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -722,6 +722,7 @@ mapAliases {
+   dotnetfx40 = throw "'dotnetfx40' has been removed because it was unmaintained in Nixpkgs"; # Added 2026-01-27
+   dotty = throw "'dotty' has been renamed to/replaced by 'scala_3'"; # Converted to throw 2025-10-27
+   dovecot_fts_xapian = throw "'dovecot_fts_xapian' has been removed because it was unmaintained in Nixpkgs. Consider using dovecot-fts-flatcurve instead"; # Added 2025-08-16
++  dragmap = throw "'dragmap' doesn't build with latest glibc anymore and upstream repo is archived"; # Added 2026-09-03
+   drone-runner-exec = throw "'drone-runner-exec' has been removed as it was deprecated and archived upstream."; # Added 2026-07-20
+   dsd = throw "dsd has been removed, as it was broken and lack of upstream maintenance"; # Added 2025-08-25
+   dtv-scan-tables_linuxtv = throw "'dtv-scan-tables_linuxtv' has been renamed to/replaced by 'dtv-scan-tables'"; # Converted to throw 2025-10-27
