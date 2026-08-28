@@ -1,15 +1,28 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] radicle-node{,-unstable}: 1.10.1 -> 1.10.2
-Date: Fri, 28 Aug 2026 21:41:13 +0000
-Message-ID: <557521.c5458055732@nixpkgs.nixlore.dev>
-In-Reply-To: <557521@nixpkgs.nixlore.dev>
-References: <557521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/cockpit-zfs: init
+Date: Fri, 28 Aug 2026 21:46:13 +0000
+Message-ID: <557236.rc3884255255@nixpkgs.nixlore.dev>
+In-Reply-To: <557236.patch.bdfbbaafa700@nixpkgs.nixlore.dev>
+References: <557236@nixpkgs.nixlore.dev> <557236.patch.bdfbbaafa700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557521#issuecomment-5458055732
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557236#discussion_r3884255255
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nrgha: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/33213505032
+> diff --git a/nixos/tests/cockpit-zfs.nix b/nixos/tests/cockpit-zfs.nix
+> @@ -0,0 +1,257 @@
+> [...]
+> +        "zpool create ${pool} /dev/vdb1",
+> +        "zfs create ${pool}/data",
+> +        "zfs create ${pool}/data/important",
+> +        "udevadm settle",
+> +    )
+> +
+> +    client.wait_until_succeeds("curl -k https://server:7890 -o /dev/stderr")
+> +    print(client.succeed("whoami"))
+
+```suggestion
+```
