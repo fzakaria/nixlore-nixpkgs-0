@@ -1,62 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.urllib3-future: migrate to finalAttrs
-Date: Fri, 28 Aug 2026 21:14:01 +0000
-Message-ID: <557514.patch.8bd621f5becb@nixpkgs.nixlore.dev>
-In-Reply-To: <557514@nixpkgs.nixlore.dev>
-References: <557514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coroot: 1.24.5 -> 1.25.0
+Date: Fri, 28 Aug 2026 21:16:04 +0000
+Message-ID: <557308.c5457842732@nixpkgs.nixlore.dev>
+In-Reply-To: <557308@nixpkgs.nixlore.dev>
+References: <557308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557514/commits/8bd621f5becb8d4748e5ce6404861883efd08a45
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557308#issuecomment-5457842732
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/urllib3-future/default.nix          | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/urllib3-future/default.nix b/pkgs/development/python-modules/urllib3-future/default.nix
-index e085ec6503eb..13bdfbb41990 100644
---- a/pkgs/development/python-modules/urllib3-future/default.nix
-+++ b/pkgs/development/python-modules/urllib3-future/default.nix
-@@ -23,7 +23,7 @@
-   zstandard,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "urllib3-future";
-   version = "2.24.905";
-   pyproject = true;
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "jawah";
-     repo = "urllib3.future";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-sdskb+LdOdLXavDlXJWmIJxLD698jcccGbToah3jLxA=";
-   };
- 
-@@ -75,7 +75,7 @@ buildPythonPackage rec {
-     tornado
-     trustme
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
- 
-   pytestFlags = [
-     "-Wignore::pytest.PytestRemovedIn10Warning"
-@@ -87,10 +87,10 @@ buildPythonPackage rec {
-   ];
- 
-   meta = {
--    changelog = "https://github.com/jawah/urllib3.future/blob/${src.tag}/CHANGES.rst";
-+    changelog = "https://github.com/jawah/urllib3.future/blob/${finalAttrs.src.tag}/CHANGES.rst";
-     description = "Powerful HTTP 1.1, 2, and 3 client with both sync and async interfaces";
-     homepage = "https://github.com/jawah/urllib3.future";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ dotlambda ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 557308`
+Commit: [`134bbbe3f785b98f89c20f09726343bc64c35ca1`](https://github.com/NixOS/nixpkgs/commit/134bbbe3f785b98f89c20f09726343bc64c35ca1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/134bbbe3f785b98f89c20f09726343bc64c35ca1..pull/557308/head))
+Merge: [`893630132a43847148a27e48258570ccc78ab78b`](https://github.com/NixOS/nixpkgs/commit/893630132a43847148a27e48258570ccc78ab78b)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/33210757553/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- coroot
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- coroot
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- coroot
