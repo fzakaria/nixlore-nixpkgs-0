@@ -1,24 +1,47 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "DmitrySkibitsky" <DmitrySkibitsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] treewide: remove some superfluous definitions of CMAKE_BUILD_TYPE (just the trivial CMAKE_BUILD_TYPE=Release case)
-Date: Fri, 28 Aug 2026 18:51:53 +0000
-Message-ID: <557230.rc3883206904@nixpkgs.nixlore.dev>
-In-Reply-To: <557230.r5054115631@nixpkgs.nixlore.dev>
-References: <557230@nixpkgs.nixlore.dev> <557230.r5054115631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] warp-terminal: 0.2026.09.09.08.26.stable_02 -> 0.2026.09.16.08.27.stable_02
+Date: Fri, 28 Aug 2026 18:52:52 +0000
+Message-ID: <557470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557230#discussion_r3883206904
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557470
+X-GitHub-Login: DmitrySkibitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ae/aeron-cpp/package.nix b/pkgs/by-name/ae/aeron-cpp/package.nix
-> @@ -75,7 +75,6 @@ stdenv.mkDerivation {
->        cd cppbuild/Release
->        cmake \
->          -G "CodeBlocks - Unix Makefiles" \
-> -        -DCMAKE_BUILD_TYPE=Release \
+## Description of changes
 
-Uh oh, this one doesn't actually build with the cmake hook at all, instead manually invoking cmake+make. This bypasses the default build type definition in the hook. This package likely needs a one-over, but i understand that to be out of scope in this PR. Probably just remove this package from this PR for now tbh. The `mkdir`/`cd` should instead be `preConfigure`, while `ln`/`mkldir`/`cd` should be `preBuild`, leaving cmake+make invocation to their relevant hooks.
+Update warp-terminal to the latest stable release, bumping `versions.json` for all three platforms (linux_x86_64, linux_aarch64, darwin). Versions and hashes were obtained by resolving `https://app.warp.dev/download?package=<pkg>` redirects, same approach as the package's own `update.sh`.
 
-Vent: What a mess, who ever thought this was a good idea...!
+Also updates `meta.license`: Warp open-sourced its terminal client on 2026-04-28 under a dual license — MIT for the UI framework crates, AGPL-3.0-only for the rest (see [warpdotdev/warp](https://github.com/warpdotdev/warp)'s `Cargo.toml`, `LICENSE-MIT`, `LICENSE-AGPL`). Replaces `lib.licenses.unfree` with `[ mit agpl3Only ]` accordingly.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [ ] (Module updates) Added a release notes entry if the change is significant
+- [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+## AI disclosure
+
+This PR was prepared with the assistance of Claude Code (Claude Sonnet 5). All changes were reviewed and are understood by me before submission. See the `Assisted-by:` trailer on the commit.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557470
+base-commit: 9395be2d343d2ff95181c502b71a8bc029f2a5ad
