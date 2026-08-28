@@ -1,15 +1,25 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-ghostty: 1.3.1-unstable-2026-07-07 -> 1.3.1-unstable-2026-08-23
-Date: Fri, 28 Aug 2026 07:19:29 +0000
-Message-ID: <556897.merged.1787901569@nixpkgs.nixlore.dev>
-In-Reply-To: <556897@nixpkgs.nixlore.dev>
-References: <556897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] visidata: 3.3 -> 3.4
+Date: Fri, 28 Aug 2026 07:28:28 +0000
+Message-ID: <556896.rc3878729058@nixpkgs.nixlore.dev>
+In-Reply-To: <556896.r5048626540@nixpkgs.nixlore.dev>
+References: <556896@nixpkgs.nixlore.dev> <556896.r5048626540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556897
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556896#discussion_r3878729058
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2e480732ba11ce50a33205b5f31bf8d4a04db1a.
+> diff --git a/pkgs/by-name/vi/visidata/package.nix b/pkgs/by-name/vi/visidata/package.nix
+> @@ -98,7 +99,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>      runHook preCheck
+>  
+>      # disable some tests which require access to the network
+> -    rm -f tests/load-http.vd            # http
+> +    rm -f tests/load-http-flaky.vd            # http
+
+```suggestion
+    rm tests/load-http-flaky.vd         # http
+  ```
