@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] firefox-{devedition,beta}-unwrapped: 155.0b4 -> 155.0b5
-Date: Fri, 28 Aug 2026 12:21:03 +0000
-Message-ID: <557365.merged.1787919663@nixpkgs.nixlore.dev>
-In-Reply-To: <557365@nixpkgs.nixlore.dev>
-References: <557365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lint-staged: 17.3.0 -> 17.4.1
+Date: Fri, 28 Aug 2026 12:21:51 +0000
+Message-ID: <557059.r5051010448@nixpkgs.nixlore.dev>
+In-Reply-To: <557059@nixpkgs.nixlore.dev>
+References: <557059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557365
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557059#pullrequestreview-5051010448
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as f10165051d8bf1c6518726e194ccded10573b6fe.
+Approved.
+
+Reviewed-by: DamienCassou <DamienCassou@users.noreply.github.com>
