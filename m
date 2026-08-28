@@ -1,45 +1,46 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/82] firefox-esr-140: mark as broken
-Date: Fri, 28 Aug 2026 17:11:25 +0000
-Message-ID: <557451.patch.8594a5e0d89f@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/82] bees: fix build w/ glibc-2.44
+Date: Fri, 28 Aug 2026 17:11:26 +0000
+Message-ID: <557451.patch.c6497b9e9484@nixpkgs.nixlore.dev>
 In-Reply-To: <557451@nixpkgs.nixlore.dev>
 References: <557451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451/commits/8594a5e0d89f0c168872669ef00521b03f2912e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451/commits/c6497b9e94849d4d1b3667fd60a9f3fcb7b18ae4
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/344146962
-
-Fixing that is a can of worms:
-
-* There's a patch for the original compiler error[1], however the source
-  hashes in the source-tree must be updated manually since that's a
-  one-line JSON and that part of the patch doesn't apply.
-
-* Only to discover that there's subsequent breakage.
-
-Given that this is EOL by the end of month[2], fixing that doesn't seem
-like well-invested time to me.
-
-[1] https://bugzilla.mozilla.org/show_bug.cgi?id=2030493
-[2] https://endoflife.date/firefox
+Failing Hydra build: https://hydra.nixos.org/build/344141697
 ---
- .../networking/browsers/firefox/packages/firefox-esr-140.nix     | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/be/bees/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-index 3750111eba50..766225ea1da7 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-@@ -37,6 +37,7 @@ buildMozillaMach rec {
-         spec = "firefox@${lib.removeSuffix "esr" version}";
-       };
-     };
-+    broken = true; # doesn't build on glibc 2.44
+diff --git a/pkgs/by-name/be/bees/package.nix b/pkgs/by-name/be/bees/package.nix
+index c29b5c0545fa..88c237730baf 100644
+--- a/pkgs/by-name/be/bees/package.nix
++++ b/pkgs/by-name/be/bees/package.nix
+@@ -3,6 +3,7 @@
+   fetchFromGitHub,
+   makeWrapper,
+   nixosTests,
++  fetchpatch,
+ 
+   stdenv,
+   # Build inputs
+@@ -25,6 +26,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-qaiRWRd9+ElJ40QGOS3AxT2NvF3phQCyPnVz6RfTt8c=";
    };
-   tests = {
-     inherit (nixosTests) firefox-esr-140;
+ 
++  patches = [
++    # fix build w/ glibc-2.44
++    (fetchpatch {
++      url = "https://github.com/Zygo/bees/commit/14c82dce8a7e9714d6f9cd03229e0fb55460aa25.patch";
++      hash = "sha256-bAYacaS3u01XdlM/8+baD+sMuCOyYDtSis4NvTkx8jk=";
++    })
++  ];
++
+   buildInputs = [
+     btrfs-progs # for btrfs/ioctl.h
+     util-linux # for uuid.h
