@@ -1,48 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rekor-cli: 1.5.2 -> 1.5.3
-Date: Fri, 28 Aug 2026 12:27:41 +0000
-Message-ID: <557366.patch.007faa4743c5@nixpkgs.nixlore.dev>
-In-Reply-To: <557366@nixpkgs.nixlore.dev>
-References: <557366@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.kfactory: relax typer dependency
+Date: Fri, 28 Aug 2026 12:27:46 +0000
+Message-ID: <557367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557366/commits/007faa4743c5dea7ed3be69073c24cdfd8a09d94
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557367
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a0b5f2b36ef3d4f66cd478bdfd9f1fd6b9569711)
----
- pkgs/tools/security/rekor/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Summary
+- `kfactory` declares `typer<0.25,>=0.21.1`, but nixpkgs currently pins `python3Packages.typer` at `0.25.1` (see 1719162d8237, which reverted a `0.25.1 -> 0.26.8` bump). This makes `pythonRuntimeDepsCheckHook` fail, breaking `kfactory` and its dependent `gdsfactory`.
+- Discovered while investigating why #557079 (klayout bump) reported `python313Packages.kfactory` and `python313Packages.gdsfactory` as failing in its pre-merge `nixpkgs-review` report — this is a pre-existing break unrelated to that klayout bump.
 
-diff --git a/pkgs/tools/security/rekor/default.nix b/pkgs/tools/security/rekor/default.nix
-index 4e080f972acd..056791a8e7b9 100644
---- a/pkgs/tools/security/rekor/default.nix
-+++ b/pkgs/tools/security/rekor/default.nix
-@@ -15,13 +15,13 @@ let
-     }:
-     buildGoModule rec {
-       inherit pname;
--      version = "1.5.2";
-+      version = "1.5.3";
- 
-       src = fetchFromGitHub {
-         owner = "sigstore";
-         repo = "rekor";
-         rev = "v${version}";
--        hash = "sha256-imtdI8nWII2l24FgWXVU0LKg4hYmZHi6DGzenoEfOgA=";
-+        hash = "sha256-GSap3ipl+S7fqm3UX8HJFrLao/5mLG2r7rvSCstmNRk=";
-         # populate values that require us to use git. By doing this in postFetch we
-         # can delete .git afterwards and maintain better reproducibility of the src.
-         leaveDotGit = true;
-@@ -34,7 +34,7 @@ let
-         '';
-       };
- 
--      vendorHash = "sha256-QxIw3rGTntNpLNhLZq9G6OiuTd+UbjA5B60TYBqFiSY=";
-+      vendorHash = "sha256-kWVuSOVigDEIOteIERIDDlOJmN7NGRMWdRIhtr4qCdY=";
- 
-       nativeBuildInputs = [ installShellFiles ];
- 
+## Test plan
+- [x] `nix build .#python313Packages.kfactory` — builds, test suite passes (303 passed, 2 skipped)
+- [x] `nix build .#python313Packages.gdsfactory` — builds successfully
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01JyTGCtHJHRXam4oFi7fnJX
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557367
+base-commit: 2f0dfda66f33a9d036638590625ba9f8b48db4c6
