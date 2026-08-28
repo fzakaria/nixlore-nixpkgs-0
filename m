@@ -1,17 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: 2.6.7 -> 2.6.8
-Date: Fri, 28 Aug 2026 20:32:10 +0000
-Message-ID: <557456.c5457463306@nixpkgs.nixlore.dev>
-In-Reply-To: <557456@nixpkgs.nixlore.dev>
-References: <557456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shfmt: 3.13.1 -> 3.14.0
+Date: Fri, 28 Aug 2026 20:33:25 +0000
+Message-ID: <557478.merged.1787949205@nixpkgs.nixlore.dev>
+In-Reply-To: <557478@nixpkgs.nixlore.dev>
+References: <557478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557456#issuecomment-5457463306
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557478
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ofborg build sbcl.tests
-
-Just to confirm my understanding: if we don't leave this comment, ofborg will eventually figure out this needs to be run, but leaving this comment speeds up that process?
+Merged into master as 66b643c7d4e3f50124081b60845fd07a8455d263.
