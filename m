@@ -1,30 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-agent-acp: 0.69.0 -> 0.70.0
-Date: Fri, 28 Aug 2026 13:52:28 +0000
-Message-ID: <557168.c5453354742@nixpkgs.nixlore.dev>
-In-Reply-To: <557168@nixpkgs.nixlore.dev>
-References: <557168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.licenses: drop gfl in favor of `lppl13c`
+Date: Fri, 28 Aug 2026 13:52:49 +0000
+Message-ID: <557118.c5453358290@nixpkgs.nixlore.dev>
+In-Reply-To: <557118@nixpkgs.nixlore.dev>
+References: <557118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557168#issuecomment-5453354742
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557118#issuecomment-5453358290
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@amadejkastelic wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: amadejkastelic is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: amadejkastelic is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+It does not have a spdxId and was rejected from it due to the fact that it legally just `lppl13c`, and making it easyier to compare with other distros, which mainly use spdx expressions.
