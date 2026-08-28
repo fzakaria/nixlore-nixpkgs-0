@@ -1,17 +1,15 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] wivrn: enable building debug information, remove unnecessary default service environment variables
-Date: Fri, 28 Aug 2026 06:26:06 +0000
-Message-ID: <557049.r5048452842@nixpkgs.nixlore.dev>
-In-Reply-To: <557049@nixpkgs.nixlore.dev>
-References: <557049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xremap: 0.15.11 -> 0.15.12
+Date: Fri, 28 Aug 2026 06:29:54 +0000
+Message-ID: <557038.merged.1787898594@nixpkgs.nixlore.dev>
+In-Reply-To: <557038@nixpkgs.nixlore.dev>
+References: <557038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557049#pullrequestreview-5048452842
-X-GitHub-Login: ImSapphire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557038
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ImSapphire <ImSapphire@users.noreply.github.com>
+Merged into master as f2b8e5d9d439a7cdd7646a3f8e15b157d543266c.
