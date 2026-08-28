@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "deadbaed" <deadbaed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mactrix: init at 0.3.0
-Date: Fri, 28 Aug 2026 00:33:55 +0000
-Message-ID: <504268.merged.1787877235@nixpkgs.nixlore.dev>
+Date: Fri, 28 Aug 2026 06:29:32 +0000
+Message-ID: <504268.c5449237036@nixpkgs.nixlore.dev>
 In-Reply-To: <504268@nixpkgs.nixlore.dev>
 References: <504268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504268
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504268#issuecomment-5449237036
+X-GitHub-Login: deadbaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2820e47a0d4c35aa59b01fd4a1e0bd466a75413.
+Thank you for your time @SuperSandro2000 @samiser !
