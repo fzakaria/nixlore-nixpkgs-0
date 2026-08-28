@@ -1,17 +1,17 @@
-From: "asimpson" <asimpson@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcx: 1.1.0 -> 1.2.0
-Date: Fri, 28 Aug 2026 20:17:56 +0000
-Message-ID: <556658.r5054774804@nixpkgs.nixlore.dev>
-In-Reply-To: <556658@nixpkgs.nixlore.dev>
-References: <556658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.URI: 5.21 -> 5.36
+Date: Fri, 28 Aug 2026 20:23:10 +0000
+Message-ID: <556945.r5054808483@nixpkgs.nixlore.dev>
+In-Reply-To: <556945@nixpkgs.nixlore.dev>
+References: <556945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556658#pullrequestreview-5054774804
-X-GitHub-Login: asimpson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556945#pullrequestreview-5054808483
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: asimpson <asimpson@users.noreply.github.com>
+Reviewed-by: de11n <de11n@users.noreply.github.com>
