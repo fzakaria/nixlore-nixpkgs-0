@@ -1,48 +1,86 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "nipsy" <nipsy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n98-magerun2: 9.5.1 -> 10.0.1
-Date: Fri, 28 Aug 2026 17:44:51 +0000
-Message-ID: <557073.c5455811528@nixpkgs.nixlore.dev>
-In-Reply-To: <557073@nixpkgs.nixlore.dev>
-References: <557073@nixpkgs.nixlore.dev>
+Subject: sabnzbd: 5.1.2 in master breaks due to missing Python library hachoir
+Date: Fri, 28 Aug 2026 17:45:42 +0000
+Message-ID: <557457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557073#issuecomment-5455811528
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557457
+X-GitHub-Login: nipsy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 557073`
-Commit: [`dd5a142401f3dbb0d0282aa06e1eb8eb35be57f9`](https://github.com/NixOS/nixpkgs/commit/dd5a142401f3dbb0d0282aa06e1eb8eb35be57f9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dd5a142401f3dbb0d0282aa06e1eb8eb35be57f9..pull/557073/head))
-Merge: [`b975257f25d212427aec944a0cd3e01ba774de30`](https://github.com/NixOS/nixpkgs/commit/b975257f25d212427aec944a0cd3e01ba774de30)
+### Describe the bug
 
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/33195366343
+Latest version in master requires a new dependency on the hachoir Python library and fails to start without it.
+
+### Steps to reproduce
+
+Install sabnzbd and try to run it.
+
+### Expected behaviour
+
+It should run.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+Aug 28 10:35:01 arrakis.bitgnome.net systemd[1]: Starting sabnzbd server...
+Aug 28 10:35:02 arrakis.bitgnome.net sabnzbd[2829]: Traceback (most recent call last):
+Aug 28 10:35:02 arrakis.bitgnome.net sabnzbd[2829]:   File "/nix/store/644455yf9wyva6lzhlh20s2l2pypia7c-sabnzbd-5.1.2/SABnzbd.py", line 66, in <module>
+Aug 28 10:35:02 arrakis.bitgnome.net sabnzbd[2829]:     import sabnzbd
+Aug 28 10:35:02 arrakis.bitgnome.net sabnzbd[2829]:   File "/nix/store/644455yf9wyva6lzhlh20s2l2pypia7c-sabnzbd-5.1.2/sabnzbd/__init__.py", line 84, in <module>
+Aug 28 10:35:02 arrakis.bitgnome.net sabnzbd[2829]:     import sabnzbd.misc as misc
+Aug 28 10:35:02 arrakis.bitgnome.net sabnzbd[2829]:   File "/nix/store/644455yf9wyva6lzhlh20s2l2pypia7c-sabnzbd-5.1.2/sabnzbd/misc.py", line 48, in <module>
+Aug 28 10:35:02 arrakis.bitgnome.net sabnzbd[2829]:     from hachoir.parser import createParser as hachoir_create_parser
+Aug 28 10:35:02 arrakis.bitgnome.net sabnzbd[2829]: ModuleNotFoundError: No module named 'hachoir'
+Aug 28 10:35:02 arrakis.bitgnome.net systemd[1]: sabnzbd.service: Control process exited, code=exited, status=1/FAILURE
+Aug 28 10:35:02 arrakis.bitgnome.net systemd[1]: sabnzbd.service: Failed with result 'exit-code'.
+Aug 28 10:35:02 arrakis.bitgnome.net systemd[1]: Failed to start sabnzbd server.
+```
+### Additional context
+
+_No response_
+
+### System metadata
+```
+# nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.2.2, NixOS, 26.11 (Zokor), 26.11.20260826.9fbb54b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/ww3132d3ajq53n9xx2s8mic73jk91j4r-source`
+```
+### Notify maintainers
+
+@jojosch @adamcstephens
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- n98-magerun2
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- n98-magerun2
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- n98-magerun2
+GitHub: https://github.com/NixOS/nixpkgs/issues/557457
