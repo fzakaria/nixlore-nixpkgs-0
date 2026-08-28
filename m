@@ -1,49 +1,15 @@
-From: "Jost Alemann" <alemann@posteo.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freetube: 0.25.2 -> 0.25.3
-Date: Fri, 28 Aug 2026 09:36:03 +0000
-Message-ID: <557326.patch.6cd0ca1657e9@nixpkgs.nixlore.dev>
-In-Reply-To: <557326@nixpkgs.nixlore.dev>
-References: <557326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/nextcloud: replace activation script with a tmpfs mount
+Date: Fri, 28 Aug 2026 09:38:49 +0000
+Message-ID: <557323.closed.1787909929@nixpkgs.nixlore.dev>
+In-Reply-To: <557323@nixpkgs.nixlore.dev>
+References: <557323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557326/commits/6cd0ca1657e9b514e5632f2c94c0f8b81909c6af
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557323
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.25.3-beta
-Diff: https://github.com/FreeTubeApp/FreeTube/compare/v0.25.2-beta...v0.25.3-beta
----
- pkgs/by-name/fr/freetube/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/fr/freetube/package.nix b/pkgs/by-name/fr/freetube/package.nix
-index af3894ffcf7c..d107619ecfee 100644
---- a/pkgs/by-name/fr/freetube/package.nix
-+++ b/pkgs/by-name/fr/freetube/package.nix
-@@ -23,13 +23,13 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "freetube";
--  version = "0.25.2";
-+  version = "0.25.3";
- 
-   src = fetchFromGitHub {
-     owner = "FreeTubeApp";
-     repo = "FreeTube";
-     tag = "v${finalAttrs.version}-beta";
--    hash = "sha256-A25I64GP4FRyP21W5QuVvrWpThyU7hDosO25vkIx0UY=";
-+    hash = "sha256-eaf10W8dBMJDlqOFd57hsqQqRcBOYAMavLrfmkuRbSw=";
-   };
- 
-   __structuredAttrs = true;
-@@ -58,7 +58,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-1OnmJi4xCxMALAac4jnLOKg5N/t3pcHgM0AgvF1+DpM=";
-+    hash = "sha256-rsgDxK6X2EzgPwIb9A9I+STkKI882i8jDuL4pO5kJHU=";
-   };
- 
-   nativeBuildInputs = [
+Closed without merging.
