@@ -1,41 +1,44 @@
 From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] stdenv/problems: pre-apply config to genAutomaticProblems
-Date: Fri, 28 Aug 2026 13:24:57 +0000
-Message-ID: <557381.patch.5ae9907466e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] stdenv/check-meta: cache the problem generators per config instance
+Date: Fri, 28 Aug 2026 13:24:58 +0000
+Message-ID: <557381.patch.e64714204264@nixpkgs.nixlore.dev>
 In-Reply-To: <557381@nixpkgs.nixlore.dev>
 References: <557381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557381/commits/5ae9907466e0337ec5958642cf6f7263ce8f1ec2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557381/commits/e647142042648be3ed16c3378a330340e01f0f75
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This makes it a bit cheaper to call the completeMetaProblems function
-as the automatic problems are only generated once (per `config`
-instance).
+This is similar to how we use the genCheckProblems function for the
+generic problem generation. Accessing multiple `meta.problems` fields
+should become slightly cheaper now.
 ---
- pkgs/stdenv/generic/problems.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/stdenv/generic/check-meta.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/generic/problems.nix b/pkgs/stdenv/generic/problems.nix
-index 887242e53684..ae2ef4a59e22 100644
---- a/pkgs/stdenv/generic/problems.nix
-+++ b/pkgs/stdenv/generic/problems.nix
-@@ -525,9 +525,13 @@ rec {
-       processProblems pname problemsToHandle;
- 
-   completeMetaProblems =
--    config: attrs:
-+    config:
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 08e2c7a37a09..2834e6c56a4a 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -450,6 +450,9 @@ let
+   #   meta = checkMeta.commonMeta hostPlatform { inherit validity attrs pos references; };
+   #   validity = checkMeta.assertValidity hostPlatform { inherit meta attrs; };
+   commonMeta =
 +    let
-+      automaticProblems = genAutomaticProblems config;
++      completeMetaProblems' = completeMetaProblems config;
 +    in
-+    attrs:
-     mapAttrs (name: problem: { kind = name; } // problem) (
--      (attrs.meta.problems or { }) // genAutomaticProblems config attrs
-+      (attrs.meta.problems or { }) // automaticProblems attrs
-     );
+     hostPlatform:
+     let
+       hasUnsupportedPlatform' = hasUnsupportedPlatform hostPlatform;
+@@ -595,7 +598,7 @@ let
+       unsupported = hasUnsupportedPlatform' attrs;
+       insecure = isMarkedInsecure attrs;
  
-   processProblems =
+-      problems = completeMetaProblems config attrs;
++      problems = completeMetaProblems' attrs;
+ 
+       available =
+         validity.valid != "no"
