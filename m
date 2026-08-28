@@ -1,15 +1,15 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] bulwark: init at 1.9.0, nixos/bulwark: init, nixos/tests/bulwark: add bulwark test
-Date: Thu, 27 Aug 2026 15:40:43 +0000
-Message-ID: <504200.c5441543877@nixpkgs.nixlore.dev>
-In-Reply-To: <504200@nixpkgs.nixlore.dev>
-References: <504200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.model-bakery: 1.23.3 -> 1.23.4
+Date: Fri, 28 Aug 2026 00:07:39 +0000
+Message-ID: <504412.c5446697150@nixpkgs.nixlore.dev>
+In-Reply-To: <504412@nixpkgs.nixlore.dev>
+References: <504412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504200#issuecomment-5441543877
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504412#issuecomment-5446697150
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rajil  I updated the hash
+Stale
