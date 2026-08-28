@@ -1,40 +1,55 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 62/82] open-vm-tools: fix build w/ glibc-2.44
-Date: Fri, 28 Aug 2026 17:11:44 +0000
-Message-ID: <557451.patch.bc0eb86a1aa6@nixpkgs.nixlore.dev>
+Subject: [PATCH 63/82] xfstests: fix build w/ glibc-2.44
+Date: Fri, 28 Aug 2026 17:11:45 +0000
+Message-ID: <557451.patch.9e2084eb155f@nixpkgs.nixlore.dev>
 In-Reply-To: <557451@nixpkgs.nixlore.dev>
 References: <557451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451/commits/bc0eb86a1aa62a8a893b3c40595d10be793c25e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451/commits/9e2084eb155f358cc02ab7b39caca755793a5412
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/344174037
-
-This package builds fine on the base of this branch, so it's somehow
-related to the glibc change, I'm just not understanding how.
-
-Anyways, the issue is that `g_free` is a macro in glib (NOT glibc) and
-was expanded in here leading to a syntax error. Removing this line
-entirely fixes the issue for us.
+Failing Hydra build: https://hydra.nixos.org/build/344216601
 ---
- pkgs/by-name/op/open-vm-tools/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/xf/xfstests/package.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/op/open-vm-tools/package.nix b/pkgs/by-name/op/open-vm-tools/package.nix
-index 5835333ae557..06e87eeeb82c 100644
---- a/pkgs/by-name/op/open-vm-tools/package.nix
-+++ b/pkgs/by-name/op/open-vm-tools/package.nix
-@@ -150,6 +150,9 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/xf/xfstests/package.nix b/pkgs/by-name/xf/xfstests/package.nix
+index 0ab3874adbed..3151f71d3387 100644
+--- a/pkgs/by-name/xf/xfstests/package.nix
++++ b/pkgs/by-name/xf/xfstests/package.nix
+@@ -10,6 +10,7 @@
+   coreutils,
+   e2fsprogs,
+   fetchzip,
++  fetchpatch,
+   fio,
+   gawk,
+   keyutils,
+@@ -45,6 +46,14 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-b2bL8t1I+kOryAvq3pYTVhx+LwIDf26xdHl7Wdq+Mw8=";
+   };
  
-     substituteInPlace udev/99-vmware-scsi-udev.rules \
-       --replace-fail "/bin/sh" "${bash}/bin/sh"
++  patches = [
++    # fix build w/ glibc-2.44
++    (fetchpatch {
++      url = "https://lore.kernel.org/fstests/20260813150846.280498-1-zlang@kernel.org/raw";
++      hash = "sha256-NOPMo0cdKKoPMwG53BdTe+G+vDXb+2ICGYFRs4g+edQ=";
++    })
++  ];
 +
-+    substituteInPlace lib/rpcChannel/glib_stubs.c \
-+      --replace-fail "void g_free(void *p) { free(p); }" ""
-   '';
+   nativeBuildInputs = [
+     autoconf
+     automake
+@@ -65,7 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
+   hardeningDisable = [ "format" ];
+   enableParallelBuilding = true;
  
-   configureFlags = [
+-  patchPhase = ''
++  postPatch = ''
+     substituteInPlace Makefile \
+       --replace-fail "cp include/install-sh ." "cp -f include/install-sh ."
+ 
