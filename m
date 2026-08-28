@@ -1,157 +1,100 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] gccNGPackages.libatomic: fix the two ways GCC 16 assumes a monorepo build
-Date: Fri, 28 Aug 2026 05:33:16 +0000
-Message-ID: <557254.patch.0fdf5b63f94a@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] gccNGPackages.libgomp: size the device UID buffer for a negative int
+Date: Fri, 28 Aug 2026 05:33:17 +0000
+Message-ID: <557254.patch.9287f5433e62@nixpkgs.nixlore.dev>
 In-Reply-To: <557254@nixpkgs.nixlore.dev>
 References: <557254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557254/commits/0fdf5b63f94a8ee7306536796ef2250cbddc7ebe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557254/commits/9287f5433e62cd1f3af2e48ce22b0abbeedd05f4
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both are new in 16 and both come from `libatomic` no longer being buildable
-on its own without help.
+`gomp_get_uid_for_device` allows ten digits for the `%d`, but `device_num`
+is a plain `int`, whose widest rendering is `-2147483648` -- eleven. With
+the eight-character `OMP_DEV_` prefix that is twenty bytes plus the NUL into
+a nineteen-byte buffer. GCC 16 started noticing, and `libgomp` builds with
+`-Werror`:
 
-`configure.ac` now refuses to run with an empty `CFLAGS`: it appends
-`-fno-link-libatomic` and needs `AC_PROG_CC`'s conftests to see it, so it
-will not let `AC_PROG_CC` supply the default instead.
+    target.c:5956:31: error: 'snprintf' output may be truncated before the
+    last format character [-Werror=format-truncation=]
 
-    configure: error: CFLAGS must be set.
-
-The top level passes them down in a monorepo build; here each library is
-configured on its own, so pass what `AC_PROG_CC` would have chosen anyway.
-
-`Makefile.am` then grew an `all-local` hook copying `libatomic.la` into
-`../../gcc/`, so a compiler built in the same object tree can link
-`-latomic`. There is no such tree here -- the compiler is a finished package
-and gets the library through its wrapper -- so the rule just fails:
-
-    install: cannot create regular file '/build/build/../../gcc/libatomic.so.1.2.0'
-
-Drop the hook rather than the rule, to keep the difference from upstream
-small.
-
-Neither is caught by checking that patches apply: both are build failures on
-a tree that patched cleanly.
+A real off-by-one rather than a false positive, so fix the size instead of
+silencing the warning. My first guess was that fortify was to blame, since
+the diagnostic named `__builtin___snprintf_chk`; it is not -- turning
+hardening off only changes the name in the message.
 
 Co-authored-by: Ben Siraphob <bensiraphob@gmail.com>
 Assisted-by: Claude Code (Claude Opus 5)
 ---
- .../16/libatomic/no-gcc-objdir-install.patch  | 26 +++++++++++
- .../gcc/ng/common/libatomic/default.nix       | 45 ++++++++++++-------
- .../compilers/gcc/ng/common/patches.nix       |  9 ++++
- 3 files changed, 64 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/compilers/gcc/ng/16/libatomic/no-gcc-objdir-install.patch
+ .../gcc/ng/16/libgomp/uid-buffer-size.patch   | 29 +++++++++++++++++++
+ .../gcc/ng/common/libgomp/default.nix         |  4 +++
+ .../compilers/gcc/ng/common/patches.nix       |  8 +++++
+ 3 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/compilers/gcc/ng/16/libgomp/uid-buffer-size.patch
 
-diff --git a/pkgs/development/compilers/gcc/ng/16/libatomic/no-gcc-objdir-install.patch b/pkgs/development/compilers/gcc/ng/16/libatomic/no-gcc-objdir-install.patch
+diff --git a/pkgs/development/compilers/gcc/ng/16/libgomp/uid-buffer-size.patch b/pkgs/development/compilers/gcc/ng/16/libgomp/uid-buffer-size.patch
 new file mode 100644
-index 000000000000..767544927aa8
+index 000000000000..5a81de9fa302
 --- /dev/null
-+++ b/pkgs/development/compilers/gcc/ng/16/libatomic/no-gcc-objdir-install.patch
-@@ -0,0 +1,26 @@
++++ b/pkgs/development/compilers/gcc/ng/16/libgomp/uid-buffer-size.patch
+@@ -0,0 +1,29 @@
 +From: John Ericson <git@JohnEricson.me>
-+Subject: [PATCH] libatomic: Do not install into the toplevel gcc objdir
++Subject: [PATCH] libgomp: Size the device UID buffer for a negative int
 +
-+GCC 16 added an `all-local` hook that copies `libatomic.la` into
-+`../../gcc/`, so that the compiler being built in the same object tree can
-+link `-latomic`.  There is no such tree here: each runtime library is built
-+on its own, against an already-finished compiler, which is given the library
-+through the wrapper instead.  The rule just fails:
++`gomp_get_uid_for_device` allows ten digits for the `%d`, but `device_num`
++is a plain `int`, whose widest rendering is `-2147483648` -- eleven.  With
++the eight-character prefix that is twenty bytes plus the NUL into a
++nineteen-byte buffer, so `snprintf` truncates.  GCC 16 notices, and
++`libgomp` builds with `-Werror`:
 +
-+    install: cannot create regular file '/build/build/../../gcc/libatomic.so.1.2.0'
++    target.c:5956:31: error: 'snprintf' output may be truncated before the
++    last format character [-Werror=format-truncation=]
 +
-+Drop the hook rather than the rule, so the difference from upstream stays as
-+small as possible.
++Allow the sign.
++
++TODO: send upstream.
 +---
-+diff --git a/libatomic/Makefile.am b/libatomic/Makefile.am
-+index 49689d451..c389e8cd6 100644
-+--- a/libatomic/Makefile.am
-++++ b/libatomic/Makefile.am
-+@@ -181,7 +181,6 @@ all-multi: $(libatomic_la_LIBADD)
-+ # from $gcc_objdir seems to fix the issue.
-+ 
-+ gcc_objdir = `pwd`/$(MULTIBUILDTOP)../../gcc/
-+-all-local: stmp-libatomic
-+ stmp-libatomic: libatomic.la
-+ 	$(LIBTOOL) --mode=install $(INSTALL_DATA) libatomic.la $(gcc_objdir)$(MULTISUBDIR)/
-+ if LIBAT_BUILD_ASNEEDED_SOLINK
-diff --git a/pkgs/development/compilers/gcc/ng/common/libatomic/default.nix b/pkgs/development/compilers/gcc/ng/common/libatomic/default.nix
-index bc83c8d9a7ca..1bfcd1b18fc7 100644
---- a/pkgs/development/compilers/gcc/ng/common/libatomic/default.nix
-+++ b/pkgs/development/compilers/gcc/ng/common/libatomic/default.nix
-@@ -43,22 +43,26 @@ stdenv.mkDerivation (finalAttrs: {
-     ''
-   );
++diff --git a/libgomp/target.c b/libgomp/target.c
++index d562b0493..526875504 100644
++--- a/libgomp/target.c
+++++ b/libgomp/target.c
++@@ -5950,7 +5950,7 @@ gomp_get_uid_for_device (struct gomp_device_descr *devicep, int device_num)
++     devicep->uid = devicep->get_uid_func (devicep->target_id);
++   if (!devicep->uid)
++     {
++-      size_t ln = strlen (STR_OMP_DEV_PREFIX) + 10 + 1;
+++      size_t ln = strlen (STR_OMP_DEV_PREFIX) + 11 + 1;
++       char *uid;
++       uid = gomp_malloc (ln);
++       snprintf (uid, ln, "%s%d", STR_OMP_DEV_PREFIX, device_num);
+diff --git a/pkgs/development/compilers/gcc/ng/common/libgomp/default.nix b/pkgs/development/compilers/gcc/ng/common/libgomp/default.nix
+index 19b74a3da0d9..c87ec8b3eff4 100644
+--- a/pkgs/development/compilers/gcc/ng/common/libgomp/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/libgomp/default.nix
+@@ -58,6 +58,10 @@ stdenv.mkDerivation (finalAttrs: {
+     cd $sourceRoot
+   '';
  
--  # Both are the same upstream change, which is in the GCC 16 release branch:
--  # the backport itself, and the hand-edit of the generated `aclocal.m4` that
--  # `fetchpatch` cannot carry. GCC 16 already includes `../config/gthr.m4`
--  # there.
--  patches = lib.optionals (lib.versionOlder release_version "16") [
--    (fetchpatch {
--      name = "custom-threading-model.patch";
--      url = "https://github.com/gcc-mirror/gcc/commit/e5d853bbe9b05d6a00d98ad236f01937303e40c4.diff";
--      hash = "sha256-U1Eh6ByhmseHQigfHIyO4MlAQB3fECmpPEP/M00DOg0=";
--      includes = [
--        "config/*"
--        "libatomic/configure.ac"
--      ];
--    })
--    (getVersionFile "libatomic/gthr-include.patch")
--  ];
-+  patches =
-+    lib.optionals (lib.versionAtLeast release_version "16") [
-+      (getVersionFile "libatomic/no-gcc-objdir-install.patch")
-+    ]
-+    # Both are the same upstream change, which is in the GCC 16 release
-+    # branch: the backport itself, and the hand-edit of the generated
-+    # `aclocal.m4` that `fetchpatch` cannot carry. GCC 16 already includes
-+    # `../config/gthr.m4` there.
-+    ++ lib.optionals (lib.versionOlder release_version "16") [
-+      (fetchpatch {
-+        name = "custom-threading-model.patch";
-+        url = "https://github.com/gcc-mirror/gcc/commit/e5d853bbe9b05d6a00d98ad236f01937303e40c4.diff";
-+        hash = "sha256-U1Eh6ByhmseHQigfHIyO4MlAQB3fECmpPEP/M00DOg0=";
-+        includes = [
-+          "config/*"
-+          "libatomic/configure.ac"
-+        ];
-+      })
-+      (getVersionFile "libatomic/gthr-include.patch")
-+    ];
- 
-   postUnpack = ''
-     mkdir -p ./build
-@@ -87,6 +91,15 @@ stdenv.mkDerivation (finalAttrs: {
-     "--disable-multilib"
-   ];
- 
-+  # GCC 16's `libatomic/configure.ac` refuses to run with an empty `CFLAGS`:
-+  # it appends `-fno-link-libatomic` to them and needs `AC_PROG_CC`'s conftests
-+  # to see it, so it will not let `AC_PROG_CC` supply the default instead. In
-+  # the monorepo build the top level passes them down; each library is
-+  # configured on its own here, so pass what `AC_PROG_CC` would have chosen.
-+  env = lib.optionalAttrs (lib.versionAtLeast release_version "16") {
-+    CFLAGS = "-g -O2";
-+  };
++  patches = lib.optionals (lib.versionAtLeast release_version "16") [
++    (getVersionFile "libgomp/uid-buffer-size.patch")
++  ];
 +
-   preConfigure = ''
-     cd "$buildRoot"
-     configureScript=$sourceRoot/configure
+   enableParallelBuilding = true;
+ 
+   nativeBuildInputs = [
 diff --git a/pkgs/development/compilers/gcc/ng/common/patches.nix b/pkgs/development/compilers/gcc/ng/common/patches.nix
-index dbce54c543b9..ff978e602d90 100644
+index ff978e602d90..b90111765e45 100644
 --- a/pkgs/development/compilers/gcc/ng/common/patches.nix
 +++ b/pkgs/development/compilers/gcc/ng/common/patches.nix
-@@ -14,6 +14,15 @@
+@@ -23,6 +23,14 @@
      }
    ];
  
-+  # Only present under `../16`, so a `gitRelease` build -- whose version
-+  # directory is `../git` -- has to be pointed here too.
-+  "libatomic/no-gcc-objdir-install.patch" = [
++  # As above: only under `../16`, so name it for `gitRelease` builds too.
++  "libgomp/uid-buffer-size.patch" = [
 +    {
 +      after = "16";
 +      path = ../16;
