@@ -1,15 +1,17 @@
-From: "hesprs" <hesprs@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] bun: 1.3.13 -> 1.4.2 with resolution of downstream package failures
-Date: Fri, 28 Aug 2026 18:53:42 +0000
-Message-ID: <556047.c5456497206@nixpkgs.nixlore.dev>
-In-Reply-To: <556047@nixpkgs.nixlore.dev>
-References: <556047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages: fix makeWrapperArgs
+Date: Fri, 28 Aug 2026 19:49:09 +0000
+Message-ID: <555828.r5054561391@nixpkgs.nixlore.dev>
+In-Reply-To: <555828@nixpkgs.nixlore.dev>
+References: <555828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556047#issuecomment-5456497206
-X-GitHub-Login: hesprs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555828#pullrequestreview-5054561391
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolved the merge conflict due to downstream `anytype` update. `anytype` still compiles, no other packages changed, so full `nixpkgs-review` rerun logically not needed.
+Approved.
+
+Reviewed-by: greg-hellings <greg-hellings@users.noreply.github.com>
