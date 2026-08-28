@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "KangaZero" <KangaZero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nng: 1.12.0 -> 1.12.3
-Date: Fri, 28 Aug 2026 09:41:12 +0000
-Message-ID: <556963.merged.1787910072@nixpkgs.nixlore.dev>
-In-Reply-To: <556963@nixpkgs.nixlore.dev>
-References: <556963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] visidata: 3.3 -> 3.4
+Date: Fri, 28 Aug 2026 09:47:37 +0000
+Message-ID: <556896.c5451033782@nixpkgs.nixlore.dev>
+In-Reply-To: <556896@nixpkgs.nixlore.dev>
+References: <556896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556963
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556896#issuecomment-5451033782
+X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13ebd04c9561b8d52c63204833a96839b97ac412.
+Oops accidently closed it... Let me just create another one with the suggested fix
