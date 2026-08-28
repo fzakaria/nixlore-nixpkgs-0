@@ -1,15 +1,17 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "xeals" <xeals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eww: 0.6.0-unstable-2026-07-05 -> 0.6.0-unstable-2026-07-17
-Date: Fri, 28 Aug 2026 09:29:52 +0000
-Message-ID: <557178.closed.1787909392@nixpkgs.nixlore.dev>
-In-Reply-To: <557178@nixpkgs.nixlore.dev>
-References: <557178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gersemi: 0.28.0 -> 0.28.1
+Date: Fri, 28 Aug 2026 09:31:45 +0000
+Message-ID: <557099.r5049812185@nixpkgs.nixlore.dev>
+In-Reply-To: <557099@nixpkgs.nixlore.dev>
+References: <557099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557178
-X-GitHub-Login: w-lfchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557099#pullrequestreview-5049812185
+X-GitHub-Login: xeals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: xeals <xeals@users.noreply.github.com>
