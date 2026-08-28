@@ -1,15 +1,15 @@
-From: "BreathOfArsenic" <BreathOfArsenic@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'NixOS:master' into fiji-fix-glib-error
-Date: Fri, 28 Aug 2026 03:11:54 +0000
-Message-ID: <557238.patch.810c95197087@nixpkgs.nixlore.dev>
-In-Reply-To: <557238@nixpkgs.nixlore.dev>
-References: <557238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gccNGPackages: Support MinGW cross compilation
+Date: Fri, 28 Aug 2026 03:13:06 +0000
+Message-ID: <557234.c5447935332@nixpkgs.nixlore.dev>
+In-Reply-To: <557234@nixpkgs.nixlore.dev>
+References: <557234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557238/commits/810c95197087ed0984b6c1604e8ccf60df86f114
-X-GitHub-Login: BreathOfArsenic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557234#issuecomment-5447935332
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 810c95197087ed0984b6c1604e8ccf60df86f114 is a merge and has no patch of its own.]
+I also tested some MInGW cross builds (SQLite, using my other open PR to fix that build), and likewise made sure the Cygwin SQLite build did not regress.
