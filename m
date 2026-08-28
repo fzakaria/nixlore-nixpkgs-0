@@ -1,17 +1,15 @@
-From: "dinckelman" <dinckelman@users.noreply.github.com>
+From: "rachitvrma" <rachitvrma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] finetune: init at 1.9.0
-Date: Fri, 28 Aug 2026 14:30:18 +0000
-Message-ID: <556056.c5453771338@nixpkgs.nixlore.dev>
-In-Reply-To: <556056@nixpkgs.nixlore.dev>
-References: <556056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] impala: 0.7.4 -> 0.8.0
+Date: Fri, 28 Aug 2026 14:44:33 +0000
+Message-ID: <556526.c5453938061@nixpkgs.nixlore.dev>
+In-Reply-To: <556526@nixpkgs.nixlore.dev>
+References: <556526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556056#issuecomment-5453771338
-X-GitHub-Login: dinckelman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556526#issuecomment-5453938061
+X-GitHub-Login: rachitvrma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we compile this from source?
-
-I've attempted to earlier today. `xcbuildHook` segfaults, seemingly because of SwiftPM dependencies, and after a quick chat with someone showing a near-identical issue, I'm unsure if it's fixable at the moment. I'll be happy to send out another pr when possible
+A newer version has been released: https://github.com/pythops/impala/releases/tag/v0.9.0
