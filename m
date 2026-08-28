@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lux-cli: 0.41.1 -> 0.42.1
-Date: Fri, 28 Aug 2026 12:10:05 +0000
-Message-ID: <557364.patch.af7aef7082f0@nixpkgs.nixlore.dev>
-In-Reply-To: <557364@nixpkgs.nixlore.dev>
-References: <557364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] firefox-{devedition,beta}-unwrapped: 155.0b4 -> 155.0b5
+Date: Fri, 28 Aug 2026 12:11:24 +0000
+Message-ID: <557365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557364/commits/af7aef7082f0020307655ade9d30ffb63a5c386f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557365
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/lux-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #557292.
 
-diff --git a/pkgs/by-name/lu/lux-cli/package.nix b/pkgs/by-name/lu/lux-cli/package.nix
-index 4a5644efe85a..6cb7f6bb20e9 100644
---- a/pkgs/by-name/lu/lux-cli/package.nix
-+++ b/pkgs/by-name/lu/lux-cli/package.nix
-@@ -19,18 +19,18 @@
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lux-cli";
- 
--  version = "0.41.1";
-+  version = "0.42.1";
- 
-   src = fetchFromGitHub {
-     owner = "lumen-oss";
-     repo = "lux";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FcJUZw4FnLOznaYd8TAdrPAcJs91tCv7bHDO38wqDRk=";
-+    hash = "sha256-wjEci3i1auW76bssZ97IwY4AMG+wyvik5ZC/IMkXcGg=";
-   };
- 
-   buildAndTestSubdir = "lux-cli";
- 
--  cargoHash = "sha256-/8MzwM23u3NxbcDGat595dgBky687dO/K863xKSPitY=";
-+  cargoHash = "sha256-EquC8//qIAY3qFZ11jxvJFlSXARLSFWGnLlxj4k8t5o=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557365
+base-commit: abaa04521f8659a4761dfd4afe2938381c3d8fcc
