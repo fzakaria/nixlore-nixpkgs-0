@@ -1,33 +1,35 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/82] zookeeper_mt: fix build w/ glibc-2.44
-Date: Fri, 28 Aug 2026 17:11:35 +0000
-Message-ID: <557451.patch.a71a62a7b09b@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/82] livegrep: fix build w/ glibc-2.44
+Date: Fri, 28 Aug 2026 17:11:36 +0000
+Message-ID: <557451.patch.f2926847c4af@nixpkgs.nixlore.dev>
 In-Reply-To: <557451@nixpkgs.nixlore.dev>
 References: <557451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451/commits/a71a62a7b09bdf38ae96eb1d85778d969e98b4ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451/commits/f2926847c4af5b0ccab1665971717bdd9e31f48c
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/344217319
+Failing Hydra build: https://hydra.nixos.org/build/344166092
 ---
- pkgs/by-name/zo/zookeeper_mt/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/li/livegrep/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/zo/zookeeper_mt/package.nix b/pkgs/by-name/zo/zookeeper_mt/package.nix
-index 44dc1fdf8cd8..4d7d4eaf5986 100644
---- a/pkgs/by-name/zo/zookeeper_mt/package.nix
-+++ b/pkgs/by-name/zo/zookeeper_mt/package.nix
-@@ -21,6 +21,9 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/by-name/li/livegrep/package.nix b/pkgs/by-name/li/livegrep/package.nix
+index f2b8d4a47463..3fc784850bae 100644
+--- a/pkgs/by-name/li/livegrep/package.nix
++++ b/pkgs/by-name/li/livegrep/package.nix
+@@ -94,7 +94,10 @@ buildBazelPackage {
+     "file://${registry}"
+   ];
  
-   sourceRoot = "apache-${zookeeper.pname}-${version}/zookeeper-client/zookeeper-client-c";
+-  env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++  env = {
++    NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+     LIBTOOL = "${cctools}/bin/libtool";
+   };
  
-+  # Fix build w/ glibc-2.44
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
