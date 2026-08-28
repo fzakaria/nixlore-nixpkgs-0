@@ -1,15 +1,15 @@
-From: "chemonke" <chemonke@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sabnzbd: 5.1.2 in master breaks due to missing Python library hachoir
-Date: Fri, 28 Aug 2026 20:25:04 +0000
-Message-ID: <557457.c5457400141@nixpkgs.nixlore.dev>
-In-Reply-To: <557457@nixpkgs.nixlore.dev>
-References: <557457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.claude-agent-sdk: 0.2.144 -> 0.2.147
+Date: Fri, 28 Aug 2026 20:25:50 +0000
+Message-ID: <557428.merged.1787948750@nixpkgs.nixlore.dev>
+In-Reply-To: <557428@nixpkgs.nixlore.dev>
+References: <557428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557457#issuecomment-5457400141
-X-GitHub-Login: chemonke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557428
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can get it to start without errors by adding hachoir to the deps and using rarfile 4.5. The version bump for rarfile 4.2 -> 4.5 is pending here https://github.com/NixOS/nixpkgs/pull/542486
+Merged into master as 77d5e396e66c0b895733d76632e82f9bcb06e74d.
