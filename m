@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pwnwriter" <pwnwriter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-skip-slow: 1.0 -> 1.1.0
-Date: Fri, 28 Aug 2026 20:40:42 +0000
-Message-ID: <557377.merged.1787949642@nixpkgs.nixlore.dev>
-In-Reply-To: <557377@nixpkgs.nixlore.dev>
-References: <557377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinycast: init at 0.10.3-beta.72
+Date: Fri, 28 Aug 2026 20:45:33 +0000
+Message-ID: <557439.rc3883926836@nixpkgs.nixlore.dev>
+In-Reply-To: <557439.rc3882100264@nixpkgs.nixlore.dev>
+References: <557439@nixpkgs.nixlore.dev> <557439.rc3882100264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557377
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557439#discussion_r3883926836
+X-GitHub-Login: pwnwriter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8fe6cb37e67a905b9efa35c99e2c7c6dbf464ab1.
+> diff --git a/pkgs/by-name/ti/tinycast/package.nix b/pkgs/by-name/ti/tinycast/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  pname = "tinycast";
+> +  inherit (sources) version;
+> +
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/abue-ammar/tinycast/releases/download/${sources.tag}/Tinycast-${sources.version}.dmg";
+
+never packaged a swift app before. I'd appreciate any help if it's that necessary to build it from source.
