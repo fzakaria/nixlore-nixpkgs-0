@@ -1,22 +1,28 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "Username404-59" <Username404-59@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayidle: add yvnth as maintainer, modernize
-Date: Fri, 28 Aug 2026 13:07:51 +0000
-Message-ID: <557376.rc3880819775@nixpkgs.nixlore.dev>
-In-Reply-To: <557376.rc3880791168@nixpkgs.nixlore.dev>
-References: <557376@nixpkgs.nixlore.dev> <557376.rc3880791168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprproxlock: 0.1.1 -> 0.1.2
+Date: Fri, 28 Aug 2026 13:08:04 +0000
+Message-ID: <557192.rc3880821297@nixpkgs.nixlore.dev>
+In-Reply-To: <557192.rc3878015719@nixpkgs.nixlore.dev>
+References: <557192@nixpkgs.nixlore.dev> <557192.rc3878015719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557376#discussion_r3880819775
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557192#discussion_r3880821297
+X-GitHub-Login: Username404-59
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/swayidle/package.nix b/pkgs/by-name/sw/swayidle/package.nix
-> @@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-fxDwRfAXb9D6epLlyWnXpy9g8V3ovJRpQ/f3M4jxY/s=";
->    };
+> diff --git a/pkgs/by-name/hy/hyprproxlock/package.nix b/pkgs/by-name/hy/hyprproxlock/package.nix
+> @@ -32,6 +32,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      dbus
+>    ];
 >  
-> +  __structuredAttrs = true;
+> +  doCheck = false;
 
-done
+> Those failures were just unpatched shebangs, so i suggest patching them instead of disabling the check phase.
+
+Will do 👍
+
+>  make a separate commit before the update commit implementing @MiniHarinn's suggestion
+
+Doesn't it make more sense to only have 1 commit? CONTRIBUTING.md says `Create one commit for each logical unit.` (or maybe I understood wrong)
