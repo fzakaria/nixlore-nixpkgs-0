@@ -1,15 +1,22 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] rekor-cli: 1.5.3 -> 1.5.4
-Date: Fri, 28 Aug 2026 13:07:28 +0000
-Message-ID: <557373.merged.1787922448@nixpkgs.nixlore.dev>
-In-Reply-To: <557373@nixpkgs.nixlore.dev>
-References: <557373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swayidle: add yvnth as maintainer, modernize
+Date: Fri, 28 Aug 2026 13:07:51 +0000
+Message-ID: <557376.rc3880819775@nixpkgs.nixlore.dev>
+In-Reply-To: <557376.rc3880791168@nixpkgs.nixlore.dev>
+References: <557376@nixpkgs.nixlore.dev> <557376.rc3880791168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557373
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557376#discussion_r3880819775
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 51c38864d879d4f99304874ba64116738d13eb23.
+> diff --git a/pkgs/by-name/sw/swayidle/package.nix b/pkgs/by-name/sw/swayidle/package.nix
+> @@ -25,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-fxDwRfAXb9D6epLlyWnXpy9g8V3ovJRpQ/f3M4jxY/s=";
+>    };
+>  
+> +  __structuredAttrs = true;
+
+done
