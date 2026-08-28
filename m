@@ -1,27 +1,15 @@
 From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/garm: init
-Date: Fri, 28 Aug 2026 08:08:32 +0000
-Message-ID: <554709.rc3878980303@nixpkgs.nixlore.dev>
-In-Reply-To: <554709.rc3871971640@nixpkgs.nixlore.dev>
-References: <554709@nixpkgs.nixlore.dev> <554709.rc3871971640@nixpkgs.nixlore.dev>
+Date: Fri, 28 Aug 2026 08:09:09 +0000
+Message-ID: <554709.c5450072028@nixpkgs.nixlore.dev>
+In-Reply-To: <554709@nixpkgs.nixlore.dev>
+References: <554709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554709#discussion_r3878980303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554709#issuecomment-5450072028
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/continuous-integration/garm.nix b/nixos/modules/services/continuous-integration/garm.nix
-> @@ -0,0 +1,193 @@
-> [...]
-> +      }
-> +      {
-> +        assertion = cfg.settings.database ? passphrase;
-> +        message = "services.garm.settings.database.passphrase must be set.";
-> +      }
-> +    ];
-> +
-> +    services.garm.settings = {
-
-done, that's much nicer!
+Thanks for the review @SuperSandro2000, addressed some of your suggestions and commented on others.
