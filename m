@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.shiboken6-generator: add hook
-Date: Fri, 28 Aug 2026 08:55:29 +0000
-Message-ID: <556388.closed.1787907329@nixpkgs.nixlore.dev>
+Date: Fri, 28 Aug 2026 08:55:31 +0000
+Message-ID: <556388.reopened.1787907331@nixpkgs.nixlore.dev>
 In-Reply-To: <556388@nixpkgs.nixlore.dev>
 References: <556388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
