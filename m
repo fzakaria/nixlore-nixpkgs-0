@@ -1,16 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "build-support/vm: enable structuredAttrs for runInLinuxVM"
-Date: Thu, 27 Aug 2026 11:26:30 +0000
-Message-ID: <505929.c5438294909@nixpkgs.nixlore.dev>
-In-Reply-To: <505929@nixpkgs.nixlore.dev>
-References: <505929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] surge-downloader: init at 0.7.5
+Date: Fri, 28 Aug 2026 17:36:41 +0000
+Message-ID: <505892.c5455730068@nixpkgs.nixlore.dev>
+In-Reply-To: <505892@nixpkgs.nixlore.dev>
+References: <505892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505929#issuecomment-5438294909
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505892#issuecomment-5455730068
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently.
-I expected a comment as to why, because I didn't see the other PR being merged (github has this `Closes <other pr>` feature which I assumed ... either way: :rocket:
+Closing in favor of the older pr linked in the above comment.
+
+Please feel free to contribute to other packages.
