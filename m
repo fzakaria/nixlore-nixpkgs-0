@@ -1,24 +1,17 @@
-From: "jlamur" <jlamur@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] widevine-cdm: 4.10.3050.0 -> 4.10.3112.0 and update build process
-Date: Fri, 28 Aug 2026 17:44:25 +0000
-Message-ID: <553148.r5053593313@nixpkgs.nixlore.dev>
-In-Reply-To: <553148@nixpkgs.nixlore.dev>
-References: <553148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] proton-cli: 2.2.3 -> 3.4.0
+Date: Fri, 28 Aug 2026 18:29:52 +0000
+Message-ID: <553470.r5053952355@nixpkgs.nixlore.dev>
+In-Reply-To: <553470@nixpkgs.nixlore.dev>
+References: <553470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553148#pullrequestreview-5053593313
-X-GitHub-Login: jlamur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553470#pullrequestreview-5053952355
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM!
-That's a great improvement on readability and maintainability! :-)
-
-There has been an update since you created your PR, btw.
-
-(I only tested x86_64-linux.)
-
-Reviewed-by: jlamur <jlamur@users.noreply.github.com>
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
