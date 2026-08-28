@@ -1,35 +1,183 @@
 From: "LingLambda" <abc1514671906@163.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add LingLambda
-Date: Fri, 28 Aug 2026 20:30:27 +0000
-Message-ID: <557501.patch.2d5bc48f3f9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zcode: init at 3.10.1
+Date: Fri, 28 Aug 2026 20:30:28 +0000
+Message-ID: <557501.patch.ce0fadd31bee@nixpkgs.nixlore.dev>
 In-Reply-To: <557501@nixpkgs.nixlore.dev>
 References: <557501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557501/commits/2d5bc48f3f9f6d49e9aab31dc0f0cb2a974d93c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557501/commits/ce0fadd31bee273e048fc27fb75c52bc20316585
 X-GitHub-Login: LingLambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/zc/zcode/package.nix | 158 ++++++++++++++++++++++++++++++
+ 1 file changed, 158 insertions(+)
+ create mode 100644 pkgs/by-name/zc/zcode/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2c191a991256..72b0fef1779a 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16406,6 +16406,12 @@
-     githubId = 667272;
-     name = "Lincoln Lee";
-   };
-+  LingLambda = {
-+    email = "abc1514671906@163.com";
-+    name = "ling";
-+    github = "LingLambda";
-+    githubId = 101567686;
+diff --git a/pkgs/by-name/zc/zcode/package.nix b/pkgs/by-name/zc/zcode/package.nix
+new file mode 100644
+index 000000000000..83923d0ddcac
+--- /dev/null
++++ b/pkgs/by-name/zc/zcode/package.nix
+@@ -0,0 +1,158 @@
++{
++  lib,
++  stdenv,
++  autoPatchelfHook,
++  alsa-lib,
++  at-spi2-core,
++  cairo,
++  cups,
++  dbus,
++  dpkg,
++  expat,
++  fetchurl,
++  glib,
++  gtk3,
++  libGL,
++  libdrm,
++  libgbm,
++  libnotify,
++  libsecret,
++  libx11,
++  libxcb,
++  libxcomposite,
++  libxdamage,
++  libxext,
++  libxfixes,
++  libxkbcommon,
++  libxrandr,
++  libxscrnsaver,
++  libxtst,
++  makeWrapper,
++  nspr,
++  nss,
++  pango,
++  systemd,
++  util-linux,
++  vulkan-loader,
++  writableTmpDirAsHomeHook,
++  xdg-utils,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "zcode";
++  version = "3.10.1";
++
++  src =
++    {
++      x86_64-linux = fetchurl {
++        url = "https://cdn-zcode.z.ai/zcode/electron/releases/${finalAttrs.version}/linux-x64/ZCode-${finalAttrs.version}-linux-x64.deb";
++        hash = "sha256-HezuwB4FRaTH+OJlFiabHoRd/DUkWYsWVeOLxhrL8Is=";
++      };
++      aarch64-linux = fetchurl {
++        url = "https://cdn-zcode.z.ai/zcode/electron/releases/${finalAttrs.version}/linux-arm64/ZCode-${finalAttrs.version}-linux-arm64.deb";
++        hash = "sha256-Irebq+OwD7b7/PfcwDO3VkpzT1PfTyiZjBhVYHEoayw=";
++      };
++    }
++    .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    dpkg
++    makeWrapper
++  ];
++
++  nativeInstallCheckInputs = [
++    writableTmpDirAsHomeHook
++  ];
++
++  buildInputs = [
++    alsa-lib
++    at-spi2-core
++    cairo
++    cups
++    dbus
++    expat
++    gtk3
++    glib
++    libGL
++    libdrm
++    libgbm
++    libnotify
++    libsecret
++    libx11
++    libxcb
++    libxcomposite
++    libxdamage
++    libxext
++    libxfixes
++    libxkbcommon
++    libxscrnsaver
++    libxtst
++    nspr
++    nss
++    pango
++  ];
++
++  dontConfigure = true;
++  dontBuild = true;
++  dontStrip = true;
++
++  runtimeDependencies = [
++    libGL
++    systemd
++  ];
++
++  doInstallCheck = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib $out/bin
++    mv opt/ZCode $out/lib/zcode
++    mv usr/share $out/share
++
++    # dlopen()ed by ANGLE at runtime, so autoPatchelfHook's RUNPATH doesn't
++    # cover them; without this the GPU process falls back to software rendering.
++    makeWrapper $out/lib/zcode/zcode $out/bin/zcode \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          util-linux
++          xdg-utils
++        ]
++      } \
++      --prefix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath [
++          libGL
++          vulkan-loader
++        ]
++      } \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland --enable-wayland-ime=true --wayland-text-input-version=3}}"
++
++    substituteInPlace $out/share/applications/zcode.desktop \
++      --replace-fail 'Exec=/opt/ZCode/zcode' 'Exec=zcode'
++
++    install -d $out/share/licenses/zcode
++    ln -s $out/lib/zcode/LICENSE.electron.txt $out/share/licenses/zcode/LICENSE.electron.txt
++    ln -s $out/lib/zcode/LICENSES.chromium.html $out/share/licenses/zcode/LICENSES.chromium.html
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Desktop application for AI-assisted software development";
++    homepage = "https://zcode.z.ai";
++    changelog = "https://zcode.z.ai/en/changelog";
++    downloadPage = "https://zcode.z.ai/en";
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ LingLambda ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++    mainProgram = "zcode";
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
 +  };
-   linj = {
-     name = "Lin Jian";
-     email = "me@linj.tech";
++})
