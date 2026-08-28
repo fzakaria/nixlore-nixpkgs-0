@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/caelestia-shell: init module
-Date: Fri, 28 Aug 2026 00:15:38 +0000
-Message-ID: <555829.rc3876840110@nixpkgs.nixlore.dev>
-In-Reply-To: <555829.patch.7b4be31121f2@nixpkgs.nixlore.dev>
-References: <555829@nixpkgs.nixlore.dev> <555829.patch.7b4be31121f2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-esr: 140.x -> 153.x
+Date: Fri, 28 Aug 2026 00:31:38 +0000
+Message-ID: <556011.c5446869736@nixpkgs.nixlore.dev>
+In-Reply-To: <556011@nixpkgs.nixlore.dev>
+References: <556011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555829#discussion_r3876840110
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556011#issuecomment-5446869736
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wayland/caelestia-shell.nix b/nixos/modules/programs/wayland/caelestia-shell.nix
-> @@ -0,0 +1,227 @@
-> [...]
-> +          material-symbols
-> +          rubik
-> +          nerd-fonts.caskaydia-cove
-> +          nerd-fonts.jetbrains-mono
-> +        ];
-> +      })
-> +
-> +      (lib.mkIf cfg.recommendedServices.enable {
-
-```suggestion
-```
-Those are all mkDefault, so people can turn them off if they do not want one of the services but halfing features not working sounds like a bad idea.
+Personally I don't think there's anything that needs to be formalized in a script. We should of course not keep ESR attribute on a EOL release branch, but otherwise it's up to humans to decide when the new-er ESR is ready to become the new default.
