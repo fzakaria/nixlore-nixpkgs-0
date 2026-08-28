@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/98] Merge release-26.05 into staging-next-26.05
-Date: Fri, 28 Aug 2026 06:10:35 +0000
-Message-ID: <557258.patch.68ffd7729bdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/98] Merge staging-next-26.05 into staging-26.05
+Date: Fri, 28 Aug 2026 06:10:36 +0000
+Message-ID: <557258.patch.0f8e71ee28ce@nixpkgs.nixlore.dev>
 In-Reply-To: <557258@nixpkgs.nixlore.dev>
 References: <557258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557258/commits/68ffd7729bdff9c26280deea4cae2bab1adf3be3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557258/commits/0f8e71ee28ce93168d80766c81b7e0a894e07eaa
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 68ffd7729bdff9c26280deea4cae2bab1adf3be3 is a merge and has no patch of its own.]
+[nixlore: commit 0f8e71ee28ce93168d80766c81b7e0a894e07eaa is a merge and has no patch of its own.]
