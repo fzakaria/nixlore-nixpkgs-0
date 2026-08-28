@@ -1,27 +1,33 @@
-From: "rudenkornk" <rudenkornk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/wireless: add pkcs11 option for smartcard/TPM EAP-TLS
-Date: Thu, 27 Aug 2026 17:02:13 +0000
-Message-ID: <550650.c5442500490@nixpkgs.nixlore.dev>
-In-Reply-To: <550650@nixpkgs.nixlore.dev>
-References: <550650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Truffleruby metadata fix
+Date: Fri, 28 Aug 2026 00:10:30 +0000
+Message-ID: <550585.rc3876819306@nixpkgs.nixlore.dev>
+In-Reply-To: <550585.patch.d706ab42d230@nixpkgs.nixlore.dev>
+References: <550585@nixpkgs.nixlore.dev> <550585.patch.d706ab42d230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550650#issuecomment-5442500490
-X-GitHub-Login: rudenkornk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550585#discussion_r3876819306
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/compilers/graalvm/community-edition/truffleruby/default.nix b/pkgs/development/compilers/graalvm/community-edition/truffleruby/default.nix
+> @@ -38,4 +38,19 @@ graalvmPackages.buildGraalvmProduct {
+> [...]
+> +
+> +    # TruffleRuby is available under any one of these licenses, see LICENCE.md
+> +    # in the upstream repository.
+> +    license = with lib.licenses; [
+> +      epl20
+> +      gpl2Only
+> +      lgpl21Only
+> +    ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 550650 --package nixosTests.networking.networkmanager.eapPkcs11`
-Commit: `a2ed9f773da2a973c2b36dec1c7ae2468ccab6b9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.networking.networkmanager.eapPkcs11
+```suggestion
+    license = with lib.licenses; licenses.OR [
+      epl20
+      gpl2Only
+      lgpl21Only
+    ];
+```
