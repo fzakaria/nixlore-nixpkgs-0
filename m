@@ -1,43 +1,39 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/77] nixVersions.nix_2_35: 2.35.1 -> 2.35.2
-Date: Fri, 28 Aug 2026 18:20:01 +0000
-Message-ID: <557463.patch.1e888ea7c309@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/77] libarchive: 3.8.8 -> 3.8.9
+Date: Fri, 28 Aug 2026 18:20:02 +0000
+Message-ID: <557463.patch.15067e43a878@nixpkgs.nixlore.dev>
 In-Reply-To: <557463@nixpkgs.nixlore.dev>
 References: <557463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557463/commits/1e888ea7c309b5c5240e40ae349d2754bda1b521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557463/commits/15067e43a8785dc927ae4e2991ed164ce998551b
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NixOS/nix/compare/2.35.1...2.35.2
-(cherry picked from commit 9b88fef0ad376b5c08854c771cd28242f1b76df2)
-
-Assisted-by: Claude Code (claude-opus-5)
+(cherry picked from commit 778afcfd83cd0f469202fa8de9d790dd83b323bb)
 ---
- pkgs/tools/package-management/nix/default.nix | 4 ++--
+ pkgs/by-name/li/libarchive/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index f3239665104e..3c4e8b9e450c 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -213,14 +213,14 @@ lib.makeExtensible (
+diff --git a/pkgs/by-name/li/libarchive/package.nix b/pkgs/by-name/li/libarchive/package.nix
+index fe81d018859c..ccc42c457d12 100644
+--- a/pkgs/by-name/li/libarchive/package.nix
++++ b/pkgs/by-name/li/libarchive/package.nix
+@@ -32,13 +32,13 @@
+ assert xarSupport -> libxml2 != null;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libarchive";
+-  version = "3.8.8";
++  version = "3.8.9";
  
-       nixComponents_2_35 =
-         (nixDependencies.callPackage ./modular/packages.nix rec {
--          version = "2.35.1";
-+          version = "2.35.2";
-           inherit teams;
-           otherSplices = generateSplicesForNixComponents "nixComponents_2_35";
-           src = fetchFromGitHub {
-             owner = "NixOS";
-             repo = "nix";
-             tag = version;
--            hash = "sha256-ldhnx4+Ya3OfRT9Sh7Nzk+H+9D3CjonomPBjGSfXdJk=";
-+            hash = "sha256-C/YEm/5IPiAMxQH5aHlkwgQMkLqK7NVsudEWdlzBZAA=";
-           };
-         }).appendPatches
-           [ ];
+   src = fetchFromGitHub {
+     owner = "libarchive";
+     repo = "libarchive";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-l8xh+z6lP7VnxMIf9tfoSByerjwN6Z4dE3JNA9zS3LM=";
++    hash = "sha256-/CoInUlOiFvR83mEeV3Tx+2SQGywWDQ4nY+NstE/cP4=";
+   };
+ 
+   outputs = [
