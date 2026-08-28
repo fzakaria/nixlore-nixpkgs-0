@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/snapserver: add dbus config for avahi
-Date: Fri, 28 Aug 2026 00:04:11 +0000
-Message-ID: <548066.rc3876794369@nixpkgs.nixlore.dev>
-In-Reply-To: <548066.patch.47a7c1608eba@nixpkgs.nixlore.dev>
-References: <548066@nixpkgs.nixlore.dev> <548066.patch.47a7c1608eba@nixpkgs.nixlore.dev>
+Date: Fri, 28 Aug 2026 05:06:19 +0000
+Message-ID: <548066.rc3878054032@nixpkgs.nixlore.dev>
+In-Reply-To: <548066.rc3876794369@nixpkgs.nixlore.dev>
+References: <548066@nixpkgs.nixlore.dev> <548066.rc3876794369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548066#discussion_r3876794369
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548066#discussion_r3878054032
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # Add D-Bus policy for avahi
 
-Do we have a source we can link here?
+The policy is based on [this](https://github.com/avahi/avahi/blob/master/avahi-daemon/avahi-dbus.conf.in) example from avahi
