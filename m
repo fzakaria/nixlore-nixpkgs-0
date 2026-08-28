@@ -1,17 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] textadept: update qt5 -> qt6
-Date: Thu, 27 Aug 2026 22:39:47 +0000
-Message-ID: <555186.c5446066102@nixpkgs.nixlore.dev>
-In-Reply-To: <555186@nixpkgs.nixlore.dev>
-References: <555186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncspot: 1.3.4 -> 1.4.0
+Date: Fri, 28 Aug 2026 00:30:30 +0000
+Message-ID: <555433.merged.1787877030@nixpkgs.nixlore.dev>
+In-Reply-To: <555433@nixpkgs.nixlore.dev>
+References: <555433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555186#issuecomment-5446066102
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555433
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Who remembers what merges maintainers can currently merge-via-mergebot? From update-bot and from committers?
-
-(In the sense of whether some lack of experience is practically a problem for being a maintainer or not)
+Merged into master as b5560aa34a360ffc31bf8a2be943bdd23a10415c.
