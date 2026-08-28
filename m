@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "idkdontaskm3" <idkdontaskm3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-compass: 1.49.14 -> 1.49.15
-Date: Fri, 28 Aug 2026 23:08:18 +0000
-Message-ID: <557540.patch.8f294b5c3d9f@nixpkgs.nixlore.dev>
-In-Reply-To: <557540@nixpkgs.nixlore.dev>
-References: <557540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taskim: init at 0.3.0
+Date: Fri, 28 Aug 2026 23:08:37 +0000
+Message-ID: <557174.rc3884612398@nixpkgs.nixlore.dev>
+In-Reply-To: <557174.rc3880921403@nixpkgs.nixlore.dev>
+References: <557174@nixpkgs.nixlore.dev> <557174.rc3880921403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557540/commits/8f294b5c3d9fecace00498ddf4970b50c04373cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557174#discussion_r3884612398
+X-GitHub-Login: idkdontaskm3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mongodb-compass/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ta/taskim/package.nix b/pkgs/by-name/ta/taskim/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  __structuredAttrs = true;
+> +
+> +  cargoHash = "sha256-38e+xrZNRwqDvOsgBkFL3mtff2UuPGtsp9vJLKfuy6s=";
+> +
+> +  meta = {
+> +    description = "TUI Task Manager with vim-ish motions";
+> +    homepage = "https://github.com/RohanAdwankar/taskim";
+> +    license = with lib.licenses; [ mit ];
 
-diff --git a/pkgs/by-name/mo/mongodb-compass/package.nix b/pkgs/by-name/mo/mongodb-compass/package.nix
-index fb80c1618fe3..31b2dbb68a42 100644
---- a/pkgs/by-name/mo/mongodb-compass/package.nix
-+++ b/pkgs/by-name/mo/mongodb-compass/package.nix
-@@ -52,7 +52,7 @@
- 
- let
-   pname = "mongodb-compass";
--  version = "1.49.14";
-+  version = "1.49.15";
- 
-   selectSystem =
-     attrs:
-@@ -66,8 +66,8 @@ let
-       }
-     }";
-     hash = selectSystem {
--      x86_64-linux = "sha256-PrpL72+fbCa/C0JpbxGiEBtAEoEvvZhy9FIkJhq0g0g=";
--      aarch64-darwin = "sha256-dW99BE4w9uzGGTNb47h4RuVrGlMi0b0dklAsV/6MY3g=";
-+      x86_64-linux = "sha256-dYZHCW4wMCZ08vmlnOEx3MKy4XDomnSO7UCiNU5a2Vs=";
-+      aarch64-darwin = "sha256-8kT0gmUrf8QGpKsKXOqJLU3yKPWmLsrKjkrOnM2knJo=";
-     };
-   };
- 
+should be done now, also got the maintainer error fixed (i think, just got my older PR with the maintainers list update merged)
