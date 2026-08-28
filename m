@@ -1,216 +1,147 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/tests/common/torrent-tracker: init
-Date: Fri, 28 Aug 2026 19:33:27 +0000
-Message-ID: <557482.patch.0a555c5dfb77@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/lidarr: extend to fetch a torrent
+Date: Fri, 28 Aug 2026 19:33:28 +0000
+Message-ID: <557482.patch.548cdee07440@nixpkgs.nixlore.dev>
 In-Reply-To: <557482@nixpkgs.nixlore.dev>
 References: <557482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557482/commits/0a555c5dfb778b6f3262e0d73e37a516635af579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557482/commits/548cdee07440d7ba528b15f1174802b9475fbb1f
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are quite a lot of modules relying on bittorrent as their main
-technology. Having a reusable module to serve torrents for testing these
-modules would reduce both the the threshold to write such tests, and the
-amount of boilerplate needed.
----
- nixos/tests/common/torrent-tracker.nix | 187 +++++++++++++++++++++++++
- 1 file changed, 187 insertions(+)
- create mode 100644 nixos/tests/common/torrent-tracker.nix
+The lidarr test now uses the common nixos-tracker test module to serve a
+torrent for lidarr to fetch. This makes it so that the test also tests
+the API key, persistence, and validation of various systemd directives.
 
-diff --git a/nixos/tests/common/torrent-tracker.nix b/nixos/tests/common/torrent-tracker.nix
-new file mode 100644
-index 000000000000..870f58469061
---- /dev/null
-+++ b/nixos/tests/common/torrent-tracker.nix
-@@ -0,0 +1,187 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
+It also acts as subject zero for the nixos-tracker module, ensuring it
+is used somewhere before merge.
+---
+ nixos/tests/lidarr.nix | 109 ++++++++++++++++++++++++++++++++++++-----
+ 1 file changed, 98 insertions(+), 11 deletions(-)
+
+diff --git a/nixos/tests/lidarr.nix b/nixos/tests/lidarr.nix
+index 426030d07857..d0c548b90fa9 100644
+--- a/nixos/tests/lidarr.nix
++++ b/nixos/tests/lidarr.nix
+@@ -1,20 +1,107 @@
+-{ lib, ... }:
++{ pkgs, lib, ... }:
+ 
 +let
-+  cfg = config.test-support.torrentTracker;
 +in
-+{
-+  options.test-support.torrentTracker = {
-+    enable = lib.mkEnableOption "a BitTorrent tracker to use for serving torrents in NixOS tests";
-+
-+    opentrackerPackage = lib.mkPackageOption pkgs "opentracker" { };
-+
-+    transmissionPackage = lib.mkPackageOption pkgs "transmission" {
-+      default = [ "transmission_4" ];
+ {
+   name = "lidarr";
+-  meta.maintainers = [ ];
++  meta.maintainers = [ lib.maintainers.h7x4 ];
+ 
+-  nodes.machine =
+-    { pkgs, ... }:
+-    {
++  nodes = {
++    tracker = {
++      imports = [ ./common/torrent-tracker.nix ];
++      test-support.torrentTracker = {
++        enable = true;
++        torrents."track.flac".file = pkgs.writeText "track.flac" "not actually a flac, just test content";
++      };
 +    };
 +
-+    trackerPort = lib.mkOption {
-+      type = lib.types.port;
-+      default = 7070;
-+      description = "Port which the BitTorrent tracker listens on.";
-+    };
-+
-+    webPort = lib.mkOption {
-+      type = lib.types.port;
-+      default = 8080;
-+      description = "Port which the HTTP server serving `.torrent` files listens on.";
-+    };
-+
-+    torrents = lib.mkOption {
-+      type = lib.types.attrsOf (
-+        lib.types.submodule (
-+          { name, ... }: {
-+            options = {
-+              file = lib.mkOption {
-+                type = lib.types.path;
-+                description = "Path to the file to serve as a torrent.";
-+                example = lib.literalExpression ''
-+                  pkgs.writeText "hello.txt" "..."
-+                '';
-+              };
-+
-+              url = lib.mkOption {
-+                type = lib.types.str;
-+                readOnly = true;
-+                default = "http://${config.networking.hostName}:${toString cfg.webPort}/${name}.torrent";
-+                description = "URL other nodes' BitTorrent clients can use to download the torrent file.";
-+              };
-+            };
-+          }
-+        )
-+      );
-+      default = { };
-+      description = ''
-+        Files to serve as torrents.
-+
-+        Each is created and seedeed automatically as part of starting `transmission.service`.
-+      '';
-+    };
-+
-+    announceUrl = lib.mkOption {
-+      type = lib.types.str;
-+      readOnly = true;
-+      default = "http://${config.networking.hostName}:${toString cfg.trackerPort}/announce";
-+      description = "Announce URL other nodes' BitTorrent clients can use to reach this tracker.";
-+    };
++    machine = {
+       services.lidarr.enable = true;
++      services.transmission.enable = true;
++      environment.systemPackages = [ pkgs.yq-go ];
+     };
 +  };
 +
-+  config =
++  testScript =
++    { nodes, ... }:
 +    let
-+      torrentDir = "/var/lib/torrent-tracker/torrents";
-+      dataDir = "/var/lib/torrent-tracker/data";
++      trackName = "track.flac";
++      trackFile = nodes.tracker.test-support.torrentTracker.torrents."track.flac".file;
++      torrentUrl = nodes.tracker.test-support.torrentTracker.torrents."track.flac".url;
++
++      trackerPort = nodes.tracker.test-support.torrentTracker.trackerPort;
++      lidarrPort = nodes.machine.services.lidarr.settings.server.port;
++      transmissionPort = nodes.machine.services.transmission.settings.rpc-port;
++      lidarrConfigFile = "${nodes.machine.services.lidarr.dataDir}/config.xml";
++      transmissionCategoryDir = "${nodes.machine.services.transmission.settings.download-dir}/lidarr";
++      transmissionDownload = "${transmissionCategoryDir}/${trackName}";
++
++      jsonFile = (pkgs.formats.json { }).generate;
 +    in
-+    lib.mkIf cfg.enable {
-+      services.opentracker = {
-+        enable = true;
-+        package = cfg.opentrackerPackage;
-+        extraOptions = "-p ${toString cfg.trackerPort}";
-+      };
++    ''
++      import json
 +
-+      services.transmission = {
-+        enable = true;
-+        package = cfg.transmissionPackage;
-+        openPeerPorts = true;
-+        settings = {
-+          download-dir = dataDir;
 +
-+          # Disable all peer discovery, not applicable in an offline environment.
-+          dht-enabled = false;
-+          pex-enabled = false;
-+          lpd-enabled = false;
-+        };
-+      };
++      def lidarr_api(method, path, json_file=None):
++          command = (
++              f"curl --fail -sS -X {method} http://localhost:${toString lidarrPort}{path}"
++              f" -H 'X-Api-Key: {api_key}'"
++          )
++          if json_file is not None:
++              command += f" --json @{json_file}"
++          return json.loads(machine.succeed(command))
 +
-+      systemd.services.transmission = {
-+        after = [ "systemd-tmpfiles-setup.service" ];
-+        requires = [ "systemd-tmpfiles-setup.service" ];
-+        serviceConfig = {
-+          BindPaths = [ torrentDir ];
-+          ExecStartPost = lib.concatMap ({ name, value }: [
-+            "${lib.getExe' pkgs.coreutils "install"} -Dm644 '${value.file}' '${dataDir}/${lib.baseNameOf name}'"
-+            "${lib.getExe' cfg.transmissionPackage "transmission-create"} '${dataDir}/${lib.baseNameOf name}' --tracker '${cfg.announceUrl}' --outfile '${torrentDir}/${lib.baseNameOf name}.torrent'"
-+            "${lib.getExe' pkgs.coreutils "chmod"} 644 '${torrentDir}/${lib.baseNameOf name}.torrent'"
-+            "${lib.getExe' cfg.transmissionPackage "transmission-remote"} --add '${torrentDir}/${lib.baseNameOf name}.torrent' --download-dir '${dataDir}'"
-+          ]) (lib.attrsToList cfg.torrents);
-+        };
-+      };
++      start_all()
 +
-+      systemd.tmpfiles.settings."10-torrent-tracker" = {
-+        ${torrentDir}.d = {
-+          user = "transmission";
-+          group = "transmission";
-+          mode = "0755";
-+        };
-+        ${dataDir}.d = {
-+          user = "transmission";
-+          group = "transmission";
-+          mode = "0755";
-+        };
-+      };
++      tracker.wait_for_unit("torrent-tracker.target")
++      tracker.wait_for_open_port(${toString trackerPort})
 +
-+      systemd.services.torrent-tracker-webserver =
-+        let
-+          webserver =
-+            pkgs.writers.writePython3Bin "torrent-tracker-webserver"
-+              {
-+                libraries = [ pkgs.python3Packages.systemd-python ];
-+              }
-+              ''
-+                import functools
-+                import http.server
-+                import socket
-+                import sys
++      machine.wait_for_unit("lidarr.service")
++      machine.wait_for_open_port(${toString lidarrPort})
++      machine.succeed("curl --fail http://localhost:${toString lidarrPort}/")
++      api_key = machine.succeed(
++          "yq -p xml -oy '.Config.ApiKey' ${lidarrConfigFile}"
++      ).strip()
 +
-+                from systemd import daemon
++      machine.wait_for_unit("transmission.service")
++      machine.wait_for_open_port(${toString transmissionPort})
 +
-+                http.server.HTTPServer.address_family = socket.AF_INET6
++      with subtest("Configure with a transmission as a download client"):
++          response = lidarr_api(
++              "POST",
++              "/api/v1/downloadclient",
++              "${
++                # https://lidarr.audio/docs/api/#/DownloadClient/post_api_v1_downloadclient
++                jsonFile "lidarr-download-client.json" {
++                  enable = true;
++                  protocol = "torrent";
++                  priority = 1;
++                  name = "Transmission";
++                  implementation = "Transmission";
++                  implementationName = "Transmission";
++                  configContract = "TransmissionSettings";
++                  fields = [ ];
++                }
++              }",
++          )
++          assert "id" in response
 +
-+                with http.server.HTTPServer(
-+                    ("::", int(sys.argv[2])),
-+                    functools.partial(
-+                        http.server.SimpleHTTPRequestHandler,
-+                        directory=sys.argv[1],
-+                    ),
-+                ) as httpd:
-+                    daemon.notify("READY=1")
-+                    httpd.serve_forever()
-+              '';
-+        in
-+        {
-+          description = "HTTP server for serving .torrent files";
-+          after = [
-+            "network.target"
-+            "systemd-tmpfiles-setup.service"
-+          ];
-+          requires = [ "systemd-tmpfiles-setup.service" ];
-+          serviceConfig = {
-+            Type = "notify";
-+            DynamicUser = true;
-+            WorkingDirectory = torrentDir;
-+            ExecStart = "${lib.getExe webserver} ${torrentDir} ${toString cfg.webPort}";
-+          };
-+        };
++      with subtest("Have transmission fetch a release from the tracker"):
++          machine.succeed("transmission-remote --add ${torrentUrl} --download-dir ${transmissionCategoryDir}")
++          machine.wait_for_file("${transmissionDownload}")
++          machine.succeed("cmp ${transmissionDownload} ${trackFile}")
 +
-+      systemd.targets.torrent-tracker = {
-+        wantedBy = [ "multi-user.target" ];
-+        after = [
-+          "opentracker.service"
-+          "transmission.service"
-+          "torrent-tracker-webserver.service"
-+        ];
-+        requires = [
-+          "opentracker.service"
-+          "transmission.service"
-+          "torrent-tracker-webserver.service"
-+        ];
-+      };
-+
-+      networking.firewall.allowedTCPPorts = [
-+        cfg.trackerPort
-+        cfg.webPort
-+      ];
-+      networking.firewall.allowedUDPPorts = [ cfg.trackerPort ];
-+    };
-+}
++      with subtest("Lidarr's queue reports the download"):
++          lidarr_api(
++              "POST",
++              "/api/v1/command",
++              "${jsonFile "lidarr-refresh-downloads.json" { name = "RefreshMonitoredDownloads"; }}",
++          )
+ 
+-  testScript = ''
+-    start_all()
++          def download_in_queue(_last_try):
++              queue = lidarr_api("GET", "/api/v1/queue?includeUnknownArtistItems=true")
++              return any(record["downloadClient"] == "Transmission" for record in queue["records"])
+ 
+-    machine.wait_for_unit("lidarr.service")
+-    machine.wait_for_open_port(8686)
+-    machine.succeed("curl --fail http://localhost:8686/")
+-  '';
++          retry(download_in_queue)
++    '';
+ }
