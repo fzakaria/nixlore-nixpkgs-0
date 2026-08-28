@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uiprotect: 15.14.3 -> 16.1.0
-Date: Fri, 28 Aug 2026 15:32:25 +0000
-Message-ID: <557260.merged.1787931145@nixpkgs.nixlore.dev>
-In-Reply-To: <557260@nixpkgs.nixlore.dev>
-References: <557260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] step-agent: 0.67.3 -> 0.69.2
+Date: Fri, 28 Aug 2026 15:35:24 +0000
+Message-ID: <557417.c5454496036@nixpkgs.nixlore.dev>
+In-Reply-To: <557417@nixpkgs.nixlore.dev>
+References: <557417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557260
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557417#issuecomment-5454496036
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 926e3b459e47c19854376fdfce6172863391cea5.
+something like https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/lo/loupe/package.nix#L72-L100 can probably do that
