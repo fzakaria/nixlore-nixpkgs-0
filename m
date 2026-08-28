@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytest-skip-slow: 1.0 -> 1.1.0
-Date: Fri, 28 Aug 2026 13:01:34 +0000
-Message-ID: <557377.patch.4f7bd612c439@nixpkgs.nixlore.dev>
-In-Reply-To: <557377@nixpkgs.nixlore.dev>
-References: <557377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rekor-cli: 1.5.3 -> 1.5.4
+Date: Fri, 28 Aug 2026 13:01:56 +0000
+Message-ID: <557373.r5051299514@nixpkgs.nixlore.dev>
+In-Reply-To: <557373@nixpkgs.nixlore.dev>
+References: <557373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557377/commits/4f7bd612c439e0e96dac60e96b1e0f30bfe789ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557373#pullrequestreview-5051299514
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytest-skip-slow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pytest-skip-slow/default.nix b/pkgs/development/python-modules/pytest-skip-slow/default.nix
-index 39f70a6891a2..96293165f5ec 100644
---- a/pkgs/development/python-modules/pytest-skip-slow/default.nix
-+++ b/pkgs/development/python-modules/pytest-skip-slow/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pytest-skip-slow";
--  version = "1.0";
-+  version = "1.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "okken";
-     repo = "pytest-skip-slow";
-     tag = finalAttrs.version;
--    hash = "sha256-Pn8GEHUvBJUoXrCxSxcG8H+Cm6ITmOcY1JsVj07U0jw=";
-+    hash = "sha256-6S41EjP8o9MRl7XMDF/P4MrTh6AMaQ9HsPDTm345NbA=";
-   };
- 
-   build-system = [ flit-core ];
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557373`
+Commit: `95c92c62b0d17ec19289636d72028d4f9242f398`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rekor-cli
+- rekor-server
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
