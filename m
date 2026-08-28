@@ -1,15 +1,31 @@
-From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stashcat: init at 6.52.0
-Date: Fri, 28 Aug 2026 05:55:33 +0000
-Message-ID: <557065.r5048091564@nixpkgs.nixlore.dev>
-In-Reply-To: <557065@nixpkgs.nixlore.dev>
-References: <557065@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/98] staging-next-26.05 iteration 6 - 2026-08-28
+Date: Fri, 28 Aug 2026 06:10:01 +0000
+Message-ID: <557258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557065#pullrequestreview-5048091564
-X-GitHub-Login: FriedrichAltheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557258
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+##### Helpful links
+
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important jobs:
+  https://hydra.nixos.org/job/nixpkgs/staging-next-26.05/unstable#tabs-constituents
+  https://hydra.nixos.org/job/nixpkgs/staging-next-26.05/darwin-tested#tabs-constituents
+  https://hydra.nixos.org/job/nixos/staging-next-26.05-small/tested#tabs-constituents
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-26.05
+  https://hydra.nixos.org/jobset/nixos/staging-next-26.05-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-26.05: https://github.com/NixOS/nixpkgs/pull/552126
+
+##### Important breakages
+_nothing so far :-)_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557258
+base-commit: 6709b9d13d14b8c8e50090a6feaf51b09726ae88
