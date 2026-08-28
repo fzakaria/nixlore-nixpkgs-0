@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixosTests.installed-tests.gjs: fix build
-Date: Fri, 28 Aug 2026 10:19:17 +0000
-Message-ID: <557190.closed.1787912357@nixpkgs.nixlore.dev>
+Date: Fri, 28 Aug 2026 10:19:19 +0000
+Message-ID: <557190.reopened.1787912359@nixpkgs.nixlore.dev>
 In-Reply-To: <557190@nixpkgs.nixlore.dev>
 References: <557190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
