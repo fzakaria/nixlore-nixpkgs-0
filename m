@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/activation: warn about deprecated activation scripts
-Date: Fri, 28 Aug 2026 13:13:42 +0000
-Message-ID: <557322.rc3880860881@nixpkgs.nixlore.dev>
-In-Reply-To: <557322.patch.594e05d850a2@nixpkgs.nixlore.dev>
-References: <557322@nixpkgs.nixlore.dev> <557322.patch.594e05d850a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iagno: 3.38.1 -> 50.0
+Date: Fri, 28 Aug 2026 13:14:43 +0000
+Message-ID: <557101.rc3880867470@nixpkgs.nixlore.dev>
+In-Reply-To: <557101.rc3879517236@nixpkgs.nixlore.dev>
+References: <557101@nixpkgs.nixlore.dev> <557101.rc3879517236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557322#discussion_r3880860881
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557101#discussion_r3880867470
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/activation/restrict-activation-scripts.nix b/nixos/modules/system/activation/restrict-activation-scripts.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +
-> +{
-> +  meta.maintainers = with lib.maintainers; [ rvdp ];
-> +
-> +  config = {
-> +    warnings = lib.optional (offenders != [ ]) ''
-> +      Activation scripts are deprecated and will be removed soon.
-> +      See https://github.com/NixOS/nixpkgs/issues/475305 for alternatives.
+> diff --git a/pkgs/by-name/ia/iagno/package.nix b/pkgs/by-name/ia/iagno/package.nix
 
-We should definitely mention https://wiki.nixos.org/wiki/Replacing_activationScripts here
+Hmm, I guess that depends on how we want to define our packaging scope. It's currently still part of what's added to your system when `services.gnome.games.enable` is enabled, so I kept our `meta.teams` entry for now. I wonder if that list follows any upstream reference.
