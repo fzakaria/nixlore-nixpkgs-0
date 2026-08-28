@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.pirate-weather: 1.9.0 -> 1.9.2
-Date: Fri, 28 Aug 2026 15:31:25 +0000
-Message-ID: <541377.merged.1787931085@nixpkgs.nixlore.dev>
-In-Reply-To: <541377@nixpkgs.nixlore.dev>
-References: <541377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-agent: 0.67.3 -> 0.69.1
+Date: Fri, 28 Aug 2026 15:35:36 +0000
+Message-ID: <541213.closed.1787931336@nixpkgs.nixlore.dev>
+In-Reply-To: <541213@nixpkgs.nixlore.dev>
+References: <541213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541377
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541213
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 589a35425013194dc27740a47002b883bece9437.
+Closed without merging.
