@@ -1,15 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pi-coding-agent: 0.84.2 -> 0.84.3
-Date: Fri, 28 Aug 2026 14:48:25 +0000
-Message-ID: <556088.merged.1787928505@nixpkgs.nixlore.dev>
-In-Reply-To: <556088@nixpkgs.nixlore.dev>
-References: <556088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imageglass: init at 10.0.5.825
+Date: Fri, 28 Aug 2026 14:49:18 +0000
+Message-ID: <556549.rc3881547206@nixpkgs.nixlore.dev>
+In-Reply-To: <556549.rc3876854901@nixpkgs.nixlore.dev>
+References: <556549@nixpkgs.nixlore.dev> <556549.rc3876854901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556088
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556549#discussion_r3881547206
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0650f0978808d772cc88413962ea603039b3591.
+> diff --git a/pkgs/by-name/im/imageglass/package.nix b/pkgs/by-name/im/imageglass/package.nix
+> @@ -0,0 +1,121 @@
+> [...]
+> +  pname = "imageglass";
+> +  version = "10.0.5.825";
+> +
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/d2phap/ImageGlass/releases/download/${finalAttrs.version}/ImageGlass_${finalAttrs.version}_linux-x64.tar.gz";
+
+Nice
