@@ -1,16 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mempalace: init at 3.3.3
-Date: Mon, 24 Aug 2026 08:54:12 +0000
-Message-ID: <514385.c5392880521@nixpkgs.nixlore.dev>
-In-Reply-To: <514385@nixpkgs.nixlore.dev>
-References: <514385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glib: fix MinGW build
+Date: Fri, 28 Aug 2026 03:32:16 +0000
+Message-ID: <514333.r5047696120@nixpkgs.nixlore.dev>
+In-Reply-To: <514333@nixpkgs.nixlore.dev>
+References: <514333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514385#issuecomment-5392880521
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/514333#pullrequestreview-5047696120
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is missing a maintainer, you can add me as a maintainer, happy to merge this.
-sorry it took so long for someone to be able to merge your pr.
+Approved.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
