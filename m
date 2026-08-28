@@ -1,32 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/98] javaPackages.compiler.openjdk21: 21.0.12+8 -> 21.0.12.1+1
-Date: Fri, 28 Aug 2026 06:10:37 +0000
-Message-ID: <557258.patch.26470dfb5ef0@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_37/98]_[Backport_staging-26.05]_javaPackages.compiler.op?= =?utf-8?q?enjdk21:_21.0.12+8_-=E2=80=A6?=
+Date: Fri, 28 Aug 2026 06:10:38 +0000
+Message-ID: <557258.patch.b235d18ee6e7@nixpkgs.nixlore.dev>
 In-Reply-To: <557258@nixpkgs.nixlore.dev>
 References: <557258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557258/commits/26470dfb5ef06fa221aa143a57d32e0e84038efc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557258/commits/b235d18ee6e7d6208d3b4c91249a520c4221e451
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 28984d15b0d32840cd0cd1757a0ec0de820ba6f9)
----
- pkgs/development/compilers/openjdk/21/source.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/openjdk/21/source.json b/pkgs/development/compilers/openjdk/21/source.json
-index 6e896ae41dfe..c157d6a64e4a 100644
---- a/pkgs/development/compilers/openjdk/21/source.json
-+++ b/pkgs/development/compilers/openjdk/21/source.json
-@@ -1,6 +1,6 @@
- {
--  "hash": "sha256-XxD5Tn5dMwirOoESCsza1dPvcgMF795Uh8YgaGUli1g=",
-+  "hash": "sha256-vy4Q3hr3M+imeGnlZrpjG/tHFaVRelaVy4rtDAF6Z80=",
-   "owner": "openjdk",
-   "repo": "jdk21u",
--  "rev": "refs/tags/jdk-21.0.12+8"
-+  "rev": "refs/tags/jdk-21.0.12.1+1"
- }
+[nixlore: commit b235d18ee6e7d6208d3b4c91249a520c4221e451 is a merge and has no patch of its own.]
