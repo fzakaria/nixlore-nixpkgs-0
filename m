@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resterm: 0.49.4 -> 1.2.4
-Date: Thu, 27 Aug 2026 13:52:33 +0000
-Message-ID: <552101.merged.1787838753@nixpkgs.nixlore.dev>
-In-Reply-To: <552101@nixpkgs.nixlore.dev>
-References: <552101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/readeck: copy config file to mutable place
+Date: Fri, 28 Aug 2026 10:18:21 +0000
+Message-ID: <552414.merged.1787912301@nixpkgs.nixlore.dev>
+In-Reply-To: <552414@nixpkgs.nixlore.dev>
+References: <552414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552101
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552414
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8eef0182b3e1c616494ff9a4d38c7a983ff915aa.
+Merged into release-26.05 as 931d6696a4fe3cf9ce5399fd5e70d221205bc349.
