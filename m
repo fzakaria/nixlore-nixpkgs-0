@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hyprproxlock: 0.1.1 -> 0.1.2
-Date: Fri, 28 Aug 2026 04:55:49 +0000
-Message-ID: <557192.rc3878015719@nixpkgs.nixlore.dev>
-In-Reply-To: <557192.patch.9b8594563864@nixpkgs.nixlore.dev>
-References: <557192@nixpkgs.nixlore.dev> <557192.patch.9b8594563864@nixpkgs.nixlore.dev>
+Date: Fri, 28 Aug 2026 04:56:10 +0000
+Message-ID: <557192.rc3878016985@nixpkgs.nixlore.dev>
+In-Reply-To: <557192.rc3878015719@nixpkgs.nixlore.dev>
+References: <557192@nixpkgs.nixlore.dev> <557192.rc3878015719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557192#discussion_r3878015719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557192#discussion_r3878016985
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,8 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  doCheck = false;
 
-```suggestion
-  preCheck = ''
-	  patchShebangs --build tests/mocks
-  '';
-```
+Those failures were just unpatched shebangs, so i suggest patching them instead of disabling the check phase.
