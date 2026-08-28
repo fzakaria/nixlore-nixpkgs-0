@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubescape: 4.0.11 -> 4.0.12
-Date: Fri, 28 Aug 2026 14:43:01 +0000
-Message-ID: <557410.c5453921873@nixpkgs.nixlore.dev>
-In-Reply-To: <557410@nixpkgs.nixlore.dev>
-References: <557410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wiim: 0.1.6 -> 0.1.7
+Date: Fri, 28 Aug 2026 14:46:12 +0000
+Message-ID: <557302.r5052184929@nixpkgs.nixlore.dev>
+In-Reply-To: <557302@nixpkgs.nixlore.dev>
+References: <557302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557410#issuecomment-5453921873
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557302#pullrequestreview-5052184929
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 557410`
-Commit: `fad60f1849f8fc3728a603669e01c71c7790aea3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- kubescape
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
