@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zoho-mail-desktop: 1.9.2 -> 1.10.3
-Date: Fri, 28 Aug 2026 18:00:10 +0000
-Message-ID: <555746.merged.1787940010@nixpkgs.nixlore.dev>
-In-Reply-To: <555746@nixpkgs.nixlore.dev>
-References: <555746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caelestia-shell: init module
+Date: Fri, 28 Aug 2026 18:04:03 +0000
+Message-ID: <555829.c5456012212@nixpkgs.nixlore.dev>
+In-Reply-To: <555829@nixpkgs.nixlore.dev>
+References: <555829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555746
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555829#issuecomment-5456012212
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e7f7e12f4d6eda5c15e7fb8547873409d40c285.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3277
