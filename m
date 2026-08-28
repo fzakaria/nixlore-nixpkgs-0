@@ -1,27 +1,21 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] loops-server: init at 1.0.0-beta.14; nixos/loops-server: init
-Date: Fri, 28 Aug 2026 02:01:36 +0000
-Message-ID: <548899.rc3877342637@nixpkgs.nixlore.dev>
-In-Reply-To: <548899.patch.51c7e7598539@nixpkgs.nixlore.dev>
-References: <548899@nixpkgs.nixlore.dev> <548899.patch.51c7e7598539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] services.chrony: new option `keyFile`
+Date: Fri, 28 Aug 2026 08:04:58 +0000
+Message-ID: <548902.r5049127857@nixpkgs.nixlore.dev>
+In-Reply-To: <548902@nixpkgs.nixlore.dev>
+References: <548902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548899#discussion_r3877342637
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548902#pullrequestreview-5049127857
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/redisbloom/package.nix b/pkgs/by-name/re/redisbloom/package.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +  passthru.updateScript = nix-update-script {
-> +    extraArgs = [ "--version=${redis.version}" ];
-> +  };
-> +
-> +  meta = {
-> +    description = "Probabilistic Datatypes Module for Redis";
-> +    license = lib.licenses.agpl3Only;
-> +    platforms = [
+Approved.
 
-lib.platforms.linux?
+Apologies for the late response. I'm pretty busy at the moment.
+
+The diff looks good, the explanation is reasonable and hence I approve this. Change of defaults is fine given how useless this was before, IMO.
+
+Reviewed-by: vifino <vifino@users.noreply.github.com>
