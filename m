@@ -1,34 +1,42 @@
-From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/98] vala: 0.56.18 -> 0.56.19
-Date: Fri, 28 Aug 2026 06:10:03 +0000
-Message-ID: <557258.patch.d4a6d21efa6b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_03/98]_at-spi2-core:_2.60.4_=E2=86=92_2.60.5?=
+Date: Fri, 28 Aug 2026 06:10:04 +0000
+Message-ID: <557258.patch.63d780174a98@nixpkgs.nixlore.dev>
 In-Reply-To: <557258@nixpkgs.nixlore.dev>
 References: <557258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557258/commits/d4a6d21efa6b5f7d34ff18b0e21ccd5028661cb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557258/commits/63d780174a982c8552bb6014b098f08b75e7e9b4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b7970fa66e050e0ce2c3783ba1775073375cc676)
+https://gitlab.gnome.org/GNOME/at-spi2-core/-/compare/2.60.4...2.60.5
+(cherry picked from commit c50cd7f5452db95eefc4d67a780009bc6e4ef2d8)
 ---
- pkgs/development/compilers/vala/default.nix | 4 ++--
+ pkgs/by-name/at/at-spi2-core/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-index 47d32565ac18..17847cb1ae04 100644
---- a/pkgs/development/compilers/vala/default.nix
-+++ b/pkgs/development/compilers/vala/default.nix
-@@ -127,8 +127,8 @@ let
- in
- rec {
-   vala_0_56 = generic {
--    version = "0.56.18";
--    hash = "sha256-8q/+fUCrY9uOe57MP2vcnC/H4xNMhP8teV9IL+kmo4I=";
-+    version = "0.56.19";
-+    hash = "sha256-WtfLv8wN5htAPWeXye9gRVv769jhYq7DO1sLCXrfudU=";
+diff --git a/pkgs/by-name/at/at-spi2-core/package.nix b/pkgs/by-name/at/at-spi2-core/package.nix
+index c20443184374..3f76500bed87 100644
+--- a/pkgs/by-name/at/at-spi2-core/package.nix
++++ b/pkgs/by-name/at/at-spi2-core/package.nix
+@@ -29,7 +29,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "at-spi2-core";
+-  version = "2.60.4";
++  version = "2.60.5";
+ 
+   outputs = [
+     "out"
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/at-spi2-core/${lib.versions.majorMinor finalAttrs.version}/at-spi2-core-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Gh9bqYBZF/QfxqpoI9z4h6KR1gekJ+LVr7a136ZQcMc=";
++    hash = "sha256-YFmnfVB0OP9sjW0GAl+Pn1d0+g+Oq+nJsFmxzEHhu8A=";
    };
  
-   vala = vala_0_56;
+   nativeBuildInputs = [
