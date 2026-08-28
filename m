@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/98] [Backport staging-26.05] zvbi: 0.2.44 -> 0.2.45 (#552248)
-Date: Fri, 28 Aug 2026 06:10:07 +0000
-Message-ID: <557258.patch.c768b0796350@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/98] Merge staging-next-26.05 into staging-26.05
+Date: Fri, 28 Aug 2026 06:10:08 +0000
+Message-ID: <557258.patch.f4acaf5607a2@nixpkgs.nixlore.dev>
 In-Reply-To: <557258@nixpkgs.nixlore.dev>
 References: <557258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557258/commits/c768b0796350a78cb26a9f638140f1c2ab1f00e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557258/commits/f4acaf5607a2e9257a93ee71a6fa846a098cb038
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c768b0796350a78cb26a9f638140f1c2ab1f00e3 is a merge and has no patch of its own.]
+[nixlore: commit f4acaf5607a2e9257a93ee71a6fa846a098cb038 is a merge and has no patch of its own.]
