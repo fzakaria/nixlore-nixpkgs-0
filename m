@@ -1,17 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] jitsi-meet: 1.0.8792 -> 1.0.9365
-Date: Fri, 28 Aug 2026 21:28:25 +0000
-Message-ID: <557515.c5457950114@nixpkgs.nixlore.dev>
-In-Reply-To: <557515@nixpkgs.nixlore.dev>
-References: <557515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n98-magerun2: 9.5.1 -> 10.0.1
+Date: Fri, 28 Aug 2026 21:28:53 +0000
+Message-ID: <557073.merged.1787952533@nixpkgs.nixlore.dev>
+In-Reply-To: <557073@nixpkgs.nixlore.dev>
+References: <557073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557515#issuecomment-5457950114
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557073
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```sh
-NIXPKGS_ALLOW_INSECURE=1 nom build --impure .#jitsi-meet .#jitsi-meet-prosody .#jicofo .#jitsi-videobridge .#jibri .#jigasi .#nixosTests.jitsi-meet .#nixosTests.jibri .#nixosTests.prosody .#nixosTests.prosody-mysql
-```
+Merged into master as b13dc5d19087268438bdf9baf1761c4825ba310a.
