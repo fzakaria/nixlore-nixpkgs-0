@@ -1,8 +1,8 @@
 From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] font-manager: fix build
-Date: Fri, 28 Aug 2026 13:36:32 +0000
-Message-ID: <556842.closed.1787924192@nixpkgs.nixlore.dev>
+Date: Fri, 28 Aug 2026 13:36:35 +0000
+Message-ID: <556842.reopened.1787924195@nixpkgs.nixlore.dev>
 In-Reply-To: <556842@nixpkgs.nixlore.dev>
 References: <556842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
