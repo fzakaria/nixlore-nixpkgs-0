@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "0xMillyByte" <0xMillyByte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mediaharbor: init at 2.1.0
-Date: Fri, 28 Aug 2026 22:41:35 +0000
-Message-ID: <550041.merged.1787956895@nixpkgs.nixlore.dev>
-In-Reply-To: <550041@nixpkgs.nixlore.dev>
-References: <550041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokyonight-gtk-theme: init at 2025.10.23
+Date: Fri, 28 Aug 2026 23:05:37 +0000
+Message-ID: <549881.c5458675811@nixpkgs.nixlore.dev>
+In-Reply-To: <549881@nixpkgs.nixlore.dev>
+References: <549881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550041
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549881#issuecomment-5458675811
+X-GitHub-Login: 0xMillyByte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4646f12bef3d7a5ab5f0e5b121311166d19e1e16.
+Was my review requested by accident here? i have no stakes in GTK themes so i cannot review this faithfully.
