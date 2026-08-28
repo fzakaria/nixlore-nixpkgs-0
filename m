@@ -1,33 +1,28 @@
-From: "Tomodachi94" <tomodachi94@protonmail.com>
+From: "idkdontaskm3" <idkdontaskm3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/25] vmaware: remove superfluous definition of CMAKE_BUILD_TYPE
-Date: Fri, 28 Aug 2026 02:32:48 +0000
-Message-ID: <557230.patch.afed5a288ca2@nixpkgs.nixlore.dev>
-In-Reply-To: <557230@nixpkgs.nixlore.dev>
-References: <557230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-easy-search: init at 1.0.0
+Date: Fri, 28 Aug 2026 02:36:59 +0000
+Message-ID: <557152.rc3877492622@nixpkgs.nixlore.dev>
+In-Reply-To: <557152.patch.47bf29275f97@nixpkgs.nixlore.dev>
+References: <557152@nixpkgs.nixlore.dev> <557152.patch.47bf29275f97@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557230/commits/afed5a288ca26b256d12360dbf1e4f2c741446df
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557152#discussion_r3877492622
+X-GitHub-Login: idkdontaskm3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vm/vmaware/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+> diff --git a/pkgs/by-name/ni/nix-easy-search/package.nix b/pkgs/by-name/ni/nix-easy-search/package.nix
+> @@ -0,0 +1,34 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildGoModule rec {
 
-diff --git a/pkgs/by-name/vm/vmaware/package.nix b/pkgs/by-name/vm/vmaware/package.nix
-index 54054b6d7802..da682a1f2848 100644
---- a/pkgs/by-name/vm/vmaware/package.nix
-+++ b/pkgs/by-name/vm/vmaware/package.nix
-@@ -22,10 +22,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeBuildInputs = [ cmake ];
- 
--  cmakeFlags = [
--    "-DCMAKE_BUILD_TYPE=Release"
--  ];
--
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+This should be changed to finalAttrs, rec is older now
+```suggestion
+buildGoModule (finalAttrs: {
+```
