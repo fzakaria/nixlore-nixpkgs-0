@@ -1,47 +1,97 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] gccNGPackages.libstdcxx: keep target-specific `gthr` headers in the source
-Date: Fri, 28 Aug 2026 03:01:40 +0000
-Message-ID: <557234.patch.f54b73e9cf5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] gccNGPackages.libgomp: only build where the threading model is pthreads
+Date: Fri, 28 Aug 2026 03:01:41 +0000
+Message-ID: <557234.patch.d606525b15d8@nixpkgs.nixlore.dev>
 In-Reply-To: <557234@nixpkgs.nixlore.dev>
 References: <557234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557234/commits/f54b73e9cf5f9b9235cc8eb72b7df8e9bb2cf848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557234/commits/d606525b15d877ffd7aee2eee3009173227cb6d8
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libstdc++'s rule for `gthr-default.h` names the thread header it wants
-by its path relative to the tree root. For the POSIX model that is
-`libgcc/gthr-posix.h`, which the trimmed source already carried, so this
-went unnoticed; other models live under `libgcc/config/<cpu>/`, and the
-build stops with
+`libgomp` is OpenMP on top of pthreads, and building it anywhere else is
+not a silent mistake: its own configure hard errors with
 
-    No rule to make target '.../libgcc/config/i386/gthr-win32.h'
+    configure: error: Pthreads are required to build libgomp
 
-Copy those in with their directory structure intact.
+which currently makes `stdenv.cc` unbuildable for those targets, since the
+wrapper refers to `libgomp` for its `-B` and `-I` flags.
+
+So gate it on the threading model rather than on the platform. Windows is
+what prompted this, but the platform is the wrong question: Cygwin does
+have pthreads, and a MinGW toolchain built against `winpthreads` would too.
 
 Assisted-by: Claude Code (Claude Opus 5)
 ---
- .../compilers/gcc/ng/common/libstdcxx/default.nix          | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../compilers/gcc/ng/common/default.nix       | 29 ++++++++++++++-----
+ 1 file changed, 22 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/compilers/gcc/ng/common/libstdcxx/default.nix b/pkgs/development/compilers/gcc/ng/common/libstdcxx/default.nix
-index f772e4c8f64f..45bc1b47e226 100644
---- a/pkgs/development/compilers/gcc/ng/common/libstdcxx/default.nix
-+++ b/pkgs/development/compilers/gcc/ng/common/libstdcxx/default.nix
-@@ -57,6 +57,13 @@ stdenv.mkDerivation (finalAttrs: {
-       cp libgcc/gthr*.h "$out/libgcc"
-       cp libgcc/unwind-pe.h "$out/libgcc"
+diff --git a/pkgs/development/compilers/gcc/ng/common/default.nix b/pkgs/development/compilers/gcc/ng/common/default.nix
+index 64f39dbaff74..5e49aa2f85f8 100644
+--- a/pkgs/development/compilers/gcc/ng/common/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/default.nix
+@@ -28,6 +28,17 @@ assert lib.assertMsg (lib.xor (gitRelease != null) (officialRelease != null)) (
+ let
+   monorepoSrc' = monorepoSrc;
  
-+    ''
-+    # Target-specific `gthr` headers live under `libgcc/config/<cpu>/` rather
-+    # than at the top of `libgcc`, and libstdc++'s `gthr-default.h` rule names
-+    # them by path relative to the tree root, so reproduce that layout.
-+    + ''
-+      cp --parents libgcc/config/*/gthr*.h "$out"
++  # libgomp is OpenMP on top of pthreads, and will refuse to build with
++  # any other threading model.
++  hasLibgomp = targetGccPackages.libgcc.threadModel == "posix";
 +
-       cp -r libstdc++-v3 "$out"
++  libgompCflags = lib.optionals hasLibgomp [
++    "-B${targetGccPackages.libgomp}/lib"
++  ];
++  libgompIncludeCflags = lib.optionals hasLibgomp [
++    "-I${targetGccPackages.libgomp}/lib/gcc/${metadata.release_version}/include"
++  ];
++
+   metadata = rec {
+     inherit
+       (import ./common-let.nix {
+@@ -129,7 +140,9 @@ makeScopeWithSplicing' {
+           "-B${targetGccPackages.libgcc}/lib"
+           "-B${targetGccPackages.libssp}/lib"
+           "-B${targetGccPackages.libatomic}/lib"
+-          "-B${targetGccPackages.libgomp}/lib"
++        ]
++        ++ libgompCflags
++        ++ [
+           "-B${targetGccPackages.libstdcxx}/lib"
+           "-B${targetGccPackages.libgfortran}/lib/"
+         ];
+@@ -146,9 +159,9 @@ makeScopeWithSplicing' {
+           "-B${targetGccPackages.libgcc}/lib"
+           "-B${targetGccPackages.libssp}/lib"
+           "-B${targetGccPackages.libatomic}/lib"
+-          "-B${targetGccPackages.libgomp}/lib"
+-          "-I${targetGccPackages.libgomp}/lib/gcc/${metadata.release_version}/include"
+-        ];
++        ]
++        ++ libgompCflags
++        ++ libgompIncludeCflags;
+       };
  
-       cp -r libiberty "$out"
+       gcc = wrapCCWith {
+@@ -162,14 +175,16 @@ makeScopeWithSplicing' {
+           "-B${targetGccPackages.libgcc}/lib"
+           "-B${targetGccPackages.libssp}/lib"
+           "-B${targetGccPackages.libatomic}/lib"
+-          "-B${targetGccPackages.libgomp}/lib"
++        ]
++        ++ libgompCflags
++        ++ [
+           # `libcxx` above tells cc-wrapper where the C++ *headers* are; it does
+           # not put the library itself on the link path for a GNU compiler. So
+           # every C++ link failed with `cannot find -lstdc++` until this was
+           # added, in the same style as the other runtime libraries.
+           "-B${targetGccPackages.libstdcxx}/lib"
+-          "-I${targetGccPackages.libgomp}/lib/gcc/${metadata.release_version}/include"
+-        ];
++        ]
++        ++ libgompIncludeCflags;
+       };
+ 
+       # Stage 1 of the bootstrap chain; see ../README.md.
