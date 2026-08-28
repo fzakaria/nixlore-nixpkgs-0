@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gnome: add glycin-thumbnailer and gst-thumbnailers
-Date: Wed, 19 Aug 2026 17:16:48 +0000
-Message-ID: <535931.c5345566582@nixpkgs.nixlore.dev>
-In-Reply-To: <535931@nixpkgs.nixlore.dev>
-References: <535931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smcroute: 2.5.7 -> 2.6.0
+Date: Fri, 28 Aug 2026 23:03:25 +0000
+Message-ID: <535947.r5055715608@nixpkgs.nixlore.dev>
+In-Reply-To: <535947@nixpkgs.nixlore.dev>
+References: <535947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535931#issuecomment-5345566582
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535947#pullrequestreview-5055715608
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #554380
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
