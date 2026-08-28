@@ -1,30 +1,30 @@
 From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/25] pulse-visualizer: remove superfluous definition of CMAKE_BUILD_TYPE
-Date: Fri, 28 Aug 2026 02:32:39 +0000
-Message-ID: <557230.patch.efaa8bb020b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/25] turingdb: remove superfluous definition of CMAKE_BUILD_TYPE
+Date: Fri, 28 Aug 2026 02:32:40 +0000
+Message-ID: <557230.patch.78bedc0019d7@nixpkgs.nixlore.dev>
 In-Reply-To: <557230@nixpkgs.nixlore.dev>
 References: <557230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557230/commits/efaa8bb020b30b614b6325c1eb18924de7c20706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557230/commits/78bedc0019d783f3918ac992a4d364bde0aaf8a0
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pu/pulse-visualizer/package.nix | 1 -
+ pkgs/by-name/tu/turingdb/package.nix | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/pu/pulse-visualizer/package.nix b/pkgs/by-name/pu/pulse-visualizer/package.nix
-index 837ffe06f4df..d82e5c60c723 100644
---- a/pkgs/by-name/pu/pulse-visualizer/package.nix
-+++ b/pkgs/by-name/pu/pulse-visualizer/package.nix
-@@ -67,7 +67,6 @@ stdenv.mkDerivation (finalAttrs: {
-     "-G Ninja"
-     "-DCMAKE_CXX_COMPILER=clang++"
-     "-DCMAKE_C_COMPILER=clang"
--    "-DCMAKE_BUILD_TYPE=Release"
-   ];
+diff --git a/pkgs/by-name/tu/turingdb/package.nix b/pkgs/by-name/tu/turingdb/package.nix
+index bc13009de94d..6882e1d147e4 100644
+--- a/pkgs/by-name/tu/turingdb/package.nix
++++ b/pkgs/by-name/tu/turingdb/package.nix
+@@ -114,7 +114,6 @@ turingstdenv.mkDerivation (finalAttrs: {
  
-   meta = {
+   cmakeFlags = [
+     (lib.cmakeBool "NIX_BUILD" true)
+-    (lib.cmakeFeature "CMAKE_BUILD_TYPE" "Release")
+     (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-fopenmp")
+     (lib.cmakeFeature "CMAKE_EXE_LINKER_FLAGS" "-lgomp")
+     (lib.cmakeFeature "FLEX_INCLUDE_DIR" "${lib.getDev flex}/include")
