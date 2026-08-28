@@ -1,49 +1,71 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] radicle-httpd: 0.27.0 -> 0.28.0; radicle-explorer: 0-unstable-2026-08-12 -> 0-unstable-2026-08-28
-Date: Fri, 28 Aug 2026 19:44:56 +0000
-Message-ID: <557486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] radicle-explorer: 0-unstable-2026-08-12 -> 0-unstable-2026-08-28
+Date: Fri, 28 Aug 2026 19:44:57 +0000
+Message-ID: <557486.patch.fcc16f4147d2@nixpkgs.nixlore.dev>
+In-Reply-To: <557486@nixpkgs.nixlore.dev>
+References: <557486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557486/commits/fcc16f4147d29974dba4d172f8f6de5534e66179
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://radicle.network/nodes/seed.radicle.dev/rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5/tree/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557486
-base-commit: 22d24a47894ee3c899d32307e0121fa5b96194c5
+ pkgs/by-name/ra/radicle-explorer/package.nix | 28 +++-----------------
+ 1 file changed, 4 insertions(+), 24 deletions(-)
+
+diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
+index 623f5935fc2b..6119e25766b0 100644
+--- a/pkgs/by-name/ra/radicle-explorer/package.nix
++++ b/pkgs/by-name/ra/radicle-explorer/package.nix
+@@ -2,44 +2,24 @@
+   lib,
+   buildNpmPackage,
+   fetchFromRadicle,
+-  fetchFromGitHub,
+   writers,
+   _experimental-update-script-combinators,
+   unstableGitUpdater,
+   nix-update-script,
+ }:
+ 
+-let
+-  # radicle-explorer bundles these freely available Emoji assets, but does not
+-  # redistribute them.
+-  twemojiAssets = fetchFromGitHub {
+-    owner = "twitter";
+-    repo = "twemoji";
+-    tag = "v14.0.2";
+-    hash = "sha256-YoOnZ5uVukzi/6bLi22Y8U5TpplPzB7ji42l+/ys5xI=";
+-    meta.license = lib.licenses.cc-by-40;
+-  };
+-in
+-
+ buildNpmPackage (finalAttrs: {
+   pname = "radicle-explorer";
+-  version = "0-unstable-2026-08-12";
++  version = "0-unstable-2026-08-28";
+ 
+   src = fetchFromRadicle {
+     seed = "seed.radicle.dev";
+     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
+-    rev = "ab514fe0d477c7cf7e0d5f24b63e302e755f98cf";
+-    hash = "sha256-PGnOVKj1R5fWGeDJJJW0U0qdTBV5SHoY/VLtzFPg/Tw=";
++    rev = "60fd9a12880c35b4feda9e25528e9822e2a35829";
++    hash = "sha256-R8rnVh/NVdt1AB6SXKsYYtVPqV4AgRqiEtP4Ti2xwXY=";
+   };
+ 
+-  npmDepsHash = "sha256-L/JOhI7KVXNDGHzk8RVNNcd8hHL+I7YKVg8sZyRSBtA=";
+-
+-  postPatch = ''
+-    patchShebangs --build ./scripts
+-    : >scripts/install-twemoji-assets
+-
+-    cp -r "${twemojiAssets}/assets/svg" public/twemoji
+-  '';
++  npmDepsHash = "sha256-m+md3XIjn4SpZ3vp5STDFAKU3QSs0maFUm3Ll5DLghc=";
+ 
+   preBuild = ''
+     if [[ $configFile ]]; then
