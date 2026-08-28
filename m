@@ -1,30 +1,24 @@
-From: =?utf-8?q?Fabian_M=C3=B6ller?= <fabianm88@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-graphics-compiler: avoid git gc data race
-Date: Fri, 28 Aug 2026 08:10:01 +0000
-Message-ID: <557296.patch.73453610d856@nixpkgs.nixlore.dev>
-In-Reply-To: <557296@nixpkgs.nixlore.dev>
-References: <557296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-26.05] ci: Flag mass rebuilds on staging-nixos
+Date: Fri, 28 Aug 2026 08:10:49 +0000
+Message-ID: <557297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557296/commits/73453610d85663dae6e42e796316ea2fc5899cf1
-X-GitHub-Login: B4dM4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557297
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/intel-graphics-compiler/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.05`, triggered by a label in #553786.
 
-diff --git a/pkgs/by-name/in/intel-graphics-compiler/package.nix b/pkgs/by-name/in/intel-graphics-compiler/package.nix
-index 544fb1a1f2e5..f36a92c2197f 100644
---- a/pkgs/by-name/in/intel-graphics-compiler/package.nix
-+++ b/pkgs/by-name/in/intel-graphics-compiler/package.nix
-@@ -109,6 +109,7 @@ stdenv.mkDerivation rec {
-     export HOME=$(mktemp -d)
-     git config --global user.email ""
-     git config --global user.name nixbld
-+    git config --global gc.auto 0
-     git -C llvm-project init
-     git -C llvm-project add .
-     git -C llvm-project commit -m stub >/dev/null
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557297
+base-commit: 79dd8ceb6552596595cdfb4e99b9b592bfe7f446
