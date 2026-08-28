@@ -1,31 +1,51 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "fchaix" <fchaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tachyon: add riscv64-linux support
-Date: Fri, 28 Aug 2026 08:32:06 +0000
-Message-ID: <557306.patch.8fc3c3a8caa5@nixpkgs.nixlore.dev>
-In-Reply-To: <557306@nixpkgs.nixlore.dev>
-References: <557306@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tooi: init at 0.27.0; textual-fspicker: init at 1.0.0
+Date: Fri, 28 Aug 2026 08:33:08 +0000
+Message-ID: <557307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557306/commits/8fc3c3a8caa534abb244f01d94f678c2b011d33f
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557307
+X-GitHub-Login: fchaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tachyon/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+`tooi` is a text-based user interface for Mastodon, Pleroma and friends — [homepage](https://codeberg.org/ihabunek/tooi).
 
-diff --git a/pkgs/by-name/ta/tachyon/package.nix b/pkgs/by-name/ta/tachyon/package.nix
-index 23a06adda1db..f18bf083cd27 100644
---- a/pkgs/by-name/ta/tachyon/package.nix
-+++ b/pkgs/by-name/ta/tachyon/package.nix
-@@ -46,6 +46,8 @@ stdenv.mkDerivation rec {
-       "linux-arm"
-     else if stdenv.hostPlatform.system == "armv7l-linux" then
-       "linux-arm"
-+    else if stdenv.hostPlatform.system == "riscv64-linux" then
-+      "linux-arm"
-     else if stdenv.hostPlatform.system == "aarch64-darwin" then
-       "macosx"
-     else if stdenv.hostPlatform.system == "x86_64-darwin" then
+This supersedes #514866 (init at 0.24.0) and bumps it to 0.27.0, with the review suggestions from #514866 applied. It also inits `textual-fspicker` because it is a dependency of `tooi` and is not yet packaged.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557307
+base-commit: 2cb82258c87aed0cb255a0678091d3841580b1b1
