@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] debianutils: 5.23.2 -> 5.24
-Date: Fri, 28 Aug 2026 00:58:59 +0000
-Message-ID: <557210.patch.edd1a746148f@nixpkgs.nixlore.dev>
-In-Reply-To: <557210@nixpkgs.nixlore.dev>
-References: <557210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus-lts: backport 7.4 security fixes
+Date: Fri, 28 Aug 2026 01:01:10 +0000
+Message-ID: <557189.merged.1787878870@nixpkgs.nixlore.dev>
+In-Reply-To: <557189@nixpkgs.nixlore.dev>
+References: <557189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557210/commits/edd1a746148f726eb686e880d2160dd327266045
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557189
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/debianutils/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/de/debianutils/package.nix b/pkgs/by-name/de/debianutils/package.nix
-index 599ae6b0a1eb..9f138756a23e 100644
---- a/pkgs/by-name/de/debianutils/package.nix
-+++ b/pkgs/by-name/de/debianutils/package.nix
-@@ -9,14 +9,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "debianutils";
--  version = "5.23.2";
-+  version = "5.24";
- 
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "debian";
-     repo = "debianutils";
-     rev = "debian/${finalAttrs.version}";
--    hash = "sha256-28pl0uua4gX65uZP1td87HfojKLvkjJbo8KPqpgg/0g=";
-+    hash = "sha256-3DESjuPtG5NZ3cjE3sqiH55enK0dXzIkPn/k5/aLp40=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as a128ed56158f1328f94b1a6df6e0ca0ad80af851.
