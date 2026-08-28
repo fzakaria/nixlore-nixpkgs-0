@@ -1,42 +1,19 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hddtemp: fix start script to work with strictShellChecks enabled
-Date: Thu, 27 Aug 2026 07:53:58 +0000
-Message-ID: <469112.rc3869780585@nixpkgs.nixlore.dev>
-In-Reply-To: <469112.patch.f95f5b2a4945@nixpkgs.nixlore.dev>
-References: <469112@nixpkgs.nixlore.dev> <469112.patch.f95f5b2a4945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/brave: system-wide brave module/options
+Date: Fri, 28 Aug 2026 18:37:10 +0000
+Message-ID: <469315.rc3883113400@nixpkgs.nixlore.dev>
+In-Reply-To: <469315.rc3680229584@nixpkgs.nixlore.dev>
+References: <469315@nixpkgs.nixlore.dev> <469315.rc3680229584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469112#discussion_r3869780585
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469315#discussion_r3883113400
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/hddtemp.nix b/nixos/tests/hddtemp.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +  };
-> +
-> +  nodes.machine =
-> +    { config, pkgs, ... }:
-> +    {
-> +      virtualisation.qemu.options = [
-> +        "-drive file=${ideDisk},format=raw,if=ide,media=disk,snapshot=on"
-> +      ];
+> diff --git a/nixos/modules/programs/brave.nix b/nixos/modules/programs/brave.nix
+> @@ -0,0 +1,67 @@
+> +{
 
-Probably not needed if we're never going to write there.
-
-```suggestion
-{
-  name = "hddtemp";
-  meta = {
-    inherit (pkgs.hddtemp.meta) maintainers;
-  };
-
-  nodes.machine =
-    { config, pkgs, ... }:
-    {
-      virtualisation.qemu.options = [
-        "-drive file=${pkgs.emptyFile},format=raw,if=ide,media=disk,snapshot=on"
-      ];
-```
+hello not sure why I didn't receive a notification for this but I just updated the PR, let me know if things look good! :)
