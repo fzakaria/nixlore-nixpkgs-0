@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glaze: 8.1.0 -> 8.2.0
-Date: Fri, 28 Aug 2026 06:25:54 +0000
-Message-ID: <557132.c5449209613@nixpkgs.nixlore.dev>
-In-Reply-To: <557132@nixpkgs.nixlore.dev>
-References: <557132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.11.0 -> 0.11.1
+Date: Fri, 28 Aug 2026 06:26:35 +0000
+Message-ID: <557194.c5449214600@nixpkgs.nixlore.dev>
+In-Reply-To: <557194@nixpkgs.nixlore.dev>
+References: <557194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557132#issuecomment-5449209613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557194#issuecomment-5449214600
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MiniHarinn wants to merge this PR.
+@codgician wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -20,11 +20,11 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR is at least one of:
   - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: MiniHarinn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: MiniHarinn is a maintainer of all touched packages on the master branch.
+- :white_check_mark: codgician is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: codgician is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
