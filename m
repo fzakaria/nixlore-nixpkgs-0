@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.bluetooth-adapters: 2.3.0 -> 2.4.0, python3Packages.dbus-fast: 5.0.17 -> 5.0.22, python3Packages.inkbird-ble: 1.5.2 -> 1.7.0
-Date: Wed, 26 Aug 2026 12:04:05 +0000
-Message-ID: <536565.closed.1787745845@nixpkgs.nixlore.dev>
-In-Reply-To: <536565@nixpkgs.nixlore.dev>
-References: <536565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asynch: init at 0.3.1
+Date: Fri, 28 Aug 2026 00:49:08 +0000
+Message-ID: <536995.rc3876998249@nixpkgs.nixlore.dev>
+In-Reply-To: <536995.patch.512c024af10f@nixpkgs.nixlore.dev>
+References: <536995@nixpkgs.nixlore.dev> <536995.patch.512c024af10f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536565
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536995#discussion_r3876998249
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/development/python-modules/asynch/default.nix b/pkgs/development/python-modules/asynch/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  pythonImportsCheck = [
+> +    "asynch"
+> +  ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "An asyncio driver for ClickHouse with native TCP support";
+
+```suggestion
+    description = "Asyncio driver for ClickHouse with native TCP support";
+```
