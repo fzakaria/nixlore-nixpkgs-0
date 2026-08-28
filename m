@@ -1,49 +1,72 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rucio: un-pin from python 3.12
-Date: Fri, 28 Aug 2026 20:09:49 +0000
-Message-ID: <557492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rucio: un-pin from python 3.12
+Date: Fri, 28 Aug 2026 20:09:50 +0000
+Message-ID: <557492.patch.f03ef86703d2@nixpkgs.nixlore.dev>
+In-Reply-To: <557492@nixpkgs.nixlore.dev>
+References: <557492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557492/commits/f03ef86703d26d22ac8c01fe7bda09f5ebfde0c6
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+rucio was pinned to python312Packages since 2025-06-04 because
+python313Packages.future failed to evaluate, which in turn broke
+pyjwkest (a transitive dependency via oic, needed for OIDC support),
+per the pinned tracking issue
+https://github.com/CZ-NIC/pyoidc/issues/649.
 
-The unpin is possible since dbefe89d9e3c. Unpleasant environment collisions occur because of the pin.
+pyjwkest's dependency on 'future' was actually unused and has since
+been patched out in nixpkgs (dbefe89d9e3c, "pyjwkest: remove 'future'
+dependency to fix build", 2025-12-02), so oic/pyjwkest now evaluate
+and build fine on python 3.13/3.14 without needing 'future' at all.
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+- Remove the now-stale `disabled = pythonAtLeast "3.13";` guard (and
+  the now-unused `pythonAtLeast` argument) from rucio's default.nix.
+- Switch pkgs/by-name/ru/rucio/package.nix back to using the default
+  python3Packages instead of pinning to python312Packages.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+Verified with `nix-build -A rucio` (now builds successfully against
+python 3.14, the current default interpreter) and
+`nix-instantiate --eval -A python313Packages.oic` /
+`python313Packages.pyjwkest` both evaluating fine.
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Sonnet 5 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557492
-base-commit: 2cb82258c87aed0cb255a0678091d3841580b1b1
+ pkgs/by-name/ru/rucio/package.nix                 | 4 +---
+ pkgs/development/python-modules/rucio/default.nix | 4 ----
+ 2 files changed, 1 insertion(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rucio/package.nix b/pkgs/by-name/ru/rucio/package.nix
+index f20e5cf3e5e6..0c19d4838ef3 100644
+--- a/pkgs/by-name/ru/rucio/package.nix
++++ b/pkgs/by-name/ru/rucio/package.nix
+@@ -1,3 +1 @@
+-# Pinned to python 3.12 while python313Packages.future does not evaluate and
+-# until https://github.com/CZ-NIC/pyoidc/issues/649 is resolved
+-{ python312Packages }: with python312Packages; toPythonApplication rucio
++{ python3Packages }: with python3Packages; toPythonApplication rucio
+diff --git a/pkgs/development/python-modules/rucio/default.nix b/pkgs/development/python-modules/rucio/default.nix
+index 5d93837b965c..2509e31ff1b3 100644
+--- a/pkgs/development/python-modules/rucio/default.nix
++++ b/pkgs/development/python-modules/rucio/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pythonAtLeast,
+ 
+   # build-system
+   packaging,
+@@ -54,9 +53,6 @@ buildPythonPackage {
+   inherit version src;
+   pyproject = true;
+ 
+-  # future-1.0.0 not supported for interpreter python3.13
+-  disabled = pythonAtLeast "3.13";
+-
+   pythonRelaxDeps = true;
+ 
+   pythonRemoveDeps = [ "boto" ];
