@@ -1,64 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Username404-59" <Username404-59@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cyclopts: 4.23.2 -> 4.23.3
-Date: Fri, 28 Aug 2026 00:03:16 +0000
-Message-ID: <557199.c5446666250@nixpkgs.nixlore.dev>
-In-Reply-To: <557199@nixpkgs.nixlore.dev>
-References: <557199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprproxlock: 0.1.1 -> 0.1.2
+Date: Fri, 28 Aug 2026 00:04:06 +0000
+Message-ID: <557192.c5446672194@nixpkgs.nixlore.dev>
+In-Reply-To: <557192@nixpkgs.nixlore.dev>
+References: <557192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557199#issuecomment-5446666250
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557192#issuecomment-5446672194
+X-GitHub-Login: Username404-59
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Oh, I missed that! The conventional way would be `skipTests = true;`, which I think I'd prefer.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 557199`
-Commit: `9c1360b601f303e596980427c943772f35817d4f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 38 packages built:
-
-- ark-pixel-font
-- bambuddy
-- connect-box
-- ghcherry
-- ha-mcp
-- mcp-nixos
-- music-assistant
-- oterm
-- past-time
-- pdf-mcp
-- prefect
-- python313Packages.connect-box3
-- python313Packages.cyclopts
-- python313Packages.emerge
-- python313Packages.emmiai-noether
-- python313Packages.emsutil
-- python313Packages.fast-simplification
-- python313Packages.fastmcp
-- python313Packages.gstools
-- python313Packages.ha-mcp
-- python313Packages.prefect
-- python313Packages.pykrige
-- python313Packages.pylitterbot
-- python313Packages.pyvista
-- python314Packages.connect-box3
-- python314Packages.cyclopts
-- python314Packages.emerge
-- python314Packages.emmiai-noether
-- python314Packages.emsutil
-- python314Packages.fast-simplification
-- python314Packages.fastmcp
-- python314Packages.gstools
-- python314Packages.ha-mcp
-- python314Packages.prefect
-- python314Packages.pykrige
-- python314Packages.pylitterbot
-- python314Packages.pyvista
-- tests.home-assistant-components.litterrobot
+Googled it and couldn't find anything, so I wrote `doCheck = false` instead 👍
