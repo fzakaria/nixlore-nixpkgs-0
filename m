@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.tencentcloudstack_tencentcloud: 1.83.23 -> 1.83.27
-Date: Fri, 28 Aug 2026 22:18:13 +0000
-Message-ID: <557471.merged.1787955493@nixpkgs.nixlore.dev>
-In-Reply-To: <557471@nixpkgs.nixlore.dev>
-References: <557471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] treewide: remove some superfluous definitions of CMAKE_BUILD_TYPE (just the trivial CMAKE_BUILD_TYPE=Release case)
+Date: Fri, 28 Aug 2026 22:18:26 +0000
+Message-ID: <557230.c5458349469@nixpkgs.nixlore.dev>
+In-Reply-To: <557230@nixpkgs.nixlore.dev>
+References: <557230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557471
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557230#issuecomment-5458349469
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdbe329b67b04990fc6744a900c7310c1a91f02d.
+Marking as draft until I have time to fix whatever just happened. Thought it was just a matter of dropping the commits, but alas, Jujutsu had other ideas(?)
+
+Edit: looks like staging or an old master got squashed into the last commit. Easy to fix, will take care of it once I'm back home.
