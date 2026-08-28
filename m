@@ -1,17 +1,30 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plezy: update aarch64 patch
-Date: Fri, 28 Aug 2026 21:20:22 +0000
-Message-ID: <557473.c5457883204@nixpkgs.nixlore.dev>
-In-Reply-To: <557473@nixpkgs.nixlore.dev>
-References: <557473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n98-magerun2: 9.5.1 -> 10.0.1
+Date: Fri, 28 Aug 2026 21:24:23 +0000
+Message-ID: <557073.c5457916351@nixpkgs.nixlore.dev>
+In-Reply-To: <557073@nixpkgs.nixlore.dev>
+References: <557073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557473#issuecomment-5457883204
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557073#issuecomment-5457916351
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> also a little unrelated but if I exclusive fullscreen playback my video disappears I was wondering if that's a package issue or Hyprland, does it happen to u guys?
+@piotrkwiecinski wants to merge this PR.
 
-Just tried on niri, no issues. Possibly hyprland?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: piotrkwiecinski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: piotrkwiecinski is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
