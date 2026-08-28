@@ -1,49 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ktunnel: 1.6.1 -> 2.0.2
-Date: Fri, 28 Aug 2026 20:03:51 +0000
-Message-ID: <557491.patch.ef3ad9e88dd4@nixpkgs.nixlore.dev>
-In-Reply-To: <557491@nixpkgs.nixlore.dev>
-References: <557491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsluice: 0-unstable-2023-06-23 -> 0-unstable-2024-01-10
+Date: Fri, 28 Aug 2026 20:05:57 +0000
+Message-ID: <557490.c5457226197@nixpkgs.nixlore.dev>
+In-Reply-To: <557490@nixpkgs.nixlore.dev>
+References: <557490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557491/commits/ef3ad9e88dd4cdb4956a40cce28a4b16a91ecc45
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557490#issuecomment-5457226197
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kt/ktunnel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/kt/ktunnel/package.nix b/pkgs/by-name/kt/ktunnel/package.nix
-index 4135d62437a0..1edd3646c04a 100644
---- a/pkgs/by-name/kt/ktunnel/package.nix
-+++ b/pkgs/by-name/kt/ktunnel/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
- }:
- let
--  version = "1.6.1";
-+  version = "2.0.2";
- in
- buildGoModule {
-   pname = "ktunnel";
-@@ -14,7 +14,7 @@ buildGoModule {
-     owner = "omrikiei";
-     repo = "ktunnel";
-     rev = "v${version}";
--    sha256 = "sha256-rcUCIUIyBCSuMly7y0GUNQCdJUgsj7Oi6Hpz23uXoJw=";
-+    sha256 = "sha256-SJ6WCLJLKVODVsvPQUngV0oz60dpFT1mRDLNaeJ6P7M=";
-   };
- 
-   ldflags = [
-@@ -22,7 +22,7 @@ buildGoModule {
-     "-w"
-   ];
- 
--  vendorHash = "sha256-Q8t/NWGeUB1IpxdsxvyvbYh/adtcA4p+7bcCy9YFjsw=";
-+  vendorHash = "sha256-9RT5NtsuhFGXHYoP9YFrNfQQlbeu1DB7gDkKgTn5z7g=";
- 
-   preCheck = "export HOME=$(mktemp -d)";
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 557490`
+Commit: [`03a801d25cc120e78079558b78f1ea0a498d0bc0`](https://github.com/NixOS/nixpkgs/commit/03a801d25cc120e78079558b78f1ea0a498d0bc0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/03a801d25cc120e78079558b78f1ea0a498d0bc0..pull/557490/head))
+Merge: [`20e61a7231630eafb1ce344eb116de2f18c023c3`](https://github.com/NixOS/nixpkgs/commit/20e61a7231630eafb1ce344eb116de2f18c023c3)
+
+Triggered by @Letgamer (62446107)
+Logs: https://github.com/Letgamer/nixpkgs-review-gha/actions/runs/33206371998/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- jsluice
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- jsluice
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- jsluice
