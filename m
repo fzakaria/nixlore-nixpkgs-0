@@ -1,62 +1,46 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/82] thunderbird-140: mark as broken
-Date: Fri, 28 Aug 2026 17:11:29 +0000
-Message-ID: <557451.patch.1eff3c130196@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/82] ipv6calc: fix build w/ glibc-2.44
+Date: Fri, 28 Aug 2026 17:11:30 +0000
+Message-ID: <557451.patch.d288e330d600@nixpkgs.nixlore.dev>
 In-Reply-To: <557451@nixpkgs.nixlore.dev>
 References: <557451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451/commits/1eff3c1301963c0a1d32aae326093f1799e0e46c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451/commits/d288e330d60018adb088a106009d4418d84e64ba
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/344212797
-
-Same issue as with Firefox 140 esr and likely equally painful to fix,
-however the new ESR 153 is out already and it's an ESR for 5 out of 12
-weeks when 140 is likely being put EOL[1].
-
-[1] https://support.mozilla.org/en-US/kb/thunderbird-esr
+Failing Hydra build: https://hydra.nixos.org/build/344160376
 ---
- .../networking/mailreaders/thunderbird/packages.nix          | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/ip/ipv6calc/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 8c2d5732e16f..83af3fbafeab 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -15,6 +15,7 @@ let
-       sha512,
-       updateScript,
-       applicationName ? "Thunderbird",
-+      broken ? stdenv.buildPlatform.is32bit,
-     }:
-     (buildMozillaMach rec {
-       pname = "thunderbird";
-@@ -49,6 +50,7 @@ let
-         '';
+diff --git a/pkgs/by-name/ip/ipv6calc/package.nix b/pkgs/by-name/ip/ipv6calc/package.nix
+index fa460738f960..533ca9257a5d 100644
+--- a/pkgs/by-name/ip/ipv6calc/package.nix
++++ b/pkgs/by-name/ip/ipv6calc/package.nix
+@@ -6,6 +6,7 @@
+   ip2location-c,
+   openssl,
+   perl,
++  fetchpatch,
+   libmaxminddb ? null,
+   geolite-legacy ? null,
+ }:
+@@ -30,6 +31,14 @@ stdenv.mkDerivation (finalAttrs: {
+     perl
+   ];
  
-       meta = {
-+        inherit broken;
-         changelog = "https://www.thunderbird.net/en-US/thunderbird/${version}/releasenotes/";
-         description = "Full-featured e-mail client";
-         homepage = "https://www.thunderbird.net/";
-@@ -61,7 +63,6 @@ let
-           vcunat
-         ];
-         platforms = lib.platforms.unix;
--        broken = stdenv.buildPlatform.is32bit;
-         # since Firefox 60, build on 32-bit platforms fails with "out of memory".
-         # not in `badPlatforms` because cross-compilation on 64-bit machine might work.
-         license = lib.licenses.mpl20;
-@@ -120,6 +121,8 @@ rec {
-       versionPrefix = "140";
-       versionSuffix = "esr";
-     };
++  patches = [
++    # fix build w/ glibc-2.44
++    (fetchpatch {
++      url = "https://github.com/pbiering/ipv6calc/commit/9b6aebd3690d93b6c2f9efa9346ec72540b1a718.patch";
++      hash = "sha256-Y/XBMWdG2/Pfr/vZ2+RGYGj2JS3mWJwQGkXnKvXHArg=";
++    })
++  ];
 +
-+    broken = true;
-   };
- }
- // lib.optionalAttrs config.allowAliases {
+   postPatch = ''
+     patchShebangs *.sh */*.sh
+     for i in {,databases/}lib/Makefile.in; do
