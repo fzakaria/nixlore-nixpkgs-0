@@ -1,39 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.aminueza_minio: 3.40.1 -> 3.41.0
-Date: Fri, 28 Aug 2026 12:38:42 +0000
-Message-ID: <557370.patch.87f04e5604e7@nixpkgs.nixlore.dev>
-In-Reply-To: <557370@nixpkgs.nixlore.dev>
-References: <557370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] rekor-cli: 1.5.2 -> 1.5.3
+Date: Fri, 28 Aug 2026 12:39:14 +0000
+Message-ID: <557366.r5051130081@nixpkgs.nixlore.dev>
+In-Reply-To: <557366@nixpkgs.nixlore.dev>
+References: <557366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557370/commits/87f04e5604e725fe2e3bca69de228b5db808cafa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557366#pullrequestreview-5051130081
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index d3f1b6709857..da76090b728b 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -54,13 +54,13 @@
-     "vendorHash": "sha256-667c573g6E6srr0UgkeiozikiemrFEAJ5sF0Zg2ahnE="
-   },
-   "aminueza_minio": {
--    "hash": "sha256-HsBpi4S1AHULT6ZEUuQetmHmJ7TGeqWTXlKCpw7ssnk=",
-+    "hash": "sha256-2NbI/ANAuCogB4H31N2k5dPpg8jqRULFdWD0+NxQD5c=",
-     "homepage": "https://registry.terraform.io/providers/aminueza/minio",
-     "owner": "aminueza",
-     "repo": "terraform-provider-minio",
--    "rev": "v3.40.1",
-+    "rev": "v3.41.0",
-     "spdx": "AGPL-3.0",
--    "vendorHash": "sha256-ODWfCshaO9JiZ1/tz7yR9iNHZNMVmCshCyBVUY89A/s="
-+    "vendorHash": "sha256-NplukDVIzE8OUBOUdi0NTEPYBIGTwIaXxd+j5FdJjf8="
-   },
-   "archessmn_powerdns": {
-     "hash": "sha256-1bjQFu3k0ERBga94pQ8HZjbfu3qlxnMQLjSkDU6Vp/I=",
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557366`
+Commit: `007faa4743c5dea7ed3be69073c24cdfd8a09d94`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- rekor-cli
+- rekor-server
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
