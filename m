@@ -1,59 +1,71 @@
-From: "ayushthoren" <ayushthoren@users.noreply.github.com>
+From: "Ayush Thoren" <ayushthoren@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/zsh: add options for compinit dump file
-Date: Fri, 28 Aug 2026 01:58:34 +0000
-Message-ID: <557224@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/zsh: add options for compinit dump file
+Date: Fri, 28 Aug 2026 01:58:35 +0000
+Message-ID: <557224.patch.35fef3057396@nixpkgs.nixlore.dev>
+In-Reply-To: <557224@nixpkgs.nixlore.dev>
+References: <557224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557224/commits/35fef30573961fd06b5998eb39584dd56009599c
 X-GitHub-Login: ayushthoren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added options to configure how the NixOS Zsh module handles the compinit dump file.
-
-`programs.zsh.compInitDumpFile` allows the user to specify the dump file location passed to compinit via `-d`. This is useful for keeping the generated `.zcompdump` file out of the home directory, for example by placing it under `$XDG_CACHE_HOME` instead.
-
-`programs.zsh.disableCompInitDumpFile` disables the dump file entirely by passing `-D` to compinit.
-
-Both options preserve the existing behavior by default, invoking compinit without additional arguments when left unconfigured.
-
-*I am very open to suggestions on the option descriptions, how adding the arguments is handled, etc.*
-
-Resolves #556921
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557224
-base-commit: 97190347d110382076e814870afb967b64098c5b
+ nixos/modules/programs/zsh/zsh.nix | 28 +++++++++++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/zsh/zsh.nix b/nixos/modules/programs/zsh/zsh.nix
+index 10313bd5731a..02a1c3a21a71 100644
+--- a/nixos/modules/programs/zsh/zsh.nix
++++ b/nixos/modules/programs/zsh/zsh.nix
+@@ -21,6 +21,12 @@ let
+     )
+   );
+ 
++  compInitArgs =
++    if cfg.disableCompInitDumpFile then
++      " -D"
++    else
++      lib.optionalString (cfg.compInitDumpFile != null) " -d \"${cfg.compInitDumpFile}\"";
++
+   zshStartupNotes = ''
+     # Note that generated /etc/zprofile and /etc/zshrc files do a lot of
+     # non-standard setup to make zsh usable with no configuration by default.
+@@ -169,6 +175,26 @@ in
+         type = lib.types.bool;
+       };
+ 
++      compInitDumpFile = lib.mkOption {
++        default = null;
++        example = "$XDG_CACHE_HOME/zsh/zcompdump";
++        description = ''
++          Path passed to {command}`compinit` with the
++          `-d` option to set the completion dump file location.
++          If unset, `compinit` uses its default dump file.
++        '';
++        type = lib.types.nullOr lib.types.str;
++      };
++
++      disableCompInitDumpFile = lib.mkOption {
++        default = false;
++        description = ''
++          Disable reading and writing the completion dump file
++          by passing the `-D` option to {command}`compinit`.
++        '';
++        type = lib.types.bool;
++      };
++
+       enableLsColors = lib.mkOption {
+         default = true;
+         description = ''
+@@ -265,7 +291,7 @@ in
+ 
+       ${lib.optionalString cfg.enableGlobalCompInit ''
+         # Enable autocompletion.
+-        autoload -U compinit && compinit
++        autoload -U compinit && compinit${compInitArgs}
+       ''}
+ 
+       ${lib.optionalString cfg.enableBashCompletion ''
