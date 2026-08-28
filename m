@@ -1,19 +1,17 @@
-From: "marrobHD" <marrobHD@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/67] gtk-engine-murrine: drop with all themes
-Date: Thu, 27 Aug 2026 08:24:04 +0000
-Message-ID: <544598.c5436385188@nixpkgs.nixlore.dev>
-In-Reply-To: <544598@nixpkgs.nixlore.dev>
-References: <544598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd-boot: use correct flag for EFI variables
+Date: Fri, 28 Aug 2026 10:05:49 +0000
+Message-ID: <544611.r5050078917@nixpkgs.nixlore.dev>
+In-Reply-To: <544611@nixpkgs.nixlore.dev>
+References: <544611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544598#issuecomment-5436385188
-X-GitHub-Login: marrobHD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544611#pullrequestreview-5050078917
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I miss the materia-theme :/
-> 
-> Consider re-adding the package without gtk-engine-murrine. Feel free to request me for review.
+Approved.
 
-Created a PR: https://github.com/NixOS/nixpkgs/pull/556957
+Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>
