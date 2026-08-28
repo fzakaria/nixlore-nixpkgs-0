@@ -1,71 +1,45 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] radicle-explorer: 0-unstable-2026-08-12 -> 0-unstable-2026-08-28
-Date: Fri, 28 Aug 2026 19:44:57 +0000
-Message-ID: <557486.patch.fcc16f4147d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] radicle-httpd: 0.27.0 -> 0.28.0
+Date: Fri, 28 Aug 2026 19:44:58 +0000
+Message-ID: <557486.patch.86b8cc615e3d@nixpkgs.nixlore.dev>
 In-Reply-To: <557486@nixpkgs.nixlore.dev>
 References: <557486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557486/commits/fcc16f4147d29974dba4d172f8f6de5534e66179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557486/commits/86b8cc615e3d11ea24361df93d9551c03a2ad2f2
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://radicle.network/nodes/seed.radicle.dev/rad:z4V1sjrXqjvFdnCUbxPFqd5p4DtH5/tree/CHANGELOG.md
 ---
- pkgs/by-name/ra/radicle-explorer/package.nix | 28 +++-----------------
- 1 file changed, 4 insertions(+), 24 deletions(-)
+ pkgs/by-name/ra/radicle-httpd/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
-index 623f5935fc2b..6119e25766b0 100644
---- a/pkgs/by-name/ra/radicle-explorer/package.nix
-+++ b/pkgs/by-name/ra/radicle-explorer/package.nix
-@@ -2,44 +2,24 @@
-   lib,
-   buildNpmPackage,
-   fetchFromRadicle,
--  fetchFromGitHub,
-   writers,
-   _experimental-update-script-combinators,
-   unstableGitUpdater,
-   nix-update-script,
- }:
+diff --git a/pkgs/by-name/ra/radicle-httpd/package.nix b/pkgs/by-name/ra/radicle-httpd/package.nix
+index a99d688469b9..464f9659c59b 100644
+--- a/pkgs/by-name/ra/radicle-httpd/package.nix
++++ b/pkgs/by-name/ra/radicle-httpd/package.nix
+@@ -15,7 +15,7 @@
  
--let
--  # radicle-explorer bundles these freely available Emoji assets, but does not
--  # redistribute them.
--  twemojiAssets = fetchFromGitHub {
--    owner = "twitter";
--    repo = "twemoji";
--    tag = "v14.0.2";
--    hash = "sha256-YoOnZ5uVukzi/6bLi22Y8U5TpplPzB7ji42l+/ys5xI=";
--    meta.license = lib.licenses.cc-by-40;
--  };
--in
--
- buildNpmPackage (finalAttrs: {
-   pname = "radicle-explorer";
--  version = "0-unstable-2026-08-12";
-+  version = "0-unstable-2026-08-28";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "radicle-httpd";
+-  version = "0.27.0";
++  version = "0.28.0";
  
-   src = fetchFromRadicle {
-     seed = "seed.radicle.dev";
-     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
--    rev = "ab514fe0d477c7cf7e0d5f24b63e302e755f98cf";
--    hash = "sha256-PGnOVKj1R5fWGeDJJJW0U0qdTBV5SHoY/VLtzFPg/Tw=";
-+    rev = "60fd9a12880c35b4feda9e25528e9822e2a35829";
-+    hash = "sha256-R8rnVh/NVdt1AB6SXKsYYtVPqV4AgRqiEtP4Ti2xwXY=";
+   env.RADICLE_VERSION = finalAttrs.version;
+ 
+@@ -29,10 +29,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       "/Cargo.toml"
+       "/Cargo.lock"
+     ];
+-    hash = "sha256-OJrHV5WdFNzoYrOkqpN1ctrJDB3JTJhH54q/C6IV9ZU=";
++    hash = "sha256-D15u6aU6lKch/bEa1J6PBntb42NMHWYChIgprbJM+4M=";
    };
  
--  npmDepsHash = "sha256-L/JOhI7KVXNDGHzk8RVNNcd8hHL+I7YKVg8sZyRSBtA=";
--
--  postPatch = ''
--    patchShebangs --build ./scripts
--    : >scripts/install-twemoji-assets
--
--    cp -r "${twemojiAssets}/assets/svg" public/twemoji
--  '';
-+  npmDepsHash = "sha256-m+md3XIjn4SpZ3vp5STDFAKU3QSs0maFUm3Ll5DLghc=";
+-  cargoHash = "sha256-FjYhw27pAX9Tilgm/Tg18Vkv4/K5kEFJAbhv1mDY0rg=";
++  cargoHash = "sha256-z/ddTzoitMOsfndleM8Wu2sOn156ZTg8w/3/AJYw8wE=";
  
-   preBuild = ''
-     if [[ $configFile ]]; then
+   nativeBuildInputs = [
+     asciidoctor
