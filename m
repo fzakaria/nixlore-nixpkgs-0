@@ -1,46 +1,47 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/82] diod: fix build w/ glibc-2.44
-Date: Fri, 28 Aug 2026 17:11:16 +0000
-Message-ID: <557451.patch.5f33626ac66b@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/82] fyi: fix build w/ glibc-2.44
+Date: Fri, 28 Aug 2026 17:11:17 +0000
+Message-ID: <557451.patch.75cda6b87dfb@nixpkgs.nixlore.dev>
 In-Reply-To: <557451@nixpkgs.nixlore.dev>
 References: <557451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451/commits/5f33626ac66bc82c5c5455bed56c5bbc9f927759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451/commits/75cda6b87dfbf1e16d5f0fd0fde26ede030905f5
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/344145191
+Failing Hydra build: https://hydra.nixos.org/build/344147678
 ---
- pkgs/by-name/di/diod/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/fy/fyi/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/di/diod/package.nix b/pkgs/by-name/di/diod/package.nix
-index 32b3748bed52..a3127d32ab80 100644
---- a/pkgs/by-name/di/diod/package.nix
-+++ b/pkgs/by-name/di/diod/package.nix
-@@ -9,6 +9,7 @@
-   libcap,
-   perl,
-   ncurses,
+diff --git a/pkgs/by-name/fy/fyi/package.nix b/pkgs/by-name/fy/fyi/package.nix
+index e1ea4eaed3e9..f30b86444430 100644
+--- a/pkgs/by-name/fy/fyi/package.nix
++++ b/pkgs/by-name/fy/fyi/package.nix
+@@ -7,6 +7,7 @@
+   ninja,
+   dbus,
+   scdoc,
 +  fetchpatch,
  }:
- let
-   lua = lua5_1;
-@@ -24,6 +25,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-Fz+qvgw5ipyAcZlWBGkmSHuGrZ95i5OorLN3dkdsYKU=";
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -19,6 +20,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-UGkShHziREQTkQUlbFXT1144BiBApFVbCvu5A1DuoMI=";
    };
  
 +  patches = [
 +    # fix build w/ glibc-2.44
 +    (fetchpatch {
-+      url = "https://github.com/chaos/diod/commit/d56db0c55012c8a9ea2d3c72749022292c0f65b8.patch";
-+      hash = "sha256-wuPok3D3VKiao9NmHYLcccsL+91xVbhUeSDExw17X/E=";
++      url = "https://codeberg.org/dnkl/fyi/commit/0a663c5230f756d1161a11080d1a113664e79c21.patch";
++      hash = "sha256-B4RkenK4pDAl0jYCgoZH27yUDt3evAHaYnassLaFvB4=";
++      excludes = [ "CHANGELOG.md" ];
 +    })
 +  ];
 +
-   postPatch = ''
-     sed -i configure.ac -e '/git describe/c ${finalAttrs.version})'
-   '';
+   depsBuildBuild = [ pkg-config ];
+ 
+   nativeBuildInputs = [
