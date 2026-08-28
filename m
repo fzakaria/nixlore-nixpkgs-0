@@ -1,15 +1,51 @@
-From: "drnfc" <drnfc@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ceph: Module 'cephadm' has failed dependency: loading asyncssh library:No module named 'asyncssh'
-Date: Fri, 28 Aug 2026 19:30:14 +0000
-Message-ID: <557347.c5456892373@nixpkgs.nixlore.dev>
-In-Reply-To: <557347@nixpkgs.nixlore.dev>
-References: <557347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/tests/common/torrent-tracker: init, nixos/tests/lidarr: extend
+Date: Fri, 28 Aug 2026 19:33:26 +0000
+Message-ID: <557482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557347#issuecomment-5456892373
-X-GitHub-Login: drnfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557482
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to work around it with overrides, but the more I worked with it, bare metal cephadm is kind of an antipattern in nix.  Perhaps it would make more sense to be podman managed ceph adm, but I just reverted and went back to the declarative approach
+This PR introduces a new shared module for use in NixOS tests, which makes it easy to serve torrents to various services.
+
+In order to test that the module works as expected (as well as testing #545384), I've extended the test for lidarr to use the transmission client to fetch a torrent.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557482
+base-commit: 22d24a47894ee3c899d32307e0121fa5b96194c5
