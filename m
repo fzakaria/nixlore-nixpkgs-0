@@ -1,8 +1,8 @@
 From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] make-derivation: cleanup structuredAttrs logic
-Date: Fri, 28 Aug 2026 21:01:43 +0000
-Message-ID: <557507.closed.1787950903@nixpkgs.nixlore.dev>
+Date: Fri, 28 Aug 2026 21:01:49 +0000
+Message-ID: <557507.reopened.1787950909@nixpkgs.nixlore.dev>
 In-Reply-To: <557507@nixpkgs.nixlore.dev>
 References: <557507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
