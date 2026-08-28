@@ -1,17 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pokego: 0.5.2 -> 0.5.6
-Date: Fri, 28 Aug 2026 13:30:56 +0000
-Message-ID: <556709.r5051545230@nixpkgs.nixlore.dev>
-In-Reply-To: <556709@nixpkgs.nixlore.dev>
-References: <556709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] font-manager: fix build
+Date: Fri, 28 Aug 2026 13:36:32 +0000
+Message-ID: <556842.closed.1787924192@nixpkgs.nixlore.dev>
+In-Reply-To: <556842@nixpkgs.nixlore.dev>
+References: <556842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556709#pullrequestreview-5051545230
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556842
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+Closed without merging.
