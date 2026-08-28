@@ -1,49 +1,195 @@
-From: "Yifei Sun" <ysun@hey.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/13] jitsi-meet: 1.0.8792 -> 1.0.9365
-Date: Fri, 28 Aug 2026 21:18:17 +0000
-Message-ID: <557515.patch.f228c5755013@nixpkgs.nixlore.dev>
-In-Reply-To: <557515@nixpkgs.nixlore.dev>
-References: <557515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] beamPackages: enable __structuredAttrs and strictDeps for builders
+Date: Fri, 28 Aug 2026 21:18:47 +0000
+Message-ID: <557472.c5457869515@nixpkgs.nixlore.dev>
+In-Reply-To: <557472@nixpkgs.nixlore.dev>
+References: <557472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557515/commits/f228c5755013c0d8e5659c4fac218de25034ef17
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557472#issuecomment-5457869515
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ji/jitsi-meet/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ji/jitsi-meet/package.nix b/pkgs/by-name/ji/jitsi-meet/package.nix
-index 50425b233027..4b4f6fa1feb1 100644
---- a/pkgs/by-name/ji/jitsi-meet/package.nix
-+++ b/pkgs/by-name/ji/jitsi-meet/package.nix
-@@ -15,21 +15,23 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jitsi-meet";
--  version = "1.0.8792";
-+  version = "1.0.9365";
- 
-   src = fetchFromGitHub {
-     owner = "jitsi";
-     repo = "jitsi-meet";
-     tag = lib.last (lib.splitVersion finalAttrs.version);
--    hash = "sha256-K4Xrse1kpNqlUChbQnAjP5lRCRuDfJKiN/022tCmMVQ=";
-+    hash = "sha256-gAXY40jvQjGhitbpWjJ+C8GZwuRu/zyJw2NN5yf/l6o=";
-   };
- 
-   env = {
-     makeFlags = "source-package";
-     makeCacheWritable = true;
-+    forceGitDeps = true;
-     npmDeps = fetchNpmDeps {
-       inherit (finalAttrs) src;
--      hash = "sha256-2NPfr3gskHz9zSGs//uzyCCuE+CZ295hhitDPlS9xuY=";
-+      hash = "sha256-5fGaX8VFCCMkTeQuhFPwd9W7cBNVML/bVYLODq07s5w=";
-+      forceGitDeps = true;
-     };
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557472 --additional-package pleroma.tests --additional-package ejabberd.tests`
+Commit: `75d21464320cd0d63e0ee548202f763ef68efec9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 68 packages built:
+
+- akkoma
+- beam27Packages.beamModuleInstallHook (beam28Packages.beamModuleInstallHook, beam29Packages.beamModuleInstallHook, beamMinimal27Packages.beamModuleInstallHook, beamMinimal28Packages.beamModuleInstallHook, beamMinimal29Packages.beamModuleInstallHook)
+- beam27Packages.elvis-erlang
+- beam27Packages.erlfmt
+- beam27Packages.ex_doc
+- beam27Packages.expert
+- beam27Packages.lfe
+- beam27Packages.livebook
+- beam27Packages.mixAppConfigPatchHook (beam28Packages.mixAppConfigPatchHook, beam29Packages.mixAppConfigPatchHook, beamMinimal27Packages.mixAppConfigPatchHook, beamMinimal28Packages.mixAppConfigPatchHook, beamMinimal29Packages.mixAppConfigPatchHook)
+- beam27Packages.pc
+- beam27Packages.rebar3-nix
+- beam27Packages.rebar3-proper
+- elvis-erlang (beam28Packages.elvis-erlang)
+- erlfmt (beam28Packages.erlfmt)
+- beam28Packages.ex_doc
+- beam28Packages.expert
+- beam28Packages.lfe
+- beam28Packages.livebook
+- beam28Packages.pc
+- beam28Packages.rebar3-nix
+- beam28Packages.rebar3-proper
+- beam29Packages.elvis-erlang
+- beam29Packages.erlfmt
+- beam29Packages.ex_doc
+- beam29Packages.expert
+- beam29Packages.lfe
+- beam29Packages.livebook
+- beam29Packages.pc
+- beam29Packages.rebar3-nix
+- beam29Packages.rebar3-proper
+- beamMinimal27Packages.elvis-erlang
+- beamMinimal27Packages.erlfmt
+- beamMinimal27Packages.ex_doc
+- beamMinimal27Packages.expert
+- beamMinimal27Packages.lfe
+- beamMinimal27Packages.livebook
+- beamMinimal27Packages.pc
+- beamMinimal27Packages.rebar3-nix
+- beamMinimal27Packages.rebar3-proper
+- beamMinimal28Packages.elvis-erlang
+- beamMinimal28Packages.erlfmt
+- beamMinimal28Packages.ex_doc
+- beamMinimal28Packages.expert
+- beamMinimal28Packages.lfe
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal28Packages.pc
+- beamMinimal28Packages.rebar3-nix
+- beamMinimal28Packages.rebar3-proper
+- beamMinimal29Packages.elvis-erlang
+- beamMinimal29Packages.erlfmt
+- beamMinimal29Packages.ex_doc
+- beamMinimal29Packages.expert
+- beamMinimal29Packages.lfe
+- beamMinimal29Packages.livebook
+- beamMinimal29Packages.pc
+- beamMinimal29Packages.rebar3-nix
+- beamMinimal29Packages.rebar3-proper
+- ejabberd
+- ejabberd.tests.ejabberd
+- firezone-server (firezone-server-domain)
+- firezone-server-api
+- firezone-server-web
+- mobilizon
+- pinchflat
+- plausible
+- pleroma
+- pleroma.tests.pleroma
+- protoc-gen-elixir
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- ejabberd.tests.ejabberd
+
+  :white_check_mark: 67 packages built:
+
+- akkoma
+- beam27Packages.beamModuleInstallHook (beam28Packages.beamModuleInstallHook, beam29Packages.beamModuleInstallHook, beamMinimal27Packages.beamModuleInstallHook, beamMinimal28Packages.beamModuleInstallHook, beamMinimal29Packages.beamModuleInstallHook)
+- beam27Packages.elvis-erlang
+- beam27Packages.erlfmt
+- beam27Packages.ex_doc
+- beam27Packages.expert
+- beam27Packages.lfe
+- beam27Packages.livebook
+- beam27Packages.mixAppConfigPatchHook (beam28Packages.mixAppConfigPatchHook, beam29Packages.mixAppConfigPatchHook, beamMinimal27Packages.mixAppConfigPatchHook, beamMinimal28Packages.mixAppConfigPatchHook, beamMinimal29Packages.mixAppConfigPatchHook)
+- beam27Packages.pc
+- beam27Packages.rebar3-nix
+- beam27Packages.rebar3-proper
+- elvis-erlang (beam28Packages.elvis-erlang)
+- erlfmt (beam28Packages.erlfmt)
+- beam28Packages.ex_doc
+- beam28Packages.expert
+- beam28Packages.lfe
+- beam28Packages.livebook
+- beam28Packages.pc
+- beam28Packages.rebar3-nix
+- beam28Packages.rebar3-proper
+- beam29Packages.elvis-erlang
+- beam29Packages.erlfmt
+- beam29Packages.ex_doc
+- beam29Packages.expert
+- beam29Packages.lfe
+- beam29Packages.livebook
+- beam29Packages.pc
+- beam29Packages.rebar3-nix
+- beam29Packages.rebar3-proper
+- beamMinimal27Packages.elvis-erlang
+- beamMinimal27Packages.erlfmt
+- beamMinimal27Packages.ex_doc
+- beamMinimal27Packages.expert
+- beamMinimal27Packages.lfe
+- beamMinimal27Packages.livebook
+- beamMinimal27Packages.pc
+- beamMinimal27Packages.rebar3-nix
+- beamMinimal27Packages.rebar3-proper
+- beamMinimal28Packages.elvis-erlang
+- beamMinimal28Packages.erlfmt
+- beamMinimal28Packages.ex_doc
+- beamMinimal28Packages.expert
+- beamMinimal28Packages.lfe
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal28Packages.pc
+- beamMinimal28Packages.rebar3-nix
+- beamMinimal28Packages.rebar3-proper
+- beamMinimal29Packages.elvis-erlang
+- beamMinimal29Packages.erlfmt
+- beamMinimal29Packages.ex_doc
+- beamMinimal29Packages.expert
+- beamMinimal29Packages.lfe
+- beamMinimal29Packages.livebook
+- beamMinimal29Packages.pc
+- beamMinimal29Packages.rebar3-nix
+- beamMinimal29Packages.rebar3-proper
+- ejabberd
+- firezone-server (firezone-server-domain)
+- firezone-server-api
+- firezone-server-web
+- mobilizon
+- pinchflat
+- plausible
+- pleroma
+- pleroma.tests.pleroma
+- protoc-gen-elixir
+
+---
+
+ejabberd.tests.ejabberd
+<pre>    ^
+  File &quot;/nix/store/j90z8dcvcjd2i05kicxx9a79lq0iay4y-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/machine/__init__.py&quot;, line 370, in systemctl
+    return self.execute(f&quot;systemctl {q}&quot;)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/j90z8dcvcjd2i05kicxx9a79lq0iay4y-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/machine/__init__.py&quot;, line 722, in execute
+    return self._execute(
+           ~~~~~~~~~~~~~^
+        command=command,
+        ^^^^^^^^^^^^^^^^
+    ...&lt;2 lines&gt;...
+        timeout=as_timedelta(timeout) if timeout is not None else None,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File &quot;/nix/store/j90z8dcvcjd2i05kicxx9a79lq0iay4y-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/machine/__init__.py&quot;, line 983, in _execute
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File &quot;/nix/store/j90z8dcvcjd2i05kicxx9a79lq0iay4y-nixos-test-driver-1.1/lib/python3.14/site-packages/test_driver/machine/__init__.py&quot;, line 1172, in connect
+    raise RuntimeError(&quot;Shell did not start in time&quot;)
+RuntimeError: Shell did not start in time</pre>
