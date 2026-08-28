@@ -1,49 +1,42 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] gccNGPackages_16: Init
-Date: Fri, 28 Aug 2026 05:33:10 +0000
-Message-ID: <557254@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] gccNGPackages.libquadmath: keep `longlong.h` in the source
+Date: Fri, 28 Aug 2026 05:33:11 +0000
+Message-ID: <557254.patch.853bc44bad24@nixpkgs.nixlore.dev>
+In-Reply-To: <557254@nixpkgs.nixlore.dev>
+References: <557254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557254/commits/853bc44bad240304e0fd79c42edc48f19f4ff8ad
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add GCC 16 in addition to the GCC 15 that we already have with GCC NG.
+`printf/gmp-impl.h` includes `longlong.h`, and the `Makefile` looks for it in
+`../include`, but the source subset never copied that directory:
 
-## Things done
+    gmp-impl.h:71:10: fatal error: longlong.h: No such file or directory
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+`libiberty`, `libgomp` and `libstdcxx` all copy `include` already; do the
+same. Not new in 16 -- 15 fails the same way, so nothing had built this.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557254
-base-commit: 909ed0be0b9e58fb578ba07166c9f6e8b0239a68
+ .../compilers/gcc/ng/common/libquadmath/default.nix           | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/compilers/gcc/ng/common/libquadmath/default.nix b/pkgs/development/compilers/gcc/ng/common/libquadmath/default.nix
+index 41e309459027..21255892d2a0 100644
+--- a/pkgs/development/compilers/gcc/ng/common/libquadmath/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/libquadmath/default.nix
+@@ -21,6 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+       cp -r libquadmath "$out"
+ 
++      # `printf/gmp-impl.h` includes `longlong.h`, which lives here; the
++      # `Makefile` already looks in `../include` for it.
++      cp -r include "$out"
++
+       cp config.guess "$out"
+       cp config.rpath "$out"
+       cp config.sub "$out"
