@@ -1,31 +1,27 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typesense: fix eval on unsupported systems
-Date: Fri, 28 Aug 2026 09:10:12 +0000
-Message-ID: <557318.patch.c5c02b428a8a@nixpkgs.nixlore.dev>
-In-Reply-To: <557318@nixpkgs.nixlore.dev>
-References: <557318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/flarum: don't overwrite `config.php` on installs not managed by this module
+Date: Fri, 28 Aug 2026 09:11:41 +0000
+Message-ID: <557314.c5450659173@nixpkgs.nixlore.dev>
+In-Reply-To: <557314@nixpkgs.nixlore.dev>
+References: <557314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557318/commits/c5c02b428a8a2c5d279e94cc7bbc76c734a6fb95
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557314#issuecomment-5450659173
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typesense/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ty/typesense/package.nix b/pkgs/by-name/ty/typesense/package.nix
-index 67853b965009..60d59aa4f922 100644
---- a/pkgs/by-name/ty/typesense/package.nix
-+++ b/pkgs/by-name/ty/typesense/package.nix
-@@ -60,7 +60,7 @@ stdenv.mkDerivation {
-     #     This is where I stopped trying for now.
-     # XXX: retry once typesense has officially released their bazel based build.
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+    platforms = lib.attrNames sources.platforms;
-     maintainers = with lib.maintainers; [ oddlama ];
-   };
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557314 --package nixosTests.flarum`
+Commit: `c18e79a851d9b0720aa7d6cf2272046ff27150c5`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.flarum
