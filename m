@@ -1,30 +1,30 @@
 From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/25] etlegacy-unwrapped: remove superfluous definition of CMAKE_BUILD_TYPE
-Date: Fri, 28 Aug 2026 02:32:30 +0000
-Message-ID: <557230.patch.8454a99c3df9@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/25] rocmPackages.rovsolver: remove superfluous definition of CMAKE_BUILD_TYPE
+Date: Fri, 28 Aug 2026 02:32:31 +0000
+Message-ID: <557230.patch.dd150adef530@nixpkgs.nixlore.dev>
 In-Reply-To: <557230@nixpkgs.nixlore.dev>
 References: <557230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557230/commits/8454a99c3df93d0853016411955e036c98ccb024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557230/commits/dd150adef530e3e3d39e190d2523e4cae4fcf075
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/et/etlegacy-unwrapped/package.nix | 1 -
+ pkgs/development/rocm-modules/rocsolver/default.nix | 1 -
  1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/et/etlegacy-unwrapped/package.nix b/pkgs/by-name/et/etlegacy-unwrapped/package.nix
-index 81c0bd7aeaad..1b6077333c25 100644
---- a/pkgs/by-name/et/etlegacy-unwrapped/package.nix
-+++ b/pkgs/by-name/et/etlegacy-unwrapped/package.nix
-@@ -77,7 +77,6 @@ stdenv.mkDerivation {
+diff --git a/pkgs/development/rocm-modules/rocsolver/default.nix b/pkgs/development/rocm-modules/rocsolver/default.nix
+index 3185b204c1e2..20fe291d811a 100644
+--- a/pkgs/development/rocm-modules/rocsolver/default.nix
++++ b/pkgs/development/rocm-modules/rocsolver/default.nix
+@@ -89,7 +89,6 @@ stdenv.mkDerivation (finalAttrs: {
  
    cmakeFlags = [
-     (lib.cmakeBool "CROSS_COMPILE32" false)
--    (lib.cmakeFeature "CMAKE_BUILD_TYPE" "Release")
-     (lib.cmakeBool "BUILD_SERVER" true)
-     (lib.cmakeBool "BUILD_CLIENT" true)
-     (lib.cmakeBool "BUNDLED_WOLFSSL" false)
+     "-DHIP_CLANG_NUM_PARALLEL_JOBS=4"
+-    "-DCMAKE_BUILD_TYPE=Release"
+     "-DCMAKE_VERBOSE_MAKEFILE=ON"
+     # Manually define CMAKE_INSTALL_<DIR>
+     # See: https://github.com/NixOS/nixpkgs/pull/197838
