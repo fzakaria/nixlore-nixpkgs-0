@@ -1,55 +1,65 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 63/82] xfstests: fix build w/ glibc-2.44
-Date: Fri, 28 Aug 2026 17:11:45 +0000
-Message-ID: <557451.patch.9e2084eb155f@nixpkgs.nixlore.dev>
+Subject: [PATCH 64/82] ats2: fix build w/ glibc-2.42
+Date: Fri, 28 Aug 2026 17:11:46 +0000
+Message-ID: <557451.patch.3e6711e17867@nixpkgs.nixlore.dev>
 In-Reply-To: <557451@nixpkgs.nixlore.dev>
 References: <557451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451/commits/9e2084eb155f358cc02ab7b39caca755793a5412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451/commits/3e6711e17867f8a8266951819d7845140a971b30
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/344216601
----
- pkgs/by-name/xf/xfstests/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+Failing Hydra build: https://hydra.nixos.org/build/344140882
 
-diff --git a/pkgs/by-name/xf/xfstests/package.nix b/pkgs/by-name/xf/xfstests/package.nix
-index 0ab3874adbed..3151f71d3387 100644
---- a/pkgs/by-name/xf/xfstests/package.nix
-+++ b/pkgs/by-name/xf/xfstests/package.nix
-@@ -10,6 +10,7 @@
-   coreutils,
-   e2fsprogs,
-   fetchzip,
-+  fetchpatch,
-   fio,
-   gawk,
-   keyutils,
-@@ -45,6 +46,14 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-b2bL8t1I+kOryAvq3pYTVhx+LwIDf26xdHl7Wdq+Mw8=";
-   };
+`bsearch` is a macro now, so the `extern`-definition leads to a syntax
+error. Not going to find out how to use sourceforge to send that though 🤷
+---
+ .../at/ats2/fix-build-glibc-2.44.patch        | 20 +++++++++++++++++++
+ pkgs/by-name/at/ats2/package.nix              |  4 ++++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/by-name/at/ats2/fix-build-glibc-2.44.patch
+
+diff --git a/pkgs/by-name/at/ats2/fix-build-glibc-2.44.patch b/pkgs/by-name/at/ats2/fix-build-glibc-2.44.patch
+new file mode 100644
+index 000000000000..5cc48100c380
+--- /dev/null
++++ b/pkgs/by-name/at/ats2/fix-build-glibc-2.44.patch
+@@ -0,0 +1,20 @@
++diff --git a/prelude/CATS/array.cats b/prelude/CATS/array.cats
++index 70c7e3e..cec3b1d 100644
++--- a/prelude/CATS/array.cats
+++++ b/prelude/CATS/array.cats
++@@ -56,6 +56,7 @@ void qsort
++   void *base, size_t nmemb, size_t size
++ , int(*compar)(const void *, const void *)
++ ) ; // end of [qsort]
+++#ifndef bsearch
++ extern
++ void *bsearch
++ (
++@@ -64,6 +65,7 @@ void *bsearch
++ , size_t nmemb, size_t size
++ , int (*compar)(const void *, const void *)
++ ) ; // end of [bsearch]
+++#endif
++ //
++ #define atspre_array_qsort qsort
++ #define atspre_array_bsearch bsearch
+diff --git a/pkgs/by-name/at/ats2/package.nix b/pkgs/by-name/at/ats2/package.nix
+index ea804a173894..4f1e7287ec16 100644
+--- a/pkgs/by-name/at/ats2/package.nix
++++ b/pkgs/by-name/at/ats2/package.nix
+@@ -49,6 +49,10 @@ stdenv.mkDerivation rec {
+     sed -i 's/gcc/clang/g' utils/*/DATS/atscc_util.dats
+   '';
  
 +  patches = [
-+    # fix build w/ glibc-2.44
-+    (fetchpatch {
-+      url = "https://lore.kernel.org/fstests/20260813150846.280498-1-zlang@kernel.org/raw";
-+      hash = "sha256-NOPMo0cdKKoPMwG53BdTe+G+vDXb+2ICGYFRs4g+edQ=";
-+    })
++    ./fix-build-glibc-2.44.patch
 +  ];
 +
-   nativeBuildInputs = [
-     autoconf
-     automake
-@@ -65,7 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
-   hardeningDisable = [ "format" ];
-   enableParallelBuilding = true;
+   buildInputs = [ gmp ];
  
--  patchPhase = ''
-+  postPatch = ''
-     substituteInPlace Makefile \
-       --replace-fail "cp include/install-sh ." "cp -f include/install-sh ."
- 
+   # Disable parallel build, errors:
