@@ -1,15 +1,15 @@
 From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/77] Merge staging-next-26.05 into staging-26.05
-Date: Fri, 28 Aug 2026 18:20:26 +0000
-Message-ID: <557463.patch.b579e3609062@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_43/77]_[Backport_release-26.05]_webkitgtk=5F6=5F0:_2.52.?= =?utf-8?q?5_=E2=86=92_2.52.6_(#554612)?=
+Date: Fri, 28 Aug 2026 18:20:27 +0000
+Message-ID: <557463.patch.e647742e7058@nixpkgs.nixlore.dev>
 In-Reply-To: <557463@nixpkgs.nixlore.dev>
 References: <557463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557463/commits/b579e3609062e3264fb1b78b3cba5be1083b1ff8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557463/commits/e647742e7058b56c6348837afbc7c5a01dc5ec83
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b579e3609062e3264fb1b78b3cba5be1083b1ff8 is a merge and has no patch of its own.]
+[nixlore: commit e647742e7058b56c6348837afbc7c5a01dc5ec83 is a merge and has no patch of its own.]
