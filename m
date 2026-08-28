@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 19.3.0 -> 19.3.1
-Date: Fri, 28 Aug 2026 16:27:13 +0000
-Message-ID: <557129.c5455030554@nixpkgs.nixlore.dev>
-In-Reply-To: <557129@nixpkgs.nixlore.dev>
-References: <557129@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.rns: 1.5.0 -> 1.5.1
+Date: Fri, 28 Aug 2026 16:27:48 +0000
+Message-ID: <557446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557129#issuecomment-5455030554
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557446
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+Changelog: https://github.com/markqvist/Reticulum/blob/1.5.1/Changelog.md
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-557129-to-release-26.05 origin/release-26.05
-cd .worktree/backport-557129-to-release-26.05
-git switch --create backport-557129-to-release-26.05
-git cherry-pick -x b8bc19eb8dc9bbb906803d7c56baf39088c32a6f
-```
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557446
+base-commit: 018acf616a1e4d13629c43c2b6acc78359fbe13f
