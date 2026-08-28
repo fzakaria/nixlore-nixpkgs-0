@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Pansino" <2768420+tpansino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] keepingyouawake: init at 1.6.8
-Date: Fri, 28 Aug 2026 06:52:24 +0000
-Message-ID: <557266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add tpansino
+Date: Fri, 28 Aug 2026 06:52:25 +0000
+Message-ID: <557266.patch.075d45b55625@nixpkgs.nixlore.dev>
+In-Reply-To: <557266@nixpkgs.nixlore.dev>
+References: <557266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557266/commits/075d45b55625f2da685a78ba8184415145ebc2d3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #552849.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: Codex (GPT-5)
+(cherry picked from commit 747f2eed44f6a53d8afe65c5daa1e1c0a44599a7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557266
-base-commit: aec23d9ca53c20ef937b79604e2ff5241750456a
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 187c33a8c374..57c2f89f512b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28245,6 +28245,11 @@
+     name = "phani";
+     githubId = 125972587;
+   };
++  tpansino = {
++    name = "Tom Pansino";
++    github = "tpansino";
++    githubId = 2768420;
++  };
+   tpw_rules = {
+     name = "Thomas Watson";
+     email = "twatson52@icloud.com";
