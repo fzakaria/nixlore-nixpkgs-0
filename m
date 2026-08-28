@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab: 19.3.0 -> 19.3.1
-Date: Fri, 28 Aug 2026 15:54:34 +0000
-Message-ID: <557129.merged.1787932474@nixpkgs.nixlore.dev>
-In-Reply-To: <557129@nixpkgs.nixlore.dev>
-References: <557129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] texlive.bin.pygmentex: fix typo in alias
+Date: Fri, 28 Aug 2026 15:55:10 +0000
+Message-ID: <557159.merged.1787932510@nixpkgs.nixlore.dev>
+In-Reply-To: <557159@nixpkgs.nixlore.dev>
+References: <557159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557129
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557159
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e22d5567ef4d9c1bfe8b3864d945f1a7ee02668c.
+Merged into release-26.05 as 0eb4810865066053b1d09b026adfc4f2ad5c66c5.
