@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyfaup-rs: 0.4.17 -> 0.4.18
-Date: Fri, 28 Aug 2026 20:31:08 +0000
-Message-ID: <557422.merged.1787949068@nixpkgs.nixlore.dev>
-In-Reply-To: <557422@nixpkgs.nixlore.dev>
-References: <557422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbcl: 2.6.7 -> 2.6.8
+Date: Fri, 28 Aug 2026 20:32:10 +0000
+Message-ID: <557456.c5457463306@nixpkgs.nixlore.dev>
+In-Reply-To: <557456@nixpkgs.nixlore.dev>
+References: <557456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557422
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557456#issuecomment-5457463306
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1f654285c8146f22f4df3131e9beb02fce5a672.
+> @ofborg build sbcl.tests
+
+Just to confirm my understanding: if we don't leave this comment, ofborg will eventually figure out this needs to be run, but leaving this comment speeds up that process?
