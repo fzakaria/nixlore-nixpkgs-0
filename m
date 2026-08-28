@@ -1,51 +1,138 @@
-From: "pta2002" <pta2002@users.noreply.github.com>
+From: "Pedro Alves" <pta2002@pta2002.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] upbrr: init at 0.4.0
-Date: Fri, 28 Aug 2026 15:24:47 +0000
-Message-ID: <557438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] upbrr: init at 0.4.0
+Date: Fri, 28 Aug 2026 15:24:48 +0000
+Message-ID: <557438.patch.ea9dc6dec0c4@nixpkgs.nixlore.dev>
+In-Reply-To: <557438@nixpkgs.nixlore.dev>
+References: <557438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557438/commits/ea9dc6dec0c4c5fc00f79aa5cadc410e48b0a2b3
 X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package the upbrr application, a torrent upload assistant. Homepage: https://github.com/autobrr/upbrr
-
-This follows much the same architecture as other packages by the same creators such as autobrr and qui. The main difference is the dependency on ffmpeg. For full functionality it needs `ffmpeg-full`, since it can extract info from DVDs, but guidance on the package says that packages should only depend on ffmpeg and not ffmpeg full. I guess the ffmpeg version of the package can be overwritten if that functionality is needed, or I can update this package to use `ffmpeg-full` in violation with the guidance.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557438
-base-commit: 38f3ec74f05706b1dab57dcb92fc4bdadcbb6810
+ pkgs/by-name/up/upbrr/package.nix | 113 ++++++++++++++++++++++++++++++
+ 1 file changed, 113 insertions(+)
+ create mode 100644 pkgs/by-name/up/upbrr/package.nix
+
+diff --git a/pkgs/by-name/up/upbrr/package.nix b/pkgs/by-name/up/upbrr/package.nix
+new file mode 100644
+index 000000000000..74fbe5089180
+--- /dev/null
++++ b/pkgs/by-name/up/upbrr/package.nix
+@@ -0,0 +1,113 @@
++{
++  lib,
++  buildGo127Module,
++  fetchFromGitHub,
++  versionCheckHook,
++  stdenvNoCC,
++  nix-update-script,
++  nodejs-slim_24,
++  pnpm_11,
++  fetchPnpmDeps,
++  pnpmConfigHook,
++  pnpmBuildHook,
++  ffmpeg-headless,
++  makeBinaryWrapper,
++}:
++let
++  pnpm = pnpm_11.override { nodejs-slim = nodejs-slim_24; };
++in
++buildGo127Module (finalAttrs: {
++  pname = "upbrr";
++  version = "0.4.0";
++
++  src = fetchFromGitHub {
++    owner = "autobrr";
++    repo = "upbrr";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-BouCKS4sz4Immx6OM7XackRcYJWSlSUwv7dSdZ6jo8s=";
++  };
++
++  __structuredAttrs = true;
++
++  vendorHash = "sha256-B0+552arHY1tGKU3U0S41/fmWekHQRHRyO6dKppc6jk=";
++
++  subPackages = [ "cmd/upbrr" ];
++
++  nativeBuildInputs = [ makeBinaryWrapper ];
++
++  postConfigure = ''
++    cp -R ${finalAttrs.passthru.upbrr-webui}/. "internal/webserver/assets"
++  '';
++
++  postInstall = ''
++    wrapProgram $out/bin/upbrr \
++      --prefix PATH : ${lib.makeBinPath [ ffmpeg-headless ]}
++  '';
++
++  env.CGO_ENABLED = 0;
++
++  ldflags = [
++    "-s"
++    "-X main.version=${finalAttrs.src.tag}"
++  ];
++
++  __darwinAllowLocalNetworking = true;
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  doInstallCheck = true;
++
++  passthru = {
++    upbrr-webui = stdenvNoCC.mkDerivation (finalAttrs': {
++      pname = "${finalAttrs.pname}-webui";
++      inherit (finalAttrs) src version;
++
++      __structuredAttrs = true;
++
++      nativeBuildInputs = [
++        nodejs-slim_24
++        pnpmConfigHook
++        pnpmBuildHook
++        pnpm
++      ];
++
++      sourceRoot = "${finalAttrs.src.name}/webui";
++
++      pnpmDeps = fetchPnpmDeps {
++        inherit pnpm;
++        inherit (finalAttrs')
++          pname
++          src
++          sourceRoot
++          ;
++        fetcherVersion = 4;
++        hash = "sha256-0KQ5TmPTmVvvqsiVm/rhT6i7v/Dd+JzWU0uhVGQwKhk=";
++      };
++
++      pnpmBuildScript = "build:bundle";
++
++      installPhase = ''
++        runHook preInstall
++        cp -r dist $out
++        runHook postInstall
++      '';
++    });
++
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--subpackage=upbrr-webui"
++      ];
++    };
++  };
++
++  meta = {
++    description = "Guided upload preparation tool for private torrent trackers";
++    license = lib.licenses.gpl2Plus;
++    homepage = "https://upbrr.com";
++    changelog = "https://github.com/autobrr/upbrr/releases/tag/${finalAttrs.src.tag}";
++    maintainers = with lib.maintainers; [
++      pta2002
++    ];
++    mainProgram = "upbrr";
++  };
++})
