@@ -1,47 +1,64 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tlp: modernize
-Date: Fri, 28 Aug 2026 03:48:11 +0000
-Message-ID: <557241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tlp: modernize
+Date: Fri, 28 Aug 2026 03:48:12 +0000
+Message-ID: <557241.patch.100bea1741c6@nixpkgs.nixlore.dev>
+In-Reply-To: <557241@nixpkgs.nixlore.dev>
+References: <557241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557241/commits/100bea1741c6fc5438ad4827a1f9b2339835586f
 X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557241
-base-commit: 1a766fe2c357bea551c42a7618fa5a46290a11bf
+ pkgs/tools/misc/tlp/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/misc/tlp/default.nix b/pkgs/tools/misc/tlp/default.nix
+index c66fa0e1de67..c7c8d464f1d1 100644
+--- a/pkgs/tools/misc/tlp/default.nix
++++ b/pkgs/tools/misc/tlp/default.nix
+@@ -28,14 +28,14 @@
+   networkmanager,
+   tlp-pd,
+ }:
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "tlp";
+   version = "1.10.2";
+ 
+   src = fetchFromGitHub {
+     owner = "linrunner";
+     repo = "TLP";
+-    rev = version;
++    tag = finalAttrs.version;
+     hash = "sha256-/xTg53eJ+AKrlG++nQGLsosaWzg1JrwGIGB2+h0MZDI=";
+   };
+ 
+@@ -141,6 +141,9 @@ stdenv.mkDerivation rec {
+       rm -rf $out/share/metainfo
+     '';
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   passthru.tests = {
+     inherit tlp-pd;
+   };
+@@ -148,7 +151,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "Advanced Power Management for Linux";
+     homepage = "https://linrunner.de/en/tlp/docs/tlp-linux-advanced-power-management.html";
+-    changelog = "https://github.com/linrunner/TLP/releases/tag/${version}";
++    changelog = "https://github.com/linrunner/TLP/releases/tag/${finalAttrs.src.tag}";
+     platforms = lib.platforms.linux;
+     mainProgram = "tlp";
+     maintainers = with lib.maintainers; [
+@@ -156,4 +159,4 @@ stdenv.mkDerivation rec {
+     ];
+     license = lib.licenses.gpl2Plus;
+   };
+-}
++})
