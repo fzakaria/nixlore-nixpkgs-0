@@ -1,12 +1,12 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] beamPackages.buildRebar3: enable __structuredAttrs and strictDeps
-Date: Fri, 28 Aug 2026 18:58:20 +0000
-Message-ID: <557472.patch.9eaaf915bad6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] beamPackages.buildErlangMk: enable __structuredAttrs and strictDeps
+Date: Fri, 28 Aug 2026 18:58:21 +0000
+Message-ID: <557472.patch.810589b6f254@nixpkgs.nixlore.dev>
 In-Reply-To: <557472@nixpkgs.nixlore.dev>
 References: <557472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557472/commits/9eaaf915bad6ca45b4cb73b11052d14e26cbecec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557472/commits/810589b6f25436bd66fd50eaeb110f074b3242d5
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,38 +14,43 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
 ---
- pkgs/development/beam-modules/build-rebar3.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/beam-modules/build-erlang-mk.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/beam-modules/build-rebar3.nix b/pkgs/development/beam-modules/build-rebar3.nix
-index 1145905996bc..a202f9a0303b 100644
---- a/pkgs/development/beam-modules/build-rebar3.nix
-+++ b/pkgs/development/beam-modules/build-rebar3.nix
-@@ -44,6 +44,9 @@ lib.extendMkDerivation {
-       name = "erlang${erlang.version}-${args.name}-${finalAttrs.version}";
+diff --git a/pkgs/development/beam-modules/build-erlang-mk.nix b/pkgs/development/beam-modules/build-erlang-mk.nix
+index bf89298c512d..e4b042e24c82 100644
+--- a/pkgs/development/beam-modules/build-erlang-mk.nix
++++ b/pkgs/development/beam-modules/build-erlang-mk.nix
+@@ -58,15 +58,19 @@ let
+           else
+             setupHook;
  
-       nativeBuildInputs = (args.nativeBuildInputs or [ ]) ++ [
-+        erlang
-+        rebar3Custom
+-        buildInputs = buildInputs ++ [
++        nativeBuildInputs = (attrs.nativeBuildInputs or [ ]) ++ [
+           erlang
+           perl
+           which
+           gitMinimal
+           wget
+         ];
++        inherit buildInputs;
+         propagatedBuildInputs = beamDeps;
+ 
++        __structuredAttrs = true;
++        strictDeps = true;
 +
-         rebarDevendorPatchHook
-         beamCopySourceHook
-         beamModuleInstallHook
-@@ -51,14 +54,15 @@ lib.extendMkDerivation {
-       ];
+         buildFlags = [
+           "SKIP_DEPS=1"
+         ]
+@@ -92,7 +96,10 @@ let
+             ''
+               runHook preBuild
  
-       buildInputs = (args.buildInputs or [ ]) ++ [
--        erlang
--        rebar3Custom
-         openssl
-         libyaml
-       ];
- 
-       propagatedBuildInputs = lib.unique beamDeps;
- 
-+      __structuredAttrs = true;
-+      strictDeps = true;
+-              make $buildFlags "''${buildFlagsArray[@]}"
++              flagsArray=()
++              concatTo flagsArray buildFlags buildFlagsArray
 +
-       env = {
-         ERL_COMPILER_OPTIONS =
-           let
++              make "''${flagsArray[@]}"
+ 
+               runHook postBuild
+             ''
