@@ -1,38 +1,44 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/82] glibc: 2.42-84 -> 2.44-25
-Date: Fri, 28 Aug 2026 17:10:54 +0000
-Message-ID: <557451.patch.1e23b1be785e@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/82] libfaketime: fix build w/ glibc-2.44
+Date: Fri, 28 Aug 2026 17:10:55 +0000
+Message-ID: <557451.patch.67bbac951c1c@nixpkgs.nixlore.dev>
 In-Reply-To: <557451@nixpkgs.nixlore.dev>
 References: <557451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451/commits/1e23b1be785ea5d625c65aff6de3333831a842fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451/commits/67bbac951c1c9c08ae87b0c471f67d245eb68f7a
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Announcements:
-* https://inbox.sourceware.org/libc-announce/13932477.uLZWGnKmhe@pinacolada/T/#u
-* https://inbox.sourceware.org/libc-announce/teaVXxrfQH2qv0xBul7sXg@gentoo.org/T/#u
+Failing Hydra Build: https://hydra.nixos.org/build/344162647
 
-Closes #502924
+I'm aware that there's a 0.9.13 containing this patch, but given the
+fallout according to the comment, i.e.
+
+> 0.9.10 break dict-db-wiktionary and quartus-prime-lite on linux,
+> and 0.9.11 break everything on darwin
+
+I'm not going to look into this and pick the easy route for now, i.e.
+fixing the fallout of glibc which is what I'm here for.
 ---
- ...l-usage-of-BASH-or-BASH-in-installed.patch |    36 +-
- .../libraries/glibc/2.42-master.patch         | 11174 ----------------
- .../libraries/glibc/2.44-master.patch         |  4138 ++++++
- pkgs/development/libraries/glibc/common.nix   |    14 +-
- .../glibc/dont-use-system-ld-so-cache.patch   |    27 +-
- 5 files changed, 4179 insertions(+), 11210 deletions(-)
- delete mode 100644 pkgs/development/libraries/glibc/2.42-master.patch
- create mode 100644 pkgs/development/libraries/glibc/2.44-master.patch
+ pkgs/by-name/li/libfaketime/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-[nixlore: this patch is 610910 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/libraries/glibc/0001-Revert-Remove-all-usage-of-BASH-or-BASH-in-installed.patch b/pkgs/development/libraries/glibc/0001-Revert-Remove-all-usage-of-BASH-or-BASH-in-installed.patch
-diff --git a/pkgs/development/libraries/glibc/2.42-master.patch b/pkgs/development/libraries/glibc/2.42-master.patch
-diff --git a/pkgs/development/libraries/glibc/2.44-master.patch b/pkgs/development/libraries/glibc/2.44-master.patch
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-diff --git a/pkgs/development/libraries/glibc/dont-use-system-ld-so-cache.patch b/pkgs/development/libraries/glibc/dont-use-system-ld-so-cache.patch
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/1e23b1be785ea5d625c65aff6de3333831a842fb.patch
+diff --git a/pkgs/by-name/li/libfaketime/package.nix b/pkgs/by-name/li/libfaketime/package.nix
+index 1e9667b83fba..7bc9995e09d8 100644
+--- a/pkgs/by-name/li/libfaketime/package.nix
++++ b/pkgs/by-name/li/libfaketime/package.nix
+@@ -34,6 +34,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [
+     ./nix-store-date.patch
++    # Fixes build w/ glibc-2.44
++    (fetchpatch {
++      url = "https://github.com/wolfcw/libfaketime/commit/dbe865dfdba0145d993d70b7fd4ec88b2f47554b.patch";
++      hash = "sha256-pn9MInefa4ZKuOorGEpi/sDQOQamCakjdYOkFSNA2VQ=";
++    })
+   ]
+   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+     # GCC 16's unused variable analysis is more advanced than previous
