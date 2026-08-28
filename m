@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.victoriametrics-logs-datasource: 0.30.1 -> 0.31.0
-Date: Fri, 28 Aug 2026 00:25:37 +0000
-Message-ID: <551329.merged.1787876737@nixpkgs.nixlore.dev>
-In-Reply-To: <551329@nixpkgs.nixlore.dev>
-References: <551329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: enable structuredAttrs
+Date: Fri, 28 Aug 2026 04:21:56 +0000
+Message-ID: <551467.c5448394344@nixpkgs.nixlore.dev>
+In-Reply-To: <551467@nixpkgs.nixlore.dev>
+References: <551467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551329
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551467#issuecomment-5448394344
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8aaed62d8cbbbdbfcf6250d886bd774e804979c.
+Note that after this is done, it might be useful to heavily rewrite cc-wrapper to better take advantage of bash arrays.
