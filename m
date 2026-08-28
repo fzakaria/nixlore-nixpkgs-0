@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_54/98]_[26.05]_at-spi2-core:_2.60.4_=E2=86=92_2.60.6_(#5?= =?utf-8?q?51242)?=
-Date: Fri, 28 Aug 2026 06:10:55 +0000
-Message-ID: <557258.patch.1ec36dfbe912@nixpkgs.nixlore.dev>
+Subject: [PATCH 55/98] [Backport staging-26.05] go_1_26: 1.26.6 -> 1.26.7 (#554802)
+Date: Fri, 28 Aug 2026 06:10:56 +0000
+Message-ID: <557258.patch.6e4aa806b329@nixpkgs.nixlore.dev>
 In-Reply-To: <557258@nixpkgs.nixlore.dev>
 References: <557258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557258/commits/1ec36dfbe912c8fe288090c3b6fb5ee4e9ba4d09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557258/commits/6e4aa806b329656ce7c775ecfe7ac3416435b9a3
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 1ec36dfbe912c8fe288090c3b6fb5ee4e9ba4d09 is a merge and has no patch of its own.]
+[nixlore: commit 6e4aa806b329656ce7c775ecfe7ac3416435b9a3 is a merge and has no patch of its own.]
