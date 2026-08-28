@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ashell: 0.9.0 -> 4
-Date: Fri, 28 Aug 2026 17:57:59 +0000
-Message-ID: <557459.patch.667aed438ca5@nixpkgs.nixlore.dev>
-In-Reply-To: <557459@nixpkgs.nixlore.dev>
-References: <557459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rainfrog: 0.4.4 -> 0.4.5
+Date: Fri, 28 Aug 2026 18:00:05 +0000
+Message-ID: <557229.c5455969695@nixpkgs.nixlore.dev>
+In-Reply-To: <557229@nixpkgs.nixlore.dev>
+References: <557229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557459/commits/667aed438ca5428b5ad1c1ffb791b0c32c91445e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557229#issuecomment-5455969695
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/as/ashell/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@patka-123 wants to merge this PR.
 
-diff --git a/pkgs/by-name/as/ashell/package.nix b/pkgs/by-name/as/ashell/package.nix
-index 4beac74e9bd9..2c3202ed648d 100644
---- a/pkgs/by-name/as/ashell/package.nix
-+++ b/pkgs/by-name/as/ashell/package.nix
-@@ -15,16 +15,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ashell";
--  version = "0.9.0";
-+  version = "4";
- 
-   src = fetchFromGitHub {
-     owner = "MalpenZibo";
-     repo = "ashell";
-     tag = finalAttrs.version;
--    hash = "sha256-QRNEc2HNqA1tZk/jW/MXDwXda58yNlkw86SCTjH1/1w=";
-+    hash = "sha256-EtPsUcdMxZ4CARvQ7lnmpLo6N6yNcPbQLPdd2j/Ng7w=";
-   };
- 
--  cargoHash = "sha256-bLZcRASBGV9Y/QlDVBdOl2ElZDLI1KUAh5MlOsjmlKs=";
-+  cargoHash = "sha256-qr3OtQjMU+9yxIWL6sIAcNeOoq/32zcDY8UX0D/4x+I=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
