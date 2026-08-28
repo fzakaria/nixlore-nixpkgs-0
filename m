@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] tachyon: add riscv64-linux support
-Date: Fri, 28 Aug 2026 12:51:41 +0000
-Message-ID: <557372@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tachyon: add riscv64-linux support
+Date: Fri, 28 Aug 2026 12:51:42 +0000
+Message-ID: <557372.patch.1f00199a26f4@nixpkgs.nixlore.dev>
+In-Reply-To: <557372@nixpkgs.nixlore.dev>
+References: <557372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557372
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557372/commits/1f00199a26f4b2b6736a93be0be763771b57284d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #557306.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8fc3c3a8caa534abb244f01d94f678c2b011d33f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557372
-base-commit: b3ec7797e54c12f236122ddfdd5ee15b7c22b591
+ pkgs/by-name/ta/tachyon/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ta/tachyon/package.nix b/pkgs/by-name/ta/tachyon/package.nix
+index 23a06adda1db..f18bf083cd27 100644
+--- a/pkgs/by-name/ta/tachyon/package.nix
++++ b/pkgs/by-name/ta/tachyon/package.nix
+@@ -46,6 +46,8 @@ stdenv.mkDerivation rec {
+       "linux-arm"
+     else if stdenv.hostPlatform.system == "armv7l-linux" then
+       "linux-arm"
++    else if stdenv.hostPlatform.system == "riscv64-linux" then
++      "linux-arm"
+     else if stdenv.hostPlatform.system == "aarch64-darwin" then
+       "macosx"
+     else if stdenv.hostPlatform.system == "x86_64-darwin" then
