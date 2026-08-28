@@ -1,27 +1,28 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sm64ap: init at 0-unstable-2026-07-27
-Date: Fri, 28 Aug 2026 19:29:45 +0000
-Message-ID: <556081.rc3883459971@nixpkgs.nixlore.dev>
-In-Reply-To: <556081.patch.3514a2b8a9ce@nixpkgs.nixlore.dev>
-References: <556081@nixpkgs.nixlore.dev> <556081.patch.3514a2b8a9ce@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpmConfigHook: strip pnpm install state from outputs
+Date: Fri, 28 Aug 2026 19:32:49 +0000
+Message-ID: <556271.rc3883478134@nixpkgs.nixlore.dev>
+In-Reply-To: <556271.patch.0846fd2fec04@nixpkgs.nixlore.dev>
+References: <556271@nixpkgs.nixlore.dev> <556271.patch.0846fd2fec04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556081#discussion_r3883459971
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556271#discussion_r3883478134
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sm/sm64ap/package.nix b/pkgs/by-name/sm/sm64ap/package.nix
-> @@ -0,0 +1,138 @@
-> [...]
-> +    longDescription = ''
-> +      Note that you must supply a baserom yourself to extract assets from.
-> +      If you are not using an US baserom, you must overwrite the "region" attribute with either "eu" or "jp".
-> +    '';
-> +    mainProgram = "sm64ex";
-> +    license = lib.licenses.unfree;
-> +    maintainers = with lib.maintainers; [
-> +      qubitnano
+> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+> @@ -391,6 +391,15 @@ In case you are patching `package.json` or `pnpm-lock.yaml`, make sure to pass `
+>  
+>  If needed, set `dontPnpmConfigure = true;` to fully disable `pnpmConfigHook` without removing it from inputs manually.
+>  
+> +`pnpmConfigHook` also strips pnpm's install state — any file named `.modules.yaml` or `.pnpm-workspace-state-v1.json`, at any depth in any output, since a package can install `node_modules` as the output root — after `fixupPhase` and again after `installCheckPhase`.
+> +Those files describe a mutable `node_modules` and embed the per-build pnpm store path and a wall-clock timestamp, so leaving them in an output makes it unreproducible.
+> +Packages no longer need to delete them after their own `pnpm prune`.
+> +A deletion before `pnpm prune` still matters, since pnpm reads `.modules.yaml` to decide how to prune.
+> +Set `dontPnpmStripInstallState = true;` to keep them, or `dontPnpmConfigure = true;`, which disables this along with the rest of the hook.
 
-@qubitnano Are you good with this?
+This is written like a set of LLM instructions, namely a disconnected list of bullet point. This needs to be rewritten for people.
+
+Code examples are critical here.
