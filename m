@@ -1,41 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libopenmpt: 0.8.7 -> 0.8.9
-Date: Fri, 28 Aug 2026 22:42:42 +0000
-Message-ID: <557532.patch.105ca3db91a9@nixpkgs.nixlore.dev>
-In-Reply-To: <557532@nixpkgs.nixlore.dev>
-References: <557532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 154.0.1-2 -> 154.0.1-3
+Date: Fri, 28 Aug 2026 22:42:43 +0000
+Message-ID: <557169.r5055607353@nixpkgs.nixlore.dev>
+In-Reply-To: <557169@nixpkgs.nixlore.dev>
+References: <557169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557532/commits/105ca3db91a9c1f8c1d0e66627d22529f3aa3e4a
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557169#pullrequestreview-5055607353
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c05ec0238a6b43e1850ece6b4be0c33706297c8d)
----
- pkgs/by-name/li/libopenmpt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libopenmpt/package.nix b/pkgs/by-name/li/libopenmpt/package.nix
-index 2cccd04d27e6..9a86591884f4 100644
---- a/pkgs/by-name/li/libopenmpt/package.nix
-+++ b/pkgs/by-name/li/libopenmpt/package.nix
-@@ -17,7 +17,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libopenmpt";
--  version = "0.8.7";
-+  version = "0.8.9";
- 
-   outputs = [
-     "out"
-@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${finalAttrs.version}+release.autotools.tar.gz";
--    hash = "sha256-J1wp70e+mZL2KjX8yW98oFwG0v0FySmLje6fdD91sIk=";
-+    hash = "sha256-186E/QXWhsS89mr0Dq6Fevo3FELbYO7aP4dL1s9vwxg=";
-   };
- 
-   enableParallelBuilding = true;
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>
