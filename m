@@ -1,37 +1,49 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peacock: 8.8.1 -> 8.9.0
-Date: Fri, 28 Aug 2026 20:47:48 +0000
-Message-ID: <557433.c5457599072@nixpkgs.nixlore.dev>
-In-Reply-To: <557433@nixpkgs.nixlore.dev>
-References: <557433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sabnzbd: fix missing dep hachoir
+Date: Fri, 28 Aug 2026 20:48:44 +0000
+Message-ID: <557504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557433#issuecomment-5457599072
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557504
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Closes #557457
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+## Things done
 
-Command: `nixpkgs-review pr 557433`
-Commit: [`1f32b31b91cd6782a9e2b4d3ecb187d7d9c945a9`](https://github.com/NixOS/nixpkgs/commit/1f32b31b91cd6782a9e2b4d3ecb187d7d9c945a9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1f32b31b91cd6782a9e2b4d3ecb187d7d9c945a9..pull/557433/head))
-Merge: [`e1b042cf54c86c88353e51c006980082fa7b559c`](https://github.com/NixOS/nixpkgs/commit/e1b042cf54c86c88353e51c006980082fa7b559c)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/33209570866/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- peacock
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- peacock
+GitHub: https://github.com/NixOS/nixpkgs/pull/557504
+base-commit: 8fe6cb37e67a905b9efa35c99e2c7c6dbf464ab1
