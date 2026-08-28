@@ -1,35 +1,51 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] jitsi-meet-prosody: 1.0.8737 -> 1.0.9365
-Date: Fri, 28 Aug 2026 21:18:10 +0000
-Message-ID: <557515.patch.223b2d234336@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] nixos/prosody: add extraModules to MUC components
+Date: Fri, 28 Aug 2026 21:18:11 +0000
+Message-ID: <557515.patch.28d3f5cfcdd9@nixpkgs.nixlore.dev>
 In-Reply-To: <557515@nixpkgs.nixlore.dev>
 References: <557515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557515/commits/223b2d23433636fbe0d408e06d764eade9e01bd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557515/commits/28d3f5cfcdd9ab49177cb4dfdfe60102a82d0a6d
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ji/jitsi-meet-prosody/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/networking/prosody.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ji/jitsi-meet-prosody/package.nix b/pkgs/by-name/ji/jitsi-meet-prosody/package.nix
-index fe37ca46d0a7..3472aac4197b 100644
---- a/pkgs/by-name/ji/jitsi-meet-prosody/package.nix
-+++ b/pkgs/by-name/ji/jitsi-meet-prosody/package.nix
-@@ -8,10 +8,10 @@
+diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
+index 7081bd73c16e..4a69906d2779 100644
+--- a/nixos/modules/services/networking/prosody.nix
++++ b/nixos/modules/services/networking/prosody.nix
+@@ -422,6 +422,11 @@ let
+         default = "en";
+         description = "Default room language.";
+       };
++      extraModules = mkOption {
++        type = types.listOf types.str;
++        default = [ ];
++        description = "Additional modules to load on this MUC component.";
++      };
+       extraConfig = mkOption {
+         type = types.lines;
+         default = "";
+@@ -584,7 +589,15 @@ let
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jitsi-meet-prosody";
--  version = "1.0.8737";
-+  version = "1.0.9365";
-   src = fetchurl {
-     url = "https://download.jitsi.org/stable/jitsi-meet-prosody_${finalAttrs.version}-1_all.deb";
--    sha256 = "fZs1ng1mtxwXgJAQqxAlrNrqUQJc9fGlxJKwuTJLENc=";
-+    hash = "sha256-tgRYD4Ip+QAbOKCFTXVbou5Qv+Us+pNtzi5xlT/bFIc=";
-   };
- 
-   nativeBuildInputs = [ dpkg ];
+       ${lib.concatMapStrings (muc: ''
+         Component ${toLua muc.domain} "muc"
+-            modules_enabled = {${optionalString cfg.modules.mam ''"muc_mam",''}${optionalString muc.allowners_muc ''"muc_allowners",''}${optionalString muc.moderation ''"muc_moderation",''}${optionalString (lib.elem "muc_notifications" cfg.package.communityModules) ''"muc_notifications",''} }
++            modules_enabled = ${
++              toLua (
++                optional cfg.modules.mam "muc_mam"
++                ++ optional muc.allowners_muc "muc_allowners"
++                ++ optional muc.moderation "muc_moderation"
++                ++ optional (lib.elem "muc_notifications" cfg.package.communityModules) "muc_notifications"
++                ++ muc.extraModules
++              )
++            }
+             name = ${toLua muc.name}
+             restrict_room_creation = ${toLua muc.restrictRoomCreation}
+             max_history_messages = ${toLua muc.maxHistoryMessages}
