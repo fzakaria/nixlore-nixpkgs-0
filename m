@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.octopus_energy: 19.0.0 -> 19.0.1
-Date: Fri, 28 Aug 2026 23:52:20 +0000
-Message-ID: <557552.merged.1787961140@nixpkgs.nixlore.dev>
-In-Reply-To: <557552@nixpkgs.nixlore.dev>
-References: <557552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stp: 2.3.4 -> 2.4.1
+Date: Fri, 28 Aug 2026 23:54:42 +0000
+Message-ID: <557496.c5458970388@nixpkgs.nixlore.dev>
+In-Reply-To: <557496@nixpkgs.nixlore.dev>
+References: <557496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557552
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557496#issuecomment-5458970388
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0aa699cd56b87a41d3e66d89f827c7fbc35ed8d.
+i'm taking a look at it, but i'm not quite able to figure out what's causing it to fail on aarch64-darwin. would appreciate if anyone else has an idea.
