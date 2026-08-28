@@ -1,40 +1,39 @@
 From: "Stefan Haan" <stefan@kikeriki.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.nbxmpp: 7.3.0 -> 7.4.0
-Date: Fri, 28 Aug 2026 23:42:30 +0000
-Message-ID: <557553.patch.626c8ab1afb8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gajim: 2.5.0 -> 2.6.0
+Date: Fri, 28 Aug 2026 23:42:31 +0000
+Message-ID: <557553.patch.ea363d7122df@nixpkgs.nixlore.dev>
 In-Reply-To: <557553@nixpkgs.nixlore.dev>
 References: <557553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557553/commits/626c8ab1afb86c27c00767788f73acf569fd7e02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557553/commits/ea363d7122dffb4c9838cff12c55d4df7668aadf
 X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nbxmpp/default.nix | 4 ++--
+ pkgs/by-name/ga/gajim/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nbxmpp/default.nix b/pkgs/development/python-modules/nbxmpp/default.nix
-index bdb62ba19ef9..ec60e05663e7 100644
---- a/pkgs/development/python-modules/nbxmpp/default.nix
-+++ b/pkgs/development/python-modules/nbxmpp/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "nbxmpp";
--  version = "7.3.0";
-+  version = "7.4.0";
-   pyproject = true;
+diff --git a/pkgs/by-name/ga/gajim/package.nix b/pkgs/by-name/ga/gajim/package.nix
+index b2d3fc057a7e..4efefa2f3102 100644
+--- a/pkgs/by-name/ga/gajim/package.nix
++++ b/pkgs/by-name/ga/gajim/package.nix
+@@ -42,14 +42,14 @@ let
+ in
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "gajim";
+-  version = "2.5.0";
++  version = "2.6.0";
  
    src = fetchFromGitLab {
-@@ -24,7 +24,7 @@ buildPythonPackage (finalAttrs: {
+     domain = "dev.gajim.org";
      owner = "gajim";
-     repo = "python-nbxmpp";
+     repo = "gajim";
      tag = finalAttrs.version;
--    hash = "sha256-UsWCZ5g7LJImqc32kBfyLaGrT3DKsl8/muWUbPufmXs=";
-+    hash = "sha256-Xg2RFEUbvshVDjWftnAx4nbOor1q8naeG2vvukDFwHY=";
+-    hash = "sha256-3/HQNizXLjeQpCdEK14LMflyNUKF1BI8eli3BGxiH40=";
++    hash = "sha256-VxsfHZvS3m+j/xcd9BFcNZactAzG8kBdv1jDnkCghV4=";
    };
  
-   nativeBuildInputs = [
+   pyproject = true;
