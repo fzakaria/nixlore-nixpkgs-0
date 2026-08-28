@@ -1,51 +1,39 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] nixos/prosody: add extraModules to MUC components
-Date: Fri, 28 Aug 2026 21:18:11 +0000
-Message-ID: <557515.patch.28d3f5cfcdd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] nixos/jitsi-meet: load muc_meeting_id on MUC components
+Date: Fri, 28 Aug 2026 21:18:12 +0000
+Message-ID: <557515.patch.1bffc5414d0c@nixpkgs.nixlore.dev>
 In-Reply-To: <557515@nixpkgs.nixlore.dev>
 References: <557515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557515/commits/28d3f5cfcdd9ab49177cb4dfdfe60102a82d0a6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557515/commits/1bffc5414d0c37beb7fe057c0e88009708d08a25
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/prosody.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ nixos/modules/services/web-apps/jitsi-meet.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/nixos/modules/services/networking/prosody.nix b/nixos/modules/services/networking/prosody.nix
-index 7081bd73c16e..4a69906d2779 100644
---- a/nixos/modules/services/networking/prosody.nix
-+++ b/nixos/modules/services/networking/prosody.nix
-@@ -422,6 +422,11 @@ let
-         default = "en";
-         description = "Default room language.";
-       };
-+      extraModules = mkOption {
-+        type = types.listOf types.str;
-+        default = [ ];
-+        description = "Additional modules to load on this MUC component.";
-+      };
-       extraConfig = mkOption {
-         type = types.lines;
-         default = "";
-@@ -584,7 +589,15 @@ let
- 
-       ${lib.concatMapStrings (muc: ''
-         Component ${toLua muc.domain} "muc"
--            modules_enabled = {${optionalString cfg.modules.mam ''"muc_mam",''}${optionalString muc.allowners_muc ''"muc_allowners",''}${optionalString muc.moderation ''"muc_moderation",''}${optionalString (lib.elem "muc_notifications" cfg.package.communityModules) ''"muc_notifications",''} }
-+            modules_enabled = ${
-+              toLua (
-+                optional cfg.modules.mam "muc_mam"
-+                ++ optional muc.allowners_muc "muc_allowners"
-+                ++ optional muc.moderation "muc_moderation"
-+                ++ optional (lib.elem "muc_notifications" cfg.package.communityModules) "muc_notifications"
-+                ++ muc.extraModules
-+              )
-+            }
-             name = ${toLua muc.name}
-             restrict_room_creation = ${toLua muc.restrictRoomCreation}
-             max_history_messages = ${toLua muc.maxHistoryMessages}
+diff --git a/nixos/modules/services/web-apps/jitsi-meet.nix b/nixos/modules/services/web-apps/jitsi-meet.nix
+index b7da3b47371e..a56a8ab79974 100644
+--- a/nixos/modules/services/web-apps/jitsi-meet.nix
++++ b/nixos/modules/services/web-apps/jitsi-meet.nix
+@@ -262,6 +262,8 @@ in
+           allowners_muc = cfg.prosody.allowners_muc;
+           roomLocking = false;
+           roomDefaultPublicJids = true;
++          # muc_meeting_id loads jitsi_permissions for moderator features
++          extraModules = [ "muc_meeting_id" ];
+           extraConfig = ''
+             restrict_room_creation = true
+             storage = "memory"
+@@ -273,6 +275,7 @@ in
+           name = "Jitsi Meet Breakout MUC";
+           roomLocking = false;
+           roomDefaultPublicJids = true;
++          extraModules = [ "muc_meeting_id" ];
+           extraConfig = ''
+             restrict_room_creation = true
+             storage = "memory"
