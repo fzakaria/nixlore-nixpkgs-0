@@ -1,42 +1,51 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pybravia: 0.5.1 -> 0.5.3
-Date: Fri, 28 Aug 2026 15:00:08 +0000
-Message-ID: <557421.patch.8e5d07961060@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pybravia: migrate to finalAttrs
+Date: Fri, 28 Aug 2026 15:00:09 +0000
+Message-ID: <557421.patch.175ce6c9ae5f@nixpkgs.nixlore.dev>
 In-Reply-To: <557421@nixpkgs.nixlore.dev>
 References: <557421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557421/commits/8e5d07961060fae13d30848644b1269924248734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557421/commits/175ce6c9ae5f9999edbf3f586c32cb4eeee61b74
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Drafteed/pybravia/compare/v0.5.1...v0.5.3
-
-Changelog: https://github.com/Drafteed/pybravia/releases/tag/v0.5.3
 ---
- pkgs/development/python-modules/pybravia/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pybravia/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pybravia/default.nix b/pkgs/development/python-modules/pybravia/default.nix
-index 453fe2b40037..3ef08a7e0ce3 100644
+index 3ef08a7e0ce3..d8e99369693e 100644
 --- a/pkgs/development/python-modules/pybravia/default.nix
 +++ b/pkgs/development/python-modules/pybravia/default.nix
-@@ -9,14 +9,14 @@
+@@ -7,7 +7,7 @@
+   pyprojectVersionPatchHook,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "pybravia";
--  version = "0.5.1";
-+  version = "0.5.3";
+   version = "0.5.3";
    pyproject = true;
- 
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "Drafteed";
      repo = "pybravia";
-     tag = "v${version}";
--    hash = "sha256-Wx+YEEVZB0aGhgaQiC04GKwTY4yV0wj86b/8EJBs5yc=";
-+    hash = "sha256-dHc1jmwmLRXpxxIKPMyscDtyWB/UU8xyL7Uv4ioi2TY=";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-dHc1jmwmLRXpxxIKPMyscDtyWB/UU8xyL7Uv4ioi2TY=";
    };
  
-   nativeBuildInputs = [ pyprojectVersionPatchHook ];
+@@ -33,8 +33,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Library for remote control of Sony Bravia TVs 2013 and newer";
+     homepage = "https://github.com/Drafteed/pybravia";
+-    changelog = "https://github.com/Drafteed/pybravia/releases/tag/${src.tag}";
++    changelog = "https://github.com/Drafteed/pybravia/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
