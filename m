@@ -1,30 +1,33 @@
 From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/25] feather-tk: remove superfluous definition of CMAKE_BUILD_TYPE
-Date: Fri, 28 Aug 2026 02:32:43 +0000
-Message-ID: <557230.patch.ccb0c613a863@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/25] fcitx5-mcbopomofo: remove superfluous definition of CMAKE_BUILD_TYPE
+Date: Fri, 28 Aug 2026 02:32:44 +0000
+Message-ID: <557230.patch.0d57f294abe0@nixpkgs.nixlore.dev>
 In-Reply-To: <557230@nixpkgs.nixlore.dev>
 References: <557230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557230/commits/ccb0c613a8634cdc1bef24fc58a472c27b2f9ebf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557230/commits/0d57f294abe0509234ebceffabb1ca7a51c0aa06
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fe/feather-tk/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/by-name/fc/fcitx5-mcbopomofo/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/by-name/fe/feather-tk/package.nix b/pkgs/by-name/fe/feather-tk/package.nix
-index e91d5a8c87e6..7c49fba59346 100644
---- a/pkgs/by-name/fe/feather-tk/package.nix
-+++ b/pkgs/by-name/fe/feather-tk/package.nix
-@@ -62,7 +62,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+diff --git a/pkgs/by-name/fc/fcitx5-mcbopomofo/package.nix b/pkgs/by-name/fc/fcitx5-mcbopomofo/package.nix
+index ad38ec542fd6..60925652fd78 100644
+--- a/pkgs/by-name/fc/fcitx5-mcbopomofo/package.nix
++++ b/pkgs/by-name/fc/fcitx5-mcbopomofo/package.nix
+@@ -43,10 +43,6 @@ stdenv.mkDerivation (finalAttrs: {
  
-   cmakeFlags = [
--    (lib.cmakeFeature "CMAKE_BUILD_TYPE" "Release")
-     (lib.cmakeBool "BUILD_SHARED_LIBS" enableShared)
-     (lib.cmakeBool "feather_tk_UI_LIB" true)
-     (lib.cmakeFeature "feather_tk_API" "GL_4_1")
+   strictDeps = true;
+ 
+-  cmakeFlags = [
+-    "-DCMAKE_BUILD_TYPE=Release"
+-  ];
+-
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
