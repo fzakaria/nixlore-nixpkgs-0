@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.appthreat-vulnerability-db: 6.7.2 -> 7.0.0
-Date: Fri, 28 Aug 2026 15:26:19 +0000
-Message-ID: <557430.c5454400691@nixpkgs.nixlore.dev>
-In-Reply-To: <557430@nixpkgs.nixlore.dev>
-References: <557430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] beamPackages.elixir_1_20: 1.20.3 -> 1.20.4, elixir_1_19: 1.19.5 -> 1.19.6, elixir_1_18: 1.18.4 -> 1.18.5
+Date: Fri, 28 Aug 2026 15:27:03 +0000
+Message-ID: <557411.c5454408581@nixpkgs.nixlore.dev>
+In-Reply-To: <557411@nixpkgs.nixlore.dev>
+References: <557411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557430#issuecomment-5454400691
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557411#issuecomment-5454408581
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,45 +16,62 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 557430`
-Commit: `6a2624551ec6979d4a22a1110101952b4cfbf974`
+Command: `nixpkgs-review pr 557411 --skip-package notmuch-bower --skip-package mercury --skip-package mobilizon --skip-package infer --skip-package wings --skip-package pinchflat --skip-package sonic-pi`
+Commit: `6f8d036c58b3d45b8c88f0091b4e316c6ed713ee`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :x: 5 packages failed to build:
+  :white_check_mark: 51 packages built:
 
-- dep-scan
-- python313Packages.ds-analysis-lib
-- python313Packages.ds-server-lib
-- python314Packages.ds-analysis-lib
-- python314Packages.ds-server-lib
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.appthreat-vulnerability-db
-- python314Packages.appthreat-vulnerability-db
-
----
-
-python313Packages.ds-analysis-lib
-<pre>adding &#x27;analysis_lib/vex/vulnerabilities.py&#x27;
-adding &#x27;analysis_lib/vex/data/csaf_2.0_json_schema.json&#x27;
-adding &#x27;analysis_lib/vex/data/csaf_2.1_json_schema.json&#x27;
-adding &#x27;analysis_lib/vex/data/cvss/cvss-v2.0.json&#x27;
-adding &#x27;analysis_lib/vex/data/cvss/cvss-v3.0.json&#x27;
-adding &#x27;analysis_lib/vex/data/cvss/cvss-v3.1.json&#x27;
-adding &#x27;analysis_lib/vex/data/cvss/cvss-v4.0.json&#x27;
-adding &#x27;ds_analysis_lib-6.3.0.dist-info/METADATA&#x27;
-adding &#x27;ds_analysis_lib-6.3.0.dist-info/WHEEL&#x27;
-adding &#x27;ds_analysis_lib-6.3.0.dist-info/top_level.txt&#x27;
-adding &#x27;ds_analysis_lib-6.3.0.dist-info/RECORD&#x27;
-removing build/bdist.linux-x86_64/wheel
-Successfully built ds_analysis_lib-6.3.0-py3-none-any.whl
-Finished creating a wheel...
-Finished executing pypaBuildPhase
-Running phase: pythonRuntimeDepsCheckHook
-@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
-Executing pythonRuntimeDepsCheck
-Checking runtime dependencies for ds_analysis_lib-6.3.0-py3-none-any.whl
-  - appthreat-vulnerability-db~=6.7.2 not satisfied by version 7.0.0</pre>
+- beam27Packages.elixir (beam27Packages.elixir_1_18)
+- beam27Packages.elixir-ls
+- beam27Packages.elixir_1_19
+- beam27Packages.elixir_1_20
+- beam27Packages.ex_doc
+- beam27Packages.expert
+- beam27Packages.hex
+- beam27Packages.livebook
+- beam28Packages.elixir (beam28Packages.elixir_1_18)
+- elixir-ls (beam28Packages.elixir-ls)
+- beam28Packages.elixir_1_19
+- beam28Packages.elixir_1_20
+- beam28Packages.ex_doc
+- beam28Packages.expert
+- beam28Packages.hex
+- beam28Packages.livebook
+- beam29Packages.elixir (beam29Packages.elixir_1_18)
+- beam29Packages.elixir-ls
+- beam29Packages.elixir_1_20
+- beam29Packages.ex_doc
+- beam29Packages.expert
+- beam29Packages.hex
+- beam29Packages.livebook
+- beamMinimal27Packages.elixir (beamMinimal27Packages.elixir_1_18)
+- beamMinimal27Packages.elixir-ls
+- beamMinimal27Packages.elixir_1_19
+- beamMinimal27Packages.elixir_1_20
+- beamMinimal27Packages.ex_doc
+- beamMinimal27Packages.expert
+- beamMinimal27Packages.hex
+- beamMinimal27Packages.livebook
+- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
+- beamMinimal28Packages.elixir-ls
+- beamMinimal28Packages.elixir_1_19
+- beamMinimal28Packages.elixir_1_20
+- beamMinimal28Packages.ex_doc
+- beamMinimal28Packages.expert
+- beamMinimal28Packages.hex
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal29Packages.elixir (beamMinimal29Packages.elixir_1_18)
+- beamMinimal29Packages.elixir-ls
+- beamMinimal29Packages.elixir_1_20
+- beamMinimal29Packages.ex_doc
+- beamMinimal29Packages.expert
+- beamMinimal29Packages.hex
+- beamMinimal29Packages.livebook
+- mix2nix
+- plausible
+- pleroma
+- protoc-gen-elixir
+- rabbitmq-server
