@@ -1,26 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS test driver documentation regressed on machine type specific args
-Date: Fri, 28 Aug 2026 18:10:45 +0000
-Message-ID: <554658.c5456079171@nixpkgs.nixlore.dev>
-In-Reply-To: <554658@nixpkgs.nixlore.dev>
-References: <554658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/passless: remove hardening for now as it broke functionality
+Date: Fri, 28 Aug 2026 19:56:56 +0000
+Message-ID: <555050.merged.1787947016@nixpkgs.nixlore.dev>
+In-Reply-To: <555050@nixpkgs.nixlore.dev>
+References: <555050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554658#issuecomment-5456079171
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555050
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Inconsistent optional arguments do create a substitution problem when they are used, though. You're correct that what we currently do works, but I do stand by my point that it's surprising
-
-AFAIK this only applies downwards an inheritance tree, not upwards. The reason is that you can't substitute an instance with an instance of its parent if you're using a new method introduced by the child.
-
-Nonetheless, I think you do have a point here since it's not as clear what class your looking at in VM tests.
-
-So I think I agree with you, we should
-
-* Introduce separate methods and deprecate the usage of `allow_reboot` (e.g. by accepting `*args,**kwargs` and raising a warning if `len(args)>0 or kwargs!={}`).
-* We can close this issue by stating that we don't document deprecated APis ;-)
-
-@Zocker1999NET would you mind filing a PR for that?
+Merged into master as 2cb82258c87aed0cb255a0678091d3841580b1b1.
