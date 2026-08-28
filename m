@@ -1,15 +1,19 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iagno: 3.38.1 -> 50.0
-Date: Fri, 28 Aug 2026 09:32:20 +0000
-Message-ID: <557101.r5049815736@nixpkgs.nixlore.dev>
-In-Reply-To: <557101@nixpkgs.nixlore.dev>
-References: <557101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: update various
+Date: Fri, 28 Aug 2026 09:33:35 +0000
+Message-ID: <557291.r5049824493@nixpkgs.nixlore.dev>
+In-Reply-To: <557291@nixpkgs.nixlore.dev>
+References: <557291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557101#pullrequestreview-5049815736
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557291#pullrequestreview-5049824493
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Since this is such a big update, I think we might as well add `__structuredAttrs` and `strictDeps`, what do you think?
+Approved.
+
+diff lgtm
+
+Reviewed-by: 4evy <4evy@users.noreply.github.com>
