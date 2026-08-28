@@ -1,29 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] materia-theme: reinit without gtk-engine-murrine
-Date: Fri, 28 Aug 2026 09:04:16 +0000
-Message-ID: <556957.rc3879330131@nixpkgs.nixlore.dev>
-In-Reply-To: <556957.patch.b9f2f1ad9f48@nixpkgs.nixlore.dev>
-References: <556957@nixpkgs.nixlore.dev> <556957.patch.b9f2f1ad9f48@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.opentypespec: fix building
+Date: Fri, 28 Aug 2026 09:04:33 +0000
+Message-ID: <556944.merged.1787907873@nixpkgs.nixlore.dev>
+In-Reply-To: <556944@nixpkgs.nixlore.dev>
+References: <556944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556957#discussion_r3879330131
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556944
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/materia-theme/package.nix b/pkgs/by-name/ma/materia-theme/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  pname = "materia-theme";
-> +  version = "20210322";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "nana-4";
-> +    repo = "materia-theme";
-> +    rev = "v${finalAttrs.version}";
-> +    sha256 = "1fsicmcni70jkl4jb3fvh7yv0v9jhb8nwjzdq8vfwn256qyk0xvl";
-
-```suggestion
-    hash = "sha256-1fsicmcni70jkl4jb3fvh7yv0v9jhb8nwjzdq8vfwn256qyk0xvl";
-```
+Merged into master as 8e7a3e08448cc4371e60812b443ca613ec52f265.
