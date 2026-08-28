@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.tpm2-pytss: 3.0.0rc1 -> 3.0.0
-Date: Fri, 28 Aug 2026 08:28:48 +0000
-Message-ID: <557304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.tpm2-pytss: 3.0.0rc1 -> 3.0.0
+Date: Fri, 28 Aug 2026 08:28:49 +0000
+Message-ID: <557304.patch.99673f2f71d6@nixpkgs.nixlore.dev>
+In-Reply-To: <557304@nixpkgs.nixlore.dev>
+References: <557304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557304/commits/99673f2f71d61b871f349dcdd56fd75bcb4129d3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #555634.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 189e2efabd5b24945999fd67c6e22bb0610cd086)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557304
-base-commit: 119f839f776558fed9dc9b285eed26246e03e32f
+ pkgs/development/python-modules/tpm2-pytss/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tpm2-pytss/default.nix b/pkgs/development/python-modules/tpm2-pytss/default.nix
+index a389da6bef3d..80e85241175b 100644
+--- a/pkgs/development/python-modules/tpm2-pytss/default.nix
++++ b/pkgs/development/python-modules/tpm2-pytss/default.nix
+@@ -24,13 +24,13 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "tpm2-pytss";
+-  version = "3.0.0rc1";
++  version = "3.0.0";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "tpm2_pytss";
+-    hash = "sha256-9Wj7RKjcjCzPqlsA4PxgVGQBvqQKuANG2tMb/cI3ihE=";
++    hash = "sha256-wZPPGQi0gvk8SqRkEykg/jo31LnYAuJnl0/y3+N9RDM=";
+   };
+ 
+   patches = [
