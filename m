@@ -1,138 +1,60 @@
-From: "Pedro Alves" <pta2002@pta2002.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] upbrr: init at 0.4.0
-Date: Fri, 28 Aug 2026 15:24:48 +0000
-Message-ID: <557438.patch.ea9dc6dec0c4@nixpkgs.nixlore.dev>
-In-Reply-To: <557438@nixpkgs.nixlore.dev>
-References: <557438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.appthreat-vulnerability-db: 6.7.2 -> 7.0.0
+Date: Fri, 28 Aug 2026 15:26:19 +0000
+Message-ID: <557430.c5454400691@nixpkgs.nixlore.dev>
+In-Reply-To: <557430@nixpkgs.nixlore.dev>
+References: <557430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557438/commits/ea9dc6dec0c4c5fc00f79aa5cadc410e48b0a2b3
-X-GitHub-Login: pta2002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557430#issuecomment-5454400691
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/up/upbrr/package.nix | 113 ++++++++++++++++++++++++++++++
- 1 file changed, 113 insertions(+)
- create mode 100644 pkgs/by-name/up/upbrr/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/up/upbrr/package.nix b/pkgs/by-name/up/upbrr/package.nix
-new file mode 100644
-index 000000000000..74fbe5089180
---- /dev/null
-+++ b/pkgs/by-name/up/upbrr/package.nix
-@@ -0,0 +1,113 @@
-+{
-+  lib,
-+  buildGo127Module,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  stdenvNoCC,
-+  nix-update-script,
-+  nodejs-slim_24,
-+  pnpm_11,
-+  fetchPnpmDeps,
-+  pnpmConfigHook,
-+  pnpmBuildHook,
-+  ffmpeg-headless,
-+  makeBinaryWrapper,
-+}:
-+let
-+  pnpm = pnpm_11.override { nodejs-slim = nodejs-slim_24; };
-+in
-+buildGo127Module (finalAttrs: {
-+  pname = "upbrr";
-+  version = "0.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "autobrr";
-+    repo = "upbrr";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-BouCKS4sz4Immx6OM7XackRcYJWSlSUwv7dSdZ6jo8s=";
-+  };
-+
-+  __structuredAttrs = true;
-+
-+  vendorHash = "sha256-B0+552arHY1tGKU3U0S41/fmWekHQRHRyO6dKppc6jk=";
-+
-+  subPackages = [ "cmd/upbrr" ];
-+
-+  nativeBuildInputs = [ makeBinaryWrapper ];
-+
-+  postConfigure = ''
-+    cp -R ${finalAttrs.passthru.upbrr-webui}/. "internal/webserver/assets"
-+  '';
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/upbrr \
-+      --prefix PATH : ${lib.makeBinPath [ ffmpeg-headless ]}
-+  '';
-+
-+  env.CGO_ENABLED = 0;
-+
-+  ldflags = [
-+    "-s"
-+    "-X main.version=${finalAttrs.src.tag}"
-+  ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  doInstallCheck = true;
-+
-+  passthru = {
-+    upbrr-webui = stdenvNoCC.mkDerivation (finalAttrs': {
-+      pname = "${finalAttrs.pname}-webui";
-+      inherit (finalAttrs) src version;
-+
-+      __structuredAttrs = true;
-+
-+      nativeBuildInputs = [
-+        nodejs-slim_24
-+        pnpmConfigHook
-+        pnpmBuildHook
-+        pnpm
-+      ];
-+
-+      sourceRoot = "${finalAttrs.src.name}/webui";
-+
-+      pnpmDeps = fetchPnpmDeps {
-+        inherit pnpm;
-+        inherit (finalAttrs')
-+          pname
-+          src
-+          sourceRoot
-+          ;
-+        fetcherVersion = 4;
-+        hash = "sha256-0KQ5TmPTmVvvqsiVm/rhT6i7v/Dd+JzWU0uhVGQwKhk=";
-+      };
-+
-+      pnpmBuildScript = "build:bundle";
-+
-+      installPhase = ''
-+        runHook preInstall
-+        cp -r dist $out
-+        runHook postInstall
-+      '';
-+    });
-+
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--subpackage=upbrr-webui"
-+      ];
-+    };
-+  };
-+
-+  meta = {
-+    description = "Guided upload preparation tool for private torrent trackers";
-+    license = lib.licenses.gpl2Plus;
-+    homepage = "https://upbrr.com";
-+    changelog = "https://github.com/autobrr/upbrr/releases/tag/${finalAttrs.src.tag}";
-+    maintainers = with lib.maintainers; [
-+      pta2002
-+    ];
-+    mainProgram = "upbrr";
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557430`
+Commit: `6a2624551ec6979d4a22a1110101952b4cfbf974`
+
+---
+### `x86_64-linux`
+
+  :x: 5 packages failed to build:
+
+- dep-scan
+- python313Packages.ds-analysis-lib
+- python313Packages.ds-server-lib
+- python314Packages.ds-analysis-lib
+- python314Packages.ds-server-lib
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.appthreat-vulnerability-db
+- python314Packages.appthreat-vulnerability-db
+
+---
+
+python313Packages.ds-analysis-lib
+<pre>adding &#x27;analysis_lib/vex/vulnerabilities.py&#x27;
+adding &#x27;analysis_lib/vex/data/csaf_2.0_json_schema.json&#x27;
+adding &#x27;analysis_lib/vex/data/csaf_2.1_json_schema.json&#x27;
+adding &#x27;analysis_lib/vex/data/cvss/cvss-v2.0.json&#x27;
+adding &#x27;analysis_lib/vex/data/cvss/cvss-v3.0.json&#x27;
+adding &#x27;analysis_lib/vex/data/cvss/cvss-v3.1.json&#x27;
+adding &#x27;analysis_lib/vex/data/cvss/cvss-v4.0.json&#x27;
+adding &#x27;ds_analysis_lib-6.3.0.dist-info/METADATA&#x27;
+adding &#x27;ds_analysis_lib-6.3.0.dist-info/WHEEL&#x27;
+adding &#x27;ds_analysis_lib-6.3.0.dist-info/top_level.txt&#x27;
+adding &#x27;ds_analysis_lib-6.3.0.dist-info/RECORD&#x27;
+removing build/bdist.linux-x86_64/wheel
+Successfully built ds_analysis_lib-6.3.0-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for ds_analysis_lib-6.3.0-py3-none-any.whl
+  - appthreat-vulnerability-db~=6.7.2 not satisfied by version 7.0.0</pre>
