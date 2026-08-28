@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/test-driver: cleanup junit.xml creation
-Date: Fri, 28 Aug 2026 18:39:51 +0000
-Message-ID: <556413.r5054027716@nixpkgs.nixlore.dev>
-In-Reply-To: <556413@nixpkgs.nixlore.dev>
-References: <556413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpmConfigHook: strip pnpm install state from outputs
+Date: Fri, 28 Aug 2026 19:21:27 +0000
+Message-ID: <556271.rc3883409340@nixpkgs.nixlore.dev>
+In-Reply-To: <556271.patch.0846fd2fec04@nixpkgs.nixlore.dev>
+References: <556271@nixpkgs.nixlore.dev> <556271.patch.0846fd2fec04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556413#pullrequestreview-5054027716
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556271#discussion_r3883409340
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+
+Add a subhead for `pnpmConfigHook` here to handle the enlarged section
