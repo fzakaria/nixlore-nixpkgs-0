@@ -1,42 +1,40 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_04/98]_at-spi2-core:_2.60.5_=E2=86=92_2.60.6?=
-Date: Fri, 28 Aug 2026 06:10:05 +0000
-Message-ID: <557258.patch.325dd5145b49@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/98] zvbi: 0.2.44 -> 0.2.45
+Date: Fri, 28 Aug 2026 06:10:06 +0000
+Message-ID: <557258.patch.b019603c2d9e@nixpkgs.nixlore.dev>
 In-Reply-To: <557258@nixpkgs.nixlore.dev>
 References: <557258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557258/commits/325dd5145b490d7fdfe9d1a92aea7b9e2f18ef20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557258/commits/b019603c2d9e641cd9bf1d956efaeeb8a2f6e796
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/at-spi2-core/-/compare/2.60.5...2.60.6
-(cherry picked from commit 59cd134da0474d5361ca9fa8486bc7a49b67d39f)
+Changes: https://github.com/zapping-vbi/zvbi/compare/v0.2.44...v0.2.45
+(cherry picked from commit 709a758bfcd66bdecf728767aa69714b7c35e8ad)
 ---
- pkgs/by-name/at/at-spi2-core/package.nix | 4 ++--
+ pkgs/by-name/zv/zvbi/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/at/at-spi2-core/package.nix b/pkgs/by-name/at/at-spi2-core/package.nix
-index 3f76500bed87..ed43f5c35993 100644
---- a/pkgs/by-name/at/at-spi2-core/package.nix
-+++ b/pkgs/by-name/at/at-spi2-core/package.nix
-@@ -29,7 +29,7 @@
+diff --git a/pkgs/by-name/zv/zvbi/package.nix b/pkgs/by-name/zv/zvbi/package.nix
+index 50c58744efab..ea33b1e12e8e 100644
+--- a/pkgs/by-name/zv/zvbi/package.nix
++++ b/pkgs/by-name/zv/zvbi/package.nix
+@@ -13,13 +13,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "at-spi2-core";
--  version = "2.60.5";
-+  version = "2.60.6";
+   pname = "zvbi";
+-  version = "0.2.44";
++  version = "0.2.45";
  
-   outputs = [
-     "out"
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/at-spi2-core/${lib.versions.majorMinor finalAttrs.version}/at-spi2-core-${finalAttrs.version}.tar.xz";
--    hash = "sha256-YFmnfVB0OP9sjW0GAl+Pn1d0+g+Oq+nJsFmxzEHhu8A=";
-+    hash = "sha256-qJtkqLIXqAQr3w41y/q2Kc7uNWQNunXfV4r96ap4nVc=";
+   src = fetchFromGitHub {
+     owner = "zapping-vbi";
+     repo = "zvbi";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-knc9PejugU6K4EQflfz91keZr3ZJqZu2TKFQFFJrxiI=";
++    hash = "sha256-Nkg/Y7tHYAEi3ndbiJwwutVrGCOIE5RUCNQW3j12BkM=";
    };
  
-   nativeBuildInputs = [
+   configureFlags = lib.optionals (!lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) [
