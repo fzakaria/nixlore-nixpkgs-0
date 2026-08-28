@@ -1,27 +1,49 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] font-manager: fix build issue
-Date: Fri, 28 Aug 2026 09:08:37 +0000
-Message-ID: <557155.rc3879356371@nixpkgs.nixlore.dev>
-In-Reply-To: <557155.rc3876515887@nixpkgs.nixlore.dev>
-References: <557155@nixpkgs.nixlore.dev> <557155.rc3876515887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sway: add yvnth as maintainer
+Date: Fri, 28 Aug 2026 09:08:56 +0000
+Message-ID: <557316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557155#discussion_r3879356371
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557316
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/font-manager/package.nix b/pkgs/by-name/fo/font-manager/package.nix
-> @@ -47,6 +47,12 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->        hash = "sha256-bRn+jVjBu6ZqmQCErgcqxv6OyFa4hkPYB5bvK7rEibA=";
->      })
-> +    # TODO: drop this patch when merged upstream, see FontManager/font-manager#468
-> +    (fetchpatch {
-> +      name = "fix-compilation-error-with-newer-vala-versions.patch";
-> +      url = "https://github.com/FontManager/font-manager/commit/e2ad529a88929bbc76906ac78260dacf4d8c8c6b.patch";
-> +      hash = "sha256-NmA9w61NRuoUG+Rnwpf0Q6OuDvf1eR/kdMJFApJwtCw=";
-> +    })
+I would like to add myself as a `sway` package maintainer
 
-Good catch, thanks! Will vendor it instead.
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557316
+base-commit: e6df79b85018cd3b4697f4875ef7223557554cad
