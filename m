@@ -1,58 +1,57 @@
-From: "Jappie3" <jappie3+git@jappie.dev>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dovecot_pigeonhole: 2.4.4 -> 2.4.5
-Date: Fri, 28 Aug 2026 19:01:12 +0000
-Message-ID: <557474.patch.0b1eed78e426@nixpkgs.nixlore.dev>
-In-Reply-To: <557474@nixpkgs.nixlore.dev>
-References: <557474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dotnetCorePackages: add riscv64-linux support
+Date: Fri, 28 Aug 2026 19:04:11 +0000
+Message-ID: <557475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557474/commits/0b1eed78e426afeeb14715ba8443e93225a77551
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557475
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dovecot_pigeonhole/generic.nix | 2 ++
- pkgs/by-name/do/dovecot_pigeonhole/package.nix | 4 ++--
- 2 files changed, 4 insertions(+), 2 deletions(-)
+Hi,
 
-diff --git a/pkgs/by-name/do/dovecot_pigeonhole/generic.nix b/pkgs/by-name/do/dovecot_pigeonhole/generic.nix
-index 29367dd72364..9c844d4ffed8 100644
---- a/pkgs/by-name/do/dovecot_pigeonhole/generic.nix
-+++ b/pkgs/by-name/do/dovecot_pigeonhole/generic.nix
-@@ -11,6 +11,7 @@
-   fetchzip,
-   dovecot,
-   openssl,
-+  pkg-config,
-   libstemmer,
-   perl,
-   python3,
-@@ -45,6 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     dovecot
-     openssl
-+    pkg-config
-   ]
-   ++ lib.optional (isCurrent && stdenv.hostPlatform.isDarwin) libstemmer
-   ++ lib.optionals withLDAP [
-diff --git a/pkgs/by-name/do/dovecot_pigeonhole/package.nix b/pkgs/by-name/do/dovecot_pigeonhole/package.nix
-index 6ac3253e96bb..59cc7980116a 100644
---- a/pkgs/by-name/do/dovecot_pigeonhole/package.nix
-+++ b/pkgs/by-name/do/dovecot_pigeonhole/package.nix
-@@ -1,12 +1,12 @@
- import ./generic.nix {
--  version = "2.4.4";
-+  version = "2.4.5";
-   url =
-     {
-       version,
-       dovecotMajorMinor,
-     }:
-     "https://pigeonhole.dovecot.org/releases/${dovecotMajorMinor}/dovecot-pigeonhole-${version}.tar.gz";
--  hash = "sha256-KZjV0aSDGNJCmEaovaeUy4P8rQQFHBBk5E3vWL3MqNw=";
-+  hash = "sha256-pDvpoE9SRoOB0Nh3cczsILc4N7fnPzpFvfr2+cKZR4M=";
-   patches = fetchpatch: [
-     # https://github.com/NixOS/nixpkgs/pull/388463#issuecomment-3066016707
-     (fetchpatch {
+Have initiated https://github.com/liberodark/dotnet_riscv for unlock riscv64 support for dotnet on nixpkgs.
+I hope to create or migrate this repository in nix-community for example.
+And create immutable release for use in nixpkgs for help riscv64 support.
+PS: I am fully prepared to maintain support for riscv64 builds and keep up with updates accordingly.
+
+Best Regards
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] riscv64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557475
+base-commit: 3a07479e01171f26212e6a588c11ff437cb7028b
