@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.daikin_onecta: 4.6.15 -> 4.6.18
-Date: Fri, 28 Aug 2026 15:48:08 +0000
-Message-ID: <557240.merged.1787932088@nixpkgs.nixlore.dev>
-In-Reply-To: <557240@nixpkgs.nixlore.dev>
-References: <557240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/paperless: Add option to setup extra domains
+Date: Fri, 28 Aug 2026 15:49:11 +0000
+Message-ID: <557182.c5454638232@nixpkgs.nixlore.dev>
+In-Reply-To: <557182@nixpkgs.nixlore.dev>
+References: <557182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557182#issuecomment-5454638232
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78f345c84ee750c7df4e721dd2a7da5743b4dc47.
+This is just a convenience options, nothing that could be done in your config. Since paperless has no multi site functionality I think we should decline this PR to keep the module simpler.
