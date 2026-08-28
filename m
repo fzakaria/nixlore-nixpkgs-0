@@ -1,17 +1,34 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] emacs30, emacs30-macport: patch CVE-2026-79992
-Date: Fri, 28 Aug 2026 05:29:22 +0000
-Message-ID: <557253.r5048170199@nixpkgs.nixlore.dev>
-In-Reply-To: <557253@nixpkgs.nixlore.dev>
-References: <557253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrfs-assistant: 2.2 -> 2.3.1
+Date: Fri, 28 Aug 2026 05:29:50 +0000
+Message-ID: <557216.c5448827745@nixpkgs.nixlore.dev>
+In-Reply-To: <557216@nixpkgs.nixlore.dev>
+References: <557216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557253#pullrequestreview-5048170199
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557216#issuecomment-5448827745
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557216`
+Commit: `8a463ab3337a1865255fb832b8ca453422428195`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- btrfs-assistant
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- btrfs-assistant
