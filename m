@@ -1,15 +1,27 @@
-From: "agilesteel" <agilesteel@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bloop: 2.1.1 -> 2.1.2
-Date: Fri, 28 Aug 2026 08:54:05 +0000
-Message-ID: <557275.c5450486679@nixpkgs.nixlore.dev>
-In-Reply-To: <557275@nixpkgs.nixlore.dev>
-References: <557275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/flarum: don't overwrite `config.php` on installs not managed by this module
+Date: Fri, 28 Aug 2026 08:55:09 +0000
+Message-ID: <557289.c5450496125@nixpkgs.nixlore.dev>
+In-Reply-To: <557289@nixpkgs.nixlore.dev>
+References: <557289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557275#issuecomment-5450486679
-X-GitHub-Login: agilesteel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557289#issuecomment-5450496125
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557289 --package nixosTests.flarum`
+Commit: `fa850edc89d9a2e5757ce328be62c94cf4e72a90`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.flarum
