@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.uiprotect: 15.14.3 -> 16.1.0
-Date: Fri, 28 Aug 2026 06:21:25 +0000
-Message-ID: <557260.patch.00b49a45aa06@nixpkgs.nixlore.dev>
-In-Reply-To: <557260@nixpkgs.nixlore.dev>
-References: <557260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glaze: 8.1.0 -> 8.2.0
+Date: Fri, 28 Aug 2026 06:25:54 +0000
+Message-ID: <557132.c5449209613@nixpkgs.nixlore.dev>
+In-Reply-To: <557132@nixpkgs.nixlore.dev>
+References: <557132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557260/commits/00b49a45aa0632c4d243df1e0364aca63be43b11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557132#issuecomment-5449209613
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/uiprotect/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@MiniHarinn wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/uiprotect/default.nix b/pkgs/development/python-modules/uiprotect/default.nix
-index de1078b05a47..5e612704d9aa 100644
---- a/pkgs/development/python-modules/uiprotect/default.nix
-+++ b/pkgs/development/python-modules/uiprotect/default.nix
-@@ -39,14 +39,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "uiprotect";
--  version = "15.14.3";
-+  version = "16.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "uilibs";
-     repo = "uiprotect";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QWgZsgeMmfi1hRqFeWyKyexPJhYeFOOyJHkhChcYqRU=";
-+    hash = "sha256-4og+ymKQJdD+X51IY7NsUps1OqF9u0X19dgLcv9KTPQ=";
-   };
- 
-   build-system = [ poetry-core ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: MiniHarinn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: MiniHarinn is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
