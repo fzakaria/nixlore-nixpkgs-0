@@ -1,162 +1,77 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.fontbakery: cleanup dependencies
-Date: Fri, 28 Aug 2026 09:48:54 +0000
-Message-ID: <557334.patch.32bc4034b3be@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.fontbakery: make more tests works
+Date: Fri, 28 Aug 2026 09:48:55 +0000
+Message-ID: <557334.patch.f90c94d0b962@nixpkgs.nixlore.dev>
 In-Reply-To: <557334@nixpkgs.nixlore.dev>
 References: <557334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557334/commits/32bc4034b3beaa09a7d5ca6099bb9f3b946c99d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557334/commits/f90c94d0b962e5b9498864a605cc862ce514dc67
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fontbakery/default.nix     | 85 ++++++++++++++-----
- 1 file changed, 65 insertions(+), 20 deletions(-)
+ .../python-modules/fontbakery/default.nix     | 28 -------------------
+ 1 file changed, 28 deletions(-)
 
 diff --git a/pkgs/development/python-modules/fontbakery/default.nix b/pkgs/development/python-modules/fontbakery/default.nix
-index e19bc6bfca69..07599868c8ca 100644
+index 07599868c8ca..da8b5109d471 100644
 --- a/pkgs/development/python-modules/fontbakery/default.nix
 +++ b/pkgs/development/python-modules/fontbakery/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   axisregistry,
--  babelfont,
-   beautifulsoup4,
-   beziers,
-   buildPythonPackage,
-@@ -10,7 +9,6 @@
-   collidoscope,
-   defcon,
-   dehinter,
--  font-v,
-   fetchFromGitHub,
-   fonttools,
+@@ -14,7 +14,6 @@
    freetype-py,
-@@ -40,9 +38,15 @@
-   toml,
-   ufo2ft,
-   ufolint,
--  ufomerge,
-   unicodedata2,
-+  uharfbuzz,
-   vharfbuzz,
-+  myst-parser,
-+  sphinx,
-+  sphinx-rtd-theme,
-+  pytest-cov-stub,
-+  pylint,
-+  black,
- }:
- 
- buildPythonPackage (finalAttrs: {
-@@ -76,48 +80,89 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   dependencies = [
--    axisregistry
--    babelfont
--    beautifulsoup4
-     beziers
-     cmarkgfm
--    collidoscope
-     defcon
-     dehinter
--    font-v
-     fonttools
-     freetype-py
--    gflanguages
--    gfsubsets
--    glyphsets
-     jinja2
--    lxml
-     munkres
-     opentypespec
-     ots-python
-     packaging
-     pip-api
--    protobuf
-     pyyaml
-     requests
-     rich
--    shaperglot
--    stringbrewer
-     toml
-     ufo2ft
-     ufolint
--    ufomerge
--    unicodedata2
-+    uharfbuzz
-     vharfbuzz
--  ];
-+  ]
-+  ++ fonttools.optional-dependencies.ufo;
+   gflanguages,
+   gfsubsets,
+-  gitMinimal,
+   glyphsets,
+   installShellFiles,
+   jinja2,
+@@ -104,7 +103,6 @@ buildPythonPackage (finalAttrs: {
+   ++ fonttools.optional-dependencies.ufo;
  
    nativeCheckInputs = [
-     gitMinimal
+-    gitMinimal
      pytestCheckHook
      pytest-xdist
--    requests-mock
      ufolint
--  ];
-+    pytest-cov-stub
-+    requests-mock
-+    pylint
-+    black
-+  ]
-+  ++ finalAttrs.passthru.optional-dependencies.all;
-+
-+  optional-dependencies = {
-+    beautifulsoup4 = [ beautifulsoup4 ];
-+    shaperglot = [ shaperglot ];
-+    googlefontsalwayslatest = [
-+      axisregistry
-+      gflanguages
-+      gfsubsets
-+      glyphsets
-+      shaperglot
-+    ];
-+    adobefonts = [ ];
-+    fontval = [ lxml ];
-+    fontwerk = finalAttrs.passthru.optional-dependencies.googlefonts;
-+    googlefonts = [
-+      collidoscope
-+      fonttools
-+      protobuf
-+      stringbrewer
-+      unicodedata2
-+    ]
-+    ++ fonttools.optional-dependencies.lxml
-+    ++ fonttools.optional-dependencies.unicode
-+    ++ finalAttrs.passthru.optional-dependencies.beautifulsoup4
-+    ++ finalAttrs.passthru.optional-dependencies.googlefontsalwayslatest
-+    ++ finalAttrs.passthru.optional-dependencies.shaperglot;
-+    iso15008 = [ ];
-+    microsoft = [ ];
-+    notofonts = finalAttrs.passthru.optional-dependencies.googlefonts;
-+    typenetwork = [
-+      unicodedata2
-+    ]
-+    ++ finalAttrs.passthru.optional-dependencies.beautifulsoup4
-+    ++ finalAttrs.passthru.optional-dependencies.shaperglot;
-+    docs = [
-+      myst-parser
-+      sphinx
-+      sphinx-rtd-theme
-+    ];
-+    all =
-+      finalAttrs.passthru.optional-dependencies.docs
-+      ++ finalAttrs.passthru.optional-dependencies.adobefonts
-+      ++ finalAttrs.passthru.optional-dependencies.fontval
-+      ++ finalAttrs.passthru.optional-dependencies.fontwerk
-+      ++ finalAttrs.passthru.optional-dependencies.googlefonts
-+      ++ finalAttrs.passthru.optional-dependencies.iso15008
-+      ++ finalAttrs.passthru.optional-dependencies.notofonts
-+      ++ finalAttrs.passthru.optional-dependencies.typenetwork;
-+  };
- 
+@@ -167,38 +165,12 @@ buildPythonPackage (finalAttrs: {
    preCheck = ''
      # Let the tests invoke 'fontbakery' command.
+     export PATH="$out/bin:$PATH"
+-    # font-v tests assume they are running from a git checkout, although they
+-    # don't care which one. Create a dummy git repo to satisfy the tests:
+-    git init -b main
+-    git config user.email test@example.invalid
+-    git config user.name Test
+-    git commit --allow-empty --message 'Dummy commit for tests'
+   '';
+ 
+   disabledTests = [
+     # These require network access
+     "test_check_axes_match"
+-    "test_check_description_broken_links"
+-    "test_check_description_family_update"
+-    "test_check_metadata_designer_profiles"
+-    "test_check_metadata_has_tags"
+-    "test_check_metadata_includes_production_subsets"
+-    "test_check_vertical_metrics"
+     "test_check_vertical_metrics_regressions"
+-    "test_check_cjk_vertical_metrics"
+-    "test_check_cjk_vertical_metrics_regressions"
+-    "test_check_fontbakery_version_live_apis"
+-    "test_command_check_googlefonts"
+-    # AssertionError
+-    "test_check_shape_languages"
+-    "test_command_config_file"
+-    "test_config_override"
+-  ];
+-
+-  disabledTestPaths = [
+-    # ValueError: Check 'googlefonts/glyphsets/shape_languages' not found
+-    "tests/test_checks_filesize.py"
+-    "tests/test_checks_googlefonts_overrides.py"
+   ];
+ 
+   postInstall = ''
