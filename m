@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.miou: 0.8.0 -> 0.9.0
-Date: Fri, 28 Aug 2026 13:56:40 +0000
-Message-ID: <557390.patch.8373ecfa80bf@nixpkgs.nixlore.dev>
-In-Reply-To: <557390@nixpkgs.nixlore.dev>
-References: <557390@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.nc_py_api: init at 0.31.0
+Date: Fri, 28 Aug 2026 13:56:56 +0000
+Message-ID: <557391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557390/commits/8373ecfa80bf1ecba6b1e007b37ca190ea3ddfcc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557391
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/miou/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+# Nextcloud Python Framework
 
-diff --git a/pkgs/development/ocaml-modules/miou/default.nix b/pkgs/development/ocaml-modules/miou/default.nix
-index 0557daab4f82..e2ccebb620fe 100644
---- a/pkgs/development/ocaml-modules/miou/default.nix
-+++ b/pkgs/development/ocaml-modules/miou/default.nix
-@@ -7,13 +7,13 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "miou";
--  version = "0.8.0";
-+  version = "0.9.0";
- 
-   minimalOCamlVersion = "5.1";
- 
-   src = fetchurl {
-     url = "https://github.com/robur-coop/miou/releases/download/v${finalAttrs.version}/miou-${finalAttrs.version}.tbz";
--    hash = "sha256-jMBfd6I2gKUqMAjUYa/tOyEMKcbMzazREyMsQbq3ifo=";
-+    hash = "sha256-/rmbvYOm/zmbXxquCQfP195dVVAzAa3d5etlPMkcOKE=";
-   };
- 
-   buildInputs = [ dune-configurator ];
+Python library that provides a robust and well-documented API that allows developers to interact with and extend Nextcloud's functionality.
+
+## Package update
+
+Update `nc-py-api` from 0.30.3 to 0.31.0.
+
+The upstream 0.31.0 release requires `filelock >= 4.2.10, < 5`, so this also updates `filelock` to 4.2.10 and adds the `python-sbom` and `zipremove` Python packages required by its Hatch build. The corresponding `installer` and `packaging` versions are updated to satisfy `python-sbom`.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557391
+base-commit: 8543300f1575258a6f4a836d18d5a91060b17f7d
