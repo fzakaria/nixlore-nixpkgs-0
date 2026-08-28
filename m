@@ -1,30 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tart: 2.30.6 -> 2.36.0
-Date: Fri, 28 Aug 2026 14:55:13 +0000
-Message-ID: <557415.c5454055864@nixpkgs.nixlore.dev>
-In-Reply-To: <557415@nixpkgs.nixlore.dev>
-References: <557415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klayout: 0.30.10 -> 0.30.12
+Date: Fri, 28 Aug 2026 14:56:27 +0000
+Message-ID: <557079.c5454069110@nixpkgs.nixlore.dev>
+In-Reply-To: <557079@nixpkgs.nixlore.dev>
+References: <557079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557415#issuecomment-5454055864
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557079#issuecomment-5454069110
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aduh95 wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: aduh95 is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+The `python313Packages.kfactory` and `python313Packages.gdsfactory` failures in the nixpkgs-review report above are unrelated to this klayout bump — they're caused by a pre-existing `typer` version constraint mismatch (`kfactory` requires `typer<0.25,>=0.21.1`, but nixpkgs pins `typer` at `0.25.1`). That's now fixed in #557367 (merged), so this report is stale on that point and the bump should build clean on the next CI pass.
