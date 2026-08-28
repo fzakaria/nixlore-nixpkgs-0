@@ -1,15 +1,15 @@
-From: "sotormd" <sotormd@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sd-card.nix: `systemd.services.expand-root-partition.script` might fail
-Date: Fri, 28 Aug 2026 21:26:18 +0000
-Message-ID: <554294.c5457932676@nixpkgs.nixlore.dev>
-In-Reply-To: <554294@nixpkgs.nixlore.dev>
-References: <554294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/adguardhome: preserve HTTP settings
+Date: Fri, 28 Aug 2026 21:49:24 +0000
+Message-ID: <554062.merged.1787953764@nixpkgs.nixlore.dev>
+In-Reply-To: <554062@nixpkgs.nixlore.dev>
+References: <554062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554294#issuecomment-5457932676
-X-GitHub-Login: sotormd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554062
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails with the same error on a Raspberry Pi 4b (ever since https://github.com/NixOS/nixpkgs/pull/390183), had to manually expand.
+Merged into master as 1756bb7a988c156f46bcb22ca6ce6857356a604b.
