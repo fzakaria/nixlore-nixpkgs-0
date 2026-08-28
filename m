@@ -1,52 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grype: 0.117.0 -> 0.118.0
-Date: Fri, 28 Aug 2026 14:25:59 +0000
-Message-ID: <557403.patch.afdbd751e771@nixpkgs.nixlore.dev>
-In-Reply-To: <557403@nixpkgs.nixlore.dev>
-References: <557403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exploitdb: 2026-08-19 -> 2026-08-26
+Date: Fri, 28 Aug 2026 14:26:13 +0000
+Message-ID: <557404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557403/commits/afdbd751e77119a7feede0fc1482eba235bbbe58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557404
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/anchore/grype/compare/v0.117.0...v0.118.0
+Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/2026-08-19...2026-08-26
 
-Changelog: https://github.com/anchore/grype/releases/tag/v0.118.0
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/gr/grype/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gr/grype/package.nix b/pkgs/by-name/gr/grype/package.nix
-index 144bcbf5beeb..559677f40782 100644
---- a/pkgs/by-name/gr/grype/package.nix
-+++ b/pkgs/by-name/gr/grype/package.nix
-@@ -12,7 +12,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "grype";
--  version = "0.117.0";
-+  version = "0.118.0";
- 
-   # required for tests
-   __darwinAllowLocalNetworking = true;
-@@ -21,7 +21,7 @@ buildGoModule (finalAttrs: {
-     owner = "anchore";
-     repo = "grype";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-E0Mw7RoA3Q+D/zBF6yttgbVCRL/CIGzEZiinDQsqShM=";
-+    hash = "sha256-vCxwFw35Kq/HnUjyvHxDzHASajQ5zm+eGTCg2TBjWYM=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -36,7 +36,7 @@ buildGoModule (finalAttrs: {
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-laj1lZdz20ad1dO39j7i0BecleGadlUVzhAnnQWd8D4=";
-+  vendorHash = "sha256-mZojEPzjO3seAknCkl9mgKHoxyxgqJN8Fi6kL0mI5H0=";
- 
-   patches = [
-     # several test golden files have unstable paths based on the platform
+GitHub: https://github.com/NixOS/nixpkgs/pull/557404
+base-commit: 84b31b66a21b75f072501f67531aaf7558805f4b
