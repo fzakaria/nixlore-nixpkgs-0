@@ -1,33 +1,32 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 74/82] orbuculum: fix build w/ glibc-2.44
-Date: Fri, 28 Aug 2026 17:11:56 +0000
-Message-ID: <557451.patch.b9cbf8617f19@nixpkgs.nixlore.dev>
+Subject: [PATCH 75/82] liquidwar: fix build w/ glibc-2.44
+Date: Fri, 28 Aug 2026 17:11:57 +0000
+Message-ID: <557451.patch.6e4c64d6deb0@nixpkgs.nixlore.dev>
 In-Reply-To: <557451@nixpkgs.nixlore.dev>
 References: <557451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451/commits/b9cbf8617f196a3c4c44a55b564d9e7d44d84432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451/commits/6e4c64d6deb09965e0c6994b605095222494467f
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failing Hydra build: https://hydra.nixos.org/build/344174435
+Failing Hydra build: https://hydra.nixos.org/build/344166064
 ---
- pkgs/by-name/or/orbuculum/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/li/liquidwar/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/or/orbuculum/package.nix b/pkgs/by-name/or/orbuculum/package.nix
-index 80ce39a2c83f..055a5051937e 100644
---- a/pkgs/by-name/or/orbuculum/package.nix
-+++ b/pkgs/by-name/or/orbuculum/package.nix
-@@ -39,6 +39,9 @@ stdenv.mkDerivation (finalAttrs: {
-     popd
-   '';
- 
-+  # fix build w/ glibc-2.44
-+  env.NIX_CFLAGS_COMPILE = "-Wno-error=discarded-qualifiers";
-+
-   nativeBuildInputs = [
-     meson
-     ninja
+diff --git a/pkgs/by-name/li/liquidwar/package.nix b/pkgs/by-name/li/liquidwar/package.nix
+index 8da0022a3421..35761a6e8d8d 100644
+--- a/pkgs/by-name/li/liquidwar/package.nix
++++ b/pkgs/by-name/li/liquidwar/package.nix
+@@ -96,6 +96,8 @@ stdenv.mkDerivation (finalAttrs: {
+       "-Wno-error=address"
+       "-Wno-error=use-after-free"
+       "-std=gnu17"
++      # Fix build w/ glibc-2.44
++      "-Wno-error=discarded-qualifiers"
+     ]
+     ++ [
+       "-Wno-error=deprecated-declarations"
