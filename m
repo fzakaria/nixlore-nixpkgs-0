@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "johannes1197" <johannes1197@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] {nqp,rakudo, moarvm}: 2026.02 -> 2026.07, zef: 1.0.0 -> 1.1.3
-Date: Fri, 28 Aug 2026 00:51:18 +0000
-Message-ID: <533924.merged.1787878278@nixpkgs.nixlore.dev>
-In-Reply-To: <533924@nixpkgs.nixlore.dev>
-References: <533924@nixpkgs.nixlore.dev>
+Subject: Re: evcc: Eebus with elli wallbox does not work
+Date: Fri, 28 Aug 2026 17:07:28 +0000
+Message-ID: <533927.c5455440496@nixpkgs.nixlore.dev>
+In-Reply-To: <533927@nixpkgs.nixlore.dev>
+References: <533927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533924
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533927#issuecomment-5455440496
+X-GitHub-Login: johannes1197
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b82ab00efaf636b2e786344190dba9bb674b3a5.
+Yeah i thought so too. I just didnt want to cross compile it every time for my rpi. At least there is an issue now if someone else has the problem.
