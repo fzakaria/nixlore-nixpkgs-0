@@ -1,17 +1,24 @@
-From: "Azd325" <Azd325@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.charliermarsh.ruff: 2026.72.0 -> 2026.74.0
-Date: Fri, 28 Aug 2026 05:23:31 +0000
-Message-ID: <557143.r5048146207@nixpkgs.nixlore.dev>
-In-Reply-To: <557143@nixpkgs.nixlore.dev>
-References: <557143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] emacs30, emacs30-macport: patch CVE-2026-79992
+Date: Fri, 28 Aug 2026 05:28:27 +0000
+Message-ID: <557253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557143#pullrequestreview-5048146207
-X-GitHub-Login: Azd325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557253
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #556991.
 
-Reviewed-by: Azd325 <Azd325@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557253
+base-commit: 81e816099e8d1389c303fadd25570189ddbf79f4
