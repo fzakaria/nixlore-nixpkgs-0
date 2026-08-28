@@ -1,39 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.python-arango: 8.3.3 -> 8.3.4
-Date: Fri, 28 Aug 2026 10:53:09 +0000
-Message-ID: <557357.patch.777b5d5f3f22@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.python-arango: modernize
+Date: Fri, 28 Aug 2026 10:53:10 +0000
+Message-ID: <557357.patch.f6736dce3e64@nixpkgs.nixlore.dev>
 In-Reply-To: <557357@nixpkgs.nixlore.dev>
 References: <557357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557357/commits/777b5d5f3f22f6a6c2e075ba7368fb96d840ed00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557357/commits/f6736dce3e642f50b3c505d051aac54e7fb600a8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-arango/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/python-arango/default.nix         | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/python-arango/default.nix b/pkgs/development/python-modules/python-arango/default.nix
-index 4c93ceef35b7..8311f7201180 100644
+index 8311f7201180..c215dd2bd44d 100644
 --- a/pkgs/development/python-modules/python-arango/default.nix
 +++ b/pkgs/development/python-modules/python-arango/default.nix
-@@ -31,14 +31,14 @@ in
+@@ -29,7 +29,7 @@ let
+   };
+ in
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "python-arango";
--  version = "8.3.3";
-+  version = "8.3.4";
+   version = "8.3.4";
    pyproject = true;
- 
+@@ -37,16 +37,16 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "arangodb";
      repo = "python-arango";
-     tag = version;
--    hash = "sha256-4nDMu0n6O0C9QMPDXCA2TkN56zqajn8qQqB6ma+JvAA=";
-+    hash = "sha256-yciuZy/xyRtyrK11CCfOBDI45kPZZ1Lb5P7aVQ1gx8s=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-yciuZy/xyRtyrK11CCfOBDI45kPZZ1Lb5P7aVQ1gx8s=";
    };
  
-   nativeBuildInputs = [
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+     setuptools-scm
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     importlib-metadata
+     requests
+     requests-toolbelt
+@@ -150,8 +150,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python Driver for ArangoDB";
+     homepage = "https://github.com/ArangoDB-Community/python-arango";
+-    changelog = "https://github.com/ArangoDB-Community/python-arango/releases/tag/${src.tag}";
++    changelog = "https://github.com/ArangoDB-Community/python-arango/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ jsoo1 ];
+   };
+-}
++})
