@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] rekor-cli: 1.5.2 -> 1.5.3
-Date: Fri, 28 Aug 2026 12:27:40 +0000
-Message-ID: <557366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rekor-cli: 1.5.2 -> 1.5.3
+Date: Fri, 28 Aug 2026 12:27:41 +0000
+Message-ID: <557366.patch.007faa4743c5@nixpkgs.nixlore.dev>
+In-Reply-To: <557366@nixpkgs.nixlore.dev>
+References: <557366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557366/commits/007faa4743c5dea7ed3be69073c24cdfd8a09d94
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #537748.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a0b5f2b36ef3d4f66cd478bdfd9f1fd6b9569711)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557366
-base-commit: f10165051d8bf1c6518726e194ccded10573b6fe
+ pkgs/tools/security/rekor/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/rekor/default.nix b/pkgs/tools/security/rekor/default.nix
+index 4e080f972acd..056791a8e7b9 100644
+--- a/pkgs/tools/security/rekor/default.nix
++++ b/pkgs/tools/security/rekor/default.nix
+@@ -15,13 +15,13 @@ let
+     }:
+     buildGoModule rec {
+       inherit pname;
+-      version = "1.5.2";
++      version = "1.5.3";
+ 
+       src = fetchFromGitHub {
+         owner = "sigstore";
+         repo = "rekor";
+         rev = "v${version}";
+-        hash = "sha256-imtdI8nWII2l24FgWXVU0LKg4hYmZHi6DGzenoEfOgA=";
++        hash = "sha256-GSap3ipl+S7fqm3UX8HJFrLao/5mLG2r7rvSCstmNRk=";
+         # populate values that require us to use git. By doing this in postFetch we
+         # can delete .git afterwards and maintain better reproducibility of the src.
+         leaveDotGit = true;
+@@ -34,7 +34,7 @@ let
+         '';
+       };
+ 
+-      vendorHash = "sha256-QxIw3rGTntNpLNhLZq9G6OiuTd+UbjA5B60TYBqFiSY=";
++      vendorHash = "sha256-kWVuSOVigDEIOteIERIDDlOJmN7NGRMWdRIhtr4qCdY=";
+ 
+       nativeBuildInputs = [ installShellFiles ];
+ 
