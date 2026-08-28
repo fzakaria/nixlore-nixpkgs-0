@@ -1,30 +1,56 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taskim: init at 0.3.0
-Date: Fri, 28 Aug 2026 13:22:54 +0000
-Message-ID: <557174.rc3880921403@nixpkgs.nixlore.dev>
-In-Reply-To: <557174.patch.f89833ebf222@nixpkgs.nixlore.dev>
-References: <557174@nixpkgs.nixlore.dev> <557174.patch.f89833ebf222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaybg: add yvnth as maintainer, modernize
+Date: Fri, 28 Aug 2026 13:23:11 +0000
+Message-ID: <557375.c5453052605@nixpkgs.nixlore.dev>
+In-Reply-To: <557375@nixpkgs.nixlore.dev>
+References: <557375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557174#discussion_r3880921403
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557375#issuecomment-5453052605
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/taskim/package.nix b/pkgs/by-name/ta/taskim/package.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +  __structuredAttrs = true;
-> +
-> +  cargoHash = "sha256-38e+xrZNRwqDvOsgBkFL3mtff2UuPGtsp9vJLKfuy6s=";
-> +
-> +  meta = {
-> +    description = "TUI Task Manager with vim-ish motions";
-> +    homepage = "https://github.com/RohanAdwankar/taskim";
-> +    license = with lib.licenses; [ mit ];
+## :white_check_mark: `nixpkgs-review` result
 
-```suggestion
-    license = lib.licenses.mit;
-```
-Since it's only one license, we can just keep it simple.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 557375`
+Commit: [`b08f4a7ebcb7a3737f439cd54a2460c68a4b1edd`](https://github.com/NixOS/nixpkgs/commit/b08f4a7ebcb7a3737f439cd54a2460c68a4b1edd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b08f4a7ebcb7a3737f439cd54a2460c68a4b1edd..pull/557375/head))
+Merge: [`677ae6176fda13136983d4e3734c9363a05ad6d6`](https://github.com/NixOS/nixpkgs/commit/677ae6176fda13136983d4e3734c9363a05ad6d6)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/33174887932/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- miriway
+- nwg-panel
+- smart-wallpaper
+- sway
+- sway-contrib.grimshot
+- sway-unwrapped
+- swaybg
+- swayfx
+- swayfx-unwrapped
+- swaylock-plugin
+- wlprop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- miriway
+- nwg-panel
+- sway
+- sway-contrib.grimshot
+- sway-unwrapped
+- swaybg
+- swayfx
+- swayfx-unwrapped
+- swaylock-plugin
+- wlprop
