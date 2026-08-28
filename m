@@ -1,15 +1,17 @@
-From: "DarkReaperBoy" <DarkReaperBoy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 9router: init at 0.5.75
-Date: Thu, 27 Aug 2026 12:55:39 +0000
-Message-ID: <516830.c5439442173@nixpkgs.nixlore.dev>
-In-Reply-To: <516830@nixpkgs.nixlore.dev>
-References: <516830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] traccar: 6.15.2 -> 6.15.3
+Date: Fri, 28 Aug 2026 00:40:32 +0000
+Message-ID: <516776.r5046847012@nixpkgs.nixlore.dev>
+In-Reply-To: <516776@nixpkgs.nixlore.dev>
+References: <516776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516830#issuecomment-5439442173
-X-GitHub-Login: DarkReaperBoy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516776#pullrequestreview-5046847012
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-praying it would have nixos options when it is out, so i could configure my endpoint in files. :pray:
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
