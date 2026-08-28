@@ -1,17 +1,15 @@
-From: "Yethal" <Yethal@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.hcl: 0.115.0 -> 0.115.1
-Date: Fri, 28 Aug 2026 06:31:28 +0000
-Message-ID: <557246.r5048483136@nixpkgs.nixlore.dev>
-In-Reply-To: <557246@nixpkgs.nixlore.dev>
-References: <557246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.11.0 -> 0.11.1
+Date: Fri, 28 Aug 2026 06:31:32 +0000
+Message-ID: <557194.merged.1787898692@nixpkgs.nixlore.dev>
+In-Reply-To: <557194@nixpkgs.nixlore.dev>
+References: <557194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557246#pullrequestreview-5048483136
-X-GitHub-Login: Yethal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557194
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Yethal <Yethal@users.noreply.github.com>
+Merged into master as 1f64d375096d8d662e6bd96a5f75148ceddd406a.
