@@ -1,37 +1,19 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib.packagesFromDirectoryRecursive: put recurseIntoAttrs inside scope
-Date: Fri, 28 Aug 2026 07:26:08 +0000
-Message-ID: <557276.patch.84937dfbe5bc@nixpkgs.nixlore.dev>
-In-Reply-To: <557276@nixpkgs.nixlore.dev>
-References: <557276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homer: 26.4.2 -> 26.08.2
+Date: Fri, 28 Aug 2026 07:26:49 +0000
+Message-ID: <557251.r5048838213@nixpkgs.nixlore.dev>
+In-Reply-To: <557251@nixpkgs.nixlore.dev>
+References: <557251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557276/commits/84937dfbe5bc835d589767ca47ce72856c98815c
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557251#pullrequestreview-5048838213
+X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows keeping the recurseForDerivations tag if the user decides to
-override the scope with `.overrideScope ...`.
----
- lib/filesystem.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-index 47ca72543ca6..f2a5f195709a 100644
---- a/lib/filesystem.nix
-+++ b/lib/filesystem.nix
-@@ -431,9 +431,9 @@ in
-       # See:
-       #  [lib.makeScope](https://nixos.org/manual/nixpkgs/unstable/#function-library-lib.customisation.makeScope) and
-       #  [lib.recurseIntoAttrs](https://nixos.org/manual/nixpkgs/unstable/#function-library-lib.customisation.makeScope)
--      recurseIntoAttrs (
--        makeScope newScope (
--          self:
-+      makeScope newScope (
-+        self:
-+        recurseIntoAttrs (
-           # generate the attrset representing the directory, using the new scope's `callPackage` and `newScope`
-           processDir (
-             args
+LGTM.
+
+Reviewed-by: christoph-heiss <christoph-heiss@users.noreply.github.com>
