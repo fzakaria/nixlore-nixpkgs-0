@@ -1,19 +1,33 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openexr: 3.4.13 -> 3.4.15
-Date: Fri, 28 Aug 2026 17:19:25 +0000
-Message-ID: <552886.r5053407655@nixpkgs.nixlore.dev>
-In-Reply-To: <552886@nixpkgs.nixlore.dev>
-References: <552886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/soju: Replace enableMessageLogging with messageStoreDriver
+Date: Fri, 28 Aug 2026 20:02:46 +0000
+Message-ID: <552962.rc3883662031@nixpkgs.nixlore.dev>
+In-Reply-To: <552962.patch.37e9ec2cce21@nixpkgs.nixlore.dev>
+References: <552962@nixpkgs.nixlore.dev> <552962.patch.37e9ec2cce21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552886#pullrequestreview-5053407655
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552962#discussion_r3883662031
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/soju.nix b/nixos/modules/services/networking/soju.nix
+> @@ -34,6 +36,13 @@ let
+>    '';
+>  in
+>  {
+> +  imports = [
+> +    (lib.mkRemovedOptionModule [ "services" "soju" "enableMessageLogging" ] ''
+> +      Set the enum services.soju.messageStoreDriver instead. A value of "fs" is equivalent to the
+> +      previous default of setting enableMessageLogging to true. A value of "memory" is equivalent to
+> +      false.'')
 
-fixes CVE-2026-68514, CVE-2026-68513, CVE-2026-62986, CVE-2026-61703, CVE-2026-59985, CVE-2026-59984, CVE-2026-59983, CVE-2026-59982, CVE-2026-59981, CVE-2026-59189, CVE-2026-59186, CVE-2026-59981, CVE-2026-59189, CVE-2026-59187, CVE-2026-59186, CVE-2026-59184, CVE-2026-61555, CVE-2026-59183, and several others that do not have numbers assigned. builds seem fine across our three main platforms, and diff is large but looks mostly benign at a quick skim.
+Maybe it's possible to do more graceful migration like this, and add the migration notes to the release note entry?
 
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+
+```suggestion
+    (lib.mkChangedOptionModule [ "services" "soju" "enableMessageLogging" ] [ "services" "soju" "messageStoreDriver" ] (
+      config: if config.services.soju.enableMessageLogging then "fs" else "memory"
+    )
+```
