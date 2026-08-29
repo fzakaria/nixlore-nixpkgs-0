@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lact: 0.10.0 -> 0.10.1
-Date: Sat, 29 Aug 2026 22:28:24 +0000
-Message-ID: <557840.patch.dfa71130bb87@nixpkgs.nixlore.dev>
-In-Reply-To: <557840@nixpkgs.nixlore.dev>
-References: <557840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandora-launcher: create macOS .app bundle
+Date: Sat, 29 Aug 2026 22:31:36 +0000
+Message-ID: <557789.rc3887851242@nixpkgs.nixlore.dev>
+In-Reply-To: <557789.patch.c9c187a82509@nixpkgs.nixlore.dev>
+References: <557789@nixpkgs.nixlore.dev> <557789.patch.c9c187a82509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557840/commits/dfa71130bb87fe5dbcb7b402b5a11b81da98c49e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557789#discussion_r3887851242
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lact/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/pa/pandora-launcher/package.nix b/pkgs/by-name/pa/pandora-launcher/package.nix
+> @@ -128,6 +128,15 @@ symlinkJoin {
+> [...]
+> +    if [ -d $out/Applications/PandoraLauncher.app ]; then
+> +      rm -rf $out/Applications/PandoraLauncher.app
+> +      mkdir -p $out/Applications/PandoraLauncher.app/Contents/MacOS
+> +      ln -s ${pandora-launcher'}/Applications/PandoraLauncher.app/Contents/Info.plist $out/Applications/PandoraLauncher.app/Contents/Info.plist
+> +      ln -s ${pandora-launcher'}/Applications/PandoraLauncher.app/Contents/Resources $out/Applications/PandoraLauncher.app/Contents/Resources
+> +      ln -s $out/bin/pandora_launcher $out/Applications/PandoraLauncher.app/Contents/MacOS/pandora_launcher
+> +    fi
+>    '';
 
-diff --git a/pkgs/by-name/la/lact/package.nix b/pkgs/by-name/la/lact/package.nix
-index 836a53e5cd40..984b724e8680 100644
---- a/pkgs/by-name/la/lact/package.nix
-+++ b/pkgs/by-name/la/lact/package.nix
-@@ -26,16 +26,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lact";
--  version = "0.10.0";
-+  version = "0.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "ilya-zlobintsev";
-     repo = "LACT";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dLy/q+PfnHfNJ/PS7Y7MVfiZ5ZoYM+6PpHrUTpdvCp4=";
-+    hash = "sha256-e5imWq5+LOySCLAQRNkL6cMznAlaXv24vZuzG8giS7s=";
-   };
- 
--  cargoHash = "sha256-h1czRa3xBXhQYZlNHo2psGD7r3AnDiplUWauO4+/l30=";
-+  cargoHash = "sha256-KKMWUoJ3QJxwdRm65pj5VyhX9WLe5up1OxFYhmRsgZc=";
- 
-   nativeBuildInputs = [
-     pkg-config
+What for is the `$out/Applications/PandoraLauncher.app` folder being reconstructed in the wrapped package?
