@@ -1,49 +1,35 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vanillatd: 0-unstable-2024-06-27 -> 0-unstable-2026-07-16; remove overrideable CMAKE_BUILD_TYPE; add passthru.updateScript; use 0-unstable-* version scheme
-Date: Sat, 29 Aug 2026 22:12:36 +0000
-Message-ID: <557836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vanillatd: use 0-unstable-* version scheme
+Date: Sat, 29 Aug 2026 22:12:37 +0000
+Message-ID: <557836.patch.bdf74191599f@nixpkgs.nixlore.dev>
+In-Reply-To: <557836@nixpkgs.nixlore.dev>
+References: <557836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557836/commits/bdf74191599f263ec4d06c9e661d60b21cf9fdaa
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update the package, remove the manual overriding of CMAKE_BUILD_TYPE as part of #427019, and add an update script to make updates easier (r-ryantm can now update this semi-automatically).
+This project doesn't look like it has releases, so let's
+use the 0-unstable-* scheme here.
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/NixOS/nixpkgs/blob/322269c3592f3c46b8847501f2530a19f177f87b/pkgs/README.md#versioning
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557836
-base-commit: 47ede4ccbecbfef59807fcb86c4436bcaa441144
+ pkgs/by-name/va/vanillatd/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/va/vanillatd/package.nix b/pkgs/by-name/va/vanillatd/package.nix
+index 88e0392e85e4..ed43dbe8617d 100644
+--- a/pkgs/by-name/va/vanillatd/package.nix
++++ b/pkgs/by-name/va/vanillatd/package.nix
+@@ -33,7 +33,7 @@ assert lib.assertOneOf "appName" appName [
+ ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = appName;
+-  version = "0.0.0";
++  version = "0-unstable-2024-06-27";
+ 
+   src = fetchFromGitHub {
+     owner = "TheAssemblyArmada";
