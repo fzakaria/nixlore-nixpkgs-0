@@ -1,15 +1,17 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] nodejs_24: 24.19.0 -> 24.20.0
-Date: Sat, 29 Aug 2026 16:52:58 +0000
-Message-ID: <557733.merged.1788022378@nixpkgs.nixlore.dev>
-In-Reply-To: <557733@nixpkgs.nixlore.dev>
-References: <557733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opl3bankeditor: 1.5.1-unstable-2026-07-24 -> 1.5.1-unstable-2026-08-28
+Date: Sat, 29 Aug 2026 16:59:25 +0000
+Message-ID: <557574.r5058664506@nixpkgs.nixlore.dev>
+In-Reply-To: <557574@nixpkgs.nixlore.dev>
+References: <557574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557733
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557574#pullrequestreview-5058664506
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as 62e9df8937f07481eeac7daddabe01cd11c39675.
+Approved.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
