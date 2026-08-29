@@ -1,20 +1,19 @@
-From: "gabschne" <gabschne@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hoppscotch: EGL display error
-Date: Wed, 29 Jul 2026 07:14:26 +0000
-Message-ID: <442373.c5114383217@nixpkgs.nixlore.dev>
-In-Reply-To: <442373@nixpkgs.nixlore.dev>
-References: <442373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] treewide: remove unneeded CMAKE_BUILD_TYPE
+Date: Sat, 29 Aug 2026 22:25:00 +0000
+Message-ID: <442105.c5465232833@nixpkgs.nixlore.dev>
+In-Reply-To: <442105@nixpkgs.nixlore.dev>
+References: <442105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/442373#issuecomment-5114383217
-X-GitHub-Login: gabschne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/442105#issuecomment-5465232833
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Facing the same issue. Seems like it's caused by WebKitGTK failing to initialize the EGL display context via DMA-BUF on certain graphics setups (Wayland/XWayland with NVIDIA/Intel).
+If this could be rebased onto master that would be great. I resolved the more trivial cases in https://github.com/NixOS/nixpkgs/pull/557230. apache-orc, which was the package causing the mass-rebuild, was handled separately in https://github.com/NixOS/nixpkgs/pull/557461.
 
-So workaround is to set `WEBKIT_DISABLE_DMABUF_RENDERER=1`:
-```
-WEBKIT_DISABLE_DMABUF_RENDERER=1 hoppscotch
-```
+I'd still encourage you to keep all of the other cleanup and modernizing you did; some of these packages sorely need it. The reviews on https://github.com/NixOS/nixpkgs/pull/557230 mention some other things that could be cleaned up if you're looking for ideas.
+
+Happy to take a look at this once it's rebased :)
