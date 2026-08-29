@@ -1,15 +1,32 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-26.05] fluxcd: 2.8.8 -> 2.9.4
-Date: Sat, 29 Aug 2026 16:40:09 +0000
-Message-ID: <556613.merged.1788021609@nixpkgs.nixlore.dev>
-In-Reply-To: <556613@nixpkgs.nixlore.dev>
-References: <556613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonscraper: init at 1.5.13
+Date: Sat, 29 Aug 2026 17:00:31 +0000
+Message-ID: <556971.rc3887150385@nixpkgs.nixlore.dev>
+In-Reply-To: <556971.patch.5716d3963056@nixpkgs.nixlore.dev>
+References: <556971@nixpkgs.nixlore.dev> <556971.patch.5716d3963056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556613
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556971#discussion_r3887150385
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 59fe411b672701ae3a2afc897026457062674050.
+> diff --git a/pkgs/by-name/mo/moonscraper/package.nix b/pkgs/by-name/mo/moonscraper/package.nix
+> @@ -0,0 +1,151 @@
+> [...]
+> +  udev,
+> +  vulkan-loader,
+> +  wayland,
+> +  SDL2,
+> +  makeDesktopItem,
+> +}: # heavily inspired by clonehero and yarg packages
+> +# NOTE: we technically have the source for this and the PKGBUILD on github builds it from source
+> +# This would require some magic with unityhub that doesn't yet exist in nixpkgs so I'll pass
+
+```suggestion
+# NOTE: Cf. PKGBUILD[^1] for a source build.
+# We cannot adopt it until we've packaged Unity.
+#
+# [^1]: https://...
+```
