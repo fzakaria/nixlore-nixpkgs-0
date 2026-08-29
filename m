@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfilezilla: 0.56.1 -> 0.57.0
-Date: Sat, 29 Aug 2026 18:30:45 +0000
-Message-ID: <554937.merged.1788028245@nixpkgs.nixlore.dev>
-In-Reply-To: <554937@nixpkgs.nixlore.dev>
-References: <554937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] mongodb-compass: backport wrapGApp fix
+Date: Sat, 29 Aug 2026 20:51:15 +0000
+Message-ID: <554919.c5464815243@nixpkgs.nixlore.dev>
+In-Reply-To: <554919@nixpkgs.nixlore.dev>
+References: <554919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554937
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554919#issuecomment-5464815243
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ccbb638a90f2a34ae31065ce511c415b618bbb2b.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7477
