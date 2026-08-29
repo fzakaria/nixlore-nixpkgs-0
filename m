@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nbxmpp: 7.3.0 -> 7.4.0
-Date: Sat, 29 Aug 2026 10:18:16 +0000
-Message-ID: <556983.merged.1787998696@nixpkgs.nixlore.dev>
-In-Reply-To: <556983@nixpkgs.nixlore.dev>
-References: <556983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.guntamatic: 1.9.3 -> 1.12.0
+Date: Sat, 29 Aug 2026 10:19:28 +0000
+Message-ID: <556978.merged.1787998768@nixpkgs.nixlore.dev>
+In-Reply-To: <556978@nixpkgs.nixlore.dev>
+References: <556978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556978
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53402074bf20ef7fd3be714148214cda881c1cd9.
+Merged into master as 689ce84626dd1d923f946ee02bc4aa8f108ab7c1.
