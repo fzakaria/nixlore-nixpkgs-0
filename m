@@ -1,47 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.huaweicloudsdk: 3.1.211 -> 3.1.212
-Date: Sat, 29 Aug 2026 10:44:41 +0000
-Message-ID: <557661.patch.4e689caa3183@nixpkgs.nixlore.dev>
-In-Reply-To: <557661@nixpkgs.nixlore.dev>
-References: <557661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.claude-agent-sdk: 0.2.147 -> 0.2.148
+Date: Sat, 29 Aug 2026 10:44:48 +0000
+Message-ID: <557662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557661/commits/4e689caa318376f6497da443ed415a7c819c7e1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557662
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/huaweicloudsdk/default.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+Diff: https://github.com/anthropics/claude-agent-sdk-python/compare/v0.2.147...v0.2.148
 
-diff --git a/pkgs/development/python-modules/huaweicloudsdk/default.nix b/pkgs/development/python-modules/huaweicloudsdk/default.nix
-index baa55a587b5f..b2bf242058ef 100644
---- a/pkgs/development/python-modules/huaweicloudsdk/default.nix
-+++ b/pkgs/development/python-modules/huaweicloudsdk/default.nix
-@@ -11,14 +11,14 @@ let
-     serviceName:
-     buildPythonPackage (finalAttrs: {
-       pname = "huaweicloudsdk${serviceName}";
--      version = "3.1.211";
-+      version = "3.1.212";
-       pyproject = true;
- 
-       src = fetchFromGitHub {
-         owner = "huaweicloud";
-         repo = "huaweicloud-sdk-python-v3";
-         tag = "v${finalAttrs.version}";
--        hash = "sha256-UcuWHYMnsgxMbB/RcBZkZYbRzZYEPP8Q8Ccur7iWrZk=";
-+        hash = "sha256-/JqI+0KYcBx8nJ+6TkNWNGCrZM5W7YxFAX+Mrg62fas=";
-       };
- 
-       sourceRoot = "${finalAttrs.src.name}/huaweicloud-sdk-${serviceName}";
-@@ -91,7 +91,6 @@ in
-   huaweicloudsdkcodeartsrepo = buildHuaweiCloudSdkPackage "codeartsrepo";
-   huaweicloudsdkcodecraft = buildHuaweiCloudSdkPackage "codecraft";
-   huaweicloudsdkconfig = buildHuaweiCloudSdkPackage "config";
--  huaweicloudsdkcore = buildHuaweiCloudSdkPackage "core";
-   huaweicloudsdkcpcs = buildHuaweiCloudSdkPackage "cpcs";
-   huaweicloudsdkcph = buildHuaweiCloudSdkPackage "cph";
-   huaweicloudsdkcpts = buildHuaweiCloudSdkPackage "cpts";
+Changelog: https://github.com/anthropics/claude-agent-sdk-python/blob/v0.2.148/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557662
+base-commit: e793a4ca208260916b8da0f9575db7aed9791405
