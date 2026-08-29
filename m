@@ -1,33 +1,19 @@
 From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-pages.services.default: init
-Date: Sat, 29 Aug 2026 21:37:20 +0000
-Message-ID: <554366.rc3887744553@nixpkgs.nixlore.dev>
-In-Reply-To: <554366.patch.775afc1dbc04@nixpkgs.nixlore.dev>
-References: <554366@nixpkgs.nixlore.dev> <554366.patch.775afc1dbc04@nixpkgs.nixlore.dev>
+Date: Sat, 29 Aug 2026 21:44:51 +0000
+Message-ID: <554366.r5059213541@nixpkgs.nixlore.dev>
+In-Reply-To: <554366@nixpkgs.nixlore.dev>
+References: <554366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554366#discussion_r3887744553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554366#pullrequestreview-5059213541
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-pages/service.nix b/pkgs/by-name/gi/git-pages/service.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +        ProtectHome = true;
-> +        MemoryDenyWriteExecute = true;
-> +        PrivateDevices = true;
-> +        PrivateTmp = true;
-> +        ProtectSystem = "strict";
-> +        ProtectControlGroups = true;
-> +        RestrictSUIDSGID = true;
-> +        RestrictRealtime = true;
+Changes requested.
 
-Small hardening opportunity, not really neccesary, I suppose only in the case of a supply chain attack or something like that.
+Apologies for the late review, something personal got in the way.
 
-```suggestion
-        RestrictRealtime = true;
-        RestrictAddressFamilies = "AF_INET AF_INET6 AF_UNIX";
-        RestrictNamespaces = true;
-```
+A few remarks, do whatever you want with it. I hope I don't come across as harsh or unnecessarily nitpicky, as I think this generally already looks very nice. I only think the mkdir call (and with it the default storage directory, and the working directory definition) should really be improved, so I am still requesting changes instead of approval with comments.
