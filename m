@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "schonfinkel" <schonfinkel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] os-agent: 1.11.0 -> 1.13.0
-Date: Sat, 29 Aug 2026 17:14:30 +0000
-Message-ID: <557753.patch.31987d9a0215@nixpkgs.nixlore.dev>
-In-Reply-To: <557753@nixpkgs.nixlore.dev>
-References: <557753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dcp: 0.25.12 -> 0.25.13
+Date: Sat, 29 Aug 2026 17:16:34 +0000
+Message-ID: <557720.c5463777485@nixpkgs.nixlore.dev>
+In-Reply-To: <557720@nixpkgs.nixlore.dev>
+References: <557720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557753/commits/31987d9a0215e6330431cb18ca65647f889b825a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557720#issuecomment-5463777485
+X-GitHub-Login: schonfinkel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/os-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/os/os-agent/package.nix b/pkgs/by-name/os/os-agent/package.nix
-index 60e33c286a95..35440d574446 100644
---- a/pkgs/by-name/os/os-agent/package.nix
-+++ b/pkgs/by-name/os/os-agent/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "os-agent";
--  version = "1.11.0";
-+  version = "1.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "home-assistant";
-     repo = "os-agent";
-     tag = finalAttrs.version;
--    hash = "sha256-6dosIr12myPb6DKkf5focFwqToTDx84dPNqiaSDdEis=";
-+    hash = "sha256-Mi3anP+fqKTC+YS++MommXPg6IjCtSYfVL4nSPbws1U=";
-   };
- 
--  vendorHash = "sha256-Kn3kEFCYWv/tVKVfIhhrgXU+ZTzHoseiQA2MiqfO0DU=";
-+  vendorHash = "sha256-Uwy2R7nQyCC1K/2ShRRvmEURWztNGepGzM4KReBtGug=";
- 
-   ldFlags = [
-     "-X main.version="
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557720`
+Commit: `10ee64c5809a56c0bcdf379b4baab6c0847f6c4f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dcp
