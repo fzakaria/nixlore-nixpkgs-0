@@ -1,73 +1,47 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "pbek-bot" <pbek-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wmderland: unstable-2020-07-17 -> 1.0.5
-Date: Sat, 29 Aug 2026 18:21:49 +0000
-Message-ID: <557775.patch.ceaff50f8635@nixpkgs.nixlore.dev>
-In-Reply-To: <557775@nixpkgs.nixlore.dev>
-References: <557775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zerobyte: init at 0.42.0 and add module
+Date: Sat, 29 Aug 2026 18:22:14 +0000
+Message-ID: <557765.c5464089080@nixpkgs.nixlore.dev>
+In-Reply-To: <557765@nixpkgs.nixlore.dev>
+References: <557765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557775/commits/ceaff50f8635129e3182b68d1c1aed3112bbb7a9
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557765#issuecomment-5464089080
+X-GitHub-Login: pbek-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/aesophor/wmderland/releases/tag/1.0.5
-Diff: https://github.com/aesophor/wmderland/compare/a40a3505dd735b401d937203ab6d8d1978307d72...1.0.5
----
- pkgs/by-name/wm/wmderland/0001-remove-flto.patch |  6 ++----
- pkgs/by-name/wm/wmderland/package.nix            | 11 ++++++-----
- 2 files changed, 8 insertions(+), 9 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wm/wmderland/0001-remove-flto.patch b/pkgs/by-name/wm/wmderland/0001-remove-flto.patch
-index cae1eac0a204..fbf127a768b5 100644
---- a/pkgs/by-name/wm/wmderland/0001-remove-flto.patch
-+++ b/pkgs/by-name/wm/wmderland/0001-remove-flto.patch
-@@ -1,9 +1,7 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index 17a4944..33406f3 100644
- --- a/CMakeLists.txt
- +++ b/CMakeLists.txt
--@@ -10,7 +10,7 @@ include(BuildType)
-- # Request C++14 standard, using new CMake variables.
-+@@ -9,7 +9,7 @@
-+ 
-  set(CMAKE_CXX_STANDARD 14)
-  set(CMAKE_CXX_STANDARD_REQUIRED True)
- -set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -flto -Wall")
-diff --git a/pkgs/by-name/wm/wmderland/package.nix b/pkgs/by-name/wm/wmderland/package.nix
-index d64c266b548f..e4dd6bb5b28e 100644
---- a/pkgs/by-name/wm/wmderland/package.nix
-+++ b/pkgs/by-name/wm/wmderland/package.nix
-@@ -9,15 +9,15 @@
-   nixosTests,
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "wmderland";
--  version = "unstable-2020-07-17";
-+  version = "1.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "aesophor";
-     repo = "wmderland";
--    rev = "a40a3505dd735b401d937203ab6d8d1978307d72";
--    sha256 = "0npmlnybblp82mfpinjbz7dhwqgpdqc1s63wc1zs8mlcs19pdh98";
-+    tag = finalAttrs.version;
-+    hash = "sha256-kzd5Wo+HruPC8R7UENyvjTOXBs0gmYWd5wVykr/DQHY=";
-   };
- 
-   nativeBuildInputs = [
-@@ -51,9 +51,10 @@ stdenv.mkDerivation {
-   meta = {
-     description = "Modern and minimal X11 tiling window manager";
-     homepage = "https://github.com/aesophor/wmderland";
-+    changelog = "https://github.com/aesophor/wmderland/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
-     platforms = libx11.meta.platforms;
-     maintainers = with lib.maintainers; [ takagiy ];
-     mainProgram = "wmderland";
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 557765`
+Commit: [`f131e080349822d35d9ccbedf6bb35b502e5d9ed`](https://github.com/NixOS/nixpkgs/commit/f131e080349822d35d9ccbedf6bb35b502e5d9ed) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f131e080349822d35d9ccbedf6bb35b502e5d9ed..pull/557765/head))
+Merge: [`ded64712520dc2470984552ca9348eec21b4c264`](https://github.com/NixOS/nixpkgs/commit/ded64712520dc2470984552ca9348eec21b4c264)
+
+Logs: https://github.com/pbek/nixpkgs-review-gha/actions/runs/33267861339/attempts/1
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :x: 1 package failed to build:
+
+- zerobyte
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :x: 1 package failed to build:
+
+- zerobyte
