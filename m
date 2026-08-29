@@ -1,15 +1,27 @@
-From: "mert-kurttutan" <mert-kurttutan@users.noreply.github.com>
+From: "ArkieSoft" <ArkieSoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttnn-visualizer: init 0.88.0
-Date: Tue, 25 Aug 2026 21:36:20 +0000
-Message-ID: <529591.c5417136504@nixpkgs.nixlore.dev>
-In-Reply-To: <529591@nixpkgs.nixlore.dev>
-References: <529591@nixpkgs.nixlore.dev>
+Subject: Re: nixos/modules/services/web-apps/websurfx.nix: error converting Lua nil to u8 (expected number or string coercible to number)
+Date: Sat, 29 Aug 2026 05:02:14 +0000
+Message-ID: <529636.c5460466433@nixpkgs.nixlore.dev>
+In-Reply-To: <529636@nixpkgs.nixlore.dev>
+References: <529636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529591#issuecomment-5417136504
-X-GitHub-Login: mert-kurttutan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529636#issuecomment-5460466433
+X-GitHub-Login: ArkieSoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FliegendeWurst I would appreciate if you have the time to review, as I  applied the changes requested and tested the application my end
+I am seeing this problem as well, but I don't know where you got that file. The one in /etc/xdg/websurfx/config.lua seems to be a default as it doesn't reflect my port setting. 
+
+my settings are simply
+```
+websurfx = {
+  enable = true;
+  settings = {
+    port = 5090;
+  };
+};
+```
+
+Is this issue still unresolved?
