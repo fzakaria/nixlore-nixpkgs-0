@@ -1,39 +1,30 @@
-From: "Vegard Bieker Matthey" <VegardMatthey@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: 9.13.0 -> 9.14.0
-Date: Sat, 29 Aug 2026 02:48:20 +0000
-Message-ID: <557590.patch.0859cb88406e@nixpkgs.nixlore.dev>
-In-Reply-To: <557590@nixpkgs.nixlore.dev>
-References: <557590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: 3.16.29 -> 3.17.21
+Date: Sat, 29 Aug 2026 02:50:54 +0000
+Message-ID: <557581.c5459884715@nixpkgs.nixlore.dev>
+In-Reply-To: <557581@nixpkgs.nixlore.dev>
+References: <557581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557590/commits/0859cb88406e6648d5e6d11b591a726ca6f33d9f
-X-GitHub-Login: Ar4m1s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557581#issuecomment-5459884715
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/calibre/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@qweered wants to merge this PR.
 
-diff --git a/pkgs/by-name/ca/calibre/package.nix b/pkgs/by-name/ca/calibre/package.nix
-index 0b06900d6ab9..50a18774a3d3 100644
---- a/pkgs/by-name/ca/calibre/package.nix
-+++ b/pkgs/by-name/ca/calibre/package.nix
-@@ -41,14 +41,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "calibre";
--  version = "9.13.0";
-+  version = "9.14.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-   src = fetchurl {
-     url = "https://download.calibre-ebook.com/${finalAttrs.version}/calibre-${finalAttrs.version}.tar.xz";
--    hash = "sha256-ONfYjXq8vGLG/jV1SD+1STzpYtJhqXihpNtNWLxLN5M=";
-+    hash = "sha256-0bwkAksJQkKcYn6cXQsl1R35wa8eHY3KPlcvA7GUxWE=";
-   };
- 
-   patches =
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: qweered is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: qweered is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
