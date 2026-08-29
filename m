@@ -1,15 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "jeafleohj" <jeafleohj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/readeck: copy config file to mutable place
-Date: Fri, 28 Aug 2026 10:18:21 +0000
-Message-ID: <552414.merged.1787912301@nixpkgs.nixlore.dev>
-In-Reply-To: <552414@nixpkgs.nixlore.dev>
-References: <552414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-cdk-cli: 2.1135.0 -> 2.1136.0
+Date: Sat, 29 Aug 2026 13:56:20 +0000
+Message-ID: <552389.closed.1788011780@nixpkgs.nixlore.dev>
+In-Reply-To: <552389@nixpkgs.nixlore.dev>
+References: <552389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552414
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552389
+X-GitHub-Login: jeafleohj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 931d6696a4fe3cf9ce5399fd5e70d221205bc349.
+Closed without merging.
