@@ -1,24 +1,50 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.installed-tests.gjs: fix build
-Date: Sat, 29 Aug 2026 09:43:00 +0000
-Message-ID: <557190.r5057542379@nixpkgs.nixlore.dev>
-In-Reply-To: <557190@nixpkgs.nixlore.dev>
-References: <557190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.groq: 1.6.0 -> 1.7.0
+Date: Sat, 29 Aug 2026 09:46:30 +0000
+Message-ID: <557536.c5461626608@nixpkgs.nixlore.dev>
+In-Reply-To: <557536@nixpkgs.nixlore.dev>
+References: <557536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557190#pullrequestreview-5057542379
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557536#issuecomment-5461626608
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM, test passes.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I asked around in the GNOME matrix channel, what the current state of the installed-tests is, and apparently they pre-date the CI/CD setup the GNOME repos have now and are hard to maintain and often get out of date. So I wouldn't be surprised this is why the test still depends on GTK 3.
-Other distros also seem to use the tests, but nowadays at least some of them aren't really all that maintained anymore
+Command: `nixpkgs-review pr 557536`
+Commit: `1b085e84063ec958dfe0f343f7dc9ffca1c201c9`
 
-reference: https://matrix.to/#/!wFniwrJWXrhfDnJOhm:gnome.org/$K6LhGFAN_rt-w9pZh9GqZtMbCe6mcBVkvFJsFjvugxo?via=gnome.org&via=matrix.org&via=node.marinchik.ink
+---
+### `x86_64-linux`
 
-Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
+  :white_check_mark: 24 packages built:
+
+- adscan
+- alpaca
+- convertx
+- lacus
+- markitdown
+- markitdown-mcp
+- newelle
+- python313Packages.groq
+- python313Packages.lacuscore
+- python313Packages.langchain-groq
+- python313Packages.llm-groq
+- python313Packages.markitdown
+- python313Packages.pypasser
+- python313Packages.speechrecognition
+- python313Packages.tami4edgeapi
+- python314Packages.groq
+- python314Packages.lacuscore
+- python314Packages.langchain-groq
+- python314Packages.llm-groq
+- python314Packages.markitdown
+- python314Packages.pypasser
+- python314Packages.speechrecognition
+- python314Packages.tami4edgeapi
+- tests.home-assistant-components.tami4
