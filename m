@@ -1,43 +1,79 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.cwsandbox: 0.23.0 -> 1.7.0
-Date: Sat, 29 Aug 2026 21:08:40 +0000
-Message-ID: <557826.patch.b9e9cc6473c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.wandb: 0.28.2 -> 0.29.0
+Date: Sat, 29 Aug 2026 21:08:41 +0000
+Message-ID: <557826.patch.ce3bdff8b96b@nixpkgs.nixlore.dev>
 In-Reply-To: <557826@nixpkgs.nixlore.dev>
 References: <557826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557826/commits/b9e9cc6473c9bdd519264c96bfe4c85ab2b535aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557826/commits/ce3bdff8b96b1f559e1815688eac168477d22cd9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/coreweave/cwsandbox-client/compare/v0.23.0...v1.7.0
+Diff: https://github.com/wandb/wandb/compare/v0.28.2...v0.29.0
 
-Changelog: https://github.com/coreweave/cwsandbox-client/blob/v1.7.0/CHANGELOG.md
+Changelog: https://github.com/wandb/wandb/blob/v0.29.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/cwsandbox/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/wandb/default.nix | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cwsandbox/default.nix b/pkgs/development/python-modules/cwsandbox/default.nix
-index cfba92ff6376..97f44f37d234 100644
---- a/pkgs/development/python-modules/cwsandbox/default.nix
-+++ b/pkgs/development/python-modules/cwsandbox/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
+index 4a9e2274a95b..0efde155c5cd 100644
+--- a/pkgs/development/python-modules/wandb/default.nix
++++ b/pkgs/development/python-modules/wandb/default.nix
+@@ -5,7 +5,7 @@
+   pythonAtLeast,
  
- buildPythonPackage (finalAttrs: {
-   pname = "cwsandbox";
--  version = "0.23.0";
-+  version = "1.7.0";
-   pyproject = true;
-   __structuredAttrs = true;
+   ## wandb-core
+-  buildGoModule,
++  buildGo127Module,
+   gitMinimal,
+   writableTmpDirAsHomeHook,
+   versionCheckHook,
+@@ -33,8 +33,8 @@
+   requests,
+   sentry-sdk,
+   setproctitle,
+-  pythonOlder,
+   typing-extensions,
++  xxhash,
  
-@@ -30,7 +30,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "coreweave";
-     repo = "cwsandbox-client";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-y9rsuAXmpMok0ZqdLhAfavglXh5Hz4VPy1UByYMM1WA=";
-+    hash = "sha256-D8Mklp9XKRWgVf8OCBZSfX7pngfBlG3jN1DasAQkVFg=";
+   # tests
+   azure-containerregistry,
+@@ -80,12 +80,12 @@
+ }:
+ 
+ let
+-  version = "0.28.2";
++  version = "0.29.0";
+   src = fetchFromGitHub {
+     owner = "wandb";
+     repo = "wandb";
+     tag = "v${version}";
+-    hash = "sha256-kmgLHb+1NjStqcjMOYPPU2v2js4m8O3b2OpM6BiSbXI=";
++    hash = "sha256-5YkJB5uS9GalNKL+MPf5GVQX/jgWM62nxMVmdnzOXGs=";
    };
  
-   build-system = [
+   wandb-xpu = rustPlatform.buildRustPackage {
+@@ -143,7 +143,7 @@ let
+     __darwinAllowLocalNetworking = true;
+   };
+ 
+-  wandb-core = buildGoModule {
++  wandb-core = buildGo127Module {
+     pname = "wandb-core";
+     inherit src version;
+ 
+@@ -247,9 +247,8 @@ buildPythonPackage (finalAttrs: {
+     requests
+     sentry-sdk
+     setproctitle
+-  ]
+-  ++ lib.optionals (pythonOlder "3.12") [
+     typing-extensions
++    xxhash
+   ];
+ 
+   __darwinAllowLocalNetworking = true;
