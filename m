@@ -1,17 +1,17 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ziggity: init at 0.30.0
-Date: Sat, 29 Aug 2026 14:28:28 +0000
-Message-ID: <557669.r5058337007@nixpkgs.nixlore.dev>
-In-Reply-To: <557669@nixpkgs.nixlore.dev>
-References: <557669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse: 26.7.4.58-stable -> 26.7.5.10-stable
+Date: Sat, 29 Aug 2026 14:33:17 +0000
+Message-ID: <557623.r5058355745@nixpkgs.nixlore.dev>
+In-Reply-To: <557623@nixpkgs.nixlore.dev>
+References: <557623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557669#pullrequestreview-5058337007
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557623#pullrequestreview-5058355745
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: gaelj <gaelj@users.noreply.github.com>
+Reviewed-by: thevar1able <thevar1able@users.noreply.github.com>
