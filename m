@@ -1,46 +1,55 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] gnome-decoder: 0.9.0 -> 0.9.1
-Date: Sat, 29 Aug 2026 16:22:10 +0000
-Message-ID: <557740.patch.6b77352ab40d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] iotas: 2026.6 -> 2026.7
+Date: Sat, 29 Aug 2026 16:22:11 +0000
+Message-ID: <557740.patch.469dc4093476@nixpkgs.nixlore.dev>
 In-Reply-To: <557740@nixpkgs.nixlore.dev>
 References: <557740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557740/commits/6b77352ab40d4051c2295053176baafb91328509
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557740/commits/469dc4093476e4551761a83a9d2006bb94687e79
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://gitlab.gnome.org/World/decoder/-/compare/0.9.0...0.9.1
----
- pkgs/by-name/gn/gnome-decoder/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+changelog: https://gitlab.gnome.org/World/iotas/-/blob/2026.7/CHANGELOG.md
 
-diff --git a/pkgs/by-name/gn/gnome-decoder/package.nix b/pkgs/by-name/gn/gnome-decoder/package.nix
-index 9ce074a417cf..e231ff41a817 100644
---- a/pkgs/by-name/gn/gnome-decoder/package.nix
-+++ b/pkgs/by-name/gn/gnome-decoder/package.nix
-@@ -23,19 +23,19 @@
+diff: https://gitlab.gnome.org/World/iotas/-/compare/2026.6...2026.7
+---
+ pkgs/by-name/io/iotas/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/io/iotas/package.nix b/pkgs/by-name/io/iotas/package.nix
+index 211846ed0671..467b7b3ceb25 100644
+--- a/pkgs/by-name/io/iotas/package.nix
++++ b/pkgs/by-name/io/iotas/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   python3,
+   fetchFromGitLab,
++  blueprint-compiler,
+   meson,
+   ninja,
+   pkg-config,
+@@ -20,7 +21,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-decoder";
--  version = "0.9.0";
-+  version = "0.9.1";
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "iotas";
+-  version = "2026.6";
++  version = "2026.7";
+   pyproject = false;
  
    src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
+@@ -28,10 +29,11 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
      owner = "World";
-     repo = "decoder";
+     repo = "iotas";
      tag = finalAttrs.version;
--    hash = "sha256-ssbqtDuUpHDT0Q91YCWsvYS8T9cMl4ukOKuaIvnGg44=";
-+    hash = "sha256-ZYjln/s3WVSacugSK3aB6LeIpaqSy0T2cMqHoV4ge9A=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-Ue89/U4OXQVftuGtiYF2cr4UuFzrfz6DT52EQM1wd7s=";
-+    hash = "sha256-0koEJg/VZtFNxfuUaYv6iooHRQ1qxTeJDcTbC4giZhI=";
+-    hash = "sha256-Zsfp5O6k8VMjF6Hl3lT+u9JingGq3XgCzc8h9PVAhLg=";
++    hash = "sha256-qJI1C5G8DGdIOHXVPiky7JK+Re+0WY18c868LY8/h4k=";
    };
  
    nativeBuildInputs = [
++    blueprint-compiler
+     meson
+     ninja
+     pkg-config
