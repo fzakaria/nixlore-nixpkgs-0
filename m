@@ -1,101 +1,118 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] verifyDesktopItemsHook: add documentation
-Date: Sat, 29 Aug 2026 12:46:14 +0000
-Message-ID: <557684.patch.6390fb427e48@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] various: test with `verifyDesktopItemsHook`
+Date: Sat, 29 Aug 2026 12:46:15 +0000
+Message-ID: <557684.patch.74c347f953dd@nixpkgs.nixlore.dev>
 In-Reply-To: <557684@nixpkgs.nixlore.dev>
 References: <557684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557684/commits/6390fb427e4835e169b50f4935c36c9a5983a730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557684/commits/74c347f953dd082879721febc2eb33c48dcdddff
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/hooks/verifyDesktopItemsHook.section.md | 46 +++++++++++++++++++++
- doc/nav.json                                |  3 ++
- doc/redirects.json                          |  3 ++
- 3 files changed, 52 insertions(+)
- create mode 100644 doc/hooks/verifyDesktopItemsHook.section.md
+ pkgs/by-name/gr/grafx2/package.nix     |  4 ++++
+ pkgs/by-name/ni/nifskope/package.nix   |  4 ++++
+ pkgs/by-name/st/stupidterm/package.nix |  4 ++++
+ pkgs/by-name/xc/xcpc/package.nix       | 11 +++++++----
+ 4 files changed, 19 insertions(+), 4 deletions(-)
 
-diff --git a/doc/hooks/verifyDesktopItemsHook.section.md b/doc/hooks/verifyDesktopItemsHook.section.md
-new file mode 100644
-index 000000000000..1ea8d56fbcd4
---- /dev/null
-+++ b/doc/hooks/verifyDesktopItemsHook.section.md
-@@ -0,0 +1,46 @@
-+# verifyDesktopItemsHook {#verifydesktopitemshook}
-+
-+The `verifyDesktopItemsHook` derivation adds `verifyDesktopItemsPhase` to the [`preInstallCheckHooks`](#ssec-installCheck-phase),
-+which finds all desktop files in the bin output and verifies both their general syntax, and that the references resources exist.
-+It can be used in any package that installs desktop items, to ensure that the desktop entry will work correctly when installed on a user's system.
-+
-+The hook runs in `installCheckPhase`, requiring `doInstallCheck` is enabled for the hook to take effect:
-+
-+```nix
-+{
-+  lib,
-+  stdenv,
-+  copyDesktopItems,
+diff --git a/pkgs/by-name/gr/grafx2/package.nix b/pkgs/by-name/gr/grafx2/package.nix
+index 83dfd7878094..a9cff314c527 100644
+--- a/pkgs/by-name/gr/grafx2/package.nix
++++ b/pkgs/by-name/gr/grafx2/package.nix
+@@ -13,6 +13,7 @@
+   lua5,
+   pkg-config,
+   zlib,
 +  verifyDesktopItemsHook,
-+  # ...
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  # ...
-+
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -66,6 +67,9 @@ stdenv.mkDerivation (finalAttrs: {
+     installManPage misc/unix/grafx2.1
+   '';
+ 
 +  doInstallCheck = true;
 +  nativeInstallCheckInputs = [ verifyDesktopItemsHook ];
 +
-+  # ...
-+})
-+```
+   meta = {
+     homepage = "http://grafx2.eu/";
+     description = "Ultimate 256-color painting program";
+diff --git a/pkgs/by-name/ni/nifskope/package.nix b/pkgs/by-name/ni/nifskope/package.nix
+index 0c19da4fe22d..fb9d88317368 100644
+--- a/pkgs/by-name/ni/nifskope/package.nix
++++ b/pkgs/by-name/ni/nifskope/package.nix
+@@ -7,6 +7,7 @@
+   zlib,
+   libsForQt5,
+   fetchpatch,
++  verifyDesktopItemsHook,
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -74,6 +75,9 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ verifyDesktopItemsHook ];
 +
-+Note that for [`buildPythonPackage`](#buildpythonpackage-function) and [`buildPythonApplication`](#buildpythonapplication-function), `doInstallCheck` is enabled by default.
+   meta = {
+     homepage = "https://github.com/niftools/nifskope";
+     description = "Tool for analyzing and editing NetImmerse/Gamebryo '*.nif' files";
+diff --git a/pkgs/by-name/st/stupidterm/package.nix b/pkgs/by-name/st/stupidterm/package.nix
+index 749ffdb8c2eb..eb3ea89770ee 100644
+--- a/pkgs/by-name/st/stupidterm/package.nix
++++ b/pkgs/by-name/st/stupidterm/package.nix
+@@ -6,6 +6,7 @@
+   vte,
+   gtk3,
+   pcre2,
++  verifyDesktopItemsHook,
+   nixosTests,
+ }:
+ 
+@@ -42,6 +43,9 @@ stdenv.mkDerivation {
+       --replace "Exec=st" "Exec=$out/bin/stupidterm"
+   '';
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ verifyDesktopItemsHook ];
 +
-+Only the bin output's `share/applications` directory is scanned for desktop files.
-+If no desktop files are found, the hook is basically a no-op.
+   passthru.tests.test = nixosTests.terminal-emulators.stupidterm;
+ 
+   meta = {
+diff --git a/pkgs/by-name/xc/xcpc/package.nix b/pkgs/by-name/xc/xcpc/package.nix
+index 67293854b9e1..af95b2f8e5e9 100644
+--- a/pkgs/by-name/xc/xcpc/package.nix
++++ b/pkgs/by-name/xc/xcpc/package.nix
+@@ -8,6 +8,7 @@
+   pkg-config,
+   wrapGAppsHook3,
+   libepoxy,
++  verifyDesktopItemsHook,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -35,12 +36,14 @@ stdenv.mkDerivation (finalAttrs: {
+   postInstall = ''
+     install -D $out/share/pixmaps/xcpc.png -t $out/share/icons/hicolor/64x64/apps
+     rm -r $out/share/pixmaps
+-    substituteInPlace $out/share/applications/xcpc.desktop --replace-fail \
+-      "$out/bin/" ""
+-    substituteInPlace $out/share/applications/xcpc.desktop --replace-fail \
+-      "$out/share/pixmaps/" ""
++    substituteInPlace $out/share/applications/xcpc.desktop \
++      --replace-fail "$out/bin/" "" \
++      --replace-fail "$out/share/pixmaps/xcpc.png" "xcpc"
+   '';
+ 
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ verifyDesktopItemsHook ];
 +
-+For each desktop file found:
-+
-+- `desktop-file-validate` is run on it.
-+- The `Exec` and `TryExec` commands are checked to exist, either as an absolute path, or in `bin` or `sbin` of the bin output.
-+- The `Icon` is checked to exist. It should be either of the following:
-+  - An absolute path to an icon file.
-+  - The name of one of the standard icons in the [Icon Naming Specification](https://specifications.freedesktop.org/icon-naming/latest#names).
-+  - The name of an icon in `share/pixmaps` or `share/icons` of any output.
-+    The corresponding file must use one of the extensions allowed by the [Icon Theme Specification](https://specifications.freedesktop.org/icon-theme/latest/#directory_layout): `.png`, `.svg`, `.xpm`.
-+
-+The variables that this phase controls are:
-+
-+- `dontVerifyDesktopItems`: Disable adding this hook to the [`preInstallCheckHooks`](#ssec-installCheck-phase).
-+- `verifyDesktopItemsSkip`: A list of desktop file names (e.g. `myapp.desktop`) to skip verification for.
-diff --git a/doc/nav.json b/doc/nav.json
-index 6ad379a6f9e0..1dfbe9deb8d0 100644
---- a/doc/nav.json
-+++ b/doc/nav.json
-@@ -340,6 +340,9 @@
-             {
-               "file": "hooks/validatePkgConfig.section.md"
-             },
-+            {
-+              "file": "hooks/verifyDesktopItemsHook.section.md"
-+            },
-             {
-               "file": "hooks/versionCheckHook.section.md"
-             },
-diff --git a/doc/redirects.json b/doc/redirects.json
-index a36ac7fdf522..d4cd1e5c9ad1 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -1152,6 +1152,9 @@
-   "tar-files": [
-     "index.html#tar-files"
-   ],
-+  "verifydesktopitemshook": [
-+    "index.html#verifydesktopitemshook"
-+  ],
-   "writableTmpDirAsHomeHook": [
-     "index.html#writableTmpDirAsHomeHook"
-   ],
+   meta = {
+     description = "Portable Amstrad CPC 464/664/6128 emulator written in C";
+     homepage = "https://www.xcpc-emulator.net";
