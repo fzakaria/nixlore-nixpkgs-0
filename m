@@ -1,15 +1,17 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] enpass: set mainProgram to `Enpass`
-Date: Tue, 25 Aug 2026 18:12:59 +0000
-Message-ID: <504737.merged.1787681579@nixpkgs.nixlore.dev>
-In-Reply-To: <504737@nixpkgs.nixlore.dev>
-References: <504737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprscratch: init at 0.6.5
+Date: Sat, 29 Aug 2026 22:40:05 +0000
+Message-ID: <504821.c5465296209@nixpkgs.nixlore.dev>
+In-Reply-To: <504821@nixpkgs.nixlore.dev>
+References: <504821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504737
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504821#issuecomment-5465296209
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9c61a8e127adf53d7d73b50f1cd8be48ca64ffe.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7478
