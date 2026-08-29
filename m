@@ -1,37 +1,28 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "andreashgk" <andreashgk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tauon: 11.1.1 -> 12.0.0
-Date: Sat, 29 Aug 2026 15:50:31 +0000
-Message-ID: <556498.c5463360156@nixpkgs.nixlore.dev>
-In-Reply-To: <556498@nixpkgs.nixlore.dev>
-References: <556498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iroh-relay: 1.0.3 -> 1.1.0
+Date: Sat, 29 Aug 2026 15:57:11 +0000
+Message-ID: <556522.c5463392910@nixpkgs.nixlore.dev>
+In-Reply-To: <556522@nixpkgs.nixlore.dev>
+References: <556522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556498#issuecomment-5463360156
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556522#issuecomment-5463392910
+X-GitHub-Login: andreashgk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 556498`
-Commit: [`a55e34b627a86055204bd609a5d8ab4e700a2aea`](https://github.com/NixOS/nixpkgs/commit/a55e34b627a86055204bd609a5d8ab4e700a2aea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a55e34b627a86055204bd609a5d8ab4e700a2aea..pull/556498/head))
-Merge: [`988c81e9e988649dee1978cf2acb8dbfcac408a8`](https://github.com/NixOS/nixpkgs/commit/988c81e9e988649dee1978cf2acb8dbfcac408a8)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/33261084242/attempts/1
+Command: `nixpkgs-review pr 556522`
+Commit: `e193615a975deca6ec8bc21993438755c2781725`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- tauon
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tauon
+- iroh-dns-server
+- iroh-relay
