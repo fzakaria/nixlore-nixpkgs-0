@@ -1,15 +1,15 @@
 From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swayidle: add yvnth as maintainer, modernize
+Subject: Re: [PATCH 0/1] swaylock: add yvnth as maintainer, modernize
 Date: Sat, 29 Aug 2026 17:12:08 +0000
-Message-ID: <557376.merged.1788023528@nixpkgs.nixlore.dev>
-In-Reply-To: <557376@nixpkgs.nixlore.dev>
-References: <557376@nixpkgs.nixlore.dev>
+Message-ID: <557380.merged.1788023528@nixpkgs.nixlore.dev>
+In-Reply-To: <557380@nixpkgs.nixlore.dev>
+References: <557380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557380
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d03ecc935c9e471e411032cfb6bbe2435400422e.
+Merged into master as cc8610f0c5fdeee7dbe4f5f694333ed9e16dfb46.
