@@ -1,27 +1,17 @@
-From: "iJustLeyxo" <iJustLeyxo@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] digilent: init waveforms and adept
-Date: Sat, 29 Aug 2026 19:07:28 +0000
-Message-ID: <557780.rc3887413626@nixpkgs.nixlore.dev>
-In-Reply-To: <557780.rc3887397436@nixpkgs.nixlore.dev>
-References: <557780@nixpkgs.nixlore.dev> <557780.rc3887397436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddnet: 19.8.3 -> 20.0
+Date: Sat, 29 Aug 2026 19:09:32 +0000
+Message-ID: <557747.c5464310186@nixpkgs.nixlore.dev>
+In-Reply-To: <557747@nixpkgs.nixlore.dev>
+References: <557747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557780#discussion_r3887413626
-X-GitHub-Login: iJustLeyxo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557747#issuecomment-5464310186
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/digilent-waveforms/package.nix b/pkgs/by-name/di/digilent-waveforms/package.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +  digilent-adept,
-> +  pipewire,
-> +  qt6,
-> +}:
-> +let
-> +  package = stdenv.mkDerivation rec {
-> +    pname = "digilent-waveforms";
-> +    version = "3.25.1";
+In general it is good to backport package bumps as long as there are no breaking changes. You could add yourself to the maintainers list of nixpkgs and then add yourself as a maintainer of the ddnet package so that you can manage labels on PRs :D
 
-Thanks! I'll check the runHooks. Do the finalAttrs look ok?
+For now I can do it here
