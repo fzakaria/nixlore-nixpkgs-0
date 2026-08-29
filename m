@@ -1,15 +1,54 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "gitRaiku" <gitRaiku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] uzdoom: 4.14.3 -> 5.0.0, modernize
-Date: Sat, 29 Aug 2026 21:29:17 +0000
-Message-ID: <557571.merged.1788038957@nixpkgs.nixlore.dev>
-In-Reply-To: <557571@nixpkgs.nixlore.dev>
-References: <557571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] nextpnr: Update to 0.11.1 and add support for nexus and gatemate
+Date: Sat, 29 Aug 2026 21:30:22 +0000
+Message-ID: <557828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557571
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557828
+X-GitHub-Login: gitRaiku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb3902be15e002839f00a1d3e3b1678ac3c16e2d.
+This PR updates nextpnr to the latest commit, adds the nexus and gatemate architectures and adds configurable architecture build selection.
+
+In addition, this PR introduces the packages prjpeppercorn and prjoxide as they are needed to facilitate the gatemate and nexus microarchitectures in nextpnr respectively.
+
+Also, this PR updates python3Packages.apycula to 0.33 as needed by the newer version of nextpnr.
+
+The package nextpnrWithGui was also updated to build against qt6 instead of qt5.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557828
+base-commit: ea757499be61a161cdad1181f8fe965cbfe145d1
