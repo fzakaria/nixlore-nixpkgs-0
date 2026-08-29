@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "philipmw" <philipmw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite: Fix cross builds with TCL, and Windows builds
-Date: Fri, 28 Aug 2026 23:10:26 +0000
-Message-ID: <553056.merged.1787958626@nixpkgs.nixlore.dev>
-In-Reply-To: <553056@nixpkgs.nixlore.dev>
-References: <553056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kirocrew: init at 0.11.2
+Date: Sat, 29 Aug 2026 06:39:52 +0000
+Message-ID: <553381.c5460864066@nixpkgs.nixlore.dev>
+In-Reply-To: <553381@nixpkgs.nixlore.dev>
+References: <553381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553056
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553381#issuecomment-5460864066
+X-GitHub-Login: philipmw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16f3af38b2ee8de1b729f302c4ce77833803411f.
+@SuperSandro2000 , happy weekend! Would you mind reviewing again, please?
