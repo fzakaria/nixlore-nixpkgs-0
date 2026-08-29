@@ -1,15 +1,15 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scanservjs: 3.1.0 -> 3.3.0
-Date: Sat, 29 Aug 2026 17:14:18 +0000
-Message-ID: <555912.c5463765334@nixpkgs.nixlore.dev>
-In-Reply-To: <555912@nixpkgs.nixlore.dev>
-References: <555912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] {anewer, artem, lazycli}: adopt; modernize derivation; update
+Date: Sat, 29 Aug 2026 20:33:00 +0000
+Message-ID: <555730.merged.1788035580@nixpkgs.nixlore.dev>
+In-Reply-To: <555730@nixpkgs.nixlore.dev>
+References: <555730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555912#issuecomment-5463765334
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555730
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strangely enough this builds for me but I've added `npmHooks.npmConfigHook` just to be sure.
+Merged into master as c533ddd9808811b29f368348f2d15c69bc951145.
