@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dvaerum" <dvaerum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taskim: init at 0.3.0
-Date: Sat, 29 Aug 2026 20:26:42 +0000
-Message-ID: <557174.c5464705764@nixpkgs.nixlore.dev>
-In-Reply-To: <557174@nixpkgs.nixlore.dev>
-References: <557174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cobang: 2.7.2 -> 2.8.0
+Date: Sat, 29 Aug 2026 20:28:56 +0000
+Message-ID: <557523.c5464715814@nixpkgs.nixlore.dev>
+In-Reply-To: <557523@nixpkgs.nixlore.dev>
+References: <557523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557174#issuecomment-5464705764
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557523#issuecomment-5464715814
+X-GitHub-Login: dvaerum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7476
+@NixOS/nixpkgs-merge-bot merge
