@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "macuguita" <macuguita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rssguard: use default CMAKE_BUILD_TYPE
-Date: Sat, 29 Aug 2026 22:40:24 +0000
-Message-ID: <557833.c5465297634@nixpkgs.nixlore.dev>
-In-Reply-To: <557833@nixpkgs.nixlore.dev>
-References: <557833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandora-launcher: create macOS .app bundle
+Date: Sat, 29 Aug 2026 22:43:46 +0000
+Message-ID: <557789.rc3887873057@nixpkgs.nixlore.dev>
+In-Reply-To: <557789.rc3887835732@nixpkgs.nixlore.dev>
+References: <557789@nixpkgs.nixlore.dev> <557789.rc3887835732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557833#issuecomment-5465297634
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557789#discussion_r3887873057
+X-GitHub-Login: macuguita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tebriel wants to merge this PR.
+> diff --git a/pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix b/pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix
+> @@ -82,22 +83,46 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +    CFBundleInfoDictionaryVersion = "6.0";
+> +    CFBundleName = "Pandora Launcher";
+> +    CFBundlePackageType = "APPL";
+> +    CFBundleShortVersionString = finalAttrs.version;
+> +    CFBundleVersion = finalAttrs.version;
+> +    NSHighResolutionCapable = true;
+> +    NSMicrophoneUsageDescription = "A Minecraft mod wants to access your microphone.";
+> +  };
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: tebriel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: tebriel is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I have to regenerate the Info.plist because the script you mentioned merges the upstream generated Info.plist with the one `cargo-packer` generates, as for why i am not using `cargo-packer` it is because i did not find it on nixpkgs or as a hook.
