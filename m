@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] httplib: 0.53.1 -> 0.54.0
-Date: Sat, 29 Aug 2026 09:37:58 +0000
-Message-ID: <557645.patch.ecd7558b4d11@nixpkgs.nixlore.dev>
-In-Reply-To: <557645@nixpkgs.nixlore.dev>
-References: <557645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.xiaomi_gateway3: 4.1.4 -> 4.2.1
+Date: Sat, 29 Aug 2026 09:38:53 +0000
+Message-ID: <557588.c5461596341@nixpkgs.nixlore.dev>
+In-Reply-To: <557588@nixpkgs.nixlore.dev>
+References: <557588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557645/commits/ecd7558b4d11a94fbfb4944aa50b6a031f4e806d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557588#issuecomment-5461596341
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/httplib/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@azuwis wants to merge this PR.
 
-diff --git a/pkgs/by-name/ht/httplib/package.nix b/pkgs/by-name/ht/httplib/package.nix
-index 29095da36f21..7e56b93ed048 100644
---- a/pkgs/by-name/ht/httplib/package.nix
-+++ b/pkgs/by-name/ht/httplib/package.nix
-@@ -9,13 +9,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "httplib";
--  version = "0.53.1";
-+  version = "0.54.0";
- 
-   src = fetchFromGitHub {
-     owner = "yhirose";
-     repo = "cpp-httplib";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-0qcBtQkE7b4o5M5zio6Ji/8HEt4qEI218h11uppNIdE=";
-+    hash = "sha256-FIti+l4jaTioIgaobFUy9B6UwKFSPJDLEdMjcbCAv50=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: azuwis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
