@@ -1,47 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.huaweicloudsdk: 3.1.211 -> 3.1.212
-Date: Sat, 29 Aug 2026 10:44:39 +0000
-Message-ID: <557661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.huaweicloudsdkcore: 3.1.211 -> 3.1.212
+Date: Sat, 29 Aug 2026 10:44:40 +0000
+Message-ID: <557661.patch.3d7bad0eaea1@nixpkgs.nixlore.dev>
+In-Reply-To: <557661@nixpkgs.nixlore.dev>
+References: <557661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557661/commits/3d7bad0eaea1ee9dd6001e8181b9a80be05545ae
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/huaweicloud/huaweicloud-sdk-python-v3/compare/v3.1.211...v3.1.212
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/huaweicloud/huaweicloud-sdk-python-v3/releases/tag/v3.1.212
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557661
-base-commit: 61651af15f129fe6a2e742799d8969d30209e5da
+ .../development/python-modules/huaweicloudsdkcore/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/huaweicloudsdkcore/default.nix b/pkgs/development/python-modules/huaweicloudsdkcore/default.nix
+index fefd403cfd71..636efd13d541 100644
+--- a/pkgs/development/python-modules/huaweicloudsdkcore/default.nix
++++ b/pkgs/development/python-modules/huaweicloudsdkcore/default.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "huaweicloudsdkcore";
+-  version = "3.1.211";
++  version = "3.1.212";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "huaweicloud";
+     repo = "huaweicloud-sdk-python-v3";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UcuWHYMnsgxMbB/RcBZkZYbRzZYEPP8Q8Ccur7iWrZk=";
++    hash = "sha256-/JqI+0KYcBx8nJ+6TkNWNGCrZM5W7YxFAX+Mrg62fas=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/huaweicloud-sdk-core";
