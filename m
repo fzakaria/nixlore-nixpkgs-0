@@ -1,37 +1,46 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "TheRealGramdalf" <TheRealGramdalf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivliostyle: 11.1.0 -> 11.2.0
-Date: Sat, 29 Aug 2026 03:49:46 +0000
-Message-ID: <557585.c5460150512@nixpkgs.nixlore.dev>
-In-Reply-To: <557585@nixpkgs.nixlore.dev>
-References: <557585@nixpkgs.nixlore.dev>
+Subject: Re: nixos/paperless: `paperless-manage` fails with sudo usage error when run as root (regression from #550923)
+Date: Sat, 29 Aug 2026 04:08:33 +0000
+Message-ID: <557564.c5460243943@nixpkgs.nixlore.dev>
+In-Reply-To: <557564@nixpkgs.nixlore.dev>
+References: <557564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557585#issuecomment-5460150512
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557564#issuecomment-5460243943
+X-GitHub-Login: TheRealGramdalf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> * **Operator precedence.** Function application binds tighter than `+`, so this is `(lib.optionalString enableRedis " -g ") + redisServer.group`, not `lib.optionalString enableRedis (" -g " + redisServer.group)`. With `enableRedis = false` the flag is dropped but the bare group name is still spliced into the command line — and `redisServer.group` is evaluated even though no `services.redis.servers.paperless` exists in that configuration.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+That's my bad. Looking at it now it seems obvious, not sure how I missed that.
 
-Command: `nixpkgs-review pr 557585`
-Commit: [`67b6316252ec0361492e8379cc5029f182f4e188`](https://github.com/NixOS/nixpkgs/commit/67b6316252ec0361492e8379cc5029f182f4e188) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67b6316252ec0361492e8379cc5029f182f4e188..pull/557585/head))
-Merge: [`97697f53bb819ab158d73fc949ed397c3cedd447`](https://github.com/NixOS/nixpkgs/commit/97697f53bb819ab158d73fc949ed397c3cedd447)
+> * **sudo takes at most one `-g`.** Even with the parenthesization fixed, the redis-enabled case produces `sudo -u paperless -g paperless -g redis-paperless -E …`, and the second `-g` makes sudo exit with its usage text (trivially reproducible: `sudo -g root -g root true`). More fundamentally, `-g` sets the _primary_ group — sudo has no flag to add _supplementary_ groups, so this approach cannot grant "paperless's groups plus the redis group" at all.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/33232150023/attempts/1
+That is incredibly odd. I swear I tested this, specifically checking to see that passing `-g` twice worked. I must have autopiloted and used `su` instead - specifying `-g` twice works there. As of just now, I ran:
+```shell
+[root@redacted:~]# su gramdalf -g avahi -g fwupd-refresh
 
----
-### `x86_64-linux`
+/root🔒
+❯ id
+uid=1000(gramdalf) gid=997(fwupd-refresh) groups=997(fwupd-refresh),999(avahi)
+```
+`su` provides the option `-G` for supplementary groups explicitly, but it seems that specifying primary group twice (`-g`) is also accepted (with the latter becoming the primary group). Notably, this only works while the user is `root` - otherwise it fails with:
+```
+su: only root can specify alternative groups
+```
 
-  :white_check_mark: 1 package built:
+Is using `su` acceptable here? I'm not sure of the implications.
 
-- vivliostyle
+> Drop the `-g` flags from the wrapper and express the requirement as group membership instead, e.g. add `redisServer.group` to the paperless user's `extraGroups` when `enableRedis` — `sudo -u paperless` then picks up all of the user's supplementary groups automatically.
 
----
-### `aarch64-linux`
+Part of the reason for the change is that I have a setup where `services.paperless.user` is not created with `users.users.*`, which means that adding the group to `extraGroups` is impossible in this case. See #548134 for more details.
 
-  :white_check_mark: 1 package built:
-
-- vivliostyle
+Here's a rough draft of what a fix would look like, assuming `su` is available in the `wrapperDir`:
+```nix
+"su='exec ${config.security.wrapperDir}/su -u ${cfg.user} -g ${cfg.group} ${
+  lib.optionalString enableRedis (" -G " + redisServer.group)
+} -c'"
+```
+I'm not sure if `-c` will work the same in this case, since it sounds like it might execute the command through a shell rather than directly - I'm not sure. I can't personally test this right away.
