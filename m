@@ -1,16 +1,30 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verible: v0.0-4023-gc1271a00 -> v0.0-4148-g1ea007ec
-Date: Sat, 29 Aug 2026 13:24:32 +0000
-Message-ID: <555932.c5462664424@nixpkgs.nixlore.dev>
-In-Reply-To: <555932@nixpkgs.nixlore.dev>
-References: <555932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhdm: 1.86 -> 1.87
+Date: Sat, 29 Aug 2026 13:33:06 +0000
+Message-ID: <556017.c5462703671@nixpkgs.nixlore.dev>
+In-Reply-To: <556017@nixpkgs.nixlore.dev>
+References: <556017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555932#issuecomment-5462664424
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556017#issuecomment-5462703671
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also needs to update the hashes and as well as getting a new bazel registry copy.
-Let me have a look and make a fresh PR.
+@hzeller wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: hzeller is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: hzeller is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
