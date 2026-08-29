@@ -1,17 +1,21 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] logseq_2: init at 2.0.2
-Date: Sat, 29 Aug 2026 17:29:44 +0000
-Message-ID: <516682.c5463839704@nixpkgs.nixlore.dev>
-In-Reply-To: <516682@nixpkgs.nixlore.dev>
-References: <516682@nixpkgs.nixlore.dev>
+Subject: Re: libcamera: add IMX471 sensor helper and properties for ThinkPad X9 webcam
+Date: Sat, 29 Aug 2026 21:14:54 +0000
+Message-ID: <516743.c5464924830@nixpkgs.nixlore.dev>
+In-Reply-To: <516743@nixpkgs.nixlore.dev>
+References: <516743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516682#issuecomment-5463839704
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516743#issuecomment-5464924830
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed a commit adding the changes from https://github.com/logseq/og/pull/50 allowing the usage of Electron 40+ for OG
+> Unit cell size confirmed at 1.0µm per Sony spec.
 
-I did not review everything, but to be safe and to save filesize, I removed the minified `.js` part that was included in the PR and regenerated it from the `.ts` files.
+Could you cite this? https://github.com/gdamjan/libcamera/pull/1/changes/a94f64e693d94bead6c81e97887326677f21351b from the community branch you linked has it at 1.22um. There's also https://github.com/intel/ipu6-drivers/issues/346#issuecomment-3371507666 saying it's actually 1.00um. Neither provides a source.
+
+---
+
+In my opinion, it would be better to wait for support to land upstream in libcamera than to maintain experimental patches in nixpkgs. You can always patch libcamera in your own config.
