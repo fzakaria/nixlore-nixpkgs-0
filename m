@@ -1,17 +1,19 @@
-From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
+From: "s0ssh" <s0ssh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] R updates
-Date: Sat, 29 Aug 2026 05:54:00 +0000
-Message-ID: <552051.rc3885754155@nixpkgs.nixlore.dev>
-In-Reply-To: <552051.rc3827345541@nixpkgs.nixlore.dev>
-References: <552051@nixpkgs.nixlore.dev> <552051.rc3827345541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tutanota-desktop: 355.260720.0 -> 357.260812.1
+Date: Sat, 29 Aug 2026 16:50:37 +0000
+Message-ID: <551951.r5058647279@nixpkgs.nixlore.dev>
+In-Reply-To: <551951@nixpkgs.nixlore.dev>
+References: <551951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552051#discussion_r3885754155
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551951#pullrequestreview-5058647279
+X-GitHub-Login: s0ssh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/r/R/package.nix b/pkgs/by-name/r/R/package.nix
+Approved.
 
-Build succeeds! (perhaps we could have some sort of script that would run a bunch of tests after builds to see if there’s any user-facing regressions?)
+LGTM
+
+Reviewed-by: s0ssh <s0ssh@users.noreply.github.com>
