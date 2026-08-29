@@ -1,41 +1,28 @@
-From: "sh0uv1" <mirantuten@yandex.com>
+From: "MysteryBlokHed" <MysteryBlokHed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ferdium: 7.2.2 -> 7.2.3
-Date: Sat, 29 Aug 2026 18:14:04 +0000
-Message-ID: <557767.patch.19a6bed2e325@nixpkgs.nixlore.dev>
-In-Reply-To: <557767@nixpkgs.nixlore.dev>
-References: <557767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] turingplus: add bootstrap test to `passthru.tests`
+Date: Sat, 29 Aug 2026 18:15:46 +0000
+Message-ID: <557764.c5464058998@nixpkgs.nixlore.dev>
+In-Reply-To: <557764@nixpkgs.nixlore.dev>
+References: <557764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557767/commits/19a6bed2e3250da5593eb13c72bce9e6edfa5f54
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557764#issuecomment-5464058998
+X-GitHub-Login: MysteryBlokHed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/ferdium/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/instant-messengers/ferdium/default.nix b/pkgs/applications/networking/instant-messengers/ferdium/default.nix
-index fe293b90b4a0..ae36c428908b 100644
---- a/pkgs/applications/networking/instant-messengers/ferdium/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/ferdium/default.nix
-@@ -24,15 +24,15 @@ let
- 
-   hash =
-     {
--      x86_64-linux = "sha256-zTJWVv7CHEH3Tg1bDqpxB+Kiraoli1jTvQ9hXn3MOWA=";
--      aarch64-linux = "sha256-uw5HzH/nZaornpRFtODpJWJotsdg0bgYnYVIcPeU/hA=";
-+      x86_64-linux = "sha256-+KP107a8Tmr2qR8pH+gHuXqEqiC5ExPGXoYOqV1Urbo=";
-+      aarch64-linux = "sha256-6XnuSqHOJxAURTGWfi4QUBv4ictLmjeJAoyrPg+o+Bg=";
-     }
-     .${system} or throwSystem;
- in
- mkFranzDerivation rec {
-   pname = "ferdium";
-   name = "Ferdium";
--  version = "7.2.2";
-+  version = "7.2.3";
-   src = fetchurl {
-     url = "https://github.com/ferdium/ferdium-app/releases/download/v${version}/Ferdium-linux-${version}-${arch}.deb";
-     inherit hash;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+
+Command: `nixpkgs-review pr 557764`
+Commit: [`a930c283c946fb17be991317822075c9c3431ec2`](https://github.com/NixOS/nixpkgs/commit/a930c283c946fb17be991317822075c9c3431ec2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a930c283c946fb17be991317822075c9c3431ec2..pull/557764/head))
+Merge: [`b15857c0cc73184599d363ecda9fff94f97fb924`](https://github.com/NixOS/nixpkgs/commit/b15857c0cc73184599d363ecda9fff94f97fb924)
+
+Logs: https://github.com/MysteryBlokHed/nixpkgs-review-gha/actions/runs/33267538283/attempts/1
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
