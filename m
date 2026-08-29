@@ -1,29 +1,15 @@
-From: "joe-saronic" <joe-saronic@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] otb: fix build with gdal 3.13
-Date: Sat, 29 Aug 2026 01:31:58 +0000
-Message-ID: <557530.c5459515469@nixpkgs.nixlore.dev>
-In-Reply-To: <557530@nixpkgs.nixlore.dev>
-References: <557530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcl-kafka: 0.18.0 -> 0.19.0
+Date: Sat, 29 Aug 2026 01:37:03 +0000
+Message-ID: <557550.merged.1787967423@nixpkgs.nixlore.dev>
+In-Reply-To: <557550@nixpkgs.nixlore.dev>
+References: <557550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557530#issuecomment-5459515469
-X-GitHub-Login: joe-saronic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557550
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 557530`
-Commit: `b92b5dcb81bdbd3ef157a3c740fbb586cd0f8fe9`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- otb
-- python313Packages.pyotb
-- python314Packages.pyotb
+Merged into master as 84becc1d265162222713e291ed9c976dc933414c.
