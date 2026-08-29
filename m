@@ -1,42 +1,15 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam_rssh: add Darwin to supported platforms
+Subject: Re: [PATCH 0/2] [Backport release-26.05] linux_xanmod, linux_xanmod_latest: 2026-08-27
 Date: Sat, 29 Aug 2026 08:50:30 +0000
-Message-ID: <557620.c5461393311@nixpkgs.nixlore.dev>
-In-Reply-To: <557620@nixpkgs.nixlore.dev>
-References: <557620@nixpkgs.nixlore.dev>
+Message-ID: <557631.merged.1787993430@nixpkgs.nixlore.dev>
+In-Reply-To: <557631@nixpkgs.nixlore.dev>
+References: <557631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557620#issuecomment-5461393311
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557631
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
-
-Command: `nixpkgs-review pr 557620`
-Commit: [`c1383b5cd695f5d1dc6425528d9a2638405add60`](https://github.com/NixOS/nixpkgs/commit/c1383b5cd695f5d1dc6425528d9a2638405add60) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c1383b5cd695f5d1dc6425528d9a2638405add60..pull/557620/head))
-Merge: [`7def4ba049a8eab84da9ad47c8153d9684692da8`](https://github.com/NixOS/nixpkgs/commit/7def4ba049a8eab84da9ad47c8153d9684692da8)
-
-Logs: https://github.com/XYenon/nixpkgs-review-gha/actions/runs/33243798592/attempts/1
-
-Download packages from cache:
-
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://xyenon.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    xyenon.cachix.org-1:gH84PRzrUvoIv9Pl472D95LRzFN7E/kXoExqAm2c6Dk=
-  ' \
-  /nix/store/qqg7jd276p096pil73w0ldj5i5myp0jn-pam_rssh-1.2.1
-```
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- pam_rssh
+Merged into release-26.05 as 429e273a5312def876ec9f8eba6b1532959c12e5.
