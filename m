@@ -1,51 +1,106 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dnsmonster: buildGo125Module -> buildGoModule
-Date: Sat, 29 Aug 2026 00:19:49 +0000
-Message-ID: <557560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dnsmonster: buildGo125Module -> buildGoModule
+Date: Sat, 29 Aug 2026 00:19:50 +0000
+Message-ID: <557560.patch.b2043ffe26de@nixpkgs.nixlore.dev>
+In-Reply-To: <557560@nixpkgs.nixlore.dev>
+References: <557560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557560/commits/b2043ffe26def1fb5dca11cdfc9c63058964b926
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-go 1.25 is now end-of-life, and will soon be removed from nixpkgs. the reason that go 1.25 was pinned was the pinned `sonic` dependency version not being compatible with go 1.26. accordingly, we selectively update that singular package to the latest version. since upstream has updated as well, we can remove this patch on the next release.
-
-i have not tested the actual program to make sure it fully functions correctly, as im not familiar with it.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+go 1.25 is now end-of-life, and will soon be removed from nixpkgs. the
+reason that go 1.25 was pinned was the pinned `sonic` dependency
+version. accordingly, we selectively update that singular package to the
+latest version. since upstream has updated as well, we can remove this
+patch on the next release.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557560
-base-commit: b0aa699cd56b87a41d3e66d89f827c7fbc35ed8d
+ .../go126-update-sonic-dependency.patch       | 39 +++++++++++++++++++
+ pkgs/by-name/dn/dnsmonster/package.nix        | 14 +++++--
+ 2 files changed, 50 insertions(+), 3 deletions(-)
+ create mode 100644 pkgs/by-name/dn/dnsmonster/go126-update-sonic-dependency.patch
+
+diff --git a/pkgs/by-name/dn/dnsmonster/go126-update-sonic-dependency.patch b/pkgs/by-name/dn/dnsmonster/go126-update-sonic-dependency.patch
+new file mode 100644
+index 000000000000..186bfc38987d
+--- /dev/null
++++ b/pkgs/by-name/dn/dnsmonster/go126-update-sonic-dependency.patch
+@@ -0,0 +1,39 @@
++diff --git a/go.mod b/go.mod
++index ec204d6384..5f69a5119b 100644
++--- a/go.mod
+++++ b/go.mod
++@@ -27,7 +27,7 @@
++ 	github.com/apapsch/go-jsonmerge/v2 v2.0.0 // indirect
++ 	github.com/beorn7/perks v1.0.1 // indirect
++ 	github.com/bytedance/gopkg v0.1.3 // indirect
++-	github.com/bytedance/sonic/loader v0.4.0 // indirect
+++	github.com/bytedance/sonic/loader v0.5.2 // indirect
++ 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
++ 	github.com/cloudwego/base64x v0.1.6 // indirect
++ 	github.com/farsightsec/golang-framestream v0.3.0 // indirect
++@@ -74,7 +74,7 @@
++ )
++ 
++ require (
++-	github.com/bytedance/sonic v1.14.2
+++	github.com/bytedance/sonic v1.15.3
++ 	github.com/dnstap/golang-dnstap v0.4.0
++ 	github.com/jessevdk/go-flags v1.6.1
++ 	github.com/klauspost/compress v1.18.2 // indirect
++diff --git a/go.sum b/go.sum
++index 41f83a2ee5..c159f28802 100644
++--- a/go.sum
+++++ b/go.sum
++@@ -26,8 +26,12 @@
++ github.com/bytedance/gopkg v0.1.3/go.mod h1:576VvJ+eJgyCzdjS+c4+77QF3p7ubbtiKARP3TxducM=
++ github.com/bytedance/sonic v1.14.2 h1:k1twIoe97C1DtYUo+fZQy865IuHia4PR5RPiuGPPIIE=
++ github.com/bytedance/sonic v1.14.2/go.mod h1:T80iDELeHiHKSc0C9tubFygiuXoGzrkjKzX2quAx980=
+++github.com/bytedance/sonic v1.15.3 h1:P3akjLPBtV/i6bHC6LbcLjY3KuoOvfiqF8wFHeP5IhY=
+++github.com/bytedance/sonic v1.15.3/go.mod h1:8e51yTPdY8M6t+vvGL1c2Y1xL9i+frEeIAQAEl75NUc=
++ github.com/bytedance/sonic/loader v0.4.0 h1:olZ7lEqcxtZygCK9EKYKADnpQoYkRQxaeY2NYzevs+o=
++ github.com/bytedance/sonic/loader v0.4.0/go.mod h1:AR4NYCk5DdzZizZ5djGqQ92eEhCCcdf5x77udYiSJRo=
+++github.com/bytedance/sonic/loader v0.5.2 h1:0QtP1gevc1OZ6/H8Lb9BRZiCXd1Ftjd3OKuj1T1lBIo=
+++github.com/bytedance/sonic/loader v0.5.2/go.mod h1:AR4NYCk5DdzZizZ5djGqQ92eEhCCcdf5x77udYiSJRo=
++ github.com/cespare/xxhash/v2 v2.3.0 h1:UL815xU9SqsFlibzuggzjXhog7bL6oX9BbNZnL2UFvs=
++ github.com/cespare/xxhash/v2 v2.3.0/go.mod h1:VGX0DQ3Q6kWi7AoAeZDth3/j3BFtOZR5XLFGgcrjCOs=
++ github.com/chromedp/cdproto v0.0.0-20230802225258-3cf4e6d46a89/go.mod h1:GKljq0VrfU4D5yc+2qA6OVr8pmO/MBbPEWqWQ/oqGEs=
+diff --git a/pkgs/by-name/dn/dnsmonster/package.nix b/pkgs/by-name/dn/dnsmonster/package.nix
+index e204effcebef..399198bb86fd 100644
+--- a/pkgs/by-name/dn/dnsmonster/package.nix
++++ b/pkgs/by-name/dn/dnsmonster/package.nix
+@@ -1,12 +1,12 @@
+ {
+   lib,
+   stdenv,
+-  buildGo125Module,
++  buildGoModule,
+   fetchFromGitHub,
+   libpcap,
+ }:
+ 
+-buildGo125Module (finalAttrs: {
++buildGoModule (finalAttrs: {
+   pname = "dnsmonster";
+   version = "1.2.5";
+ 
+@@ -17,7 +17,15 @@ buildGo125Module (finalAttrs: {
+     hash = "sha256-Ae7SzImNHOOpaaVLFHdfLrwGhaHkvZBt+s/sRoHYwzk=";
+   };
+ 
+-  vendorHash = "sha256-7rIBbaYr1dgC0ArcuwZelHKG5TLIQDV9JSBoYOcz+C0=";
++  # the pinned github.com/bytedance/sonic@v1.14.2 does not build with go 1.26.
++  # this has been resolved upstream, but not yet released, so we patch in an
++  # update in the interim. remove on next update.
++  #
++  # patch generated by checking out dnsmonster at 1.2.5 and then running
++  # `go get github.com/bytedance/sonic@v1.15.3`.
++  patches = [ ./go126-update-sonic-dependency.patch ];
++
++  vendorHash = "sha256-QhM3AgrPcRyk16QwdqimX33Ta/xRdReHFyEVjKMeLIQ=";
+ 
+   buildInputs = [ libpcap ];
+ 
