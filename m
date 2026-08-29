@@ -1,17 +1,15 @@
-From: "griffi-gh" <griffi-gh@users.noreply.github.com>
+From: "wishfort36" <wishfort36@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nuvio-desktop: init at 0.1.39-alpha, nuvio-engine: init at 0.1.7
-Date: Sat, 29 Aug 2026 19:24:19 +0000
-Message-ID: <543092.c5464380460@nixpkgs.nixlore.dev>
-In-Reply-To: <543092@nixpkgs.nixlore.dev>
-References: <543092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liboqs: 0.15.0 -> 0.16.0
+Date: Sat, 29 Aug 2026 22:12:43 +0000
+Message-ID: <543164.c5465181392@nixpkgs.nixlore.dev>
+In-Reply-To: <543164@nixpkgs.nixlore.dev>
+References: <543164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543092#issuecomment-5464380460
-X-GitHub-Login: griffi-gh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543164#issuecomment-5465181392
+X-GitHub-Login: wishfort36
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will rework this one a bit later, the way this needs to be packaged changed so that linux bridge works.
-
-hence, marking as draft for now until i have time.
+LGTM (edit: I mean that as in 'the library seems to work'; didn't see that two builds fail)
