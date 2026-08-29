@@ -1,31 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] assetripper: add changelog to meta
-Date: Sat, 29 Aug 2026 18:16:37 +0000
-Message-ID: <557768.patch.81c621fdba1c@nixpkgs.nixlore.dev>
-In-Reply-To: <557768@nixpkgs.nixlore.dev>
-References: <557768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfs-undelete: fix invalid unstable version scheme
+Date: Sat, 29 Aug 2026 18:16:48 +0000
+Message-ID: <557769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557768/commits/81c621fdba1c4d0b3852d80a1853b2695e223cc1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557769
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added changelog URL to the package metadata.
----
- pkgs/by-name/as/assetripper/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+As part of https://github.com/NixOS/nixpkgs/issues/541820
 
-diff --git a/pkgs/by-name/as/assetripper/package.nix b/pkgs/by-name/as/assetripper/package.nix
-index 446319cac7f3..2afb49b11fc1 100644
---- a/pkgs/by-name/as/assetripper/package.nix
-+++ b/pkgs/by-name/as/assetripper/package.nix
-@@ -73,6 +73,7 @@ buildDotnetModule (finalAttrs: {
-   meta = {
-     description = "Tool for extracting assets from Unity serialized files and asset bundles";
-     homepage = "https://github.com/AssetRipper/AssetRipper";
-+    changelog = "https://github.com/AssetRipper/AssetRipper/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl3Only;
-     mainProgram = "AssetRipper";
-     maintainers = with lib.maintainers; [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557769
+base-commit: 36e49b2058559dc1dbfd337e8e84f344ce3c8af5
