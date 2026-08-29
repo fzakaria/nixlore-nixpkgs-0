@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jazz2: 3.7.0 -> 3.8.0
-Date: Sat, 29 Aug 2026 03:48:55 +0000
-Message-ID: <557598.patch.cb3fdb646765@nixpkgs.nixlore.dev>
-In-Reply-To: <557598@nixpkgs.nixlore.dev>
-References: <557598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivliostyle: 11.1.0 -> 11.2.0
+Date: Sat, 29 Aug 2026 03:49:46 +0000
+Message-ID: <557585.c5460150512@nixpkgs.nixlore.dev>
+In-Reply-To: <557585@nixpkgs.nixlore.dev>
+References: <557585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557598/commits/cb3fdb646765ff571034c6de470dcba965cc186a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557585#issuecomment-5460150512
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jazz2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ja/jazz2/package.nix b/pkgs/by-name/ja/jazz2/package.nix
-index b94f7a85df52..b91f0ac1a758 100644
---- a/pkgs/by-name/ja/jazz2/package.nix
-+++ b/pkgs/by-name/ja/jazz2/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jazz2";
--  version = "3.7.0";
-+  version = "3.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "deathkiller";
-     repo = "jazz2-native";
-     tag = finalAttrs.version;
--    hash = "sha256-6knXNPK5IfXYtFf4+hx9jFhDvqrOWk9QnvBrM0NA8d0=";
-+    hash = "sha256-EhHa4bg9qWPxNTYptKn4kEjZEwQTQvX/GATbAVYjtl0=";
-   };
- 
-   patches = [ ./nocontent.patch ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 557585`
+Commit: [`67b6316252ec0361492e8379cc5029f182f4e188`](https://github.com/NixOS/nixpkgs/commit/67b6316252ec0361492e8379cc5029f182f4e188) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/67b6316252ec0361492e8379cc5029f182f4e188..pull/557585/head))
+Merge: [`97697f53bb819ab158d73fc949ed397c3cedd447`](https://github.com/NixOS/nixpkgs/commit/97697f53bb819ab158d73fc949ed397c3cedd447)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/33232150023/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vivliostyle
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vivliostyle
