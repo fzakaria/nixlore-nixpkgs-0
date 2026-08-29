@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: stirling-pdf
-Date: Sat, 29 Aug 2026 18:55:37 +0000
-Message-ID: <557273.c5464244406@nixpkgs.nixlore.dev>
-In-Reply-To: <557273@nixpkgs.nixlore.dev>
-References: <557273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotenvx: 2.21.0 -> 2.22.0
+Date: Sat, 29 Aug 2026 18:57:48 +0000
+Message-ID: <557226.merged.1788029868@nixpkgs.nixlore.dev>
+In-Reply-To: <557226@nixpkgs.nixlore.dev>
+References: <557226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557273#issuecomment-5464244406
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557226
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Stirling-Tools/Stirling-PDF/pull/7682 fixed this issue, I'll open a PR soon.
+Merged into master as 9bcb96a2e5a3099e7b0cef664a9103ee294a496b.
