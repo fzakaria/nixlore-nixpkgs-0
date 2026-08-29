@@ -1,27 +1,30 @@
-From: "macuguita" <macuguita@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandora-launcher: create macOS .app bundle
-Date: Sat, 29 Aug 2026 22:39:53 +0000
-Message-ID: <557789.rc3887865999@nixpkgs.nixlore.dev>
-In-Reply-To: <557789.rc3887851242@nixpkgs.nixlore.dev>
-References: <557789@nixpkgs.nixlore.dev> <557789.rc3887851242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rssguard: use default CMAKE_BUILD_TYPE
+Date: Sat, 29 Aug 2026 22:40:24 +0000
+Message-ID: <557833.c5465297634@nixpkgs.nixlore.dev>
+In-Reply-To: <557833@nixpkgs.nixlore.dev>
+References: <557833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557789#discussion_r3887865999
-X-GitHub-Login: macuguita
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557833#issuecomment-5465297634
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pandora-launcher/package.nix b/pkgs/by-name/pa/pandora-launcher/package.nix
-> @@ -128,6 +128,15 @@ symlinkJoin {
-> [...]
-> +    if [ -d $out/Applications/PandoraLauncher.app ]; then
-> +      rm -rf $out/Applications/PandoraLauncher.app
-> +      mkdir -p $out/Applications/PandoraLauncher.app/Contents/MacOS
-> +      ln -s ${pandora-launcher'}/Applications/PandoraLauncher.app/Contents/Info.plist $out/Applications/PandoraLauncher.app/Contents/Info.plist
-> +      ln -s ${pandora-launcher'}/Applications/PandoraLauncher.app/Contents/Resources $out/Applications/PandoraLauncher.app/Contents/Resources
-> +      ln -s $out/bin/pandora_launcher $out/Applications/PandoraLauncher.app/Contents/MacOS/pandora_launcher
-> +    fi
->    '';
+@tebriel wants to merge this PR.
 
-I reconstruct it because the executable in that bundle will have the unwrapped binary which would not have the correct environment variables when you open the bundle, prismlauncher's package also does this, but it is inside the `wrapQtAppsHook`
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tebriel is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tebriel is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
