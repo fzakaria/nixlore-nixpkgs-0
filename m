@@ -1,27 +1,23 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pnpmConfigHook: strip pnpm install state from outputs
-Date: Sat, 29 Aug 2026 18:50:05 +0000
-Message-ID: <556271.rc3887378203@nixpkgs.nixlore.dev>
-In-Reply-To: <556271.rc3887235211@nixpkgs.nixlore.dev>
-References: <556271@nixpkgs.nixlore.dev> <556271.rc3887235211@nixpkgs.nixlore.dev>
+Date: Sat, 29 Aug 2026 18:51:02 +0000
+Message-ID: <556271.rc3887380332@nixpkgs.nixlore.dev>
+In-Reply-To: <556271.rc3887236270@nixpkgs.nixlore.dev>
+References: <556271@nixpkgs.nixlore.dev> <556271.rc3887236270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556271#discussion_r3887378203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556271#discussion_r3887380332
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
-> @@ -122,3 +121,20 @@ pnpmConfigHook() {
-> [...]
->    postConfigureHooks+=(pnpmConfigHook)
->  fi
-> +
-> +pnpmStripInstallState() {
-> +    local output
-> +    for output in $(getAllOutputNames); do
-> +        [ -e "${!output}" ] || continue
-> +        # Delete impure files. Contains references to build dir and wall clock timestamp.
+> diff --git a/doc/redirects.json b/doc/redirects.json
+> @@ -3837,6 +3837,9 @@
+>    "javascript-pnpm": [
+>      "index.html#javascript-pnpm"
+>    ],
+> +  "javascript-pnpm-pnpmConfigHook": [
+> +    "index.html#javascript-pnpm-pnpmConfigHook"
 
-Replace `wall clock timestamp` with `a timestamp`?
+I'd be tempted to copy the
