@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Masrepus" <Masrepus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xterm: 410 -> 411
-Date: Sat, 29 Aug 2026 13:28:44 +0000
-Message-ID: <556210.merged.1788010124@nixpkgs.nixlore.dev>
-In-Reply-To: <556210@nixpkgs.nixlore.dev>
-References: <556210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.ha_mcp_tools: Install Python module via Nix instead of UV
+Date: Sat, 29 Aug 2026 13:51:03 +0000
+Message-ID: <556183.closed.1788011463@nixpkgs.nixlore.dev>
+In-Reply-To: <556183@nixpkgs.nixlore.dev>
+References: <556183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556210
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556183
+X-GitHub-Login: Masrepus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5618046de6e2c274c1b076fa09734cbfb4ed5c24.
+Closed without merging.
