@@ -1,68 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kaanreal" <kaanreal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] harlequin: 2.10.0 -> 2.12.0
-Date: Sat, 29 Aug 2026 20:43:42 +0000
-Message-ID: <557800.c5464781591@nixpkgs.nixlore.dev>
-In-Reply-To: <557800@nixpkgs.nixlore.dev>
-References: <557800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] henkan: init at 1.9.0
+Date: Sat, 29 Aug 2026 20:44:40 +0000
+Message-ID: <557821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557800#issuecomment-5464781591
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557821
+X-GitHub-Login: kaanreal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Adds Henkan, an open-source osu!mania and Etterna/StepMania map and skin converter. The package wraps the upstream x86_64 Linux AppImage and includes FFmpeg for tempo conversion.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Updated to v1.9.0 using the SHA-256 from the GitHub release. The Henkan project’s [Linux packaging check](https://github.com/kaanreal/henkan/actions/runs/48034911259) built the v1.9.0 desktop wrapper. The maintainer-list change is unchanged.
 
-Command: `nixpkgs-review pr 557800`
-Commit: `8e6958fde7640663e7a320bc9669850639061769`
+The initial submission was assisted by OpenAI Codex (GPT-5).
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- harlequin
-- jiratui
-- posting
-- python313Packages.textual-fastdatatable
-- python313Packages.textual-textarea
-- python313Packages.tree-sitter-sql
-- python314Packages.textual-fastdatatable
-- python314Packages.textual-textarea
-- python314Packages.tree-sitter-sql
-- sqlit-tui
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- harlequin
-- jiratui
-- posting
-- python313Packages.textual-fastdatatable
-- python313Packages.textual-textarea
-- python313Packages.tree-sitter-sql
-- python314Packages.textual-fastdatatable
-- python314Packages.textual-textarea
-- python314Packages.tree-sitter-sql
-- sqlit-tui
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 10 packages built:
-
-- harlequin
-- jiratui
-- posting
-- python313Packages.textual-fastdatatable
-- python313Packages.textual-textarea
-- python313Packages.tree-sitter-sql
-- python314Packages.textual-fastdatatable
-- python314Packages.textual-textarea
-- python314Packages.tree-sitter-sql
-- sqlit-tui
+GitHub: https://github.com/NixOS/nixpkgs/pull/557821
+base-commit: e5b84e91c5173f29f191b2e3638a0fccdecdc24f
