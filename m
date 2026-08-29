@@ -1,19 +1,19 @@
-From: "L-Trump" <L-Trump@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] siyuan: 3.7.3 -> 3.8.2
-Date: Sat, 29 Aug 2026 09:00:45 +0000
-Message-ID: <556604.r5057456139@nixpkgs.nixlore.dev>
-In-Reply-To: <556604@nixpkgs.nixlore.dev>
-References: <556604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.microsoft-kiota-serialization-text: 1.11.9 -> 1.12.0
+Date: Sat, 29 Aug 2026 10:06:56 +0000
+Message-ID: <557050.r5057607127@nixpkgs.nixlore.dev>
+In-Reply-To: <557050@nixpkgs.nixlore.dev>
+References: <557050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556604#pullrequestreview-5057456139
-X-GitHub-Login: L-Trump
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557050#pullrequestreview-5057607127
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM. Tested on linux-x86_64
+Change looks good to me.
 
-Reviewed-by: L-Trump <L-Trump@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
