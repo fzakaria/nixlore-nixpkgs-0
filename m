@@ -1,27 +1,25 @@
 From: "ak2k" <ak2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pnpmConfigHook: strip pnpm install state from outputs
-Date: Sat, 29 Aug 2026 21:17:51 +0000
-Message-ID: <556271.rc3887705068@nixpkgs.nixlore.dev>
-In-Reply-To: <556271.rc3887235211@nixpkgs.nixlore.dev>
-References: <556271@nixpkgs.nixlore.dev> <556271.rc3887235211@nixpkgs.nixlore.dev>
+Date: Sat, 29 Aug 2026 21:17:52 +0000
+Message-ID: <556271.rc3887705098@nixpkgs.nixlore.dev>
+In-Reply-To: <556271.rc3887236270@nixpkgs.nixlore.dev>
+References: <556271@nixpkgs.nixlore.dev> <556271.rc3887236270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556271#discussion_r3887705068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556271#discussion_r3887705098
 X-GitHub-Login: ak2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
-> @@ -122,3 +121,20 @@ pnpmConfigHook() {
-> [...]
->    postConfigureHooks+=(pnpmConfigHook)
->  fi
-> +
-> +pnpmStripInstallState() {
-> +    local output
-> +    for output in $(getAllOutputNames); do
-> +        [ -e "${!output}" ] || continue
-> +        # Delete impure files. Contains references to build dir and wall clock timestamp.
+> diff --git a/doc/redirects.json b/doc/redirects.json
+> @@ -3837,6 +3837,9 @@
+>    "javascript-pnpm": [
+>      "index.html#javascript-pnpm"
+>    ],
+> +  "javascript-pnpm-pnpmConfigHook": [
+> +    "index.html#javascript-pnpm-pnpmConfigHook"
 
-Now "a timestamp". Kept comment rather than a manual pointer, but happy to switch to your `see doc/...` form if you prefer.
+@sarahec I think your comment may have been cut off. 
+
+@doronbehar On the separate commit: OK to keep history append-only during review so the path stays visible then split it out in the pre-merge cleanup?
