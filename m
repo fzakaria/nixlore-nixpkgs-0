@@ -1,21 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lidarr: harden systemd
-Date: Fri, 28 Aug 2026 19:34:42 +0000
-Message-ID: <545384.r5052060230@nixpkgs.nixlore.dev>
-In-Reply-To: <545384@nixpkgs.nixlore.dev>
-References: <545384@nixpkgs.nixlore.dev>
+Subject: Re: bolt-launcher: `RS3` is very laggy.
+Date: Sat, 29 Aug 2026 18:53:26 +0000
+Message-ID: <545511.c5464234374@nixpkgs.nixlore.dev>
+In-Reply-To: <545511@nixpkgs.nixlore.dev>
+References: <545511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545384#pullrequestreview-5052060230
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545511#issuecomment-5464234374
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Consider the comments nonblocking, mark as resolved if you'd like.
-
-Tested against an extended nixos test in #557482, diff looks good.
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Closing this issue for now. If you're still running into this on `bolt-launcher`, feel free to reply here or open a new issue. Thanks!
