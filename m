@@ -1,48 +1,30 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ente-desktop: 1.7.24 -> 1.7.27
-Date: Sat, 29 Aug 2026 19:31:34 +0000
-Message-ID: <557792.c5464413380@nixpkgs.nixlore.dev>
-In-Reply-To: <557792@nixpkgs.nixlore.dev>
-References: <557792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dwproton-bin: dwproton-11.0-11 -> dwproton-11.0-12
+Date: Sat, 29 Aug 2026 19:32:22 +0000
+Message-ID: <557795.c5464417176@nixpkgs.nixlore.dev>
+In-Reply-To: <557795@nixpkgs.nixlore.dev>
+References: <557795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557792#issuecomment-5464413380
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557795#issuecomment-5464417176
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@Renna42 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Renna42 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Renna42 is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 557792`
-Commit: [`6ad1707cc7b93de28988291614d6321cd35ea7b2`](https://github.com/NixOS/nixpkgs/commit/6ad1707cc7b93de28988291614d6321cd35ea7b2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ad1707cc7b93de28988291614d6321cd35ea7b2..pull/557792/head))
-Merge: [`3d1fca7b54a2717504ce039c1609601416add8b6`](https://github.com/NixOS/nixpkgs/commit/3d1fca7b54a2717504ce039c1609601416add8b6)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/33270811751/attempts/1
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- ente-desktop
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- ente-desktop
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- ente-desktop
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
