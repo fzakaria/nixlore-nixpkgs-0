@@ -1,53 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.wandb: 0.28.2 -> 0.29.0
-Date: Sat, 29 Aug 2026 21:08:39 +0000
-Message-ID: <557826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.cwsandbox: 0.23.0 -> 1.7.0
+Date: Sat, 29 Aug 2026 21:08:40 +0000
+Message-ID: <557826.patch.b9e9cc6473c9@nixpkgs.nixlore.dev>
+In-Reply-To: <557826@nixpkgs.nixlore.dev>
+References: <557826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557826/commits/b9e9cc6473c9bdd519264c96bfe4c85ab2b535aa
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/coreweave/cwsandbox-client/compare/v0.23.0...v1.7.0
 
-## Things done
-
-Diff: https://github.com/wandb/wandb/compare/v0.28.2...v0.29.0
-Changelog: https://github.com/wandb/wandb/blob/v0.29.0/CHANGELOG.md
-
-cc @samuela
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/coreweave/cwsandbox-client/blob/v1.7.0/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557826
-base-commit: 4eea3b8856244634c2f8c656e374a280b2f559ee
+ pkgs/development/python-modules/cwsandbox/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cwsandbox/default.nix b/pkgs/development/python-modules/cwsandbox/default.nix
+index cfba92ff6376..97f44f37d234 100644
+--- a/pkgs/development/python-modules/cwsandbox/default.nix
++++ b/pkgs/development/python-modules/cwsandbox/default.nix
+@@ -22,7 +22,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "cwsandbox";
+-  version = "0.23.0";
++  version = "1.7.0";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -30,7 +30,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "coreweave";
+     repo = "cwsandbox-client";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-y9rsuAXmpMok0ZqdLhAfavglXh5Hz4VPy1UByYMM1WA=";
++    hash = "sha256-D8Mklp9XKRWgVf8OCBZSfX7pngfBlG3jN1DasAQkVFg=";
+   };
+ 
+   build-system = [
