@@ -1,18 +1,79 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "AndrewKvalheim" <AndrewKvalheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] digilent: init waveforms and adept
-Date: Sat, 29 Aug 2026 20:55:17 +0000
-Message-ID: <557780.c5464833217@nixpkgs.nixlore.dev>
-In-Reply-To: <557780@nixpkgs.nixlore.dev>
-References: <557780@nixpkgs.nixlore.dev>
+Subject: josm: crash when opening file chooser
+Date: Sat, 29 Aug 2026 20:57:39 +0000
+Message-ID: <557824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557780#issuecomment-5464833217
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557824
+X-GitHub-Login: AndrewKvalheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ShowhyT I added back finalAttrs now anyways. If you want me to remove it again, I'll do so. Why do you think I may be using ai?
+### Nixpkgs version
 
-Leaving finalAttrs in is great.
-Honestly, only because you were editing and updating everything so lightning fast! No offense intended at all.
+- Stable (26.05)
+
+### Describe the bug
+
+Clicking *File → Open* causes JOSM to crash.
+
+### Steps to reproduce
+
+1. Run `josm`.
+2. Click *File → Open*.
+
+### Expected behaviour
+
+1. A file chooser is displayed.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+(java:63015): GLib-GIO-ERROR **: 13:53:49.688: Settings schema 'org.gtk.Settings.FileChooser' is not installed
+[1]    63015 abort (core dumped)  josm
+```
+
+### Additional context
+
+Related: #495741
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.47, NixOS, 26.05 (Yarara), 26.05.8538.d57af924f160`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - channels(root): `"nix-math, nixos-26.05, nixos-hardware, nixseparatedebuginfod, unstable"`
+ - nixpkgs: `/nix/store/50nplkvczzi7ib47azf3xzjkf5j3sqin-nixos-26.05/nixos`
+
+### Notify maintainers
+
+@rycee @sikmir @starsep
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/557824
