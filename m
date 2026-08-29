@@ -1,63 +1,51 @@
-From: "chunjiw" <chunjiw@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/paperless: `paperless-manage` fails with sudo usage error when run as root (regression from #550923)
-Date: Sat, 29 Aug 2026 00:40:18 +0000
-Message-ID: <557564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskell.packages.ghc914.enummapset: fix tests with containers 0.8, adopt
+Date: Sat, 29 Aug 2026 00:41:01 +0000
+Message-ID: <557565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557564
-X-GitHub-Login: chunjiw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557565
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+Backport https://github.com/Mikolaj/enummapset/commit/601e862fbf93cf03ed297016920fa0c0110a5e4c.
 
-Since #550923 (merged 2026-08-14), running `paperless-manage` as root on a system where the module manages its own redis instance (i.e. `settings.PAPERLESS_REDIS` is not set) fails immediately with sudo's usage text:
+I hope this is the correct branch to target.
 
-```
-usage: sudo -h | -K | -k | -V
-usage: sudo -v [-ABkNnS] [-g group] [-h host] [-p prompt] [-u user]
-...
-```
+## Things done
 
-The wrapper re-execs itself through sudo when `$USER` is not the paperless user:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-```nix
-"sudo='exec ${config.security.wrapperDir}/sudo -u ${cfg.user} -g ${cfg.group} ${
-  lib.optionalString enableRedis " -g " + redisServer.group
-} -E'"
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-There are two problems:
-
-1. **Operator precedence.** Function application binds tighter than `+`, so this is `(lib.optionalString enableRedis " -g ") + redisServer.group`, not `lib.optionalString enableRedis (" -g " + redisServer.group)`. With `enableRedis = false` the flag is dropped but the bare group name is still spliced into the command line — and `redisServer.group` is evaluated even though no `services.redis.servers.paperless` exists in that configuration.
-
-2. **sudo takes at most one `-g`.** Even with the parenthesization fixed, the redis-enabled case produces `sudo -u paperless -g paperless -g redis-paperless -E …`, and the second `-g` makes sudo exit with its usage text (trivially reproducible: `sudo -g root -g root true`). More fundamentally, `-g` sets the *primary* group — sudo has no flag to add *supplementary* groups, so this approach cannot grant "paperless's groups plus the redis group" at all.
-
-The systemd units are unaffected (they receive the redis group via unit configuration and never take the wrapper's sudo branch), which is presumably why this wasn't noticed: the NixOS test only asserts the exporter's `ExecStart` *string* and never executes `paperless-manage` as root.
-
-### Steps to reproduce
-
-1. `services.paperless.enable = true;` without setting `settings.PAPERLESS_REDIS`
-2. As root: `paperless-manage shell -c 'print(1)'`
-3. sudo prints its usage text and exits; no Django command runs
-
-### Expected behavior
-
-`paperless-manage` works when invoked as root, as it did before #550923.
-
-### Possible fix
-
-Drop the `-g` flags from the wrapper and express the requirement as group membership instead, e.g. add `redisServer.group` to the paperless user's `extraGroups` when `enableRedis` — `sudo -u paperless` then picks up all of the user's supplementary groups automatically.
-
-### Metadata
-
-- Introduced by #550923; present on `master` and `nixos-unstable` as of 2026-08-28 (observed on ffb3c9b700e759be2ef13237c9d8f953b32a1e46)
-- x86_64-linux, paperless-ngx 3.0.5
-
-### Notify maintainers
-
-@leona-ya @SuperSandro2000 @erikarvstedt (module maintainers), @TheRealGramdalf (author of #550923)
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/557564
+GitHub: https://github.com/NixOS/nixpkgs/pull/557565
+base-commit: e7f659cb572e35a0dd57b424d3147a89bb5d987e
