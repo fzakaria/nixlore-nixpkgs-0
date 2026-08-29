@@ -1,35 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iJustLeyxo" <iJustLeyxo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protonmail-desktop: 1.13.4 -> 1.14.0
-Date: Sat, 29 Aug 2026 19:57:33 +0000
-Message-ID: <557805.patch.cbf00498562a@nixpkgs.nixlore.dev>
-In-Reply-To: <557805@nixpkgs.nixlore.dev>
-References: <557805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] digilent: init waveforms and adept
+Date: Sat, 29 Aug 2026 19:59:02 +0000
+Message-ID: <557780.c5464578002@nixpkgs.nixlore.dev>
+In-Reply-To: <557780@nixpkgs.nixlore.dev>
+References: <557780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557805/commits/cbf00498562aee073581e439f3c1e753c3ae5948
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557780#issuecomment-5464578002
+X-GitHub-Login: iJustLeyxo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/protonmail-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pr/protonmail-desktop/package.nix b/pkgs/by-name/pr/protonmail-desktop/package.nix
-index 6124d565d2ac..56eda6fa3aa4 100644
---- a/pkgs/by-name/pr/protonmail-desktop/package.nix
-+++ b/pkgs/by-name/pr/protonmail-desktop/package.nix
-@@ -10,9 +10,9 @@
- }:
- let
-   mainProgram = "proton-mail";
--  version = "1.13.4";
--  linuxHash = "sha256-m6l2I/Lqr16+bAEEiAS//etsJeRFrr3J3K4E6xu3d1k=";
--  darwinHash = "sha256-4yEfNT89sOoAAhjjZVaY1yg6AFuYp6tM/ArnFX+1WZw=";
-+  version = "1.14.0";
-+  linuxHash = "sha256-yB5eKXhW9bmGxHsjOKZlNI2JfN8CXFz1Pz2+77DPYog=";
-+  darwinHash = "sha256-NDgCvgM0CM6RNklo2VuMRZb/oT5yaiW7QqyJVAr6hHo=";
- in
- stdenv.mkDerivation {
-   pname = "protonmail-desktop";
+@ShowhyT
+Is this the proper way to make the derivation src platform dependent?
+```nix
+  src =
+    if stdenv.hostPlatform.isx86_64 then
+      fetchurl {
+        url = "https://example.com/foo-x86_64.tar.gz";
+        hash = "sha256-...";
+      }
+    else if stdenv.hostPlatform.isAarch64 then
+      fetchurl {
+        url = "https://example.com/foo-aarch64.tar.gz";
+        hash = "sha256-...";
+      }
+    else
+      throw "Unsupported architecture: ${stdenv.hostPlatform.system}";
+```
