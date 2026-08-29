@@ -1,49 +1,38 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/open-webui: set HOME to allow eg: chromadb to download embedding models
-Date: Sat, 29 Aug 2026 15:33:16 +0000
-Message-ID: <557729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/open-webui: set HOME to allow eg: chromadb to download embedding models
+Date: Sat, 29 Aug 2026 15:33:17 +0000
+Message-ID: <557729.patch.6ea6d6993b9d@nixpkgs.nixlore.dev>
+In-Reply-To: <557729@nixpkgs.nixlore.dev>
+References: <557729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557729/commits/6ea6d6993b9d03583581fa25b676f496c45e9f85
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/411914 , I could not reproduce the issue myself though.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557729
-base-commit: 8012d338678bcec02fbc45f85d58e1a456b510a9
+ nixos/modules/services/misc/open-webui.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/open-webui.nix b/nixos/modules/services/misc/open-webui.nix
+index 827229bc3da9..bc7f756851f3 100644
+--- a/nixos/modules/services/misc/open-webui.nix
++++ b/nixos/modules/services/misc/open-webui.nix
+@@ -91,13 +91,14 @@ in
+       environment = {
+         STATIC_DIR = "${cfg.stateDir}/static";
+         DATA_DIR = "${cfg.stateDir}/data";
++        HOME = cfg.stateDir;
+         HF_HOME = "${cfg.stateDir}/hf_home";
+         SENTENCE_TRANSFORMERS_HOME = "${cfg.stateDir}/transformers_home";
+         WEBUI_URL = "http://localhost:${toString cfg.port}";
+       }
+       // cfg.environment;
+ 
+-      # backwards compatability migration
++      # backwards compatibility migration
+       preStart = ''
+         if [ -d "${cfg.stateDir}/data" ] && [ -n "$(ls -A "${cfg.stateDir}/data" 2>/dev/null)" ]; then
+           exit 0
