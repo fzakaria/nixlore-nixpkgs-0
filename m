@@ -1,76 +1,53 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "AhmedAmrNabil" <AhmedAmrNabil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] qobine: 0.9.0 -> 2026-08-28
-Date: Sat, 29 Aug 2026 01:49:00 +0000
-Message-ID: <557578.patch.953fe0ced4b4@nixpkgs.nixlore.dev>
-In-Reply-To: <557578@nixpkgs.nixlore.dev>
-References: <557578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ricochet-refresh: 3.0.39 -> 3.0.45; fix tor not found at runtime
+Date: Sat, 29 Aug 2026 01:50:02 +0000
+Message-ID: <557579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557578/commits/953fe0ced4b49ba396ba81916154aa6f88fb603e
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557579
+X-GitHub-Login: AhmedAmrNabil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
----
- pkgs/by-name/qo/qobine/package.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+Bumps ricochet-refresh from 3.0.39 to 3.0.45, fixes a runtime error where tor could not be found, and switches from the vendored fmt library submodule to nixpkgs' fmt_9.
 
-diff --git a/pkgs/by-name/qo/qobine/package.nix b/pkgs/by-name/qo/qobine/package.nix
-index 89261a306cd3..75049d2c27fa 100644
---- a/pkgs/by-name/qo/qobine/package.nix
-+++ b/pkgs/by-name/qo/qobine/package.nix
-@@ -6,23 +6,30 @@
-   pkg-config,
-   protobuf,
-   rustPlatform,
-+
-+  # needed for GUI client
-+  gtk4,
-+  libadwaita,
-+  webkitgtk_6_0,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "qobine";
--  version = "0.9.0";
-+  version = "2026-08-28";
- 
-   src = fetchFromGitHub {
-     owner = "SofusA";
-     repo = "qobine";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uslU/HQognLMNz/w9hMdtpzby2neE+VC8Y+RV2XMd7Q=";
-+    hash = "sha256-C1GbLRuur1p5h/nGl9X5cYQCNAjai/u9Qo+XqkpJfzI=";
-   };
- 
-   strictDeps = true;
-   __structuredAttrs = true;
- 
--  cargoHash = "sha256-vcII4SDE5zOgzS83CCLhffc7OEksmcMtXYb76r6M1JM=";
-+  cargoHash = "sha256-OidPG2oJdr2IBZGYw46500//EdlmK8kDRFm6lPOeD3M=";
-+
-+  doCheck = false;
- 
-   nativeBuildInputs = [
-     pkg-config
-@@ -31,7 +38,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   buildInputs = [
-     alsa-lib
-+    gtk4
-+    libadwaita
-     openssl
-+    webkitgtk_6_0
-   ];
- 
-   meta = {
-@@ -43,6 +53,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       felixsinger
-     ];
-     platforms = lib.platforms.linux;
--    mainProgram = "qobuz-player";
-+    mainProgram = "qobine-tui";
-   };
- })
+This work is done as part of Summer of Nix 2026.
+
+- Ref: https://github.com/ngi-nix/projects/issues/746
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557579
+base-commit: ac8eab48c016ccd6923b191a245e436170b55cd8
