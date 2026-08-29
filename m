@@ -1,56 +1,49 @@
 From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] orc: 0.4.42 -> 0.4.44
-Date: Sat, 29 Aug 2026 13:09:06 +0000
-Message-ID: <557688.patch.3113b9085a18@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] orc: set updateScript
+Date: Sat, 29 Aug 2026 13:09:07 +0000
+Message-ID: <557688.patch.f6f7fa5fb7ed@nixpkgs.nixlore.dev>
 In-Reply-To: <557688@nixpkgs.nixlore.dev>
 References: <557688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557688/commits/3113b9085a18f6748d1781ecb303e53f3210fd20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557688/commits/f6f7fa5fb7ed2091d9cc2dbe075f9b9590b9993d
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/or/orc/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/by-name/or/orc/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/or/orc/package.nix b/pkgs/by-name/or/orc/package.nix
-index 4373c742ec9c..9e25575c2862 100644
+index 9e25575c2862..060c153d02f8 100644
 --- a/pkgs/by-name/or/orc/package.nix
 +++ b/pkgs/by-name/or/orc/package.nix
-@@ -1,7 +1,7 @@
+@@ -1,6 +1,7 @@
  {
    lib,
    stdenv,
--  fetchurl,
-+  fetchFromGitLab,
++  nix-update-script,
+   fetchFromGitLab,
    meson,
    ninja,
-   # FIXME: hotdoc errors out due to issues discovering libclang paths
-@@ -18,7 +18,7 @@
+@@ -64,10 +65,14 @@ stdenv.mkDerivation (finalAttrs: {
+       && lib.versionAtLeast stdenv.cc.version "12"
+     );
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "orc";
--  version = "0.4.42";
-+  version = "0.4.44";
- 
-   outputs = [
-     "out"
-@@ -27,9 +27,12 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ lib.optional buildDevDoc "devdoc";
-   outputBin = "dev"; # compilation tools
- 
--  src = fetchurl {
--    url = "https://gstreamer.freedesktop.org/src/orc/orc-${finalAttrs.version}.tar.xz";
--    hash = "sha256-fskSq1mvPMl4dMRWpWqK4e7FIMOF7ER+ihArK9EiyQw=";
-+  src = fetchFromGitLab {
-+    domain = "gitlab.freedesktop.org";
-+    owner = "gstreamer";
-+    repo = "orc";
-+    tag = finalAttrs.version;
-+    hash = "sha256-/fWXR9LuINXwVMXCAGVm4H6I+Lut1u43rz+xmV+5cVs=";
+-  passthru.tests = {
+-    inherit (gst_all_1) gst-plugins-good gst-plugins-bad gst-plugins-ugly;
+-    inherit gnuradio vips;
+-    qt6-qtmultimedia = qt6.qtmultimedia;
++  passthru = {
++    tests = {
++      inherit (gst_all_1) gst-plugins-good gst-plugins-bad gst-plugins-ugly;
++      inherit gnuradio vips;
++      qt6-qtmultimedia = qt6.qtmultimedia;
++    };
++
++    updateScript = nix-update-script { };
    };
  
-   postPatch = lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
+   meta = {
