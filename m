@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asn: 0.81.0 -> 0.81.1
-Date: Sat, 29 Aug 2026 10:03:20 +0000
-Message-ID: <557208.r5057584273@nixpkgs.nixlore.dev>
-In-Reply-To: <557208@nixpkgs.nixlore.dev>
-References: <557208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iagno: 3.38.1 -> 50.0
+Date: Sat, 29 Aug 2026 10:03:43 +0000
+Message-ID: <557101.r5057585298@nixpkgs.nixlore.dev>
+In-Reply-To: <557101@nixpkgs.nixlore.dev>
+References: <557101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557208#pullrequestreview-5057584273
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557101#pullrequestreview-5057585298
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
+LGTM. App builds, game runs fine and the inputs look correct.
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
