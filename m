@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsmonster: buildGo125Module -> buildGoModule
-Date: Sat, 29 Aug 2026 09:49:37 +0000
-Message-ID: <557560.c5461639001@nixpkgs.nixlore.dev>
-In-Reply-To: <557560@nixpkgs.nixlore.dev>
-References: <557560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bmputil: 1.1.0 -> 1.2.0
+Date: Sat, 29 Aug 2026 09:52:21 +0000
+Message-ID: <557637.r5057560452@nixpkgs.nixlore.dev>
+In-Reply-To: <557637@nixpkgs.nixlore.dev>
+References: <557637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557560#issuecomment-5461639001
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557637#pullrequestreview-5057560452
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 557560`
-Commit: `b2043ffe26def1fb5dca11cdfc9c63058964b926`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dnsmonster
+Reviewed-by: yvnth <yvnth@users.noreply.github.com>
