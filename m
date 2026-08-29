@@ -1,153 +1,53 @@
-From: "ilovelinux" <ilovelinux@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: autorandr: autorandr profile configuration fails if mode is not set
-Date: Sat, 29 Aug 2026 11:55:23 +0000
-Message-ID: <557674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xpra: 6.4.4 -> 6.5.3
+Date: Sat, 29 Aug 2026 11:56:38 +0000
+Message-ID: <557675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557674
-X-GitHub-Login: ilovelinux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557675
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This PR updates xpra to [v6.5.3](https://github.com/Xpra-org/xpra/releases/tag/v6.5.3), since @r-ryantm has been failing to update it automatically.
 
-- Unstable (26.11)
+- The attempts to update to [v6.5](https://nixpkgs-update-logs.nix-community.org/xpra/2026-06-23.log), [v6.5.1](https://nixpkgs-update-logs.nix-community.org/xpra/2026-07-11.log), and [v6.5.2](https://nixpkgs-update-logs.nix-community.org/xpra/2026-07-29.log) failed due to Xpra-org/xpra@8f3dc99d9bb37909aa4fcb039ec6a2994a362308 and Xpra-org/xpra@bead0bc37fb7181bba396dc63483f700057742b8. The fix here is to update `patches` and `postPatch` accordingly.
 
-### Describe the bug
+- The attempt to update to [v6.5.3](https://nixpkgs-update-logs.nix-community.org/xpra/2026-08-25.log) actually only saw v6.5.2 because https://xpra.org/src/ is missing the v6.5.3 release, just as the source tarballs from prior releases v5.1.5 and v6.2 are also missing. The fix here is to replace the custom update script with the standard `nix-update-script`.
 
-When an autorandr profile is created:
-- With multiple monitors
-- Without `mode`
- 
-autorandr crashes.
+## Things done
 
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-### Steps to reproduce
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-```nix
-{
-  services.autorandr = {
-    enable = true;
-    matchEdid = true;
-    profiles = {
-      "standalone" = {
-        fingerprint = {
-          eDP1 = "XXX";
-        };
-      };
-      "home" = {
-        fingerprint = {
-          eDP1 = "XXX";
-          HDMI-1 = "YYY";
-        };
-        config = {
-          eDP1 = {
-            primary = true;
-            scale = {
-              x = 1.25;
-              y = 1.25;
-            };
-            position = "1920x144";
-          };
-          HDMI-1 = {
-            enable = true;
-          };
-        };
-      };
-    };
-  };
-}
-```
-
-Then, trigger the autorand servie or run it by hand:
-```console
-$ autorandr --dry-run --load home
-Failed to apply profile 'home' (line 872; /nix/store/823acb9lx8v94si853gwwmim8knlhy7c-autorandr-1.15/bin/.autorandr-wrapped):
-  'mode'
-This appears to be a bug. Please help improving autorandr by reporting it upstream:
-https://github.com/phillipberndt/autorandr/issues
-Please attach the output of `xrandr --verbose` to your bug report if appropriate.
-```
-
-> [!NOTE]
-> Apparently, that's not an issue with the `standalone` profile, which has only one monitor.
-
-### Expected behaviour
-
-- `mode` should be required under certain conditions (my guess is that it's needed only on multi-monitor setups)
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-$ systemctl status autorandr -n 13
-○ autorandr.service - Autorandr execution hook
-     Loaded: loaded (/etc/systemd/system/autorandr.service; enabled; preset: ignored)
-     Active: inactive (dead)
-
-Aug 29 13:38:31 nixos systemd[1]: Starting Autorandr execution hook...
-Aug 29 13:38:32 nixos autorandr[75605]: home: renaming display eDP1 to eDP-1
-Aug 29 13:38:32 nixos autorandr[75605]: Failed to apply profile 'home' (line 872; /nix/store/823acb9lx8v94si853gwwmim8knlhy7c-autorandr-1.15/bin/.autorandr-wrapped):
-Aug 29 13:38:32 nixos autorandr[75605]:   'mode'
-Aug 29 13:38:32 nixos autorandr[75605]: This appears to be a bug. Please help improving autorandr by reporting it upstream:
-Aug 29 13:38:32 nixos autorandr[75605]: https://github.com/phillipberndt/autorandr/issues
-Aug 29 13:38:32 nixos autorandr[75605]: Please attach the output of `xrandr --verbose` to your bug report if appropriate.
-Aug 29 13:38:32 nixos autorandr[75605]: autorandr running as user user (started from batch instance)
-Aug 29 13:38:32 nixos autorandr[75605]: home (detected)
-Aug 29 13:38:32 nixos autorandr[75605]: standalone
-Aug 29 13:38:32 nixos autorandr[75604]: Running autorandr as user for display :0
-Aug 29 13:38:32 nixos systemd[1]: autorandr.service: Deactivated successfully.
-Aug 29 13:38:32 nixos systemd[1]: Finished Autorandr execution hook.
-$ cat -n /nix/store/823acb9lx8v94si853gwwmim8knlhy7c-autorandr-1.15/bin/.autorandr-wrapped
-[...]
-   872          match = re.search("[0-9]{3,}x[0-9]{3,}", output.options["mode"])
-[...]
-```
-
-### Additional context
-
-[Upstream reflink](https://github.com/phillipberndt/autorandr/blob/1fe0b7eb4c15c59658b64458011cdfac66e3005f/autorandr.py#L871)
-
-Related to:
-- https://github.com/phillipberndt/autorandr/issues/305
-- https://github.com/nix-community/home-manager/issues/9874 (despite nixpkgs being unrelated to home-manager, the configuration code looks identical)
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.2.0, NixOS, 26.11 (Zokor), 26.11.20260826.9fbb54b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/ww3132d3ajq53n9xx2s8mic73jk91j4r-source`
-
-### Notify maintainers
-
-@Alexnortung 
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/557674
+GitHub: https://github.com/NixOS/nixpkgs/pull/557675
+base-commit: e9dd8ec2ac2fa931416d8d3f43ab29905fc65bd9
