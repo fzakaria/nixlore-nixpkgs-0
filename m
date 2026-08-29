@@ -1,64 +1,47 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] pre-commit: remove obsolete RUSTFLAGS workaround
-Date: Sat, 29 Aug 2026 17:01:52 +0000
-Message-ID: <557750.patch.e91f7830b86b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] pre-commit: add i686 passthru test
+Date: Sat, 29 Aug 2026 17:01:53 +0000
+Message-ID: <557750.patch.7cbd5b898b9b@nixpkgs.nixlore.dev>
 In-Reply-To: <557750@nixpkgs.nixlore.dev>
 References: <557750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557750/commits/e91f7830b86b587b6001c648979a4bdbbc86d6af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557750/commits/7cbd5b898b9b1115d21f6baac1d822b0bec17af0
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/pre-commit/package.nix | 35 +++++++++++---------------
- 1 file changed, 15 insertions(+), 20 deletions(-)
+ pkgs/by-name/pr/pre-commit/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/pr/pre-commit/package.nix b/pkgs/by-name/pr/pre-commit/package.nix
-index a3437192ed3d..7ccaa0a963fb 100644
+index 7ccaa0a963fb..db0caf0063a4 100644
 --- a/pkgs/by-name/pr/pre-commit/package.nix
 +++ b/pkgs/by-name/pr/pre-commit/package.nix
-@@ -96,26 +96,21 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "--forked"
-   ];
+@@ -18,6 +18,7 @@
  
--  preCheck =
--    lib.optionalString (!(stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64)) ''
--      # Disable outline atomics for rust tests on aarch64-linux.
--      export RUSTFLAGS="-Ctarget-feature=-outline-atomics"
--    ''
--    + ''
--      export GIT_AUTHOR_NAME=test GIT_COMMITTER_NAME=test \
--             GIT_AUTHOR_EMAIL=test@example.com GIT_COMMITTER_EMAIL=test@example.com \
--             VIRTUALENV_NO_DOWNLOAD=1 PRE_COMMIT_NO_CONCURRENCY=1
--    ''
--    + lib.optionalString (!i686Linux) ''
--      # Resolve `.NET location: Not found` errors for dotnet tests
--      export DOTNET_ROOT="${dotnet-sdk}/share/dotnet"
--    ''
--    + ''
--      git init -b master
--
--      python -m venv --system-site-packages venv
--      source "$PWD/venv/bin/activate"
--    '';
-+  preCheck = ''
-+    export GIT_AUTHOR_NAME=test GIT_COMMITTER_NAME=test \
-+           GIT_AUTHOR_EMAIL=test@example.com GIT_COMMITTER_EMAIL=test@example.com \
-+           VIRTUALENV_NO_DOWNLOAD=1 PRE_COMMIT_NO_CONCURRENCY=1
-+  ''
-+  + lib.optionalString (!i686Linux) ''
-+    # Resolve `.NET location: Not found` errors for dotnet tests
-+    export DOTNET_ROOT="${dotnet-sdk}/share/dotnet"
-+  ''
-+  + ''
-+    git init -b master
-+
-+    python -m venv --system-site-packages venv
-+    source "$PWD/venv/bin/activate"
-+  '';
+   # passthru
+   callPackage,
++  pkgsi686Linux,
+   pre-commit,
+ }:
  
-   postCheck = ''
-     deactivate
+@@ -213,9 +214,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     makeWrapperArgs+=(--suffix PATH : ${lib.makeBinPath [ gitMinimal ]})
+   '';
+ 
+-  passthru.tests = callPackage ./tests.nix {
+-    inherit gitMinimal pre-commit;
+-  };
++  passthru.tests =
++    callPackage ./tests.nix {
++      inherit gitMinimal pre-commit;
++    }
++    // lib.optionalAttrs (stdenv.hostPlatform.system == "x86_64-linux") {
++      i686 = pkgsi686Linux.pre-commit;
++    };
+ 
+   meta = {
+     description = "Framework for managing and maintaining multi-language pre-commit hooks";
