@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.apycula: 0.32 -> 0.33
-Date: Sat, 29 Aug 2026 22:00:41 +0000
-Message-ID: <557832.patch.a2a681be911b@nixpkgs.nixlore.dev>
-In-Reply-To: <557832@nixpkgs.nixlore.dev>
-References: <557832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitnr: 0.3.0 -> 0.3.1
+Date: Sat, 29 Aug 2026 22:01:26 +0000
+Message-ID: <557635.merged.1788040886@nixpkgs.nixlore.dev>
+In-Reply-To: <557635@nixpkgs.nixlore.dev>
+References: <557635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557832/commits/a2a681be911b16bfe679998e0a0eb357129229ad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557635
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/apycula/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/apycula/default.nix b/pkgs/development/python-modules/apycula/default.nix
-index f32d05c9f332..fda52ff2746b 100644
---- a/pkgs/development/python-modules/apycula/default.nix
-+++ b/pkgs/development/python-modules/apycula/default.nix
-@@ -14,13 +14,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "apycula";
--  version = "0.32";
-+  version = "0.33";
-   pyproject = true;
- 
-   # The Pypi archive contains necessary files generated with proprietary tools.
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-DWSVcIXkv6g6Zf+8SrZKQUrtOD5RKu01Xl/lo8Ov5n8=";
-+    hash = "sha256-njVvWr8sH2UABEDxvTSDXBuTgaZNIHfphwiHB14IbhY=";
-   };
- 
-   build-system = [ setuptools-scm ];
+Merged into master as 97bbaf37c23996bb73a5c6ef40fbc7aa6f378de3.
