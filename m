@@ -1,32 +1,49 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wvdial: fix invalid unstable version scheme
-Date: Sat, 29 Aug 2026 18:21:05 +0000
-Message-ID: <557772.patch.05a4593a9d61@nixpkgs.nixlore.dev>
-In-Reply-To: <557772@nixpkgs.nixlore.dev>
-References: <557772@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workstyle: fix invalid unstable version scheme
+Date: Sat, 29 Aug 2026 18:21:27 +0000
+Message-ID: <557773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557772/commits/05a4593a9d61d858db177a9760ddbfa6ce6ae350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557773
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 As part of https://github.com/NixOS/nixpkgs/issues/541820
----
- pkgs/by-name/wv/wvdial/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/wv/wvdial/package.nix b/pkgs/by-name/wv/wvdial/package.nix
-index 89324e783570..d5675de12ded 100644
---- a/pkgs/by-name/wv/wvdial/package.nix
-+++ b/pkgs/by-name/wv/wvdial/package.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation {
-   pname = "wvdial";
--  version = "unstable-2016-06-15";
-+  version = "0-unstable-2016-06-15";
- 
-   src = fetchFromGitea {
-     domain = "gitea.osmocom.org";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557773
+base-commit: 36e49b2058559dc1dbfd337e8e84f344ce3c8af5
