@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nolight132" <nolight132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cobang: 2.7.2 -> 2.8.0
-Date: Sat, 29 Aug 2026 20:35:06 +0000
-Message-ID: <557523.merged.1788035706@nixpkgs.nixlore.dev>
-In-Reply-To: <557523@nixpkgs.nixlore.dev>
-References: <557523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vicinae: 0.27.1 -> 0.27.4
+Date: Sat, 29 Aug 2026 21:36:50 +0000
+Message-ID: <557555.c5465023485@nixpkgs.nixlore.dev>
+In-Reply-To: <557555@nixpkgs.nixlore.dev>
+References: <557555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557523
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557555#issuecomment-5465023485
+X-GitHub-Login: nolight132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfe5c2ca95c0cf31b28392d727fd6f06b586c029.
+@rycee Hi! Since you merged the previous Vicinae update, could you please take a look at this one too?
