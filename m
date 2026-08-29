@@ -1,27 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghstack: modernize
-Date: Sat, 29 Aug 2026 10:08:21 +0000
-Message-ID: <557075.c5461715622@nixpkgs.nixlore.dev>
-In-Reply-To: <557075@nixpkgs.nixlore.dev>
-References: <557075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asn: 0.81.0 -> 0.81.1
+Date: Sat, 29 Aug 2026 10:08:39 +0000
+Message-ID: <557208.merged.1787998119@nixpkgs.nixlore.dev>
+In-Reply-To: <557208@nixpkgs.nixlore.dev>
+References: <557208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557075#issuecomment-5461715622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557208
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 557075`
-Commit: `436400a6ee91af6512018c5e30a841fcbcc9e6fb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ghstack
+Merged into master as f96d62493ae67c696512fd22ae82c894647f89ad.
