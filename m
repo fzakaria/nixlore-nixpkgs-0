@@ -1,15 +1,54 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monkeys-audio: 13.25 -> 13.26
-Date: Sat, 29 Aug 2026 17:53:52 +0000
-Message-ID: <556708.merged.1788026032@nixpkgs.nixlore.dev>
-In-Reply-To: <556708@nixpkgs.nixlore.dev>
-References: <556708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] heroic{,-unwrapped}: 2.22.0 -> 2.22.1; gogdl: 1.2.1 -> 1.3.0
+Date: Sat, 29 Aug 2026 18:46:30 +0000
+Message-ID: <557030.c5464202502@nixpkgs.nixlore.dev>
+In-Reply-To: <557030@nixpkgs.nixlore.dev>
+References: <557030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556708
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557030#issuecomment-5464202502
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ca7b0864eb91ffc8fa3e1dce967b17a87e408a4.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 557030`
+Commit: [`ad31878ca538fb51416b2d32b6262223fabd6273`](https://github.com/NixOS/nixpkgs/commit/ad31878ca538fb51416b2d32b6262223fabd6273) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ad31878ca538fb51416b2d32b6262223fabd6273..pull/557030/head))
+Merge: [`3835fa833a1606e8c9b05a46f818496b3ac29c98`](https://github.com/NixOS/nixpkgs/commit/3835fa833a1606e8c9b05a46f818496b3ac29c98)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/33268970898/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- gogdl
+- heroic
+- heroic-unwrapped
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gogdl
+- heroic-unwrapped
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gogdl
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- gogdl
