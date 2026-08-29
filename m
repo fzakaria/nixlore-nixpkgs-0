@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atmos: 1.226.0 -> 1.227.0
-Date: Sat, 29 Aug 2026 20:40:47 +0000
-Message-ID: <557820.patch.8fce393c9c8d@nixpkgs.nixlore.dev>
-In-Reply-To: <557820@nixpkgs.nixlore.dev>
-References: <557820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kivy: fix builds on `aarch64-darwin`
+Date: Sat, 29 Aug 2026 20:41:53 +0000
+Message-ID: <557801.c5464773664@nixpkgs.nixlore.dev>
+In-Reply-To: <557801@nixpkgs.nixlore.dev>
+References: <557801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557820/commits/8fce393c9c8d7f30a4fd7958139d365bb6399054
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557801#issuecomment-5464773664
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/atmos/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Kivy now enables ANGLE by default on Darwin, so just add the ANGLE dependency and configure its include and library paths
 
-diff --git a/pkgs/by-name/at/atmos/package.nix b/pkgs/by-name/at/atmos/package.nix
-index b0ff1740c6c8..8a353d6406e1 100644
---- a/pkgs/by-name/at/atmos/package.nix
-+++ b/pkgs/by-name/at/atmos/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "atmos";
--  version = "1.226.0";
-+  version = "1.227.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloudposse";
-     repo = "atmos";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OAQ/LRzk49br+5qtHf/3v+L6WtK4itm7cSaYXwspbTo=";
-+    hash = "sha256-wFM7jLBEqKFCBSUIghTXbxPmlKHr/ZxAZN1izuTq7Co=";
+it builds just fine, dunno how to test it though
+
+```diff
+diff --git a/pkgs/development/python-modules/kivy/default.nix b/pkgs/development/python-modules/kivy/default.nix
+index ddf14b3be159..a974a21f7d86 100644
+--- a/pkgs/development/python-modules/kivy/default.nix
++++ b/pkgs/development/python-modules/kivy/default.nix
+@@ -15,6 +15,7 @@
+   SDL2_image,
+   SDL2_ttf,
+   SDL2_mixer,
++  angle,
+   withGstreamer ? true,
+   gst_all_1,
+   pygments,
+@@ -66,6 +67,9 @@ buildPythonPackage (finalAttrs: {
+     libx11
+     mtdev
+   ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    angle
++  ]
+   ++ lib.optionals withGstreamer (
+     with gst_all_1;
+     [
+@@ -102,6 +106,10 @@ buildPythonPackage (finalAttrs: {
+         "-I${lib.getInclude stdenv.cc.libcxx}/include/c++/v1"
+       ]
+     );
++  }
++  // lib.optionalAttrs stdenv.hostPlatform.isDarwin {
++    KIVY_ANGLE_INCLUDE_DIR = "${lib.getInclude angle}/include";
++    KIVY_ANGLE_LIB_DIR = "${lib.getLib angle}/lib";
    };
  
-   vendorHash = "sha256-Gs90dEuk2uq2MbT/05g4x73FPOmZhJjWBxLmxe37vlg=";
+   /*
+```
