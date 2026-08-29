@@ -1,98 +1,15 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] azurefox: init at 1.5.0
-Date: Sat, 29 Aug 2026 17:04:54 +0000
-Message-ID: <557752.patch.2384b261c38b@nixpkgs.nixlore.dev>
-In-Reply-To: <557752@nixpkgs.nixlore.dev>
-References: <557752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opl3bankeditor: 1.5.1-unstable-2026-07-24 -> 1.5.1-unstable-2026-08-28
+Date: Sat, 29 Aug 2026 17:05:10 +0000
+Message-ID: <557574.merged.1788023110@nixpkgs.nixlore.dev>
+In-Reply-To: <557574@nixpkgs.nixlore.dev>
+References: <557574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557752/commits/2384b261c38b6f1ae6a394a85625345485d8d693
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557574
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Azure situational awareness and management-plane reconnaissance tool
-
-https://github.com/TacoRocket/AzureFox
----
- pkgs/by-name/az/azurefox/package.nix | 70 ++++++++++++++++++++++++++++
- 1 file changed, 70 insertions(+)
- create mode 100644 pkgs/by-name/az/azurefox/package.nix
-
-diff --git a/pkgs/by-name/az/azurefox/package.nix b/pkgs/by-name/az/azurefox/package.nix
-new file mode 100644
-index 000000000000..4c46a8f7310b
---- /dev/null
-+++ b/pkgs/by-name/az/azurefox/package.nix
-@@ -0,0 +1,70 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "azurefox";
-+  version = "1.5.0";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "TacoRocket";
-+    repo = "AzureFox";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Uyw5+tD/+jucgKKihBeVP0AJY7hUf0Sk2776rbTTrRE=";
-+  };
-+
-+  pythonRelaxDeps = true;
-+
-+  build-system = with python3Packages; [ setuptools ];
-+
-+  dependencies = with python3Packages; [
-+    azure-identity
-+    azure-keyvault-secrets
-+    azure-mgmt-apimanagement
-+    azure-mgmt-authorization
-+    azure-mgmt-automation
-+    azure-mgmt-compute
-+    azure-mgmt-containerregistry
-+    azure-mgmt-containerservice
-+    azure-mgmt-keyvault
-+    azure-mgmt-mysqlflexibleservers
-+    azure-mgmt-network
-+    azure-mgmt-postgresqlflexibleservers
-+    azure-mgmt-resource
-+    azure-mgmt-resource-deployments
-+    azure-mgmt-resource-subscriptions
-+    azure-mgmt-sql
-+    azure-mgmt-storage
-+    azure-mgmt-web
-+    certifi
-+    pydantic
-+    pyyaml
-+    rich
-+    six
-+    typer
-+  ];
-+
-+  nativeCheckInputs = with python3Packages; [
-+    pytest-cov-stub
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "azurefox" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Azure situational awareness and management-plane reconnaissance tool";
-+    homepage = "https://github.com/TacoRocket/AzureFox";
-+    changelog = "https://github.com/TacoRocket/AzureFox/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "azurefox";
-+  };
-+})
+Merged into master as 326ae1f01fa4220e93de0fd9bc79ece273ca56cc.
