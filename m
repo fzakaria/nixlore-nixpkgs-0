@@ -1,47 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.deepspeed: 0.19.5 -> 0.19.6
-Date: Sat, 29 Aug 2026 18:37:59 +0000
-Message-ID: <557615.c5464164646@nixpkgs.nixlore.dev>
-In-Reply-To: <557615@nixpkgs.nixlore.dev>
-References: <557615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex: 0.149.0 -> 0.151.0
+Date: Sat, 29 Aug 2026 18:42:26 +0000
+Message-ID: <557695.r5058868782@nixpkgs.nixlore.dev>
+In-Reply-To: <557695@nixpkgs.nixlore.dev>
+References: <557695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557615#issuecomment-5464164646
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557695#pullrequestreview-5058868782
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 557615`
-Commit: `f69fec58dae1ae9c24e641e366a03f28ff5d41f3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.deepspeed
-- python314Packages.deepspeed
-- seagoat
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.deepspeed
-- python314Packages.deepspeed
-- seagoat
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.deepspeed
-- python314Packages.deepspeed
-- seagoat
+Reviewed-by: delafthi <delafthi@users.noreply.github.com>
