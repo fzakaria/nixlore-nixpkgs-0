@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.exercism-cli-fish-wrapper: 0-unstable-2026-08-17 -> 0-unstable-2026-08-22
-Date: Sat, 29 Aug 2026 20:37:28 +0000
-Message-ID: <557818.patch.ad7783de5af4@nixpkgs.nixlore.dev>
-In-Reply-To: <557818@nixpkgs.nixlore.dev>
-References: <557818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] digilent: init waveforms and adept
+Date: Sat, 29 Aug 2026 20:38:10 +0000
+Message-ID: <557780.rc3887623651@nixpkgs.nixlore.dev>
+In-Reply-To: <557780.patch.79dc4ce5d359@nixpkgs.nixlore.dev>
+References: <557780@nixpkgs.nixlore.dev> <557780.patch.79dc4ce5d359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557818/commits/ad7783de5af4cc73c0d154798eca93eac284a7e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557780#discussion_r3887623651
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/di/digilent-waveforms/package.nix b/pkgs/by-name/di/digilent-waveforms/package.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +  };
+> +
+> +  package = stdenv.mkDerivation {
+> +    pname = "digilent-waveforms";
+> +    version = "3.25.1";
+> +
+> +    src =
+> +      srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
 
-diff --git a/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix b/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
-index b2deb43d65ef..6a1991e889ae 100644
---- a/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
-+++ b/pkgs/shells/fish/plugins/exercism-cli-fish-wrapper.nix
-@@ -6,13 +6,13 @@
- }:
- buildFishPlugin {
-   pname = "exercism-cli-fish-wrapper";
--  version = "0-unstable-2026-08-17";
-+  version = "0-unstable-2026-08-22";
- 
-   src = fetchFromGitHub {
-     owner = "glennj";
-     repo = "exercism-cli-fish-wrapper";
--    rev = "6d9cda3e69595ec97afd812565c97ebce185e779";
--    hash = "sha256-F+4Y6U/0S3uTsxiDg+ECY7lewPO7ferwbY1HL0ZXMck=";
-+    rev = "bcc457733870bb0bd8fad05afe9fced7f3819418";
-+    hash = "sha256-knodDw+j4jgKyEMQjL5mBE9Uj2ODrzD4hr3DioA438I=";
-   };
- 
-   passthru.updateScript = unstableGitUpdater { };
+And there finalAttrs
+```suggestion
+let
+  version = "3.25.1";
+  srcs = {
+    x86_64-linux = fetchurl {
+      url = "https://files.digilent.com/Software/Waveforms/${version}/digilent.waveforms_${version}_amd64.deb";
+      hash = "sha256-0peaq3JskgKkihxdKzFFMVExccC2L6Lyou3NKSAnJ9M=";
+    };
+
+    aarch64-linux = fetchurl {
+      url = "https://files.digilent.com/Software/Waveforms/${version}/digilent.waveforms_${version}_arm64.deb";
+      hash = "sha256-FP/EUD9znoepV+82P5lPVE5Jt33sxOPvS7ysODLIA0U=";
+    };
+  };
+
+  package = stdenv.mkDerivation {
+    pname = "digilent-waveforms";
+    inherit version;
+
+    src =
+      srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+```
