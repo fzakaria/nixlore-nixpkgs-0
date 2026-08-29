@@ -1,44 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ricochet-refresh: 3.0.39 -> 3.0.45; fix tor not found at runtime
-Date: Sat, 29 Aug 2026 01:57:56 +0000
-Message-ID: <557579.c5459649348@nixpkgs.nixlore.dev>
-In-Reply-To: <557579@nixpkgs.nixlore.dev>
-References: <557579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafx2: modernize
+Date: Sat, 29 Aug 2026 01:58:16 +0000
+Message-ID: <557582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557579#issuecomment-5459649348
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557582
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Part of https://github.com/NixOS/nixpkgs/issues/178468 + https://github.com/NixOS/nixpkgs/issues/205690
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+## Things done
 
-Command: `nixpkgs-review pr 557579`
-Commit: [`38e334f8c7529058ce483edfe52e73013d511966`](https://github.com/NixOS/nixpkgs/commit/38e334f8c7529058ce483edfe52e73013d511966) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/38e334f8c7529058ce483edfe52e73013d511966..pull/557579/head))
-Merge: [`4e92b2ded1fb30cc264149e1b7e339c55fd0188b`](https://github.com/NixOS/nixpkgs/commit/4e92b2ded1fb30cc264149e1b7e339c55fd0188b)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @AhmedAmrNabil (43810060)
-Logs: https://github.com/AhmedAmrNabil/nixpkgs-review-gha/actions/runs/33227475413/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- ricochet-refresh
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- ricochet-refresh
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/557582
+base-commit: 84becc1d265162222713e291ed9c976dc933414c
