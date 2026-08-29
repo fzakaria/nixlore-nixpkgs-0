@@ -1,29 +1,24 @@
-From: "sedlund" <sedlund@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rgrc: 0.6.20 -> 0.6.30
-Date: Sat, 29 Aug 2026 16:31:23 +0000
-Message-ID: <557717.r5058610241@nixpkgs.nixlore.dev>
-In-Reply-To: <557717@nixpkgs.nixlore.dev>
-References: <557717@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.aioprometheus: unstable-2023-03-14 -> 22.5.0-unstable-2023-12-27
+Date: Sat, 29 Aug 2026 16:31:40 +0000
+Message-ID: <557743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557717#pullrequestreview-5058610241
-X-GitHub-Login: sedlund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557743
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #546859.
 
-Codex:
-• Tested the cached nixpkgs-update build for rgrc 0.6.30.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-  PASS:
-  - Binary exists and runs
-  - `rgrc --version` reports 0.6.30
-  - `rgrc --help` succeeds
-  - `-c conf.df` works with piped input
-  - `-c conf.df COMMAND` exec mode works
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Verified: @sedlund
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-Reviewed-by: sedlund <sedlund@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557743
+base-commit: 79fd4ce28e36c32c31357309622d2dfadd06db52
