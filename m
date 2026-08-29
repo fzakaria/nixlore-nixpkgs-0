@@ -1,53 +1,66 @@
-From: "AhmedAmrNabil" <AhmedAmrNabil@users.noreply.github.com>
+From: "AhmedAmrNabil" <ahmedamr24680@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ricochet-refresh: 3.0.39 -> 3.0.45; fix tor not found at runtime
-Date: Sat, 29 Aug 2026 01:50:02 +0000
-Message-ID: <557579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ricochet-refresh: 3.0.39 -> 3.0.45; fix tor not found at runtime; use system fmt library
+Date: Sat, 29 Aug 2026 01:50:03 +0000
+Message-ID: <557579.patch.0213be971e85@nixpkgs.nixlore.dev>
+In-Reply-To: <557579@nixpkgs.nixlore.dev>
+References: <557579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557579/commits/0213be971e85ac4c9d16653dc43f67648e2d4124
 X-GitHub-Login: AhmedAmrNabil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps ricochet-refresh from 3.0.39 to 3.0.45, fixes a runtime error where tor could not be found, and switches from the vendored fmt library submodule to nixpkgs' fmt_9.
-
-This work is done as part of Summer of Nix 2026.
-
-- Ref: https://github.com/ngi-nix/projects/issues/746
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557579
-base-commit: ac8eab48c016ccd6923b191a245e436170b55cd8
+ pkgs/by-name/ri/ricochet-refresh/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ri/ricochet-refresh/package.nix b/pkgs/by-name/ri/ricochet-refresh/package.nix
+index 83e05cccc2df..c0ff2a09d0ef 100644
+--- a/pkgs/by-name/ri/ricochet-refresh/package.nix
++++ b/pkgs/by-name/ri/ricochet-refresh/package.nix
+@@ -8,18 +8,20 @@
+   protobuf_21,
+   pkg-config,
+   cmake,
++  tor,
++  fmt_9,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ricochet-refresh";
+-  version = "3.0.39";
++  version = "3.0.45";
+ 
+   src = fetchFromGitHub {
+     owner = "blueprint-freespeech";
+     repo = "ricochet-refresh";
+     tag = "v${finalAttrs.version}-release";
+     fetchSubmodules = true;
+-    hash = "sha256-bKleUuR3dnvZETnMx7FSpVflPB8rcijMhJbuH/MuTWE=";
++    hash = "sha256-zfQF7DT+RSpD/uquknywaogq51i/lCXfmyDaKE9HjRk=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/src";
+@@ -35,6 +37,7 @@ stdenv.mkDerivation (finalAttrs: {
+       qtwayland
+     ])
+     ++ [
++      fmt_9
+       openssl
+       protobuf_21
+     ];
+@@ -53,7 +56,11 @@ stdenv.mkDerivation (finalAttrs: {
+   # https://github.com/blueprint-freespeech/ricochet-refresh/blob/main/BUILDING.md
+   cmakeFlags = [
+     (lib.cmakeBool "RICOCHET_REFRESH_INSTALL_DESKTOP" true)
+-    (lib.cmakeBool "USE_SUBMODULE_FMT" true)
++    (lib.cmakeBool "USE_SUBMODULE_FMT" false)
++  ];
++
++  qtWrapperArgs = [
++    "--prefix PATH : ${lib.makeBinPath [ tor ]}"
+   ];
+ 
+   meta = {
