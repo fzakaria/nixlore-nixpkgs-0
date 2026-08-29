@@ -1,22 +1,19 @@
 From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib.extendMkDerivation: provide cumulation attribute and optimise
-Date: Sat, 29 Aug 2026 00:09:18 +0000
-Message-ID: <556984.rc3884817706@nixpkgs.nixlore.dev>
-In-Reply-To: <556984.patch.09f1110def8d@nixpkgs.nixlore.dev>
-References: <556984@nixpkgs.nixlore.dev> <556984.patch.09f1110def8d@nixpkgs.nixlore.dev>
+Date: Sat, 29 Aug 2026 00:12:56 +0000
+Message-ID: <556984.r5055967601@nixpkgs.nixlore.dev>
+In-Reply-To: <556984@nixpkgs.nixlore.dev>
+References: <556984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556984#discussion_r3884817706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556984#pullrequestreview-5055967601
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/customisation.nix b/lib/customisation.nix
-> @@ -904,8 +904,10 @@ rec {
->              final:
->              let
->                previous = if isFunction fpargs then fpargs final else fpargs;
-> +              background =
+Changes requested.
 
-This doesn't need a `let` variable, it can just be in parentheses. Saves memory.
+Unsure about this. Mutli-layered extendMkDerivation is uncommon in-tree. If you take a look at the eval stats, they primarily get worse, and I expect the only improvements to be from the initial few commits.
+
+If we instead did this with another function (`reExtendMkDerivation`), then it would be usable in key places without causing regressions for single extensions.
