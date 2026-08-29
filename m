@@ -1,525 +1,128 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "betmut" <betmut@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] terraform: move to pkgs/by-name
-Date: Sat, 29 Aug 2026 08:04:42 +0000
-Message-ID: <557625.patch.f2cee69a5687@nixpkgs.nixlore.dev>
-In-Reply-To: <557625@nixpkgs.nixlore.dev>
-References: <557625@nixpkgs.nixlore.dev>
+Subject: mesa: No EGL / GL configurations available across GPU terminals (Kitty, Ghostty, Alacritty) on Intel Broadwell
+Date: Sat, 29 Aug 2026 08:05:40 +0000
+Message-ID: <557626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557625/commits/f2cee69a5687797b81c19c197a0771c8774560a7
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557626
+X-GitHub-Login: betmut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform/default.nix  | 207 ------------------
- .../terraform/provider-path-0_15.patch        |  24 --
- pkgs/by-name/te/terraform/package.nix         | 207 ++++++++++++++++++
- .../te/terraform/provider-path-0_15.patch     |  24 ++
- pkgs/top-level/all-packages.nix               |   2 -
- 5 files changed, 231 insertions(+), 233 deletions(-)
- delete mode 100644 pkgs/applications/networking/cluster/terraform/default.nix
- delete mode 100644 pkgs/applications/networking/cluster/terraform/provider-path-0_15.patch
- create mode 100644 pkgs/by-name/te/terraform/package.nix
- create mode 100644 pkgs/by-name/te/terraform/provider-path-0_15.patch
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-deleted file mode 100644
-index 57505ea009ea..000000000000
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ /dev/null
-@@ -1,207 +0,0 @@
--{
--  stdenv,
--  lib,
--  buildGoModule,
--  fetchFromGitHub,
--  makeWrapper,
--  coreutils,
--  runCommand,
--  runtimeShell,
--  writeText,
--  terraform-providers,
--  installShellFiles,
--}:
--
--let
--  package = buildGoModule rec {
--    pname = "terraform";
--    version = "1.16.0";
--
--    src = fetchFromGitHub {
--      owner = "hashicorp";
--      repo = "terraform";
--      rev = "v${version}";
--      hash = "sha256-zVBnNDxQcN5mmqWBZQjeGXZDmWXNS4xrnimVc7TBgNc=";
--    };
--
--    vendorHash = "sha256-qcP6QJdq8l9S2wRJPANqanEu95qmb09BVpLjwJ95peM=";
--
--    patches = [ ./provider-path-0_15.patch ];
--
--    # Set CGO_ENABLED based on platform:
--    # - Linux: CGO_ENABLED=0 for static linking (avoids LTO plugin issues)
--    # - Darwin: CGO_ENABLED=1 to avoid DNS resolution issues
--    # See: https://github.com/hashicorp/terraform/blob/main/BUILDING.md
--    env.CGO_ENABLED = if stdenv.hostPlatform.isDarwin then "1" else "0";
--
--    ldflags = [
--      "-s"
--      "-w"
--      "-X 'github.com/hashicorp/terraform/version.dev=no'"
--    ];
--
--    postPatch = ''
--      # Between go 1.23 and 1.24 the following GODEBUG setting was removed, and a new
--      # similar one was added.
--      # https://github.com/golang/go/issues/72111
--      # The setting is configured upstream due to the following timeouts caused by
--      # the TLS handshake using post-quantum crypto with servers that don't support it
--      # https://tldr.fail/
--      substituteInPlace go.mod \
--        --replace-quiet 'godebug tlskyber=0' 'godebug tlsmlkem=0'
--    '';
--    postConfigure = ''
--      # speakeasy hardcodes /bin/stty https://github.com/bgentry/speakeasy/issues/22
--      substituteInPlace vendor/github.com/bgentry/speakeasy/speakeasy_unix.go \
--        --replace-fail "/bin/stty" "${coreutils}/bin/stty"
--    '';
--
--    nativeBuildInputs = [ installShellFiles ];
--
--    postInstall = ''
--      # https://github.com/posener/complete/blob/9a4745ac49b29530e07dc2581745a218b646b7a3/cmd/install/bash.go#L8
--      installShellCompletion --bash --name terraform <(echo complete -C terraform terraform)
--    '';
--
--    preCheck = ''
--      export HOME=$TMPDIR
--      export TF_SKIP_REMOTE_TESTS=1
--    '';
--
--    subPackages = [ "." ];
--
--    passthru = {
--      inherit plugins;
--      tests = { inherit terraform_plugins_test; };
--    };
--
--    meta = {
--      description = "Tool for building, changing, and versioning infrastructure";
--      homepage = "https://www.terraform.io/";
--      changelog = "https://github.com/hashicorp/terraform/blob/v${version}/CHANGELOG.md";
--      license = lib.licenses.bsl11;
--      maintainers = with lib.maintainers; [
--        Chili-Man
--        kalbasit
--        timstott
--        zimbatm
--        zowoq
--        techknowlogick
--        qjoly
--      ];
--      mainProgram = "terraform";
--    };
--  };
--
--  terraform_plugins_test =
--    let
--      mainTf = writeText "main.tf" ''
--        resource "random_id" "test" {}
--      '';
--      terraform = (pluggable package).withPlugins (p: [ p.hashicorp_random ]);
--      test = runCommand "terraform-plugin-test" { buildInputs = [ terraform ]; } ''
--        set -e
--        # make it fail outside of sandbox
--        export HTTP_PROXY=http://127.0.0.1:0 HTTPS_PROXY=https://127.0.0.1:0
--        cp ${mainTf} main.tf
--        terraform init
--        touch $out
--      '';
--    in
--    test;
--
--  pluggable =
--    terraform:
--    let
--      withPlugins =
--        plugins:
--        let
--          actualPlugins = plugins terraform.plugins;
--
--          # Wrap PATH of plugins propagatedBuildInputs, plugins may have runtime dependencies on external binaries
--          wrapperInputs = lib.unique (
--            lib.flatten (lib.catAttrs "propagatedBuildInputs" (builtins.filter (x: x != null) actualPlugins))
--          );
--
--          passthru = {
--            withPlugins = newplugins: withPlugins (x: newplugins x ++ actualPlugins);
--            full = withPlugins (p: lib.filter lib.isDerivation (lib.attrValues p.actualProviders));
--
--            # Expose wrappers around the override* functions of the terraform
--            # derivation.
--            #
--            # Note that this does not behave as anyone would expect if plugins
--            # are specified. The overrides are not on the user-visible wrapper
--            # derivation but instead on the function application that eventually
--            # generates the wrapper. This means:
--            #
--            # 1. When using overrideAttrs, only `passthru` attributes will
--            #    become visible on the wrapper derivation. Other overrides that
--            #    modify the derivation *may* still have an effect, but it can be
--            #    difficult to follow.
--            #
--            # 2. Other overrides may work if they modify the terraform
--            #    derivation, or they may have no effect, depending on what
--            #    exactly is being changed.
--            #
--            # 3. Specifying overrides on the wrapper is unsupported.
--            #
--            # See nixpkgs#158620 for details.
--            overrideDerivation = f: (pluggable (terraform.overrideDerivation f)).withPlugins plugins;
--            overrideAttrs = f: (pluggable (terraform.overrideAttrs f)).withPlugins plugins;
--            override = x: (pluggable (terraform.override x)).withPlugins plugins;
--          };
--        in
--        # Don't bother wrapping unless we actually have plugins, since the wrapper will stop automatic downloading
--        # of plugins, which might be counterintuitive if someone just wants a vanilla Terraform.
--        if actualPlugins == [ ] then
--          terraform.overrideAttrs (orig: {
--            passthru = orig.passthru // passthru;
--          })
--        else
--          lib.appendToName "with-plugins" (
--            stdenv.mkDerivation {
--              inherit (terraform) meta pname version;
--              nativeBuildInputs = [ makeWrapper ];
--
--              # Expose the passthru set with the override functions
--              # defined above, as well as any passthru values already
--              # set on `terraform` at this point (relevant in case a
--              # user overrides attributes).
--              passthru = terraform.passthru // passthru;
--
--              buildCommand = ''
--                # Create wrappers for terraform plugins because Terraform only
--                # walks inside of a tree of files.
--                for providerDir in ${toString actualPlugins}
--                do
--                  for file in $(find $providerDir/libexec/terraform-providers -type f)
--                  do
--                    relFile=''${file#$providerDir/}
--                    mkdir -p $out/$(dirname $relFile)
--                    cat <<WRAPPER > $out/$relFile
--                #!${runtimeShell}
--                exec "$file" "$@"
--                WRAPPER
--                    chmod +x $out/$relFile
--                  done
--                done
--
--                # Create a wrapper for terraform to point it to the plugins dir.
--                mkdir -p $out/bin/
--                makeWrapper "${terraform}/bin/terraform" "$out/bin/terraform" \
--                  --set NIX_TERRAFORM_PLUGIN_DIR $out/libexec/terraform-providers \
--                  --prefix PATH : "${lib.makeBinPath wrapperInputs}"
--              '';
--            }
--          );
--    in
--    withPlugins (_: [ ]);
--
--  plugins = removeAttrs terraform-providers [
--    "override"
--    "overrideDerivation"
--    "recurseForDerivations"
--  ];
--in
--pluggable package
-diff --git a/pkgs/applications/networking/cluster/terraform/provider-path-0_15.patch b/pkgs/applications/networking/cluster/terraform/provider-path-0_15.patch
-deleted file mode 100644
-index c98cb8c2d56f..000000000000
---- a/pkgs/applications/networking/cluster/terraform/provider-path-0_15.patch
-+++ /dev/null
-@@ -1,24 +0,0 @@
--diff -Naur terraform.old/internal/command/init_run.go terraform.new/internal/command/init_run.go
----- terraform.old/internal/command/init_run.go
--+++ terraform.new/internal/command/init_run.go
--@@ -6,6 +6,7 @@
-- import (
-- 	"errors"
-- 	"fmt"
--+	"os"
-- 	"strings"
-- 
-- 	"github.com/hashicorp/hcl/v2"
--@@ -76,6 +77,11 @@
-- 	if c.forceInitCopy {
-- 		c.migrateState = true
-- 	}
-- 
--+	val, ok := os.LookupEnv("NIX_TERRAFORM_PLUGIN_DIR")
--+	if ok {
--+		initArgs.PluginPath = append(initArgs.PluginPath, val)
--+	}
--+
-- 	if len(initArgs.PluginPath) > 0 {
-- 		c.pluginPath = initArgs.PluginPath
-- 	}
-diff --git a/pkgs/by-name/te/terraform/package.nix b/pkgs/by-name/te/terraform/package.nix
-new file mode 100644
-index 000000000000..57505ea009ea
---- /dev/null
-+++ b/pkgs/by-name/te/terraform/package.nix
-@@ -0,0 +1,207 @@
-+{
-+  stdenv,
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  coreutils,
-+  runCommand,
-+  runtimeShell,
-+  writeText,
-+  terraform-providers,
-+  installShellFiles,
-+}:
-+
-+let
-+  package = buildGoModule rec {
-+    pname = "terraform";
-+    version = "1.16.0";
-+
-+    src = fetchFromGitHub {
-+      owner = "hashicorp";
-+      repo = "terraform";
-+      rev = "v${version}";
-+      hash = "sha256-zVBnNDxQcN5mmqWBZQjeGXZDmWXNS4xrnimVc7TBgNc=";
-+    };
-+
-+    vendorHash = "sha256-qcP6QJdq8l9S2wRJPANqanEu95qmb09BVpLjwJ95peM=";
-+
-+    patches = [ ./provider-path-0_15.patch ];
-+
-+    # Set CGO_ENABLED based on platform:
-+    # - Linux: CGO_ENABLED=0 for static linking (avoids LTO plugin issues)
-+    # - Darwin: CGO_ENABLED=1 to avoid DNS resolution issues
-+    # See: https://github.com/hashicorp/terraform/blob/main/BUILDING.md
-+    env.CGO_ENABLED = if stdenv.hostPlatform.isDarwin then "1" else "0";
-+
-+    ldflags = [
-+      "-s"
-+      "-w"
-+      "-X 'github.com/hashicorp/terraform/version.dev=no'"
-+    ];
-+
-+    postPatch = ''
-+      # Between go 1.23 and 1.24 the following GODEBUG setting was removed, and a new
-+      # similar one was added.
-+      # https://github.com/golang/go/issues/72111
-+      # The setting is configured upstream due to the following timeouts caused by
-+      # the TLS handshake using post-quantum crypto with servers that don't support it
-+      # https://tldr.fail/
-+      substituteInPlace go.mod \
-+        --replace-quiet 'godebug tlskyber=0' 'godebug tlsmlkem=0'
-+    '';
-+    postConfigure = ''
-+      # speakeasy hardcodes /bin/stty https://github.com/bgentry/speakeasy/issues/22
-+      substituteInPlace vendor/github.com/bgentry/speakeasy/speakeasy_unix.go \
-+        --replace-fail "/bin/stty" "${coreutils}/bin/stty"
-+    '';
-+
-+    nativeBuildInputs = [ installShellFiles ];
-+
-+    postInstall = ''
-+      # https://github.com/posener/complete/blob/9a4745ac49b29530e07dc2581745a218b646b7a3/cmd/install/bash.go#L8
-+      installShellCompletion --bash --name terraform <(echo complete -C terraform terraform)
-+    '';
-+
-+    preCheck = ''
-+      export HOME=$TMPDIR
-+      export TF_SKIP_REMOTE_TESTS=1
-+    '';
-+
-+    subPackages = [ "." ];
-+
-+    passthru = {
-+      inherit plugins;
-+      tests = { inherit terraform_plugins_test; };
-+    };
-+
-+    meta = {
-+      description = "Tool for building, changing, and versioning infrastructure";
-+      homepage = "https://www.terraform.io/";
-+      changelog = "https://github.com/hashicorp/terraform/blob/v${version}/CHANGELOG.md";
-+      license = lib.licenses.bsl11;
-+      maintainers = with lib.maintainers; [
-+        Chili-Man
-+        kalbasit
-+        timstott
-+        zimbatm
-+        zowoq
-+        techknowlogick
-+        qjoly
-+      ];
-+      mainProgram = "terraform";
-+    };
-+  };
-+
-+  terraform_plugins_test =
-+    let
-+      mainTf = writeText "main.tf" ''
-+        resource "random_id" "test" {}
-+      '';
-+      terraform = (pluggable package).withPlugins (p: [ p.hashicorp_random ]);
-+      test = runCommand "terraform-plugin-test" { buildInputs = [ terraform ]; } ''
-+        set -e
-+        # make it fail outside of sandbox
-+        export HTTP_PROXY=http://127.0.0.1:0 HTTPS_PROXY=https://127.0.0.1:0
-+        cp ${mainTf} main.tf
-+        terraform init
-+        touch $out
-+      '';
-+    in
-+    test;
-+
-+  pluggable =
-+    terraform:
-+    let
-+      withPlugins =
-+        plugins:
-+        let
-+          actualPlugins = plugins terraform.plugins;
-+
-+          # Wrap PATH of plugins propagatedBuildInputs, plugins may have runtime dependencies on external binaries
-+          wrapperInputs = lib.unique (
-+            lib.flatten (lib.catAttrs "propagatedBuildInputs" (builtins.filter (x: x != null) actualPlugins))
-+          );
-+
-+          passthru = {
-+            withPlugins = newplugins: withPlugins (x: newplugins x ++ actualPlugins);
-+            full = withPlugins (p: lib.filter lib.isDerivation (lib.attrValues p.actualProviders));
-+
-+            # Expose wrappers around the override* functions of the terraform
-+            # derivation.
-+            #
-+            # Note that this does not behave as anyone would expect if plugins
-+            # are specified. The overrides are not on the user-visible wrapper
-+            # derivation but instead on the function application that eventually
-+            # generates the wrapper. This means:
-+            #
-+            # 1. When using overrideAttrs, only `passthru` attributes will
-+            #    become visible on the wrapper derivation. Other overrides that
-+            #    modify the derivation *may* still have an effect, but it can be
-+            #    difficult to follow.
-+            #
-+            # 2. Other overrides may work if they modify the terraform
-+            #    derivation, or they may have no effect, depending on what
-+            #    exactly is being changed.
-+            #
-+            # 3. Specifying overrides on the wrapper is unsupported.
-+            #
-+            # See nixpkgs#158620 for details.
-+            overrideDerivation = f: (pluggable (terraform.overrideDerivation f)).withPlugins plugins;
-+            overrideAttrs = f: (pluggable (terraform.overrideAttrs f)).withPlugins plugins;
-+            override = x: (pluggable (terraform.override x)).withPlugins plugins;
-+          };
-+        in
-+        # Don't bother wrapping unless we actually have plugins, since the wrapper will stop automatic downloading
-+        # of plugins, which might be counterintuitive if someone just wants a vanilla Terraform.
-+        if actualPlugins == [ ] then
-+          terraform.overrideAttrs (orig: {
-+            passthru = orig.passthru // passthru;
-+          })
-+        else
-+          lib.appendToName "with-plugins" (
-+            stdenv.mkDerivation {
-+              inherit (terraform) meta pname version;
-+              nativeBuildInputs = [ makeWrapper ];
-+
-+              # Expose the passthru set with the override functions
-+              # defined above, as well as any passthru values already
-+              # set on `terraform` at this point (relevant in case a
-+              # user overrides attributes).
-+              passthru = terraform.passthru // passthru;
-+
-+              buildCommand = ''
-+                # Create wrappers for terraform plugins because Terraform only
-+                # walks inside of a tree of files.
-+                for providerDir in ${toString actualPlugins}
-+                do
-+                  for file in $(find $providerDir/libexec/terraform-providers -type f)
-+                  do
-+                    relFile=''${file#$providerDir/}
-+                    mkdir -p $out/$(dirname $relFile)
-+                    cat <<WRAPPER > $out/$relFile
-+                #!${runtimeShell}
-+                exec "$file" "$@"
-+                WRAPPER
-+                    chmod +x $out/$relFile
-+                  done
-+                done
-+
-+                # Create a wrapper for terraform to point it to the plugins dir.
-+                mkdir -p $out/bin/
-+                makeWrapper "${terraform}/bin/terraform" "$out/bin/terraform" \
-+                  --set NIX_TERRAFORM_PLUGIN_DIR $out/libexec/terraform-providers \
-+                  --prefix PATH : "${lib.makeBinPath wrapperInputs}"
-+              '';
-+            }
-+          );
-+    in
-+    withPlugins (_: [ ]);
-+
-+  plugins = removeAttrs terraform-providers [
-+    "override"
-+    "overrideDerivation"
-+    "recurseForDerivations"
-+  ];
-+in
-+pluggable package
-diff --git a/pkgs/by-name/te/terraform/provider-path-0_15.patch b/pkgs/by-name/te/terraform/provider-path-0_15.patch
-new file mode 100644
-index 000000000000..c98cb8c2d56f
---- /dev/null
-+++ b/pkgs/by-name/te/terraform/provider-path-0_15.patch
-@@ -0,0 +1,24 @@
-+diff -Naur terraform.old/internal/command/init_run.go terraform.new/internal/command/init_run.go
-+--- terraform.old/internal/command/init_run.go
-++++ terraform.new/internal/command/init_run.go
-+@@ -6,6 +6,7 @@
-+ import (
-+ 	"errors"
-+ 	"fmt"
-++	"os"
-+ 	"strings"
-+ 
-+ 	"github.com/hashicorp/hcl/v2"
-+@@ -76,6 +77,11 @@
-+ 	if c.forceInitCopy {
-+ 		c.migrateState = true
-+ 	}
-+ 
-++	val, ok := os.LookupEnv("NIX_TERRAFORM_PLUGIN_DIR")
-++	if ok {
-++		initArgs.PluginPath = append(initArgs.PluginPath, val)
-++	}
-++
-+ 	if len(initArgs.PluginPath) > 0 {
-+ 		c.pluginPath = initArgs.PluginPath
-+ 	}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ab810d4572b4..4d71c28f9b71 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -10642,8 +10642,6 @@ with pkgs;
-     hasktags = haskellPackages.hasktags;
-   };
- 
--  terraform = callPackage ../applications/networking/cluster/terraform { };
--
-   terraform-providers = recurseIntoAttrs (
-     callPackage ../applications/networking/cluster/terraform-providers { }
-   );
+- Unstable (26.11)
+
+### Describe the bug
+
+Following a system upgrade from commit ffb3c9b (2026-08-19) to 9fbb54b (2026-08-26),  widely used GPU-accelerated terminals such as alacritty, ghostty, and kitty fail to start due to missing or invalid EGL / GL configurations.
+
+This affects multiple distinct windowing and rendering stacks:
+
+1. Kitty (GLFW / EGL): EGL: No EGLConfigs returned / Failed to find a suitable EGLConfig
+2. Ghostty (GTK4 / libadwaita / EGL): warning(gtk_ghostty_surface): failed to make GL context current: No EGL configuration available
+3. Alacritty (Winit / glutin / GL): Error: "failed to find suitable GL configuration."
+
+While glxinfo and eglinfo verify that Mesa 26.2.1 is loaded and recognizes the Intel HD Graphics 6000 (BDW GT3) device, client applications attempting to query or bind EGL configurations fail across the board. Rolling back to system generation 36 (ffb3c9b) completely resolves the issue.
+
+### Steps to reproduce
+
+1. Update NixOS to a generation based on 26.11.20260826.9fbb54b (e.g., kernel 6.18.46).
+
+2. Attempt to launch any GPU-accelerated terminal (kitty, ghostty, alacritty) [launched in vscode terminal].
+
+3. Applications terminate immediately at context creation.
+
+### Expected behaviour
+
+Mesa should provide valid EGL/GL configurations to client applications, allowing GPU-accelerated terminals to initialize and create windows normally.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+Kitty error output:
+
+$kitty
+[0.547] [glfw error 65542]: EGL: No EGLConfigs returned
+[0.547] [glfw error 65545]: EGL: Failed to find a suitable EGLConfig
+[0.605] Traceback (most recent call last):
+  File "/nix/store/6lv0hrjw5kvl8dkvkcnc4cfalhzfxplx-kitty-0.48.2/bin/../lib/kitty/kitty/main.py", line 618, in main
+    kitty_main(called_from_panel)
+  ...
+  File "/nix/store/6lv0hrjw5kvl8dkvkcnc4cfalhzfxplx-kitty-0.48.2/bin/../lib/kitty/kitty/main.py", line 310, in _run_app
+    window_id = create_os_window(...)
+OSError: Failed to create GLFWwindow. This usually happens because of old/broken OpenGL drivers. kitty requires working OpenGL 3.1 drivers.
+
+$ glxinfo | grep "OpenGL version" 
+OpenGL version string: 4.6 (Compatibility Profile) Mesa 26.2.1 
+
+# Snippet from eglinfo
+EGL API version: 1.5
+EGL vendor string: Mesa Project
+OpenGL core profile vendor: Intel
+OpenGL core profile renderer: Mesa Intel(R) HD Graphics 6000 (BDW GT3)
+OpenGL core profile version: 4.6 (Core Profile) Mesa 26.2.1
+
+# output from ghostty
+$ghostty
+info: renderer=renderer.generic.Renderer(renderer.OpenGL)
+info(gtk): GTK version build=4.22.4 runtime=4.22.4
+warning(gtk_ghostty_surface): failed to make GL context current: No EGL configuration available
+warning(gtk_ghostty_surface): this error is almost always due to a library, driver, or GTK issue
+
+# output from alacritty
+$alacritty
+Error: "failed to find suitable GL configuration."
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.18.46-xanmod1, NixOS, 26.11 (Zokor), 26.11.20260826.9fbb54b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.95.2
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/mathewelhans/.config/nix/nix.conf:/nix/store/ql1cb04k3igq2d21wr17j4slxsr2kh7z-stylix-kde-config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/mathewelhans/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/mathewelhans/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/mathewelhans/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/0fc8mbpkqyva029x47v3y4zbmbf4bkzl-lix-2.95.2/share`
+ - nixpkgs: `/nix/store/ww3132d3ajq53n9xx2s8mic73jk91j4r-source`
+
+### Notify maintainers
+@K900  @vcunat 
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/557626
