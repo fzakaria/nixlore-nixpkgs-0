@@ -1,21 +1,17 @@
-From: "theobori" <theobori@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/modules/services/web-apps/websurfx.nix: error converting Lua nil to u8 (expected number or string coercible to number)
-Date: Sat, 29 Aug 2026 09:41:08 +0000
-Message-ID: <529636.c5461605194@nixpkgs.nixlore.dev>
-In-Reply-To: <529636@nixpkgs.nixlore.dev>
-References: <529636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams/gnome-circle: migrate to github based team
+Date: Sat, 29 Aug 2026 17:25:19 +0000
+Message-ID: <529587.c5463819243@nixpkgs.nixlore.dev>
+In-Reply-To: <529587@nixpkgs.nixlore.dev>
+References: <529587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/529636#issuecomment-5461605194
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529587#issuecomment-5463819243
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So I dug around using the systemd entry, and apparently the config file is in `/nix/store/9b9v5yg06vzanpywrdhmjmcynf1parwz-config.lua:%t/websurfx/.config/websurfx/config.lua`, or `/nix/store/9b9v5yg06vzanpywrdhmjmcynf1parwz-config.lua` but that directory doesn't exist, so websurf is being told to read from a file that doesn't exist.
-> 
-> So I tried just using default settings, no entries in `websurfx.settings`. Same error, no dice.
-> 
-> Switched to the unstable package, no dice.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I think you should try to read `/nix/store/9b9v5yg06vzanpywrdhmjmcynf1parwz-config.lua`. You should see that it's missing `Qwant` and `SepiaSearch`.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3281
