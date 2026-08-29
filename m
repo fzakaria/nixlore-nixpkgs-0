@@ -1,55 +1,57 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] iotas: 2026.6 -> 2026.7
-Date: Sat, 29 Aug 2026 16:22:11 +0000
-Message-ID: <557740.patch.469dc4093476@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] iotas: modernize, migrate to python3Packages
+Date: Sat, 29 Aug 2026 16:22:12 +0000
+Message-ID: <557740.patch.529968031941@nixpkgs.nixlore.dev>
 In-Reply-To: <557740@nixpkgs.nixlore.dev>
 References: <557740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557740/commits/469dc4093476e4551761a83a9d2006bb94687e79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557740/commits/529968031941f11b046f9be578aa71a160619b2d
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://gitlab.gnome.org/World/iotas/-/blob/2026.7/CHANGELOG.md
-
-diff: https://gitlab.gnome.org/World/iotas/-/compare/2026.6...2026.7
+See https://github.com/NixOS/nixpkgs/issues/211340 for more details.
 ---
- pkgs/by-name/io/iotas/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/io/iotas/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/io/iotas/package.nix b/pkgs/by-name/io/iotas/package.nix
-index 211846ed0671..467b7b3ceb25 100644
+index 467b7b3ceb25..396abecc378d 100644
 --- a/pkgs/by-name/io/iotas/package.nix
 +++ b/pkgs/by-name/io/iotas/package.nix
-@@ -2,6 +2,7 @@
+@@ -1,6 +1,6 @@
+ {
    lib,
-   python3,
+-  python3,
++  python3Packages,
    fetchFromGitLab,
-+  blueprint-compiler,
+   blueprint-compiler,
    meson,
-   ninja,
-   pkg-config,
-@@ -20,7 +21,7 @@
+@@ -19,7 +19,7 @@
+   webkitgtk_6_0,
+ }:
  
- python3.pkgs.buildPythonApplication (finalAttrs: {
+-python3.pkgs.buildPythonApplication (finalAttrs: {
++python3Packages.buildPythonApplication (finalAttrs: {
    pname = "iotas";
--  version = "2026.6";
-+  version = "2026.7";
+   version = "2026.7";
    pyproject = false;
+@@ -53,7 +53,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     webkitgtk_6_0
+   ];
  
-   src = fetchFromGitLab {
-@@ -28,10 +29,11 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-     owner = "World";
-     repo = "iotas";
-     tag = finalAttrs.version;
--    hash = "sha256-Zsfp5O6k8VMjF6Hl3lT+u9JingGq3XgCzc8h9PVAhLg=";
-+    hash = "sha256-qJI1C5G8DGdIOHXVPiky7JK+Re+0WY18c868LY8/h4k=";
-   };
+-  dependencies = with python3.pkgs; [
++  dependencies = with python3Packages; [
+     pygobject3
+     pygtkspellcheck
+     requests
+@@ -71,6 +71,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   '';
  
-   nativeBuildInputs = [
-+    blueprint-compiler
-     meson
-     ninja
-     pkg-config
+   meta = {
++    changelog = "https://gitlab.gnome.org/World/iotas/-/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Simple note taking with mobile-first design and Nextcloud sync";
+     homepage = "https://gitlab.gnome.org/World/iotas";
+     license = lib.licenses.gpl3Plus;
