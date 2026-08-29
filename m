@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rio-tiler: 9.4.2 -> 9.4.3
-Date: Sat, 29 Aug 2026 01:35:46 +0000
-Message-ID: <557575.patch.f8e4832ba812@nixpkgs.nixlore.dev>
-In-Reply-To: <557575@nixpkgs.nixlore.dev>
-References: <557575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] uzdoom: 4.14.3 -> 5.0.0, modernize
+Date: Sat, 29 Aug 2026 01:39:17 +0000
+Message-ID: <557571.c5459559204@nixpkgs.nixlore.dev>
+In-Reply-To: <557571@nixpkgs.nixlore.dev>
+References: <557571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557575/commits/f8e4832ba812bf2baab0b12a5ae1eac0ffaacc62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557571#issuecomment-5459559204
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rio-tiler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/rio-tiler/default.nix b/pkgs/development/python-modules/rio-tiler/default.nix
-index 17533f362dda..551fc8ece514 100644
---- a/pkgs/development/python-modules/rio-tiler/default.nix
-+++ b/pkgs/development/python-modules/rio-tiler/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "rio-tiler";
--  version = "9.4.2";
-+  version = "9.4.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "cogeotiff";
-     repo = "rio-tiler";
-     tag = finalAttrs.version;
--    hash = "sha256-Jt+agF/t6uLEiOBN/FVZfxrYsY2O8tieiRVzXYpOLVw=";
-+    hash = "sha256-kv9I2vuZvRcSSqUSsyac4ts0XckPDKjEbppCMgu8Ils=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 557571`
+Commit: [`38713e15c3f5400d5c845e10907ad7b9d2c81ec0`](https://github.com/NixOS/nixpkgs/commit/38713e15c3f5400d5c845e10907ad7b9d2c81ec0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/38713e15c3f5400d5c845e10907ad7b9d2c81ec0..pull/557571/head))
+Merge: [`8036848a5651a3e2a0dd6b6fbb8a72678f36cc62`](https://github.com/NixOS/nixpkgs/commit/8036848a5651a3e2a0dd6b6fbb8a72678f36cc62)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/33226730230/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- uzdoom
