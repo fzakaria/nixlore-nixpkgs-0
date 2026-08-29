@@ -1,19 +1,15 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: 4.3.34 -> 4.3.73
-Date: Sat, 29 Aug 2026 00:00:01 +0000
-Message-ID: <557547.r5055934657@nixpkgs.nixlore.dev>
-In-Reply-To: <557547@nixpkgs.nixlore.dev>
-References: <557547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-compass: 1.49.14 -> 1.49.15
+Date: Sat, 29 Aug 2026 00:01:52 +0000
+Message-ID: <557540.c5459013145@nixpkgs.nixlore.dev>
+In-Reply-To: <557540@nixpkgs.nixlore.dev>
+References: <557540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557547#pullrequestreview-5055934657
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557540#issuecomment-5459013145
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
 @NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: zh4ngx <zh4ngx@users.noreply.github.com>
