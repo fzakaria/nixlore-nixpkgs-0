@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] voxtype: 0.7.5 -> 1.0.1
-Date: Sat, 29 Aug 2026 18:58:23 +0000
-Message-ID: <557786.patch.2d44a709235f@nixpkgs.nixlore.dev>
-In-Reply-To: <557786@nixpkgs.nixlore.dev>
-References: <557786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg-server: 21.1.24 -> 26.0.99.901
+Date: Sat, 29 Aug 2026 18:58:29 +0000
+Message-ID: <557660.closed.1788029909@nixpkgs.nixlore.dev>
+In-Reply-To: <557660@nixpkgs.nixlore.dev>
+References: <557660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557786/commits/2d44a709235f3f7063ea21762c5851e598912c05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557660
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vo/voxtype/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/vo/voxtype/package.nix b/pkgs/by-name/vo/voxtype/package.nix
-index ab0ec524c6c6..3f41f89f6889 100644
---- a/pkgs/by-name/vo/voxtype/package.nix
-+++ b/pkgs/by-name/vo/voxtype/package.nix
-@@ -52,16 +52,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "voxtype";
--  version = "0.7.5";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "peteonrails";
-     repo = "voxtype";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zsOG1mBTXN4gdsTb1pUPKXATfhV5ZjgEsIUk07asaGo=";
-+    hash = "sha256-OT0tVSi9x3U7NwgZU00mojXk3RRWxuFoezpdSknLmmU=";
-   };
- 
--  cargoHash = "sha256-YK5xZWPo7KAeWZeuMxNxHA3k6RR/MT2MIfEPcgMND00=";
-+  cargoHash = "sha256-kJFI9sSMzaaYHuc7ze5Lkwt3ZVskM9rB9bvTon0XguU=";
- 
-   buildFeatures =
-     [ ]
+Closed without merging.
