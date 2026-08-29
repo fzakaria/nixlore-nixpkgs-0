@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "leiserfg" <leiserfg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temurin-bin-{8,11,17,21,25,26}: update to 2026-08-29
-Date: Sat, 29 Aug 2026 08:24:56 +0000
-Message-ID: <557629.r5057376505@nixpkgs.nixlore.dev>
-In-Reply-To: <557629@nixpkgs.nixlore.dev>
-References: <557629@nixpkgs.nixlore.dev>
+Subject: Re: mesa: No EGL / GL configurations available across GPU terminals (Kitty, Ghostty, Alacritty) on Intel Broadwell
+Date: Sat, 29 Aug 2026 08:27:39 +0000
+Message-ID: <557626.c5461298856@nixpkgs.nixlore.dev>
+In-Reply-To: <557626@nixpkgs.nixlore.dev>
+References: <557626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557629#pullrequestreview-5057376505
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557626#issuecomment-5461298856
+X-GitHub-Login: leiserfg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 2116 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Maybe you need to restart? It's not common but it can happen with mismatching mesa drivers.
