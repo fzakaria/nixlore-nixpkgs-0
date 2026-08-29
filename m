@@ -1,49 +1,72 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atril: 1.28.6 -> 1.28.7
-Date: Sat, 29 Aug 2026 14:35:19 +0000
-Message-ID: <557714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atril: 1.28.6 -> 1.28.7
+Date: Sat, 29 Aug 2026 14:35:20 +0000
+Message-ID: <557714.patch.86f565ed9c0a@nixpkgs.nixlore.dev>
+In-Reply-To: <557714@nixpkgs.nixlore.dev>
+References: <557714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557714/commits/86f565ed9c0a342bbe87a91fdb4121a5d095a37c
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/mate-desktop/atril/compare/v1.28.6...v1.28.7
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557714
-base-commit: 8272fb3005b6d60897f4743f6e7d5a1e45f510cf
+ pkgs/by-name/at/atril/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/at/atril/package.nix b/pkgs/by-name/at/atril/package.nix
+index 3b735d94df78..8bf75da3b900 100644
+--- a/pkgs/by-name/at/atril/package.nix
++++ b/pkgs/by-name/at/atril/package.nix
+@@ -12,6 +12,7 @@
+   glib,
+   libxml2,
+   libarchive,
++  libgepub,
+   libsecret,
+   poppler,
+   mate-desktop,
+@@ -33,14 +34,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "atril";
+-  version = "1.28.6";
++  version = "1.28.7";
+ 
+   src = fetchFromGitHub {
+     owner = "mate-desktop";
+     repo = "atril";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-d5wkMsO3iR3qudL6JXmybDWkdvRgc53FFuf9S6wPEtU=";
++    hash = "sha256-fzmB3OKxbR1Wv7jVEGkDjqVxxDiKPEjyBVu9+RwW3v8=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -66,18 +67,17 @@ stdenv.mkDerivation (finalAttrs: {
+     texlive.bin.core # for synctex, used by the pdf back-end
+   ]
+   ++ lib.optionals enableDjvu [ djvulibre ]
+-  ++ lib.optionals enableEpub [ webkitgtk_4_1 ]
++  ++ lib.optionals enableEpub [
++    webkitgtk_4_1
++    libgepub
++  ]
+   ++ lib.optionals enablePostScript [ libspectre ]
+   ++ lib.optionals enableXps [ libgxps ];
+ 
+   configureFlags =
+     [ ]
+     ++ lib.optionals enableDjvu [ "--enable-djvu" ]
+-    ++ lib.optionals enableEpub [
+-      # FIXME: We ship this with non-existent fallback mathjax-directory
+-      # because `MathJax.js` is only available in MathJax 2.7.x.
+-      "--enable-epub"
+-    ]
++    ++ lib.optionals enableEpub [ "--enable-epub" ]
+     ++ lib.optionals enablePostScript [ "--enable-ps" ]
+     ++ lib.optionals enableXps [ "--enable-xps" ]
+     ++ lib.optionals enableImages [ "--enable-pixbuf" ];
