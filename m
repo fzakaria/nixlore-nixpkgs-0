@@ -1,17 +1,22 @@
-From: "parthiv-krishna" <parthiv-krishna@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homepage-dashboard: 2.0.0 -> 2.1.2
-Date: Sat, 29 Aug 2026 05:13:38 +0000
-Message-ID: <556924.r5056998944@nixpkgs.nixlore.dev>
-In-Reply-To: <556924@nixpkgs.nixlore.dev>
-References: <556924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.extendMkDerivation: provide cumulation attribute and optimise
+Date: Sat, 29 Aug 2026 06:09:47 +0000
+Message-ID: <556984.rc3885787553@nixpkgs.nixlore.dev>
+In-Reply-To: <556984.rc3884817706@nixpkgs.nixlore.dev>
+References: <556984@nixpkgs.nixlore.dev> <556984.rc3884817706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556924#pullrequestreview-5056998944
-X-GitHub-Login: parthiv-krishna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556984#discussion_r3885787553
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/lib/customisation.nix b/lib/customisation.nix
+> @@ -904,8 +904,10 @@ rec {
+>              final:
+>              let
+>                previous = if isFunction fpargs then fpargs final else fpargs;
+> +              background =
 
-Reviewed-by: parthiv-krishna <parthiv-krishna@users.noreply.github.com>
+Addressed.
