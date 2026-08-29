@@ -1,15 +1,22 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm_11: 11.22.0 -> 11.25.0
-Date: Fri, 28 Aug 2026 23:46:49 +0000
-Message-ID: <556837.c5458926880@nixpkgs.nixlore.dev>
-In-Reply-To: <556837@nixpkgs.nixlore.dev>
-References: <556837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib.extendMkDerivation: provide cumulation attribute and optimise
+Date: Sat, 29 Aug 2026 00:09:18 +0000
+Message-ID: <556984.rc3884817706@nixpkgs.nixlore.dev>
+In-Reply-To: <556984.patch.09f1110def8d@nixpkgs.nixlore.dev>
+References: <556984@nixpkgs.nixlore.dev> <556984.patch.09f1110def8d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556837#issuecomment-5458926880
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556984#discussion_r3884817706
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reported the new failure upstream: https://github.com/pnpm/pnpm/issues/14302
+> diff --git a/lib/customisation.nix b/lib/customisation.nix
+> @@ -904,8 +904,10 @@ rec {
+>              final:
+>              let
+>                previous = if isFunction fpargs then fpargs final else fpargs;
+> +              background =
+
+This doesn't need a `let` variable, it can just be in parentheses. Saves memory.
