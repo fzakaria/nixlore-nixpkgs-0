@@ -1,15 +1,27 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter-grammars.tree-sitter-unison: 2.1.3-unstable-2026-02-27 -> test-202601281012-unstable-2026-10-19
-Date: Fri, 28 Aug 2026 07:50:25 +0000
-Message-ID: <525384.c5449905431@nixpkgs.nixlore.dev>
-In-Reply-To: <525384@nixpkgs.nixlore.dev>
-References: <525384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Autorecon: init at 0-unstable-2025-11-16
+Date: Sat, 29 Aug 2026 09:09:09 +0000
+Message-ID: <525356.rc3886118265@nixpkgs.nixlore.dev>
+In-Reply-To: <525356.patch.0fa4be5f70e2@nixpkgs.nixlore.dev>
+References: <525356@nixpkgs.nixlore.dev> <525356.patch.0fa4be5f70e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525384#issuecomment-5449905431
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525356#discussion_r3886118265
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Incorrect version schema
+> diff --git a/pkgs/by-name/au/autorecon/package.nix b/pkgs/by-name/au/autorecon/package.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +          smbmap
+> +          sslscan
+> +          redis
+> +          smbclient-ng
+> +          net-snmp
+> +        ]
+> +      }
+> +  '';
+
+The program is currently being double wrapped. I believe listing these in `propagatedBuildInputs` should make the inner python wrapper automatically pick them up and put them into `$PATH`.
