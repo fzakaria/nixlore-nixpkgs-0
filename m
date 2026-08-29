@@ -1,129 +1,169 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] gcc: drop Darwin Ada patches
-Date: Sat, 29 Aug 2026 00:48:21 +0000
-Message-ID: <557566.patch.e80c46c1a0da@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] gcc: always apply Darwin patches for Darwin targets
+Date: Sat, 29 Aug 2026 00:48:22 +0000
+Message-ID: <557566.patch.04a39dd0aa6d@nixpkgs.nixlore.dev>
 In-Reply-To: <557566@nixpkgs.nixlore.dev>
 References: <557566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557566/commits/e80c46c1a0dac6744a7dd8b101d6f85f685e62c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557566/commits/04a39dd0aa6dc2ae7633290943aabbf916e853fd
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m pretty sure these should no longer be required after the
-toolchain update and SDK rework.
+The upstream issue was fixed, the branch has changes relevant to
+`x86_64-darwin` too, and you don’t really want to target Darwin
+without these patches.
 
-(cherry picked from commit 28aa84b9648a1c95e1ee9de77aa2afdd2b2c4406)
+We reorder the deployment target patch after the patches, as they touch
+the same file, and apply it on AArch64 for all versions (but for Darwin
+targets rather than hosts, which should be the relevant case anyway).
+
+Co-Authored-By: sempiternal-aurora <78790545+sempiternal-aurora@users.noreply.github.com>
+(cherry picked from commit a6845cb0d606c5b70f7e19534bbfd4609639b563)
 ---
- .../14/gcc-darwin-remove-coreservices.patch   | 39 -------------------
- .../ada-cctools-as-detection-configure.patch  | 33 ----------------
- .../compilers/gcc/patches/default.nix         |  8 ----
- 3 files changed, 80 deletions(-)
- delete mode 100644 pkgs/development/compilers/gcc/patches/14/gcc-darwin-remove-coreservices.patch
- delete mode 100644 pkgs/development/compilers/gcc/patches/ada-cctools-as-detection-configure.patch
+ .../patches/14/libgcc-darwin-detection.patch  | 10 ++--
+ .../patches/15/libgcc-darwin-detection.patch  | 12 -----
+ .../compilers/gcc/patches/default.nix         | 46 ++++---------------
+ 3 files changed, 13 insertions(+), 55 deletions(-)
+ delete mode 100644 pkgs/development/compilers/gcc/patches/15/libgcc-darwin-detection.patch
 
-diff --git a/pkgs/development/compilers/gcc/patches/14/gcc-darwin-remove-coreservices.patch b/pkgs/development/compilers/gcc/patches/14/gcc-darwin-remove-coreservices.patch
+diff --git a/pkgs/development/compilers/gcc/patches/14/libgcc-darwin-detection.patch b/pkgs/development/compilers/gcc/patches/14/libgcc-darwin-detection.patch
+index c08706e8097f..810d8e6f69a1 100644
+--- a/pkgs/development/compilers/gcc/patches/14/libgcc-darwin-detection.patch
++++ b/pkgs/development/compilers/gcc/patches/14/libgcc-darwin-detection.patch
+@@ -1,11 +1,9 @@
+-diff --git a/libgcc/config.host b/libgcc/config.host
+-index 7332903704..27a8b5bedb 100644
+ --- a/libgcc/config.host
+ +++ b/libgcc/config.host
+-@@ -236,7 +236,7 @@
+-   esac
+-   tmake_file="$tmake_file t-slibgcc-darwin"
+-   case ${host} in
++@@ -239,7 +239,7 @@ case ${host} in
++     x86_64-*-darwin2[0-2]*)
++       tmake_file="t-darwin-min-11 t-darwin-libgccs1 $tmake_file"
++       ;;
+ -    *-*-darwin2*)
+ +    *-*-darwin2* | *-*-darwin)
+        tmake_file="t-darwin-min-11 $tmake_file"
+diff --git a/pkgs/development/compilers/gcc/patches/15/libgcc-darwin-detection.patch b/pkgs/development/compilers/gcc/patches/15/libgcc-darwin-detection.patch
 deleted file mode 100644
-index 9d21a3c4c438..000000000000
---- a/pkgs/development/compilers/gcc/patches/14/gcc-darwin-remove-coreservices.patch
+index 41e1c4c89869..000000000000
+--- a/pkgs/development/compilers/gcc/patches/15/libgcc-darwin-detection.patch
 +++ /dev/null
-@@ -1,39 +0,0 @@
--diff --git a/config/intlmacosx.m4 b/config/intlmacosx.m4
--index 3141bf8c5..7a31862b9 100644
----- a/config/intlmacosx.m4
--+++ b/config/intlmacosx.m4
--@@ -63,7 +63,7 @@ AC_DEFUN([gt_INTL_MACOSX],
--     dnl and we have to link it in explicitly, otherwise an exception
--     dnl NSInvalidArgumentException "unrecognized selector sent to instance"
--     dnl occurs.
---    INTL_MACOSX_LIBS="-Wl,-framework -Wl,CoreFoundation -Wl,-framework -Wl,CoreServices"
--+    INTL_MACOSX_LIBS="-Wl,-framework -Wl,CoreFoundation"
--   fi
--   AC_SUBST([INTL_MACOSX_LIBS])
-- ])
--diff --git a/gcc/configure b/gcc/configure
--index 23da7d55d..8bd09364d 100755
----- a/gcc/configure
--+++ b/gcc/configure
--@@ -13932,7 +13932,7 @@ $as_echo "#define HAVE_CFLOCALECOPYPREFERREDLANGUAGES 1" >>confdefs.h
--   INTL_MACOSX_LIBS=
--   if test $gt_cv_func_CFPreferencesCopyAppValue = yes \
--      || test $gt_cv_func_CFLocaleCopyPreferredLanguages = yes; then
---                    INTL_MACOSX_LIBS="-Wl,-framework -Wl,CoreFoundation -Wl,-framework -Wl,CoreServices"
--+                    INTL_MACOSX_LIBS="-Wl,-framework -Wl,CoreFoundation"
--   fi
-- 
-- 
--diff --git a/libcpp/configure b/libcpp/configure
--index 32d6aaa30..592c33881 100755
----- a/libcpp/configure
--+++ b/libcpp/configure
--@@ -7570,7 +7570,7 @@ $as_echo "#define HAVE_CFLOCALECOPYPREFERREDLANGUAGES 1" >>confdefs.h
--   INTL_MACOSX_LIBS=
--   if test $gt_cv_func_CFPreferencesCopyAppValue = yes \
--      || test $gt_cv_func_CFLocaleCopyPreferredLanguages = yes; then
---                    INTL_MACOSX_LIBS="-Wl,-framework -Wl,CoreFoundation -Wl,-framework -Wl,CoreServices"
--+                    INTL_MACOSX_LIBS="-Wl,-framework -Wl,CoreFoundation"
--   fi
-- 
-- 
-diff --git a/pkgs/development/compilers/gcc/patches/ada-cctools-as-detection-configure.patch b/pkgs/development/compilers/gcc/patches/ada-cctools-as-detection-configure.patch
-deleted file mode 100644
-index e6b5b3653322..000000000000
---- a/pkgs/development/compilers/gcc/patches/ada-cctools-as-detection-configure.patch
-+++ /dev/null
-@@ -1,33 +0,0 @@
--As originally implemented, the error message check
--described in the configure script
--breaks detection of Ada compiler support on x86_64-darwin,
--because the assembler in the version of cctools currently used
--unconditionally emits a deprecation message to stdout,
--with no way to disable it.
--
--Furthermore, GCC 3.4 was the minimum version needed to build GNAT
--as far back as GCC 4.4 (see the GCC git repo, tags/releases/gcc-4.4.0,
--gcc/doc/install.texi, lines 2052-2053 [1]);
--GCC 3.4 is newer than any of the broken GCC versions
--that the configure script works around
--(see the part of the comment in the configure script
--before the context in the patch below),
--and GCC 4.4 is older than any GCC that Nix currently packages (GCC 4.8).
--
--We therefore choose to not check for error messages,
--and just check for an error code.
--There's no harm in still checking for an object file being created, though.
--
--[1]: https://gcc.gnu.org/git/?p=gcc.git;a=blob;f=gcc/doc/install.texi;h=6bdfbece981f7fb6c26da672d45e5d3ba7879c69;hb=b7fc996728085c0591ea7c5d0e1c84a8f6a29bd8#l2052
----- a/configure        2022-08-19 18:09:52.000000000 +1000
--+++ b/configure        2022-12-26 17:30:49.000000000 +1100
--@@ -5622,8 +5622,7 @@
-- # Other compilers, like HP Tru64 UNIX cc, exit successfully when
-- # given a .adb file, but produce no object file.  So we must check
-- # if an object file was really produced to guard against this.
---errors=`(${CC} -c conftest.adb) 2>&1 || echo failure`
---if test x"$errors" = x && test -f conftest.$ac_objext; then
--+if ${CC} -c conftest.adb && test -f conftest.$ac_objext; then
--   acx_cv_cc_gcc_supports_ada=yes
-- fi
-- rm -f conftest.*
+@@ -1,12 +0,0 @@
+---- a/libgcc/config.host
+-+++ b/libgcc/config.host
+-@@ -239,8 +239,8 @@ case ${host} in
+-     x86_64-*-darwin2[0-2]*)
+-       tmake_file="t-darwin-min-11 t-darwin-libgccs1 $tmake_file"
+-       ;;
+--    *-*-darwin2*)
+--      tmake_file="t-darwin-min-11 $tmake_file"
+-+    *-*-darwin2* | *-*-darwin)
+-+      tmake_file="t-darwin-min-11 t-darwin-libgccs1 $tmake_file"
+-       ;;
+-     *-*-darwin1[89]*)
 diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
-index cc0b5b47e9b4..5594299e447c 100644
+index 5594299e447c..2b79e84a545a 100644
 --- a/pkgs/development/compilers/gcc/patches/default.nix
 +++ b/pkgs/development/compilers/gcc/patches/default.nix
-@@ -132,14 +132,6 @@ optionals noSysDirs (
-   atLeast15 && stdenv.hostPlatform.isDarwin
- ) ../patches/15/libgcc-darwin-fix-reexport.patch
+@@ -35,12 +35,6 @@ let
+   is14 = majorVersion == "14";
+   is13 = majorVersion == "13";
  
--# Fix detection of bootstrap compiler Ada support (cctools as) on Nix Darwin
--++ optional (stdenv.hostPlatform.isDarwin && langAda) ./ada-cctools-as-detection-configure.patch
+-  # We only apply these patches when building a native toolchain for
+-  # aarch64-darwin, as it breaks building a foreign one:
+-  # https://github.com/iains/gcc-12-branch/issues/18
+-  canApplyIainsDarwinPatches =
+-    stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64 && buildIsHost && hostIsTarget;
 -
--# Remove CoreServices on Darwin, as it is only needed for macOS SDK 14+
+   inherit (lib) optionals optional;
+ in
+ 
+@@ -108,7 +102,7 @@ optionals noSysDirs (
+ # Needed to build llvm-18 and later
+ # See https://github.com/NixOS/nixpkgs/pull/354107/commits/2de1b4b14e17f42ba8b4bf43a29347c91511e008
+ ++ optional (!atLeast14) ./cfi_startproc-reorder-label-09-1.diff
+-++ optional (atLeast14 && !canApplyIainsDarwinPatches) ./cfi_startproc-reorder-label-14-1.diff
++++ optional (atLeast14 && !targetPlatform.isDarwin) ./cfi_startproc-reorder-label-14-1.diff
+ # c++tools: Don't check --enable-default-pie.
+ # --enable-default-pie breaks bootstrap gcc otherwise, because libiberty.a is not found
+ ++ optional (is14 || is15) ./c++tools-dont-check-enable-default-pie.patch
+@@ -120,30 +114,22 @@ optionals noSysDirs (
+ 
+ ## Darwin
+ 
+-# Fixes detection of Darwin on x86_64-darwin and aarch64-darwin. Otherwise, GCC uses a deployment target of 10.5, which crashes ld64.
 -++ optional (
--  atLeast14 && stdenv.hostPlatform.isDarwin && langAda
--) ../patches/14/gcc-darwin-remove-coreservices.patch
+-  # this one would conflict with gcc-14-darwin-aarch64-support.patch
+-  is14 && stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64
+-) ../patches/14/libgcc-darwin-detection.patch
+-++ optional (atLeast15 && stdenv.hostPlatform.isDarwin) ../patches/15/libgcc-darwin-detection.patch
+-
+-# Fix libgcc_s.1.dylib build on Darwin 11+ by not reexporting unwind symbols that don't exist
+-++ optional (
+-  atLeast15 && stdenv.hostPlatform.isDarwin
+-) ../patches/15/libgcc-darwin-fix-reexport.patch
 -
  # Here we apply patches by Iains (https://github.com/iains)
  # GitHub's "compare" API produces unstable diffs, so we resort to reusing
  # diffs from the Homebrew repo.
+-++ optionals canApplyIainsDarwinPatches (
++++ optionals targetPlatform.isDarwin (
+   {
+     "15" = [
++      # Fix libgcc_s.1.dylib build on Darwin 11+ by not reexporting unwind symbols that don't exist
++      ./15/libgcc-darwin-fix-reexport.patch
+       # Patches from https://github.com/iains/gcc-15-branch/compare/releases/gcc-15..gcc-15.1-darwin-rc1
+       (fetchpatch {
+         name = "gcc-15-darwin-aarch64-support.patch";
+         url = "https://raw.githubusercontent.com/Homebrew/formula-patches/a25079204c1cb3d78ba9dd7dd22b8aecce7ce264/gcc/gcc-15.1.0.diff";
+         sha256 = "sha256-MJxSGv6LEP1sIM8cDqbmfUV7byV0bYgADeIBY/Teyu8=";
+       })
++      # Fixes detection of Darwin deployment target.
++      ./14/libgcc-darwin-detection.patch
+     ];
+     "14" = [
+       # Patches from https://github.com/iains/gcc-14-branch/compare/04696df09633baf97cdbbdd6e9929b9d472161d3..gcc-14.2-darwin-r2
+@@ -155,12 +141,13 @@ optionals noSysDirs (
+         url = "https://github.com/iains/gcc-14-branch/compare/aa4cd614456de65ee3417acb83c6cff0640144e9..3e1d48d240f4aa5223c701b5c231c66f66ab1126.diff";
+         hash = "sha256-BSTSYnkBJBEm++mGerVVyaCUC4dUyXq0N1tqbk25bO4=";
+       })
++      ./14/libgcc-darwin-detection.patch
+     ];
+-    # Patches from https://github.com/iains/gcc-13-branch/compare/b71f1de6e9cf7181a288c0f39f9b1ef6580cf5c8..gcc-13-3-darwin
+     "13" = [
++      # Patches from https://github.com/iains/gcc-13-branch
+       (fetchpatch {
+         name = "gcc-13-darwin-aarch64-support.patch";
+-        url = "https://raw.githubusercontent.com/Homebrew/formula-patches/698885df7f624d0ce15bceb79a4d9760a473b502/gcc/gcc-13.4.0.diff";
++        url = "https://raw.githubusercontent.com/Homebrew/homebrew-core/d23df58f83aeb2c3f43bdcc277a9fac0bbe3e896/Patches/gcc/gcc-13.4.0.diff";
+         hash = "sha256-xqkBDFYZ6fdowtqR3kV7bR8a4Cu11RDokSzGn1k3a1w=";
+       })
+     ];
+@@ -168,21 +155,6 @@ optionals noSysDirs (
+   .${majorVersion} or [ ]
+ )
+ 
+-# Use absolute path in GNAT dylib install names on Darwin
+-++ optionals (stdenv.hostPlatform.isDarwin && langAda) (
+-  {
+-    "15" = [ ../patches/14/gnat-darwin-dylib-install-name-14.patch ];
+-    "14" = [ ../patches/14/gnat-darwin-dylib-install-name-14.patch ];
+-    # After the Iains patch, GCC 13 and 14 share the same patch.
+-    "13" = [ ../patches/14/gnat-darwin-dylib-install-name-14.patch ];
+-  }
+-  .${majorVersion} or [ ]
+-)
+-
+-++ optional (
+-  langAda && is13 && canApplyIainsDarwinPatches
+-) ./13/gnat13-aarch64-darwin-trampoline.patch
+-
+ ++ optional (targetPlatform.isWindows || targetPlatform.isCygwin) (fetchpatch {
+   name = "libstdc-fix-compilation-in-freestanding-win32.patch";
+   url = "https://inbox.sourceware.org/gcc-patches/20250922182808.2599390-2-corngood@gmail.com/raw";
