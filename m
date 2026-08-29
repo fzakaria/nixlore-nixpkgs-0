@@ -1,15 +1,15 @@
-From: "cterence" <cterence@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] har-to-k6: 0.14.15 -> 0.14.16
-Date: Sat, 29 Aug 2026 08:56:11 +0000
-Message-ID: <557605.c5461416073@nixpkgs.nixlore.dev>
-In-Reply-To: <557605@nixpkgs.nixlore.dev>
-References: <557605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentofu: 1.12.5 -> 1.12.6
+Date: Sat, 29 Aug 2026 08:57:57 +0000
+Message-ID: <557633.merged.1787993877@nixpkgs.nixlore.dev>
+In-Reply-To: <557633@nixpkgs.nixlore.dev>
+References: <557633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557605#issuecomment-5461416073
-X-GitHub-Login: cterence
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557633
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 723a21dfd01a01e0dcb023736cc47eccdf5d7a6f.
