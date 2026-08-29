@@ -1,15 +1,19 @@
-From: "ZainKergaye" <ZainKergaye@users.noreply.github.com>
+From: "idkdontaskm3" <idkdontaskm3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] syncthing-relay: 2.1.2 -> 2.1.3
-Date: Sat, 29 Aug 2026 03:30:48 +0000
-Message-ID: <556958.c5460061697@nixpkgs.nixlore.dev>
-In-Reply-To: <556958@nixpkgs.nixlore.dev>
-References: <556958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vxwm: init at 2.3-unstable-2026-08-08
+Date: Sat, 29 Aug 2026 04:29:11 +0000
+Message-ID: <556558.r5056889928@nixpkgs.nixlore.dev>
+In-Reply-To: <556558@nixpkgs.nixlore.dev>
+References: <556558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556958#issuecomment-5460061697
-X-GitHub-Login: ZainKergaye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556558#pullrequestreview-5056889928
+X-GitHub-Login: idkdontaskm3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me. @NixOS/nixpkgs-merge-bot merge
+Approved.
+
+LGTM as well, nice!
+
+Reviewed-by: idkdontaskm3 <idkdontaskm3@users.noreply.github.com>
