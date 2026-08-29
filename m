@@ -1,169 +1,101 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] verifyDesktopItemsHook: add tests
-Date: Sat, 29 Aug 2026 12:46:13 +0000
-Message-ID: <557684.patch.92ab88ee2f49@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] verifyDesktopItemsHook: add documentation
+Date: Sat, 29 Aug 2026 12:46:14 +0000
+Message-ID: <557684.patch.6390fb427e48@nixpkgs.nixlore.dev>
 In-Reply-To: <557684@nixpkgs.nixlore.dev>
 References: <557684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557684/commits/92ab88ee2f49e6175d9df3ed302ea43352cfa98a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557684/commits/6390fb427e4835e169b50f4935c36c9a5983a730
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ve/verifyDesktopItemsHook/package.nix     |   3 +
- .../ve/verifyDesktopItemsHook/test.nix        | 122 ++++++++++++++++++
- 2 files changed, 125 insertions(+)
- create mode 100644 pkgs/by-name/ve/verifyDesktopItemsHook/test.nix
+ doc/hooks/verifyDesktopItemsHook.section.md | 46 +++++++++++++++++++++
+ doc/nav.json                                |  3 ++
+ doc/redirects.json                          |  3 ++
+ 3 files changed, 52 insertions(+)
+ create mode 100644 doc/hooks/verifyDesktopItemsHook.section.md
 
-diff --git a/pkgs/by-name/ve/verifyDesktopItemsHook/package.nix b/pkgs/by-name/ve/verifyDesktopItemsHook/package.nix
-index 5e8ddf703949..72797a70f008 100644
---- a/pkgs/by-name/ve/verifyDesktopItemsHook/package.nix
-+++ b/pkgs/by-name/ve/verifyDesktopItemsHook/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   makeSetupHook,
-   buildPackages,
-+  callPackage,
- }:
- 
- makeSetupHook {
-@@ -12,6 +13,8 @@ makeSetupHook {
-     standardIconNames = ./standard-icon-names.txt;
-   };
- 
-+  passthru.tests.default = callPackage ./test.nix { };
-+
-   meta = {
-     description = "Verify that installed desktop items reference an existing executable and icon";
-     maintainers = with lib.maintainers; [ h7x4 ];
-diff --git a/pkgs/by-name/ve/verifyDesktopItemsHook/test.nix b/pkgs/by-name/ve/verifyDesktopItemsHook/test.nix
+diff --git a/doc/hooks/verifyDesktopItemsHook.section.md b/doc/hooks/verifyDesktopItemsHook.section.md
 new file mode 100644
-index 000000000000..ce7e8ec80250
+index 000000000000..1ea8d56fbcd4
 --- /dev/null
-+++ b/pkgs/by-name/ve/verifyDesktopItemsHook/test.nix
-@@ -0,0 +1,122 @@
++++ b/doc/hooks/verifyDesktopItemsHook.section.md
+@@ -0,0 +1,46 @@
++# verifyDesktopItemsHook {#verifydesktopitemshook}
++
++The `verifyDesktopItemsHook` derivation adds `verifyDesktopItemsPhase` to the [`preInstallCheckHooks`](#ssec-installCheck-phase),
++which finds all desktop files in the bin output and verifies both their general syntax, and that the references resources exist.
++It can be used in any package that installs desktop items, to ensure that the desktop entry will work correctly when installed on a user's system.
++
++The hook runs in `installCheckPhase`, requiring `doInstallCheck` is enabled for the hook to take effect:
++
++```nix
 +{
 +  lib,
-+  stdenvNoCC,
-+  linkFarm,
-+  makeDesktopItem,
++  stdenv,
 +  copyDesktopItems,
 +  verifyDesktopItemsHook,
-+  testers,
++  # ...
 +}:
 +
-+let
++stdenv.mkDerivation (finalAttrs: {
++  # ...
 +
-+  mkTestDrv =
-+    variant:
-+    let
-+      desktopItem = makeDesktopItem {
-+        name = "mytool";
-+        desktopName = "My Tool";
-+        exec =
-+          {
-+            badExec = "/usr/bin/mytool";
-+            noExec = null;
-+          }
-+          .${variant} or "mytool";
-+        icon =
-+          {
-+            badIcon = "/usr/share/icons/hicolor/256x256/apps/mytool.png";
-+            standardIcon = "utilities-terminal";
-+            noIcon = null;
-+          }
-+          .${variant} or "mytool";
-+      };
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ verifyDesktopItemsHook ];
 +
-+      binDir = if variant == "goodSbin" then "sbin" else "bin";
-+    in
-+    stdenvNoCC.mkDerivation {
-+      name = "verify-desktop-items-hook-test-${variant}";
++  # ...
++})
++```
 +
-+      dontUnpack = true;
-+      doInstallCheck = true;
++Note that for [`buildPythonPackage`](#buildpythonpackage-function) and [`buildPythonApplication`](#buildpythonapplication-function), `doInstallCheck` is enabled by default.
 +
-+      nativeBuildInputs = [
-+        copyDesktopItems
-+        verifyDesktopItemsHook
-+      ];
++Only the bin output's `share/applications` directory is scanned for desktop files.
++If no desktop files are found, the hook is basically a no-op.
 +
-+      desktopItems = lib.optional (
-+        !lib.elem variant [
-+          "badSyntax"
-+          "badValues"
-+          "noItems"
-+        ]
-+      ) desktopItem;
++For each desktop file found:
 +
-+      verifyDesktopItemsSkip = lib.optional (variant == "skip") "broken.desktop";
++- `desktop-file-validate` is run on it.
++- The `Exec` and `TryExec` commands are checked to exist, either as an absolute path, or in `bin` or `sbin` of the bin output.
++- The `Icon` is checked to exist. It should be either of the following:
++  - An absolute path to an icon file.
++  - The name of one of the standard icons in the [Icon Naming Specification](https://specifications.freedesktop.org/icon-naming/latest#names).
++  - The name of an icon in `share/pixmaps` or `share/icons` of any output.
++    The corresponding file must use one of the extensions allowed by the [Icon Theme Specification](https://specifications.freedesktop.org/icon-theme/latest/#directory_layout): `.png`, `.svg`, `.xpm`.
 +
-+      installPhase = ''
-+        mkdir -p $out/${binDir} "$out/share/icons/hicolor/256x256/apps"
-+        echo '#!/bin/sh' > "$out/${binDir}/mytool"
-+        chmod +x "$out/${binDir}/mytool"
-+        touch "$out/share/icons/hicolor/256x256/apps/mytool.png"
-+      ''
-+      + lib.optionalString (variant == "badSyntax") ''
-+        mkdir -p $out/share/applications
-+        cat > $out/share/applications/broken.desktop <<'DESKTOP'
-+        [Desktop Entry
-+        Type=Application
-+        Name=Broken
-+        Exec=mytool
-+        DESKTOP
-+      ''
-+      + lib.optionalString (variant == "badValues" || variant == "skip") ''
-+        mkdir -p $out/share/applications
-+        cat > $out/share/applications/broken.desktop <<'DESKTOP'
-+        [Desktop Entry]
-+        Type=NotAValidType
-+        Name=Broken
-+        Exec=mytool
-+        DESKTOP
-+      ''
-+      + ''
-+        runHook postInstall
-+      '';
-+    };
-+in
-+linkFarm "verify-desktop-items-hook-tests" {
-+  good = mkTestDrv "good";
-+  goodSbin = mkTestDrv "goodSbin";
-+  noExec = mkTestDrv "noExec";
-+  noIcon = mkTestDrv "noIcon";
-+  noItems = mkTestDrv "noItems";
-+  skip = mkTestDrv "skip";
-+  standardIcon = mkTestDrv "standardIcon";
++The variables that this phase controls are:
 +
-+  badExec = testers.testBuildFailure' {
-+    drv = mkTestDrv "badExec";
-+    expectedBuilderLogEntries = [
-+      "Exec command '/usr/bin/mytool' referenced"
-+    ];
-+  };
-+
-+  badIcon = testers.testBuildFailure' {
-+    drv = mkTestDrv "badIcon";
-+    expectedBuilderLogEntries = [
-+      "Icon '/usr/share/icons/hicolor/256x256/apps/mytool.png' referenced"
-+    ];
-+  };
-+
-+  badSyntax = testers.testBuildFailure' {
-+    drv = mkTestDrv "badSyntax";
-+    expectedBuilderLogEntries = [
-+      "is not a comment, a group or an entry"
-+    ];
-+  };
-+
-+  badValues = testers.testBuildFailure' {
-+    drv = mkTestDrv "badValues";
-+    expectedBuilderLogEntries = [
-+      "is not a registered type value"
-+    ];
-+  };
-+}
++- `dontVerifyDesktopItems`: Disable adding this hook to the [`preInstallCheckHooks`](#ssec-installCheck-phase).
++- `verifyDesktopItemsSkip`: A list of desktop file names (e.g. `myapp.desktop`) to skip verification for.
+diff --git a/doc/nav.json b/doc/nav.json
+index 6ad379a6f9e0..1dfbe9deb8d0 100644
+--- a/doc/nav.json
++++ b/doc/nav.json
+@@ -340,6 +340,9 @@
+             {
+               "file": "hooks/validatePkgConfig.section.md"
+             },
++            {
++              "file": "hooks/verifyDesktopItemsHook.section.md"
++            },
+             {
+               "file": "hooks/versionCheckHook.section.md"
+             },
+diff --git a/doc/redirects.json b/doc/redirects.json
+index a36ac7fdf522..d4cd1e5c9ad1 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -1152,6 +1152,9 @@
+   "tar-files": [
+     "index.html#tar-files"
+   ],
++  "verifydesktopitemshook": [
++    "index.html#verifydesktopitemshook"
++  ],
+   "writableTmpDirAsHomeHook": [
+     "index.html#writableTmpDirAsHomeHook"
+   ],
