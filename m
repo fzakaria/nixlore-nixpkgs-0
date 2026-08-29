@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ak2k" <ak2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tauon: 11.1.1 -> 12.0.0
-Date: Sat, 29 Aug 2026 15:57:26 +0000
-Message-ID: <556498.merged.1788019046@nixpkgs.nixlore.dev>
-In-Reply-To: <556498@nixpkgs.nixlore.dev>
-References: <556498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpmConfigHook: strip pnpm install state from outputs
+Date: Sat, 29 Aug 2026 17:29:54 +0000
+Message-ID: <556271.rc3887214826@nixpkgs.nixlore.dev>
+In-Reply-To: <556271.rc3883409340@nixpkgs.nixlore.dev>
+References: <556271@nixpkgs.nixlore.dev> <556271.rc3883409340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556498
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556271#discussion_r3887214826
+X-GitHub-Login: ak2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23447214421016318241b543a074e65905ee23e9.
+> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+
+Added a `pnpmConfigHook` subhead (and its redirects.json entry).
