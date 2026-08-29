@@ -1,21 +1,49 @@
-From: "leonm1" <leonm1@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/matter-server: Crash on startup
-Date: Sat, 29 Aug 2026 12:07:56 +0000
-Message-ID: <557643.c5462330064@nixpkgs.nixlore.dev>
-In-Reply-To: <557643@nixpkgs.nixlore.dev>
-References: <557643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fff-mcp: init at 0.10.5
+Date: Sat, 29 Aug 2026 12:10:47 +0000
+Message-ID: <557679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557643#issuecomment-5462330064
-X-GitHub-Login: leonm1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557679
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the bug report!
+init the fff mcp
 
-Home-Assistant has deprecated matter-server in favor of matterjs-server, which is also present in unstable:
+## Things done
 
-https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/ma/matterjs-server/package.nix#L78
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-I'll be working on an automatic migration for matter-server module users this weekend.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557679
+base-commit: a32bc71d1a14491dc0845332c7cee4e175a91f09
