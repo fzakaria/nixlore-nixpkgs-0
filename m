@@ -1,17 +1,19 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omniwm: init at 0.6.3
-Date: Sat, 29 Aug 2026 12:36:00 +0000
-Message-ID: <553034.r5058081988@nixpkgs.nixlore.dev>
-In-Reply-To: <553034@nixpkgs.nixlore.dev>
-References: <553034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] famistudio: 4.5.2 -> 4.5.3
+Date: Sat, 29 Aug 2026 13:24:38 +0000
+Message-ID: <553003.r5058170768@nixpkgs.nixlore.dev>
+In-Reply-To: <553003@nixpkgs.nixlore.dev>
+References: <553003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553034#pullrequestreview-5058081988
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553003#pullrequestreview-5058170768
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: samiser <samiser@users.noreply.github.com>
+Tested on x86_64-linux, works.
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
