@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyqwest: 0.9.0 -> 0.10.0
-Date: Sat, 29 Aug 2026 09:52:25 +0000
-Message-ID: <557489.r5057560599@nixpkgs.nixlore.dev>
-In-Reply-To: <557489@nixpkgs.nixlore.dev>
-References: <557489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.urllib3-future: 2.24.901 -> 2.24.905
+Date: Sat, 29 Aug 2026 09:52:45 +0000
+Message-ID: <557514.r5057561264@nixpkgs.nixlore.dev>
+In-Reply-To: <557514@nixpkgs.nixlore.dev>
+References: <557514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557489#pullrequestreview-5057560599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557514#pullrequestreview-5057561264
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
