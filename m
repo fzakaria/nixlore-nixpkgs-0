@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] defuddle: 0.19.2 -> 0.19.3
-Date: Sat, 29 Aug 2026 21:49:37 +0000
-Message-ID: <556907.merged.1788040177@nixpkgs.nixlore.dev>
-In-Reply-To: <556907@nixpkgs.nixlore.dev>
-References: <556907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] huggingface: update
+Date: Sat, 29 Aug 2026 21:52:47 +0000
+Message-ID: <556990.c5465093790@nixpkgs.nixlore.dev>
+In-Reply-To: <556990@nixpkgs.nixlore.dev>
+References: <556990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556907
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556990#issuecomment-5465093790
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab74246e9c10839f842b8358103d9fd4d44a3c8b.
+> Not on a PC right now; what's up with frigate?
+
+It was because of a `deepspeed` issue. All good now.
