@@ -1,15 +1,27 @@
-From: "nankeen" <nankeen@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyinfra: 3.9.2 -> 3.10.0, add pyinfra-testing
-Date: Fri, 28 Aug 2026 16:52:41 +0000
-Message-ID: <549338.c5455292121@nixpkgs.nixlore.dev>
-In-Reply-To: <549338@nixpkgs.nixlore.dev>
-References: <549338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qaul, qauld: init at 2.0.0-rc.6
+Date: Sat, 29 Aug 2026 11:14:34 +0000
+Message-ID: <549249.rc3886447983@nixpkgs.nixlore.dev>
+In-Reply-To: <549249.rc3861982911@nixpkgs.nixlore.dev>
+References: <549249@nixpkgs.nixlore.dev> <549249.rc3861982911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549338#issuecomment-5455292121
-X-GitHub-Login: nankeen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549249#discussion_r3886447983
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@robsliwi should we ping someone to approve the workflows so this can merge?
+> diff --git a/nixos/modules/services/networking/qauld.nix b/nixos/modules/services/networking/qauld.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +          ]
+> +          ++ lib.optionals (cfg.name != null) [
+> +            "--name"
+> +            cfg.name
+> +          ]
+> +        );
+> +        WorkingDirectory = cfg.dataDir;
+> +        StateDirectory = lib.mkIf (cfg.dataDir == "/var/lib/qauld") "qauld";
+
+need a update on this
