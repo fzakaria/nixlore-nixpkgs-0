@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mullvad-vpn: Add iproute2 to runtime dependencies
-Date: Mon, 24 Aug 2026 08:21:57 +0000
-Message-ID: <529475.c5392547404@nixpkgs.nixlore.dev>
-In-Reply-To: <529475@nixpkgs.nixlore.dev>
-References: <529475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pkgs/by-name/co*: use installFonts hook
+Date: Sat, 29 Aug 2026 22:48:40 +0000
+Message-ID: <529223.c5465331734@nixpkgs.nixlore.dev>
+In-Reply-To: <529223@nixpkgs.nixlore.dev>
+References: <529223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529475#issuecomment-5392547404
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529223#issuecomment-5465331734
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you, Markus. We will remove it from the module once we update to 2026.6.
+Done in #502765, #546504 and #546831.
