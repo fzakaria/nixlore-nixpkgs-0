@@ -1,27 +1,27 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pnpmConfigHook: strip pnpm install state from outputs
-Date: Sat, 29 Aug 2026 17:38:19 +0000
-Message-ID: <556271.rc3887232201@nixpkgs.nixlore.dev>
+Date: Sat, 29 Aug 2026 17:39:51 +0000
+Message-ID: <556271.rc3887235211@nixpkgs.nixlore.dev>
 In-Reply-To: <556271.patch.0846fd2fec04@nixpkgs.nixlore.dev>
 References: <556271@nixpkgs.nixlore.dev> <556271.patch.0846fd2fec04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556271#discussion_r3887232201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556271#discussion_r3887235211
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-> @@ -391,6 +393,41 @@ In case you are patching `package.json` or `pnpm-lock.yaml`, make sure to pass `
+> diff --git a/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh b/pkgs/build-support/node/fetch-pnpm-deps/pnpm-config-hook.sh
+> @@ -122,3 +121,20 @@ pnpmConfigHook() {
 > [...]
-> +Packages no longer need to delete the files after their own `pnpm prune`.
-> +A deletion made before `pnpm prune` is different: pnpm reads `.modules.yaml` to decide how to prune, so those deletions stay in the package.
-> +Set `dontPnpmStripInstallState = true;` to keep the state files; `dontPnpmConfigure = true;` also disables this cleanup along with the rest of the hook.
+>    postConfigureHooks+=(pnpmConfigHook)
+>  fi
 > +
-> +A package that starts its program through a `pnpm run` wrapper at runtime, like `misskey`, needs its wrapper adjusted.
-> +Since version 11, pnpm checks at startup whether `node_modules` is up to date and reinstalls the dependencies if not.
-> +In a built output the check cannot pass, and the attempted reinstall fails against the read-only Nix store.
-> +Point pnpm at a writable store directory and disable the check:
+> +pnpmStripInstallState() {
+> +    local output
+> +    for output in $(getAllOutputNames); do
+> +        [ -e "${!output}" ] || continue
+> +        # Delete impure files. Contains references to build dir and wall clock timestamp.
 
-This is phrased as an instruction, so to who does it point to?
+What is wall clock? Why not use the same term as in the docs, or maybe, simply write a comment like `see doc/language-frameworks/javascript.section.md description of pnpmConfigHook`.
