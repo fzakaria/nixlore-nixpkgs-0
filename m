@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "ZainKergaye" <ZainKergaye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkex: fix build on musl
-Date: Sat, 29 Aug 2026 19:07:22 +0000
-Message-ID: <556856.merged.1788030442@nixpkgs.nixlore.dev>
-In-Reply-To: <556856@nixpkgs.nixlore.dev>
-References: <556856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] syncthing-relay: 2.1.2 -> 2.1.3
+Date: Sat, 29 Aug 2026 19:20:41 +0000
+Message-ID: <556958.c5464362826@nixpkgs.nixlore.dev>
+In-Reply-To: <556958@nixpkgs.nixlore.dev>
+References: <556958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556856
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556958#issuecomment-5464362826
+X-GitHub-Login: ZainKergaye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2af29f88b85607aa56ebc25bf82963a00d0deb2d.
+@NixOS/nixpkgs-merge-bot merge
