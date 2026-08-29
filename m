@@ -1,34 +1,25 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rssguard: use default CMAKE_BUILD_TYPE
-Date: Sat, 29 Aug 2026 22:16:52 +0000
-Message-ID: <557833.c5465198652@nixpkgs.nixlore.dev>
-In-Reply-To: <557833@nixpkgs.nixlore.dev>
-References: <557833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] various: gnome-circle 2026-08-29 updates
+Date: Sat, 29 Aug 2026 22:17:10 +0000
+Message-ID: <557740.rc3887822995@nixpkgs.nixlore.dev>
+In-Reply-To: <557740.patch.101c6eb5a6d4@nixpkgs.nixlore.dev>
+References: <557740@nixpkgs.nixlore.dev> <557740.patch.101c6eb5a6d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557833#issuecomment-5465198652
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557740#discussion_r3887822995
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cu/curtail/package.nix b/pkgs/by-name/cu/curtail/package.nix
+> @@ -79,11 +79,10 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+>      )
+>    '';
+>  
+> -  passthru = {
+> -    updateScript = nix-update-script { };
+> -  };
+> +  passthru.updateScript = nix-update-script { };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 557833 --checkout commit`
-Commit: `b43bb9b83dff3cc96fea199f249a27a6c601df85`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rssguard
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rssguard
+This kind of diffs are just noise IMO, and I'd actually argue that the former form is better.
