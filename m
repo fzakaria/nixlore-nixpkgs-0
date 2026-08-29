@@ -1,32 +1,41 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] pre-commit: simplify test repository setup
-Date: Sat, 29 Aug 2026 17:01:57 +0000
-Message-ID: <557750.patch.99ff9d4036c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] pre-commit: remove pytest-forked
+Date: Sat, 29 Aug 2026 17:01:58 +0000
+Message-ID: <557750.patch.4152dd022396@nixpkgs.nixlore.dev>
 In-Reply-To: <557750@nixpkgs.nixlore.dev>
 References: <557750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557750/commits/99ff9d4036c6f3c9b9e44aac0edaa979e8ca2315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557750/commits/4152dd02239602e77ed77eacbb249dcbaa7af707
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/pre-commit/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/pr/pre-commit/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/by-name/pr/pre-commit/package.nix b/pkgs/by-name/pr/pre-commit/package.nix
-index 97e441851ab6..3725ab86fce6 100644
+index 3725ab86fce6..db54398eb037 100644
 --- a/pkgs/by-name/pr/pre-commit/package.nix
 +++ b/pkgs/by-name/pr/pre-commit/package.nix
-@@ -107,7 +107,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     export DOTNET_ROOT="${dotnet-sdk}/share/dotnet"
-   ''
-   + ''
--    git init -b master
-+    # Some CLI tests expect to run in a Git repository.
-+    git init
+@@ -66,7 +66,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   ]
+   ++ (with python3Packages; [
+     pytest-env
+-    pytest-forked
+     pytest-xdist
+     re-assert
+   ])
+@@ -93,10 +92,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     patchShebangs pre_commit/resources/hook-tmpl
    '';
  
-   disabledTests = [
+-  pytestFlags = [
+-    "--forked"
+-  ];
+-
+   preCheck = ''
+     export GIT_AUTHOR_NAME=test GIT_COMMITTER_NAME=test \
+            GIT_AUTHOR_EMAIL=test@example.com GIT_COMMITTER_EMAIL=test@example.com \
