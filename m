@@ -1,15 +1,18 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.deepspeed: 0.19.5 -> 0.19.6
-Date: Sat, 29 Aug 2026 20:54:26 +0000
-Message-ID: <557615.merged.1788036866@nixpkgs.nixlore.dev>
-In-Reply-To: <557615@nixpkgs.nixlore.dev>
-References: <557615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] digilent: init waveforms and adept
+Date: Sat, 29 Aug 2026 20:55:17 +0000
+Message-ID: <557780.c5464833217@nixpkgs.nixlore.dev>
+In-Reply-To: <557780@nixpkgs.nixlore.dev>
+References: <557780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557615
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557780#issuecomment-5464833217
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ec2357f477d2107371dca8668138ddde789e199.
+> @ShowhyT I added back finalAttrs now anyways. If you want me to remove it again, I'll do so. Why do you think I may be using ai?
+
+Leaving finalAttrs in is great.
+Honestly, only because you were editing and updating everything so lightning fast! No offense intended at all.
