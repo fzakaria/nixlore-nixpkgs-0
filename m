@@ -1,32 +1,42 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] keypunch: remove duplicate maintainer entry
-Date: Sat, 29 Aug 2026 16:22:15 +0000
-Message-ID: <557740.patch.72402b97d81b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] video-trimmer: 26.03 -> 26.03.1
+Date: Sat, 29 Aug 2026 16:22:16 +0000
+Message-ID: <557740.patch.203aa20fdc7a@nixpkgs.nixlore.dev>
 In-Reply-To: <557740@nixpkgs.nixlore.dev>
 References: <557740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557740/commits/72402b97d81b4eef37861f7a107b419167880ca8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557740/commits/203aa20fdc7a3a29c9bb1e11843b47c9ced8772d
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Getchoo is already part of the `gnome-circle` so no need to list them twice.
-Removing the duplicate following https://github.com/NixOS/nixpkgs/pull/364181.
----
- pkgs/by-name/ke/keypunch/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+changelog: https://gitlab.gnome.org/YaLTeR/video-trimmer/-/releases/v26.03.1
 
-diff --git a/pkgs/by-name/ke/keypunch/package.nix b/pkgs/by-name/ke/keypunch/package.nix
-index 79037a250f39..d273eb300aa0 100644
---- a/pkgs/by-name/ke/keypunch/package.nix
-+++ b/pkgs/by-name/ke/keypunch/package.nix
-@@ -70,7 +70,6 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "keypunch";
-     maintainers = with lib.maintainers; [
-       tomasajt
--      getchoo
-     ];
-     teams = [ lib.teams.gnome-circle ];
-     platforms = lib.platforms.linux;
+diff: https://gitlab.gnome.org/YaLTeR/video-trimmer/-/compare/v26.03...v26.03.1
+---
+ pkgs/by-name/vi/video-trimmer/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vi/video-trimmer/package.nix b/pkgs/by-name/vi/video-trimmer/package.nix
+index a52d76d475d5..f4056fa21d61 100644
+--- a/pkgs/by-name/vi/video-trimmer/package.nix
++++ b/pkgs/by-name/vi/video-trimmer/package.nix
+@@ -20,14 +20,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "video-trimmer";
+-  version = "26.03";
++  version = "26.03.1";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "YaLTeR";
+     repo = "video-trimmer";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ro7yOl+OZ4IZxIkRMjYf4IqOxfCAB4PdIlWUEuymOc8=";
++    hash = "sha256-qHhN/BOSFTTco+Hy7Nn0h2ZcQw0eR0VEW7oVftpSkEM=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
