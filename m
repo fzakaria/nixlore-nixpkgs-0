@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stravalib: 2.5.0 -> 2.6.0
-Date: Sat, 29 Aug 2026 08:22:10 +0000
-Message-ID: <557596.merged.1787991730@nixpkgs.nixlore.dev>
-In-Reply-To: <557596@nixpkgs.nixlore.dev>
-References: <557596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temurin-bin-{8,11,17,21,25,26}: update to 2026-08-29
+Date: Sat, 29 Aug 2026 08:24:56 +0000
+Message-ID: <557629.r5057376505@nixpkgs.nixlore.dev>
+In-Reply-To: <557629@nixpkgs.nixlore.dev>
+References: <557629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557596
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557629#pullrequestreview-5057376505
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d10c9c3e4d6062d35a1b8d6ff08d18507915a51.
+The PR's base branch is set to `master`, but this PR causes 2116 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
