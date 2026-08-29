@@ -1,15 +1,17 @@
-From: "kaanreal" <kaanreal@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] henkan: init at 1.9.0
-Date: Sat, 29 Aug 2026 20:51:49 +0000
-Message-ID: <557821.c5464817630@nixpkgs.nixlore.dev>
-In-Reply-To: <557821@nixpkgs.nixlore.dev>
-References: <557821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fileseq: init at 3.4.1
+Date: Sat, 29 Aug 2026 20:53:09 +0000
+Message-ID: <557607.r5059132127@nixpkgs.nixlore.dev>
+In-Reply-To: <557607@nixpkgs.nixlore.dev>
+References: <557607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557821#issuecomment-5464817630
-X-GitHub-Login: kaanreal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557607#pullrequestreview-5059132127
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build henkan
+Welcome to nixpkgs! 🌟
+
+This already looks pretty good! Just one nit from my side.
