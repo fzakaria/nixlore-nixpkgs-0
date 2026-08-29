@@ -1,46 +1,24 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild-ng: create custom profile directory on set_profile()
-Date: Sat, 29 Aug 2026 15:51:30 +0000
-Message-ID: <557723.c5463364687@nixpkgs.nixlore.dev>
-In-Reply-To: <557723@nixpkgs.nixlore.dev>
-References: <557723@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] nodejs_24: 24.19.0 -> 24.20.0
+Date: Sat, 29 Aug 2026 15:51:53 +0000
+Message-ID: <557733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557723#issuecomment-5463364687
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557733
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-26.05`, triggered by a label in #556747.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 557723`
-Commit: `2420dbadd28a10346c35f5894c8a757a6abe7e84`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :x: 1 package failed to build:
-
-- nixosTests.simple-container
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.simple-vm
-
-  :white_check_mark: 8 packages built:
-
-- lixPackageSets.git.nixos-rebuild-ng
-- lixPackageSets.latest.nixos-rebuild-ng (lixPackageSets.lix_2_95.nixos-rebuild-ng, lixPackageSets.stable.nixos-rebuild-ng)
-- lixPackageSets.lix_2_94.nixos-rebuild-ng
-- nixos-rebuild-ng
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
-- tests.trivial-builders.references
+GitHub: https://github.com/NixOS/nixpkgs/pull/557733
+base-commit: 86aef0e65cb49fcb5f107474c8a60ce13a6e4b63
