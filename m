@@ -1,15 +1,19 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] jitsi-meet: 1.0.8792 -> 1.0.9365
-Date: Sat, 29 Aug 2026 11:02:26 +0000
-Message-ID: <557515.merged.1788001346@nixpkgs.nixlore.dev>
-In-Reply-To: <557515@nixpkgs.nixlore.dev>
-References: <557515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprproxlock: 0.1.1 -> 0.1.2
+Date: Sat, 29 Aug 2026 11:14:52 +0000
+Message-ID: <557192.r5057909383@nixpkgs.nixlore.dev>
+In-Reply-To: <557192@nixpkgs.nixlore.dev>
+References: <557192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557515
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557192#pullrequestreview-5057909383
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e9f0b1d85361b3f44a080d721690b465e3dbc5a4.
+Approved.
+
+LGTM, thanks for resolving my nitpicks! :+1:
+
+Reviewed-by: shymega <shymega@users.noreply.github.com>
