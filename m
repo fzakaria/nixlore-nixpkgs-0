@@ -1,51 +1,54 @@
-From: "Flygrounder" <Flygrounder@users.noreply.github.com>
+From: =?utf-8?q?=D0=90=D1=80=D1=82=D1=91=D0=BC_=D0=91=D0=B5=D0=BB=D0=BE=D1=83?= =?utf-8?q?=D1=81=D0=BE=D0=B2?= <flygrounder@flygrounder.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pinta: fix text tool on linux by adding pango dependency
-Date: Sat, 29 Aug 2026 09:29:33 +0000
-Message-ID: <557642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pinta: fix text tool on linux by adding pango dependency
+Date: Sat, 29 Aug 2026 09:29:34 +0000
+Message-ID: <557642.patch.b7105abed656@nixpkgs.nixlore.dev>
+In-Reply-To: <557642@nixpkgs.nixlore.dev>
+References: <557642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557642/commits/b7105abed65624e2701af4740ae39d338d96a860
 X-GitHub-Login: Flygrounder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #527173
-
-Added pango dependency on Linux. In Pinta 3.1 developers switched from `Gtk.FontButton` to `Gtk.FontDialogButton` which uses pango for font description. Previously #506692 added pango on darwin. This PR adds it on linux as well.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes https://github.com/NixOS/nixpkgs/issues/527173
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557642
-base-commit: 16f955a7e3ff0f9c6afd01bebaab319b04507c60
+ pkgs/by-name/pi/pinta/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pi/pinta/package.nix b/pkgs/by-name/pi/pinta/package.nix
+index 1ab6568aab57..220c12f0c8e3 100644
+--- a/pkgs/by-name/pi/pinta/package.nix
++++ b/pkgs/by-name/pi/pinta/package.nix
+@@ -8,6 +8,7 @@
+   gtk4,
+   glib,
+   libadwaita,
++  pango,
+   intltool,
+   wrapGAppsHook4,
+   nix-update-script,
+@@ -15,7 +16,6 @@
+   # Darwin transitive deps
+   graphene,
+   gettext,
+-  pango,
+   gdk-pixbuf,
+   cairo,
+   harfbuzz,
+@@ -46,13 +46,13 @@ buildDotnetModule rec {
+     gtk4
+     glib
+     libadwaita
++    pango
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # Transitive dylib deps that Pinta's NativeImportResolver dlopen's by bare name.
+     # These are not pulled in by wrapGAppsHook4's LD_LIBRARY_PATH on Darwin, so symlink is needed.
+     graphene
+     gettext
+-    pango
+     gdk-pixbuf
+     cairo
+     harfbuzz
