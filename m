@@ -1,53 +1,102 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] harlequin: 2.10.0 -> 2.12.0
-Date: Sat, 29 Aug 2026 19:48:06 +0000
-Message-ID: <557800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.tree-sitter-sql: cleanup, use release tarball to get the generated parser
+Date: Sat, 29 Aug 2026 19:48:07 +0000
+Message-ID: <557800.patch.dd0012ff332b@nixpkgs.nixlore.dev>
+In-Reply-To: <557800@nixpkgs.nixlore.dev>
+References: <557800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557800/commits/dd0012ff332b4b756a2ee2869a3a21d77c9d5781
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Diff: https://github.com/tconbeer/harlequin/compare/v2.10.0...v2.12.0
-Changelog: https://github.com/tconbeer/harlequin/releases/tag/v2.12.0
-
-cc @pcboy
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557800
-base-commit: d6a301bed2ad65b64c2df5cf73fdf42edd7df83f
+ .../tree-sitter-sql/default.nix               | 46 ++++++++-----------
+ 1 file changed, 20 insertions(+), 26 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tree-sitter-sql/default.nix b/pkgs/development/python-modules/tree-sitter-sql/default.nix
+index 688fdd9e2538..5b83a39db9e4 100644
+--- a/pkgs/development/python-modules/tree-sitter-sql/default.nix
++++ b/pkgs/development/python-modules/tree-sitter-sql/default.nix
+@@ -1,47 +1,36 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
++  fetchurl,
+ 
+   # build-system
+   setuptools,
+-  tree-sitter-sql,
+ 
+   #optional-dependencies
+   tree-sitter,
++
++  pytestCheckHook,
+ }:
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "tree-sitter-sql";
+   version = "0.3.11";
+   pyproject = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "DerekStride";
+-    repo = "tree-sitter-sql";
+-    tag = "v${version}";
+-    hash = "sha256-efeDAUgCwV9UBXbLyZ1a4Rwcvr/+wke8IzkxRUQnddM=";
++  __structuredAttrs = true;
++
++  # The git tree does not contain the generated parser (`src/parser.c`), which is required for
++  # compilation. Only the release tarball ships it.
++  # https://github.com/DerekStride/tree-sitter-sql#readme
++  src = fetchurl {
++    url = "https://github.com/DerekStride/tree-sitter-sql/releases/download/v${finalAttrs.version}/tree-sitter-sql-v${finalAttrs.version}.tar.gz";
++    hash = "sha256-qXoyTq6cge1o9uFiubM/iRH8ZELKopUOV8SY4kYNE4c=";
+   };
+ 
+-  postUnpack = ''
+-    cp -rf ${tree-sitter-sql.passthru.parsers}/* $sourceRoot
+-  '';
++  sourceRoot = ".";
+ 
+   build-system = [
+     setuptools
+   ];
+ 
+-  passthru = {
+-    # As mentioned in https://github.com/DerekStride/tree-sitter-sql README
+-    # generated tree sitter parser files necessary for compilation
+-    # are separately distributed on the gh-pages branch
+-    parsers = fetchFromGitHub {
+-      owner = "DerekStride";
+-      repo = "tree-sitter-sql";
+-      rev = "9853b887c5e4309de273922b681cc7bc09e30c78/gh-pages";
+-      hash = "sha256-p60nphbSN+O5fOlL06nw0qgQFpmvoNCTmLzDvUC/JGs=";
+-    };
+-  };
+-
+   optional-dependencies = {
+     core = [
+       tree-sitter
+@@ -50,11 +39,16 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "tree_sitter_sql" ];
+ 
++  nativeCheckInputs = [
++    pytestCheckHook
++    tree-sitter
++  ];
++
+   meta = {
+     description = "Sql grammar for tree-sitter";
+     homepage = "https://github.com/DerekStride/tree-sitter-sql";
+-    changelog = "https://github.com/DerekStride/tree-sitter-sql/releases/tag/${src.tag}";
++    changelog = "https://github.com/DerekStride/tree-sitter-sql/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ pcboy ];
+   };
+-}
++})
