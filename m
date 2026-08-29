@@ -1,15 +1,15 @@
-From: "n0rc" <n0rc@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] necesse-server: 1.3.2-24650233 -> 1.3.3-24926468
-Date: Sat, 29 Aug 2026 17:33:10 +0000
-Message-ID: <557562.c5463856582@nixpkgs.nixlore.dev>
-In-Reply-To: <557562@nixpkgs.nixlore.dev>
-References: <557562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg-server: 21.1.24 -> 26.0.99.901
+Date: Sat, 29 Aug 2026 17:33:22 +0000
+Message-ID: <557660.c5463857512@nixpkgs.nixlore.dev>
+In-Reply-To: <557660@nixpkgs.nixlore.dev>
+References: <557660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557562#issuecomment-5463856582
-X-GitHub-Login: n0rc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557660#issuecomment-5463857512
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+this is a release candidate, not a full release of xorg. see https://lists.x.org/archives/xorg-announce/2026-August/003741.html. probably don't want to take this.
