@@ -1,49 +1,40 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.rns: 1.5.1 -> 1.5.2
-Date: Sat, 29 Aug 2026 19:24:11 +0000
-Message-ID: <557794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.rns: 1.5.1 -> 1.5.2
+Date: Sat, 29 Aug 2026 19:24:12 +0000
+Message-ID: <557794.patch.1a4f94c630ea@nixpkgs.nixlore.dev>
+In-Reply-To: <557794@nixpkgs.nixlore.dev>
+References: <557794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557794/commits/1a4f94c630ea80a84958dbee386eb6709aecde52
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/markqvist/Reticulum/blob/1.5.2/Changelog.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557794
-base-commit: a577fae721ec360c059211da49d02d86cbb10d36
+ pkgs/development/python-modules/rns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rns/default.nix b/pkgs/development/python-modules/rns/default.nix
+index 5743560a87b2..bd4fe814fe2f 100644
+--- a/pkgs/development/python-modules/rns/default.nix
++++ b/pkgs/development/python-modules/rns/default.nix
+@@ -14,14 +14,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "rns";
+-  version = "1.5.1";
++  version = "1.5.2";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+   src = fetchPypi {
+     pname = "rns";
+     version = finalAttrs.version;
+-    hash = "sha256-PURE+fQnJJOKM+94nSg3tHw62Zfjrua2HBpcxb0gC3A=";
++    hash = "sha256-p/jw1EUxL+4cSt5BF49SJP56+L15CnnRSGlmWdgcyGI=";
+   };
+ 
+   patches = [
