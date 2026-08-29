@@ -1,15 +1,27 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "macuguita" <macuguita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: avoid replacing "awk" in store paths
-Date: Sat, 29 Aug 2026 22:47:02 +0000
-Message-ID: <557806.c5465325103@nixpkgs.nixlore.dev>
-In-Reply-To: <557806@nixpkgs.nixlore.dev>
-References: <557806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandora-launcher: create macOS .app bundle
+Date: Sat, 29 Aug 2026 22:54:11 +0000
+Message-ID: <557789.rc3887892083@nixpkgs.nixlore.dev>
+In-Reply-To: <557789.rc3887825249@nixpkgs.nixlore.dev>
+References: <557789@nixpkgs.nixlore.dev> <557789.rc3887825249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557806#issuecomment-5465325103
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557789#discussion_r3887892083
+X-GitHub-Login: macuguita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure how that would work. The relevant files invoke awk from `PATH`, not via full path to the binary.
+> diff --git a/pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix b/pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix
+> @@ -82,22 +83,46 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> -      geometry="$size"x"$size"
+> -      mkdir -p "$out/share/icons/hicolor/$geometry/apps"
+> -      magick package/windows.svg -resize "$geometry" \
+> -        "$out/share/icons/hicolor/$geometry/apps/pandora_launcher.png"
+> -    done
+> -  '';
+> +  desktopItems = lib.optionals stdenv.hostPlatform.isLinux (
+> +    lib.singleton (makeDesktopItem {
+
+Fixed it on the amended commit!
