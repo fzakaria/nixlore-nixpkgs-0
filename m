@@ -1,15 +1,45 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] skia: 144-unstable-2025-12-02 -> 148-unstable-2026-06-23, ladybird: 0-unstable-2026-06-05 -> 0-unstable-2026-07-06
-Date: Sun, 23 Aug 2026 19:11:06 +0000
-Message-ID: <539002.r5003151088@nixpkgs.nixlore.dev>
-In-Reply-To: <539002@nixpkgs.nixlore.dev>
-References: <539002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart_0_16: use ThinLTO and 16 codegen units on aarch64
+Date: Sat, 29 Aug 2026 07:18:39 +0000
+Message-ID: <538609.c5461021182@nixpkgs.nixlore.dev>
+In-Reply-To: <538609@nixpkgs.nixlore.dev>
+References: <538609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539002#pullrequestreview-5003151088
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538609#issuecomment-5461021182
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLM comments are usually so verbose that no one except the LLM wants to read them. IMO most of the time you are better off rewriting them by hand and in term also shortening them by 85% percent.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 538609`
+Commit: [`327b7484e2dd64421f69c90b1cf8e7972b162dde`](https://github.com/NixOS/nixpkgs/commit/327b7484e2dd64421f69c90b1cf8e7972b162dde) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/327b7484e2dd64421f69c90b1cf8e7972b162dde..pull/538609/head))
+Merge: [`180c430cf4ec7e3395558a1cf1d835511acb1b8a`](https://github.com/NixOS/nixpkgs/commit/180c430cf4ec7e3395558a1cf1d835511acb1b8a)
+
+Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/33239387195
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stalwart_0_16
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- stalwart_0_16
