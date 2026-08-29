@@ -1,15 +1,17 @@
-From: "ZainKergaye" <ZainKergaye@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] syncthing-relay: 2.1.2 -> 2.1.3
-Date: Sat, 29 Aug 2026 19:20:41 +0000
-Message-ID: <556958.c5464362826@nixpkgs.nixlore.dev>
-In-Reply-To: <556958@nixpkgs.nixlore.dev>
-References: <556958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zfp: enable __structuredAttrs
+Date: Sat, 29 Aug 2026 19:23:08 +0000
+Message-ID: <556635.r5058971334@nixpkgs.nixlore.dev>
+In-Reply-To: <556635@nixpkgs.nixlore.dev>
+References: <556635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556958#issuecomment-5464362826
-X-GitHub-Login: ZainKergaye
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556635#pullrequestreview-5058971334
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
