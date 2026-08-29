@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: stirling-pdf
-Date: Sat, 29 Aug 2026 19:20:49 +0000
-Message-ID: <557273.c5464363553@nixpkgs.nixlore.dev>
-In-Reply-To: <557273@nixpkgs.nixlore.dev>
-References: <557273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlflow: 3.15.0 -> 3.15.2
+Date: Sat, 29 Aug 2026 19:22:14 +0000
+Message-ID: <557092.merged.1788031334@nixpkgs.nixlore.dev>
+In-Reply-To: <557092@nixpkgs.nixlore.dev>
+References: <557092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557273#issuecomment-5464363553
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557092
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nvm, those changes were not enough... I'll look into it more.
+Merged into master as 72eee58a6202277a409b0283d22219cc288d3ea7.
