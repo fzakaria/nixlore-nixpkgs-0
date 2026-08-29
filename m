@@ -1,37 +1,43 @@
-From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/16] gnat13: fix patch evaluation
-Date: Sat, 29 Aug 2026 00:48:19 +0000
-Message-ID: <557566.patch.c6d598a6a82d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/16] gcc: remove unused Darwin patch file
+Date: Sat, 29 Aug 2026 00:48:20 +0000
+Message-ID: <557566.patch.61fbeccdc961@nixpkgs.nixlore.dev>
 In-Reply-To: <557566@nixpkgs.nixlore.dev>
 References: <557566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557566/commits/c6d598a6a82de470ae2935cbea4fe9da7e93fdb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557566/commits/61fbeccdc961998109036651ad2ca9dd6c39bf05
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch only applies on top of the iains gcc patchset, as it modifies
-the abi added by that patchset.
-
-(cherry picked from commit 10eb89c9785fa59847fbcadea0152e53c5512b8b)
+Fixes: 02eb6d057194cd9670bfe669617161d9e7736f5a
+(cherry picked from commit 400c70ff320a7ab096db446b7b285bed10b1f6ab)
 ---
- pkgs/development/compilers/gcc/patches/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../patches/cfi_startproc-reorder-label-2.diff   | 16 ----------------
+ 1 file changed, 16 deletions(-)
+ delete mode 100644 pkgs/development/compilers/gcc/patches/cfi_startproc-reorder-label-2.diff
 
-diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
-index 048cfee9ffde..cc0b5b47e9b4 100644
---- a/pkgs/development/compilers/gcc/patches/default.nix
-+++ b/pkgs/development/compilers/gcc/patches/default.nix
-@@ -187,7 +187,9 @@ optionals noSysDirs (
-   .${majorVersion} or [ ]
- )
- 
--++ optional (langAda && is13) ./13/gnat13-aarch64-darwin-trampoline.patch
-+++ optional (
-+  langAda && is13 && canApplyIainsDarwinPatches
-+) ./13/gnat13-aarch64-darwin-trampoline.patch
- 
- ++ optional (targetPlatform.isWindows || targetPlatform.isCygwin) (fetchpatch {
-   name = "libstdc-fix-compilation-in-freestanding-win32.patch";
+diff --git a/pkgs/development/compilers/gcc/patches/cfi_startproc-reorder-label-2.diff b/pkgs/development/compilers/gcc/patches/cfi_startproc-reorder-label-2.diff
+deleted file mode 100644
+index 83aecff1a0df..000000000000
+--- a/pkgs/development/compilers/gcc/patches/cfi_startproc-reorder-label-2.diff
++++ /dev/null
+@@ -1,16 +0,0 @@
+-this patch fixes build for clang-18+
+-
+-diff --git a/libgcc/config/aarch64/lse.S b/libgcc/config/aarch64/lse.S
+-index d3235bc33..1a56eb61c 100644
+---- a/libgcc/config/aarch64/lse.S
+-+++ b/libgcc/config/aarch64/lse.S
+-@@ -197,8 +197,8 @@ see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
+- 	.text
+- 	.balign	16
+- 	.private_extern	_\name
+--	.cfi_startproc
+- _\name:
+-+	.cfi_startproc
+- 	BTI_C
+- .endm
+- 
