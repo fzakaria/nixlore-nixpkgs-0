@@ -1,40 +1,33 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: 9.7 -> 9.8
-Date: Sat, 29 Aug 2026 08:50:02 +0000
-Message-ID: <557256.r5057436064@nixpkgs.nixlore.dev>
-In-Reply-To: <557256@nixpkgs.nixlore.dev>
-References: <557256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.12.1 -> 0.12.8
+Date: Sat, 29 Aug 2026 09:07:11 +0000
+Message-ID: <557495.rc3886112698@nixpkgs.nixlore.dev>
+In-Reply-To: <557495.patch.8923dec2799a@nixpkgs.nixlore.dev>
+References: <557495@nixpkgs.nixlore.dev> <557495.patch.8923dec2799a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557256#pullrequestreview-5057436064
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557495#discussion_r3886112698
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
+> @@ -46,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      inherit (finalAttrs) pname version src;
+>      pnpm = pnpm_11;
+>      fetcherVersion = 4;
+> -    hash = "sha256-MTB3PWV0PP0yJ9tJFgtV1TBm1E06Sa/ZfsCSQHCHSss=";
+> +    hash = "sha256-zEq7gAPixg8P9DeRtEKS0rCVlphJfBSVl7LOvvAQj+g=";
 
-Builds and runs!
+Could you verify that this hash is correct?
 
---------- Report for 'x86_64-linux' ---------
-1 package built:
-ardour
-
-Logs can be found under:
-/home/bart/.cache/nixpkgs-review/pr-557256/logs
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 557256`
-Commit: `561b88438c65f3c0ecc2e3134ec3b2d8a07f0fe6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ardour
-
-Reviewed-by: magnetophon <magnetophon@users.noreply.github.com>
+```shellSession
+error: hash mismatch in fixed-output derivation '/nix/store/dg6ncjy0g92yqqbqxxs7w64yjsyr28nb-readest-pnpm-deps.drv':
+         specified: sha256-zEq7gAPixg8P9DeRtEKS0rCVlphJfBSVl7LOvvAQj+g=
+            got:    sha256-eokFJOKCzFbVSCsXdTp3EmO4MRLkyfDCcwKl9w5FNj8=
+error: Cannot build '/nix/store/mzmfwrd0k8ahkfyzsdbrc5v0dfb9dc7y-readest-0.12.6.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/mczy2n493gsagiiv0cbi61004j0580cb-readest-0.12.6
+```
