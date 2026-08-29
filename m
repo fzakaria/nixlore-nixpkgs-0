@@ -1,35 +1,82 @@
 From: =?utf-8?q?Aaron_W=C3=BCrth?= <aaron.wuerth@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add aaronwuerth
-Date: Sat, 29 Aug 2026 05:29:21 +0000
-Message-ID: <557607.patch.fa213e88e1aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.fileseq: init at 3.4.1
+Date: Sat, 29 Aug 2026 05:29:22 +0000
+Message-ID: <557607.patch.b4d3b2bc7ca6@nixpkgs.nixlore.dev>
 In-Reply-To: <557607@nixpkgs.nixlore.dev>
 References: <557607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557607/commits/fa213e88e1aa44be72468754173940b7ac20c0bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557607/commits/b4d3b2bc7ca65c99f5a07c14b2173fc6a92ac437
 X-GitHub-Login: aaronwuerth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/fileseq/default.nix        | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fileseq/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index bcb27b7fe65c..3116dbc879ab 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -509,6 +509,12 @@
-     githubId = 806876;
-     name = "Aaron Jheng";
-   };
-+  aaronwuerth = {
-+    email = "aaron.wuerth@posteo.de";
-+    github = "aaronwuerth";
-+    githubId = 24791405;
-+    name = "Aaron Würth";
+diff --git a/pkgs/development/python-modules/fileseq/default.nix b/pkgs/development/python-modules/fileseq/default.nix
+new file mode 100644
+index 000000000000..7c0c1d58116e
+--- /dev/null
++++ b/pkgs/development/python-modules/fileseq/default.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  setuptools,
++  setuptools-scm,
++
++  # tests
++  pytestCheckHook,
++}:
++buildPythonPackage (finalAttrs: {
++  pname = "fileseq";
++  version = "3.4.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "justinfx";
++    repo = "fileseq";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-dAyN5agv2ON6TkiD4Llth2aYFS9IubOIa49cRJOKKno=";
 +  };
-   aaschmid = {
-     email = "service@aaschmid.de";
-     github = "aaschmid";
++
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "fileseq" ];
++
++  meta = {
++    description = "Python library for parsing frame ranges";
++    homepage = "https://github.com/justinfx/fileseq";
++    changelog = "https://github.com/justinfx/fileseq/releases/tag/${finalAttrs.src.tag}";
++    maintainers = with lib.maintainers; [ aaronwuerth ];
++    license = lib.licenses.mit;
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d3faa582da1d..b81fb95002fb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6153,6 +6153,8 @@ self: super: with self; {
+ 
+   files-to-prompt = callPackage ../development/python-modules/files-to-prompt { };
+ 
++  fileseq = callPackage ../development/python-modules/fileseq { };
++
+   filetype = callPackage ../development/python-modules/filetype { };
+ 
+   filterpy = callPackage ../development/python-modules/filterpy { };
