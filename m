@@ -1,27 +1,27 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandora-launcher: create macOS .app bundle
-Date: Sat, 29 Aug 2026 22:18:27 +0000
-Message-ID: <557789.rc3887825249@nixpkgs.nixlore.dev>
-In-Reply-To: <557789.patch.c9c187a82509@nixpkgs.nixlore.dev>
-References: <557789@nixpkgs.nixlore.dev> <557789.patch.c9c187a82509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] various: gnome-circle 2026-08-29 updates
+Date: Sat, 29 Aug 2026 22:19:07 +0000
+Message-ID: <557740.rc3887826538@nixpkgs.nixlore.dev>
+In-Reply-To: <557740.patch.afac496a22be@nixpkgs.nixlore.dev>
+References: <557740@nixpkgs.nixlore.dev> <557740.patch.afac496a22be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557789#discussion_r3887825249
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557740#discussion_r3887826538
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix b/pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix
-> @@ -82,22 +83,46 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> diff --git a/pkgs/by-name/ea/eartag/package.nix b/pkgs/by-name/ea/eartag/package.nix
+> @@ -78,20 +78,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
 > [...]
-> -      geometry="$size"x"$size"
-> -      mkdir -p "$out/share/icons/hicolor/$geometry/apps"
-> -      magick package/windows.svg -resize "$geometry" \
-> -        "$out/share/icons/hicolor/$geometry/apps/pandora_launcher.png"
-> -    done
-> -  '';
-> +  desktopItems = lib.optionals stdenv.hostPlatform.isLinux (
-> +    lib.singleton (makeDesktopItem {
+>  
+>    meta = {
+>      homepage = "https://gitlab.gnome.org/World/eartag";
+>      description = "Simple music tag editor";
+>      changelog = "https://gitlab.gnome.org/World/eartag/-/releases/${finalAttrs.version}";
+> -    # This seems to be using ICU license but we're flagging it to MIT license
+> -    # since ICU license is a modified version of MIT and to prevent it from
+> -    # being incorrectly identified as unfree software.
 
-`optionals`+`singleton` is the same as just `optional`, or just put `optionals stdenv.hostPlatform.isLinux [ (makeDesktopItem {}) ]`
+I'd remove this comment in the version bump commit - more accurate as that change actually is part of the version bump.
