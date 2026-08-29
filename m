@@ -1,15 +1,15 @@
-From: "deadbaed" <deadbaed@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mactrix: init at 0.3.0
-Date: Fri, 28 Aug 2026 06:29:32 +0000
-Message-ID: <504268.c5449237036@nixpkgs.nixlore.dev>
-In-Reply-To: <504268@nixpkgs.nixlore.dev>
-References: <504268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] bulwark: init at 1.9.0, nixos/bulwark: init, nixos/tests/bulwark: add bulwark test
+Date: Sat, 29 Aug 2026 09:17:58 +0000
+Message-ID: <504200.c5461507865@nixpkgs.nixlore.dev>
+In-Reply-To: <504200@nixpkgs.nixlore.dev>
+References: <504200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504268#issuecomment-5449237036
-X-GitHub-Login: deadbaed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504200#issuecomment-5461507865
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for your time @SuperSandro2000 @samiser !
+Deployed latest version from this PR, everything seems to be working as expected.
