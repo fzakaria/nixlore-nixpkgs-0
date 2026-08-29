@@ -1,39 +1,17 @@
-From: "Ironship" <Ironship@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wordhunter: init at 1.1.0
-Date: Sat, 29 Aug 2026 18:04:47 +0000
-Message-ID: <543250.c5464006598@nixpkgs.nixlore.dev>
-In-Reply-To: <543250@nixpkgs.nixlore.dev>
-References: <543250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nuvio-desktop: init at 0.1.39-alpha, nuvio-engine: init at 0.1.7
+Date: Sat, 29 Aug 2026 19:24:19 +0000
+Message-ID: <543092.c5464380460@nixpkgs.nixlore.dev>
+In-Reply-To: <543092@nixpkgs.nixlore.dev>
+References: <543092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543250#issuecomment-5464006598
-X-GitHub-Login: Ironship
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543092#issuecomment-5464380460
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto the current release and taken out of draft.
+I will rework this one a bit later, the way this needs to be packaged changed so that linux bridge works.
 
-**What changed since this PR was opened at 1.0.6**
-
-- `1.0.6` -> `1.1.0`, with the AppImage hash for the published release asset.
-- Dropped the Syncthing handling entirely. Word Hunter stopped bundling a
-  Syncthing binary after 1.0.6, so `postExtract`'s `rm "$out/usr/bin/syncthing"`
-  now fails outright, and the `syncthing` input, `extraPkgs`, `profile` and the
-  related `passthru` entries no longer describe anything the package does.
-- Dropped the AppStream `launchable` rewrite. The bundled metainfo has pointed
-  at `com.wordhunter.app.desktop` since 1.0.7, so that `--replace-fail` matched
-  nothing and failed the build. The `<binary>` rewrite below it is still needed
-  and is kept.
-
-**Verification**
-
-Built locally against nixpkgs `2ed212fb5baa53d54fe7b4d50364ef9ab28c71c7`:
-```
-/nix/store/zy58hv2wnrp50frrfwl4pgyxspvfyvlm-wordhunter-1.1.0
-bin/wordhunter
-Exec=wordhunter
-<binary>wordhunter</binary>
-<launchable type="desktop-id">com.wordhunter.app.desktop</launchable>
-6 hicolor icons installed, no Syncthing references in the output
-```
+hence, marking as draft for now until i have time.
