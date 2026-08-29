@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-passbolt-cli: 0.5.1 -> 0.5.2
-Date: Sat, 29 Aug 2026 05:30:46 +0000
-Message-ID: <557497.merged.1787981446@nixpkgs.nixlore.dev>
-In-Reply-To: <557497@nixpkgs.nixlore.dev>
-References: <557497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnut: init at 1.1
+Date: Sat, 29 Aug 2026 05:49:18 +0000
+Message-ID: <557061.rc3885737897@nixpkgs.nixlore.dev>
+In-Reply-To: <557061.rc3884714190@nixpkgs.nixlore.dev>
+References: <557061@nixpkgs.nixlore.dev> <557061.rc3884714190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557497
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557061#discussion_r3885737897
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 68790fe1152376ff2f0371402758f153fb25d5e3.
+> diff --git a/pkgs/by-name/pn/pnut/package.nix b/pkgs/by-name/pn/pnut/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  # typedef int bool; deprecations
+> +  env.NIX_CFLAGS_COMPILE = "-std=c17";
+> +
+> +  # flaky test
+> +  preCheck = ''
+> +    rm tests/_sh/checks/sizeof_array.c
+> +  '';
+> +  doCheck = true;
+
+yes some people are setting `doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;`
+
+but no `doCheck = false;` is the default.
