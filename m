@@ -1,17 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] gccNGPackages_16: Init
-Date: Sat, 29 Aug 2026 17:08:58 +0000
-Message-ID: <557254.c5463739066@nixpkgs.nixlore.dev>
-In-Reply-To: <557254@nixpkgs.nixlore.dev>
-References: <557254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chrony: 4.8 -> 4.9
+Date: Sat, 29 Aug 2026 17:11:37 +0000
+Message-ID: <557371.merged.1788023497@nixpkgs.nixlore.dev>
+In-Reply-To: <557371@nixpkgs.nixlore.dev>
+References: <557371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557254#issuecomment-5463739066
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557371
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sempiternal-aurora if you already started reviewing, by all means do continue if you want . It was drafted because I myself hadn't finished building everything locally and thoroughly vetting what the LLM did.
-
-In other words there are unknown-unknowns, but there are no known unknowns/todos from my end.
+Merged into master as fc851437f8d4c4c60289ec19c1450807978c5b58.
