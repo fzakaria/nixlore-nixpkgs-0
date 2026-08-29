@@ -1,15 +1,28 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mlflow: 3.15.0 -> 3.15.2
-Date: Sat, 29 Aug 2026 19:22:14 +0000
-Message-ID: <557092.merged.1788031334@nixpkgs.nixlore.dev>
-In-Reply-To: <557092@nixpkgs.nixlore.dev>
-References: <557092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbmate: 2.35.0 -> 2.35.1
+Date: Sat, 29 Aug 2026 19:26:18 +0000
+Message-ID: <557531.c5464389648@nixpkgs.nixlore.dev>
+In-Reply-To: <557531@nixpkgs.nixlore.dev>
+References: <557531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557092
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557531#issuecomment-5464389648
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72eee58a6202277a409b0283d22219cc288d3ea7.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557531 --checkout commit`
+Commit: `56e8d9f2c3a001e7319e9ae982ae7805551344b1`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- dbmate
+- ncps
