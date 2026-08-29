@@ -1,15 +1,17 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tcl.tclRequiresCheckHook: refer to tclsh by absolute path
-Date: Thu, 27 Aug 2026 13:44:47 +0000
-Message-ID: <527901.c5440034414@nixpkgs.nixlore.dev>
-In-Reply-To: <527901@nixpkgs.nixlore.dev>
-References: <527901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iocaine: 2.5.1 -> 3.5.1; nixos/iocaine: init module
+Date: Sat, 29 Aug 2026 21:54:13 +0000
+Message-ID: <527821.c5465099942@nixpkgs.nixlore.dev>
+In-Reply-To: <527821@nixpkgs.nixlore.dev>
+References: <527821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527901#issuecomment-5440034414
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527821#issuecomment-5465099942
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR now has conflicts since the big tcl patch landed yesterday.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3284
