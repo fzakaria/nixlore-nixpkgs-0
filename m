@@ -1,47 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mirrord: 3.249.0 -> 3.251.0
-Date: Sat, 29 Aug 2026 18:12:31 +0000
-Message-ID: <557766.patch.94632c294d49@nixpkgs.nixlore.dev>
-In-Reply-To: <557766@nixpkgs.nixlore.dev>
-References: <557766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ferdium: 7.1.2 -> 7.2.3
+Date: Sat, 29 Aug 2026 18:14:02 +0000
+Message-ID: <557767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557766/commits/94632c294d49a25aa6118e6b31b2a688ce2b144a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557767
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mirrord/manifest.json | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Resolves: #556621 #561266
 
-diff --git a/pkgs/by-name/mi/mirrord/manifest.json b/pkgs/by-name/mi/mirrord/manifest.json
-index dbd6c732c812..cab90411e391 100644
---- a/pkgs/by-name/mi/mirrord/manifest.json
-+++ b/pkgs/by-name/mi/mirrord/manifest.json
-@@ -1,17 +1,17 @@
- {
--  "version": "3.249.0",
-+  "version": "3.251.0",
-   "assets": {
-     "x86_64-linux": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.249.0/mirrord_linux_x86_64",
--      "hash": "sha256-x9uQnH7QhGLFyo5PEoNpqVZTrX2kepF4crnOZoa9tbQ="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.251.0/mirrord_linux_x86_64",
-+      "hash": "sha256-72DwL1WV+e56JuT/wkt9PvjTLBgI4go2NDX7/lE79lg="
-     },
-     "aarch64-linux": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.249.0/mirrord_linux_aarch64",
--      "hash": "sha256-QUyIoBVeoQpKS8/T+qA5AAfNpoE8Igjnoojt9AzCM5U="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.251.0/mirrord_linux_aarch64",
-+      "hash": "sha256-9xNjGmPKNi90YZexesqstFl3LoiCvsPtqQf0pqaWBpw="
-     },
-     "aarch64-darwin": {
--      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.249.0/mirrord_mac_universal",
--      "hash": "sha256-a1n6HWzpvINn8Rtsh/6cDDX46NzhV0In2f1ouvToyPw="
-+      "url": "https://github.com/metalbear-co/mirrord/releases/download/3.251.0/mirrord_mac_universal",
-+      "hash": "sha256-D5mxkqLhlfp8iNT62dP0hxQC1FivTnx36pNGdPH3maQ="
-     }
-   }
- }
+## Things done
+- updating package with `nix-shell maintainers/scripts/update.nix --argstr package ferdium`
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557767
+base-commit: 36e49b2058559dc1dbfd337e8e84f344ce3c8af5
