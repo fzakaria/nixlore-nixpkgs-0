@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xterm: 410 -> 411
-Date: Sat, 29 Aug 2026 07:12:37 +0000
-Message-ID: <556210.c5460996010@nixpkgs.nixlore.dev>
-In-Reply-To: <556210@nixpkgs.nixlore.dev>
-References: <556210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] mpv: configure fonts that comes with scripts
+Date: Sat, 29 Aug 2026 09:12:29 +0000
+Message-ID: <556524.r5057487195@nixpkgs.nixlore.dev>
+In-Reply-To: <556524@nixpkgs.nixlore.dev>
+References: <556524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556210#issuecomment-5460996010
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556524#pullrequestreview-5057487195
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3279
+LGTM & works fine on x86_64-linux. 
+
+I don't have access to a Darwin machine right now.
+
+Reviewed-by: Guanran928 <Guanran928@users.noreply.github.com>
