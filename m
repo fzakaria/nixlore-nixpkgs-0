@@ -1,49 +1,62 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qgnomeplatform{,-qt6}: use top-level callPackage
-Date: Sat, 29 Aug 2026 19:57:30 +0000
-Message-ID: <557804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qgnomeplatform{,-qt6}: use top-level callPackage
+Date: Sat, 29 Aug 2026 19:57:31 +0000
+Message-ID: <557804.patch.b8fddee63499@nixpkgs.nixlore.dev>
+In-Reply-To: <557804@nixpkgs.nixlore.dev>
+References: <557804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557804/commits/b8fddee6349992bb07ffb477820da8df835eac5b
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #180841 for the motivation behind the change.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557804
-base-commit: 34ab99075ac4f7e40cf037eef32cb1c360bb85e9
+ pkgs/development/libraries/qgnomeplatform/default.nix | 11 +++++++++--
+ pkgs/top-level/all-packages.nix                       |  4 ++--
+ 2 files changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/qgnomeplatform/default.nix b/pkgs/development/libraries/qgnomeplatform/default.nix
+index 2c31ce2f996c..7ec5da8babc7 100644
+--- a/pkgs/development/libraries/qgnomeplatform/default.nix
++++ b/pkgs/development/libraries/qgnomeplatform/default.nix
+@@ -9,13 +9,20 @@
+   adwaita-qt6,
+   glib,
+   gtk3,
+-  qtbase,
+-  qtwayland,
++  qt5,
++  qt6,
+   replaceVars,
+   gsettings-desktop-schemas,
+   useQt6 ? false,
+ }:
+ 
++let
++  qt = if useQt6 then qt6 else qt5;
++  inherit (qt)
++    qtbase
++    qtwayland
++    ;
++in
+ stdenv.mkDerivation rec {
+   pname = "qgnomeplatform";
+   version = "0.8.4";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 22cfe067e556..526b1769e586 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6505,9 +6505,9 @@ with pkgs;
+     useQt6 = true;
+   };
+ 
+-  qgnomeplatform = libsForQt5.callPackage ../development/libraries/qgnomeplatform { };
++  qgnomeplatform = callPackage ../development/libraries/qgnomeplatform { };
+ 
+-  qgnomeplatform-qt6 = qt6Packages.callPackage ../development/libraries/qgnomeplatform {
++  qgnomeplatform-qt6 = qgnomeplatform.override {
+     useQt6 = true;
+   };
+ 
