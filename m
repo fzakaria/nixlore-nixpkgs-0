@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [26.05] rsync: 3.4.4 -> 3.5.0
-Date: Sat, 29 Aug 2026 06:05:10 +0000
-Message-ID: <557467.merged.1787983510@nixpkgs.nixlore.dev>
-In-Reply-To: <557467@nixpkgs.nixlore.dev>
-References: <557467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] treewide: remove some superfluous definitions of CMAKE_BUILD_TYPE (just the trivial CMAKE_BUILD_TYPE=Release case)
+Date: Sat, 29 Aug 2026 06:22:01 +0000
+Message-ID: <557230.merged.1787984521@nixpkgs.nixlore.dev>
+In-Reply-To: <557230@nixpkgs.nixlore.dev>
+References: <557230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557467
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557230
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next-26.05 as 9b9ebeee7b4bd3be63ce8cc0a23b403542478f68.
+Merged into master as eb003c651fe8f4a1168756909ebe0ba402200933.
