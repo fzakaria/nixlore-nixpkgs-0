@@ -1,15 +1,15 @@
-From: "philipmw" <philipmw@users.noreply.github.com>
+From: "cohei" <cohei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kirocrew: init at 0.11.2
-Date: Sat, 29 Aug 2026 06:39:52 +0000
-Message-ID: <553381.c5460864066@nixpkgs.nixlore.dev>
-In-Reply-To: <553381@nixpkgs.nixlore.dev>
-References: <553381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tup: unbreak on darwin
+Date: Sat, 29 Aug 2026 07:05:25 +0000
+Message-ID: <553346.closed.1787987125@nixpkgs.nixlore.dev>
+In-Reply-To: <553346@nixpkgs.nixlore.dev>
+References: <553346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553381#issuecomment-5460864066
-X-GitHub-Login: philipmw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553346
+X-GitHub-Login: cohei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 , happy weekend! Would you mind reviewing again, please?
+Closed without merging.
