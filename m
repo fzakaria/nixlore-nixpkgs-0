@@ -1,36 +1,48 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild-ng: remote deployment with --profile-name: Permission denied
-Date: Sat, 29 Aug 2026 14:06:25 +0000
-Message-ID: <557687.c5462856764@nixpkgs.nixlore.dev>
-In-Reply-To: <557687@nixpkgs.nixlore.dev>
-References: <557687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] airwindows-lv2: 38.0 -> 40.0
+Date: Sat, 29 Aug 2026 14:07:11 +0000
+Message-ID: <557682.c5462860425@nixpkgs.nixlore.dev>
+In-Reply-To: <557682@nixpkgs.nixlore.dev>
+References: <557682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557687#issuecomment-5462856764
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557682#issuecomment-5462860425
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-debug: nixos_rebuild.process: calling run with args=['nix', '--extra-experimental-features', 'nix-command flakes', 'build', '--print-out-paths', '.#nixosConfigurations."vm-nixos-unstable".config.system.build.nixos-rebuild', '--keep-going', '--no-link'], kwargs={'stdout': -1}, env=None, append_local_env=None
-debug: nixos_rebuild.process: captured output with stdout='/nix/store/0z85f9i9pd14zg4s5ckw20c9yff4mkk0-nixos-rebuild-ng-26.11\n', stderr=None
-debug: nixos_rebuild.services: detected newer version of script, re-exec'ing, current=/nix/store/bshjycw7z4nx57sqdy5hbqa765v365hv-nixos-rebuild-ng-26.05/bin/nixos-rebuild, new=/nix/store/0z85f9i9pd14zg4s5ckw20c9yff4mkk0-nixos-rebuild-ng-26.11/bin/nixos-rebuild
-nixos-rebuild: warning: --ask-elevate-password without --elevate, falling back to --elevate=sudo
-Traceback (most recent call last):
-  File "/nix/store/0z85f9i9pd14zg4s5ckw20c9yff4mkk0-nixos-rebuild-ng-26.11/bin/.nixos-rebuild-wrapped", line 9, in <module>
-    sys.exit(main())
-             ~~~~^^
-  File "/nix/store/0z85f9i9pd14zg4s5ckw20c9yff4mkk0-nixos-rebuild-ng-26.11/lib/python3.14/site-packages/nixos_rebuild/__init__.py", line 443, in main
-    execute(sys.argv)
-    ~~~~~~~^^^^^^^^^^
-  File "/nix/store/0z85f9i9pd14zg4s5ckw20c9yff4mkk0-nixos-rebuild-ng-26.11/lib/python3.14/site-packages/nixos_rebuild/__init__.py", line 378, in execute
-    profile = Profile.from_arg(args.profile_name)
-  File "/nix/store/0z85f9i9pd14zg4s5ckw20c9yff4mkk0-nixos-rebuild-ng-26.11/lib/python3.14/site-packages/nixos_rebuild/models.py", line 215, in from_arg
-    path.parent.mkdir(mode=0o755, parents=True, exist_ok=True)
-    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/3n4qphl9s728sz8frmpqqrv9b1m87g68-python3-3.14.7/lib/python3.14/pathlib/__init__.py", line 1011, in mkdir
-    os.mkdir(self, mode)
-    ~~~~~~~~^^^^^^^^^^^^
-PermissionError: [Errno 13] Permission denied: '/nix/var/nix/profiles/system-profiles'
-```
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 557682`
+Commit: [`986c38a792375bf50f723ae891c8f6f177cf4a43`](https://github.com/NixOS/nixpkgs/commit/986c38a792375bf50f723ae891c8f6f177cf4a43) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/986c38a792375bf50f723ae891c8f6f177cf4a43..pull/557682/head))
+Merge: [`2a9556b15a164037848dff6842cb9e256044d3cb`](https://github.com/NixOS/nixpkgs/commit/2a9556b15a164037848dff6842cb9e256044d3cb)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/33256522042/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- airwindows-lv2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- airwindows-lv2
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- airwindows-lv2
