@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gogh: 367 -> 370
-Date: Sat, 29 Aug 2026 20:34:16 +0000
-Message-ID: <557817.patch.d98f80b7cb72@nixpkgs.nixlore.dev>
-In-Reply-To: <557817@nixpkgs.nixlore.dev>
-References: <557817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fileseq: init at 3.4.1
+Date: Sat, 29 Aug 2026 20:35:38 +0000
+Message-ID: <557607.rc3887618330@nixpkgs.nixlore.dev>
+In-Reply-To: <557607.patch.b4d3b2bc7ca6@nixpkgs.nixlore.dev>
+References: <557607@nixpkgs.nixlore.dev> <557607.patch.b4d3b2bc7ca6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557817/commits/d98f80b7cb72f4f55519ae47fba62f1e686dbec7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557607#discussion_r3887618330
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gogh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/fileseq/default.nix b/pkgs/development/python-modules/fileseq/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +  ];
+> +
+> +  pythonImportsCheck = [ "fileseq" ];
+> +
+> +  meta = {
+> +    description = "A Python library for parsing frame ranges";
 
-diff --git a/pkgs/by-name/go/gogh/package.nix b/pkgs/by-name/go/gogh/package.nix
-index 088cfde61a8c..6aaea7054412 100644
---- a/pkgs/by-name/go/gogh/package.nix
-+++ b/pkgs/by-name/go/gogh/package.nix
-@@ -25,13 +25,13 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gogh";
--  version = "367";
-+  version = "370";
- 
-   src = fetchFromGitHub {
-     owner = "Gogh-Co";
-     repo = "Gogh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-kYqQ4UyG5quTf2lROXdF7EOd2F3qAOUvU075Lk1e48s=";
-+    hash = "sha256-YNbYCmfbwqr7gkAItjXEfEHJefHOFFOae+yBhuJMpgM=";
-   };
- 
-   postPatch = ''
+```suggestion
+    description = "Python library for parsing frame ranges";
+```
+
+See https://nixos.org/manual/nixpkgs/unstable/#var-meta-description
