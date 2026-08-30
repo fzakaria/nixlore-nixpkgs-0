@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tilemaker: 3.1.0 -> 3.2.0
-Date: Sun, 30 Aug 2026 02:43:53 +0000
-Message-ID: <557890.patch.d8576b0a63f5@nixpkgs.nixlore.dev>
-In-Reply-To: <557890@nixpkgs.nixlore.dev>
-References: <557890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] xearth: mark as `unfreeRedistributable`
+Date: Sun, 30 Aug 2026 02:48:19 +0000
+Message-ID: <557891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557890/commits/d8576b0a63f5f6ada6fabed35cc971d89af5b509
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557891
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tilemaker/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #557112.
 
-diff --git a/pkgs/by-name/ti/tilemaker/package.nix b/pkgs/by-name/ti/tilemaker/package.nix
-index ffa2fdaf8b26..03cf40c61a43 100644
---- a/pkgs/by-name/ti/tilemaker/package.nix
-+++ b/pkgs/by-name/ti/tilemaker/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tilemaker";
--  version = "3.1.0";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "systemed";
-     repo = "tilemaker";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-0reO4YYxbFM75CQrSLTybsb5g6PhJaShAtT+X3CaPfM=";
-+    hash = "sha256-WVDdsH3aBvXVdWMb07bYIPzKHNO92Pi0g36/+KARx9o=";
-   };
- 
-   postPatch = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557891
+base-commit: f82a587d19a7ca885247ec81e813d6e334bba660
