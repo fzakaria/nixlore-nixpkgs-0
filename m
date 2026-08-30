@@ -1,47 +1,49 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] k3s: update all packages
-Date: Sun, 30 Aug 2026 19:54:33 +0000
-Message-ID: <558147.c5470908441@nixpkgs.nixlore.dev>
-In-Reply-To: <558147@nixpkgs.nixlore.dev>
-References: <558147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] elm-land: patch for elm 0.19.2
+Date: Sun, 30 Aug 2026 19:54:38 +0000
+Message-ID: <558151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558147#issuecomment-5470908441
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558151
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+follows on to #541199
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 558147 --additional-package nixosTests.k3s.all`
-Commit: `69d6bd80b9e1bb390b590401b80bbba4a086b0c6`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 15 tests built:
-
-- nixosTests.k3s.all.auto-deploy-k3s_1_34
-- nixosTests.k3s.all.auto-deploy-k3s_1_35
-- nixosTests.k3s.all.auto-deploy-k3s_1_36
-- nixosTests.k3s.all.configuration-k3s_1_34
-- nixosTests.k3s.all.configuration-k3s_1_35
-- nixosTests.k3s.all.configuration-k3s_1_36
-- nixosTests.k3s.all.etcd-k3s_1_34
-- nixosTests.k3s.all.etcd-k3s_1_35
-- nixosTests.k3s.all.etcd-k3s_1_36
-- nixosTests.k3s.all.multi-node-k3s_1_34
-- nixosTests.k3s.all.multi-node-k3s_1_35
-- nixosTests.k3s.all.multi-node-k3s_1_36
-- nixosTests.k3s.all.single-node-k3s_1_34
-- nixosTests.k3s.all.single-node-k3s_1_35
-- nixosTests.k3s.all.single-node-k3s_1_36
-
-  :white_check_mark: 3 packages built:
-
-- k3s (k3s_1_35)
-- k3s_1_34
-- k3s_1_36
+GitHub: https://github.com/NixOS/nixpkgs/pull/558151
+base-commit: 5aa3282f22543a9bc50dd2061a3dbd695eb924ca
