@@ -1,15 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php84: 8.4.24 -> 8.4.25
-Date: Sun, 30 Aug 2026 11:12:20 +0000
-Message-ID: <557672.merged.1788088340@nixpkgs.nixlore.dev>
-In-Reply-To: <557672@nixpkgs.nixlore.dev>
-References: <557672@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] php84: 8.4.24 -> 8.4.25
+Date: Sun, 30 Aug 2026 11:12:41 +0000
+Message-ID: <557981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557672
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557981
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 52705f708cbb2feae02f582e4c85722189da2254.
+Bot-based backport to `release-26.05`, triggered by a label in #557672.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557981
+base-commit: 91b491f8a039891c48d643f46a0db800b8a61311
