@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbom: 0.1.0-unstable-2026-01-21 -> 0.1.1
-Date: Sun, 30 Aug 2026 11:27:15 +0000
-Message-ID: <557557.r5060681775@nixpkgs.nixlore.dev>
-In-Reply-To: <557557@nixpkgs.nixlore.dev>
-References: <557557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] various: gnome-circle 2026-08-29 updates
+Date: Sun, 30 Aug 2026 11:28:32 +0000
+Message-ID: <557740.rc3889236126@nixpkgs.nixlore.dev>
+In-Reply-To: <557740.rc3887826538@nixpkgs.nixlore.dev>
+References: <557740@nixpkgs.nixlore.dev> <557740.rc3887826538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557557#pullrequestreview-5060681775
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557740#discussion_r3889236126
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ea/eartag/package.nix b/pkgs/by-name/ea/eartag/package.nix
+> @@ -78,20 +78,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
+> [...]
+>  
+>    meta = {
+>      homepage = "https://gitlab.gnome.org/World/eartag";
+>      description = "Simple music tag editor";
+>      changelog = "https://gitlab.gnome.org/World/eartag/-/releases/${finalAttrs.version}";
+> -    # This seems to be using ICU license but we're flagging it to MIT license
+> -    # since ICU license is a modified version of MIT and to prevent it from
+> -    # being incorrectly identified as unfree software.
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+It's not really part of the version bump. The license has been updated with https://gitlab.gnome.org/World/eartag/-/commit/c13ac6d1c141655d862a1c9e8960cdb3972e0c50 over 2 years ago.
