@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] piped: 0-unstable-2026-08-13 -> 0-unstable-2026-08-26
-Date: Sun, 30 Aug 2026 23:19:15 +0000
-Message-ID: <558191.patch.92f373ec0494@nixpkgs.nixlore.dev>
-In-Reply-To: <558191@nixpkgs.nixlore.dev>
-References: <558191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tgpt: 2.13.0 -> 2.14.0
+Date: Sun, 30 Aug 2026 23:20:18 +0000
+Message-ID: <558143.c5471889700@nixpkgs.nixlore.dev>
+In-Reply-To: <558143@nixpkgs.nixlore.dev>
+References: <558143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558191/commits/92f373ec0494002a08cff0939acbb6e9a145d583
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558143#issuecomment-5471889700
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/piped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pi/piped/package.nix b/pkgs/by-name/pi/piped/package.nix
-index 343dd19e5939..4797f27d7cbc 100644
---- a/pkgs/by-name/pi/piped/package.nix
-+++ b/pkgs/by-name/pi/piped/package.nix
-@@ -12,13 +12,13 @@ let
- in
- buildNpmPackage rec {
-   pname = "piped";
--  version = "0-unstable-2026-08-13";
-+  version = "0-unstable-2026-08-26";
- 
-   src = fetchFromGitHub {
-     owner = "TeamPiped";
-     repo = "piped";
--    rev = "15f7e8a23b0f048e8110a449fa3720902ffed308";
--    hash = "sha256-zQqkF+MFDokN0DPBWfJfEhqaYzQkIGT/0ityYXMi5PM=";
-+    rev = "e341724a3f5fe46d9f318e8acba207688f1045de";
-+    hash = "sha256-hOZHr4r/1ITTr1vEWpZNU2erDDtvQ5nA02Y+8oaJvME=";
-   };
- 
-   nativeBuildInputs = [ pnpm ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 558143`
+Commit: `5978561946f5b09808c427fa439868bb313a8f2e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tgpt
