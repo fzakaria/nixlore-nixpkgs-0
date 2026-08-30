@@ -1,48 +1,33 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.sqlalchemy-citext: modernize
+Subject: [PATCH 1/1] grafanaPlugins.grafana-lokiexplore-app: 2.5.1 -> 2.5.2
 Date: Sun, 30 Aug 2026 15:14:16 +0000
-Message-ID: <558078.patch.39c3de506047@nixpkgs.nixlore.dev>
-In-Reply-To: <558078@nixpkgs.nixlore.dev>
-References: <558078@nixpkgs.nixlore.dev>
+Message-ID: <558079.patch.8c5534b6c9c4@nixpkgs.nixlore.dev>
+In-Reply-To: <558079@nixpkgs.nixlore.dev>
+References: <558079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558078/commits/39c3de506047a48e917986399c4263a0ea110a44
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558079/commits/8c5534b6c9c4db3b3df9fdd8cdd389501c754ad9
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sqlalchemy-citext/default.nix       | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ .../grafana/plugins/grafana-lokiexplore-app/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy-citext/default.nix b/pkgs/development/python-modules/sqlalchemy-citext/default.nix
-index 129bbb95d8b1..c3697ee85c25 100644
---- a/pkgs/development/python-modules/sqlalchemy-citext/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy-citext/default.nix
-@@ -7,14 +7,16 @@
-   sqlalchemy,
- }:
+diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
+index 9c4646ef6f14..f9b7fa3653a1 100644
+--- a/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
++++ b/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
+@@ -2,8 +2,8 @@
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "sqlalchemy-citext";
-   version = "1.8.0";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
--    inherit pname version;
--    sha256 = "a1740e693a9a334e7c8f60ae731083fe75ce6c1605bb9ca6644a6f1f63b15b77";
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-oXQOaTqaM058j2CucxCD/nXObBYFu5ymZEpvH2OxW3c=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -37,4 +39,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+ grafanaPlugin {
+   pname = "grafana-lokiexplore-app";
+-  version = "2.5.1";
+-  zipHash = "sha256-EyqM+XrmRnoI80t8d2AmUuCX/eAOOek+yU0GCwOWQno=";
++  version = "2.5.2";
++  zipHash = "sha256-MVqubd7CpUhUeFahvYhGUVB9ouGC81gZGYg3n2Ui0F0=";
+   meta = {
+     description = "Browse Loki logs without the need for writing complex queries";
+     license = lib.licenses.agpl3Only;
