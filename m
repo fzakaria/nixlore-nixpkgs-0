@@ -1,53 +1,83 @@
-From: "deadbaed" <deadbaed@users.noreply.github.com>
+From: "Philippe Loctaux" <p@philippeloctaux.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zulip-macos: init at 5.12.4
-Date: Sun, 30 Aug 2026 18:05:19 +0000
-Message-ID: <558123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zulip-macos: init at 5.12.4
+Date: Sun, 30 Aug 2026 18:05:20 +0000
+Message-ID: <558123.patch.45b785f83185@nixpkgs.nixlore.dev>
+In-Reply-To: <558123@nixpkgs.nixlore.dev>
+References: <558123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558123/commits/45b785f83185531fc825988fd7797e816055736f
 X-GitHub-Login: deadbaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From [wikipedia](https://en.wikipedia.org/wiki/Zulip):
-> Zulip is an open source chat and collaborative software
-
 the `zulip` package exists but is only for linux,
 this package gets the macos .app from upstream releases.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558123
-base-commit: c526e850e69683a1776a63f10693a85e50a90933
+ pkgs/by-name/zu/zulip-macos/package.nix | 56 +++++++++++++++++++++++++
+ 1 file changed, 56 insertions(+)
+ create mode 100644 pkgs/by-name/zu/zulip-macos/package.nix
+
+diff --git a/pkgs/by-name/zu/zulip-macos/package.nix b/pkgs/by-name/zu/zulip-macos/package.nix
+new file mode 100644
+index 000000000000..f44d10c4f97e
+--- /dev/null
++++ b/pkgs/by-name/zu/zulip-macos/package.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchurl,
++  unzip,
++  nix-update-script,
++  makeBinaryWrapper,
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "zulip";
++  version = "5.12.4";
++
++  src = fetchurl {
++    url = "https://github.com/zulip/zulip-desktop/releases/download/v${version}/Zulip-${version}-arm64.zip";
++    hash = "sha256-kSiU+vk3KeNvyOcDWK4GeT09gBPFnm/DRk4WIpZIZlc=";
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  sourceRoot = ".";
++
++  nativeBuildInputs = [
++    unzip
++    makeBinaryWrapper
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/Applications
++    cp -R Zulip.app $out/Applications/
++    mkdir -p $out/bin
++    makeWrapper $out/Applications/Zulip.app/Contents/MacOS/Zulip $out/bin/zulip
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "^v([0-9.]+)$"
++    ];
++  };
++
++  meta = {
++    description = "Desktop client for Zulip Chat on macOS";
++    homepage = "https://zulip.com";
++    changelog = "https://github.com/zulip/zulip-desktop/releases/tag/v${version}";
++    mainProgram = "zulip";
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.darwin;
++    badPlatforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ deadbaed ];
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++  };
++}
