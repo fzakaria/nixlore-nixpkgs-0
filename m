@@ -1,41 +1,39 @@
 From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/20] ramus: use gradle_8
-Date: Sun, 30 Aug 2026 20:45:31 +0000
-Message-ID: <558158.patch.7b285e139c91@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/20] structurizr-cli: use gradle_8
+Date: Sun, 30 Aug 2026 20:45:32 +0000
+Message-ID: <558158.patch.78c8bf2a5860@nixpkgs.nixlore.dev>
 In-Reply-To: <558158@nixpkgs.nixlore.dev>
 References: <558158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558158/commits/7b285e139c911a9a35858beda54bed967cd16c35
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558158/commits/78c8bf2a58600f412442797ec69ef8d458433579
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ra/ramus/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/st/structurizr-cli/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ra/ramus/package.nix b/pkgs/by-name/ra/ramus/package.nix
-index ec12c07c6e44..3df807710acf 100644
---- a/pkgs/by-name/ra/ramus/package.nix
-+++ b/pkgs/by-name/ra/ramus/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/st/structurizr-cli/package.nix b/pkgs/by-name/st/structurizr-cli/package.nix
+index 56aae51b8796..747aeaf05338 100644
+--- a/pkgs/by-name/st/structurizr-cli/package.nix
++++ b/pkgs/by-name/st/structurizr-cli/package.nix
+@@ -7,12 +7,14 @@
+   findutils,
+   gnused,
+   jre,
 -  gradle,
 +  gradle_8,
-   jre,
-   makeWrapper,
-   libx11,
-@@ -10,6 +10,9 @@
-   libGL,
+   makeBinaryWrapper,
+   gitMinimal,
+   versionCheckHook,
  }:
- let
-+  # "Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0."
+-
++let
 +  gradle = gradle_8;
-+
-   self = stdenv.mkDerivation (finalAttrs: {
-     pname = "ramus";
-     version = "2.0.2";
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "structurizr-cli";
+   version = "2025.05.28";
