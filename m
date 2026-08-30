@@ -1,48 +1,64 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] swiftPackages_ng.swift: warn on use of deprecated aliases
-Date: Sun, 30 Aug 2026 03:43:54 +0000
-Message-ID: <557896.patch.b34706c1cfc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] swiftPackages_ng: warn on use of deprecated aliases
+Date: Sun, 30 Aug 2026 03:43:55 +0000
+Message-ID: <557896.patch.447ed2aef2ee@nixpkgs.nixlore.dev>
 In-Reply-To: <557896@nixpkgs.nixlore.dev>
 References: <557896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/b34706c1cfc026fb655f3adf92fab11c2119ce5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/447ed2aef2ee4836aed8ee1861f1b319ac59efb8
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/swift_ng/by-name/sw/swift/package.nix  | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/top-level/swift-packages.nix | 30 +++++++++++++++++++-----------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift/package.nix b/pkgs/development/compilers/swift_ng/by-name/sw/swift/package.nix
-index 82be17612d68..5d9d5eabcdc2 100644
---- a/pkgs/development/compilers/swift_ng/by-name/sw/swift/package.nix
-+++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift/package.nix
-@@ -1,5 +1,6 @@
+diff --git a/pkgs/top-level/swift-packages.nix b/pkgs/top-level/swift-packages.nix
+index 7ab1d3c41fd7..b5339f4f3826 100644
+--- a/pkgs/top-level/swift-packages.nix
++++ b/pkgs/top-level/swift-packages.nix
+@@ -45,6 +45,7 @@ in
+ 
  {
    lib,
 +  config,
-   apple-sdk_14,
-   apple-sdk_26,
-   callPackage,
-@@ -236,12 +237,13 @@ stdenv.mkDerivation (finalAttrs: {
-     # Our toolchain builds install modules in `lib/swift/<platform>`, which matches what upstream toolchains do.
-     swiftModuleSubdir = "lib/swift/${stdenv.hostPlatform.swift.platform}";
-     swiftStaticModuleSubdir = "lib/swift_static/${stdenv.hostPlatform.swift.platform}";
--
-+  }
-+  // lib.optionalAttrs config.allowAliases {
-     # Legacy aliases for the old Swift packaging. These should eventually be removed.
--    swift = finalAttrs.finalPackage;
--    swiftArch = stdenv.hostPlatform.swift.arch;
--    swiftDriver = lib.warn "'swiftDriver' has been renamed to 'swift-driver'" finalAttrs.passthru.swift-driver;
--    swiftOs = stdenv.hostPlatform.swift.platform;
-+    swift = lib.warnOnInstantiate "`swift` is an alias for this (`swift`) package. Just use it directly." finalAttrs.finalPackage;
-+    swiftArch = lib.warnOnInstantiate "'swiftArch' is an alias for 'stdenv.hostPlatform.swift.arch'." stdenv.hostPlatform.swift.arch;
-+    swiftDriver = lib.warnOnInstantiate "'swiftDriver' has been renamed to 'swift-driver'" finalAttrs.passthru.swift-driver;
-+    swiftOs = lib.warnOnInstantiate "'swiftOs' is an alias for 'stdenv.hostPlatform.swift.platform'." stdenv.hostPlatform.swift.platform;
-   };
+   clangStdenv,
+   generateSplicesForMkScope,
+   llvmPackages,
+@@ -108,15 +109,22 @@ makeScopeWithSplicing' {
  
-   meta = {
+       swift_sources = swift_sources_6_2;
+     };
+-  f = lib.extends autoCalledPackages (self: {
+-    stdenv = clangStdenv;
+-    swift_release = "6.2.4";
+-
+-    # Compatibility aliases for the old Swift packaging.
+-    swift-unwrapped = self.swift;
+-    swiftNoSwiftDriver = self.swift.override { swift-driver = null; };
+-    Dispatch = self.swift-corelibs-libdispatch;
+-    Foundation = self.swift-corelibs-foundation;
+-    XCTest = self.swift-corelibs-xctest;
+-  });
++  f = lib.extends autoCalledPackages (
++    self:
++    {
++      stdenv = clangStdenv;
++      swift_release = "6.2.4";
++    }
++    // lib.optionalAttrs config.allowAliases {
++      # Compatibility aliases for the old Swift packaging.
++      swift-unwrapped = lib.warnOnInstantiate "Swift is no longer wrapped. Use `swift` directly." self.swift;
++      swiftNoSwiftDriver =
++        lib.warnOnInstantiate
++          "swiftNoSwiftDriver is an alias. Override `swift` and set `swift-driver` to `null` instead."
++          (self.swift.override { swift-driver = null; });
++      Dispatch = lib.warnOnInstantiate "Dispatch has been renamed to swift-corelibs-libdispatch. It is also now included in the default Swift SDK and no longer needs referenced as a separate package." self.swift-corelibs-libdispatch;
++      Foundation = lib.warnOnInstantiate "Foundation has been renamed to swift-corelibs-foundation. It is also now included in the default Swift SDK and no longer needs referenced as a separate package." self.swift-corelibs-foundation;
++      XCTest = lib.warnOnInstantiate "XCTest has been renamed to swift-corelibs-xctest. It is also now included in the default Swift SDK and no longer needs referenced as a separate package." self.swift-corelibs-xctest;
++    }
++  );
+ }
