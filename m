@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] microsoft-edge, msedgedriver: 150.0.4078.105 -> 152.0.4191.53
-Date: Sun, 30 Aug 2026 01:57:19 +0000
-Message-ID: <557721.merged.1788055039@nixpkgs.nixlore.dev>
-In-Reply-To: <557721@nixpkgs.nixlore.dev>
-References: <557721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] microsoft-edge, msedgedriver: 150.0.4078.105 -> 152.0.4191.53
+Date: Sun, 30 Aug 2026 01:57:39 +0000
+Message-ID: <557877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557721
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557877
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7212e131508d0c6fc5ac1623aa57d6fcd14e3a25.
+Bot-based backport to `release-26.05`, triggered by a label in #557721.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/557877
+base-commit: f82a587d19a7ca885247ec81e813d6e334bba660
