@@ -1,124 +1,28 @@
-From: "mdask" <me@mdask.dk>
+From: "mhdask" <mhdask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ariadne-codegen: init at 0.19.0
-Date: Sun, 30 Aug 2026 14:09:50 +0000
-Message-ID: <558052.patch.b28eb4363204@nixpkgs.nixlore.dev>
-In-Reply-To: <558052@nixpkgs.nixlore.dev>
-References: <558052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cachetools-async: init at 0.0.5
+Date: Sun, 30 Aug 2026 14:12:08 +0000
+Message-ID: <558047.c5469182185@nixpkgs.nixlore.dev>
+In-Reply-To: <558047@nixpkgs.nixlore.dev>
+References: <558047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558052/commits/b28eb436320405062a5dac9f69cd3a5ed5ffa0f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558047#issuecomment-5469182185
 X-GitHub-Login: mhdask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- pythonRelaxDeps for ruff: upstream pins <0.16.0, but only invokes
-  it via stable, basic CLI flags; verified against nixpkgs' ruff
-  (0.16.4).
-- pyprojectVersionPatchHook: __about__.py ships an unbumped
-  placeholder version that upstream's own CI/CD overwrites at
-  release time.
+## `nixpkgs-review` result
 
-Assisted-by: Claude Code (Sonnet 5)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 558047`
+Commit: `eae77c1c39d267dc54c5303c6857d9c7f44bcf67`
+
 ---
- .../ariadne-codegen/default.nix               | 77 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 79 insertions(+)
- create mode 100644 pkgs/development/python-modules/ariadne-codegen/default.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/ariadne-codegen/default.nix b/pkgs/development/python-modules/ariadne-codegen/default.nix
-new file mode 100644
-index 000000000000..b6a0824b6fb5
---- /dev/null
-+++ b/pkgs/development/python-modules/ariadne-codegen/default.nix
-@@ -0,0 +1,77 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildPythonPackage,
-+  hatchling,
-+  pyprojectVersionPatchHook,
-+  click,
-+  graphql-core,
-+  toml,
-+  httpx,
-+  pydantic,
-+  ruff,
-+  pytestCheckHook,
-+  pytest-asyncio,
-+  pytest-httpx,
-+  pytest-mock,
-+  ariadne,
-+  freezegun,
-+  requests-toolbelt,
-+  opentelemetry-api,
-+  websockets,
-+}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "ariadne-codegen";
-+  version = "0.19.0";
-+  pyproject = true;
-+  src = fetchFromGitHub {
-+    owner = "mirumee";
-+    repo = "ariadne-codegen";
-+    tag = finalAttrs.version;
-+    hash = "sha256-IAIZD9kquEOKKfpoaGWwFlCYD1MalTcYhNUIQpMofZI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pyprojectVersionPatchHook
-+  ];
-+
-+  dependencies = [
-+    click
-+    graphql-core
-+    toml
-+    httpx
-+    pydantic
-+    ruff
-+  ];
-+
-+  pythonRelaxDeps = [ "ruff" ];
-+
-+  build-system = [ hatchling ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-asyncio
-+    pytest-httpx
-+    pytest-mock
-+    ariadne
-+    freezegun
-+    requests-toolbelt
-+    opentelemetry-api
-+    websockets
-+  ];
-+
-+  disabledTests = [
-+    # Expected output was generated with graphql-core 3.2.11 (per uv.lock);
-+    # nixpkgs' older graphql-core 3.2.x omits some directive locations
-+    "test_main_generates_correct_schema_file"
-+  ];
-+
-+  pythonImportCheck = true;
-+  meta = {
-+    description = "Generate fully typed GraphQL client from schema, queries and mutations";
-+    homepage = "https://github.com/mirumee/ariadne-codegen";
-+    changelog = "https://github.com/mirumee/ariadne-codegen/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ mhdask ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 28cdeb8e54ac..2e9b6a0b35ab 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1323,6 +1323,8 @@ self: super: with self; {
- 
-   ariadne = callPackage ../development/python-modules/ariadne { };
- 
-+  ariadne-codegen = callPackage ../development/python-modules/ariadne-codegen { };
-+
-   arpeggio = callPackage ../development/python-modules/arpeggio { };
- 
-   arpy = callPackage ../development/python-modules/arpy { };
+  :white_check_mark: 2 packages built:
+
+- python313Packages.cachetools-async
+- python314Packages.cachetools-async
