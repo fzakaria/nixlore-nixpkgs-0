@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bpfvet: init at 0.2.1
-Date: Sun, 30 Aug 2026 17:27:30 +0000
-Message-ID: <558031.c5470185389@nixpkgs.nixlore.dev>
-In-Reply-To: <558031@nixpkgs.nixlore.dev>
-References: <558031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stackwhere: init at 0.3.2
+Date: Sun, 30 Aug 2026 17:27:31 +0000
+Message-ID: <558030.c5470185459@nixpkgs.nixlore.dev>
+In-Reply-To: <558030@nixpkgs.nixlore.dev>
+References: <558030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558031#issuecomment-5470185389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558030#issuecomment-5470185459
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
