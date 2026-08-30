@@ -1,52 +1,46 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.configupdater: migrate to pyproject
-Date: Sun, 30 Aug 2026 12:28:24 +0000
-Message-ID: <558001.patch.61d0b05ae7f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.configupdater: modernize
+Date: Sun, 30 Aug 2026 12:28:25 +0000
+Message-ID: <558001.patch.3736d192392e@nixpkgs.nixlore.dev>
 In-Reply-To: <558001@nixpkgs.nixlore.dev>
 References: <558001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558001/commits/61d0b05ae7f11e47310f672d7d732faec922f800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558001/commits/3736d192392e1a6196463055292ce2bd50fbe76a
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of https://github.com/NixOS/nixpkgs/issues/515974
 ---
- pkgs/development/python-modules/configupdater/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/configupdater/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/configupdater/default.nix b/pkgs/development/python-modules/configupdater/default.nix
-index 959b0784624e..c811de1b2cb7 100644
+index c811de1b2cb7..78684ec66246 100644
 --- a/pkgs/development/python-modules/configupdater/default.nix
 +++ b/pkgs/development/python-modules/configupdater/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   pytestCheckHook,
-   pytest-cov-stub,
+@@ -8,13 +8,15 @@
    setuptools-scm,
-@@ -10,7 +11,7 @@
- buildPythonPackage rec {
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "configupdater";
    version = "3.2";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchPypi {
-     inherit version;
-@@ -18,7 +19,10 @@ buildPythonPackage rec {
+-    inherit version;
++    inherit (finalAttrs) version;
+     pname = "ConfigUpdater";
      hash = "sha256-n9rFODHBsGKSm/OYtkm4fKMOfxpzXz+/SCBygEEGMGs=";
    };
- 
--  nativeBuildInputs = [ setuptools-scm ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
-   pythonImportsCheck = [ "configupdater" ];
- 
+@@ -40,4 +42,4 @@ buildPythonPackage rec {
+     ];
+     maintainers = with lib.maintainers; [ ris ];
+   };
+-}
++})
