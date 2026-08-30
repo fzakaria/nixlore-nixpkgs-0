@@ -1,63 +1,49 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sqlalchemy-jsonfield: migrate to pyproject
-Date: Sun, 30 Aug 2026 10:44:18 +0000
-Message-ID: <557970.c5468205314@nixpkgs.nixlore.dev>
-In-Reply-To: <557970@nixpkgs.nixlore.dev>
-References: <557970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.surt: migrate to pyproject
+Date: Sun, 30 Aug 2026 10:44:45 +0000
+Message-ID: <557975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557970#issuecomment-5468205314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557975
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+As part of #515974
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+## Things done
 
-Command: `nixpkgs-review pr 557970`
-Commit: [`d5fa1aa335e90d4fe78d0881e3b7409a28039af2`](https://github.com/NixOS/nixpkgs/commit/d5fa1aa335e90d4fe78d0881e3b7409a28039af2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d5fa1aa335e90d4fe78d0881e3b7409a28039af2..pull/557970/head))
-Merge: [`11472f764057fd0dab61d1ccb1328c6f60af37cb`](https://github.com/NixOS/nixpkgs/commit/11472f764057fd0dab61d1ccb1328c6f60af37cb)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/33306969612/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- apache-airflow
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.sqlalchemy-jsonfield
-- python314Packages.sqlalchemy-jsonfield
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- apache-airflow
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.sqlalchemy-jsonfield
-- python314Packages.sqlalchemy-jsonfield
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- apache-airflow
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.sqlalchemy-jsonfield
-- python314Packages.sqlalchemy-jsonfield
+GitHub: https://github.com/NixOS/nixpkgs/pull/557975
+base-commit: ddd03e07d0baf3f7234bc315c8bd9eba85b67dbc
