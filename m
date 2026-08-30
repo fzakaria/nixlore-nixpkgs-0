@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.txrequests: migrate to pyproject
-Date: Sun, 30 Aug 2026 10:13:11 +0000
-Message-ID: <557959.c5468074920@nixpkgs.nixlore.dev>
-In-Reply-To: <557959@nixpkgs.nixlore.dev>
-References: <557959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.derpconf: drop
+Date: Sun, 30 Aug 2026 10:15:31 +0000
+Message-ID: <557960.c5468085143@nixpkgs.nixlore.dev>
+In-Reply-To: <557960@nixpkgs.nixlore.dev>
+References: <557960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557959#issuecomment-5468074920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557960#issuecomment-5468085143
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,30 +16,27 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
 
-Command: `nixpkgs-review pr 557959`
-Commit: [`80a04efe59ca4775b5b5ceee5ce129cceef50447`](https://github.com/NixOS/nixpkgs/commit/80a04efe59ca4775b5b5ceee5ce129cceef50447) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/80a04efe59ca4775b5b5ceee5ce129cceef50447..pull/557959/head))
-Merge: [`dc64fff4168110db7b060d4c96a2df4a131a32ce`](https://github.com/NixOS/nixpkgs/commit/dc64fff4168110db7b060d4c96a2df4a131a32ce)
+Command: `nixpkgs-review pr 557960`
+Commit: [`3233dbfc580f9fd451c981101adeccd335d62075`](https://github.com/NixOS/nixpkgs/commit/3233dbfc580f9fd451c981101adeccd335d62075) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3233dbfc580f9fd451c981101adeccd335d62075..pull/557960/head))
+Merge: [`59e30685c21ac79dc4bbbb649d3123854d2345bc`](https://github.com/NixOS/nixpkgs/commit/59e30685c21ac79dc4bbbb649d3123854d2345bc)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/33305706012/attempts/1
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/33305793681/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 2 packages built:
 
-- buildbot (buildbotPackages.buildbot)
-- buildbot-full (buildbotPackages.buildbot-full)
-- buildbot-ui (buildbotPackages.buildbot-ui)
-- python313Packages.txrequests
-- python314Packages.txrequests
+- python313Packages.derpconf
+- python314Packages.derpconf
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 2 packages built:
 
-- python313Packages.txrequests
-- python314Packages.txrequests
+- python313Packages.derpconf
+- python314Packages.derpconf
 
 ---
 ### `x86_64-darwin`
@@ -50,5 +47,5 @@ Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/33305706012/
 
   :white_check_mark: 2 packages built:
 
-- python313Packages.txrequests
-- python314Packages.txrequests
+- python313Packages.derpconf
+- python314Packages.derpconf
