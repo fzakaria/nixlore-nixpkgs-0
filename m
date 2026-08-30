@@ -1,23 +1,57 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 8.24.0 -> 8.25.0
+Subject: [PATCH 091/100] xcodegen: remove obsolete Swift constructs
 Date: Sun, 30 Aug 2026 03:43:52 +0000
-Message-ID: <557841.rc3888383715@nixpkgs.nixlore.dev>
-In-Reply-To: <557841.patch.8d73224cbbf6@nixpkgs.nixlore.dev>
-References: <557841@nixpkgs.nixlore.dev> <557841.patch.8d73224cbbf6@nixpkgs.nixlore.dev>
+Message-ID: <557896.patch.82648095101f@nixpkgs.nixlore.dev>
+In-Reply-To: <557896@nixpkgs.nixlore.dev>
+References: <557896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557841#discussion_r3888383715
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/82648095101fee4e7a90bebb3e215eb6a7ab6d18
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
-> @@ -80,8 +80,11 @@ let
->          pnpmWorkspaces
->          ;
->        inherit pnpm;
-> +      prePnpmInstall = ''
-> +        pnpm config set fetch-timeout 300000
+The new Swift packaging no longer requires using a custom stdenv.
+---
+ pkgs/by-name/xc/xcodegen/package.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-Non-blocking: Could you add a comment explaining why we set this option, just so there's an explanation somewhere about why we're setting it?
+diff --git a/pkgs/by-name/xc/xcodegen/package.nix b/pkgs/by-name/xc/xcodegen/package.nix
+index 2cc6595d8361..7fa42c144709 100644
+--- a/pkgs/by-name/xc/xcodegen/package.nix
++++ b/pkgs/by-name/xc/xcodegen/package.nix
+@@ -1,12 +1,12 @@
+ {
+   lib,
+-  swiftPackages,
+   swift,
+   swiftpm,
+   swiftpm2nix,
+   fetchFromGitHub,
+   versionCheckHook,
+   nix-update-script,
++  stdenv,
+ }:
+ 
+ let
+@@ -14,7 +14,7 @@ let
+   generated = swiftpm2nix.helpers ./nix;
+ in
+ 
+-swiftPackages.stdenv.mkDerivation (finalAttrs: {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "xcodegen";
+   version = "2.44.1";
+ 
+@@ -33,10 +33,6 @@ swiftPackages.stdenv.mkDerivation (finalAttrs: {
+     swiftpm
+   ];
+ 
+-  buildInputs = [
+-    swiftPackages.XCTest
+-  ];
+-
+   # The helper provides a configure snippet that will prepare all dependencies
+   # in the correct place, where SwiftPM expects them.
+   configurePhase = generated.configure + ''
