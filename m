@@ -1,15 +1,29 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] proton-ge-bin: GE-Proton11-3 -> GE-Proton11-5, add support for aarch64-linux
-Date: Sun, 30 Aug 2026 10:56:04 +0000
-Message-ID: <551916.c5468255521@nixpkgs.nixlore.dev>
-In-Reply-To: <551916@nixpkgs.nixlore.dev>
-References: <551916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 3x-ui: init at 3.6.0
+Date: Sun, 30 Aug 2026 12:39:35 +0000
+Message-ID: <551655.rc3889386294@nixpkgs.nixlore.dev>
+In-Reply-To: <551655.patch.99de40f75950@nixpkgs.nixlore.dev>
+References: <551655@nixpkgs.nixlore.dev> <551655.patch.99de40f75950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551916#issuecomment-5468255521
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551655#discussion_r3889386294
+X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was tempted to bump to 11-6, but it seems like there is a few regression with this update (such as some games crashing on startup). I can still bump it if wanted, but I think it would be wiser to wait for an hotfix.
+> diff --git a/pkgs/by-name/_3/_3x-ui/package.nix b/pkgs/by-name/_3/_3x-ui/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +}:
+> +let
+> +  version = "3.6.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "MHSanaei";
+> +    repo = "3x-ui";
+> +    rev = "v${version}";
+
+```suggestion
+    tag = "v${version}";
+```
