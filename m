@@ -1,28 +1,49 @@
-From: "mhdask" <mhdask@users.noreply.github.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.infrahub-sdk: init at 1.23.1
-Date: Sun, 30 Aug 2026 18:51:26 +0000
-Message-ID: <558131.c5470599567@nixpkgs.nixlore.dev>
-In-Reply-To: <558131@nixpkgs.nixlore.dev>
-References: <558131@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bbedit: 15.5.5 -> 16.0.3
+Date: Sun, 30 Aug 2026 18:53:18 +0000
+Message-ID: <558133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558131#issuecomment-5470599567
-X-GitHub-Login: mhdask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558133
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Resolves: #556684
+Update hash. Tested runtime on x86_64-darwin (VM) and verified build on Linux.
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 558131`
-Commit: `6c37d1e41a2c26b55d8a3e761be09501c2a644c8`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.infrahub-sdk
-- python314Packages.infrahub-sdk
+GitHub: https://github.com/NixOS/nixpkgs/pull/558133
+base-commit: 584bfacb12c534703f829c0e6ad9310ce3a72dab
