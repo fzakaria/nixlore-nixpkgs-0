@@ -1,49 +1,48 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.defusedcsv: migrate to pyproject
-Date: Sun, 30 Aug 2026 11:51:13 +0000
-Message-ID: <557990.patch.0ea578b9072a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.defusedcsv: use finalAttrs and enable __structuredAttrs
+Date: Sun, 30 Aug 2026 11:51:14 +0000
+Message-ID: <557990.patch.aacb49dbb4ec@nixpkgs.nixlore.dev>
 In-Reply-To: <557990@nixpkgs.nixlore.dev>
 References: <557990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557990/commits/0ea578b9072ae958c45379bae9f00ecbb651f26b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557990/commits/aacb49dbb4ec052665d36a0d0a60e41a87ab57b8
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of https://github.com/NixOS/nixpkgs/issues/515974
 ---
- pkgs/development/python-modules/defusedcsv/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/defusedcsv/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/defusedcsv/default.nix b/pkgs/development/python-modules/defusedcsv/default.nix
-index 7ff077da570c..5332ad49e29e 100644
+index 5332ad49e29e..0979007e04d0 100644
 --- a/pkgs/development/python-modules/defusedcsv/default.nix
 +++ b/pkgs/development/python-modules/defusedcsv/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  setuptools,
- 
-   # tests
+@@ -8,15 +8,17 @@
    pytestCheckHook,
-@@ -10,7 +11,7 @@
- buildPythonPackage rec {
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "defusedcsv";
    version = "3.0.0";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchFromGitHub {
      owner = "raphaelm";
-@@ -19,6 +20,8 @@ buildPythonPackage rec {
+     repo = "defusedcsv";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
      hash = "sha256-OEDZbltnh2tAM58Kk852W0so7oOSv7S+S046MjIOMfY=";
    };
  
-+  build-system = [ setuptools ];
-+
-   pythonImportsCheck = [ "defusedcsv.csv" ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
+@@ -32,4 +34,4 @@ buildPythonPackage rec {
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ hexa ];
+   };
+-}
++})
