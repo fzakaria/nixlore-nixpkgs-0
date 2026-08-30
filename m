@@ -1,180 +1,97 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] swiftPackages_ng.fetchSwiftPMDeps: init
-Date: Sun, 30 Aug 2026 03:43:05 +0000
-Message-ID: <557896.patch.8e806474c476@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] swiftPackages_ng.swiftpmUnpackHook: init at 6.2.4
+Date: Sun, 30 Aug 2026 03:43:06 +0000
+Message-ID: <557896.patch.deff8c14929d@nixpkgs.nixlore.dev>
 In-Reply-To: <557896@nixpkgs.nixlore.dev>
 References: <557896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/8e806474c476ea588df5653c89b47a802a2e7436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/deff8c14929d2fd48f3c18297195e660fc792125
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`fetchSwiftPMDeps` is an alternative to `swiftpm2nix` that uses a FOD,
-which should greatly simplify packaging Swift dependencies.
+Sets up the Swift package with its dependencies “vendored” from the FOD
+created by `fetchSwiftPMDeps`. Because SwiftPM does not support
+vendoring dependencies natively, this hook instead sets them up as if
+they are being “edited”, which causes SwiftPM to use what has been
+copied or symlinked into the top-level `Packages` folder of the build.
 ---
- .../by-name/fe/fetchSwiftPMDeps/package.nix   | 153 ++++++++++++++++++
- 1 file changed, 153 insertions(+)
- create mode 100644 pkgs/development/compilers/swift_ng/by-name/fe/fetchSwiftPMDeps/package.nix
+ .../by-name/sw/swiftpmUnpackHook/package.nix  | 13 ++++++
+ .../sw/swiftpmUnpackHook/setup-hook.sh        | 46 +++++++++++++++++++
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swiftpmUnpackHook/package.nix
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swiftpmUnpackHook/setup-hook.sh
 
-diff --git a/pkgs/development/compilers/swift_ng/by-name/fe/fetchSwiftPMDeps/package.nix b/pkgs/development/compilers/swift_ng/by-name/fe/fetchSwiftPMDeps/package.nix
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swiftpmUnpackHook/package.nix b/pkgs/development/compilers/swift_ng/by-name/sw/swiftpmUnpackHook/package.nix
 new file mode 100644
-index 000000000000..945f7dea168e
+index 000000000000..e3c19f343b7e
 --- /dev/null
-+++ b/pkgs/development/compilers/swift_ng/by-name/fe/fetchSwiftPMDeps/package.nix
-@@ -0,0 +1,153 @@
-+# Fetches a package based on its metadata from `Package.resolved`
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swiftpmUnpackHook/package.nix
+@@ -0,0 +1,13 @@
 +{
 +  lib,
-+  cacert,
 +  jq,
-+  nix,
-+  nix-prefetch-git,
-+  runCommand,
-+  stdenvNoCC,
++  makeSetupHook,
++  swiftpm,
 +}:
 +
-+{
-+  name ? if args ? pname && args ? version then "${args.pname}-${args.version}" else "swiftpm-deps",
-+  hash ? (throw "fetchSwiftPMDeps requires a `hash` value to be set for ${name}"),
-+  nativeBuildInputs ? [ ],
-+  ...
-+}@args:
++makeSetupHook {
++  name = "${lib.getName swiftpm}-unpack-hook-${lib.getVersion swiftpm}";
++  substitutions = {
++    jq = lib.getExe jq;
++  };
++} ./setup-hook.sh
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swiftpmUnpackHook/setup-hook.sh b/pkgs/development/compilers/swift_ng/by-name/sw/swiftpmUnpackHook/setup-hook.sh
+new file mode 100644
+index 000000000000..c991654efa92
+--- /dev/null
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swiftpmUnpackHook/setup-hook.sh
+@@ -0,0 +1,46 @@
++# shellcheck shell=bash
 +
-+let
-+  removedArgs = [
-+    "name"
-+    "pname"
-+    "version"
-+    "nativeBuildInputs"
-+    "hash"
-+  ];
++swiftpmUnpackDeps() {
++    if [ -n "$swiftpmDeps" ]; then
++       echo "Unpacking SwiftPM dependencies"
 +
-+  vendorStaging = stdenvNoCC.mkDerivation (
-+    {
-+      name = "${name}-vendor-staging";
++       # Set up `workspace-state.json`. Local packages must be added now, or SwiftPM will try to fetch their dependencies.
++       mkdir -p "$NIX_BUILD_TOP/$sourceRoot/.build"
++       @jq@ -s --sort-keys '
++           {
++               "object": {
++                   "artifacts": [ ],
++                   "dependencies": (
++                       (.[0] | .object.dependencies)
++                       + [ .[1] | .dependencies[] | select(.fileSystem) | .[][] |
++                           {
++                               "basedOn": null,
++                               "packageRef": {
++                                 "identity": .identity,
++                                 "kind": "fileSystem",
++                                 "location": .path,
++                                 "name": .path | sub("\\.git$"; "") | split("/")[-1]
++                               },
++                               "state": {
++                                 "name": "fileSystem",
++                                 "path": .path
++                               },
++                               "subpath": .identity
++                           }
++                       ]
++                   ),
++               "prebuilts": [ ],
++           },
++           "version": 7
++         }
++       ' "$swiftpmDeps/workspace-state.json" <(swift package dump-package --package-path "$NIX_BUILD_TOP/$sourceRoot") \
++         > "$NIX_BUILD_TOP/$sourceRoot/.build/workspace-state.json~"
++       mv "$NIX_BUILD_TOP/$sourceRoot/.build/workspace-state.json~" "$NIX_BUILD_TOP/$sourceRoot/.build/workspace-state.json"
 +
-+      impureEnvVars = lib.fetchers.proxyImpureEnvVars;
++       # The closest thing to vendoring SwiftPM supports is setting up a dependencies as edited at `Packages`.
++       ln -s "$swiftpmDeps/Packages" "$NIX_BUILD_TOP/$sourceRoot/Packages"
++    fi
++}
 +
-+      strictDeps = true;
++appendToVar postUnpackHooks swiftpmUnpackDeps
 +
-+      nativeBuildInputs = [
-+        cacert
-+        jq
-+        nix-prefetch-git
-+      ]
-+      ++ nativeBuildInputs;
-+
-+      buildPhase = ''
-+        runHook preBuild
-+
-+        resolved=$PWD/Package.resolved
-+        stagingResolved=$out/Package.resolved
-+
-+        mkdir -p "$out"
-+
-+        # Convert version 1 to version 2 because its pins `schema` differs.
-+        # Version 3 has the same pins schema, so it is already compatible.
-+        if [ "$(jq --raw-output '.version' < "$resolved")" = "1" ]; then
-+          jq '
-+             {
-+                 pins: [
-+                     .object.pins[] | {
-+                         identity: .package,
-+                         kind: "remoteSourceControl",
-+                         location: .repositoryURL,
-+                         state: .state
-+                     }
-+                 ],
-+                 version: 2
-+             }
-+          ' < "$resolved" > "$stagingResolved"
-+        else
-+          cp "$resolved" "$stagingResolved"
-+        fi
-+
-+        if [ -n "$(jq --raw-output '.pins[] | select(.kind != "remoteSourceControl")' < "$stagingResolved")" ]; then
-+          echo "Only Git-based dependencies are supported by fetchSwiftPMDeps"
-+          exit 1
-+        fi
-+
-+        jq --raw-output0 '.pins[] | select(.kind == "remoteSourceControl")' < "$stagingResolved" | while IFS= read -d "" pin; do
-+          url=$(jq --raw-output '.location' <<< "$pin")
-+          name=$(basename "$url" .git)
-+          rev=$(jq --raw-output '.state.revision' <<< "$pin")
-+          nix-prefetch-git --builder --quiet --fetch-submodules --url "$url" --rev "$rev" --out "$out/Packages/$name"
-+        done
-+
-+        runHook postBuild
-+      '';
-+
-+      dontConfigure = true;
-+      dontInstall = true;
-+      dontFixup = true;
-+
-+      outputHash = hash;
-+      outputHashAlgo = if hash == "" then "sha256" else null;
-+      outputHashMode = "recursive";
-+
-+      __structuredAttrs = true;
-+    }
-+    // builtins.removeAttrs args removedArgs
-+  );
-+in
-+
-+# `fetchSwiftPMDeps` splits the workspace-state generation into a separate, non-FOD derivation in case the format
-+# of the file ever changes or in case we have to do additional processing due to changes in SwiftPM.
-+runCommand "${name}-vendor"
-+  {
-+    inherit vendorStaging;
-+    nativeBuildInputs = [ jq ];
-+  }
-+  ''
-+    mkdir -p "$out"
-+
-+    # SwiftPM uses workspace-state.json to determine whether it needs to fetch dependencies.
-+    # Generate it to prevent that from happening.
-+    jq --compact-output --sort-keys '
-+        {
-+            "object": {
-+                "artifacts": [ ],
-+                "dependencies": [ .pins[] |
-+                    {
-+                        "basedOn": {
-+                            "basedOn": null,
-+                            "packageRef": {
-+                                "identity": .identity,
-+                                "kind": .kind,
-+                                "location": .location,
-+                                "name": .location | sub("\\.git$"; "") | split("/")[-1]
-+                            },
-+                            "state": {
-+                                "checkoutState": .state,
-+                                "name": "sourceControlCheckout"
-+                            },
-+                            "subpath": .location | sub("\\.git$"; "") | split("/")[-1]
-+                        },
-+                        "packageRef": {
-+                            "identity": .identity,
-+                            "kind": .kind,
-+                            "location": .location,
-+                            "name": .location | sub("\\.git$"; "") | split("/")[-1]
-+                        },
-+                        "state": {
-+                            "name": "edited",
-+                            "path": null
-+                        },
-+                        "subpath": .location | sub("\\.git$"; "") | split("/")[-1]
-+                    }
-+                ],
-+                "prebuilts": [ ]
-+            },
-+            "version": 7
-+        }
-+    ' < "$vendorStaging/Package.resolved" > "$out/workspace-state.json"
-+
-+    # Symlink the packages from the staging area. There’s no reason to waste space copying them.
-+    ln -s "$vendorStaging/Packages" "$out/Packages"
-+  ''
