@@ -1,65 +1,17 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ocamlPackages.kapla: init at 0.4.0
-Date: Sun, 30 Aug 2026 17:03:23 +0000
-Message-ID: <556069.c5470063686@nixpkgs.nixlore.dev>
-In-Reply-To: <556069@nixpkgs.nixlore.dev>
-References: <556069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpmConfigHook: strip pnpm install state from outputs
+Date: Sun, 30 Aug 2026 18:04:19 +0000
+Message-ID: <556271.c5470365561@nixpkgs.nixlore.dev>
+In-Reply-To: <556271@nixpkgs.nixlore.dev>
+References: <556271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556069#issuecomment-5470063686
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556271#issuecomment-5470365561
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'm wondering if we actually need this change. It adds hidden behavior (and is itself a bit complex), touches a tiny number of packages, and adds new flags to disable itself.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 556069 --additional-package nixosTests.kapla`
-Commit: `642e370015234bbe1cd1fd5628b0a0912a3b17fc`
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.kapla
-
-  :white_check_mark: 10 packages built:
-
-- ocamlPackages.base32
-- ocamlPackages.cborl
-- ocamlPackages.eris
-- ocamlPackages.kapla
-- ocamlPackages.monocypher
-- ocamlPackages_latest.base32
-- ocamlPackages_latest.cborl
-- ocamlPackages_latest.eris
-- ocamlPackages_latest.kapla
-- ocamlPackages_latest.monocypher
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.kapla
-
-  :white_check_mark: 10 packages built:
-
-- ocamlPackages.base32
-- ocamlPackages.cborl
-- ocamlPackages.eris
-- ocamlPackages.kapla
-- ocamlPackages.monocypher
-- ocamlPackages_latest.base32
-- ocamlPackages_latest.cborl
-- ocamlPackages_latest.eris
-- ocamlPackages_latest.kapla
-- ocamlPackages_latest.monocypher
+I think we need to be cautious about the wave of AI-driven changes, especially when they come from new (or non-) maintainers.
