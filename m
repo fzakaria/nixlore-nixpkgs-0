@@ -1,68 +1,44 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.srp: migrate to pyproject
-Date: Sun, 30 Aug 2026 11:56:05 +0000
-Message-ID: <557987.c5468532296@nixpkgs.nixlore.dev>
-In-Reply-To: <557987@nixpkgs.nixlore.dev>
-References: <557987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.otter-grader: 6.1.6 -> 7.0.0
+Date: Sun, 30 Aug 2026 11:56:25 +0000
+Message-ID: <557947.c5468533750@nixpkgs.nixlore.dev>
+In-Reply-To: <557947@nixpkgs.nixlore.dev>
+References: <557947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557987#issuecomment-5468532296
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557947#issuecomment-5468533750
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 557987`
-Commit: [`63bff113de53f6c38fd337d42947f6a5238ca4dd`](https://github.com/NixOS/nixpkgs/commit/63bff113de53f6c38fd337d42947f6a5238ca4dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/63bff113de53f6c38fd337d42947f6a5238ca4dd..pull/557987/head))
-Merge: [`fe1371b218e7fde150ef4bbbc87a4472fe4ce471`](https://github.com/NixOS/nixpkgs/commit/fe1371b218e7fde150ef4bbbc87a4472fe4ce471)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/33309800299/attempts/1
+Command: `nixpkgs-review pr 557947`
+Commit: `26dc790becb8dffee626d863efbba2a93f5d9d43`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 2 packages built:
 
-- icloudpd
-- python313Packages.digi-xbee
-- python313Packages.pyicloud
-- python313Packages.srp
-- python314Packages.digi-xbee
-- python314Packages.pyicloud
-- python314Packages.srp
-- tests.home-assistant-components.icloud
+- python313Packages.otter-grader
+- python314Packages.otter-grader
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 2 packages built:
 
-- icloudpd
-- python313Packages.digi-xbee
-- python313Packages.pyicloud
-- python313Packages.srp
-- python314Packages.digi-xbee
-- python314Packages.pyicloud
-- python314Packages.srp
-- tests.home-assistant-components.icloud
+- python313Packages.otter-grader
+- python314Packages.otter-grader
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin`
 
----
-### `aarch64-darwin` (sandbox = relaxed)
+  :white_check_mark: 2 packages built:
 
-  :white_check_mark: 7 packages built:
-
-- icloudpd
-- python313Packages.digi-xbee
-- python313Packages.pyicloud
-- python313Packages.srp
-- python314Packages.digi-xbee
-- python314Packages.pyicloud
-- python314Packages.srp
+- python313Packages.otter-grader
+- python314Packages.otter-grader
