@@ -1,31 +1,31 @@
 From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] d2: set `__structuredAttrs`
-Date: Sun, 30 Aug 2026 14:44:02 +0000
-Message-ID: <558066.patch.68070694aea2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] d2Minimal: init
+Date: Sun, 30 Aug 2026 14:44:03 +0000
+Message-ID: <558066.patch.b0c5650a8f55@nixpkgs.nixlore.dev>
 In-Reply-To: <558066@nixpkgs.nixlore.dev>
 References: <558066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558066/commits/68070694aea23b59744da1a73ea647d28deac3e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558066/commits/b0c5650a8f5567a28e39db413e6fed9e6777f9f8
 X-GitHub-Login: SandaruKasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/d2/d2/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/d2/d2Minimal/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+ create mode 100644 pkgs/by-name/d2/d2Minimal/package.nix
 
-diff --git a/pkgs/by-name/d2/d2/package.nix b/pkgs/by-name/d2/d2/package.nix
-index 4be41b866941..6fe535dbf1dd 100644
---- a/pkgs/by-name/d2/d2/package.nix
-+++ b/pkgs/by-name/d2/d2/package.nix
-@@ -22,6 +22,8 @@ buildGoModule (finalAttrs: {
-   pname = "d2";
-   version = "0.8.1";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "d2lang";
-     repo = "d2";
+diff --git a/pkgs/by-name/d2/d2Minimal/package.nix b/pkgs/by-name/d2/d2Minimal/package.nix
+new file mode 100644
+index 000000000000..4c2c1dffd5a5
+--- /dev/null
++++ b/pkgs/by-name/d2/d2Minimal/package.nix
+@@ -0,0 +1,6 @@
++{
++  d2,
++}:
++d2.override {
++  withImageSupport = false;
++}
