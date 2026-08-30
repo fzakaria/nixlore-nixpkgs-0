@@ -1,35 +1,50 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/14] python3Packages.sphinxcontrib-jsmath: modernize
-Date: Sun, 30 Aug 2026 12:07:51 +0000
-Message-ID: <557994.patch.4a1164dfe69a@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/14] python3Packages.sphinxcontrib-log-cabinet: migrate to pyproject
+Date: Sun, 30 Aug 2026 12:07:52 +0000
+Message-ID: <557994.patch.e7fe75c99c31@nixpkgs.nixlore.dev>
 In-Reply-To: <557994@nixpkgs.nixlore.dev>
 References: <557994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557994/commits/4a1164dfe69a1305be88ee72e6df07c0fdeafae0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557994/commits/e7fe75c99c3135f9362fa192cfbbd4a318e06fb2
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+As part of https://github.com/NixOS/nixpkgs/issues/515974
 ---
- .../python-modules/sphinxcontrib-jsmath/default.nix           | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../python-modules/sphinxcontrib-log-cabinet/default.nix   | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-jsmath/default.nix b/pkgs/development/python-modules/sphinxcontrib-jsmath/default.nix
-index 7d7885fe7896..6f7deda12056 100644
---- a/pkgs/development/python-modules/sphinxcontrib-jsmath/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-jsmath/default.nix
-@@ -10,9 +10,11 @@ buildPythonPackage (finalAttrs: {
-   version = "1.0.1";
-   pyproject = true;
+diff --git a/pkgs/development/python-modules/sphinxcontrib-log-cabinet/default.nix b/pkgs/development/python-modules/sphinxcontrib-log-cabinet/default.nix
+index faa5daccbf22..f713b7d62ded 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-log-cabinet/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-log-cabinet/default.nix
+@@ -2,13 +2,14 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  setuptools,
+   sphinx,
+ }:
  
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    sha256 = "a9925e4a4587247ed2191a22df5f6970656cb8ca2bd6284309578f2153e0c4b8";
-+    hash = "sha256-qZJeSkWHJH7SGRoi319pcGVsuMor1ihDCVePIVPgxLg=";
+ buildPythonPackage (finalAttrs: {
+   pname = "sphinxcontrib-log-cabinet";
+   version = "1.0.1";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "davidism";
+@@ -17,7 +18,9 @@ buildPythonPackage (finalAttrs: {
+     sha256 = "03cxspgqsap9q74sqkdx6r6b4gs4hq6dpvx4j58hm50yfhs06wn1";
    };
  
-   build-system = [ setuptools ];
+-  propagatedBuildInputs = [ sphinx ];
++  build-system = [ setuptools ];
++
++  dependencies = [ sphinx ];
+ 
+   pythonImportsCheck = [ "sphinxcontrib.log_cabinet" ];
+ 
