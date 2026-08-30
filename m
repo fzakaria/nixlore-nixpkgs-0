@@ -1,55 +1,57 @@
-From: "eveeifyeve" <open-source@eveeifyeve.dev>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] distroav: migrate to ndi
-Date: Sun, 30 Aug 2026 15:23:58 +0000
-Message-ID: <558084.patch.d0b6d0d2f339@nixpkgs.nixlore.dev>
-In-Reply-To: <558084@nixpkgs.nixlore.dev>
-References: <558084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-ranged-response: migrate to pyproject
+Date: Sun, 30 Aug 2026 15:24:16 +0000
+Message-ID: <558082.c5469555395@nixpkgs.nixlore.dev>
+In-Reply-To: <558082@nixpkgs.nixlore.dev>
+References: <558082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558084/commits/d0b6d0d2f33970f7029b01ac4e7c66a00b54d01e
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558082#issuecomment-5469555395
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../video/obs-studio/plugins/distroav/package.nix         | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/distroav/package.nix b/pkgs/applications/video/obs-studio/plugins/distroav/package.nix
-index f147e82a68df..062f8154ab06 100644
---- a/pkgs/applications/video/obs-studio/plugins/distroav/package.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/distroav/package.nix
-@@ -5,7 +5,7 @@
-   obs-studio,
-   cmake,
-   qt6,
--  ndi-6,
-+  ndi,
-   curl,
- }:
- 
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     obs-studio
-     qt6.qtbase
--    ndi-6
-+    ndi
-     curl
-   ];
- 
-@@ -37,12 +37,12 @@ stdenv.mkDerivation rec {
- 
-   postPatch = ''
-     # Add path (variable added in hardcode-ndi-path.patch
--    substituteInPlace src/plugin-main.cpp --replace-fail "@NDI@" "${ndi-6}"
-+    substituteInPlace src/plugin-main.cpp --replace-fail "@NDI@" "${ndi}"
- 
-     # Replace bundled NDI SDK with the upstream version
-     # (This fixes soname issues)
-     rm -rf lib/ndi
--    ln -s ${ndi-6}/include lib/ndi
-+    ln -s ${ndi}/include lib/ndi
-   '';
- 
-   cmakeFlags = [ "-DENABLE_QT=ON" ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 558082`
+Commit: [`ec6088424bf9f71bbbdcba996c2a2394ce98362f`](https://github.com/NixOS/nixpkgs/commit/ec6088424bf9f71bbbdcba996c2a2394ce98362f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ec6088424bf9f71bbbdcba996c2a2394ce98362f..pull/558082/head))
+Merge: [`3f91da1650e69aa8595c0911e8cac24a614f04db`](https://github.com/NixOS/nixpkgs/commit/3f91da1650e69aa8595c0911e8cac24a614f04db)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/33319200647/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.django-ranged-response
+- python313Packages.django-simple-captcha
+- python314Packages.django-ranged-response
+- python314Packages.django-simple-captcha
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.django-ranged-response
+- python313Packages.django-simple-captcha
+- python314Packages.django-ranged-response
+- python314Packages.django-simple-captcha
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.django-ranged-response
+- python313Packages.django-simple-captcha
+- python314Packages.django-ranged-response
+- python314Packages.django-simple-captcha
