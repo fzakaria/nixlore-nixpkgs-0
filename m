@@ -1,62 +1,30 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: remove dduan
-Date: Sun, 30 Aug 2026 19:12:47 +0000
-Message-ID: <558137.patch.530b37ed458c@nixpkgs.nixlore.dev>
-In-Reply-To: <558137@nixpkgs.nixlore.dev>
-References: <558137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resterm: 1.2.4 -> 1.5.0
+Date: Sun, 30 Aug 2026 19:16:00 +0000
+Message-ID: <558112.c5470721124@nixpkgs.nixlore.dev>
+In-Reply-To: <558112@nixpkgs.nixlore.dev>
+References: <558112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558137/commits/530b37ed458c624959c00d03c96622a4d632ccca
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558112#issuecomment-5470721124
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix         | 6 ------
- maintainers/team-list.nix               | 1 -
- pkgs/by-name/tr/tre-command/package.nix | 2 +-
- 3 files changed, 1 insertion(+), 8 deletions(-)
+@lonerOrz wants to merge this PR.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d748142d40ad..a557059e88c0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6722,12 +6722,6 @@
-     githubId = 25856103;
-     name = "DDoSolitary";
-   };
--  dduan = {
--    email = "daniel@duan.ca";
--    github = "dduan";
--    githubId = 75067;
--    name = "Daniel Duan";
--  };
-   de11n = {
-     email = "nixpkgs-commits@deshaw.com";
-     github = "de11n";
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 623d65fd51ed..b16fc6caeea7 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -757,7 +757,6 @@ with lib.maintainers;
- 
-   swift = {
-     members = [
--      dduan
-       samasaur
-       stephank
-     ];
-diff --git a/pkgs/by-name/tr/tre-command/package.nix b/pkgs/by-name/tr/tre-command/package.nix
-index f8d5f44d8b36..9c4056f71aad 100644
---- a/pkgs/by-name/tr/tre-command/package.nix
-+++ b/pkgs/by-name/tr/tre-command/package.nix
-@@ -36,7 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     description = "Tree command, improved";
-     homepage = "https://github.com/dduan/tre";
-     license = lib.licenses.mit;
--    maintainers = [ lib.maintainers.dduan ];
-+    maintainers = [ ];
-     mainProgram = "tre";
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: lonerOrz is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: lonerOrz is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
