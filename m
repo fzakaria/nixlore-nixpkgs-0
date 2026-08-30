@@ -1,17 +1,15 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-conduit: 0.10.12 -> 0.10.13
-Date: Sun, 30 Aug 2026 20:09:56 +0000
-Message-ID: <557902.r5061783719@nixpkgs.nixlore.dev>
-In-Reply-To: <557902@nixpkgs.nixlore.dev>
-References: <557902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] untrunc-anthwlock: 0-unstable-2026-06-05 -> 0-unstable-2026-08-20
+Date: Sun, 30 Aug 2026 20:17:28 +0000
+Message-ID: <557705.merged.1788121048@nixpkgs.nixlore.dev>
+In-Reply-To: <557705@nixpkgs.nixlore.dev>
+References: <557705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557902#pullrequestreview-5061783719
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557705
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SchweGELBin <SchweGELBin@users.noreply.github.com>
+Merged into master as 9df1985c860d7941997cb419052f5474db7e1da1.
