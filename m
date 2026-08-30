@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iv-nn" <iv-nn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hister: 0.17.0 -> 0.18.0
-Date: Sun, 30 Aug 2026 17:04:59 +0000
-Message-ID: <555824.c5470071936@nixpkgs.nixlore.dev>
-In-Reply-To: <555824@nixpkgs.nixlore.dev>
-References: <555824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yarn-berry: 4.14.1 -> 4.18.0
+Date: Sun, 30 Aug 2026 18:47:36 +0000
+Message-ID: <555729.r5061619310@nixpkgs.nixlore.dev>
+In-Reply-To: <555729@nixpkgs.nixlore.dev>
+References: <555729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555824#issuecomment-5470071936
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555729#pullrequestreview-5061619310
+X-GitHub-Login: iv-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #558108
+Approved.
+
+LGTM. Built and tested koito.
+
+Reviewed-by: iv-nn <iv-nn@users.noreply.github.com>
