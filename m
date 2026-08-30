@@ -1,147 +1,124 @@
 From: "mdask" <me@mdask.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.infrahub-sdk: init at 1.23.1
-Date: Sun, 30 Aug 2026 18:43:48 +0000
-Message-ID: <558131.patch.2ab7dba43d7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.ariadne-codegen: init at 0.19.0
+Date: Sun, 30 Aug 2026 18:43:49 +0000
+Message-ID: <558131.patch.3ff012a8c477@nixpkgs.nixlore.dev>
 In-Reply-To: <558131@nixpkgs.nixlore.dev>
 References: <558131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558131/commits/2ab7dba43d7d8e98475764ce76f01dad53ee4788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558131/commits/3ff012a8c477a3c82387026d34815b34ce7d366b
 X-GitHub-Login: mhdask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/infrahub-sdk/default.nix   | 108 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 110 insertions(+)
- create mode 100644 pkgs/development/python-modules/infrahub-sdk/default.nix
+- pythonRelaxDeps for ruff: upstream pins <0.16.0, but only invokes
+  it via stable, basic CLI flags; verified against nixpkgs' ruff
+  (0.16.4).
+- pyprojectVersionPatchHook: __about__.py ships an unbumped
+  placeholder version that upstream's own CI/CD overwrites at
+  release time.
 
-diff --git a/pkgs/development/python-modules/infrahub-sdk/default.nix b/pkgs/development/python-modules/infrahub-sdk/default.nix
+Assisted-by: Claude Code (Sonnet 5)
+---
+ .../ariadne-codegen/default.nix               | 77 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 79 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ariadne-codegen/default.nix
+
+diff --git a/pkgs/development/python-modules/ariadne-codegen/default.nix b/pkgs/development/python-modules/ariadne-codegen/default.nix
 new file mode 100644
-index 000000000000..16990a67e919
+index 000000000000..b6a0824b6fb5
 --- /dev/null
-+++ b/pkgs/development/python-modules/infrahub-sdk/default.nix
-@@ -0,0 +1,108 @@
++++ b/pkgs/development/python-modules/ariadne-codegen/default.nix
+@@ -0,0 +1,77 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  buildPythonPackage,
 +  hatchling,
-+  hatch-vcs,
-+  pydantic,
-+  pydantic-settings,
++  pyprojectVersionPatchHook,
++  click,
 +  graphql-core,
++  toml,
 +  httpx,
-+  ujson,
-+  dulwich,
-+  whenever,
-+  netutils,
-+  tomli,
-+  invoke,
-+  jinja2,
-+  jsonschema,
-+  pytest-asyncio,
-+  pytest-cov,
-+  pytest-httpx,
-+  pytest-xdist,
++  pydantic,
++  ruff,
 +  pytestCheckHook,
-+  pyyaml,
-+  rich,
-+  ruamel-yaml,
-+  typer,
-+  ariadne-codegen,
-+  gitMinimal,
++  pytest-asyncio,
++  pytest-httpx,
++  pytest-mock,
++  ariadne,
++  freezegun,
++  requests-toolbelt,
++  opentelemetry-api,
++  websockets,
 +}:
 +buildPythonPackage (finalAttrs: {
-+  pname = "infrahub-sdk";
-+  version = "1.23.1";
++  pname = "ariadne-codegen";
++  version = "0.19.0";
 +  pyproject = true;
-+  __structuredAttrs = true;
 +  src = fetchFromGitHub {
-+    owner = "opsmill";
-+    repo = "infrahub-sdk-python";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-GugwLYVC8wP/Ahcr9wtXqsHFvlUKDTlT7q9N4Ssrlbo=";
++    owner = "mirumee";
++    repo = "ariadne-codegen";
++    tag = finalAttrs.version;
++    hash = "sha256-IAIZD9kquEOKKfpoaGWwFlCYD1MalTcYhNUIQpMofZI=";
 +  };
 +
++  nativeBuildInputs = [
++    pyprojectVersionPatchHook
++  ];
++
 +  dependencies = [
-+    pydantic
-+    pydantic-settings
++    click
 +    graphql-core
++    toml
 +    httpx
-+    ujson
-+    dulwich
-+    whenever
-+    netutils
-+    tomli
++    pydantic
++    ruff
 +  ];
 +
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
++  pythonRelaxDeps = [ "ruff" ];
 +
-+  # Upstream pins whenever<0.10.0; nixpkgs' whenever is 0.10.5.
-+  pythonRelaxDeps = [ "whenever" ];
-+
-+  # whenever 0.10 made ZonedDateTime.round()'s `unit` argument positional-only,
-+  # breaking Timestamp() (used everywhere) on nixpkgs' newer whenever.
-+  postPatch = ''
-+    substituteInPlace infrahub_sdk/timestamp.py \
-+      --replace-fail 'round(unit="microsecond")' 'round("microsecond")'
-+  '';
-+
-+  preCheck = ''
-+    # Rich wraps CLI output at 80 columns and adds ANSI colours in the
-+    # sandbox; tests assert on single-line, uncoloured strings
-+    export COLUMNS=250
-+    export NO_COLOR=1
-+    export TERM=dumb
-+  '';
++  build-system = [ hatchling ];
 +
 +  nativeCheckInputs = [
-+    invoke
-+    jinja2
-+    jsonschema
-+    pytest-asyncio
-+    pytest-cov
-+    pytest-httpx
-+    pytest-xdist
 +    pytestCheckHook
-+    pyyaml
-+    rich
-+    ruamel-yaml
-+    typer
-+    ariadne-codegen
-+    gitMinimal
++    pytest-asyncio
++    pytest-httpx
++    pytest-mock
++    ariadne
++    freezegun
++    requests-toolbelt
++    opentelemetry-api
++    websockets
 +  ];
 +
-+  disabledTestPaths = [
-+    # Needs a running Infrahub instance via infrahub-testcontainers (not packaged).
-+    "tests/integration"
++  disabledTests = [
++    # Expected output was generated with graphql-core 3.2.11 (per uv.lock);
++    # nixpkgs' older graphql-core 3.2.x omits some directive locations
++    "test_main_generates_correct_schema_file"
 +  ];
 +
-+  pythonImportsCheck = [ "infrahub_sdk" ];
++  pythonImportCheck = true;
 +  meta = {
-+    description = "Python client library and CLI to interact with the API of an Infrahub instance";
-+    homepage = "https://github.com/opsmill/infrahub-sdk-python";
-+    changelog = "https://github.com/opsmill/infrahub-sdk-python/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.asl20;
++    description = "Generate fully typed GraphQL client from schema, queries and mutations";
++    homepage = "https://github.com/mirumee/ariadne-codegen";
++    changelog = "https://github.com/mirumee/ariadne-codegen/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ mhdask ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 28cdeb8e54ac..0cc1b6e500e4 100644
+index 0cc1b6e500e4..76f4dff9822d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8339,6 +8339,8 @@ self: super: with self; {
+@@ -1323,6 +1323,8 @@ self: super: with self; {
  
-   inform = callPackage ../development/python-modules/inform { };
+   ariadne = callPackage ../development/python-modules/ariadne { };
  
-+  infrahub-sdk = callPackage ../development/python-modules/infrahub-sdk { };
++  ariadne-codegen = callPackage ../development/python-modules/ariadne-codegen { };
 +
-   infrared-protocols = callPackage ../development/python-modules/infrared-protocols { };
+   arpeggio = callPackage ../development/python-modules/arpeggio { };
  
-   ingredient-parser-nlp = callPackage ../development/python-modules/ingredient-parser-nlp { };
+   arpy = callPackage ../development/python-modules/arpy { };
