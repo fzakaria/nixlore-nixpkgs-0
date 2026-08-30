@@ -1,40 +1,24 @@
-From: "Nico Bellack" <nico@bellack.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roomarranger: 10.3.4 -> 11.1.0
-Date: Sun, 30 Aug 2026 18:39:49 +0000
-Message-ID: <558128.patch.4cc32c51f1e8@nixpkgs.nixlore.dev>
-In-Reply-To: <558128@nixpkgs.nixlore.dev>
-References: <558128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] maintainers: remove tcbravo
+Date: Sun, 30 Aug 2026 18:40:14 +0000
+Message-ID: <558129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558128/commits/4cc32c51f1e8c8bb531c5e074493905720ade44a
-X-GitHub-Login: bellackn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558129
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/roomarranger/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #529812.
 
-diff --git a/pkgs/by-name/ro/roomarranger/package.nix b/pkgs/by-name/ro/roomarranger/package.nix
-index e4663f40f232..7dcccaa1228c 100644
---- a/pkgs/by-name/ro/roomarranger/package.nix
-+++ b/pkgs/by-name/ro/roomarranger/package.nix
-@@ -10,7 +10,7 @@
- }:
- 
- let
--  version = "10.3.4";
-+  version = "11.1.0";
- 
-   desktopItem = makeDesktopItem {
-     type = "Application";
-@@ -34,7 +34,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "https://f000.backblazeb2.com/file/rooarr/rooarr${lib.versions.major version}${lib.versions.minor version}${lib.versions.patch version}-linux64.tar.gz";
--    hash = "sha256-ck3te+arllKJW8j6ymgvckAtCPiQMkXNBoNkKspVwak=";
-+    hash = "sha256-ddNv4Tm5rHm+atwg7zPnqdyTN2ssBf+2tpzzUTbopws=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558129
+base-commit: 727323f982fd71cb35c6a7a4d3333d305243273b
