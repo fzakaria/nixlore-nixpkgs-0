@@ -1,53 +1,51 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.sv-ttk: migrate to pyproject
-Date: Sun, 30 Aug 2026 12:33:22 +0000
-Message-ID: <558005.patch.bdb185ff490b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.sv-ttk: modernize
+Date: Sun, 30 Aug 2026 12:33:23 +0000
+Message-ID: <558005.patch.529ecd23f3fb@nixpkgs.nixlore.dev>
 In-Reply-To: <558005@nixpkgs.nixlore.dev>
 References: <558005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558005/commits/bdb185ff490b9b7c81625fac25658c914d7be293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558005/commits/529ecd23f3fb207b622cce123024480fbfe9acb6
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of https://github.com/NixOS/nixpkgs/issues/515974
 ---
- pkgs/development/python-modules/sv-ttk/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sv-ttk/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/sv-ttk/default.nix b/pkgs/development/python-modules/sv-ttk/default.nix
-index c787c092b907..9df03ef98bd4 100644
+index 9df03ef98bd4..58ce7cafca9f 100644
 --- a/pkgs/development/python-modules/sv-ttk/default.nix
 +++ b/pkgs/development/python-modules/sv-ttk/default.nix
-@@ -2,13 +2,14 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
+@@ -6,13 +6,15 @@
    tkinter,
  }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "sv-ttk";
    version = "2.6.1";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchPypi {
-     inherit version;
-@@ -16,10 +17,12 @@ buildPythonPackage rec {
+-    inherit version;
++    inherit (finalAttrs) version;
+     pname = "sv_ttk";
      hash = "sha256-R1idXiA5jPQE6DYvJPPtSPODDNCs4FbYM1T6Jdjk/kg=";
    };
- 
-+  build-system = [ setuptools ];
-+
-   # No tests available
-   doCheck = false;
- 
--  propagatedBuildInputs = [ tkinter ];
-+  dependencies = [ tkinter ];
- 
-   pythonImportsCheck = [ "sv_ttk" ];
- 
+@@ -29,8 +31,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Gorgeous theme for Tkinter/ttk, based on the Sun Valley visual style";
+     homepage = "https://github.com/rdbende/Sun-Valley-ttk-theme";
+-    changelog = "https://github.com/rdbende/Sun-Valley-ttk-theme/releases/tag/v${version}";
++    changelog = "https://github.com/rdbende/Sun-Valley-ttk-theme/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ AngryAnt ];
+   };
+-}
++})
