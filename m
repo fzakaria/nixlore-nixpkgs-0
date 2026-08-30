@@ -1,51 +1,60 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.spsdk: 3.9.0 -> 3.11.0
-Date: Sun, 30 Aug 2026 07:14:05 +0000
-Message-ID: <557921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.spsdk-mcu-link: 0.6.6 -> 0.6.14
+Date: Sun, 30 Aug 2026 07:14:06 +0000
+Message-ID: <557921.patch.2708a629f02a@nixpkgs.nixlore.dev>
+In-Reply-To: <557921@nixpkgs.nixlore.dev>
+References: <557921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557921/commits/2708a629f02a1ec2cef9ae8d5c493e28fb1e5eee
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-Diff: https://github.com/nxp-mcuxpresso/spsdk/compare/v3.9.0...v3.11.0
-Changelog: https://github.com/nxp-mcuxpresso/spsdk/blob/v3.11.0/docs/release_notes.rst
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557921
-base-commit: e2491a9931d66342a3cf81d726833bf24cb70e1e
+ .../python-modules/spsdk-mcu-link/default.nix      | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/spsdk-mcu-link/default.nix b/pkgs/development/python-modules/spsdk-mcu-link/default.nix
+index 736370c78304..ce5a2a82d6ec 100644
+--- a/pkgs/development/python-modules/spsdk-mcu-link/default.nix
++++ b/pkgs/development/python-modules/spsdk-mcu-link/default.nix
+@@ -20,16 +20,17 @@
+   spsdk-mcu-link,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "spsdk-mcu-link";
+-  version = "0.6.6";
++  version = "0.6.14";
+   pyproject = true;
++  __structuredAttrs = true;
+ 
+   # Latest tag missing on GitHub
+   src = fetchPypi {
+     pname = "spsdk_mcu_link";
+-    inherit version;
+-    hash = "sha256-KISqhJJFtHFCDOFs+Zx0ghX0lGK5tazVqEIOT9gyAQs=";
++    inherit (finalAttrs) version;
++    hash = "sha256-9zcBx/apHX1RG0HbVvl/KzfCi4FRC56U2iSt6l1Urh8=";
+   };
+ 
+   build-system = [
+@@ -40,6 +41,9 @@ buildPythonPackage rec {
+     # unpackaged
+     "libusb_package"
+     "wasmtime"
++
++    # cyclic dependency
++    "spsdk"
+   ];
+ 
+   pythonRelaxDeps = [
+@@ -78,4 +82,4 @@ buildPythonPackage rec {
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
+   };
+-}
++})
