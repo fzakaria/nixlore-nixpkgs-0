@@ -1,30 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goupile: 3.12.6 -> 3.12.7
-Date: Sun, 30 Aug 2026 12:05:40 +0000
-Message-ID: <557602.c5468576324@nixpkgs.nixlore.dev>
-In-Reply-To: <557602@nixpkgs.nixlore.dev>
-References: <557602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.defusedcsv: migrate to pyproject
+Date: Sun, 30 Aug 2026 12:07:00 +0000
+Message-ID: <557990.c5468582296@nixpkgs.nixlore.dev>
+In-Reply-To: <557990@nixpkgs.nixlore.dev>
+References: <557990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557602#issuecomment-5468576324
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557990#issuecomment-5468582296
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phanirithvij wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: phanirithvij is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 557990`
+Commit: [`55a6dad7761638d8e923c27984119d55c844a23d`](https://github.com/NixOS/nixpkgs/commit/55a6dad7761638d8e923c27984119d55c844a23d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55a6dad7761638d8e923c27984119d55c844a23d..pull/557990/head))
+Merge: [`4e00e76063d2ed5908351704f75ccd772d27c3b1`](https://github.com/NixOS/nixpkgs/commit/4e00e76063d2ed5908351704f75ccd772d27c3b1)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/33309965411/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- pretalx
+- pretix
+- python313Packages.defusedcsv
+- python314Packages.defusedcsv
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- pretalx
+- pretix
+- python313Packages.defusedcsv
+- python314Packages.defusedcsv
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.defusedcsv
+- python314Packages.defusedcsv
