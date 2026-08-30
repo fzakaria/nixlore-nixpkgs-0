@@ -1,27 +1,22 @@
 From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] various: gnome-circle 2026-08-29 updates
-Date: Sun, 30 Aug 2026 11:28:32 +0000
-Message-ID: <557740.rc3889236126@nixpkgs.nixlore.dev>
-In-Reply-To: <557740.rc3887826538@nixpkgs.nixlore.dev>
-References: <557740@nixpkgs.nixlore.dev> <557740.rc3887826538@nixpkgs.nixlore.dev>
+Date: Sun, 30 Aug 2026 11:30:27 +0000
+Message-ID: <557740.rc3889240051@nixpkgs.nixlore.dev>
+In-Reply-To: <557740.rc3887824446@nixpkgs.nixlore.dev>
+References: <557740@nixpkgs.nixlore.dev> <557740.rc3887824446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557740#discussion_r3889236126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557740#discussion_r3889240051
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ea/eartag/package.nix b/pkgs/by-name/ea/eartag/package.nix
-> @@ -78,20 +78,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
-> [...]
->  
->    meta = {
->      homepage = "https://gitlab.gnome.org/World/eartag";
->      description = "Simple music tag editor";
->      changelog = "https://gitlab.gnome.org/World/eartag/-/releases/${finalAttrs.version}";
-> -    # This seems to be using ICU license but we're flagging it to MIT license
-> -    # since ICU license is a modified version of MIT and to prevent it from
-> -    # being incorrectly identified as unfree software.
+> diff --git a/pkgs/by-name/cu/curtail/package.nix b/pkgs/by-name/cu/curtail/package.nix
+> @@ -1,6 +1,6 @@
+>  {
+>    lib,
+> -  python3,
+> +  python3Packages,
 
-It's not really part of the version bump. The license has been updated with https://gitlab.gnome.org/World/eartag/-/commit/c13ac6d1c141655d862a1c9e8960cdb3972e0c50 over 2 years ago.
+I put it as a modernization as it doesn't actually change the derivation. Can be renamed if preferred though.
