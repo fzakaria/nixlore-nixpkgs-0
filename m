@@ -1,27 +1,19 @@
 From: "albertchae" <albertchae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] inngest: use upstream release binaries
-Date: Sun, 30 Aug 2026 23:24:47 +0000
-Message-ID: <557842.c5471910592@nixpkgs.nixlore.dev>
+Date: Sun, 30 Aug 2026 23:25:06 +0000
+Message-ID: <557842.r5062174886@nixpkgs.nixlore.dev>
 In-Reply-To: <557842@nixpkgs.nixlore.dev>
 References: <557842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557842#issuecomment-5471910592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557842#pullrequestreview-5062174886
 X-GitHub-Login: albertchae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM, follows pattern of other non free licenses
 
-Command: `nixpkgs-review pr 557842`
-Commit: `53657a7ba1fa958dfd289de4915786dedd71851a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- inngest
+Reviewed-by: albertchae <albertchae@users.noreply.github.com>
