@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.beetle-pcfx: 0-unstable-2026-04-22 -> 0-unstable-2026-08-23
-Date: Sun, 30 Aug 2026 17:04:34 +0000
-Message-ID: <558107.patch.0bd39e73d6d8@nixpkgs.nixlore.dev>
-In-Reply-To: <558107@nixpkgs.nixlore.dev>
-References: <558107@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] hister: 0.17.0 -> 0.18.0
+Date: Sun, 30 Aug 2026 17:04:57 +0000
+Message-ID: <558108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558107/commits/0bd39e73d6d87394fc2dacd5a867563b842c81be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558108
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/beetle-pcfx.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #555824.
 
-diff --git a/pkgs/applications/emulators/libretro/cores/beetle-pcfx.nix b/pkgs/applications/emulators/libretro/cores/beetle-pcfx.nix
-index 0f5331ab92a7..1ff5f2a42c14 100644
---- a/pkgs/applications/emulators/libretro/cores/beetle-pcfx.nix
-+++ b/pkgs/applications/emulators/libretro/cores/beetle-pcfx.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "mednafen-pcfx";
--  version = "0-unstable-2026-04-22";
-+  version = "0-unstable-2026-08-23";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "beetle-pcfx-libretro";
--    rev = "650c30ea2203636a1716675854d11c608ed6eacc";
--    hash = "sha256-xB3O7N23bS2IAaWuvxIXfVodua8s1dcbZ2XAB0Lt6gc=";
-+    rev = "0580dee757adfdb9bf8b9c24693dde5f3d0a78a1";
-+    hash = "sha256-4y0seZ2Jj3vUBiBL5+lT65YvmZi037rK7lXjCqaY90Y=";
-   };
- 
-   makefile = "Makefile";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558108
+base-commit: b79694ca1d76293844034a279201ae5710eca2b8
