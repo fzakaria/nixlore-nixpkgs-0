@@ -1,49 +1,50 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.troposphere: migrate to pyproject
-Date: Sun, 30 Aug 2026 12:32:27 +0000
-Message-ID: <558004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.troposphere: migrate to pyproject
+Date: Sun, 30 Aug 2026 12:32:28 +0000
+Message-ID: <558004.patch.256d8db9b2de@nixpkgs.nixlore.dev>
+In-Reply-To: <558004@nixpkgs.nixlore.dev>
+References: <558004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558004/commits/256d8db9b2de27bd98fa99e7d7f0458490de8f8a
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of #515974
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+As part of https://github.com/NixOS/nixpkgs/issues/515974
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558004
-base-commit: 45393022ee234afed5c664b8481ea63d6078996e
+ pkgs/development/python-modules/troposphere/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/troposphere/default.nix b/pkgs/development/python-modules/troposphere/default.nix
+index 337bd41f6755..1cfc7125f7c7 100644
+--- a/pkgs/development/python-modules/troposphere/default.nix
++++ b/pkgs/development/python-modules/troposphere/default.nix
+@@ -4,13 +4,14 @@
+   buildPythonPackage,
+   cfn-flip,
+   fetchFromGitHub,
++  setuptools,
+   unittestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "troposphere";
+   version = "4.10.2";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "cloudtools";
+@@ -19,7 +20,9 @@ buildPythonPackage rec {
+     hash = "sha256-o8Wq1kRBg4yFozQo02jlR5huBtpuLGZLTkLG5LuoI8s=";
+   };
+ 
+-  propagatedBuildInputs = [ cfn-flip ];
++  build-system = [ setuptools ];
++
++  dependencies = [ cfn-flip ];
+ 
+   nativeCheckInputs = [
+     awacs
