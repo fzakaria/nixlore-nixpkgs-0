@@ -1,526 +1,347 @@
 From: "eveeifyeve" <kbkk7250@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos.services.nitter: remove
-Date: Sun, 30 Aug 2026 15:04:43 +0000
-Message-ID: <558073.patch.51e402dbcde7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nitter: remove
+Date: Sun, 30 Aug 2026 15:04:44 +0000
+Message-ID: <558073.patch.093b27c0065c@nixpkgs.nixlore.dev>
 In-Reply-To: <558073@nixpkgs.nixlore.dev>
 References: <558073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558073/commits/51e402dbcde762d1e56805eee3d76a9a6ab7df7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558073/commits/093b27c0065cdc7b8a4b36fcaabee76134d86701
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/release-notes/rl-2611.section.md   |   1 +
- nixos/modules/module-list.nix          |   1 -
- nixos/modules/services/misc/nitter.nix | 434 -------------------------
- nixos/tests/nitter.nix                 |  33 --
- 4 files changed, 1 insertion(+), 468 deletions(-)
- delete mode 100644 nixos/modules/services/misc/nitter.nix
- delete mode 100644 nixos/tests/nitter.nix
+ pkgs/by-name/ni/nitter/lock.json            | 218 --------------------
+ pkgs/by-name/ni/nitter/nitter-version.patch |  17 --
+ pkgs/by-name/ni/nitter/package.nix          |  58 ------
+ pkgs/top-level/aliases.nix                  |   1 +
+ 4 files changed, 1 insertion(+), 293 deletions(-)
+ delete mode 100644 pkgs/by-name/ni/nitter/lock.json
+ delete mode 100644 pkgs/by-name/ni/nitter/nitter-version.patch
+ delete mode 100644 pkgs/by-name/ni/nitter/package.nix
 
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index 2ad0da85a352..0da478f8e57c 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -213,6 +213,7 @@
-   Ceph logs can grow large, so you may want to configure rotation of these logs.
- 
- - Firefox wrapper now accepts an optional `appDataDir` argument, which sets `MOZ_APP_DATA` to relocate Firefox application data. This is especially useful on macOS 27 and later, where wrapped Firefox applications may be denied access to profiles in traditional application data directory.
-+- `services.nitter` was removed due to upsteam package source after reciving a cease and decist.
- 
- ## Nixpkgs Library {#sec-nixpkgs-release-26.11-lib}
- 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index e6c3e69b0955..3d03d6c2f873 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -943,7 +943,6 @@
-   ./services/misc/moonraker.nix
-   ./services/misc/mqtt2influxdb.nix
-   ./services/misc/n8n.nix
--  ./services/misc/nitter.nix
-   ./services/misc/nix-gc.nix
-   ./services/misc/nix-optimise.nix
-   ./services/misc/nix-ssh-serve.nix
-diff --git a/nixos/modules/services/misc/nitter.nix b/nixos/modules/services/misc/nitter.nix
+diff --git a/pkgs/by-name/ni/nitter/lock.json b/pkgs/by-name/ni/nitter/lock.json
 deleted file mode 100644
-index 48ccc617b010..000000000000
---- a/nixos/modules/services/misc/nitter.nix
+index 7a5340b86800..000000000000
+--- a/pkgs/by-name/ni/nitter/lock.json
 +++ /dev/null
-@@ -1,434 +0,0 @@
+@@ -1,218 +0,0 @@
 -{
--  config,
--  lib,
--  pkgs,
--  ...
--}:
--let
--  cfg = config.services.nitter;
--  configFile = pkgs.writeText "nitter.conf" ''
--    ${lib.generators.toINI
--      {
--        # String values need to be quoted
--        mkKeyValue = lib.generators.mkKeyValueDefault {
--          mkValueString =
--            v:
--            if lib.isString v then
--              "\"" + (lib.escape [ "\"" ] (toString v)) + "\""
--            else
--              lib.generators.mkValueStringDefault { } v;
--        } " = ";
--      }
--      (
--        lib.recursiveUpdate {
--          Server = cfg.server;
--          Cache = cfg.cache;
--          Config = cfg.config // {
--            hmacKey = "@hmac@";
--          };
--          Preferences = cfg.preferences;
--        } cfg.settings
--      )
+-  "depends": [
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "jester"
+-      ],
+-      "path": "/nix/store/4dxbw27sjzks7j13gdbprhskmdjylscg-source",
+-      "ref": "v0.6.0",
+-      "rev": "2dfac077170c62cd6ffc73e3dcfa29d29c641dcf",
+-      "sha256": "0d35mbx1bgjfmrv8j1qph56law74wzjp3qvr2d0qj9x9d1cddz0p",
+-      "srcDir": "",
+-      "url": "https://github.com/dom96/jester/archive/2dfac077170c62cd6ffc73e3dcfa29d29c641dcf.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "karax"
+-      ],
+-      "path": "/nix/store/7wwwlplx2r1pra2yci8ld4kg6s4ckyhm-source",
+-      "ref": "1.5.0",
+-      "rev": "a1eaaa87af756c21db4524c38cad4a004218f740",
+-      "sha256": "1xy3cq1z93x8hpf8c5xarg53vhhscgs4d7aq5x2j3c7hnlcr7kak",
+-      "srcDir": "",
+-      "url": "https://github.com/karaxnim/karax/archive/a1eaaa87af756c21db4524c38cad4a004218f740.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "sass"
+-      ],
+-      "path": "/nix/store/d2yidyfsqd850ijxkf3yisp0x61a0crw-source",
+-      "ref": "v0.2.0",
+-      "rev": "70af832b6eb37b148b0dbbc51085a73163c20041",
+-      "sha256": "1xkjygniwpbpqzy2w5w9773jv40dklpwhcc003hbf2rn2ghpvgqw",
+-      "srcDir": "src",
+-      "url": "https://github.com/dom96/sass/archive/70af832b6eb37b148b0dbbc51085a73163c20041.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "nimcrypto"
+-      ],
+-      "path": "/nix/store/f2xp1v0vnplwfjnk8nqsi7gd9pnb9gcv-source",
+-      "ref": "v0.7.3^{}",
+-      "rev": "b3dbc9c4d08e58c5b7bfad6dc7ef2ee52f2f4c08",
+-      "sha256": "1v4rz42lwcazs6isi3kmjylkisr84mh0kgmlqycx4i885dn3g0l4",
+-      "srcDir": "",
+-      "url": "https://github.com/cheatfate/nimcrypto/archive/b3dbc9c4d08e58c5b7bfad6dc7ef2ee52f2f4c08.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "markdown"
+-      ],
+-      "path": "/nix/store/3ha9jx6zafxb338r5xi1bydxnjsjppl5-source",
+-      "ref": "v0.8.8",
+-      "rev": "5a7a7bafd1da23b25332316a7b888e6586f4177a",
+-      "sha256": "10b3jmq9dhyfkj3r0jwk9zigrn048jb7xwh7vkbqar5wgfgmqljr",
+-      "srcDir": "src",
+-      "url": "https://github.com/soasme/nim-markdown/archive/5a7a7bafd1da23b25332316a7b888e6586f4177a.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "packedjson"
+-      ],
+-      "path": "/nix/store/c6wn9azj0kyvl818a40hzqzis0im8gnb-source",
+-      "rev": "9e6fbb6",
+-      "sha256": "09yxshkfpacgl6x8f77snjcwz37r519vh7rrnqrnh5npvgk3h24j",
+-      "srcDir": "",
+-      "url": "https://github.com/Araq/packedjson/archive/9e6fbb6.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "supersnappy"
+-      ],
+-      "path": "/nix/store/v2i65kqvcgcqmlqllx8gb9ipmaqvwisr-source",
+-      "ref": "2.1.4",
+-      "rev": "4fed6553d539cbbfb17ab5fea16a58b4f1916e7d",
+-      "sha256": "1a55c0v2zy4hgzckaj1bb1q9a5vgxrclrr7zqgbrlg78c7il5inf",
+-      "srcDir": "src",
+-      "url": "https://github.com/guzba/supersnappy/archive/4fed6553d539cbbfb17ab5fea16a58b4f1916e7d.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "redpool"
+-      ],
+-      "path": "/nix/store/gwh94rsq3viiy85rzk00xiyfg671ig5d-source",
+-      "ref": "v0.2.2",
+-      "rev": "fc7869f83d168e6ca1413fe97873140fd5805183",
+-      "sha256": "1nvcicdkxpixmzx68bf8f7abjz3n3p5rs3lzf0qh4ggr1y4w7sfm",
+-      "srcDir": "src",
+-      "url": "https://github.com/zedeus/redpool/archive/fc7869f83d168e6ca1413fe97873140fd5805183.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "redis"
+-      ],
+-      "path": "/nix/store/d2ccdhm958z9rzampbi2din88753sbia-source",
+-      "ref": "v0.4.1",
+-      "rev": "a533ab242510e893f75cd8a7c9fac24a6243ec3d",
+-      "sha256": "1d0aqfzbsl164lhh3fgk8kzmzz6sg96szzlhgqdaazmyzhg7mhz7",
+-      "srcDir": "src",
+-      "url": "https://github.com/zedeus/redis/archive/a533ab242510e893f75cd8a7c9fac24a6243ec3d.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "zippy"
+-      ],
+-      "path": "/nix/store/y7jw44rcmvhwbwd02qh6d6mnrg4xk00v-source",
+-      "ref": "0.10.19",
+-      "rev": "bcb8c1e1be6abb0a0e35a3c6040cdd9391cc993f",
+-      "sha256": "0vk10ap93jqrmzxjjnwm1w45x7fvbihxjqc92nb1ic2y9x33i5v3",
+-      "srcDir": "src",
+-      "url": "https://github.com/guzba/zippy/archive/bcb8c1e1be6abb0a0e35a3c6040cdd9391cc993f.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "flatty"
+-      ],
+-      "path": "/nix/store/8lxcz0fmm6myip77ka4sn3fms3m502gd-source",
+-      "ref": "0.4.0",
+-      "rev": "c7091b096bcf275f47b666ef74bce73eda187ee3",
+-      "sha256": "1j56hhf4g5b2sm6190lxlr0qih0mdszk0d39ii79hpyzk787a6dy",
+-      "srcDir": "src",
+-      "url": "https://github.com/treeform/flatty/archive/c7091b096bcf275f47b666ef74bce73eda187ee3.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "jsony"
+-      ],
+-      "path": "/nix/store/p34ky5dizbgjilm7g4yfqggz45pdgf2n-source",
+-      "ref": "1.1.6",
+-      "rev": "bb647e1ca21af25ffdc423bcb96feeeeae963ca2",
+-      "sha256": "0f7mp9hf673y14dj84ysdw5xbciqkwx0mn9c12zn105mcmn1f8mm",
+-      "srcDir": "src",
+-      "url": "https://github.com/treeform/jsony/archive/bb647e1ca21af25ffdc423bcb96feeeeae963ca2.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "oauth"
+-      ],
+-      "path": "/nix/store/bqfq4db6nwycmkdrql9igsbrayqsw3g2-source",
+-      "ref": "v0.11",
+-      "rev": "ec2e058fc46f04deaf3cb55eca32b3b83c614953",
+-      "sha256": "1wv8v4xid64z0wbb814n31gf3c6dzlqr3b83b5ls0kqby73krlsm",
+-      "srcDir": "src",
+-      "url": "https://github.com/CORDEA/oauth/archive/ec2e058fc46f04deaf3cb55eca32b3b83c614953.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "httpbeast"
+-      ],
+-      "path": "/nix/store/hx85br48sjcridmda4l35cx7c9imxabg-source",
+-      "ref": "v0.4.1",
+-      "rev": "abc13d11c210b614960fe8760e581d44cfb2e3e9",
+-      "sha256": "1x12ypfj341gjg3rh7zjq1wns8rngfyky6gqgb92lyhlvs7h4xzj",
+-      "srcDir": "src",
+-      "url": "https://github.com/dom96/httpbeast/archive/abc13d11c210b614960fe8760e581d44cfb2e3e9.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "ws"
+-      ],
+-      "path": "/nix/store/h214k8m5qdw6ajh45f2wjzld856qcvc6-source",
+-      "ref": "0.6.0",
+-      "rev": "c9c0c7b51e2e83cc9305a895a0b144a297b4bea8",
+-      "sha256": "0x1jahhx0wcfay79v0xqddyadf5ckcilhv25cq1g6rarshcg1zvd",
+-      "srcDir": "src",
+-      "url": "https://github.com/treeform/ws/archive/c9c0c7b51e2e83cc9305a895a0b144a297b4bea8.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "dotenv"
+-      ],
+-      "path": "/nix/store/jkf2p6sp0506crd1awpq2x98m527v4mb-source",
+-      "ref": "2.0.2",
+-      "rev": "19bb965ef04f57128f4f4ea2e690ff9f7d6a81b1",
+-      "sha256": "0dk0ixgpxmaz2kf12a3fvzdaknn38qnwgdhp7yag0m5fbhhz2kjc",
+-      "srcDir": "src",
+-      "url": "https://github.com/euantorano/dotenv.nim/archive/19bb965ef04f57128f4f4ea2e690ff9f7d6a81b1.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "sha1"
+-      ],
+-      "path": "/nix/store/a6a0ycxsaxpqks42aq9wicj8ars7z7ai-source",
+-      "ref": "master",
+-      "rev": "92ccc5800bb0ac4865b275a2ce3c1544e98b48bc",
+-      "sha256": "00zvvd8ssy22srg74xzapknmgmi82v534npjdrk5805shswfhqdm",
+-      "srcDir": "",
+-      "url": "https://github.com/onionhammer/sha1/archive/92ccc5800bb0ac4865b275a2ce3c1544e98b48bc.tar.gz"
+-    },
+-    {
+-      "method": "fetchzip",
+-      "packages": [
+-        "asynctools"
+-      ],
+-      "path": "/nix/store/qdiiihi53gmbwbj06qa16p8qpks9lvw7-source",
+-      "rev": "0e6bdc3ed5bae8c7cc9",
+-      "sha256": "111dzyvqlg1r1jngcz3d9px8kfbxpcdi8phs26bxkmbxzjkwrmmv",
+-      "srcDir": "",
+-      "url": "https://github.com/cheatfate/asynctools/archive/0e6bdc3ed5bae8c7cc9.tar.gz"
 -    }
--  '';
--  # `hmac` is a secret used for cryptographic signing of video URLs.
--  # Generate it on first launch, then copy configuration and replace
--  # `@hmac@` with this value.
--  # We are not using sed as it would leak the value in the command line.
--  preStart = pkgs.writers.writePython3 "nitter-prestart" { } ''
--    import os
--    import secrets
--
--    state_dir = os.environ.get("STATE_DIRECTORY")
--    if not os.path.isfile(f"{state_dir}/hmac"):
--        # Generate hmac on first launch
--        hmac = secrets.token_hex(32)
--        with open(f"{state_dir}/hmac", "w") as f:
--            f.write(hmac)
--    else:
--        # Load previously generated hmac
--        with open(f"{state_dir}/hmac", "r") as f:
--            hmac = f.read()
--
--    configFile = "${configFile}"
--    with open(configFile, "r") as f_in:
--        with open(f"{state_dir}/nitter.conf", "w") as f_out:
--            f_out.write(f_in.read().replace("@hmac@", hmac))
--  '';
--in
+-  ]
+-}
+diff --git a/pkgs/by-name/ni/nitter/nitter-version.patch b/pkgs/by-name/ni/nitter/nitter-version.patch
+deleted file mode 100644
+index 94c78ad2d294..000000000000
+--- a/pkgs/by-name/ni/nitter/nitter-version.patch
++++ /dev/null
+@@ -1,17 +0,0 @@
+-diff --git a/src/views/about.nim b/src/views/about.nim
+-index e7e8de9..54a6050 100644
+---- a/src/views/about.nim
+-+++ b/src/views/about.nim
+-@@ -3,10 +3,8 @@ import os, strformat
+- import karax/[karaxdsl, vdom]
+- 
+- const
+--  date = staticExec("git show -s --format=\"%cd\" --date=format:\"%Y.%m.%d\"")
+--  hash = staticExec("git show -s --format=\"%h\"")
+--  link = "https://github.com/zedeus/nitter/commit/" & hash
+--  version = &"{date}-{hash}"
+-+  link = "@url@"
+-+  version = "@version@-@rev@"
+- 
+- var aboutHtml: string
+- 
+diff --git a/pkgs/by-name/ni/nitter/package.nix b/pkgs/by-name/ni/nitter/package.nix
+deleted file mode 100644
+index 2da1b0e2222c..000000000000
+--- a/pkgs/by-name/ni/nitter/package.nix
++++ /dev/null
+@@ -1,58 +0,0 @@
 -{
--  imports = [
--    # https://github.com/zedeus/nitter/pull/772
--    (lib.mkRemovedOptionModule [
--      "services"
--      "nitter"
--      "replaceInstagram"
--    ] "Nitter no longer supports this option as Bibliogram has been discontinued.")
--    (lib.mkRenamedOptionModule
--      [ "services" "nitter" "guestAccounts" ]
--      [ "services" "nitter" "sessionsFile" ]
--    )
--  ];
+-  lib,
+-  buildNimPackage,
+-  fetchFromGitHub,
+-  nixosTests,
+-  replaceVars,
+-  unstableGitUpdater,
+-}:
 -
--  options = {
--    services.nitter = {
--      enable = lib.mkEnableOption "Nitter, an alternative Twitter front-end";
+-buildNimPackage (
+-  finalAttrs: prevAttrs: {
+-    pname = "nitter";
+-    version = "0-unstable-2026-07-11";
 -
--      package = lib.mkPackageOption pkgs "nitter" { };
--
--      server = {
--        address = lib.mkOption {
--          type = lib.types.str;
--          default = "0.0.0.0";
--          example = "127.0.0.1";
--          description = "The address to listen on.";
--        };
--
--        port = lib.mkOption {
--          type = lib.types.port;
--          default = 8080;
--          example = 8000;
--          description = "The port to listen on.";
--        };
--
--        https = lib.mkOption {
--          type = lib.types.bool;
--          default = false;
--          description = "Set secure attribute on cookies. Keep it disabled to enable cookies when not using HTTPS.";
--        };
--
--        httpMaxConnections = lib.mkOption {
--          type = lib.types.int;
--          default = 100;
--          description = "Maximum number of HTTP connections.";
--        };
--
--        staticDir = lib.mkOption {
--          type = lib.types.path;
--          default = "${cfg.package}/share/nitter/public";
--          defaultText = lib.literalExpression ''"''${config.services.nitter.package}/share/nitter/public"'';
--          description = "Path to the static files directory.";
--        };
--
--        title = lib.mkOption {
--          type = lib.types.str;
--          default = "nitter";
--          description = "Title of the instance.";
--        };
--
--        hostname = lib.mkOption {
--          type = lib.types.str;
--          default = "localhost";
--          example = "nitter.net";
--          description = "Hostname of the instance.";
--        };
--      };
--
--      cache = {
--        listMinutes = lib.mkOption {
--          type = lib.types.int;
--          default = 240;
--          description = "How long to cache list info (not the tweets, so keep it high).";
--        };
--
--        rssMinutes = lib.mkOption {
--          type = lib.types.int;
--          default = 10;
--          description = "How long to cache RSS queries.";
--        };
--
--        redisHost = lib.mkOption {
--          type = lib.types.str;
--          default = "localhost";
--          description = "Redis host.";
--        };
--
--        redisPort = lib.mkOption {
--          type = lib.types.port;
--          default = 6379;
--          description = "Redis port.";
--        };
--
--        redisConnections = lib.mkOption {
--          type = lib.types.int;
--          default = 20;
--          description = "Redis connection pool size.";
--        };
--
--        redisMaxConnections = lib.mkOption {
--          type = lib.types.int;
--          default = 30;
--          description = ''
--            Maximum number of connections to Redis.
--
--            New connections are opened when none are available, but if the
--            pool size goes above this, they are closed when released, do not
--            worry about this unless you receive tons of requests per second.
--          '';
--        };
--      };
--
--      config = {
--        base64Media = lib.mkOption {
--          type = lib.types.bool;
--          default = false;
--          description = "Use base64 encoding for proxied media URLs.";
--        };
--
--        enableRSS = lib.mkEnableOption "RSS feeds" // {
--          default = true;
--        };
--
--        enableDebug = lib.mkEnableOption "request logs and debug endpoints";
--
--        proxy = lib.mkOption {
--          type = lib.types.str;
--          default = "";
--          description = "URL to a HTTP/HTTPS proxy.";
--        };
--
--        proxyAuth = lib.mkOption {
--          type = lib.types.str;
--          default = "";
--          description = "Credentials for proxy.";
--        };
--
--        tokenCount = lib.mkOption {
--          type = lib.types.int;
--          default = 10;
--          description = ''
--            Minimum amount of usable tokens.
--
--            Tokens are used to authorize API requests, but they expire after
--            ~1 hour, and have a limit of 187 requests. The limit gets reset
--            every 15 minutes, and the pool is filled up so there is always at
--            least tokenCount usable tokens. Only increase this if you receive
--            major bursts all the time.
--          '';
--        };
--      };
--
--      preferences = {
--        replaceTwitter = lib.mkOption {
--          type = lib.types.str;
--          default = "";
--          example = "nitter.net";
--          description = "Replace Twitter links with links to this instance (blank to disable).";
--        };
--
--        replaceYouTube = lib.mkOption {
--          type = lib.types.str;
--          default = "";
--          example = "piped.kavin.rocks";
--          description = "Replace YouTube links with links to this instance (blank to disable).";
--        };
--
--        replaceReddit = lib.mkOption {
--          type = lib.types.str;
--          default = "";
--          example = "teddit.net";
--          description = "Replace Reddit links with links to this instance (blank to disable).";
--        };
--
--        mp4Playback = lib.mkOption {
--          type = lib.types.bool;
--          default = true;
--          description = "Enable MP4 video playback.";
--        };
--
--        hlsPlayback = lib.mkOption {
--          type = lib.types.bool;
--          default = false;
--          description = "Enable HLS video streaming (requires JavaScript).";
--        };
--
--        proxyVideos = lib.mkOption {
--          type = lib.types.bool;
--          default = true;
--          description = "Proxy video streaming through the server (might be slow).";
--        };
--
--        muteVideos = lib.mkOption {
--          type = lib.types.bool;
--          default = false;
--          description = "Mute videos by default.";
--        };
--
--        autoplayGifs = lib.mkOption {
--          type = lib.types.bool;
--          default = true;
--          description = "Autoplay GIFs.";
--        };
--
--        theme = lib.mkOption {
--          type = lib.types.str;
--          default = "Nitter";
--          description = "Instance theme.";
--        };
--
--        infiniteScroll = lib.mkOption {
--          type = lib.types.bool;
--          default = false;
--          description = "Infinite scrolling (requires JavaScript, experimental!).";
--        };
--
--        stickyProfile = lib.mkOption {
--          type = lib.types.bool;
--          default = true;
--          description = "Make profile sidebar stick to top.";
--        };
--
--        bidiSupport = lib.mkOption {
--          type = lib.types.bool;
--          default = false;
--          description = "Support bidirectional text (makes clicking on tweets harder).";
--        };
--
--        hideTweetStats = lib.mkOption {
--          type = lib.types.bool;
--          default = false;
--          description = "Hide tweet stats (replies, retweets, likes).";
--        };
--
--        hideBanner = lib.mkOption {
--          type = lib.types.bool;
--          default = false;
--          description = "Hide profile banner.";
--        };
--
--        hidePins = lib.mkOption {
--          type = lib.types.bool;
--          default = false;
--          description = "Hide pinned tweets.";
--        };
--
--        hideReplies = lib.mkOption {
--          type = lib.types.bool;
--          default = false;
--          description = "Hide tweet replies.";
--        };
--
--        squareAvatars = lib.mkOption {
--          type = lib.types.bool;
--          default = false;
--          description = "Square profile pictures.";
--        };
--      };
--
--      settings = lib.mkOption {
--        type = lib.types.attrs;
--        default = { };
--        description = ''
--          Add settings here to override NixOS module generated settings.
--
--          Check the official repository for the available settings:
--          <https://github.com/zedeus/nitter/blob/master/nitter.example.conf>
--        '';
--      };
--
--      sessionsFile = lib.mkOption {
--        type = lib.types.path;
--        default = "/var/lib/nitter/sessions.jsonl";
--        description = ''
--          Path to the session tokens file.
--
--          This file contains a list of session tokens that can be used to
--          access the instance without logging in. The file is in JSONL format,
--          where each line is a JSON object with the following fields:
--
--          {"oauth_token":"some_token","oauth_token_secret":"some_secret_key"}
--
--          See <https://github.com/zedeus/nitter/wiki/Creating-session-tokens>
--          for more information on session tokens and how to generate them.
--        '';
--      };
--
--      redisCreateLocally = lib.mkOption {
--        type = lib.types.bool;
--        default = true;
--        description = "Configure local Redis server for Nitter.";
--      };
--
--      openFirewall = lib.mkOption {
--        type = lib.types.bool;
--        default = false;
--        description = "Open ports in the firewall for Nitter web interface.";
--      };
+-    src = fetchFromGitHub {
+-      owner = "zedeus";
+-      repo = "nitter";
+-      rev = "3bc78801b39f0a98f1a424da3f60c4aa60c7025a";
+-      hash = "sha256-v+1IkabSbSOf05eAAcw0bPqaujbLtsnDhQZOR1lHAyg=";
 -    };
--  };
 -
--  config = lib.mkIf cfg.enable {
--    assertions = [
--      {
--        assertion =
--          !cfg.redisCreateLocally || (cfg.cache.redisHost == "localhost" && cfg.cache.redisPort == 6379);
--        message = "When services.nitter.redisCreateLocally is enabled, you need to use localhost:6379 as a cache server.";
--      }
+-    lockFile = ./lock.json;
+-
+-    patches = [
+-      (replaceVars ./nitter-version.patch {
+-        inherit (finalAttrs) version;
+-        inherit (finalAttrs.src) rev;
+-        url = builtins.replaceStrings [ "archive" ".tar.gz" ] [ "commit" "" ] finalAttrs.src.url;
+-      })
 -    ];
 -
--    systemd.services.nitter = {
--      description = "Nitter (An alternative Twitter front-end)";
--      wantedBy = [ "multi-user.target" ];
--      wants = [ "network-online.target" ];
--      after = [ "network-online.target" ];
--      serviceConfig = {
--        DynamicUser = true;
--        LoadCredential = "sessionsFile:${cfg.sessionsFile}";
--        StateDirectory = "nitter";
--        Environment = [
--          "NITTER_CONF_FILE=/var/lib/nitter/nitter.conf"
--          "NITTER_SESSIONS_FILE=%d/sessionsFile"
--        ];
--        # Some parts of Nitter expect `public` folder in working directory,
--        # see https://github.com/zedeus/nitter/issues/414
--        WorkingDirectory = "${cfg.package}/share/nitter";
--        ExecStart = "${cfg.package}/bin/nitter";
--        ExecStartPre = "${preStart}";
--        AmbientCapabilities = lib.mkIf (cfg.server.port < 1024) [ "CAP_NET_BIND_SERVICE" ];
--        Restart = "on-failure";
--        RestartSec = "5s";
--        # Hardening
--        CapabilityBoundingSet = if (cfg.server.port < 1024) then [ "CAP_NET_BIND_SERVICE" ] else [ "" ];
--        DeviceAllow = [ "" ];
--        LockPersonality = true;
--        MemoryDenyWriteExecute = true;
--        PrivateDevices = true;
--        # A private user cannot have process capabilities on the host's user
--        # namespace and thus CAP_NET_BIND_SERVICE has no effect.
--        PrivateUsers = (cfg.server.port >= 1024);
--        ProcSubset = "pid";
--        ProtectClock = true;
--        ProtectControlGroups = true;
--        ProtectHome = true;
--        ProtectHostname = true;
--        ProtectKernelLogs = true;
--        ProtectKernelModules = true;
--        ProtectKernelTunables = true;
--        ProtectProc = "invisible";
--        RestrictAddressFamilies = [
--          "AF_INET"
--          "AF_INET6"
--        ];
--        RestrictNamespaces = true;
--        RestrictRealtime = true;
--        RestrictSUIDSGID = true;
--        SystemCallArchitectures = "native";
--        SystemCallFilter = [
--          "@system-service"
--          "~@privileged"
--          "~@resources"
--        ];
--        UMask = "0077";
--      };
+-    postBuild = ''
+-      nim compile ${toString finalAttrs.nimFlags} -r tools/gencss
+-      nim compile ${toString finalAttrs.nimFlags} -r tools/rendermd
+-    '';
+-
+-    postInstall = ''
+-      mkdir -p $out/share/nitter
+-      cp -r public $out/share/nitter/public
+-    '';
+-
+-    passthru = {
+-      tests = { inherit (nixosTests) nitter; };
+-      updateScript = unstableGitUpdater { };
 -    };
 -
--    services.redis.servers.nitter = lib.mkIf (cfg.redisCreateLocally) {
--      enable = true;
--      port = cfg.cache.redisPort;
+-    meta = {
+-      homepage = "https://github.com/zedeus/nitter";
+-      description = "Alternative Twitter front-end";
+-      license = lib.licenses.agpl3Only;
+-      maintainers = with lib.maintainers; [
+-        erdnaxe
+-        infinidoge
+-      ];
+-      mainProgram = "nitter";
 -    };
--
--    networking.firewall = lib.mkIf cfg.openFirewall {
--      allowedTCPPorts = [ cfg.server.port ];
--    };
--  };
--}
-diff --git a/nixos/tests/nitter.nix b/nixos/tests/nitter.nix
-deleted file mode 100644
-index 4678652927e5..000000000000
---- a/nixos/tests/nitter.nix
-+++ /dev/null
-@@ -1,33 +0,0 @@
--{ pkgs, ... }:
--
--let
--  # In a real deployment this should naturally not common from the nix store
--  # and be seeded via agenix or as a non-nix managed file.
--  #
--  # These credentials are from the nitter wiki and are expired. We must provide
--  # credentials in the correct format, otherwise nitter fails to start. They
--  # must not be valid, as unauthorized errors are handled gracefully.
--  sessionsFile = pkgs.writeText "sessions.jsonl" ''
--    {"oauth_token":"1719213587296620928-BsXY2RIJEw7fjxoNwbBemgjJhueK0m","oauth_token_secret":"N0WB0xhL4ng6WTN44aZO82SUJjz7ssI3hHez2CUhTiYqy"}
--  '';
--in
--{
--  name = "nitter";
--  meta.maintainers = with pkgs.lib.maintainers; [ erdnaxe ];
--
--  nodes.machine = {
--    services.nitter = {
--      enable = true;
--      # Test CAP_NET_BIND_SERVICE
--      server.port = 80;
--      # Provide dummy guest accounts
--      inherit sessionsFile;
--    };
--  };
--
--  testScript = ''
--    machine.wait_for_unit("nitter.service")
--    machine.wait_for_open_port(80)
--    machine.succeed("curl --fail http://localhost:80/")
--  '';
--}
+-  }
+-)
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 44de38746b5b..969f8c928e38 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1813,6 +1813,7 @@ mapAliases {
+   nip2 = throw "'nip2' has been removed due to lack of maintenance and relying on gtk2.";
+   nitrogen = throw "'nitrogen' has been removed as it depended on the deprecated gtk2 via gtkmm2"; # Added 2026-08-09
+   nitrokey-fido2-firmware = throw "'nitrokey-fido2-firmware' has been removed as it was broken and unmaintained upstream since 2022"; # Added 2026-03-23
++  nitter = throw "'nitter' has been removed due to being unmaintained by a cease and desist sent to upstream repo"; # Added 2026-08-31
+   nix-direnv-flakes = throw "'nix-direnv-flakes' has been renamed to/replaced by 'nix-direnv'"; # Converted to throw 2025-10-27
+   nix-ld-rs = throw "'nix-ld-rs' has been renamed to/replaced by 'nix-ld'"; # Converted to throw 2025-10-27
+   nix-linter = throw "nix-linter has been removed as it was broken for 3 years and unmaintained upstream"; # Added 2025-09-06
