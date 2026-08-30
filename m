@@ -1,12 +1,12 @@
 From: "rorosen" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] k3s_1_34: 1.34.10+k3s1 -> 1.34.11+k3s1
-Date: Sun, 30 Aug 2026 19:44:18 +0000
-Message-ID: <558147.patch.087ef34a8bec@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] k3s_1_35: 1.35.7+k3s1 -> 1.35.8+k3s1
+Date: Sun, 30 Aug 2026 19:44:19 +0000
+Message-ID: <558147.patch.4bbf5fc812c9@nixpkgs.nixlore.dev>
 In-Reply-To: <558147@nixpkgs.nixlore.dev>
 References: <558147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558147/commits/087ef34a8becb62aa8c23daeaefe684a9b458560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558147/commits/4bbf5fc812c9de99a394a0276743a9498c7cf6e5
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,69 +21,69 @@ kubernetesIngressNGINX. Check
 https://github.com/traefik/traefik-helm-chart/releases/tag/v40.0.0
 for more details
 
-https://github.com/k3s-io/k3s/releases/tag/v1.34.11%2Bk3s1
+https://github.com/k3s-io/k3s/releases/tag/v1.35.8%2Bk3s1
 ---
- .../cluster/k3s/1_34/images-versions.json     | 24 +++++++++----------
- .../networking/cluster/k3s/1_34/versions.nix  | 12 +++++-----
+ .../cluster/k3s/1_35/images-versions.json     | 24 +++++++++----------
+ .../networking/cluster/k3s/1_35/versions.nix  | 12 +++++-----
  2 files changed, 18 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/k3s/1_34/images-versions.json b/pkgs/applications/networking/cluster/k3s/1_34/images-versions.json
-index affe7822e17e..5bc57d772387 100644
---- a/pkgs/applications/networking/cluster/k3s/1_34/images-versions.json
-+++ b/pkgs/applications/networking/cluster/k3s/1_34/images-versions.json
+diff --git a/pkgs/applications/networking/cluster/k3s/1_35/images-versions.json b/pkgs/applications/networking/cluster/k3s/1_35/images-versions.json
+index d58cdb9b168a..d54f579310e1 100644
+--- a/pkgs/applications/networking/cluster/k3s/1_35/images-versions.json
++++ b/pkgs/applications/networking/cluster/k3s/1_35/images-versions.json
 @@ -1,26 +1,26 @@
  {
    "airgap-images-amd64-tar-gz": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.34.10%2Bk3s1/k3s-airgap-images-amd64.tar.gz",
--    "sha256": "e972a78ff6ba5a83ea80c36ac986e687ee2ce4181e0fe6104f98a48467094297"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.34.11%2Bk3s1/k3s-airgap-images-amd64.tar.gz",
-+    "sha256": "8347931329bd188ecfa7782e7c0b9509813a29f5b6481c7b1ab54238aef1cf1f"
+-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.35.7%2Bk3s1/k3s-airgap-images-amd64.tar.gz",
+-    "sha256": "c109b42bce8de6f258be41f3f83393ff2693b7ede95bce0e80a1ff394b590507"
++    "url": "https://github.com/k3s-io/k3s/releases/download/v1.35.8%2Bk3s1/k3s-airgap-images-amd64.tar.gz",
++    "sha256": "a2893ea3234e01facd06cdb2ca879b65348fccf6b43be20501d72a949ece45f7"
    },
    "airgap-images-amd64-tar-zst": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.34.10%2Bk3s1/k3s-airgap-images-amd64.tar.zst",
--    "sha256": "7e59087b6a72e00db45a3bcb4f144114b13eb72dc8947c2b7908a0e1482b42b3"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.34.11%2Bk3s1/k3s-airgap-images-amd64.tar.zst",
+-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.35.7%2Bk3s1/k3s-airgap-images-amd64.tar.zst",
+-    "sha256": "d28bbfef8a86b740e8235b6b2cfa6e29ecb0da457a55275d788a18d09142ee1f"
++    "url": "https://github.com/k3s-io/k3s/releases/download/v1.35.8%2Bk3s1/k3s-airgap-images-amd64.tar.zst",
 +    "sha256": "807160da9a1b3ec86183a777241a6fe948d27fd6fdf3b88d0da39fa3b1ceeddc"
    },
    "airgap-images-arm-tar-gz": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.34.10%2Bk3s1/k3s-airgap-images-arm.tar.gz",
--    "sha256": "718b9bf069aff3ffc9c3dd769abc30decf301ae90d06e47f33ed48e4957b9b3b"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.34.11%2Bk3s1/k3s-airgap-images-arm.tar.gz",
-+    "sha256": "c6c996e5aefd1ffb02f2fd089c29d26ae2b5a24e1c81b32f330e93612d1c38de"
+-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.35.7%2Bk3s1/k3s-airgap-images-arm.tar.gz",
+-    "sha256": "589150e3493a5cd29bf7b8b57f9e3f7968c1b2d1f79e8a072352d63abb59e978"
++    "url": "https://github.com/k3s-io/k3s/releases/download/v1.35.8%2Bk3s1/k3s-airgap-images-arm.tar.gz",
++    "sha256": "08118b95556457b8a191357b329a42298d485b4597f720c14c5625d256f1e656"
    },
    "airgap-images-arm-tar-zst": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.34.10%2Bk3s1/k3s-airgap-images-arm.tar.zst",
--    "sha256": "d24b30ad5536998219611cdb7ee20d2c821a9acb69fb3852dd892a1e082edf44"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.34.11%2Bk3s1/k3s-airgap-images-arm.tar.zst",
-+    "sha256": "57133711ae21010fd197fb666c631d7ac7c5a3f40533038b9a9d9e51ea066e5f"
+-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.35.7%2Bk3s1/k3s-airgap-images-arm.tar.zst",
+-    "sha256": "c6d57e5fb17ba142464bc8db9debfa701f560b4defa70c2e06981bf52cb9e26b"
++    "url": "https://github.com/k3s-io/k3s/releases/download/v1.35.8%2Bk3s1/k3s-airgap-images-arm.tar.zst",
++    "sha256": "3f502e7d64a87b5b5afc5ed8ed27febb73e090d81a5b7df9db51cfd5a7a144a1"
    },
    "airgap-images-arm64-tar-gz": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.34.10%2Bk3s1/k3s-airgap-images-arm64.tar.gz",
--    "sha256": "3040602c860a1827d11b6db19307e586300a271b2f5a7781909de47f32df4ea2"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.34.11%2Bk3s1/k3s-airgap-images-arm64.tar.gz",
-+    "sha256": "1f812132104de93d30d8d1f317e11cb263a8e44f9ef1abba07cf3eb178b8113e"
+-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.35.7%2Bk3s1/k3s-airgap-images-arm64.tar.gz",
+-    "sha256": "b686b4c09dc335535889d5630ae5b0283d421d40af1029b271938cfd3b358f11"
++    "url": "https://github.com/k3s-io/k3s/releases/download/v1.35.8%2Bk3s1/k3s-airgap-images-arm64.tar.gz",
++    "sha256": "23d82e394d9ad41ea2912afaf0a6ead69bacede819c12678ba5dec22d16784da"
    },
    "airgap-images-arm64-tar-zst": {
--    "url": "https://github.com/k3s-io/k3s/releases/download/v1.34.10%2Bk3s1/k3s-airgap-images-arm64.tar.zst",
--    "sha256": "dc1a8c0d10a40f2d0dc1d53c5c42f2b4e00a996b1573227bcbf2855c644d3025"
-+    "url": "https://github.com/k3s-io/k3s/releases/download/v1.34.11%2Bk3s1/k3s-airgap-images-arm64.tar.zst",
+-    "url": "https://github.com/k3s-io/k3s/releases/download/v1.35.7%2Bk3s1/k3s-airgap-images-arm64.tar.zst",
+-    "sha256": "47bc05eb1b21f0f76530a927ec5e1c5c2dec457f0190bf423e7be1d49348b5e6"
++    "url": "https://github.com/k3s-io/k3s/releases/download/v1.35.8%2Bk3s1/k3s-airgap-images-arm64.tar.zst",
 +    "sha256": "18c53139e7ad39009057d5c52ec5501aeea1ada235986e43c7357a3863ff3fdd"
    }
  }
-diff --git a/pkgs/applications/networking/cluster/k3s/1_34/versions.nix b/pkgs/applications/networking/cluster/k3s/1_34/versions.nix
-index 464581ab7cf2..bee4de84a654 100644
---- a/pkgs/applications/networking/cluster/k3s/1_34/versions.nix
-+++ b/pkgs/applications/networking/cluster/k3s/1_34/versions.nix
+diff --git a/pkgs/applications/networking/cluster/k3s/1_35/versions.nix b/pkgs/applications/networking/cluster/k3s/1_35/versions.nix
+index 3ccce4040e6a..ce3cb92a1f25 100644
+--- a/pkgs/applications/networking/cluster/k3s/1_35/versions.nix
++++ b/pkgs/applications/networking/cluster/k3s/1_35/versions.nix
 @@ -1,16 +1,16 @@
  {
--  k3sVersion = "1.34.10+k3s1";
--  k3sCommit = "39a4509ed98145d4f1eb8e15a8ca8362ca018afa";
--  k3sRepoSha256 = "1r0far01pxbjvlrz7pjmx11k1hmvwr6xmkdcpf9iph64qlnwr4s3";
--  k3sVendorHash = "sha256-ypwsQOkbda18/YLqM4v88RH4aKAxsagiocukYFnQHSw=";
-+  k3sVersion = "1.34.11+k3s1";
-+  k3sCommit = "9312658016b9e33288b528da68bf88e37e6aeecf";
-+  k3sRepoSha256 = "0mk2i1ir93amv9aq37mmnzyj1zzq6nvgg81vfnw4da4ln5kvj878";
-+  k3sVendorHash = "sha256-QcGSnYXlG/+PFD+XGeVoCI/bh91YdW8sPUi4B0gFSC0=";
+-  k3sVersion = "1.35.7+k3s1";
+-  k3sCommit = "cd43afc7151132bac92feacd3e4d2127ea1e70d0";
+-  k3sRepoSha256 = "1m9kwz8i1sqjgmc71qknmr87c9g8z7r2wl9440r32lfzxq8a6g1b";
+-  k3sVendorHash = "sha256-0MVOVrRWZ/xyTaRq5Nw5ogxIGZLArDVA1wiHmiwKqFA=";
++  k3sVersion = "1.35.8+k3s1";
++  k3sCommit = "e952d68a5a5f8953c4549cf8fb557f3eae417107";
++  k3sRepoSha256 = "07kpi9kl8pw4fyba474dap5hiskxays8qa8mf4qz6ai4wqapzg5c";
++  k3sVendorHash = "sha256-2u9D2HLhiryOi8bwu5Tbv162WEoRbFfgePW7AeefuG8=";
    chartVersions = import ./chart-versions.nix;
    imagesVersions = builtins.fromJSON (builtins.readFile ./images-versions.json);
    k3sRootVersion = "0.15.2";
@@ -95,5 +95,5 @@ index 464581ab7cf2..bee4de84a654 100644
 +  containerdVersion = "2.2.7-k3s1";
 +  containerdSha256 = "0zn64g6fzv8knan550ydbkgkaxa8qi2l8dw38w9g3hm8lv43nqyv";
    containerdPackage = "github.com/k3s-io/containerd/v2";
-   criCtlVersion = "1.34.0-k3s2";
+   criCtlVersion = "1.35.0-k3s2";
    flannelVersion = "v0.28.4";
