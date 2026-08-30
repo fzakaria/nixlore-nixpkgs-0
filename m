@@ -1,69 +1,92 @@
 From: "mdask" <me@mdask.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.aiormq: 6.9.2 -> 7.0.0
-Date: Sun, 30 Aug 2026 10:32:25 +0000
-Message-ID: <557968.patch.0dd38bd976f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.aio-pika: 9.6.2 -> 10.0.0
+Date: Sun, 30 Aug 2026 10:32:26 +0000
+Message-ID: <557968.patch.6c6e08896beb@nixpkgs.nixlore.dev>
 In-Reply-To: <557968@nixpkgs.nixlore.dev>
 References: <557968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557968/commits/0dd38bd976f1057d7b1353bb16cfefa786b19793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557968/commits/6c6e08896bebc1a623365028dbc97ac42a6983d0
 X-GitHub-Login: mhdask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous bump to 9.6.4 (4cd94659826a) picked up a tag whose
-pyproject.toml still has version = "6.9.2" hardcoded (the tag was
-never published to PyPI and looks like a typo'd/mistaken release; see
-https://github.com/mosquito/aiormq/issues/229). This meant the
-derivation's version attribute and the built wheel's own metadata
-disagreed, and the build has been failing pythonMetadataCheckPhase
-ever since.
+Needed to match the aiormq 6.9.2 -> 7.0.0 bump in the previous commit:
+9.6.2 pins aiormq<7,>=6.8, which the new aiormq no longer satisfies.
 
-6.9.3 and 6.9.4 have the same problem (still say 6.9.2 internally).
-7.0.0 is the next tag where the internal version was actually bumped
-to match, so move there instead.
-
-pythonRelaxDeps for pamqp is no longer needed: 7.0.0 pins
-pamqp>=4,<5, which nixpkgs' current pamqp (4.0.1) already satisfies.
-
-aio-pika pins aiormq<7,>=6.8, so it needs a matching bump; see the
-follow-up commit.
+10.0.1 also exists but, like several recent aiormq tags, has an
+unbumped pyproject.toml (still says version = "10.0.0"), so this
+uses 10.0.0 instead to keep the derivation's version and the wheel's
+metadata in sync. 10.0.0 pins aiormq>=7,<8, matching.
 
 Assisted-by: Claude Code (Sonnet 5)
 ---
- pkgs/development/python-modules/aiormq/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/aio-pika/default.nix | 10 ++++------
+ pkgs/development/python-modules/aiormq/default.nix   |  3 ---
+ 2 files changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiormq/default.nix b/pkgs/development/python-modules/aiormq/default.nix
-index 189c07b708a7..2d199b3322af 100644
---- a/pkgs/development/python-modules/aiormq/default.nix
-+++ b/pkgs/development/python-modules/aiormq/default.nix
-@@ -10,23 +10,22 @@
+diff --git a/pkgs/development/python-modules/aio-pika/default.nix b/pkgs/development/python-modules/aio-pika/default.nix
+index f796ea035470..68310200b5e6 100644
+--- a/pkgs/development/python-modules/aio-pika/default.nix
++++ b/pkgs/development/python-modules/aio-pika/default.nix
+@@ -3,34 +3,32 @@
+   aiormq,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pyprojectVersionPatchHook,
+   uv-build,
+   yarl,
+ }:
  
- buildPythonPackage rec {
-   pname = "aiormq";
--  version = "9.6.4";
-+  version = "7.0.0";
+ buildPythonPackage (finalAttrs: {
+   pname = "aio-pika";
+-  version = "9.6.2";
++  version = "10.0.0";
    pyproject = true;
 +  __structuredAttrs = true;
  
    src = fetchFromGitHub {
      owner = "mosquito";
-     repo = "aiormq";
-     tag = version;
--    hash = "sha256-GFeOwjSQ1+nxP9hgNoELoEInTmhhO0JnNeoe2qfWNcg=";
-+    hash = "sha256-pSiue6DS+YvU3OS3Kyxqt/duGhZaBaDnFqP5CJZTgzk=";
+     repo = "aio-pika";
+     tag = finalAttrs.version;
+-    hash = "sha256-N5MjFIolMRTTn4aV1NskBwonB/8FSuEZETumUrAa02Y=";
++    hash = "sha256-bCpO2E8cfu96sTMN+aJfrEcPidbIgYSuEkpsbBtkFr4=";
    };
  
    postPatch = ''
      substituteInPlace pyproject.toml \
--      --replace "uv_build>=0.10.4,<0.11.0" uv_build
-+      --replace "uv_build>=0.10.4,<0.12" uv_build
+-      --replace-fail "uv_build>=0.9.26,<0.10.0" uv_build
++      --replace-fail "uv_build>=0.9.26,<0.12" uv_build
    '';
  
--  pythonRelaxDeps = [ "pamqp" ];
--
+   pythonRelaxDeps = [ "aiormq" ];
+ 
    build-system = [ uv-build ];
  
-   nativeBuildInputs = [ pyprojectVersionPatchHook ];
+-  nativeBuildInputs = [ pyprojectVersionPatchHook ];
+-
+   dependencies = [
+     aiormq
+     yarl
+diff --git a/pkgs/development/python-modules/aiormq/default.nix b/pkgs/development/python-modules/aiormq/default.nix
+index 2d199b3322af..76dc37af0412 100644
+--- a/pkgs/development/python-modules/aiormq/default.nix
++++ b/pkgs/development/python-modules/aiormq/default.nix
+@@ -4,7 +4,6 @@
+   fetchFromGitHub,
+   pamqp,
+   uv-build,
+-  pyprojectVersionPatchHook,
+   yarl,
+ }:
+ 
+@@ -28,8 +27,6 @@ buildPythonPackage rec {
+ 
+   build-system = [ uv-build ];
+ 
+-  nativeBuildInputs = [ pyprojectVersionPatchHook ];
+-
+   dependencies = [
+     pamqp
+     yarl
