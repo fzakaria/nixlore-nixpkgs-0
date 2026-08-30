@@ -1,8 +1,8 @@
 From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: make-initrd-ng: fails on NixOS 26.05+ due to ncurses 6.6 case-hack broken symlinks in initrd
-Date: Sun, 30 Aug 2026 18:51:49 +0000
-Message-ID: <550124.closed.1788115909@nixpkgs.nixlore.dev>
+Date: Sun, 30 Aug 2026 18:52:05 +0000
+Message-ID: <550124.closed.1788115925@nixpkgs.nixlore.dev>
 In-Reply-To: <550124@nixpkgs.nixlore.dev>
 References: <550124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.
