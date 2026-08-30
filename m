@@ -1,49 +1,51 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.strictyaml: migrate to pyproject
-Date: Sun, 30 Aug 2026 10:46:26 +0000
-Message-ID: <557976@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.strictyaml: migrate to pyproject
+Date: Sun, 30 Aug 2026 10:46:27 +0000
+Message-ID: <557976.patch.42107ef218ac@nixpkgs.nixlore.dev>
+In-Reply-To: <557976@nixpkgs.nixlore.dev>
+References: <557976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557976/commits/42107ef218ace233954ea944f5e627b9dd956387
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of #515974
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+As part of https://github.com/NixOS/nixpkgs/issues/515974
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557976
-base-commit: 54f43c9dda8de2d3e2524e5ee370ab4c4f8f151f
+ pkgs/development/python-modules/strictyaml/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/strictyaml/default.nix b/pkgs/development/python-modules/strictyaml/default.nix
+index 01caa3307884..ccc0d598da8f 100644
+--- a/pkgs/development/python-modules/strictyaml/default.nix
++++ b/pkgs/development/python-modules/strictyaml/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+   ruamel-yaml,
+   python-dateutil,
+ }:
+@@ -9,7 +10,7 @@
+ buildPythonPackage rec {
+   pname = "strictyaml";
+   version = "1.7.3";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -21,7 +22,9 @@ buildPythonPackage rec {
+       --replace "ruamel.yaml==0.17.4" "ruamel.yaml"
+   '';
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     ruamel-yaml
+     python-dateutil
+   ];
