@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.dissononce: migrate to pyproject
-Date: Sun, 30 Aug 2026 12:51:33 +0000
-Message-ID: <558009.c5468793475@nixpkgs.nixlore.dev>
-In-Reply-To: <558009@nixpkgs.nixlore.dev>
-References: <558009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.torrequest: migrate to pyproject
+Date: Sun, 30 Aug 2026 12:52:03 +0000
+Message-ID: <558011.c5468795810@nixpkgs.nixlore.dev>
+In-Reply-To: <558011@nixpkgs.nixlore.dev>
+References: <558011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558009#issuecomment-5468793475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558011#issuecomment-5468795810
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,35 +16,31 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
 
-Command: `nixpkgs-review pr 558009`
-Commit: [`1036adb068cc3df1971c86464c4fa1ab93cdce5c`](https://github.com/NixOS/nixpkgs/commit/1036adb068cc3df1971c86464c4fa1ab93cdce5c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1036adb068cc3df1971c86464c4fa1ab93cdce5c..pull/558009/head))
-Merge: [`7c1cd4e748a93ea5740020145cd3e802c2041378`](https://github.com/NixOS/nixpkgs/commit/7c1cd4e748a93ea5740020145cd3e802c2041378)
+Command: `nixpkgs-review pr 558011`
+Commit: [`3758549ff129927cf457e67d23c9f651d3a0b515`](https://github.com/NixOS/nixpkgs/commit/3758549ff129927cf457e67d23c9f651d3a0b515) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3758549ff129927cf457e67d23c9f651d3a0b515..pull/558011/head))
+Merge: [`fa4bd5614b8fb456691b928ee524895cec5f57db`](https://github.com/NixOS/nixpkgs/commit/fa4bd5614b8fb456691b928ee524895cec5f57db)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/33312207599/attempts/1
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/33312284642/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 4 packages built:
 
-- python313Packages.consonance
-- python313Packages.dissononce
-- python313Packages.yowsup
-- python314Packages.consonance
-- python314Packages.dissononce
-- python314Packages.yowsup
+- maigret
+- python313Packages.torrequest
+- python314Packages.torrequest
+- sherlock
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 4 packages built:
 
-- python313Packages.consonance
-- python313Packages.dissononce
-- python313Packages.yowsup
-- python314Packages.consonance
-- python314Packages.dissononce
-- python314Packages.yowsup
+- maigret
+- python313Packages.torrequest
+- python314Packages.torrequest
+- sherlock
 
 ---
 ### `x86_64-darwin`
@@ -53,11 +49,8 @@ Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/33312207599/
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 3 packages built:
 
-- python313Packages.consonance
-- python313Packages.dissononce
-- python313Packages.yowsup
-- python314Packages.consonance
-- python314Packages.dissononce
-- python314Packages.yowsup
+- python313Packages.torrequest
+- python314Packages.torrequest
+- sherlock
