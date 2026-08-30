@@ -1,114 +1,108 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] swiftPackages_ng.swift-foundation: init at 6.2.4
-Date: Sun, 30 Aug 2026 03:42:42 +0000
-Message-ID: <557896.patch.4bfeb0192b57@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] swiftPackages_ng.swift-corelibs-foundation: init at 6.2.4
+Date: Sun, 30 Aug 2026 03:42:43 +0000
+Message-ID: <557896.patch.57fbb23103b9@nixpkgs.nixlore.dev>
 In-Reply-To: <557896@nixpkgs.nixlore.dev>
 References: <557896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/4bfeb0192b57744a47195789687a84169bf4b0a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/57fbb23103b963f9d8f5c0a6c8b2314d000b714c
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../files/SwiftFoundationConfig.cmake         |  23 ++++
- .../by-name/sw/swift-foundation/package.nix   | 124 ++++++++++++++++++
+ .../files/FoundationConfig.cmake              |  25 ++++
+ .../sw/swift-corelibs-foundation/package.nix  | 118 ++++++++++++++++++
  .../patches/0001-gnu-install-dirs.patch       |  40 ++++++
- .../0002-Devendor-SwiftFoundationICU.patch    |  48 +++++++
+ ...iftFoundation-and-SwiftFoundationICU.patch |  45 +++++++
  .../compilers/swift_ng/sources-6.2.json       |   3 +
- 5 files changed, 238 insertions(+)
- create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-foundation/files/SwiftFoundationConfig.cmake
- create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-foundation/package.nix
- create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-foundation/patches/0001-gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-foundation/patches/0002-Devendor-SwiftFoundationICU.patch
+ 5 files changed, 231 insertions(+)
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-corelibs-foundation/files/FoundationConfig.cmake
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-corelibs-foundation/package.nix
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-corelibs-foundation/patches/0001-gnu-install-dirs.patch
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-corelibs-foundation/patches/0002-Devendor-SwiftFoundation-and-SwiftFoundationICU.patch
 
-diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-foundation/files/SwiftFoundationConfig.cmake b/pkgs/development/compilers/swift_ng/by-name/sw/swift-foundation/files/SwiftFoundationConfig.cmake
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-corelibs-foundation/files/FoundationConfig.cmake b/pkgs/development/compilers/swift_ng/by-name/sw/swift-corelibs-foundation/files/FoundationConfig.cmake
 new file mode 100644
-index 000000000000..e7c671a2c516
+index 000000000000..159354b71c3e
 --- /dev/null
-+++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-foundation/files/SwiftFoundationConfig.cmake
-@@ -0,0 +1,23 @@
-+if (NOT TARGET SwiftCollections::_RopeModule)
-+    find_package(SwiftCollections)
-+endif()
-+
-+add_library(FoundationEssentials @buildType@ IMPORTED)
-+set_target_properties(FoundationEssentials PROPERTIES
-+        IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}FoundationEssentials${CMAKE_@buildType@_LIBRARY_SUFFIX}"
-+        INTERFACE_INCLUDE_DIRECTORIES "@dev@/lib/swift;@dev@/lib/swift/@swiftPlatform@"
-+)
-+
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-corelibs-foundation/files/FoundationConfig.cmake
+@@ -0,0 +1,25 @@
 +if (NOT TARGET _FoundationICU)
 +    find_package(_FoundationICU)
-+endif()
++endif ()
 +
-+add_library(FoundationInternationalization @buildType@ IMPORTED)
-+set_target_properties(FoundationInternationalization PROPERTIES
-+        IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}FoundationInternationalization${CMAKE_@buildType@_LIBRARY_SUFFIX}"
-+        INTERFACE_INCLUDE_DIRECTORIES "@dev@/lib/swift/@swiftPlatform@"
++if (NOT TARGET SwiftCollections::_RopeModule)
++    find_package(SwiftCollections)
++endif ()
++
++if (NOT TARGET FoundationEssentials)
++    find_package(SwiftFoundation)
++endif ()
++
++add_library(Foundation @buildType@ IMPORTED)
++set_target_properties(Foundation PROPERTIES
++        IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}Foundation${CMAKE_@buildType@_LIBRARY_SUFFIX}"
++        INTERFACE_INCLUDE_DIRECTORIES "@dev@/lib/swift;@dev@/lib/swift/@swiftPlatform@"
 +)
-+
 +target_link_libraries(FoundationEssentials INTERFACE
 +        _FoundationICU
++        FoundationEssentials
++        FoundationInternationalization
++        SwiftCollections::_RopeModule
++        SwiftCollections::InternalCollectionsUtilities
++        SwiftCollections::OrderedCollections
 +)
-diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-foundation/package.nix b/pkgs/development/compilers/swift_ng/by-name/sw/swift-foundation/package.nix
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-corelibs-foundation/package.nix b/pkgs/development/compilers/swift_ng/by-name/sw/swift-corelibs-foundation/package.nix
 new file mode 100644
-index 000000000000..2dff1dbf304b
+index 000000000000..3e544bb2cbcd
 --- /dev/null
-+++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-foundation/package.nix
-@@ -0,0 +1,124 @@
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-corelibs-foundation/package.nix
+@@ -0,0 +1,118 @@
 +{
 +  lib,
 +  cmake,
++  curl,
 +  fetchFromGitHub,
++  libxml2,
 +  ninja,
 +  stdenv,
-+  swift-collections,
++  swift-corelibs-libdispatch,
++  swift-foundation,
 +  swift-foundation-icu,
 +  swift-minimal,
-+  swift-syntax,
 +  swift_release,
 +  swift_sources,
 +}:
 +
++let
++  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++in
++
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "swift-foundation";
++  pname = "swift-corelibs-foundation";
 +  version = swift_release;
 +
-+  outputs = [ "out" ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ "dev" ];
++  outputs = [
++    "out"
++    "dev"
++  ];
 +
 +  src = fetchFromGitHub {
 +    owner = "swiftlang";
-+    repo = "swift-foundation";
++    repo = "swift-corelibs-foundation";
 +    tag = "swift-${finalAttrs.version}-RELEASE";
-+    inherit (swift_sources.swift-foundation) hash;
++    inherit (swift_sources.swift-corelibs-foundation) hash;
 +  };
 +
 +  patches = [
 +    ./patches/0001-gnu-install-dirs.patch
-+    ./patches/0002-Devendor-SwiftFoundationICU.patch
++    ./patches/0002-Devendor-SwiftFoundation-and-SwiftFoundationICU.patch
 +  ];
 +
-+  postPatch = ''
-+    # Build FoundationMacros as a dylib instead of as an executable.
-+    substituteInPlace Sources/FoundationEssentials/CMakeLists.txt \
-+      --replace-fail 'set(FoundationMacros_BuildLocalExecutable YES)' 'set(FoundationMacros_BuildLocalExecutable NO)'
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    # Darwin needs to build FoundationMacros as if it’s building the system frameworks, so that they can be used with
-+    # the system frameworks and SDK.
-+    substituteInPlace Sources/FoundationMacros/CMakeLists.txt \
-+      --replace-fail 'target_compile_definitions(FoundationMacros PRIVATE FOUNDATION_MACROS_LIBRARY)' 'target_compile_definitions(FoundationMacros PRIVATE FOUNDATION_FRAMEWORK FOUNDATION_MACROS_LIBRARY)'
-+  '';
-+
 +  strictDeps = true;
-+
-+  preConfigure = ''
-+    appendToVar cmakeFlags -DCMAKE_Swift_COMPILER_TARGET=${stdenv.hostPlatform.swift.triple}
-+    appendToVar cmakeFlags -DCMAKE_Swift_FLAGS=-module-cache-path\ "$NIX_BUILD_TOP/module-cache"
-+  '';
 +
 +  nativeBuildInputs = [
 +    cmake
@@ -117,92 +111,94 @@ index 000000000000..2dff1dbf304b
 +  ];
 +
 +  buildInputs = [
++    curl
++    libxml2
++    swift-corelibs-libdispatch
++    swift-foundation
 +    swift-foundation-icu
-+    swift-syntax
 +  ];
 +
-+  cmakeFlags = [
-+    # Defaults to not building shared libs.
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-+    # Swift Foundation vendors a private copy of Swift Collections as the `_FoundationCollections` module.
-+    # We don’t want Swift Collections in the toolchain’s modules folder, so we don’t devendor it.
-+    (lib.cmakeFeature "_SwiftCollections_SourceDIR" (lib.toString swift-collections.src))
-+  ];
++  postInstall = ''
++    moveToOutput lib/swift "''${!outputDev}"
 +
-+  # Trying to do a full framework build on Darwin causes the compiler to crash, but fortunately only macros are needed.
-+  ninjaFlags = lib.optionalString stdenv.hostPlatform.isDarwin "FoundationMacros";
-+
-+  installPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    runHook preInstall
-+
-+    install -D lib/libFoundationMacros.dylib -t "$out/lib/swift/host/plugins"
-+    install_name_tool "$out/lib/swift/host/plugins/libFoundationMacros.dylib" -id "$out/lib/swift/host/plugins/libFoundationMacros"
-+
-+    runHook postInstall
++    # Install CMake config file for the Swift Collections library.
++    mkdir -p "''${!outputDev}/lib/cmake/Foundation"
++    substitute ${./files/FoundationConfig.cmake} "''${!outputDev}/lib/cmake/Foundation/FoundationConfig.cmake" \
++      --replace-fail '@buildType@' ${if stdenv.hostPlatform.isStatic then "STATIC" else "SHARED"} \
++      --replace-fail '@dev@' "''${!outputDev}" \
++      --replace-fail '@lib@' "''${!outputLib}" \
++      --replace-fail '@swiftPlatform@' ${stdenv.hostPlatform.swift.platform}
++  ''
++  + lib.optionalString (stdenv.hostPlatform.isElf && !stdenv.hostPlatform.isStatic) ''
++    # Make sure swift-corelibs-foundation has an rpath pointing at the stdlib (since it is installed outside of it)
++    # as well as to Dispatch and Swift Foundation. Also do the same for `plutil`.
++    for f in "$out/bin/plutil" "$out/lib/libFoundation${stdenv.hostPlatform.extensions.sharedLibrary}"; do
++      patchelf --add-rpath ${
++        lib.escapeShellArg (
++          lib.makeSearchPathOutput "out" "lib/swift/${stdenv.hostPlatform.swift.platform}" [ swift-minimal ]
++        )
++      } "$f"
++      patchelf --add-rpath ${
++        lib.escapeShellArg (
++          lib.makeLibraryPath [
++            # Need both for the Swift and non-Swift shared libraries
++            swift-corelibs-libdispatch
++            (swift-corelibs-libdispatch.override { useSwift = false; })
++            swift-foundation
++          ]
++        )
++      } "$f"
++    done
++    patchelf --add-rpath ${
++      lib.escapeShellArg (lib.makeLibraryPath [ curl ])
++    } "$out/lib/libFoundationNetworking${stdenv.hostPlatform.extensions.sharedLibrary}"
++    patchelf --add-rpath ${
++      lib.escapeShellArg (lib.makeLibraryPath [ libxml2 ])
++    } "$out/lib/libFoundationXML${stdenv.hostPlatform.extensions.sharedLibrary}"
 +  '';
 +
-+  postInstall = (
-+    lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
-+      moveToOutput lib/swift/host "''${!outputDev}"
-+      moveToOutput lib/swift/_FoundationCShims "''${!outputDev}"
++  inherit doInstallCheck;
 +
-+      rmdir "''${!outputDev}/include"
++  # Can’t use `versionCheckHook` because `plutil` does not have an option to print the version.
++  installCheckPhase = ''
++    runHook preInstallCheck
 +
-+      # Install CMake config file for the Swift Foundation library.
-+      mkdir -p "''${!outputDev}/lib/cmake/SwiftFoundation"
-+      substitute ${./files/SwiftFoundationConfig.cmake} "''${!outputDev}/lib/cmake/SwiftFoundation/SwiftFoundationConfig.cmake" \
-+        --replace-fail '@buildType@' ${if stdenv.hostPlatform.isStatic then "STATIC" else "SHARED"} \
-+        --replace-fail '@dev@' "''${!outputDev}" \
-+        --replace-fail '@lib@' "''${!outputLib}" \
-+        --replace-fail '@swiftPlatform@' ${stdenv.hostPlatform.swift.platform}
++    "''${!outputBin}/bin/${finalAttrs.meta.mainProgram}" -help | grep "plutil:"
 +
-+      # Copy the _FoundationCollections module. It’s not installed by default.
-+      moduleDir=''${!outputDev}/lib/swift/${stdenv.hostPlatform.swift.platform}/_FoundationCollections.swiftmodule
-+      mkdir -p "$moduleDir"
-+      cp swift/_FoundationCollections.swiftmodule "$moduleDir/${stdenv.hostPlatform.swift.triple}.swiftmodule"
-+    ''
-+    + lib.optionalString (stdenv.hostPlatform.isElf && !stdenv.hostPlatform.isStatic) ''
-+      # Make sure Swift Foundation has an rpath pointing at the stdlib (since it is installed outside of it).
-+      for so in FoundationEssentials FoundationInternationalization; do
-+        patchelf --add-rpath ${
-+          lib.escapeShellArg (
-+            lib.makeSearchPathOutput "out" "lib/swift/${stdenv.hostPlatform.swift.platform}" [ swift-minimal ]
-+          )
-+        } "$out/lib/lib$so${stdenv.hostPlatform.extensions.sharedLibrary}"
-+      done
-+    ''
-+  );
++    runHook postInstallCheck
++  '';
 +
 +  __structuredAttrs = true;
 +
 +  meta = {
-+    description = "Swift implementation of Foundation frameworks";
-+    homepage = "https://github.com/swiftlang/swift-foundation";
-+    platforms = lib.platforms.darwin ++ lib.platforms.linux;
++    description = "Core utilities, internationalization, and OS independence for Swift";
++    mainProgram = "plutil";
++    homepage = "https://github.com/swiftlang/swift-corelibs-foundation";
++    platforms = lib.platforms.linux;
 +    license = lib.licenses.asl20;
 +    teams = [ lib.teams.swift ];
 +  };
 +})
-diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-foundation/patches/0001-gnu-install-dirs.patch b/pkgs/development/compilers/swift_ng/by-name/sw/swift-foundation/patches/0001-gnu-install-dirs.patch
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-corelibs-foundation/patches/0001-gnu-install-dirs.patch b/pkgs/development/compilers/swift_ng/by-name/sw/swift-corelibs-foundation/patches/0001-gnu-install-dirs.patch
 new file mode 100644
-index 000000000000..da9428a293bd
+index 000000000000..f8f0351a201c
 --- /dev/null
-+++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-foundation/patches/0001-gnu-install-dirs.patch
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-corelibs-foundation/patches/0001-gnu-install-dirs.patch
 @@ -0,0 +1,40 @@
 +From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 +From: Randy Eckenrode <randy@largeandhighquality.com>
-+Date: Sat, 27 Jun 2026 22:02:03 -0400
-+Subject: [PATCH 1/3] gnu-install-dirs
++Date: Sat, 4 Jul 2026 10:55:52 -0400
++Subject: [PATCH 1/2] gnu-install-dirs
 +
 +---
-+ cmake/modules/SwiftFoundationSwiftSupport.cmake | 8 ++++----
++ cmake/modules/FoundationSwiftSupport.cmake | 8 ++++----
 + 1 file changed, 4 insertions(+), 4 deletions(-)
 +
-+diff --git a/cmake/modules/SwiftFoundationSwiftSupport.cmake b/cmake/modules/SwiftFoundationSwiftSupport.cmake
-+index cbdfc2a..9418500 100644
-+--- a/cmake/modules/SwiftFoundationSwiftSupport.cmake
-++++ b/cmake/modules/SwiftFoundationSwiftSupport.cmake
-+@@ -21,8 +21,8 @@ function(_swift_foundation_install_target module)
++diff --git a/cmake/modules/FoundationSwiftSupport.cmake b/cmake/modules/FoundationSwiftSupport.cmake
++index 85868392..706f4b19 100644
++--- a/cmake/modules/FoundationSwiftSupport.cmake
+++++ b/cmake/modules/FoundationSwiftSupport.cmake
++@@ -23,8 +23,8 @@ function(_foundation_install_target module)
 +   endif()
 + 
 +   install(TARGETS ${module}
@@ -213,7 +209,7 @@ index 000000000000..da9428a293bd
 +     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
 +   if(type STREQUAL EXECUTABLE)
 +     return()
-+@@ -45,10 +45,10 @@ function(_swift_foundation_install_target module)
++@@ -36,10 +36,10 @@ function(_foundation_install_target module)
 +   endif()
 + 
 +   install(FILES $<TARGET_PROPERTY:${module},Swift_MODULE_DIRECTORY>/${module_name}.swiftdoc
@@ -229,71 +225,68 @@ index 000000000000..da9428a293bd
 +-- 
 +2.54.0
 +
-diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-foundation/patches/0002-Devendor-SwiftFoundationICU.patch b/pkgs/development/compilers/swift_ng/by-name/sw/swift-foundation/patches/0002-Devendor-SwiftFoundationICU.patch
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-corelibs-foundation/patches/0002-Devendor-SwiftFoundation-and-SwiftFoundationICU.patch b/pkgs/development/compilers/swift_ng/by-name/sw/swift-corelibs-foundation/patches/0002-Devendor-SwiftFoundation-and-SwiftFoundationICU.patch
 new file mode 100644
-index 000000000000..07bbb665bc3d
+index 000000000000..668f48fbe4da
 --- /dev/null
-+++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-foundation/patches/0002-Devendor-SwiftFoundationICU.patch
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-corelibs-foundation/patches/0002-Devendor-SwiftFoundation-and-SwiftFoundationICU.patch
+@@ -0,0 +1,45 @@
 +From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 +From: Randy Eckenrode <randy@largeandhighquality.com>
-+Date: Sat, 27 Jun 2026 20:50:03 -0400
-+Subject: [PATCH 2/3] Devendor SwiftFoundationICU
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
-+Content-Transfer-Encoding: 8bit
++Date: Sat, 4 Jul 2026 10:13:45 -0400
++Subject: [PATCH 2/2] Devendor SwiftFoundation and SwiftFoundationICU
 +
-+Swift Collections is not devendored because its module needs to be in
-+the toolchain, and we don’t want to leak Swift Collections into it.
 +---
-+ CMakeLists.txt | 13 ++-----------
-+ 1 file changed, 2 insertions(+), 11 deletions(-)
++ CMakeLists.txt | 22 ++--------------------
++ 1 file changed, 2 insertions(+), 20 deletions(-)
 +
 +diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index 8b4f45e..f71be26 100644
++index 08f69905..540afe42 100644
 +--- a/CMakeLists.txt
 ++++ b/CMakeLists.txt
-+@@ -67,16 +67,7 @@ set(SwiftFoundation_MACRO "" CACHE STRING "Path to Foundation macro plugin")
++@@ -81,26 +81,8 @@ option(FOUNDATION_BUILD_NETWORKING "build FoundationNetworking"
 + 
-+ # Make sure our dependencies exists
-+ include(FetchContent)
++ set(CMAKE_POSITION_INDEPENDENT_CODE YES)
++ 
++-# Fetchable dependencies
++-include(FetchContent)
 +-if (_SwiftFoundationICU_SourceDIR)
-+-    message(STATUS "_SwiftFoundationICU_SourceDIR provided, using swift-foundation-icu checkout at ${_SwiftFoundationICU_SourceDIR}")
 +-    FetchContent_Declare(SwiftFoundationICU
 +-        SOURCE_DIR ${_SwiftFoundationICU_SourceDIR})
 +-else()
-+-    message(STATUS "_SwiftFoundationICU_SourceDIR not provided, checking out local copy of swift-foundation-icu")
 +-    FetchContent_Declare(SwiftFoundationICU
 +-        GIT_REPOSITORY https://github.com/apple/swift-foundation-icu.git
-+-        GIT_TAG release/6.2)
++-        GIT_TAG 0.0.9)
 +-endif()
++-
++-if (_SwiftFoundation_SourceDIR)
++-    FetchContent_Declare(SwiftFoundation
++-        SOURCE_DIR ${_SwiftFoundation_SourceDIR})
++-else()
++-    FetchContent_Declare(SwiftFoundation
++-        GIT_REPOSITORY https://github.com/apple/swift-foundation.git
++-        GIT_TAG main)
++-endif()
++-FetchContent_MakeAvailable(SwiftFoundationICU SwiftFoundation)
+++find_package(SwiftFoundation)
 ++find_package(SwiftFoundationICU)
 + 
-+ if (_SwiftCollections_SourceDIR)
-+     message(STATUS "_SwiftCollections_SourceDIR provided, using swift-foundation-icu checkout at ${_SwiftCollections_SourceDIR}")
-+@@ -88,7 +79,7 @@ else()
-+         GIT_REPOSITORY https://github.com/apple/swift-collections.git
-+         GIT_TAG 1.1.2)
-+ endif()
-+-FetchContent_MakeAvailable(SwiftFoundationICU SwiftCollections)
-++FetchContent_MakeAvailable(SwiftCollections)
-+ 
-+ list(APPEND CMAKE_MODULE_PATH ${SwiftFoundation_SOURCE_DIR}/cmake/modules)
-+ 
++ include(CheckLinkerFlag)
++ include(CheckSymbolExists)
 +-- 
 +2.54.0
 +
 diff --git a/pkgs/development/compilers/swift_ng/sources-6.2.json b/pkgs/development/compilers/swift_ng/sources-6.2.json
-index f5443d1abc95..cf15fde41571 100644
+index cf15fde41571..8099aa4ee4a5 100644
 --- a/pkgs/development/compilers/swift_ng/sources-6.2.json
 +++ b/pkgs/development/compilers/swift_ng/sources-6.2.json
-@@ -11,6 +11,9 @@
-   "swift-experimental-string-processing": {
-     "hash": "sha256-WtLLqdvYTmLWSS5q42b8yXFrJcC+dUy4uTuCeIflRFs="
+@@ -5,6 +5,9 @@
+   "swift": {
+     "hash": "sha256-apbBe/TMzq0+1XLkaTOj5NaYzLQ81i+vU+O7VSEJrKo="
    },
-+  "swift-foundation": {
-+    "hash": "sha256-otE5EGG53zadZVZ0P67rr+4h4x/c3rWWEdZyL23Mxio="
++  "swift-corelibs-foundation": {
++    "hash": "sha256-Ytxiu80su2jnF/xLcLVEaHXYvI4spLO8d+qEhDxqAdQ="
 +  },
-   "swift-foundation-icu": {
-     "hash": "sha256-C2rq5Q0F1id89mTN4+B/fKSvX1SEAf3/Zgvb/3IdsJ8="
+   "swift-corelibs-libdispatch": {
+     "hash": "sha256-Tu2G9FAP4q1xgM1n9q17T6VrqJ3tv8RezyUex38yNds="
    },
