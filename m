@@ -1,40 +1,66 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] pretalx.plugins.youtube: 2.6.0 -> 3.0.0
-Date: Sun, 30 Aug 2026 12:22:43 +0000
-Message-ID: <557999.patch.aaaf5424b559@nixpkgs.nixlore.dev>
-In-Reply-To: <557999@nixpkgs.nixlore.dev>
-References: <557999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.stringbrewer: migrate to pyproject
+Date: Sun, 30 Aug 2026 12:25:01 +0000
+Message-ID: <557997.c5468668983@nixpkgs.nixlore.dev>
+In-Reply-To: <557997@nixpkgs.nixlore.dev>
+References: <557997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557999/commits/aaaf5424b5596b1c3a7898cd65b941723da605cf
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557997#issuecomment-5468668983
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pretalx/pretalx-youtube/compare/v2.6.0...v3.0.0
----
- pkgs/by-name/pr/pretalx/plugins/youtube.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pr/pretalx/plugins/youtube.nix b/pkgs/by-name/pr/pretalx/plugins/youtube.nix
-index dd8a4f13adc1..618893cb9610 100644
---- a/pkgs/by-name/pr/pretalx/plugins/youtube.nix
-+++ b/pkgs/by-name/pr/pretalx/plugins/youtube.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "pretalx-youtube";
--  version = "2.6.0";
-+  version = "3.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pretalx";
-     repo = "pretalx-youtube";
-     rev = "v${version}";
--    hash = "sha256-mudTB2qyCUkLwQsbbPiQuBeEscJQROdPWdjWmfOY7Vw=";
-+    hash = "sha256-Vz09XXSLHEQkV1uUj8FVoA66u9b9yvbgu29a3unIkwY=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 557997`
+Commit: [`7242f0dc6e6b53d8f78df0319d6ce0e440795cf0`](https://github.com/NixOS/nixpkgs/commit/7242f0dc6e6b53d8f78df0319d6ce0e440795cf0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7242f0dc6e6b53d8f78df0319d6ce0e440795cf0..pull/557997/head))
+Merge: [`d30c93cde4626fc08f7ac312e790bf54e5d827ed`](https://github.com/NixOS/nixpkgs/commit/d30c93cde4626fc08f7ac312e790bf54e5d827ed)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/33310878643/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- fontbakery
+- python313Packages.fontbakery
+- python313Packages.notobuilder
+- python313Packages.stringbrewer
+- python314Packages.fontbakery
+- python314Packages.notobuilder
+- python314Packages.stringbrewer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- fontbakery
+- python313Packages.fontbakery
+- python313Packages.notobuilder
+- python313Packages.stringbrewer
+- python314Packages.fontbakery
+- python314Packages.notobuilder
+- python314Packages.stringbrewer
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 7 packages built:
+
+- fontbakery
+- python313Packages.fontbakery
+- python313Packages.notobuilder
+- python313Packages.stringbrewer
+- python314Packages.fontbakery
+- python314Packages.notobuilder
+- python314Packages.stringbrewer
