@@ -1,46 +1,27 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "KristijanZic" <KristijanZic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.configupdater: modernize
-Date: Sun, 30 Aug 2026 12:28:25 +0000
-Message-ID: <558001.patch.3736d192392e@nixpkgs.nixlore.dev>
-In-Reply-To: <558001@nixpkgs.nixlore.dev>
-References: <558001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-speed-cli: init at 1.0.8
+Date: Sun, 30 Aug 2026 12:30:10 +0000
+Message-ID: <557843.rc3889366441@nixpkgs.nixlore.dev>
+In-Reply-To: <557843.rc3888471324@nixpkgs.nixlore.dev>
+References: <557843@nixpkgs.nixlore.dev> <557843.rc3888471324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558001/commits/3736d192392e1a6196463055292ce2bd50fbe76a
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557843#discussion_r3889366441
+X-GitHub-Login: KristijanZic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/configupdater/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/cl/cloudflare-speed-cli/package.nix b/pkgs/by-name/cl/cloudflare-speed-cli/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    license = lib.licenses.gpl3Plus;
+> +    sourceProvenance = with lib.sourceTypes; [ fromSource ];
+> +    identifiers = {
+> +      cpeParts = {
+> +        vendor = "kavehtehrani";
+> +        product = "cloudflare-speed-cli";
+> +        version = finalAttrs.version;
+> +      };
 
-diff --git a/pkgs/development/python-modules/configupdater/default.nix b/pkgs/development/python-modules/configupdater/default.nix
-index c811de1b2cb7..78684ec66246 100644
---- a/pkgs/development/python-modules/configupdater/default.nix
-+++ b/pkgs/development/python-modules/configupdater/default.nix
-@@ -8,13 +8,15 @@
-   setuptools-scm,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "configupdater";
-   version = "3.2";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
--    inherit version;
-+    inherit (finalAttrs) version;
-     pname = "ConfigUpdater";
-     hash = "sha256-n9rFODHBsGKSm/OYtkm4fKMOfxpzXz+/SCBygEEGMGs=";
-   };
-@@ -40,4 +42,4 @@ buildPythonPackage rec {
-     ];
-     maintainers = with lib.maintainers; [ ris ];
-   };
--}
-+})
+I guess it would be, in this package I used plain attrset because to me it looked simpler and clearer but it evaluates to the same thing anyways so I'll change it.
