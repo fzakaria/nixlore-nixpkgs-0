@@ -1,51 +1,35 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "klea" <klea@iwnp.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] signal-desktop: Add comment explaining expiration date
-Date: Sun, 30 Aug 2026 21:34:12 +0000
-Message-ID: <558172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop: Add comment explaining expiration date
+Date: Sun, 30 Aug 2026 21:34:13 +0000
+Message-ID: <558172.patch.e17fda833c62@nixpkgs.nixlore.dev>
+In-Reply-To: <558172@nixpkgs.nixlore.dev>
+References: <558172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558172/commits/e17fda833c628de4d67911c64064aa77685f69bd
 X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I noticed there was a SOURCE_DATE_EPOCH without explanation, so I'm adding a comment explaining the purpose.
+I noticed there was a SOURCE_DATE_EPOCH without explanation, so I'm
+adding a comment explaining the need to update it.
 
-Technically in upstream the time is between 30 days, and 90 days, not 90, but we patch it to be 91 days, instead of 31 when autoDownloadUpdate is enabled.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+With contributions from GitHub user eclairevoyant.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558172
-base-commit: cee961a9ef8b4ca0d340bb0b761d03a8e1b101b8
+ pkgs/by-name/si/signal-desktop/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
+index 2b4ed5058ecb..6b9bb6501819 100644
+--- a/pkgs/by-name/si/signal-desktop/package.nix
++++ b/pkgs/by-name/si/signal-desktop/package.nix
+@@ -197,6 +197,8 @@ stdenv.mkDerivation (finalAttrs: {
+   env = {
+     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+     SIGNAL_ENV = "production";
++    # Signal enforces that builds expire 90 days after the last source code change to disallow sending messages from older versions.
++    # We set the source-changed date to match the corresponding upstream release date.
+     SOURCE_DATE_EPOCH = 1787765339;
+   };
+ 
