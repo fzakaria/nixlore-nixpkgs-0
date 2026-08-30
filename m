@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x42-plugins: 20260420 -> 20260829
-Date: Sun, 30 Aug 2026 07:07:33 +0000
-Message-ID: <557861.merged.1788073653@nixpkgs.nixlore.dev>
-In-Reply-To: <557861@nixpkgs.nixlore.dev>
-References: <557861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivliostyle: 11.1.0 -> 11.2.0
+Date: Sun, 30 Aug 2026 07:07:59 +0000
+Message-ID: <557585.merged.1788073679@nixpkgs.nixlore.dev>
+In-Reply-To: <557585@nixpkgs.nixlore.dev>
+References: <557585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557585
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3971154b3193da6256f6ff2058e9898047ce272.
+Merged into master as 8c8ffc536dcf8fc41fd911717376c92f8e30917c.
