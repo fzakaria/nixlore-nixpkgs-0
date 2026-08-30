@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] greenlight: init at 3.8.2.4; nixos/greenlight: init
-Date: Sun, 30 Aug 2026 17:07:58 +0000
-Message-ID: <550046.c5470087019@nixpkgs.nixlore.dev>
-In-Reply-To: <550046@nixpkgs.nixlore.dev>
-References: <550046@nixpkgs.nixlore.dev>
+Subject: Re: Bad hash for uppush on nextcloud_34
+Date: Sun, 30 Aug 2026 17:41:38 +0000
+Message-ID: <549938.closed.1788111698@nixpkgs.nixlore.dev>
+In-Reply-To: <549938@nixpkgs.nixlore.dev>
+References: <549938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550046#issuecomment-5470087019
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549938
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you @sempiternal-aurora :)
+Closed.
