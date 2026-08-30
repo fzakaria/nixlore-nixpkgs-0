@@ -1,15 +1,15 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "aaronwuerth" <aaronwuerth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] hash-slinger: fix $PATH to make 'openssl' discoverable for it
-Date: Sun, 30 Aug 2026 06:14:20 +0000
-Message-ID: <557916.merged.1788070460@nixpkgs.nixlore.dev>
-In-Reply-To: <557916@nixpkgs.nixlore.dev>
-References: <557916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fileseq: init at 3.4.1
+Date: Sun, 30 Aug 2026 06:15:48 +0000
+Message-ID: <557607.c5467103551@nixpkgs.nixlore.dev>
+In-Reply-To: <557607@nixpkgs.nixlore.dev>
+References: <557607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557916
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557607#issuecomment-5467103551
+X-GitHub-Login: aaronwuerth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8352b99a668048f9e68d6850e81c234389ded01c.
+Thanks for the review :) I've made the change to the description.
