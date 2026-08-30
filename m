@@ -1,57 +1,49 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.cvxopt: modernize
-Date: Sun, 30 Aug 2026 15:15:34 +0000
-Message-ID: <558081.patch.6dc3e5f47958@nixpkgs.nixlore.dev>
-In-Reply-To: <558081@nixpkgs.nixlore.dev>
-References: <558081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.django-ranged-response: migrate to pyproject
+Date: Sun, 30 Aug 2026 15:16:50 +0000
+Message-ID: <558082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558081/commits/6dc3e5f479580b8f60aa8490c3167cbc482946cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558082
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cvxopt/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+As part of #515974
 
-diff --git a/pkgs/development/python-modules/cvxopt/default.nix b/pkgs/development/python-modules/cvxopt/default.nix
-index c68620a3a314..52ce851715f9 100644
---- a/pkgs/development/python-modules/cvxopt/default.nix
-+++ b/pkgs/development/python-modules/cvxopt/default.nix
-@@ -19,15 +19,17 @@
- 
- assert (!blas.isILP64) && (!lapack.isILP64);
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "cvxopt";
-   version = "1.3.3";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   disabled = isPyPy; # hangs at [translation:info]
- 
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-gFnO9B8fEVyHvJt1/sn4bblefwr88DpS1hm6Qz5EO8s=";
-   };
- 
-@@ -73,6 +75,8 @@ buildPythonPackage rec {
-     "tests"
-   ];
- 
-+  pythonImportsCheck = [ "cvxopt" ];
-+
-   meta = {
-     homepage = "https://cvxopt.org/";
-     description = "Python Software for Convex Optimization";
-@@ -89,4 +93,4 @@ buildPythonPackage rec {
-     maintainers = with lib.maintainers; [ edwtjo ];
-     license = lib.licenses.gpl3Plus;
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558082
+base-commit: 337eeb32677971c01d619aa201ec1377b3b574a6
