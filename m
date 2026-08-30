@@ -1,28 +1,25 @@
-From: "mhdask" <mhdask@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fast-depends: init at 3.0.7
-Date: Sun, 30 Aug 2026 14:13:22 +0000
-Message-ID: <558048.c5469188543@nixpkgs.nixlore.dev>
-In-Reply-To: <558048@nixpkgs.nixlore.dev>
-References: <558048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kivy: fix builds on `aarch64-darwin`
+Date: Sun, 30 Aug 2026 14:13:53 +0000
+Message-ID: <557801.c5469191325@nixpkgs.nixlore.dev>
+In-Reply-To: <557801@nixpkgs.nixlore.dev>
+References: <557801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558048#issuecomment-5469188543
-X-GitHub-Login: mhdask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557801#issuecomment-5469191325
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> How have you find out about `angle` ? I am curious to know.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+it was the logs and few greps (_egl_backend -> cpython modules -> setup.py_)
 
-Command: `nixpkgs-review pr 558048`
-Commit: `b1925a4a68cf015bba7166e43ed02349707ac698`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.fast-depends
-- python314Packages.fast-depends
+```
+kivy/graphics/egl_backend/egl_angle.c:49:10: fatal error: 'Python.h' file not found
+...
+kivy/core/video/video_avfoundation.cpp:67:10: fatal error: 'Python.h' file not found
+...
+kivy/graphics/egl_backend/egl_angle_metal.cpp:54:10: fatal error: 'Python.h' file not found
+```
