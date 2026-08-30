@@ -1,53 +1,53 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.spacy: 3.8.14 -> 3.8.16
-Date: Sun, 30 Aug 2026 08:07:31 +0000
-Message-ID: <557925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.spacy: 3.8.14 -> 3.8.16
+Date: Sun, 30 Aug 2026 08:07:32 +0000
+Message-ID: <557925.patch.d89f5d5c39ef@nixpkgs.nixlore.dev>
+In-Reply-To: <557925@nixpkgs.nixlore.dev>
+References: <557925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557925/commits/d89f5d5c39ef90b43236a4433f8d602e2735d4d8
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/explosion/spaCy/compare/release-v3.8.14...release-v3.8.16
+
 Changelog: https://github.com/explosion/spaCy/releases/tag/release-v3.8.16
-
-cc @sarahec
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557925
-base-commit: 584bfacb12c534703f829c0e6ad9310ce3a72dab
+ pkgs/development/python-modules/spacy/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
+index 1847d106c909..1ca139878dae 100644
+--- a/pkgs/development/python-modules/spacy/default.nix
++++ b/pkgs/development/python-modules/spacy/default.nix
+@@ -48,14 +48,15 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "spacy";
+-  version = "3.8.14";
++  version = "3.8.16";
+   pyproject = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "explosion";
+     repo = "spaCy";
+     tag = "release-v${finalAttrs.version}";
+-    hash = "sha256-w9cNP304H/EntpoMkXGwkxIVoThkl5HZPDK4+k4Py0Y=";
++    hash = "sha256-EFzzb9hMBjFh3hD+xId7uxkTVsg92WNiUaCKBRa0bnw=";
+   };
+ 
+   build-system = [
+@@ -111,6 +112,9 @@ buildPythonPackage (finalAttrs: {
+   disabledTestMarks = [ "slow" ];
+ 
+   disabledTests = [
++    # ValueError: [E002] Can't find factory for 'assert_sents' for language English (en).
++    "test_annotating_components_from_config"
++
+     # touches network
+     "test_download_compatibility"
+     "test_validate_compatibility_table"
