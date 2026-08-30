@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-ci-local: 4.74.0 -> 4.75.1
-Date: Sun, 30 Aug 2026 23:22:34 +0000
-Message-ID: <558111.merged.1788132154@nixpkgs.nixlore.dev>
-In-Reply-To: <558111@nixpkgs.nixlore.dev>
-References: <558111@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.validate-pyproject-schema-store?= =?utf-8?q?:_2026.08.15_->_2026.0=E2=80=A6?=
+Date: Sun, 30 Aug 2026 23:24:45 +0000
+Message-ID: <558146.merged.1788132285@nixpkgs.nixlore.dev>
+In-Reply-To: <558146@nixpkgs.nixlore.dev>
+References: <558146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558111
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558146
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89b7b19d31f66e254bfa038965852e8938164d54.
+Merged into master as 78a4a63625b1da109da5ba792ee156d5333cf57b.
