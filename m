@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-switch-cli: init at 5.0.1
-Date: Sun, 30 Aug 2026 02:09:54 +0000
-Message-ID: <500302.merged.1788055794@nixpkgs.nixlore.dev>
-In-Reply-To: <500302@nixpkgs.nixlore.dev>
-References: <500302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nagiosPlugins.check_ssl_cert: 2.96.0 -> 2.103.1
+Date: Sun, 30 Aug 2026 10:38:18 +0000
+Message-ID: <500270.r5060560462@nixpkgs.nixlore.dev>
+In-Reply-To: <500270@nixpkgs.nixlore.dev>
+References: <500270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500302
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500270#pullrequestreview-5060560462
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 147af494f5ebe3538b91b810ed0cdc1f85cf3c25.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
