@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Tom=C3=A1s_Rivera?= <tomas.riveral@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] maintainers: remove tcbravo
-Date: Sun, 30 Aug 2026 18:40:14 +0000
-Message-ID: <558129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: remove tcbravo
+Date: Sun, 30 Aug 2026 18:40:15 +0000
+Message-ID: <558129.patch.5907d60eab00@nixpkgs.nixlore.dev>
+In-Reply-To: <558129@nixpkgs.nixlore.dev>
+References: <558129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558129/commits/5907d60eab00d5dc76a1b6cf799adfff2b1f16d9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #529812.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ce1c60ecd8e50495835a9ede20bfa8096922c68e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558129
-base-commit: 727323f982fd71cb35c6a7a4d3333d305243273b
+ maintainers/maintainer-list.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b4b140190e7e..361c6b0e4155 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -27140,12 +27140,6 @@
+     githubId = 101565936;
+     name = "Tautvydas Cerniauskas";
+   };
+-  tcbravo = {
+-    email = "tomas.bravo@protonmail.ch";
+-    github = "tcbravo";
+-    githubId = 66133083;
+-    name = "Tomas Bravo";
+-  };
+   tchab = {
+     email = "dev@chabs.name";
+     github = "t-chab";
