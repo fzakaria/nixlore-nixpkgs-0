@@ -1,38 +1,38 @@
-From: "K900" <me@0upti.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] qui: 1.23.0 -> 1.24.0
-Date: Sun, 30 Aug 2026 17:40:28 +0000
-Message-ID: <558116.patch.36e5acc16533@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] qui: 1.24.0 -> 1.25.0
+Date: Sun, 30 Aug 2026 17:40:29 +0000
+Message-ID: <558116.patch.7b1de990abe5@nixpkgs.nixlore.dev>
 In-Reply-To: <558116@nixpkgs.nixlore.dev>
 References: <558116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558116/commits/36e5acc165337414a7a1b1425a238fd92d0ba785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558116/commits/7b1de990abe52ec299e31424c17233663b21c4ab
 X-GitHub-Login: melvyn2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f61dc483711e5a8fcb68dd7522b9ec18d1df68da)
+(cherry picked from commit 742b4ac59bef0a816f18e92ef7c0fee602a245c1)
 ---
  pkgs/by-name/qu/qui/package.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
-index bdbf019d1f29..4c99a0ee9f18 100644
+index 4c99a0ee9f18..bb2b8a51a5b7 100644
 --- a/pkgs/by-name/qu/qui/package.nix
 +++ b/pkgs/by-name/qu/qui/package.nix
 @@ -14,12 +14,12 @@
  }:
  buildGo126Module (finalAttrs: {
    pname = "qui";
--  version = "1.23.0";
-+  version = "1.24.0";
+-  version = "1.24.0";
++  version = "1.25.0";
    src = fetchFromGitHub {
      owner = "autobrr";
      repo = "qui";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-RprALTd610Krh1q5yr0HIbNwb8TDbUvgbFfMMrsJT+E=";
-+    hash = "sha256-xtYHIM1xYg92EwHndpuSRSdg8aAjNc3xaBo+Uu6Zsf4=";
+-    hash = "sha256-xtYHIM1xYg92EwHndpuSRSdg8aAjNc3xaBo+Uu6Zsf4=";
++    hash = "sha256-nTFqN3dccCP/W8GN5pW8fkyxqvftiMudALYrq/43vME=";
    };
  
    qui-web = stdenvNoCC.mkDerivation (finalAttrs': {
@@ -40,8 +40,8 @@ index bdbf019d1f29..4c99a0ee9f18 100644
          ;
        pnpm = pnpm_11;
        fetcherVersion = 4;
--      hash = "sha256-aty/BRc3WqdnN3yynH4EbyledU3NtKu9E+3vP4KAdsk=";
-+      hash = "sha256-ajnOwiMBpNesn+4F+lNpdWO7VgK7O99xITVz4NjVWTE=";
+-      hash = "sha256-ajnOwiMBpNesn+4F+lNpdWO7VgK7O99xITVz4NjVWTE=";
++      hash = "sha256-HpH65G6tzADVLXSa/BNbJCMTEbzJTeormf+r1fsjd/g=";
      };
  
      postBuild = ''
@@ -49,8 +49,8 @@ index bdbf019d1f29..4c99a0ee9f18 100644
      '';
    });
  
--  vendorHash = "sha256-6DX2s/y5nHYI5Jz2zs+ROGM+xk4K5yTwEwGkNiYhlcc=";
-+  vendorHash = "sha256-GxpYkRsPUVbVK8oKwwGM+AGNvfzT2pdUadX+pAmr7Bk=";
+-  vendorHash = "sha256-GxpYkRsPUVbVK8oKwwGM+AGNvfzT2pdUadX+pAmr7Bk=";
++  vendorHash = "sha256-baNthuhGi0VvNQ+sXIO/FHDX+h+Ca/96PZbX0dYwWQU=";
  
    preBuild = ''
      cp -r ${finalAttrs.qui-web}/* web/dist
