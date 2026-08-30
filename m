@@ -1,19 +1,15 @@
-From: "moonpiedumplings" <jeff.fonseca777@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quarto: Patch to ensure compatibility with pandoc <3.8
-Date: Sun, 30 Aug 2026 04:52:50 +0000
-Message-ID: <557907.patch.17145d4b1d76@nixpkgs.nixlore.dev>
-In-Reply-To: <557907@nixpkgs.nixlore.dev>
-References: <557907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ocrmypdf: 17.10.0 -> 17.11.0
+Date: Sun, 30 Aug 2026 04:57:57 +0000
+Message-ID: <557685.merged.1788065877@nixpkgs.nixlore.dev>
+In-Reply-To: <557685@nixpkgs.nixlore.dev>
+References: <557685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557907/commits/17145d4b1d76f8b879738cf5de3d8075d4d87f16
-X-GitHub-Login: moonpiedumplings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557685
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
----
-[nixlore: this commit changes 54182 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/17145d4b1d76f8b879738cf5de3d8075d4d87f16.patch
+Merged into master as 674d62067789f701b9353db8f8316fa8a7d475ee.
