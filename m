@@ -1,56 +1,49 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.django-ranged-response: modernize
-Date: Sun, 30 Aug 2026 15:16:52 +0000
-Message-ID: <558082.patch.ec6088424bf9@nixpkgs.nixlore.dev>
-In-Reply-To: <558082@nixpkgs.nixlore.dev>
-References: <558082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.streamcontroller-plugin-tools: migrate to pyproject
+Date: Sun, 30 Aug 2026 15:17:50 +0000
+Message-ID: <558077.c5469522317@nixpkgs.nixlore.dev>
+In-Reply-To: <558077@nixpkgs.nixlore.dev>
+References: <558077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558082/commits/ec6088424bf9f71bbbdcba996c2a2394ce98362f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558077#issuecomment-5469522317
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../django-ranged-response/default.nix               | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/django-ranged-response/default.nix b/pkgs/development/python-modules/django-ranged-response/default.nix
-index 51a98a1212dd..418c49c533a3 100644
---- a/pkgs/development/python-modules/django-ranged-response/default.nix
-+++ b/pkgs/development/python-modules/django-ranged-response/default.nix
-@@ -6,14 +6,16 @@
-   django,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "django-ranged-response";
-   version = "0.2.0";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
--    inherit pname version;
--    sha256 = "11gr3jpmb5rvg3scv026kjwwkmnxwivgq5ypxadnnc9p58szy7zp";
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-9x//NSo3MWub6tcX/Hbk3dbJuZxGgM30eDuXVa8c+YU=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -23,10 +25,12 @@ buildPythonPackage rec {
- 
-   dependencies = [ django ];
- 
-+  pythonImportsCheck = [ "ranged_response" ];
-+
-   meta = {
-     description = "Modified FileResponse that returns `Content-Range` headers with the HTTP response, so browsers (read Safari 9+) that request the file, can stream the response properly";
-     homepage = "https://github.com/wearespindle/django-ranged-fileresponse";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ mrmebelman ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 558077`
+Commit: [`f800d9d728625df49fcdbe1a7097fd6e4d371758`](https://github.com/NixOS/nixpkgs/commit/f800d9d728625df49fcdbe1a7097fd6e4d371758) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f800d9d728625df49fcdbe1a7097fd6e4d371758..pull/558077/head))
+Merge: [`38079e16b26d0f144063eeaadb67f71898f7af73`](https://github.com/NixOS/nixpkgs/commit/38079e16b26d0f144063eeaadb67f71898f7af73)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/33318990393/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.streamcontroller-plugin-tools
+- python314Packages.streamcontroller-plugin-tools
+- streamcontroller
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.streamcontroller-plugin-tools
+- python314Packages.streamcontroller-plugin-tools
+- streamcontroller
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
