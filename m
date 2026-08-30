@@ -1,43 +1,41 @@
 From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/20] coulomb: use gradle_8
-Date: Sun, 30 Aug 2026 20:45:30 +0000
-Message-ID: <558158.patch.0f70965717a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/20] ramus: use gradle_8
+Date: Sun, 30 Aug 2026 20:45:31 +0000
+Message-ID: <558158.patch.7b285e139c91@nixpkgs.nixlore.dev>
 In-Reply-To: <558158@nixpkgs.nixlore.dev>
 References: <558158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558158/commits/0f70965717a7283d00fdd54d76828dcee1535a83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558158/commits/7b285e139c911a9a35858beda54bed967cd16c35
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/coulomb/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/by-name/ra/ramus/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/co/coulomb/package.nix b/pkgs/by-name/co/coulomb/package.nix
-index 66705cdd84e2..f63a1fd34223 100644
---- a/pkgs/by-name/co/coulomb/package.nix
-+++ b/pkgs/by-name/co/coulomb/package.nix
-@@ -1,7 +1,7 @@
- {
-   stdenv,
+diff --git a/pkgs/by-name/ra/ramus/package.nix b/pkgs/by-name/ra/ramus/package.nix
+index ec12c07c6e44..3df807710acf 100644
+--- a/pkgs/by-name/ra/ramus/package.nix
++++ b/pkgs/by-name/ra/ramus/package.nix
+@@ -2,7 +2,7 @@
    lib,
+   stdenv,
+   fetchFromGitHub,
 -  gradle,
 +  gradle_8,
-   jdk21_headless,
-   fetchFromGitHub,
-   stripJavaArchivesHook,
-@@ -19,7 +19,10 @@
-   adwaita-icon-theme,
-   librsvg,
+   jre,
+   makeWrapper,
+   libx11,
+@@ -10,6 +10,9 @@
+   libGL,
  }:
--
-+let
+ let
 +  # "Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0."
 +  gradle = gradle_8;
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "coulomb";
-   version = "0.6.1";
++
+   self = stdenv.mkDerivation (finalAttrs: {
+     pname = "ramus";
+     version = "2.0.2";
