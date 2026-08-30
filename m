@@ -1,27 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] e-imzo: add disable-startup option
-Date: Sun, 30 Aug 2026 11:06:35 +0000
-Message-ID: <541835.rc3889184195@nixpkgs.nixlore.dev>
-In-Reply-To: <541835.patch.1906a49dc2c6@nixpkgs.nixlore.dev>
-References: <541835@nixpkgs.nixlore.dev> <541835.patch.1906a49dc2c6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] navidromePlugins: refactor to add buildNavidromeRustPlugin; lyrics-plugin: init at 8.1.0
+Date: Sun, 30 Aug 2026 14:18:03 +0000
+Message-ID: <541813.c5469212454@nixpkgs.nixlore.dev>
+In-Reply-To: <541813@nixpkgs.nixlore.dev>
+References: <541813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541835#discussion_r3889184195
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541813#issuecomment-5469212454
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/e-imzo.nix b/nixos/modules/services/security/e-imzo.nix
-> @@ -22,17 +26,17 @@ in
-> [...]
->  
-> -      after = [
-> +      wants = [
->          "network-online.target"
->          "graphical.target"
->        ];
-> -      wants = [
-> +      after = lib.optionals cfg.autostart [
-
-Even if not auto-started, it should still be started after these targets, no? I think just unsetting `wantedBy` should be enough.
+@SuperSandro2000 @mweinelt sorry to tag y'all directly. I've been unable to get any engagement on this PR in the matrix channel and am unsure what to do to get someone to review. Are you able or do you know someone who might have capacity? Thank you 🙇🏻
