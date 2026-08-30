@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ocrmypdf: 17.10.0 -> 17.11.0
-Date: Sun, 30 Aug 2026 04:57:57 +0000
-Message-ID: <557685.merged.1788065877@nixpkgs.nixlore.dev>
-In-Reply-To: <557685@nixpkgs.nixlore.dev>
-References: <557685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.indevolt-api: 1.8.7 -> 1.8.8
+Date: Sun, 30 Aug 2026 05:00:43 +0000
+Message-ID: <557601.r5059981633@nixpkgs.nixlore.dev>
+In-Reply-To: <557601@nixpkgs.nixlore.dev>
+References: <557601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557685
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557601#pullrequestreview-5059981633
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 674d62067789f701b9353db8f8316fa8a7d475ee.
+Approved.
+
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
