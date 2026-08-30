@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bx-python: 0.14.0 -> 0.15.1
-Date: Sun, 30 Aug 2026 23:30:09 +0000
-Message-ID: <558193.patch.3269b5b5c544@nixpkgs.nixlore.dev>
-In-Reply-To: <558193@nixpkgs.nixlore.dev>
-References: <558193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lmstudio: 0.4.21.2 -> 0.4.23.1
+Date: Sun, 30 Aug 2026 23:36:47 +0000
+Message-ID: <558194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558193/commits/3269b5b5c544903b15296b53183c9ff521d20cbc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558194
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bx-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+[Changelog.](https://lmstudio.ai/changelog/lmstudio/lmstudio-v0.4.23)
 
-diff --git a/pkgs/development/python-modules/bx-python/default.nix b/pkgs/development/python-modules/bx-python/default.nix
-index fce67e6cffba..410a8724d89a 100644
---- a/pkgs/development/python-modules/bx-python/default.nix
-+++ b/pkgs/development/python-modules/bx-python/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "bx-python";
--  version = "0.14.0";
-+  version = "0.15.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bxlab";
-     repo = "bx-python";
-     tag = "v${version}";
--    hash = "sha256-WZjCPggAlC+L/SagC4TXJXNrFG85BmjO7FaV2GxrYYA=";
-+    hash = "sha256-2V05c7+kRBNq62DtRZpgyZKMlzveWDXOKrMUiOLzkRU=";
-   };
- 
-   postPatch = ''
+Note that we (me with Claude investigating) had to rejigger a few things because of an upstream change in packaging--most notably, the way that images/icons are now properly being packaged (I guess maybe an upstream Electron bump?) means we can yeet out the graphics magick work.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558194
+base-commit: 16fe0e625917984dfddc4444fe17cca6babcf0bb
