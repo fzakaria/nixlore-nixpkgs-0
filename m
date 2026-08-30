@@ -1,15 +1,27 @@
-From: "johannes1197" <johannes1197@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: evcc: Eebus with elli wallbox does not work
-Date: Fri, 28 Aug 2026 17:07:28 +0000
-Message-ID: <533927.c5455440496@nixpkgs.nixlore.dev>
-In-Reply-To: <533927@nixpkgs.nixlore.dev>
-References: <533927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitfourchette: init at 1.11.0
+Date: Sun, 30 Aug 2026 01:01:06 +0000
+Message-ID: <533880.rc3888120945@nixpkgs.nixlore.dev>
+In-Reply-To: <533880.patch.0b63acf0db65@nixpkgs.nixlore.dev>
+References: <533880@nixpkgs.nixlore.dev> <533880.patch.0b63acf0db65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/533927#issuecomment-5455440496
-X-GitHub-Login: johannes1197
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533880#discussion_r3888120945
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah i thought so too. I just didnt want to cross compile it every time for my rpi. At least there is an issue now if someone else has the problem.
+> diff --git a/pkgs/by-name/gi/gitfourchette/package.nix b/pkgs/by-name/gi/gitfourchette/package.nix
+> @@ -0,0 +1,129 @@
+> [...]
+> +    pyqt6
+> +    pytest
+> +    pytest-qt
+> +    pytest-xdist
+> +    pygments
+> +    mfusepy
+> +    ;
+> +in
+
+Please use with python3Packages instead
