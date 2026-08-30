@@ -1,49 +1,50 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.sqlalchemy-citext: migrate to pyproject
-Date: Sun, 30 Aug 2026 15:14:14 +0000
-Message-ID: <558078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.sqlalchemy-citext: migrate to pyproject
+Date: Sun, 30 Aug 2026 15:14:15 +0000
+Message-ID: <558078.patch.38b87ca25316@nixpkgs.nixlore.dev>
+In-Reply-To: <558078@nixpkgs.nixlore.dev>
+References: <558078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558078/commits/38b87ca253167e3e89b1a86da0ef5b81824ebde3
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of #515974
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+As part of https://github.com/NixOS/nixpkgs/issues/515974
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558078
-base-commit: 337eeb32677971c01d619aa201ec1377b3b574a6
+ .../python-modules/sqlalchemy-citext/default.nix           | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sqlalchemy-citext/default.nix b/pkgs/development/python-modules/sqlalchemy-citext/default.nix
+index b4b6a87471ce..129bbb95d8b1 100644
+--- a/pkgs/development/python-modules/sqlalchemy-citext/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy-citext/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+   psycopg2,
+   sqlalchemy,
+ }:
+@@ -9,14 +10,16 @@
+ buildPythonPackage rec {
+   pname = "sqlalchemy-citext";
+   version = "1.8.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "a1740e693a9a334e7c8f60ae731083fe75ce6c1605bb9ca6644a6f1f63b15b77";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     sqlalchemy
+ 
+     # not listed in `install_requires`, but is imported in citext/__init__.py
