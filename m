@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-if-email-exists: init at 0.11.7
-Date: Sun, 30 Aug 2026 17:27:29 +0000
-Message-ID: <558032.c5470185315@nixpkgs.nixlore.dev>
-In-Reply-To: <558032@nixpkgs.nixlore.dev>
-References: <558032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpfvet: init at 0.2.1
+Date: Sun, 30 Aug 2026 17:27:30 +0000
+Message-ID: <558031.c5470185389@nixpkgs.nixlore.dev>
+In-Reply-To: <558031@nixpkgs.nixlore.dev>
+References: <558031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558032#issuecomment-5470185315
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558031#issuecomment-5470185389
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
