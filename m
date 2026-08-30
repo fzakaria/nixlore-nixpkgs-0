@@ -1,13 +1,13 @@
-From: "prauscher" <prauscher@users.noreply.github.com>
+From: "mhdask" <mhdask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rtl_wmbus: activate doInstallCheck
-Date: Sun, 30 Aug 2026 15:55:25 +0000
-Message-ID: <558086.c5469716350@nixpkgs.nixlore.dev>
-In-Reply-To: <558086@nixpkgs.nixlore.dev>
-References: <558086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.neo4j-rust-ext: init at 6.3.1.0
+Date: Sun, 30 Aug 2026 15:58:36 +0000
+Message-ID: <558067.c5469731861@nixpkgs.nixlore.dev>
+In-Reply-To: <558067@nixpkgs.nixlore.dev>
+References: <558067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558086#issuecomment-5469716350
-X-GitHub-Login: prauscher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558067#issuecomment-5469731861
+X-GitHub-Login: mhdask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 558086`
-Commit: `6d547ca05516ea40ab8e578d178c031ef2f52db5`
+Command: `nixpkgs-review pr 558067`
+Commit: `94cb75d7dd9da4f15be836b4f98f38ac79b58638`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- rtl_wmbus
+- python313Packages.neo4j-rust-ext
+- python314Packages.neo4j-rust-ext
