@@ -1,48 +1,57 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.colout: modernize
-Date: Sun, 30 Aug 2026 13:00:50 +0000
-Message-ID: <558021.patch.3701ddb94385@nixpkgs.nixlore.dev>
-In-Reply-To: <558021@nixpkgs.nixlore.dev>
-References: <558021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.timeago: migrate to pyproject
+Date: Sun, 30 Aug 2026 13:02:25 +0000
+Message-ID: <558018.c5468844346@nixpkgs.nixlore.dev>
+In-Reply-To: <558018@nixpkgs.nixlore.dev>
+References: <558018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558021/commits/3701ddb94385c49009b132f74c65f7db96150385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558018#issuecomment-5468844346
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/colout/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/colout/default.nix b/pkgs/development/python-modules/colout/default.nix
-index 07e044795392..4dc1096fda69 100644
---- a/pkgs/development/python-modules/colout/default.nix
-+++ b/pkgs/development/python-modules/colout/default.nix
-@@ -8,15 +8,17 @@
-   setuptools-scm,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "colout";
-   version = "1.1";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "nojhan";
-     repo = "colout";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-7Dtf87erBElqVgqRx8BYHYOWv1uI84JJ0LHrcneczCI=";
-   };
- 
-@@ -42,4 +44,4 @@ buildPythonPackage rec {
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ badele ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 558018`
+Commit: [`0e47465bf94c4a35d41721bdef6a27c0c1db1ed7`](https://github.com/NixOS/nixpkgs/commit/0e47465bf94c4a35d41721bdef6a27c0c1db1ed7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0e47465bf94c4a35d41721bdef6a27c0c1db1ed7..pull/558018/head))
+Merge: [`f8226491e4d1de38926ae37dfc42854fd62b65e9`](https://github.com/NixOS/nixpkgs/commit/f8226491e4d1de38926ae37dfc42854fd62b65e9)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/33312526000/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- changedetection-io
+- python313Packages.timeago
+- python314Packages.timeago
+- steamback
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- changedetection-io
+- python313Packages.timeago
+- python314Packages.timeago
+- steamback
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- changedetection-io
+- python313Packages.timeago
+- python314Packages.timeago
+- steamback
