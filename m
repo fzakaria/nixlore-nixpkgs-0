@@ -1,15 +1,19 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kin-openapi: 0.147.0 -> 0.149.0
-Date: Sun, 30 Aug 2026 09:49:04 +0000
-Message-ID: <557358.c5467973617@nixpkgs.nixlore.dev>
-In-Reply-To: <557358@nixpkgs.nixlore.dev>
-References: <557358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-arango: 8.3.3 -> 8.3.4
+Date: Sun, 30 Aug 2026 10:24:44 +0000
+Message-ID: <557357.r5060537430@nixpkgs.nixlore.dev>
+In-Reply-To: <557357@nixpkgs.nixlore.dev>
+References: <557357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557358#issuecomment-5467973617
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557357#pullrequestreview-5060537430
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm afk for ~10days will review changelog after and lgtm this acordingli ...
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
