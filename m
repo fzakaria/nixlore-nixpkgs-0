@@ -1,13 +1,13 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] ocamlPackages.kapla: init at 0.4.0
-Date: Sun, 30 Aug 2026 15:31:24 +0000
-Message-ID: <556069.rc3889772504@nixpkgs.nixlore.dev>
-In-Reply-To: <556069.patch.642e37001523@nixpkgs.nixlore.dev>
-References: <556069@nixpkgs.nixlore.dev> <556069.patch.642e37001523@nixpkgs.nixlore.dev>
+Date: Sun, 30 Aug 2026 15:32:34 +0000
+Message-ID: <556069.rc3889774959@nixpkgs.nixlore.dev>
+In-Reply-To: <556069.rc3889772504@nixpkgs.nixlore.dev>
+References: <556069@nixpkgs.nixlore.dev> <556069.rc3889772504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556069#discussion_r3889772504
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556069#discussion_r3889774959
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,4 +18,4 @@ Content-Transfer-Encoding: 8bit
 > +{
 > +  _class = "nixosTest";
 
-maybe this is not needed because kapla isn't a modular service?
+Oops, letfover from when it was one
