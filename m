@@ -1,84 +1,74 @@
-From: "gregorywaynepower" <gregorywaynepower@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: positron-bin: exports snowflake.log file into directory it is excecuted
-Date: Sun, 30 Aug 2026 23:10:26 +0000
-Message-ID: <558190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-ci-local: 4.74.0 -> 4.75.1
+Date: Sun, 30 Aug 2026 23:12:20 +0000
+Message-ID: <558111.c5471852480@nixpkgs.nixlore.dev>
+In-Reply-To: <558111@nixpkgs.nixlore.dev>
+References: <558111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558190
-X-GitHub-Login: gregorywaynepower
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558111#issuecomment-5471852480
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0c5ee57`](https://github.com/Defelo/nixpkgs-review-gha/commit/0c5ee572d30921dedbc0da5f43b169ed24e4eb5b))
 
-### Describe the bug
+Command: `nixpkgs-review pr 558111`
+Commit: [`7d6dabf78e8fb4fc26152190182fa4ce82cc2fd0`](https://github.com/NixOS/nixpkgs/commit/7d6dabf78e8fb4fc26152190182fa4ce82cc2fd0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7d6dabf78e8fb4fc26152190182fa4ce82cc2fd0..pull/558111/head))
+Merge: [`d25cd96a7a4027b30cfc7e72adbc229da3b00105`](https://github.com/NixOS/nixpkgs/commit/d25cd96a7a4027b30cfc7e72adbc229da3b00105)
 
-When launching positron from the command line, a `snowflake.log` file is created inside that directory that contain the following: 
+Triggered by @pineapplehunter (8869894)
+Logs: https://github.com/pineapplehunter/nixpkgs-review-gha/actions/runs/33340924753/attempts/1
 
-`
-{"level":"INFO","message":"[7:06:22.864 PM]: Custom credential manager is set by a user."}
-`
+Download packages from cache:
 
-
-
-### Steps to reproduce
-
-1. `nix-shell -p positron`
-2. `positron`
-3. Observe `snowflake.log` file creation.
-
-### Expected behaviour
-
-I would not expect a `snowflake.log` file to be created.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://niks3.gweb.ihavenojob.work' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    niks3-cache:RW+9UW/AgeDvEawJndPbzNVYQcDPjXA4J23srAi5+sE=
+  ' \
+  /nix/store/gp61wiqvy7i7pr62a8i8xvs598p4h1p7-gitlab-ci-local-4.75.1
 ```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.2.0, NixOS, 26.11 (Zokor), 26.11.20260828.83199d0`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - nixpkgs: `/nix/store/mfaj27iam74lx445ppslfjnb0nsz7ww8-source`
-
-### Notify maintainers
-
-
-@b-rodrigues @detroyejr
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://niks3.gweb.ihavenojob.work' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    niks3-cache:RW+9UW/AgeDvEawJndPbzNVYQcDPjXA4J23srAi5+sE=
+  ' \
+  /nix/store/kc34vcxyz13i3lgq8zzvwxm02nxlj0mw-gitlab-ci-local-4.75.1
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://niks3.gweb.ihavenojob.work' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    niks3-cache:RW+9UW/AgeDvEawJndPbzNVYQcDPjXA4J23srAi5+sE=
+  ' \
+  /nix/store/6rykhzlr8klmxbxmx62lb2j7kkm25c6c-gitlab-ci-local-4.75.1
+```
 ---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- gitlab-ci-local
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/558190
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- gitlab-ci-local
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- gitlab-ci-local
