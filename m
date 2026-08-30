@@ -1,216 +1,193 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] swiftPackages_ng.swiftc: init stage 2 at 6.2.4
-Date: Sun, 30 Aug 2026 03:42:52 +0000
-Message-ID: <557896.patch.e904858c8d4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] swiftPackages_ng.swiftc: add static output for LLDB
+Date: Sun, 30 Aug 2026 03:42:53 +0000
+Message-ID: <557896.patch.b842ad4d1f81@nixpkgs.nixlore.dev>
 In-Reply-To: <557896@nixpkgs.nixlore.dev>
 References: <557896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/e904858c8d4f933d14866035ea5c02a15b1b54a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/b842ad4d1f81c45a6f9682f2d116547e37324f93
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The stage 2 compiler is the full compiler with LTO optimizations and all
-features enabled. It is linked against the separate stdlib.
+The Swift REPL depends on a highly modified version of LLDB included in
+the Swift fork of LLVM. This build of LLDB depends on a number of
+internal headers and static libraries from the Swift compiler build. We
+don’t want to include these in the dev outputs because they would
+unnecessarily increase its size when building Swift programs. Instead,
+copy them to a separate output that LLDB will use when building.
 ---
- .../swift_ng/by-name/sw/swiftc/package.nix    | 84 ++++++++++++++++++-
- pkgs/top-level/swift-packages.nix             | 11 ++-
- 2 files changed, 89 insertions(+), 6 deletions(-)
+ .../swift_ng/by-name/sw/swiftc/package.nix    | 151 ++++++++++++++++++
+ 1 file changed, 151 insertions(+)
 
 diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swiftc/package.nix b/pkgs/development/compilers/swift_ng/by-name/sw/swiftc/package.nix
-index d661cf71fa64..6791d4a5a96d 100644
+index 6791d4a5a96d..3e237e12ae2d 100644
 --- a/pkgs/development/compilers/swift_ng/by-name/sw/swiftc/package.nix
 +++ b/pkgs/development/compilers/swift_ng/by-name/sw/swiftc/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   apple-sdk_14,
-+  apple-sdk_26,
-   bootstrapStage,
-   buildSwiftPackages,
-   cmake,
-@@ -48,6 +49,8 @@
-     "toolchain-dev-tools"
-     "toolchain-tools"
-     #    "tools"
+@@ -128,6 +128,10 @@ stdenv.mkDerivation (finalAttrs: {
+     "dev"
+     "doc"
+     "man"
 +  ]
-+  ++ lib.optionals (stdlib == null) [
-     "back-deployment"
-     "sdk-overlay"
-     "static-mirror-lib"
-@@ -58,9 +61,19 @@
- }:
- 
- let
--  build-sdk = apple-sdk_14;
-+  # SDK versions past 14.x don’t work with the c++-based bootstrap compiler due to unconditionally exposing macros.
-+  build-sdk = if bootstrapStage == 2 then apple-sdk_26 else apple-sdk_14;
-+
-+  # `buildSwiftPackages` is always the previous stage. Building the stage 2 compiler requires linking against the
-+  # separately built stdlib because it does not build its own. Override the stage 1 compiler to use it.
-+  # Otherwise, packages with macros will fail to build with missing symbols in Swift Syntax.
-+  swift =
-+    if bootstrapStage == 2 then
-+      buildSwiftPackages.swift.override { inherit stdlib; }
-+    else
-+      buildSwiftPackages.swift;
- 
--  swift = buildSwiftPackages.swift;
-+  swift-driver = swift.swift-driver or null;
- 
-   inherit (llvmPackages)
-     clang
-@@ -73,12 +86,16 @@ let
- 
-   inherit (darwin) sigtool;
- 
-+  doCheck = false; # TODO: Implement tests per https://github.com/swiftlang/swift/blob/main/docs/Testing.md.
-+
-   dylibExt = stdenv.hostPlatform.extensions.sharedLibrary;
- 
-   isNotSwiftSyntax = if bootstrapStage == 0 then c: !lib.hasInfix "swift-syntax" c else _: true;
- 
-   swiftComponents' = lib.filter isNotSwiftSyntax swiftComponents;
- 
-+  swiftPlatform = stdenv.hostPlatform.swift.platform;
-+
-   srcs = {
-     swift-experimental-string-processing = fetchFromGitHub {
-       owner = "swiftlang";
-@@ -230,7 +247,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeFeature "SWIFT_DARWIN_DEPLOYMENT_VERSION_OSX" stdenv.hostPlatform.darwinMinVersion)
-     (lib.cmakeFeature "SWIFT_HOST_TRIPLE" stdenv.hostPlatform.swift.triple)
-     # Tests should only be built when building a regular compiler. The bootstrap compiler is not functional enough.
--    (lib.cmakeBool "SWIFT_INCLUDE_TESTS" false)
-+    (lib.cmakeBool "SWIFT_INCLUDE_TESTS" doCheck)
-     # Swift Concurrency is needed to build the stage 1 compiler on Linux.
-     (lib.cmakeBool "SWIFT_ENABLE_EXPERIMENTAL_CONCURRENCY" true)
-   ]
-@@ -246,7 +263,36 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "SWIFT_ENABLE_EXPERIMENTAL_STRING_PROCESSING" true)
-     # Synchronization is required to build Foundation.
-     (lib.cmakeBool "SWIFT_ENABLE_SYNCHRONIZATION" true)
--  ];
-+  ]
-+  ++ lib.optionals (bootstrapStage >= 2) (
-+    [
-+      # Build Swift with LTO for better performance. Only enable it for tools. The stdlib will enable it separately.
-+      (lib.cmakeFeature "SWIFT_TOOLS_ENABLE_LTO" "thin")
-+      # LTO is slow with ld64. Only use it for targets that benefit from LTO.
-+      (lib.cmakeBool "SWIFT_TOOLS_LD64_LTO_CODEGEN_ONLY_FOR_SUPPORTING_TARGETS" stdenv.hostPlatform.isDarwin)
-+      # Enable the remaining features.
-+      (lib.cmakeBool "SWIFT_ENABLE_BACKTRACING" true)
-+      (lib.cmakeBool "SWIFT_ENABLE_EXPERIMENTAL_CXX_INTEROP" true)
-+      (lib.cmakeBool "SWIFT_ENABLE_EXPERIMENTAL_DIFFERENTIABLE_PROGRAMMING" true)
-+      (lib.cmakeBool "SWIFT_ENABLE_EXPERIMENTAL_DISTRIBUTED" true)
-+      (lib.cmakeBool "SWIFT_ENABLE_EXPERIMENTAL_PARSER_VALIDATION" true)
-+      (lib.cmakeBool "SWIFT_ENABLE_EXPERIMENTAL_POINTER_BOUNDS" true)
-+      (lib.cmakeBool "SWIFT_ENABLE_EXPERIMENTAL_RUNTIME_MODULE" true)
-+      (lib.cmakeBool "SWIFT_ENABLE_VOLATILE" true)
-+      (lib.cmakeBool "SWIFT_ENABLE_RUNTIME_MODULE" true)
-+      (lib.cmakeBool "SWIFT_STDLIB_ENABLE_STRICT_AVAILABILITY" true)
-+    ]
-+    ++ lib.optionals stdenv.cc.bintools.isGNU [
-+      # Use `llvm-ar` and `llvm-ranlib` when LTO is enabled, or builds will fail due missing symbol tables in archives.
-+      # e.g., `error: lib/libswiftDemangling.a: no archive symbol table (run ranlib)`.
-+      (lib.cmakeFeature "CMAKE_AR" (lib.getExe' llvm "llvm-ar"))
-+      (lib.cmakeFeature "CMAKE_RANLIB" (lib.getExe' llvm "llvm-ranlib"))
-+      # Make sure Swift is built with a consistent toolchan version. This doesn’t matter for non-LTO builds, but it causes
-+      # LTO builds to fail when objects built with a newer Clang are processed by the Swift Clang’s libLTO.
-+      (lib.cmakeFeature "CMAKE_C_COMPILER" (lib.getExe' clang "clang"))
-+      (lib.cmakeFeature "CMAKE_CXX_COMPILER" (lib.getExe' clang "clang++"))
-+    ]
-+  );
- 
-   env = {
-     # Swift uses `<arch>-apple.macosx` triples instead of `<arch>-apple-darwin`, which causes tons of warnings.
-@@ -254,6 +300,9 @@ stdenv.mkDerivation (finalAttrs: {
-     NIX_CFLAGS_COMPILE = toString (
-       # Swift compiles some of its stdlib for older deployment targets without using availability checks.
-       [ "-Wno-error=unguarded-availability" ]
-+      # Enable fat LTO (ELF only). This allows the compiler and stdlib to built with LTO while not requiring
-+      # dependent packages to require a linker plugin to read the LLVM bitcode.
-+      ++ lib.optionals (bootstrapStage == 2 && stdenv.hostPlatform.isElf) [ "-ffat-lto-objects" ]
-     );
-   };
- 
-@@ -265,6 +314,9 @@ stdenv.mkDerivation (finalAttrs: {
-         NIX_LDFLAGS+=" -undefined dynamic_lookup"
-       fi
-     ''
-+    + lib.optionalString (swift-driver != null) ''
-+      appendToVar cmakeFlags "-DSWIFT_EARLY_SWIFT_DRIVER_BUILD:PATH=${lib.escapeShellArg (lib.getBin swift-driver)}/bin"
-+    ''
-     + lib.optionalString (bootstrapStage >= 1) ''
-       appendToVar cmakeFlags "-DSWIFT_PATH_TO_STRING_PROCESSING_SOURCE:PATH=$NIX_BUILD_TOP/swift-experimental-string-processing"
-       appendToVar cmakeFlags "-DSWIFT_PATH_TO_SWIFT_SYNTAX_SOURCE:PATH=$NIX_BUILD_TOP/swift-syntax"
-@@ -307,6 +359,8 @@ stdenv.mkDerivation (finalAttrs: {
-     (swift-corelibs-libdispatch.override { useSwift = false; })
++  ++ lib.optionals (bootstrapStage == 2) [
++    # Static libs from the compiler build (needed to build LLDB).
++    "static"
    ];
  
-+  inherit doCheck;
+   src = fetchFromGitHub {
+@@ -403,6 +407,153 @@ stdenv.mkDerivation (finalAttrs: {
+       done
+       ln -s swift-frontend "''${!outputBin}/bin/swift"
+       ln -s swift-frontend "''${!outputBin}/bin/swiftc"
++    ''
++    + lib.optionalString (bootstrapStage == 2) ''
++      mkdir -p "$static/lib"
 +
-   postInstall =
-     # Swift 6 installs private Swift Syntax dylibs to $lib/lib/swift/host/compiler, which `CMAKE_INSTALL_NAME_DIR`
-     # mangles to the wrong paths.
-@@ -327,6 +381,28 @@ stdenv.mkDerivation (finalAttrs: {
-           if [[ "$res" =~ invalidate ]]; then codesign -s - -f "$exe"; fi
-         fi
-       done < <(find "$out" -type f -print0)
-+    ''
-+    # Swift installs some back-deployment and stdlib components as part of the compiler component. Delete them.
-+    + lib.optionalString (stdlib != null) ''
-+      rm -rf "''${!outputLib}/lib/swift/${swiftPlatform}"
-+      rm -rf "''${!outputLib}/lib/swift-6.2"
-+      rm -rf "''${!outputLib}/lib/swift_static"
-+    ''
-+    # Remove early Swift Driver from `$out/bin`. It will be supplied by the `swift` derivation.
-+    + lib.optionalString (swift-driver != null) ''
-+      declare -a swiftDriverFiles=(
-+        swift
-+        swift-driver
-+        swift-help
-+        swift-legacy-driver
-+        swiftc
-+        swiftc-legacy-driver
++      # Copy Swift compiler libraries needed by LLDB into $static. The following list should match the ones found at:
++      # - https://github.com/swiftlang/llvm-project/blob/swift-$swiftVersion-RELEASE/lldb/source/Plugins/ExpressionParser/Swift/CMakeLists.txt
++      # - https://github.com/swiftlang/llvm-project/blob/swift-$swiftVersion-RELEASE/lldb/source/Plugins/Language/Swift/CMakeLists.txt
++      # - https://github.com/swiftlang/llvm-project/blob/swift-$swiftVersion-RELEASE/lldb/source/Plugins/LanguageRuntime/Swift/CMakeLists.txt
++      # - https://github.com/swiftlang/llvm-project/blob/swift-$swiftVersion-RELEASE/lldb/source/Symbol/CMakeLists.txt
++      # - https://github.com/swiftlang/swift/blob/swift-$swiftVersion-RELEASE/SwiftCompilerSources/CMakeLists.txt
++      declare -a swiftLibs=(
++        libswiftAST
++        libswiftASTSectionImporter
++        libswiftBasic
++        libswiftClangImporter
++        libswiftFrontend
++        libswiftIDE
++        libswiftParse
++        libswiftRemoteAST
++        libswiftRemoteInspection
++        libswiftSIL
++        libswiftSILOptimizer
++        libswiftSerialization
 +      )
-+      for file in "''${swiftDriverFiles[@]}"; do
-+        rm "''${!outputBin}/bin/$file"
++      # These are dependencies of the above
++      declare -a swiftLibsDeps=(
++        lib_CompilerRegexParser
++        libswiftAPIDigester
++        libswiftASTGen
++        libswiftCompilerModules
++        libswiftConstExtract
++        libswiftDemangling
++        libswiftDriver
++        libswiftIDEUtilsBridging
++        libswiftIRGen
++        libswiftLLVMPasses
++        libswiftLocalization
++        libswiftMacroEvaluation
++        libswiftMarkup
++        libswiftOption
++        libswiftSILGen
++        libswiftSema
++        libswiftSymbolGraphGen
++        swift/host/compiler/lib_Compiler_SwiftLibraryPluginProviderCShims
++        swift/host/compiler/lib_Compiler_SwiftSyntaxCShims
++        swift/host/lib_SwiftLibraryPluginProviderCShims
++        swift/host/lib_SwiftSyntaxCShims
++      )
++      for swiftLib in "''${swiftLibs[@]}" "''${swiftLibsDeps[@]}"; do
++        src=lib/$swiftLib${stdenv.hostPlatform.extensions.staticLibrary}
++        dest=$static/lib/$swiftLib${stdenv.hostPlatform.extensions.staticLibrary}
++        ninja "$(basename "$src")" # Make sure the static library was built. Some aren’t by default.
++        mkdir -p "$(dirname "$dest")"
++        cp -v "$src" "$dest"
 +      done
-+      ln -s swift-frontend "''${!outputBin}/bin/swift"
-+      ln -s swift-frontend "''${!outputBin}/bin/swiftc"
++      # swiftCompilerStub is actually just an object file
++      cp SwiftCompilerSources/CMakeFiles/swiftCompilerStub.dir/stubs.cpp.o "$static/lib/stubs.cpp.o"
++    '';
++
++  postFixup =
++    # The Swift fork of LLDB needs several internal headers and build artifacts. These are copied in `postFixup` instead
++    # of in `postInstall` to prevent the multiple outputs hook from moving them to $dev. We don’t want them in
++    # $dev to keep the closure size down when using `swiftc` outside of buidling LLDB.
++    lib.optionalString (bootstrapStage == 2) ''
++      staticLibExt=${stdenv.hostPlatform.extensions.staticLibrary}
++      sharedLibExt=${stdenv.hostPlatform.extensions.sharedLibrary}
++
++      stdlibLibPath=${lib.escapeShellArg (lib.getLib stdlib)}
++      stdlibDevPath=${lib.escapeShellArg (lib.getDev stdlib)}
++      stdlibIncPath=${lib.escapeShellArg (lib.getInclude stdlib)}
++
++      swiftcLibPath=''${!outputLib}
++      swiftcDevPath=$static
++      swiftcIncPath=''${!outputInclude}
++
++      swiftBinaryDir=''${!outputBin}
++      swiftIncludeDirs=$swiftcIncPath/include\;$stdlibIncPath/lib\;$stdlibIncPath/include\;$static/include
++      swiftLibraryDirs=$swiftcDevPath/lib\;$swiftcLibPath/lib\;$stdlibLibPath/lib\;$stdlibDevPath/lib
++
++      swiftArch=${stdenv.hostPlatform.swift.arch}
++      swiftPlatform=${stdenv.hostPlatform.swift.platform}
++
++      buildDir=$NIX_BUILD_TOP/$sourceRoot/build
++      buildType=''${cmakeBuildType:-Release}
++
++      # Some headers reference headers from the source tree, so copy all of them. This has to be done in `postFixup`
++      # instead of `postInstall` to prevent the multiple outputs hook from moving them to $dev.
++      cp -rv include "$static" # For generated config headers.
++
++      # When the store is on a case-insensitive filesystem, which is currently the default on Darwin for both the old
++      # and the new installers, this header will conflict with `$static/include/swift/Bridging`.
++      mv "$static/include/swift/bridging" "$static/include/swift/bridging.h"
++
++      while IFS= read -d "" f; do
++        # Don’t copy build products. Only copy headers from the original source tree.
++        if [[ ! "$f" =~ \.\./build ]]; then
++          dest=$static/''${f#../}
++          mkdir -p "$(dirname "$dest")"
++          cp -v "$f" "$dest"
++        fi
++      done < <(find .. \( -name '*.def' -o -name '*.h' \) -print0)
++
++      # Fix up any references to `swift/bridging`, which was renamed above.
++      while IFS= read -d "" f; do
++        substituteInPlace "$f" --replace-fail 'swift/bridging' 'swift/bridging.h'
++      done < <(grep -rlz 'include.*swift/bridging' "$static")
++
++      # Copy the Swift CMake config but fix it up to point to the store instead of to the source folder.
++      # This also has to be done here to avoid having them moved to $dev.
++      mkdir -p "$static/lib/cmake/modules"
++      cp -rv lib/cmake/swift "$static/lib/cmake"
++
++      # Clean up the config paths and drop the main source location (because it references the build folder).
++      # The `find_package` is because our Swift builds against an external swift-cmark, which dependents
++      # need to be able to find and use as well. Otherwise, they try to link liblibcmark-gfm, which is wrong.
++      sed -i "$static/lib/cmake/swift/SwiftConfig.cmake" \
++        -e '1i find_package(cmark-gfm)' \
++        -e "2i set(SWIFT_STDLIB_DIR \"$stdlibLibPath/lib\")" \
++        -e '/SWIFT_MAIN_SRC_DIR/d' \
++        -e "/SWIFT_BINARY_DIR /c set(SWIFT_BINARY_DIR \"$swiftBinaryDir\")" \
++        -e "/SWIFT_INCLUDE_DIR /c set(SWIFT_INCLUDE_DIR \"$swiftIncludeDirs\")" \
++        -e "/SWIFT_INCLUDE_DIRS /c set(SWIFT_INCLUDE_DIRS \"$swiftIncludeDirs\")" \
++        -e "/SWIFT_LIBRARY_DIR /c set(SWIFT_LIBRARY_DIR \"$swiftLibraryDirs\")" \
++        -e "/SWIFT_LIBRARY_DIRS /c set(SWIFT_LIBRARY_DIRS \"$swiftLibraryDirs\")" \
++        -e "/SWIFT_CMAKE_DIR /c set(SWIFT_CMAKE_DIR \"$static/lib/cmake/modules\")" \
++        -e "/include(\"''${NIX_BUILD_TOP//\//\\\/}/c include(\"$static/lib/cmake/swift/SwiftExports.cmake\")"
++
++      # Change exports to point to the locations in the store. This is a ugly because the exports could be in
++      # one of several outputs belong to different derivations.
++      sed -i "$static/lib/cmake/swift/SwiftExports.cmake" \
++        -e "s|IMPORTED_LOCATION_''${buildType^^} \"$buildDir/lib/swift/$swiftPlatform/$swiftArch/\(.*$sharedLibExt\)\"|IMPORTED_LOCATION_''${buildType^^} \"$stdlibLibPath/lib/\1\"|g" \
++        -e "s|IMPORTED_LOCATION_''${buildType^^} \"$buildDir/lib/swift/$swiftPlatform/$swiftArch/\(.*$staticLibExt\)\"|IMPORTED_LOCATION_''${buildType^^} \"$stdlibDevPath/lib/\1\"|g" \
++        -e "s|IMPORTED_LOCATION_''${buildType^^} \"$buildDir/lib/\(swift-[^/]*\)/$swiftPlatform/$swiftArch/\([^/\"]*\)\"|IMPORTED_LOCATION_''${buildType^^} \"$stdlibLibPath/lib/\1/\2\"|g" \
++        -e "s|IMPORTED_LOCATION_''${buildType^^} \"$buildDir/lib/swift/host/\(.*$sharedLibExt\)\"|IMPORTED_LOCATION_''${buildType^^} \"$swiftcLibPath/lib/swift/host/\1\"|g" \
++        -e "s|IMPORTED_LOCATION_''${buildType^^} \"$buildDir/lib/swift/host/\(.*$staticLibExt\)\"|IMPORTED_LOCATION_''${buildType^^} \"$swiftcDevPath/lib/swift/host/\1\"|g" \
++        -e "s|IMPORTED_LOCATION_''${buildType^^} \"$buildDir/lib/\(lib_Internal[^/\"]*\)\"|IMPORTED_LOCATION_''${buildType^^} \"$swiftcLibPath/lib/swift/host/compiler/\1\"|g" \
++        -e "s|IMPORTED_LOCATION_''${buildType^^} \"$buildDir/lib/\(.*$sharedLibExt\)\"|IMPORTED_LOCATION_''${buildType^^} \"$swiftcLibPath/lib/\1\"|g" \
++        -e "s|IMPORTED_LOCATION_''${buildType^^} \"$buildDir/lib/\(.*.framework/[^\"]*\)\"|IMPORTED_LOCATION_''${buildType^^} \"$swiftcLibPath/lib/\1\"|g" \
++        -e "s|IMPORTED_LOCATION_''${buildType^^} \"$buildDir/lib/\(.*$staticLibExt\)\"|IMPORTED_LOCATION_''${buildType^^} \"$swiftcDevPath/lib/\1\"|g" \
++        -e "s|IMPORTED_LOCATION_''${buildType^^} \"$buildDir/bin/\([^/\"]*\)\"|IMPORTED_LOCATION_''${buildType^^} \"$swiftBinaryDir/bin/\1\"|g" \
++        -e "s|IMPORTED_OBJECTS_''${buildType^^} \"$buildDir/.*/\([^/\"]*.o\)\"|IMPORTED_OBJECTS_''${buildType^^} \"$swiftcDevPath/lib\/\1\"|g" \
++        -e "/INTERFACE_INCLUDE_DIRECTORIES/c INTERFACE_INCLUDE_DIRECTORIES \"$swiftIncludeDirs\"" \
++        -e "/INTERFACE_LINK_DIRECTORIES/c INTERFACE_LINK_DIRECTORIES \"$swiftLibraryDirs\""
++
++      # Copy SwiftAddCustomCommandTarget and its required support module (SwiftUtils), which is needed by LLDB.
++      cp -v ../cmake/modules/SwiftUtils.cmake "$static/lib/cmake/modules/SwiftUtils.cmake"
++      cp -v ../cmake/modules/SwiftAddCustomCommandTarget.cmake "$static/lib/cmake/modules/SwiftAddCustomCommandTarget.cmake"
      '';
  
    passthru.supportsMacros = bootstrapStage >= 1;
-diff --git a/pkgs/top-level/swift-packages.nix b/pkgs/top-level/swift-packages.nix
-index 6a52a8b5fa7c..dcb87adbced3 100644
---- a/pkgs/top-level/swift-packages.nix
-+++ b/pkgs/top-level/swift-packages.nix
-@@ -63,6 +63,13 @@ let
-     bootstrapStage = 0;
-     buildSwiftPackages = swiftPackages_ng.overrideScope (_: _: { swift = null; });
-   };
-+
-+  bootstrapStage1SwiftPackages = mkBootstrapSwiftPackages {
-+    inherit lib;
-+    swiftPackages = swiftPackages_ng;
-+    bootstrapStage = 1;
-+    buildSwiftPackages = bootstrapStage0SwiftPackages;
-+  };
- in
- 
- makeScopeWithSplicing' {
-@@ -81,9 +88,9 @@ makeScopeWithSplicing' {
-       };
-     in
-     {
--      bootstrapStage = 1;
-+      bootstrapStage = 2;
- 
--      buildSwiftPackages = bootstrapStage0SwiftPackages;
-+      buildSwiftPackages = bootstrapStage1SwiftPackages;
- 
-       inherit llvm_libtool;
- 
