@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] tetrio-plus: 0.27.7 -> 0.28.1, update tpsecore wasm source, tpsecore: 0.1.1 -> 0.1.1-unstable-2026-04-06
-Date: Sun, 30 Aug 2026 17:47:41 +0000
-Message-ID: <557179.merged.1788112061@nixpkgs.nixlore.dev>
-In-Reply-To: <557179@nixpkgs.nixlore.dev>
-References: <557179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 3.0.5 -> 3.1.0
+Date: Sun, 30 Aug 2026 18:13:12 +0000
+Message-ID: <557197.merged.1788113592@nixpkgs.nixlore.dev>
+In-Reply-To: <557197@nixpkgs.nixlore.dev>
+References: <557197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557179
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557197
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a6ea5c88a2a252854bc2ca13a40d056b910d801.
+Merged into master as 27fea0e74ea4d886d5fff05ee7a4707862d7e9a4.
