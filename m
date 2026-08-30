@@ -1,23 +1,27 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "Zaczero" <Zaczero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] zellij: add service
-Date: Thu, 20 Aug 2026 12:35:11 +0000
-Message-ID: <446117.c5355955998@nixpkgs.nixlore.dev>
-In-Reply-To: <446117@nixpkgs.nixlore.dev>
-References: <446117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zutils: init at 1.15
+Date: Sun, 30 Aug 2026 09:53:49 +0000
+Message-ID: <446428.rc3889038439@nixpkgs.nixlore.dev>
+In-Reply-To: <446428.rc3329537892@nixpkgs.nixlore.dev>
+References: <446428@nixpkgs.nixlore.dev> <446428.rc3329537892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446117#issuecomment-5355955998
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446428#discussion_r3889038439
+X-GitHub-Login: Zaczero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 i did :
-* the changes you requested
-	* i didn't add the hint because i don't know what should i change exactly
-* rebased to avoid conflict
-* tested using
+> diff --git a/pkgs/by-name/zu/zutils/package.nix b/pkgs/by-name/zu/zutils/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  nix-update-script,
+> +  testers,
+> +  versionCheckHook,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "zutils";
+> +  version = "1.15";
 
-  ```sh
-  nix-build -A nixosTests.zellij
-  ```
+nah i dont want, nixos people dont care
