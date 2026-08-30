@@ -1,10 +1,12 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/systemd-networkd-vrf: fix race when checking routing tables
-Date: Sun, 30 Aug 2026 17:52:48 +0000
-Message-ID: <558121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/systemd-networkd-vrf: fix race when checking routing tables
+Date: Sun, 30 Aug 2026 17:52:49 +0000
+Message-ID: <558121.patch.79d02968222b@nixpkgs.nixlore.dev>
+In-Reply-To: <558121@nixpkgs.nixlore.dev>
+References: <558121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558121/commits/79d02968222bc34627d85969c9b4e403c4c503de
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,39 +18,26 @@ could therefore run before the static routes were installed and fail
 with an IndexError.
 
 Assisted-by: Claude:claude-fable-5
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558121
-base-commit: 5511771da7939e1c38dd493c40d888c2f26faf5f
+ nixos/tests/systemd-networkd-vrf.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/nixos/tests/systemd-networkd-vrf.nix b/nixos/tests/systemd-networkd-vrf.nix
+index 05225e457c1b..7829face5e85 100644
+--- a/nixos/tests/systemd-networkd-vrf.nix
++++ b/nixos/tests/systemd-networkd-vrf.nix
+@@ -146,6 +146,14 @@ in
+     # Check that networkd properly configures the main routing table
+     # and the routing tables for the VRF.
+     with subtest("check vrf routing tables"):
++        # network.target does not wait for networkd to finish configuring
++        # the links, so the routes may not be installed yet.
++        def configured(dev):
++            status = json.loads(client.succeed(f"networkctl status --json=short {dev}"))
++            return status["AdministrativeState"] == "configured"
++
++        for dev in ["vrf1", "vrf2", "eth1", "eth2"]:
++            retry(lambda _: configured(dev))
+         compare(
+             client.succeed("ip --json -4 route list"),
+             [
