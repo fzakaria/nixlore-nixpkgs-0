@@ -1,15 +1,15 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcmanfm: add support for video file thumbnailing
-Date: Mon, 24 Aug 2026 02:57:27 +0000
-Message-ID: <509742.c5390180808@nixpkgs.nixlore.dev>
-In-Reply-To: <509742@nixpkgs.nixlore.dev>
-References: <509742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite, sqlite-analyzer: 3.51.2 -> 3.53.0
+Date: Sun, 30 Aug 2026 01:55:58 +0000
+Message-ID: <509716.c5466108031@nixpkgs.nixlore.dev>
+In-Reply-To: <509716@nixpkgs.nixlore.dev>
+References: <509716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509742#issuecomment-5390180808
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509716#issuecomment-5466108031
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any eyes on this?
+Superseded by https://github.com/NixOS/nixpkgs/pull/519724
