@@ -1,31 +1,19 @@
 From: "3j14" <3j14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gitfourchette: init at 1.11.0
-Date: Sun, 30 Aug 2026 14:00:34 +0000
-Message-ID: <533880.rc3889564886@nixpkgs.nixlore.dev>
-In-Reply-To: <533880.rc3888120945@nixpkgs.nixlore.dev>
-References: <533880@nixpkgs.nixlore.dev> <533880.rc3888120945@nixpkgs.nixlore.dev>
+Date: Sun, 30 Aug 2026 14:49:55 +0000
+Message-ID: <533880.c5469379470@nixpkgs.nixlore.dev>
+In-Reply-To: <533880@nixpkgs.nixlore.dev>
+References: <533880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533880#discussion_r3889564886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533880#issuecomment-5469379470
 X-GitHub-Login: 3j14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitfourchette/package.nix b/pkgs/by-name/gi/gitfourchette/package.nix
-> @@ -0,0 +1,129 @@
-> [...]
-> +    pyqt6
-> +    pytest
-> +    pytest-qt
-> +    pytest-xdist
-> +    pygments
-> +    mfusepy
-> +    ;
-> +in
+@SuperSandro2000 thank you for your review! I learned a lot of new stuff while implementing `pytestCheckHook` and I think it looks a lot cleaner now.
 
-Thanks for your feedback!
+I also managed to fix the last failing test by using `writableTmpDirAsHomeHook` in `nativeCheckInputs` such that the `$HOME/.ssh` directory can be created by the `ssh-agent`.
 
-This was actually a suggestion by @felbinger. Before, I had a `with python3Packages` for each list that uses `python3Packages` (see 3a4402fbd0e4404c1928f45c8d9343eb0adf708b, an older version of my commit).
-
-Are you suggesting to use a global `with python3Packages` instead?
+As for the usage of `with python3Packages`, I'm happy to change it to whatever you prefer, i.e. global or per requirement list (refer to my comment following you review).
