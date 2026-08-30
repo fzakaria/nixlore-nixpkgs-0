@@ -1,98 +1,128 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] swiftPackages_ng.swift: enable the REPL
-Date: Sun, 30 Aug 2026 03:42:55 +0000
-Message-ID: <557896.patch.eef51f196ca5@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] swiftPackages_ng.swift-corelibs-xctest: init at 6.2.4
+Date: Sun, 30 Aug 2026 03:42:56 +0000
+Message-ID: <557896.patch.8cdee6caa0ce@nixpkgs.nixlore.dev>
 In-Reply-To: <557896@nixpkgs.nixlore.dev>
 References: <557896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/eef51f196ca556156312ade5ef1fca063b632f5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/8cdee6caa0ce2292a644e609e6c0bf71fbb9b9fe
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLDB needs to be symlinked into the toolchain for the REPL to work. It
-needs to be able to find both the Swift shared libraries and modules.
 ---
- .../swift_ng/by-name/sw/swift/package.nix     | 25 +++++++++++++++++++
- pkgs/top-level/swift-packages.nix             |  2 ++
- 2 files changed, 27 insertions(+)
+ .../sw/swift-corelibs-xctest/package.nix      | 88 +++++++++++++++++++
+ .../compilers/swift_ng/sources-6.2.json       |  3 +
+ 2 files changed, 91 insertions(+)
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-corelibs-xctest/package.nix
 
-diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift/package.nix b/pkgs/development/compilers/swift_ng/by-name/sw/swift/package.nix
-index 5216918eec0f..0a7167b77fc7 100644
---- a/pkgs/development/compilers/swift_ng/by-name/sw/swift/package.nix
-+++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   apple-sdk_14,
-   apple-sdk_26,
-+  llvmPackages,
-   llvmPackages_upstream,
-   patchelf,
-   stdenv,
-@@ -14,6 +15,7 @@
-   swiftc,
-   symlinkJoin,
-   swift_release,
-+  enableRepl ? true, # Whether to build and include LLDB for the Swift REPL.
- }:
- 
- let
-@@ -31,6 +33,10 @@ let
-       swiftc.out
-       swiftc.dev
-     ]
-+    ++ lib.optionals enableRepl [
-+      # LLDB is used by `swift repl` to provide the REPL.
-+      llvmPackages.lldb.out
-+    ]
-     ++ lib.optionals (stdlib != null) [
-       stdlib.dev
-       stdlib.out
-@@ -173,6 +179,25 @@ stdenv.mkDerivation (finalAttrs: {
-         --replace-fail @swiftPath@ "$out" \
-         --replace-fail @swiftPlatform@ ${stdenv.hostPlatform.swift.platform}
-     ''}
-+    ${lib.optionalString enableRepl ''
-+      # LLDB expects to find Swift relative to its location. Both the wrapper and its binary need copied,
-+      # and the wrapper needs updated to find the binary in the new location.
-+      lldbBinPath=$(dirname $(readlink "$out/bin/lldb"))
-+      for lldbExe in lldb .lldb-wrapped; do
-+        rm "$out/bin/$lldbExe"
-+        cp "$lldbBinPath/$lldbExe" "$out/bin/$lldbExe"
-+      done
-+      substituteInPlace "$out/bin/lldb" \
-+        --replace-fail "$lldbBinPath" "$out/bin"
-+      ${lib.optionalString stdenv.hostPlatform.isElf ''
-+        # LLDB tries to find the Swift resource folder relative to where it finds `liblldb.so` via RPATH.
-+        oldRpaths=$(patchelf --print-rpath "$out/bin/.lldb-wrapped")
-+        lldbRpath=${lib.escapeShellArg llvmPackages.lldb.out}
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-corelibs-xctest/package.nix b/pkgs/development/compilers/swift_ng/by-name/sw/swift-corelibs-xctest/package.nix
+new file mode 100644
+index 000000000000..7c5310b501cd
+--- /dev/null
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-corelibs-xctest/package.nix
+@@ -0,0 +1,88 @@
++{
++  lib,
++  cmake,
++  fetchFromGitHub,
++  ninja,
++  stdenv,
++  swift-corelibs-foundation,
++  swift-corelibs-libdispatch,
++  swift-foundation,
++  swift-foundation-icu,
++  swift-minimal,
++  swift_release,
++  swift_sources,
++}:
 +
-+        chmod u+w "$out/bin/.lldb-wrapped"
-+        patchelf --set-rpath "''${oldRpaths/$lldbRpath/$out}" "$out/bin/.lldb-wrapped"
-+      ''}
-+    ''}
-     chmod -R u-w "$out/bin" "$out/lib" "$out/nix-support"
- 
-     # Have to invoke manually because of `buildCommand`.
-diff --git a/pkgs/top-level/swift-packages.nix b/pkgs/top-level/swift-packages.nix
-index dcb87adbced3..5d38c7082f20 100644
---- a/pkgs/top-level/swift-packages.nix
-+++ b/pkgs/top-level/swift-packages.nix
-@@ -22,6 +22,7 @@ let
-           {
-             swift-corelibs-libdispatch = null;
-             swift-foundation = null;
-+            enableRepl = false;
-           }
-           # Swift Driver is required when building the compiler’s Swift Syntax in the final toolchain.
-           # Otherwise, symbols are stripped from it that are needed to build Swift Testing.
-@@ -100,6 +101,7 @@ makeScopeWithSplicing' {
-         swift-corelibs-libdispatch = null;
-         swift-driver = null;
-         swift-foundation = null;
-+        enableRepl = false;
-       };
- 
-       swift_sources = swift_sources_6_2;
++let
++  # Our minimum deployment target is higher than 10.12, but we can target lower, and some dependants require it.
++  # This is harmless on non-Darwin.
++  minTriple =
++    lib.replaceString stdenv.hostPlatform.darwinMinVersion "10.12"
++      stdenv.hostPlatform.swift.triple;
++
++  # swift-corelibs-xctest requires Dispatch and Foundation.
++  swift = swift-minimal.override { inherit swift-corelibs-libdispatch swift-foundation; };
++in
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "swift-corelibs-xctest";
++  version = swift_release;
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  src = fetchFromGitHub {
++    owner = "swiftlang";
++    repo = "swift-corelibs-xctest";
++    tag = "swift-${finalAttrs.version}-RELEASE";
++    inherit (swift_sources.swift-corelibs-xctest) hash;
++  };
++
++  strictDeps = true;
++
++  cmakeFlags = [ (lib.cmakeBool "USE_FOUNDATION_FRAMEWORK" true) ];
++
++  preConfigure = ''
++    appendToVar cmakeFlags -DCMAKE_Swift_COMPILER_TARGET=${minTriple}
++    appendToVar cmakeFlags -DCMAKE_Swift_FLAGS=-module-cache-path\ "$NIX_BUILD_TOP/module-cache"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    swift
++  ];
++
++  buildInputs =
++    # swift-corelibs-xctest expects to find these via CMake on non-Darwin platforms.
++    lib.optionals (!stdenv.hostPlatform.isDarwin) [
++      swift-corelibs-foundation
++      swift-corelibs-libdispatch
++      swift-foundation
++      swift-foundation-icu
++    ];
++
++  postInstall = ''
++    dylib_name=libXCTest${stdenv.hostPlatform.extensions.library}
++    dylib_path="''${!outputLib}/lib/swift/${stdenv.hostPlatform.swift.platform}"
++    mv "$dylib_path/$dylib_name" "''${!outputLib}/lib/$dylib_name"
++
++    moveToOutput lib/swift/${stdenv.hostPlatform.swift.platform} "''${!outputDev}"
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    install_name_tool "''${!outputLib}/lib/$dylib_name" \
++      -change "$dylib_path/$dylib_name" "''${!outputLib}/lib/$dylib_name"
++  '';
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Framework for writing unit tests in Swift";
++    homepage = "https://github.com/swiftlang/swift-corelibs-xctest";
++    platforms = lib.platforms.darwin ++ lib.platforms.linux ++ lib.platforms.windows;
++    license = lib.licenses.asl20;
++    maintainers = lib.teams.swift.members;
++  };
++})
+diff --git a/pkgs/development/compilers/swift_ng/sources-6.2.json b/pkgs/development/compilers/swift_ng/sources-6.2.json
+index 87d0e53f4e5a..3ca74c79e30d 100644
+--- a/pkgs/development/compilers/swift_ng/sources-6.2.json
++++ b/pkgs/development/compilers/swift_ng/sources-6.2.json
+@@ -11,6 +11,9 @@
+   "swift-corelibs-libdispatch": {
+     "hash": "sha256-Tu2G9FAP4q1xgM1n9q17T6VrqJ3tv8RezyUex38yNds="
+   },
++  "swift-corelibs-xctest": {
++    "hash": "sha256-BbzY1kZUaHu7O29c8J7xDuelik6lhqmfSSskvvPZ7R4="
++  },
+   "swift-driver": {
+     "hash": "sha256-CZYqUadpAsAUnCTZElobZS9nlMfCuHiMnac3o0k7hnI="
+   },
