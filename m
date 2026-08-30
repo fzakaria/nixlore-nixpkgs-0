@@ -1,28 +1,34 @@
-From: "mhdask" <mhdask@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.starlette-exporter: init at 0.23.0
-Date: Sun, 30 Aug 2026 14:27:54 +0000
-Message-ID: <558051.c5469262739@nixpkgs.nixlore.dev>
-In-Reply-To: <558051@nixpkgs.nixlore.dev>
-References: <558051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] geekbench_7: init at 7.0.0
+Date: Sun, 30 Aug 2026 14:28:02 +0000
+Message-ID: <558040.c5469263399@nixpkgs.nixlore.dev>
+In-Reply-To: <558040@nixpkgs.nixlore.dev>
+References: <558040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558051#issuecomment-5469262739
-X-GitHub-Login: mhdask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558040#issuecomment-5469263399
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Cameo007 wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Cameo007 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
 
-Command: `nixpkgs-review pr 558051`
-Commit: `8e291be776d5770f990a553a08628bd01e852c53`
+> [!TIP]
+> Maintainers eligible to merge are:
+> - michalrus
+> - asininemonkey
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.starlette-exporter
-- python314Packages.starlette-exporter
+:x: Pull Request could not be merged (#305350)
