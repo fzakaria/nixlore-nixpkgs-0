@@ -1,15 +1,17 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nurl: 0.4.0 -> 0.4.1
-Date: Sun, 30 Aug 2026 15:36:51 +0000
-Message-ID: <557813.merged.1788104211@nixpkgs.nixlore.dev>
-In-Reply-To: <557813@nixpkgs.nixlore.dev>
-References: <557813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.torchdiffeq: migrate to pyproject
+Date: Sun, 30 Aug 2026 15:36:59 +0000
+Message-ID: <557992.r5061212289@nixpkgs.nixlore.dev>
+In-Reply-To: <557992@nixpkgs.nixlore.dev>
+References: <557992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557813
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557992#pullrequestreview-5061212289
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 083cf72142705bdd3109b346c0433127103ea779.
+Approved.
+
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
