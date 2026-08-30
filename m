@@ -1,15 +1,22 @@
-From: "HHR2020" <HHR2020@users.noreply.github.com>
+From: "Sh0rtRound-wq" <Sh0rtRound-wq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linyaps: 1.13.0 -> 1.14.0
-Date: Sun, 30 Aug 2026 03:24:06 +0000
-Message-ID: <557395.c5466455122@nixpkgs.nixlore.dev>
-In-Reply-To: <557395@nixpkgs.nixlore.dev>
-References: <557395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-easy-search: init at 1.0.0
+Date: Sun, 30 Aug 2026 03:30:45 +0000
+Message-ID: <557152.rc3888362840@nixpkgs.nixlore.dev>
+In-Reply-To: <557152.rc3877452957@nixpkgs.nixlore.dev>
+References: <557152@nixpkgs.nixlore.dev> <557152.rc3877452957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557395#issuecomment-5466455122
-X-GitHub-Login: HHR2020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557152#discussion_r3888362840
+X-GitHub-Login: Sh0rtRound-wq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -26208,6 +26208,11 @@
+>      githubId = 5512096;
+>      name = "Sébastien Guimmara";
+>    };
+> +  sh0rtround = {
+
+when I read the contribution guidelines the email was preferred but not required, I can add it if really needed but I would prefer not to
