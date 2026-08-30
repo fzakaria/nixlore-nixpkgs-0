@@ -1,15 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devin-desktop: 3.7.25 -> 3.8.20
-Date: Sun, 30 Aug 2026 18:10:21 +0000
-Message-ID: <557943.c5470396770@nixpkgs.nixlore.dev>
-In-Reply-To: <557943@nixpkgs.nixlore.dev>
-References: <557943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwig-studio6: 6.0.11 -> 6.1
+Date: Sun, 30 Aug 2026 18:12:05 +0000
+Message-ID: <557594.merged.1788113525@nixpkgs.nixlore.dev>
+In-Reply-To: <557594@nixpkgs.nixlore.dev>
+References: <557594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557943#issuecomment-5470396770
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557594
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 60224f310b022616a11131002069a78a4b92aede.
