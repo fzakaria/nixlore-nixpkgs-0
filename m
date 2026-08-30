@@ -1,41 +1,53 @@
-From: "MoraxycBot" <MoraxycBot@users.noreply.github.com>
+From: "deadbaed" <deadbaed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gost: 3.2.6 -> 3.3.0
-Date: Sun, 30 Aug 2026 18:00:07 +0000
-Message-ID: <558106.c5470343330@nixpkgs.nixlore.dev>
-In-Reply-To: <558106@nixpkgs.nixlore.dev>
-References: <558106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] zulip-macos: init at 5.12.4
+Date: Sun, 30 Aug 2026 18:05:19 +0000
+Message-ID: <558123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558106#issuecomment-5470343330
-X-GitHub-Login: MoraxycBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558123
+X-GitHub-Login: deadbaed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+From [wikipedia](https://en.wikipedia.org/wiki/Zulip):
+> Zulip is an open source chat and collaborative software
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+the `zulip` package exists but is only for linux,
+this package gets the macos .app from upstream releases.
 
-Command: `nixpkgs-review pr 558106`
-Commit: [`18b26170f4584d7a6d3ea9459ed26564b348c198`](https://github.com/NixOS/nixpkgs/commit/18b26170f4584d7a6d3ea9459ed26564b348c198) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/18b26170f4584d7a6d3ea9459ed26564b348c198..pull/558106/head))
-Merge: [`de169d200ed3970ec8a49f01b11883cba35f0b42`](https://github.com/NixOS/nixpkgs/commit/de169d200ed3970ec8a49f01b11883cba35f0b42)
+## Things done
 
-Logs: https://github.com/Moraxyc/nixpkgs-review-gha/actions/runs/33326519135/attempts/1
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- gost
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- gost
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- gost
+GitHub: https://github.com/NixOS/nixpkgs/pull/558123
+base-commit: c526e850e69683a1776a63f10693a85e50a90933
