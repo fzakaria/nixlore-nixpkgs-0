@@ -1,25 +1,17 @@
-From: "idkdontaskm3" <idkdontaskm3@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-easy-search: init at 1.0.0
-Date: Sat, 29 Aug 2026 23:50:22 +0000
-Message-ID: <557152.rc3887994361@nixpkgs.nixlore.dev>
-In-Reply-To: <557152.rc3877492622@nixpkgs.nixlore.dev>
-References: <557152@nixpkgs.nixlore.dev> <557152.rc3877492622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.netmap: migrate to pyproject, enable __structuredAttrs, use finalAttrs
+Date: Sun, 30 Aug 2026 00:53:31 +0000
+Message-ID: <557160.r5059598808@nixpkgs.nixlore.dev>
+In-Reply-To: <557160@nixpkgs.nixlore.dev>
+References: <557160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557152#discussion_r3887994361
-X-GitHub-Login: idkdontaskm3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557160#pullrequestreview-5059598808
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-easy-search/package.nix b/pkgs/by-name/ni/nix-easy-search/package.nix
-> @@ -0,0 +1,34 @@
-> +{
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +buildGoModule rec {
+Approved.
 
-After another look, using rec is fine, it's just a nitpick, change or don't not a huge thing
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
