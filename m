@@ -1,17 +1,15 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "figsoda" <figsoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cookies: migrate to pyproject
-Date: Sun, 30 Aug 2026 15:35:00 +0000
-Message-ID: <557995.r5061208380@nixpkgs.nixlore.dev>
-In-Reply-To: <557995@nixpkgs.nixlore.dev>
-References: <557995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nurl: 0.4.0 -> 0.4.1
+Date: Sun, 30 Aug 2026 15:36:51 +0000
+Message-ID: <557813.merged.1788104211@nixpkgs.nixlore.dev>
+In-Reply-To: <557813@nixpkgs.nixlore.dev>
+References: <557813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557995#pullrequestreview-5061208380
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557813
+X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gaelj <gaelj@users.noreply.github.com>
+Merged into master as 083cf72142705bdd3109b346c0433127103ea779.
