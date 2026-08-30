@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] u-root: 0.16.0 -> 1.0.1
-Date: Sun, 30 Aug 2026 23:21:02 +0000
-Message-ID: <558192.patch.e3e8fa22b972@nixpkgs.nixlore.dev>
-In-Reply-To: <558192@nixpkgs.nixlore.dev>
-References: <558192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-ci-local: 4.74.0 -> 4.75.1
+Date: Sun, 30 Aug 2026 23:22:34 +0000
+Message-ID: <558111.merged.1788132154@nixpkgs.nixlore.dev>
+In-Reply-To: <558111@nixpkgs.nixlore.dev>
+References: <558111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558192/commits/e3e8fa22b97216b0d131cb79e148d080fde71acf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558111
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/u-/u-root/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/u-/u-root/package.nix b/pkgs/by-name/u-/u-root/package.nix
-index 2033398e6245..a9a5c36aa21d 100644
---- a/pkgs/by-name/u-/u-root/package.nix
-+++ b/pkgs/by-name/u-/u-root/package.nix
-@@ -14,13 +14,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "u-root";
--  version = "0.16.0";
-+  version = "1.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "u-root";
-     repo = "u-root";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QHLVkQJkgTSB9a/QLgl4SKrWje0OhtBpa56zGQK8m+o=";
-+    hash = "sha256-r8ilfAozDbhyB8WkPFxcbmHqGlK93yGiYd637ygEaIA=";
-   };
- 
-   vendorHash = null;
+Merged into master as 89b7b19d31f66e254bfa038965852e8938164d54.
