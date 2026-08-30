@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ak2k" <ak2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix-agent2-plugin-postgresql: 7.4.11 -> 7.4.13
-Date: Sun, 30 Aug 2026 02:17:20 +0000
-Message-ID: <556383.merged.1788056240@nixpkgs.nixlore.dev>
-In-Reply-To: <556383@nixpkgs.nixlore.dev>
-References: <556383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pnpmConfigHook: strip pnpm install state from outputs
+Date: Sun, 30 Aug 2026 02:38:15 +0000
+Message-ID: <556271.c5466277781@nixpkgs.nixlore.dev>
+In-Reply-To: <556271@nixpkgs.nixlore.dev>
+References: <556271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556383
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556271#issuecomment-5466277781
+X-GitHub-Login: ak2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5dee996c1e81e6aab7c5e2fb9ba008489dc223b.
+@doronbehar Thank you for the suggestions!
+@sarahec Thank you for the re-writes!
+
+I have endeavored to reflect your suggestions in my latest commit and left questions in the comment bubbles where I wasn't quite sure of your intent.
