@@ -1,22 +1,22 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-conduit: 0.10.12 -> 0.10.13
-Date: Sun, 30 Aug 2026 04:16:03 +0000
-Message-ID: <556727.c5466651627@nixpkgs.nixlore.dev>
-In-Reply-To: <556727@nixpkgs.nixlore.dev>
-References: <556727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode: 1.133.0 -> 1.135.0
+Date: Sun, 30 Aug 2026 04:17:03 +0000
+Message-ID: <556867.c5466655182@nixpkgs.nixlore.dev>
+In-Reply-To: <556867@nixpkgs.nixlore.dev>
+References: <556867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556727#issuecomment-5466651627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556867#issuecomment-5466655182
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.0.0) · 35a35c0bf2f24e432f214f88c57a27988d299d98 → 18187a03dae81db9e7bb8770a996cb34e48ad008
+## [`npb`](https://github.com/samestep/npb/tree/v1.0.0) · bc82371f995906091bd61a05d6b67d0c1364d040 → a75bb1fd82fe3d02b62a3739516396126c344291
 
 Expand this for a reproducible command.
 ```sh
-npb --base 35a35c0bf2f24e432f214f88c57a27988d299d98 --head 86e9f4c3ba560e7c6b90a75db45622bb3a88005e --patch 86e9f4c3ba560e7c6b90a75db45622bb3a8800n
+npb --base bc82371f995906091bd61a05d6b67d0c1364d040 --head 8b1fd75a8c71902cb97e11f96d68da6a3d6e7642 --patch 8b1fd75a8c71902cb97e11f96d68da6a3d6e76n
 ```
 Expand this for a legend of all symbols below.
 - ✅ = successfully built
@@ -28,24 +28,43 @@ Expand this for a legend of all symbols below.
 
 ### `x86_64-linux`
 
-❌ → ❌ · 1 package
-- `matrix-conduit.tests.matrix-conduit`
+❌ → ❌ · 2 packages (1 unique)
+- `vscodium.tests` = `devin-desktop.tests.xorg`
 
-✅ → ✅ · 1 package
-- `matrix-conduit`
+✅ → ✅ · 12 packages
+- `antigravity-ide-fhs`
+- `antigravity-ide`
+- `code-cursor-fhs`
+- `code-cursor`
+- `devin-desktop`
+- `kiro-fhs`
+- `kiro`
+- `vscode-fhs`
+- `vscode-with-extensions`
+- `vscode`
+- `vscodium-fhs`
+- `vscodium`
 
 ### `aarch64-linux`
 
-❌ → ❌ · 1 package
-- `matrix-conduit.tests.matrix-conduit`
+✅ → 🚫 · 3 packages
+- `vscode-fhs`
+- `vscode-with-extensions`
+- `vscode`
 
-✅ → ✅ · 1 package
-- `matrix-conduit`
+❌ → ❌ · 1 package
+- `vscodium.tests`
+
+✅ → ✅ · 6 packages
+- `antigravity-ide-fhs`
+- `antigravity-ide`
+- `code-cursor-fhs`
+- `code-cursor`
+- `vscodium-fhs`
+- `vscodium`
 
 ### `aarch64-darwin`
 
-✅ → ✅ · 1 package
-- `matrix-conduit`
-
-❔ → ❔ · 1 package
-- `matrix-conduit.tests.matrix-conduit`
+✅ → ✅ · 2 packages
+- `vscode-with-extensions`
+- `vscode`
