@@ -1,27 +1,49 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: Add comment explaining expiration date
-Date: Sun, 30 Aug 2026 22:49:29 +0000
-Message-ID: <558172.rc3890761252@nixpkgs.nixlore.dev>
-In-Reply-To: <558172.patch.e17fda833c62@nixpkgs.nixlore.dev>
-References: <558172@nixpkgs.nixlore.dev> <558172.patch.e17fda833c62@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vicinae: 0.27.4 -> 0.28.0
+Date: Sun, 30 Aug 2026 22:52:42 +0000
+Message-ID: <558163.c5471760816@nixpkgs.nixlore.dev>
+In-Reply-To: <558163@nixpkgs.nixlore.dev>
+References: <558163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558172#discussion_r3890761252
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558163#issuecomment-5471760816
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
-> @@ -197,6 +197,7 @@ stdenv.mkDerivation (finalAttrs: {
->    env = {
->      ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
->      SIGNAL_ENV = "production";
-> +    # Signal hardcodes a expiration date for releases, to not let you send messages from versions older than 90 days.
+## :white_check_mark: `nixpkgs-review` result
 
-```suggestion
-    # Signal enforces that builds expire 90 days after the last source code change to disallow sending messages from older versions.
-    # We explicitly set the source-changed date to match the corresponding upstream release date; without this, upstream build scripts would attempt to call `git` for this information and fail.
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
 
-There's probably a more succinct way to say this but it should be clear that we _have_ to set this envvar, if we're going to bother writing a comment about it.
+Command: `nixpkgs-review pr 558163`
+Commit: [`e04300da99cafab9d667ad51f77c31622e30fe01`](https://github.com/NixOS/nixpkgs/commit/e04300da99cafab9d667ad51f77c31622e30fe01) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e04300da99cafab9d667ad51f77c31622e30fe01..pull/558163/head))
+Merge: [`d38778d3c7d941759a5dfe698bb1254332c90ed3`](https://github.com/NixOS/nixpkgs/commit/d38778d3c7d941759a5dfe698bb1254332c90ed3)
+
+Triggered by @nolight132 (71591964)
+Logs: https://github.com/nolight132/nixpkgs-review-gha/actions/runs/33339274796/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- numen
+- vicinae
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- numen
+- vicinae
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- numen
+- vicinae
