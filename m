@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] xearth: mark as `unfreeRedistributable`
-Date: Sun, 30 Aug 2026 02:48:19 +0000
-Message-ID: <557891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xearth: mark as `unfreeRedistributable`
+Date: Sun, 30 Aug 2026 02:48:20 +0000
+Message-ID: <557891.patch.68f65c3de1b3@nixpkgs.nixlore.dev>
+In-Reply-To: <557891@nixpkgs.nixlore.dev>
+References: <557891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557891/commits/68f65c3de1b31efd62280ec2c980df2e50e5c19d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #557112.
+Can only be used for non-commercial and not-for-profit purposes,
+see https://xearth.org/copyright.html.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit afbadc1bd4143bf7dd56a68274a101ca1d5e1255)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557891
-base-commit: f82a587d19a7ca885247ec81e813d6e334bba660
+ pkgs/by-name/xe/xearth/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/xe/xearth/package.nix b/pkgs/by-name/xe/xearth/package.nix
+index 49d17d289cdb..4efc5a2f9f04 100644
+--- a/pkgs/by-name/xe/xearth/package.nix
++++ b/pkgs/by-name/xe/xearth/package.nix
+@@ -50,11 +50,9 @@ stdenv.mkDerivation (finalAttrs: {
+       By default, xearth updates the displayed image every  five  minutes.
+     '';
+     maintainers = with lib.maintainers; [ mafo ];
+-    license = {
+-      fullName = "xearth license";
+-      url = "https://xearth.org/copyright.html";
+-      free = true;
+-    };
++    # https://xearth.org/copyright.html
++    # > for non-commercial and not-for-profit purposes
++    license = lib.licenses.unfreeRedistributable;
+     platforms = lib.platforms.unix;
+   };
+ })
