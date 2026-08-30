@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emerald-legacy-launcher{,-unwrapped}: init at 1.6.1
-Date: Sun, 30 Aug 2026 02:11:29 +0000
-Message-ID: <555059.merged.1788055889@nixpkgs.nixlore.dev>
-In-Reply-To: <555059@nixpkgs.nixlore.dev>
-References: <555059@nixpkgs.nixlore.dev>
+Subject: Re: callCabal2nix does not support new-enough `cabal-version` of the cabal file
+Date: Sun, 30 Aug 2026 09:29:45 +0000
+Message-ID: <555255.c5467893401@nixpkgs.nixlore.dev>
+In-Reply-To: <555255@nixpkgs.nixlore.dev>
+References: <555255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555059
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555255#issuecomment-5467893401
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c088a37bc73f27bef33fd2d998e60f3e82ba5783.
+> I think this bug is caused by [this line](https://github.com/NixOS/nixpkgs/blob/7046523d382bd39e287a214e4949e28cb8fa3dbd/pkgs/development/haskell-modules/make-package-set.nix#L195): `buildPackages.cabal2nix` is used.
+
+Does it work better when you use `self.cabal2nix`?
