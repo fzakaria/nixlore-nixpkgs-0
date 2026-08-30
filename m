@@ -1,15 +1,15 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dosis: use installFonts
-Date: Sun, 30 Aug 2026 01:19:10 +0000
-Message-ID: <527776.c5465958837@nixpkgs.nixlore.dev>
-In-Reply-To: <527776@nixpkgs.nixlore.dev>
-References: <527776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iocaine: 2.5.1 -> 3.5.1; nixos/iocaine: init module
+Date: Sun, 30 Aug 2026 19:42:35 +0000
+Message-ID: <527821.c5470851113@nixpkgs.nixlore.dev>
+In-Reply-To: <527821@nixpkgs.nixlore.dev>
+References: <527821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527776#issuecomment-5465958837
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527821#issuecomment-5470851113
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-why mark as draft? this pr is just waiting for merge
+rebased on master and moved the nixos doc part to the middle to hopefully avoid further conflicts (it was at the bottom below)
