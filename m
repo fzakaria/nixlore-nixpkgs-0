@@ -1,30 +1,24 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] teams/swift: add reckenrode
-Date: Sun, 30 Aug 2026 03:44:01 +0000
-Message-ID: <557896.patch.3c1176569d96@nixpkgs.nixlore.dev>
-In-Reply-To: <557896@nixpkgs.nixlore.dev>
-References: <557896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 8.24.0 -> 8.25.0
+Date: Sun, 30 Aug 2026 03:47:28 +0000
+Message-ID: <557841.rc3888389821@nixpkgs.nixlore.dev>
+In-Reply-To: <557841.rc3888383715@nixpkgs.nixlore.dev>
+References: <557841@nixpkgs.nixlore.dev> <557841.rc3888383715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/3c1176569d968525e30424020413f047159f1e9f
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557841#discussion_r3888389821
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
+> @@ -80,8 +80,11 @@ let
+>          pnpmWorkspaces
+>          ;
+>        inherit pnpm;
+> +      prePnpmInstall = ''
+> +        pnpm config set fetch-timeout 300000
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index ab85a7371cdd..aa636525d0d4 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -751,6 +751,7 @@ with lib.maintainers;
- 
-   swift = {
-     members = [
-+      reckenrode
-       samasaur
-       stephank
-     ];
+I'd say no to increasing the timeout, unless it specifically for this package fails to download the dependencies otherwise, and is not related to NPM being overloaded.
+From a recent(ish) fork, I haven't seen the `fetch-timeout ` pattern.
