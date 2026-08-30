@@ -1,19 +1,17 @@
-From: "yaaaarn" <yaaaarn@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moji: 0.7.0 -> 0.8.0
-Date: Sun, 30 Aug 2026 14:16:24 +0000
-Message-ID: <558045.r5061037071@nixpkgs.nixlore.dev>
-In-Reply-To: <558045@nixpkgs.nixlore.dev>
-References: <558045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.otter-grader: 6.1.6 -> 7.0.0
+Date: Sun, 30 Aug 2026 14:16:25 +0000
+Message-ID: <557947.r5061037107@nixpkgs.nixlore.dev>
+In-Reply-To: <557947@nixpkgs.nixlore.dev>
+References: <557947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558045#pullrequestreview-5061037071
-X-GitHub-Login: yaaaarn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557947#pullrequestreview-5061037107
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-lgtm
-
-Reviewed-by: yaaaarn <yaaaarn@users.noreply.github.com>
+Reviewed-by: HHR2020 <HHR2020@users.noreply.github.com>
