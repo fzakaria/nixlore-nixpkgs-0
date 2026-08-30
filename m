@@ -1,15 +1,25 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.neocd: 0-unstable-2026-04-20 -> 0-unstable-2026-08-30
-Date: Sun, 30 Aug 2026 17:47:58 +0000
-Message-ID: <548695.merged.1788112078@nixpkgs.nixlore.dev>
-In-Reply-To: <548695@nixpkgs.nixlore.dev>
-References: <548695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] loops-server: init at 1.0.0-beta.14; nixos/loops-server: init
+Date: Sun, 30 Aug 2026 18:00:26 +0000
+Message-ID: <548899.rc3890115186@nixpkgs.nixlore.dev>
+In-Reply-To: <548899.rc3877338534@nixpkgs.nixlore.dev>
+References: <548899@nixpkgs.nixlore.dev> <548899.rc3877338534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548695
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548899#discussion_r3890115186
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65fa9557638f99f2890eb9094959323c8d1ac2a9.
+> diff --git a/pkgs/by-name/lo/loops-server/disable-hardcoded-https.patch b/pkgs/by-name/lo/loops-server/disable-hardcoded-https.patch
+> @@ -0,0 +1,12 @@
+> +--- a/app/Providers/AppServiceProvider.php
+> ++++ b/app/Providers/AppServiceProvider.php
+> +@@ -155,6 +155,8 @@ class AppServiceProvider extends ServiceProvider
+> + 
+> +     protected function configureSecureUrls()
+> +     {
+> +-        URL::forceHttps(true);
+
+ah sure, https should be the default, of couse, thank you!
