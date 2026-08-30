@@ -1,47 +1,46 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.indevolt-api: 1.8.7 -> 1.8.8
-Date: Sun, 30 Aug 2026 19:36:23 +0000
-Message-ID: <557601.c5470821139@nixpkgs.nixlore.dev>
-In-Reply-To: <557601@nixpkgs.nixlore.dev>
-References: <557601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stackwhere: init at 0.3.2
+Date: Sun, 30 Aug 2026 19:37:02 +0000
+Message-ID: <558030.c5470824391@nixpkgs.nixlore.dev>
+In-Reply-To: <558030@nixpkgs.nixlore.dev>
+References: <558030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557601#issuecomment-5470821139
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558030#issuecomment-5470824391
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.0.0) · f8fdefcdeafe56d58eeea808f7762cbb5d1ab124 → ee0fd05007497e8fec0fa4403bf8812b41a84f76
+## :white_check_mark: `nixpkgs-review` result
 
-Expand this for a reproducible command.
-```sh
-npb --base f8fdefcdeafe56d58eeea808f7762cbb5d1ab124 --head b0aa699cd56b87a41d3e66d89f827c7fbc35ed8d --patch b0aa699cd56b87a41d3e66d89f827c7fbc35ed8d...ee0fd05007497e8fec0fa4403bf8812b41a84f76 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
 
+Command: `nixpkgs-review pr 558030`
+Commit: [`d6f7d55a02faba40854e271407fd52a224dd9b76`](https://github.com/NixOS/nixpkgs/commit/d6f7d55a02faba40854e271407fd52a224dd9b76) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d6f7d55a02faba40854e271407fd52a224dd9b76..pull/558030/head))
+Merge: [`93882047d85201f772441fe11ad5bc9830b61e55`](https://github.com/NixOS/nixpkgs/commit/93882047d85201f772441fe11ad5bc9830b61e55)
+
+Triggered by @sheeeng (305414)
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/33331003274/attempts/1
+
+---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-✅ → ✅ · 4 packages (3 unique)
-- `python313Packages.indevolt-api`
-- `python314Packages.indevolt-api`
-- `tests.home-assistant-components.indevolt` = `tests.home-assistant-components.indevolt.tests.components.indevolt`
+- stackwhere
 
+---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-✅ → ✅ · 4 packages (3 unique)
-- `python313Packages.indevolt-api`
-- `python314Packages.indevolt-api`
-- `tests.home-assistant-components.indevolt` = `tests.home-assistant-components.indevolt.tests.components.indevolt`
+- stackwhere
 
-### `aarch64-darwin`
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-✅ → ✅ · 2 packages
-- `python313Packages.indevolt-api`
-- `python314Packages.indevolt-api`
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- stackwhere
