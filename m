@@ -1,17 +1,31 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: callCabal2nix does not support new-enough `cabal-version` of the cabal file
-Date: Sun, 30 Aug 2026 09:29:45 +0000
-Message-ID: <555255.c5467893401@nixpkgs.nixlore.dev>
+Date: Sun, 30 Aug 2026 09:43:45 +0000
+Message-ID: <555255.c5467952052@nixpkgs.nixlore.dev>
 In-Reply-To: <555255@nixpkgs.nixlore.dev>
 References: <555255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555255#issuecomment-5467893401
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555255#issuecomment-5467952052
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think this bug is caused by [this line](https://github.com/NixOS/nixpkgs/blob/7046523d382bd39e287a214e4949e28cb8fa3dbd/pkgs/development/haskell-modules/make-package-set.nix#L195): `buildPackages.cabal2nix` is used.
+Yes, my use case works with the following patch applied:
 
-Does it work better when you use `self.cabal2nix`?
+```diff
+--- a/pkgs/development/haskell-modules/make-package-set.nix
++++ b/pkgs/development/haskell-modules/make-package-set.nix
+@@ -192,7 +192,7 @@ let
+     in
+     buildPackages.runCommand "cabal2nix-${name}"
+       {
+-        nativeBuildInputs = [ buildPackages.cabal2nix-unwrapped ];
++        nativeBuildInputs = [ self.cabal2nix ];
+         preferLocalBuild = true;
+         allowSubstitutes = false;
+         env = {
+```
+
+I am not quite sure how this patch affects cross-compilation though.
