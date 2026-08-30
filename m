@@ -1,71 +1,54 @@
-From: "Yifei Sun" <ysun@hey.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stackwhere: init at 0.3.2
-Date: Sun, 30 Aug 2026 13:40:37 +0000
-Message-ID: <558030.patch.d6f7d55a02fa@nixpkgs.nixlore.dev>
-In-Reply-To: <558030@nixpkgs.nixlore.dev>
-References: <558030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.subzerod: migrate to pyproject
+Date: Sun, 30 Aug 2026 13:40:58 +0000
+Message-ID: <558028.c5469031348@nixpkgs.nixlore.dev>
+In-Reply-To: <558028@nixpkgs.nixlore.dev>
+References: <558028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558030/commits/d6f7d55a02faba40854e271407fd52a224dd9b76
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558028#issuecomment-5469031348
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stackwhere/package.nix | 46 ++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/st/stackwhere/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stackwhere/package.nix b/pkgs/by-name/st/stackwhere/package.nix
-new file mode 100644
-index 000000000000..e16b7beec313
---- /dev/null
-+++ b/pkgs/by-name/st/stackwhere/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "stackwhere";
-+  version = "0.3.2";
-+
-+  __structuredAttrs = true;
-+  __darwinAllowLocalNetworking = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cilium";
-+    repo = "stackwhere";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-g1CnWA8WNRHaGXMm+Ksi3AnkFJCy9/bjQbhYjrOlu1M=";
-+  };
-+
-+  vendorHash = "sha256-J2X1uTkRtmdmo8Fxxql6Nu84F6MarWHFTopavUPL+RU=";
-+
-+  ldflags = [
-+    "-s"
-+    "-X=main.version=${finalAttrs.version}"
-+    "-X=main.commit=${finalAttrs.version}"
-+    "-X=main.date=1970-01-01T00:00:00Z"
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "version";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Tool for exploring where BPF stack usage comes from";
-+    homepage = "https://github.com/cilium/stackwhere";
-+    changelog = "https://github.com/cilium/stackwhere/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ stepbrobd ];
-+    mainProgram = "stackwhere";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 558028`
+Commit: [`06dd6f81623e7588f58f40d10eefa6045aa563d9`](https://github.com/NixOS/nixpkgs/commit/06dd6f81623e7588f58f40d10eefa6045aa563d9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/06dd6f81623e7588f58f40d10eefa6045aa563d9..pull/558028/head))
+Merge: [`56b656be073decdc9d5874013f0eb05b491f9d73`](https://github.com/NixOS/nixpkgs/commit/56b656be073decdc9d5874013f0eb05b491f9d73)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/33314564280/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.subzerod
+- python314Packages.subzerod
+- subzerod
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.subzerod
+- python314Packages.subzerod
+- subzerod
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.subzerod
+- python314Packages.subzerod
+- subzerod
