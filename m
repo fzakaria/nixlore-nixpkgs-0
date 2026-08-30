@@ -1,29 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] surge-downloader: init at 0.12.1
-Date: Sun, 30 Aug 2026 11:25:30 +0000
-Message-ID: <557918.c5468389946@nixpkgs.nixlore.dev>
-In-Reply-To: <557918@nixpkgs.nixlore.dev>
-References: <557918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] various: gnome-circle 2026-08-29 updates
+Date: Sun, 30 Aug 2026 11:27:01 +0000
+Message-ID: <557740.rc3889232575@nixpkgs.nixlore.dev>
+In-Reply-To: <557740.rc3887838047@nixpkgs.nixlore.dev>
+References: <557740@nixpkgs.nixlore.dev> <557740.rc3887838047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557918#issuecomment-5468389946
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557740#discussion_r3889232575
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ErmitaVulpe wants to merge this PR.
+> diff --git a/pkgs/by-name/ke/keypunch/package.nix b/pkgs/by-name/ke/keypunch/package.nix
+> @@ -54,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    buildInputs = [ libadwaita ];
+>  
+> +  mesonBuildType = "release";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: ErmitaVulpe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+1. Yea...
+2. It's been broken for quite some time and already present on unstable and stable. Therefor not in the update commit. Seems to have been added with  [`e02a60f`](https://github.com/bragefuglseth/keypunch/commit/e02a60fda70e65deed2805c4f2abd2b485e92e92). 
+3. I guess linking https://github.com/bragefuglseth/keypunch/blob/b88ef1f533b32450f86da6aa64e4fb44917ef1c4/meson.build#L19-L21 can't hurt.
+4. Sure.
