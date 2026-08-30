@@ -1,121 +1,110 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] swiftPackages_ng.swift: include testing libraries in the toolchain
-Date: Sun, 30 Aug 2026 03:42:58 +0000
-Message-ID: <557896.patch.0f4a90941a45@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] swiftPackages_ng.swift-asn1: init at 1.7.1
+Date: Sun, 30 Aug 2026 03:42:59 +0000
+Message-ID: <557896.patch.a0ee52630e9a@nixpkgs.nixlore.dev>
 In-Reply-To: <557896@nixpkgs.nixlore.dev>
 References: <557896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/0f4a90941a45554b30ca4ac415e4296bee5185ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/a0ee52630e9a0293d9f1ceffc20425c16ab10e8d
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../swift_ng/by-name/sw/swift-testing/package.nix |  6 +++++-
- .../swift_ng/by-name/sw/swift/package.nix         | 15 +++++++++++++++
- pkgs/top-level/swift-packages.nix                 |  2 ++
- 3 files changed, 22 insertions(+), 1 deletion(-)
+ .../sw/swift-asn1/files/SwiftASN1Config.cmake |  5 ++
+ .../by-name/sw/swift-asn1/package.nix         | 72 +++++++++++++++++++
+ 2 files changed, 77 insertions(+)
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-asn1/files/SwiftASN1Config.cmake
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-asn1/package.nix
 
-diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-testing/package.nix b/pkgs/development/compilers/swift_ng/by-name/sw/swift-testing/package.nix
-index 80b73625c6dd..8b52585f905c 100644
---- a/pkgs/development/compilers/swift_ng/by-name/sw/swift-testing/package.nix
-+++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-testing/package.nix
-@@ -13,6 +13,10 @@
- let
-   inherit (stdenv.hostPlatform.extensions) sharedLibrary;
-   buildSharedLibrary = stdenv.buildPlatform.extensions.sharedLibrary;
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-asn1/files/SwiftASN1Config.cmake b/pkgs/development/compilers/swift_ng/by-name/sw/swift-asn1/files/SwiftASN1Config.cmake
+new file mode 100644
+index 000000000000..ddcb6b154d6d
+--- /dev/null
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-asn1/files/SwiftASN1Config.cmake
+@@ -0,0 +1,5 @@
++add_library(SwiftASN1 @buildType@ IMPORTED)
++set_target_properties(SwiftASN1 PROPERTIES
++    IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}SwiftASN1${CMAKE_@buildType@_LIBRARY_SUFFIX}"
++    INTERFACE_INCLUDE_DIRECTORIES "@include@/lib/swift/@swiftPlatform@"
++)
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-asn1/package.nix b/pkgs/development/compilers/swift_ng/by-name/sw/swift-asn1/package.nix
+new file mode 100644
+index 000000000000..eddec9f79f3c
+--- /dev/null
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-asn1/package.nix
+@@ -0,0 +1,72 @@
++{
++  lib,
++  cmake,
++  fetchFromGitHub,
++  gitUpdater,
++  ninja,
++  stdenv,
++  swift,
++}:
 +
-+  # Can’t use `swift-minimal`. Swift Testing fails to build using the classic Swift frontend.
-+  # It requires the new Swift compiler driver.
-+  swift' = swift.override { swift-testing = null; };
- in
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -50,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     cmake
-     ninja
--    swift
-+    swift'
-   ];
- 
-   buildInputs = [ swift-syntax ];
-diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift/package.nix b/pkgs/development/compilers/swift_ng/by-name/sw/swift/package.nix
-index 0a7167b77fc7..8fdd03b0723e 100644
---- a/pkgs/development/compilers/swift_ng/by-name/sw/swift/package.nix
-+++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift/package.nix
-@@ -9,9 +9,11 @@
-   stdlib,
-   swift-corelibs-foundation,
-   swift-corelibs-libdispatch,
-+  swift-corelibs-xctest,
-   swift-driver,
-   swift-foundation,
-   swift-foundation-icu,
-+  swift-testing,
-   swiftc,
-   symlinkJoin,
-   swift_release,
-@@ -19,6 +21,8 @@
- }:
- 
- let
-+  includeTesting = swiftc.supportsMacros && swift-testing != null;
++# Swift-ASN1 is a dependency of SwiftPM. It must be built with CMake to avoid dependency cycles.
++stdenv.mkDerivation (finalAttrs: {
++  pname = "swift-asn1";
++  version = "1.7.1";
 +
-   # Need to use an older SDK if `swiftc` does not support macros.
-   propagated-sdk = if swiftc.supportsMacros then apple-sdk_26 else apple-sdk_14;
- 
-@@ -37,6 +41,12 @@ let
-       # LLDB is used by `swift repl` to provide the REPL.
-       llvmPackages.lldb.out
-     ]
-+    ++ lib.optionals includeTesting [
-+      swift-corelibs-xctest.dev
-+      swift-corelibs-xctest.out
-+      swift-testing.dev
-+      swift-testing.out
-+    ]
-     ++ lib.optionals (stdlib != null) [
-       stdlib.dev
-       stdlib.out
-@@ -85,6 +95,7 @@ let
-     ];
-   };
- in
++  outputs = [
++    "out"
++    "dev"
++  ];
 +
- stdenv.mkDerivation (finalAttrs: {
-   pname = "swift" + lib.removePrefix "swiftc" (lib.getName swiftc);
-   version = swift_release;
-@@ -104,6 +115,10 @@ stdenv.mkDerivation (finalAttrs: {
-       # Propagate the stdlib to make sure the linker wrapper will pick up the dynamic and static libraries.
-       stdlib
-     ]
-+    ++ lib.optionals includeTesting [
-+      swift-corelibs-xctest.out
-+      swift-testing.out
-+    ]
-     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) (
-       lib.optionals (swift-corelibs-libdispatch != null) [
-         swift-corelibs-libdispatch-no-overlay.out
-diff --git a/pkgs/top-level/swift-packages.nix b/pkgs/top-level/swift-packages.nix
-index 5d38c7082f20..7cbbb2492ac6 100644
---- a/pkgs/top-level/swift-packages.nix
-+++ b/pkgs/top-level/swift-packages.nix
-@@ -22,6 +22,7 @@ let
-           {
-             swift-corelibs-libdispatch = null;
-             swift-foundation = null;
-+            swift-testing = null;
-             enableRepl = false;
-           }
-           # Swift Driver is required when building the compiler’s Swift Syntax in the final toolchain.
-@@ -101,6 +102,7 @@ makeScopeWithSplicing' {
-         swift-corelibs-libdispatch = null;
-         swift-driver = null;
-         swift-foundation = null;
-+        swift-testing = null;
-         enableRepl = false;
-       };
- 
++  src = fetchFromGitHub {
++    owner = "apple";
++    repo = "swift-asn1";
++    tag = finalAttrs.version;
++    hash = "sha256-hikWOlKKW0VplBuDgrt/Xyao3gsDS5IkxsMfbITHT2I=";
++  };
++
++  postPatch = ''
++    substituteInPlace cmake/modules/SwiftSupport.cmake \
++      --replace-fail 'ARCHIVE DESTINATION lib/''${swift}/''${swift_os}' 'ARCHIVE DESTINATION ''${CMAKE_INSTALL_LIBDIR}' \
++      --replace-fail 'LIBRARY DESTINATION lib/''${swift}/''${swift_os}' 'LIBRARY DESTINATION ''${CMAKE_INSTALL_LIBDIR}' \
++      --replace-fail 'RUNTIME DESTINATION bin' 'RUNTIME DESTINATION ''${CMAKE_INSTALL_BINDIR}'
++  '';
++
++  strictDeps = true;
++
++  preConfigure = ''
++    appendToVar cmakeFlags -DCMAKE_Swift_COMPILER_TARGET=${stdenv.hostPlatform.swift.triple}
++    appendToVar cmakeFlags -DCMAKE_Swift_FLAGS=-module-cache-path\ "$NIX_BUILD_TOP/module-cache"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    swift
++  ];
++
++  postInstall = ''
++    moveToOutput lib/swift "''${!outputDev}"
++    moveToOutput lib/swift_static "''${!outputDev}"
++
++    # Install CMake config file for the SwiftASN1 library.
++    mkdir -p "''${!outputDev}/lib/cmake/SwiftASN1"
++    substitute ${./files/SwiftASN1Config.cmake} "''${!outputDev}/lib/cmake/SwiftASN1/SwiftASN1Config.cmake" \
++      --replace-fail '@buildType@' ${if stdenv.hostPlatform.isStatic then "STATIC" else "SHARED"} \
++      --replace-fail '@include@' "''${!outputDev}" \
++      --replace-fail '@lib@' "''${!outputLib}" \
++      --replace-fail '@swiftPlatform@' ${stdenv.hostPlatform.swift.platform}
++  '';
++
++  passthru.updateScript = gitUpdater { };
++
++  __structuredAttrs = true;
++
++  meta = {
++    homepage = "https://github.com/apple/swift-asn1";
++    description = "An implementation of ASN.1 for Swift";
++    platforms = lib.platforms.darwin ++ lib.platforms.linux;
++    license = lib.licenses.asl20;
++    teams = [ lib.teams.swift ];
++  };
++})
