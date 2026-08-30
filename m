@@ -1,54 +1,50 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/14] python3Packages.sphinxcontrib-openapi: modernize
-Date: Sun, 30 Aug 2026 12:07:59 +0000
-Message-ID: <557994.patch.4c8ca94643f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/14] python3Packages.sphinxcontrib-seqdiag: migrate to pyproject
+Date: Sun, 30 Aug 2026 12:08:00 +0000
+Message-ID: <557994.patch.067e9aac7d4d@nixpkgs.nixlore.dev>
 In-Reply-To: <557994@nixpkgs.nixlore.dev>
 References: <557994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557994/commits/4c8ca94643f05e835d49c578627ec5b4fe7b607b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557994/commits/067e9aac7d4d2f6ceb19ab301b6002ca895798c9
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+As part of https://github.com/NixOS/nixpkgs/issues/515974
 ---
- .../python-modules/sphinxcontrib-openapi/default.nix   | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../python-modules/sphinxcontrib-seqdiag/default.nix       | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix b/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
-index 9f3d869b3c11..fc64c5a32f93 100644
---- a/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-openapi/default.nix
-@@ -12,13 +12,15 @@
-   sphinxcontrib-httpdomain,
+diff --git a/pkgs/development/python-modules/sphinxcontrib-seqdiag/default.nix b/pkgs/development/python-modules/sphinxcontrib-seqdiag/default.nix
+index 779a51cccabc..66b67a04d9c5 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-seqdiag/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-seqdiag/default.nix
+@@ -3,6 +3,7 @@
+   blockdiag,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+   seqdiag,
+   sphinx,
  }:
+@@ -10,14 +11,16 @@
+ buildPythonPackage rec {
+   pname = "sphinxcontrib-seqdiag";
+   version = "3.0.0";
+-  format = "setuptools";
++  pyproject = true;
  
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "sphinxcontrib-openapi";
-   version = "0.8.4";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
    src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-34g4CKW15LQROtaXGFxDo/Qt89znBFOveLpwdpB+miA=";
+     inherit pname version;
+     hash = "sha256-QH5IeXZz9x2Ujp/6BHFsrB2ZqeyPYW3jdk1C0DNBZXQ=";
    };
  
-@@ -40,10 +42,12 @@ buildPythonPackage rec {
- 
-   pythonNamespaces = [ "sphinxcontrib" ];
- 
-+  pythonImportsCheck = [ "sphinxcontrib.openapi" ];
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
 +
-   meta = {
-     homepage = "https://github.com/ikalnytskyi/sphinxcontrib-openapi";
-     description = "OpenAPI (fka Swagger) spec renderer for Sphinx";
-     license = lib.licenses.bsd0;
-     maintainers = [ lib.maintainers.flokli ];
-   };
--}
-+})
++  dependencies = [
+     blockdiag
+     seqdiag
+     sphinx
