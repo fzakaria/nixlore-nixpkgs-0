@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jkachmar" <jkachmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarto: Patch to ensure compatibility with pandoc <3.8
-Date: Sun, 30 Aug 2026 05:01:39 +0000
-Message-ID: <557907.c5466819510@nixpkgs.nixlore.dev>
-In-Reply-To: <557907@nixpkgs.nixlore.dev>
-References: <557907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyroscope: 2.2.1 -> 2.3.0
+Date: Sun, 30 Aug 2026 05:05:04 +0000
+Message-ID: <557854.r5059987853@nixpkgs.nixlore.dev>
+In-Reply-To: <557854@nixpkgs.nixlore.dev>
+References: <557854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557907#issuecomment-5466819510
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557854#pullrequestreview-5059987853
+X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7479
+Reviewed-by: jkachmar <jkachmar@users.noreply.github.com>
