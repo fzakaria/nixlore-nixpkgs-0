@@ -1,27 +1,42 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pnpmConfigHook: strip pnpm install state from outputs
-Date: Sun, 30 Aug 2026 18:25:06 +0000
-Message-ID: <556271.c5470470417@nixpkgs.nixlore.dev>
-In-Reply-To: <556271@nixpkgs.nixlore.dev>
-References: <556271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imageglass: init at 10.0.5.825
+Date: Sun, 30 Aug 2026 20:07:14 +0000
+Message-ID: <556549.c5470970095@nixpkgs.nixlore.dev>
+In-Reply-To: <556549@nixpkgs.nixlore.dev>
+References: <556549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556271#issuecomment-5470470417
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556549#issuecomment-5470970095
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disclaimer: I do not like that we allow LLM-generated contributions at all in nixpkgs. I haven't really spoken out about LLMs and GenAI publicly, mainly as I like to be happy\*. I personally will never use LLMs for any of my own contributions, just for licensing concerns alone. I don't really want to devolve this thread into a discussion about LLMs/GenAI, so feel free to talk to me on Matrix if anyone feels the need to discuss this.
+## :white_check_mark: `nixpkgs-review` result
 
-\*: as in: I didn't feel like I had anything to add to these discussions. All I would get out of these would be frustration.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 556549`
+Commit: [`41711c2e5d87e263a9ee9ef24f38df9a91bc0758`](https://github.com/NixOS/nixpkgs/commit/41711c2e5d87e263a9ee9ef24f38df9a91bc0758) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/41711c2e5d87e263a9ee9ef24f38df9a91bc0758..pull/556549/head))
+Merge: [`036e722ff473a53a23c5bbee184191c91657c7cc`](https://github.com/NixOS/nixpkgs/commit/036e722ff473a53a23c5bbee184191c91657c7cc)
+
+Triggered by @sheeeng (305414)
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/33331124885/attempts/1
 
 ---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-Technical part:
+- imageglass
 
-> I'm wondering if we actually need this change. It adds hidden behavior (and is itself a bit complex), touches a tiny number of packages, and adds new flags to disable itself.
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
 
-You could also say this about most other fixup hooks. Sometimes they are just here to handle edge cases.
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-I personally can think of at least one project of mine that probably ships this non-reproducible pnpm state in its outputs. As I wasn't aware of this and wasn't actively checking for reproducibility it went under the radar. At worst I think we should make this opt-in but it might just be fine as is.
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
