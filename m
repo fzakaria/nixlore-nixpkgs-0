@@ -1,84 +1,119 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] swiftPackages_ng.swift-argument-parser: init at 1.8.2
-Date: Sun, 30 Aug 2026 03:42:45 +0000
-Message-ID: <557896.patch.a4330ce7ce99@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] swiftPackages_ng.swift-llbuild: init at 6.2.4
+Date: Sun, 30 Aug 2026 03:42:46 +0000
+Message-ID: <557896.patch.9d6002a9a156@nixpkgs.nixlore.dev>
 In-Reply-To: <557896@nixpkgs.nixlore.dev>
 References: <557896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/a4330ce7ce99a7ac0b8f60b894d4e3c10608828e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/9d6002a9a156f9e683ba6001f4baa754bdb45d3c
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../files/ArgumentParserConfig.cmake          |  5 ++
- .../sw/swift-argument-parser/package.nix      | 79 +++++++++++++++++++
- ...01-install-argument-parser-tool-info.patch | 22 ++++++
- 3 files changed, 106 insertions(+)
- create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/files/ArgumentParserConfig.cmake
- create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/package.nix
- create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/patches/0001-install-argument-parser-tool-info.patch
+ .../swift-llbuild/files/LLBuildConfig.cmake   |  11 ++
+ .../by-name/sw/swift-llbuild/package.nix      | 115 ++++++++++++++++++
+ .../patches/0001-gnu-install-dirs.patch       |  61 ++++++++++
+ .../compilers/swift_ng/sources-6.2.json       |   3 +
+ 4 files changed, 190 insertions(+)
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/files/LLBuildConfig.cmake
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/package.nix
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/patches/0001-gnu-install-dirs.patch
 
-diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/files/ArgumentParserConfig.cmake b/pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/files/ArgumentParserConfig.cmake
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/files/LLBuildConfig.cmake b/pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/files/LLBuildConfig.cmake
 new file mode 100644
-index 000000000000..d2fa30ba8493
+index 000000000000..5b32819de214
 --- /dev/null
-+++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/files/ArgumentParserConfig.cmake
-@@ -0,0 +1,5 @@
-+add_library(ArgumentParser @buildType@ IMPORTED)
-+set_target_properties(ArgumentParser PROPERTIES
-+    IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}ArgumentParser${CMAKE_@buildType@_LIBRARY_SUFFIX}"
-+    INTERFACE_INCLUDE_DIRECTORIES "@include@/lib/swift/@swiftPlatform@;@include@/lib/swift_static/@swiftPlatform@"
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/files/LLBuildConfig.cmake
+@@ -0,0 +1,11 @@
++add_library(llbuild STATIC IMPORTED)
++set_target_properties(llbuild PROPERTIES
++    IMPORTED_LOCATION "@lib@/lib/${CMAKE_STATIC_LIBRARY_PREFIX}llbuild${CMAKE_STATIC_LIBRARY_SUFFIX}"
++    INTERFACE_INCLUDE_DIRECTORIES "@dev@/include"
 +)
-diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/package.nix b/pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/package.nix
++
++add_library(llbuildSwift @buildType@ IMPORTED)
++set_target_properties(llbuildSwift PROPERTIES
++    IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}llbuildSwift${CMAKE_@buildType@_LIBRARY_SUFFIX}"
++    INTERFACE_INCLUDE_DIRECTORIES "@dev@/include;@dev@/lib/swift/@swiftPlatform@"
++)
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/package.nix b/pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/package.nix
 new file mode 100644
-index 000000000000..3e1313d8e2ce
+index 000000000000..d53f28bb934d
 --- /dev/null
-+++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/package.nix
-@@ -0,0 +1,79 @@
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/package.nix
+@@ -0,0 +1,115 @@
 +{
 +  lib,
 +  cmake,
 +  fetchFromGitHub,
-+  gitUpdater,
-+  llvm_libtool,
++  fixDarwinDylibNames,
++  ncurses,
 +  ninja,
++  sqlite,
 +  stdenv,
++  swift-corelibs-libdispatch,
 +  swift-foundation,
 +  swift-minimal,
++  swift_release,
++  swift_sources,
 +}:
 +
 +let
 +  swiftPlatform = stdenv.hostPlatform.swift.platform;
-+  swift = swift-minimal.override { inherit swift-foundation; }; # Swift Argument Parser requires Foundation.
++  # swift-llbuild requires Foundation and Dispatch.
++  swift = swift-minimal.override { inherit swift-corelibs-libdispatch swift-foundation; };
 +in
 +
-+# Swift Argument Parser is a dependency to both Swift Compiler Driver and SwiftPM.
++# LLBuild is a dependency to both Swift Compiler Driver and SwiftPM.
 +# It must be built with CMake and use Swift without swift-driver to avoid dependency cycles.
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "swift-argument-parser";
-+  version = "1.8.2";
++  pname = "swift-llbuild";
++  version = swift_release;
 +
 +  outputs = [
 +    "out"
 +    "dev"
++    "lib"
 +  ];
 +
 +  src = fetchFromGitHub {
-+    owner = "apple";
-+    repo = "swift-argument-parser";
-+    tag = finalAttrs.version;
-+    hash = "sha256-BWm2ZbNIvlamNp8cxoicFlAcujjhH22VPzs67lEIXWU=";
++    owner = "swiftlang";
++    repo = "swift-llbuild";
++    tag = "swift-${finalAttrs.version}-RELEASE";
++    inherit (swift_sources.swift-llbuild) hash;
 +  };
 +
-+  patches = [
-+    # Install libSwiftArgumentParserToolInfo.a and its module as well.
-+    ./patches/0001-install-argument-parser-tool-info.patch
-+  ];
++  patches = [ ./patches/0001-gnu-install-dirs.patch ];
++
++  postPatch = ''
++    # Disable performance tests, which require XCTest.framework. XCTest.framework is not available.
++    substituteInPlace CMakeLists.txt --replace-fail 'add_subdirectory(perftests)' ""
++
++    # Disable building the framework on Darwin, which we don’t use.
++    substituteInPlace products/libllbuild/CMakeLists.txt \
++      --replace-fail 'if(''${CMAKE_SYSTEM_NAME} MATCHES "Darwin")' "if(FALSE)"
++
++    # Use ncurses instead of curses
++    grep -rl 'curses)' -Z | while IFS= read -d "" file; do
++      substituteInPlace "$file" --replace-fail 'curses)' 'ncurses)'
++    done
++  '';
 +
 +  strictDeps = true;
++
++  cmakeFlags = [
++    # Defaults to not building shared libs.
++    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
++    # Swift bindings are needed to build swift-driver.
++    (lib.cmakeFeature "LLBUILD_SUPPORT_BINDINGS" "Swift")
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # Defaults to the `buildPlatform` architecture if this is not set.
++    (lib.cmakeFeature "CMAKE_OSX_ARCHITECTURES" stdenv.hostPlatform.darwinArch)
++  ];
 +
 +  preConfigure = ''
 +    appendToVar cmakeFlags -DCMAKE_Swift_COMPILER_TARGET=${stdenv.hostPlatform.swift.triple}
@@ -90,58 +125,119 @@ index 000000000000..3e1313d8e2ce
 +    ninja
 +    swift
 +  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ llvm_libtool ];
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
++
++  buildInputs = [
++    ncurses
++    sqlite
++  ];
 +
 +  postInstall = ''
-+    moveToOutput lib/swift "''${!outputDev}"
-+    moveToOutput lib/swift_static "''${!outputDev}"
++    # Install the module map for the `llbuild` module.
++    mkdir -p "''${!outputDev}/include"
++    cp -v "$NIX_BUILD_TOP/$sourceRoot/products/libllbuild/include/module.modulemap" "''${!outputDev}/include"
 +
-+    # Install CMake config file for the Swift Argument Parser library.
-+    mkdir -p "''${!outputDev}/lib/cmake/ArgumentParser"
-+    substitute ${./files/ArgumentParserConfig.cmake} "''${!outputDev}/lib/cmake/ArgumentParser/ArgumentParserConfig.cmake" \
++    # Install the swiftmodule (needed to use `llbuildSwift`).
++    mkdir -p "''${!outputDev}/lib/swift/${swiftPlatform}"
++    cp -v products/llbuildSwift/llbuildSwift.swiftmodule "''${!outputDev}/lib/swift/${swiftPlatform}"
++
++    # Install CMake config file for llbuild and llbuildSwift.
++    mkdir -p "''${!outputDev}/lib/cmake/LLBuild"
++    substitute ${./files/LLBuildConfig.cmake} "''${!outputDev}/lib/cmake/LLBuild/LLBuildConfig.cmake" \
 +      --replace-fail '@buildType@' ${if stdenv.hostPlatform.isStatic then "STATIC" else "SHARED"} \
-+      --replace-fail '@include@' "''${!outputDev}" \
++      --replace-fail '@dev@' "''${!outputDev}" \
 +      --replace-fail '@lib@' "''${!outputLib}" \
 +      --replace-fail '@swiftPlatform@' ${swiftPlatform}
 +  '';
 +
-+  passthru.updateScript = gitUpdater { };
-+
 +  __structuredAttrs = true;
 +
 +  meta = {
-+    homepage = "https://github.com/apple/swift-argument-parser";
-+    description = "Type-safe argument parsing for Swift";
++    homepage = "https://github.com/swiftlang/swift-llbuild";
++    description = "Low-level build system used by SwiftPM and Xcode";
 +    platforms = lib.platforms.darwin ++ lib.platforms.linux;
 +    license = lib.licenses.asl20;
 +    teams = [ lib.teams.swift ];
 +  };
 +})
-diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/patches/0001-install-argument-parser-tool-info.patch b/pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/patches/0001-install-argument-parser-tool-info.patch
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/patches/0001-gnu-install-dirs.patch b/pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/patches/0001-gnu-install-dirs.patch
 new file mode 100644
-index 000000000000..d5e3859a79e9
+index 000000000000..126c7a4ee6bd
 --- /dev/null
-+++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/patches/0001-install-argument-parser-tool-info.patch
-@@ -0,0 +1,22 @@
-+From afdddf3098f0cd0a7340609950df4f9471a12c61 Mon Sep 17 00:00:00 2001
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/patches/0001-gnu-install-dirs.patch
+@@ -0,0 +1,61 @@
++From ff5456f94260823fb9c7f1af728123019b31dc3b Mon Sep 17 00:00:00 2001
 +From: Randy Eckenrode <randy@largeandhighquality.com>
-+Date: Sat, 28 Feb 2026 13:32:37 -0500
-+Subject: [PATCH] install-argument-parser-tool-info
++Date: Sat, 6 Dec 2025 20:09:51 -0500
++Subject: [PATCH] gnu-install-dirs
 +
 +---
-+ Sources/ArgumentParserToolInfo/CMakeLists.txt | 1 +
-+ 1 file changed, 1 insertion(+)
++ products/libllbuild/CMakeLists.txt   | 10 +++++-----
++ products/llbuildSwift/CMakeLists.txt |  6 +++---
++ 2 files changed, 8 insertions(+), 8 deletions(-)
 +
-+diff --git a/Sources/ArgumentParserToolInfo/CMakeLists.txt b/Sources/ArgumentParserToolInfo/CMakeLists.txt
-+index b82adb7..478f89d 100644
-+--- a/Sources/ArgumentParserToolInfo/CMakeLists.txt
-++++ b/Sources/ArgumentParserToolInfo/CMakeLists.txt
-+@@ -7,4 +7,5 @@ target_compile_options(ArgumentParserToolInfo PRIVATE
-+   $<$<BOOL:${BUILD_TESTING}>:-enable-testing>)
++diff --git a/products/libllbuild/CMakeLists.txt b/products/libllbuild/CMakeLists.txt
++index dcf5d40b..30db822d 100644
++--- a/products/libllbuild/CMakeLists.txt
+++++ b/products/libllbuild/CMakeLists.txt
++@@ -40,21 +40,21 @@ include_directories(BEFORE
++   ${CMAKE_CURRENT_SOURCE_DIR}/include)
 + 
++ install(DIRECTORY include/
++-  DESTINATION include
+++  DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
++   COMPONENT libllbuild
++   FILES_MATCHING
++   PATTERN "*.h")
 + 
-++_install_target(ArgumentParserToolInfo)
-+ set_property(GLOBAL APPEND PROPERTY ArgumentParser_EXPORTS ArgumentParserToolInfo)
++ install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/include/
++-  DESTINATION include
+++  DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
++   COMPONENT libllbuild
++   FILES_MATCHING
++   PATTERN "*.h")
++ 
++ install(TARGETS libllbuild
++-  ARCHIVE DESTINATION lib${LLBUILD_LIBDIR_SUFFIX}
++-  LIBRARY DESTINATION lib${LLBUILD_LIBDIR_SUFFIX}
++-  RUNTIME DESTINATION bin
+++  ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+++  LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
+++  RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
++   COMPONENT libllbuild)
++ set_property(GLOBAL APPEND PROPERTY LLBuild_EXPORTS libllbuild)
++ 
++diff --git a/products/llbuildSwift/CMakeLists.txt b/products/llbuildSwift/CMakeLists.txt
++index fe12e7f3..cd0a4f64 100644
++--- a/products/llbuildSwift/CMakeLists.txt
+++++ b/products/llbuildSwift/CMakeLists.txt
++@@ -62,9 +62,9 @@ set_target_properties(llbuildSwift PROPERTIES
++   INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_BINARY_DIR};${PROJECT_SOURCE_DIR}/products/libllbuild/include")
++ 
++ install(TARGETS llbuildSwift
++-  ARCHIVE DESTINATION lib/swift/pm/llbuild COMPONENT libllbuildSwift
++-  LIBRARY DESTINATION lib/swift/pm/llbuild COMPONENT libllbuildSwift
++-  RUNTIME DESTINATION bin COMPONENT libllbuildSwift)
+++  ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}" COMPONENT libllbuildSwift
+++  LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}" COMPONENT libllbuildSwift
+++  RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" COMPONENT libllbuildSwift)
++ set_property(GLOBAL APPEND PROPERTY LLBuild_EXPORTS llbuildSwift)
++ 
++ # Add install target.
 +-- 
 +2.51.2
 +
+diff --git a/pkgs/development/compilers/swift_ng/sources-6.2.json b/pkgs/development/compilers/swift_ng/sources-6.2.json
+index 8099aa4ee4a5..d6a43456bf69 100644
+--- a/pkgs/development/compilers/swift_ng/sources-6.2.json
++++ b/pkgs/development/compilers/swift_ng/sources-6.2.json
+@@ -20,6 +20,9 @@
+   "swift-foundation-icu": {
+     "hash": "sha256-C2rq5Q0F1id89mTN4+B/fKSvX1SEAf3/Zgvb/3IdsJ8="
+   },
++  "swift-llbuild": {
++    "hash": "sha256-nZdiFXYrUiTSlSl6lxNFVpD2x8KGC4OVUUvJSOqH7gU="
++  },
+   "swift-syntax": {
+     "hash": "sha256-DMMVJQj590RGGBkTgA89u01ZP2B8kbJTmfu+oxzYPds="
+   }
