@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bevelbar: 25.08 -> 26.11
-Date: Sun, 30 Aug 2026 10:28:04 +0000
-Message-ID: <557963.patch.48090b7148f8@nixpkgs.nixlore.dev>
-In-Reply-To: <557963@nixpkgs.nixlore.dev>
-References: <557963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stave: init at 0.0.3
+Date: Sun, 30 Aug 2026 10:28:31 +0000
+Message-ID: <557961.c5468140266@nixpkgs.nixlore.dev>
+In-Reply-To: <557961@nixpkgs.nixlore.dev>
+References: <557961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557963/commits/48090b7148f8acb7da293136ac8c290762221bf6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557961#issuecomment-5468140266
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/bevelbar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/be/bevelbar/package.nix b/pkgs/by-name/be/bevelbar/package.nix
-index c094c2794fc9..a570f728f01e 100644
---- a/pkgs/by-name/be/bevelbar/package.nix
-+++ b/pkgs/by-name/be/bevelbar/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bevelbar";
--  version = "25.08";
-+  version = "26.11";
- 
-   src = fetchurl {
-     url = "https://www.uninformativ.de/git/bevelbar/archives/bevelbar-v${finalAttrs.version}.tar.gz";
--    hash = "sha256-XGnvpPNonMVCaMgSqJIiklBMLam/k4XLHUrgnhxoxNI=";
-+    hash = "sha256-+OJ0v3u+pNdbo3Qeq6QlH9K4HI6yDXs6/wZ0F1OWLfM=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557961`
+Commit: `de70f5ad0d4e19e8350630cbbbe211b02c7cf36a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stave
