@@ -1,54 +1,27 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.stringcase: migrate to pyproject
-Date: Sun, 30 Aug 2026 13:53:35 +0000
-Message-ID: <558039.c5469091294@nixpkgs.nixlore.dev>
-In-Reply-To: <558039@nixpkgs.nixlore.dev>
-References: <558039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] geekbench_7: init at 7.0.0
+Date: Sun, 30 Aug 2026 13:54:31 +0000
+Message-ID: <558040.c5469095757@nixpkgs.nixlore.dev>
+In-Reply-To: <558040@nixpkgs.nixlore.dev>
+References: <558040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558039#issuecomment-5469091294
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558040#issuecomment-5469095757
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 558039`
-Commit: [`f12cafcef895dab35cc7095369f6862730df7057`](https://github.com/NixOS/nixpkgs/commit/f12cafcef895dab35cc7095369f6862730df7057) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f12cafcef895dab35cc7095369f6862730df7057..pull/558039/head))
-Merge: [`cd0a6da9261299fe4a0ceb9f5c909d7ff853103e`](https://github.com/NixOS/nixpkgs/commit/cd0a6da9261299fe4a0ceb9f5c909d7ff853103e)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/33315050051/attempts/1
+Command: `nixpkgs-review pr 558040`
+Commit: `ef1fd2618b73291cd90f831424b9c36b8541846d`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.stringcase
-- python314Packages.stringcase
-- zfs-replicate
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.stringcase
-- python314Packages.stringcase
-- zfs-replicate
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.stringcase
-- python314Packages.stringcase
-- zfs-replicate
+- geekbench (geekbench_7)
