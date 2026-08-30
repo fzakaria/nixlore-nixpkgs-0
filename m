@@ -1,93 +1,49 @@
-From: "mdask" <me@mdask.dk>
+From: "mhdask" <mhdask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastapi-storages: init at 0.5.0
-Date: Sun, 30 Aug 2026 14:07:07 +0000
-Message-ID: <558049.patch.db2cd4463ed5@nixpkgs.nixlore.dev>
-In-Reply-To: <558049@nixpkgs.nixlore.dev>
-References: <558049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.lunr: init at 0.8.0
+Date: Sun, 30 Aug 2026 14:07:52 +0000
+Message-ID: <558050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558049/commits/db2cd4463ed53d4939312edff55f2fa81109f018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558050
 X-GitHub-Login: mhdask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Sonnet 5)
----
- .../fastapi-storages/default.nix              | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/fastapi-storages/default.nix
+Adding lunr python package
 
-diff --git a/pkgs/development/python-modules/fastapi-storages/default.nix b/pkgs/development/python-modules/fastapi-storages/default.nix
-new file mode 100644
-index 000000000000..c046d0c9fdf7
---- /dev/null
-+++ b/pkgs/development/python-modules/fastapi-storages/default.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildPythonPackage,
-+  uv-build,
-+  boto3,
-+  sqlalchemy,
-+  peewee,
-+  pillow,
-+  pytestCheckHook,
-+  moto,
-+}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "fastapi-storages";
-+  version = "0.5.0";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+  src = fetchFromGitHub {
-+    owner = "smithyhq";
-+    repo = "fastapi-storages";
-+    tag = finalAttrs.version;
-+    hash = "sha256-HOirLcBnhB3Q1Fry2erjSxJ4uNlvxyZkB8tiEN4ZnlY=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'uv_build>=0.9.17,<0.10.0' 'uv_build'
-+  '';
-+
-+  build-system = [ uv-build ];
-+
-+  optional-dependencies = {
-+    s3 = [ boto3 ];
-+    sqlalchemy = [ sqlalchemy ];
-+    peewee = [ peewee ];
-+    image = [ pillow ];
-+  };
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    moto
-+  ]
-+  ++ lib.flatten (lib.attrValues finalAttrs.passthru.optional-dependencies);
-+
-+  pythonImportsCheck = [ "fastapi_storages" ];
-+  meta = {
-+    description = "File storage backends for FastAPI applications";
-+    homepage = "https://github.com/smithyhq/fastapi-storages";
-+    changelog = "https://github.com/smithyhq/fastapi-storages/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ mhdask ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 28cdeb8e54ac..39ba5c5651fc 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5894,6 +5894,8 @@ self: super: with self; {
- 
-   fastapi-sso = callPackage ../development/python-modules/fastapi-sso { };
- 
-+  fastapi-storages = callPackage ../development/python-modules/fastapi-storages { };
-+
-   fastapi-versionizer = callPackage ../development/python-modules/fastapi-versionizer { };
- 
-   fastavro = callPackage ../development/python-modules/fastavro { };
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558050
+base-commit: b024fba9539cdaf61ddc77e83c654b7db6d74b2f
