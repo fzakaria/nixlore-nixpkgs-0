@@ -1,50 +1,46 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.ttstokenizer: migrate to pyproject
-Date: Sun, 30 Aug 2026 12:41:43 +0000
-Message-ID: <558008.patch.2df836cc2527@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.ttstokenizer: modernize
+Date: Sun, 30 Aug 2026 12:41:44 +0000
+Message-ID: <558008.patch.1ead6df11ab6@nixpkgs.nixlore.dev>
 In-Reply-To: <558008@nixpkgs.nixlore.dev>
 References: <558008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558008/commits/2df836cc2527aa704dc9bde70cc697120e752a40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558008/commits/1ead6df11ab68520962efc24cc0748f5b4c4ab09
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of https://github.com/NixOS/nixpkgs/issues/515974
 ---
- pkgs/development/python-modules/ttstokenizer/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ttstokenizer/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/ttstokenizer/default.nix b/pkgs/development/python-modules/ttstokenizer/default.nix
-index 2ce756623f66..f08ad2483fff 100644
+index f08ad2483fff..0aa28b5fbbb5 100644
 --- a/pkgs/development/python-modules/ttstokenizer/default.nix
 +++ b/pkgs/development/python-modules/ttstokenizer/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   anyascii,
-   inflect,
-   nltk,
-@@ -11,14 +12,16 @@
- buildPythonPackage rec {
+@@ -9,13 +9,15 @@
+   numpy,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "ttstokenizer";
    version = "1.1.0";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchPypi {
-     inherit pname version;
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
      hash = "sha256-akXiscw57CMp2JDdJq7wqeBeML41yLyFh7fTZwEBlVA=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     anyascii
-     inflect
-     nltk
+@@ -39,4 +41,4 @@ buildPythonPackage rec {
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ happysalada ];
+   };
+-}
++})
