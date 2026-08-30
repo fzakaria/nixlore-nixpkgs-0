@@ -1,40 +1,37 @@
 From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/20] gradle-dependency-tree-diff: use gradle_8
-Date: Sun, 30 Aug 2026 20:45:34 +0000
-Message-ID: <558158.patch.6450e7c321a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/20] crossfire-gridarta: use gradle_8
+Date: Sun, 30 Aug 2026 20:45:35 +0000
+Message-ID: <558158.patch.f8ddf62f39d0@nixpkgs.nixlore.dev>
 In-Reply-To: <558158@nixpkgs.nixlore.dev>
 References: <558158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558158/commits/6450e7c321a09aa5e3b8a6b11b8f2e9e36f69c16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558158/commits/f8ddf62f39d0ac4b5c1bc0f9a39e36a5516d5df8
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gr/gradle-dependency-tree-diff/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/cr/crossfire-gridarta/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gr/gradle-dependency-tree-diff/package.nix b/pkgs/by-name/gr/gradle-dependency-tree-diff/package.nix
-index de985749a48c..6c76b14209d1 100644
---- a/pkgs/by-name/gr/gradle-dependency-tree-diff/package.nix
-+++ b/pkgs/by-name/gr/gradle-dependency-tree-diff/package.nix
-@@ -2,12 +2,16 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/cr/crossfire-gridarta/package.nix b/pkgs/by-name/cr/crossfire-gridarta/package.nix
+index cf334fabdad8..43231e4dd6c3 100644
+--- a/pkgs/by-name/cr/crossfire-gridarta/package.nix
++++ b/pkgs/by-name/cr/crossfire-gridarta/package.nix
+@@ -4,9 +4,12 @@
+   fetchgit,
+   makeWrapper,
+   jre,
 -  gradle,
 +  gradle_8,
-   makeBinaryWrapper,
-   jre_headless,
-   zulu11,
-   nix-update-script,
  }:
+-
 +let
 +  # "Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0."
 +  gradle = gradle_8;
 +in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gradle-dependency-tree-diff";
-   version = "1.2.1";
+ stdenv.mkDerivation {
+   pname = "crossfire-gridarta";
+   version = "2025-04";
