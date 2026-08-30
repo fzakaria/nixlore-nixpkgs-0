@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.comet-ml: 3.58.5 -> 3.58.6
-Date: Sun, 30 Aug 2026 15:04:48 +0000
-Message-ID: <558074.patch.94d2c7b915ca@nixpkgs.nixlore.dev>
-In-Reply-To: <558074@nixpkgs.nixlore.dev>
-References: <558074@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.sip: 6.15.1 -> 6.16.1
+Date: Sun, 30 Aug 2026 15:07:18 +0000
+Message-ID: <558075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558074/commits/94d2c7b915cab72454322304de69b9ba78e485cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558075
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/comet-ml/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+diff: https://github.com/Python-SIP/sip/compare/6.15.1...6.16.1
 
-diff --git a/pkgs/development/python-modules/comet-ml/default.nix b/pkgs/development/python-modules/comet-ml/default.nix
-index e955d026fcb7..f7c7e51eccf1 100644
---- a/pkgs/development/python-modules/comet-ml/default.nix
-+++ b/pkgs/development/python-modules/comet-ml/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "comet-ml";
--  version = "3.58.5";
-+  version = "3.58.6";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -32,7 +32,7 @@ buildPythonPackage (finalAttrs: {
-   src = fetchPypi {
-     pname = "comet_ml";
-     inherit (finalAttrs) version;
--    hash = "sha256-OSCDQ20UiYhvmyE2/qLAaIVKf1mfXlM4yUrqhW2C5zo=";
-+    hash = "sha256-+YQSl1bhlR8z3Wjp9kdaR68hkpjgj9rY07jXU64JqWU=";
-   };
- 
-   build-system = [
+this fixes compatibility with gcc 16, which is important for building e.g. `python3Packages.pyqt6` with gcc 16 (ref: #537781)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558075
+base-commit: 337eeb32677971c01d619aa201ec1377b3b574a6
