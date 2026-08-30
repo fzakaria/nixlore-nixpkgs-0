@@ -1,17 +1,25 @@
-From: "philipmw" <philipmw@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kirocrew: init at 0.11.2
-Date: Sun, 30 Aug 2026 06:04:57 +0000
-Message-ID: <553381.c5467060346@nixpkgs.nixlore.dev>
-In-Reply-To: <553381@nixpkgs.nixlore.dev>
-References: <553381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kvrocks: add automatic backup support
+Date: Sun, 30 Aug 2026 15:46:10 +0000
+Message-ID: <553311.rc3889805676@nixpkgs.nixlore.dev>
+In-Reply-To: <553311.rc3845336403@nixpkgs.nixlore.dev>
+References: <553311@nixpkgs.nixlore.dev> <553311.rc3845336403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553381#issuecomment-5467060346
-X-GitHub-Login: philipmw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553311#discussion_r3889805676
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> My question regarding why we do not build the dashboard from source is not answered and so far I see no reason not to do it.
+> diff --git a/nixos/tests/kvrocks-backup.nix b/nixos/tests/kvrocks-backup.nix
+> @@ -0,0 +1,87 @@
+> +{ lib, pkgs, ... }:
+> +
+> +{
+> +  name = "kvrocks-backup";
+> +  meta.maintainers = with lib.maintainers; [ xyenon ];
+> +
+> +  nodes.machine = {
 
-Sorry about that - I didn't understand your comment initially. Now I got it. I revised the PR.
+The nspawn containers need to run sequentially because their `kvrocks` users map to the same host UID, so concurrent instances share `LimitNPROC`.
