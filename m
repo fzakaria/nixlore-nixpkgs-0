@@ -1,42 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudatext: 1.236.0.4 -> 1.236.0.5
-Date: Sun, 30 Aug 2026 15:57:56 +0000
-Message-ID: <557984.c5469728657@nixpkgs.nixlore.dev>
-In-Reply-To: <557984@nixpkgs.nixlore.dev>
-References: <557984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqbit: 9.0.0 -> 9.0.1
+Date: Sun, 30 Aug 2026 15:59:49 +0000
+Message-ID: <557872.c5469737567@nixpkgs.nixlore.dev>
+In-Reply-To: <557872@nixpkgs.nixlore.dev>
+References: <557872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557984#issuecomment-5469728657
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557872#issuecomment-5469737567
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@ToasterUwU wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ToasterUwU is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 557984`
-Commit: [`b7b59f39af4d3b2d76667266520ad56846f24bea`](https://github.com/NixOS/nixpkgs/commit/b7b59f39af4d3b2d76667266520ad56846f24bea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b7b59f39af4d3b2d76667266520ad56846f24bea..pull/557984/head))
-Merge: [`91e71e8021dec6ddc16826a6849583efc3a4f77c`](https://github.com/NixOS/nixpkgs/commit/91e71e8021dec6ddc16826a6849583efc3a4f77c)
-
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/33320878907/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- cudatext (cudatext-qt)
-- cudatext-gtk
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- cudatext (cudatext-qt)
-- cudatext-gtk
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
