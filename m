@@ -1,19 +1,17 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] check-if-email-exists: init at 0.11.7
-Date: Sun, 30 Aug 2026 19:49:15 +0000
-Message-ID: <558032.r5061743647@nixpkgs.nixlore.dev>
-In-Reply-To: <558032@nixpkgs.nixlore.dev>
-References: <558032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupyter-server: disable failing test on aarch64-linux
+Date: Sun, 30 Aug 2026 19:52:43 +0000
+Message-ID: <557936.c5470899351@nixpkgs.nixlore.dev>
+In-Reply-To: <557936@nixpkgs.nixlore.dev>
+References: <557936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558032#pullrequestreview-5061743647
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557936#issuecomment-5470899351
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Do we want to include flaky tests that sometimes make the build fail?
 
-Approved automatically on behalf of @sheeeng (305414) following the successful run of `nixpkgs-review` ([Logs](https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/33331021072/attempts/1))
-
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+My machine was probably under load. If it ever shows up again (in Hydra for instance), we'll skip it.
