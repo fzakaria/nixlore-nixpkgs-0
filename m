@@ -1,97 +1,147 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] swiftPackages_ng.swift: include Foundation in the toolchain
-Date: Sun, 30 Aug 2026 03:42:44 +0000
-Message-ID: <557896.patch.69368615c46b@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] swiftPackages_ng.swift-argument-parser: init at 1.8.2
+Date: Sun, 30 Aug 2026 03:42:45 +0000
+Message-ID: <557896.patch.a4330ce7ce99@nixpkgs.nixlore.dev>
 In-Reply-To: <557896@nixpkgs.nixlore.dev>
 References: <557896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/69368615c46be241983aeaba3022d046c0deb9c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/a4330ce7ce99a7ac0b8f60b894d4e3c10608828e
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../swift_ng/by-name/sw/swift/package.nix     | 19 +++++++++++++++++++
- pkgs/top-level/swift-packages.nix             |  8 +++++++-
- 2 files changed, 26 insertions(+), 1 deletion(-)
+ .../files/ArgumentParserConfig.cmake          |  5 ++
+ .../sw/swift-argument-parser/package.nix      | 79 +++++++++++++++++++
+ ...01-install-argument-parser-tool-info.patch | 22 ++++++
+ 3 files changed, 106 insertions(+)
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/files/ArgumentParserConfig.cmake
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/package.nix
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/patches/0001-install-argument-parser-tool-info.patch
 
-diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift/package.nix b/pkgs/development/compilers/swift_ng/by-name/sw/swift/package.nix
-index b666adbec16e..1ab3aaf5676e 100644
---- a/pkgs/development/compilers/swift_ng/by-name/sw/swift/package.nix
-+++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift/package.nix
-@@ -4,7 +4,10 @@
-   apple-sdk_26,
-   llvmPackages_upstream,
-   stdenv,
-+  swift-corelibs-foundation,
-   swift-corelibs-libdispatch,
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/files/ArgumentParserConfig.cmake b/pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/files/ArgumentParserConfig.cmake
+new file mode 100644
+index 000000000000..d2fa30ba8493
+--- /dev/null
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/files/ArgumentParserConfig.cmake
+@@ -0,0 +1,5 @@
++add_library(ArgumentParser @buildType@ IMPORTED)
++set_target_properties(ArgumentParser PROPERTIES
++    IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}ArgumentParser${CMAKE_@buildType@_LIBRARY_SUFFIX}"
++    INTERFACE_INCLUDE_DIRECTORIES "@include@/lib/swift/@swiftPlatform@;@include@/lib/swift_static/@swiftPlatform@"
++)
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/package.nix b/pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/package.nix
+new file mode 100644
+index 000000000000..3e1313d8e2ce
+--- /dev/null
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/package.nix
+@@ -0,0 +1,79 @@
++{
++  lib,
++  cmake,
++  fetchFromGitHub,
++  gitUpdater,
++  llvm_libtool,
++  ninja,
++  stdenv,
 +  swift-foundation,
-+  swift-foundation-icu,
-   swiftc,
-   symlinkJoin,
-   swift_release,
-@@ -25,6 +28,10 @@ let
-       swiftc.out
-       swiftc.dev
-     ]
-+    ++ lib.optionals (stdenv.hostPlatform.isDarwin && swift-foundation != null) [
-+      # Needed for FoundationMacros, which is otherwise not part of the SDK on Darwin.
-+      swift-foundation.out
-+    ]
-     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) (
-       lib.optionals (swift-corelibs-libdispatch != null) [
-         swift-corelibs-libdispatch.out
-@@ -32,6 +39,13 @@ let
-         swift-corelibs-libdispatch-no-overlay.out
-         swift-corelibs-libdispatch-no-overlay.dev
-       ]
-+      ++ lib.optionals (swift-foundation != null) [
-+        swift-corelibs-foundation.out
-+        swift-corelibs-foundation.dev
-+        swift-foundation-icu.out
-+        swift-foundation.dev
-+        swift-foundation.out
-+      ]
-     );
-   };
- 
-@@ -72,6 +86,11 @@ stdenv.mkDerivation (finalAttrs: {
-         swift-corelibs-libdispatch-no-overlay.out
-         swift-corelibs-libdispatch.out
-       ]
-+      ++ lib.optionals (swift-foundation != null) [
-+        swift-corelibs-foundation.out
-+        swift-foundation-icu.out
-+        swift-foundation.out
-+      ]
-     );
- 
-   buildCommand = ''
-diff --git a/pkgs/top-level/swift-packages.nix b/pkgs/top-level/swift-packages.nix
-index 9e1262f3d320..01e9da472dcb 100644
---- a/pkgs/top-level/swift-packages.nix
-+++ b/pkgs/top-level/swift-packages.nix
-@@ -18,7 +18,12 @@ let
-       final: prev:
-       {
-         inherit bootstrapStage buildSwiftPackages;
--        swift = prev.swift.override { swift-corelibs-libdispatch = null; };
-+        swift = prev.swift.override (
-+          {
-+            swift-corelibs-libdispatch = null;
-+            swift-foundation = null;
-+          }
-+        );
-       }
-       // lib.optionalAttrs (swift_release != null) { inherit swift_release; }
-       // lib.optionalAttrs (swift_sources != null) { inherit swift_sources; }
-@@ -75,6 +80,7 @@ makeScopeWithSplicing' {
- 
-       swift-minimal = self.swift.override {
-         swift-corelibs-libdispatch = null;
-+        swift-foundation = null;
-       };
- 
-       swift_sources = swift_sources_6_2;
++  swift-minimal,
++}:
++
++let
++  swiftPlatform = stdenv.hostPlatform.swift.platform;
++  swift = swift-minimal.override { inherit swift-foundation; }; # Swift Argument Parser requires Foundation.
++in
++
++# Swift Argument Parser is a dependency to both Swift Compiler Driver and SwiftPM.
++# It must be built with CMake and use Swift without swift-driver to avoid dependency cycles.
++stdenv.mkDerivation (finalAttrs: {
++  pname = "swift-argument-parser";
++  version = "1.8.2";
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  src = fetchFromGitHub {
++    owner = "apple";
++    repo = "swift-argument-parser";
++    tag = finalAttrs.version;
++    hash = "sha256-BWm2ZbNIvlamNp8cxoicFlAcujjhH22VPzs67lEIXWU=";
++  };
++
++  patches = [
++    # Install libSwiftArgumentParserToolInfo.a and its module as well.
++    ./patches/0001-install-argument-parser-tool-info.patch
++  ];
++
++  strictDeps = true;
++
++  preConfigure = ''
++    appendToVar cmakeFlags -DCMAKE_Swift_COMPILER_TARGET=${stdenv.hostPlatform.swift.triple}
++    appendToVar cmakeFlags -DCMAKE_Swift_FLAGS=-module-cache-path\ "$NIX_BUILD_TOP/module-cache"
++  '';
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    swift
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ llvm_libtool ];
++
++  postInstall = ''
++    moveToOutput lib/swift "''${!outputDev}"
++    moveToOutput lib/swift_static "''${!outputDev}"
++
++    # Install CMake config file for the Swift Argument Parser library.
++    mkdir -p "''${!outputDev}/lib/cmake/ArgumentParser"
++    substitute ${./files/ArgumentParserConfig.cmake} "''${!outputDev}/lib/cmake/ArgumentParser/ArgumentParserConfig.cmake" \
++      --replace-fail '@buildType@' ${if stdenv.hostPlatform.isStatic then "STATIC" else "SHARED"} \
++      --replace-fail '@include@' "''${!outputDev}" \
++      --replace-fail '@lib@' "''${!outputLib}" \
++      --replace-fail '@swiftPlatform@' ${swiftPlatform}
++  '';
++
++  passthru.updateScript = gitUpdater { };
++
++  __structuredAttrs = true;
++
++  meta = {
++    homepage = "https://github.com/apple/swift-argument-parser";
++    description = "Type-safe argument parsing for Swift";
++    platforms = lib.platforms.darwin ++ lib.platforms.linux;
++    license = lib.licenses.asl20;
++    teams = [ lib.teams.swift ];
++  };
++})
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/patches/0001-install-argument-parser-tool-info.patch b/pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/patches/0001-install-argument-parser-tool-info.patch
+new file mode 100644
+index 000000000000..d5e3859a79e9
+--- /dev/null
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-argument-parser/patches/0001-install-argument-parser-tool-info.patch
+@@ -0,0 +1,22 @@
++From afdddf3098f0cd0a7340609950df4f9471a12c61 Mon Sep 17 00:00:00 2001
++From: Randy Eckenrode <randy@largeandhighquality.com>
++Date: Sat, 28 Feb 2026 13:32:37 -0500
++Subject: [PATCH] install-argument-parser-tool-info
++
++---
++ Sources/ArgumentParserToolInfo/CMakeLists.txt | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/Sources/ArgumentParserToolInfo/CMakeLists.txt b/Sources/ArgumentParserToolInfo/CMakeLists.txt
++index b82adb7..478f89d 100644
++--- a/Sources/ArgumentParserToolInfo/CMakeLists.txt
+++++ b/Sources/ArgumentParserToolInfo/CMakeLists.txt
++@@ -7,4 +7,5 @@ target_compile_options(ArgumentParserToolInfo PRIVATE
++   $<$<BOOL:${BUILD_TESTING}>:-enable-testing>)
++ 
++ 
+++_install_target(ArgumentParserToolInfo)
++ set_property(GLOBAL APPEND PROPERTY ArgumentParser_EXPORTS ArgumentParserToolInfo)
++-- 
++2.51.2
++
