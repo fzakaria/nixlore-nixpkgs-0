@@ -1,17 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "KristijanZic" <KristijanZic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-gba: 0-unstable-2026-04-20 -> 0-unstable-2026-08-23
-Date: Sun, 30 Aug 2026 12:25:43 +0000
-Message-ID: <557940.r5060810111@nixpkgs.nixlore.dev>
-In-Reply-To: <557940@nixpkgs.nixlore.dev>
-References: <557940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-speed-cli: init at 1.0.8
+Date: Sun, 30 Aug 2026 12:26:41 +0000
+Message-ID: <557843.rc3889359080@nixpkgs.nixlore.dev>
+In-Reply-To: <557843.rc3888489985@nixpkgs.nixlore.dev>
+References: <557843@nixpkgs.nixlore.dev> <557843.rc3888489985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557940#pullrequestreview-5060810111
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557843#discussion_r3889359080
+X-GitHub-Login: KristijanZic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cl/cloudflare-speed-cli/package.nix b/pkgs/by-name/cl/cloudflare-speed-cli/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-zEnl8Xd23RzRzV2VhUUfMPubhT3SnvBpwDo4oNV/x98=";
+> +  };
+> +
+> +  cargoHash = "sha256-2kVzz86g+ctoHSpllB2n+jf1izSgixG0yaUtxWqYXCE=";
+> +
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  doInstallCheck = true;
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Yes, since `buildRustPackage` is based on `mkDerivation` and the versionCheckHook wouldn't run otherwise.
