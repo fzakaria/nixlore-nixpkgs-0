@@ -1,19 +1,17 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tooi: init at 0.27.0; textual-fspicker: init at 1.0.0
-Date: Sun, 30 Aug 2026 22:11:54 +0000
-Message-ID: <557307.r5062026077@nixpkgs.nixlore.dev>
-In-Reply-To: <557307@nixpkgs.nixlore.dev>
-References: <557307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 595.91.07 -> 595.99.02
+Date: Sun, 30 Aug 2026 23:07:20 +0000
+Message-ID: <557149.r5062138261@nixpkgs.nixlore.dev>
+In-Reply-To: <557149@nixpkgs.nixlore.dev>
+References: <557149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557307#pullrequestreview-5062026077
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557149#pullrequestreview-5062138261
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-lgtm
-
-Reviewed-by: kybe236 <kybe236@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
