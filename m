@@ -1,71 +1,111 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] swiftPackages_ng.swift-docc: init at 6.2.4
-Date: Sun, 30 Aug 2026 03:43:13 +0000
-Message-ID: <557896.patch.4914173e34c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] swiftPackages_ng.swift-format: init at 6.2.4
+Date: Sun, 30 Aug 2026 03:43:14 +0000
+Message-ID: <557896.patch.f82fc8a2092b@nixpkgs.nixlore.dev>
 In-Reply-To: <557896@nixpkgs.nixlore.dev>
 References: <557896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/4914173e34c8a3bd46669f4eaffdd6209a170e57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/f82fc8a2092b58b0911bec386a6fe17f0563e860
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/sw/swift-docc/package.nix         | 66 +++++++++++++++++++
- .../compilers/swift_ng/sources-6.2.json       |  6 ++
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-docc/package.nix
+ .../by-name/sw/swift-format/Package.resolved  | 41 +++++++++++++++
+ .../by-name/sw/swift-format/package.nix       | 52 +++++++++++++++++++
+ .../compilers/swift_ng/sources-6.2.json       |  6 +++
+ 3 files changed, 99 insertions(+)
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-format/Package.resolved
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-format/package.nix
 
-diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-docc/package.nix b/pkgs/development/compilers/swift_ng/by-name/sw/swift-docc/package.nix
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-format/Package.resolved b/pkgs/development/compilers/swift_ng/by-name/sw/swift-format/Package.resolved
 new file mode 100644
-index 000000000000..d2adb46a9e1f
+index 000000000000..94c7fd80deef
 --- /dev/null
-+++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-docc/package.nix
-@@ -0,0 +1,66 @@
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-format/Package.resolved
+@@ -0,0 +1,41 @@
++{
++  "pins" : [
++    {
++      "identity" : "swift-argument-parser",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/apple/swift-argument-parser.git",
++      "state" : {
++        "revision" : "6a52f3251125d74daf04fcbd5e6f08a75d074382",
++        "version" : "1.8.2"
++      }
++    },
++    {
++      "identity" : "swift-cmark",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/swiftlang/swift-cmark.git",
++      "state" : {
++        "revision" : "924936d0427cb25a61169739a7660230bffa6ea6",
++        "version" : "0.8.0"
++      }
++    },
++    {
++      "identity" : "swift-markdown",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/apple/swift-markdown.git",
++      "state" : {
++        "revision" : "3c6f9523da3a1ec2fd829673e472d95b8097a3b8",
++        "version" : "0.8.0"
++      }
++    },
++    {
++      "identity" : "swift-syntax",
++      "kind" : "remoteSourceControl",
++      "location" : "https://github.com/swiftlang/swift-syntax.git",
++      "state" : {
++        "branch" : "release/6.2",
++        "revision" : "5a87516fc3dddbd23cb76358eb489915ee86b444"
++      }
++    }
++  ],
++  "version" : 2
++}
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-format/package.nix b/pkgs/development/compilers/swift_ng/by-name/sw/swift-format/package.nix
+new file mode 100644
+index 000000000000..09d6b8c80e97
+--- /dev/null
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-format/package.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
 +  fetchFromGitHub,
 +  fetchSwiftPMDeps,
 +  stdenv,
 +  swift,
-+  swift-docc-render,
 +  swiftpm,
 +  swift_release,
 +  swift_sources,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "swift-docc";
++  pname = "swift-format";
 +  version = swift_release;
 +
 +  src = fetchFromGitHub {
 +    owner = "swiftlang";
-+    repo = "swift-docc";
++    repo = "swift-format";
 +    tag = "swift-${finalAttrs.version}-RELEASE";
-+    inherit (swift_sources.swift-docc) hash;
++    inherit (swift_sources.swift-format) hash;
 +  };
-+
-+  postPatch =
-+    # SignalTests.testTrappingSignal tries to access `/bin/bash`. Replace it with the shell in the stdenv.
-+    ''
-+      substituteInPlace Tests/SwiftDocCUtilitiesTests/SignalTests.swift \
-+        --replace-fail '/bin/bash' ${lib.escapeShellArg stdenv.shell}
-+    '';
 +
 +  strictDeps = true;
 +
 +  swiftpmDeps = fetchSwiftPMDeps {
 +    inherit (finalAttrs) pname version src;
-+    inherit (swift_sources.swift-docc.swiftpmDeps) hash;
-+  };
++    inherit (swift_sources.swift-format.swiftpmDeps) hash;
 +
-+  swiftpmFlags = [
-+    # Otherwise fails to build with `error: module 'SwiftDocC' was not compiled for testing`.
-+    "-Xswiftc"
-+    "-enable-testing"
-+  ];
++    # Upstream doesn’t provide `Package.resolved`.
++    postPatch = ''
++      ln -s ${./Package.resolved} Package.resolved
++    '';
++  };
 +
 +  nativeBuildInputs = [
 +    swift
@@ -74,36 +114,31 @@ index 000000000000..d2adb46a9e1f
 +
 +  doCheck = !stdenv.hostPlatform.isDarwin;
 +
-+  postInstall = ''
-+    mkdir -p "$out/share/docc"
-+    ln -s "${swift-docc-render}/dist" "$out/share/docc/render"
-+  '';
-+
 +  __structuredAttrs = true;
 +
 +  meta = {
-+    description = "Documentation compiler for Swift";
-+    mainProgram = "docc";
-+    homepage = "https://github.com/swiftlang/swift-docc";
++    mainProgram = "swift-format";
++    homepage = "https://github.com/swiftlang/swift-format";
++    description = "Swift code formatter";
 +    platforms = lib.platforms.darwin ++ lib.platforms.linux;
 +    license = lib.licenses.asl20;
 +    teams = [ lib.teams.swift ];
 +  };
 +})
 diff --git a/pkgs/development/compilers/swift_ng/sources-6.2.json b/pkgs/development/compilers/swift_ng/sources-6.2.json
-index 0e1af3664e57..9d1d2acb6835 100644
+index 9d1d2acb6835..6d78b3718f52 100644
 --- a/pkgs/development/compilers/swift_ng/sources-6.2.json
 +++ b/pkgs/development/compilers/swift_ng/sources-6.2.json
-@@ -23,6 +23,12 @@
-   "swift-corelibs-xctest": {
-     "hash": "sha256-BbzY1kZUaHu7O29c8J7xDuelik6lhqmfSSskvvPZ7R4="
+@@ -42,6 +42,12 @@
+   "swift-experimental-string-processing": {
+     "hash": "sha256-WtLLqdvYTmLWSS5q42b8yXFrJcC+dUy4uTuCeIflRFs="
    },
-+  "swift-docc": {
-+    "hash": "sha256-zu70RyYvnfhW3DdovSeLFXTNmdHrhdnSYCN8RisSkt8=",
++  "swift-format": {
++    "hash": "sha256-01lnZFaFAcjWN9Hn0y60gEANz7RbYRvjESysYqB9iSo=",
 +    "swiftpmDeps": {
-+      "hash": "sha256-kJFuNw/pRn2A4UMvGcX3j04Faz44mriSz90u8hLdaZc="
++      "hash": "sha256-UAvKJKEN32FVILwdADqXAZ7opS3Tf3e7Qp+RhD4R4QE="
 +    }
 +  },
-   "swift-docc-render": {
-     "hash": "sha256-uikFKvbjdU2BW3G0hCLah5Dt86DfAJ0etirX2nYVD+8=",
-     "npmDeps": {
+   "swift-foundation": {
+     "hash": "sha256-otE5EGG53zadZVZ0P67rr+4h4x/c3rWWEdZyL23Mxio="
+   },
