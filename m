@@ -1,39 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.beetle-vb: 0-unstable-2026-07-29 -> 0-unstable-2026-08-23
-Date: Sun, 30 Aug 2026 20:07:53 +0000
-Message-ID: <558153.patch.539b14861f52@nixpkgs.nixlore.dev>
-In-Reply-To: <558153@nixpkgs.nixlore.dev>
-References: <558153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-artifact: init at 0.18.0
+Date: Sun, 30 Aug 2026 20:14:42 +0000
+Message-ID: <558152.c5471006850@nixpkgs.nixlore.dev>
+In-Reply-To: <558152@nixpkgs.nixlore.dev>
+References: <558152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558153/commits/539b14861f523219e1bf4978fc1e136293113106
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558152#issuecomment-5471006850
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/beetle-vb.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/emulators/libretro/cores/beetle-vb.nix b/pkgs/applications/emulators/libretro/cores/beetle-vb.nix
-index 8b6052e8ba0a..4bcdb8c68117 100644
---- a/pkgs/applications/emulators/libretro/cores/beetle-vb.nix
-+++ b/pkgs/applications/emulators/libretro/cores/beetle-vb.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "mednafen-vb";
--  version = "0-unstable-2026-07-29";
-+  version = "0-unstable-2026-08-23";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "beetle-vb-libretro";
--    rev = "3f53a40bf8aa18777514fd4b220960427e312a3f";
--    hash = "sha256-mIgLMgJnoGmlWSS6Z4x5GfJGV5fZxqFtLT5BdI+rgaI=";
-+    rev = "83ed42608601fb7b01d41e4f8fb2007a37b8c84e";
-+    hash = "sha256-ctjoQHdrZdb0QVxEpcsfhbqYrNp5R8oaC6xNrYxBG7g=";
-   };
- 
-   makefile = "Makefile";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`68950db`](https://github.com/Defelo/nixpkgs-review-gha/commit/68950db703497056a47fa6b7fd7e54238638ca3f))
+
+Command: `nixpkgs-review pr 558152`
+Commit: [`e8e30fafe594943867941de7bab124a436078364`](https://github.com/NixOS/nixpkgs/commit/e8e30fafe594943867941de7bab124a436078364) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e8e30fafe594943867941de7bab124a436078364..pull/558152/head))
+Merge: [`29454a5f2051a061a1b780874d9d5b6ed92a9536`](https://github.com/NixOS/nixpkgs/commit/29454a5f2051a061a1b780874d9d5b6ed92a9536)
+
+Triggered by @Defelo (41747605)
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/33332230626/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/ajpkyjr50h3pqx528pipw3pma9x0cj6l-radicle-artifact-0.18.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/y0b35nh9l4yxlapifda3wypng5h6hszp-radicle-artifact-0.18.0
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- radicle-artifact
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- radicle-artifact
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- radicle-artifact
