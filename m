@@ -1,25 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] loops-server: init at 1.0.0-beta.14; nixos/loops-server: init
-Date: Sun, 30 Aug 2026 18:00:36 +0000
-Message-ID: <548899.rc3890115623@nixpkgs.nixlore.dev>
-In-Reply-To: <548899.rc3877338534@nixpkgs.nixlore.dev>
-References: <548899@nixpkgs.nixlore.dev> <548899.rc3877338534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/geoclue2: RFC 42 compliance
+Date: Sun, 30 Aug 2026 19:25:48 +0000
+Message-ID: <548689.c5470768880@nixpkgs.nixlore.dev>
+In-Reply-To: <548689@nixpkgs.nixlore.dev>
+References: <548689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548899#discussion_r3890115623
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548689#issuecomment-5470768880
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/loops-server/disable-hardcoded-https.patch b/pkgs/by-name/lo/loops-server/disable-hardcoded-https.patch
-> @@ -0,0 +1,12 @@
-> +--- a/app/Providers/AppServiceProvider.php
-> ++++ b/app/Providers/AppServiceProvider.php
-> +@@ -155,6 +155,8 @@ class AppServiceProvider extends ServiceProvider
-> + 
-> +     protected function configureSecureUrls()
-> +     {
-> +-        URL::forceHttps(true);
-
-also referenced upstream pull request
+@HeitorAugustoLN any chance we can get this over the finish line? Anything else I need to take care of before we can do so?
