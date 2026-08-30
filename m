@@ -1,13 +1,13 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vscode: 1.133.0 -> 1.135.0
-Date: Sun, 30 Aug 2026 19:11:31 +0000
-Message-ID: <556867.rc3890276054@nixpkgs.nixlore.dev>
+Date: Sun, 30 Aug 2026 19:35:10 +0000
+Message-ID: <556867.rc3890330697@nixpkgs.nixlore.dev>
 In-Reply-To: <556867.rc3888437328@nixpkgs.nixlore.dev>
 References: <556867@nixpkgs.nixlore.dev> <556867.rc3888437328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556867#discussion_r3890276054
-X-GitHub-Login: yuannan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556867#discussion_r3890330697
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +      x86_64-linux = "sha256-kzYXAHn1J/HKYtrTmUewINsGvT6Mrn4eYJe+pZTzdzM=";
 >        aarch64-linux = "sha256-1u5D2VoiULvHrs1GdWJGXlCvzHXwvrQGltla0IyqfXo=";
 
-how? I used the update script?
+Not sure why it didn't work when you tried it, then. Since 1.135.0 is now out, I've just pushed that to your branch. Still building.
