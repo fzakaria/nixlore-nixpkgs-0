@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport to release-26.05] {hister,nixos/hister,nixosTests.hister}: init at 0.17.0
-Date: Fri, 28 Aug 2026 18:18:55 +0000
-Message-ID: <552601.merged.1787941135@nixpkgs.nixlore.dev>
-In-Reply-To: <552601@nixpkgs.nixlore.dev>
-References: <552601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aks-mcp-server: fix darwin tests
+Date: Sun, 30 Aug 2026 19:25:49 +0000
+Message-ID: <552659.c5470768934@nixpkgs.nixlore.dev>
+In-Reply-To: <552659@nixpkgs.nixlore.dev>
+References: <552659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552601
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552659#issuecomment-5470768934
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as f6107e546a5012172d93e79f1f7950da02ad798f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7484
