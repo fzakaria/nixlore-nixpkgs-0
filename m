@@ -1,21 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fileseq: init at 3.4.1
-Date: Sun, 30 Aug 2026 07:17:20 +0000
-Message-ID: <557607.r5060200987@nixpkgs.nixlore.dev>
-In-Reply-To: <557607@nixpkgs.nixlore.dev>
-References: <557607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adscan: 11.1.0 -> 11.2.0
+Date: Sun, 30 Aug 2026 07:17:59 +0000
+Message-ID: <557895.merged.1788074279@nixpkgs.nixlore.dev>
+In-Reply-To: <557895@nixpkgs.nixlore.dev>
+References: <557895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557607#pullrequestreview-5060200987
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557895
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-- Diff LGTM
-- Verified that all of `python3{13,14}Packages.fileseq` build
-- Verified basic functionality of both packages via usage examples in [`README.md`](https://github.com/justinfx/fileseq/blob/7f13edeb0a98d3fd8b7af8d9c33eae08345555be/README.md#framesets)
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Merged into master as e2491a9931d66342a3cf81d726833bf24cb70e1e.
