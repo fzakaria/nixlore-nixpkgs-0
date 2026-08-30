@@ -1,57 +1,54 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.dissononce: modernize
-Date: Sun, 30 Aug 2026 12:42:28 +0000
-Message-ID: <558009.patch.1036adb068cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.dissononce: use pytestCheckHook
+Date: Sun, 30 Aug 2026 12:42:29 +0000
+Message-ID: <558009.patch.2264e8d10ce9@nixpkgs.nixlore.dev>
 In-Reply-To: <558009@nixpkgs.nixlore.dev>
 References: <558009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558009/commits/1036adb068cc3df1971c86464c4fa1ab93cdce5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558009/commits/2264e8d10ce9e19106683dc67637f70f96a1277d
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dissononce/default.nix            | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ .../python-modules/dissononce/default.nix           | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/dissononce/default.nix b/pkgs/development/python-modules/dissononce/default.nix
-index 65426aa0eedf..66ecae426565 100644
+index 66ecae426565..271244054cbb 100644
 --- a/pkgs/development/python-modules/dissononce/default.nix
 +++ b/pkgs/development/python-modules/dissononce/default.nix
-@@ -8,16 +8,18 @@
+@@ -3,7 +3,8 @@
+   fetchFromGitHub,
+   lib,
+   setuptools,
+-  pytest,
++  pytestCheckHook,
++  writableTmpDirAsHomeHook,
+   cryptography,
    transitions,
  }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "dissononce";
-   version = "0.34.3";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "tgalal";
-     repo = "dissononce";
--    rev = version;
--    sha256 = "0hn64qfr0d5npmza6rjyxwwp12k2z2y1ma40zpl104ghac6g3mbs";
-+    tag = finalAttrs.version;
-+    hash = "sha256-etXxDFPwERDo/YCoGrz4YopwOe9eZqN+vbY0kB0mxkI=";
-   };
+@@ -24,16 +25,16 @@ buildPythonPackage (finalAttrs: {
  
    build-system = [ setuptools ];
-@@ -32,9 +34,11 @@ buildPythonPackage rec {
+ 
+-  nativeCheckInputs = [ pytest ];
+-  checkPhase = ''
+-    HOME=$(mktemp -d) py.test tests/
+-  '';
+-
+   dependencies = [
+     cryptography
      transitions
    ];
  
-+  pythonImportsCheck = [ "dissononce" ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    writableTmpDirAsHomeHook
++  ];
 +
+   pythonImportsCheck = [ "dissononce" ];
+ 
    meta = {
-     homepage = "https://pypi.org/project/dissononce/";
-     license = lib.licenses.mit;
-     description = "Python implementation for Noise Protocol Framework";
-   };
--}
-+})
