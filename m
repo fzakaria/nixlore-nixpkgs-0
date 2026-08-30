@@ -1,39 +1,40 @@
 From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/20] alda: use gradle_8
-Date: Sun, 30 Aug 2026 20:45:33 +0000
-Message-ID: <558158.patch.fa0f5f6b8a6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/20] gradle-dependency-tree-diff: use gradle_8
+Date: Sun, 30 Aug 2026 20:45:34 +0000
+Message-ID: <558158.patch.6450e7c321a0@nixpkgs.nixlore.dev>
 In-Reply-To: <558158@nixpkgs.nixlore.dev>
 References: <558158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558158/commits/fa0f5f6b8a6a2717cdfde2518c88517dc7348d4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558158/commits/6450e7c321a09aa5e3b8a6b11b8f2e9e36f69c16
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/alda/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/gr/gradle-dependency-tree-diff/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/al/alda/package.nix b/pkgs/by-name/al/alda/package.nix
-index 6e45ac10679a..0722e68834d8 100644
---- a/pkgs/by-name/al/alda/package.nix
-+++ b/pkgs/by-name/al/alda/package.nix
-@@ -3,12 +3,15 @@
+diff --git a/pkgs/by-name/gr/gradle-dependency-tree-diff/package.nix b/pkgs/by-name/gr/gradle-dependency-tree-diff/package.nix
+index de985749a48c..6c76b14209d1 100644
+--- a/pkgs/by-name/gr/gradle-dependency-tree-diff/package.nix
++++ b/pkgs/by-name/gr/gradle-dependency-tree-diff/package.nix
+@@ -2,12 +2,16 @@
+   lib,
    stdenv,
    fetchFromGitHub,
-   buildGoModule,
 -  gradle,
 +  gradle_8,
-   makeWrapper,
-   jre,
-   symlinkJoin,
+   makeBinaryWrapper,
+   jre_headless,
+   zulu11,
+   nix-update-script,
  }:
- let
++let
 +  # "Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0."
 +  gradle = gradle_8;
-+
-   pname = "alda";
-   version = "2.3.2";
-   src = fetchFromGitHub {
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gradle-dependency-tree-diff";
+   version = "1.2.1";
