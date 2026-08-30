@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/hddtemp: fix start script to work with strictShellChecks enabled
-Date: Sun, 30 Aug 2026 09:53:34 +0000
-Message-ID: <469112.merged.1788083614@nixpkgs.nixlore.dev>
-In-Reply-To: <469112@nixpkgs.nixlore.dev>
-References: <469112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/jellyfin: Add more lockdown options
+Date: Sun, 30 Aug 2026 16:16:26 +0000
+Message-ID: <469282.c5469822720@nixpkgs.nixlore.dev>
+In-Reply-To: <469282@nixpkgs.nixlore.dev>
+References: <469282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469112
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469282#issuecomment-5469822720
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a32bc71d1a14491dc0845332c7cee4e175a91f09.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/jellyfin-cuda-nixos-unable-to-transcode/79830/4
