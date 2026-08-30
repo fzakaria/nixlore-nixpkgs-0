@@ -1,19 +1,21 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.ha_mcp_tools: Add ha-mcp Python module as explicit dependency
-Date: Sun, 30 Aug 2026 17:15:36 +0000
-Message-ID: <557702.r5061427505@nixpkgs.nixlore.dev>
-In-Reply-To: <557702@nixpkgs.nixlore.dev>
-References: <557702@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nextcloud: lack of redis module in nextcloud-occ
+Date: Sun, 30 Aug 2026 17:24:53 +0000
+Message-ID: <558003.c5470172527@nixpkgs.nixlore.dev>
+In-Reply-To: <558003@nixpkgs.nixlore.dev>
+References: <558003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557702#pullrequestreview-5061427505
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558003#issuecomment-5470172527
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Of course it would be amazing to fix it upstream if it's broken but meanwhile we do not have working exapps in nixos.
 
-Approved automatically on behalf of @JamieMagee (1358764) following the successful run of `nixpkgs-review` ([Logs](https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/33324625383/attempts/1))
+I'm sorry, but I don't follow.
 
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+Anyways, if we start throwing PHP binaries of PHP services into systemPackages, we'll start breaking everyone who has >1 of these services on a NixOS system (yes, it might be debatable if you _want_ it, but it's a needless breakage nonetheless).
+
+I guess what we should do is append `${phpPackage}/bin` to the PATH of nextcloud-occ itself?
