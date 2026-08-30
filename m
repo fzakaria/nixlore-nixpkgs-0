@@ -1,12 +1,12 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] swipeaerospace: remove obsolete Swift constructs
-Date: Sun, 30 Aug 2026 03:43:50 +0000
-Message-ID: <557896.patch.a62b12e78d96@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] vzvm: remove obsolete Swift constructs
+Date: Sun, 30 Aug 2026 03:43:51 +0000
+Message-ID: <557896.patch.ddcccf79ca3c@nixpkgs.nixlore.dev>
 In-Reply-To: <557896@nixpkgs.nixlore.dev>
 References: <557896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/a62b12e78d96eb8e9d6497cc8116c6bea09d9acd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/ddcccf79ca3c681735d99fdc259f639447107400
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 The new Swift packaging no longer requires using a custom stdenv.
 ---
- pkgs/by-name/sw/swipeaerospace/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/vz/vzvm/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sw/swipeaerospace/package.nix b/pkgs/by-name/sw/swipeaerospace/package.nix
-index d4266145e591..f4cb8edd4a8c 100644
---- a/pkgs/by-name/sw/swipeaerospace/package.nix
-+++ b/pkgs/by-name/sw/swipeaerospace/package.nix
-@@ -4,12 +4,11 @@
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/vz/vzvm/package.nix b/pkgs/by-name/vz/vzvm/package.nix
+index 1d977008a91d..0dd81712992d 100644
+--- a/pkgs/by-name/vz/vzvm/package.nix
++++ b/pkgs/by-name/vz/vzvm/package.nix
+@@ -2,12 +2,12 @@
    lib,
-   nix-update-script,
--  swiftPackages,
+   fetchFromGitHub,
+   darwin,
 +  stdenv,
-+  swift,
+   swift,
+-  swiftPackages,
+   nix-update-script,
  }:
  
- let
--  inherit (swiftPackages) stdenv swift;
--
-   blueSocket = stdenv.mkDerivation (finalAttrs: {
-     pname = "blue-socket";
-     version = "2.0.4";
+-swiftPackages.stdenv.mkDerivation (finalAttrs: {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "vzvm";
+   version = "1.0.0";
+ 
