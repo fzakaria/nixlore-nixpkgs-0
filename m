@@ -1,33 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Richienb" <Richienb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafanaPlugins.grafana-lokiexplore-app: 2.5.1 -> 2.5.2
-Date: Sun, 30 Aug 2026 15:14:16 +0000
-Message-ID: <558079.patch.8c5534b6c9c4@nixpkgs.nixlore.dev>
-In-Reply-To: <558079@nixpkgs.nixlore.dev>
-References: <558079@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_vampire_5.0.1_=E2=86=92_5.1.0?=
+Date: Sun, 30 Aug 2026 15:14:39 +0000
+Message-ID: <558080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558079/commits/8c5534b6c9c4db3b3df9fdd8cdd389501c754ad9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558080
+X-GitHub-Login: Richienb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../grafana/plugins/grafana-lokiexplore-app/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
-index 9c4646ef6f14..f9b7fa3653a1 100644
---- a/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-lokiexplore-app/default.nix
-@@ -2,8 +2,8 @@
- 
- grafanaPlugin {
-   pname = "grafana-lokiexplore-app";
--  version = "2.5.1";
--  zipHash = "sha256-EyqM+XrmRnoI80t8d2AmUuCX/eAOOek+yU0GCwOWQno=";
-+  version = "2.5.2";
-+  zipHash = "sha256-MVqubd7CpUhUeFahvYhGUVB9ouGC81gZGYg3n2Ui0F0=";
-   meta = {
-     description = "Browse Loki logs without the need for writing complex queries";
-     license = lib.licenses.agpl3Only;
+- Unstable (26.11)
+
+### Package name
+
+vampire
+
+### Upstream version
+
+5.1.0
+
+### Nixpkgs version
+
+5.0.1
+
+### Changelog
+
+https://github.com/vprover/vampire/releases/tag/v5.1.0
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@sempiternal-aurora 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/558080
