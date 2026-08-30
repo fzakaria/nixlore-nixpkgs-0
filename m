@@ -1,18 +1,25 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mongoc_2: init at 2.6.0
-Date: Tue, 16 Jun 2026 22:20:36 +0000
-Message-ID: <411219.rc3424374413@nixpkgs.nixlore.dev>
+Date: Sun, 30 Aug 2026 01:46:08 +0000
+Message-ID: <411219.rc3888194193@nixpkgs.nixlore.dev>
 In-Reply-To: <411219.patch.6b44af083372@nixpkgs.nixlore.dev>
 References: <411219@nixpkgs.nixlore.dev> <411219.patch.6b44af083372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411219#discussion_r3424374413
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411219#discussion_r3888194193
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260616222036.Sgkr4TtA77-7B6mlR_2kKy9wPhW27J-JTqJIcIr2gRE@z>
+Message-ID: <20260830014608.-3o8gXf5jDT10RDxX-Ur7ApgRtwzCXpwh5KJiFcYgnQ@z>
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> diff --git a/pkgs/by-name/mo/mongoc/package.nix b/pkgs/by-name/mo/mongoc/package.nix
+> @@ -10,19 +10,25 @@
+>    icu,
+>    cyrus_sasl,
+>    snappy,
+> +  nix-update-script,
+> +  version ? "1.30.8",
+> +  hash ? "sha256-gdng/aVri59LkHTX+CZqSa9rQ/29EAai3DPXsWm+4HM=",
 
-I would rather do this as an override or inheriting almost everything from mongoc inside by-name, we are moving away from all-packages.nix file
+I would rather move this file to a generic.nix file and make both packages import from it, so that we do not rely here on the fallback values.
