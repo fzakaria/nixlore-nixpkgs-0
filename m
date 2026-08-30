@@ -1,51 +1,50 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.appnope: 0.1.4 -> 1.0.0
-Date: Sun, 30 Aug 2026 02:18:52 +0000
-Message-ID: <557883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.appnope: 0.1.4 -> 1.0.0
+Date: Sun, 30 Aug 2026 02:18:53 +0000
+Message-ID: <557883.patch.7adb46d17376@nixpkgs.nixlore.dev>
+In-Reply-To: <557883@nixpkgs.nixlore.dev>
+References: <557883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557883/commits/7adb46d173764051df2a9bbf6cfc1f3e7aedd45b
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/minrk/appnope/compare/0.1.4...1.0.0
-
-Only real difference to the code is a switch from setuptools to pyproject + hatchling.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/557883
-base-commit: 31ec35835542b62f5a0f6a8cc9499d26e7a9463f
+ pkgs/development/python-modules/appnope/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/appnope/default.nix b/pkgs/development/python-modules/appnope/default.nix
+index 12e720eb3618..f647b3834520 100644
+--- a/pkgs/development/python-modules/appnope/default.nix
++++ b/pkgs/development/python-modules/appnope/default.nix
+@@ -2,23 +2,23 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  setuptools,
++  hatchling,
+   pytestCheckHook,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "appnope";
+-  version = "0.1.4";
++  version = "1.0.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "minrk";
+     repo = "appnope";
+     tag = finalAttrs.version;
+-    hash = "sha256-We7sZKVbQFIMdZpS+VMdi0RH1O/qtFNrfJNg/98tO5A=";
++    hash = "sha256-saJ68R4zdquTWWT/QuWZk6oQhcx3R+AmVBYt/NmFtyM=";
+   };
+ 
+-  build-system = [ setuptools ];
++  build-system = [ hatchling ];
+ 
+   checkInputs = [ pytestCheckHook ];
+ 
