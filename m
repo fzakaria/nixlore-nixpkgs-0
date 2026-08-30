@@ -1,12 +1,12 @@
 From: "1sixth" <1sixth@azc.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] mcp-victoriametrics: init at 1.20.2
-Date: Sun, 30 Aug 2026 14:19:26 +0000
-Message-ID: <558054.patch.eb9aeb48214d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] mcp-victorialogs: init at 1.9.0
+Date: Sun, 30 Aug 2026 14:19:27 +0000
+Message-ID: <558054.patch.0c100efbde24@nixpkgs.nixlore.dev>
 In-Reply-To: <558054@nixpkgs.nixlore.dev>
 References: <558054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558054/commits/eb9aeb48214d9a3c70c61cdfaf300f568d3a5b5c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558054/commits/0c100efbde242dfaa6d92501ab21fe1d68a348ae
 X-GitHub-Login: 1sixth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,15 +14,15 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (gpt-5.6-sol)
 ---
- .../mc/mcp-victoriametrics/package.nix        | 64 +++++++++++++++++++
+ pkgs/by-name/mc/mcp-victorialogs/package.nix | 64 ++++++++++++++++++++
  1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/mc/mcp-victoriametrics/package.nix
+ create mode 100644 pkgs/by-name/mc/mcp-victorialogs/package.nix
 
-diff --git a/pkgs/by-name/mc/mcp-victoriametrics/package.nix b/pkgs/by-name/mc/mcp-victoriametrics/package.nix
+diff --git a/pkgs/by-name/mc/mcp-victorialogs/package.nix b/pkgs/by-name/mc/mcp-victorialogs/package.nix
 new file mode 100644
-index 000000000000..fca0ecb3caa5
+index 000000000000..94bdac10f455
 --- /dev/null
-+++ b/pkgs/by-name/mc/mcp-victoriametrics/package.nix
++++ b/pkgs/by-name/mc/mcp-victorialogs/package.nix
 @@ -0,0 +1,64 @@
 +{
 +  lib,
@@ -35,23 +35,23 @@ index 000000000000..fca0ecb3caa5
 +}:
 +
 +buildGoModule (finalAttrs: {
-+  pname = "mcp-victoriametrics";
-+  version = "1.20.2";
++  pname = "mcp-victorialogs";
++  version = "1.9.0";
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "VictoriaMetrics";
-+    repo = "mcp-victoriametrics";
++    repo = "mcp-victorialogs";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7kN7qwsvTL0scfBxMO/nrvikiysUxPY8nSFkhJsgGDM=";
++    hash = "sha256-esfd6Eg1j2BCgee1T5tiIdSPWVEBqhI4UGDKRFYyn3s=";
 +  };
 +
 +  vendorHash = null;
 +
 +  env.CGO_ENABLED = 0;
 +
-+  subPackages = [ "cmd/mcp-victoriametrics/..." ];
++  subPackages = [ "cmd/mcp-victorialogs/..." ];
 +
 +  ldflags = [
 +    "-s"
@@ -60,10 +60,10 @@ index 000000000000..fca0ecb3caa5
 +  ];
 +
 +  npmDeps = fetchNpmDeps {
-+    name = "mcp-victoriametrics-${finalAttrs.version}-npm-deps";
++    name = "mcp-victorialogs-${finalAttrs.version}-npm-deps";
 +    inherit (finalAttrs) src;
 +    sourceRoot = "${finalAttrs.src.name}/web";
-+    hash = "sha256-Q6Ljqtbwz0pEvUcz8keps8Nr8xzOUusW0zBZq1mkz/Q=";
++    hash = "sha256-B8kEHH7vv1Mp1gLwsFLaFkUyNZsq2ZZHH9U6+a7JlOA=";
 +  };
 +
 +  npmRoot = "web";
@@ -80,11 +80,11 @@ index 000000000000..fca0ecb3caa5
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "MCP server for VictoriaMetrics";
-+    homepage = "https://github.com/VictoriaMetrics/mcp-victoriametrics";
-+    changelog = "https://github.com/VictoriaMetrics/mcp-victoriametrics/releases/tag/${finalAttrs.src.tag}";
++    description = "MCP server for VictoriaLogs";
++    homepage = "https://github.com/VictoriaMetrics/mcp-victorialogs";
++    changelog = "https://github.com/VictoriaMetrics/mcp-victorialogs/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.asl20;
 +    maintainers = [ lib.maintainers._1sixth ];
-+    mainProgram = "mcp-victoriametrics";
++    mainProgram = "mcp-victorialogs";
 +  };
 +})
