@@ -1,10 +1,12 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fleet: 4.82.2 -> 4.90.1
-Date: Sun, 30 Aug 2026 21:10:43 +0000
-Message-ID: <558165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fleet: 4.82.2 -> 4.90.1
+Date: Sun, 30 Aug 2026 21:10:44 +0000
+Message-ID: <558165.patch.8df4de7e8ec3@nixpkgs.nixlore.dev>
+In-Reply-To: <558165@nixpkgs.nixlore.dev>
+References: <558165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558165/commits/8df4de7e8ec33956375a6d3239514a667688d641
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,54 +17,44 @@ https://github.com/fleetdm/fleet/blob/v4.90.1/CHANGELOG.md
 Fixes CVE-2026-46371, CVE-2026-54245, CVE-2026-41262, CVE-2026-48786 and CVE-2026-46370.
 
 Fixes https://github.com/NixOS/nixpkgs/issues/558159
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 558165`
-Commit: `8df4de7e8ec33956375a6d3239514a667688d641`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/fl/fleet/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-  :white_check_mark: 2 packages built:
-
-- fleet
-- fleetctl
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/558165
-base-commit: e5b84e91c5173f29f191b2e3638a0fccdecdc24f
+diff --git a/pkgs/by-name/fl/fleet/package.nix b/pkgs/by-name/fl/fleet/package.nix
+index 2f9690c51367..e9eb12a5d4e3 100644
+--- a/pkgs/by-name/fl/fleet/package.nix
++++ b/pkgs/by-name/fl/fleet/package.nix
+@@ -12,12 +12,12 @@
+ }:
+ let
+   pname = "fleet";
+-  version = "4.82.2";
++  version = "4.90.1";
+   src = fetchFromGitHub {
+     owner = "fleetdm";
+     repo = "fleet";
+     tag = "fleet-v${version}";
+-    hash = "sha256-Cbn7phhaDcpYm3nV8nLb/2QVQl9mhsRfHa6GG59MNcA=";
++    hash = "sha256-yD1snjDI5AAnHmnbpAUhtRx7ayPyqn9Tqv84p5W3SV4=";
+   };
+ 
+   frontend = stdenvNoCC.mkDerivation {
+@@ -32,7 +32,7 @@ let
+ 
+     yarnOfflineCache = fetchYarnDeps {
+       yarnLock = src + "/yarn.lock";
+-      hash = "sha256-2gTV42OVgeH35rOrOgXiop+DGWtq2PpHqKY4mFblbAs=";
++      hash = "sha256-OVXnPUQOr8KQYNthE8RzPV9IoQH8pxXHqjgTy7ymW/k=";
+     };
+ 
+     NODE_ENV = "production";
+@@ -54,7 +54,7 @@ in
+ buildGoModule (finalAttrs: {
+   inherit pname version src;
+ 
+-  vendorHash = "sha256-hgo+j2+gE0ArGRRvxC/0jcpv0Bp3hvBRO7Wl+9xl8io=";
++  vendorHash = "sha256-1IGhOxzrQAyZu9a4HUvdN0MV5x8WnWMcFQejwy5WF1c=";
+ 
+   subPackages = [
+     "cmd/fleet"
