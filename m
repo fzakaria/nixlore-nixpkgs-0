@@ -1,49 +1,90 @@
-From: "mhdask" <mhdask@users.noreply.github.com>
+From: "mdask" <me@mdask.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fast-depends: init at 3.0.7
-Date: Sun, 30 Aug 2026 14:06:30 +0000
-Message-ID: <558048@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.fast-depends: init at 3.0.7
+Date: Sun, 30 Aug 2026 14:06:31 +0000
+Message-ID: <558048.patch.91d0c3c67c12@nixpkgs.nixlore.dev>
+In-Reply-To: <558048@nixpkgs.nixlore.dev>
+References: <558048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558048/commits/91d0c3c67c126f3b283b70c4699e10117f40b4cb
 X-GitHub-Login: mhdask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding fast-depends python package
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Sonnet 5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558048
-base-commit: 9ae7f5c6689dfc5bbd19d69a91fc5ce41ce45367
+ .../python-modules/fast-depends/default.nix   | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fast-depends/default.nix
+
+diff --git a/pkgs/development/python-modules/fast-depends/default.nix b/pkgs/development/python-modules/fast-depends/default.nix
+new file mode 100644
+index 000000000000..d79409dc722f
+--- /dev/null
++++ b/pkgs/development/python-modules/fast-depends/default.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildPythonPackage,
++  uv-build,
++  anyio,
++  typing-extensions,
++  pydantic,
++  pytestCheckHook,
++  dirty-equals,
++}:
++buildPythonPackage (finalAttrs: {
++  pname = "fast-depends";
++  version = "3.0.7";
++  pyproject = true;
++  __structuredAttrs = true;
++  src = fetchFromGitHub {
++    owner = "Lancetnik";
++    repo = "FastDepends";
++    tag = finalAttrs.version;
++    hash = "sha256-AjQS7aqz0/CojwHlyD6ZU575SdhxGcaA6unE62gzxnE=";
++  };
++
++  dependencies = [
++    anyio
++    typing-extensions
++  ];
++
++  build-system = [ uv-build ];
++
++  optional-dependencies = {
++    pydantic = [ pydantic ];
++  };
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    dirty-equals
++  ]
++  ++ finalAttrs.passthru.optional-dependencies.pydantic;
++
++  pythonImportsCheck = [ "fast_depends" ];
++
++  meta = {
++    description = "Dependency injection system extracted from FastAPI, with async and sync support";
++    homepage = "https://github.com/Lancetnik/FastDepends";
++    changelog = "https://github.com/Lancetnik/FastDepends/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ mhdask ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 28cdeb8e54ac..50a87c278dc2 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5872,6 +5872,8 @@ self: super: with self; {
+ 
+   fast-colorthief = callPackage ../development/python-modules/fast-colorthief { };
+ 
++  fast-depends = callPackage ../development/python-modules/fast-depends { };
++
+   fast-histogram = callPackage ../development/python-modules/fast-histogram { };
+ 
+   fast-query-parsers = callPackage ../development/python-modules/fast-query-parsers { };
