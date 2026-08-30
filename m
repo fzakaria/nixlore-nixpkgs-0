@@ -1,50 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tideways-daemon: 1.18.2 -> 1.18.6
-Date: Sun, 30 Aug 2026 15:54:19 +0000
-Message-ID: <558090.patch.75acf72a3d7a@nixpkgs.nixlore.dev>
-In-Reply-To: <558090@nixpkgs.nixlore.dev>
-References: <558090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/systemd-timesyncd-nscd-dnssec: bind tinydns to loopback
+Date: Sun, 30 Aug 2026 15:54:26 +0000
+Message-ID: <558091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558090/commits/75acf72a3d7a0b3a97c0823d8b07686f6facd758
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558091
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tideways-daemon/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Nothing orders tinydns.service after network-addresses-eth1.service, so
+tinydns could start before eth1's address was assigned and fail with
+"unable to bind UDP socket".
 
-diff --git a/pkgs/by-name/ti/tideways-daemon/package.nix b/pkgs/by-name/ti/tideways-daemon/package.nix
-index 876e32c8da87..d9dcff49b70c 100644
---- a/pkgs/by-name/ti/tideways-daemon/package.nix
-+++ b/pkgs/by-name/ti/tideways-daemon/package.nix
-@@ -10,7 +10,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "tideways-daemon";
--  version = "1.18.2";
-+  version = "1.18.6";
- 
-   src =
-     finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system}
-@@ -28,15 +28,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     sources = {
-       "x86_64-linux" = fetchurl {
-         url = "https://tideways.s3.amazonaws.com/daemon/${finalAttrs.version}/tideways-daemon_linux_amd64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-34SvkbUTm8ngMqqzeDd7waHg1w6eJlNpTqHGEnWsc/s=";
-+        hash = "sha256-4a4DwFpjWJ9UtL5DR1Djln1DtMkkgYgvVgj5PiQLlXQ=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://tideways.s3.amazonaws.com/daemon/${finalAttrs.version}/tideways-daemon_linux_aarch64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-tz+VtJ3G5X63mp2gy8zGSvxzY9aN07goGyToyIZkUXk=";
-+        hash = "sha256-Yq9OlFByYRhq3L3XRtDhOtXouglyWjp4HY2JG1LJ4pE=";
-       };
-       "aarch64-darwin" = fetchurl {
-         url = "https://tideways.s3.amazonaws.com/daemon/${finalAttrs.version}/tideways-daemon_macos_arm64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-MYHDrZtHuKGi3QGsxW8ZWZDZaUEuqcfRVBZV4jjGk44=";
-+        hash = "sha256-rbl24OuOa0imdhfyK+xF7gEVKhzKyJx83KQ5sUUfEZg=";
-       };
-     };
-     updateScript = "${
+Assisted-by: Claude:claude-fable-5
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558091
+base-commit: 06b8d70058d7a3e29caeecd0285e107841436436
