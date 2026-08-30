@@ -1,19 +1,27 @@
-From: "orzklv" <orzklv@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] e-imzo: add disable-startup option
-Date: Thu, 27 Aug 2026 12:18:40 +0000
-Message-ID: <541835.c5439018951@nixpkgs.nixlore.dev>
-In-Reply-To: <541835@nixpkgs.nixlore.dev>
-References: <541835@nixpkgs.nixlore.dev>
+Date: Sun, 30 Aug 2026 11:06:35 +0000
+Message-ID: <541835.rc3889184195@nixpkgs.nixlore.dev>
+In-Reply-To: <541835.patch.1906a49dc2c6@nixpkgs.nixlore.dev>
+References: <541835@nixpkgs.nixlore.dev> <541835.patch.1906a49dc2c6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541835#issuecomment-5439018951
-X-GitHub-Login: orzklv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541835#discussion_r3889184195
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is that a standard usecase to use e-imzo-manager?
+> diff --git a/nixos/modules/services/security/e-imzo.nix b/nixos/modules/services/security/e-imzo.nix
+> @@ -22,17 +26,17 @@ in
+> [...]
+>  
+> -      after = [
+> +      wants = [
+>          "network-online.target"
+>          "graphical.target"
+>        ];
+> -      wants = [
+> +      after = lib.optionals cfg.autostart [
 
-When we were developing [E-IMZO Manager](https://git.oss.uzinfocom.uz/xinux/e-imzo-manager), we expected the service to be on all of the time. However, later we added a way for users to turn the user service on whenever they need after what, we decided to add option to disable auto-startup. 
-
-Btw, thank you for auostart, really appreciated @SuperSandro2000! Resolved the issues.
+Even if not auto-started, it should still be started after these targets, no? I think just unsetting `wantedBy` should be enough.
