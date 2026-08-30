@@ -1,29 +1,51 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] various: gnome-circle 2026-08-29 updates
-Date: Sun, 30 Aug 2026 12:18:40 +0000
-Message-ID: <557740.rc3889341431@nixpkgs.nixlore.dev>
-In-Reply-To: <557740.rc3887826538@nixpkgs.nixlore.dev>
-References: <557740@nixpkgs.nixlore.dev> <557740.rc3887826538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cookies: migrate to pyproject
+Date: Sun, 30 Aug 2026 12:18:51 +0000
+Message-ID: <557995.c5468638921@nixpkgs.nixlore.dev>
+In-Reply-To: <557995@nixpkgs.nixlore.dev>
+References: <557995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557740#discussion_r3889341431
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557995#issuecomment-5468638921
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ea/eartag/package.nix b/pkgs/by-name/ea/eartag/package.nix
-> @@ -78,20 +78,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
-> [...]
->  
->    meta = {
->      homepage = "https://gitlab.gnome.org/World/eartag";
->      description = "Simple music tag editor";
->      changelog = "https://gitlab.gnome.org/World/eartag/-/releases/${finalAttrs.version}";
-> -    # This seems to be using ICU license but we're flagging it to MIT license
-> -    # since ICU license is a modified version of MIT and to prevent it from
-> -    # being incorrectly identified as unfree software.
+## :white_check_mark: `nixpkgs-review` result
 
-> It's not really part of the version bump. The license has been updated with [gitlab.gnome.org/World/eartag/-/commit/c13ac6d1c141655d862a1c9e8960cdb3972e0c50](https://gitlab.gnome.org/World/eartag/-/commit/c13ac6d1c141655d862a1c9e8960cdb3972e0c50) over 2 years ago.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
 
-Good, thanks for catching this. If so, to further emphasize this is not part of the version bump, fix the license in a commit that is prior to the version bump.
+Command: `nixpkgs-review pr 557995`
+Commit: [`58a7dc17238049501479db44987bd019238d2198`](https://github.com/NixOS/nixpkgs/commit/58a7dc17238049501479db44987bd019238d2198) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/58a7dc17238049501479db44987bd019238d2198..pull/557995/head))
+Merge: [`d89f9434858e80cb4614645a12797438c2293d08`](https://github.com/NixOS/nixpkgs/commit/d89f9434858e80cb4614645a12797438c2293d08)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/33310770109/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.cookies
+- python314Packages.cookies
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.cookies
+- python314Packages.cookies
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.cookies
+- python314Packages.cookies
