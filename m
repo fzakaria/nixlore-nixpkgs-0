@@ -1,27 +1,31 @@
-From: "mightyiam" <mightyiam@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-speed-cli: init at 1.0.8
-Date: Sun, 30 Aug 2026 04:43:32 +0000
-Message-ID: <557843.rc3888483675@nixpkgs.nixlore.dev>
-In-Reply-To: <557843.patch.eeab8743aa0b@nixpkgs.nixlore.dev>
-References: <557843@nixpkgs.nixlore.dev> <557843.patch.eeab8743aa0b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ocrmypdf: 17.10.0 -> 17.11.0
+Date: Sun, 30 Aug 2026 04:45:57 +0000
+Message-ID: <557685.c5466762172@nixpkgs.nixlore.dev>
+In-Reply-To: <557685@nixpkgs.nixlore.dev>
+References: <557685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557843#discussion_r3888483675
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557685#issuecomment-5466762172
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cloudflare-speed-cli/package.nix b/pkgs/by-name/cl/cloudflare-speed-cli/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    longDescription = ''
-> +      A CLI tool that displays network speed test results from
-> +      Cloudflare's speed test service in a TUI interface.
-> +    '';
-> +    homepage = "https://github.com/kavehtehrani/cloudflare-speed-cli";
-> +    downloadPage = "https://github.com/kavehtehrani/cloudflare-speed-cli/releases/tag/${finalAttrs.src.tag}";
-> +    changelog = "https://github.com/kavehtehrani/cloudflare-speed-cli/commits/${finalAttrs.src.tag}";
-> +    license = lib.licenses.gpl3Plus;
+## `nixpkgs-review` result
 
-Looks like `gpl3Only`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557685`
+Commit: `2112e7c3208770824392c3b77451f0af0d0b9415`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- ocrmypdf
+- paperless-ngx
+- python313Packages.ocrmypdf
+- python314Packages.ocrmypdf
+- scantpaper
