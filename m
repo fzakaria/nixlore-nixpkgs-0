@@ -1,15 +1,15 @@
-From: "haansn08" <haansn08@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jupyter-server: disable failing test on aarch64-linux
-Date: Sun, 30 Aug 2026 13:38:57 +0000
-Message-ID: <557936.c5469021470@nixpkgs.nixlore.dev>
-In-Reply-To: <557936@nixpkgs.nixlore.dev>
-References: <557936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextvi: 7.3 -> 7.4
+Date: Sun, 30 Aug 2026 13:40:17 +0000
+Message-ID: <557799.merged.1788097217@nixpkgs.nixlore.dev>
+In-Reply-To: <557799@nixpkgs.nixlore.dev>
+References: <557799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557936#issuecomment-5469021470
-X-GitHub-Login: haansn08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557799
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we want to include flaky tests that sometimes make the build fail?
+Merged into master as 1ce428abc77bd3f7dd7ae615d9e381cf081990fd.
