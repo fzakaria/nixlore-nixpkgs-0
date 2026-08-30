@@ -1,49 +1,54 @@
-From: "metakunt" <metakunt@users.noreply.github.com>
+From: "Meta Kunt" <m@k.nt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openshell 0.0.36 -> 0.0.116
-Date: Sun, 30 Aug 2026 17:08:25 +0000
-Message-ID: <558109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Openshell: 0.0.36 -> 0.0.116
+Date: Sun, 30 Aug 2026 17:08:26 +0000
+Message-ID: <558109.patch.d07f35fa448b@nixpkgs.nixlore.dev>
+In-Reply-To: <558109@nixpkgs.nixlore.dev>
+References: <558109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558109/commits/d07f35fa448b3170db74d0d259f50ddf02c7afc0
 X-GitHub-Login: metakunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps openshell
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558109
-base-commit: 0af3d1402dec3fc7e93635e511d1f7428c89cebf
+ pkgs/by-name/op/openshell/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/op/openshell/package.nix b/pkgs/by-name/op/openshell/package.nix
+index bc0c1885360f..06b983da14e5 100644
+--- a/pkgs/by-name/op/openshell/package.nix
++++ b/pkgs/by-name/op/openshell/package.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "openshell";
+-  version = "0.0.36";
++  version = "0.0.116";
+ 
+   src = fetchFromGitHub {
+     owner = "NVIDIA";
+     repo = "OpenShell";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-AnZliQrn5kwaVJw1LEorT+VPtIk2NIbVY0QISxfnORs=";
++    hash = "sha256-9YOAkBPFBOhvc3s/0jl0yphjwblONB6rTZXosIydCIg=";
+   };
+ 
+-  cargoHash = "sha256-kmmzzph39KaAXkEbjOHMoTRltX2ttqxtHppb6apoSSs=";
++  cargoHash = "sha256-WVoB7tf1ZxjCo/4sRvKRy8yA0M+R+EjZVkbxr3LHGwQ=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -39,9 +39,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # fill in package version to Cargo
+     substituteInPlace Cargo.toml \
+       --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
+-    # only build openshell-cli crate
++    # After the breaking change we need to build the CLI, the gateway and the sandbox as it is a prerequisite for the future vm driver.
+     substituteInPlace Cargo.toml \
+-      --replace-fail 'members = ["crates/*"]' 'members = ["crates/openshell-cli"]'
++      --replace-fail 'members = ["crates/*"]' 'members = ["crates/openshell-cli", "crates/openshell-server", "crates/openshell-sandbox"]'
+   '';
+ 
+   env = {
