@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.oelint-data: 1.5.16 -> 1.5.18
-Date: Sun, 30 Aug 2026 22:47:04 +0000
-Message-ID: <558185.patch.31721c0824c7@nixpkgs.nixlore.dev>
-In-Reply-To: <558185@nixpkgs.nixlore.dev>
-References: <558185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: Add comment explaining expiration date
+Date: Sun, 30 Aug 2026 22:49:29 +0000
+Message-ID: <558172.rc3890761252@nixpkgs.nixlore.dev>
+In-Reply-To: <558172.patch.e17fda833c62@nixpkgs.nixlore.dev>
+References: <558172@nixpkgs.nixlore.dev> <558172.patch.e17fda833c62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558185/commits/31721c0824c75af0c4df199a6d79a78322a66a80
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558172#discussion_r3890761252
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oelint-data/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
+> @@ -197,6 +197,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    env = {
+>      ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+>      SIGNAL_ENV = "production";
+> +    # Signal hardcodes a expiration date for releases, to not let you send messages from versions older than 90 days.
 
-diff --git a/pkgs/development/python-modules/oelint-data/default.nix b/pkgs/development/python-modules/oelint-data/default.nix
-index 92783895005c..80e1aded8720 100644
---- a/pkgs/development/python-modules/oelint-data/default.nix
-+++ b/pkgs/development/python-modules/oelint-data/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "oelint-data";
--  version = "1.5.16";
-+  version = "1.5.18";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -16,7 +16,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "priv-kweihmann";
-     repo = "oelint-data";
-     tag = finalAttrs.version;
--    hash = "sha256-n00TuxpD3uTcwyruYQik9Wma3JknwefS0vbKGAOoxJE=";
-+    hash = "sha256-FaFcsOHOwuQ7qMiAdfRhIj/Keeij30wCVeolx3qvYOY=";
-   };
- 
-   build-system = [
+```suggestion
+    # Signal enforces that builds expire 90 days after the last source code change to disallow sending messages from older versions.
+    # We explicitly set the source-changed date to match the corresponding upstream release date; without this, upstream build scripts would attempt to call `git` for this information and fail.
+```
+
+There's probably a more succinct way to say this but it should be clear that we _have_ to set this envvar, if we're going to bother writing a comment about it.
