@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.colour: migrate to pyproject
-Date: Sun, 30 Aug 2026 12:16:14 +0000
-Message-ID: <557972.closed.1788092174@nixpkgs.nixlore.dev>
+Date: Sun, 30 Aug 2026 12:16:16 +0000
+Message-ID: <557972.reopened.1788092176@nixpkgs.nixlore.dev>
 In-Reply-To: <557972@nixpkgs.nixlore.dev>
 References: <557972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
