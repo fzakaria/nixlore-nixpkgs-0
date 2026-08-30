@@ -1,57 +1,49 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.sseclient: migrate to pyproject
-Date: Sun, 30 Aug 2026 12:59:21 +0000
-Message-ID: <558016.c5468829700@nixpkgs.nixlore.dev>
-In-Reply-To: <558016@nixpkgs.nixlore.dev>
-References: <558016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.colout: migrate to pyproject
+Date: Sun, 30 Aug 2026 13:00:48 +0000
+Message-ID: <558021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558016#issuecomment-5468829700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558021
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+As part of #515974
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+## Things done
 
-Command: `nixpkgs-review pr 558016`
-Commit: [`ee0b05d8a747358089d629e8ebd233be82415515`](https://github.com/NixOS/nixpkgs/commit/ee0b05d8a747358089d629e8ebd233be82415515) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ee0b05d8a747358089d629e8ebd233be82415515..pull/558016/head))
-Merge: [`908bcabdef28fb9c80cc1f0949ef80103aff4084`](https://github.com/NixOS/nixpkgs/commit/908bcabdef28fb9c80cc1f0949ef80103aff4084)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/33312458550/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.ritassist
-- python313Packages.sseclient
-- python314Packages.ritassist
-- python314Packages.sseclient
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.ritassist
-- python313Packages.sseclient
-- python314Packages.ritassist
-- python314Packages.sseclient
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 4 packages built:
-
-- python313Packages.ritassist
-- python313Packages.sseclient
-- python314Packages.ritassist
-- python314Packages.sseclient
+GitHub: https://github.com/NixOS/nixpkgs/pull/558021
+base-commit: 6298c3605a195a51da72c27e7bd186dadd3b2572
