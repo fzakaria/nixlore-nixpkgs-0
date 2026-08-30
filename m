@@ -1,167 +1,208 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] swiftPackages_ng.swift: init
-Date: Sun, 30 Aug 2026 03:42:32 +0000
-Message-ID: <557896.patch.cbda3182f160@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] swiftPackages_ng.swift-syntax: init at 6.2.4
+Date: Sun, 30 Aug 2026 03:42:33 +0000
+Message-ID: <557896.patch.e04335ea4a15@nixpkgs.nixlore.dev>
 In-Reply-To: <557896@nixpkgs.nixlore.dev>
 References: <557896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/cbda3182f1603e4b5422d8aefab154a4d85a73ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/e04335ea4a157badf12b9dfa940b591f0110a981
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Swift compiler expects to find the stdlib, its modules, etc relative
-to its location. Building everything together in one derivation would be
-a terrible idea because it would take a very long time to build and
-require rebuilding things unnecessarily during the bootstrap.
-Fortunately, we can symlink most of what Swift expects together.
-
-Collectively, the contents of this package is called a toolchain. One
-should think of it as similar to the toolchains offered on swift.org
-except that it’s bootstrapped from source and is part of Nixpkgs.
 ---
- .../swift_ng/by-name/sw/swift/package.nix     | 133 ++++++++++++++++++
- 1 file changed, 133 insertions(+)
- create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift/package.nix
+ .../files/SwiftSyntaxConfig.cmake             | 24 +++++
+ .../by-name/sw/swift-syntax/package.nix       | 93 +++++++++++++++++++
+ .../patches/0001-gnu-install-dirs.patch       | 36 +++++++
+ .../compilers/swift_ng/sources-6.2.json       |  3 +
+ 4 files changed, 156 insertions(+)
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-syntax/files/SwiftSyntaxConfig.cmake
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-syntax/package.nix
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-syntax/patches/0001-gnu-install-dirs.patch
 
-diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift/package.nix b/pkgs/development/compilers/swift_ng/by-name/sw/swift/package.nix
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-syntax/files/SwiftSyntaxConfig.cmake b/pkgs/development/compilers/swift_ng/by-name/sw/swift-syntax/files/SwiftSyntaxConfig.cmake
 new file mode 100644
-index 000000000000..22c6a496eae9
+index 000000000000..e388c685d3fe
 --- /dev/null
-+++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift/package.nix
-@@ -0,0 +1,133 @@
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-syntax/files/SwiftSyntaxConfig.cmake
+@@ -0,0 +1,24 @@
++set(SyntaxModules
++    SwiftBasicFormat
++    SwiftCompilerPlugin
++    SwiftCompilerPluginMessageHandling
++    SwiftDiagnostics
++    SwiftIDEUtils
++    SwiftIfConfig
++    SwiftLexicalLookup
++    SwiftOperators
++    SwiftParser
++    SwiftParserDiagnostics
++    SwiftSyntax
++    SwiftSyntaxBuilder
++    SwiftSyntaxMacroExpansion
++    SwiftSyntaxMacros
++)
++
++foreach(SyntaxModule ${SyntaxModules})
++    add_library(SwiftSyntax::${SyntaxModule} @buildType@ IMPORTED)
++    set_target_properties(SwiftSyntax::${SyntaxModule} PROPERTIES
++        IMPORTED_LOCATION "@lib@/lib/swift/host/${CMAKE_@buildType@_LIBRARY_PREFIX}${SyntaxModule}${CMAKE_@buildType@_LIBRARY_SUFFIX}"
++        INTERFACE_INCLUDE_DIRECTORIES "@dev@/lib/swift/host"
++    )
++endforeach()
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-syntax/package.nix b/pkgs/development/compilers/swift_ng/by-name/sw/swift-syntax/package.nix
+new file mode 100644
+index 000000000000..374874b08c7e
+--- /dev/null
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-syntax/package.nix
+@@ -0,0 +1,93 @@
 +{
 +  lib,
-+  apple-sdk_14,
-+  llvmPackages_upstream,
++  cmake,
++  fetchFromGitHub,
++  ninja,
 +  stdenv,
-+  swift-corelibs-libdispatch,
-+  swiftc,
-+  symlinkJoin,
++  swift,
 +  swift_release,
++  swift_sources,
++  # Using toolchain libraries is intended for building macro library plugins included in the Swift toolchain.
++  # Everything else should use a non-toolchain build of Swift Syntax.
++  useToolchainLibraries ? true,
 +}:
 +
-+let
-+  propagated-sdk = apple-sdk_14;
-+
-+  # `out` and `dev` are merged because that’s what Swift expects.
-+  outLinks = symlinkJoin {
-+    name = "swift" + lib.removePrefix "swiftc" (lib.getName swiftc) + "-${swift_release}-out";
-+    paths = [
-+      swiftc.out
-+      swiftc.dev
-+    ]
-+    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) (
-+      lib.optionals (swift-corelibs-libdispatch != null) [
-+        swift-corelibs-libdispatch.out
-+        swift-corelibs-libdispatch.dev
-+      ]
-+    );
-+  };
-+
-+  docLinks = symlinkJoin {
-+    name = "swift" + lib.removePrefix "swiftc" (lib.getName swiftc) + "-${swift_release}-doc";
-+    paths = [
-+      swiftc.doc
-+    ];
-+  };
-+
-+  manLinks = symlinkJoin {
-+    name = "swift" + lib.removePrefix "swiftc" (lib.getName swiftc) + "-${swift_release}-man";
-+    paths = [
-+      swiftc.man
-+    ]
-+    ++ lib.optionals (!stdenv.hostPlatform.isDarwin && swift-corelibs-libdispatch != null) [
-+      swift-corelibs-libdispatch.man
-+    ];
-+  };
-+in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "swift" + lib.removePrefix "swiftc" (lib.getName swiftc);
++  pname = "swift-syntax";
 +  version = swift_release;
 +
-+  outputs = [
-+    "out"
-+    "doc"
-+    "man"
-+  ];
++  src = fetchFromGitHub {
++    owner = "swiftlang";
++    repo = "swift-syntax";
++    tag = "swift-${finalAttrs.version}-RELEASE";
++    inherit (swift_sources.swift-syntax) hash;
++  };
++
++  outputs = [ "out" ] ++ lib.optionals (!useToolchainLibraries) [ "dev" ];
++
++  patches = [ ./patches/0001-gnu-install-dirs.patch ];
 +
 +  strictDeps = true;
 +
-+  # Will effectively be `buildInputs` when swift is put in `nativeBuildInputs`.
-+  depsTargetTargetPropagated =
-+    lib.optionals stdenv.targetPlatform.isDarwin [ propagated-sdk ]
-+    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) (
-+      lib.optionals (swift-corelibs-libdispatch != null) [
-+        swift-corelibs-libdispatch.out
-+      ]
-+    );
++  cmakeFlags = lib.optionals (!useToolchainLibraries) [
++    # Defaults to not building shared libs.
++    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
++    # Build and install the modules.
++    (lib.cmakeBool "SWIFTSYNTAX_EMIT_MODULE" true)
++  ];
 +
-+  buildCommand = ''
-+    mkdir -p "$out" "$doc" "$man"
++  nativeBuildInputs = lib.optionals (!useToolchainLibraries) [
++    cmake
++    ninja
++    swift
++  ];
 +
-+    cp -r ${lib.escapeShellArg outLinks}/* "$out"
-+    cp -r ${lib.escapeShellArg docLinks}/* "$doc"
-+    cp -r ${lib.escapeShellArg manLinks}/* "$man"
++  dontConfigure = useToolchainLibraries;
 +
-+    # Make writable temporarily to allow for the fixups below to be made to the outputs.
-+    chmod -R u+w "$out/bin" "$out/lib" "$out/nix-support"
-+
-+    # Swift expects to find Clang next to it.
-+    ln -s ${lib.escapeShellArg (lib.getExe' llvmPackages_upstream.clang "clang")} "$out/bin/clang"
-+    ln -s ${lib.escapeShellArg (lib.getExe' llvmPackages_upstream.clang "clang++")} "$out/bin/clang++"
-+
-+    # Swift has a separate resource root from Clang, but locates the Clang resource root via subdir or symlink.
-+    #
-+    # NOTE: We don’t symlink directly here, because that’d add a run-time dep on the full Clang compiler to every
-+    # Swift executable. We instead symlink compiler-rt and copy the headers from Clang to keep the closure size down.
-+    mkdir -p "$out/lib/swift/clang"
-+    ln -s ${lib.escapeShellArg (lib.getBin llvmPackages.compiler-rt)}/{lib,share} "$out/lib/swift/clang/"
-+    cp -rH ${lib.escapeShellArg (lib.getBin llvmPackages.clang)}/resource-root/include/ "$out/lib/swift/clang/"
-+
-+    # `swift-frontend` expects to find everything relative to its location after resolving symlinks.
-+    # Also copy `swift-driver` assuming it does similar.
-+    for exe in swift-driver swift-frontend; do
-+      if [ -e "$out/bin/$exe" ]; then
-+        orig=$(readlink "$out/bin/$exe")
-+        rm "$out/bin/$exe"
-+        cp "$orig" "$out/bin/$exe"
-+      fi
-+    done
-+
-+    # Propagated inputs in `$dev/nix-support` have to be substituted to use this derivation instead of swiftc.
-+    for f in "$out/nix-support/"*; do
-+      orig=$(readlink "$f")
-+      rm "$f"
-+      substitute "$orig" "$f" \
-+        --replace-quiet ${lib.escapeShellArg swiftc.out} "$out"
-+    done
-+
-+    # Don’t propagate CMake files for toolchain dependencies. These are an implementation detail of the package set.
-+    rm -rf "$out/lib/cmake"
-+
-+    recordPropagatedDependencies
-+
-+    chmod -R u-w "$out/bin" "$out/lib" "$out/nix-support"
-+
-+    # Have to invoke manually because of `buildCommand`.
-+    noBrokenSymlinksInAllOutputs
++  preConfigure = ''
++    appendToVar cmakeFlags -DCMAKE_Swift_COMPILER_TARGET=${stdenv.hostPlatform.swift.triple}
++    appendToVar cmakeFlags -DCMAKE_Swift_FLAGS=-module-cache-path\ "$NIX_BUILD_TOP/module-cache"
 +  '';
++
++  dontBuild = useToolchainLibraries;
++
++  postBuild = ''
++    # For some reason, this library doesn’t get built even though the install phase expects it to have been.
++    ninja -j''${NIX_BUILD_CORES:-1} libSwiftCompilerPlugin${stdenv.hostPlatform.extensions.library}
++  '';
++
++  postInstall =
++    # Different paths are needed depending on whether we’re providing CMake config for the Swift compiler’s build
++    # or for the stand-alone Swift Syntax build.
++    if useToolchainLibraries then
++      ''
++        # Install CMake config file for Swift Syntax in the toolchain. This is needed to build toolchain macros separately
++        # from the compiler.
++        mkdir -p "''${!outputDev}/lib/cmake/SwiftSyntax"
++        substitute ${./files/SwiftSyntaxConfig.cmake} "''${!outputDev}/lib/cmake/SwiftSyntax/SwiftSyntaxConfig.cmake" \
++          --replace-fail '@buildType@' ${if stdenv.hostPlatform.isStatic then "STATIC" else "SHARED"} \
++          --replace-fail '@dev@' ${lib.escapeShellArg swift.swiftc.out} \
++          --replace-fail '@lib@' ${lib.escapeShellArg swift.swiftc.out}
++      ''
++    else
++      ''
++        moveToOutput lib/swift/host "''${!outputDev}"
++
++        # Install CMake config file for Swift Syntax.
++        mkdir -p "''${!outputDev}/lib/cmake/SwiftSyntax"
++        substitute ${./files/SwiftSyntaxConfig.cmake} "''${!outputDev}/lib/cmake/SwiftSyntax/SwiftSyntaxConfig.cmake" \
++          --replace-fail '@buildType@' ${if stdenv.hostPlatform.isStatic then "STATIC" else "SHARED"} \
++          --replace-fail '@dev@' "''${!outputDev}" \
++          --replace-fail '@lib@/lib/swift/host' "''${!outputLib}/lib"
++      '';
 +
 +  __structuredAttrs = true;
 +
-+  passthru = {
-+    inherit swiftc;
-+  };
-+
 +  meta = {
-+    mainProgram = "swift";
-+    description = "Swift Programming Language";
-+    homepage = "https://github.com/swiftlang/swift";
-+    inherit (swiftc.meta) platforms badPlatforms;
++    homepage = "https://github.com/swiftlang/swift-syntax";
++    description = "Swift libraries for parsing Swift source code";
++    platforms = lib.platforms.darwin ++ lib.platforms.linux;
 +    license = lib.licenses.asl20;
 +    teams = [ lib.teams.swift ];
 +  };
 +})
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-syntax/patches/0001-gnu-install-dirs.patch b/pkgs/development/compilers/swift_ng/by-name/sw/swift-syntax/patches/0001-gnu-install-dirs.patch
+new file mode 100644
+index 000000000000..a57a008b3315
+--- /dev/null
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-syntax/patches/0001-gnu-install-dirs.patch
+@@ -0,0 +1,36 @@
++From fa08f0527d1ec76369852dfe8d5d2fd9d3feee8d Mon Sep 17 00:00:00 2001
++From: Randy Eckenrode <randy@largeandhighquality.com>
++Date: Fri, 26 Dec 2025 11:39:45 -0500
++Subject: [PATCH] gnu-install-dirs
++
++---
++ cmake/modules/AddSwiftHostLibrary.cmake | 8 ++++----
++ 1 file changed, 4 insertions(+), 4 deletions(-)
++
++diff --git a/cmake/modules/AddSwiftHostLibrary.cmake b/cmake/modules/AddSwiftHostLibrary.cmake
++index d2f7bc69..4f89a61d 100644
++--- a/cmake/modules/AddSwiftHostLibrary.cmake
+++++ b/cmake/modules/AddSwiftHostLibrary.cmake
++@@ -184,15 +184,15 @@ function(add_swift_syntax_library name)
++     # Install this target
++     install(TARGETS ${target}
++       EXPORT SwiftSyntaxTargets
++-      ARCHIVE DESTINATION lib/${SWIFT_HOST_LIBRARIES_SUBDIRECTORY}
++-      LIBRARY DESTINATION lib/${SWIFT_HOST_LIBRARIES_SUBDIRECTORY}
++-      RUNTIME DESTINATION bin
+++      ARCHIVE DESTINATION ${CMAKE_INSTALL_LIBDIR}
+++      LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
+++      RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
++     )
++ 
++     # Install the module files.
++     install(
++       DIRECTORY ${module_base}
++-      DESTINATION lib/${SWIFT_HOST_LIBRARIES_SUBDIRECTORY}
+++      DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/../lib/${SWIFT_HOST_LIBRARIES_SUBDIRECTORY}
++       FILES_MATCHING PATTERN "*.swiftinterface"
++     )
++   else()
++-- 
++2.51.2
++
+diff --git a/pkgs/development/compilers/swift_ng/sources-6.2.json b/pkgs/development/compilers/swift_ng/sources-6.2.json
+index 1f9d1d5bca63..47419f861fb2 100644
+--- a/pkgs/development/compilers/swift_ng/sources-6.2.json
++++ b/pkgs/development/compilers/swift_ng/sources-6.2.json
+@@ -7,5 +7,8 @@
+   },
+   "swift-corelibs-libdispatch": {
+     "hash": "sha256-Tu2G9FAP4q1xgM1n9q17T6VrqJ3tv8RezyUex38yNds="
++  },
++  "swift-syntax": {
++    "hash": "sha256-DMMVJQj590RGGBkTgA89u01ZP2B8kbJTmfu+oxzYPds="
+   }
+ }
