@@ -1,17 +1,15 @@
-From: "Keyruu" <Keyruu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-proxy: 0.10.0 -> 0.12.0
-Date: Sun, 30 Aug 2026 10:21:29 +0000
-Message-ID: <557944.r5060531492@nixpkgs.nixlore.dev>
-In-Reply-To: <557944@nixpkgs.nixlore.dev>
-References: <557944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.mypy-boto3-*: updates
+Date: Sun, 30 Aug 2026 10:23:59 +0000
+Message-ID: <557927.merged.1788085439@nixpkgs.nixlore.dev>
+In-Reply-To: <557927@nixpkgs.nixlore.dev>
+References: <557927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557944#pullrequestreview-5060531492
-X-GitHub-Login: Keyruu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557927
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Keyruu <Keyruu@users.noreply.github.com>
+Merged into master as d30bb3ae0a0a4fa2badfa9302ae111c8e26127ee.
