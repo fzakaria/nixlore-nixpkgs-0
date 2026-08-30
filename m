@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.spacelift-io_spacelift: 1.53.5 -> 1.54.0
-Date: Sun, 30 Aug 2026 23:02:41 +0000
-Message-ID: <558083.merged.1788130961@nixpkgs.nixlore.dev>
-In-Reply-To: <558083@nixpkgs.nixlore.dev>
-References: <558083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.streamcontroller-plugin-tools: migrate to pyproject
+Date: Sun, 30 Aug 2026 23:04:05 +0000
+Message-ID: <558077.merged.1788131045@nixpkgs.nixlore.dev>
+In-Reply-To: <558077@nixpkgs.nixlore.dev>
+References: <558077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558083
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558077
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b6988c5c37b501f9c2b5b952164ad04e78d90c8.
+Merged into master as f1661f334e185bf8c7d4cbc3d0d7ba9df7cff48c.
