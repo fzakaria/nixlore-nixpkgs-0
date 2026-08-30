@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] microsoft-edge, msedgedriver: 150.0.4078.105 -> 152.0.4191.53
-Date: Sun, 30 Aug 2026 01:57:43 +0000
-Message-ID: <557721.c5466115462@nixpkgs.nixlore.dev>
-In-Reply-To: <557721@nixpkgs.nixlore.dev>
-References: <557721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 9.13.0 -> 9.14.0
+Date: Sun, 30 Aug 2026 01:59:04 +0000
+Message-ID: <557590.merged.1788055144@nixpkgs.nixlore.dev>
+In-Reply-To: <557590@nixpkgs.nixlore.dev>
+References: <557590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557721#issuecomment-5466115462
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557590
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #557877
+Merged into master as 963186149db4d48ae982e6ecfd867883ba0a4cc4.
