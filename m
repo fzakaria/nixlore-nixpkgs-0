@@ -1,48 +1,51 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mbusd:_0.5.2_=E2=86=92_0.5.3?=
-Date: Sun, 30 Aug 2026 20:42:37 +0000
-Message-ID: <558156@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mbusd:_0.5.2_=E2=86=92_0.5.3?=
+Date: Sun, 30 Aug 2026 20:42:38 +0000
+Message-ID: <558156.patch.22656d07d973@nixpkgs.nixlore.dev>
+In-Reply-To: <558156@nixpkgs.nixlore.dev>
+References: <558156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558156/commits/22656d07d9733f9613f3f4895815a31204fcdc15
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/3cky/mbusd/releases/tag/v0.5.3
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558156
-base-commit: 05420888668bf4d4ea70c2c029337ec7102f74ab
+ pkgs/by-name/mb/mbusd/package.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/mb/mbusd/package.nix b/pkgs/by-name/mb/mbusd/package.nix
+index e381c2abbfb8..67978cda517f 100644
+--- a/pkgs/by-name/mb/mbusd/package.nix
++++ b/pkgs/by-name/mb/mbusd/package.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mbusd";
+-  version = "0.5.2";
++  version = "0.5.3";
+ 
+   src = fetchFromGitHub {
+     owner = "3cky";
+     repo = "mbusd";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-RQRSqlbPwBhw0SiNSP+euMVAwVBJo3lx0qB5gyWA+cM=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-JCDDoyDh1mlnZSfthKfFT+NjVAm3Menzm5FvfMgQYmw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -22,11 +22,6 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace CMakeLists.txt \
+-      --replace-fail "cmake_minimum_required(VERSION 3.2)" "cmake_minimum_required(VERSION 3.10)"
+-  '';
+-
+   meta = {
+     description = "Modbus TCP to Modbus RTU (RS-232/485) gateway";
+     homepage = "https://github.com/3cky/mbusd";
