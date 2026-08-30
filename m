@@ -1,37 +1,50 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] python3Packages.sphinxcontrib-log-cabinet: modernize
-Date: Sun, 30 Aug 2026 12:07:53 +0000
-Message-ID: <557994.patch.95c9c51ced64@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] python3Packages.sphinxcontrib-mscgen: migrate to pyproject
+Date: Sun, 30 Aug 2026 12:07:54 +0000
+Message-ID: <557994.patch.5ee73384f0be@nixpkgs.nixlore.dev>
 In-Reply-To: <557994@nixpkgs.nixlore.dev>
 References: <557994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557994/commits/95c9c51ced649bfa59bf7c13115a10bd937874ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557994/commits/5ee73384f0beab044ed0a6d2d7b731d40b984768
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+As part of https://github.com/NixOS/nixpkgs/issues/515974
 ---
- .../python-modules/sphinxcontrib-log-cabinet/default.nix      | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../python-modules/sphinxcontrib-mscgen/default.nix        | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinxcontrib-log-cabinet/default.nix b/pkgs/development/python-modules/sphinxcontrib-log-cabinet/default.nix
-index f713b7d62ded..2d4c3db198e4 100644
---- a/pkgs/development/python-modules/sphinxcontrib-log-cabinet/default.nix
-+++ b/pkgs/development/python-modules/sphinxcontrib-log-cabinet/default.nix
-@@ -11,11 +11,13 @@ buildPythonPackage (finalAttrs: {
-   version = "1.0.1";
-   pyproject = true;
+diff --git a/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix b/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix
+index 1c3d0e927945..8898231f8a71 100644
+--- a/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix
++++ b/pkgs/development/python-modules/sphinxcontrib-mscgen/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+   sphinx,
+   mscgen,
+ }:
+@@ -9,14 +10,16 @@
+ buildPythonPackage rec {
+   pname = "sphinxcontrib-mscgen";
+   version = "0.6";
+-  format = "setuptools";
++  pyproject = true;
  
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "davidism";
-     repo = "sphinxcontrib-log-cabinet";
-     tag = finalAttrs.version;
--    sha256 = "03cxspgqsap9q74sqkdx6r6b4gs4hq6dpvx4j58hm50yfhs06wn1";
-+    hash = "sha256-wXIDNHQelApRkaTv2wyGRD+yTDa9TazJwekqjd/VnQ0=";
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-AXfSWRq3CepT/jNOgHxiYT7vkdKZejPu/LeUqxZ8T5A=";
    };
  
-   build-system = [ setuptools ];
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     mscgen
+     sphinx
+   ];
