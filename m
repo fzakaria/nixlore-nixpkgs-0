@@ -1,17 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pnpmConfigHook: strip pnpm install state from outputs
-Date: Sun, 30 Aug 2026 18:04:19 +0000
-Message-ID: <556271.c5470365561@nixpkgs.nixlore.dev>
-In-Reply-To: <556271@nixpkgs.nixlore.dev>
-References: <556271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-26.05] songrec: 0.6.7 -> 0.7.4; various miscellaneous improvement
+Date: Sun, 30 Aug 2026 18:15:18 +0000
+Message-ID: <556073.merged.1788113718@nixpkgs.nixlore.dev>
+In-Reply-To: <556073@nixpkgs.nixlore.dev>
+References: <556073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556271#issuecomment-5470365561
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556073
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm wondering if we actually need this change. It adds hidden behavior (and is itself a bit complex), touches a tiny number of packages, and adds new flags to disable itself.
-
-I think we need to be cautious about the wave of AI-driven changes, especially when they come from new (or non-) maintainers.
+Merged into release-26.05 as cd8c7c2b152e6aa212a94914cd8b8575db91d269.
