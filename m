@@ -1,30 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitea: 1.27.2 -> 1.27.3
-Date: Sun, 30 Aug 2026 01:59:47 +0000
-Message-ID: <557814.c5466123055@nixpkgs.nixlore.dev>
-In-Reply-To: <557814@nixpkgs.nixlore.dev>
-References: <557814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ha-mcp: 8.3.0 -> 8.4.0
+Date: Sun, 30 Aug 2026 02:03:45 +0000
+Message-ID: <557865.c5466139182@nixpkgs.nixlore.dev>
+In-Reply-To: <557865@nixpkgs.nixlore.dev>
+References: <557865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557814#issuecomment-5466123055
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557865#issuecomment-5466139182
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@techknowlogick wants to merge this PR.
+## [`npb`](https://github.com/samestep/npb/tree/v1.0.0) · b91b5b5a0222977d78417a7a0691a984edabef78 → a538016db9f656e3f549a34dc3e16e11dcf65c9f
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: techknowlogick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: techknowlogick is a maintainer of all touched packages on the master branch.
+Expand this for a reproducible command.
+```sh
+npb --base b91b5b5a0222977d78417a7a0691a984edabef78 --head 93a175eed6efb4a41fbcee1f0c5a1da7e9a52ae9 --patch 93a175eed6efb4a41fbcee1f0c5a1da7e9a52ae9...a538016db9f656e3f549a34dc3e16e11dcf65c9f -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+### `x86_64-linux`
+
+✅ → ✅ · 4 packages
+- `ha-mcp`
+- `home-assistant-custom-components.ha_mcp_tools`
+- `python313Packages.ha-mcp`
+- `python314Packages.ha-mcp`
+
+### `aarch64-linux`
+
+✅ → ✅ · 4 packages
+- `ha-mcp`
+- `home-assistant-custom-components.ha_mcp_tools`
+- `python313Packages.ha-mcp`
+- `python314Packages.ha-mcp`
+
+### `aarch64-darwin`
+
+🚫 → 🚫 · 1 package
+- `python313Packages.ha-mcp`
+
+✅ → ✅ · 2 packages
+- `ha-mcp`
+- `python314Packages.ha-mcp`
