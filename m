@@ -1,28 +1,55 @@
-From: "mhdask" <mhdask@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.neo4j-rust-ext: init at 6.3.1.0
-Date: Sun, 30 Aug 2026 15:58:36 +0000
-Message-ID: <558067.c5469731861@nixpkgs.nixlore.dev>
-In-Reply-To: <558067@nixpkgs.nixlore.dev>
-References: <558067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pagmo2: add patch for gcc 16
+Date: Sun, 30 Aug 2026 16:00:38 +0000
+Message-ID: <558092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558067#issuecomment-5469731861
-X-GitHub-Login: mhdask
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558092
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+C++20 changes whether stateless lambdas are default-constructible, breaking the `bfe` test. As C++20 becomes the default in GCC 16, this causes pagmo2 to fail to build. We vendor a patch from an open PR to fix the test to match the new behavior of C++20.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+issue: https://github.com/esa/pagmo2/issues/632
+pr: https://github.com/esa/pagmo2/pull/634
+failing build logs: https://hydra.nixos.org/build/339249637
 
-Command: `nixpkgs-review pr 558067`
-Commit: `94cb75d7dd9da4f15be836b4f98f38ac79b58638`
+working towards #537781
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.neo4j-rust-ext
-- python314Packages.neo4j-rust-ext
+GitHub: https://github.com/NixOS/nixpkgs/pull/558092
+base-commit: 06b8d70058d7a3e29caeecd0285e107841436436
