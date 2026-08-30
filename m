@@ -1,48 +1,44 @@
-From: =?utf-8?q?=C2=B7=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91?= =?utf-8?q?=F0=90=91=A9=F0=90=91=A4?= <toastal@posteo.net>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_nixtamal:_1.10.0_=E2=86=92_1.10.1?=
-Date: Sun, 30 Aug 2026 06:44:13 +0000
-Message-ID: <557919.patch.cacd031e1cc7@nixpkgs.nixlore.dev>
-In-Reply-To: <557919@nixpkgs.nixlore.dev>
-References: <557919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] surge-downloader: init at 0.12.1
+Date: Sun, 30 Aug 2026 06:45:56 +0000
+Message-ID: <557918.c5467220269@nixpkgs.nixlore.dev>
+In-Reply-To: <557918@nixpkgs.nixlore.dev>
+References: <557918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557919/commits/cacd031e1cc7fddeb3393f8cc790dd8052540148
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557918#issuecomment-5467220269
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixtamal/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ni/nixtamal/package.nix b/pkgs/by-name/ni/nixtamal/package.nix
-index 679262844969..fe12acece5f8 100644
---- a/pkgs/by-name/ni/nixtamal/package.nix
-+++ b/pkgs/by-name/ni/nixtamal/package.nix
-@@ -21,7 +21,7 @@
- 
- ocamlPackages.buildDunePackage (finalAttrs: {
-   pname = "nixtamal";
--  version = "1.10.0";
-+  version = "1.10.1";
-   release_year = 2026;
- 
-   minimalOCamlVersion = "5.3";
-@@ -30,7 +30,7 @@ ocamlPackages.buildDunePackage (finalAttrs: {
-     url = "https://darcs.toastal.in.th/nixtamal/stable/";
-     mirrors = [ "https://smeder.ee/~toastal/nixtamal.darcs" ];
-     rev = finalAttrs.version;
--    hash = "sha256-IiR8hihbhdGDIcKA4dwQPcieSxT6VOlB2TcuHB16PmQ=";
-+    hash = "sha256-cKYsuwUq2IVr50Tnc7qzMZANkldFAVDaXFWfgx7i8Ks=";
-   };
- 
-   nativeBuildInputs = [
-@@ -56,6 +56,7 @@ ocamlPackages.buildDunePackage (finalAttrs: {
-     camomile
-     eio
-     eio_main
-+    eio_posix
-     jingoo
-     (jsont.override {
-       withBrr = false;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 557918`
+Commit: [`19b6ff200354735d87b270a53235631a4fdd5a30`](https://github.com/NixOS/nixpkgs/commit/19b6ff200354735d87b270a53235631a4fdd5a30) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/19b6ff200354735d87b270a53235631a4fdd5a30..pull/557918/head))
+Merge: [`06011b86645fb5f7e94a0671e2e2a6a3cdad90ab`](https://github.com/NixOS/nixpkgs/commit/06011b86645fb5f7e94a0671e2e2a6a3cdad90ab)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/33297475759/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- surge-downloader
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- surge-downloader
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- surge-downloader
