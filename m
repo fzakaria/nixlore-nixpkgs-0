@@ -1,20 +1,17 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] COSMIC stable 1.7.0
-Date: Sun, 30 Aug 2026 13:52:07 +0000
-Message-ID: <556651.c5469084332@nixpkgs.nixlore.dev>
-In-Reply-To: <556651@nixpkgs.nixlore.dev>
-References: <556651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyway: 13.2.0 -> 13.8.0
+Date: Sun, 30 Aug 2026 14:12:16 +0000
+Message-ID: <556891.r5061028702@nixpkgs.nixlore.dev>
+In-Reply-To: <556891@nixpkgs.nixlore.dev>
+References: <556891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556651#issuecomment-5469084332
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556891#pullrequestreview-5061028702
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested the build and the derivations on x86. That part LGTM.
+Approved.
 
-
-> Higher scrutnity on the workarounds (in cosmic-app-library and cosmic-launcher) would be nice.
-
-I think because `xdgen-generate` derivation is not `callPackaged` this is a potential regression for cross-compilation?
+Reviewed-by: Holiu618 <Holiu618@users.noreply.github.com>
