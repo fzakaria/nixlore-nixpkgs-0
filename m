@@ -1,57 +1,51 @@
-From: "Angel J" <78835633+Iamanaws@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] repgrep: 0.16.1 -> 0.17.0
-Date: Sun, 30 Aug 2026 14:36:08 +0000
-Message-ID: <558063.patch.65ad9bd45726@nixpkgs.nixlore.dev>
-In-Reply-To: <558063@nixpkgs.nixlore.dev>
-References: <558063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diskwatch: 0.4.0 -> 0.5.0
+Date: Sun, 30 Aug 2026 14:36:28 +0000
+Message-ID: <558064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558063/commits/65ad9bd457269cfc4d74e2aaeb7f2ee47d6b3ef0
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558064
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/repgrep/package.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+Diff: https://github.com/matthart1983/diskwatch/compare/v0.4.0...v0.5.0
 
-diff --git a/pkgs/by-name/re/repgrep/package.nix b/pkgs/by-name/re/repgrep/package.nix
-index d908c57823e9..21aea857965d 100644
---- a/pkgs/by-name/re/repgrep/package.nix
-+++ b/pkgs/by-name/re/repgrep/package.nix
-@@ -11,16 +11,21 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "repgrep";
--  version = "0.16.1";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "acheronfail";
-     repo = "repgrep";
-     tag = finalAttrs.version;
--    hash = "sha256-hLRl8mKRaufneJNBQqPsH+48ZQGxFBNgulXcaK4/6s4=";
-+    hash = "sha256-cAk2TUfdp9Qw1MVHYNmBFB5HtrWNTfa5K8ylNZLYjqQ=";
-   };
- 
--  cargoHash = "sha256-ALp6BQNWpylHPBeLs/4hugN1ulCdctOmgu55Lmt8wjI=";
-+  cargoHash = "sha256-nFK285is1AR9ffYNoQUYbZh7TMcsurt4Hb/OPtq0e5c=";
-+
-+  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Requires access to a controlling terminal, which is unavailable in the sandbox.
-+    "--skip=reads_ui_events_from_tty_when_stdin_is_a_pipe"
-+  ];
- 
-   nativeBuildInputs = [
-     asciidoctor
-@@ -37,7 +42,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     popd
-   ''
-   + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    # As it can be seen here: https://github.com/acheronfail/repgrep/blob/0.16.1/.github/workflows/release.yml#L206, the completions are just the same as ripgrep
-+    # rgr reuses ripgrep's completions; see
-+    # https://github.com/acheronfail/repgrep/blob/${finalAttrs.version}/.github/workflows/release.yml
-     installShellCompletion --cmd rgr \
-       --bash <(${lib.getExe ripgrep} --generate complete-bash | sed 's/-c rg/-c rgr/') \
-       --zsh <(${lib.getExe ripgrep} --generate complete-zsh | sed 's/-c rg/-c rgr/') \
+Changelog: https://github.com/matthart1983/diskwatch/releases/tag/v0.5.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558064
+base-commit: f41a24da9cd3d77bb6aeada6911496a56bf38c63
