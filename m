@@ -1,58 +1,57 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] swiftPackages_ng.swift-llbuild: init at 6.2.4
-Date: Sun, 30 Aug 2026 03:42:46 +0000
-Message-ID: <557896.patch.9d6002a9a156@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] swiftPackages_ng.swift-tools-support-core: init at 6.2.4
+Date: Sun, 30 Aug 2026 03:42:47 +0000
+Message-ID: <557896.patch.e4bafb0eae15@nixpkgs.nixlore.dev>
 In-Reply-To: <557896@nixpkgs.nixlore.dev>
 References: <557896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/9d6002a9a156f9e683ba6001f4baa754bdb45d3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/e4bafb0eae15deda0ea02deac77f13a2597d888c
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../swift-llbuild/files/LLBuildConfig.cmake   |  11 ++
- .../by-name/sw/swift-llbuild/package.nix      | 115 ++++++++++++++++++
- .../patches/0001-gnu-install-dirs.patch       |  61 ++++++++++
+ .../files/TSCConfig.cmake                     |  11 ++
+ .../sw/swift-tools-support-core/package.nix   | 100 ++++++++++++++++
+ .../0001-build-SwiftToolsSupport.patch        | 108 ++++++++++++++++++
  .../compilers/swift_ng/sources-6.2.json       |   3 +
- 4 files changed, 190 insertions(+)
- create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/files/LLBuildConfig.cmake
- create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/package.nix
- create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/patches/0001-gnu-install-dirs.patch
+ 4 files changed, 222 insertions(+)
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-tools-support-core/files/TSCConfig.cmake
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-tools-support-core/package.nix
+ create mode 100644 pkgs/development/compilers/swift_ng/by-name/sw/swift-tools-support-core/patches/0001-build-SwiftToolsSupport.patch
 
-diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/files/LLBuildConfig.cmake b/pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/files/LLBuildConfig.cmake
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-tools-support-core/files/TSCConfig.cmake b/pkgs/development/compilers/swift_ng/by-name/sw/swift-tools-support-core/files/TSCConfig.cmake
 new file mode 100644
-index 000000000000..5b32819de214
+index 000000000000..aaf13a84c523
 --- /dev/null
-+++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/files/LLBuildConfig.cmake
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-tools-support-core/files/TSCConfig.cmake
 @@ -0,0 +1,11 @@
-+add_library(llbuild STATIC IMPORTED)
-+set_target_properties(llbuild PROPERTIES
-+    IMPORTED_LOCATION "@lib@/lib/${CMAKE_STATIC_LIBRARY_PREFIX}llbuild${CMAKE_STATIC_LIBRARY_SUFFIX}"
-+    INTERFACE_INCLUDE_DIRECTORIES "@dev@/include"
-+)
-+
-+add_library(llbuildSwift @buildType@ IMPORTED)
-+set_target_properties(llbuildSwift PROPERTIES
-+    IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}llbuildSwift${CMAKE_@buildType@_LIBRARY_SUFFIX}"
++add_library(TSCBasic @buildType@ IMPORTED)
++set_target_properties(TSCBasic PROPERTIES
++    IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}SwiftToolsSupport${CMAKE_@buildType@_LIBRARY_SUFFIX}"
 +    INTERFACE_INCLUDE_DIRECTORIES "@dev@/include;@dev@/lib/swift/@swiftPlatform@"
 +)
-diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/package.nix b/pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/package.nix
++
++add_library(TSCUtility @buildType@ IMPORTED)
++set_target_properties(TSCUtility PROPERTIES
++    IMPORTED_LOCATION "@lib@/lib/${CMAKE_@buildType@_LIBRARY_PREFIX}SwiftToolsSupport${CMAKE_@buildType@_LIBRARY_SUFFIX}"
++    INTERFACE_INCLUDE_DIRECTORIES "@dev@/include;@dev@/lib/swift/@swiftPlatform@"
++)
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-tools-support-core/package.nix b/pkgs/development/compilers/swift_ng/by-name/sw/swift-tools-support-core/package.nix
 new file mode 100644
-index 000000000000..d53f28bb934d
+index 000000000000..f1b7c717d239
 --- /dev/null
-+++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/package.nix
-@@ -0,0 +1,115 @@
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-tools-support-core/package.nix
+@@ -0,0 +1,100 @@
 +{
 +  lib,
 +  cmake,
 +  fetchFromGitHub,
-+  fixDarwinDylibNames,
-+  ncurses,
++  gitUpdater,
++  llvm_libtool,
 +  ninja,
-+  sqlite,
 +  stdenv,
 +  swift-corelibs-libdispatch,
 +  swift-foundation,
@@ -63,57 +62,39 @@ index 000000000000..d53f28bb934d
 +
 +let
 +  swiftPlatform = stdenv.hostPlatform.swift.platform;
-+  # swift-llbuild requires Foundation and Dispatch.
++  # Swift Tools Support Core requires Dispatch and Foundation.
 +  swift = swift-minimal.override { inherit swift-corelibs-libdispatch swift-foundation; };
 +in
 +
-+# LLBuild is a dependency to both Swift Compiler Driver and SwiftPM.
-+# It must be built with CMake and use Swift without swift-driver to avoid dependency cycles.
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "swift-llbuild";
++  pname = "swift-tools-support-core";
 +  version = swift_release;
 +
 +  outputs = [
 +    "out"
 +    "dev"
-+    "lib"
 +  ];
 +
 +  src = fetchFromGitHub {
 +    owner = "swiftlang";
-+    repo = "swift-llbuild";
++    repo = "swift-tools-support-core";
 +    tag = "swift-${finalAttrs.version}-RELEASE";
-+    inherit (swift_sources.swift-llbuild) hash;
++    inherit (swift_sources.swift-tools-support-core) hash;
 +  };
 +
-+  patches = [ ./patches/0001-gnu-install-dirs.patch ];
++  patches = [
++    # Match the dynamic library structure of the SwiftPM build when using CMake.
++    ./patches/0001-build-SwiftToolsSupport.patch
++  ];
 +
-+  postPatch = ''
-+    # Disable performance tests, which require XCTest.framework. XCTest.framework is not available.
-+    substituteInPlace CMakeLists.txt --replace-fail 'add_subdirectory(perftests)' ""
-+
-+    # Disable building the framework on Darwin, which we don’t use.
-+    substituteInPlace products/libllbuild/CMakeLists.txt \
-+      --replace-fail 'if(''${CMAKE_SYSTEM_NAME} MATCHES "Darwin")' "if(FALSE)"
-+
-+    # Use ncurses instead of curses
-+    grep -rl 'curses)' -Z | while IFS= read -d "" file; do
-+      substituteInPlace "$file" --replace-fail 'curses)' 'ncurses)'
-+    done
-+  '';
++  postPatch =
++    # Disable using XCTest framework properties that aren’t provided by swift-corelibs-xctest.
++    ''
++      substituteInPlace "Sources/TSCTestSupport/XCTestCasePerf.swift" \
++        --replace-fail '#if canImport(Darwin)' '#if false'
++    '';
 +
 +  strictDeps = true;
-+
-+  cmakeFlags = [
-+    # Defaults to not building shared libs.
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-+    # Swift bindings are needed to build swift-driver.
-+    (lib.cmakeFeature "LLBUILD_SUPPORT_BINDINGS" "Swift")
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Defaults to the `buildPlatform` architecture if this is not set.
-+    (lib.cmakeFeature "CMAKE_OSX_ARCHITECTURES" stdenv.hostPlatform.darwinArch)
-+  ];
 +
 +  preConfigure = ''
 +    appendToVar cmakeFlags -DCMAKE_Swift_COMPILER_TARGET=${stdenv.hostPlatform.swift.triple}
@@ -125,119 +106,169 @@ index 000000000000..d53f28bb934d
 +    ninja
 +    swift
 +  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [ fixDarwinDylibNames ];
-+
-+  buildInputs = [
-+    ncurses
-+    sqlite
-+  ];
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [ llvm_libtool ];
 +
 +  postInstall = ''
-+    # Install the module map for the `llbuild` module.
-+    mkdir -p "''${!outputDev}/include"
-+    cp -v "$NIX_BUILD_TOP/$sourceRoot/products/libllbuild/include/module.modulemap" "''${!outputDev}/include"
-+
-+    # Install the swiftmodule (needed to use `llbuildSwift`).
++    # Install the swiftmodule.
 +    mkdir -p "''${!outputDev}/lib/swift/${swiftPlatform}"
-+    cp -v products/llbuildSwift/llbuildSwift.swiftmodule "''${!outputDev}/lib/swift/${swiftPlatform}"
++    cp -v swift/*.swiftmodule "''${!outputDev}/lib/swift/${swiftPlatform}"
 +
-+    # Install CMake config file for llbuild and llbuildSwift.
-+    mkdir -p "''${!outputDev}/lib/cmake/LLBuild"
-+    substitute ${./files/LLBuildConfig.cmake} "''${!outputDev}/lib/cmake/LLBuild/LLBuildConfig.cmake" \
++    # Install the C module
++    mkdir -p "''${!outputDev}/include"
++    cp -v ../Sources/TSCclibc/include/* "''${!outputDev}/include"
++
++    # Install CMake config file for the SwiftSupportTools library.
++    mkdir -p "''${!outputDev}/lib/cmake/TSC"
++    substitute ${./files/TSCConfig.cmake} "''${!outputDev}/lib/cmake/TSC/TSCConfig.cmake" \
 +      --replace-fail '@buildType@' ${if stdenv.hostPlatform.isStatic then "STATIC" else "SHARED"} \
 +      --replace-fail '@dev@' "''${!outputDev}" \
 +      --replace-fail '@lib@' "''${!outputLib}" \
 +      --replace-fail '@swiftPlatform@' ${swiftPlatform}
++  ''
++  # These are not linked into the shared library and are linked separate only on Linux.
++  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++    libExt=${stdenv.hostPlatform.extensions.staticLibrary}
++    for libName in TSCBasic TSCLibc; do
++      cp -v lib/lib$libName$libExt "''${!outputLib}/lib/lib$libName$libExt"
++    done
 +  '';
 +
 +  __structuredAttrs = true;
 +
++  passthru.updateScript = gitUpdater { };
++
 +  meta = {
-+    homepage = "https://github.com/swiftlang/swift-llbuild";
-+    description = "Low-level build system used by SwiftPM and Xcode";
++    homepage = "https://github.com/swiftlang/swift-tools-support-core";
++    description = "Common infrastructure code used by SwiftPM and llbuild";
 +    platforms = lib.platforms.darwin ++ lib.platforms.linux;
 +    license = lib.licenses.asl20;
 +    teams = [ lib.teams.swift ];
 +  };
 +})
-diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/patches/0001-gnu-install-dirs.patch b/pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/patches/0001-gnu-install-dirs.patch
+diff --git a/pkgs/development/compilers/swift_ng/by-name/sw/swift-tools-support-core/patches/0001-build-SwiftToolsSupport.patch b/pkgs/development/compilers/swift_ng/by-name/sw/swift-tools-support-core/patches/0001-build-SwiftToolsSupport.patch
 new file mode 100644
-index 000000000000..126c7a4ee6bd
+index 000000000000..e829a41f9263
 --- /dev/null
-+++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-llbuild/patches/0001-gnu-install-dirs.patch
-@@ -0,0 +1,61 @@
-+From ff5456f94260823fb9c7f1af728123019b31dc3b Mon Sep 17 00:00:00 2001
++++ b/pkgs/development/compilers/swift_ng/by-name/sw/swift-tools-support-core/patches/0001-build-SwiftToolsSupport.patch
+@@ -0,0 +1,108 @@
++From 2e4200e2586b2389f2214506bfe5e06102060f15 Mon Sep 17 00:00:00 2001
 +From: Randy Eckenrode <randy@largeandhighquality.com>
-+Date: Sat, 6 Dec 2025 20:09:51 -0500
-+Subject: [PATCH] gnu-install-dirs
++Date: Mon, 8 Dec 2025 17:40:01 -0500
++Subject: [PATCH] build SwiftToolsSupport
 +
 +---
-+ products/libllbuild/CMakeLists.txt   | 10 +++++-----
-+ products/llbuildSwift/CMakeLists.txt |  6 +++---
-+ 2 files changed, 8 insertions(+), 8 deletions(-)
++ Sources/TSCBasic/CMakeLists.txt   |  7 +------
++ Sources/TSCUtility/CMakeLists.txt | 25 +++++++++++++------------
++ Sources/TSCclibc/CMakeLists.txt   |  6 ++----
++ 3 files changed, 16 insertions(+), 22 deletions(-)
 +
-+diff --git a/products/libllbuild/CMakeLists.txt b/products/libllbuild/CMakeLists.txt
-+index dcf5d40b..30db822d 100644
-+--- a/products/libllbuild/CMakeLists.txt
-++++ b/products/libllbuild/CMakeLists.txt
-+@@ -40,21 +40,21 @@ include_directories(BEFORE
-+   ${CMAKE_CURRENT_SOURCE_DIR}/include)
++diff --git a/Sources/TSCBasic/CMakeLists.txt b/Sources/TSCBasic/CMakeLists.txt
++index d8b85ea..ebb8cbe 100644
++--- a/Sources/TSCBasic/CMakeLists.txt
+++++ b/Sources/TSCBasic/CMakeLists.txt
++@@ -6,7 +6,7 @@
++ # See http://swift.org/LICENSE.txt for license information
++ # See http://swift.org/CONTRIBUTORS.txt for Swift project authors
 + 
-+ install(DIRECTORY include/
-+-  DESTINATION include
-++  DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
-+   COMPONENT libllbuild
-+   FILES_MATCHING
-+   PATTERN "*.h")
++-add_library(TSCBasic
+++add_library(TSCBasic STATIC
++   Await.swift
++   ByteString.swift
++   CStringArray.swift
++@@ -69,9 +69,4 @@ target_link_libraries(TSCBasic PRIVATE
++ set_target_properties(TSCBasic PROPERTIES
++   INTERFACE_INCLUDE_DIRECTORIES ${CMAKE_Swift_MODULE_DIRECTORY})
 + 
-+ install(DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/include/
-+-  DESTINATION include
-++  DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
-+   COMPONENT libllbuild
-+   FILES_MATCHING
-+   PATTERN "*.h")
++-install(TARGETS TSCBasic
++-  ARCHIVE DESTINATION lib
++-  LIBRARY DESTINATION lib
++-  RUNTIME DESTINATION bin)
++-
++ set_property(GLOBAL APPEND PROPERTY TSC_EXPORTS TSCBasic)
++diff --git a/Sources/TSCUtility/CMakeLists.txt b/Sources/TSCUtility/CMakeLists.txt
++index 8e0a232..78e4558 100644
++--- a/Sources/TSCUtility/CMakeLists.txt
+++++ b/Sources/TSCUtility/CMakeLists.txt
++@@ -6,7 +6,7 @@
++ # See http://swift.org/LICENSE.txt for license information
++ # See http://swift.org/CONTRIBUTORS.txt for Swift project authors
 + 
-+ install(TARGETS libllbuild
-+-  ARCHIVE DESTINATION lib${LLBUILD_LIBDIR_SUFFIX}
-+-  LIBRARY DESTINATION lib${LLBUILD_LIBDIR_SUFFIX}
-+-  RUNTIME DESTINATION bin
++-add_library(TSCUtility
+++add_library(SwiftToolsSupport
++   Archiver.swift
++   ArgumentParser.swift
++   ArgumentParserShellCompletion.swift
++@@ -42,29 +42,30 @@ add_library(TSCUtility
++   dlopen.swift
++   misc.swift
++ )
++-target_link_libraries(TSCUtility PUBLIC
++-  TSCBasic)
++-target_link_libraries(TSCUtility PRIVATE
+++target_link_libraries(SwiftToolsSupport PUBLIC
+++  $<LINK_LIBRARY:WHOLE_ARCHIVE,TSCBasic>)
+++target_link_libraries(SwiftToolsSupport PRIVATE
++   TSCclibc
++   ${CMAKE_DL_LIBS}
++   Threads::Threads)
++ 
++ if(NOT CMAKE_SYSTEM_NAME STREQUAL Darwin)
++   if(CMAKE_SYSTEM_NAME STREQUAL OpenBSD OR CMAKE_SYSTEM_NAME STREQUAL FreeBSD)
++-    target_link_directories(TSCUtility PRIVATE /usr/local/lib)
+++    target_link_directories(SwiftToolsSupport PRIVATE /usr/local/lib)
++   endif()
++   if(Foundation_FOUND)
++-    target_link_libraries(TSCUtility PUBLIC
+++    target_link_libraries(SwiftToolsSupport PUBLIC
++       FoundationNetworking)
++   endif()
++ endif()
++ # NOTE(compnerd) workaround for CMake not setting up include flags yet
++-set_target_properties(TSCUtility PROPERTIES
+++set_target_properties(SwiftToolsSupport PROPERTIES
+++  Swift_MODULE_NAME TSCUtility
++   INTERFACE_INCLUDE_DIRECTORIES ${CMAKE_Swift_MODULE_DIRECTORY})
++ 
++-install(TARGETS TSCUtility
++-  ARCHIVE DESTINATION lib
++-  LIBRARY DESTINATION lib
++-  RUNTIME DESTINATION bin)
+++install(TARGETS SwiftToolsSupport
 ++  ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}"
 ++  LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}"
-++  RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
-+   COMPONENT libllbuild)
-+ set_property(GLOBAL APPEND PROPERTY LLBuild_EXPORTS libllbuild)
+++  RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}")
 + 
-+diff --git a/products/llbuildSwift/CMakeLists.txt b/products/llbuildSwift/CMakeLists.txt
-+index fe12e7f3..cd0a4f64 100644
-+--- a/products/llbuildSwift/CMakeLists.txt
-++++ b/products/llbuildSwift/CMakeLists.txt
-+@@ -62,9 +62,9 @@ set_target_properties(llbuildSwift PROPERTIES
-+   INTERFACE_INCLUDE_DIRECTORIES "${CMAKE_CURRENT_BINARY_DIR};${PROJECT_SOURCE_DIR}/products/libllbuild/include")
++-set_property(GLOBAL APPEND PROPERTY TSC_EXPORTS TSCUtility)
+++set_property(GLOBAL APPEND PROPERTY TSC_EXPORTS SwiftToolsSupport)
++diff --git a/Sources/TSCclibc/CMakeLists.txt b/Sources/TSCclibc/CMakeLists.txt
++index e28860c..8048c24 100644
++--- a/Sources/TSCclibc/CMakeLists.txt
+++++ b/Sources/TSCclibc/CMakeLists.txt
++@@ -14,9 +14,7 @@ target_compile_definitions(TSCclibc PRIVATE
++   "$<$<PLATFORM_ID:Linux>:_GNU_SOURCE>")
++ set_target_properties(TSCclibc PROPERTIES POSITION_INDEPENDENT_CODE YES)
 + 
-+ install(TARGETS llbuildSwift
-+-  ARCHIVE DESTINATION lib/swift/pm/llbuild COMPONENT libllbuildSwift
-+-  LIBRARY DESTINATION lib/swift/pm/llbuild COMPONENT libllbuildSwift
-+-  RUNTIME DESTINATION bin COMPONENT libllbuildSwift)
-++  ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}" COMPONENT libllbuildSwift
-++  LIBRARY DESTINATION "${CMAKE_INSTALL_LIBDIR}" COMPONENT libllbuildSwift
-++  RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" COMPONENT libllbuildSwift)
-+ set_property(GLOBAL APPEND PROPERTY LLBuild_EXPORTS llbuildSwift)
++-if(NOT BUILD_SHARED_LIBS)
++-  install(TARGETS TSCclibc
++-    ARCHIVE DESTINATION lib)
++-endif()
+++install(TARGETS TSCclibc
+++  ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}")
 + 
-+ # Add install target.
++ set_property(GLOBAL APPEND PROPERTY TSC_EXPORTS TSCclibc)
 +-- 
 +2.51.2
 +
 diff --git a/pkgs/development/compilers/swift_ng/sources-6.2.json b/pkgs/development/compilers/swift_ng/sources-6.2.json
-index 8099aa4ee4a5..d6a43456bf69 100644
+index d6a43456bf69..c913713fd7a3 100644
 --- a/pkgs/development/compilers/swift_ng/sources-6.2.json
 +++ b/pkgs/development/compilers/swift_ng/sources-6.2.json
-@@ -20,6 +20,9 @@
-   "swift-foundation-icu": {
-     "hash": "sha256-C2rq5Q0F1id89mTN4+B/fKSvX1SEAf3/Zgvb/3IdsJ8="
+@@ -25,5 +25,8 @@
    },
-+  "swift-llbuild": {
-+    "hash": "sha256-nZdiFXYrUiTSlSl6lxNFVpD2x8KGC4OVUUvJSOqH7gU="
-+  },
    "swift-syntax": {
      "hash": "sha256-DMMVJQj590RGGBkTgA89u01ZP2B8kbJTmfu+oxzYPds="
++  },
++  "swift-tools-support-core": {
++    "hash": "sha256-mV+z5sdG/maUzXUhK1vMtsnLCclcjqyXSMO6J2FjBEg="
    }
+ }
