@@ -1,15 +1,17 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-mockery: 3.5.5 -> 3.6.1
-Date: Fri, 14 Aug 2026 17:49:45 +0000
-Message-ID: <461036.closed.1786729785@nixpkgs.nixlore.dev>
-In-Reply-To: <461036@nixpkgs.nixlore.dev>
-References: <461036@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_pandoc_3.7.0.2_=E2=86=92_3.11?=
+Date: Sun, 30 Aug 2026 16:09:13 +0000
+Message-ID: <461018.c5469785807@nixpkgs.nixlore.dev>
+In-Reply-To: <461018@nixpkgs.nixlore.dev>
+References: <461018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/461036
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461018#issuecomment-5469785807
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Now Pandoc's pre-built static executables are packaged in a Nix flake:
+
+- https://github.com/doronbehar/nix-pandoc-bin
