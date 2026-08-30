@@ -1,63 +1,27 @@
-From: "Zane van Iperen" <zane@zanevaniperen.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.litellm: 1.97.0 -> 1.98.0
-Date: Sun, 30 Aug 2026 08:58:47 +0000
-Message-ID: <557939.patch.e9dd2f8dc0cc@nixpkgs.nixlore.dev>
-In-Reply-To: <557939@nixpkgs.nixlore.dev>
-References: <557939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarto: Patch to ensure compatibility with pandoc <3.8
+Date: Sun, 30 Aug 2026 08:59:26 +0000
+Message-ID: <557907.rc3888935435@nixpkgs.nixlore.dev>
+In-Reply-To: <557907.r5060389564@nixpkgs.nixlore.dev>
+References: <557907@nixpkgs.nixlore.dev> <557907.r5060389564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557939/commits/e9dd2f8dc0cc529db57f5fa30be451549efcd08d
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557907#discussion_r3888935435
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/litellm/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/qu/quarto/package.nix b/pkgs/by-name/qu/quarto/package.nix
+> @@ -103,6 +103,19 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      --replace-fail '"--syntax-highlighting"' '"--highlight-style"'
+> +    substituteInPlace $out/share/filters/modules/jog.lua \
+> +      --replace-fail "elseif tp == 'pandoc TableHead' or tp == 'pandoc TableFoot' or" "elseif tp == 'pandoc TableBody' or tp == 'TableBody' then
+> +          element.head = jogger(element.head)
+> +          element.body = jogger(element.body)
+> +        elseif tp == 'pandoc TableHead' or tp == 'pandoc TableFoot' or"
+> +  '';
+> +
 
-diff --git a/pkgs/development/python-modules/litellm/default.nix b/pkgs/development/python-modules/litellm/default.nix
-index 56273871efb7..d39dbf5b6d8f 100644
---- a/pkgs/development/python-modules/litellm/default.nix
-+++ b/pkgs/development/python-modules/litellm/default.nix
-@@ -65,14 +65,14 @@
- 
- buildPythonPackage rec {
-   pname = "litellm";
--  version = "1.97.0";
-+  version = "1.98.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "BerriAI";
-     repo = "litellm";
-     tag = "v${version}";
--    hash = "sha256-9nVVXRvtfxntAgSetCy66jfDpunR12DEIoQKAjSZn/4=";
-+    hash = "sha256-eMquDSSlBo//huXXiys/F36O18VDjv7U1OUe7DrKhus=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
-@@ -99,6 +99,7 @@ buildPythonPackage rec {
- 
-   dependencies = [
-     aiohttp
-+    boto3
-     click
-     fastuuid
-     httpx
-@@ -119,7 +120,6 @@ buildPythonPackage rec {
-       azure-identity
-       azure-storage-blob
-       backoff
--      boto3
-       cryptography
-       expression
-       fastapi
-@@ -180,6 +180,7 @@ buildPythonPackage rec {
- 
-   pythonRelaxDeps = [
-     "aiohttp"
-+    "boto3"
-     "click"
-     "importlib-metadata"
-     "jsonschema"
+this might be better as a conditionally applied patch
