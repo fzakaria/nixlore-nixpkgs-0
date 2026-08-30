@@ -1,19 +1,17 @@
-From: "moonpiedumplings" <moonpiedumplings@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarto: fix 519484, but it will break when pandoc updates past 3.8
-Date: Sun, 30 Aug 2026 04:52:13 +0000
-Message-ID: <554473.c5466785565@nixpkgs.nixlore.dev>
-In-Reply-To: <554473@nixpkgs.nixlore.dev>
-References: <554473@nixpkgs.nixlore.dev>
+Subject: Re: sd-card.nix: `systemd.services.expand-root-partition.script` might fail
+Date: Sun, 30 Aug 2026 09:19:07 +0000
+Message-ID: <554294.c5467849122@nixpkgs.nixlore.dev>
+In-Reply-To: <554294@nixpkgs.nixlore.dev>
+References: <554294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554473#issuecomment-5466785565
-X-GitHub-Login: moonpiedumplings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554294#issuecomment-5467849122
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh I see, if I force push it closes. And it doesn't let me reopen if I force push. Although this makes sense, I don't understand how I'm supposed to rename the commit if I don't do an amend commit?
+> I think the pure sysfs approach that avoids the `MAJ:MIN` only working on specific layouts bugs would be `partNum=$(cat /sys/class/block/$(basename $rootPart)/partition)` but I'm living out of a suitcase for the next couple months with no HW to actually try it on. So I'm reluctant to open another PR when I can't test it very well, but that clearly has no udev ordering dependency and works on my laptop
 
-Also, it looks like this doesn't work anymore since lib.versions.versionsOlder got moved to just lib.versionOlder?
-
-I have just made another branch and recreated it and redone it, and I am going to open another pull request.
+Sounds like a pretty good approach to me, but it'd be better to test it, in the meantime, I'm merging the revert, and feel free to ask for my review for the above change.
