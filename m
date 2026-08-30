@@ -1,124 +1,157 @@
 From: "Marcus Ramberg" <marcus@means.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] phrog: init at 0.53.0
-Date: Sun, 30 Aug 2026 13:10:39 +0000
-Message-ID: <558022.patch.ffc359ecf212@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/phrog: init
+Date: Sun, 30 Aug 2026 13:10:40 +0000
+Message-ID: <558022.patch.b254741691c1@nixpkgs.nixlore.dev>
 In-Reply-To: <558022@nixpkgs.nixlore.dev>
 References: <558022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558022/commits/ffc359ecf212c67d832c2f216e1af5345f5e029b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558022/commits/b254741691c146358c8ee93f9c4d286fcbd83763
 X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-By: pi/GLM-5.3
 ---
- pkgs/by-name/ph/phrog/package.nix | 99 +++++++++++++++++++++++++++++++
- 1 file changed, 99 insertions(+)
- create mode 100644 pkgs/by-name/ph/phrog/package.nix
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/display-managers/phrog.nix       | 118 ++++++++++++++++++
+ 2 files changed, 119 insertions(+)
+ create mode 100644 nixos/modules/services/display-managers/phrog.nix
 
-diff --git a/pkgs/by-name/ph/phrog/package.nix b/pkgs/by-name/ph/phrog/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 03cfc4033540..2360e13501cc 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -655,6 +655,7 @@
+   ./services/display-managers/lemurs.nix
+   ./services/display-managers/ly.nix
+   ./services/display-managers/noctalia-greeter.nix
++  ./services/display-managers/phrog.nix
+   ./services/display-managers/plasma-login-manager.nix
+   ./services/display-managers/regreet.nix
+   ./services/display-managers/sddm.nix
+diff --git a/nixos/modules/services/display-managers/phrog.nix b/nixos/modules/services/display-managers/phrog.nix
 new file mode 100644
-index 000000000000..456660ec2e91
+index 000000000000..7e8f169f3659
 --- /dev/null
-+++ b/pkgs/by-name/ph/phrog/package.nix
-@@ -0,0 +1,99 @@
++++ b/nixos/modules/services/display-managers/phrog.nix
+@@ -0,0 +1,118 @@
 +{
-+  atk,
-+  cairo,
-+  fetchFromGitHub,
-+  gdk-pixbuf,
-+  glib,
-+  gnome-settings-daemon,
-+  gnome-shell,
-+  gsettings-desktop-schemas,
-+  gtk3,
++  config,
 +  lib,
-+  libhandy,
-+  mutter,
-+  nixosTests,
-+  pango,
-+  phoc,
-+  phosh,
-+  pkg-config,
-+  rustPlatform,
-+  wayland,
-+  wrapGAppsHook3,
-+  writableTmpDirAsHomeHook,
++  pkgs,
++  ...
 +}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "phrog";
-+  version = "0.53.0";
++let
++  cfg = config.services.displayManager.phrog;
 +
-+  src = fetchFromGitHub {
-+    owner = "samcday";
-+    repo = "phrog";
-+    tag = finalAttrs.version;
-+    hash = "sha256-ojr5k6eYONMNDk/DwWU6RxCDv9TrnUskFqL+2X0DIT0=";
-+  };
++  iniFormat = pkgs.formats.ini { };
 +
-+  __structuredAttrs = true;
-+  strictDeps = true;
++  phocConfig = iniFormat.generate "phoc.ini" cfg.phocConfig;
 +
-+  cargoHash = "sha256-0iUemQZzXLu6VfTKj+ov7DZH3u/6aiQziTKok3E0SXg=";
-+
-+  nativeBuildInputs = [
-+    glib
-+    pkg-config
-+    wrapGAppsHook3
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  buildInputs = [
-+    atk
-+    cairo
-+    gdk-pixbuf
-+    glib
-+    gnome-settings-daemon
-+    gsettings-desktop-schemas
-+    gtk3
-+    libhandy
-+    mutter
-+    pango
-+    phoc
-+    # libphosh-0.45.pc, from phosh's -Dbindings-lib=true.
-+    phosh
-+    wayland
-+  ];
-+
-+  # The suite needs a live phoc, a session bus and accountsservice.
-+  doCheck = false;
-+
-+  # org.gnome.shell.keybindings; gnome-shell is schemas-only here
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix XDG_DATA_DIRS : "${glib.getSchemaDataDirPath gnome-shell}"
-+    )
++  # Ensure we have keyboard available during login
++  greeterShell = pkgs.writeShellScript "phrog-shell" ''
++    ${lib.optionalString cfg.osk.enable ''
++      ${lib.getExe cfg.osk.package} &
++    ''}
++    exec ${lib.getExe cfg.package}
 +  '';
 +
-+  postInstall = ''
-+    install -Dm644 -t "$out/share/glib-2.0/schemas" \
-+      data/mobi.phosh.phrog.gschema.xml
-+    glib-compile-schemas "$out/share/glib-2.0/schemas"
++  greetdSession = pkgs.writeShellScript "phrog-greetd-session" ''
++    export XDG_CURRENT_DESKTOP=Phrog:Phosh:GNOME
 +
-+    install -Dm644 -t "$out/share/applications" data/mobi.phosh.Phrog.desktop
-+    install -Dm644 -t "$out/share/gnome-session/sessions" data/phrog.session
-+    install -Dm644 -t "$out/share/systemd/user" \
-+      data/mobi.phosh.Phrog.service \
-+      data/mobi.phosh.Phrog.target
-+    install -Dm644 data/systemd-session.conf \
-+      "$out/share/systemd/user/gnome-session@phrog.target.d/session.conf"
++    # get sessions
++    export XDG_DATA_DIRS=${config.services.displayManager.sessionData.desktops}/share:/run/current-system/sw/share
++
++    # greetd swallows its greeter's stdio; keep the logs.
++    exec > >(${config.systemd.package}/bin/systemd-cat --identifier=phrog) 2>&1
++
++    # phoc needs a session bus to initialise at all.
++    exec ${pkgs.dbus}/bin/dbus-run-session -- \
++      ${lib.getExe cfg.phocPackage} -S -C ${phocConfig} -E ${greeterShell}
 +  '';
++in
++{
++  options.services.displayManager.phrog = {
++    enable = lib.mkEnableOption ''
++      phrog, a touch-friendly greetd greeter built on Phosh. Configures greetd
++      to run it under phoc, replacing the display manager
++    '';
 +
-+  passthru.tests = { inherit (nixosTests) phrog; };
++    package = lib.mkPackageOption pkgs "phrog" { } // {
++      description = "The phrog package to use.";
++    };
 +
-+  meta = {
-+    description = "Mobile-friendly greeter for greetd, built on Phosh";
-+    maintainers = with lib.maintainers; [ marcusramberg ];
-+    homepage = "https://github.com/samcday/phrog";
-+    changelog = "https://github.com/samcday/phrog/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.linux;
-+    mainProgram = "phrog";
++    phocPackage = lib.mkPackageOption pkgs "phoc" { } // {
++      description = "The phoc compositor the greeter runs under.";
++    };
++
++    osk = {
++      enable =
++        lib.mkEnableOption ''
++          Start an on-screen keyboard next to the greeter. Without it there is
++          no way to type a password on a device with no hardware keyboard.
++        ''
++        // {
++          default = true;
++        };
++
++      package = lib.mkPackageOption pkgs "squeekboard" { } // {
++        description = "Package providing the OSK binary.";
++        example = "pkgs.stevia";
++      };
++    };
++
++    phocConfig = lib.mkOption {
++      type = lib.types.submodule {
++        freeformType = iniFormat.type;
++      };
++      default = {
++        core.xwayland = false;
++        "output:DSI-1".scale = 2;
++      };
++      description = ''
++        Config rendered to the `phoc.ini` the greeter's compositor is started with.
++        The default sets suitable scale for a phone and assumes output is DSI-1
++      '';
++    };
++
++    home = lib.mkOption {
++      type = lib.types.path;
++      default = "/run/phrog";
++      description = ''
++        Home directory for greetd's `greeter` user. phrog persists its
++        `last-user` and `last-session` settings through dconf, which needs a
++        writable home; the default `greeter` account has none.
++      '';
++    };
 +  };
-+})
++
++  config = lib.mkIf cfg.enable {
++    services.greetd = {
++      enable = true;
++      settings.default_session.command = "${greetdSession}";
++    };
++
++    # phrog's user list comes from org.freedesktop.Accounts
++    services.accounts-daemon.enable = true;
++
++    users.users.greeter.home = cfg.home;
++
++    systemd.tmpfiles.settings."10-phrog".${cfg.home}.d = {
++      user = "greeter";
++      group = "greeter";
++      mode = "0700";
++    };
++
++    environment.systemPackages = [
++      cfg.package
++      cfg.phocPackage
++    ]
++    ++ lib.optional cfg.osk.enable cfg.osk.package;
++  };
++  meta.maintainers = with lib.maintainers; [
++    marcusramberg
++  ];
++}
