@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oras: 1.3.0 -> 1.3.3
-Date: Wed, 26 Aug 2026 09:19:14 +0000
-Message-ID: <501585.c5423204934@nixpkgs.nixlore.dev>
-In-Reply-To: <501585@nixpkgs.nixlore.dev>
-References: <501585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirpstack-packet-multiplexer: init at 4.0.0
+Date: Sun, 30 Aug 2026 01:10:41 +0000
+Message-ID: <501590.merged.1788052241@nixpkgs.nixlore.dev>
+In-Reply-To: <501590@nixpkgs.nixlore.dev>
+References: <501590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501585#issuecomment-5423204934
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/501590
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #556681
+Merged into master as 6c013c8a350aacd2301cb6e3202743ab2101dc38.
