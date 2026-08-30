@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "albertchae" <albertchae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tether: init at 0.2.18
-Date: Sun, 30 Aug 2026 22:35:56 +0000
-Message-ID: <558037.merged.1788129356@nixpkgs.nixlore.dev>
-In-Reply-To: <558037@nixpkgs.nixlore.dev>
-References: <558037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inngest: use upstream release binaries
+Date: Sun, 30 Aug 2026 22:54:07 +0000
+Message-ID: <557842.c5471767259@nixpkgs.nixlore.dev>
+In-Reply-To: <557842@nixpkgs.nixlore.dev>
+References: <557842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558037
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557842#issuecomment-5471767259
+X-GitHub-Login: albertchae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03e573800d6f16346a991165b3f273b0291062e1.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557842`
+Commit: `53657a7ba1fa958dfd289de4915786dedd71851a`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- inngest
