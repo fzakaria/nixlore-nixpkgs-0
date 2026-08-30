@@ -1,24 +1,63 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] aprutil: 1.6.3 -> 1.6.5
-Date: Sun, 30 Aug 2026 19:45:40 +0000
-Message-ID: <558148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aprutil: 1.6.3 -> 1.6.5
+Date: Sun, 30 Aug 2026 19:45:41 +0000
+Message-ID: <558148.patch.da43d186b330@nixpkgs.nixlore.dev>
+In-Reply-To: <558148@nixpkgs.nixlore.dev>
+References: <558148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558148/commits/da43d186b33013f433d0ca4696a81761f9a65655
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #550317.
+https://downloads.apache.org/apr/CHANGES-APR-UTIL-1.6
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+(cherry picked from commit a391d005112dd690513a2039229ceed527f96775)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558148
-base-commit: 7c2e54695f49505906bf29f6619f7b1a37847b30
+ pkgs/by-name/ap/aprutil/package.nix | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/by-name/ap/aprutil/package.nix b/pkgs/by-name/ap/aprutil/package.nix
+index 1426ed26556f..176737717b5f 100644
+--- a/pkgs/by-name/ap/aprutil/package.nix
++++ b/pkgs/by-name/ap/aprutil/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  fetchpatch,
+   makeWrapper,
+   apr,
+   expat,
+@@ -25,26 +24,15 @@ assert ldapSupport -> openldap != null;
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "apr-util";
+-  version = "1.6.3";
++  version = "1.6.5";
+ 
+   src = fetchurl {
+     url = "mirror://apache/apr/apr-util-${finalAttrs.version}.tar.bz2";
+-    sha256 = "sha256-pBB243EHRjJsOUUEKZStmk/KwM4Cd92P6gdv7DyXcrU=";
++    sha256 = "sha256-lt4d1vagR20tLnlkkm2MHdw7sOIQ4bGBLTulpFSjkuI=";
+   };
+ 
+   patches = [
+     ./fix-libxcrypt-build.patch
+-    # Fix incorrect Berkeley DB detection with newer versions of clang due to implicit `int` on main errors.
+-    (fetchpatch {
+-      url = "https://github.com/apache/apr-util/commit/2d838ff7319bd384a0b177f40ac19c4b6c81436d.patch?full_index=1";
+-      hash = "sha256-/N6V5D1d9R6AVjHUwy3Ne839D3ZSsF3Hpn8W9sx1sXM=";
+-      excludes = [ "CHANGES" ];
+-    })
+-    # Fix error with missing function prototype
+-    (fetchpatch {
+-      url = "https://github.com/apache/apr-util/commit/e67caa006c75181b45b761cd50294cb3c8e18f1a.patch?full_index=1";
+-      hash = "sha256-fwKT7mGPHIgJ5uG/KAOOE/38FSNfow+GJgHCxcp9mgI=";
+-    })
+   ]
+   ++ lib.optional stdenv.hostPlatform.isFreeBSD ./include-static-dependencies.patch;
+ 
