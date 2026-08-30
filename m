@@ -1,21 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "mayl" <mayl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: sd-card.nix: `systemd.services.expand-root-partition.script` might fail
-Date: Sat, 29 Aug 2026 22:15:12 +0000
-Message-ID: <554294.c5465191782@nixpkgs.nixlore.dev>
+Date: Sun, 30 Aug 2026 01:42:58 +0000
+Message-ID: <554294.c5466056253@nixpkgs.nixlore.dev>
 In-Reply-To: <554294@nixpkgs.nixlore.dev>
 References: <554294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554294#issuecomment-5465191782
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554294#issuecomment-5466056253
+X-GitHub-Login: mayl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > [@r-vdp](https://github.com/r-vdp) Please try to find a better solution, see revert:
-> > 
-> > * [nixos/sd-image: Revert "use lsblk -npo PARTN to identify partition for sd-card expansion" #557758](https://github.com/NixOS/nixpkgs/pull/557758)
-> 
-> I don't think that I touched that code, I simply moved it from an activation script to a systemd service. The actual bug seems to have been introduced by the commit that changed maj:min to partnum.
+OK so I think `lsblk -npo PARTN` relies on the udev database being populated to work, it shows up in `strace lsblk -npo PARTN` where it doesn't in `lsblk -npo MAJ:MIN`
 
-Oh I'm sorry. I meant to address @mayl .
+I think the pure sysfs approach that avoids the `MAJ:MIN` only working on specific layouts bugs would be `partNum=$(cat /sys/class/block/$(basename $rootPart)/partition)` but I'm living out of a suitcase for the next couple months with no HW to actually try it on.  So I'm reluctant to open another PR when I can't test it very well, but that clearly has no udev ordering dependency and works on my laptop
