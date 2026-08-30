@@ -1,21 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Gskartwii" <Gskartwii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nextcloud: lack of redis module in nextcloud-occ
-Date: Sun, 30 Aug 2026 17:24:53 +0000
-Message-ID: <558003.c5470172527@nixpkgs.nixlore.dev>
-In-Reply-To: <558003@nixpkgs.nixlore.dev>
-References: <558003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minimal-bootstrap.bash: disable installing loadable builtins
+Date: Sun, 30 Aug 2026 17:25:08 +0000
+Message-ID: <557756.r5061446735@nixpkgs.nixlore.dev>
+In-Reply-To: <557756@nixpkgs.nixlore.dev>
+References: <557756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558003#issuecomment-5470172527
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557756#pullrequestreview-5061446735
+X-GitHub-Login: Gskartwii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Of course it would be amazing to fix it upstream if it's broken but meanwhile we do not have working exapps in nixos.
+Approved.
 
-I'm sorry, but I don't follow.
+Thanks, good catch. I agree on the point about `bashbug`, it's definitely superfluous here.
 
-Anyways, if we start throwing PHP binaries of PHP services into systemPackages, we'll start breaking everyone who has >1 of these services on a NixOS system (yes, it might be debatable if you _want_ it, but it's a needless breakage nonetheless).
-
-I guess what we should do is append `${phpPackage}/bin` to the PATH of nextcloud-occ itself?
+Reviewed-by: Gskartwii <Gskartwii@users.noreply.github.com>
