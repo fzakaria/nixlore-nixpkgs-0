@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] rustywind: 0.27.0 -> 0.28.0
-Date: Sun, 30 Aug 2026 14:55:04 +0000
-Message-ID: <558070@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustywind: 0.27.0 -> 0.28.0
+Date: Sun, 30 Aug 2026 14:55:05 +0000
+Message-ID: <558070.patch.60d00347e435@nixpkgs.nixlore.dev>
+In-Reply-To: <558070@nixpkgs.nixlore.dev>
+References: <558070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558070/commits/60d00347e4353cb765bce7fb52461e94eb53417e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #557558.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4525b87c9b881bf576e958ea935d52cd44081d3d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558070
-base-commit: b79694ca1d76293844034a279201ae5710eca2b8
+ pkgs/by-name/ru/rustywind/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rustywind/package.nix b/pkgs/by-name/ru/rustywind/package.nix
+index 767162a54185..ae7b124c5a9d 100644
+--- a/pkgs/by-name/ru/rustywind/package.nix
++++ b/pkgs/by-name/ru/rustywind/package.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rustywind";
+-  version = "0.27.0";
++  version = "0.28.0";
+ 
+   src = fetchFromGitHub {
+     owner = "avencera";
+     repo = "rustywind";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-VlmJJ9movoMumCChINLikz1HJ+KjMvZiTiBhrSCEAdk=";
++    hash = "sha256-DHZF/ftJqeKvjgaYUY8KNOkq7MBguPi2yXyrb1V91M8=";
+   };
+ 
+-  cargoHash = "sha256-DAozCVsUBUp6TsbmtfZnU3G73OZE4qtDqtJzpv3fvp4=";
++  cargoHash = "sha256-A2bD4uXU4/9uMJjCHc83dfFVqjn/zgjZ31gDWiAhFVk=";
+ 
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [ versionCheckHook ];
