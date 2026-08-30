@@ -1,73 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.midea-local: 7.0.0 -> 10.1.0
-Date: Sun, 30 Aug 2026 07:16:33 +0000
-Message-ID: <557922.patch.5bda016e3c80@nixpkgs.nixlore.dev>
-In-Reply-To: <557922@nixpkgs.nixlore.dev>
-References: <557922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fileseq: init at 3.4.1
+Date: Sun, 30 Aug 2026 07:17:04 +0000
+Message-ID: <557607.c5467343229@nixpkgs.nixlore.dev>
+In-Reply-To: <557607@nixpkgs.nixlore.dev>
+References: <557607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557922/commits/5bda016e3c80358132b24424ed69e7ecd8cf039f
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557607#issuecomment-5467343229
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/midea-lan/midea-local/compare/v7.0.0...v10.1.0
+## :white_check_mark: `nixpkgs-review` result for [#557607](https://github.com/NixOS/nixpkgs/pull/557607)
 
-Changelog: https://github.com/midea-lan/midea-local/releases/tag/v10.1.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 557607`
+Commit: [`a182a02a5b7fbd6c0c3d7cccd165542abbf9df57`](https://github.com/NixOS/nixpkgs/commit/a182a02a5b7fbd6c0c3d7cccd165542abbf9df57) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a182a02a5b7fbd6c0c3d7cccd165542abbf9df57..pull/557607/head))
+Merge: [`13065001fd287f0b00b06efc71e372ed750cb421`](https://github.com/NixOS/nixpkgs/commit/13065001fd287f0b00b06efc71e372ed750cb421)
+
+Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/33298507580/attempts/1
+
 ---
- .../python-modules/midea-local/default.nix        | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/midea-local/default.nix b/pkgs/development/python-modules/midea-local/default.nix
-index 013bdb506fb1..4aaa99ef2297 100644
---- a/pkgs/development/python-modules/midea-local/default.nix
-+++ b/pkgs/development/python-modules/midea-local/default.nix
-@@ -6,24 +6,24 @@
-   aiofiles,
-   aiohttp,
-   colorlog,
--  commonregex,
-   defusedxml,
--  deprecated,
-   ifaddr,
-   pycryptodome,
-   platformdirs,
-+  typing-extensions,
-+  pytestCheckHook,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "midea-local";
--  version = "7.0.0";
-+  version = "10.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "midea-lan";
-     repo = "midea-local";
--    tag = "midea-local-v${finalAttrs.version}";
--    hash = "sha256-Z/zycW57/hmDIQVBWZmREtsMLaXSJTqDfuUUyf+tpUI=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-aCQsA9N6s4r2x466DNTUFqxRP4dfXZBSD9rrC9Bvrb4=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -32,14 +32,15 @@ buildPythonPackage (finalAttrs: {
-     aiofiles
-     aiohttp
-     colorlog
--    commonregex
-     defusedxml
--    deprecated
-     ifaddr
-     pycryptodome
-     platformdirs
-+    typing-extensions
-   ];
- 
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-   pythonImportsCheck = [ "midealocal" ];
- 
-   meta = {
+  :white_check_mark: 2 packages built:
+
+- python313Packages.fileseq
+- python314Packages.fileseq
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.fileseq
+- python314Packages.fileseq
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.fileseq
+- python314Packages.fileseq
