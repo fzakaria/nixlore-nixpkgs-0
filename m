@@ -1,24 +1,29 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_replaceVarsWith:_make_pname=E2=89=88name?=
-Date: Sun, 30 Aug 2026 18:08:12 +0000
-Message-ID: <554845.rc3890132335@nixpkgs.nixlore.dev>
-In-Reply-To: <554845.rc3837159583@nixpkgs.nixlore.dev>
-References: <554845@nixpkgs.nixlore.dev> <554845.rc3837159583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fcitx5-areca: init at 4.0.3
+Date: Sun, 30 Aug 2026 18:09:25 +0000
+Message-ID: <555032.rc3890135115@nixpkgs.nixlore.dev>
+In-Reply-To: <555032.patch.215e0e5b7a66@nixpkgs.nixlore.dev>
+References: <555032@nixpkgs.nixlore.dev> <555032.patch.215e0e5b7a66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554845#discussion_r3890132335
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555032#discussion_r3890135115
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/replace-vars/replace-vars-with.nix b/pkgs/build-support/replace-vars/replace-vars-with.nix
-> @@ -122,8 +122,7 @@ in
->  
->  stdenvNoCC.mkDerivation (
->    {
-> -    name =
-> -      if (attrs ? pname && attrs ? version) then "${attrs.pname}-${attrs.version}" else baseNameOf src;
-> +    name = if attrs ? pname then attrs.pname else baseNameOf src;
+> diff --git a/pkgs/by-name/fc/fcitx5-areca/package.nix b/pkgs/by-name/fc/fcitx5-areca/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +  ];
+> +
+> +  doCheck = true;
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "A Vietnamese input method addon for Fcitx5";
 
-Thanks, applied.
+```suggestion
+    description = "Vietnamese input method addon for Fcitx5";
+```
