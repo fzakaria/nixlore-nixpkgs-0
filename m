@@ -1,43 +1,29 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 084/100] rectangle: remove obsolete Swift constructs
-Date: Sun, 30 Aug 2026 03:43:45 +0000
-Message-ID: <557896.patch.ebcc3c55bf3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 085/100] smc-fuzzer: remove unused swiftPackage argument
+Date: Sun, 30 Aug 2026 03:43:46 +0000
+Message-ID: <557896.patch.83b68a56b5a5@nixpkgs.nixlore.dev>
 In-Reply-To: <557896@nixpkgs.nixlore.dev>
 References: <557896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/ebcc3c55bf3c6605da571378fca17b6d9fdff861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896/commits/83b68a56b5a5f9c73dafc97c2cbbb3da8400e948
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The new Swift packaging no longer requires using a custom stdenv.
 ---
- pkgs/by-name/re/rectangle/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/sm/smc-fuzzer/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/by-name/re/rectangle/package.nix b/pkgs/by-name/re/rectangle/package.nix
-index 49a2fbc41be4..1f421204969c 100644
---- a/pkgs/by-name/re/rectangle/package.nix
-+++ b/pkgs/by-name/re/rectangle/package.nix
-@@ -1,17 +1,16 @@
+diff --git a/pkgs/by-name/sm/smc-fuzzer/package.nix b/pkgs/by-name/sm/smc-fuzzer/package.nix
+index 255182141c8d..7a396e506efb 100644
+--- a/pkgs/by-name/sm/smc-fuzzer/package.nix
++++ b/pkgs/by-name/sm/smc-fuzzer/package.nix
+@@ -1,6 +1,5 @@
  {
    lib,
 -  swiftPackages,
    fetchFromGitHub,
-   darwin,
-   actool,
-   ibtool,
-   makeWrapper,
-   nix-update-script,
-+  swift,
-+  stdenv,
+   stdenv,
  }:
- 
- let
--  inherit (swiftPackages) stdenv swift;
--
-   masShortcutSrc = fetchFromGitHub {
-     owner = "rxhanson";
-     repo = "MASShortcut";
