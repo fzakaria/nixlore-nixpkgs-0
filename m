@@ -1,19 +1,21 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "martinhamel" <martinhamel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvpx: 1.16.0 -> 1.17.0
-Date: Mon, 31 Aug 2026 23:02:41 +0000
-Message-ID: <556585.r5072216538@nixpkgs.nixlore.dev>
-In-Reply-To: <556585@nixpkgs.nixlore.dev>
-References: <556585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] COSMIC stable 1.7.0
+Date: Mon, 31 Aug 2026 23:33:18 +0000
+Message-ID: <556651.c5486248769@nixpkgs.nixlore.dev>
+In-Reply-To: <556651@nixpkgs.nixlore.dev>
+References: <556651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556585#pullrequestreview-5072216538
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556651#issuecomment-5486248769
+X-GitHub-Login: martinhamel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Tested this PR on NixOS 26.11 (`x86_64-linux`) on a Framework Laptop 13 (AMD Ryzen AI 5, 32GB RAM).
 
-we're far from subject matter experts in this area, but a look through the changelog and the functional parts of the diff (i.e. excluding tests and `third_party/`) doesn't look like there's anything that would cause problems for us. also built `libvpx` and `libvpx.tests` on x86_64-linux, aarch64-linux, and aarch64-darwin just fine.
+* Built locally using `nixos-rebuild test -I nixpkgs=...`
+* COSMIC 1.7.0 session launches and runs smoothly.
+* The issue with intermittent panel crashes observed in 1.6 seems to be resolved so far.
 
-Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
+Thanks for packaging this update!
