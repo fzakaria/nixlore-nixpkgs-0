@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skops: skip failing test
-Date: Mon, 31 Aug 2026 09:49:28 +0000
-Message-ID: <558297.merged.1788169768@nixpkgs.nixlore.dev>
-In-Reply-To: <558297@nixpkgs.nixlore.dev>
-References: <558297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_testing: 7.2-rc7 -> 7.3-rc1
+Date: Mon, 31 Aug 2026 09:49:33 +0000
+Message-ID: <558246.c5476645719@nixpkgs.nixlore.dev>
+In-Reply-To: <558246@nixpkgs.nixlore.dev>
+References: <558246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558297
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558246#issuecomment-5476645719
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abf94a0cda6f00ef8c56ee3a9ddc7e9e94dff47a.
+Maybe we should also enable that one? Not sure if there's any runtime overhead or something... Will need to look at the source probably.
