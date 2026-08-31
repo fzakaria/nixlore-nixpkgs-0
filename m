@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.deprecation: migrate to pyproject
-Date: Mon, 31 Aug 2026 15:00:03 +0000
-Message-ID: <558429.reopened.1788188403@nixpkgs.nixlore.dev>
-In-Reply-To: <558429@nixpkgs.nixlore.dev>
-References: <558429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-calculator: add glib-networking
+Date: Mon, 31 Aug 2026 15:00:32 +0000
+Message-ID: <558373.merged.1788188432@nixpkgs.nixlore.dev>
+In-Reply-To: <558373@nixpkgs.nixlore.dev>
+References: <558373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558429
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558373
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 387a70fc1c090d08d5f75a4a6d3f6dfde56c2b94.
