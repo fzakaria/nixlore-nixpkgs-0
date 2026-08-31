@@ -1,33 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.danielsanmedium.dscodegpt: 3.24.51 -> 3.24.57
-Date: Mon, 31 Aug 2026 09:26:44 +0000
-Message-ID: <558310.patch.719dec36802f@nixpkgs.nixlore.dev>
-In-Reply-To: <558310@nixpkgs.nixlore.dev>
-References: <558310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skops: skip failing test
+Date: Mon, 31 Aug 2026 09:28:03 +0000
+Message-ID: <558297.c5476410029@nixpkgs.nixlore.dev>
+In-Reply-To: <558297@nixpkgs.nixlore.dev>
+References: <558297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558310/commits/719dec36802fcf9ec10de3051b53a2cb5e60fc4e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558297#issuecomment-5476410029
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 7165ab056caf..491e9943bdf9 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1190,8 +1190,8 @@ let
-         mktplcRef = {
-           publisher = "DanielSanMedium";
-           name = "dscodegpt";
--          version = "3.24.51";
--          hash = "sha256-VK0AfJdMBofH6ra4jTFRzzId3vXyB66SzMqKJVeXa+Y=";
-+          version = "3.24.57";
-+          hash = "sha256-iZZlZqghFRBtAOGZz1DV5bW0n41DpJKB865plQ5rXoY=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/DanielSanMedium.dscodegpt/changelog";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 558297`
+Commit: `faca8b9c19ea02b3d0896ba01eba5e20130cf489`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- mlflow-server
+- python313Packages.mlflow
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.sagemaker-mlflow
+- python313Packages.skops
+- python313Packages.txtai
+- python314Packages.mlflow
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.sagemaker-mlflow
+- python314Packages.skops
+- python314Packages.txtai
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- mlflow-server
+- python313Packages.mlflow
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.sagemaker-mlflow
+- python313Packages.skops
+- python313Packages.txtai
+- python314Packages.mlflow
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.sagemaker-mlflow
+- python314Packages.skops
+- python314Packages.txtai
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 11 packages built:
+
+- mlflow-server
+- python313Packages.mlflow
+- python313Packages.mmcv
+- python313Packages.mmengine
+- python313Packages.sagemaker-mlflow
+- python313Packages.skops
+- python314Packages.mlflow
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.sagemaker-mlflow
+- python314Packages.skops
