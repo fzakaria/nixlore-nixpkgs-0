@@ -1,30 +1,19 @@
-From: "Oliver Schmidt" <os@flyingcircus.io>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] github-runner: drop schmittlauch as maintainer
-Date: Mon, 31 Aug 2026 20:54:25 +0000
-Message-ID: <558544.patch.594b86933116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] github-runner: 2.336.0 -> 2.337.0
+Date: Mon, 31 Aug 2026 20:56:28 +0000
+Message-ID: <558544.r5071112829@nixpkgs.nixlore.dev>
 In-Reply-To: <558544@nixpkgs.nixlore.dev>
 References: <558544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558544/commits/594b869331162dd7e065088aa30c3071a08b4c74
-X-GitHub-Login: osnyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558544#pullrequestreview-5071112829
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-runner/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/gi/github-runner/package.nix b/pkgs/by-name/gi/github-runner/package.nix
-index 93354fe9a90f..b5782385b344 100644
---- a/pkgs/by-name/gi/github-runner/package.nix
-+++ b/pkgs/by-name/gi/github-runner/package.nix
-@@ -369,7 +369,6 @@ buildDotnetModule (finalAttrs: {
-       kfollesdal
-       aanderse
-       zimbatm
--      schmittlauch
-       osnyx
-     ];
-     platforms = [
+Approving the maintainers change.
+
+Reviewed-by: schmittlauch <schmittlauch@users.noreply.github.com>
