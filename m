@@ -1,31 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.gassist-text: enable darwin support
-Date: Mon, 31 Aug 2026 21:48:19 +0000
-Message-ID: <558581.patch.b13905cfcfa6@nixpkgs.nixlore.dev>
-In-Reply-To: <558581@nixpkgs.nixlore.dev>
-References: <558581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haste-server: drop
+Date: Mon, 31 Aug 2026 21:48:58 +0000
+Message-ID: <558563.c5485131486@nixpkgs.nixlore.dev>
+In-Reply-To: <558563@nixpkgs.nixlore.dev>
+References: <558563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558581/commits/b13905cfcfa648ff4d8bff7c16201aca62815448
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558563#issuecomment-5485131486
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gassist-text/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/gassist-text/default.nix b/pkgs/development/python-modules/gassist-text/default.nix
-index b6fd903efa7f..4f5910c49ea1 100644
---- a/pkgs/development/python-modules/gassist-text/default.nix
-+++ b/pkgs/development/python-modules/gassist-text/default.nix
-@@ -23,6 +23,8 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-KrlStBYsE8PwAH7C7WzLezLffBFcmj/1cA0YJq/hkkU=";
-   };
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   build-system = [ setuptools ];
- 
-   dependencies = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 558563`
+Commit: [`595151dc6a256d039dd18f36e227388bad360b20`](https://github.com/NixOS/nixpkgs/commit/595151dc6a256d039dd18f36e227388bad360b20) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/595151dc6a256d039dd18f36e227388bad360b20..pull/558563/head))
+Merge: [`46ac979f836443063e8e26bedcbcad9ba1157f70`](https://github.com/NixOS/nixpkgs/commit/46ac979f836443063e8e26bedcbcad9ba1157f70)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/33442926735/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
