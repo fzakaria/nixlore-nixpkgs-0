@@ -1,12 +1,12 @@
 From: "Tristan Ross" <tristan.ross@determinate.systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] llvmPackages_git: 24.0.0-unstable-2026-09-06 -> 24.0.0-unstable-2026-09-13
-Date: Mon, 31 Aug 2026 04:08:58 +0000
-Message-ID: <558234.patch.3d881f883647@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] llvmPackages_git: 24.0.0-unstable-2026-09-13 -> 24.0.0-unstable-2026-09-20
+Date: Mon, 31 Aug 2026 04:08:59 +0000
+Message-ID: <558234.patch.44a4253082f9@nixpkgs.nixlore.dev>
 In-Reply-To: <558234@nixpkgs.nixlore.dev>
 References: <558234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558234/commits/3d881f8836475754bc54df966fb0108918ff0463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558234/commits/44a4253082f935750fdcda5917a028515ab9c2fc
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,19 +17,19 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/compilers/llvm/default.nix b/pkgs/development/compilers/llvm/default.nix
-index 21f1171ffe6d..09802daee83f 100644
+index 09802daee83f..b35e79ef55a4 100644
 --- a/pkgs/development/compilers/llvm/default.nix
 +++ b/pkgs/development/compilers/llvm/default.nix
 @@ -29,9 +29,9 @@ let
      "22.1.8".officialRelease.sha256 = "sha256-SF7wFuh4kXZTytpdgX7vUZItKtRobnVICm+ixze4iG0=";
      "23.1.0".officialRelease.sha256 = "sha256-Astfi1UDDcydyws3Q1sELqho/PxiNN/tvCtmCGj5FoE=";
      "24.0.0-git".gitRelease = {
--      rev = "c6fd19f0fe4eb4f9ddd978eb9a6dbc8039acc3dd";
--      rev-version = "24.0.0-unstable-2026-09-06";
--      sha256 = "sha256-FzuV15Z0lg7srqOdztKM5vS4YJY5kLZW0rKScb/VG3c=";
-+      rev = "6d7e7fbafd8d010a3a4146b24e8cca2c8b7dc831";
-+      rev-version = "24.0.0-unstable-2026-09-13";
-+      sha256 = "sha256-gXrJdahLFbb2JwoFyZwfqGNFr2yMRP9/6m5VSjWa2L4=";
+-      rev = "6d7e7fbafd8d010a3a4146b24e8cca2c8b7dc831";
+-      rev-version = "24.0.0-unstable-2026-09-13";
+-      sha256 = "sha256-gXrJdahLFbb2JwoFyZwfqGNFr2yMRP9/6m5VSjWa2L4=";
++      rev = "316d12deb7725d55f90c01b72799df18a7d71d81";
++      rev-version = "24.0.0-unstable-2026-09-20";
++      sha256 = "sha256-pmO1sZTiiQ8rx56RnltanWKFq4A/HevJJNar5cWEz0E=";
      };
    }
    // llvmVersions;
