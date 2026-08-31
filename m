@@ -1,91 +1,31 @@
-From: "Moraxyc" <i@qaq.li>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] nixosTests.sing-box: query /etc/hosts
-Date: Mon, 31 Aug 2026 13:49:49 +0000
-Message-ID: <558400.patch.15c8b207f5f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] doc/rl-2611: add sing-box
+Date: Mon, 31 Aug 2026 13:49:50 +0000
+Message-ID: <558400.patch.d9ce989f1326@nixpkgs.nixlore.dev>
 In-Reply-To: <558400@nixpkgs.nixlore.dev>
 References: <558400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558400/commits/15c8b207f5f4fc112f0a703a8e5058401fd08654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558400/commits/d9ce989f132698a3dc98bc195972983cd0cdbf79
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/sing-box.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ doc/release-notes/rl-2611.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/tests/sing-box.nix b/nixos/tests/sing-box.nix
-index 820675d69a11..13944ab5c696 100644
---- a/nixos/tests/sing-box.nix
-+++ b/nixos/tests/sing-box.nix
-@@ -14,6 +14,11 @@ let
-     value = lib.singleton k;
-   }) hosts;
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 6261560ecec6..384b7c1a6d0e 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -51,6 +51,8 @@
  
-+  hostsDns = {
-+    type = "hosts";
-+    tag = "dns:hosts";
-+  };
+ - The existing `wasm32-wasi` target has become `wasm32-wasip1` and `pkgsCross.wasi32` has become `pkgsCross.wasm32-wasip1`, aligning with LLVM's nomenclature. Aliases are in place and old forms will continue to be parsed but there might be some breakage if you're relying on the exact form of these (e.g., in sysroot paths).
+ 
++- `sing-box` has been updated to 1.14.0, which has removed some deprecated options.  See [upstream documentation](https://sing-box.sagernet.org/migration/) for details and migration options.
 +
-   vmessPort = 1080;
-   vmessUUID = "bf000d23-0752-40b4-affe-68f7707a9661";
-   vmessInbound = {
-@@ -255,6 +260,10 @@ in
-         services.sing-box = {
-           enable = true;
-           settings = {
-+            dns = {
-+              final = hostsDns.tag;
-+              servers = [ hostsDns ];
-+            };
-             inbounds = [
-               tunInbound
-             ];
-@@ -270,6 +279,7 @@ in
-               vmessOutbound
-             ];
-             route = {
-+              default_domain_resolver = hostsDns.tag;
-               default_interface = "eth1";
-               final = "outbound:block";
-               rules = [
-@@ -314,6 +324,10 @@ in
-         services.sing-box = {
-           enable = true;
-           settings = {
-+            dns = {
-+              final = hostsDns.tag;
-+              servers = [ hostsDns ];
-+            };
-             inbounds = [
-               tunInbound
-             ];
-@@ -341,6 +355,7 @@ in
-               }
-             ];
-             route = {
-+              default_domain_resolver = hostsDns.tag;
-               default_interface = "eth1";
-               final = "outbound:block";
-               rules = [
-@@ -386,6 +401,10 @@ in
-         services.sing-box = {
-           enable = true;
-           settings = {
-+            dns = {
-+              final = hostsDns.tag;
-+              servers = [ hostsDns ];
-+            };
-             inbounds = [
-               {
-                 tag = "inbound:tproxy";
-@@ -407,6 +426,7 @@ in
-               vmessOutbound
-             ];
-             route = {
-+              default_domain_resolver = hostsDns.tag;
-               default_interface = "eth1";
-               final = "outbound:block";
-               rules = [
+ - `gotosocial` has been updated to 0.22.0. This release contains a very long database migration, which should not be cancelled or interrupted under any circumstances.
+  -  Postgres users: Following the migration, if you encounter slowdown on Postgres specifically (ie., timing out while loading timelines) you may need to run some manual database maintenance steps. Please check https://docs.gotosocial.org/en/stable/admin/database_maintenance/#postgres.
+ 
