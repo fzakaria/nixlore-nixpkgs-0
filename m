@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixelflasher: 9.1.5.0 -> 9.2.1.0
-Date: Mon, 31 Aug 2026 20:52:35 +0000
-Message-ID: <557838.merged.1788209555@nixpkgs.nixlore.dev>
-In-Reply-To: <557838@nixpkgs.nixlore.dev>
-References: <557838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-tree-queries: 0.24 -> 0.25.1
+Date: Mon, 31 Aug 2026 20:52:54 +0000
+Message-ID: <557850.r5071075596@nixpkgs.nixlore.dev>
+In-Reply-To: <557850@nixpkgs.nixlore.dev>
+References: <557850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557850#pullrequestreview-5071075596
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6ba5a0618eb68b4daf2384b5150ab6fd58495c4.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
