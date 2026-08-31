@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melos: 8.2.2 -> 8.3.0
-Date: Sun, 30 Aug 2026 23:16:26 +0000
-Message-ID: <555455.c5471872116@nixpkgs.nixlore.dev>
-In-Reply-To: <555455@nixpkgs.nixlore.dev>
-References: <555455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hikari: 2.5.0 -> 2.6.0
+Date: Mon, 31 Aug 2026 02:40:26 +0000
+Message-ID: <555209.r5062735867@nixpkgs.nixlore.dev>
+In-Reply-To: <555209@nixpkgs.nixlore.dev>
+References: <555209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555455#issuecomment-5471872116
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555209#pullrequestreview-5062735867
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-555455-to-release-26.05 origin/release-26.05
-cd .worktree/backport-555455-to-release-26.05
-git switch --create backport-555455-to-release-26.05
-git cherry-pick -x 0ec51fc68320c570a243c1539d11f770b42d9429
-```
+Lgtm. Thanks @Sigmanificient for the manual intervention.
+
+Reviewed-by: tomodachi94 <tomodachi94@users.noreply.github.com>
