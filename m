@@ -1,12 +1,12 @@
 From: =?utf-8?q?J=C3=A9r=C3=A9my_Audiger?= <jeremy.audiger@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] mistralai: fix test dependencies
-Date: Mon, 31 Aug 2026 15:54:47 +0000
-Message-ID: <558455.patch.44c51db4d326@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] mistral-vibe: fix test configuration
+Date: Mon, 31 Aug 2026 15:54:48 +0000
+Message-ID: <558455.patch.2fccda48113b@nixpkgs.nixlore.dev>
 In-Reply-To: <558455@nixpkgs.nixlore.dev>
 References: <558455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558455/commits/44c51db4d326f9e2e76b4697bf074627a3e4da69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558455/commits/2fccda48113bf8817058c749276e9cc7e593949d
 X-GitHub-Login: jaudiger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,64 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Jérémy Audiger <jeremy.audiger@icloud.com>
 ---
- .../python-modules/mistralai/default.nix      | 22 +++++++++++++------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ pkgs/by-name/mi/mistral-vibe/package.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mistralai/default.nix b/pkgs/development/python-modules/mistralai/default.nix
-index 9afe33e5ecbb..56e9cf455aa4 100644
---- a/pkgs/development/python-modules/mistralai/default.nix
-+++ b/pkgs/development/python-modules/mistralai/default.nix
-@@ -21,11 +21,14 @@
-   griffe,
-   mcp,
-   google-auth,
-+  msgpack,
-   requests,
-   websockets,
-+  zstandard,
-   opentelemetry-exporter-otlp-proto-http,
+diff --git a/pkgs/by-name/mi/mistral-vibe/package.nix b/pkgs/by-name/mi/mistral-vibe/package.nix
+index 3b07a3dde185..454029efc1dd 100644
+--- a/pkgs/by-name/mi/mistral-vibe/package.nix
++++ b/pkgs/by-name/mi/mistral-vibe/package.nix
+@@ -151,6 +151,9 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   versionCheckKeepEnvironment = [ "HOME" ];
  
-   # tests
-+  opentelemetry-instrumentation-httpx,
-   opentelemetry-sdk,
-   pytest-asyncio,
-   pytestCheckHook,
-@@ -83,26 +86,31 @@ buildPythonPackage (finalAttrs: {
-       opentelemetry-sdk
-       opentelemetry-exporter-otlp-proto-http
-     ];
-+    workflow_payload_compression = [
-+      msgpack
-+      zstandard
-+    ];
-   };
+   disabledTests = [
++    # The finite stdio input closes before all responses are flushed in the sandbox.
++    "test_stdio_server_uses_the_same_json_rpc_lifecycle"
++
+     # AssertionError: assert <MCPSourceStatus.UNAVAILABLE: 'unavailable'> is <MCPSourceStatus.ENABLED: 'enabled'>
+     "test_mcp_catalog_read_refresh_toggle_remove_and_compatibility_aliases"
  
-   pythonImportsCheck = [ "mistralai" ];
+@@ -159,9 +162,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     "test_aclose_terminates_real_subprocess"
+     "test_persists_real_subprocess_state_across_calls"
  
-   nativeCheckInputs = [
-+    opentelemetry-instrumentation-httpx
-     pytest-asyncio
-     pytestCheckHook
-   ]
-   ++ finalAttrs.passthru.optional-dependencies.agents
-   ++ finalAttrs.passthru.optional-dependencies.gcp
-   ++ finalAttrs.passthru.optional-dependencies.realtime
--  ++ finalAttrs.passthru.optional-dependencies.telemetry;
-+  ++ finalAttrs.passthru.optional-dependencies.telemetry
-+  ++ finalAttrs.passthru.optional-dependencies.workflow_payload_compression;
- 
-   disabledTestPaths = [
--    # ModuleNotFoundError: No module named 'opentelemetry.instrumentation'
--    "src/mistralai/extra/tests/test_otel_tracing.py"
--    # ModuleNotFoundError: No module named 'msgpack'
--    "src/mistralai/extra/tests/test_workflow_encoding.py"
--    # '062f2cad7f1fee8c3e409b73d431e71b' not found in '00-e5d29cde482d5d796428c10d13e86060-468fe44f7efdb086-01'
--    "src/mistralai/extra/tests/test_traceparent_hook.py::TestTraceparentInjectionHook::test_propagates_sampled_active_span"
-+    # Local test servers cannot bind in the Nix sandbox.
-+    "src/mistralai/extra/tests/test_otel_tracing.py::TestOtelTracing::test_app_otel_does_not_enable_mistral_span_without_mistral_telemetry"
-+    "src/mistralai/extra/tests/test_otel_tracing.py::TestOtelTracing::test_concurrent_async_httpx_auto_instrumented_spans_are_genai_children"
-+    "src/mistralai/extra/tests/test_otel_tracing.py::TestOtelTracing::test_httpx_auto_instrumented_span_is_child_of_genai_span"
-+    "src/mistralai/extra/tests/test_otel_tracing.py::TestPerInstanceTracerProvider::test_get_telemetry_tracer_dedicated_provider_captures_app_spans"
+-    # AssertionError: assert '32:2617357:1782120467963161870:7' != '32:2617357:1782120467963161870:7'
+-    "test_changes_when_file_changes"
+-
+     # vibe.core.llm.exceptions.BackendError: LLM backend error [mock-provider]
+     # reason: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Missing Authority Key Identifier (_ssl.c:1032)
+     "test_generic_backend_streaming_uses_ssl_cert_file"
+@@ -184,10 +184,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
    ];
  
-   meta = {
+   disabledTestPaths = [
+-    # This tests the install_script and fails. This is not relevant for nixpkgs.
+-    "tests/test_install_script.py"
+-
+-    # All snapshot tests fail with AssertionError
++    # All snapshot tests use syrupy 4.8.0, which is not packaged here.
+     "tests/snapshots/"
+ 
+     # These tests invoke uv run and fail to import the packaged pydantic extension.
