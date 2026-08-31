@@ -1,49 +1,37 @@
-From: "tb148" <tb148@users.noreply.github.com>
+From: "Tony Brown" <me@tb148.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] idle_detect: init at 0.9.2.0
-Date: Mon, 31 Aug 2026 05:54:42 +0000
-Message-ID: <558249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add tb148
+Date: Mon, 31 Aug 2026 05:54:43 +0000
+Message-ID: <558249.patch.4029e1fe9c9e@nixpkgs.nixlore.dev>
+In-Reply-To: <558249@nixpkgs.nixlore.dev>
+References: <558249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558249/commits/4029e1fe9c9ee6f4a6c1d07cc3cc2f51cf954873
 X-GitHub-Login: tb148
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-idle_detect is a compact C++ service for idle detection on a Linux workstation. BOINC recommends using it for idle detection support (see [here](https://github.com/BOINC/boinc/blob/89b2deb2ffca8bc1dd950808cbdc32c097e6ad46/client/hostinfo_unix.cpp#L2474)).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558249
-base-commit: cee961a9ef8b4ca0d340bb0b761d03a8e1b101b8
+ maintainers/maintainer-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 50101b693cac..2d0aa61929b0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -28297,6 +28297,14 @@
+     githubId = 1552853;
+     name = "Vincent Ambo";
+   };
++  tb148 = {
++    name = "Tony Brown";
++    github = "tb148";
++    githubId = 28220642;
++    email = "me@tb148.net";
++    matrix = "@me:tb148.net";
++    keys = [ { fingerprint = "19FE 8C36 96B7 60FE 647D  7FF8 4E51 2749 E5D2 792E"; } ];
++  };
+   tbaldwin = {
+     email = "trent.baldwin@proton.me";
+     matrix = "@tbaldwin:matrix.org";
