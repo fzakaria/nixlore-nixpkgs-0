@@ -1,17 +1,27 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add zellij-no-web overwrite
-Date: Mon, 31 Aug 2026 11:02:42 +0000
-Message-ID: <558259.r5065726964@nixpkgs.nixlore.dev>
-In-Reply-To: <558259@nixpkgs.nixlore.dev>
-References: <558259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iptvnator: 0.22.0 -> 0.23.0
+Date: Mon, 31 Aug 2026 11:02:43 +0000
+Message-ID: <558200.rc3893853390@nixpkgs.nixlore.dev>
+In-Reply-To: <558200.rc3893037368@nixpkgs.nixlore.dev>
+References: <558200@nixpkgs.nixlore.dev> <558200.rc3893037368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558259#pullrequestreview-5065726964
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558200#discussion_r3893853390
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ip/iptvnator/package.nix b/pkgs/by-name/ip/iptvnator/package.nix
+> @@ -97,17 +89,14 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -            {"from": "dist/apps/remote-control-web", "to": "remote-control-web", "filter": ["**/*"]},
+> -            {"from": "dist/apps/electron-backend", "to": "electron-backend", "filter": ["**/*"]},
+> -            {"from": "dist/apps/web", "to": "web", "filter": ["**/*"]},
+> -            "!**/*.map"
+> -          ]' \
+> +        | .afterPack = null
+> +        | (["**/*", "!**/*.map"] as $packFilter
+> +           | .files = (["package.json"] + (["remote-control-web", "electron-backend", "web"] | map({from: "dist/apps/\(.)", to: ., filter: $packFilter}))))' \
 
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+It's your call - you seem like an active maintainer in the meantime. Since I don't have any affiliation to this package, I guess we can merge this as is.
