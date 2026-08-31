@@ -1,15 +1,51 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "ykyaw" <ykyaw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-runner: 12.13.2 -> 13.1.0
-Date: Mon, 31 Aug 2026 17:05:47 +0000
-Message-ID: <558473.c5481723610@nixpkgs.nixlore.dev>
-In-Reply-To: <558473@nixpkgs.nixlore.dev>
-References: <558473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pnpm: add missing pn/pnx bin aliases
+Date: Mon, 31 Aug 2026 17:07:02 +0000
+Message-ID: <558475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558473#issuecomment-5481723610
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558475
+X-GitHub-Login: ykyaw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Open to discuss, but I feel like we probably want to backport this despite the breaking changes. If we don't backport this, users will eventually face incompatibilities with newer GitHub (or Forgejo) Actions, like we had in the past.
+Upstream pnpm's package.json has 4 bin entries: pnpm, pnpx, pn, pnx.
+The last 2 are short aliases [added since pnpm 10.x](https://github.com/pnpm/pnpm/pull/11052).
+This adds the two missing symlinks.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558475
+base-commit: 5900403d7f51e4bf6e766fb71987aa1d6803ae5b
