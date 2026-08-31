@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.stubserver: migrate to pyproject
-Date: Mon, 31 Aug 2026 02:57:24 +0000
-Message-ID: <558038.r5062791280@nixpkgs.nixlore.dev>
-In-Reply-To: <558038@nixpkgs.nixlore.dev>
-References: <558038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yutto: 2.3.0 -> 2.3.1
+Date: Mon, 31 Aug 2026 02:59:06 +0000
+Message-ID: <557651.merged.1788145146@nixpkgs.nixlore.dev>
+In-Reply-To: <557651@nixpkgs.nixlore.dev>
+References: <557651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558038#pullrequestreview-5062791280
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557651
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into master as 51727817ab62699d2df11c12f3d926dce3776f6b.
