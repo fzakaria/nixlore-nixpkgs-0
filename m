@@ -1,21 +1,21 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "MajorMajorMajorMajor" <MajorMajorMajorMajor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libcamera: add IMX471 sensor helper and properties for ThinkPad X9 webcam
-Date: Sat, 29 Aug 2026 21:14:54 +0000
-Message-ID: <516743.c5464924830@nixpkgs.nixlore.dev>
-In-Reply-To: <516743@nixpkgs.nixlore.dev>
-References: <516743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] logseq_2: init at 2.0.2
+Date: Mon, 31 Aug 2026 16:20:43 +0000
+Message-ID: <516682.c5481199242@nixpkgs.nixlore.dev>
+In-Reply-To: <516682@nixpkgs.nixlore.dev>
+References: <516682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516743#issuecomment-5464924830
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516682#issuecomment-5481199242
+X-GitHub-Login: MajorMajorMajorMajor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unit cell size confirmed at 1.0µm per Sony spec.
+> > Another thing: what do you guys think, should the old `logseq` name point to `logseq_2`, `logseq-og` or neither.
+> 
+> Just going to say I believe `logseq` should point to the new `logseq_2`. If you look at [this post](https://logseq.io/page/b2ad9ce1-9cb7-4436-8083-54cb4516d324/df4dc09d-0a12-4c87-904e-22a9bf4c350a) they are basically saying that `logseq-og` will only be maintained and not receive newer features. I think future users wanting to start using `logseq` would likely want to get started with the version with all features.
 
-Could you cite this? https://github.com/gdamjan/libcamera/pull/1/changes/a94f64e693d94bead6c81e97887326677f21351b from the community branch you linked has it at 1.22um. There's also https://github.com/intel/ipu6-drivers/issues/346#issuecomment-3371507666 saying it's actually 1.00um. Neither provides a source.
+Unfortunately `logseq_2` is packed with anti-features, especially the database backend. The .md file backend of the original logseq is its key distinguishing feature, which makes it easy trivially easy to sync and merge changes using any tool that supports text files. From my point of view, Logseq 2 is dead-on-arrival; I will never install it.
 
----
-
-In my opinion, it would be better to wait for support to land upstream in libcamera than to maintain experimental patches in nixpkgs. You can always patch libcamera in your own config.
+I am hoping that since logseq 1 is open source, there will be sufficient community support to keep it working smoothly. This was the entire premise of its original marketing as fully open source software: so that it would continue to work when it is inevitably abandoned or enshittificated by the developer (bringing us to today).
