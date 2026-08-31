@@ -1,15 +1,30 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitbeaker-cli: trim install size significantly
-Date: Mon, 31 Aug 2026 09:39:58 +0000
-Message-ID: <558167.merged.1788169198@nixpkgs.nixlore.dev>
-In-Reply-To: <558167@nixpkgs.nixlore.dev>
-References: <558167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fabric-ai: 1.4.470 -> 1.4.473
+Date: Mon, 31 Aug 2026 09:40:16 +0000
+Message-ID: <558230.c5476545661@nixpkgs.nixlore.dev>
+In-Reply-To: <558230@nixpkgs.nixlore.dev>
+References: <558230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558167
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558230#issuecomment-5476545661
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6fe860ea42032e073af3acd18e371d98df9e6b44.
+@jaredmontoya wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jaredmontoya is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jaredmontoya is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
