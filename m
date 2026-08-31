@@ -1,46 +1,61 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.13.19 -> 1.13.21
+Subject: [PATCH 1/1] docling-serve: drop withCPU toggle
 Date: Mon, 31 Aug 2026 13:33:27 +0000
-Message-ID: <558391.c5479125056@nixpkgs.nixlore.dev>
-In-Reply-To: <558391@nixpkgs.nixlore.dev>
-References: <558391@nixpkgs.nixlore.dev>
+Message-ID: <558394.patch.af54a67e5105@nixpkgs.nixlore.dev>
+In-Reply-To: <558394@nixpkgs.nixlore.dev>
+References: <558394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558391#issuecomment-5479125056
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558394/commits/af54a67e510507e6638f0c4b452a203cf48a8b30
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
-
-Command: `nixpkgs-review pr 558391 -p sing-box -p sing-box.tests`
-Commit: [`952ba4199e4b7a8328ded01ef0b560687888cd0f`](https://github.com/NixOS/nixpkgs/commit/952ba4199e4b7a8328ded01ef0b560687888cd0f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/952ba4199e4b7a8328ded01ef0b560687888cd0f..pull/558391/head))
-Merge: [`3c82bcb48cfbc03b8fb9157714cf3270ecb03294`](https://github.com/NixOS/nixpkgs/commit/3c82bcb48cfbc03b8fb9157714cf3270ecb03294)
-
-Triggered by @Prince213 (25235514)
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/33396897594/attempts/1
-
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
+ pkgs/by-name/do/docling-serve/package.nix                 | 2 --
+ pkgs/development/python-modules/docling-serve/default.nix | 4 +---
+ 2 files changed, 1 insertion(+), 5 deletions(-)
 
-- sing-box
-- sing-box.tests.sing-box
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- sing-box.tests.sing-box
-:white_check_mark: 1 package built:
-
-- sing-box
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- sing-box
+diff --git a/pkgs/by-name/do/docling-serve/package.nix b/pkgs/by-name/do/docling-serve/package.nix
+index 38fee14abdcc..daf5cd62651d 100644
+--- a/pkgs/by-name/do/docling-serve/package.nix
++++ b/pkgs/by-name/do/docling-serve/package.nix
+@@ -4,7 +4,6 @@
+   withUI ? false,
+   withTesserocr ? false,
+   withRapidocr ? false,
+-  withCPU ? false,
+ }:
+ 
+ (python3Packages.toPythonApplication (
+@@ -13,7 +12,6 @@
+       withUI
+       withTesserocr
+       withRapidocr
+-      withCPU
+       ;
+   }
+ ))
+diff --git a/pkgs/development/python-modules/docling-serve/default.nix b/pkgs/development/python-modules/docling-serve/default.nix
+index 0048ace5cd1e..c9182ecaa97b 100644
+--- a/pkgs/development/python-modules/docling-serve/default.nix
++++ b/pkgs/development/python-modules/docling-serve/default.nix
+@@ -46,7 +46,6 @@
+   withUI ? false,
+   withTesserocr ? false,
+   withRapidocr ? false,
+-  withCPU ? false,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+@@ -104,8 +103,7 @@ buildPythonPackage (finalAttrs: {
+   ++ uvicorn.optional-dependencies.standard
+   ++ lib.optionals withUI finalAttrs.passthru.optional-dependencies.ui
+   ++ lib.optionals withTesserocr finalAttrs.passthru.optional-dependencies.tesserocr
+-  ++ lib.optionals withRapidocr finalAttrs.passthru.optional-dependencies.rapidocr
+-  ++ lib.optionals withCPU finalAttrs.passthru.optional-dependencies.cpu;
++  ++ lib.optionals withRapidocr finalAttrs.passthru.optional-dependencies.rapidocr;
+ 
+   optional-dependencies = {
+     ui = [
