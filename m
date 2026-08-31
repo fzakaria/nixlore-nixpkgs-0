@@ -1,15 +1,15 @@
-From: "pedorich-n" <pedorich-n@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/prowlarr: a custom dataDir is chowned away from the DynamicUser by systemd-tmpfiles, breaking the service while it stays "active"
-Date: Mon, 31 Aug 2026 08:46:35 +0000
-Message-ID: <549165.c5475975223@nixpkgs.nixlore.dev>
-In-Reply-To: <549165@nixpkgs.nixlore.dev>
-References: <549165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2026-07-26 -> 0-unstable-2026-08-21
+Date: Mon, 31 Aug 2026 13:27:42 +0000
+Message-ID: <549471.c5479057034@nixpkgs.nixlore.dev>
+In-Reply-To: <549471@nixpkgs.nixlore.dev>
+References: <549471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549165#issuecomment-5475975223
-X-GitHub-Login: pedorich-n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549471#issuecomment-5479057034
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I haven't encountered any issues since the change. I've rebuilt the system multiple times since then and also had multiple reboots.
+Closing since this conflicts with #558134
