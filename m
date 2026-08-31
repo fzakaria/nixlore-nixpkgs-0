@@ -1,15 +1,17 @@
-From: "jamesward" <jamesward@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kirocrew: init at 0.11.2
-Date: Mon, 31 Aug 2026 09:40:31 +0000
-Message-ID: <553381.c5476548290@nixpkgs.nixlore.dev>
-In-Reply-To: <553381@nixpkgs.nixlore.dev>
-References: <553381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [26.05] shadps4: 0.15.0 -> 0.18.0
+Date: Mon, 31 Aug 2026 11:21:50 +0000
+Message-ID: <553525.r5065855730@nixpkgs.nixlore.dev>
+In-Reply-To: <553525@nixpkgs.nixlore.dev>
+References: <553525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553381#issuecomment-5476548290
-X-GitHub-Login: jamesward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553525#pullrequestreview-5065855730
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest is working for me. We can defer but I think we will want an update script so we can automate the PR creation for new versions
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
