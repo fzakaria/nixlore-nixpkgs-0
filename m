@@ -1,17 +1,26 @@
-From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: support aarch64-darwin
-Date: Mon, 31 Aug 2026 18:03:56 +0000
-Message-ID: <542339.c5482411768@nixpkgs.nixlore.dev>
-In-Reply-To: <542339@nixpkgs.nixlore.dev>
-References: <542339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] daqp: init at 0.9.1, python3Packages.daqp: 0.8.4 -> 0.9.1, tsid: add daqp support
+Date: Mon, 31 Aug 2026 19:17:04 +0000
+Message-ID: <542223.rc3897590900@nixpkgs.nixlore.dev>
+In-Reply-To: <542223.patch.deb4bc8dd7d1@nixpkgs.nixlore.dev>
+References: <542223@nixpkgs.nixlore.dev> <542223.patch.deb4bc8dd7d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542339#issuecomment-5482411768
-X-GitHub-Login: aspauldingcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542223#discussion_r3897590900
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge-bot is ready except for a committer approval (I'm a package maintainer but not a committer).
+> diff --git a/pkgs/development/python-modules/daqp/default.nix b/pkgs/development/python-modules/daqp/default.nix
+> @@ -9,21 +9,20 @@
+>  }:
+>  buildPythonPackage (finalAttrs: {
+>    pname = "daqp";
+> -  version = "0.8.4";
+> +  version = "0.9.1";
+>    pyproject = true;
+>  
+>    src = fetchFromGitHub {
 
-@gepbird @jshcmpbll @zh4ngx — if a committer can approve, I'll re-run `@NixOS/nixpkgs-merge-bot merge`. Branch is rebased on master with zh4ngx's Darwin hash; CI green; local `aarch64-darwin` build verified.
+Please inherit this from the pkgs.daqp to keep them in sync.
