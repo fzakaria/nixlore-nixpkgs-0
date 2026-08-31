@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] texlive: fix mflua and luajittex on platforms without LuaJIT
-Date: Mon, 31 Aug 2026 11:56:02 +0000
-Message-ID: <558363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive: fix mflua and luajittex on platforms without LuaJIT
+Date: Mon, 31 Aug 2026 11:56:03 +0000
+Message-ID: <558363.patch.e2c79cbe6e61@nixpkgs.nixlore.dev>
+In-Reply-To: <558363@nixpkgs.nixlore.dev>
+References: <558363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558363/commits/e2c79cbe6e619b9dfa361dc6c72cfbea79ef6ca7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #558337.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7eca3ceb87869711566e6fc25732a67c5dac5af8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558363
-base-commit: 73c3a2640cac26420d6809973b804568eb389925
+ pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix b/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
+index da4be6be6e2f..b4390a74f201 100644
+--- a/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
++++ b/pkgs/tools/typesetting/tex/texlive/tlpdb-overrides.nix
+@@ -578,6 +578,10 @@ lib.recursiveUpdate orig rec {
+ 
+   # RISC-V: https://github.com/LuaJIT/LuaJIT/issues/628
+   luajittex.binfiles = lib.optionals (lib.meta.availableOn stdenv.hostPlatform luajit) orig.luajittex.binfiles;
++  luajittex.formats = lib.optionals (lib.meta.availableOn stdenv.hostPlatform luajit) orig.luajittex.formats;
++  mflua.binfiles = lib.filter (
++    bin: lib.meta.availableOn stdenv.hostPlatform luajit || !lib.hasPrefix "mfluajit" bin
++  ) orig.mflua.binfiles;
+ 
+   texdoc = {
+     extraRevision = "-tlpdb${toString tlpdbVersion.revision}";
