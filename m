@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openshell: 0.0.36 -> 0.0.116
-Date: Mon, 31 Aug 2026 12:26:05 +0000
-Message-ID: <558356.c5478324076@nixpkgs.nixlore.dev>
-In-Reply-To: <558356@nixpkgs.nixlore.dev>
-References: <558356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottom: 0.14.8 -> 0.14.9
+Date: Mon, 31 Aug 2026 12:28:51 +0000
+Message-ID: <558272.merged.1788179331@nixpkgs.nixlore.dev>
+In-Reply-To: <558272@nixpkgs.nixlore.dev>
+References: <558272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558356#issuecomment-5478324076
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558272
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7486
+Merged into master as 34ab99075ac4f7e40cf037eef32cb1c360bb85e9.
