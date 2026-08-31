@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "kj" <kj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] lib.modules: small optimizations
-Date: Mon, 31 Aug 2026 04:31:49 +0000
-Message-ID: <517881.c5473748561@nixpkgs.nixlore.dev>
-In-Reply-To: <517881@nixpkgs.nixlore.dev>
-References: <517881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zfs: support zfs-mount-generator
+Date: Mon, 31 Aug 2026 12:25:52 +0000
+Message-ID: <517731.c5478321218@nixpkgs.nixlore.dev>
+In-Reply-To: <517731@nixpkgs.nixlore.dev>
+References: <517731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517881#issuecomment-5473748561
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517731#issuecomment-5478321218
+X-GitHub-Login: kj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please fix merge conflicts
+@adamcstephens Thank you, I've squashed the commits.
