@@ -1,149 +1,49 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] vimPlugins: update on 2026-08-31
-Date: Mon, 31 Aug 2026 09:41:10 +0000
-Message-ID: <558315.c5476555837@nixpkgs.nixlore.dev>
-In-Reply-To: <558315@nixpkgs.nixlore.dev>
-References: <558315@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] simdjson: enable strictDeps, enable structuredAttrs
+Date: Mon, 31 Aug 2026 09:41:29 +0000
+Message-ID: <558316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558315#issuecomment-5476555837
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558316
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+No change in CA hashes of the outputs.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review`
-Commit: `0beaf12268a38ad49b87bf21a29f116990e768c4`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 37 packages built:
-
-- vimPlugins.CopilotChat-nvim
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.astrotheme
-- vimPlugins.avante-nvim
-- vimPlugins.blink-cmp-npm-nvim
-- vimPlugins.bluloco-nvim
-- vimPlugins.catppuccin-vim
-- vimPlugins.cmake-tools-nvim
-- vimPlugins.coc-nvim
-- vimPlugins.coq_nvim
-- vimPlugins.corePlugins
-- vimPlugins.demicolon-nvim
-- vimPlugins.flit-nvim
-- vimPlugins.go-nvim
-- vimPlugins.guihua-lua
-- vimPlugins.hurl-nvim
-- vimPlugins.indent-tools-nvim
-- vimPlugins.intellitab-nvim
-- vimPlugins.iron-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.leap-nvim
-- vimPlugins.lf-vim
-- vimPlugins.luvit-meta
-- vimPlugins.neoconf-nvim
-- vimPlugins.neotest-golang
-- vimPlugins.nvim-rg
-- vimPlugins.nvim-test
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.octo-nvim
-- vimPlugins.project-nvim
-- vimPlugins.quarto-nvim
-- vimPlugins.smart-splits-nvim
-- vimPlugins.treesitter-modules-nvim
-- vimPlugins.vifm-vim
-- vimPlugins.vim-floaterm
-- vimPlugins.zk-nvim
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 37 packages built:
-
-- vimPlugins.CopilotChat-nvim
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.astrotheme
-- vimPlugins.avante-nvim
-- vimPlugins.blink-cmp-npm-nvim
-- vimPlugins.bluloco-nvim
-- vimPlugins.catppuccin-vim
-- vimPlugins.cmake-tools-nvim
-- vimPlugins.coc-nvim
-- vimPlugins.coq_nvim
-- vimPlugins.corePlugins
-- vimPlugins.demicolon-nvim
-- vimPlugins.flit-nvim
-- vimPlugins.go-nvim
-- vimPlugins.guihua-lua
-- vimPlugins.hurl-nvim
-- vimPlugins.indent-tools-nvim
-- vimPlugins.intellitab-nvim
-- vimPlugins.iron-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.leap-nvim
-- vimPlugins.lf-vim
-- vimPlugins.luvit-meta
-- vimPlugins.neoconf-nvim
-- vimPlugins.neotest-golang
-- vimPlugins.nvim-rg
-- vimPlugins.nvim-test
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.octo-nvim
-- vimPlugins.project-nvim
-- vimPlugins.quarto-nvim
-- vimPlugins.smart-splits-nvim
-- vimPlugins.treesitter-modules-nvim
-- vimPlugins.vifm-vim
-- vimPlugins.vim-floaterm
-- vimPlugins.zk-nvim
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 37 packages built:
-
-- vimPlugins.CopilotChat-nvim
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.astrotheme
-- vimPlugins.avante-nvim
-- vimPlugins.blink-cmp-npm-nvim
-- vimPlugins.bluloco-nvim
-- vimPlugins.catppuccin-vim
-- vimPlugins.cmake-tools-nvim
-- vimPlugins.coc-nvim
-- vimPlugins.coq_nvim
-- vimPlugins.corePlugins
-- vimPlugins.demicolon-nvim
-- vimPlugins.flit-nvim
-- vimPlugins.go-nvim
-- vimPlugins.guihua-lua
-- vimPlugins.hurl-nvim
-- vimPlugins.indent-tools-nvim
-- vimPlugins.intellitab-nvim
-- vimPlugins.iron-nvim
-- vimPlugins.leap-ast-nvim
-- vimPlugins.leap-nvim
-- vimPlugins.lf-vim
-- vimPlugins.luvit-meta
-- vimPlugins.neoconf-nvim
-- vimPlugins.neotest-golang
-- vimPlugins.nvim-rg
-- vimPlugins.nvim-test
-- vimPlugins.nvim-treesitter
-- vimPlugins.nvim-treesitter-textobjects
-- vimPlugins.octo-nvim
-- vimPlugins.project-nvim
-- vimPlugins.quarto-nvim
-- vimPlugins.smart-splits-nvim
-- vimPlugins.treesitter-modules-nvim
-- vimPlugins.vifm-vim
-- vimPlugins.vim-floaterm
-- vimPlugins.zk-nvim
+GitHub: https://github.com/NixOS/nixpkgs/pull/558316
+base-commit: 490c11dbb5da7f85c536ced5ea30a13307baa863
