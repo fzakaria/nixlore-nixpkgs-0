@@ -1,15 +1,24 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treefmt: 2.5.0 -> 2.6.0
-Date: Mon, 31 Aug 2026 19:28:57 +0000
-Message-ID: <558500.merged.1788204537@nixpkgs.nixlore.dev>
-In-Reply-To: <558500@nixpkgs.nixlore.dev>
-References: <558500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] treefmt: 2.5.0 -> 2.6.0
+Date: Mon, 31 Aug 2026 19:29:18 +0000
+Message-ID: <558512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558500
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558512
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f37d2683150cc76b49ae0ed43c431956de62ad80.
+Bot-based backport to `release-26.05`, triggered by a label in #558500.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558512
+base-commit: 9954a02b4dde303369be154ba829554b2b366617
