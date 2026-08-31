@@ -1,33 +1,37 @@
-From: "ashuttl" <ashuttl@users.noreply.github.com>
+From: "Andrew Shuttleworth Fowler" <ashuttleworth@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linecast: 2.1.0 -> 2.2.0
-Date: Mon, 31 Aug 2026 22:56:42 +0000
-Message-ID: <558608@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ashuttl
+Date: Mon, 31 Aug 2026 22:56:43 +0000
+Message-ID: <558608.patch.180843e84fbf@nixpkgs.nixlore.dev>
+In-Reply-To: <558608@nixpkgs.nixlore.dev>
+References: <558608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558608/commits/180843e84fbfc11a60f396ac43dc8e2c14043355
 X-GitHub-Login: ashuttl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates linecast to 2.2.0 ([changelog](https://github.com/ashuttl/linecast/blob/v2.2.0/CHANGELOG.md)) and adds me — the upstream author — as a co-maintainer.
-
-cc @KristijanZic, who kindly packaged this — thank you!
-
-Disclosure per the automation/AI policy: this change was prepared with Claude Code (Claude Fable 5); commits carry `Assisted-by:` trailers. I reviewed the diff and the build and test output before submitting.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable: (no package or NixOS tests exist)
-- [ ] Ran `nixpkgs-review` on this PR.
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) and other READMEs.
-- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
-
+Assisted-by: Claude Code (Claude Fable 5, claude-fable-5)
+Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01NZASK72nW5CSqygTZXx8bM
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558608
-base-commit: 53c17c0c5051b6b5027a857a33e27f6fc75aa925
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9cee35d8bc0f..035d8bab5a0a 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2600,6 +2600,11 @@
+     name = "Mariia Holovata";
+     keys = [ { fingerprint = "409D 201E 9450 8732 A49E  D0FC 6BDA F874 0068 08DF"; } ];
+   };
++  ashuttl = {
++    github = "ashuttl";
++    githubId = 2095936;
++    name = "Andrew Shuttleworth Fowler";
++  };
+   asiantuntija = {
+     github = "asiantuntija";
+     githubId = 8327991;
