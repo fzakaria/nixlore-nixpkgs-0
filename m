@@ -1,71 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] credwolf: init at 1.2.1
-Date: Mon, 31 Aug 2026 08:59:09 +0000
-Message-ID: <558304.patch.dd4fa5a22c5a@nixpkgs.nixlore.dev>
-In-Reply-To: <558304@nixpkgs.nixlore.dev>
-References: <558304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iptvnator: 0.22.0 -> 0.23.0
+Date: Mon, 31 Aug 2026 08:59:22 +0000
+Message-ID: <558200.rc3893037368@nixpkgs.nixlore.dev>
+In-Reply-To: <558200.patch.129b5f2c273c@nixpkgs.nixlore.dev>
+References: <558200@nixpkgs.nixlore.dev> <558200.patch.129b5f2c273c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558304/commits/dd4fa5a22c5a5cf6423086486a65c0cf19efdbfe
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558200#discussion_r3893037368
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tool to validate AD credentials over NTLM and Kerberos
+> diff --git a/pkgs/by-name/ip/iptvnator/package.nix b/pkgs/by-name/ip/iptvnator/package.nix
+> @@ -97,17 +89,14 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -            {"from": "dist/apps/remote-control-web", "to": "remote-control-web", "filter": ["**/*"]},
+> -            {"from": "dist/apps/electron-backend", "to": "electron-backend", "filter": ["**/*"]},
+> -            {"from": "dist/apps/web", "to": "web", "filter": ["**/*"]},
+> -            "!**/*.map"
+> -          ]' \
+> +        | .afterPack = null
+> +        | (["**/*", "!**/*.map"] as $packFilter
+> +           | .files = (["package.json"] + (["remote-control-web", "electron-backend", "web"] | map({from: "dist/apps/\(.)", to: ., filter: $packFilter}))))' \
 
-https://github.com/StrongWind1/CredWolf
----
- pkgs/by-name/cr/credwolf/package.nix | 43 ++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/cr/credwolf/package.nix
-
-diff --git a/pkgs/by-name/cr/credwolf/package.nix b/pkgs/by-name/cr/credwolf/package.nix
-new file mode 100644
-index 000000000000..76587c47b9b5
---- /dev/null
-+++ b/pkgs/by-name/cr/credwolf/package.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  python3Packages,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "credwolf";
-+  version = "1.2.1";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "StrongWind1";
-+    repo = "CredWolf";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-R6yqaWX7RB+jElFfWec5dpBpQvlvQULEpgiiVTUzPWU=";
-+  };
-+
-+  build-system = with python3Packages; [ hatchling ];
-+
-+  dependencies = with python3Packages; [
-+    impacket
-+    pyasn1
-+  ];
-+
-+  nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "credwolf" ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Tool to validate AD credentials over NTLM and Kerberos";
-+    homepage = "https://github.com/StrongWind1/CredWolf";
-+    changelog = "https://github.com/StrongWind1/CredWolf/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "credwolf";
-+  };
-+})
+That's a mess, but TBH I don't have an idea how to improve it. I do think though that it might be worth _considering_ using a patch to `electron-builder.json` instead.
