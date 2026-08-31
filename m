@@ -1,44 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "kastermester" <kastermester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] repath-studio: fix flaky tests in sandbox
-Date: Mon, 31 Aug 2026 13:18:50 +0000
-Message-ID: <558384.c5478947895@nixpkgs.nixlore.dev>
-In-Reply-To: <558384@nixpkgs.nixlore.dev>
-References: <558384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gram: Add gram-extensions output
+Date: Mon, 31 Aug 2026 13:19:11 +0000
+Message-ID: <558314.c5478952867@nixpkgs.nixlore.dev>
+In-Reply-To: <558314@nixpkgs.nixlore.dev>
+References: <558314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558384#issuecomment-5478947895
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558314#issuecomment-5478952867
+X-GitHub-Login: kastermester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
-
-Command: `nixpkgs-review pr 558384`
-Commit: [`afeb7f7963f922b67532ec3b93c755500d345044`](https://github.com/NixOS/nixpkgs/commit/afeb7f7963f922b67532ec3b93c755500d345044) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/afeb7f7963f922b67532ec3b93c755500d345044..pull/558384/head))
-Merge: [`7df24c6ee59def1b97c7fac9fcd53f73a1c69519`](https://github.com/NixOS/nixpkgs/commit/7df24c6ee59def1b97c7fac9fcd53f73a1c69519)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/33395425103/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- repath-studio
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- repath-studio
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- repath-studio
+Done :)
