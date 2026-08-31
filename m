@@ -1,51 +1,43 @@
-From: "robertodr" <robertodr@users.noreply.github.com>
+From: =?utf-8?q?Roberto_Di_Remigio_Eik=C3=A5s?= <roberto@totaltrash.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.nanobind: 2.13.0 -> 3.0.1
-Date: Mon, 31 Aug 2026 12:52:31 +0000
-Message-ID: <558385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nanobind: 2.13.0 -> 3.0.1
+Date: Mon, 31 Aug 2026 12:52:32 +0000
+Message-ID: <558385.patch.b4e27e50f5be@nixpkgs.nixlore.dev>
+In-Reply-To: <558385@nixpkgs.nixlore.dev>
+References: <558385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558385/commits/b4e27e50f5befe468ed84ab0adaab6e0c3a4b5a8
 X-GitHub-Login: robertodr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version update: https://github.com/wjakob/nanobind/blob/v3.0.1/docs/changelog.rst
+https://github.com/wjakob/nanobind/blob/v3.0.1/docs/changelog.rst
 
 Assisted-by: Pi:gpt-5.6-sol
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558385
-base-commit: 3d2b4f39406e5b9377cf6fdf9095f627ea8ddca5
+ pkgs/development/python-modules/nanobind/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nanobind/default.nix b/pkgs/development/python-modules/nanobind/default.nix
+index d584c34bd957..6b9688734001 100644
+--- a/pkgs/development/python-modules/nanobind/default.nix
++++ b/pkgs/development/python-modules/nanobind/default.nix
+@@ -26,7 +26,7 @@
+ }:
+ buildPythonPackage (finalAttrs: {
+   pname = "nanobind";
+-  version = "2.13.0";
++  version = "3.0.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+@@ -34,7 +34,7 @@ buildPythonPackage (finalAttrs: {
+     repo = "nanobind";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-YAqjcVBkuNsXvrAaVmDRLQ1F38UBqdnIf8+OseNBzG4=";
++    hash = "sha256-VjH2cxjWctd99puD4U1ebnkQZaXF/t3ydtIHroV3BAI=";
+   };
+ 
+   build-system = [
