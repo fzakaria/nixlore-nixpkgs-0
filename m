@@ -1,15 +1,19 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] worldpainter: 2.27.0 -> 2.27.1
-Date: Mon, 31 Aug 2026 00:43:25 +0000
-Message-ID: <558207.c5472323383@nixpkgs.nixlore.dev>
-In-Reply-To: <558207@nixpkgs.nixlore.dev>
-References: <558207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-artifact: init at 0.18.0
+Date: Mon, 31 Aug 2026 00:45:13 +0000
+Message-ID: <558152.r5062366127@nixpkgs.nixlore.dev>
+In-Reply-To: <558152@nixpkgs.nixlore.dev>
+References: <558152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558207#issuecomment-5472323383
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558152#pullrequestreview-5062366127
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+diff lgtm
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
