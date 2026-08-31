@@ -1,15 +1,15 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-group-imports: init at 0.1.5
-Date: Mon, 31 Aug 2026 15:53:17 +0000
-Message-ID: <558247.merged.1788191597@nixpkgs.nixlore.dev>
-In-Reply-To: <558247@nixpkgs.nixlore.dev>
-References: <558247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretroPackages: add meta.{hydraPlatforms,platforms}
+Date: Mon, 31 Aug 2026 15:54:29 +0000
+Message-ID: <558439.merged.1788191669@nixpkgs.nixlore.dev>
+In-Reply-To: <558439@nixpkgs.nixlore.dev>
+References: <558439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558247
-X-GitHub-Login: baloo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558439
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 86a9f0f0ae0c9c24598a563c92cf52c63b261234.
+Merged into master as 8ef04855c03d646fc67f21f16580c0e99e81dd6b.
