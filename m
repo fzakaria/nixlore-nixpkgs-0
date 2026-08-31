@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] n8n: 2.34.6 -> 2.36.7
-Date: Mon, 31 Aug 2026 12:12:10 +0000
-Message-ID: <558369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] n8n: 2.34.6 -> 2.36.7
+Date: Mon, 31 Aug 2026 12:12:11 +0000
+Message-ID: <558369.patch.da88b2cd0b1d@nixpkgs.nixlore.dev>
+In-Reply-To: <558369@nixpkgs.nixlore.dev>
+References: <558369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558369/commits/da88b2cd0b1da1c63058d9b31a3d03c73e67882a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #557001.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5dd241d39f372ed7f6d42f7b288700e30dacdf15)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558369
-base-commit: 73c3a2640cac26420d6809973b804568eb389925
+ pkgs/by-name/n8/n8n/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
+index a712630b45fc..2ea41e448730 100644
+--- a/pkgs/by-name/n8/n8n/package.nix
++++ b/pkgs/by-name/n8/n8n/package.nix
+@@ -27,20 +27,20 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "n8n";
+-  version = "2.34.6";
++  version = "2.36.7";
+ 
+   src = fetchFromGitHub {
+     owner = "n8n-io";
+     repo = "n8n";
+     tag = "n8n@${finalAttrs.version}";
+-    hash = "sha256-xB5ChOrcno5rCjWYrGtdNrqkwBtMeYCqml8xfrUAgEM=";
++    hash = "sha256-g0cIcvs3HMypQ0Y52R27GUGH03r6U4p0htLHUh5CIOA=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_10;
+     fetcherVersion = 4;
+-    hash = "sha256-35nNgdoQwZlIZCzlWxC5eLKdyXAWWyBoIaa1B9zPEfY=";
++    hash = "sha256-bzYKeZ5ruIef62FnCG0mtnT9ssn/EETmUqGCA8GhkxQ=";
+   };
+ 
+   nativeBuildInputs = [
