@@ -1,48 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-coreutils: 0.10.0 -> 0.11.0
-Date: Mon, 31 Aug 2026 21:06:24 +0000
-Message-ID: <558548.patch.f453b38e1888@nixpkgs.nixlore.dev>
-In-Reply-To: <558548@nixpkgs.nixlore.dev>
-References: <558548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 12.13.2 -> 13.1.0
+Date: Mon, 31 Aug 2026 21:06:59 +0000
+Message-ID: <558473.c5484585215@nixpkgs.nixlore.dev>
+In-Reply-To: <558473@nixpkgs.nixlore.dev>
+References: <558473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558548/commits/f453b38e18882721c945751448b72ed2cb24a6f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558473#issuecomment-5484585215
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uu/uutils-coreutils/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/uu/uutils-coreutils/package.nix b/pkgs/by-name/uu/uutils-coreutils/package.nix
-index 1cec1e4189a0..13da77cf7c21 100644
---- a/pkgs/by-name/uu/uutils-coreutils/package.nix
-+++ b/pkgs/by-name/uu/uutils-coreutils/package.nix
-@@ -19,14 +19,14 @@ assert selinuxSupport -> lib.meta.availableOn stdenv.hostPlatform libselinux;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uutils-coreutils";
--  version = "0.10.0";
-+  version = "0.11.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "coreutils";
-     tag = finalAttrs.version;
--    hash = "sha256-bqMrYVFa21Tu3t2Y5na9gFYr6AkklSnszbX8vKxI4gg=";
-+    hash = "sha256-ghOUqC5U7L16k7mFxtgNeQssA/OU9MJ6fIK2G17QrhI=";
-   };
- 
-   # error: linker `aarch64-linux-gnu-gcc` not found
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname src version;
--    hash = "sha256-7ROe9xrFcaXWYxoe9lfAfZxDxPcrETU8Mcj2HsdoqpA=";
-+    hash = "sha256-b9J6BnwnM/4I5xUkkUPTPzTVfDQ+Cfc7KqTLuZpFvu0=";
-   };
- 
-   buildInputs = lib.optionals selinuxSupport [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 558473 --checkout commit`
+Commit: `e1152303697a5be707dd8e8828014520b008fecd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- forgejo-runner
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- forgejo-runner
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- forgejo-runner
