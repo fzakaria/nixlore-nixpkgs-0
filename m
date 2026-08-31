@@ -1,19 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager: Fix build of BPF stuff on powerpc64-linux
-Date: Mon, 31 Aug 2026 18:05:24 +0000
-Message-ID: <557570.r5069631495@nixpkgs.nixlore.dev>
-In-Reply-To: <557570@nixpkgs.nixlore.dev>
-References: <557570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-loki: 3.7.6 -> 3.7.7
+Date: Mon, 31 Aug 2026 18:47:09 +0000
+Message-ID: <557937.merged.1788202029@nixpkgs.nixlore.dev>
+In-Reply-To: <557937@nixpkgs.nixlore.dev>
+References: <557937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557570#pullrequestreview-5069631495
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557937
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I can't test this natively myself. Upstreams response seems positive though so let's say yes to this. Thanks!
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Merged into master as 754a23f9d0d0130a752e38090ed622c2b025cec9.
