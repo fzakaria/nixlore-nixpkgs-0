@@ -1,15 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.nanobind: 2.13.0 -> 3.0.1
-Date: Mon, 31 Aug 2026 12:59:03 +0000
-Message-ID: <558385.reopened.1788181143@nixpkgs.nixlore.dev>
+Date: Mon, 31 Aug 2026 12:59:32 +0000
+Message-ID: <558385.r5066727525@nixpkgs.nixlore.dev>
 In-Reply-To: <558385@nixpkgs.nixlore.dev>
 References: <558385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558385
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558385#pullrequestreview-5066727525
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+The PR's base branch is set to `staging`, but 5 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto e4ba97d1df1ab0f2fd5780ff4c475eb7f489b421 34ab99075ac4f7e40cf037eef32cb1c360bb85e9
+  git push --force-with-lease
+  ```
