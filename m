@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goeland: 0.28.0 -> 0.29.2
-Date: Mon, 31 Aug 2026 21:52:49 +0000
-Message-ID: <558055.r5071641436@nixpkgs.nixlore.dev>
-In-Reply-To: <558055@nixpkgs.nixlore.dev>
-References: <558055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.torchlibrosa: migrate to pyproject
+Date: Mon, 31 Aug 2026 21:56:03 +0000
+Message-ID: <558033.merged.1788213363@nixpkgs.nixlore.dev>
+In-Reply-To: <558033@nixpkgs.nixlore.dev>
+References: <558033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558055#pullrequestreview-5071641436
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558033
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 81174b8ee3fed0716014677b06a89e113b7db389.
