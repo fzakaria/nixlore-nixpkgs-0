@@ -1,31 +1,40 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] simdutf: enable strictDeps
-Date: Mon, 31 Aug 2026 09:43:01 +0000
-Message-ID: <558319.patch.5917192c029f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] simdutf: enable structuredAttrs, use tag
+Date: Mon, 31 Aug 2026 09:43:02 +0000
+Message-ID: <558319.patch.93a6f9b6e2db@nixpkgs.nixlore.dev>
 In-Reply-To: <558319@nixpkgs.nixlore.dev>
 References: <558319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558319/commits/5917192c029ffc1a28f47f0553d73773400019dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558319/commits/93a6f9b6e2dbad703a556c1175ec148f5aac61d5
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/simdutf/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/si/simdutf/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/si/simdutf/package.nix b/pkgs/by-name/si/simdutf/package.nix
-index 236cbebfcd21..57114e81a3a2 100644
+index 57114e81a3a2..c63634c7e141 100644
 --- a/pkgs/by-name/si/simdutf/package.nix
 +++ b/pkgs/by-name/si/simdutf/package.nix
-@@ -38,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
-     libiconv
-   ];
+@@ -16,7 +16,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "simdutf";
+     repo = "simdutf";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-PKL495sfkRKjHfN4RroW1dwudJV2JWN7ogB8hyDxj5Y=";
+   };
  
-+  strictDeps = true;
+@@ -50,6 +50,8 @@ stdenv.mkDerivation (finalAttrs: {
+     };
+   };
+ 
++  __structuredAttrs = true;
 +
-   doCheck = true;
- 
-   passthru = {
+   meta = {
+     description = "Unicode routines validation and transcoding at billions of characters per second";
+     homepage = "https://github.com/simdutf/simdutf";
