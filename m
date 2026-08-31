@@ -1,21 +1,61 @@
-From: "woile" <woile@users.noreply.github.com>
+From: "Jonas-Sander" <Jonas-Sander@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fladder: 0.10.3 -> 0.11.0
-Date: Mon, 31 Aug 2026 07:45:55 +0000
-Message-ID: <558118.r5064184496@nixpkgs.nixlore.dev>
-In-Reply-To: <558118@nixpkgs.nixlore.dev>
-References: <558118@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_changedetection-io_0.53.6_=E2=86=92_0.55.8?=
+Date: Mon, 31 Aug 2026 07:46:27 +0000
+Message-ID: <558278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558118#pullrequestreview-5064184496
-X-GitHub-Login: woile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558278
+X-GitHub-Login: Jonas-Sander
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-Nice! I was looking forward to the new version. Happy it's already packaged
+- Unstable (26.11)
 
-Tested on ` x86_64-linux` ✔️
+### Package name
 
-Reviewed-by: woile <woile@users.noreply.github.com>
+changedetection-io
+
+### Upstream version
+
+0.55.8
+
+### Nixpkgs version
+
+0.53.6
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@MikaelFangel @thanegill
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/558278
