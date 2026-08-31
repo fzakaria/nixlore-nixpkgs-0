@@ -1,15 +1,27 @@
-From: "mtul0729" <mtul0729@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] siyuan: 3.7.3 -> 3.8.2
-Date: Mon, 31 Aug 2026 11:16:47 +0000
-Message-ID: <556604.c5477535289@nixpkgs.nixlore.dev>
-In-Reply-To: <556604@nixpkgs.nixlore.dev>
-References: <556604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] n8n: 2.34.6 -> 2.36.7
+Date: Mon, 31 Aug 2026 11:29:31 +0000
+Message-ID: <557001.c5477658325@nixpkgs.nixlore.dev>
+In-Reply-To: <557001@nixpkgs.nixlore.dev>
+References: <557001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556604#issuecomment-5477535289
-X-GitHub-Login: mtul0729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557001#issuecomment-5477658325
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing note: this PR also fixes #553008, #558331, #558335, #520495, and #520513. (The last two — #520495 and #520513 — should have been closed when siyuan was bumped to 3.7.3.)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557001`
+Commit: `5dd241d39f372ed7f6d42f7b288700e30dacdf15`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- n8n
