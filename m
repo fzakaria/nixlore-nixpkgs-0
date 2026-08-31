@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herqq: fix version, modernize
-Date: Mon, 31 Aug 2026 22:17:00 +0000
-Message-ID: <558585.c5485470052@nixpkgs.nixlore.dev>
-In-Reply-To: <558585@nixpkgs.nixlore.dev>
-References: <558585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pi-coding-agent: build with bun
+Date: Mon, 31 Aug 2026 22:17:49 +0000
+Message-ID: <558575.c5485481180@nixpkgs.nixlore.dev>
+In-Reply-To: <558575@nixpkgs.nixlore.dev>
+References: <558575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558585#issuecomment-5485470052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558575#issuecomment-5485481180
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
 
-Command: `nixpkgs-review pr 558585`
-Commit: [`5bf45c9267427906c9fc9bdb9467bf4802259c0e`](https://github.com/NixOS/nixpkgs/commit/5bf45c9267427906c9fc9bdb9467bf4802259c0e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5bf45c9267427906c9fc9bdb9467bf4802259c0e..pull/558585/head))
-Merge: [`e0e669e74253e72e06c46ad872b6b4c3b6cde9ef`](https://github.com/NixOS/nixpkgs/commit/e0e669e74253e72e06c46ad872b6b4c3b6cde9ef)
+Command: `nixpkgs-review pr 558575`
+Commit: [`3d537d0cfd7304cf4200295c785ae1f53bc7af4c`](https://github.com/NixOS/nixpkgs/commit/3d537d0cfd7304cf4200295c785ae1f53bc7af4c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d537d0cfd7304cf4200295c785ae1f53bc7af4c..pull/558575/head))
+Merge: [`29dcf53bad68e8486d366e5e3dae661e5d4f53d0`](https://github.com/NixOS/nixpkgs/commit/29dcf53bad68e8486d366e5e3dae661e5d4f53d0)
 
-Triggered by @coolcuber (35880825)
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/33444874704/attempts/1
+Triggered by @ReStranger (69393944)
+Logs: https://github.com/ReStranger/nixpkgs-review-gha/actions/runs/33444974841/attempts/1
 
 ---
 ### `x86_64-linux`
 :white_check_mark: 1 package built:
 
-- herqq (libsForQt5.herqq)
+- pi-coding-agent
 
 ---
 ### `aarch64-linux`
 :white_check_mark: 1 package built:
 
-- herqq (libsForQt5.herqq)
+- pi-coding-agent
 
 ---
-### `aarch64-darwin`
+### `x86_64-darwin`
 :white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- pi-coding-agent
