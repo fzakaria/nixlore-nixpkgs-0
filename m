@@ -1,15 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: font-manager
-Date: Mon, 31 Aug 2026 10:11:37 +0000
-Message-ID: <557142.closed.1788171097@nixpkgs.nixlore.dev>
-In-Reply-To: <557142@nixpkgs.nixlore.dev>
-References: <557142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stashcat: init at 6.52.0
+Date: Mon, 31 Aug 2026 10:21:22 +0000
+Message-ID: <557065.c5476964428@nixpkgs.nixlore.dev>
+In-Reply-To: <557065@nixpkgs.nixlore.dev>
+References: <557065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557142
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557065#issuecomment-5476964428
+X-GitHub-Login: FriedrichAltheide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NetaliDev Could you please have a look at this PR?
