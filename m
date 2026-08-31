@@ -1,28 +1,27 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auto-patchelf,autoPatchelfHook: sort library walks for determinism
-Date: Mon, 31 Aug 2026 22:30:57 +0000
-Message-ID: <556272.rc3898996351@nixpkgs.nixlore.dev>
-In-Reply-To: <556272.patch.3c25e69ca86c@nixpkgs.nixlore.dev>
-References: <556272@nixpkgs.nixlore.dev> <556272.patch.3c25e69ca86c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodebb: init at 4.15.1
+Date: Mon, 31 Aug 2026 22:32:39 +0000
+Message-ID: <556079.rc3899008061@nixpkgs.nixlore.dev>
+In-Reply-To: <556079.patch.90784f7ab8c3@nixpkgs.nixlore.dev>
+References: <556079@nixpkgs.nixlore.dev> <556079.patch.90784f7ab8c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556272#discussion_r3898996351
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556079#discussion_r3899008061
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py b/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
-> @@ -144,7 +144,10 @@ def osabi_are_compatible(wanted: str, got: str) -> bool:
->  
->  def glob(path: Path, pattern: str, recursive: bool) -> Iterator[Path]:
->      if path.is_dir():
-> -        return path.rglob(pattern) if recursive else path.glob(pattern)
-> +        # Sort siblings: readdir order is not reproducible.
-> +        return iter(sorted(
-> +            path.rglob(pattern) if recursive else path.glob(pattern),
-> +            key=lambda p: (p.parent.parts, p.name)))
+> diff --git a/nixos/modules/services/web-apps/nodebb.nix b/nixos/modules/services/web-apps/nodebb.nix
+> @@ -0,0 +1,392 @@
+> [...]
+> +    plugins = lib.mkOption {
+> +      type = lib.types.listOf lib.types.str;
+> +      default = defaultPlugins;
+> +      defaultText = lib.literalExpression ''
+> +        (lib.filter (p: p != "nodebb-plugin-web-push" || lib.hasPrefix "https://" config.services.nodebb.settings.url)
+> +          config.services.nodebb.package.defaultPlugins)
+> +        ++ (config.services.nodebb.package.extraPluginIds or [ ])
+> +      '';
 
-Do we even need a key here ?
-Why not simply p, or p.parts ?
-Maybe add a comment if this is really needed.
+can you add an example, for me this looks a bit complicated
