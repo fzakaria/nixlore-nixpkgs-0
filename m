@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.stella: 0-unstable-2026-07-29 -> 0-unstable-2026-08-31
-Date: Mon, 31 Aug 2026 15:05:29 +0000
-Message-ID: <558434.patch.167b408b0610@nixpkgs.nixlore.dev>
-In-Reply-To: <558434@nixpkgs.nixlore.dev>
-References: <558434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fatou: 0.15.0 -> 0.18.0
+Date: Mon, 31 Aug 2026 15:11:38 +0000
+Message-ID: <558417.c5480345612@nixpkgs.nixlore.dev>
+In-Reply-To: <558417@nixpkgs.nixlore.dev>
+References: <558417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558434/commits/167b408b061022598f0ac91b04f6efce6ad6e20f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558417#issuecomment-5480345612
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/stella.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@jolars wants to merge this PR.
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/stella.nix b/pkgs/by-name/li/libretroPackages/cores/stella.nix
-index 73ebc6fec6c7..735a9efa3c5b 100644
---- a/pkgs/by-name/li/libretroPackages/cores/stella.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/stella.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "stella";
--  version = "0-unstable-2026-07-29";
-+  version = "0-unstable-2026-08-31";
- 
-   src = fetchFromGitHub {
-     owner = "stella-emu";
-     repo = "stella";
--    rev = "154a467c3a1ba6fa1d85c6776ac4f3b27558e5ad";
--    hash = "sha256-oD0JCgb6csW+LC7TsF2ei7OEaDY5fzj5B8MyKCrr+SU=";
-+    rev = "8cf47460afc2732e9d4a17e72d1e4830e7a7fa6e";
-+    hash = "sha256-ppVJiiLf/GvdunIFRl4czqCr3/Rd+rpirRBjdVH38mk=";
-   };
- 
-   makefile = "Makefile";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jolars is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jolars is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
