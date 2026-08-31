@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bb-launcher: init at 16.12
-Date: Mon, 31 Aug 2026 19:10:50 +0000
-Message-ID: <553579.rc3897544656@nixpkgs.nixlore.dev>
-In-Reply-To: <553579.patch.b22737e110e8@nixpkgs.nixlore.dev>
-References: <553579@nixpkgs.nixlore.dev> <553579.patch.b22737e110e8@nixpkgs.nixlore.dev>
+Date: Mon, 31 Aug 2026 19:29:17 +0000
+Message-ID: <553579.rc3897680739@nixpkgs.nixlore.dev>
+In-Reply-To: <553579.rc3897544656@nixpkgs.nixlore.dev>
+References: <553579@nixpkgs.nixlore.dev> <553579.rc3897544656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553579#discussion_r3897544656
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553579#discussion_r3897680739
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +  # /nix/store path (which may be stale by now).
 > +  # If a user doesn't want that, they can simply do `bb-launcher.override { shadps4 = null; }`
 
-Is this a common usecase? Why would someone want to do this?
+Yes; normally you need to manually set a path for the shadps4 executable it should use in the UI.
+I'd assume most people installing this via nix will also be installing shadps4 via nix, and hand-selecting a store path is not great all around.
