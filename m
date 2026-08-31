@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "pedorich-n" <pedorich-n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.pyathena: 3.30.1 -> 3.35.4
-Date: Sun, 30 Aug 2026 19:46:53 +0000
-Message-ID: <549331.merged.1788119213@nixpkgs.nixlore.dev>
-In-Reply-To: <549331@nixpkgs.nixlore.dev>
-References: <549331@nixpkgs.nixlore.dev>
+Subject: Re: nixos/prowlarr: a custom dataDir is chowned away from the DynamicUser by systemd-tmpfiles, breaking the service while it stays "active"
+Date: Mon, 31 Aug 2026 08:46:35 +0000
+Message-ID: <549165.c5475975223@nixpkgs.nixlore.dev>
+In-Reply-To: <549165@nixpkgs.nixlore.dev>
+References: <549165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549331
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549165#issuecomment-5475975223
+X-GitHub-Login: pedorich-n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as dcf0db5c597288438c0470603e7eb63bce1d6f63.
+I think I haven't encountered any issues since the change. I've rebuilt the system multiple times since then and also had multiple reboots.
