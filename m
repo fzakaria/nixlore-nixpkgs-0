@@ -1,15 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crewai: 1.15.17 -> 1.15.18
-Date: Mon, 31 Aug 2026 21:51:09 +0000
-Message-ID: <557712.closed.1788213069@nixpkgs.nixlore.dev>
-In-Reply-To: <557712@nixpkgs.nixlore.dev>
-References: <557712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goeland: 0.28.0 -> 0.29.2
+Date: Mon, 31 Aug 2026 21:52:49 +0000
+Message-ID: <558055.r5071641436@nixpkgs.nixlore.dev>
+In-Reply-To: <558055@nixpkgs.nixlore.dev>
+References: <558055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557712
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558055#pullrequestreview-5071641436
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
