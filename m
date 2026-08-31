@@ -1,19 +1,15 @@
-From: "jackboykin" <jackboykin@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_testing: 7.2-rc7 -> 7.3-rc1
-Date: Mon, 31 Aug 2026 09:48:31 +0000
-Message-ID: <558246.c5476635188@nixpkgs.nixlore.dev>
-In-Reply-To: <558246@nixpkgs.nixlore.dev>
-References: <558246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skops: skip failing test
+Date: Mon, 31 Aug 2026 09:49:28 +0000
+Message-ID: <558297.merged.1788169768@nixpkgs.nixlore.dev>
+In-Reply-To: <558297@nixpkgs.nixlore.dev>
+References: <558297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558246#issuecomment-5476635188
-X-GitHub-Login: jackboykin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558297
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropped `AMD_PMF_UTIL_SUPPORT` because it fails to build in 7.3-rc1 unless `AMD_PMF_DEBUG` is also on. 
-
-`util.c` calls a function that `spc.c` only defines under debug. 
-
-Full build passes with the remaining options.
+Merged into master as abf94a0cda6f00ef8c56ee3a9ddc7e9e94dff47a.
