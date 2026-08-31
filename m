@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.momonga: 0.6.0 -> 0.7.0
-Date: Mon, 31 Aug 2026 10:42:50 +0000
-Message-ID: <558346.patch.1292bfd7c073@nixpkgs.nixlore.dev>
-In-Reply-To: <558346@nixpkgs.nixlore.dev>
-References: <558346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] installAgentSkills: init hook and convert various
+Date: Mon, 31 Aug 2026 10:44:02 +0000
+Message-ID: <558216.rc3893713979@nixpkgs.nixlore.dev>
+In-Reply-To: <558216.patch.6d1c411f17c9@nixpkgs.nixlore.dev>
+References: <558216@nixpkgs.nixlore.dev> <558216.patch.6d1c411f17c9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558346/commits/1292bfd7c07397fcb5e954a9e26c916dbf5f3498
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558216#discussion_r3893713979
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/momonga/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/in/installAgentSkills/setup-hook.sh b/pkgs/by-name/in/installAgentSkills/setup-hook.sh
+> @@ -0,0 +1,75 @@
+> [...]
+> +  if [ -e "$destdir/$1" ]; then
+> +    nixErrorLog "error: $destdir/$1 already exists"
+> +    exit 1
+> +  fi
+> +
+> +  nixInfoLog "installing skill $1"
+> +  mkdir -p "$destdir"
+> +  cp -RL "$1" "$destdir"
 
-diff --git a/pkgs/development/python-modules/momonga/default.nix b/pkgs/development/python-modules/momonga/default.nix
-index 627e3cf7b69b..95faf75fa29f 100644
---- a/pkgs/development/python-modules/momonga/default.nix
-+++ b/pkgs/development/python-modules/momonga/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "momonga";
--  version = "0.6.0";
-+  version = "0.7.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "nbtk";
-     repo = "momonga";
-     tag = "v${version}";
--    hash = "sha256-EJatEOpXJoRHEYs2ve90APOe17tBUZRWBygjIWWFW+c=";
-+    hash = "sha256-3Ngm30Bo6hKeLLAOMyYxcgfiwOIessi5S0BB92Ye/rM=";
-   };
- 
-   build-system = [ setuptools ];
+The guard checks `$destdir/$1`, but `cp` writes by basename: `a/foo` then `b/foo` both target `$destdir/foo` and silently merge.
+
+```suggestion
+  local skillName
+  skillName="$(basename -- "$1")"
+  local destdir="$out/share/skills/${base}"
+  local target="$destdir/$skillName"
+  if [ -e "$target" ]; then
+    nixErrorLog "error: $target already exists"
+    exit 1
+  fi
+
+  nixInfoLog "installing skill $1"
+  mkdir -p "$destdir"
+  cp -RL --no-target-directory -- "$1" "$target"
+```
