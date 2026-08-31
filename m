@@ -1,17 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] font-manager: fix build
-Date: Mon, 31 Aug 2026 18:38:19 +0000
-Message-ID: <556842.c5482807688@nixpkgs.nixlore.dev>
-In-Reply-To: <556842@nixpkgs.nixlore.dev>
-References: <556842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comigo: 1.3.3 -> 1.3.4
+Date: Mon, 31 Aug 2026 18:38:38 +0000
+Message-ID: <556792.r5069900796@nixpkgs.nixlore.dev>
+In-Reply-To: <556792@nixpkgs.nixlore.dev>
+References: <556792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556842#issuecomment-5482807688
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556792#pullrequestreview-5069900796
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #557155 was merged first. Thanks regardless.
+Approved.
 
-Although this one is older, I merged the other because of the CI tests failures here.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
