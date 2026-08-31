@@ -1,49 +1,51 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.deprecation: migrate to pyproject
-Date: Mon, 31 Aug 2026 14:52:55 +0000
-Message-ID: <558429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.deprecation: migrate to pyproject
+Date: Mon, 31 Aug 2026 14:52:56 +0000
+Message-ID: <558429.patch.223a74cfb31c@nixpkgs.nixlore.dev>
+In-Reply-To: <558429@nixpkgs.nixlore.dev>
+References: <558429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558429/commits/223a74cfb31ce1625650051c03fc3396f94c4a39
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of #515974
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+As part of https://github.com/NixOS/nixpkgs/issues/515974
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558429
-base-commit: b468c87fb62c36b230d5d10d0238013c13901b35
+ pkgs/development/python-modules/deprecation/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/deprecation/default.nix b/pkgs/development/python-modules/deprecation/default.nix
+index b1ac6b317eba..20824b8ae8e0 100644
+--- a/pkgs/development/python-modules/deprecation/default.nix
++++ b/pkgs/development/python-modules/deprecation/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   fetchPypi,
+   fetchpatch,
++  setuptools,
+   packaging,
+   unittestCheckHook,
+ }:
+@@ -10,7 +11,7 @@
+ buildPythonPackage rec {
+   pname = "deprecation";
+   version = "2.1.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -26,7 +27,9 @@ buildPythonPackage rec {
+     })
+   ];
+ 
+-  propagatedBuildInputs = [ packaging ];
++  build-system = [ setuptools ];
++
++  dependencies = [ packaging ];
+ 
+   nativeCheckInputs = [ unittestCheckHook ];
+ 
