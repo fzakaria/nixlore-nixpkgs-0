@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-containerregistry: 0.21.9 -> 0.22.0
-Date: Mon, 31 Aug 2026 18:05:05 +0000
-Message-ID: <556527.merged.1788199505@nixpkgs.nixlore.dev>
-In-Reply-To: <556527@nixpkgs.nixlore.dev>
-References: <556527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasticscm-theme: 11.0.16.10350 -> 11.0.16.10371
+Date: Mon, 31 Aug 2026 18:06:30 +0000
+Message-ID: <556540.merged.1788199590@nixpkgs.nixlore.dev>
+In-Reply-To: <556540@nixpkgs.nixlore.dev>
+References: <556540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556540
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16b34f066ab69faab8777d7d50085e4425bd7ab4.
+Merged into master as 6b73702269ab45142dce18045bd460c62d0f5d68.
