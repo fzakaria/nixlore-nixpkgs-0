@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] opengist: 1.15.1 -> 1.15.2
-Date: Mon, 31 Aug 2026 18:41:53 +0000
-Message-ID: <558497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opengist: 1.15.1 -> 1.15.2
+Date: Mon, 31 Aug 2026 18:41:54 +0000
+Message-ID: <558497.patch.8511ba944262@nixpkgs.nixlore.dev>
+In-Reply-To: <558497@nixpkgs.nixlore.dev>
+References: <558497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558497/commits/8511ba94426207deebcfd0819e5aef96a5561c0b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #558099.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e93e67fb80dcf978602fc15094f441580e6e95c7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558497
-base-commit: 2c1af92098903d30e95ab487bac4439e837ccd2a
+ pkgs/by-name/op/opengist/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/op/opengist/package.nix b/pkgs/by-name/op/opengist/package.nix
+index 733ba7609610..a8d7b54b3c70 100644
+--- a/pkgs/by-name/op/opengist/package.nix
++++ b/pkgs/by-name/op/opengist/package.nix
+@@ -13,13 +13,13 @@
+ buildGoModule (finalAttrs: {
+   pname = "opengist";
+ 
+-  version = "1.15.1";
++  version = "1.15.2";
+ 
+   src = fetchFromGitHub {
+     owner = "thomiceli";
+     repo = "opengist";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BOqAmQsT8MtohE/1k2YaNZv8cmruWzLur+yyNs3ARcQ=";
++    hash = "sha256-yXd/6nhyRjbCdnlC5/CPMnO2zTsUAD6BupGMgebzQd0=";
+   };
+ 
+   frontend = buildNpmPackage {
