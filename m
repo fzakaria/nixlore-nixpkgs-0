@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-poi: 0.18.3 -> 0.18.4
-Date: Mon, 31 Aug 2026 20:08:44 +0000
-Message-ID: <557924.merged.1788206924@nixpkgs.nixlore.dev>
-In-Reply-To: <557924@nixpkgs.nixlore.dev>
-References: <557924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-usage-tracker: 3.2.0 -> 3.3.0
+Date: Mon, 31 Aug 2026 20:09:58 +0000
+Message-ID: <557941.merged.1788206998@nixpkgs.nixlore.dev>
+In-Reply-To: <557941@nixpkgs.nixlore.dev>
+References: <557941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557941
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcbda7a122567f59f13b3bdb0c3cfeab3dd3185b.
+Merged into master as 8ceb37bc1a2b2ba5f7677c4fbe3f7923d8da929b.
