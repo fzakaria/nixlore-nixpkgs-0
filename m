@@ -1,17 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 260.2 -> 260.4
-Date: Mon, 31 Aug 2026 11:31:41 +0000
-Message-ID: <558350.r5065927344@nixpkgs.nixlore.dev>
-In-Reply-To: <558350@nixpkgs.nixlore.dev>
-References: <558350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] llama-cpp: simplify derivation and update script, 0.2.0 -> 0.3.0
+Date: Mon, 31 Aug 2026 11:35:31 +0000
+Message-ID: <558301.merged.1788176131@nixpkgs.nixlore.dev>
+In-Reply-To: <558301@nixpkgs.nixlore.dev>
+References: <558301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558350#pullrequestreview-5065927344
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558301
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+Merged into master as 528574d56d5d01999c5c385feed66653e40ff977.
