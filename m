@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.avwx-engine: 1.9.8 -> 1.9.9
-Date: Mon, 31 Aug 2026 22:43:21 +0000
-Message-ID: <558571.c5485764757@nixpkgs.nixlore.dev>
-In-Reply-To: <558571@nixpkgs.nixlore.dev>
-References: <558571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.claude-agent-sdk: 0.2.148 -> 0.2.149
+Date: Mon, 31 Aug 2026 22:43:25 +0000
+Message-ID: <558570.c5485765452@nixpkgs.nixlore.dev>
+In-Reply-To: <558570@nixpkgs.nixlore.dev>
+References: <558570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558571#issuecomment-5485764757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558570#issuecomment-5485765452
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,16 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 558571`
-Commit: `ce3636b3d1a984caa7e4939f127816a415380262`
+Command: `nixpkgs-review pr 558570`
+Commit: `16ecc28e9e41fa27b7abc50864f6f8634055a954`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 5 packages built:
 
-- python313Packages.avwx-engine
-- python314Packages.avwx-engine
+- pentestgpt
+- python313Packages.claude-agent-sdk
+- python313Packages.openinference-instrumentation-claude-agent-sdk
+- python314Packages.claude-agent-sdk
+- python314Packages.openinference-instrumentation-claude-agent-sdk
