@@ -1,30 +1,19 @@
-From: "thomasjm" <tom@codedown.io>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkBinaryCache: fix read-only filesystem error on Nix 2.35
-Date: Mon, 31 Aug 2026 23:01:34 +0000
-Message-ID: <558611.patch.e6056f0d0bd4@nixpkgs.nixlore.dev>
-In-Reply-To: <558611@nixpkgs.nixlore.dev>
-References: <558611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex-tui: init at 0.17.29
+Date: Mon, 31 Aug 2026 23:02:29 +0000
+Message-ID: <558599.c5485934764@nixpkgs.nixlore.dev>
+In-Reply-To: <558599@nixpkgs.nixlore.dev>
+References: <558599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558611/commits/e6056f0d0bd4863027448909b1a8f319be784302
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558599#issuecomment-5485934764
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/binary-cache/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, they say that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point that can't be confidently said. For this reason I will close this PR for the time being.
 
-diff --git a/pkgs/build-support/binary-cache/default.nix b/pkgs/build-support/binary-cache/default.nix
-index 0ef27887820a..fcdf04ab5a5b 100644
---- a/pkgs/build-support/binary-cache/default.nix
-+++ b/pkgs/build-support/binary-cache/default.nix
-@@ -52,6 +52,7 @@ stdenv.mkDerivation {
- 
-     # These directories must exist, or Nix might try to create them in LocalBinaryCacheStore::init(),
-     # which fails if mounted read-only
-+    mkdir $out/build-trace-v2 # For Nix >= 2.35
-     mkdir $out/realisations
-     mkdir $out/debuginfo
-     mkdir $out/log
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? Alternatively, I see you control the upstream repository. Perhaps including a `flake.nix` file could work well?  The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
+
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
