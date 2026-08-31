@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.pcsx-rearmed: 0-unstable-2026-08-02 -> 0-unstable-2026-08-27
-Date: Mon, 31 Aug 2026 14:33:21 +0000
-Message-ID: <558360.c5479867629@nixpkgs.nixlore.dev>
-In-Reply-To: <558360@nixpkgs.nixlore.dev>
-References: <558360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cachix: 1.12.0 -> 1.12.1
+Date: Mon, 31 Aug 2026 14:33:40 +0000
+Message-ID: <558402.c5479871752@nixpkgs.nixlore.dev>
+In-Reply-To: <558402@nixpkgs.nixlore.dev>
+References: <558402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558360#issuecomment-5479867629
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558402#issuecomment-5479871752
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Already running at https://github.com/drupol/nixpkgs-review-gha/actions/runs/33400971390
