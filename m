@@ -1,21 +1,23 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wired: add libxkbcommon to rpath
+Subject: [PATCH 0/1] python3Packages.pyporscheconnectapi: 0.2.7 -> 0.2.8
 Date: Mon, 31 Aug 2026 21:47:50 +0000
-Message-ID: <558578@nixpkgs.nixlore.dev>
+Message-ID: <558579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558578
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558579
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suppose this problem is only visible to those who use X11 :D
+Diff: https://github.com/CJNE/pyporscheconnectapi/compare/0.2.7...0.2.8
+
+Changelog: https://github.com/CJNE/pyporscheconnectapi/releases/tag/0.2.8
 
 ## Things done
 
 - Built on platform:
-  - [x] x86_64-linux
+  - [ ] x86_64-linux
   - [ ] aarch64-linux
   - [ ] aarch64-darwin
 - Tested, as applicable:
@@ -23,7 +25,7 @@ I suppose this problem is only visible to those who use X11 :D
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
@@ -45,5 +47,5 @@ I suppose this problem is only visible to those who use X11 :D
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558578
+GitHub: https://github.com/NixOS/nixpkgs/pull/558579
 base-commit: 9b099896ca7a2196ae7ad838b37d6746653ed568
