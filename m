@@ -1,42 +1,35 @@
 From: "ReStranger" <restranger@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] pi-coding-agent: use explicit bun target mapping
-Date: Mon, 31 Aug 2026 21:46:41 +0000
-Message-ID: <558575.patch.2361edd68f34@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] pi-coding-agent: fail when bun assets are missing
+Date: Mon, 31 Aug 2026 21:46:42 +0000
+Message-ID: <558575.patch.60bd045d92c5@nixpkgs.nixlore.dev>
 In-Reply-To: <558575@nixpkgs.nixlore.dev>
 References: <558575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558575/commits/2361edd68f3403acd35e7db95bd5a647bce10ab1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558575/commits/60bd045d92c59f3f72b1a9ac7c673ad7e3c96ef4
 X-GitHub-Login: ReStranger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pi/pi-coding-agent/package.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ pkgs/by-name/pi/pi-coding-agent/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/pi/pi-coding-agent/package.nix b/pkgs/by-name/pi/pi-coding-agent/package.nix
-index 15abc4267bb8..30667b7122bc 100644
+index 30667b7122bc..510654fe75c4 100644
 --- a/pkgs/by-name/pi/pi-coding-agent/package.nix
 +++ b/pkgs/by-name/pi/pi-coding-agent/package.nix
-@@ -61,12 +61,13 @@ buildNpmPackage (finalAttrs: {
+@@ -115,9 +115,9 @@ buildNpmPackage (finalAttrs: {
+     # bun binary needs package.json next to PI_PACKAGE_DIR for VERSION
+     mkdir -p $out/share/pi
+     cp packages/coding-agent/package.json $out/share/pi/package.json
+-    cp -r packages/coding-agent/dist/modes/interactive/theme $out/share/pi/theme 2>/dev/null || true
+-    cp -r packages/coding-agent/dist/modes/interactive/assets $out/share/pi/assets 2>/dev/null || true
+-    cp -r packages/coding-agent/dist/core/export-html $out/share/pi/export-html 2>/dev/null || true
++    cp -r packages/coding-agent/dist/modes/interactive/theme $out/share/pi/theme
++    cp -r packages/coding-agent/dist/modes/interactive/assets $out/share/pi/assets
++    cp -r packages/coding-agent/dist/core/export-html $out/share/pi/export-html
+   '';
  
-     pushd packages/coding-agent
-     bun build --compile --no-compile-autoload-bunfig --target=${
--      if stdenvNoCC.hostPlatform.isDarwin then
--        if stdenvNoCC.hostPlatform.isAarch64 then "bun-darwin-arm64" else "bun-darwin-x64"
--      else if stdenvNoCC.hostPlatform.isAarch64 then
--        "bun-linux-arm64"
--      else
--        "bun-linux-x64-baseline"
-+      {
-+        aarch64-darwin = "bun-darwin-arm64";
-+        aarch64-linux = "bun-linux-arm64";
-+        x86_64-linux = "bun-linux-x64-baseline";
-+      }
-+      .${stdenvNoCC.hostPlatform.system}
-+        or (throw "Unsupported system for pi-coding-agent bun target: ${stdenvNoCC.hostPlatform.system}")
-     } \
-       ./dist/bun/cli.js ./src/utils/image-resize-worker.ts \
-       --outfile $TMPDIR/pi
+   postFixup = ''
