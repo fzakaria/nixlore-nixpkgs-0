@@ -1,15 +1,29 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slacky: 0.0.10 -> 1.0.0
-Date: Mon, 31 Aug 2026 23:44:30 +0000
-Message-ID: <558508.c5486355757@nixpkgs.nixlore.dev>
-In-Reply-To: <558508@nixpkgs.nixlore.dev>
-References: <558508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pandera: 0.32.1 -> 0.33.0
+Date: Mon, 31 Aug 2026 23:46:56 +0000
+Message-ID: <558221.c5486378180@nixpkgs.nixlore.dev>
+In-Reply-To: <558221@nixpkgs.nixlore.dev>
+References: <558221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558508#issuecomment-5486355757
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558221#issuecomment-5486378180
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 558221`
+Commit: `4a00e18f4a10ed2ed4ff58e2d8bcdf333725aca7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- pandera
+- python313Packages.pandera
+- python314Packages.pandera
