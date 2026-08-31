@@ -1,12 +1,12 @@
 From: "phorcys420" <phorcys420@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] coder: 2.34.7 -> 2.35.6
-Date: Mon, 31 Aug 2026 10:21:55 +0000
-Message-ID: <551885.r5065388507@nixpkgs.nixlore.dev>
+Date: Mon, 31 Aug 2026 10:22:37 +0000
+Message-ID: <551885.r5065394157@nixpkgs.nixlore.dev>
 In-Reply-To: <551885@nixpkgs.nixlore.dev>
 References: <551885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551885#pullrequestreview-5065388507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551885#pullrequestreview-5065394157
 X-GitHub-Login: phorcys420
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
