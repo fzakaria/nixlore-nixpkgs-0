@@ -1,46 +1,42 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] srt: enable strictDeps
-Date: Mon, 31 Aug 2026 09:42:21 +0000
-Message-ID: <558318.patch.f3dedf6799fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] srt: enable structuredAttrs, use tag/hash
+Date: Mon, 31 Aug 2026 09:42:22 +0000
+Message-ID: <558318.patch.a1c497ad0e89@nixpkgs.nixlore.dev>
 In-Reply-To: <558318@nixpkgs.nixlore.dev>
 References: <558318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558318/commits/f3dedf6799fb0175e74ed372e120b3221af51272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558318/commits/a1c497ad0e8957248c81e2fae2581fd3b1e2faf0
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sr/srt/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/sr/srt/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/sr/srt/package.nix b/pkgs/by-name/sr/srt/package.nix
-index 6dc2f322e407..d8093826bbe9 100644
+index d8093826bbe9..7021a2f3b6ab 100644
 --- a/pkgs/by-name/sr/srt/package.nix
 +++ b/pkgs/by-name/sr/srt/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchFromGitHub,
-   cmake,
-+  bashNonInteractive,
-   openssl,
-   windows,
- }:
-@@ -21,12 +22,15 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ cmake ];
+@@ -15,8 +15,8 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "Haivision";
+     repo = "srt";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-fdgj6URuMaem+ZVy7D8Hnf2Ev1HindevdvX0xyxCL4M=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-fdgj6URuMaem+ZVy7D8Hnf2Ev1HindevdvX0xyxCL4M=";
+   };
  
-   buildInputs = [
-+    bashNonInteractive
-     openssl
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isMinGW [
-     windows.pthreads
+   nativeBuildInputs = [ cmake ];
+@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "-UCMAKE_INSTALL_LIBDIR"
    ];
  
-+  strictDeps = true;
++  __structuredAttrs = true;
 +
-   patches = [
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isMinGW [
+   meta = {
+     description = "Secure, Reliable, Transport";
+     homepage = "https://github.com/Haivision/srt";
