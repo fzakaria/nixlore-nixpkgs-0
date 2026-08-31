@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-fastly-exporter: 10.2.0 -> 10.3.0
-Date: Mon, 31 Aug 2026 18:47:26 +0000
-Message-ID: <556630.r5069972170@nixpkgs.nixlore.dev>
-In-Reply-To: <556630@nixpkgs.nixlore.dev>
-References: <556630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osv-scanner: 2.5.0 -> 2.5.1
+Date: Mon, 31 Aug 2026 18:48:22 +0000
+Message-ID: <556679.r5069985364@nixpkgs.nixlore.dev>
+In-Reply-To: <556679@nixpkgs.nixlore.dev>
+References: <556679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556630#pullrequestreview-5069972170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556679#pullrequestreview-5069985364
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
