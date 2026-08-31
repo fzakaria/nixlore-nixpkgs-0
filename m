@@ -1,64 +1,91 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] sing-box: 1.13.21 -> 1.14.0
-Date: Mon, 31 Aug 2026 13:49:48 +0000
-Message-ID: <558400.patch.2221b1a3e045@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixosTests.sing-box: query /etc/hosts
+Date: Mon, 31 Aug 2026 13:49:49 +0000
+Message-ID: <558400.patch.15c8b207f5f4@nixpkgs.nixlore.dev>
 In-Reply-To: <558400@nixpkgs.nixlore.dev>
 References: <558400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558400/commits/2221b1a3e0457f08171885ec8ffc510a226cd699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558400/commits/15c8b207f5f4fc112f0a703a8e5058401fd08654
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/sing-box/package.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ nixos/tests/sing-box.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
-diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
-index 643dda887115..25c232ecba81 100644
---- a/pkgs/by-name/si/sing-box/package.nix
-+++ b/pkgs/by-name/si/sing-box/package.nix
-@@ -19,7 +19,7 @@ assert lib.assertMsg (
- buildGoModule (finalAttrs: {
-   pname = "sing-box";
-   # NOTE: also update cronet-go
--  version = "1.13.21";
-+  version = "1.14.0";
+diff --git a/nixos/tests/sing-box.nix b/nixos/tests/sing-box.nix
+index 820675d69a11..13944ab5c696 100644
+--- a/nixos/tests/sing-box.nix
++++ b/nixos/tests/sing-box.nix
+@@ -14,6 +14,11 @@ let
+     value = lib.singleton k;
+   }) hosts;
  
-   __structuredAttrs = true;
- 
-@@ -28,10 +28,10 @@ buildGoModule (finalAttrs: {
-     owner = "SagerNet";
-     repo = "sing-box";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+sFpijsCxsA2yGtaDFpKKmGhInbkN95jS6TE5++eSOQ=";
-+    hash = "sha256-1v9bgM2H439ZoSkomv5dmT5SNrkuyOJ1iFFPlYPsW/k=";
-   };
- 
--  vendorHash = "sha256-JCLpqLphEPZ9xkgh+xeKX2MUdDJySALwtOp6wHZfKR8=";
-+  vendorHash = "sha256-Bl73SkmnOyh5kULctDaxcOzXsYXRY2DOt80ME2+lBJo=";
- 
-   tags = [
-     "with_gvisor"
-@@ -44,6 +44,10 @@ buildGoModule (finalAttrs: {
-     "with_tailscale"
-     "with_ccm"
-     "with_ocm"
-+    "with_cloudflared"
-+    "with_usbip"
-+    "with_openvpn"
-+    "with_openconnect"
-     "badlinkname"
-     "tfogo_checklinkname0"
-   ]
-@@ -71,7 +75,7 @@ buildGoModule (finalAttrs: {
- 
-   ldflags = [
-     "-X=github.com/sagernet/sing-box/constant.Version=${finalAttrs.version}"
--    "-X=internal/godebug.defaultGODEBUG=multipathtcp=0"
-+    "-X=runtime.godebugDefault=multipathtcp=0,tlssha1=1"
-     "-checklinkname=0"
-   ];
- 
++  hostsDns = {
++    type = "hosts";
++    tag = "dns:hosts";
++  };
++
+   vmessPort = 1080;
+   vmessUUID = "bf000d23-0752-40b4-affe-68f7707a9661";
+   vmessInbound = {
+@@ -255,6 +260,10 @@ in
+         services.sing-box = {
+           enable = true;
+           settings = {
++            dns = {
++              final = hostsDns.tag;
++              servers = [ hostsDns ];
++            };
+             inbounds = [
+               tunInbound
+             ];
+@@ -270,6 +279,7 @@ in
+               vmessOutbound
+             ];
+             route = {
++              default_domain_resolver = hostsDns.tag;
+               default_interface = "eth1";
+               final = "outbound:block";
+               rules = [
+@@ -314,6 +324,10 @@ in
+         services.sing-box = {
+           enable = true;
+           settings = {
++            dns = {
++              final = hostsDns.tag;
++              servers = [ hostsDns ];
++            };
+             inbounds = [
+               tunInbound
+             ];
+@@ -341,6 +355,7 @@ in
+               }
+             ];
+             route = {
++              default_domain_resolver = hostsDns.tag;
+               default_interface = "eth1";
+               final = "outbound:block";
+               rules = [
+@@ -386,6 +401,10 @@ in
+         services.sing-box = {
+           enable = true;
+           settings = {
++            dns = {
++              final = hostsDns.tag;
++              servers = [ hostsDns ];
++            };
+             inbounds = [
+               {
+                 tag = "inbound:tproxy";
+@@ -407,6 +426,7 @@ in
+               vmessOutbound
+             ];
+             route = {
++              default_domain_resolver = hostsDns.tag;
+               default_interface = "eth1";
+               final = "outbound:block";
+               rules = [
