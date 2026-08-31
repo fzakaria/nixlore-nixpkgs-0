@@ -1,29 +1,17 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tmuxPlugins.mkTmuxPlugin: support finalAttrs
-Date: Mon, 31 Aug 2026 15:10:58 +0000
-Message-ID: <554924.rc3895715808@nixpkgs.nixlore.dev>
-In-Reply-To: <554924.patch.84e031604fb3@nixpkgs.nixlore.dev>
-References: <554924@nixpkgs.nixlore.dev> <554924.patch.84e031604fb3@nixpkgs.nixlore.dev>
+Date: Mon, 31 Aug 2026 15:12:20 +0000
+Message-ID: <554924.r5068003841@nixpkgs.nixlore.dev>
+In-Reply-To: <554924@nixpkgs.nixlore.dev>
+References: <554924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554924#discussion_r3895715808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554924#pullrequestreview-5068003841
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-> @@ -10,70 +10,61 @@
-> [...]
-> +        buildPhase ? ":",
-> +        addonInfo ? null,
-> +        preInstall ? "",
-> +        postInstall ? "",
-> +        path ? lib.getName pluginName,
-> +        ...
-> +      }:
-> +      {
+Changes requested.
 
-Since none of the input attributes are ignored, all of the package metadata related input attributes should be referenced via `finalAttrs` so that there are overridable.
-
-Unless there are attributes that should not be overrideable.
+Nice, looks good overall.
