@@ -1,57 +1,40 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python3Packages: various updates, badkeys: 0.0.19 -> 0.0.20
-Date: Mon, 31 Aug 2026 19:57:37 +0000
-Message-ID: <558520@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.django-tables2: 3.0.0 -> 3.0.1
+Date: Mon, 31 Aug 2026 19:57:38 +0000
+Message-ID: <558520.patch.733b935fe3ae@nixpkgs.nixlore.dev>
+In-Reply-To: <558520@nixpkgs.nixlore.dev>
+References: <558520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558520
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558520/commits/733b935fe3ae60dee0baadffc7bc6eba05620258
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Clearing my personal backlog
-
-    https://github.com/badkeys/badkeys/releases/tag/v0.0.20
-    https://github.com/Stranger6667/css-inline/blob/python-v0.21.2/CHANGELOG.md
-    https://github.com/zostera/django-bootstrap4/blob/v26.2/CHANGELOG.md
-    https://github.com/matthiask/django-js-asset/blob/4.1/CHANGELOG.rst
-    https://github.com/uilibs/uiprotect/blob/v16.6.1/CHANGELOG.md
-    https://github.com/rq/django-rq/releases/tag/v4.2
-    https://github.com/jieter/django-tables2/blob/v3.0.1/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/jieter/django-tables2/blob/v3.0.1/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558520
-base-commit: d7685e76efea244f9dd39fef5367cc735894dd1f
+ pkgs/development/python-modules/django-tables2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-tables2/default.nix b/pkgs/development/python-modules/django-tables2/default.nix
+index b27bbfee4923..d236e9950410 100644
+--- a/pkgs/development/python-modules/django-tables2/default.nix
++++ b/pkgs/development/python-modules/django-tables2/default.nix
+@@ -23,14 +23,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "django-tables2";
+-  version = "3.0.0";
++  version = "3.0.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jieter";
+     repo = "django-tables2";
+     tag = "v${version}";
+-    hash = "sha256-hy1eh+cSYK7TPgenCEo8J7msKgvk7i69PUb6m9NuCIA=";
++    hash = "sha256-u7JfvSztuNuyZVYAICfV0DpIXUOuzCm8nTYAIM/BfGA=";
+   };
+ 
+   build-system = [ hatchling ];
