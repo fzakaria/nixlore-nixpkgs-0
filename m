@@ -1,15 +1,15 @@
-From: "DB8LE" <DB8LE@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tty-clock: add skynixty as co-maintainer
-Date: Mon, 31 Aug 2026 05:53:20 +0000
-Message-ID: <558215.c5474324380@nixpkgs.nixlore.dev>
-In-Reply-To: <558215@nixpkgs.nixlore.dev>
-References: <558215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-artifact: init at 0.18.0
+Date: Mon, 31 Aug 2026 05:53:24 +0000
+Message-ID: <558152.c5474325050@nixpkgs.nixlore.dev>
+In-Reply-To: <558152@nixpkgs.nixlore.dev>
+References: <558152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558215#issuecomment-5474324380
-X-GitHub-Login: DB8LE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558152#issuecomment-5474325050
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should squash your fix commit to adhere to the [commit conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions).
+@NixOS/nixpkgs-merge-bot merge
