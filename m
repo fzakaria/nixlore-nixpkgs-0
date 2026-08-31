@@ -1,19 +1,15 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "apraga" <apraga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitpulsar: init at 1.3.1
-Date: Sun, 30 Aug 2026 20:18:50 +0000
-Message-ID: <554013.r5061800717@nixpkgs.nixlore.dev>
-In-Reply-To: <554013@nixpkgs.nixlore.dev>
-References: <554013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gatk: 4.6.2.0 -> 4.7.0.0
+Date: Mon, 31 Aug 2026 06:19:29 +0000
+Message-ID: <553800.c5474532048@nixpkgs.nixlore.dev>
+In-Reply-To: <553800@nixpkgs.nixlore.dev>
+References: <553800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554013#pullrequestreview-5061800717
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553800#issuecomment-5474532048
+X-GitHub-Login: apraga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically on behalf of @sheeeng (305414) following the successful run of `nixpkgs-review` ([Logs](https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/33331140493/attempts/1))
-
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
