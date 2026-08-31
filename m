@@ -1,43 +1,43 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.textual-fastdatatable: 0.19.0 -> 0.19.1
-Date: Mon, 31 Aug 2026 21:10:32 +0000
-Message-ID: <558550.patch.82e3ededa244@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] harlequin: 2.12.1 -> 2.12.2
+Date: Mon, 31 Aug 2026 21:10:33 +0000
+Message-ID: <558550.patch.b7a555d998ac@nixpkgs.nixlore.dev>
 In-Reply-To: <558550@nixpkgs.nixlore.dev>
 References: <558550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558550/commits/82e3ededa2443546f42f2f0e5d1ac6e9c5b4129e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558550/commits/b7a555d998acffc8040c02d94af32048e57d3838
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tconbeer/textual-fastdatatable/compare/v0.19.0...v0.19.1
+Diff: https://github.com/tconbeer/harlequin/compare/v2.12.1...v2.12.2
 
-Changelog: https://github.com/tconbeer/textual-fastdatatable/releases/tag/v0.19.1
+Changelog: https://github.com/tconbeer/harlequin/releases/tag/v2.12.2
 ---
- .../python-modules/textual-fastdatatable/default.nix          | 4 ++--
+ pkgs/by-name/ha/harlequin/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/textual-fastdatatable/default.nix b/pkgs/development/python-modules/textual-fastdatatable/default.nix
-index 616205aa401f..c7c08c05bee7 100644
---- a/pkgs/development/python-modules/textual-fastdatatable/default.nix
-+++ b/pkgs/development/python-modules/textual-fastdatatable/default.nix
-@@ -22,7 +22,7 @@
+diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
+index c4a8e0fb50da..59dc55a28a99 100644
+--- a/pkgs/by-name/ha/harlequin/package.nix
++++ b/pkgs/by-name/ha/harlequin/package.nix
+@@ -13,7 +13,7 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "textual-fastdatatable";
--  version = "0.19.0";
-+  version = "0.19.1";
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "harlequin";
+-  version = "2.12.1";
++  version = "2.12.2";
    pyproject = true;
    __structuredAttrs = true;
  
-@@ -30,7 +30,7 @@ buildPythonPackage (finalAttrs: {
+@@ -21,7 +21,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
      owner = "tconbeer";
-     repo = "textual-fastdatatable";
+     repo = "harlequin";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-o+lM682bLwhirNMOJ4AXzdgaA1ggysBkWFnDqTOj1s0=";
-+    hash = "sha256-dFKeeV3/ux5YhnkjwLJbbHr1Mms3EGcG3+ybJXxcdCI=";
+-    hash = "sha256-fMVoS2SXfQ4BTeMX6MiCEVgAzc/uQrCYkjdC2lYZ7TY=";
++    hash = "sha256-IJeJMIB1+8/1p+ZhUf/EHm+zwsB8n5YRIHfd+a/WjQk=";
    };
  
-   build-system = [ hatchling ];
+   build-system = with python3Packages; [ hatchling ];
