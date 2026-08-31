@@ -1,47 +1,70 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-workspaces: 2025.1.5526-1 -> 2026.0.5677-1
-Date: Mon, 31 Aug 2026 14:01:12 +0000
-Message-ID: <558407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aws-workspaces: 2025.1.5526-1 -> 2026.0.5677-1
+Date: Mon, 31 Aug 2026 14:01:13 +0000
+Message-ID: <558407.patch.9c6038fb4542@nixpkgs.nixlore.dev>
+In-Reply-To: <558407@nixpkgs.nixlore.dev>
+References: <558407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558407/commits/9c6038fb4542e230e02b52cd14653d3b7f2ed5ee
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558407
-base-commit: ee7f286669500e90961ee583c179ef4c068b7bb4
+ pkgs/by-name/aw/aws-workspaces/package.nix          | 6 +++---
+ pkgs/by-name/aw/aws-workspaces/workspacesclient.nix | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/aw/aws-workspaces/package.nix b/pkgs/by-name/aw/aws-workspaces/package.nix
+index 2d7d2ee6bce5..360c8f7eedb7 100644
+--- a/pkgs/by-name/aw/aws-workspaces/package.nix
++++ b/pkgs/by-name/aw/aws-workspaces/package.nix
+@@ -4,7 +4,7 @@
+   writeShellApplication,
+   buildFHSEnv,
+   webkitgtk_4_1,
+-  ffmpeg_7,
++  ffmpeg_8,
+   gtk4,
+   libepoxy,
+   wayland,
+@@ -39,7 +39,7 @@ let
+           exit 1
+       fi
+ 
+-      echo "Release: 22.04"
++      echo "Release: 24.04"
+     '';
+   };
+ in
+@@ -59,7 +59,7 @@ buildFHSEnv {
+     libepoxy
+     libxcb
+     libxi
+-    ffmpeg_7
++    ffmpeg_8
+     pango
+     atk
+     cairo
+diff --git a/pkgs/by-name/aw/aws-workspaces/workspacesclient.nix b/pkgs/by-name/aw/aws-workspaces/workspacesclient.nix
+index d50cd4c1ae14..f5f3b8a16009 100644
+--- a/pkgs/by-name/aw/aws-workspaces/workspacesclient.nix
++++ b/pkgs/by-name/aw/aws-workspaces/workspacesclient.nix
+@@ -14,13 +14,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "workspacesclient";
+-  version = "2025.1.5526-1";
++  version = "2026.0.5677-1";
+ 
+   src = fetchurl {
+     urls = [
+       "https://d3nt0h4h6pmmc4.cloudfront.net/ubuntu/dists/noble/main/binary-amd64/workspacesclient_${finalAttrs.version}_amd64.ubuntu2404.deb"
+     ];
+-    hash = "sha256-iGYKpbpzGNeEUKgozhSwVd9dWRgQEbozIAWRu7wu2D8=";
++    hash = "sha256-11bSNQANgLIoi2FbAtJSlEXzKe9KPRlbFdbLQAPQQ5g=";
+   };
+ 
+   nativeBuildInputs = [
