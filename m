@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] credwolf: init at 1.2.1
-Date: Mon, 31 Aug 2026 08:59:08 +0000
-Message-ID: <558304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] credwolf: init at 1.2.1
+Date: Mon, 31 Aug 2026 08:59:09 +0000
+Message-ID: <558304.patch.dd4fa5a22c5a@nixpkgs.nixlore.dev>
+In-Reply-To: <558304@nixpkgs.nixlore.dev>
+References: <558304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558304/commits/dd4fa5a22c5a5cf6423086486a65c0cf19efdbfe
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,57 @@ Content-Transfer-Encoding: 8bit
 Tool to validate AD credentials over NTLM and Kerberos
 
 https://github.com/StrongWind1/CredWolf
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558304
-base-commit: 37cb0d842842aba5fa663afeb00eaa7b091329d1
+ pkgs/by-name/cr/credwolf/package.nix | 43 ++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/cr/credwolf/package.nix
+
+diff --git a/pkgs/by-name/cr/credwolf/package.nix b/pkgs/by-name/cr/credwolf/package.nix
+new file mode 100644
+index 000000000000..76587c47b9b5
+--- /dev/null
++++ b/pkgs/by-name/cr/credwolf/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  fetchFromGitHub,
++  nix-update-script,
++  python3Packages,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "credwolf";
++  version = "1.2.1";
++  pyproject = true;
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "StrongWind1";
++    repo = "CredWolf";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-R6yqaWX7RB+jElFfWec5dpBpQvlvQULEpgiiVTUzPWU=";
++  };
++
++  build-system = with python3Packages; [ hatchling ];
++
++  dependencies = with python3Packages; [
++    impacket
++    pyasn1
++  ];
++
++  nativeCheckInputs = with python3Packages; [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "credwolf" ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Tool to validate AD credentials over NTLM and Kerberos";
++    homepage = "https://github.com/StrongWind1/CredWolf";
++    changelog = "https://github.com/StrongWind1/CredWolf/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "credwolf";
++  };
++})
