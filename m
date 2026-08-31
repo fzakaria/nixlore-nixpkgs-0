@@ -1,40 +1,34 @@
 From: "Fijxu" <fijxu@nadeko.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: add Fijxu
-Date: Mon, 31 Aug 2026 19:52:47 +0000
-Message-ID: <558518.patch.cd05a4fd1f1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] http3-ytproxy: add fijxu as maintainer
+Date: Mon, 31 Aug 2026 19:52:48 +0000
+Message-ID: <558518.patch.b79b3848237b@nixpkgs.nixlore.dev>
 In-Reply-To: <558518@nixpkgs.nixlore.dev>
 References: <558518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558518/commits/cd05a4fd1f1b1a03ac2be9db019d709afff99b25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558518/commits/b79b3848237b78f13e392f0e77e705d7d15f2d9d
 X-GitHub-Login: Fijxu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update maintainers/maintainer-list.nix
-
-Co-authored-by: Ross George <mrrosspgeorge@gmail.com>
 ---
- maintainers/maintainer-list.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/ht/http3-ytproxy/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0b9f471f26ad..9caa44ab3598 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -9346,6 +9346,14 @@
-     githubId = 40620903;
-     name = "figsoda";
+diff --git a/pkgs/by-name/ht/http3-ytproxy/package.nix b/pkgs/by-name/ht/http3-ytproxy/package.nix
+index fe2f01c0f65c..01627d8dd727 100644
+--- a/pkgs/by-name/ht/http3-ytproxy/package.nix
++++ b/pkgs/by-name/ht/http3-ytproxy/package.nix
+@@ -34,7 +34,10 @@ buildGoModule {
+     description = "YouTube traffic proxy for video playback and images";
+     homepage = "https://github.com/TeamPiped/http3-ytproxy";
+     license = lib.licenses.agpl3Only;
+-    maintainers = with lib.maintainers; [ _999eagle ];
++    maintainers = with lib.maintainers; [
++      _999eagle
++      Fijxu
++    ];
+     mainProgram = "http3-ytproxy";
    };
-+  Fijxu = {
-+    email = "fijxu@nadeko.net";
-+    matrix = "@fijxu:nadeko.net";
-+    github = "Fijxu";
-+    githubId = 61166695;
-+    name = "Fijxu";
-+    keys = [ { fingerprint = "F545 E682 9D6B E6B9 2491  845C 32C1 DDF3 33ED A6A4"; } ];
-+  };
-   fin-w = {
-     email = "fin-w@tutanota.com";
-     github = "fin-w";
+ }
