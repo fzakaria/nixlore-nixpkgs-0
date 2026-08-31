@@ -1,42 +1,59 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.gassist-text: 0.0.14 -> 0.1.0
-Date: Mon, 31 Aug 2026 21:48:17 +0000
-Message-ID: <558581.patch.f5246e5da116@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythpn3Packages.gassist-text: modernize
+Date: Mon, 31 Aug 2026 21:48:18 +0000
+Message-ID: <558581.patch.65bbd6ffb335@nixpkgs.nixlore.dev>
 In-Reply-To: <558581@nixpkgs.nixlore.dev>
 References: <558581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558581/commits/f5246e5da1168745edabe832a2fb473947270c2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558581/commits/65bbd6ffb3350e633557dcc3668ff28339881715
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tronikos/gassist_text/compare/0.0.14...0.1.0
-
-Changelog: https://github.com/tronikos/gassist_text/releases/tag/0.1.0
 ---
- pkgs/development/python-modules/gassist-text/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/gassist-text/default.nix          | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/gassist-text/default.nix b/pkgs/development/python-modules/gassist-text/default.nix
-index ed6815858bff..ab0487c68f18 100644
+index ab0487c68f18..b6fd903efa7f 100644
 --- a/pkgs/development/python-modules/gassist-text/default.nix
 +++ b/pkgs/development/python-modules/gassist-text/default.nix
-@@ -13,14 +13,14 @@
+@@ -11,7 +11,7 @@
+   setuptools,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "gassist-text";
--  version = "0.0.14";
-+  version = "0.1.0";
+   version = "0.1.0";
    pyproject = true;
- 
+@@ -19,13 +19,13 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
      owner = "tronikos";
      repo = "gassist_text";
-     tag = version;
--    hash = "sha256-Nk2GwqColX/d1nUL+YvolLH/1g1FTDZbExhBGot/EV0=";
-+    hash = "sha256-KrlStBYsE8PwAH7C7WzLezLffBFcmj/1cA0YJq/hkkU=";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-KrlStBYsE8PwAH7C7WzLezLffBFcmj/1cA0YJq/hkkU=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     beautifulsoup4
+     google-auth
+     grpcio
+@@ -40,8 +40,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Module for interacting with Google Assistant API via text";
+     homepage = "https://github.com/tronikos/gassist_text";
+-    changelog = "https://github.com/tronikos/gassist_text/releases/tag/${version}";
++    changelog = "https://github.com/tronikos/gassist_text/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
