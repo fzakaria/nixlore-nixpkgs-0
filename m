@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.torchdiffeq: migrate to pyproject
-Date: Mon, 31 Aug 2026 22:05:41 +0000
-Message-ID: <557992.r5071767519@nixpkgs.nixlore.dev>
-In-Reply-To: <557992@nixpkgs.nixlore.dev>
-References: <557992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.stubserver: migrate to pyproject
+Date: Mon, 31 Aug 2026 22:06:06 +0000
+Message-ID: <558038.merged.1788213966@nixpkgs.nixlore.dev>
+In-Reply-To: <558038@nixpkgs.nixlore.dev>
+References: <558038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557992#pullrequestreview-5071767519
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558038
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Merged into master as 122c41bdbefc3c000580be81d961ef7091571c89.
