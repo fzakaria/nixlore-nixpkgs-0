@@ -1,17 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-workspaces: 2025.1.5526-1 -> 2026.0.5677-1
-Date: Mon, 31 Aug 2026 18:51:25 +0000
-Message-ID: <558407.c5482958521@nixpkgs.nixlore.dev>
-In-Reply-To: <558407@nixpkgs.nixlore.dev>
-References: <558407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] beancount: 3.2.0 -> 3.2.3, fava: 1.30.12 -> 1.30.13
+Date: Mon, 31 Aug 2026 18:52:31 +0000
+Message-ID: <558502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558407#issuecomment-5482958521
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558502
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What's the actual failure for you? On my machine (NixOS 26.05) workspacesclient starts just fine, but it fails to connect to an instance (hangs during "gathering streaming requirements..." or something)
+Bot-based backport to `release-26.05`, triggered by a label in #523226.
 
-Yes, same issue indeed !
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558502
+base-commit: 9954a02b4dde303369be154ba829554b2b366617
