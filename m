@@ -1,34 +1,30 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vala: add gnome team
-Date: Mon, 31 Aug 2026 06:12:15 +0000
-Message-ID: <558253.patch.07c10f527044@nixpkgs.nixlore.dev>
-In-Reply-To: <558253@nixpkgs.nixlore.dev>
-References: <558253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-artifact: init at 0.18.0
+Date: Mon, 31 Aug 2026 06:13:41 +0000
+Message-ID: <558152.c5474483152@nixpkgs.nixlore.dev>
+In-Reply-To: <558152@nixpkgs.nixlore.dev>
+References: <558152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558253/commits/07c10f52704423ce0f1f1ce1dc596ce2776e1f59
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558152#issuecomment-5474483152
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/vala/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+@matthiasbeyer wants to merge this PR.
 
-diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-index 17847cb1ae04..65c4d3a1af0a 100644
---- a/pkgs/development/compilers/vala/default.nix
-+++ b/pkgs/development/compilers/vala/default.nix
-@@ -119,7 +119,10 @@ let
-           antono
-           jtojnar
-         ];
--        teams = [ lib.teams.pantheon ];
-+        teams = [
-+          lib.teams.gnome
-+          lib.teams.pantheon
-+        ];
-       };
-     }
-   );
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: matthiasbeyer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: matthiasbeyer is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
