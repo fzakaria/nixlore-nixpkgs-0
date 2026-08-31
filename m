@@ -1,39 +1,17 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] or-tools: fix Python 3.14 support, drop broken marker
-Date: Mon, 31 Aug 2026 18:10:38 +0000
-Message-ID: <551898.c5482485346@nixpkgs.nixlore.dev>
-In-Reply-To: <551898@nixpkgs.nixlore.dev>
-References: <551898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bottles-unwrapped: 65.4 -> 67.4
+Date: Mon, 31 Aug 2026 18:43:40 +0000
+Message-ID: <551930.c5482866512@nixpkgs.nixlore.dev>
+In-Reply-To: <551930@nixpkgs.nixlore.dev>
+References: <551930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551898#issuecomment-5482485346
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551930#issuecomment-5482866512
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bumped to `67.0`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 551898`
-Commit: `960464e2c88956cd45bc27fbea037ddef3d3d8e9`
-
----
-### `x86_64-linux`
-
-  :x: 13 packages failed to build:
-
-- librelane
-- librelane.dist
-- openroad
-- or-tools
-- or-tools.python
-- python313Packages.ortools
-- python313Packages.slothy
-- python313Packages.slothy.dist
-- python314Packages.ortools
-- python314Packages.slothy
-- python314Packages.slothy.dist
-- slothy
-- slothy.dist
+ProtoSoda has been bumped upstream and now extracts correctly.
