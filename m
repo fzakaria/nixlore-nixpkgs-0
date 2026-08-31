@@ -1,117 +1,53 @@
-From: "Thomas Adamcik" <thomas@adamcik.no>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencode: use production channel
-Date: Mon, 31 Aug 2026 21:10:30 +0000
-Message-ID: <558549.patch.4b0e0f5adccf@nixpkgs.nixlore.dev>
-In-Reply-To: <558549@nixpkgs.nixlore.dev>
-References: <558549@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] harlequin: 2.12.1 -> 2.12.2
+Date: Mon, 31 Aug 2026 21:10:31 +0000
+Message-ID: <558550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558549/commits/4b0e0f5adccfce88547f28ead631d2788f1885b3
-X-GitHub-Login: adamcik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558550
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenCode only recognizes `dev`, `beta`, `prod`, and `latest` as channel
-values. Unknown values fall back to `dev`, while `latest` maps to
-`prod`. The selected channel controls channel-gated behavior, e.g.
-workspaces, is exposed as a `dev` marker in `opencode web`, and affects
-the database path.
 
-Nixpkgs currently sets `OPENCODE_CHANNEL = "stable"`, so the package
-unintentionally uses development-channel behavior. It also causes
-OpenCode to use the nixpkgs-specific `opencode-stable.db` database path.
+## Things done
 
-Change the channel to `prod`, which uses the upstream production
-behavior and canonical `opencode.db` path.
+Diff: https://github.com/tconbeer/harlequin/compare/v2.12.1...v2.12.2
+Changelog: https://github.com/tconbeer/harlequin/releases/tag/v2.12.2
 
-To avoid making existing sessions appear lost after upgrading, switch
-from `makeBinaryWrapper` to `makeWrapper` and add a temporary wrapper
-workaround. When `opencode-stable.db` exists and `opencode.db` does not,
-the wrapper continues using the legacy database and points the user at
-migration instructions. Explicit `OPENCODE_DB` configuration takes
-precedence, and the workaround can be disabled with
-`NIXPKGS_OPENCODE_DISABLE_LEGACY_DB_WORKAROUND=1`.
+cc @pcboy
 
-The wrapper does not rename or modify the database.
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Relevant upstream code:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- https://github.com/anomalyco/opencode/blob/v1.18.25/packages/app/vite.js#L8-L13
-- https://github.com/anomalyco/opencode/blob/v1.18.25/packages/core/src/database/database.ts
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/op/opencode/package.nix | 40 +++++++++++++++++++++++++---
- 1 file changed, 36 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-index 9798bb86d5a4..5c22b285ff18 100644
---- a/pkgs/by-name/op/opencode/package.nix
-+++ b/pkgs/by-name/op/opencode/package.nix
-@@ -4,7 +4,7 @@
-   bun,
-   darwin,
-   fetchFromGitHub,
--  makeBinaryWrapper,
-+  makeWrapper,
-   models-dev,
-   nodejs,
-   nix-update-script,
-@@ -116,7 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
-     bun
-     nodejs
-     installShellFiles
--    makeBinaryWrapper
-+    makeWrapper
-     writableTmpDirAsHomeHook
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-@@ -136,7 +136,7 @@ stdenv.mkDerivation (finalAttrs: {
-   env.MODELS_DEV_API_JSON = "${models-dev}/dist/_api.json";
-   env.OPENCODE_DISABLE_MODELS_FETCH = true;
-   env.OPENCODE_VERSION = finalAttrs.version;
--  env.OPENCODE_CHANNEL = "stable";
-+  env.OPENCODE_CHANNEL = "prod";
- 
-   buildPhase = ''
-     runHook preBuild
-@@ -166,7 +166,39 @@ stdenv.mkDerivation (finalAttrs: {
-          ]
-        )
-      } \
--    --set OPENCODE_DISABLE_AUTOUPDATE true
-+    --set OPENCODE_DISABLE_AUTOUPDATE true \
-+    --run '
-+      # NOTE: Once this workaround is removed we should switch back to using
-+      # makeBinaryWrapper here.
-+
-+      # nixpkgs previously built OpenCode with OPENCODE_CHANNEL=stable. "stable"
-+      # is no longer an upstream channel, so it caused OpenCode to store its database
-+      # as opencode-stable.db. After switching to the upstream production channel,
-+      # OpenCode would normally use opencode.db instead, making existing sessions
-+      # appear to be lost. Keep using the legacy database until the user migrates
-+      # it, unless they explicitly configured OPENCODE_DB or disabled this workaround.
-+
-+      data_home="''${XDG_DATA_HOME:-$HOME/.local/share}"
-+      legacy="$data_home/opencode/opencode-stable.db"
-+      canonical="$data_home/opencode/opencode.db"
-+
-+      if [ -z "''${OPENCODE_DB:-}" ] \
-+        && [ -z "''${NIXPKGS_OPENCODE_DISABLE_LEGACY_DB_WORKAROUND:-}" ] \
-+        && [ -e "$legacy" ] \
-+        && [ ! -e "$canonical" ]; then
-+        export OPENCODE_DB="opencode-stable.db"
-+
-+        # Only show migration guidance when stderr is attached to a terminal.
-+        # Non-interactive uses such as `opencode web`, services, or scripts
-+        # should continue starting normally with the legacy database selected.
-+        if [ -t 2 ]; then
-+          echo "Detected legacy nixpkgs OpenCode database at $legacy." >&2
-+          echo "Continuing to use it for compatibility." >&2
-+          echo "See https://github.com/NixOS/nixpkgs/pull/558549 for migration instructions." >&2
-+          echo "Set NIXPKGS_OPENCODE_DISABLE_LEGACY_DB_WORKAROUND=1 to disable this workaround." >&2
-+        fi
-+      fi
-+    '
- 
-     install -Dm644 ${models-dev.jsonschema} $out/share/model-schema.json
-     install -Dm644 config.json $out/share/config.json
+GitHub: https://github.com/NixOS/nixpkgs/pull/558550
+base-commit: e6606c39f07b658b3509036bc6103a9413d8cc29
