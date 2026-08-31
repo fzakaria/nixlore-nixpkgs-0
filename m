@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitsi-videobridge: 2.3-249-g9a2123ad4 -> 2.3-307-g4bb0aead1
-Date: Sat, 29 Aug 2026 11:05:24 +0000
-Message-ID: <447966.closed.1788001524@nixpkgs.nixlore.dev>
-In-Reply-To: <447966@nixpkgs.nixlore.dev>
-References: <447966@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_hol_k.14_=E2=86=92_t.2?=
+Date: Mon, 31 Aug 2026 19:38:01 +0000
+Message-ID: <447875.closed.1788205081@nixpkgs.nixlore.dev>
+In-Reply-To: <447875@nixpkgs.nixlore.dev>
+References: <447875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/447966
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/447875
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
