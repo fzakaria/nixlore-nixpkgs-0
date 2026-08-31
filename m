@@ -1,49 +1,39 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] amneziawg-go, linuxPackages.amneziawg: update to 3.1.20260828
-Date: Mon, 31 Aug 2026 15:28:41 +0000
-Message-ID: <558447@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages.amneziawg: 3.1.20260827 -> 3.1.20260828
+Date: Mon, 31 Aug 2026 15:28:42 +0000
+Message-ID: <558447.patch.5fc683fb9dca@nixpkgs.nixlore.dev>
+In-Reply-To: <558447@nixpkgs.nixlore.dev>
+References: <558447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558447/commits/5fc683fb9dca1d4d34f68ba7a68032a78ec9da3d
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes some known AWG 3.1 bugs (but not all of them, unfortunately).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Diff: https://github.com/amnezia-vpn/amneziawg-linux-kernel-module/compare/v3.1.20260827...v3.1.20260828
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558447
-base-commit: 8aea7d0e7f9b91ae60d98c1411b1169aa0da7929
+ pkgs/os-specific/linux/amneziawg/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/amneziawg/default.nix b/pkgs/os-specific/linux/amneziawg/default.nix
+index 56612c1838ca..fb7c55b4ac31 100644
+--- a/pkgs/os-specific/linux/amneziawg/default.nix
++++ b/pkgs/os-specific/linux/amneziawg/default.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "amneziawg";
+-  version = "3.1.20260827";
++  version = "3.1.20260828";
+ 
+   src = fetchFromGitHub {
+     owner = "amnezia-vpn";
+     repo = "amneziawg-linux-kernel-module";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-jRpYf3J6lVWgo+TNOz1Np27RAYc6Ap22Iu9T2NM0lyU=";
++    hash = "sha256-eYZDt8TEdWywnK6Ue6y9PfRavwOH1kTLKYY/mD8AcQI=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/src";
