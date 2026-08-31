@@ -1,19 +1,44 @@
-From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils-unwrapped.plugin-api-header: enable strictDeps, enable structuredAttrs
-Date: Mon, 31 Aug 2026 17:41:06 +0000
-Message-ID: <558478.r5069434234@nixpkgs.nixlore.dev>
-In-Reply-To: <558478@nixpkgs.nixlore.dev>
-References: <558478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vimPlugins: update on 2026-08-31
+Date: Mon, 31 Aug 2026 17:46:23 +0000
+Message-ID: <558315.c5482215817@nixpkgs.nixlore.dev>
+In-Reply-To: <558315@nixpkgs.nixlore.dev>
+References: <558315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558478#pullrequestreview-5069434234
-X-GitHub-Login: peterwaller-arm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558315#issuecomment-5482215817
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-I'm pretty sure I introduced this derivation for LLVM's consumption, or had something to do with it. SGTM.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: peterwaller-arm <peterwaller-arm@users.noreply.github.com>
+Command: `nixpkgs-review pr 558315`
+Commit: `0beaf12268a38ad49b87bf21a29f116990e768c4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- vimPlugins.avante-nvim
+- vimPlugins.corePlugins
