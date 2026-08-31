@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsongrep: 0.9.0 -> 0.10.0
+Subject: Re: [PATCH 0/1] jreleaser-cli: 1.25.0 -> 1.26.0
 Date: Mon, 31 Aug 2026 20:27:23 +0000
-Message-ID: <558196.merged.1788208043@nixpkgs.nixlore.dev>
-In-Reply-To: <558196@nixpkgs.nixlore.dev>
-References: <558196@nixpkgs.nixlore.dev>
+Message-ID: <558414.merged.1788208043@nixpkgs.nixlore.dev>
+In-Reply-To: <558414@nixpkgs.nixlore.dev>
+References: <558414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558414
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a257b5685cca799a7b2b0434cff2208a0c52956.
+Merged into master as ee90c2102cdf5066abaa0f00dc784a0909cc1913.
