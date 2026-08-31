@@ -1,54 +1,103 @@
-From: "Mirko Lenz" <mirko@mirkolenz.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] llama-cpp: 0.2.0 -> 0.3.0
-Date: Mon, 31 Aug 2026 08:54:20 +0000
-Message-ID: <558301.patch.7083d6289569@nixpkgs.nixlore.dev>
-In-Reply-To: <558301@nixpkgs.nixlore.dev>
-References: <558301@nixpkgs.nixlore.dev>
+Subject: Build failure: flashrom (aarch64-linux)
+Date: Mon, 31 Aug 2026 08:55:50 +0000
+Message-ID: <558302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558301/commits/7083d6289569550c53e28e8b627441835b9a76a3
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558302
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ggml-org/llama.cpp/releases/tag/v0.3.0
+### Nixpkgs version
 
-Assisted-by: Claude Code (Claude Opus 5)
+- Unstable (26.11)
+
+### Steps to reproduce
+
+Build the `flashrom` package on `aarch64-linux`.
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/344085100
+
+### Relevant log output
+```console
+flashrom> [ RUN      ] write_chip_bad_status_test
+flashrom> Creating layout with one included region... done
+flashrom> Dummyflasher initialising with param=""... done
+flashrom> flashrom_image_write called: [  ERROR   ] --- -3 != 4
+flashrom> [   LINE   ] --- ../tests/chip.c:837: error: Failure!
+flashrom> [  FAILED  ] write_chip_bad_status_test
+flashrom> [==========] chip.c tests: 18 test(s) run.
+flashrom> [  PASSED  ] 17 test(s).
+flashrom> [  FAILED  ] chip.c tests: 1 test(s), listed below:
+flashrom> [  FAILED  ] write_chip_bad_status_test
+flashrom> 
+flashrom>  1 FAILED TEST(S)
+flashrom> Blocks allocated...
+flashrom> ../layout.c:414: note: block 0x5555e6d980 allocated here
+flashrom> ../layout.c:427: note: block 0x5555e6d8d0 allocated here
+flashrom> ../tests/tests.c:29: note: block 0x5555e6d5c0 allocated here
+flashrom> ../programmers/dummyflasher.c:1393: note: block 0x5555e6d070 allocated here
+flashrom> ../tests/chip.c:833: note: block 0x5555e6ecf0 allocated here
+flashrom> ERROR: cmocka_group_tests leaked 5 block(s)
+flashrom> 
+flashrom> 
+flashrom> 
+flashrom> Summary of Failures:
+flashrom> 
+flashrom> 2/2 flashrom:cmocka test flashrom  FAIL           10.54s   exit status 1
+flashrom> 
+flashrom> Ok:                1
+flashrom> Fail:              1
+flashrom>
+```
+### Additional context
+
+The exact nature of the failure doesn't seem to be completely reproducible: the log I posted for my machine lists `1 FAILED TEST(S)` while Hydra reports two.
+
+Probably caused by version bump https://github.com/NixOS/nixpkgs/pull/557217 .
+
+### System metadata
+
+error: attribute 'currentSystem' missing
+       at «string»:1:1:
+            1| builtins.currentSystem
+             | ^
+ - system: `0` <--- I have `pure-eval = true;` set.
+ - host os: `Linux 6.18.39, NixOS, 26.11 (Zokor), 26.11.20260826.9fbb54b`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `not found`
+
+### Notify maintainers
+
+@fpletz
+
 ---
- pkgs/by-name/ll/llama-cpp/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ll/llama-cpp/package.nix b/pkgs/by-name/ll/llama-cpp/package.nix
-index c57b0c127ead..3cc77aacd9b0 100644
---- a/pkgs/by-name/ll/llama-cpp/package.nix
-+++ b/pkgs/by-name/ll/llama-cpp/package.nix
-@@ -47,8 +47,8 @@
- let
-   # Upstream reads these from git, which the release tarball does not ship.
-   # They are purely informational: `llama-server --version`, `/props`, and the web UI.
--  buildNumber = "10566";
--  buildCommit = "bb4caa7";
-+  buildNumber = "10621";
-+  buildCommit = "c1d0e7a";
- 
-   # It's necessary to consistently use backendStdenv when building with CUDA support,
-   # otherwise we get libstdc++ errors downstream.
-@@ -84,7 +84,7 @@ let
- in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "llama-cpp";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -98,7 +98,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     owner = "ggml-org";
-     repo = "llama.cpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-46b+5YWwF5k1vBBzsjSCrn6k8dkPuBYy2bqWhgFqCbQ=";
-+    hash = "sha256-vVq7+eUN6NXZuqm7Jwlr4iFDV1PjNzQ6nK9AR2zvZYM=";
-   };
- 
-   patches = [ ];
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/558302
